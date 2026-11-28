@@ -372,4 +372,49 @@ html[data-vt]::view-transition-group(dash){animation:none}
 .dash.fun .dash-title h1{font-size:0}
 .dash.fun .dash-title h1::before{content:"Ciekawostki";font-size:34px}
 .dfun-ring text{font-family:var(--ios-font,-apple-system,system-ui,sans-serif)}
+
+/* Ciekawostki w stylu Apple Maps: białe karty, delikatne tła w kolorze działu, kolor tylko w ikonach i akcentach */
+.dfun-sub{display:inline-flex;gap:2px;padding:2px;margin:0 0 14px;background:rgba(118,118,128,.12);border-radius:10px}
+.dfun-sub button{padding:7px 14px;border-radius:8px;background:transparent;color:#1c1c1e;font:600 13.5px/1 var(--ios-font);box-shadow:none}
+.dfun-sub button[aria-pressed="true"]{background:#fff;color:#1c1c1e;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+.dfun-sub button .ic{color:#8e8e93}
+.dfun-sub button[aria-pressed="true"] .ic{color:#007aff}
+.drec-nav{gap:6px;margin:0 0 16px}
+.drec-nav a{background:#fff;color:#1c1c1e;box-shadow:0 0 0 .5px rgba(60,60,67,.14);font:600 13px/1 var(--ios-font);padding:8px 12px 8px 8px;gap:7px}
+.drec-nav a .ic{width:22px;height:22px;padding:4px;border-radius:7px;background:var(--c);color:#fff;box-sizing:border-box}
+.drec-nav a:hover{transform:none;background:#f2f2f7}
+.drec-sec{background:#fff;border-radius:18px;box-shadow:0 0 0 .5px rgba(60,60,67,.12);margin:0 0 16px}
+.drec-sec>header{padding:14px 16px 6px;color:#1c1c1e;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,#fff),#fff)}
+.drec-sec>header h3{color:#1c1c1e;font-size:19px;font-weight:700}
+.drec-sec>header .dfun-ic{background:var(--c);width:34px;height:34px;border-radius:9px}
+.drec-sec>header .dfun-ic .ic{width:20px;height:20px}
+.drec-lists{gap:10px;padding:8px 12px 14px}
+.drec-list{background:#f7f7f9;border-radius:14px;padding:10px 10px 4px}
+.drec-list h4{text-transform:none;letter-spacing:0;font-size:14px;font-weight:700;color:#1c1c1e}
+.drec-n{background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);font-weight:700}
+.drec-n.m0{background:#f3e2a6;color:#7a5d00}.drec-n.m1{background:#e3e3e8;color:#4a4a4f}.drec-n.m2{background:#efd1b6;color:#7a4a1e}
+.drec-bar{height:4px;background:rgba(120,120,128,.14)}
+.drec-bar>i{opacity:.75}
+.drec-v{color:#3a3a3c;font-weight:700}
+.drec-t b{font-weight:600}
+/* karty gminy */
+.dfun-card{color:#1c1c1e;background:#fff;box-shadow:0 0 0 .5px rgba(60,60,67,.12);border-radius:18px;--c:#007aff}
+.dfun-card::after{display:none}
+.dfun-card::before{content:"";position:absolute;inset:0 0 auto 0;height:96px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 11%,#fff),#fff);pointer-events:none}
+.dfun-card>*{position:relative}
+.dfun-peak{--c:#3f9e8f;background:#fff}.dfun-bigb{--c:#e59a3c;background:#fff}.dfun-homes{--c:#7b6fd6;background:#fff}.dfun-forest{--c:#5a9a64;background:#fff}.dfun-nature{--c:#4a8fe0;background:#fff}
+.dfun-card h3{color:#1c1c1e}
+.dfun-ic{background:var(--c);border-radius:9px;width:34px;height:34px}
+.dfun-ic .ic{width:20px;height:20px}
+.dfun-pin{background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}
+.dfun-big{color:#1c1c1e;font-size:34px;font-weight:700}
+.dfun-big small{color:#6e6e73}
+.dfun-card p{color:#3a3a3c}
+.dfun-pair span{background:#f2f2f7;color:#3a3a3c}
+.dfun-bar{background:rgba(120,120,128,.14);height:10px}
+.dfun-leg{color:#3a3a3c}.dfun-leg i{border:0}
+.dfun-ring text{fill:#1c1c1e;font-weight:700}
+.dfun-meter{color:#3a3a3c}.dfun-meter>i{background:rgba(120,120,128,.14)}
+
 @media (max-width:480px){.mode-switch{max-width:calc(100vw - 16px)}.mode-switch button{padding:9px 9px;gap:4px;font-size:12px}.mode-switch button .ic{width:15px;height:15px}.dash.fun .dash-title h1::before{font-size:28px}.drec-lists{grid-template-columns:1fr;padding:10px}.drec-list li{gap:8px}.dfun-grid{grid-template-columns:1fr}}
+#dashFun,.drec-sec,.drec-list,.dfun-card{min-width:0}.dash.fun .dash-body{grid-template-columns:minmax(0,1fr)}.drec-lists{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}.dfun-grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}

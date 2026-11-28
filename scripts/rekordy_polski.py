@@ -26,18 +26,18 @@ def L(title, rows, note=""): return {"title": title, "rows": rows, "note": note}
 
 # Nazwy miejscowości
 nz = F("nazwy"); P = lambda f: f["properties"]
-sec("nazwy", "Nazwy miejscowości", "map-pin", ["#ff375f", "#ff9f0a"], [
+sec("nazwy", "Nazwy miejscowości", "map-pin", ["#e0685a", "#e0685a"], [
     L("Najdłuższe nazwy", [[P(f)["n"], f'{P(f)["c"]} znaków', f'{P(f)["o"]}, gm. {P(f)["g"]}', pt(f)] for f in top(nz, "dl", "r")]),
     L("Najkrótsze nazwy", [[P(f)["n"], f'{P(f)["c"]} znaki' if P(f)["c"] < 5 else f'{P(f)["c"]} znaków', f'{P(f)["o"]}, gm. {P(f)["g"]}', pt(f)] for f in top(nz, "kr", "r")]),
     L("Najczęstsze nazwy", [[P(f)["n"], f'{P(f)["x"]} razy', "w całej Polsce", pt(f)] for f in sorted({P(f)["n"]: f for f in nz if P(f)["k"] == "cz10"}.values(), key=lambda f: -P(f)["x"])[:10]]),
 ])
 # Końcówki nazw wsi
 suf = collections.Counter(f["properties"]["s"] for f in F("nazwy_sufiksy"))
-sec("koncowki", "Końcówki nazw wsi", "list-bullets", ["#5e5ce6", "#bf5af2"], [
+sec("koncowki", "Końcówki nazw wsi", "list-bullets", ["#7b6fd6", "#7b6fd6"], [
     L("Najpopularniejsze końcówki", [["-" + s, nf(c), "miejscowości", None] for s, c in suf.most_common(10)], "Liczba wsi z daną końcówką nazwy")])
 # Budynki
 br = F("bud_rekordy")
-sec("budynki", "Rekordy budynków", "buildings", ["#ff9f0a", "#ff375f"], [
+sec("budynki", "Rekordy budynków", "buildings", ["#e59a3c", "#e59a3c"], [
     L("Najwyższe budynki", [[P(f)["nz"] or P(f)["f"], f'{int(P(f)["v"])} kondygnacji', P(f)["g"], pt(f)] for f in top(br, "N", "v", sortkey="v")]),
     L("Największe budynki", [[P(f)["nz"] or P(f)["f"], f'{nf(P(f)["v"] / 1e4, 1)} ha', P(f)["g"], pt(f)] for f in top(br, "A", "v", sortkey="v")]),
     L("Najdłuższe budynki", [[P(f)["nz"] or P(f)["f"], f'{nf(P(f)["v"])} m', P(f)["g"], pt(f)] for f in top(br, "L", "v", sortkey="v")]),
@@ -46,7 +46,7 @@ sec("budynki", "Rekordy budynków", "buildings", ["#ff9f0a", "#ff375f"], [
 # Ulice
 ut = F("ulice_tem"); uw = F("ulice_woj")
 pat = collections.Counter(P(f)["n"] for f in ut if P(f)["k"] == "pt")
-sec("ulice", "Ulice", "road-horizon", ["#0a84ff", "#64d2ff"], [
+sec("ulice", "Ulice", "road-horizon", ["#4a8fe0", "#4a8fe0"], [
     L("Najczęstsi patroni ulic", [[n, f"{nf(c)} ulic", "w całej Polsce", None] for n, c in pat.most_common(10)]),
     L("Ulica typowa dla województwa", [[P(f)["u"], P(f)["w"], f'{P(f)["l"][0][1]} ulic w województwie', pt(f)] for f in sorted(uw, key=lambda f: P(f)["w"])], "Nazwa częsta w województwie, a rzadka w reszcie Polski"),
     L("Najdłuższe nazwy ulic", [[P(f)["n"], f'{P(f)["l"]} znaków' if P(f)["l"] < 400 else "", P(f)["m"], pt(f)] for f in top(ut, "dl", "r", sortkey="l")[:6]]),
@@ -55,21 +55,21 @@ sec("ulice", "Ulice", "road-horizon", ["#0a84ff", "#64d2ff"], [
 ])
 # Geografia i granice
 ge = F("geografia"); rk = F("rekordy"); ks = F("ksztalty")
-sec("geografia", "Geografia i granice", "poland", ["#30d158", "#0a84ff"], [
+sec("geografia", "Geografia i granice", "poland", ["#3f9e8f", "#3f9e8f"], [
     L("Najdłuższe granice dwóch gmin", [[f'{P(f)["a"]} i {P(f)["b"]}', f'{nf(P(f)["m"] / 1000, 1)} km', "wspólna granica", pt(f)] for f in top(rk, "L", "m", sortkey="m")]),
     L("Najkrótsze granice dwóch gmin", [[f'{P(f)["a"]} i {P(f)["b"]}', f'{nf(P(f)["m"], 1)} m', "wspólna granica", pt(f)] for f in top(rk, "S", "m", sortkey="m", rev=True)]),
     L("Najwięcej sąsiadów", [[P(f)["a"], f'{P(f)["c"]} gmin', "sąsiaduje z", pt(f)] for f in top(rk, "N", "c", sortkey="c")]),
     L("Największe jeziora w województwach", [[P(f)["n"], f'{nf(P(f)["d"] / 1e6, 1)} km²', P(f)["w"], pt(f)] for f in top(ge, "jw", "d", sortkey="d")]),
     L("Przecięcia pełnych stopni", [[P(f)["n"], "", f'gm. {P(f)["g"]}', pt(f)] for f in [x for x in ge if P(x)["k"] == "cf"][:10]]),
 ])
-sec("ksztalty", "Kształty gmin", "target", ["#bf5af2", "#ff375f"], [
+sec("ksztalty", "Kształty gmin", "target", ["#b06fb8", "#b06fb8"], [
     L("Najbardziej okrągłe", [[P(f)["n"], nf(P(f)["pp"], 2), P(f)["t"], pt(f)] for f in top(ks, "zw", "r")], "Wskaźnik zwartości: 1 to idealne koło"),
     L("Najbardziej poszarpane", [[P(f)["n"], nf(P(f)["pp"], 2), P(f)["t"], pt(f)] for f in top(ks, "po", "r")]),
     L("Najbardziej wydłużone", [[P(f)["n"], f'{nf(P(f)["el"], 1)} : 1', P(f)["t"], pt(f)] for f in top(ks, "wy", "r")]),
 ])
 # Drogi proste, odludzia, daleko
 pr = F("proste"); od = F("odludzia"); dl = F("daleko")
-sec("odludzia", "Odludzia i odległości", "path", ["#636366", "#0a84ff"], [
+sec("odludzia", "Odludzia i odległości", "path", ["#6e7b8c", "#6e7b8c"], [
     L("Najdłuższe proste drogi i tory", [[P(f).get("s") or P(f).get("n") or P(f).get("c"), f'{nf(P(f)["km"], 1)} km', P(f).get("c", ""), pt(f)] for f in sorted(pr, key=lambda f: -P(f)["km"])[:10]]),
     L("Najbardziej samotne domy", [[P(f)["m"], f'{nf(P(f)["d"])} m', f'do najbliższego budynku, gm. {P(f)["g"]}', pt(f)] for f in top(od, "s", "r")]),
     L("Najdalej od urzędu gminy", [[P(f)["n"], f'{nf(P(f)["d"], 1)} km', f'do: {P(f)["u"]}', pt(f)] for f in top(dl, "w", "d", sortkey="d")]),
@@ -77,7 +77,7 @@ sec("odludzia", "Odludzia i odległości", "path", ["#636366", "#0a84ff"], [
 # Przyroda
 ls = F("lasy_stare"); wy = F("wysokosci")
 SP = {"SO": "sosna", "DB": "dąb", "BK": "buk", "JD": "jodła", "ŚW": "świerk", "OL": "olsza", "MD": "modrzew", "JS": "jesion", "BRZ": "brzoza", "LP": "lipa", "WZ": "wiąz", "TP": "topola"}
-sec("przyroda", "Przyroda i wysokości", "tree", ["#248a3d", "#30d158"], [
+sec("przyroda", "Przyroda i wysokości", "tree", ["#5a9a64", "#5a9a64"], [
     L("Najstarsze drzewostany", [[SP.get(P(f)["s"], P(f)["s"]), f'{P(f)["a"]} lat', f'okolice: {P(f)["m"]}', pt(f)] for f in sorted(ls, key=lambda f: -P(f)["a"])[:10]]),
     L("Gminy z najwyższym punktem", [[P(f)["n"], f'{nf(P(f)["h"])} m n.p.m.', "najwyższy punkt gminy", pt(f)] for f in sorted([x for x in wy if P(x)["k"] == "max"], key=lambda f: -P(f)["h"])[:10]]),
     L("Najniższe miejsca", [[P(f)["n"], f'{nf(P(f)["h"], 1)} m', "najniższy punkt gminy", pt(f)] for f in sorted([x for x in wy if P(x)["k"] == "min"], key=lambda f: P(f)["h"])[:10]]),

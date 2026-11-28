@@ -24,9 +24,9 @@
   function syncSwitch() { const t = P.get("tryb"); sw.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.modeGo === t)); }
   document.addEventListener("click", e => { const b = e.target.closest("[data-mode-go]"); if (b) go(b.dataset.modeGo); });
   // Telefon i zwinięty panel: wejście do dashboardu obok przycisku „Polska” w module po prawej.
-  document.querySelector(".side-mods [data-open-stats]")?.insertAdjacentHTML("afterend", `<button type="button" data-mode-go="dashboard">${icon("chart-bar")}<span>${NAMES.dashboard}</span></button>`);
+  document.querySelector(".side-mods [data-open-stats]")?.insertAdjacentHTML("afterend", `<button type="button" data-mode-go="dashboard">${icon("chart-bar")}<span>${NAMES.dashboard}</span></button><button type="button" data-mode-go="ciekawostki">${icon("sparkle")}<span>${NAMES.ciekawostki}</span></button>`);
   // Karta gminy na mapie i panel Polska: przycisk prosto do wykresów gminy.
-  document.querySelector("#panel .quick-actions")?.insertAdjacentHTML("beforeend", `<button type="button" data-mode-go="dashboard"><span>${icon("chart-bar")}</span>${NAMES.dashboard}</button>`);
+  document.querySelector("#panel .quick-actions")?.insertAdjacentHTML("beforeend", `<button type="button" data-mode-go="dashboard"><span>${icon("chart-bar")}</span>${NAMES.dashboard}</button><button type="button" data-mode-go="ciekawostki"><span>${icon("sparkle")}</span>${NAMES.ciekawostki}</button>`);
   document.getElementById("statsSelected")?.insertAdjacentHTML("afterend", `<button type="button" class="stats-to-dash" data-mode-go="dashboard">${icon("chart-bar")}<span><b>Wykresy i tabela gmin</b><small>porównanie z sąsiadami, powiatem i Polską</small></span>${icon("caret-right")}</button>`);
   // Miejsce kliknięcia: od niego rozchodzi się animacja wejścia do wykresów i do niego wraca przy wyjściu.
   let tapX = innerWidth / 2, tapY = 40;
@@ -343,7 +343,7 @@
   }
   function ring(pct) {
     const r = 34, c = 2 * Math.PI * r, v = Math.max(0, Math.min(100, pct || 0));
-    return `<svg class="dfun-ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="10"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c * v / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle">${nf(v)}%</text></svg>`;
+    return `<svg class="dfun-ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" fill="none" stroke="rgba(120,120,128,.16)" stroke-width="10"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="var(--c)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c * v / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle">${nf(v)}%</text></svg>`;
   }
   const card = (cls, ic, title, body, pin = "") => `<article class="dfun-card ${cls}"><header><span class="dfun-ic">${icon(ic)}</span><h3>${title}</h3>${pin ? `<button type="button" class="dfun-pin" data-fun-pin="${pin}" title="Pokaż na mapie">${icon("map-pin")}</button>` : ""}</header>${body}</article>`;
   /* Rekordy Polski: listy z warstw ciekawostek (data/rekordy-polski.json), kolorowe sekcje, klik w pozycję prowadzi na mapę. */
@@ -358,15 +358,15 @@
       recData = await fetch("data/rekordy-polski.json").then(r => r.json()).catch(() => null);
       if (!recData) { box.innerHTML = sw + `<p class="muted">Rekordy są chwilowo niedostępne.</p>`; return; }
     }
-    const nav = `<nav class="drec-nav">${recData.sections.map(x => `<a href="#drec-${x.id}" style="--a:${x.color[0]};--b:${x.color[1]}">${icon(x.icon)}${esc(x.title)}</a>`).join("")}</nav>`;
+    const nav = `<nav class="drec-nav">${recData.sections.map(x => `<a href="#drec-${x.id}" style="--c:${x.color[0]}">${icon(x.icon)}${esc(x.title)}</a>`).join("")}</nav>`;
     const list = (l, c) => {
       const nums = l.rows.map(r => parseFloat(String(r[1]).replace(/\s/g, "").replace(",", "."))), max = Math.max(...nums.filter(Number.isFinite).map(Math.abs), 0) || 1, barred = nums.every(Number.isFinite) && !/: 1|kondygnacji|^-/.test(l.rows[0]?.[1] || "") && !/Najkrót|Najmniej|Najniż|poszarpane/.test(l.title);
       return `<section class="drec-list"><h4>${esc(l.title)}</h4>${l.note ? `<p class="drec-note">${esc(l.note)}</p>` : ""}<ol>${l.rows.map((r, i) => `<li${r[3] ? ` data-rec-pin="${r[3].join(",")}" tabindex="0" title="Pokaż na mapie"` : ""}>
-        <span class="drec-n" style="background:${MEDAL[i] || c[0] + "22"};color:${i < 3 ? "#1c1c1e" : c[0]}">${i + 1}</span>
-        <span class="drec-t"><b>${esc(r[0])}</b><small>${esc(r[2] || "")}</small>${barred ? `<i class="drec-bar"><i style="width:${(Math.abs(nums[i]) / max * 100).toFixed(1)}%;background:linear-gradient(90deg,${c[0]},${c[1]})"></i></i>` : ""}</span>
-        ${r[1] ? `<span class="drec-v" style="color:${c[0]}">${esc(r[1])}</span>` : ""}${r[3] ? `<span class="drec-pin">${icon("map-pin")}</span>` : ""}</li>`).join("")}</ol></section>`;
+        <span class="drec-n${i < 3 ? " m" + i : ""}">${i + 1}</span>
+        <span class="drec-t"><b>${esc(r[0])}</b><small>${esc(r[2] || "")}</small>${barred ? `<i class="drec-bar"><i style="width:${(Math.abs(nums[i]) / max * 100).toFixed(1)}%;background:var(--c)"></i></i>` : ""}</span>
+        ${r[1] ? `<span class="drec-v">${esc(r[1])}</span>` : ""}${r[3] ? `<span class="drec-pin">${icon("map-pin")}</span>` : ""}</li>`).join("")}</ol></section>`;
     };
-    box.innerHTML = sw + nav + recData.sections.map(x => `<article class="drec-sec" id="drec-${x.id}"><header style="background:linear-gradient(135deg,${x.color[0]},${x.color[1]})"><span class="dfun-ic">${icon(x.icon)}</span><h3>${esc(x.title)}</h3></header>
+    box.innerHTML = sw + nav + recData.sections.map(x => `<article class="drec-sec" id="drec-${x.id}" style="--c:${x.color[0]}"><header><span class="dfun-ic">${icon(x.icon)}</span><h3>${esc(x.title)}</h3></header>
       <div class="drec-lists">${x.lists.map(l => list(l, x.color)).join("")}</div></article>`).join("") + `<p class="muted source-note">Źródła: ${esc(recData.zrodla)}.</p>`;
   }
   async function funGmina(k, box) {
@@ -384,13 +384,13 @@
     if (o.mx) out.push(card("dfun-bigb", "buildings", "Największy budynek", `<div class="dfun-big">${nf(o.mx)}<small> m²</small></div><p>${esc(o.mxf || "budynek")}, ${place("mx", k)}</p>
       <div class="dfun-pair"><span>${icon("soccer-ball")}to około <b>${nf(o.mx / 7140, 1)}</b> boiska piłkarskiego</span></div>`));
     if (o.b) out.push(card("dfun-homes", "house", "Domy i bloki", `<div class="dfun-big">${nf(o.b)}<small> budynków</small></div><p>${place("b", k)}, w tym mieszkalnych ${nf(o.m)}</p>
-      ${bar([["domy jednorodzinne", o.jd, "#ffd60a"], ["budynki wielorodzinne", o.wr, "#64d2ff"], ["pozostałe mieszkalne", Math.max(0, (o.m || 0) - (o.jd || 0) - (o.wr || 0)), "#ffffff"]])}
+      ${bar([["domy jednorodzinne", o.jd, "#f2a33a"], ["budynki wielorodzinne", o.wr, "#5b8def"], ["pozostałe mieszkalne", Math.max(0, (o.m || 0) - (o.jd || 0) - (o.wr || 0)), "#c7c7cc"]])}
       ${o.sk ? `<p class="dfun-note">Średnio ${nf(o.sk, 2)} kondygnacji na budynek, ${place("sk", k)}</p>` : ""}`));
     if (Number.isFinite(o.la)) out.push(card("dfun-forest", "tree", "Lasy państwowe", `<div class="dfun-big">${nf(o.la)}<small> lat</small></div><p>średni wiek drzewostanów, ${place("la", k)}</p>
-      ${bar([["sosna", o.lso, "#ffd60a"], ["dąb", o.ldb, "#a2845e"], ["buk", o.lbk, "#ff9f0a"], ["inne", Math.max(0, 100 - (o.lso || 0) - (o.ldb || 0) - (o.lbk || 0)), "#64d2ff"]])}
+      ${bar([["sosna", o.lso, "#6fae7b"], ["dąb", o.ldb, "#a98b6b"], ["buk", o.lbk, "#d9b45a"], ["inne", Math.max(0, 100 - (o.lso || 0) - (o.ldb || 0) - (o.lbk || 0)), "#9ab7d3"]])}
       <p class="dfun-note">Najczęściej rośnie <b>${esc(SP[o.ls] || o.ls || "brak danych")}</b>. Drzewostany ponad 100 lat: <b>${nf(o.l100 || 0, 1)}%</b>. Lasy państwowe: ${nf(o.lh || 0)} ha.</p>`));
     if (Number.isFinite(o.o)) out.push(card("dfun-nature", "shield-check", "Przyroda pod ochroną", `<div class="dfun-row">${ring(o.o)}<p>powierzchni gminy w formach ochrony przyrody, ${place("o", k)}</p></div>
-      ${[["Natura 2000", o.n2, "#64d2ff"], ["Park krajobrazowy", o.pk, "#30d158"], ["Obszar chronionego krajobrazu", o.ok, "#ffd60a"]].map(([n, v, c]) => `<div class="dfun-meter"><span>${n}</span><i><i style="width:${Math.min(100, v || 0)}%;background:${c}"></i></i><b>${nf(v || 0, 1)}%</b></div>`).join("")}`));
+      ${[["Natura 2000", o.n2, "#5aa9c9"], ["Park krajobrazowy", o.pk, "#6fae7b"], ["Obszar chronionego krajobrazu", o.ok, "#d9b45a"]].map(([n, v, c]) => `<div class="dfun-meter"><span>${n}</span><i><i style="width:${Math.min(100, v || 0)}%;background:${c}"></i></i><b>${nf(v || 0, 1)}%</b></div>`).join("")}`));
     box.innerHTML = `<div class="dfun-grid">${out.join("")}</div><p class="muted source-note">Źródła: ${esc(funData.zrodla)}. Miejsca liczone wśród wszystkich gmin z danymi.</p>`;
   }
   function setTab(t) { funTab = t; panel.classList.toggle("fun", t === "fun"); panel.querySelectorAll("[data-dtab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dtab === t)); if (t === "fun") fun(P.get("gmina")); }
