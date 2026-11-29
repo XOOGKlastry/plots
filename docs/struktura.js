@@ -1,4 +1,4 @@
-/* Struktura gminy: pokrycie terenu BDOT10k jednej gminy w 3D (bryły do obracania), karta z tortem i przełącznikami klas,
+/* Struktura gminy: pokrycie terenu BDOT10k jednej gminy w 3D (bryły do obracania), karta z wykresem i przełącznikami klas,
    drogi od razu narysowane, numery dróg krajowych, wojewódzkich i autostrad. Tryb wyłączny: zamyka Polskę, Wykresy i inne moduły,
    a przejście do innego trybu zamyka strukturę.
    Dane: /api/struktura/<teryt> (server/public_api.py), liczone raz na gminę i trzymane na dysku serwera. */
@@ -38,7 +38,7 @@
 .st-row{display:flex;align-items:center;gap:12px;padding:8px 2px;border-bottom:.5px solid #e5e5ea;font-size:15px}.st-row:last-child{border:0}
 .st-dot{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center}.st-dot .ic{width:18px;height:18px;color:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 .st-row .v{margin-left:auto;color:#48484a;font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
-.st-tg{width:51px;height:31px;border-radius:16px;background:#34c759;position:relative;transition:background .25s;cursor:pointer;flex:none;border:0;padding:0}
+.st-tg{width:51px;height:31px;border-radius:16px;background:#007aff;position:relative;transition:background .25s;cursor:pointer;flex:none;border:0;padding:0}
 .st-tg:after{content:"";position:absolute;top:2px;left:22px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15);transition:left .4s cubic-bezier(.2,1.4,.3,1)}
 .st-tg.off{background:#e9e9ea}.st-tg.off:after{left:2px}
 .st-sl{transition:transform .5s cubic-bezier(.2,1.4,.3,1);cursor:pointer}
@@ -47,6 +47,9 @@
 .st-leg{display:grid;grid-template-columns:1fr;gap:6px 10px;margin:6px 0 2px}
 .st-leg span{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;line-height:1.15;cursor:pointer}
 .st-leg span.off{opacity:.4}
+.st-zoom{margin:2px 0 8px}.st-zt{font-size:12px;font-weight:600;color:#48484a;margin:0 2px 4px}
+.st-zb{display:flex;gap:2px;height:26px;border-radius:8px;overflow:hidden}.st-zb span{display:grid;place-items:center;min-width:6px;cursor:pointer;transition:opacity .3s,flex .5s cubic-bezier(.2,1,.3,1)}
+.st-zb span.off{opacity:.25}.st-zb .ic{width:15px;height:15px;color:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .st-leg i{width:24px;height:24px;border-radius:7px;flex:none;display:grid;place-items:center}.st-leg i .ic{width:15px;height:15px;color:#fff}
 .st-leg b{margin-left:auto;font-variant-numeric:tabular-nums;color:#1c1c1e}
 .st-btns{display:flex;gap:6px;margin-top:10px}.st-btn{flex:1;border:0;border-radius:12px;padding:8px 6px;font:600 13px -apple-system,system-ui,sans-serif;cursor:pointer;background:#007aff;color:#fff;display:flex;align-items:center;justify-content:center;gap:5px}
@@ -82,7 +85,7 @@ body.struct-open .urz-pin,body.struct-open .urz-panel,body.struct-open .urz-view
     // numery dróg: A1, A2… (autostrady), 1–2 cyfry (krajowe), 3 cyfry (wojewódzkie); tylko w granicach gminy, rzadko
     L.push({ id: "st-ref", type: "symbol", source: "st-refl",
       layout: { "symbol-placement": "point", "text-allow-overlap": true, "icon-allow-overlap": true, "text-field": ["get", "ref"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-rotation-alignment": "viewport",
-        "icon-image": ["get", "sh"], "icon-text-fit": "both", "icon-text-fit-padding": [3, 7, 3, 7], "icon-rotation-alignment": "viewport", "symbol-sort-key": ["get", "o"], "text-padding": 4 },
+        "icon-image": ["get", "sh"], "icon-text-fit": "both", "icon-text-fit-padding": [2, 6, 2, 6], "icon-rotation-alignment": "viewport", "symbol-sort-key": ["get", "o"], "text-padding": 4 },
       paint: { "text-color": ["get", "tc"], "text-opacity": 0, "icon-opacity": 0, "text-opacity-transition": { duration: 500 }, "icon-opacity-transition": { duration: 500 } } });
     // podpisy klas na mapie: nazwa i udział przy największych płatach
     L.push({ id: "st-lab", type: "symbol", source: "st-lab", layout: { "text-field": ["format", ["get", "n"], { "font-scale": 1 }, "\n", {}, ["get", "p"], { "font-scale": .82 }],
@@ -91,9 +94,9 @@ body.struct-open .urz-pin,body.struct-open .urz-panel,body.struct-open .urz-view
     return L;
   }
   function shields() {
-    const mk = (id, bg, border) => { if (map.hasImage(id)) return; const c = document.createElement("canvas"), s = 2; c.width = c.height = 24 * s; const g = c.getContext("2d");
-      g.fillStyle = border; g.beginPath(); g.roundRect(0, 0, 24 * s, 24 * s, 6 * s); g.fill(); g.fillStyle = bg; g.beginPath(); g.roundRect(1.5 * s, 1.5 * s, 21 * s, 21 * s, 5 * s); g.fill();
-      map.addImage(id, g.getImageData(0, 0, 24 * s, 24 * s), { pixelRatio: s, stretchX: [[8 * s, 16 * s]], stretchY: [[8 * s, 16 * s]], content: [5 * s, 5 * s, 19 * s, 19 * s] }); };
+    const mk = (id, bg, border) => { if (map.hasImage(id)) return; const c = document.createElement("canvas"), s = 2; c.width = 36 * s; c.height = 20 * s; const g = c.getContext("2d");
+      g.fillStyle = border; g.beginPath(); g.roundRect(0, 0, 36 * s, 20 * s, 3.5 * s); g.fill(); g.fillStyle = bg; g.beginPath(); g.roundRect(1.5 * s, 1.5 * s, 33 * s, 17 * s, 2.5 * s); g.fill();
+      map.addImage(id, g.getImageData(0, 0, 36 * s, 20 * s), { pixelRatio: s, stretchX: [[5 * s, 31 * s]], stretchY: [[5 * s, 15 * s]], content: [5 * s, 3 * s, 31 * s, 17 * s] }); };
     mk("st-sh-a", "#c62828", "#ffffff"); mk("st-sh-s", "#1e5fbf", "#ffffff"); mk("st-sh-k", "#d84315", "#ffffff"); mk("st-sh-w", "#ffd23f", "#1c1c1e");
   }
   /* Punkty podpisów: środek dwóch największych płatów każdej klasy. */
@@ -179,17 +182,22 @@ body.struct-open .urz-pin,body.struct-open .urz-panel,body.struct-open .urz-view
     const f = t => { const q = calm ? 1 : Math.min(1, (t - t0) / 650), e = 1 - Math.pow(1 - q, 3); el.textContent = fmt((from + (to - from) * e) / 100, 1) + " km²"; if (q < 1) requestAnimationFrame(f); };
     requestAnimationFrame(f);
   }
-  /* Tort 3D do obracania (wspólny z Wykresami): przeciągnij w bok, aby obrócić, w górę i w dół, aby pochylić. */
+  /* Wykres 3D do obracania (wspólny z Wykresami): przeciągnij w bok, aby obrócić, w górę i w dół, aby pochylić. */
   let pieCtl = null;
   function pie() {
     const S = sheet.querySelector(".st-pie"); if (!S || !window.DashCharts) return;
     const items = C.map(c => ({ key: c[0], label: c[1], value: on[c[0]] ? data.ha[c[0]] || 0 : 0, color: c[2], icon: c[4] }));
     if (pieCtl && S.isConnected && S.dataset.ok) pieCtl.update(items);
     else { S.dataset.ok = "1"; const cap = sheet.querySelector(".st-cap");
-      pieCtl = window.DashCharts.pie3d(S, items, { onPick: k => setK(k, false), onHover: (it, p) => { cap.textContent = it ? `${it.label} · ${fmt(p, 1)}%` : "Przeciągnij, aby obrócić tort. Stuknij kawałek, by go wyjąć."; } }); }
+      pieCtl = window.DashCharts.pie3d(S, items, { onPick: k => setK(k, false), onHover: (it, p) => { cap.textContent = it ? `${it.label} · ${fmt(p, 1)}%` : "Przeciągnij, aby obrócić wykres. Stuknij kawałek, by go wyłączyć."; } }); }
     const all = Object.values(data.ha).reduce((x, y) => x + y, 0) || 1;
     sheet.querySelector(".st-leg").innerHTML = C.filter(c => data.ha[c[0]]).sort((x, y) => data.ha[y[0]] - data.ha[x[0]]).map(c =>
       `<span class="${on[c[0]] ? "" : "off"}" data-leg="${c[0]}" title="${esc(c[1])}"><i style="background:${c[2]}">${ic(c[4])}</i>${esc(c[1])}<b>${fmt(data.ha[c[0]] / all * 100, 1)}%</b></span>`).join("");
+    // małe udziały (poniżej 6%) w powiększeniu: pasek, w którym dzielą się całą szerokością
+    const small = C.filter(c => data.ha[c[0]] && data.ha[c[0]] / all < .06).sort((x, y) => data.ha[y[0]] - data.ha[x[0]]), st = small.reduce((a, c) => a + data.ha[c[0]], 0);
+    const zm = sheet.querySelector(".st-zoom");
+    zm.innerHTML = small.length < 2 ? "" : `<div class="st-zt">Małe udziały w powiększeniu · razem ${fmt(st / all * 100, 1)}%</div><div class="st-zb">${small.map(c =>
+      `<span data-leg="${c[0]}" class="${on[c[0]] ? "" : "off"}" style="flex:${Math.max(data.ha[c[0]] / st, .07)};background:${c[2]}" title="${esc(c[1])}: ${fmt(data.ha[c[0]] / all * 100, 2)}%">${data.ha[c[0]] / st > .1 ? ic(c[4]) : ""}</span>`).join("")}</div>`;
     sheet.querySelectorAll("[data-leg]").forEach(s => s.onclick = () => setK(s.dataset.leg, !on[s.dataset.leg]));
   }
   function render() {
@@ -201,6 +209,7 @@ body.struct-open .urz-pin,body.struct-open .urz-panel,body.struct-open .urz-view
     sheet.querySelectorAll(".st-tg[data-k]").forEach(b => b.onclick = () => setK(b.dataset.k, !on[b.dataset.k]));
     sheet.querySelector("[data-road]").onclick = () => roads(!roadsOn);
     sheet.querySelector("[data-roads]").innerHTML = `${ic("navigation-arrow")}${roadsOn ? "Bez dróg" : "Drogi"}`;
+    const allB = sheet.querySelector("[data-all]"); if (allB) allB.innerHTML = C.some(([k]) => on[k] && data.ha[k]) ? `${ic("minus-circle")}Wyłącz wszystkie` : `${ic("check-circle")}Włącz wszystkie`;
     pie();
   }
   function shell(name) {
@@ -215,13 +224,14 @@ body.struct-open .urz-pin,body.struct-open .urz-panel,body.struct-open .urz-view
   function body() {
     sheet.querySelector(".st-body").innerHTML = `<div class="st-big st-in" style="animation-delay:.12s">0 km²</div>
       <div class="st-seg"><i></i><b data-s="0">Wykres</b><b data-s="1">Lista</b></div>
-      <div class="st-v0"><svg class="st-pie" viewBox="0 0 360 210" role="img" aria-label="Udział klas pokrycia terenu"></svg><div class="st-cap">Przeciągnij, aby obrócić tort. Stuknij kawałek, by go wyjąć.</div><div class="st-leg"></div></div>
+      <div class="st-v0"><svg class="st-pie" viewBox="0 0 360 210" role="img" aria-label="Udział klas pokrycia terenu"></svg><div class="st-zoom"></div><div class="st-cap">Przeciągnij, aby obrócić wykres. Stuknij kawałek, by go wyłączyć.</div><div class="st-leg"></div></div>
       <div class="st-v1" hidden><div class="st-list"></div></div>
-      <div class="st-btns"><button type="button" class="st-btn alt" data-roads></button><button type="button" class="st-btn alt" data-all>Wszystkie klasy</button></div>
+      <div class="st-btns"><button type="button" class="st-btn alt" data-roads></button><button type="button" class="st-btn alt" data-all></button></div>
       <p class="st-sub" style="margin:6px 2px 0">Źródło: Główny Urząd Geodezji i Kartografii, BDOT10k i PRG. Numery dróg: OpenStreetMap.</p>`;
     sheet.querySelectorAll(".st-seg b").forEach(b => b.onclick = () => { view = +b.dataset.s; sheet.querySelector(".st-seg i").style.left = view ? "50%" : "2px"; sheet.querySelector(".st-v0").hidden = !!view; sheet.querySelector(".st-v1").hidden = !view; });
     sheet.querySelector("[data-roads]").onclick = () => roads(!roadsOn);
-    sheet.querySelector("[data-all]").onclick = () => { C.forEach(([k], i) => { if (!on[k]) setTimeout(() => setK(k, true), i * 70); }); };
+    sheet.querySelector("[data-all]").onclick = () => { const any = C.some(([k]) => on[k] && data.ha[k]);
+      C.forEach(([k], i) => { if (data.ha[k] && on[k] === any) setTimeout(() => setK(k, !any), i * 60); }); };
     render();
   }
   async function open() {

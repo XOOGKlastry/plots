@@ -76,7 +76,7 @@
     </svg>`;
   }
 
-  /* Tort 3D do obracania: przeciągnij w bok, aby obrócić, w górę i w dół, aby zmienić nachylenie.
+  /* Wykres 3D do obracania: przeciągnij w bok, aby obrócić, w górę i w dół, aby zmienić nachylenie.
      items [{key, label, value, color, icon}]; opts {onPick(key), onHover(item, pct)}. Zwraca {update(items)}. */
   function pie3d(svg, items, opts = {}) {
     const NS = "http://www.w3.org/2000/svg", calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -88,7 +88,9 @@
     function draw() {
       const ry = rx * st.tilt, h = 10 + 26 * st.tilt, vis = st.items.filter(i => i.value > 0), T = vis.reduce((a, i) => a + i.value, 0) || 1;
       const P = (t, dy = 0, k = 1) => `${(cx + Math.cos(t) * rx * k).toFixed(1)} ${(cy + Math.sin(t) * ry * k + dy).toFixed(1)}`;
-      let a = st.rot; const parts = vis.map(i => { const sw = i.value / T * 2 * Math.PI, o = { i, a0: a, a1: a + sw, pct: i.value / T * 100 }; a += sw; return o; });
+      // bardzo małe udziały dostają najmniejszy widoczny wycinek (ok. 4°), procent pod spodem jest prawdziwy
+      const MIN = .012, wt = vis.map(i => Math.max(i.value / T, MIN)), WT = wt.reduce((x, y) => x + y, 0) || 1;
+      let a = st.rot; const parts = vis.map((i, n) => { const sw = wt[n] / WT * 2 * Math.PI, o = { i, a0: a, a1: a + sw, pct: i.value / T * 100 }; a += sw; return o; });
       const sides = [];
       for (const o of parts) for (let k = -2; k <= 2; k++) { const u = o.a0 + k * 2 * Math.PI, v = o.a1 + k * 2 * Math.PI, s0 = Math.max(u, 0), s1 = Math.min(v, Math.PI); if (s1 > s0) sides.push({ o, s0, s1 }); }
       sides.sort((p, q) => Math.abs((q.s0 + q.s1) / 2 - Math.PI / 2) - Math.abs((p.s0 + p.s1) / 2 - Math.PI / 2));
@@ -107,18 +109,18 @@
     // obrót przeciąganiem i bezwładność
     let drag = null, vel = 0, raf = 0, moved = 0;
     const spin = () => { if (Math.abs(vel) < .0004) return; st.rot += vel; vel *= .94; draw(); raf = requestAnimationFrame(spin); };
-    svg.addEventListener("pointerdown", e => { cancelAnimationFrame(raf); drag = { x: e.clientX, y: e.clientY, rot: st.rot, tilt: st.tilt, t: performance.now() }; moved = 0; svg.setPointerCapture(e.pointerId); });
+    svg.addEventListener("pointerdown", e => { cancelAnimationFrame(raf); drag = { x: e.clientX, y: e.clientY, rot: st.rot, tilt: st.tilt, t: performance.now(), k: e.target.closest?.(".pie3d-sl")?.dataset.k }; moved = 0; svg.setPointerCapture(e.pointerId); });
     svg.addEventListener("pointermove", e => {
       if (!drag) { const g = e.target.closest?.(".pie3d-sl"), k = g?.dataset.k || null; if (k !== st.hover) { st.hover = k; draw(); const it = st.items.find(i => i.key === k); opts.onHover?.(it || null, it ? it.value / st.items.reduce((s, i) => s + (i.value > 0 ? i.value : 0), 0) * 100 : 0); } return; }
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y; moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
       const r = svg.getBoundingClientRect(), k = W / r.width, nr = drag.rot + dx * k / rx * .9;
       vel = nr - st.rot; st.rot = nr; st.tilt = Math.max(.16, Math.min(.9, drag.tilt - dy * .004)); draw();
     });
-    const up = e => { if (!drag) return; drag = null; if (moved < 6) { const g = e.target.closest?.(".pie3d-sl"); if (g) opts.onPick?.(g.dataset.k); } else if (!calm) spin(); };
+    const up = e => { if (!drag) return; const k = drag.k; drag = null; if (moved < 6) { if (k) { st.hover = null; opts.onPick?.(k); } } else if (!calm) spin(); };
     svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", () => { drag = null; });
     svg.addEventListener("pointerleave", () => { if (!drag && st.hover) { st.hover = null; draw(); opts.onHover?.(null, 0); } });
     draw();
-    // wejście: tort dokręca się do pozycji startowej
+    // wejście: wykres dokręca się do pozycji startowej
     if (!calm) { const t0 = performance.now(), from = st.rot, to = -Math.PI / 2; const f = t => { const q = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - q, 3); st.rot = from + (to - from) * e; draw(); if (q < 1 && !drag) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
     return { update(items2) { st.items = items2; draw(); } };
   }
