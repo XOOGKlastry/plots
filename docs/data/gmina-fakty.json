@@ -9655,6 +9655,358 @@
     "o": "Stacja kolejowa w Domaszowicach powstała w 1868 roku.",
     "src": "https://pl.wikipedia.org/wiki/Domaszowice_%28wojew%C3%B3dztwo_opolskie%29"
    }
+  ],
+  "1611063": [
+   {
+    "ic": "map-trifold",
+    "t": "Nazwa od granic dóbr",
+    "o": "Nazwa pochodzi od średniowiecznego „ujazdu”, czyli objazdu wyznaczającego granice majątku według prawa polskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Ujazd_(województwo_opolskie)"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Ruina zamku biskupów",
+    "o": "Do 1525 Ujazd należał do biskupów wrocławskich; w mieście stoi ruina renesansowego zamku biskupiego z 1580 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Ujazd_(województwo_opolskie)"
+   },
+   {
+    "ic": "stamp",
+    "t": "Bischofstal za nazistów",
+    "o": "W latach 1936–1945 naziści przemianowali miasto na Bischofstal.",
+    "src": "https://pl.wikipedia.org/wiki/Ujazd_(województwo_opolskie)"
+   },
+   {
+    "ic": "train",
+    "t": "Kolej ominęła miasto",
+    "o": "Miasto popadło w stagnację, bo linię kolejową z Wrocławia do Mysłowic z 1848 roku poprowadzono z dala od niego.",
+    "src": "https://pl.wikipedia.org/wiki/Ujazd_(województwo_opolskie)"
+   }
+  ],
+  "1605013": [
+   {
+    "ic": "plant",
+    "t": "Gogolin od głogu?",
+    "o": "Lokalna tradycja wywodzi nazwę od głogu, podobnie jak pobliskiego Głogówka; inna hipoteza mówi o imieniu Gogoła.",
+    "src": "https://pl.wikipedia.org/wiki/Gogolin"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Student z 1417 roku",
+    "o": "W 1417 na Uniwersytet Jagielloński przyjęto pierwszego studenta z Gogolina, Dobeslausa de Gogolina.",
+    "src": "https://pl.wikipedia.org/wiki/Gogolin"
+   },
+   {
+    "ic": "church",
+    "t": "Tu urodził się św. Jacek",
+    "o": "W Kamieniu Śląskim w gminie Gogolin urodził się święty Jacek Odrowąż; jego komnatę w pałacu zamieniono na kaplicę.",
+    "src": "https://pl.wikipedia.org/wiki/Pałac_w_Kamieniu_Śląskim"
+   },
+   {
+    "ic": "book-open",
+    "t": "Wieś u Galla Anonima",
+    "o": "Kamień Śląski zanotowano już w najstarszej polskiej kronice Galla Anonima z lat 1112–1116.",
+    "src": "https://pl.wikipedia.org/wiki/Kamień_Śląski"
+   },
+   {
+    "ic": "train",
+    "t": "Kolej Prudnicko-Gogolińska",
+    "o": "W 1896 otwarto lokalną linię z Prudnika do Gogolina, zbudowaną przez spółkę firm, samorządów i właścicieli papierni.",
+    "src": "https://pl.wikipedia.org/wiki/Gogolin"
+   }
+  ],
+  "1610013": [
+   {
+    "ic": "clock",
+    "t": "Jedno z najstarszych miast",
+    "o": "Biała, lokowana około 1270 roku, należy do najstarszych miast w Polsce; pierwszy raz wzmiankowano ją w 1225.",
+    "src": "https://pl.wikipedia.org/wiki/Biała_(miasto)"
+   },
+   {
+    "ic": "users",
+    "t": "Najbardziej niemieckie miasto",
+    "o": "Biała to miasto z największym udziałem ludności niemieckiej w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Biała_(miasto)"
+   },
+   {
+    "ic": "drop",
+    "t": "Niemiecka nazwa od soli",
+    "o": "Niemiecka nazwa Zülz pochodzi od rodu Czuliczów, do którego należała pobliska salina.",
+    "src": "https://pl.wikipedia.org/wiki/Biała_(miasto)"
+   },
+   {
+    "ic": "users-three",
+    "t": "Azyl dla Żydów",
+    "o": "Od 1601 za zgodą cesarza Rudolfa II Biała była jedynym miastem Górnego Śląska ze swobodnym osadnictwem żydowskim.",
+    "src": "https://pl.wikipedia.org/wiki/Biała_(miasto)"
+   }
+  ],
+  "1603032": [
+   {
+    "ic": "tree",
+    "t": "Miejscowość cisów",
+    "o": "Nazwa Cisek pochodzi od cisu pospolitego; Heinrich Adamy tłumaczył ją jako „miejscowość cisów”.",
+    "src": "https://pl.wikipedia.org/wiki/Cisek"
+   },
+   {
+    "ic": "stamp",
+    "t": "Friedenau w III Rzeszy",
+    "o": "Z powodu polskiego pochodzenia nazwy naziści w latach 1935–1945 nazwali wieś Friedenau.",
+    "src": "https://pl.wikipedia.org/wiki/Cisek"
+   },
+   {
+    "ic": "waves",
+    "t": "Największa powódź",
+    "o": "W nocy z 8 na 9 lipca 1997 Cisek przeżył największą powódź w swojej historii.",
+    "src": "https://pl.wikipedia.org/wiki/Cisek"
+   }
+  ],
+  "1609032": [
+   {
+    "ic": "student",
+    "t": "Pierwsze liceum na wsi",
+    "o": "Liceum w Dobrzeniu Wielkim w chwili powstania było pierwszym liceum ogólnokształcącym na wsi w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Dobrzeń_Wielki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Dobra ziemia",
+    "o": "Według Heinricha Adamy'ego nazwa pochodzi od słowa „dobra”, a pierwotna forma Dobrzyn znaczyła „dobra ziemia”.",
+    "src": "https://pl.wikipedia.org/wiki/Dobrzeń_Wielki"
+   },
+   {
+    "ic": "lightning",
+    "t": "Elektrownia na Odrze",
+    "o": "W 2008 roku w pobliżu wsi uruchomiono elektrownię wodną Dobrzeń.",
+    "src": "https://pl.wikipedia.org/wiki/Dobrzeń_Wielki"
+   }
+  ],
+  "1605042": [
+   {
+    "ic": "flame",
+    "t": "Pałac wysadzony przypadkiem",
+    "o": "W czerwcu 1945 bawiące się w pałacu w Walcach dzieci doprowadziły do wybuchu amunicji, który zniszczył budowlę z 1675 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Walce"
+   },
+   {
+    "ic": "users",
+    "t": "Powstanie w 1945",
+    "o": "11 lipca 1945 w Walcach wybuchło powstanie ludności niemieckiej i śląskiej przeciw polskim władzom.",
+    "src": "https://pl.wikipedia.org/wiki/Walce"
+   },
+   {
+    "ic": "clock",
+    "t": "Wzmianka z 1228",
+    "o": "Walce pierwszy raz wymienił łaciński dokument księcia Kazimierza I opolskiego z 1228 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Walce"
+   }
+  ],
+  "1607092": [
+   {
+    "ic": "stamp",
+    "t": "Święta z butem na pieczęci",
+    "o": "Dawna pieczęć Skoroszyc przedstawiała św. Jadwigę Śląską trzymającą w ręce but i model kościoła.",
+    "src": "https://pl.wikipedia.org/wiki/Skoroszyce"
+   }
+  ],
+  "1602033": [
+   {
+    "ic": "clock",
+    "t": "Wzmianka z 1107 roku",
+    "o": "Pierwsza historyczna wzmianka o Głubczycach pochodzi z 1107 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Głubczyce"
+   },
+   {
+    "ic": "stamp",
+    "t": "Leobszyce i Głąbczyce",
+    "o": "Fryderyk II w 1750 wymieniał polską nazwę Leobszyce, a po wojnie miasto przejściowo nazywało się Głąbczyce.",
+    "src": "https://pl.wikipedia.org/wiki/Głubczyce"
+   },
+   {
+    "ic": "train",
+    "t": "Powiat bez pociągów",
+    "o": "Głubczyce są jedynym miastem powiatowym województwa opolskiego bez pasażerskich połączeń kolejowych, zawieszonych w 2000 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Głubczyce"
+   },
+   {
+    "ic": "church",
+    "t": "Barokowy klasztor",
+    "o": "W latach 1753–1770 wzniesiono tu zespół klasztorny według projektu Jana Innocentego Töppera z Prudnika.",
+    "src": "https://pl.wikipedia.org/wiki/Głubczyce"
+   }
+  ],
+  "1606052": [
+   {
+    "ic": "paw-print",
+    "t": "Wieś od wilka",
+    "o": "Nazwa Wilków pochodzi od wilka; w zapisie z lat 1295–1305 występuje jako Wilkaw.",
+    "src": "https://pl.wikipedia.org/wiki/Wilków_(powiat_namysłowski)"
+   },
+   {
+    "ic": "church",
+    "t": "Gotycki kościół",
+    "o": "We wsi stoi gotycki kościół św. Mikołaja z przełomu XIII i XIV wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Wilków_(powiat_namysłowski)"
+   }
+  ],
+  "1611053": [
+   {
+    "ic": "map-pin",
+    "t": "Miasto łowczych",
+    "o": "Nazwa pochodzi od książęcych strzelców-łowców, a dawna forma Strzelica znaczyła „wieś łowczych i strzelców”.",
+    "src": "https://pl.wikipedia.org/wiki/Strzelce_Opolskie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek myśliwski Piastów",
+    "o": "Książę Bolko I w 1313 zbudował tu zamek myśliwski; spalony w 1945, dziś jest ruiną w parku miejskim.",
+    "src": "https://pl.wikipedia.org/wiki/Strzelce_Opolskie"
+   },
+   {
+    "ic": "mountains",
+    "t": "W cieniu wulkanu",
+    "o": "Około 30 mln lat temu nasunięcie Karpat dało początek stożkowi wulkanicznemu Góry św. Anny.",
+    "src": "https://pl.wikipedia.org/wiki/Strzelce_Opolskie"
+   }
+  ],
+  "1603062": [
+   {
+    "ic": "factory",
+    "t": "Cukrownia na parę",
+    "o": "Franz Eduard Bercht założył w Reńskiej Wsi cukrownię napędzaną parą; w 1882 doprowadzono do niej kolej.",
+    "src": "https://pl.wikipedia.org/wiki/Reńska_Wieś_(powiat_kędzierzyńsko-kozielski)"
+   },
+   {
+    "ic": "mountains",
+    "t": "Syn dyrektora taternikiem",
+    "o": "Synem wieloletniego dyrektora cukrowni Augusta Dubke był znany taternik Ernst Dubke.",
+    "src": "https://pl.wikipedia.org/wiki/Reńska_Wieś_(powiat_kędzierzyńsko-kozielski)"
+   }
+  ],
+  "1611073": [
+   {
+    "ic": "buildings",
+    "t": "Nazwa od dyrektora",
+    "o": "Miasto nazwano od Franciszka von Zawadzky'ego, dyrektora dóbr hrabiego Renarda; wcześniej teren zwał się Moczydoły.",
+    "src": "https://pl.wikipedia.org/wiki/Zawadzkie"
+   },
+   {
+    "ic": "waves",
+    "t": "Znikające wyspy",
+    "o": "Atrakcją miasta są dwie wyspy na stawie hutniczym, zwane zwyczajowo „znikającymi wyspami”.",
+    "src": "https://pl.wikipedia.org/wiki/Zawadzkie"
+   },
+   {
+    "ic": "coins",
+    "t": "Pierwsze polskie towarzystwo",
+    "o": "Tu powstało pierwsze na Górnym Śląsku polskie Towarzystwo Pożyczkowe, wzorowane na wielkopolskich.",
+    "src": "https://pl.wikipedia.org/wiki/Zawadzkie"
+   },
+   {
+    "ic": "stamp",
+    "t": "Andreashütte",
+    "o": "Od 1936 do 1945 roku miejscowość nosiła nazwę Andreashütte.",
+    "src": "https://pl.wikipedia.org/wiki/Zawadzkie"
+   }
+  ],
+  "1603052": [
+   {
+    "ic": "church",
+    "t": "Cerkiew znaczyła kościół",
+    "o": "Nazwa pochodzi od staropolskiego słowa cerkiew, którym do XVII wieku nazywano każdą świątynię.",
+    "src": "https://pl.wikipedia.org/wiki/Polska_Cerekiew"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Oppersdorffów",
+    "o": "Późnorenesansowy zamek z XVI wieku obecną postać otrzymał w 1617 roku od Fryderyka von Oppersdorffa.",
+    "src": "https://pl.wikipedia.org/wiki/Polska_Cerekiew"
+   }
+  ],
+  "1608072": [
+   {
+    "ic": "users",
+    "t": "Najbardziej niemiecka gmina",
+    "o": "W spisie 2002 Zębowice miały największy w Polsce odsetek mieszkańców narodowości niemieckiej: 43,95%.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Zębowice"
+   },
+   {
+    "ic": "flame",
+    "t": "Bitwa o dworzec",
+    "o": "25 maja 1921, w III powstaniu śląskim, toczyła się wielogodzinna bitwa o Zębowice i ich strategiczny dworzec.",
+    "src": "https://pl.wikipedia.org/wiki/Zębowice_(województwo_opolskie)"
+   },
+   {
+    "ic": "stamp",
+    "t": "Föhrendorf",
+    "o": "W 1936 naziści przemianowali wieś na Föhrendorf, by zatrzeć słowiańską nazwę.",
+    "src": "https://pl.wikipedia.org/wiki/Zębowice_(województwo_opolskie)"
+   }
+  ],
+  "1601052": [
+   {
+    "ic": "map-trifold",
+    "t": "Największa w województwie",
+    "o": "Gmina Lubsza jest pod względem obszaru największą gminą w województwie opolskim.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Lubsza"
+   },
+   {
+    "ic": "clock",
+    "t": "Lubych z 1264",
+    "o": "Lubsza pojawia się w dokumencie kancelarii księcia Henryka III Białego z 1264 roku jako Lubych.",
+    "src": "https://pl.wikipedia.org/wiki/Lubsza_(województwo_opolskie)"
+   }
+  ],
+  "1604023": [
+   {
+    "ic": "castle-turret",
+    "t": "Gród krzyżowców",
+    "o": "Nazwa pochodzi od niemieckiego Kreuzburg, „gród krzyża”, bo miasto założyli rycerze krzyżowi; pierwsza wzmianka z 1252.",
+    "src": "https://pl.wikipedia.org/wiki/Kluczbork"
+   },
+   {
+    "ic": "leaf",
+    "t": "Ojciec pszczelarstwa",
+    "o": "W Łowkowicach koło Kluczborka urodził się Jan Dzierżon, odkrywca dzieworództwa pszczół i twórca ula z ruchomą zabudową.",
+    "src": "https://pl.wikipedia.org/wiki/Jan_Dzierżon"
+   },
+   {
+    "ic": "books",
+    "t": "Muzeum Dzierżona",
+    "o": "W Kluczborku działa muzeum i stoi pomnik Jana Dzierżona, a jego grób jest w rodzinnych Łowkowicach.",
+    "src": "https://pl.wikipedia.org/wiki/Jan_Dzierżon"
+   }
+  ],
+  "1607013": [
+   {
+    "ic": "map-pin",
+    "t": "Kozia Szyja",
+    "o": "Dawna nazwa Kozia Szyja (niem. Ziegenhals) wzięła się od krętego biegu rzeki Białej Głuchołaskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Głuchołazy"
+   },
+   {
+    "ic": "heart",
+    "t": "Miasto Orderu Uśmiechu",
+    "o": "Głuchołazy jako pierwsze otrzymały tytuł Miasta Orderu Uśmiechu; w 2018 dzieci ułożyły tu rekordowy znak orderu.",
+    "src": "https://pl.wikipedia.org/wiki/Głuchołazy"
+   },
+   {
+    "ic": "mountains",
+    "t": "Dach województwa",
+    "o": "Biskupia Kopa to najwyższy punkt województwa opolskiego; w XX wieku na jej stokach wydobywano uran.",
+    "src": "https://pl.wikipedia.org/wiki/Kopa_Biskupia"
+   },
+   {
+    "ic": "swimming-pool",
+    "t": "Uzdrowisko pod Górą Parkową",
+    "o": "Pod koniec XIX wieku Głuchołazy otrzymały status uzdrowiska i założono Park Zdrojowy.",
+    "src": "https://pl.wikipedia.org/wiki/Głuchołazy"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Nagrodzona Pokrzywna",
+    "o": "Reportaż „Niedziela w Pokrzywnej” z 1973 o tutejszym kąpielisku zdobył nagrody festiwalu filmów krajoznawczych.",
+    "src": "https://pl.wikipedia.org/wiki/Pokrzywna_(województwo_opolskie)"
+   }
   ]
  }
 }
