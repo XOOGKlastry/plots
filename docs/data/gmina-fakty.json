@@ -17016,6 +17016,636 @@
     "src": "https://pl.wikipedia.org/wiki/Werbkowice",
     "kat": "legenda"
    }
+  ],
+  "0604052": [
+   {
+    "ic": "castle-turret",
+    "t": "Kryłów, dawne miasto nad Bugiem",
+    "o": "Dziś to mała wieś, ale Kryłów dostał prawa miejskie około 1523 roku, miał zamek Tęczyńskich i grodzisko z X wieku. Ostrorogowie założyli tu zbór kalwiński.",
+    "src": "https://pl.wikipedia.org/wiki/Kryłów",
+    "kat": "historia"
+   }
+  ],
+  "0615042": [
+   {
+    "ic": "sparkle",
+    "t": "Mały Katyń na Uroczysku Baran",
+    "o": "Pod Kąkolewnicą jesienią 1944 roku rozstrzeliwano żołnierzy AK, WiN i BCh. Miejsce nazywa się Małym Katyniem, a ofiar było od kilkuset do ponad tysiąca.",
+    "src": "https://pl.wikipedia.org/wiki/Baran_(uroczysko)",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Bitwa z bolszewikami w 1920 roku",
+    "o": "W sierpniu 1920, w czasie Bitwy Warszawskiej, Brygada Jazdy Ochotniczej pokonała pod Kąkolewnicą bolszewicką 170 Brygadę Strzelców.",
+    "src": "https://pl.wikipedia.org/wiki/Kąkolewnica",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Sztab 2 Armii WP w małej wsi",
+    "o": "W sierpniu 1944 roku we wsi tymczasowo ulokowano sztab 2 Armii Wojska Polskiego, a potem urządzono tu jej szpital.",
+    "src": "https://pl.wikipedia.org/wiki/Kąkolewnica",
+    "kat": "historia"
+   }
+  ],
+  "0616062": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac jak miniatura Belwederu",
+    "o": "Ułęski pałac według projektu Jakuba Kubickiego jest miniaturą warszawskiego Belwederu. Jednym z jego właścicieli był Adam Cieciszowski, dziadek Henryka Sienkiewicza ze strony matki.",
+    "src": "https://pl.wikipedia.org/wiki/Ułęż",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Lotnisko Ułęż",
+    "o": "W gminie jest lotnisko, gdzie odbywają się zloty i wyścigi motorowe. We wrześniu 1939 roku stacjonowały tu eskadry bombowe, 211. i 212.",
+    "src": "https://pl.wikipedia.org/wiki/Ułęż",
+    "kat": "transport"
+   },
+   {
+    "ic": "flame",
+    "t": "Wieś spalona w 1955 roku",
+    "o": "Pożar w 1955 roku praktycznie doszczętnie zniszczył Ułęż. Ocalał m.in. budynek parnika przy posesji numer 132.",
+    "src": "https://pl.wikipedia.org/wiki/Ułęż",
+    "kat": "historia"
+   }
+  ],
+  "0617052": [
+   {
+    "ic": "sparkle",
+    "t": "Szkoła strażników SS w Trawnikach",
+    "o": "W latach 1941-1944 w Trawnikach szkolono kolaboracyjnych strażników SS. Obok działał obóz pracy dla Żydów, zlikwidowany w 1943 roku w akcji Erntefest.",
+    "src": "https://pl.wikipedia.org/wiki/Obóz_szkoleniowy_SS_w_Trawnikach",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Cukrownia i niedoszła fabryka włókiennicza",
+    "o": "W 1889 roku zbudowano w Trawnikach cukrownię, a w 1932 zaczęto na jej miejscu budować fabrykę włókienniczą. Była prawie gotowa w 1939, ale Niemcy wywieźli maszyny.",
+    "src": "https://pl.wikipedia.org/wiki/Trawniki_(województwo_lubelskie)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Film dokumentalny Czekając na sobotę",
+    "o": "W Trawnikach kręcono film dokumentalny Czekając na sobotę w reżyserii Ireny i Jerzego Morawskich.",
+    "src": "https://pl.wikipedia.org/wiki/Trawniki_(województwo_lubelskie)",
+    "kat": "kultura"
+   }
+  ],
+  "0618032": [
+   {
+    "ic": "buildings",
+    "t": "Miasto, które przestało być miastem",
+    "o": "Jarczów dostał prawa miejskie w 1755 roku, a stracił je w 1867. Według jednej wersji herb miasta miał głowę osła.",
+    "src": "https://pl.wikipedia.org/wiki/Jarczów",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Rezerwat naturalnego lasu lipowego",
+    "o": "W gminie jest rezerwat Las Lipowy w Uroczysku Bukowiec, chroniący fragment lasu lipowego naturalnego pochodzenia.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Jarczów",
+    "kat": "natura"
+   },
+   {
+    "ic": "mountains",
+    "t": "Kopiec Piłsudskiego",
+    "o": "W Jarczowie stoi kopiec Józefa Piłsudskiego i drewniany kościół św. Mikołaja.",
+    "src": "https://pl.wikipedia.org/wiki/Jarczów",
+    "kat": "zabytki"
+   }
+  ],
+  "0620072": [
+   {
+    "ic": "waves",
+    "t": "Zalew Nielisz z elektrownią",
+    "o": "Na Wieprzu koło Nielisza powstał sztuczny zbiornik z zaporą i elektrownią wodną.",
+    "src": "https://pl.wikipedia.org/wiki/Nielisz",
+    "kat": "natura"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z 1859 roku",
+    "o": "W Nieliszu stoi drewniany kościół parafialny św. Wojciecha i Matki Boskiej Różańcowej z 1859 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Nielisz",
+    "kat": "zabytki"
+   }
+  ],
+  "0609162": [
+   {
+    "ic": "map-pin",
+    "t": "Cmentarz wojenny z I wojny",
+    "o": "W Zakrzewie jest cmentarz wojenny z I wojny światowej, na którym spoczywają bezimienni żołnierze armii rosyjskiej i austro-węgierskiej różnych narodowości. Wpisano go do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Zakrzew_(powiat_lubelski)",
+    "kat": "historia"
+   }
+  ],
+  "0610022": [
+   {
+    "ic": "sparkle",
+    "t": "Ludwin z piękną pasieką",
+    "o": "Słownik geograficzny z 1884 roku wspomina o Ludwinie jako wsi z urzędem gminnym i piękną pasieką. W 1725 roku kupił go hetman Stanisław Mateusz Rzewuski.",
+    "src": "https://pl.wikipedia.org/wiki/Ludwin_(województwo_lubelskie)",
+    "kat": "historia"
+   }
+  ],
+  "0611032": [
+   {
+    "ic": "buildings",
+    "t": "Dawne miasto Adamów",
+    "o": "Adamów lokowano jako miasto w 1539 roku z przywileju Zygmunta Starego, pierwotnie pod nazwą Jadaromin. Prawa miejskie utracił w 1869 roku, a w 1943 pożar strawił centrum wsi.",
+    "src": "https://pl.wikipedia.org/wiki/Adamów_(powiat_łukowski)",
+    "kat": "historia"
+   }
+  ],
+  "0611072": [
+   {
+    "ic": "map-pin",
+    "t": "Miasto, które nigdy nie powstało",
+    "o": "Koło dzisiejszego kościoła w Staninie około 1553 roku zamierzano założyć miasto Andrzejów. Z nieznanych powodów go nie założono. We wsi od XV wieku stała wieża rycerska.",
+    "src": "https://pl.wikipedia.org/wiki/Stanin_(województwo_lubelskie)",
+    "kat": "historia"
+   }
+  ],
+  "0611092": [
+   {
+    "ic": "map-trifold",
+    "t": "Postój królów na szlaku Kraków-Wilno",
+    "o": "W czasach jagiellońskich Trzebieszów leżał na trakcie z Krakowa do Wilna i był stacją noclegową. Zatrzymywali się tu królewscy posłańcy, a nawet królowie z orszakiem.",
+    "src": "https://pl.wikipedia.org/wiki/Trzebieszów",
+    "kat": "historia"
+   }
+  ],
+  "0613043": [
+   {
+    "ic": "users",
+    "t": "Parczew i sejmy polsko-litewskie",
+    "o": "W 1413 roku na zjeździe w Horodle Parczew wyznaczono na miejsce zjazdów sejmów polsko-litewskich. Gościli tu kolejno królowie z dynastii Jagiellonów.",
+    "src": "https://pl.wikipedia.org/wiki/Parczew",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Lasy Parczewskie pełne partyzantów",
+    "o": "W czasie okupacji pobliskie Lasy Parczewskie były bazą oddziałów AL, GL i AK oraz partyzantki radzieckiej. Walczył tam też żydowski oddział Chyla Grynszpana.",
+    "src": "https://pl.wikipedia.org/wiki/Parczew",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Bitwa pod Parczewem w 1939 roku",
+    "o": "W dniach 29-30 września 1939 oddziały Grupy Operacyjnej Polesie stoczyły pod Parczewem zwycięską bitwę z wkraczającymi oddziałami radzieckimi.",
+    "src": "https://pl.wikipedia.org/wiki/Parczew",
+    "kat": "historia"
+   }
+  ],
+  "0601192": [
+   {
+    "ic": "sparkle",
+    "t": "Jedno z 113 Zalesi",
+    "o": "Nazwę Zalesie nosi dziś 113 miejscowości w Polsce, a słownik z XIX wieku wymieniał ich około 268. We wsi urodził się Feliks Miszczak, ofiara zbrodni katyńskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Zalesie_(powiat_bialski)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Rezerwat Czapli Stóg",
+    "o": "W gminie Zalesie rezerwat Czapli Stóg chroni lęgowiska kolonii czapli siwej i ostoję wielu ptaków.",
+    "src": "https://pl.wikipedia.org/wiki/Zalesie_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0664011": [
+   {
+    "ic": "buildings",
+    "t": "Miasto idealne projektu Morando",
+    "o": "Zamość założył w 1580 roku Jan Zamoyski, a zaprojektował Bernardo Morando. Układ miasta nawiązuje do postaci człowieka: głową jest pałac, a kręgosłupem ulica Grodzka.",
+    "src": "https://pl.wikipedia.org/wiki/Zamość",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Stare Miasto na liście UNESCO",
+    "o": "W 1992 roku zamojskie Stare Miasto wpisano na listę światowego dziedzictwa UNESCO jako przykład renesansowej zabudowy miejskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Zamość",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "users",
+    "t": "Tu urodziła się Róża Luksemburg",
+    "o": "W Zamościu urodziła się rewolucjonistka Róża Luksemburg, a żył i tworzył pisarz Icchak Lejb Perec.",
+    "src": "https://pl.wikipedia.org/wiki/Zamość",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Akademia Zamojska",
+    "o": "Akademia Zamojska z XVII wieku to jeden z największych budynków miasta, dziś mieści się w nim liceum i szkoła wyższa. Zamość od 1589 roku był stolicą Ordynacji Zamojskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Zamość",
+    "kat": "historia"
+   }
+  ],
+  "0618123": [
+   {
+    "ic": "sparkle",
+    "t": "Buty tyszowiaki na obie nogi",
+    "o": "Tyszowce były stolicą polskiego szewstwa. Szyto tu skórzane buty tyszowiaki, które sięgały powyżej kolan i pasowały na obie nogi. Podobno zamawiał je Jagiełło.",
+    "src": "https://pl.wikipedia.org/wiki/Tyszowce",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "flame",
+    "t": "Konfederacja tyszowiecka",
+    "o": "Tyszowce zasłynęły konfederacją zawiązaną 29 grudnia 1655 roku przeciwko szwedzkiemu królowi Karolowi Gustawowi, której celem był powrót do Jana Kazimierza.",
+    "src": "https://pl.wikipedia.org/wiki/Tyszowce",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek starościński i najazdy tatarskie",
+    "o": "W 1500 roku Tatarzy niemal doszczętnie zniszczyli Tyszowce. W XVI wieku miasto zyskało zamek starościński, w którym mogli się zatrzymywać władcy.",
+    "src": "https://pl.wikipedia.org/wiki/Tyszowce",
+    "kat": "historia"
+   }
+  ],
+  "0612063": [
+   {
+    "ic": "users",
+    "t": "Poniatowa i ród królewski",
+    "o": "Z tutejszej gałęzi Poniatowskich, zwanej Ciołek, wywodzi się ostatni król Polski Stanisław August Poniatowski.",
+    "src": "https://pl.wikipedia.org/wiki/Poniatowa",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "factory",
+    "t": "Pralki i sokowirówki z Poniatowej",
+    "o": "W 1937 roku w ramach Centralnego Okręgu Przemysłowego zaczęto budować zakłady sprzętu łącznościowego. W PRL jako Predom EDA produkowały pralki i sokowirówki.",
+    "src": "https://pl.wikipedia.org/wiki/Poniatowa",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Prawa miejskie dopiero w 1962 roku",
+    "o": "Poniatowa dostała prawa miejskie 18 lipca 1962 roku, w tym samym roku otwarto sanatorium przeciwgruźlicze.",
+    "src": "https://pl.wikipedia.org/wiki/Poniatowa",
+    "kat": "historia"
+   }
+  ],
+  "0614043": [
+   {
+    "ic": "film-slate",
+    "t": "Kazimierz na ekranie",
+    "o": "W Kazimierzu kręcono m.in. Dybuka z 1937 roku, film Wyspa Złoczyńców z 1965 roku i serial Podróż za jeden uśmiech. Od 2007 roku odbywa się tu festiwal Dwa Brzegi.",
+    "src": "https://pl.wikipedia.org/wiki/Kazimierz_Dolny",
+    "kat": "kultura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Legenda o Kazimierzu Wielkim",
+    "o": "Założenie miasta i budowę zamku legenda przypisuje Kazimierzowi Wielkiemu, a w 1406 roku Jagiełło dokonał lokacji na prawie magdeburskim.",
+    "src": "https://pl.wikipedia.org/wiki/Kazimierz_Dolny",
+    "kat": "legenda"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Festiwal Kapel i Śpiewaków Ludowych",
+    "o": "Od 1966 roku w Kazimierzu odbywa się Festiwal Kapel i Śpiewaków Ludowych, któremu od 1967 towarzyszą Targi Sztuki Ludowej.",
+    "src": "https://pl.wikipedia.org/wiki/Kazimierz_Dolny",
+    "kat": "kultura"
+   },
+   {
+    "ic": "buildings",
+    "t": "Kamienice Przybyłów",
+    "o": "Manierystyczne kamienice braci Przybyłów w Rynku pochodzą z około 1615 roku. W 1656 roku Szwedzi spalili miasto i zamek.",
+    "src": "https://pl.wikipedia.org/wiki/Kazimierz_Dolny",
+    "kat": "zabytki"
+   }
+  ],
+  "0614063": [
+   {
+    "ic": "hammer",
+    "t": "Stolica bednarstwa Lubelszczyzny",
+    "o": "Na przełomie XIX i XX wieku Kurów był największym ośrodkiem bednarstwa na Lubelszczyźnie.",
+    "src": "https://pl.wikipedia.org/wiki/Kurów",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "lightning",
+    "t": "Prąd w 1926 roku od młynarza",
+    "o": "Kurów zelektryfikowano w 1926 roku z inicjatywy niemieckiego osadnika i młynarza Ulrycha.",
+    "src": "https://pl.wikipedia.org/wiki/Kurów",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "flame",
+    "t": "Bitwa pod Kurowem 1831",
+    "o": "3 marca 1831 roku pod Kurowem Polacy pod dowództwem generała Józefa Dwernickiego wygrali bitwę, w której poległ por. Eustachy Ostaszewski.",
+    "src": "https://pl.wikipedia.org/wiki/Kurów",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Gród Kura u Galla Anonima",
+    "o": "Kurów bywa utożsamiany z wymienionym w Kronice Galla Anonima castrum Galli, czyli grodem Kura. Pierwsza wzmianka o osadzie pochodzi z 1185 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kurów",
+    "kat": "historia"
+   }
+  ],
+  "0607102": [
+   {
+    "ic": "drop",
+    "t": "Bystrzyca i początek Roztocza",
+    "o": "Gminę Zakrzówek przecina Bystrzyca, której źródła są w Sulowie. W południowej części gminy zaczyna się Roztocze, a teren pełen jest wąwozów i parowów.",
+    "src": "https://pl.wikipedia.org/wiki/Zakrzówek_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0620142": [
+   {
+    "ic": "paw-print",
+    "t": "Suseł perełkowany w rezerwacie Hubale",
+    "o": "W gminie Zamość rezerwat Hubale chroni stanowisko susła perełkowanego.",
+    "src": "https://pl.wikipedia.org/wiki/Zamość_(gmina_wiejska)",
+    "kat": "natura"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Gmina z siedzibą w mieście obok",
+    "o": "Gmina Zamość powstała w 1973 roku, gdy siedzibę zlikwidowanej gminy Mokre przeniesiono do Zamościa i zmieniono jej nazwę.",
+    "src": "https://pl.wikipedia.org/wiki/Zamość_(gmina_wiejska)",
+    "kat": "historia"
+   }
+  ],
+  "0607042": [
+   {
+    "ic": "map-pin",
+    "t": "Siedziba w miejscowości, której nie ma",
+    "o": "Oficjalna siedziba gminy to Gościeradów, ale takiej miejscowości nie ma. Urząd stoi we wsi Gościeradów Ukazowy.",
+    "src": "https://pl.wikipedia.org/wiki/Gościeradów_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Rezerwaty Doły Szczeckie i Marynopole",
+    "o": "W gminie chronione są Doły Szczeckie z formami skalnymi i bukowym lasem oraz Marynopole z jodłą na granicy jej zasięgu.",
+    "src": "https://pl.wikipedia.org/wiki/Gościeradów_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0608022": [
+   {
+    "ic": "church",
+    "t": "Wieś odbudowana po I wojnie",
+    "o": "W czasie I wojny światowej Abramów został doszczętnie zniszczony. W 1925 roku zbudowano kościół parafialny, a od 1937 roku wieś jest siedzibą gminy.",
+    "src": "https://pl.wikipedia.org/wiki/Abramów_(powiat_lubartowski)",
+    "kat": "historia"
+   }
+  ],
+  "0620012": [
+   {
+    "ic": "flame",
+    "t": "Boje gen. Andersa w 1939 roku",
+    "o": "23-25 września 1939 koło Adamowa i Jacni toczyły się zacięte walki zgrupowania kawalerii gen. Andersa z niemieckim VII Korpusem. Zdziesiątkowany został 2 pułk strzelców konnych.",
+    "src": "https://pl.wikipedia.org/wiki/Adamów_(powiat_zamojski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Rezerwat Debry",
+    "o": "W gminie rezerwat Debry chroni starodrzew bukowo-jodłowy z rzadkimi roślinami górskimi i wąwozami.",
+    "src": "https://pl.wikipedia.org/wiki/Adamów_(gmina_w_powiecie_zamojskim)",
+    "kat": "natura"
+   }
+  ],
+  "0602022": [
+   {
+    "ic": "tree",
+    "t": "Wieś założona po huraganie",
+    "o": "Aleksandrów założył w 1791 roku Andrzej Zamoyski na miejscu lasu Tychec, który zniszczył huragan. To jedna z najmłodszych wsi powiatu i zarazem najludniejsza wieś powiatu biłgorajskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Aleksandrów_(powiat_biłgorajski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Zespół Aleksandrowiacy",
+    "o": "Ludowy zespół śpiewaczy Aleksandrowiacy w 2019 roku dostał odznaki Zasłużony dla Kultury Polskiej za 45 lat działalności.",
+    "src": "https://pl.wikipedia.org/wiki/Aleksandrów_(powiat_biłgorajski)",
+    "kat": "kultura"
+   }
+  ],
+  "0602032": [
+   {
+    "ic": "leaf",
+    "t": "Torfowisko Obary i głuszec",
+    "o": "W gminie Biłgoraj rezerwat Obary, powstały w 1975 roku, chroni rzadkie w kraju torfowisko wysokie. Jest tu ostoja głuszca.",
+    "src": "https://pl.wikipedia.org/wiki/Biłgoraj_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0602092": [
+   {
+    "ic": "map-pin",
+    "t": "Gmina z ukazu carskiego",
+    "o": "Gmina Łukowa powstała w carskiej reformie z lat 1864-1866 jako jedna z 14 gmin powiatu biłgorajskiego. W latach 1912-1915 należała do guberni chełmskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Łukowa_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "0603052": [
+   {
+    "ic": "flame",
+    "t": "Kopiec Kościuszki pod Dubienką",
+    "o": "18 lipca 1792 roku gen. Tadeusz Kościuszko stoczył koło Dubienki bitwę. W 1861 usypano na jej pamiątkę kopiec, dziś wysoki na 10 metrów.",
+    "src": "https://pl.wikipedia.org/wiki/Dubienka",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Miasto na Drodze Królewskiej",
+    "o": "Dubienka była miastem od 1588 do 1945 roku. Leżała na szlaku z Wielkopolski i Mazowsza przez Chełm do Kijowa, zwanym Drogą Królewską.",
+    "src": "https://pl.wikipedia.org/wiki/Dubienka",
+    "kat": "historia"
+   }
+  ],
+  "0603072": [
+   {
+    "ic": "tree",
+    "t": "Wieś robotników leśnych",
+    "o": "Leśniowice powstały prawdopodobnie jako osada robotników leśnych nad jeziorem, którzy pozyskiwali smołę, budulec i węgiel drzewny. Pierwsza wzmianka pochodzi z 1434 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Leśniowice_(województwo_lubelskie)",
+    "kat": "historia"
+   }
+  ],
+  "0604072": [
+   {
+    "ic": "buildings",
+    "t": "Miasto lokowane trzy razy",
+    "o": "Uchanie lokowano jako miasto w 1484 i 1505 roku, ale lokacje nie doszły do skutku. Prawa miejskie nadano dopiero w 1596 roku, a straciły je w 1869.",
+    "src": "https://pl.wikipedia.org/wiki/Uchanie",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Rezerwat Gliniska",
+    "o": "W gminie rezerwat Gliniska chroni stanowisko susła perełkowanego, a okolicę Uchań rzeźbią głębokie wąwozy w lessie.",
+    "src": "https://pl.wikipedia.org/wiki/Uchanie",
+    "kat": "natura"
+   }
+  ],
+  "0615022": [
+   {
+    "ic": "castle-turret",
+    "t": "Zespół pałacowy w Borkach",
+    "o": "W Borkach stoi zabytkowy zespół pałacowy z pałacem, parkiem, spichlerzem i bramą, wpisany do rejestru zabytków w 1978 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Borki_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0616022": [
+   {
+    "ic": "church",
+    "t": "Kościół z 1737 roku nad Okrzejką",
+    "o": "Kłoczew leży nad Okrzejką. Murowany kościół św. Jana Chrzciciela wzniesiono w 1737 roku, a majątek w 1882 roku kupili Porazińscy za 100 tys. rubli srebrnych.",
+    "src": "https://pl.wikipedia.org/wiki/Kłoczew",
+    "kat": "zabytki"
+   }
+  ],
+  "0618042": [
+   {
+    "ic": "church",
+    "t": "Kaplica św. Teresy w Krynicach",
+    "o": "W Krynicach stoi kościół parafialny z lat 1918-1920 i cmentarna kaplica św. Teresy. W 1921 roku wieś miała tylko 29 domów.",
+    "src": "https://pl.wikipedia.org/wiki/Krynice_(województwo_lubelskie)",
+    "kat": "zabytki"
+   }
+  ],
+  "0618063": [
+   {
+    "ic": "book-open",
+    "t": "Ariańska drukarnia w Łaszczowie",
+    "o": "Na przełomie XVI i XVII wieku Łaszczów był ośrodkiem polskiej reformacji, miał zbór ariański i drukarnię działającą do 1603 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Łaszczów",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto o nazwie Prawda",
+    "o": "W latach 1549-1578 Łaszczów nazywał się Prawda. Prawa miejskie odebrano mu w 1870 roku, a przywrócono 1 stycznia 2010.",
+    "src": "https://pl.wikipedia.org/wiki/Łaszczów",
+    "kat": "historia"
+   }
+  ],
+  "0618112": [
+   {
+    "ic": "mountains",
+    "t": "Głazy w rezerwacie Piekiełko",
+    "o": "W gminie rezerwat Piekiełko koło Tomaszowa Lubelskiego chroni duże skupiska głazów narzutowych o wyjątkowych rozmiarach.",
+    "src": "https://pl.wikipedia.org/wiki/Tomaszów_Lubelski_(gmina_wiejska)",
+    "kat": "natura"
+   }
+  ],
+  "0620062": [
+   {
+    "ic": "hammer",
+    "t": "Gorzelnia z 22 tysiącami wiader",
+    "o": "W 1893 roku gorzelnia w Miączynie wyprodukowała 22 tys. wiader spirytusu. Dawna cerkiew z 1824 roku jest dziś kościołem.",
+    "src": "https://pl.wikipedia.org/wiki/Miączyn_(województwo_lubelskie)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Rezerwat Popówka",
+    "o": "W gminie rezerwat Popówka chroni kolonię susła perełkowanego.",
+    "src": "https://pl.wikipedia.org/wiki/Miączyn_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0620052": [
+   {
+    "ic": "castle-turret",
+    "t": "Karol XII obozował w Łabuniach",
+    "o": "W czasie wojny północnej w 1704 roku w Łabuniach przez kilka dni obozował król szwedzki Karol XII.",
+    "src": "https://pl.wikipedia.org/wiki/Łabunie",
+    "kat": "historia"
+   },
+   {
+    "ic": "plant",
+    "t": "Rezerwat stepowych roślin",
+    "o": "Rezerwat Łabunie chroni bardzo rzadkie rośliny stepowe, m.in. miłek wiosenny i len złocisty.",
+    "src": "https://pl.wikipedia.org/wiki/Łabunie_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Lotnisko wojskowe z lat wojny",
+    "o": "W latach 1940-1945 Niemcy zbudowali na terenie majątku Szeptyckich w Łabuniach lotnisko wojskowe.",
+    "src": "https://pl.wikipedia.org/wiki/Łabunie",
+    "kat": "historia"
+   }
+  ],
+  "0610052": [
+   {
+    "ic": "church",
+    "t": "Puchacz i benedyktyni z Sieciechowa",
+    "o": "Puchaczów dostał prawa miejskie w 1527 roku jako miasto benedyktynów sieciechowskich. Nazwę łączono z legendarnym puchaczem, choć wywodzi się od nazwiska zarządcy Puchaczowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Puchaczów",
+    "kat": "legenda"
+   }
+  ],
+  "0611082": [
+   {
+    "ic": "flame",
+    "t": "Pierwsza zwycięska bitwa powstania",
+    "o": "14 lutego 1831 roku pod Stoczkiem Łukowskim wojska gen. Dwernickiego rozgromiły korpus gen. Geismara w pierwszej zwycięskiej bitwie powstania listopadowego.",
+    "src": "https://pl.wikipedia.org/wiki/Stoczek_Łukowski",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Największe targi końskie w Polsce",
+    "o": "W dwudziestoleciu międzywojennym w Stoczku odbywały się największe w Polsce targi końskie. Miasto jest najmniejszą terytorialnie gminą w województwie.",
+    "src": "https://pl.wikipedia.org/wiki/Stoczek_Łukowski",
+    "kat": "gospodarka"
+   }
+  ],
+  "0612042": [
+   {
+    "ic": "church",
+    "t": "Piotrowin w herbie Łazisk",
+    "o": "Herb Łazisk przedstawia Piotrowina u boku św. Stanisława. Wieś notowano w 1414 roku jako Lassziska.",
+    "src": "https://pl.wikipedia.org/wiki/Łaziska_(powiat_opolski)",
+    "kat": "historia"
+   }
+  ],
+  "0603102": [
+   {
+    "ic": "church",
+    "t": "Dawne miasto biskupów chełmskich",
+    "o": "Sawin, dawniej Podchylinie, dostał prawa miejskie w 1456 roku od Kazimierza Jagiellończyka i należał do biskupów chełmskich. Stoi tu późnobarokowy kościół z XVIII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Sawin_(województwo_lubelskie)",
+    "kat": "historia"
+   }
+  ],
+  "0620092": [
+   {
+    "ic": "sparkle",
+    "t": "Wystawy zwierząt i maszyn w Sitnie",
+    "o": "Tradycją w Sitnie są coroczne wystawy zwierząt hodowlanych i maszyn rolniczych. Czarny Potok tworzy tu duży obszar bagienny.",
+    "src": "https://pl.wikipedia.org/wiki/Sitno_(powiat_zamojski)",
+    "kat": "kultura"
+   }
+  ],
+  "0606043": [
+   {
+    "ic": "church",
+    "t": "Miasto bez kościoła",
+    "o": "Izbica jest podobno jedynym w Polsce miastem bez kościoła i parafii, jej mieszkańcy należą do parafii w Tarnogórze. Prawa miejskie odzyskała w 2022 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Izbica_(miasto)",
+    "kat": "historia"
+   }
   ]
  }
 }
