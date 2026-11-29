@@ -26181,6 +26181,1038 @@
     "src": "https://pl.wikipedia.org/wiki/Strachówka",
     "kat": "ludzie"
    }
+  ],
+  "1813013": [
+   {
+    "ic": "castle-turret",
+    "t": "Bitwa pod Borownicą 1939",
+    "o": "W 1939 r. pod Borownicą 17 pułk piechoty natknął się na Niemców i został rozbity, a zginął jego dowódca płk Beniamin Kotarba. Co roku we wrześniu przy jego grobie odbywają się uroczystości.",
+    "src": "https://pl.wikipedia.org/wiki/Bircza_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto, które odzyskało prawa miejskie",
+    "o": "Bircza straciła prawa miejskie w 1934 r., a odzyskała je 1 stycznia 2024. Z niespełna tysiącem mieszkańców należy do najmniejszych miast województwa.",
+    "src": "https://pl.wikipedia.org/wiki/Bircza",
+    "kat": "historia"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Lądowisko Arłamów w górach",
+    "o": "Na terenie gminy działa lądowisko Arłamów, powstałe na dawnym lotnisku Krajna. W 2022 r. w konsultacjach 99,41% głosujących sprzeciwiło się przyłączeniu go do sąsiedniej gminy.",
+    "src": "https://pl.wikipedia.org/wiki/Bircza_(gmina)",
+    "kat": "transport"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Dworski loch i szubienice z 1846 r.",
+    "o": "Podczas rabacji 1846 właściciel Birczy zbrojnie najechał okoliczne wsie, a przywódców buntu zamknął w dworskim lochu i kazał postawić szubienice. Egzekucji zapobiegło przybycie austriackiego oddziału.",
+    "src": "https://pl.wikipedia.org/wiki/Bircza",
+    "kat": "legenda"
+   }
+  ],
+  "1814043": [
+   {
+    "ic": "train",
+    "t": "Najdłuższy tunel kolejki wąskotorowej",
+    "o": "Przy Jaworniku Polskim biegnie tunel o długości 602 m na trasie kolejki wąskotorowej Przeworsk-Dynów. Uchodzi za najdłuższy tego typu w Europie.",
+    "src": "https://pl.wikipedia.org/wiki/Jawornik_Polski",
+    "kat": "transport"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto z 1472 r., które wróciło w 2024",
+    "o": "Jawornik Polski wzmiankowano jako miasto w 1472 r., prawa miejskie stracił w 1934 r., a odzyskał je 1 stycznia 2024.",
+    "src": "https://pl.wikipedia.org/wiki/Jawornik_Polski",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Najazd Rakoczego w 1657 roku",
+    "o": "Mieszkańcy z pomocą oddziałów chłopskich odpierali początkowo napad około tysiąca jeźdźców Rakoczego. Wrogie wojska i tak wkroczyły do Jawornika, a gród spalono.",
+    "src": "https://pl.wikipedia.org/wiki/Jawornik_Polski",
+    "kat": "historia"
+   }
+  ],
+  "1802052": [
+   {
+    "ic": "sparkle",
+    "t": "Rzeźbiarz pomników z Jasienicy",
+    "o": "Z Jasienicy Rosielnej pochodzi rzeźbiarz Gustaw Zemła, autor pomnika Powstańców Śląskich w Katowicach i pomnika Polegli Niepokonani w Warszawie.",
+    "src": "https://pl.wikipedia.org/wiki/Jasienica_Rosielna",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z dwiema wieżami",
+    "o": "Późnobarokowy kościół z 1770 r. należy do nielicznych drewnianych świątyń z dwuwieżową fasadą, nawiązującą do architektury murowanej. W dzwonnicy wisi gotycki dzwon, prawdopodobnie z XV wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Jasienica_Rosielna",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "bread",
+    "t": "Mleczarnia z 1927 roku",
+    "o": "W Jasienicy działa spółdzielnia mleczarska założona w 1927 r. przez dziedzica Stanisława Karola Wysockiego i księdza Józefa Królickiego.",
+    "src": "https://pl.wikipedia.org/wiki/Jasienica_Rosielna",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Skąd wzięło się Rosielna",
+    "o": "Do 1928 r. wieś nazywała się po prostu Jasienica. Człon Rosielna dodano z inicjatywy ostatniego dziedzica Stanisława Karola Wysockiego, od nazwy potoku.",
+    "src": "https://pl.wikipedia.org/wiki/Jasienica_Rosielna",
+    "kat": "legenda"
+   }
+  ],
+  "1817042": [
+   {
+    "ic": "sparkle",
+    "t": "Tu internowano prymasa Wyszyńskiego",
+    "o": "Od 29 października 1955 do 28 października 1956 r. w Komańczy był internowany kardynał Stefan Wyszyński. Poświęcona mu izba pamięci mieści się w klasztorze sióstr Nazaretanek.",
+    "src": "https://pl.wikipedia.org/wiki/Komańcza",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "flame",
+    "t": "Republika Komańczańska",
+    "o": "W listopadzie 1918 r. łemkowska ludność opanowała linie kolejowe od Zagórza do Łupkowa i ogłosiła tzw. Republikę Komańczańską z prezydentem Andrijem Kyrem. Istniała do ofensywy Wojska Polskiego w styczniu 1919 r.",
+    "src": "https://pl.wikipedia.org/wiki/Komańcza",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Trzecia największa gmina w Polsce",
+    "o": "Gmina Komańcza ma 387,72 km2 powierzchni, z czego 74,5% zajmują lasy. Leży na granicy Bieszczadów i Beskidu Niskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Komańcza_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "1805092": [
+   {
+    "ic": "tree",
+    "t": "Park z egzotycznymi drzewami nafciarza",
+    "o": "Karol Klobassa, potentat naftowy, powiększył po 1868 r. park w Skołyszynie i sprowadził m.in. z Włoch i Hiszpanii dąb burgundzki, tulipanowiec i miłorząb. Jego okazały pałac zburzyły w 1945 r. wycofujące się wojska niemieckie.",
+    "src": "https://pl.wikipedia.org/wiki/Skołyszyn",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "drop",
+    "t": "Pięciokilometrowy ropociąg z 1889 roku",
+    "o": "W 1889 r. poprowadzono ropociąg z kopalni w Harklowej do stacji kolejowej w Skołyszynie, skąd ropę wożono do rafinerii w Jaśle. Dziedzic Prosper Zborowski prowadził tam kopalnię po 1865 r.",
+    "src": "https://pl.wikipedia.org/wiki/Skołyszyn",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "stamp",
+    "t": "Dziedzic, który głosował za Unią Lubelską",
+    "o": "Piotr Sułowski, dziedzic Skołyszyna w XVI wieku i poseł na sejm, uczestniczył w uchwaleniu Unii Lubelskiej 1 lipca 1569 r.",
+    "src": "https://pl.wikipedia.org/wiki/Skołyszyn",
+    "kat": "ludzie"
+   }
+  ],
+  "1812012": [
+   {
+    "ic": "bicycle",
+    "t": "Sto rowerów zdobytych w lesie",
+    "o": "15 września 1939 r. żołnierze 11 pułku piechoty natknęli się na leśnej polanie pod Banachami na kompanię niemieckich cyklistów. Po udanym natarciu zdobyli m.in. 100 rowerów i 10 motocykli.",
+    "src": "https://pl.wikipedia.org/wiki/Harasiuki",
+    "kat": "historia"
+   },
+   {
+    "ic": "leaf",
+    "t": "Wieś założona w puszczy nad Tanwią",
+    "o": "Harasiuki powstały prawdopodobnie pod koniec XVIII wieku, gdy właściciele ordynacji osadzili w puszczy rodzinę Harasiuków. Nazwisko to występuje we wsi do dziś.",
+    "src": "https://pl.wikipedia.org/wiki/Harasiuki",
+    "kat": "legenda"
+   },
+   {
+    "ic": "cooking-pot",
+    "t": "Bartnicy, hamernie i garncarze",
+    "o": "Wieś była znanym w regionie ośrodkiem bartnictwa, a w okolicznych lasach działały hamernie wytwarzające żelazo. W okolicy robiono też garnki, łubianki i kosze.",
+    "src": "https://pl.wikipedia.org/wiki/Harasiuki",
+    "kat": "gospodarka"
+   }
+  ],
+  "1813052": [
+   {
+    "ic": "waves",
+    "t": "Prom przez San do Chyrzyny",
+    "o": "Prom na Sanie łączący Krzywczę z Chyrzyną funkcjonował już przed 1914 r.",
+    "src": "https://pl.wikipedia.org/wiki/Krzywcza",
+    "kat": "transport"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Miasto spalone przez Tatarów",
+    "o": "W 1624 r. najazd Tatarów spalił Krzywczę i drewniany kościół. Nowy dziedzic zbudował zameczek, a miasteczko lokowano ponownie na prawie magdeburskim.",
+    "src": "https://pl.wikipedia.org/wiki/Krzywcza",
+    "kat": "historia"
+   },
+   {
+    "ic": "book-open",
+    "t": "Dwór pisarza Zachariasiewicza",
+    "o": "W dworze krzywieckim pod koniec życia mieszkał Jan Zachariasiewicz, znany dziennikarz, poeta i powieściopisarz.",
+    "src": "https://pl.wikipedia.org/wiki/Krzywcza",
+    "kat": "ludzie"
+   }
+  ],
+  "1821022": [
+   {
+    "ic": "hammer",
+    "t": "Huta żelaza Fredrów w Bieszczadach",
+    "o": "Jacek Fredro, ojciec Aleksandra, założył przed 1804 r. nad Solinką hutę żelaza z fryszerką, produkującą narzędzia, garnki, piece i krzyże nagrobne. Działała do 1864 r., a wokół niej powstał przysiółek Majdan.",
+    "src": "https://pl.wikipedia.org/wiki/Cisna",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "book-open",
+    "t": "Cisna w pamiętniku Aleksandra Fredry",
+    "o": "Aleksander Fredro opisał Cisną w pamiętniku Trzy po trzy. Wieś należała do jego ojca, a wcześniej do rodziny Balów, która założyła ją w 1552 r. na prawie wołoskim.",
+    "src": "https://pl.wikipedia.org/wiki/Cisna",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "flame",
+    "t": "Część Republiki Komańczańskiej",
+    "o": "Od listopada 1918 do stycznia 1919 r. Cisna wchodziła w skład samozwańczej Republiki Komańczańskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Cisna",
+    "kat": "historia"
+   },
+   {
+    "ic": "mountains",
+    "t": "Wetlina i Chatka Puchatka",
+    "o": "Wetlina to jedna z głównych bieszczadzkich baz turystycznych. Stąd prowadzi szlak na Połoninę Wetlińską do schroniska PTTK Chatka Puchatka, a przez wieś biegnie nieczynny odcinek Bieszczadzkiej Kolejki Leśnej.",
+    "src": "https://pl.wikipedia.org/wiki/Wetlina",
+    "kat": "natura"
+   },
+   {
+    "ic": "users",
+    "t": "Najmniej ludna gmina wiejska regionu",
+    "o": "Gmina Cisna jest najmniej ludną gminą wiejską w województwie podkarpackim i graniczy ze Słowacją. Przed wojną Cisna była znanym letniskiem.",
+    "src": "https://pl.wikipedia.org/wiki/Cisna_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "1801052": [
+   {
+    "ic": "map-pin",
+    "t": "Najbardziej wysunięta na południe gmina Polski",
+    "o": "Lutowiska to najdalej na południe położona gmina w kraju, a pod względem powierzchni zajmuje 7. miejsce. Ma też najniższą gęstość zaludnienia.",
+    "src": "https://pl.wikipedia.org/wiki/Lutowiska_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "users",
+    "t": "Z 18 tysięcy do 2 tysięcy mieszkańców",
+    "o": "W 1931 r. obszar dzisiejszej gminy zamieszkiwało 18 491 osób, a w 2004 r. już tylko 2221.",
+    "src": "https://pl.wikipedia.org/wiki/Lutowiska_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wołosate, najdalej na południe wsi w Polsce",
+    "o": "Wołosate jest najdalej na południe wysuniętą zamieszkaną miejscowością Polski. Kilka kilometrów dalej, za granicą, leży ukraińska wieś Łubnia.",
+    "src": "https://pl.wikipedia.org/wiki/Wołosate",
+    "kat": "natura"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Jarmarki sławne z wołów",
+    "o": "W 1742 r. Lutowiska dostały od Augusta III prawo do 10 jarmarków rocznie. Hrabia Kuropatnicki pisał o nich krótko: wielkimi jarmarkami na woły sławne.",
+    "src": "https://pl.wikipedia.org/wiki/Lutowiska",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Bitwa w 30-stopniowym mrozie",
+    "o": "25 stycznia 1915 r. Austriacy w 30-stopniowym mrozie rozbili pod Lutowiskami rosyjską kawalerię chana Nachiczewskiego. Miejscowość spalono.",
+    "src": "https://pl.wikipedia.org/wiki/Lutowiska",
+    "kat": "historia"
+   },
+   {
+    "ic": "book-open",
+    "t": "Powieść dla dzieci o wężu Eskulapa",
+    "o": "Okolice Lutowisk są miejscem akcji książki Marii Kownackiej Na tropach węża Eskulapa.",
+    "src": "https://pl.wikipedia.org/wiki/Lutowiska_(gmina)",
+    "kat": "kultura"
+   }
+  ],
+  "1813023": [
+   {
+    "ic": "users",
+    "t": "Najmniejsze miasto województwa",
+    "o": "Dubiecko odzyskało prawa miejskie 1 stycznia 2021 r. W 2024 r. liczyło 801 mieszkańców i było najsłabiej zaludnionym miastem Podkarpacia.",
+    "src": "https://pl.wikipedia.org/wiki/Dubiecko",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "flame",
+    "t": "Diabeł Stadnicki urodził się w Dubiecku",
+    "o": "Stanisław Stadnicki zwany Diabłem urodził się około 1551 r. w Dubiecku jako syn Stanisława Mateusza Stadnickiego.",
+    "src": "https://pl.wikipedia.org/wiki/Dubiecko",
+    "kat": "legenda"
+   },
+   {
+    "ic": "books",
+    "t": "Kalwińska drukarnia i polskie nabożeństwa",
+    "o": "W XVI w. Stanisław Mateusz Stadnicki zamienił dubiecki kościół na zbór kalwiński i sprowadził reformatorów. Do 1624 r. działała tam kalwińska drukarnia Jana Szeligi.",
+    "src": "https://pl.wikipedia.org/wiki/Dubiecko",
+    "kat": "kultura"
+   }
+  ],
+  "1809032": [
+   {
+    "ic": "mask-happy",
+    "t": "Teatr i wielka biblioteka w miasteczku",
+    "o": "Leander Poniński doprowadził w Horyńcu do budowy teatru w 1843 r. i zapoczątkował Bibliotekę Horyniecką. Za jego następców stała się ona jedną z największych bibliotek w Galicji.",
+    "src": "https://pl.wikipedia.org/wiki/Horyniec-Zdrój",
+    "kat": "kultura"
+   },
+   {
+    "ic": "drop",
+    "t": "Siarczkowe uzdrowisko na nizinie",
+    "o": "Horyniec-Zdrój od 1976 r. jest uzdrowiskiem, rzadkiego w Polsce typu nizinnego. Źródła siarczkowe miała ponoć znać Marysieńka Sobieska, a pierwszy zakład kąpielowy urządzono w 1888 r.",
+    "src": "https://pl.wikipedia.org/wiki/Horyniec-Zdrój",
+    "kat": "natura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Sobieski na polowaniu w zameczku",
+    "o": "Tradycja głosi, że w XVII w. osada należała do Sobieskich, a Jan III bywał tu na polowaniach w zameczku myśliwskim. Źródła potwierdzają, że w 1672 r. pobił w okolicy Tatarów.",
+    "src": "https://pl.wikipedia.org/wiki/Horyniec-Zdrój",
+    "kat": "legenda"
+   },
+   {
+    "ic": "ruler",
+    "t": "Umocnienia Linii Mołotowa",
+    "o": "Po 1939 r. Horyniec znalazł się na terenie anektowanym przez ZSRR i w okolicy powstało wiele umocnień tzw. Linii Mołotowa.",
+    "src": "https://pl.wikipedia.org/wiki/Horyniec-Zdrój",
+    "kat": "historia"
+   }
+  ],
+  "1807033": [
+   {
+    "ic": "drop",
+    "t": "Uzdrowisko znane od 1578 roku",
+    "o": "Iwonicz-Zdrój to jedno z najstarszych polskich uzdrowisk. W 1578 r. opisał je w książce Cieplice Wojciech Oczko, nadworny lekarz Stefana Batorego.",
+    "src": "https://pl.wikipedia.org/wiki/Iwonicz-Zdrój",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Matejko i legenda o biskupie Iwonie",
+    "o": "Legendę o ufundowaniu kościoła w Iwoniczu przez biskupa Iwona Odrowąża uwiecznił na obrazie Jan Matejko. Płótno przeznaczono do nowo budowanej kaplicy zdrojowej.",
+    "src": "https://pl.wikipedia.org/wiki/Iwonicz-Zdrój",
+    "kat": "legenda"
+   },
+   {
+    "ic": "house",
+    "t": "Drewniane wille jak w Szwajcarii",
+    "o": "W centrum miasta stoją drewniane wille i pensjonaty z XIX wieku, wzorowane na modnym wówczas budownictwie uzdrowiskowym Szwajcarii.",
+    "src": "https://pl.wikipedia.org/wiki/Iwonicz-Zdrój",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "flame",
+    "t": "Ropa w Iwoniczu już w 1721 roku",
+    "o": "Jezuita Gabriel Rzączyński, pionier polskiej literatury przyrodniczej, opisał w 1721 r. poszukiwania, wydobycie, a nawet przetwarzanie ropy w Iwoniczu.",
+    "src": "https://pl.wikipedia.org/wiki/Iwonicz-Zdrój",
+    "kat": "gospodarka"
+   }
+  ],
+  "1815043": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od imienia Sąd",
+    "o": "Historycy wywodzą nazwę Sędziszowa od imienia Sąd, popularnego w XIII wieku w rodzie Odrowążów. Ich godło jest do dziś herbem miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Sędziszów_Małopolski",
+    "kat": "legenda"
+   },
+   {
+    "ic": "train",
+    "t": "Pociąg z Wiednia do Lwowa",
+    "o": "W latach 1856-1858 przez Sędziszów poprowadzono odcinek Kolei Arcyksięcia Karola Ludwika, łączącej Wiedeń ze Lwowem. Dziś biegnie tędy linia E 30.",
+    "src": "https://pl.wikipedia.org/wiki/Sędziszów_Małopolski",
+    "kat": "transport"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Lechia z 1914 roku",
+    "o": "Lechia Sędziszów Małopolski, założona w 1914 r., należy do najstarszych klubów piłkarskich na Podkarpaciu.",
+    "src": "https://pl.wikipedia.org/wiki/Sędziszów_Małopolski",
+    "kat": "sport"
+   },
+   {
+    "ic": "factory",
+    "t": "Filtry PZL Sędziszów",
+    "o": "W mieście działa Wytwórnia Filtrów PZL Sędziszów, produkująca filtry samochodowe, hydrauliczne i przemysłowe. Kolejne zakłady powstawały tu już przed wojną, w czasach Centralnego Okręgu Przemysłowego.",
+    "src": "https://pl.wikipedia.org/wiki/Sędziszów_Małopolski",
+    "kat": "gospodarka"
+   }
+  ],
+  "1816143": [
+   {
+    "ic": "church",
+    "t": "Ołtarze ozdobione gipsem i mozaikami",
+    "o": "W latach 1735-1745 w kościele w Tyczynie wykonano sześć murowanych ołtarzy ozdobionych gipsem i mozaikami. Trzy z nich wzorowano na rzymskich.",
+    "src": "https://pl.wikipedia.org/wiki/Tyczyn",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Pałac Wodzickich z 11-hektarowym parkiem",
+    "o": "Eklektyczny pałac Wodzickich z przełomu XIX i XX wieku stoi w parku o powierzchni 11 ha. Dziś mieści się w nim liceum.",
+    "src": "https://pl.wikipedia.org/wiki/Tyczyn",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto lokowane w 1368 roku",
+    "o": "Kazimierz Wielki zezwolił w 1368 r. Bartoldowi Tycznerowi założyć miasto na prawie magdeburskim w królewskich lasach nad rzeką Strug.",
+    "src": "https://pl.wikipedia.org/wiki/Tyczyn",
+    "kat": "historia"
+   }
+  ],
+  "1814053": [
+   {
+    "ic": "hammer",
+    "t": "Alabaster z Kańczugi dla Wawelu",
+    "o": "Dziedzic Roman Scipio del Campo odkrył w Kańczudze jedyne w Europie Wschodniej pokłady alabastru i zbudował kopalnię. Alabaster użyto m.in. do renowacji stiuków w katedrze wawelskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Kańczuga",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "heart",
+    "t": "Urodził się tu współtwórca psychoanalizy w USA",
+    "o": "W 1874 r. w Kańczudze urodził się Abraham Brill, jeden z założycieli New York Psychoanalytic Society.",
+    "src": "https://pl.wikipedia.org/wiki/Kańczuga",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Miasto założone przez teścia Jagiełły",
+    "o": "Założycielem Kańczugi był Otton z Pilczy, a jego córka Elżbieta poślubiła później króla Władysława Jagiełłę.",
+    "src": "https://pl.wikipedia.org/wiki/Kańczuga",
+    "kat": "historia"
+   },
+   {
+    "ic": "ruler",
+    "t": "Szkoła koronkarska",
+    "o": "W latach 1882-1937 w Kańczudze działała szkoła koronkarska.",
+    "src": "https://pl.wikipedia.org/wiki/Kańczuga",
+    "kat": "kultura"
+   }
+  ],
+  "1807092": [
+   {
+    "ic": "castle-turret",
+    "t": "Baszta zamku Kamieniec zawaliła się w 1974",
+    "o": "W 1974 r. w ruinach zamku Kamieniec w Odrzykoniu zawaliła się baszta. Prawdopodobnie wpłynął na to wstrząs tektoniczny w azjatyckiej części ZSRR. Od 1995 r. działa tam muzeum zamkowe.",
+    "src": "https://pl.wikipedia.org/wiki/Odrzykoń",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "book-open",
+    "t": "Prototyp bohaterki Zemsty Fredry",
+    "o": "Zofia Skotnicka (1603-1684), związana z Odrzykoniem, uchodzi za prototyp Klary Raptusiewiczówny z Zemsty Aleksandra Fredry.",
+    "src": "https://pl.wikipedia.org/wiki/Odrzykoń",
+    "kat": "kultura"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Jordan i Jerozolima pod Krosnem",
+    "o": "W Wojaszówce płynie potok Jordan, który wpada do Nieplanki, a obok przystanku kolejowego leży przysiółek Jerozolima.",
+    "src": "https://pl.wikipedia.org/wiki/Wojaszówka_(gmina)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Smocza Jama pod zamkiem",
+    "o": "Ścieżka przyrodnicza z Odrzykonia do rezerwatu Prządki prowadzi obok groty zwanej Smocza Jama i śladów grodziska z IX w.",
+    "src": "https://pl.wikipedia.org/wiki/Odrzykoń",
+    "kat": "natura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Hetman wielki z Odrzykonia",
+    "o": "Z Odrzykonia wywodzi się Mikołaj Kamieniecki, hetman wielki koronny, patron jednostek wojskowych III RP.",
+    "src": "https://pl.wikipedia.org/wiki/Odrzykoń",
+    "kat": "ludzie"
+   }
+  ],
+  "1816132": [
+   {
+    "ic": "airplane-tilt",
+    "t": "An-225 Mrija lądował tu pięć razy",
+    "o": "W Jasionce pięciokrotnie lądował największy samolot świata An-225 Mrija. Lotnisko Rzeszów-Jasionka leży w granicach gminy Trzebownisko.",
+    "src": "https://pl.wikipedia.org/wiki/Port_lotniczy_Rzeszów-Jasionka",
+    "kat": "transport"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Mały Port Lotniczy Roku 2022",
+    "o": "Lotnisko w Jasionce dostało tytuł Małego Portu Lotniczego Roku 2022 za rolę w pomocy dla Ukrainy i ewakuacji uchodźców. Od 2024 r. nosi imię Rodziny Ulmów.",
+    "src": "https://pl.wikipedia.org/wiki/Port_lotniczy_Rzeszów-Jasionka",
+    "kat": "historia"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Lotnisko z niemieckich planów z 1941 r.",
+    "o": "Pole wzlotów w Jasionce powstało w 1941 r. w ramach niemieckich przygotowań do ataku na ZSRR. Wojskową funkcję lotnisko pełniło aż do lat 90.",
+    "src": "https://pl.wikipedia.org/wiki/Port_lotniczy_Rzeszów-Jasionka",
+    "kat": "historia"
+   },
+   {
+    "ic": "sun",
+    "t": "Najwięcej dni lotnych w kraju",
+    "o": "Jasionka ma największą w kraju liczbę dni lotnych, a płaskie podejścia i brak naturalnych przeszkód dodatkowo sprzyjają lądowaniom.",
+    "src": "https://pl.wikipedia.org/wiki/Port_lotniczy_Rzeszów-Jasionka",
+    "kat": "natura"
+   }
+  ],
+  "1804042": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac z ogrodem i wodotryskami",
+    "o": "Jan Kostka, który rozbudował zamek w Jarosławiu, postawił w Pełkiniach murowany pałac (ok. 1575-1580) otoczony ozdobnym ogrodem z wodotryskami. Dzisiejszy pałac wzniósł w XVIII w. Paweł Karol Sanguszko.",
+    "src": "https://pl.wikipedia.org/wiki/Pełkinie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "train",
+    "t": "Węzeł kolejowy w Muninie",
+    "o": "W Muninie jest węzłowa stacja kolejowa na linii Kraków Główny - Medyka, od której odgałęzia się linia do Hrebennego.",
+    "src": "https://pl.wikipedia.org/wiki/Munina",
+    "kat": "transport"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Książę Czartoryski w pałacu",
+    "o": "W 1889 r. w pełkińskim pałacu na stałe zamieszkał książę Witold Czartoryski, a w 1895 r. dobudowano do niego południowe, tzw. parkowe skrzydło.",
+    "src": "https://pl.wikipedia.org/wiki/Pełkinie",
+    "kat": "ludzie"
+   }
+  ],
+  "1813092": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od grobli zwanych stupynami",
+    "o": "Nazwa Stubna wywodzi się od stupyn, wąskich grobli prowadzących przez bagna i moczary zalewane przez San i Wisznię. Należy do najstarszych nazw na prawym brzegu Sanu.",
+    "src": "https://pl.wikipedia.org/wiki/Stubno",
+    "kat": "legenda"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Bitwa królowej Jadwigi pod Stubnem",
+    "o": "Według miejscowej tradycji pod Stubnem odbyła się zwycięska bitwa wojsk polskich, którymi dowodziła osobiście królowa Jadwiga, z siłami jej siostry Marii, królowej Węgier.",
+    "src": "https://pl.wikipedia.org/wiki/Stubno",
+    "kat": "legenda"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Dwór ze stadniną koni",
+    "o": "Dwór ze Stubna z lat 1918-1920 ma czterokolumnowy portyk i stoi w 6-hektarowym parku z egzotycznymi drzewami. Działała tu Stadnina Koni Stubno.",
+    "src": "https://pl.wikipedia.org/wiki/Stubno",
+    "kat": "zabytki"
+   }
+  ],
+  "1811011": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Bombowiec Łoś z mieleckiej fabryki",
+    "o": "W 1936 r. w ramach Centralnego Okręgu Przemysłowego powstała w Mielcu fabryka płatowców, gdzie budowano bombowiec PZL P-37 Łoś. Do września 1939 r. zdołano zbudować w całości sześć maszyn.",
+    "src": "https://pl.wikipedia.org/wiki/Mielec",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "factory",
+    "t": "Pierwsza w Polsce strefa ekonomiczna",
+    "o": "W 1995 r. w Mielcu powstała pierwsza w Polsce Specjalna Strefa Ekonomiczna Euro-Park Mielec.",
+    "src": "https://pl.wikipedia.org/wiki/Mielec",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Odrzutowiec rolniczy i Iskra",
+    "o": "Mielecka wytwórnia lotnicza produkowała m.in. odrzutowiec rolniczy M-15 Belphegor oraz odrzutowiec szkolno-treningowy PZL TS-11 Iskra.",
+    "src": "https://pl.wikipedia.org/wiki/Mielec",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "car",
+    "t": "Największe miasto bez drogi krajowej",
+    "o": "Mielec jest największym miastem w Polsce bez bezpośredniego dostępu do sieci dróg krajowych. Najbliżej przebiega autostrada A4 w okolicy Dębicy.",
+    "src": "https://pl.wikipedia.org/wiki/Mielec",
+    "kat": "transport"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Stal Mielec zaczynała jako klub fabryczny",
+    "o": "W 1939 r. powstał wielosekcyjny klub sportowy PZL Mielec, późniejsza Stal Mielec. Piłka nożna i siatkówka były jego pierwszymi sekcjami.",
+    "src": "https://pl.wikipedia.org/wiki/Mielec",
+    "kat": "sport"
+   }
+  ],
+  "1810062": [
+   {
+    "ic": "sparkle",
+    "t": "Wizyty premiera Witosa",
+    "o": "W 1932 i 1933 r. Rakszawę odwiedził Wincenty Witos, który był premierem w 1923 i 1926 r.",
+    "src": "https://pl.wikipedia.org/wiki/Rakszawa",
+    "kat": "ludzie"
+   }
+  ],
+  "1811042": [
+   {
+    "ic": "sparkle",
+    "t": "Olbrzymia kopia Bitwy pod Grunwaldem",
+    "o": "W 2010 r., w 600. rocznicę Grunwaldu, w Gawłuszowicach odsłonięto płaskorzeźbę o wymiarach 10,2 na 4,7 m. To kopia obrazu Matejki, wykonana przez Jana Papina.",
+    "src": "https://pl.wikipedia.org/wiki/Gawłuszowice",
+    "kat": "kultura"
+   },
+   {
+    "ic": "waves",
+    "t": "Kościół zabrała rzeka",
+    "o": "W XVII w. wody Wisłoki zabrały miejsce, w którym stał kościół parafialny Gawłuszowic. Dziś stoi tam figura Matki Boskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Gawłuszowice",
+    "kat": "legenda"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Wzmianka z 1215 roku",
+    "o": "Pierwsza wzmianka o Gawłuszowicach pochodzi z 1215 r. i jest jedną z najstarszych w powiecie mieleckim, starszą niż wzmianka o Mielcu z 1229 r.",
+    "src": "https://pl.wikipedia.org/wiki/Gawłuszowice",
+    "kat": "historia"
+   }
+  ],
+  "1812022": [
+   {
+    "ic": "sparkle",
+    "t": "Smutki: legenda o uciekinierze i Batorym",
+    "o": "Według legendy pierwszy osadnik uciekł pańszczyźniany chłop, który założył smolarnię. W czasie polowania spotkał go Stefan Batory ze świtą, a chłop zasmucił się, że wróci do pana. Stąd nazwa przysiółka Smutki.",
+    "src": "https://pl.wikipedia.org/wiki/Jarocin_(województwo_podkarpackie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Majdan, czyli turecki plac wojskowy",
+    "o": "Nazwa Majdan Jarociński pochodzi od tureckiego słowa oznaczającego plac ćwiczeń wojskowych, które przeszło na obozowiska robotników leśnych. W okolicy Jarocina były pięć takich osad.",
+    "src": "https://pl.wikipedia.org/wiki/Jarocin_(województwo_podkarpackie)",
+    "kat": "historia"
+   }
+  ],
+  "1861011": [
+   {
+    "ic": "sparkle",
+    "t": "Miasto Szkła",
+    "o": "Krosno jest nazywane Miastem Szkła, bo przemysł szklarski to jeden z filarów jego gospodarki, obok tkackiego. W mieście działa Centrum Dziedzictwa Szkła.",
+    "src": "https://pl.wikipedia.org/wiki/Krosno",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "crane",
+    "t": "Herb pół orła, pół lwa od 1367 r.",
+    "o": "W 1367 r. Kazimierz Wielki nadał Krosnu tytuł Królewskiego Wolnego Miasta i herb przedstawiający pół orła i pół lwa na czerwonym polu.",
+    "src": "https://pl.wikipedia.org/wiki/Krosno",
+    "kat": "historia"
+   },
+   {
+    "ic": "drop",
+    "t": "Jedyna w Polsce szkoła naftowa",
+    "o": "W Krośnie działa Zespół Szkół Naftowo-Gazowniczych im. Ignacego Łukasiewicza, zwany Naftówką, czyli jedyna w Polsce szkoła naftowa.",
+    "src": "https://pl.wikipedia.org/wiki/Krosno",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Wielkie lotnisko trawiaste",
+    "o": "Krośnieńskie lotnisko, należące od 2008 r. do miasta, uchodzi za jedno z największych lotnisk trawiastych w Europie. W 2016 r. zbudowano tam asfaltową drogę startową.",
+    "src": "https://pl.wikipedia.org/wiki/Krosno",
+    "kat": "transport"
+   }
+  ],
+  "1804073": [
+   {
+    "ic": "house",
+    "t": "Drewniane domy z podcieniami",
+    "o": "W Pruchniku zachowało się ok. 40 drewnianych domów, w większości z podcieniami, które były niegdyś jednocześnie mieszkaniem, warsztatem i sklepem. Najstarsze pochodzą z XVIII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Pruchnik",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto, które wróciło na mapę w 2011 r.",
+    "o": "Pruchnik lokowany w 1436 r. odzyskał prawa miejskie 1 stycznia 2011 r. Dziś układ jego rynku niemal nie zmienił się od czasów lokacji.",
+    "src": "https://pl.wikipedia.org/wiki/Pruchnik",
+    "kat": "historia"
+   }
+  ],
+  "1801032": [
+   {
+    "ic": "church",
+    "t": "Najstarsza cerkiew w Bieszczadach",
+    "o": "Cerkiew św. Mikołaja w Polanie jest najprawdopodobniej najstarszą cerkwią w polskich Bieszczadach. Należy do Szlaku Architektury Drewnianej.",
+    "src": "https://pl.wikipedia.org/wiki/Polana_(województwo_podkarpackie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "drop",
+    "t": "Jedno z najstarszych zagłębi naftowych świata",
+    "o": "Michniowiec uchodzi za jeden z najstarszych ośrodków górnictwa naftowego na świecie, a kopalnie ropy działały tu przed 1884 r. W Czarnej do dziś działa kopalnia.",
+    "src": "https://pl.wikipedia.org/wiki/Michniowiec",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "waves",
+    "t": "Wieś zalana przez Jezioro Solińskie",
+    "o": "W 1968 r. większa część Chrewtu została zalana przez wody Jeziora Solińskiego. Dziś to miejscowość turystyczna nad zatoką potoku Czarnego.",
+    "src": "https://pl.wikipedia.org/wiki/Chrewt",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Lipa, do której wejdzie kilku dorosłych",
+    "o": "W Polanie rośnie pomnikowa lipa przy ruinach kościoła, na tyle szeroka, że do jej środka może wejść kilku dorosłych ludzi.",
+    "src": "https://pl.wikipedia.org/wiki/Polana_(województwo_podkarpackie)",
+    "kat": "natura"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Wymiana granic w 1951 roku",
+    "o": "W 1951 r. do Polski włączono Michniowiec, Bystre i Lipie. Odcięło to Łopuszance jedyne połączenie drogowe ze Strzyłkami, siedzibą ówczesnego rejonu.",
+    "src": "https://pl.wikipedia.org/wiki/Michniowiec",
+    "kat": "historia"
+   }
+  ],
+  "1813082": [
+   {
+    "ic": "castle-turret",
+    "t": "Wioska Fantasy pod Przemyślem",
+    "o": "Od 2010 r. w Kuńkowcach powstaje Wioska Fantasy, zbudowana przez miłośników fantastyki na wzór drewnianego grodu warownego. Są tam fort z kasztelem, chaty, karczma, kuźnia, palisady i wieże.",
+    "src": "https://pl.wikipedia.org/wiki/Kuńkowce",
+    "kat": "kultura"
+   },
+   {
+    "ic": "book-open",
+    "t": "Autor pieśni Czarny krzyżyk",
+    "o": "W Nehrybce urodził się w 1831 r. Bruno Bielawski, poeta, autor wiersza Czarny krzyżyk, znanego jako pieśń powstania styczniowego. We wsi działa też prywatne obserwatorium astronomiczne im. Heweliusza.",
+    "src": "https://pl.wikipedia.org/wiki/Nehrybka",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "ruler",
+    "t": "Fort Twierdzy Przemyśl w Kuńkowcach",
+    "o": "Na terenie Kuńkowiec stoi Fort W VIII Łętownia, jeden z fortów dawnej Twierdzy Przemyśl. W Ujkowicach zachowały się z kolei forty z czasów I wojny światowej.",
+    "src": "https://pl.wikipedia.org/wiki/Kuńkowce",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Zapomniany poeta i podróżnik z Hermanowic",
+    "o": "W Hermanowicach urodził się w 1814 r. Bogusz Stęczyński, dziś zapomniany poeta, rysownik, podróżnik i krajoznawca.",
+    "src": "https://pl.wikipedia.org/wiki/Hermanowice",
+    "kat": "ludzie"
+   }
+  ],
+  "1816042": [
+   {
+    "ic": "stamp",
+    "t": "Minister skarbu z Zabratówki",
+    "o": "W Zabratówce urodził się Emil Wąsacz, minister skarbu państwa w rządzie Jerzego Buzka.",
+    "src": "https://pl.wikipedia.org/wiki/Zabratówka",
+    "kat": "ludzie"
+   }
+  ],
+  "1819052": [
+   {
+    "ic": "sparkle",
+    "t": "Dwór, w którym bywali Czapski i Malczewski",
+    "o": "W latach 30. XX w. rodzina Mycielskich z Wiśniowej gościła w majątku artystów, m.in. Jana Cybisa, Józefa Czapskiego, Leona Chwistka, Jacka Malczewskiego i Józefa Mehoffera. Owocem pobytów były obrazy okolicy.",
+    "src": "https://pl.wikipedia.org/wiki/Wiśniowa_(powiat_strzyżowski)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "heart",
+    "t": "Sprawiedliwi z Markuszowej",
+    "o": "Rodzina Niedzielów z Markuszowej ukrywała w czasie okupacji rodziny żydowskie Schmidtów i Weitzów. W 1993 r. Jad Waszem przyznał im tytuł Sprawiedliwych wśród Narodów Świata.",
+    "src": "https://pl.wikipedia.org/wiki/Markuszowa",
+    "kat": "ludzie"
+   }
+  ],
+  "1810042": [
+   {
+    "ic": "sparkle",
+    "t": "Tu podpisano Deklarację Praw Młodego Pokolenia",
+    "o": "W 1936 r. w domu działacza Wici Władysława Możdżenia w Kraczkowej podpisano Deklarację Praw Młodego Pokolenia. Wieś była prężnym ośrodkiem ruchu ludowego w Galicji.",
+    "src": "https://pl.wikipedia.org/wiki/Kraczkowa",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Albigowa i niemiecki wójt Helwig",
+    "o": "Albigowę lokowano w XIV w. na prawie magdeburskim. Dawne nazwy (Helwigau, Halwygowa) pochodzą prawdopodobnie od pierwszego wójta Helwiga, a nazwisko Inglot od Engelhardta.",
+    "src": "https://pl.wikipedia.org/wiki/Albigowa",
+    "kat": "legenda"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Stadnina koni arabskich",
+    "o": "Po wojnie w dawnych dobrach hrabiego Romana Potockiego w Albigowej mieściła się państwowa stadnina koni arabskich. Dziś działa tam reaktywowana stadnina Bask.",
+    "src": "https://pl.wikipedia.org/wiki/Albigowa",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "student",
+    "t": "Rodzice okupowali szkołę o gimnazjum",
+    "o": "W 1999 r. mieszkańcy Handzlówki protestowali przeciw decyzji gminy i okupowali szkołę od 22 maja do 10 czerwca. Wywalczyli oddział gimnazjum we wsi.",
+    "src": "https://pl.wikipedia.org/wiki/Handzlówka",
+    "kat": "historia"
+   }
+  ],
+  "1807012": [
+   {
+    "ic": "drop",
+    "t": "Pierwsza na świecie kopalnia ropy",
+    "o": "Kopalnia w Bóbrce, założona w 1854 r. przez Ignacego Łukasiewicza, Tytusa Trzecieskiego i Karola Klobassę, jest uznawana za pierwszą na świecie kopalnię ropy naftowej. Działa do dziś, a od 2018 r. jest pomnikiem historii.",
+    "src": "https://pl.wikipedia.org/wiki/Kopalnia_ropy_naftowej_w_Bóbrce",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "shovel",
+    "t": "Szyb Janina nadal wydobywa ropę",
+    "o": "Ręcznie kopaną kopankę Janinę pogłębiono wiertnicą ręczną do 156 m. Do dziś jest eksploatowana. W latach 1854-1880 wydrążono w Bóbrce ręcznie ponad 60 szybów.",
+    "src": "https://pl.wikipedia.org/wiki/Kopalnia_ropy_naftowej_w_Bóbrce",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "waves",
+    "t": "Zręcin, czyli Mała Wenecja",
+    "o": "Leżący w dolinie Jasiołki Zręcin był do początku XX wieku nazywany Małą Wenecją.",
+    "src": "https://pl.wikipedia.org/wiki/Zręcin",
+    "kat": "legenda"
+   },
+   {
+    "ic": "books",
+    "t": "Pierwszy w Europie skansen naftowy",
+    "o": "Muzeum w Bóbrce, założone przez inż. Adama Hoszowskiego, jest pierwszym w Europie skansenem naftowym. Zgromadzono tu m.in. kolekcję lamp naftowych i wiertnice z XIX w.",
+    "src": "https://pl.wikipedia.org/wiki/Kopalnia_ropy_naftowej_w_Bóbrce",
+    "kat": "kultura"
+   }
+  ],
+  "1805112": [
+   {
+    "ic": "palette",
+    "t": "Malowidła Witkacego w dworze",
+    "o": "W dworze Pilińskich w Tarnowcu znajdują się malowidła ścienne Witkacego. Gościła tu elita kultury okresu Młodej Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnowiec_(województwo_podkarpackie)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Dwór oświeceniowego geografa z teatrem",
+    "o": "Ewaryst Andrzej Kuropatnicki, geograf i heraldyk, uczynił ze swojego dworu w Tarnowcu ważny ośrodek oświecenia w Galicji. Wystawiano w nim sztuki teatralne. Zmarł tu w 1788 r. i został pochowany w miejscowym kościele.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnowiec_(województwo_podkarpackie)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "flame",
+    "t": "Zaplecze konfederacji barskiej",
+    "o": "Tarnowiec był główną bazą zaopatrzeniową oddziałów konfederacji barskiej. Gromadzono tu żywność, paszę, mundury i konie, a w okolicznych dworach gościł m.in. Kazimierz Pułaski.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnowiec_(województwo_podkarpackie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Huta Szkła Tarnowiec",
+    "o": "W 1975 r. w Tarnowcu utworzono Hutę Szkła, która działała do 2012 r.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnowiec_(województwo_podkarpackie)",
+    "kat": "gospodarka"
+   }
+  ],
+  "1804102": [
+   {
+    "ic": "stamp",
+    "t": "Dar Jagiełły za pomoc w objęciu tronu",
+    "o": "W 1387 r. Władysław Jagiełło ofiarował Janowi z Tarnowa za zasługi we wprowadzeniu go na polski tron miasto Jarosław z zamkiem i okolicznymi wsiami, wśród których była Roźwienica.",
+    "src": "https://pl.wikipedia.org/wiki/Roźwienica",
+    "kat": "historia"
+   },
+   {
+    "ic": "house",
+    "t": "Urząd gminy w pałacu z parkiem",
+    "o": "Dawny pałac w Roźwienicy z końca XIX w., odrestaurowany w latach 1975-1980, jest dziś siedzibą urzędu gminy. Park wokół ma m.in. platany, orzechy czarne i cyprysiki.",
+    "src": "https://pl.wikipedia.org/wiki/Roźwienica",
+    "kat": "zabytki"
+   }
+  ],
+  "1812032": [
+   {
+    "ic": "church",
+    "t": "Jedyne w Polsce muzeum Chrystusa Frasobliwego",
+    "o": "Muzeum w Jeżowem jest jedyną placówką w Polsce ze zbiorami o tej tematyce. Większość eksponatów zgromadził ks. Ludwik Bielawski, proboszcz w latach 1958-1994, a muzeum mieści się w najstarszym murowanym budynku gminy.",
+    "src": "https://pl.wikipedia.org/wiki/Muzeum_Chrystusa_Frasobliwego_w_Jeżowem",
+    "kat": "kultura"
+   },
+   {
+    "ic": "barbell",
+    "t": "Oszczepniczka z rekordem świata weteranów",
+    "o": "Genowefa Patla z Jeżowego była olimpijką z Barcelony (1992) i 14-krotną mistrzynią Polski w rzucie oszczepem. Ma też rekord świata weteranek w kategorii +50 lat.",
+    "src": "https://pl.wikipedia.org/wiki/Genowefa_Patla",
+    "kat": "sport"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Mistrzyni Europy z Jeżowego",
+    "o": "Anna Wielgosz, absolwentka jeżowskiego liceum, jest halową mistrzynią Europy w biegu na 800 m z 2025 r. i brązową medalistką ME z Monachium z 2022 r.",
+    "src": "https://pl.wikipedia.org/wiki/Anna_Wielgosz",
+    "kat": "sport"
+   }
+  ],
+  "1811083": [
+   {
+    "ic": "sparkle",
+    "t": "Ździar, który stał się Zdziarcem",
+    "o": "Nazwa wsi Zdziarzec pochodzi od słowa ździar, ale dla mieszkańców było ono zbyt trudne do wymawiania i przekształciło się w Zdziarzec.",
+    "src": "https://pl.wikipedia.org/wiki/Zdziarzec",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół fundacji rycerza maltańskiego",
+    "o": "Według przekazów nieznany z nazwiska rycerz maltański miał wybudować w Zdziarcu drewniany kościół św. Marcina i hojnie go wyposażyć. Samodzielna parafia powstała w 1350 r.",
+    "src": "https://pl.wikipedia.org/wiki/Zdziarzec",
+    "kat": "legenda"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Radomyśl dostał przydomek Wielki w 1907 r.",
+    "o": "Radomyśl, lokowany w 1581 r. przez Mikołaja Firleja, nazywał się tak do 1906 r. Od 1 stycznia 1907 r. nosi nazwę Radomyśl Wielki.",
+    "src": "https://pl.wikipedia.org/wiki/Radomyśl_Wielki",
+    "kat": "historia"
+   }
+  ],
+  "1804082": [
+   {
+    "ic": "book-open",
+    "t": "Wincenty Pol pisał w folwarku w Skołoszowie",
+    "o": "W listopadzie 1860 r. poeta Wincenty Pol przeniósł się do folwarku w Skołoszowie. Tam kończył poemat Pacholę hetmańskie i zaczął Pieśń o domu naszym.",
+    "src": "https://pl.wikipedia.org/wiki/Skołoszów",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "train",
+    "t": "Stacja Radymno stoi w Skołoszowie",
+    "o": "Linię kolejową przeprowadzono w 1860 r. przez Skołoszów. Niewielka stacja, krótko będąca końcową stacją linii, dostała jednak nazwę Radymno.",
+    "src": "https://pl.wikipedia.org/wiki/Skołoszów",
+    "kat": "transport"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Twierdza, która nie powstała",
+    "o": "Na przełomie lat 60. i 70. XIX w. Austriacy rozważali budowę twierdzy w Radymnie zamiast w Przemyślu. Zdecydowali się tylko na umocnienia przyczółka mostowego, m.in. w Michałówce, oraz koszary w Skołoszowie.",
+    "src": "https://pl.wikipedia.org/wiki/Radymno",
+    "kat": "historia"
+   }
+  ],
+  "1814082": [
+   {
+    "ic": "sparkle",
+    "t": "Gniewko, syn drwala",
+    "o": "Według miejscowej legendy w XIII w. niewielką osadę założył syn drwala Gniewko, od którego imienia wzięła nazwę Gniewczyna.",
+    "src": "https://pl.wikipedia.org/wiki/Gniewczyna_Łańcucka",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Kościół na kopcu usypanym przez Tatarów",
+    "o": "W 1498 r. Tatarzy usypali w Gniewczynie kopiec, na którym później zbudowano kościół. W 1624 r. kolejny najazd tatarski zniszczył świątynię.",
+    "src": "https://pl.wikipedia.org/wiki/Gniewczyna_Łańcucka",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Tu urodził się generał Antoni Chruściel",
+    "o": "W Gniewczynie Łańcuckiej urodzili się Feliks Młynarski (1884) i gen. Antoni Chruściel (1895).",
+    "src": "https://pl.wikipedia.org/wiki/Gniewczyna_Łańcucka",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "waves",
+    "t": "Port rzeczny na Wisłoku",
+    "o": "Już w 1669 r. w Tryńczy istniał port rzeczny na Wisłoku, którym kierowano na handel produkty z miejscowego folwarku.",
+    "src": "https://pl.wikipedia.org/wiki/Tryńcza",
+    "kat": "transport"
+   }
+  ],
+  "1803042": [
+   {
+    "ic": "sparkle",
+    "t": "Poligon SS, na którym testowano V-1 i V-2",
+    "o": "Od 1940 r. Pustków-Osiedle był ośrodkiem rozległego poligonu SS Heidelager, na którym testowano broń rakietową V-1 i V-2. Do poligonu przylegał obóz, w którym zginęło ok. 15 tysięcy więźniów.",
+    "src": "https://pl.wikipedia.org/wiki/Pustków_(województwo_podkarpackie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Fabryka w lesie z czasów COP",
+    "o": "W 1937 r. w lesie koło Pustkowa uruchomiono w ramach Centralnego Okręgu Przemysłowego fabrykę tworzyw sztucznych Lignoza, produkującą też amunicję. Dla robotników zbudowano bloki, co nadało osiedlu miejski charakter.",
+    "src": "https://pl.wikipedia.org/wiki/Pustków_(województwo_podkarpackie)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "drop",
+    "t": "Uzdrowisko, które wróciło po 74 latach",
+    "o": "Latoszyn miał zakład leczniczy od 1932 r., zniszczony w latach 1944-1945. Lecznictwo wznowiono w 2018 r., a w 2022 r. miejscowość uzyskała status uzdrowiska. Przed wojną leczono tu choroby reumatyczne kąpielami siarczanymi i okładami borowinowymi.",
+    "src": "https://pl.wikipedia.org/wiki/Latoszyn",
+    "kat": "natura"
+   }
+  ],
+  "1810032": [
+   {
+    "ic": "cooking-pot",
+    "t": "120 warsztatów garncarskich w jednej wsi",
+    "o": "Na przełomie XIX i XX w. w Medyni Głogowskiej działało ok. 120 warsztatów garncarskich, bo miejscowa glina była wysokiej jakości. Dziś w Zagrodzie Garncarskiej odbywają się warsztaty.",
+    "src": "https://pl.wikipedia.org/wiki/Medynia_Głogowska",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Krzemienica od krzemienia dla kupców",
+    "o": "Według legendy w pradawnych czasach kupcy zahaczali o Krzemienicę, żeby zdobyć krzemień do zapalania ognia. Wieś leżała na szlaku z Rusi Czerwonej przez Sandomierz do Krakowa.",
+    "src": "https://pl.wikipedia.org/wiki/Krzemienica_(powiat_łańcucki)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Pogwizdów, czyli pod Wisłokiem",
+    "o": "Pierwsi osadnicy z Mazowsza założyli nad Wisłokiem osadę Pogwisłów, dzisiejszy Pogwizdów. Nazwę Medynia nadano prawdopodobnie na pamiątkę opuszczonej wsi Medyny na Mazowszu.",
+    "src": "https://pl.wikipedia.org/wiki/Pogwizdów_(województwo_podkarpackie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Siatkarka z Krzemienicy",
+    "o": "W Krzemienicy urodziła się w 1990 r. siatkarka Sylwia Pelc.",
+    "src": "https://pl.wikipedia.org/wiki/Krzemienica_(powiat_łańcucki)",
+    "kat": "sport"
+   }
+  ],
+  "1803032": [
+   {
+    "ic": "graduation-cap",
+    "t": "Językoznawca i prezes Cracovii z Czarnej",
+    "o": "W Czarnej urodził się Jan Michał Rozwadowski, językoznawca, profesor UJ, prezes Polskiej Akademii Umiejętności i Klubu Sportowego Cracovia.",
+    "src": "https://pl.wikipedia.org/wiki/Czarna_(powiat_dębicki)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Dowódca obwodu z Głowaczowej",
+    "o": "W Głowaczowej urodził się Kazimierz Krzyżak, podpułkownik artylerii, inżynier, a w powstaniu warszawskim dowódca Obwodu Warszawa-Powiat.",
+    "src": "https://pl.wikipedia.org/wiki/Głowaczowa",
+    "kat": "ludzie"
+   }
   ]
  }
 }
