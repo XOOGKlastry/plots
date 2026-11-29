@@ -16202,6 +16202,820 @@
     "src": "https://pl.wikipedia.org/wiki/Pakość",
     "kat": "historia"
    }
+  ],
+  "0615033": [
+   {
+    "ic": "flame",
+    "t": "Nazwa od trującego ciemiernika",
+    "o": "Czemiernikami nazywano ludzi, którzy wyrabiali truciznę z rośliny ciemiernik, obficie rosnącej tu dawniej. Od tej profesji wzięła się nazwa miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Czemierniki",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Rezydencja prymasa Firleja",
+    "o": "Henryk Firlej zbudował tu w latach 1603-1612 renesansową willę włoską z bastionami i sprowadził ogrodników z Flandrii. Ogrody uchodziły za jedne z najpiękniejszych w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Czemierniki",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "crane",
+    "t": "Król Waza uciekał tu przed zarazą",
+    "o": "Od października 1625 do stycznia 1626 w rezydencji Firleja schronił się Zygmunt III Waza z rodziną i dworem. Uciekał przed zarazą panującą w Krakowie.",
+    "src": "https://pl.wikipedia.org/wiki/Czemierniki",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto, które odzyskało prawa",
+    "o": "Czemierniki straciły prawa miejskie w 1870 roku i wróciły do grona miast dopiero 1 stycznia 2024 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Czemierniki",
+    "kat": "historia"
+   }
+  ],
+  "0601113": [
+   {
+    "ic": "map-pin",
+    "t": "Rynek w kształcie trójkąta",
+    "o": "Główny plac Piszczaca ma nietypowy trójkątny zarys. Przez miasto biegł w średniowieczu Szlak Jagielloński.",
+    "src": "https://pl.wikipedia.org/wiki/Piszczac",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Magistrala Berlin-Moskwa",
+    "o": "Przez gminę przebiega najważniejszy szlak kolejowy Europy, magistrala Berlin-Moskwa, ze stacjami Chotyłów i Dobrynka. Szeroki tor łączy ją z koleją na Białorusi.",
+    "src": "https://pl.wikipedia.org/wiki/Piszczac",
+    "kat": "transport"
+   },
+   {
+    "ic": "coins",
+    "t": "Składy zboża dla Brześcia",
+    "o": "Dawny Piszczac był ośrodkiem administracji królewskiej z dużymi składami zbożowymi. Miał prawo do sześciu jarmarków w roku.",
+    "src": "https://pl.wikipedia.org/wiki/Piszczac",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "users",
+    "t": "Argentyńczyk z Piszczaca",
+    "o": "Z Piszczaca pochodził Jakub Aleksandrowicz ps. Argentyńczyk, uczestnik walk w Hiszpanii i dowódca oddziału partyzanckiego. Po wojnie nazwano jego imieniem plac w mieście.",
+    "src": "https://pl.wikipedia.org/wiki/Piszczac",
+    "kat": "ludzie"
+   }
+  ],
+  "0602143": [
+   {
+    "ic": "sparkle",
+    "t": "Największe jarmarki konne w Królestwie",
+    "o": "Według relacji z 1902 roku Turobin słynął z jednych z największych w Królestwie Kongresowym jarmarków na konie. Wyrabiano tu też kożuchy.",
+    "src": "https://pl.wikipedia.org/wiki/Turobin",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "book-open",
+    "t": "Zbór braci polskich",
+    "o": "W latach 1581-1596 działał tu zbór braci polskich ze szkołą. Wypędzono ich stąd ostatecznie w 1630 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Turobin",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Miasto Ordynacji Zamojskiej",
+    "o": "W 1596 roku kanclerz Jan Zamoyski kupił włość turobińską i włączył ją do swojej Ordynacji. Rynek miasta ma wymiary 100 na 110 metrów.",
+    "src": "https://pl.wikipedia.org/wiki/Turobin",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Nazwa od tura",
+    "o": "Nazwa miasta pochodzi od osobowego imienia Turoba, a to od wyrazu tur.",
+    "src": "https://pl.wikipedia.org/wiki/Turobin",
+    "kat": "legenda"
+   }
+  ],
+  "0611021": [
+   {
+    "ic": "flame",
+    "t": "Pierwsza wygrana powstania listopadowego",
+    "o": "14 lutego 1831 roku pod Stoczkiem wojska gen. Dwernickiego rozgromiły korpus gen. Geismara. Była to pierwsza zwycięska bitwa powstania listopadowego.",
+    "src": "https://pl.wikipedia.org/wiki/Stoczek_Łukowski",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wola Poznańska i Sebastianowo",
+    "o": "W XV wieku miejscowość nazywała się Wola Poznańska, bo należała do biskupów poznańskich. Obecna nazwa pochodzi od słowa stoczek, czyli potok spływający po stromym zboczu.",
+    "src": "https://pl.wikipedia.org/wiki/Stoczek_Łukowski",
+    "kat": "legenda"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Najmniejsza gmina województwa",
+    "o": "Stoczek Łukowski jest najmniejszą terytorialnie gminą województwa lubelskiego i najrzadziej zaludnioną gminą miejską w regionie.",
+    "src": "https://pl.wikipedia.org/wiki/Stoczek_Łukowski",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "coins",
+    "t": "Targi koni znane w Europie",
+    "o": "W dwudziestoleciu międzywojennym odbywały się tu największe w Polsce targi końskie prowadzone przez żydowskich kupców.",
+    "src": "https://pl.wikipedia.org/wiki/Stoczek_Łukowski",
+    "kat": "gospodarka"
+   }
+  ],
+  "0614053": [
+   {
+    "ic": "map-trifold",
+    "t": "Pierwsza droga bita w województwie",
+    "o": "Droga z Końskowoli do Puław, wybrukowana za Czartoryskich, była pierwszą drogą bitą w całym województwie lubelskim.",
+    "src": "https://pl.wikipedia.org/wiki/Końskowola",
+    "kat": "transport"
+   },
+   {
+    "ic": "church",
+    "t": "Unikatowy grobowiec Vanitas",
+    "o": "W kościele św. Andrzeja Apostoła stoi unikatowy w skali kraju pomnik grobowy Vanitas, czyli Marność Życia. Są tam też dzieła Tylmana z Gameren.",
+    "src": "https://pl.wikipedia.org/wiki/Końskowola",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Fotografka z Końskowoli",
+    "o": "W Końskowoli urodziła się Julia Pirotte, belgijska fotograf. Urodził się tu też medalier Władysław Oleszczyński.",
+    "src": "https://pl.wikipedia.org/wiki/Końskowola",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "shovel",
+    "t": "Szukano soli w Końskowoli",
+    "o": "W 1777 roku w dobrach Czartoryskich podjęto kilkumiesięczne, ale bezskuteczne poszukiwania pokładów soli.",
+    "src": "https://pl.wikipedia.org/wiki/Końskowola",
+    "kat": "historia"
+   }
+  ],
+  "0613032": [
+   {
+    "ic": "tree",
+    "t": "Rezerwat Czarny Las",
+    "o": "W gminie Milanów chroniony jest rezerwat Czarny Las, fragment wielogatunkowego lasu mieszanego pochodzenia naturalnego z rzadkimi gatunkami roślin w runie.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Milanów",
+    "kat": "natura"
+   },
+   {
+    "ic": "church",
+    "t": "Cerkiew w Rudnie",
+    "o": "W Rudnie unicka cerkiew z lat 1814-1816 służyła potem prawosławnym, a od 1919 roku jest kościołem rzymskokatolickim. Wpisano ją do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Rudno_(powiat_parczewski)",
+    "kat": "zabytki"
+   }
+  ],
+  "0614032": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Firlejów nad Wisłą",
+    "o": "Zamek w Janowcu zbudowali w I połowie XVI wieku Mikołaj i Piotr Firlejowie. Dziś jest oddziałem Muzeum Nadwiślańskiego w Kazimierzu Dolnym.",
+    "src": "https://pl.wikipedia.org/wiki/Janowiec_(województwo_lubelskie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Dawniej Serokomla",
+    "o": "Miejscowość w 1325 roku występowała w kronikach jako Serokomla. Nazwę zmieniono na Janowiec w 1537 roku, na pamiątkę dawnych właścicieli, a wtedy też dostała prawa miejskie.",
+    "src": "https://pl.wikipedia.org/wiki/Janowiec_(województwo_lubelskie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "waves",
+    "t": "Prom do Kazimierza Dolnego",
+    "o": "Janowiec leży przy ujściu Plewki do Wisły i jest połączony z Kazimierzem Dolnym przeprawą promową. Wieś współorganizuje festiwal filmu i sztuki Dwa Brzegi.",
+    "src": "https://pl.wikipedia.org/wiki/Janowiec_(województwo_lubelskie)",
+    "kat": "transport"
+   }
+  ],
+  "0614092": [
+   {
+    "ic": "mask-happy",
+    "t": "Konfederacja gołąbska",
+    "o": "W Gołębiu 16 października 1672 roku zawiązała się tzw. konfederacja gołąbska. W 1656 roku stoczył tu bitwę ze Szwedami Stefan Czarniecki.",
+    "src": "https://pl.wikipedia.org/wiki/Gołąb_(powiat_puławski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "bicycle",
+    "t": "Muzeum Nietypowych Rowerów",
+    "o": "W Gołębiu nad Wisłą działa Muzeum Nietypowych Rowerów. Stoi tu też domek loretański, kopia kaplicy z Loreto, zbudowany w latach 1634-1642.",
+    "src": "https://pl.wikipedia.org/wiki/Gołąb_(powiat_puławski)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Lotnisko w Gołębiu",
+    "o": "Wieś Bonów wysiedlono w 1936 roku pod budowę poligonu szkoły lotniczej w Dęblinie. Na początku września 1939 Niemcy zbombardowali lotnisko w Gołębiu.",
+    "src": "https://pl.wikipedia.org/wiki/Gołąb_(powiat_puławski)",
+    "kat": "historia"
+   }
+  ],
+  "0607023": [
+   {
+    "ic": "heart",
+    "t": "Miasto nazwane na cześć żony",
+    "o": "W 1761 roku Antoni Jabłonowski nadał miastu Rachów nazwę Annopol, na cześć swojej żony Anny. Nowa nazwa przyjmowała się bardzo długo, a w spisach wciąż pojawiał się Rachów.",
+    "src": "https://pl.wikipedia.org/wiki/Annopol",
+    "kat": "legenda"
+   },
+   {
+    "ic": "waves",
+    "t": "Port rzeczny na Wiśle",
+    "o": "W XVII i XVIII wieku powstał tu port rzeczny na Wiśle i właściciele wykorzystali to, lokując miasto.",
+    "src": "https://pl.wikipedia.org/wiki/Annopol",
+    "kat": "transport"
+   },
+   {
+    "ic": "flame",
+    "t": "Bój pod Annopolem w 1914",
+    "o": "W sierpniu 1914 roku pod Annopolem przeprawiły się przez Wisłę oddziały Legionów Polskich i 12 Dywizji Piechoty armii austriackiej. 23 sierpnia stoczyły tu bój z Rosjanami.",
+    "src": "https://pl.wikipedia.org/wiki/Annopol",
+    "kat": "historia"
+   }
+  ],
+  "0606032": [
+   {
+    "ic": "map-pin",
+    "t": "Siedziba w nieistniejącej wsi",
+    "o": "Oficjalna siedziba gminy Gorzków to Gorzków, choć taka miejscowość nie istnieje. Urząd mieści się we wsi Gorzków-Osada.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Gorzków",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "users",
+    "t": "Właściciel Gorzkowa pierwszym prymasem",
+    "o": "Pierwszym prywatnym właścicielem Gorzkowa był Mikołaj Trąba, arcybiskup gnieźnieński i pierwszy prymas Polski w latach 1416-1422.",
+    "src": "https://pl.wikipedia.org/wiki/Gorzków-Osada",
+    "kat": "ludzie"
+   }
+  ],
+  "0608082": [
+   {
+    "ic": "sparkle",
+    "t": "Majątek przegrany w karty",
+    "o": "Ignacy Potocki przegrał w karty majątek w Michowie. Miejscowość była kiedyś miastem lokowanym w 1531 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Michów_(województwo_lubelskie)",
+    "kat": "legenda"
+   }
+  ],
+  "0608112": [
+   {
+    "ic": "map-pin",
+    "t": "Gmina o trzech nazwach",
+    "o": "Gmina Ostrówek w XIX wieku nazywała się Luszawa, w latach 1948-1954 Leszkowice, a Ostrówek reaktywowano dopiero w 1973 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Ostrówek_(gmina_w_województwie_lubelskim)",
+    "kat": "historia"
+   },
+   {
+    "ic": "waves",
+    "t": "Stalowy most nad Wieprzem",
+    "o": "W Leszkowicach nad Wieprzem stoi stalowy most z drewnianą nawierzchnią o długości prawie 42 metrów.",
+    "src": "https://pl.wikipedia.org/wiki/Leszkowice_(województwo_lubelskie)",
+    "kat": "transport"
+   }
+  ],
+  "0606092": [
+   {
+    "ic": "plant",
+    "t": "Region chmielu",
+    "o": "Wieś Rudnik jest typowo rolnicza, a dawniej jej podstawową uprawą był chmiel, z którego słynął cały region krasnostawski.",
+    "src": "https://pl.wikipedia.org/wiki/Rudnik_(gmina_Rudnik)",
+    "kat": "gospodarka"
+   }
+  ],
+  "0662011": [
+   {
+    "ic": "mountains",
+    "t": "Jedyne w Europie podziemia kredowe",
+    "o": "Chełm słynie z podziemi kredowych, których początki sięgają XIII wieku. Mieszkańcy drążyli je w celach obronnych, a łączna długość korytarzy może sięgać 60 km.",
+    "src": "https://pl.wikipedia.org/wiki/Chełm",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Duch Bielucha",
+    "o": "Legenda mówi, że podziemiami opiekuje się Duch Bieluch, strażnik ukrytych skarbów. To duch białego niedźwiedzia z herbu Chełma.",
+    "src": "https://pl.wikipedia.org/wiki/Chełm",
+    "kat": "legenda"
+   },
+   {
+    "ic": "buildings",
+    "t": "Modernistyczne Nowe Miasto",
+    "o": "W latach 1926-1939 założono tu dzielnicę Nowe Miasto na 432 ha, ponad siedem razy większą niż dotychczasowe miasto. To jedna z największych inwestycji niepodległej Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Chełm",
+    "kat": "historia"
+   },
+   {
+    "ic": "book-open",
+    "t": "Mędrcy z Chełma",
+    "o": "Chełmscy Mędrcy to śmieszni bohaterowie opowiadań i sztuk Isaaca Bashevisa Singera, laureata literackiego Nobla. Oparł je na tradycji żydowskich anegdot o Chełmie.",
+    "src": "https://pl.wikipedia.org/wiki/Chełm",
+    "kat": "kultura"
+   }
+  ],
+  "0601021": [
+   {
+    "ic": "heart",
+    "t": "Miasto nazwane od Teresy",
+    "o": "Kasztelan wileński Józef Bogusław Słuszka nadał nowo utworzonemu miastu nazwę Terespol, aby uhonorować swoją żonę Teresę.",
+    "src": "https://pl.wikipedia.org/wiki/Terespol",
+    "kat": "legenda"
+   },
+   {
+    "ic": "train",
+    "t": "Największa stacja przeładunkowa w Europie",
+    "o": "Przy Terespolu leży kolejowy węzeł Małaszewicze, dziś największa stacja przeładunkowa w Europie. Otwarto go 14 grudnia 1949 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Terespol",
+    "kat": "transport"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Sławne terespolskie ogórki",
+    "o": "W Terespolu działał zakład przetwórstwa owoców i warzyw, który produkował m.in. sławne terespolskie ogórki. Upadł pod koniec lat 90.",
+    "src": "https://pl.wikipedia.org/wiki/Terespol",
+    "kat": "gospodarka"
+   }
+  ],
+  "0601032": [
+   {
+    "ic": "map-trifold",
+    "t": "Największa gmina wiejska regionu",
+    "o": "Gmina Biała Podlaska jest największą terytorialnie gminą wiejską województwa lubelskiego i ma ponad 324 km kwadratowych.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Biała_Podlaska",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "users",
+    "t": "Generał i kapelan powstania",
+    "o": "W Dokudowie urodził się ks. Stanisław Brzóska, generał i naczelny kapelan województwa podlaskiego w powstaniu styczniowym. Dokudów był dawniej miastem.",
+    "src": "https://pl.wikipedia.org/wiki/Dokudów_Pierwszy",
+    "kat": "ludzie"
+   }
+  ],
+  "0601182": [
+   {
+    "ic": "flame",
+    "t": "Miasto spalone w 90 procentach",
+    "o": "Podczas I wojny światowej spalono 90 procent Wisznic. Miasteczko należało wcześniej do Sapiehów, a wielkie pożary nawiedziły je w 1705 i 1836 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Wisznice",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Gmina dawniej Horodyszcze",
+    "o": "Do 1928 roku gmina nosiła nazwę Horodyszcze. Dziś jej siedzibą są Wisznice nad rzeką Zielawą.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Wisznice",
+    "kat": "historia"
+   }
+  ],
+  "0601142": [
+   {
+    "ic": "mask-happy",
+    "t": "Brodacze ze Sławatycz",
+    "o": "W trzy ostatnie dni roku młodzi mężczyźni przebierają się za brodaczy, w kapeluszach z wysokimi konstrukcjami z bibułkowych kwiatów, w kożuchach i słomianych spodniach. Zwyczaj wpisano w 2021 roku na krajową listę dziedzictwa niematerialnego.",
+    "src": "https://pl.wikipedia.org/wiki/Sławatycze",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Klasztor ikony św. Onufrego",
+    "o": "W Jabłecznej, gdzie wedle legendy zatrzymała się ikona św. Onufrego płynąca Bugiem, powstał klasztor prawosławny. Istniał już w XV wieku i jest jednym z sześciu męskich klasztorów prawosławnych w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Jabłeczna",
+    "kat": "legenda"
+   }
+  ],
+  "0601132": [
+   {
+    "ic": "stamp",
+    "t": "Miasto zamienione w gminę",
+    "o": "W 1870 roku Rossosz stracił prawa miejskie i został wiejską gminą w granicach dawnego miasta. Gminę reaktywowano dopiero 1 stycznia 1984 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Rossosz",
+    "kat": "historia"
+   }
+  ],
+  "0616011": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Szkoła Orląt",
+    "o": "W 1927 roku do Dęblina przeniesiono z Grudziądza Oficerską Szkołę Lotniczą zwaną Szkołą Orląt. Dziś mieści się tu Muzeum Sił Powietrznych, otwarte 1 kwietnia 2011 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Dęblin",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Iwanogród",
+    "o": "Po wybudowaniu w 1842 roku twierdzy miasto nosiło nazwę Iwanogród, na cześć Iwana Paskiewicza, namiestnika Królestwa Polskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Dęblin",
+    "kat": "historia"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Dęby i liny w nazwie",
+    "o": "Legenda głosi, że nazwa wzięła się stąd, że rosło tu wiele dębów, a w rzekach pływały ryby liny.",
+    "src": "https://pl.wikipedia.org/wiki/Dęblin",
+    "kat": "legenda"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Pałac teściów Dymitra Samozwańca",
+    "o": "W parku stoi zespół pałacowy. Córka właściciela Dęblina, Jerzego Mniszcha, Maryna Mniszchówna, była żoną cara Dymitra Samozwańca I.",
+    "src": "https://pl.wikipedia.org/wiki/Dęblin",
+    "kat": "ludzie"
+   }
+  ],
+  "0605032": [
+   {
+    "ic": "tree",
+    "t": "Torfowisko Kacze Błota",
+    "o": "W gminie Dzwola, na skraju Roztocza, znajduje się rezerwat leśno-torfowiskowy Kacze Błota o powierzchni 168 ha. Lasy zajmują ponad połowę gminy.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Dzwola",
+    "kat": "natura"
+   }
+  ],
+  "0606022": [
+   {
+    "ic": "book-open",
+    "t": "Ośrodek arian pod Krasnymstawem",
+    "o": "W połowie XVI wieku Fajsławice, Siedliska i Suchodoły stały się znaczącym ośrodkiem arianizmu. Drewniany kościół z 1757 roku stanął na tzw. Górce poariańskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Fajsławice",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Powstańcza bitwa 1863",
+    "o": "24 sierpnia 1863 roku pod Fajsławicami oddziały powstańców pod komendą gen. Heydenreicha ps. Kruk poniosły klęskę w boju z Rosjanami.",
+    "src": "https://pl.wikipedia.org/wiki/Fajsławice",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Gmina zostaje w powiecie",
+    "o": "Gmina miała w 2002 roku trafić do powiatu świdnickiego. Zostawiono ją w krasnostawskim m.in. dzięki podpisom 1238 mieszkańców.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Fajsławice",
+    "kat": "historia"
+   }
+  ],
+  "0615072": [
+   {
+    "ic": "sparkle",
+    "t": "Wsie Paskudy i Żyłki",
+    "o": "W gminie Ulan-Majorat leżą m.in. sołectwa o nietypowych nazwach Paskudy i Żyłki.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Ulan-Majorat",
+    "kat": "legenda"
+   }
+  ],
+  "0616032": [
+   {
+    "ic": "stamp",
+    "t": "Miasto do 1820 roku",
+    "o": "Nowodwór uzyskał lokację miejską w 1556 roku i miał prawa miejskie do 24 października 1820.",
+    "src": "https://pl.wikipedia.org/wiki/Nowodwór_(powiat_rycki)",
+    "kat": "historia"
+   }
+  ],
+  "0616052": [
+   {
+    "ic": "church",
+    "t": "Najstarszy budynek ziemi stężyckiej",
+    "o": "Gotycki kościół św. Marcina z 1434 roku to najstarszy budynek ziemi stężyckiej. Stężyca była miastem królewskim w latach 1330-1869.",
+    "src": "https://pl.wikipedia.org/wiki/Stężyca_(województwo_lubelskie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Skąd nazwa Stężyca",
+    "o": "Nazwa może pochodzić od słowa stężyć, czyli umocnić, bo miejscowość powstała wokół grodu strzegącego przeprawy na Wiśle.",
+    "src": "https://pl.wikipedia.org/wiki/Stężyca_(województwo_lubelskie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Fort Dęblina w gminie",
+    "o": "W Nadwiślance w gminie Stężyca zachowały się pozostałości fortu I Nadwiślanka, należącego do twierdzy Dęblin.",
+    "src": "https://pl.wikipedia.org/wiki/Dęblin",
+    "kat": "zabytki"
+   }
+  ],
+  "0618072": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek i lochy w Rachaniach",
+    "o": "W Rachaniach stoją pozostałości zamku z XVI lub XVII wieku, lochy zamkowe z XVII wieku, park i późnobarokowy pałac.",
+    "src": "https://pl.wikipedia.org/wiki/Rachanie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "tree",
+    "t": "Rezerwat Przecinka",
+    "o": "Na obszarze gminy chroniony jest rezerwat Przecinka ze starodrzewem bukowym i okazałymi, sędziwymi drzewami.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Rachanie",
+    "kat": "natura"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Pałac z teatrem w Wożuczynie",
+    "o": "Około 1739 roku Szkot Wilhelm Mier przebudował tu zamek na późnobarokowy pałac z teatrem i ogrodem włoskim. Spłonął w 1915 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Wożuczyn",
+    "kat": "zabytki"
+   }
+  ],
+  "0619052": [
+   {
+    "ic": "book-open",
+    "t": "Rej w Wereszczynie",
+    "o": "W Wereszczynie Mikołaj Rej miał rozległe dobra, otrzymane z posagiem żony. Bywał w domu Wereszczyńskich.",
+    "src": "https://pl.wikipedia.org/wiki/Wereszczyn",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "flame",
+    "t": "Bitwa pod Wytycznem",
+    "o": "1 października 1939 roku pod Wytycznem Korpus Ochrony Pogranicza walczył z Armią Czerwoną.",
+    "src": "https://pl.wikipedia.org/wiki/Wytyczno",
+    "kat": "historia"
+   }
+  ],
+  "0618011": [
+   {
+    "ic": "map-pin",
+    "t": "Dawniej Jelitów",
+    "o": "Osada założona przez Jana Zamoyskiego nazywała się od herbu Zamojskich Jelitem. W 1613 roku przemianowano ją na Tomaszów, na cześć syna Zamoyskiego, Tomasza.",
+    "src": "https://pl.wikipedia.org/wiki/Tomaszów_Lubelski",
+    "kat": "legenda"
+   },
+   {
+    "ic": "coins",
+    "t": "Prawo składowania soli",
+    "o": "Gdy w 1621 roku osada dostała prawa miejskie, Zygmunt III Waza nadał miastu ważny przywilej: prawo składowania soli. Ok. 1630 roku miało już prawie 4 tys. mieszkańców.",
+    "src": "https://pl.wikipedia.org/wiki/Tomaszów_Lubelski",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Fajans z Tomaszowa",
+    "o": "W latach 1794-1830 w Tomaszowie działała znana wytwórnia fajansów.",
+    "src": "https://pl.wikipedia.org/wiki/Tomaszów_Lubelski",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "stamp",
+    "t": "Łuk Zwycięstwa",
+    "o": "Odsłonięty w 2021 roku betonowy łuk o wysokości ponad sześciu metrów upamiętnia 100-lecie Bitwy Warszawskiej i pobytu Piłsudskiego w marcu 1921 roku. To jedyna taka budowla w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Tomaszów_Lubelski",
+    "kat": "zabytki"
+   }
+  ],
+  "0620082": [
+   {
+    "ic": "church",
+    "t": "Częstochowa Lubelszczyzny",
+    "o": "Radecznica z barokową bazyliką św. Antoniego i klasztorem bernardynów na Łysej Górze nazywana jest Częstochową Lubelszczyzny. Stoi tu też drewniana kaplica na wodzie z I połowy XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Radecznica",
+    "kat": "zabytki"
+   }
+  ],
+  "0610042": [
+   {
+    "ic": "factory",
+    "t": "Cukrownia w Milejowie-Osadzie",
+    "o": "W latach 1907-1935 działała tu cukrownia. W czasie II wojny światowej w jej budynkach Niemcy produkowali marmoladę i płatki kartoflane dla żołnierzy.",
+    "src": "https://pl.wikipedia.org/wiki/Milejów-Osada",
+    "kat": "gospodarka"
+   }
+  ],
+  "0610062": [
+   {
+    "ic": "graduation-cap",
+    "t": "Wakacje Marii Skłodowskiej",
+    "o": "Latem 1883 roku 16-letnia Marysia Skłodowska, późniejsza noblistka, spędzała wakacje w Zawieprzycach, w dworku stryja Ksawerego. Dziadek Skłodowskiej spoczywa w grobowcu w pobliskich Kijanach.",
+    "src": "https://pl.wikipedia.org/wiki/Zawieprzyce",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Kolumna za wyprawę wiedeńską",
+    "o": "Na kopcu przed wzgórzem zamkowym stoi toskańska kolumna, wotum właściciela Zawieprzyc Atanazego Miączyńskiego za szczęśliwy powrót z wyprawy wiedeńskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Zawieprzyce",
+    "kat": "zabytki"
+   }
+  ],
+  "0611102": [
+   {
+    "ic": "sparkle",
+    "t": "Ramzes, reproduktor stulecia",
+    "o": "Na rynku stoi płaskorzeźba konia rasy angloarabskiej Ramzesa z hodowli Marii Plater-Zyberk, nazwanego na pomniku reproduktorem stulecia.",
+    "src": "https://pl.wikipedia.org/wiki/Wojcieszków",
+    "kat": "sport"
+   },
+   {
+    "ic": "book-open",
+    "t": "Grób żony Sienkiewicza",
+    "o": "Na cmentarzu w Wojcieszkowie leży Maria z Babskich Sienkiewiczowa, trzecia żona Henryka Sienkiewicza.",
+    "src": "https://pl.wikipedia.org/wiki/Wojcieszków",
+    "kat": "ludzie"
+   }
+  ],
+  "0613012": [
+   {
+    "ic": "tree",
+    "t": "Rezerwaty starych dębów",
+    "o": "W gminie chronione są rezerwat Królowa Droga ze starodrzewem dębu szypułkowego oraz rezerwat Lasy Parczewskie, miejsce upamiętnione walkami partyzanckimi z II wojny światowej.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Dębowa_Kłoda",
+    "kat": "natura"
+   }
+  ],
+  "0602063": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Łada, dawny gród",
+    "o": "Zamek Goraj, zwany też Łada, był jednym z najstarszych na Zamojszczyźnie. Dziś po nim zostały tylko wspomnienia i szczątki kamienia i wapna wydobywane spod folwarku.",
+    "src": "https://pl.wikipedia.org/wiki/Goraj",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "mountains",
+    "t": "Nazwa od górzystego miejsca",
+    "o": "Nazwa Goraj oznacza miejsce górzyste i pochodzi od słowa góra. W 1377 roku okolicę nazywano też Łada, od płynącej tu rzeki.",
+    "src": "https://pl.wikipedia.org/wiki/Goraj",
+    "kat": "legenda"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto z powrotem w 2021",
+    "o": "Goraj stracił prawa miejskie w 1870 roku, a status miasta odzyskał 1 stycznia 2021 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Goraj",
+    "kat": "historia"
+   }
+  ],
+  "0612053": [
+   {
+    "ic": "tree",
+    "t": "Cmentarz starszy niż Powązki",
+    "o": "Cmentarz w Opolu Lubelskim założony w 1772 roku jest najstarszym w Polsce cmentarzem zlokalizowanym poza miastem zgodnie z zasadami higieny oświecenia. Powstał kilkanaście lat przed warszawskimi Powązkami.",
+    "src": "https://pl.wikipedia.org/wiki/Opole_Lubelskie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "hammer",
+    "t": "Pierwsza szkoła rzemieślnicza",
+    "o": "W 1761 roku podjęto w Opolu próbę utworzenia pierwszej w Polsce szkoły rzemieślniczej, w której rektorem był Ignacy Konarski, brat Stanisława.",
+    "src": "https://pl.wikipedia.org/wiki/Opole_Lubelskie",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Letni pałac w Niezdowie",
+    "o": "Aleksander Lubomirski zbudował w latach 1785-1787 w Niezdowie letni pałac dla siebie i młodej żony Rozalii z Chodkiewiczów.",
+    "src": "https://pl.wikipedia.org/wiki/Opole_Lubelskie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Opole to dawna wspólnota",
+    "o": "Nazwa Opole pochodzi od jednej z najstarszych jednostek terytorialnych Słowian, czyli opola, w którym sąsiedzi wspólnie bronili się przed wrogiem.",
+    "src": "https://pl.wikipedia.org/wiki/Opole_Lubelskie",
+    "kat": "legenda"
+   }
+  ],
+  "0614083": [
+   {
+    "ic": "heart",
+    "t": "Jedyne takie uzdrowisko w Polsce",
+    "o": "Nałęczów to jedyne w Polsce jednoprofilowe uzdrowisko klimatyczno-kardiologiczne. Pomaga też w rehabilitacji po zawałach i operacjach serca.",
+    "src": "https://pl.wikipedia.org/wiki/Nałęczów",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "book-open",
+    "t": "Kuracjusze: Żeromski, Prus, Sienkiewicz",
+    "o": "Uzdrowisko stworzone za pieniądze Michała Górskiego odwiedzali Stefan Żeromski, Bolesław Prus i Henryk Sienkiewicz. W willi Ochronka mieści się Muzeum Bolesława Prusa.",
+    "src": "https://pl.wikipedia.org/wiki/Nałęczów",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "train",
+    "t": "Nałęczowska Kolej Dojazdowa",
+    "o": "Wąskotorowa Nałęczowska Kolej Dojazdowa wpisana jest na listę zabytków. Jej trasa liczy 54 km szlaków wąskotorowych przez Płaskowyż Lubelski.",
+    "src": "https://pl.wikipedia.org/wiki/Nałęczów",
+    "kat": "transport"
+   },
+   {
+    "ic": "park",
+    "t": "Park Zdrojowy z pałacem",
+    "o": "W centrum miasta leży 25-hektarowy park Zdrojowy ze stawem, pałacem Małachowskich, Starymi Łazienkami, Werandkami i Domkiem Gotyckim.",
+    "src": "https://pl.wikipedia.org/wiki/Nałęczów",
+    "kat": "zabytki"
+   }
+  ],
+  "0607052": [
+   {
+    "ic": "castle-turret",
+    "t": "Stróża, czyli wieś strażnicza",
+    "o": "Pierwsze wzmianki o parafii w Stróży pochodzą z 1325 roku. Kościół miał zapewne charakter obronny, a osada pełniła funkcje strażnicze, co zawiera jej nazwa.",
+    "src": "https://pl.wikipedia.org/wiki/Stróża_(województwo_lubelskie)",
+    "kat": "historia"
+   }
+  ],
+  "0609062": [
+   {
+    "ic": "map-pin",
+    "t": "Siedziba w nieistniejącej wsi",
+    "o": "Oficjalna siedziba gminy to Jabłonna, choć taka miejscowość nie istnieje. Urząd gminy mieści się we wsi Jabłonna-Majątek.",
+    "src": "https://pl.wikipedia.org/wiki/Jabłonna_(gmina_w_województwie_lubelskim)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "tree",
+    "t": "Kresowe stanowisko buka",
+    "o": "W gminie jest rezerwat Chmiel z kresowym stanowiskiem buka i drzewami pomnikowymi oraz rezerwat Olszanka ze starodrzewem dębowym.",
+    "src": "https://pl.wikipedia.org/wiki/Jabłonna_(gmina_w_województwie_lubelskim)",
+    "kat": "natura"
+   }
+  ],
+  "0609122": [
+   {
+    "ic": "book-open",
+    "t": "Alchemik i bibliofil z Osmolic",
+    "o": "W XVI wieku Jan Osmólski, mecenas sztuki, alchemik i matematyk, przyjaciel Kochanowskiego i Reja, stworzył w Osmolicach dużą bibliotekę. Przekazano ją później klasztorowi w Opolu Lubelskim.",
+    "src": "https://pl.wikipedia.org/wiki/Osmolice_Pierwsze",
+    "kat": "historia"
+   }
+  ],
+  "0609102": [
+   {
+    "ic": "bread",
+    "t": "Muzeum Młynarstwa i Rzemiosł Wiejskich",
+    "o": "W gminie działa Muzeum Młynarstwa i Rzemiosł Wiejskich, ulokowane w budynku młyna zwanego Młyn Grodzkiego w Niedrzwicy Dużej.",
+    "src": "https://pl.wikipedia.org/wiki/Niedrzwica_Kościelna",
+    "kat": "kultura"
+   }
+  ],
+  "0601102": [
+   {
+    "ic": "book-open",
+    "t": "Pamiętnikarz z Jelnicy",
+    "o": "W Jelnicy prawdopodobnie urodził się Marcin Matuszewicz, autor głośnych Pamiętników o charakterze historycznym i obyczajowym, cennych dla poznania XVIII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Jelnica",
+    "kat": "ludzie"
+   }
+  ],
+  "0620133": [
+   {
+    "ic": "sparkle",
+    "t": "Chrząszcz brzmi w trzcinie",
+    "o": "Szczebrzeszyn zasłynął wierszem Jana Brzechwy o chrząszczu brzmiącym w trzcinie. Przy źródełku stoi drewniany pomnik świerszcza grającego na skrzypcach, a kilka innych stoi w mieście.",
+    "src": "https://pl.wikipedia.org/wiki/Szczebrzeszyn",
+    "kat": "kultura"
+   },
+   {
+    "ic": "book-open",
+    "t": "Stolica Języka Polskiego",
+    "o": "Od 2015 roku w Szczebrzeszynie latem odbywa się Festiwal Stolica Języka Polskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Szczebrzeszyn",
+    "kat": "kultura"
+   },
+   {
+    "ic": "users",
+    "t": "Korzenie matki Jana Pawła II",
+    "o": "Z Michalowa koło Szczebrzeszyna wywodzi się ród Kaczorowskich, rodzina matki Karola Wojtyły, papieża Jana Pawła II.",
+    "src": "https://pl.wikipedia.org/wiki/Szczebrzeszyn",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Jedyne takie księstwo w Polsce",
+    "o": "Dawny Szczebrzeszyn był grodem stołecznym udzielnego księstwa o ustroju feudalnym. W źródłach nazwano to jedynym takim przypadkiem w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Szczebrzeszyn",
+    "kat": "historia"
+   }
+  ],
+  "0604082": [
+   {
+    "ic": "sparkle",
+    "t": "Moneta z Syrakuz sprzed 2300 lat",
+    "o": "W Werbkowicach znaleziono brązową grecką monetę z Syrakuz z około 330 roku p.n.e. Pierwsze ślady osadnictwa sięgają tu nawet 5500 lat p.n.e.",
+    "src": "https://pl.wikipedia.org/wiki/Werbkowice",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Jedna z największych cukrowni",
+    "o": "W 1963 roku, dzięki żyznym glebom sprzyjającym burakowi cukrowemu, uruchomiono w Werbkowicach najnowocześniejszą wówczas i jedną z największych w kraju cukrownię.",
+    "src": "https://pl.wikipedia.org/wiki/Werbkowice",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "plant",
+    "t": "Wieś od wierzby",
+    "o": "Nazwa Werbkowice wiąże się z miejscową florą i wywodzi się od słowa wierzba, które po rusku brzmi verba.",
+    "src": "https://pl.wikipedia.org/wiki/Werbkowice",
+    "kat": "legenda"
+   }
   ]
  }
 }
