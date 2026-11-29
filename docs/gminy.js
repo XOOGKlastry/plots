@@ -83,10 +83,11 @@
   }
   function rows(items) {return `<div class="indicator-grid">${items.map(metricCard).join('')}</div>`;}
   // keep: background refresh (e.g. GUS data arriving) keeps the scroll position and the expanded Wikipedia text.
-  let storyFacts = null;
+  let storyFacts = null, oldNames = null;
   /* O gminie: ciekawostki (data/gmina-fakty.json) przeplatane zdjęciami z Wikimedia Commons. */
   async function fillStory(g) {
     const W = window.GminaWiki; if (storyFacts === null) storyFacts = await fetch("data/gmina-fakty.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    if (oldNames === null) oldNames = await fetch("data/dawne-nazwy.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));
     const photos = W ? await W.loadPhotos(g.k).catch(() => []) : [];
     const el = $("#gminaStory"); if (!el || selected !== g || category !== "O gminie") return;
     const facts = storyFacts?.gminy?.[g.k] || [], H = [210, 25, 280, 40, 0, 160, 195], out = [];
@@ -94,8 +95,10 @@
     const photo = i => `<button type="button" class="gs-photo" data-photo="${i}" aria-label="Powiększ zdjęcie"><img src="${esc(photos[i].t)}" alt="${esc(photos[i].f.replace(/\.[^.]+$/, "").replace(/_/g, " "))}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(photos[i].f.replace(/\.[^.]+$/, "").replace(/_/g, " "))}</span></button>`;
     let pi = 0;
     facts.forEach((f, n) => { out.push(fact(f, n)); if (n % 2 === 1 && pi < photos.length) out.push(photo(pi++)); });
+    const dn = oldNames?.gminy?.[g.k] || [];
+    if (dn.length) out.splice(Math.min(out.length, 3), 0, `<article class="gs-fact gs-old" style="--h:35"><span class="gs-ic">${Icons.svg("clock-counter-clockwise")}</span><div><h3>Kiedyś nazywały się inaczej</h3><ul>${dn.map(([n, o]) => `<li><s>${esc(o)}</s> <span>dziś</span> <b>${esc(n)}</b></li>`).join("")}</ul><a href="https://www.gov.pl/web/gugik/panstwowy-rejestr-nazw-geograficznych" target="_blank" rel="noopener">Państwowy Rejestr Nazw Geograficznych</a></div></article>`);
     const rest = photos.slice(pi).map((_, j) => photo(pi + j));
-    el.innerHTML = `<h2>${Icons.svg("sparkle")}O gminie</h2>${facts.length ? "" : `<p class="muted small">Ciekawostek o tej gminie jeszcze nie zebraliśmy. Na razie zdjęcia.</p>`}<div class="gs-flow">${out.join("")}</div>${rest.length ? `<div class="gs-more">${rest.join("")}</div>` : ""}${photos.length ? `<p class="wiki-license">Zdjęcia: Wikimedia Commons, autorzy i licencje po powiększeniu.</p>` : ""}${facts.length ? `<p class="wiki-license">Ciekawostki na podstawie Wikipedii, linki przy każdej.</p>` : ""}`;
+    el.innerHTML = `<h2>${Icons.svg("sparkle")}O gminie</h2>${facts.length ? "" : `<p class="muted small">Ciekawostek o tej gminie jeszcze nie zebraliśmy.</p>`}<div class="gs-flow">${out.join("")}</div>${rest.length ? `<div class="gs-more">${rest.join("")}</div>` : ""}${photos.length ? `<p class="wiki-license">Zdjęcia: Wikimedia Commons, autorzy i licencje po powiększeniu.</p>` : ""}${facts.length ? `<p class="wiki-license">Ciekawostki na podstawie Wikipedii, linki przy każdej.</p>` : ""}`;
     el.onclick = e => { const b = e.target.closest("[data-photo]"); if (b) W.openPhoto(photos, Number(b.dataset.photo), g.n); };
   }
   function renderDetails(opts = {}) {
