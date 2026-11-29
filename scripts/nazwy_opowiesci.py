@@ -16,6 +16,16 @@ STORIES = [
   ("wl", "Wołoskie", "mountains", "Pasterze wołoscy wędrowali łukiem Karpat i zakładali wsie na prawie wołoskim. Ślady zostały głównie na Podkarpaciu."),
   ("hu", "Huty", "flame", "Osady przy dawnych hutach szkła i żelaza. Stawiano je w głębi lasów, bo huta zużywała ogromne ilości drewna."),
   ("bu", "Budy", "tree", "Osady drwali, smolarzy i węglarzy w lasach. Nazwa pochodzi od bud, czyli prostych szałasów."),
+  ("gr", "Krawędź i granica", "map-trifold", "Krajno, Krajnik, Brzeg, Granica, Skrajne. Wsie na skraju: dawnych ziem, księstw, parafii albo puszczy. Na mapie układają się w pasy i pokazują szwy dawnych granic.", "teren"),
+  ("st", "Straż i zapora", "shield", "Stróża, Stróże, Zawada, Zasieki, Słup, Wał. Osady strażników przy granicy i szlakach, miejsca zasieków z drzew i wałów, które zamykały przejście.", "teren"),
+  ("os", "Ostrowy i kępy", "waves", "Ostrów, Ostrowy, Kępa, Łacha. Ostrów to nie tylko wyspa na rzece. Tak nazywano też suchą kępę gruntu albo lasu wśród bagien, na której dało się zamieszkać.", "teren"),
+  ("mi", "Między i wśród", "arrows-left-right", "Międzybórz, Międzyrzecze, Międzylesie, Śródlesie. Nazwa mówi, co otacza wieś: dwie rzeki, dwa lasy, góry.", "teren"),
+  ("za", "Za lasem, pod górą", "tree", "Zalesie, Zagórze, Załęże, Podgórze, Podlesie, Nadbrzeże. Wieś opisana z punktu widzenia sąsiadów: po drugiej stronie lasu, góry albo łąk.", "teren"),
+  ("pr", "Brody i przewozy", "waves", "Bród, Brody, Przewóz, Mosty, Mostki. Miejsca, w których przechodzono przez rzekę: płytki bród, prom albo pierwszy most. Na mapie leżą przy rzekach i dawnych traktach.", "teren"),
+  ("ro", "Rozstaje i trakty", "path", "Rozstaje, Rozdroże, Krzyżówki, Trakt, Gościniec. Osady przy skrzyżowaniach dawnych dróg i przy gościńcach, którymi jechali kupcy.", "teren"),
+  ("do", "Doliny, jary i doły", "drop", "Dolina, Kotlina, Jar, Wąwóz, Doły. Nazwy z dna obniżenia: wieś schowana w dolinie albo wąwozie.", "teren"),
+  ("gu", "Góry, górki i kopce", "mountains", "Góra, Górki, Wzgórze, Kopiec, Grzbiet. Nazwy z wyniesienia, często tam, gdzie każde wzniesienie było widoczne z daleka, także na równinach.", "teren"),
+  ("ka", "Karczunki i pogorzeliska", "flame", "Poręba, Trzebinia, Łazy, Żary, Pogorzela. Ślady wycinania i wypalania lasu pod pola: poręba to wyrąb, łaz to karczunek, żar i pogorzel to wypalisko. Leżą na styku dawnych puszcz i pól.", "teren"),
 ]
 SUF = [
   ("ice", "-ice, -owice", "Nazwy od ludzi założyciela: Bogusławice to ludzie Bogusława. Najstarsza warstwa nazw, przeważa na Śląsku, w Małopolsce i w Wielkopolsce."),
@@ -31,12 +41,12 @@ op = F("nazwy_opowiesci"); P = lambda f: f["properties"]
 out = {"zrodla": "Państwowy Rejestr Nazw Geograficznych, Główny Urząd Geodezji i Kartografii (obliczenia własne)",
        "intro": "Na nazwy wsi wpływały: czas założenia (najstarsze to -ice i -owice), prawo, na którym ją zakładano (Wola, Ligota, Olędry), kto w niej mieszkał (Polskie, Ruskie, Tatary), czym się zajmowano (Huty, Budy, Psary) i zmiany urzędowe po 1945 r.",
        "stories": [], "suffixes": []}
-for k, t, ic, o in STORIES:
+for k, t, ic, o, *gr in STORIES:
     xs = [f for f in op if P(f)["k"] == k]
     woj = collections.Counter(P(f)["w"] for f in xs).most_common(3)
     pairs = sorted([f for f in xs if P(f).get("t")], key=lambda f: P(f)["d"])[:3]
     ex = list(dict.fromkeys(P(f)["n"] for f in xs[::max(1, len(xs) // 8)]))[:4]
-    out["stories"].append({"k": k, "t": t, "ic": ic, "o": o, "n": len(xs), "woj": woj,
+    out["stories"].append({"k": k, "t": t, "ic": ic, "o": o, "g": (gr or ["hist"])[0], "n": len(xs), "woj": woj,
         "ex": [f'{P(f)["n"]} i {P(f)["t"]} ({str(P(f)["d"]).replace(".", ",")} km)' for f in pairs] or ex})
 sf = F("nazwy_sufiksy"); cnt = collections.Counter(P(f)["s"] for f in sf)
 for s, lab, o in SUF:
