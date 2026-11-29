@@ -6947,6 +6947,740 @@
     "o": "W 1179 roku powstał tu zapewne gródek graniczny strzegący szlaku z Krakowa na Śląsk, a w 1292 roku Zator uzyskał prawa miejskie.",
     "src": "https://pl.wikipedia.org/wiki/Zator_(miasto)"
    }
+  ],
+  "1205023": [
+   {
+    "ic": "castle-turret",
+    "t": "Polskie Carcassonne",
+    "o": "Biecz bywa nazywany „małym Krakowem” i „polskim Carcassonne” dzięki zachowanym fragmentom średniowiecznych murów miejskich.",
+    "src": "https://pl.wikipedia.org/wiki/Biecz"
+   },
+   {
+    "ic": "bank",
+    "t": "Jedno z największych miast Polski",
+    "o": "Do połowy XVI wieku królewski Biecz był jednym z największych miast w Polsce, potem zaczął podupadać.",
+    "src": "https://pl.wikipedia.org/wiki/Biecz"
+   },
+   {
+    "ic": "hammer",
+    "t": "Miasto z prawem miecza",
+    "o": "Biecz posiadał prawo miecza, a miejscowy kat obsługiwał także okoliczne miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Biecz"
+   },
+   {
+    "ic": "church",
+    "t": "Szpital z 1395 roku",
+    "o": "W mieście stoi szpital Świętego Ducha z 1395 roku oraz Kromerówka, dom biskupa Marcina Kromera z 1519 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Biecz"
+   }
+  ],
+  "1208062": [
+   {
+    "ic": "poland",
+    "t": "Bitwa pod Racławicami",
+    "o": "4 kwietnia 1794 roku wojska Tadeusza Kościuszki pokonały tu Rosjan generała Tormasowa, co podniosło morale powstańców.",
+    "src": "https://pl.wikipedia.org/wiki/Bitwa_pod_Racławicami"
+   },
+   {
+    "ic": "users",
+    "t": "Wybór Chłopa Roku",
+    "o": "Od 1995 roku pod pomnikiem Bartosza Głowackiego wybiera się „Chłopa Roku” w konkursach takich jak dojenie krowy na czas.",
+    "src": "https://pl.wikipedia.org/wiki/Racławice_(powiat_miechowski)"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Wołowina dla Jagiełły",
+    "o": "Według Długosza w 1410 roku chłopi z Racławic dowozili do obozu Jagiełły soloną wołowinę i dziczyznę w beczkach.",
+    "src": "https://pl.wikipedia.org/wiki/Racławice_(powiat_miechowski)"
+   }
+  ],
+  "1204042": [
+   {
+    "ic": "church",
+    "t": "Kościół NMP Królowej Polski",
+    "o": "W Mędrzechowie stoi zabytkowy kościół parafialny wznoszony w latach 1844, 1917–1918 i 1948.",
+    "src": "https://pl.wikipedia.org/wiki/Mędrzechów"
+   }
+  ],
+  "1207011": [
+   {
+    "ic": "paw-print",
+    "t": "Stolica końskich targów",
+    "o": "W 1900 roku na targach w Limanowej zawarto co czwartą galicyjską umowę kupna-sprzedaży koni.",
+    "src": "https://pl.wikipedia.org/wiki/Limanowa"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Bitwa pod Limanową",
+    "o": "W grudniu 1914 roku Austro-Węgrzy zatrzymali tu rosyjską ofensywę, a wieża budowanego kościoła była punktem orientacyjnym rosyjskiej artylerii.",
+    "src": "https://pl.wikipedia.org/wiki/Limanowa"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Od osadźcy Ilmana",
+    "o": "Dawna nazwa Ilmanowa lub Hilmanowa pochodzi od niemieckiego nazwiska osadźcy Ilman; spolszczenie Limanowa pojawiło się w 1680 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Limanowa"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Limanovia z 1924",
+    "o": "W 1924 roku założono w mieście pierwszy klub piłkarski, Limanovię.",
+    "src": "https://pl.wikipedia.org/wiki/Limanowa"
+   }
+  ],
+  "1215021": [
+   {
+    "ic": "sparkle",
+    "t": "Smok Kicek",
+    "o": "Legenda mówi, że smok Kicek z kolegami wypił trzy jeziora, a miasto przemianowano na Suchą „bez Kicka”.",
+    "src": "https://pl.wikipedia.org/wiki/Sucha_Beskidzka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Mały Wawel",
+    "o": "Renesansowy zamek suski, zwany „Małym Wawelem”, zbudował krakowski złotnik Gaspare Castiglione, czyli Kasper Suski.",
+    "src": "https://pl.wikipedia.org/wiki/Sucha_Beskidzka"
+   },
+   {
+    "ic": "house",
+    "t": "Karczma Rzym",
+    "o": "Wśród zabytków miasta jest drewniana karczma „Rzym”.",
+    "src": "https://pl.wikipedia.org/wiki/Sucha_Beskidzka"
+   }
+  ],
+  "1202012": [
+   {
+    "ic": "map-trifold",
+    "t": "Wieś od biskupa",
+    "o": "Nazwa Borzęcin wywodzi się od biskupa Jana Bodzanty: wieś założona w 1364 roku nazywała się pierwotnie Bodzantin.",
+    "src": "https://pl.wikipedia.org/wiki/Borzęcin_(województwo_małopolskie)"
+   },
+   {
+    "ic": "hammer",
+    "t": "Nazwiska po rzemieślnikach",
+    "o": "Potomkowie średniowiecznych osadników noszą nazwiska od zawodów: Kołodziej, Cieśla, Bednarz, Stolarz, Kowal.",
+    "src": "https://pl.wikipedia.org/wiki/Borzęcin_(województwo_małopolskie)"
+   }
+  ],
+  "1216022": [
+   {
+    "ic": "paw-print",
+    "t": "Wielka stadnina koni",
+    "o": "Stadnina założona w Gromniku w 1805 roku przez Dzwonkowskich uchodziła za jedną z największych w monarchii austro-węgierskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Gromnik_(województwo_małopolskie)"
+   },
+   {
+    "ic": "tree",
+    "t": "Dąb sprzed 390 lat",
+    "o": "Najstarszym drzewem gminy jest dąb szypułkowy przy drodze do Rzepiennika, liczący około 390 lat.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Gromnik"
+   },
+   {
+    "ic": "lightning",
+    "t": "Miejsce gromów",
+    "o": "Nazwa Gromnik prawdopodobnie oznacza miejsce, w które często uderzały gromy.",
+    "src": "https://pl.wikipedia.org/wiki/Gromnik_(województwo_małopolskie)"
+   }
+  ],
+  "1218042": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Kazimierza Wielkiego",
+    "o": "Zamek w Lanckoronie ufundował Kazimierz Wielki, który często polował w tutejszych lasach; ruiny stoją na Górze Lanckorońskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Lanckorona"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Suworow kontra konfederaci",
+    "o": "21 maja 1771 roku wojska Suworowa pobiły tu konfederatów barskich dowodzonych przez generała Dumourieza.",
+    "src": "https://pl.wikipedia.org/wiki/Lanckorona"
+   },
+   {
+    "ic": "bank",
+    "t": "Dawne miasto królewskie",
+    "o": "Lanckorona, dziś wieś, została lokowana jako miasto królewskie na prawie magdeburskim w 1366 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Lanckorona"
+   }
+  ],
+  "1209092": [
+   {
+    "ic": "sparkle",
+    "t": "Komety w herbie",
+    "o": "Na Lubomirze działa obserwatorium astronomiczne; dwie komety w herbie gminy upamiętniają komety tam odkryte.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Wiśniowa_(powiat_myślenicki)"
+   }
+  ],
+  "1210113": [
+   {
+    "ic": "drop",
+    "t": "Muszynianka",
+    "o": "Z muszyńskich odwiertów woda mineralna trafia w Polskę i za granicę jako „Muszynianka”.",
+    "src": "https://pl.wikipedia.org/wiki/Muszyna"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Państwo muszyńskie",
+    "o": "Od 1391 roku klucz muszyński należał do biskupów krakowskich i miał własną administrację, wojsko i sądy.",
+    "src": "https://pl.wikipedia.org/wiki/Muszyna"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Od mchów",
+    "o": "Nazwa Muszyna pochodzi przypuszczalnie od łacińskiego musci, czyli mchy porastające brzegi potoków.",
+    "src": "https://pl.wikipedia.org/wiki/Muszyna"
+   }
+  ],
+  "1212011": [
+   {
+    "ic": "factory",
+    "t": "Cynk i ołów",
+    "o": "W Bukownie działają Zakłady Górniczo-Hutnicze „Bolesław”, a już w XIX wieku wydobywano tu cynk i ołów.",
+    "src": "https://pl.wikipedia.org/wiki/Bukowno"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół pękający od kopalni",
+    "o": "Kościół św. Barbary z 1870 roku zaczął pękać w latach 50. XX wieku od górnictwa prowadzonego tuż pod nim.",
+    "src": "https://pl.wikipedia.org/wiki/Bukowno"
+   }
+  ],
+  "1205033": [
+   {
+    "ic": "book-open",
+    "t": "Bobower Rebe",
+    "o": "Przed 1939 rokiem Bobowa była ośrodkiem chasydzkiej dynastii Halberstamów; „Bobower chasidim” działają dziś głównie w USA.",
+    "src": "https://pl.wikipedia.org/wiki/Bobowa"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Koronka klockowa",
+    "o": "Bobowa to jedna z nielicznych miejscowości, gdzie robi się koronki klockowe; odbywa się tu międzynarodowy festiwal koronki.",
+    "src": "https://pl.wikipedia.org/wiki/Bobowa"
+   }
+  ],
+  "1262011": [
+   {
+    "ic": "castle-turret",
+    "t": "Lokacja z 1292",
+    "o": "Nowy Sącz to jedno z najstarszych miast Małopolski, lokowane w 1292 roku przez czeskiego króla Wacława II.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Sącz"
+   },
+   {
+    "ic": "train",
+    "t": "Kolonia kolejarzy",
+    "o": "Stara Kolonia Kolejowa z lat 1891–1917 to jedno z najstarszych i największych osiedli robotniczych w kraju.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Sącz"
+   },
+   {
+    "ic": "house",
+    "t": "Miasteczko galicyjskie",
+    "o": "Sądecki Park Etnograficzny to skansen z 68 obiektami, w tym z rekonstrukcją galicyjskiego miasteczka.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Sącz"
+   }
+  ],
+  "1202023": [
+   {
+    "ic": "factory",
+    "t": "Browar Okocim",
+    "o": "W Brzesku działa znany Browar Okocim, założony w 1845 roku przez Jana Ewangelistę Goetza.",
+    "src": "https://pl.wikipedia.org/wiki/Brzesko"
+   },
+   {
+    "ic": "coins",
+    "t": "Puszki dla świata",
+    "o": "W mieście działa CAN-PACK, jeden z większych producentów puszek napojowych na świecie.",
+    "src": "https://pl.wikipedia.org/wiki/Brzesko"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar 1904",
+    "o": "W 1904 roku pożar zniszczył znaczną część zabudowy Brzeska.",
+    "src": "https://pl.wikipedia.org/wiki/Brzesko"
+   }
+  ],
+  "1210133": [
+   {
+    "ic": "map-trifold",
+    "t": "Piwniczna Szyja",
+    "o": "Pierwotna nazwa Piwniczna Szyja oznaczała wąskie gardło Popradu; ludowa legenda mówi o lochach pod całym miasteczkiem.",
+    "src": "https://pl.wikipedia.org/wiki/Piwniczna-Zdrój"
+   },
+   {
+    "ic": "drop",
+    "t": "Kuracjusze od 1884",
+    "o": "Po odkryciu wód mineralnych w 1884 roku pojawili się w Piwnicznej pierwsi kuracjusze.",
+    "src": "https://pl.wikipedia.org/wiki/Piwniczna-Zdrój"
+   },
+   {
+    "ic": "bank",
+    "t": "Królewskie Wolne Miasto",
+    "o": "Piwniczną założył w 1348 roku Kazimierz Wielki w ramach obrony granic kraju.",
+    "src": "https://pl.wikipedia.org/wiki/Piwniczna-Zdrój"
+   }
+  ],
+  "1207082": [
+   {
+    "ic": "church",
+    "t": "Kościół św. Andrzeja",
+    "o": "Kościół w Łukowicy powstał w XIV wieku, a obecny drewniany budynek św. Andrzeja zbudowano w XVIII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Łukowica"
+   }
+  ],
+  "1209052": [
+   {
+    "ic": "plant",
+    "t": "Jabłka dla Wiednia",
+    "o": "Owoce z raciechowickich sadów pakowano pojedynczo w papierki i wysyłano do Wiednia; dziś rośnie tu 1,6 mln drzewek.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Raciechowice"
+   }
+  ],
+  "1211123": [
+   {
+    "ic": "drop",
+    "t": "Najsilniejsze solanki",
+    "o": "W 1858 roku stwierdzono, że rabczańskie solanki należą do najsilniejszych jodowo-bromowych w Europie.",
+    "src": "https://pl.wikipedia.org/wiki/Rabka-Zdrój"
+   },
+   {
+    "ic": "heart",
+    "t": "Uzdrowisko dzieci",
+    "o": "Od 1872 roku Rabka rozwijała się jako uzdrowisko dziecięce, a po wojnie leczono tu gruźlicę.",
+    "src": "https://pl.wikipedia.org/wiki/Rabka-Zdrój"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Teatr Rabcio i św. Mikołaj",
+    "o": "Rabka ma Teatr Lalek „Rabcio” i pomnik św. Mikołaja przed dawną stacją, nazwaną Domem Świętego Mikołaja.",
+    "src": "https://pl.wikipedia.org/wiki/Rabka-Zdrój"
+   }
+  ],
+  "1213043": [
+   {
+    "ic": "graduation-cap",
+    "t": "Święty Jan z Kęt",
+    "o": "Około 1397 roku urodził się w Kętach Jan Kanty, profesor Uniwersytetu Jagiellońskiego i święty.",
+    "src": "https://pl.wikipedia.org/wiki/Kęty"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Orlica na trzech jajach",
+    "o": "Legenda mówi, że miasto założono tam, gdzie w lesie znaleziono orlicę na trzech jajach, stąd herb.",
+    "src": "https://pl.wikipedia.org/wiki/Kęty"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Jedźmy do Kąt",
+    "o": "Książęta oświęcimscy na łowach mieli mówić „jedźmy do Kąt”, od czego wywodzi się nazwa Kęty.",
+    "src": "https://pl.wikipedia.org/wiki/Kęty"
+   }
+  ],
+  "1202072": [
+   {
+    "ic": "users",
+    "t": "Wiece Witosa",
+    "o": "W okresie międzywojennym Szczurowa była areną wieców Wincentego Witosa przeciw sanacji.",
+    "src": "https://pl.wikipedia.org/wiki/Szczurowa"
+   },
+   {
+    "ic": "bank",
+    "t": "Miasto przez 150 lat",
+    "o": "Szczurowa otrzymała prawa miejskie w 1785 roku, a utraciła je w 1933.",
+    "src": "https://pl.wikipedia.org/wiki/Szczurowa"
+   }
+  ],
+  "1213072": [
+   {
+    "ic": "map-pin",
+    "t": "Jedna wieś, cała gmina",
+    "o": "Polanka Wielka jest jedyną miejscowością w gminie Polanka Wielka.",
+    "src": "https://pl.wikipedia.org/wiki/Polanka_Wielka"
+   }
+  ],
+  "1263011": [
+   {
+    "ic": "sparkle",
+    "t": "Herb Leliwa",
+    "o": "Tarnów lokowano w 1330 roku; jego godłem jest herb Leliwa, czyli złota gwiazda i półksiężyc.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnów"
+   },
+   {
+    "ic": "leaf",
+    "t": "Miasto ciernia",
+    "o": "Nazwa Tarnów pochodzi od prasłowiańskiego tarn, czyli cierń: teren porośnięty kolczastymi krzewami.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnów"
+   },
+   {
+    "ic": "factory",
+    "t": "Grupa Azoty",
+    "o": "W Mościcach mieści się siedziba Grupy Azoty, największej grupy chemicznej w kraju.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnów"
+   },
+   {
+    "ic": "park",
+    "t": "Mauzoleum Bema",
+    "o": "W Parku Strzeleckim stoi mauzoleum generała Józefa Bema.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnów"
+   }
+  ],
+  "1207021": [
+   {
+    "ic": "users",
+    "t": "Stolica Zagórzan",
+    "o": "Mszana Dolna jest nazywana stolicą Górali Zagórzańskich.",
+    "src": "https://pl.wikipedia.org/wiki/Mszana_Dolna"
+   },
+   {
+    "ic": "hammer",
+    "t": "Pobity Krzeptowski",
+    "o": "Gdy Wacław Krzeptowski przyjechał namawiać do Goralenvolku, miejscowi górale go pobili.",
+    "src": "https://pl.wikipedia.org/wiki/Mszana_Dolna"
+   },
+   {
+    "ic": "factory",
+    "t": "Konserwy z Wiednia",
+    "o": "W 1885 roku wiedeńska firma uruchomiła tu fabrykę konserw rybnych i pierwszy tartak parowy.",
+    "src": "https://pl.wikipedia.org/wiki/Mszana_Dolna"
+   }
+  ],
+  "1205102": [
+   {
+    "ic": "church",
+    "t": "Cerkiew w Kwiatoniu",
+    "o": "Łemkowska cerkiew św. Paraskewy w Kwiatoniu od 2013 roku jest na liście UNESCO; ma najstarszą pewnie datowaną wieżę cerkwi łemkowskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Cerkiew_św._Paraskewy_w_Kwiatoniu"
+   },
+   {
+    "ic": "users",
+    "t": "Gmina Łemków",
+    "o": "Według spisu z 2002 roku gmina miała największy w Polsce udział osób narodowości łemkowskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Uście_Gorlickie"
+   }
+  ],
+  "1212042": [
+   {
+    "ic": "sun",
+    "t": "Pustynia Błędowska",
+    "o": "Na terenie gminy leży część Pustyni Błędowskiej, największego w Polsce obszaru lotnych piasków.",
+    "src": "https://pl.wikipedia.org/wiki/Pustynia_Błędowska"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Poligon V-1",
+    "o": "W czasie wojny Niemcy zrzucali na pustynię komponenty latających bomb V-1.",
+    "src": "https://pl.wikipedia.org/wiki/Pustynia_Błędowska"
+   },
+   {
+    "ic": "bread",
+    "t": "Chleb jurajski",
+    "o": "Charakterystycznym produktem kulinarnym gminy jest chleb jurajski.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Klucze"
+   }
+  ],
+  "1205052": [
+   {
+    "ic": "drop",
+    "t": "Kopalnia ropy od 1860",
+    "o": "W Lipinkach od 1860 roku działa jedna z najstarszych w Polsce kopalń ropy naftowej.",
+    "src": "https://pl.wikipedia.org/wiki/Lipinki_(województwo_małopolskie)"
+   },
+   {
+    "ic": "factory",
+    "t": "Pierwsza parafina",
+    "o": "Rafineria w Lipinkach jako pierwsza w Polsce rozpoczęła produkcję parafiny.",
+    "src": "https://pl.wikipedia.org/wiki/Lipinki_(województwo_małopolskie)"
+   },
+   {
+    "ic": "book-open",
+    "t": "Pierwszy komediopisarz",
+    "o": "Częścią Lipinek władał Piotr Ciekliński, pierwszy polski komediopisarz.",
+    "src": "https://pl.wikipedia.org/wiki/Lipinki_(województwo_małopolskie)"
+   }
+  ],
+  "1206113": [
+   {
+    "ic": "users",
+    "t": "Husaria pod Wiedeń",
+    "o": "W 1683 roku Jan III Sobieski robił na rynku w Skawinie przegląd husarii idącej pod Wiedeń.",
+    "src": "https://pl.wikipedia.org/wiki/Skawina"
+   },
+   {
+    "ic": "factory",
+    "t": "Huta aluminium",
+    "o": "W 1939 roku zaczęto budować w Skawinie hutę aluminium, otwartą w 1954; powstała tu też Elektrownia Skawina.",
+    "src": "https://pl.wikipedia.org/wiki/Skawina"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Kręta rzeka",
+    "o": "Nazwa miasta pochodzi od Skawinki, a staropolskie „skać” znaczyło „kręcić się”, jak meandrująca rzeka.",
+    "src": "https://pl.wikipedia.org/wiki/Skawina"
+   }
+  ],
+  "1216013": [
+   {
+    "ic": "mountains",
+    "t": "Skamieniałe Miasto",
+    "o": "Obok Ciężkowic leży rezerwat Skamieniałe Miasto z ostańcami, m.in. skałą Czarownica.",
+    "src": "https://pl.wikipedia.org/wiki/Ciężkowice"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Ławeczka Paderewskiego",
+    "o": "Na rynku stoi ławeczka Paderewskiego, a w sąsiedniej Kąśnej Dolnej jest jego dworek z koncertami.",
+    "src": "https://pl.wikipedia.org/wiki/Ciężkowice"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Gród stryja Mieszka",
+    "o": "Legenda mówi, że Ciężkowice założył Cieszko, stryj Mieszka I.",
+    "src": "https://pl.wikipedia.org/wiki/Ciężkowice"
+   }
+  ],
+  "1216143": [
+   {
+    "ic": "church",
+    "t": "Klasztor reformatów",
+    "o": "W 1622 roku w Zakliczynie osiedlili się franciszkanie reformaci; był to pierwszy zaproponowany dla nich klasztor w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Zakliczyn"
+   },
+   {
+    "ic": "bank",
+    "t": "Prawa miejskie wróciły",
+    "o": "Zakliczyn zrezygnował z praw miejskich w 1934 roku i odzyskał je w 2006.",
+    "src": "https://pl.wikipedia.org/wiki/Zakliczyn"
+   }
+  ],
+  "1212062": [
+   {
+    "ic": "house",
+    "t": "Strzechy w Trzyciążu",
+    "o": "W Trzyciążu, wzmiankowanym w 1228 roku, zachowały się domy kryte strzechą.",
+    "src": "https://pl.wikipedia.org/wiki/Trzyciąż"
+   }
+  ],
+  "1213052": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Larischów",
+    "o": "Pierwszy pałac w Osieku wzniósł pod koniec XVIII wieku Karol Wacław Larisch w stylu klasycystycznym.",
+    "src": "https://pl.wikipedia.org/wiki/Osiek_(powiat_oświęcimski)"
+   }
+  ],
+  "1201042": [
+   {
+    "ic": "leaf",
+    "t": "Palmy ponad 30 m",
+    "o": "Od 1958 roku w Lipnicy odbywa się konkurs palm wielkanocnych; najwyższe przekraczały 30 metrów i stawia się je siłą rąk.",
+    "src": "https://pl.wikipedia.org/wiki/Lipnica_Murowana"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z listy UNESCO",
+    "o": "Drewniany kościół św. Leonarda z XV wieku jest od 2003 roku na liście światowego dziedzictwa UNESCO.",
+    "src": "https://pl.wikipedia.org/wiki/Lipnica_Murowana"
+   },
+   {
+    "ic": "bank",
+    "t": "Miasto Łokietka",
+    "o": "Lipnicę lokował w 1326 roku Władysław Łokietek; prawa miejskie miała do 1934 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Lipnica_Murowana"
+   }
+  ],
+  "1216063": [
+   {
+    "ic": "waves",
+    "t": "Potok Szwedka",
+    "o": "W 1656 roku pod Ryglicami pobito Szwedów; na pamiątkę potok płynący przez miasto nazywa się Szwedka.",
+    "src": "https://pl.wikipedia.org/wiki/Ryglice"
+   },
+   {
+    "ic": "map-pin",
+    "t": "86 cmentarzy wojennych",
+    "o": "Po bitwach I wojny światowej w okolicy Ryglic pozostało 86 cmentarzy wojennych.",
+    "src": "https://pl.wikipedia.org/wiki/Ryglice"
+   }
+  ],
+  "1206123": [
+   {
+    "ic": "poland",
+    "t": "Kościuszko w sukmanie",
+    "o": "5 kwietnia 1794 roku w Słomnikach Kościuszko napisał raport o Racławicach i po raz pierwszy przywdział sukmanę.",
+    "src": "https://pl.wikipedia.org/wiki/Słomniki"
+   },
+   {
+    "ic": "hammer",
+    "t": "Twórcy hełmów",
+    "o": "Nazwa Słomniki pochodzi prawdopodobnie od szłomników, którzy robili hełmy dla drużyny królewskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Słomniki"
+   }
+  ],
+  "1215082": [
+   {
+    "ic": "map-pin",
+    "t": "Najdłuższa wieś w Polsce",
+    "o": "Zawoja ma około 18 km długości i ponad 100 km², co czyni ją najdłuższą i największą wsią w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Zawoja"
+   },
+   {
+    "ic": "mountains",
+    "t": "Pod Babią Górą",
+    "o": "W Zawoi jest siedziba Babiogórskiego Parku Narodowego, a wieś to baza wypadowa na Babią Górę.",
+    "src": "https://pl.wikipedia.org/wiki/Zawoja"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Wołoskie zakole",
+    "o": "Nazwa Zawoja pochodzi od wołoskiego zavoi, czyli zakole rzeki lub las nad rzeką.",
+    "src": "https://pl.wikipedia.org/wiki/Zawoja"
+   }
+  ],
+  "1210122": [
+   {
+    "ic": "users",
+    "t": "Holenderska królowa",
+    "o": "W 1937 roku w pałacu Stadnickich w Nawojowej gościła w podróży poślubnej przyszła królowa Holandii Juliana.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Nawojowa"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Tunel do Rytra",
+    "o": "Legenda głosi, że ponad 9-kilometrowe podziemia łączyły Nawojową z zamkiem w Rytrze.",
+    "src": "https://pl.wikipedia.org/wiki/Nawojowa"
+   },
+   {
+    "ic": "tree",
+    "t": "Meble do Anglii",
+    "o": "Tartak i stolarnia Stadnickich z 1907 roku eksportowały wyroby do Francji i Anglii.",
+    "src": "https://pl.wikipedia.org/wiki/Nawojowa"
+   }
+  ],
+  "1214062": [
+   {
+    "ic": "map-pin",
+    "t": "Gmina z Łętkowic",
+    "o": "Gmina Radziemice do 1954 roku nosiła nazwę gmina Łętkowice.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Radziemice"
+   }
+  ],
+  "1206092": [
+   {
+    "ic": "map-trifold",
+    "t": "Kurhany i mogiły",
+    "o": "Jedna z hipotez wywodzi nazwę Mogilan od prehistorycznych kurhanów i mogił wojów Chrobrego.",
+    "src": "https://pl.wikipedia.org/wiki/Mogilany"
+   },
+   {
+    "ic": "church",
+    "t": "326 lat cystersów",
+    "o": "Od 1243 roku przez 326 lat Mogilany należały do cystersów, którzy założyli tu parafię.",
+    "src": "https://pl.wikipedia.org/wiki/Mogilany"
+   }
+  ],
+  "1206172": [
+   {
+    "ic": "coins",
+    "t": "Skarb rzymskich monet",
+    "o": "W okolicy Przybysławic znaleziono skarb liczący przypuszczalnie 800 rzymskich monet.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Zielonki"
+   },
+   {
+    "ic": "house",
+    "t": "Osada sprzed 5 tys. lat",
+    "o": "W Batowicach odkryto osadę i cmentarzysko kultury ceramiki sznurowej z III tysiąclecia p.n.e.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Zielonki"
+   }
+  ],
+  "1216162": [
+   {
+    "ic": "bank",
+    "t": "Miasteczko Stefanów",
+    "o": "W 1731 roku August II pozwolił założyć w Szerzynach miasteczko Stefanów, ale nazwa wsi się nie zmieniła.",
+    "src": "https://pl.wikipedia.org/wiki/Szerzyny"
+   }
+  ],
+  "1207072": [
+   {
+    "ic": "church",
+    "t": "Cudowny obraz w Pasierbcu",
+    "o": "Żołnierz Jan Matras, ocalały w bitwie, postawił w Pasierbcu kapliczkę z obrazem Matki Bożej Pocieszenia; tak zaczął się kult.",
+    "src": "https://pl.wikipedia.org/wiki/Pasierbiec"
+   },
+   {
+    "ic": "mountains",
+    "t": "Widok na Tatry",
+    "o": "Z Pasierbieckiej Góry widać szczyty Beskidu Wyspowego, a na horyzoncie Tatry.",
+    "src": "https://pl.wikipedia.org/wiki/Pasierbiec"
+   }
+  ],
+  "1210062": [
+   {
+    "ic": "mountains",
+    "t": "Diable Skały",
+    "o": "W Bukowcu jest rezerwat Diable Skały z jaskinią Diabla Dziura, o której krąży wiele legend.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Korzenna"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół od Kazimierza",
+    "o": "Drewniany kościół w Korzennej erygował w 1348 roku król Kazimierz Wielki.",
+    "src": "https://pl.wikipedia.org/wiki/Korzenna"
+   }
+  ],
+  "1208053": [
+   {
+    "ic": "church",
+    "t": "Polska Jerozolima",
+    "o": "Jaksa Gryfita sprowadził do Miechowa w 1162 roku bożogrobców z Jerozolimy; miasto promuje się jako „Polska Jerozolima”.",
+    "src": "https://pl.wikipedia.org/wiki/Miechów"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Bitwa pod Miechowem",
+    "o": "W 1734 roku pod Miechowem siły polskie pokonały oddział saski.",
+    "src": "https://pl.wikipedia.org/wiki/Miechów"
+   }
+  ],
+  "1216053": [
+   {
+    "ic": "flame",
+    "t": "Obrona szkoły 1939",
+    "o": "W nocy z 7 na 8 września 1939 roku polscy żołnierze bronili się w szkole w Radłowie i zginęli spaleni miotaczami ognia.",
+    "src": "https://pl.wikipedia.org/wiki/Radłów"
+   },
+   {
+    "ic": "church",
+    "t": "Parafia z 1080",
+    "o": "Pierwsza wzmianka o parafii w Radłowie pochodzi z 1080 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Radłów"
+   }
+  ],
+  "1207062": [
+   {
+    "ic": "bicycle",
+    "t": "Ściana dla kolarzy",
+    "o": "W Laskowej jest jedna z najbardziej stromych asfaltowych dróg w Polsce, o nachyleniu sięgającym 27,9%.",
+    "src": "https://pl.wikipedia.org/wiki/Laskowa_(powiat_limanowski)"
+   },
+   {
+    "ic": "house",
+    "t": "Kwatera Koniewa",
+    "o": "W styczniu 1945 roku w dworze w Laskowej miał planować zdobycie Krakowa marszałek Iwan Koniew.",
+    "src": "https://pl.wikipedia.org/wiki/Laskowa_(powiat_limanowski)"
+   }
+  ],
+  "1215052": [
+   {
+    "ic": "map-trifold",
+    "t": "Droga na Węgry",
+    "o": "Przez Łętownię biegła średniowieczna „droga polska” z Krakowa na Węgry, którą szli Tatarzy.",
+    "src": "https://pl.wikipedia.org/wiki/Łętownia_(województwo_małopolskie)"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół przeniesiony",
+    "o": "W 1760 roku dawny kościół z Łętowni rozebrano i przeniesiono do Krzeczowa, gdzie stoi do dziś.",
+    "src": "https://pl.wikipedia.org/wiki/Łętownia_(województwo_małopolskie)"
+   }
   ]
  }
 }
