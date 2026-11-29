@@ -479,3 +479,4 @@ html[data-vt]::view-transition-group(dash){animation:none}
 
 /* Końcówki nazw są w trybie Rekordy na mapie, nie w panelu warstw */
 .layer-entry:has(#x-nazwy-suf){display:none}
+.gs-old ul.gs-names{grid-template-columns:1fr}

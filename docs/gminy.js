@@ -83,10 +83,11 @@
   }
   function rows(items) {return `<div class="indicator-grid">${items.map(metricCard).join('')}</div>`;}
   // keep: background refresh (e.g. GUS data arriving) keeps the scroll position and the expanded Wikipedia text.
-  let storyFacts = null, oldNames = null;
+  let storyFacts = null, oldNames = null, gNames = null;
   /* O gminie: ciekawostki (data/gmina-fakty.json) przeplatane zdjęciami z Wikimedia Commons. */
   async function fillStory(g) {
     const W = window.GminaWiki; if (storyFacts === null) storyFacts = await fetch("data/gmina-fakty.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    if (gNames === null) gNames = await fetch("data/nazwy-gmin.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));
     if (oldNames === null) oldNames = await fetch("data/dawne-nazwy.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));
     const photos = W ? await W.loadPhotos(g.k).catch(() => []) : [];
     const el = $("#gminaStory"); if (!el || selected !== g || category !== "O gminie") return;
@@ -95,6 +96,12 @@
     const photo = i => `<button type="button" class="gs-photo" data-photo="${i}" aria-label="Powiększ zdjęcie"><img src="${esc(photos[i].t)}" alt="${esc(photos[i].f.replace(/\.[^.]+$/, "").replace(/_/g, " "))}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(photos[i].f.replace(/\.[^.]+$/, "").replace(/_/g, " "))}</span></button>`;
     let pi = 0;
     facts.forEach((f, n) => { out.push(fact(f, n)); if (n % 2 === 1 && pi < photos.length) out.push(photo(pi++)); });
+    const nm = gNames?.gminy?.[g.k];
+    if (nm) { const li = [], NOPL = window.NOP || {};
+      if (nm.s) li.push(nm.s[1] === 1 ? `<li><b>${esc(nm.s[0])}</b> to jedyna miejscowość o tej nazwie w Polsce.</li>` : `<li>W Polsce jest <b>${nm.s[1]}</b> miejscowości o nazwie ${esc(nm.s[0])}. Najbliższa leży w gminie ${esc(nm.s[2][0])} (woj. ${esc(nm.s[2][1])}), ${nm.s[2][2]} km stąd.</li>`);
+      for (const [k, n, rk] of nm.c || []) li.push(`<li>${esc((NOPL[k] || [k])[0])}: <b>${n}</b> w gminie, ${rk === 1 ? "najwięcej w Polsce" : rk + ". miejsce wśród gmin"}.</li>`);
+      if (nm.u) li.push(`<li>Nazwy jedyne w Polsce: <b>${nm.u.map(esc).join(", ")}</b>${nm.un > nm.u.length ? ` i ${nm.un - nm.u.length} innych` : ""}.</li>`);
+      if (li.length) out.splice(Math.min(out.length, 1), 0, `<article class="gs-fact gs-old" style="--h:250"><span class="gs-ic">${Icons.svg("map-pin")}</span><div><h3>Nazwy na mapie Polski</h3><ul class="gs-names">${li.join("")}</ul><a href="https://www.gov.pl/web/gugik/panstwowy-rejestr-nazw-geograficznych" target="_blank" rel="noopener">Państwowy Rejestr Nazw Geograficznych</a></div></article>`); }
     const dn = oldNames?.gminy?.[g.k] || [];
     if (dn.length) out.splice(Math.min(out.length, 3), 0, `<article class="gs-fact gs-old" style="--h:35"><span class="gs-ic">${Icons.svg("clock-counter-clockwise")}</span><div><h3>Kiedyś nazywały się inaczej</h3><ul>${dn.map(([n, o]) => `<li><s>${esc(o)}</s> <span>dziś</span> <b>${esc(n)}</b></li>`).join("")}</ul><a href="https://www.gov.pl/web/gugik/panstwowy-rejestr-nazw-geograficznych" target="_blank" rel="noopener">Państwowy Rejestr Nazw Geograficznych</a></div></article>`);
     const rest = photos.slice(pi).map((_, j) => photo(pi + j));

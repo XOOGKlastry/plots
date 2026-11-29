@@ -2,7 +2,7 @@
 -- Ligota i Wola (wsie na ulgach), Huty, Budy, Kolonie. Para: najbliższa miejscowość o tym samym rdzeniu nazwy (do 20 km).
 -- Uruchomienie: psql ... -At -f scripts/nazwy_opowiesci.sql > docs/data/granice/nazwy_opowiesci.geojson
 with m as (
-  select "NAZWAGLOWNA" n, "GMINA" g, "WOJEWODZTWO" w, geom,
+  select "NAZWAGLOWNA" n, "GMINA" g, left("IDENTYFIKATORGMINY",7) gm, "WOJEWODZTWO" w, geom,
     case
       when "NAZWAGLOWNA" ~* '\mpolsk' then 'pl'
       when "NAZWAGLOWNA" ~* '\mrusk' then 'ru'
@@ -40,7 +40,7 @@ p as (
 )
 select json_build_object('type','FeatureCollection','features', json_agg(json_build_object(
   'type','Feature',
-  'properties', json_strip_nulls(json_build_object('k',k,'n',n,'g',g,'w',w,'t',pn,'d',pd)),
+  'properties', json_strip_nulls(json_build_object('k',k,'n',n,'g',g,'w',w,'gm',gm,'t',pn,'d',pd)),
   'geometry', json_build_object('type','Point','coordinates', json_build_array(
      round(st_x(st_transform(geom,4326))::numeric,4), round(st_y(st_transform(geom,4326))::numeric,4))))))
 from p;
