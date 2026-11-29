@@ -23535,6 +23535,1016 @@
     "src": "https://pl.wikipedia.org/wiki/Gmina_Trzebiechów",
     "kat": "natura"
    }
+  ],
+  "1407032": [
+   {
+    "ic": "buildings",
+    "t": "Dwa dawne miasta w jednej wsi",
+    "o": "Gniewoszów miał prawa miejskie w latach 1693–1869, a w latach 60. XX wieku połączono go z Granicą, również dawnym miastem (1735–1870).",
+    "src": "https://pl.wikipedia.org/wiki/Gniewosz%C3%B3w_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Miasto na gruncie wsi Oleksów",
+    "o": "Gniewoszów założył w 1693 roku podstoli sandomierski Jan Kazimierz Gniewosz na gruncie wsi Oleksów.",
+    "src": "https://pl.wikipedia.org/wiki/Gniewosz%C3%B3w_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Cegielnia z kolejkami wąskotorowymi",
+    "o": "W Sarnowie działała cegielnia, której ruiny stoją do dziś, a dla jej potrzeb zbudowano kolejki wąskotorowe. We wsi była też stacja nieczynnej dziś linii kolejowej.",
+    "src": "https://pl.wikipedia.org/wiki/Sarn%C3%B3w_(powiat_kozienicki)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Podpułkownik pilot z Sarnowa",
+    "o": "W Sarnowie urodził się Władysław Gnyś, podpułkownik pilot Wojska Polskiego II RP.",
+    "src": "https://pl.wikipedia.org/wiki/Sarn%C3%B3w_(powiat_kozienicki)",
+    "kat": "ludzie"
+   }
+  ],
+  "1425103": [
+   {
+    "ic": "paw-print",
+    "t": "Wstępy, czyli jarmark koni",
+    "o": "Skaryszewski jarmark konny odbywa się nieprzerwanie od 1432 roku. Według legendy przywilej nadał sam Jagiełło w podzięce za konie dla rycerzy walczących pod Grunwaldem.",
+    "src": "https://pl.wikipedia.org/wiki/Skaryszew",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Miasto lokowane po najeździe Tatarów",
+    "o": "Skaryszew został doszczętnie zniszczony podczas najazdu mongolskiego w latach 1259–1260, a w 1264 roku lokowano go ponownie na prawie niemieckim.",
+    "src": "https://pl.wikipedia.org/wiki/Skaryszew",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Zjazd książąt w 1228 roku",
+    "o": "W 1228 roku w Skaryszewie odbył się zjazd księżnej Grzymisławy oraz książąt polskich, wśród nich Konrada Mazowieckiego z synami.",
+    "src": "https://pl.wikipedia.org/wiki/Skaryszew",
+    "kat": "historia"
+   }
+  ],
+  "1426022": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac z Białą Damą",
+    "o": "Barokowy pałac w Korczewie z lat 1734–1736 ma lokalną legendę o Białej Damie. W 2021 roku pałac mocno ucierpiał w pożarze.",
+    "src": "https://pl.wikipedia.org/wiki/Korczew_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Menhir w pałacowym parku",
+    "o": "Najstarszym zabytkiem Korczewa jest menhir w parku pałacowym, który prawdopodobnie był obiektem kultu w czasach przedchrześcijańskich.",
+    "src": "https://pl.wikipedia.org/wiki/Korczew_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "book-open",
+    "t": "Remont z Koziołkiem Matołkiem",
+    "o": "Odbudową pałacu po I wojnie światowej kierował Marian Walentynowicz, ilustrator książek o Koziołku Matołku, a fasadę przeprojektowano według szkiców Stanisława Noakowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Korczew_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "bread",
+    "t": "Perła za młynarskie wyroby",
+    "o": "Tradycyjne wyroby młynarskie z korczewskich młynów wodnych wyróżniono w 2006 roku perłą w konkursie Nasze Kulinarne Dziedzictwo.",
+    "src": "https://pl.wikipedia.org/wiki/Korczew_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "gospodarka"
+   }
+  ],
+  "1429072": [
+   {
+    "ic": "books",
+    "t": "Tu zmarła autorka Trędowatej",
+    "o": "Z majątku Sabnie wywodziła się pisarka Helena Mniszek, autorka powieści Trędowata, która zmarła tu 18 marca 1943 roku. Jej imię nosi miejscowa szkoła.",
+    "src": "https://pl.wikipedia.org/wiki/Sabnie",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Włość gródecko-grodziska",
+    "o": "Od drugiej połowy XV wieku cztery wsie królewskie, w tym Sabnie, tworzyły wraz z Gródkiem nad Bugiem włość, którą zamieszkiwali m.in. Rusini.",
+    "src": "https://pl.wikipedia.org/wiki/Sabnie",
+    "kat": "historia"
+   }
+  ],
+  "1416022": [
+   {
+    "ic": "buildings",
+    "t": "Miasto, które straciło prawa po powstaniu",
+    "o": "Andrzejewo dostało prawa miejskie w 1528 roku z inicjatywy biskupa płockiego Andrzeja Krzyckiego, a odebrano je w 1869 roku w represjach po powstaniu styczniowym.",
+    "src": "https://pl.wikipedia.org/wiki/Andrzejewo_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Najpierw Wronie",
+    "o": "Miasto powstało na gruntach wsi Wronie, a nadana nazwa Andrzejów nie przyjęła się, choć jeszcze w 1784 roku zapisywano Andrzeiow.",
+    "src": "https://pl.wikipedia.org/wiki/Andrzejewo_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "historia"
+   }
+  ],
+  "1402052": [
+   {
+    "ic": "castle-turret",
+    "t": "Gród z IX wieku na Zielonej Górze",
+    "o": "Pierwszy gród w Grudusku powstał u schyłku IX wieku i istniał do połowy XIII wieku. Zrekonstruowane grodzisko jest częścią skansenu archeologicznego Zielona Góra.",
+    "src": "https://pl.wikipedia.org/wiki/Grudusk",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Zabytkowy dworzec wąskotorówki",
+    "o": "Zespół stacji Grudusk Wąskotorowy z 1930 roku, związany z Mławską Koleją Dojazdową, jest wpisany do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Grudusk",
+    "kat": "transport"
+   },
+   {
+    "ic": "coins",
+    "t": "Wieś wzorcowa dla spółdzielców",
+    "o": "Na początku XX wieku Grudusk był wzorcowym ogniskiem ruchu spółdzielczego guberni płockiej, z kasą zapomogowo-pożyczkową i kółkiem rolniczym.",
+    "src": "https://pl.wikipedia.org/wiki/Grudusk",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Francuski dobosz na bramie cmentarza",
+    "o": "Do 1990 roku na bramie cmentarza stała figura francuskiego dobosza autorstwa Étienne'a-Henriego Dumaige'a, zatytułowana Przed bitwą ochotników 1792.",
+    "src": "https://pl.wikipedia.org/wiki/Grudusk",
+    "kat": "kultura"
+   }
+  ],
+  "1416011": [
+   {
+    "ic": "house",
+    "t": "Dom rodziny Pileckich",
+    "o": "W Ostrowi Mazowieckiej działa Muzeum, Dom Rodziny Pileckich, poświęcone rtm. Witoldowi Pileckiemu i jego żonie Marii, rodowitej Ostrowiance.",
+    "src": "https://pl.wikipedia.org/wiki/Ostr%C3%B3w_Mazowiecka",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Ostrów bez Mazowieckiej",
+    "o": "Do 7 grudnia 1926 roku miasto nosiło nazwę po prostu Ostrów.",
+    "src": "https://pl.wikipedia.org/wiki/Ostr%C3%B3w_Mazowiecka",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Kasztelania z 1377 roku",
+    "o": "Kasztelanię ostrowską powołano w 1377 roku na zjeździe możnych w Sochaczewie, a prawa miejskie Bolesław IV nadał w 1434 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Ostr%C3%B3w_Mazowiecka",
+    "kat": "historia"
+   }
+  ],
+  "1438032": [
+   {
+    "ic": "sun",
+    "t": "Sen Sobieskiego pod lipą",
+    "o": "Według opowieści Jan III Sobieski w drodze pod Wiedeń spał pod lipą przy klasztorze marianów, a Matka Boska obiecała mu zwycięstwo i dłuższy dzień dla jego wojsk.",
+    "src": "https://pl.wikipedia.org/wiki/Puszcza_Maria%C5%84ska",
+    "kat": "legenda"
+   },
+   {
+    "ic": "bread",
+    "t": "Makarony radziwiłłowskie",
+    "o": "W Radziwiłłowie wytwarza się makarony radziwiłłowskie wpisane na ministerialną listę produktów tradycyjnych.",
+    "src": "https://pl.wikipedia.org/wiki/Radziwi%C5%82%C5%82%C3%B3w_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Jedno z największych schronisk w Polsce",
+    "o": "W Korabiewicach działa jedno z największych w kraju schronisk dla zwierząt, założone przez Magdalenę Szwarc, a od 2012 roku prowadzone przez Fundację Viva!",
+    "src": "https://pl.wikipedia.org/wiki/Korabiewice",
+    "kat": "natura"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół, który spłonął",
+    "o": "Zabytkowy drewniany kościół z 1755 roku w Puszczy Mariańskiej spłonął 2 maja 1993 roku, a z budynku została niewielka część.",
+    "src": "https://pl.wikipedia.org/wiki/Puszcza_Maria%C5%84ska",
+    "kat": "zabytki"
+   }
+  ],
+  "1438053": [
+   {
+    "ic": "castle-turret",
+    "t": "Tu zmarł książę rawski",
+    "o": "W Wiskitkach 18 lutego 1345 roku zmarł piastowski książę Siemowit II rawski.",
+    "src": "https://pl.wikipedia.org/wiki/Wiskitki",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Dwór myśliwski z głową tura w herbie",
+    "o": "Osada powstała przy dworze myśliwskim w Puszczy Wiskickiej, stąd w dawnym herbie głowa tura i topór. Polowali tu Jagiełło, Jan Olbracht i Zygmunt August.",
+    "src": "https://pl.wikipedia.org/wiki/Wiskitki",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Miasto, które wróciło po 150 latach",
+    "o": "Wiskitki straciły prawa miejskie w 1870 roku, a odzyskały status miasta 1 stycznia 2021 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Wiskitki",
+    "kat": "historia"
+   }
+  ],
+  "1412082": [
+   {
+    "ic": "church",
+    "t": "Stolica mariawitów",
+    "o": "Wiśniew jest stolicą diecezji lubelsko-podlaskiej Kościoła Starokatolickiego Mariawitów, z kościołem i cmentarzem mariawickim.",
+    "src": "https://pl.wikipedia.org/wiki/Wi%C5%9Bniew_(powiat_mi%C5%84ski)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "users",
+    "t": "Dyplomata z Jakubowa",
+    "o": "W Jakubowie urodził się Adam Tarnowski, minister spraw zagranicznych w rządzie Tomasza Arciszewskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Jakub%C3%B3w_(powiat_mi%C5%84ski)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "church",
+    "t": "Neogotyk Dziekońskiego",
+    "o": "Murowany kościół w Jakubowie z 1903 roku zaprojektował Józef Pius Dziekoński.",
+    "src": "https://pl.wikipedia.org/wiki/Jakub%C3%B3w_(powiat_mi%C5%84ski)",
+    "kat": "zabytki"
+   }
+  ],
+  "1434011": [
+   {
+    "ic": "flame",
+    "t": "Ostatnia bitwa polowa insurekcji",
+    "o": "26 października 1794 roku pod Kobyłką stoczono przedostatnią bitwę insurekcji kościuszkowskiej, ostatnią w polu. Kilka dni później Rosjanie dokonali Rzezi Pragi.",
+    "src": "https://pl.wikipedia.org/wiki/Koby%C5%82ka",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Pasy kontuszowe z Kobyłki",
+    "o": "W 1778 roku uruchomiono tu persjarnię produkującą jedwabne pasy kontuszowe.",
+    "src": "https://pl.wikipedia.org/wiki/Koby%C5%82ka",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "books",
+    "t": "Jezuicka drukarnia",
+    "o": "W 1765 roku jezuici mieli w Kobyłce drukarnię urządzoną przez biskupa Marcina Załuskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Koby%C5%82ka",
+    "kat": "kultura"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Targowa Wola",
+    "o": "Osadę początkowo nazywano Targową Wolą, prawdopodobnie od handlu końmi pozostałymi po zakończeniu targu na Pradze.",
+    "src": "https://pl.wikipedia.org/wiki/Koby%C5%82ka",
+    "kat": "historia"
+   }
+  ],
+  "1423052": [
+   {
+    "ic": "plant",
+    "t": "Stolica papryki",
+    "o": "Potworów jest centrum produkcji rolnej papryki w Polsce i co roku odbywa się tu impreza poświęcona papryce.",
+    "src": "https://pl.wikipedia.org/wiki/Potwor%C3%B3w_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "users",
+    "t": "Prezydent Warszawy z Potworowa",
+    "o": "W Potworowie urodził się Jerzy Majewski, inżynier i polityk, prezydent Warszawy.",
+    "src": "https://pl.wikipedia.org/wiki/Potwor%C3%B3w_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "ludzie"
+   }
+  ],
+  "1424022": [
+   {
+    "ic": "sparkle",
+    "t": "Oddział Wira",
+    "o": "W latach 1946–1951 na terenie gminy działał oddział podziemia niepodległościowego Jana Kmiołka ps. Wir.",
+    "src": "https://pl.wikipedia.org/wiki/Obryte_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "1424052": [
+   {
+    "ic": "sparkle",
+    "t": "Świercze Koty",
+    "o": "Do 1 kwietnia 1986 roku gmina nazywała się Świercze Koty.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%9Awiercze_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "1424062": [
+   {
+    "ic": "tree",
+    "t": "Nazwa od miotełek do łaźni",
+    "o": "Nazwę Winnica nadawano zaroślom, z których wycinano gałęzie na winniki, czyli miotełki używane w łaźniach. Pierwsza wzmianka o wsi pochodzi z 1240 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Winnica_(powiat_pu%C5%82tuski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Wieś biskupów płockich",
+    "o": "Od XII wieku Winnica należała do dóbr biskupstwa płockiego, a po ich zeświecczeniu około 1800 roku stała się własnością rządową.",
+    "src": "https://pl.wikipedia.org/wiki/Winnica_(powiat_pu%C5%82tuski)",
+    "kat": "historia"
+   }
+  ],
+  "1425063": [
+   {
+    "ic": "house",
+    "t": "Letnisko ze świdermajerami",
+    "o": "W Jedlni-Letnisku zaczęły powstawać domy letniskowe wzorowane na podwarszawskich willach w stylu świdermajer, a do dziś stoi kilka willi liczących ponad sto lat.",
+    "src": "https://pl.wikipedia.org/wiki/Jedlnia-Letnisko",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa z 1917 roku",
+    "o": "Do 1917 roku miejscowość nazywała się Mokrzec Swoboda. Nazwę Jedlnia-Letnisko ułożyli rejent Marcin Kaliszczak i lekarz Ludwik Żerański.",
+    "src": "https://pl.wikipedia.org/wiki/Jedlnia-Letnisko",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół w stylu zakopiańskim",
+    "o": "Odrestaurowany kościół parafialny jest jedynym na Mazowszu w stylu zakopiańskim i stał się wizytówką miasteczka.",
+    "src": "https://pl.wikipedia.org/wiki/Jedlnia-Letnisko",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "buildings",
+    "t": "Miasto od 2022 roku",
+    "o": "Jedlnia-Letnisko uzyskała prawa miejskie 1 stycznia 2022 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Jedlnia-Letnisko",
+    "kat": "historia"
+   }
+  ],
+  "1415112": [
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z 1443 roku",
+    "o": "Pierwszy kościół w Troszynie, drewniany z 1443 roku, ufundował sędzia łomżyński Jan z Opinogóry i Troszyna. Spłonął około 1705 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Troszyn_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "zabytki"
+   }
+  ],
+  "1434063": [
+   {
+    "ic": "users",
+    "t": "Generał z Jadowa",
+    "o": "W Jadowie urodził się generał Gustaw Orlicz-Dreszer, a także dziennikarka Janina Maria Jankowska.",
+    "src": "https://pl.wikipedia.org/wiki/Jad%C3%B3w",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "buildings",
+    "t": "Jedno z najmniejszych miast",
+    "o": "Jadów odzyskał status miasta 1 stycznia 2023 roku i liczy około 900 mieszkańców. Prawa miejskie miał już od 1823 roku do ich utraty w 1870.",
+    "src": "https://pl.wikipedia.org/wiki/Jad%C3%B3w",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Obraz Kotarbińskiego na cmentarzu",
+    "o": "W kaplicy cmentarnej w Jadowie znajduje się obraz Chrystus w grobie autorstwa Miłosza Kotarbińskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Jad%C3%B3w",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Sanktuarium Świętego Krzyża",
+    "o": "Murowany kościół z lat 1882–1886 według projektu Józefa Piusa Dziekońskiego arcybiskup Henryk Hoser podniósł do rangi sanktuarium w 2013 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Jad%C3%B3w",
+    "kat": "zabytki"
+   }
+  ],
+  "1435042": [
+   {
+    "ic": "film-strip",
+    "t": "Plan filmowy Kogla-mogla",
+    "o": "W gminie Somianka kręcono zdjęcia do filmów Miszmasz, czyli kogel-mogel 3, Koniec świata, czyli kogel-mogel 4 oraz Supernova.",
+    "src": "https://pl.wikipedia.org/wiki/Somianka_(gmina)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "wind",
+    "t": "Wiatrak koźlak z 1880 roku",
+    "o": "W Suwinie stoi wiatrak Koźlak z 1880 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Somianka_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Kręgi z 1185 roku",
+    "o": "Nazwa Kręgi, zapisana w 1185 roku jako Cransi, według domysłów może nawiązywać do kamiennych kręgów w miejscach kultu pogańskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Kr%C4%99gi_(powiat_wyszkowski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół w Barcicach",
+    "o": "W Barcicach stoi drewniany kościół św. Stanisława z drugiej połowy XVIII wieku z dzwonnicą, wpisany do rejestru zabytków w 1962 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Barcice_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "zabytki"
+   }
+  ],
+  "1437052": [
+   {
+    "ic": "sparkle",
+    "t": "Siemiątkowo Koziebrodzkie",
+    "o": "Do 1 stycznia 2004 roku gmina nazywała się Siemiątkowo Koziebrodzkie, a dawniej istniała tu gmina Gradzanowo.",
+    "src": "https://pl.wikipedia.org/wiki/Siemi%C4%85tkowo_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "1430032": [
+   {
+    "ic": "sparkle",
+    "t": "Gmina, która była Rogowem",
+    "o": "W 1870 roku gminę Mirów przemianowano na gminę Rogów, bo tam było centrum gminy i kancelaria. Rogów leży dziś w gminie Mirów.",
+    "src": "https://pl.wikipedia.org/wiki/Mir%C3%B3w_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "1432013": [
+   {
+    "ic": "hammer",
+    "t": "Hutnicy sprzed naszej ery",
+    "o": "W Błoniu i w jego pobliżu istniał między IV a I wiekiem p.n.e. ośrodek hutniczy, drugi co do wielkości tego typu w Europie.",
+    "src": "https://pl.wikipedia.org/wiki/B%C5%82onie",
+    "kat": "historia"
+   },
+   {
+    "ic": "clock",
+    "t": "Zegarki i drukarki z Mery",
+    "o": "Po fabryce zapałek (1912–1952) zakłady w Błoniu od 1959 roku produkowały zegarki naręczne, a później jako Mera komputerowe drukarki wierszowe.",
+    "src": "https://pl.wikipedia.org/wiki/B%C5%82onie",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "buildings",
+    "t": "Ratusz Marconiego",
+    "o": "Klasycystyczny ratusz z 1842 roku zaprojektował Henryk Marconi, jeden z najlepszych polskich architektów pierwszej połowy XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/B%C5%82onie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Obóz Wilma Hosenfelda",
+    "o": "W Błoniu był radziecki obóz przejściowy, do którego trafił Wilm Hosenfeld, niemiecki oficer, który uratował Władysława Szpilmana.",
+    "src": "https://pl.wikipedia.org/wiki/B%C5%82onie",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "users",
+    "t": "Honorowy obywatel Mościcki",
+    "o": "1 czerwca 1930 roku Błonie odwiedził prezydent Ignacy Mościcki, któremu nadano honorowe obywatelstwo miasta.",
+    "src": "https://pl.wikipedia.org/wiki/B%C5%82onie",
+    "kat": "historia"
+   }
+  ],
+  "1408011": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Baloniarze z Legionowa",
+    "o": "Rosyjska tradycja baloniarstwa przetrwała tu prawie do końca XX wieku, a legionowscy oficerowie na balonach czterokrotnie triumfowali w zawodach o Puchar Gordona Bennetta.",
+    "src": "https://pl.wikipedia.org/wiki/Legionowo",
+    "kat": "sport"
+   },
+   {
+    "ic": "users",
+    "t": "De Gaulle w koszarach",
+    "o": "W 1921 roku w Legionowie przebywał przyszły prezydent Francji Charles de Gaulle.",
+    "src": "https://pl.wikipedia.org/wiki/Legionowo",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Kino dźwiękowe z 1932 roku",
+    "o": "W 1932 roku otwarto w Legionowie jedno z pierwszych w Polsce kin dźwiękowych.",
+    "src": "https://pl.wikipedia.org/wiki/Legionowo",
+    "kat": "kultura"
+   },
+   {
+    "ic": "users-three",
+    "t": "Najgęściej zaludnione w Polsce",
+    "o": "Legionowo jest pierwsze w Polsce pod względem gęstości zaludnienia.",
+    "src": "https://pl.wikipedia.org/wiki/Legionowo",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Letnisko Gucin",
+    "o": "Dzisiejsze centrum Legionowa to dawne letnisko Gucin, które hrabia August Potocki, zwany Gutiem, założył przy stacji kolejowej.",
+    "src": "https://pl.wikipedia.org/wiki/Legionowo",
+    "kat": "historia"
+   }
+  ],
+  "1409033": [
+   {
+    "ic": "map-trifold",
+    "t": "Na szlaku wołowym",
+    "o": "Lipsko, lokowane w 1589 roku, rozwinęło się dzięki położeniu na szlaku wołowym z Rusi do Wielkopolski i na Śląsk.",
+    "src": "https://pl.wikipedia.org/wiki/Lipsko",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Kara za powstanie",
+    "o": "W 1868 roku Lipsko straciło prawa miejskie za udział mieszkańców w powstaniu styczniowym, a odzyskało je w 1958 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Lipsko",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Zajęcie miasta w 1946 roku",
+    "o": "3 lipca 1946 roku trzy oddziały Zrzeszenia Wolność i Niezawisłość zajęły Lipsko i zaatakowały posterunek Milicji Obywatelskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Lipsko",
+    "kat": "historia"
+   }
+  ],
+  "1437033": [
+   {
+    "ic": "flame",
+    "t": "Pożar, który strawił miasto",
+    "o": "10 lipca 1968 roku Lubowidz spłonął prawie w całości: zniszczeniu uległo 301 budynków, w tym 74 mieszkalne.",
+    "src": "https://pl.wikipedia.org/wiki/Lubowidz",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Miasto od 2019 roku",
+    "o": "Lubowidz miał prawa miejskie od XVI wieku do wojen szwedzkich, a status miasta odzyskał 1 stycznia 2019 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Lubowidz",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Od imienia Lubowid",
+    "o": "Nazwa miasta pochodzi od staropolskiego imienia Lubowid.",
+    "src": "https://pl.wikipedia.org/wiki/Lubowidz",
+    "kat": "legenda"
+   }
+  ],
+  "1410023": [
+   {
+    "ic": "stamp",
+    "t": "Siedemnaście potwierdzeń praw",
+    "o": "Prawa miejskie Łosic na przestrzeni wieków potwierdzało 12 polskich królów, łącznie 17 razy.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%81osice",
+    "kat": "historia"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Pilot Dywizjonu 303",
+    "o": "Z Łosic pochodził Stanisław Karubin, pilot Dywizjonu 303, uczestnik bitwy o Anglię.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%81osice",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Grodzisko w Dzięciołach",
+    "o": "Około 6 km od Łosic, wśród dawnych bagien, stoi okrągłe grodzisko w Dzięciołach z XI–XII wieku o średnicy 256 metrów.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%81osice",
+    "kat": "historia"
+   }
+  ],
+  "1415083": [
+   {
+    "ic": "sparkle",
+    "t": "Stolica Kurpi",
+    "o": "Myszyniec przez wielu uznawany jest za stolicę Kurpi, a co roku w ostatnią niedzielę sierpnia odbywa się tu Miodobranie Kurpiowskie.",
+    "src": "https://pl.wikipedia.org/wiki/Myszyniec",
+    "kat": "kultura"
+   },
+   {
+    "ic": "flame",
+    "t": "Stach Konwa i Szwedzi",
+    "o": "W 1708 roku Kurpie walczyli ze Szwedami pod Kopańskim Mostem, a według legendy dowodził nimi Stach Konwa. Myszyniec został wtedy zniszczony.",
+    "src": "https://pl.wikipedia.org/wiki/Myszyniec",
+    "kat": "legenda"
+   },
+   {
+    "ic": "flame",
+    "t": "Padlewski pod Myszyńcem",
+    "o": "9 marca 1863 roku oddziały kurpiowskie pod dowództwem Zygmunta Padlewskiego odniosły pod Myszyńcem zwycięstwo nad wojskiem rosyjskim.",
+    "src": "https://pl.wikipedia.org/wiki/Myszyniec",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Miasto, które wróciło po 124 latach",
+    "o": "Myszyniec stracił prawa miejskie w 1869 roku, a odzyskał je w 1993 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Myszyniec",
+    "kat": "historia"
+   }
+  ],
+  "1411011": [
+   {
+    "ic": "sparkle",
+    "t": "Maków nad Orzycem",
+    "o": "W latach 20. XX wieku miasto nazywano Maków Łomżyński, a do 1928 roku Maków nad Orzycem.",
+    "src": "https://pl.wikipedia.org/wiki/Mak%C3%B3w_Mazowiecki",
+    "kat": "historia"
+   },
+   {
+    "ic": "lightning",
+    "t": "Elektrownia na rzece",
+    "o": "Jedyne źródło energii elektrycznej dla zamożniejszych mieszkańców w okresie międzywojennym stanowiła elektrownia wodna na Orzycu.",
+    "src": "https://pl.wikipedia.org/wiki/Mak%C3%B3w_Mazowiecki",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wielki cmentarz żołnierzy",
+    "o": "Cmentarz Żołnierzy Armii Radzieckiej w Makowie należy do największych w Polsce, spoczywa na nim 15 549 żołnierzy.",
+    "src": "https://pl.wikipedia.org/wiki/Mak%C3%B3w_Mazowiecki",
+    "kat": "historia"
+   }
+  ],
+  "1434021": [
+   {
+    "ic": "factory",
+    "t": "Fabryka Briggsów",
+    "o": "W 1883 roku angielscy bracia Briggsowie z Bradford zaczęli budować w Markach przędzalnię, a Briggsówka, osiedle familoków dla robotników, to jedno z dwóch takich w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Marki",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "lightning",
+    "t": "Pierwsze światło na Mazowszu",
+    "o": "W 1883 roku w Markach po raz pierwszy na Mazowszu zastosowano oświetlenie elektryczne.",
+    "src": "https://pl.wikipedia.org/wiki/Marki",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "train",
+    "t": "Konna Kolejka Marecka",
+    "o": "W marcu 1897 roku odbył się pierwszy kurs konnej Kolejki Mareckiej z Targówka, która podczas Bitwy Warszawskiej 1920 dowoziła żołnierzy i odwoziła rannych.",
+    "src": "https://pl.wikipedia.org/wiki/Marki",
+    "kat": "transport"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od rodu Marków",
+    "o": "Nazwa Marki pochodzi od rodu Marków (Markowiczów), któremu pod koniec XVI wieku nadano ziemię z dóbr królewskich.",
+    "src": "https://pl.wikipedia.org/wiki/Marki",
+    "kat": "historia"
+   }
+  ],
+  "1419082": [
+   {
+    "ic": "tree",
+    "t": "Angielski ogród Nakwaskich",
+    "o": "Anna Nakwaska założyła w Małej Wsi na początku XIX wieku ogród w stylu angielskim z oranżerią i domkiem szwajcarskim, a jej mąż Franciszek Salezy napisał tu Pamiętniki życia.",
+    "src": "https://pl.wikipedia.org/wiki/Ma%C5%82a_Wie%C5%9B_(powiat_p%C5%82ocki)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "factory",
+    "t": "Cukrownia z 1898 roku",
+    "o": "W 1898 roku na granicy Niździna i Małej Wsi Stanisław Sonnenberg wzniósł cukrownię, wokół której wyrosła osada robotnicza.",
+    "src": "https://pl.wikipedia.org/wiki/Ma%C5%82a_Wie%C5%9B_(powiat_p%C5%82ocki)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Gniazdo Małowieskich",
+    "o": "Mała Wieś to gniazdo rodzinne Małowieskich herbu Gozdawa, wspomniane w dokumentach w 1435 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Ma%C5%82a_Wie%C5%9B_(powiat_p%C5%82ocki)",
+    "kat": "historia"
+   }
+  ],
+  "1419072": [
+   {
+    "ic": "paw-print",
+    "t": "Stado ogierów i pałac marszałka",
+    "o": "Od 1923 roku w Łącku działa stadnina ogierów, a w pałacu nad jeziorem w latach 1938–1939 mieszkał latem marszałek Edward Rydz-Śmigły.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%81%C4%85ck",
+    "kat": "historia"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Plan filmowy",
+    "o": "W Łącku kręcono m.in. Pościg, Szatana z siódmej klasy i Szwadron.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%81%C4%85ck",
+    "kat": "kultura"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Od kujawiaka do oberka",
+    "o": "Od 2006 roku odbywa się w Łącku Festiwal Folkloru i Kultury Ziemi Kujawskiej i Mazowieckiej Od kujawiaka do oberka.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%81%C4%85ck",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Fuhrmana",
+    "o": "W latach 1872–1873 łowczy dworu carskiego Mikołaj Fuhrman zbudował nad Jeziorem Łąckim Dużym neorenesansowy pałac.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%81%C4%85ck",
+    "kat": "zabytki"
+   }
+  ],
+  "1413011": [
+   {
+    "ic": "flame",
+    "t": "Bitwa pod Mławą",
+    "o": "W Mławie stoi Pomnik Obrońcom Mławy, a bitwę pod Mławą z 1939 roku odtwarzają rekonstrukcje.",
+    "src": "https://pl.wikipedia.org/wiki/M%C5%82awa",
+    "kat": "historia"
+   },
+   {
+    "ic": "student",
+    "t": "Pierwszy mławianin w Krakowie",
+    "o": "W 1470 roku Jakub, syn Wojciecha z Mławy, jako pierwszy mławianin zapisał się na Akademię Krakowską.",
+    "src": "https://pl.wikipedia.org/wiki/M%C5%82awa",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar ratusza w 1692 roku",
+    "o": "23 listopada 1692 roku pożar zniszczył murowany ratusz i kościół parafialny. W 1776 roku kolejny pożar strawił pięć ulic.",
+    "src": "https://pl.wikipedia.org/wiki/M%C5%82awa",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Fabryka telewizorów",
+    "o": "Po Unitrze telewizory montował w Mławie Curtis, a w 1999 roku fabrykę kupiło LG.",
+    "src": "https://pl.wikipedia.org/wiki/M%C5%82awa",
+    "kat": "gospodarka"
+   }
+  ],
+  "1421033": [
+   {
+    "ic": "train",
+    "t": "Pierwszy pociąg w 1845 roku",
+    "o": "14 czerwca 1845 roku przez Brwinów przejechał pierwszy pociąg Kolei Warszawsko-Wiedeńskiej, co zmieniło dzieje miejscowości.",
+    "src": "https://pl.wikipedia.org/wiki/Brwin%C3%B3w",
+    "kat": "transport"
+   },
+   {
+    "ic": "plant",
+    "t": "Festiwal Otwartych Ogrodów",
+    "o": "Brwinów wraz z Podkową Leśną i Milanówkiem tworzy Trójmiasto Ogrodów i bierze udział w Festiwalu Otwartych Ogrodów.",
+    "src": "https://pl.wikipedia.org/wiki/Brwin%C3%B3w",
+    "kat": "kultura"
+   },
+   {
+    "ic": "flame",
+    "t": "Legia Akademicka pod Brwinowem",
+    "o": "We wrześniu 1939 roku pod Brwinowem 36 pułk piechoty Legii Akademickiej stoczył bitwę, która opóźniła marsz Niemców na Warszawę.",
+    "src": "https://pl.wikipedia.org/wiki/Brwin%C3%B3w",
+    "kat": "historia"
+   }
+  ],
+  "1402072": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Krasińskich i Muzeum Romantyzmu",
+    "o": "W Opinogórze stoi neogotycki pałac z 1844 roku, siedziba ordynacji Krasińskich, a we wsi działa Muzeum Romantyzmu. W podziemiach kościoła są groby rodziny poety Zygmunta Krasińskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Opinog%C3%B3ra_G%C3%B3rna",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Opinogóra Francuska",
+    "o": "Napoleon obdarował Opinogórą marszałka Jeana Bernadotte, późniejszego króla Szwecji, a wieś nazwano wtedy Opinogórą Francuską.",
+    "src": "https://pl.wikipedia.org/wiki/Opinog%C3%B3ra_G%C3%B3rna",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Książęcy zameczek",
+    "o": "Książę mazowiecki Bolesław IV zbudował w Opinogórze zameczek myśliwski, w którym zmarł 10 września 1454 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Opinog%C3%B3ra_G%C3%B3rna",
+    "kat": "historia"
+   }
+  ],
+  "1402092": [
+   {
+    "ic": "castle-turret",
+    "t": "Grodzisko z XI wieku",
+    "o": "W Sońsku jest wczesnośredniowieczne grodzisko z XI–XII wieku, funkcjonujące do XV wieku, badane archeologicznie od 1966 roku.",
+    "src": "https://pl.wikipedia.org/wiki/So%C5%84sk",
+    "kat": "historia"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Akordeonistka z Sońska",
+    "o": "W Sońsku urodziła się Urszula Rzeczkowska, akordeonistka i kompozytorka piosenek.",
+    "src": "https://pl.wikipedia.org/wiki/So%C5%84sk",
+    "kat": "ludzie"
+   }
+  ],
+  "1407072": [
+   {
+    "ic": "castle-turret",
+    "t": "Gród palatyna Sieciecha",
+    "o": "Sieciechów nazwę wziął od palatyna Sieciecha z czasów Władysława Hermana. Gall Anonim pisał, że nie było znaczniejszego grodu między Sandomierzem a Płockiem.",
+    "src": "https://pl.wikipedia.org/wiki/Sieciech%C3%B3w_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Więzienie księcia Zbigniewa",
+    "o": "W sieciechowskim grodzie więziony był książę Zbigniew, a w 1233 roku Konrad Mazowiecki trzymał tu przez rok wdowę po Leszku Białym z synkiem Bolesławem Wstydliwym.",
+    "src": "https://pl.wikipedia.org/wiki/Sieciech%C3%B3w_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "hammer",
+    "t": "Kopalnie krzemienia",
+    "o": "W okresie neolitu w Sieciechowie istniały kopalnie krzemienia.",
+    "src": "https://pl.wikipedia.org/wiki/Sieciech%C3%B3w_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Opactwo benedyktynów",
+    "o": "W Sieciechowie-Opactwie stoi klasztor benedyktynów, sprowadzonych z Prowansji, a dzisiejszy klasztor powstał w 1733 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Sieciech%C3%B3w_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "zabytki"
+   }
+  ],
+  "1427022": [
+   {
+    "ic": "tree",
+    "t": "Od gęstego lasu",
+    "o": "Nazwa wsi pochodzi od staropolskiego gozd, czyli gęsty las. W średniowieczu Gozdowo było siedzibą rodu Gozdawy, które odwiedzał Konrad I mazowiecki.",
+    "src": "https://pl.wikipedia.org/wiki/Gozdowo_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Malarz pochowany w Gozdowie",
+    "o": "Na cmentarzu parafialnym w Gozdowie spoczywa malarz Ryszard Okniński, zmarły w 1925 roku w pobliskim Kolczynie.",
+    "src": "https://pl.wikipedia.org/wiki/Gozdowo_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "ludzie"
+   }
+  ],
+  "1429022": [
+   {
+    "ic": "sparkle",
+    "t": "Gmina bez siedziby",
+    "o": "Oficjalna siedziba gminy Bielany to Bielany, choć takiej miejscowości nie ma, a urząd stoi w Bielanach-Żyłakach.",
+    "src": "https://pl.wikipedia.org/wiki/Bielany_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Jedne z najstarszych ksiąg parafialnych",
+    "o": "W Rozbitym Kamieniu zachowały się dobrze księgi parafialne i kronika z lat 1617–1641, uznane za unikat regionalny wśród najstarszych na Podlasiu Zachodnim.",
+    "src": "https://pl.wikipedia.org/wiki/Rozbity_Kamie%C5%84",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wieś Żyłaków",
+    "o": "Bielany-Żyłaki założył w 1489 roku Mikołaj Żyłak z Suchożebrów, który kupił tu grunty pod osadę.",
+    "src": "https://pl.wikipedia.org/wiki/Bielany-%C5%BBy%C5%82aki",
+    "kat": "historia"
+   }
+  ],
+  "1429082": [
+   {
+    "ic": "sparkle",
+    "t": "Legenda o Spytce",
+    "o": "Według rodowej legendy Krasnodęby-Sypytki założył Spytko, jeden z trzech braci Krasnodębskich, któremu wieś zawdzięcza nazwę.",
+    "src": "https://pl.wikipedia.org/wiki/Krasnod%C4%99by-Sypytki",
+    "kat": "legenda"
+   }
+  ],
+  "1414011": [
+   {
+    "ic": "castle-turret",
+    "t": "Twierdza Napoleona",
+    "o": "W 1807 roku z rozkazu Napoleona zaczęto budować Twierdzę Modlin, której w 1939 roku bronił gen. Wiktor Thommée od 13 do 29 września.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Dw%C3%B3r_Mazowiecki",
+    "kat": "historia"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Lotnisko Modlin",
+    "o": "15 lipca 2012 roku na lotnisku Warszawa-Modlin wylądował pierwszy samolot Wizz Aira z pasażerami z Budapesztu.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Dw%C3%B3r_Mazowiecki",
+    "kat": "transport"
+   },
+   {
+    "ic": "waves",
+    "t": "Pierwsza stocznia Marynarki Wojennej",
+    "o": "W latach 20. XX wieku w Modlinie powstała pierwsza stocznia i port Marynarki Wojennej.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Dw%C3%B3r_Mazowiecki",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Bombonierki z fajansarni",
+    "o": "Fabryka Fajansu i Porcelany w Nowym Dworze produkowała m.in. bombonierki dla firmy Wedel.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Dw%C3%B3r_Mazowiecki",
+    "kat": "gospodarka"
+   }
+  ],
+  "1432032": [
+   {
+    "ic": "flame",
+    "t": "Sztab Padlewskiego",
+    "o": "W 1863 roku w dworze w Kampinosie mieścił się sztab Zygmunta Padlewskiego, który organizował tu oddziały powstańcze.",
+    "src": "https://pl.wikipedia.org/wiki/Kampinos",
+    "kat": "historia"
+   },
+   {
+    "ic": "poland",
+    "t": "Krzyż Grunwaldu dla wsi",
+    "o": "15 września 1968 roku wieś Kampinos odznaczono Krzyżem Grunwaldu III klasy za postawę mieszkańców w czasie II wojny światowej.",
+    "src": "https://pl.wikipedia.org/wiki/Kampinos",
+    "kat": "historia"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Granica na planie filmowym",
+    "o": "W Granicy kręcono sceny do filmu Jerzego Skolimowskiego Essential Killing, a wieś udawała Rosję w filmie Igor i żurawie.",
+    "src": "https://pl.wikipedia.org/wiki/Granica_(powiat_warszawski_zachodni)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "tree",
+    "t": "Cmentarz w kształcie orła",
+    "o": "W Granicy jest cmentarz wojenny w kształcie orła z żołnierzami poległymi 16–17 września 1939 roku oraz muzeum Kampinoskiego Parku Narodowego.",
+    "src": "https://pl.wikipedia.org/wiki/Granica_(powiat_warszawski_zachodni)",
+    "kat": "historia"
+   }
+  ],
+  "1461011": [
+   {
+    "ic": "flame",
+    "t": "Ostrołęka na Łuku Triumfalnym",
+    "o": "Po zwycięstwie Francuzów nad Rosjanami 16 lutego 1807 roku nazwę Ostrołęki wyryto na Łuku Triumfalnym w Paryżu.",
+    "src": "https://pl.wikipedia.org/wiki/Ostro%C5%82%C4%99ka",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Szarża Bema",
+    "o": "26 maja 1831 roku pod Ostrołęką ostatecznemu rozbiciu wojsk polskich zapobiegł ppłk Józef Bem szarżą baterii artylerii lekkokonnej.",
+    "src": "https://pl.wikipedia.org/wiki/Ostro%C5%82%C4%99ka",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Elektrownia i celuloza",
+    "o": "W latach 50. i 70. XX wieku powstały tu zakłady celulozowo-papiernicze i Elektrownia B o mocy 600 MW.",
+    "src": "https://pl.wikipedia.org/wiki/Ostro%C5%82%C4%99ka",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "users",
+    "t": "Chłopi zajmują miasto",
+    "o": "W 1924 roku chłopi z okolicznych wsi, wzburzeni ściąganiem podatków, zajęli Ostrołękę i zdemolowali urzędy.",
+    "src": "https://pl.wikipedia.org/wiki/Ostro%C5%82%C4%99ka",
+    "kat": "historia"
+   }
+  ],
+  "1417021": [
+   {
+    "ic": "house",
+    "t": "Uzdrowisko ze świdermajerami",
+    "o": "Otwock stał się uzdrowiskiem po budowie Kolei Nadwiślańskiej, a jego wille w stylu świdermajer wiąże się z Michałem Elwiro Andriollim.",
+    "src": "https://pl.wikipedia.org/wiki/Otwock",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "books",
+    "t": "Tu powstawali Chłopi",
+    "o": "W przedwojennym Otwocku przebywali m.in. Józef Piłsudski i Władysław Reymont, który pisał tu Chłopów.",
+    "src": "https://pl.wikipedia.org/wiki/Otwock",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "lightning",
+    "t": "Pierwszy reaktor w Polsce",
+    "o": "W 1958 roku w Świerku, dzielnicy Otwocka, uruchomiono pierwszy w Polsce reaktor jądrowy EWA, a później drugi, Marię.",
+    "src": "https://pl.wikipedia.org/wiki/Otwock",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "train",
+    "t": "Pierwsza elektryczna kolej",
+    "o": "W 1936 roku jako pierwszy w Polsce zelektryfikowano odcinek linii z Otwocka do Warszawy.",
+    "src": "https://pl.wikipedia.org/wiki/Otwock",
+    "kat": "transport"
+   }
   ]
  }
 }
