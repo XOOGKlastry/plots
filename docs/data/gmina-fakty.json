@@ -5317,6 +5317,704 @@
     "o": "W 1940 roku Niemcy urządzili w fabryce przy ul. Łódzkiej obóz przesiedleńczy, w którym zginęło około 1200 więźniów.",
     "src": "https://pl.wikipedia.org/wiki/Konstantynów_Łódzki"
    }
+  ],
+  "1007013": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Małachowskich",
+    "o": "Klasycystyczny zespół pałacowy w Białaczowie wybudował w latach 1797–1800 Stanisław Małachowski.",
+    "src": "https://pl.wikipedia.org/wiki/Białaczów"
+   },
+   {
+    "ic": "users",
+    "t": "Uwolnił chłopów",
+    "o": "Stanisław Małachowski nadał wolność osobistą ludności wiejskiej i zbudował w okolicy zakłady przemysłowe, pałac oraz ratusz.",
+    "src": "https://pl.wikipedia.org/wiki/Białaczów"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto po raz trzeci",
+    "o": "Białaczów dostał prawa miejskie w 1456 r., dwukrotnie je tracił, a status miasta odzyskał 1 stycznia 2024 r.",
+    "src": "https://pl.wikipedia.org/wiki/Białaczów"
+   }
+  ],
+  "1005053": [
+   {
+    "ic": "heart",
+    "t": "Ukochana Napoleona",
+    "o": "W pobliskim Brodnie urodziła się Maria Walewska, kochanka Napoleona; dorastała w dworze w Kiernozi i spoczywa w tutejszym kościele.",
+    "src": "https://pl.wikipedia.org/wiki/Kiernozia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Pióro Jagiełły",
+    "o": "Według legendy król Władysław Jagiełło zatrzymał się tu w drodze pod Grunwald i zgubił na rynku swoje gęsie pióro.",
+    "src": "https://pl.wikipedia.org/wiki/Kiernozia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Trzy razy miastem",
+    "o": "Kiernozia w 2024 r. po raz trzeci otrzymała status miasta, choć w konsultacjach poparło to tylko 46,2% głosujących.",
+    "src": "https://pl.wikipedia.org/wiki/Kiernozia"
+   }
+  ],
+  "1014032": [
+   {
+    "ic": "hammer",
+    "t": "Kuźnie z czasów Jagiełły",
+    "o": "Brąszewice słynęły w czasach Władysława Jagiełły z kuźni żelaza.",
+    "src": "https://pl.wikipedia.org/wiki/Brąszewice"
+   },
+   {
+    "ic": "plant",
+    "t": "Kwiat paproci",
+    "o": "W uroczysku Błota rośnie długosz królewski, który miejscowi nazywają kwiatem paproci.",
+    "src": "https://pl.wikipedia.org/wiki/Brąszewice"
+   },
+   {
+    "ic": "users-three",
+    "t": "Oddział powstańców",
+    "o": "W okolicznych lasach w 1863 r. zorganizowano oddział ok. 500 powstańców pod wodzą Franciszka Parczewskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Brąszewice"
+   }
+  ],
+  "1016042": [
+   {
+    "ic": "church",
+    "t": "Najstarszy drewniany kościół",
+    "o": "Drewniany kościół św. Małgorzaty w Czerniewicach z I poł. XV w. to najstarszy zachowany drewniany kościół w województwie łódzkim.",
+    "src": "https://pl.wikipedia.org/wiki/Czerniewice_(gmina)"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Czarniecki bije Szwedów",
+    "o": "W 1656 r. przy drodze do Lipia wojska Stefana Czarnieckiego pokonały Szwedów i odzyskały część łupów zrabowanych w Krakowie.",
+    "src": "https://pl.wikipedia.org/wiki/Czerniewice_(województwo_łódzkie)"
+   },
+   {
+    "ic": "clock",
+    "t": "Osadnicy sprzed 12 tys. lat",
+    "o": "Najstarsze ślady osadnictwa w rejonie Czerniewic pochodzą sprzed ok. 12 tysięcy lat.",
+    "src": "https://pl.wikipedia.org/wiki/Czerniewice_(województwo_łódzkie)"
+   }
+  ],
+  "1010062": [
+   {
+    "ic": "factory",
+    "t": "Fabryka Endera",
+    "o": "W 1898 r. niemiecki fabrykant Karol Ender założył w Moszczenicy cegielnię parową i fabrykę bawełny z przędzalnią i tkalnią.",
+    "src": "https://pl.wikipedia.org/wiki/Moszczenica_(powiat_piotrkowski)"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Grodzisko z IX wieku",
+    "o": "Najdawniejszym śladem osadnictwa jest silnie ufortyfikowane grodzisko w Rękoraju nad Moszczanką, istniejące do XII w.",
+    "src": "https://pl.wikipedia.org/wiki/Moszczenica_(powiat_piotrkowski)"
+   },
+   {
+    "ic": "park",
+    "t": "Pałac i park ze stawem",
+    "o": "W Moszczenicy stoi pałac w kształcie litery U z parkiem krajobrazowym, w którym rosną ponad stuletnie drzewa.",
+    "src": "https://pl.wikipedia.org/wiki/Moszczenica_(powiat_piotrkowski)"
+   }
+  ],
+  "1012082": [
+   {
+    "ic": "mountains",
+    "t": "Stok narciarski obok",
+    "o": "18 km od Lgoty Wielkiej działa Góra Kamieńsk, ośrodek narciarski z trasą o długości 760 m i różnicy wzniesień 123 m.",
+    "src": "https://pl.wikipedia.org/wiki/Lgota_Wielka_(województwo_łódzkie)"
+   }
+  ],
+  "1004082": [
+   {
+    "ic": "stamp",
+    "t": "Dawne miasteczko",
+    "o": "Witonia uzyskała prawa miejskie przed 1728 r., ale straciła je po 1764 r.",
+    "src": "https://pl.wikipedia.org/wiki/Witonia"
+   },
+   {
+    "ic": "church",
+    "t": "Renesansowy kościół",
+    "o": "Kościół parafialny św. Katarzyny w Witoni zbudowano w latach 1545–1550, a parafia istnieje od XIII w.",
+    "src": "https://pl.wikipedia.org/wiki/Witonia"
+   }
+  ],
+  "1004032": [
+   {
+    "ic": "sparkle",
+    "t": "Górę usypała święta",
+    "o": "Legenda mówi, że wzgórze pod kościół usypała w jedną noc św. Małgorzata, wdzięczna mieszkańcom za gościnę.",
+    "src": "https://pl.wikipedia.org/wiki/Góra_Świętej_Małgorzaty"
+   },
+   {
+    "ic": "church",
+    "t": "Archikolegiata w Tumie",
+    "o": "W Tumie stoi archikolegiata z romańskim tympanonem i freskami, a na jednej z wież widać rzekome ślady diabła Boruty.",
+    "src": "https://pl.wikipedia.org/wiki/Tum_(województwo_łódzkie)"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Gród na wyspie",
+    "o": "W Tumie od VIII w. istniał gród na wyspie wśród bagien Bzury; w latach 2012–2013 powstała jego rekonstrukcja.",
+    "src": "https://pl.wikipedia.org/wiki/Tum_(województwo_łódzkie)"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Kongres naukowców",
+    "o": "W 1961 r. odbył się tu VI Kongres Międzynarodowego Towarzystwa do Badań Czwartorzędu, m.in. ze względu na wydmy.",
+    "src": "https://pl.wikipedia.org/wiki/Góra_Świętej_Małgorzaty"
+   }
+  ],
+  "1013052": [
+   {
+    "ic": "church",
+    "t": "Ambona jak łódź",
+    "o": "W kościele Nawiedzenia NMP w Regnowie jest rokokowy ołtarz i ambona w kształcie łodzi z żaglem.",
+    "src": "https://pl.wikipedia.org/wiki/Regnów"
+   },
+   {
+    "ic": "train",
+    "t": "Wąskotorówka",
+    "o": "W Regnowie jest przystanek turystycznej kolei wąskotorowej.",
+    "src": "https://pl.wikipedia.org/wiki/Regnów"
+   },
+   {
+    "ic": "users",
+    "t": "Najmniejsza gmina",
+    "o": "Regnów to najmniejsza pod względem ludności gmina województwa łódzkiego.",
+    "src": "https://pl.wikipedia.org/wiki/Regnów_(gmina)"
+   }
+  ],
+  "1015032": [
+   {
+    "ic": "users",
+    "t": "Poseł z Batalionów",
+    "o": "W Godzianowie urodził się Stanisław Jagiełło, poseł na Sejm i żołnierz Batalionów Chłopskich.",
+    "src": "https://pl.wikipedia.org/wiki/Godzianów"
+   }
+  ],
+  "1013011": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Siemowita III",
+    "o": "Książę Siemowit III zbudował w Rawie w latach 1355–1370 murowany zamek; jego basztą opiekuje się Muzeum Ziemi Rawskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Rawa_Mazowiecka"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Duch księżnej",
+    "o": "Według legendy Siemowit III kazał zgładzić podejrzewaną o zdradę żonę, a jej duch podobno wraca na zamek.",
+    "src": "https://pl.wikipedia.org/wiki/Rawa_Mazowiecka"
+   },
+   {
+    "ic": "bank",
+    "t": "Stolica województwa",
+    "o": "Od 1462 do 1793 r. Rawa była stolicą województwa rawskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Rawa_Mazowiecka"
+   },
+   {
+    "ic": "house",
+    "t": "Tu zatrzymał się Napoleon",
+    "o": "W domu przy ul. Słowackiego zatrzymał się podczas jednej z podróży Napoleon Bonaparte.",
+    "src": "https://pl.wikipedia.org/wiki/Rawa_Mazowiecka"
+   },
+   {
+    "ic": "train",
+    "t": "Kolejka do Rogowa",
+    "o": "W Rawie jest jedna z największych stacji zabytkowej Kolei Wąskotorowej Rogów, Rawa, Biała.",
+    "src": "https://pl.wikipedia.org/wiki/Rawa_Mazowiecka"
+   }
+  ],
+  "1007062": [
+   {
+    "ic": "tree",
+    "t": "Gmina w lasach",
+    "o": "Lasy zajmują aż 57% powierzchni gminy Poświętne.",
+    "src": "https://pl.wikipedia.org/wiki/Poświętne_(gmina_w_województwie_łódzkim)"
+   }
+  ],
+  "1002033": [
+   {
+    "ic": "stamp",
+    "t": "Miasto po 153 latach",
+    "o": "Dąbrowice straciły prawa miejskie w 1870 r., a odzyskały je 1 stycznia 2023 r.; za było 92,5% głosujących.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbrowice"
+   }
+  ],
+  "1009072": [
+   {
+    "ic": "heart",
+    "t": "Minister kardiochirurg",
+    "o": "Ze Strzelec Wielkich pochodził kardiochirurg prof. Marian Śliwiński, minister zdrowia w rządzie Piotra Jaroszewicza.",
+    "src": "https://pl.wikipedia.org/wiki/Strzelce_Wielkie_(województwo_łódzkie)"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wieś strzelców",
+    "o": "Nazwa wsi wywodzi się od zajęcia dawnych mieszkańców; Strzelce wzmiankowano już w 1386 r.",
+    "src": "https://pl.wikipedia.org/wiki/Strzelce_Wielkie_(województwo_łódzkie)"
+   }
+  ],
+  "1014102": [
+   {
+    "ic": "factory",
+    "t": "Płytki z Tubądzina",
+    "o": "Największą firmą gminy jest Ceramika Tubądzin, produkująca płytki ścienne, łazienkowe i kuchenne.",
+    "src": "https://pl.wikipedia.org/wiki/Wróblew_(gmina)"
+   },
+   {
+    "ic": "church",
+    "t": "Obraz Gersona",
+    "o": "W drewnianym kościele we Wróblewie wisi obraz MB Bolesnej namalowany przez Wojciecha Gersona w 1866 r.",
+    "src": "https://pl.wikipedia.org/wiki/Wróblew_(powiat_sieradzki)"
+   }
+  ],
+  "1007043": [
+   {
+    "ic": "factory",
+    "t": "Płytki Opoczno",
+    "o": "Od 1880 r. produkowano tu płytki ceramiczne, znane dziś pod marką Opoczno.",
+    "src": "https://pl.wikipedia.org/wiki/Opoczno"
+   },
+   {
+    "ic": "heart",
+    "t": "Dom Esterki",
+    "o": "Tradycja wiąże kamienicę w mieście z Esterką, legendarną ukochaną króla Kazimierza Wielkiego.",
+    "src": "https://pl.wikipedia.org/wiki/Opoczno"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Jagiełły",
+    "o": "Na zamku w Opocznie kilkakrotnie przebywał król Władysław Jagiełło; dziś mieści się w nim muzeum.",
+    "src": "https://pl.wikipedia.org/wiki/Opoczno"
+   }
+  ],
+  "1011012": [
+   {
+    "ic": "users-three",
+    "t": "Bitwa z 1863 roku",
+    "o": "W 1863 r. pod Dalikowem powstańcy starli się z wojskami rosyjskimi; poległo 53 powstańców, a wieś spalono.",
+    "src": "https://pl.wikipedia.org/wiki/Dalików"
+   }
+  ],
+  "1006082": [
+   {
+    "ic": "church",
+    "t": "Protestancka gmina",
+    "o": "W 1909 r. Nowosolna była najbardziej protestancką gminą wiejską Królestwa Polskiego: blisko 68% mieszkańców.",
+    "src": "https://pl.wikipedia.org/wiki/Nowosolna_(gmina)"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Siedziba poza gminą",
+    "o": "Siedziba gminy, Nowosolna, od 1988 r. nie należy do gminy, bo leży w granicach Łodzi.",
+    "src": "https://pl.wikipedia.org/wiki/Nowosolna_(gmina)"
+   }
+  ],
+  "1015052": [
+   {
+    "ic": "book-open",
+    "t": "Wieś z Chłopów",
+    "o": "W Lipcach Władysław Reymont umieścił akcję powieści Chłopi; od 1983 r. wieś nosi nazwę Lipce Reymontowskie.",
+    "src": "https://pl.wikipedia.org/wiki/Lipce_Reymontowskie"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Plan filmu Chłopi",
+    "o": "W latach 70. kręcono tu zdjęcia do filmu Chłopi Jana Rybkowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Lipce_Reymontowskie"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Wesele Boryny",
+    "o": "Działający od 1932 r. zespół im. Reymonta to jeden z najstarszych amatorskich zespołów ludowych w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Lipce_Reymontowskie"
+   },
+   {
+    "ic": "house",
+    "t": "Domek dróżnika",
+    "o": "Reymont przebywał tu w latach 1888–1891 w domku dróżnika, dziś atrakcji turystycznej.",
+    "src": "https://pl.wikipedia.org/wiki/Lipce_Reymontowskie"
+   }
+  ],
+  "1017102": [
+   {
+    "ic": "sparkle",
+    "t": "Romańska misa",
+    "o": "W Wierzchlesie znaleziono romańską misę liturgiczną z bogatą ornamentacją, dziś w muzeum w Wieluniu.",
+    "src": "https://pl.wikipedia.org/wiki/Wierzchlas_(powiat_wieluński)"
+   }
+  ],
+  "1012072": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Zestrzelony Łoś",
+    "o": "We wrześniu 1939 r. w rejonie Kodrąbia zestrzelono polski bombowiec Łoś pilotowany przez por. Wacława Góreckiego.",
+    "src": "https://pl.wikipedia.org/wiki/Kodrąb_(gmina)"
+   }
+  ],
+  "1005072": [
+   {
+    "ic": "map-trifold",
+    "t": "Parma i Placencja",
+    "o": "W gminie Łowicz leżą wsie o włoskich nazwach: Parma i Placencja.",
+    "src": "https://pl.wikipedia.org/wiki/Łowicz_(gmina_wiejska)"
+   }
+  ],
+  "1021043": [
+   {
+    "ic": "church",
+    "t": "Synod z XII wieku",
+    "o": "W latach 1166–1185 w konwencie benedyktynów w Jeżowie odbył się synod archidiecezji gnieźnieńskiej z legatem papieskim.",
+    "src": "https://pl.wikipedia.org/wiki/Jeżów"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto od 1334 roku",
+    "o": "Jeżów dostał prawa miejskie w 1334 r., stracił je w 1870 r. i odzyskał 1 stycznia 2023 r.",
+    "src": "https://pl.wikipedia.org/wiki/Jeżów"
+   },
+   {
+    "ic": "student",
+    "t": "Żacy z Jeżowa",
+    "o": "Ze szkoły parafialnej w Jeżowie wywodzili się liczni studenci Akademii Krakowskiej, odnotowani już w 1406 r.",
+    "src": "https://pl.wikipedia.org/wiki/Jeżów"
+   }
+  ],
+  "1014082": [
+   {
+    "ic": "leaf",
+    "t": "Dąbrowa świetlista",
+    "o": "W gminie jest rezerwat Półboru chroniący dąbrowę świetlistą i stanowiska roślin chronionych.",
+    "src": "https://pl.wikipedia.org/wiki/Sieradz_(gmina_wiejska)"
+   }
+  ],
+  "1016092": [
+   {
+    "ic": "paw-print",
+    "t": "Żubry w Smardzewicach",
+    "o": "W Smardzewicach działa jedyny w Polsce centralnej Ośrodek Hodowli Żubrów.",
+    "src": "https://pl.wikipedia.org/wiki/Tomaszów_Mazowiecki_(gmina_wiejska)"
+   },
+   {
+    "ic": "shovel",
+    "t": "Kopalnia Biała Góra",
+    "o": "W gminie jest Biała Góra, największa w Polsce odkrywkowa kopalnia piasków kwarcowych.",
+    "src": "https://pl.wikipedia.org/wiki/Tomaszów_Mazowiecki_(gmina_wiejska)"
+   },
+   {
+    "ic": "waves",
+    "t": "Zapora Zalewu Sulejowskiego",
+    "o": "Zalew Sulejowski spiętrza zapora o długości 1200 m z wbudowanymi turbogeneratorami.",
+    "src": "https://pl.wikipedia.org/wiki/Tomaszów_Mazowiecki_(gmina_wiejska)"
+   },
+   {
+    "ic": "plant",
+    "t": "Nazwa od smardza",
+    "o": "Nazwa Smardzewic pochodzi od smardza, grzyba niegdyś popularnego w okolicznych lasach, dziś rzadkiego i chronionego.",
+    "src": "https://pl.wikipedia.org/wiki/Smardzewice"
+   }
+  ],
+  "1007052": [
+   {
+    "ic": "church",
+    "t": "Sanktuarium bernardynów",
+    "o": "Barokowy kościół z lat 1747–1757 w Paradyżu to jedyne w diecezji radomskiej sanktuarium Chrystusa cierpiącego.",
+    "src": "https://pl.wikipedia.org/wiki/Paradyż_(województwo_łódzkie)"
+   },
+   {
+    "ic": "factory",
+    "t": "Płytki Paradyż",
+    "o": "W pobliskiej Wielkiej Woli działa zakład Grupy Paradyż, producenta płytek ceramicznych.",
+    "src": "https://pl.wikipedia.org/wiki/Paradyż_(województwo_łódzkie)"
+   }
+  ],
+  "1010102": [
+   {
+    "ic": "factory",
+    "t": "Fabryka barwników",
+    "o": "Założona w 1902 r. fabryka chemiczna stała się Zakładami Barwników Organika; w hali po niej otwarto klub Protector.",
+    "src": "https://pl.wikipedia.org/wiki/Wola_Krzysztoporska"
+   }
+  ],
+  "1011062": [
+   {
+    "ic": "sparkle",
+    "t": "Meteoryt Zadzim",
+    "o": "17 kwietnia 2026 r. spadł tu meteoryt żelazny o masie 2896 g, pierwszy obserwowany spadek takiego meteorytu w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Zadzim_(meteoryt)"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z basztą",
+    "o": "Późnorenesansowy kościół św. Małgorzaty z lat 1640–1642 ma wieżyczkę uznawaną za pozostałość baszty obronnej.",
+    "src": "https://pl.wikipedia.org/wiki/Zadzim"
+   },
+   {
+    "ic": "stamp",
+    "t": "Krótkie miasto Małyń",
+    "o": "Małyń dostał prawa miejskie w 1549 r., ale to jedyne miasto w historii gminy szybko straciło znaczenie.",
+    "src": "https://pl.wikipedia.org/wiki/Zadzim_(gmina)"
+   }
+  ],
+  "1021011": [
+   {
+    "ic": "sparkle",
+    "t": "Stolica krawiectwa",
+    "o": "Brzeziny były największym w Królestwie Polskim ośrodkiem chałupnictwa krawieckiego; muzeum ma duży dział krawiectwa.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeziny"
+   },
+   {
+    "ic": "drop",
+    "t": "Piwo od Szkotów",
+    "o": "W XVI w. Brzeziny słynęły z browarnictwa za sprawą przybyłych tu Szkotów i nazywano je Krakówkiem.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeziny"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Zamachowski stąd",
+    "o": "Z Brzezinami związany jest aktor Zbigniew Zamachowski.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeziny"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Bitwa pod Łodzią",
+    "o": "W 1914 r. koło Brzezin toczyła się bitwa pod Łodzią, jedna z trzech największych na froncie wschodnim.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeziny"
+   }
+  ],
+  "1019032": [
+   {
+    "ic": "users",
+    "t": "Gniazdo Zapolskich",
+    "o": "Zapolice były gniazdem rodu Zapolskich; stąd pochodziła matka biskupów Macieja i Stanisława Łubieńskich.",
+    "src": "https://pl.wikipedia.org/wiki/Zapolice_(powiat_zduńskowolski)"
+   },
+   {
+    "ic": "leaf",
+    "t": "Torfowisko Korzeń",
+    "o": "Rezerwat Korzeń chroni torfowisko przejściowe i ols torfowcowy.",
+    "src": "https://pl.wikipedia.org/wiki/Zapolice_(gmina)"
+   }
+  ],
+  "1012062": [
+   {
+    "ic": "book-open",
+    "t": "Tu urodził się Reymont",
+    "o": "W Kobielach Wielkich urodził się noblista Władysław Reymont; stoją tu dwa obeliski i ławeczka ku jego czci.",
+    "src": "https://pl.wikipedia.org/wiki/Kobiele_Wielkie"
+   },
+   {
+    "ic": "tree",
+    "t": "Cisy w rezerwacie",
+    "o": "Rezerwat Jasień chroni naturalne stanowisko cisa pospolitego.",
+    "src": "https://pl.wikipedia.org/wiki/Kobiele_Wielkie_(gmina)"
+   }
+  ],
+  "1063011": [
+   {
+    "ic": "castle-turret",
+    "t": "Zjazd trzech cesarzy",
+    "o": "W 1884 r. w pałacu w Skierniewicach spotkali się cesarze Rosji, Austrii i Niemiec.",
+    "src": "https://pl.wikipedia.org/wiki/Skierniewice"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od kwiczoła",
+    "o": "Nazwa miasta najpewniej pochodzi od skwierczącego kwiczoła, ptaka z rodziny drozdów.",
+    "src": "https://pl.wikipedia.org/wiki/Skierniewice"
+   },
+   {
+    "ic": "flame",
+    "t": "Pierwszy atak gazowy",
+    "o": "W walkach nad Rawką na froncie I wojny wojska niemieckie po raz pierwszy użyły gazów bojowych.",
+    "src": "https://pl.wikipedia.org/wiki/Skierniewice"
+   },
+   {
+    "ic": "plant",
+    "t": "Święto Kwiatów",
+    "o": "Od 1977 r. obchodzi się tu Skierniewickie Święto Kwiatów, Owoców i Warzyw.",
+    "src": "https://pl.wikipedia.org/wiki/Skierniewice"
+   },
+   {
+    "ic": "bank",
+    "t": "Pałac prymasów",
+    "o": "W pałacu arcybiskupów gnieźnieńskich budowanym od 1610 r. prymasi przyjmowali królów Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Skierniewice"
+   }
+  ],
+  "1005102": [
+   {
+    "ic": "hammer",
+    "t": "Wieś garncarzy",
+    "o": "Nazwa Zdunów pochodzi od garncarzy, którzy wytwarzali tu wyroby gliniane dla grodu łowickiego.",
+    "src": "https://pl.wikipedia.org/wiki/Zduny_(powiat_łowicki)"
+   },
+   {
+    "ic": "church",
+    "t": "Błogosławiony męczennik",
+    "o": "W Zdunach urodził się bł. Franciszek Drzewiecki, męczennik II wojny światowej.",
+    "src": "https://pl.wikipedia.org/wiki/Zduny_(powiat_łowicki)"
+   }
+  ],
+  "1017012": [
+   {
+    "ic": "map-pin",
+    "t": "Biała czy Biała Druga",
+    "o": "Do 2018 r. siedziba gminy formalnie zwała się Biała; nieporozumienie sprostowano, zmieniając nazwę na Biała Druga.",
+    "src": "https://pl.wikipedia.org/wiki/Biała_(gmina_w_województwie_łódzkim)"
+   },
+   {
+    "ic": "clock",
+    "t": "Wieś z XIII wieku",
+    "o": "Biała wymieniona jest już w dokumentach z 1268 i 1277 r. jako Bala i Byala.",
+    "src": "https://pl.wikipedia.org/wiki/Biała_Druga_(województwo_łódzkie)"
+   }
+  ],
+  "1020092": [
+   {
+    "ic": "tree",
+    "t": "Jałowce na wydmach",
+    "o": "Rezerwat Ciosny chroni skupisko okazałych jałowców rosnących na wydmach śródlądowych.",
+    "src": "https://pl.wikipedia.org/wiki/Zgierz_(gmina_wiejska)"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniane kościoły",
+    "o": "Zabytkami gminy są drewniane kościoły w Białej i w Giecznie.",
+    "src": "https://pl.wikipedia.org/wiki/Zgierz_(gmina_wiejska)"
+   }
+  ],
+  "1012011": [
+   {
+    "ic": "factory",
+    "t": "Meble gięte Fameg",
+    "o": "Najstarszym zakładem meblowym Radomska jest Fameg, założony przez braci Thonet; ich willa z 1881 r. stoi do dziś.",
+    "src": "https://pl.wikipedia.org/wiki/Radomsko"
+   },
+   {
+    "ic": "hammer",
+    "t": "Ponad 600 stolarni",
+    "o": "W Radomsku i okolicy zarejestrowanych jest ponad 600 zakładów stolarskich.",
+    "src": "https://pl.wikipedia.org/wiki/Radomsko"
+   },
+   {
+    "ic": "church",
+    "t": "Klasztor Łokietka",
+    "o": "Klasztor franciszkanów w Radomsku ufundował Władysław Łokietek.",
+    "src": "https://pl.wikipedia.org/wiki/Radomsko"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Otwarte Muzeum Żydowskie",
+    "o": "50 kamiennych płyt w chodnikach wskazuje miejsca związane z przedwojenną społecznością żydowską.",
+    "src": "https://pl.wikipedia.org/wiki/Radomsko"
+   }
+  ],
+  "1001072": [
+   {
+    "ic": "sparkle",
+    "t": "Krokodyl w kopalni",
+    "o": "W 2023 r. w odkrywce Szczerców znaleziono kość mioceńskiego krokodyla, najdalej na północ wysunięte takie znalezisko z neogenu.",
+    "src": "https://pl.wikipedia.org/wiki/Szczerców"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Szczera modlitwa",
+    "o": "Legenda wywodzi nazwę od szczerej modlitwy ubogiej matki, którą spotkał zabłąkany na łowach Kazimierz Sprawiedliwy.",
+    "src": "https://pl.wikipedia.org/wiki/Szczerców"
+   },
+   {
+    "ic": "shovel",
+    "t": "Wsie pod odkrywką",
+    "o": "Wsie Grabek, Komórew, Młynki i Parchliny zniknęły, bo ich teren zajęła odkrywka Szczerców.",
+    "src": "https://pl.wikipedia.org/wiki/Szczerców_(gmina)"
+   }
+  ],
+  "1005062": [
+   {
+    "ic": "church",
+    "t": "Neoromański kościół",
+    "o": "Kościół św. Wawrzyńca w Kocierzewie Południowym zbudowano w latach 1871–1873 w stylu neoromańskim.",
+    "src": "https://pl.wikipedia.org/wiki/Kocierzew_Południowy"
+   }
+  ],
+  "1009032": [
+   {
+    "ic": "film-slate",
+    "t": "Tu kręcono Samych swoich",
+    "o": "W Kruplinie w 1966 r. nakręcono sceny do filmu Sami swoi; filmowa wieś nazywała się Krużewniki.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Brzeźnica_(gmina)"
+   },
+   {
+    "ic": "book-open",
+    "t": "Jan Długosz",
+    "o": "Z gminą Nowa Brzeźnica związany jest kronikarz Jan Długosz.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Brzeźnica_(gmina)"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Kazimierza",
+    "o": "Według Janka z Czarnkowa Kazimierz Wielki polecił zbudować w Brzeźnicy murowany zamek.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Brzeźnica"
+   }
+  ],
+  "1006022": [
+   {
+    "ic": "users-three",
+    "t": "Kolonia olęderska",
+    "o": "Andrespol powstał na początku XIX w. jako osada niemieckich kolonistów na prawie olęderskim, zwana Andreaspolle.",
+    "src": "https://pl.wikipedia.org/wiki/Andrespol"
+   },
+   {
+    "ic": "house",
+    "t": "Gęsto jak w mieście",
+    "o": "W 2018 r. gmina Andrespol miała 591 os./km², najwięcej wśród gmin wiejskich.",
+    "src": "https://pl.wikipedia.org/wiki/Andrespol_(gmina)"
+   }
+  ],
+  "1010072": [
+   {
+    "ic": "sparkle",
+    "t": "Raczno gościć",
+    "o": "Według podania nazwa pochodzi od powitania Kazimierza Wielkiego słowami: Raczno gościć Cię u nas Panie.",
+    "src": "https://pl.wikipedia.org/wiki/Ręczno_(wieś)"
+   },
+   {
+    "ic": "tree",
+    "t": "Bory nad Pilicą",
+    "o": "W gminie są rezerwaty Bory nad Pilicą, Jawora i Wielkopole.",
+    "src": "https://pl.wikipedia.org/wiki/Ręczno_(gmina)"
+   }
+  ],
+  "1003042": [
+   {
+    "ic": "stamp",
+    "t": "Miasto od Jagiełły",
+    "o": "Widawa otrzymała prawa miejskie w 1388 r. od Władysława Jagiełły i do dziś zachowała miejski układ z rynkiem.",
+    "src": "https://pl.wikipedia.org/wiki/Widawa_(województwo_łódzkie)"
+   },
+   {
+    "ic": "book-open",
+    "t": "Dworek Porazińskiej",
+    "o": "Z gminą związana jest pisarka Janina Porazińska, która miała dworek we wsi Chrusty.",
+    "src": "https://pl.wikipedia.org/wiki/Widawa_(gmina)"
+   }
+  ],
+  "1002113": [
+   {
+    "ic": "lightning",
+    "t": "Zakłady elektryczne",
+    "o": "W 1921 r. inż. Zygmunt Okoniewski założył w Żychlinie zakłady elektryczne, na których bazie działa m.in. EMIT.",
+    "src": "https://pl.wikipedia.org/wiki/Żychlin"
+   },
+   {
+    "ic": "users-three",
+    "t": "Kara za powstanie",
+    "o": "Żychlin stracił prawa miejskie w 1870 r. za udział mieszczan w powstaniu styczniowym; odzyskał je w 1924 r.",
+    "src": "https://pl.wikipedia.org/wiki/Żychlin"
+   }
   ]
  }
 }
