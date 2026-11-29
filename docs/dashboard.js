@@ -17,7 +17,7 @@
   /* --- przełącznik trybów --- */
   const sw = document.createElement("nav");
   sw.className = "mode-switch"; sw.setAttribute("aria-label", "Tryb aplikacji");
-  const NAMES = { mapa: "Mapa", statystyki: "Polska", dashboard: "Wykresy", ciekawostki: "Ciekawostki" };
+  const NAMES = { mapa: "Mapa", statystyki: "Polska", dashboard: "Wykresy", ciekawostki: "Rekordy na mapie" };
   sw.innerHTML = [["mapa", "map-trifold"], ["statystyki", "poland"], ["dashboard", "chart-bar"], ["ciekawostki", "sparkle"]].map(([m, i]) => [m, i, NAMES[m]])
     .map(([m, i, t]) => `<button type="button" data-mode-go="${m}" aria-pressed="false">${icon(i)}<span>${t}</span></button>`).join("");
   document.body.append(sw);
@@ -347,12 +347,23 @@
   }
   const card = (cls, ic, title, body, pin = "") => `<article class="dfun-card ${cls}"><header><span class="dfun-ic">${icon(ic)}</span><h3>${title}</h3>${pin ? `<button type="button" class="dfun-pin" data-fun-pin="${pin}" title="Pokaż na mapie">${icon("map-pin")}</button>` : ""}</header>${body}</article>`;
   /* Rekordy Polski: listy z warstw ciekawostek (data/rekordy-polski.json), kolorowe sekcje, klik w pozycję prowadzi na mapę. */
-  let funSub = "pl", recData = null, factsData = null;
+  let funSub = "pl", recData = null, namesData = null;
   const MEDAL = ["#ffd60a", "#d1d1d6", "#ff9f0a"];
   async function fun(k) {
     const box = $("#dashFun"); if (!box) return;
-    const sw = `<div class="dfun-sub" role="group" aria-label="Rodzaj ciekawostek"><button type="button" data-fsub="pl" aria-pressed="${funSub === "pl"}">${icon("poland")}Rekordy Polski</button><button type="button" data-fsub="g" aria-pressed="${funSub === "g"}">${icon("map-pin")}Twoja gmina</button></div>`;
+    const sw = `<div class="dfun-sub" role="group" aria-label="Rodzaj ciekawostek"><button type="button" data-fsub="pl" aria-pressed="${funSub === "pl"}">${icon("poland")}Rekordy Polski</button><button type="button" data-fsub="n" aria-pressed="${funSub === "n"}">${icon("map-pin")}Skąd te nazwy</button><button type="button" data-fsub="g" aria-pressed="${funSub === "g"}">${icon("map-pin")}Twoja gmina</button></div>`;
     if (funSub === "g") { box.innerHTML = sw + `<div id="dashFunG"></div>`; return funGmina(k, box.querySelector("#dashFunG")); }
+    if (funSub === "n") {
+      if (!namesData) { box.innerHTML = sw + `<p class="muted">Wczytuję…</p>`; namesData = await fetch("data/nazwy-opowiesci.json").then(r => r.json()).catch(() => null); }
+      if (!namesData) { box.innerHTML = sw + `<p class="muted">Dane są chwilowo niedostępne.</p>`; return; }
+      const H = { wo: 212, li: 8, pl: 32, ru: 255, de: 215, ol: 170, sz: 295, ta: 30, wl: 120, hu: 18, bu: 95 }, SH = ["0", "212", "130", "255", "32", "180", "330", "45"];
+      const tile = (h, ic, t, n, o, ex, btn, woj) => `<article class="dnm" style="--h:${h}"><header><span class="dnm-ic">${icon(ic)}</span><h4>${esc(t)}</h4><b>${nf(n)}</b></header><p>${esc(o)}</p>${woj ? `<p class="dnm-woj">Najwięcej: ${woj}</p>` : ""}${ex?.length ? `<p class="dnm-ex">${ex.map(esc).join(" · ")}</p>` : ""}<button type="button" class="dnm-go" ${btn}>${icon("map-trifold")}Pokaż na mapie</button></article>`;
+      box.innerHTML = sw + `<p class="dnm-intro">${esc(namesData.intro)}</p>
+        <section class="dnm-sec"><h3>Nazwy, które opowiadają historię</h3><div class="dnm-grid">${namesData.stories.map(s => tile(H[s.k] ?? 210, s.ic, s.t, s.n, s.o, s.ex, `data-nop="${s.k}"`, s.woj.map(w => `${esc(w[0])} (${w[1]})`).join(", "))).join("")}</div></section>
+        <section class="dnm-sec"><h3>Końcówki nazw wsi</h3><p class="dnm-intro">Mapa końcówek dzieli Polskę na regiony: na zachodzie i północy przeważa -owo i -in, na południu -ice i -ów, na wschodzie i Mazowszu -ki i -y.</p><div class="dnm-grid">${namesData.suffixes.map((s, i) => tile(SH[i], "list-bullets", s.t, s.n, s.o, s.ex, `data-nsuf="${esc(s.s)}"`)).join("")}</div></section>
+        <p class="muted source-note">Źródło: ${esc(namesData.zrodla)}.</p>`;
+      return;
+    }
     if (!recData) {
       box.innerHTML = sw + `<p class="muted">Wczytuję rekordy…</p>`;
       recData = await fetch("data/rekordy-polski.json").then(r => r.json()).catch(() => null);
@@ -391,16 +402,17 @@
       <p class="dfun-note">Najczęściej rośnie <b>${esc(SP[o.ls] || o.ls || "brak danych")}</b>. Drzewostany ponad 100 lat: <b>${nf(o.l100 || 0, 1)}%</b>. Lasy państwowe: ${nf(o.lh || 0)} ha.</p>`));
     if (Number.isFinite(o.o)) out.push(card("dfun-nature", "shield-check", "Przyroda pod ochroną", `<div class="dfun-row">${ring(o.o)}<p>powierzchni gminy w formach ochrony przyrody, ${place("o", k)}</p></div>
       ${[["Natura 2000", o.n2, "#5aa9c9"], ["Park krajobrazowy", o.pk, "#6fae7b"], ["Obszar chronionego krajobrazu", o.ok, "#d9b45a"]].map(([n, v, c]) => `<div class="dfun-meter"><span>${n}</span><i><i style="width:${Math.min(100, v || 0)}%;background:${c}"></i></i><b>${nf(v || 0, 1)}%</b></div>`).join("")}`));
-    // Z życia gminy: fakty z artykułów i dokumentów (data/gmina-fakty.json), pogrupowane, z datą i linkiem do źródła
-    if (factsData === null) factsData = await fetch("data/gmina-fakty.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));
-    const facts = factsData?.gminy?.[k] || [];
-    if (facts.length) out.unshift(`<article class="dfun-card dfun-facts dfun-wide"><header><span class="dfun-ic">${icon("sparkle")}</span><h3>Z życia gminy</h3></header><div class="dfx2">${facts.map((f, n) => `<div class="dfx2-i" style="--h:${[210,25,280,40,0,160,195][n % 7]}"><span class="dfx2-ic">${icon(f.ic || "sparkle")}</span><b>${esc(f.t)}</b><p>${esc(f.o || "")}</p>${f.src ? `<a href="${esc(f.src)}" target="_blank" rel="noopener">${esc(new URL(f.src).hostname.replace(/^(www|pl)\./, ""))}</a>` : ""}</div>`).join("")}</div></article>`);
     box.innerHTML = `<div class="dfun-grid">${out.join("")}</div><p class="muted source-note">Źródła: ${esc(funData.zrodla)}. Miejsca liczone wśród wszystkich gmin z danymi.</p>`;
   }
   function setTab(t) { funTab = t; panel.classList.toggle("fun", t === "fun"); panel.querySelectorAll("[data-dtab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dtab === t)); if (t === "fun") fun(P.get("gmina")); }
   panel.addEventListener("click", e => {
     const t = e.target.closest("[data-dtab]"); if (t) return setTab(t.dataset.dtab);
     const fs = e.target.closest("[data-fsub]"); if (fs) { funSub = fs.dataset.fsub; return fun(P.get("gmina")); }
+    const nb = e.target.closest("[data-nop],[data-nsuf]");
+    if (nb) { const id = nb.dataset.nop ? "nazwy-op" : "nazwy-suf", v = nb.dataset.nop || nb.dataset.nsuf;
+      Promise.resolve(go("mapa")).then(() => { const cb = document.getElementById("x-" + id); if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event("change")); }
+        const set = () => { if (nb.dataset.nop) { window.NazwySel?.("x-nazwy-op", v); const s = document.querySelector("#x-leg-nazwy-op select"); if (s) { s.value = v; s.nextElementSibling.textContent = window.NOP?.[v]?.[2] || ""; } } else { window.NazwySuf?.(v); const s = document.querySelector("#x-leg-nazwy-suf select"); if (s) s.value = v; } };
+        set(); setTimeout(set, 600); setTimeout(set, 1500); window.PLOTS?.map?.flyTo({ center: [19.4, 52], zoom: 5.4 }); }); return; }
     const rp = e.target.closest("[data-rec-pin]"); if (rp) { const [x, y] = rp.dataset.recPin.split(",").map(Number); Promise.resolve(go("mapa")).then(() => window.PLOTS?.map?.flyTo({ center: [x, y], zoom: 15 })); return; }
     const nv = e.target.closest(".drec-nav a"); if (nv) { e.preventDefault(); panel.querySelector(nv.getAttribute("href"))?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     const pin = e.target.closest("[data-fun-pin]");

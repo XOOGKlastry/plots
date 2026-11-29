@@ -370,7 +370,7 @@ html[data-vt]::view-transition-group(dash){animation:none}
 /* Ciekawostki jako osobny tryb: bez zakładek, bez nazwy gminy w nagłówku przy rekordach Polski */
 .dash-tabs{display:none!important}
 .dash.fun .dash-title h1{font-size:0}
-.dash.fun .dash-title h1::before{content:"Ciekawostki";font-size:34px}
+.dash.fun .dash-title h1::before{content:"Rekordy na mapie";font-size:34px}
 .dfun-ring text{font-family:var(--ios-font,-apple-system,system-ui,sans-serif)}
 
 /* Ciekawostki w stylu Apple Maps: białe karty, delikatne tła w kolorze działu, kolor tylko w ikonach i akcentach */
@@ -439,3 +439,35 @@ html[data-vt]::view-transition-group(dash){animation:none}
 .dfx2-i b{font:700 15px/1.25 var(--ios-font);color:#1c1c1e}
 .dfx2-i p{margin:0;font:400 13.5px/1.4 var(--ios-font);color:#3a3a3c}
 .dfx2-i a{margin-top:auto;font:500 12px/1 var(--ios-font);color:#8e8e93;text-decoration:none}
+
+/* Skąd te nazwy: kafle opowieści o nazwach miejscowości */
+.dnm-intro{margin:0 0 14px;font:400 15px/1.5 var(--ios-font);color:#3a3a3c;max-width:72ch}
+.dnm-sec{margin:0 0 22px}
+.dnm-sec>h3{margin:0 0 10px;font:700 19px/1.2 var(--ios-font);color:#1c1c1e}
+.dnm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px}
+.dnm{min-width:0;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;background:#fff;box-shadow:0 0 0 .5px rgba(60,60,67,.12);background-image:linear-gradient(180deg,hsl(var(--h) 50% 96%),#fff 70%)}
+.dnm header{display:flex;align-items:center;gap:10px}
+.dnm-ic{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:hsl(var(--h) 42% 56%);color:#fff}
+.dnm-ic .ic{width:18px;height:18px}
+.dnm h4{flex:1;margin:0;text-transform:none;letter-spacing:0;font:700 16px/1.2 var(--ios-font);color:#1c1c1e}
+.dnm header b{font:700 15px/1 var(--ios-font);color:hsl(var(--h) 40% 40%);font-variant-numeric:tabular-nums}
+.dnm p{margin:0;font:400 13.5px/1.45 var(--ios-font);color:#3a3a3c}
+.dnm .dnm-woj{font-size:12.5px;color:#6e6e73}
+.dnm .dnm-ex{font-size:12.5px;color:#6e6e73;font-style:italic}
+.dnm-go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:0;background:hsl(var(--h) 45% 93%);color:hsl(var(--h) 45% 32%);font:600 13px/1 var(--ios-font);cursor:pointer;box-shadow:none}
+.dnm-go .ic{width:15px;height:15px}
+.dnm-go:hover{background:hsl(var(--h) 45% 88%)}
+/* O gminie: ciekawostki przeplatane zdjęciami */
+.gstory>h2{display:flex;align-items:center;gap:8px}
+.gs-flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;margin:10px 0}
+.gs-fact{min-width:0;display:flex;gap:12px;padding:14px;border-radius:16px;background:hsl(var(--h) 45% 97%);box-shadow:inset 0 0 0 .5px hsl(var(--h) 30% 86%)}
+.gs-fact .gs-ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:hsl(var(--h) 42% 58%);color:#fff}
+.gs-fact .gs-ic .ic{width:19px;height:19px}
+.gs-fact h3{margin:0 0 4px;font:700 15.5px/1.25 var(--ui,system-ui);color:#1c1c1e}
+.gs-fact p{margin:0 0 6px;font:400 13.5px/1.45 var(--ui,system-ui);color:#3a3a3c}
+.gs-fact a{font:500 12px/1 var(--ui,system-ui);color:#8e8e93;text-decoration:none}
+.gs-photo{position:relative;min-width:0;padding:0;border:0;border-radius:16px;overflow:hidden;background:#e5e5ea;cursor:zoom-in;min-height:170px;box-shadow:none}
+.gs-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gs-photo span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font:500 12px/1.3 var(--ui,system-ui);color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.55));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-more{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 10px}
+.gs-more .gs-photo{min-height:120px}
