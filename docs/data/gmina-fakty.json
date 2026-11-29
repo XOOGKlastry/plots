@@ -3907,6 +3907,688 @@
     "o": "Po wojnie Pabianice, tuż po Gliwicach, miały najwięcej różnych gałęzi przemysłu w Polsce.",
     "src": "https://pl.wikipedia.org/wiki/Pabianice"
    }
+  ],
+  "1004043": [
+   {
+    "ic": "leaf",
+    "t": "Cebula grabowska",
+    "o": "Grabów słynie z uprawy cebuli zwanej grabowską, którą wysyłano za granicę; plantacje zajmowały około 500 hektarów.",
+    "src": "https://pl.wikipedia.org/wiki/Grabów"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Święto Palanta na rynku",
+    "o": "Tradycje gry w palanta kultywuje się tu od XV–XVI wieku, a co roku po Wielkanocy na rynku w Grabowie rozgrywa się uroczysty mecz.",
+    "src": "https://pl.wikipedia.org/wiki/Grabów_(gmina)"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek kardynała Batorego",
+    "o": "Ruiny zamku w Besiekierach z około 1500 roku przebudował w 1597 roku kardynał Andrzej Batory, biskup warmiński.",
+    "src": "https://pl.wikipedia.org/wiki/Besiekiery"
+   },
+   {
+    "ic": "wind",
+    "t": "Trąba powietrzna z 1859",
+    "o": "W 1859 roku trąba powietrzna zniszczyła część Grabowa.",
+    "src": "https://pl.wikipedia.org/wiki/Grabów"
+   }
+  ],
+  "1020073": [
+   {
+    "ic": "calendar-dots",
+    "t": "Miasto po 154 latach",
+    "o": "Parzęczew dostał prawa miejskie od Jagiełły w 1421 roku, stracił je w 1870, a odzyskał dopiero 1 stycznia 2024.",
+    "src": "https://pl.wikipedia.org/wiki/Parzęczew"
+   },
+   {
+    "ic": "church",
+    "t": "Golgota z Petersburga",
+    "o": "Centralnym malowidłem kościoła w Parzęczewie jest monumentalna Golgota autorstwa petersburskiego malarza Wincentego Łukasiewicza.",
+    "src": "https://pl.wikipedia.org/wiki/Parzęczew"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Labirynt fresków",
+    "o": "Na budynku urzędu gminy odsłonięto w 2021 roku fresk „Parzęczew, 600 lat historii”, a w Mariampolu działa Labirynt fresków.",
+    "src": "https://pl.wikipedia.org/wiki/Parzęczew_(gmina)"
+   }
+  ],
+  "1016062": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Wojskowe lotnisko w lesie",
+    "o": "Na terenie gminy działa lotnisko wojskowe z betonowym pasem startowym o wymiarach 2000 na 60 metrów.",
+    "src": "https://pl.wikipedia.org/wiki/Lubochnia_(gmina)"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Prawie czwórstyk",
+    "o": "Granice gmin Lubochnia, Budziszewice, Czerniewice i Żelechlinek schodzą się niemal w jednym punkcie.",
+    "src": "https://pl.wikipedia.org/wiki/Lubochnia_(gmina)"
+   },
+   {
+    "ic": "tree",
+    "t": "Ponad połowa to las",
+    "o": "Lasy zajmują 53% powierzchni gminy, a rezerwat Małecz chroni stanowiska różanecznika żółtego.",
+    "src": "https://pl.wikipedia.org/wiki/Lubochnia_(gmina)"
+   }
+  ],
+  "1018032": [
+   {
+    "ic": "house",
+    "t": "Dworek Myszkowskich",
+    "o": "W parku w Galewicach stoi XIX-wieczny dworek z zabudowaniami folwarcznymi; ostatni właściciel dóbr, Kazimierz Myszkowski, zmarł w 1906 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Galewice"
+   }
+  ],
+  "1011033": [
+   {
+    "ic": "castle-turret",
+    "t": "Renesansowy pałac Grudzińskich",
+    "o": "Pałac w Poddębicach wzniesiono przed 1617 rokiem z fundacji Zygmunta Grudzińskiego, jednego z przywódców rokoszu Zebrzydowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Poddębice"
+   },
+   {
+    "ic": "factory",
+    "t": "Kombinat jaj na licencji NRD",
+    "o": "W 1981 roku otwarto tu Kombinat Przemysłowej Produkcji Jaj na licencji NRD, od razu krytykowany za niestaranne wykonanie.",
+    "src": "https://pl.wikipedia.org/wiki/Poddębice"
+   },
+   {
+    "ic": "stamp",
+    "t": "Wandalenbrück",
+    "o": "W czasie okupacji Niemcy nazwali Poddębice Wandalenbrück.",
+    "src": "https://pl.wikipedia.org/wiki/Poddębice"
+   }
+  ],
+  "1003012": [
+   {
+    "ic": "shovel",
+    "t": "Cmentarzysko z XI wieku",
+    "o": "Pod obecną szkołą w Buczku odkryto w 1948 roku wczesnośredniowieczne cmentarzysko z włóczniami, toporami i ostrogami.",
+    "src": "https://pl.wikipedia.org/wiki/Buczek_(powiat_łaski)"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Nieudane miasto",
+    "o": "Gomolińscy wyjednali w 1549 roku prawa miejskie dla Buczku, ale lokacja się nie udała i wkrótce o niej zapomniano.",
+    "src": "https://pl.wikipedia.org/wiki/Buczek_(powiat_łaski)"
+   },
+   {
+    "ic": "coins",
+    "t": "Pierwsza kasa w powiecie",
+    "o": "W 1926 roku w Buczku powstała pierwsza w powiecie łaskim kasa pożyczkowo-oszczędnościowa.",
+    "src": "https://pl.wikipedia.org/wiki/Buczek_(powiat_łaski)"
+   }
+  ],
+  "1006103": [
+   {
+    "ic": "map-pin",
+    "t": "Dawna gmina Gospodarz",
+    "o": "Do 1953 roku gmina Rzgów nosiła nazwę gmina Gospodarz.",
+    "src": "https://pl.wikipedia.org/wiki/Rzgów_(gmina_w_województwie_łódzkim)"
+   }
+  ],
+  "1014042": [
+   {
+    "ic": "tree",
+    "t": "Dąb sprzed 400 lat",
+    "o": "W Kliczkowie rosną drzewa pomnikowe, a najgrubszy dąb ma 772 cm obwodu i około 400 lat.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeźnio_(gmina)"
+   }
+  ],
+  "1016032": [
+   {
+    "ic": "map-pin",
+    "t": "Granica na 3 metry",
+    "o": "Granica między gminami Budziszewice i Czerniewice ma tylko 3 metry, przez co cztery gminy stykają się niemal w jednym punkcie.",
+    "src": "https://pl.wikipedia.org/wiki/Lubochnia_(gmina)"
+   }
+  ],
+  "1018062": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac, dziś hotel",
+    "o": "W Sokolnikach stoi zabytkowy pałac z oficynami i parkiem, w którym działa hotel z restauracją.",
+    "src": "https://pl.wikipedia.org/wiki/Sokolniki_(gmina)"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z XV wieku",
+    "o": "W Starym Ochędzynie zachował się zabytkowy kościół z przełomu XV i XVI wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Sokolniki_(gmina)"
+   }
+  ],
+  "1002011": [
+   {
+    "ic": "soccer-ball",
+    "t": "Europejska stolica baseballu",
+    "o": "Kutno jest siedzibą Europejskiego Centrum Małej Ligi Baseballowej, największego młodzieżowego ośrodka baseballu w Europie.",
+    "src": "https://pl.wikipedia.org/wiki/Kutno"
+   },
+   {
+    "ic": "plant",
+    "t": "Miasto róż",
+    "o": "Od 1975 roku Kutno organizuje Święto Róży, dawniej Jarmark Różany z wystawą róż kutnowskich hodowców.",
+    "src": "https://pl.wikipedia.org/wiki/Kutno"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Napoleon w Pałacu Saskim",
+    "o": "Pałac Saski był zajazdem króla Augusta III na trasie Warszawa–Drezno, a w 1812 roku zatrzymał się w nim uciekający z Rosji Napoleon.",
+    "src": "https://pl.wikipedia.org/wiki/Kutno"
+   },
+   {
+    "ic": "book-open",
+    "t": "Szalom Asz",
+    "o": "W 1880 roku urodził się tu światowej sławy pisarz Szalom Asz, a jego „Miasteczko” wzorowane jest na Kutnie.",
+    "src": "https://pl.wikipedia.org/wiki/Kutno"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Pomyłka Ochódzkiego",
+    "o": "W „Rozmowach kontrolowanych” Ryszard Ochódzki, dzwoniąc z Suwałk, przez pomyłkę dodzwania się do Kutna.",
+    "src": "https://pl.wikipedia.org/wiki/Kutno"
+   }
+  ],
+  "1006032": [
+   {
+    "ic": "map-pin",
+    "t": "Urząd w Woli Rakowej",
+    "o": "Do 1925 roku siedziba gminy znajdowała się nie w Brójcach, lecz w Woli Rakowej.",
+    "src": "https://pl.wikipedia.org/wiki/Brójce_(gmina)"
+   }
+  ],
+  "1012113": [
+   {
+    "ic": "castle-turret",
+    "t": "Ulubiony zamek królów",
+    "o": "Przedborski zamek był ulubionym postojem królów polujących w okolicznych borach, najczęściej Kazimierza Wielkiego i Jagiełły.",
+    "src": "https://pl.wikipedia.org/wiki/Przedbórz_(gmina)"
+   },
+   {
+    "ic": "stamp",
+    "t": "Własne znaczki pocztowe",
+    "o": "Podczas austriackiej okupacji w I wojnie światowej przedborzanie wydali własne znaczki pocztowe.",
+    "src": "https://pl.wikipedia.org/wiki/Przedbórz_(gmina)"
+   },
+   {
+    "ic": "church",
+    "t": "Kapliczki choleryczne",
+    "o": "W Przedborzu zachował się unikatowy zespół barokowych kapliczek słupowych, zwanych kapliczkami cholerycznymi.",
+    "src": "https://pl.wikipedia.org/wiki/Przedbórz"
+   },
+   {
+    "ic": "users",
+    "t": "Imię wojownika",
+    "o": "Nazwa miasta pochodzi najpewniej od średniowiecznego imienia Przedbor, oznaczającego człowieka walecznego.",
+    "src": "https://pl.wikipedia.org/wiki/Przedbórz"
+   }
+  ],
+  "1017032": [
+   {
+    "ic": "shovel",
+    "t": "Cmentarzysko sprzed 2000 lat",
+    "o": "W Konopnicy odkryto cmentarzysko ciałopalne z I–IV wieku oraz grodzisko stożkowate.",
+    "src": "https://pl.wikipedia.org/wiki/Konopnica_(powiat_wieluński)"
+   },
+   {
+    "ic": "tree",
+    "t": "Rezerwat Hołda",
+    "o": "Rezerwat Hołda chroni kompleks lasów grądowych, łęgowych, olsowych i borowych.",
+    "src": "https://pl.wikipedia.org/wiki/Konopnica_(gmina_w_województwie_łódzkim)"
+   }
+  ],
+  "1017082": [
+   {
+    "ic": "church",
+    "t": "Perła drewnianego baroku",
+    "o": "Kościół w Skomlinie z 1740 roku pod względem wnętrza należy do najciekawszych drewnianych budowli barokowych w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Skomlin"
+   },
+   {
+    "ic": "stamp",
+    "t": "Kemmel i Schommeln",
+    "o": "Niemcy podczas okupacji dwukrotnie zmieniali nazwę wsi: najpierw na Kemmel, potem na Schommeln.",
+    "src": "https://pl.wikipedia.org/wiki/Skomlin"
+   },
+   {
+    "ic": "tree",
+    "t": "21 pomników przyrody",
+    "o": "We wsi rośnie 21 pomników przyrody, a przy drodze na łąki leży wielki głaz narzutowy.",
+    "src": "https://pl.wikipedia.org/wiki/Skomlin"
+   }
+  ],
+  "1001052": [
+   {
+    "ic": "calendar-dots",
+    "t": "Wspomniane w 1136 roku",
+    "o": "Kluki to jedna z najstarszych osad województwa, wymieniona już w bulli gnieźnieńskiej z 1136 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kluki_(województwo_łódzkie)"
+   },
+   {
+    "ic": "tree",
+    "t": "Spalony Dąb Cygański",
+    "o": "W lesie koło Kluk rósł Dąb Cygański, pomnik przyrody spalony w 2012 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kluki_(województwo_łódzkie)"
+   },
+   {
+    "ic": "tree",
+    "t": "Prawie połowa to las",
+    "o": "Lasy zajmują ponad 49% powierzchni gminy, więcej niż użytki rolne.",
+    "src": "https://pl.wikipedia.org/wiki/Kluki_(gmina)"
+   }
+  ],
+  "1005042": [
+   {
+    "ic": "barbell",
+    "t": "Mistrz olimpijski z Soczi",
+    "o": "W gminie mieszka Zbigniew Bródka, mistrz olimpijski w łyżwiarstwie szybkim na 1500 m z Soczi 2014.",
+    "src": "https://pl.wikipedia.org/wiki/Domaniewice_(gmina)"
+   }
+  ],
+  "1008032": [
+   {
+    "ic": "tree",
+    "t": "Zielone płuca powiatu",
+    "o": "Lasy zajmują 37% gminy, dlatego okrzyknięto ją zielonymi płucami powiatu pabianickiego.",
+    "src": "https://pl.wikipedia.org/wiki/Dłutów_(gmina)"
+   },
+   {
+    "ic": "factory",
+    "t": "Smoła i terpentyna",
+    "o": "W XIX-wiecznym majątku Dłutów działały gorzelnia, browar, tartak parowy i smolarnia produkująca smołę, terpentynę i dziegieć.",
+    "src": "https://pl.wikipedia.org/wiki/Dłutów"
+   }
+  ],
+  "1005092": [
+   {
+    "ic": "park",
+    "t": "Arkadia księżnej Radziwiłłowej",
+    "o": "Romantyczny ogród w Arkadii zakładała od 1778 roku Helena Radziwiłłowa; od 2017 roku jest pomnikiem historii.",
+    "src": "https://pl.wikipedia.org/wiki/Arkadia_(powiat_łowicki)"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Tylmana z Gameren",
+    "o": "Barokowy pałac w Nieborowie zaprojektował Tylman z Gameren dla prymasa Radziejowskiego; od 1774 do 1945 należał do Radziwiłłów.",
+    "src": "https://pl.wikipedia.org/wiki/Pałac_w_Nieborowie"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Globusy Ludwika XVIII",
+    "o": "W Nieborowie są globusy Coronellego, którymi zdetronizowany Ludwik XVIII poręczył dług u Radziwiłła.",
+    "src": "https://pl.wikipedia.org/wiki/Pałac_w_Nieborowie"
+   }
+  ],
+  "1010113": [
+   {
+    "ic": "graduation-cap",
+    "t": "Filia Akademii Krakowskiej",
+    "o": "W Wolborzu działała filia Akademii Krakowskiej z siedmioma profesorami, nadająca stopnie bakałarza.",
+    "src": "https://pl.wikipedia.org/wiki/Wolbórz"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Odezwa przed Grunwaldem",
+    "o": "W 1409 roku Jagiełło wydał w Wolborzu odezwę z 29 zarzutami wobec Krzyżaków, a miasto było punktem zbiórki rycerstwa przed Grunwaldem.",
+    "src": "https://pl.wikipedia.org/wiki/Wolbórz"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Prawa miejskie w 1273",
+    "o": "Wolbórz dostał prawa miejskie w 1273 roku, zaledwie 16 lat po Krakowie.",
+    "src": "https://pl.wikipedia.org/wiki/Wolbórz"
+   }
+  ],
+  "1004022": [
+   {
+    "ic": "church",
+    "t": "Kraina mariawitów",
+    "o": "Znaczącą mniejszość w gminie stanowią mariawici, a w Zieleniewie ma siedzibę parafia Kościoła Katolickiego Mariawitów.",
+    "src": "https://pl.wikipedia.org/wiki/Daszyna_(gmina)"
+   }
+  ],
+  "1018073": [
+   {
+    "ic": "map-pin",
+    "t": "Miasto na granicy zaborów",
+    "o": "Od 1815 roku Prosna oddzielała Wieruszów od jego przedmieścia Podzamcze, które w Prusach nazwano Wilhelmsbrück.",
+    "src": "https://pl.wikipedia.org/wiki/Wieruszów"
+   },
+   {
+    "ic": "users",
+    "t": "Prawybory w Wieruszowie",
+    "o": "W gminie trzykrotnie przeprowadzono prawybory jako sondaż przed wyborami ogólnopolskimi.",
+    "src": "https://pl.wikipedia.org/wiki/Wieruszów_(gmina)"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Kadrowicze z Wieruszowa",
+    "o": "W Wieruszowie urodzili się reprezentanci Polski w piłce nożnej Marcin Kowalczyk i Rafał Kurzawa.",
+    "src": "https://pl.wikipedia.org/wiki/Wieruszów"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Arsonium u Ptolemeusza",
+    "o": "Gród nad Prosną, z którego wyrósł Wieruszów, to zapewne Arsonium z mapy szlaku bursztynowego Ptolemeusza.",
+    "src": "https://pl.wikipedia.org/wiki/Wieruszów"
+   }
+  ],
+  "1013023": [
+   {
+    "ic": "train",
+    "t": "Koniec kolejki wąskotorowej",
+    "o": "W Białej Rawskiej jest ostatnia stacja zabytkowej Rogowskiej Kolei Wąskotorowej z 1915 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Biała_Rawska"
+   },
+   {
+    "ic": "tree",
+    "t": "Dąb Napoleona",
+    "o": "Według lokalnych opowieści pod potężnym dębem odpoczywał Napoleon wracający z wojny z Rosją.",
+    "src": "https://pl.wikipedia.org/wiki/Biała_Rawska"
+   },
+   {
+    "ic": "film-slate",
+    "t": "„Polskie drogi” w pałacu",
+    "o": "W pałacu w Białej Rawskiej kręcono sceny serialu „Polskie drogi” Janusza Morgensterna.",
+    "src": "https://pl.wikipedia.org/wiki/Biała_Rawska"
+   }
+  ],
+  "1016011": [
+   {
+    "ic": "barbell",
+    "t": "Jedyna całoroczna arena lodowa",
+    "o": "Arena Lodowa w Tomaszowie to jedyny w Polsce całoroczny tor łyżwiarstwa szybkiego, gospodarz Pucharu Świata.",
+    "src": "https://pl.wikipedia.org/wiki/Tomaszów_Mazowiecki"
+   },
+   {
+    "ic": "drop",
+    "t": "Niebieskie Źródła",
+    "o": "Rezerwat Niebieskie Źródła słynie z krasowych źródeł, których woda wybija piasek i mieni się odcieniami zieleni.",
+    "src": "https://pl.wikipedia.org/wiki/Tomaszów_Mazowiecki"
+   },
+   {
+    "ic": "factory",
+    "t": "Pierwszy sztuczny jedwab",
+    "o": "Tomaszowska Fabryka Sztucznego Jedwabiu była pierwszym producentem włókien sztucznych na ziemiach polskich i w całym imperium rosyjskim.",
+    "src": "https://pl.wikipedia.org/wiki/Tomaszów_Mazowiecki"
+   },
+   {
+    "ic": "mountains",
+    "t": "Największa kopalnia kwarcu",
+    "o": "Kopalnia Biała Góra na granicy miasta to największa w Europie odkrywkowa kopalnia kwarcu.",
+    "src": "https://pl.wikipedia.org/wiki/Tomaszów_Mazowiecki"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Niedźwiedź z herbu",
+    "o": "Z herbem wiąże się legenda o księżniczce Klotyldzie skazanej na pożarcie przez niedźwiedzia, do której nawiązuje logo komunikacji miejskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Tomaszów_Mazowiecki"
+   }
+  ],
+  "1004063": [
+   {
+    "ic": "map-pin",
+    "t": "Geometryczny środek Polski",
+    "o": "W Piątku stoi pomnik geometrycznego środka Polski, choć sam środek wyznaczono w pobliskim Goślubiu.",
+    "src": "https://pl.wikipedia.org/wiki/Piątek_(miasto)"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Nazwa od dnia targu",
+    "o": "Nazwa Piątku pochodzi prawdopodobnie od dnia tygodnia, w którym odbywały się tu targi.",
+    "src": "https://pl.wikipedia.org/wiki/Piątek_(miasto)"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "33 browary",
+    "o": "Miasto słynęło z piwa; w 1800 roku w Piątku pracowały 33 browary.",
+    "src": "https://pl.wikipedia.org/wiki/Piątek_(miasto)"
+   },
+   {
+    "ic": "film-strip",
+    "t": "„Aktorzy prowincjonalni”",
+    "o": "W 1978 roku kręcono w Piątku film „Aktorzy prowincjonalni” w reżyserii Agnieszki Holland.",
+    "src": "https://pl.wikipedia.org/wiki/Piątek_(miasto)"
+   }
+  ],
+  "1010052": [
+   {
+    "ic": "plant",
+    "t": "Storczyki nad Luciążą",
+    "o": "Na łące w Bęczkowicach w dolinie Luciąży rośnie rzadki storczyk lipiennik Loesela.",
+    "src": "https://pl.wikipedia.org/wiki/Łęki_Szlacheckie_(gmina)"
+   },
+   {
+    "ic": "users",
+    "t": "Krystyna Skarbek",
+    "o": "Wśród osób związanych z terenem gminy wymieniana jest Krystyna Skarbek.",
+    "src": "https://pl.wikipedia.org/wiki/Łęki_Szlacheckie_(gmina)"
+   }
+  ],
+  "1011043": [
+   {
+    "ic": "swimming-pool",
+    "t": "Termy i uzdrowisko",
+    "o": "Od 2012 roku Uniejów jest uzdrowiskiem, a jego gorące solanki zawierają tyle jodu co Bałtyk.",
+    "src": "https://pl.wikipedia.org/wiki/Uniejów"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek arcybiskupów",
+    "o": "Zamek w Uniejowie zbudował w latach 1360–1365 arcybiskup Jarosław Bogoria Skotnicki; przechowywano w nim skarbiec katedry gnieźnieńskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Uniejowie"
+   },
+   {
+    "ic": "church",
+    "t": "Pierwszy synod",
+    "o": "W 1376 roku w Uniejowie odbył się pierwszy synod duchowieństwa polskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Uniejów"
+   },
+   {
+    "ic": "ticket",
+    "t": "Turniej rycerski",
+    "o": "Co roku przy termach odbywa się wielki turniej rycerski i jarmark średniowieczny.",
+    "src": "https://pl.wikipedia.org/wiki/Uniejów"
+   }
+  ],
+  "1005022": [
+   {
+    "ic": "calendar-dots",
+    "t": "Dwa dawne miasteczka",
+    "o": "W 1870 roku do gminy przyłączono pozbawione praw miejskich Bielawy i Sobotę.",
+    "src": "https://pl.wikipedia.org/wiki/Bielawy_(gmina)"
+   }
+  ],
+  "1012022": [
+   {
+    "ic": "student",
+    "t": "Szkoła im. Reymonta",
+    "o": "W Dobryszycach działa Centrum Kształcenia Rolniczego imienia Władysława Reymonta.",
+    "src": "https://pl.wikipedia.org/wiki/Dobryszyce"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół św. Bartłomieja",
+    "o": "W dawnej wsi królewskiej stoi zabytkowy kościół św. Bartłomieja z I połowy XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Dobryszyce"
+   }
+  ],
+  "1001032": [
+   {
+    "ic": "map-pin",
+    "t": "Dawna gmina Wadlew",
+    "o": "Do 1954 roku gmina Drużbice nosiła nazwę gmina Wadlew.",
+    "src": "https://pl.wikipedia.org/wiki/Drużbice_(gmina)"
+   }
+  ],
+  "1006113": [
+   {
+    "ic": "film-strip",
+    "t": "Tu powstał Miś Uszatek",
+    "o": "W tuszyńskim studiu Se-ma-for kręcono zdjęcia do lalkowych seriali „Miś Uszatek”, „Przygody Misia Colargola” i „Mały pingwin Pik-Pok”.",
+    "src": "https://pl.wikipedia.org/wiki/Tuszyn"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Królu, tu syn!",
+    "o": "Legenda głosi, że rycerz, który odnalazł zaginionego syna Jagiełły, zawołał „Królu, tu syn!”, i stąd nazwa Tuszyn.",
+    "src": "https://pl.wikipedia.org/wiki/Tuszyn"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Królewskie łowy",
+    "o": "W XV wieku Tuszyn był bazą królewskich polowań; Kazimierz Jagiellończyk bywał tu trzykrotnie.",
+    "src": "https://pl.wikipedia.org/wiki/Tuszyn"
+   }
+  ],
+  "1013062": [
+   {
+    "ic": "church",
+    "t": "Ambona w kształcie łodzi",
+    "o": "W kościele Dziesięciu Tysięcy Rycerzy Męczenników w Sadkowicach uwagę zwraca ambona w kształcie łodzi.",
+    "src": "https://pl.wikipedia.org/wiki/Sadkowice_(gmina)"
+   }
+  ],
+  "1001083": [
+   {
+    "ic": "users",
+    "t": "Miasto czeskich braci",
+    "o": "W 1802 roku majątek Zelów kupili czescy koloniści, bracia czescy, którzy rozwinęli tu tkactwo i przez ponad sto lat dominowali w osadzie.",
+    "src": "https://pl.wikipedia.org/wiki/Zelów"
+   },
+   {
+    "ic": "cooking-pot",
+    "t": "Knedle kudłate",
+    "o": "Czesi przywieźli do Zelowa własną kuchnię, m.in. knedle kudłate, buchty i staroczeskie ciasto z marchwią.",
+    "src": "https://pl.wikipedia.org/wiki/Zelów"
+   }
+  ],
+  "1017093": [
+   {
+    "ic": "flame",
+    "t": "Pierwsze bomby II wojny",
+    "o": "Bombardowanie Wielunia 1 września 1939 o 4:40 jest przywoływane jako przykład terroru Luftwaffe; śródmieście zniszczono w 90%.",
+    "src": "https://pl.wikipedia.org/wiki/Wieluń"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Kazimierza Wielkiego",
+    "o": "W XIV wieku Kazimierz Wielki zbudował w Wieluniu murowany zamek, który gościł m.in. królową Katarzynę Habsburżankę.",
+    "src": "https://pl.wikipedia.org/wiki/Wieluń"
+   },
+   {
+    "ic": "coins",
+    "t": "Przemyt sacharyny",
+    "o": "W międzywojniu Wieluń był jednym z głównych ośrodków przemytu niemieckiej sacharyny do Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Wieluń"
+   },
+   {
+    "ic": "factory",
+    "t": "Cukrownia Wieluń",
+    "o": "Pierwszym dużym zakładem w mieście była cukrownia „Wieluń” z 1912 roku, działająca do 2002.",
+    "src": "https://pl.wikipedia.org/wiki/Wieluń"
+   }
+  ],
+  "1014113": [
+   {
+    "ic": "lightning",
+    "t": "Złoże węgla brunatnego",
+    "o": "Pod Złoczewem leży złoże około 460 mln ton węgla brunatnego, odkryte w 1962 roku i planowane dla elektrowni Bełchatów.",
+    "src": "https://pl.wikipedia.org/wiki/Złoczew_(gmina)"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Start insurekcji",
+    "o": "Kościuszko wyznaczył Złoczew na miejsce wybuchu insurekcji w zaborze pruskim.",
+    "src": "https://pl.wikipedia.org/wiki/Złoczew"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dwór Ruszkowskich",
+    "o": "Andrzej Ruszkowski wyjednał lokację Złoczewa w 1605 roku, sprowadził bernardynów i w latach 1614–1616 zbudował tu murowany dwór.",
+    "src": "https://pl.wikipedia.org/wiki/Złoczew"
+   }
+  ],
+  "1003023": [
+   {
+    "ic": "sparkle",
+    "t": "Madonna della Robbii",
+    "o": "W kolegiacie jest alabastrowa płaskorzeźba Matki Bożej Łaskiej Andrei della Robbii, dar papieża Leona X dla Jana Łaskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Łask"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Baza lotnictwa taktycznego",
+    "o": "W okolicach Łasku działa baza lotnicza, 32 Baza Lotnictwa Taktycznego.",
+    "src": "https://pl.wikipedia.org/wiki/Łask"
+   },
+   {
+    "ic": "leaf",
+    "t": "Nazwa od wypalonego lasu",
+    "o": "Nazwa Łask pochodzi od łazów, czyli gruntów powstałych przez karczowanie i wypalanie lasu.",
+    "src": "https://pl.wikipedia.org/wiki/Łask"
+   }
+  ],
+  "1009022": [
+   {
+    "ic": "users",
+    "t": "Ojciec Białej Damy",
+    "o": "Po 1831 roku Kiełczygłów trafił do hrabiego Nesselrodego, ojca Marii Kalergis, uczennicy Chopina zwanej Białą Damą.",
+    "src": "https://pl.wikipedia.org/wiki/Kiełczygłów"
+   },
+   {
+    "ic": "cooking-pot",
+    "t": "Zupa chrzanowa",
+    "o": "KGW w Obrowie promuje zupę chrzanową wpisaną na listę produktów tradycyjnych województwa łódzkiego.",
+    "src": "https://pl.wikipedia.org/wiki/Kiełczygłów"
+   }
+  ],
+  "1007032": [
+   {
+    "ic": "tree",
+    "t": "Jodły na granicy zasięgu",
+    "o": "Rezerwat Błogie chroni naturalne drzewostany jodłowe na granicy ich zasięgu, a rezerwat Jaksonek stanowisko zimoziołu północnego.",
+    "src": "https://pl.wikipedia.org/wiki/Mniszków_(gmina)"
+   }
+  ],
+  "1002072": [
+   {
+    "ic": "map-pin",
+    "t": "Najdalej na północ",
+    "o": "Łanięta to najbardziej wysunięta na północ gmina województwa łódzkiego.",
+    "src": "https://pl.wikipedia.org/wiki/Łanięta_(gmina)"
+   }
+  ],
+  "1003052": [
+   {
+    "ic": "map-pin",
+    "t": "Wsie o kobiecych imionach",
+    "o": "W gminie Wodzierady są miejscowości Apolonia, Elodia, Pelagia i Ludowinka.",
+    "src": "https://pl.wikipedia.org/wiki/Wodzierady_(gmina)"
+   }
+  ],
+  "1020083": [
+   {
+    "ic": "car",
+    "t": "Skrzyżowanie A1 i A2",
+    "o": "Pod Strykowem krzyżują się autostrady A1 i A2, co przyciągnęło liczne firmy logistyczne.",
+    "src": "https://pl.wikipedia.org/wiki/Stryków"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Prawa od Jagiełły",
+    "o": "Stryków dostał prawa miejskie od Jagiełły w 1394 roku, stracił je w 1870, a odzyskał w 1923.",
+    "src": "https://pl.wikipedia.org/wiki/Stryków"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Hodowla zwierząt futerkowych",
+    "o": "W Strykowie działało państwowe gospodarstwo hodowli zwierząt futerkowych.",
+    "src": "https://pl.wikipedia.org/wiki/Stryków"
+   }
   ]
  }
 }
