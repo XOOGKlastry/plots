@@ -18677,6 +18677,979 @@
     "src": "https://pl.wikipedia.org/wiki/Baranów_(województwo_lubelskie)",
     "kat": "historia"
    }
+  ],
+  "0409022": [
+   {
+    "ic": "church",
+    "t": "Drewniane kościoły z XVIII wieku",
+    "o": "W gminie zachowały się drewniane kościoły w Kościeszkach (1760) i Siedlimowie (1786) oraz drewniany spichrz z 1709 roku w Rzeszynku.",
+    "src": "https://pl.wikipedia.org/wiki/Jeziora_Wielkie_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0406033": [
+   {
+    "ic": "calendar-dots",
+    "t": "Wzmianka z 1014 roku",
+    "o": "Osada nad jeziorem istniała już za Bolesława Chrobrego, a pierwsza historyczna wzmianka o Łasinie pochodzi z 1014 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Łasin",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Miasto zdobyte w Dzień Wszystkich Świętych",
+    "o": "Łasin pozostał przy Krzyżakach nawet po Grunwaldzie. Polacy zdobyli go dopiero w 1461 roku, w dzień Wszystkich Świętych, gdy bramy stały otworem.",
+    "src": "https://pl.wikipedia.org/wiki/Łasin",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto bez praw miejskich",
+    "o": "Łasin otrzymał prawa miejskie od Krzyżaków w 1298 roku, w 1833 je stracił, a odzyskał dopiero w 1860 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Łasin",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Muzeum Pożarnictwa Ziemi Pomorskiej",
+    "o": "W miasteczku działa muzeum pożarnictwa, które mieści się przy miejscowej Ochotniczej Straży Pożarnej.",
+    "src": "https://pl.wikipedia.org/wiki/Łasin",
+    "kat": "kultura"
+   }
+  ],
+  "0411072": [
+   {
+    "ic": "church",
+    "t": "Drewniane świątynie",
+    "o": "W Orlu stoi drewniany kościół św. Doroty z 1775 roku, a w Czamaninku drewniana kaplica św. Hieronima z 1771 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Topólka_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Dawna gmina Czamanin",
+    "o": "Do 1954 roku gmina nosiła nazwę Czamanin.",
+    "src": "https://pl.wikipedia.org/wiki/Topólka_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "0414052": [
+   {
+    "ic": "sparkle",
+    "t": "Innowacyjna gmina wiejska",
+    "o": "Gmina Lniano została uznana przez Rzeczpospolitą za jedną z pięciu najbardziej innowacyjnych gmin wiejskich w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Lniano_(gmina)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "tree",
+    "t": "W Borach Tucholskich",
+    "o": "Gmina leży w strefie tranzytowej Rezerwatu Biosfery Bory Tucholskie, a na jej terenie jest 26 użytków ekologicznych w formie bagien.",
+    "src": "https://pl.wikipedia.org/wiki/Lniano_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0416032": [
+   {
+    "ic": "castle-turret",
+    "t": "Dwór obronny z 1570 roku",
+    "o": "W Żalnie stoi dwór obronny z ok. 1570 roku wpisany do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Kęsowo_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół ewangelicki z 1908 roku",
+    "o": "W Kęsowie zachował się dawny kościół ewangelicki z lat 1908-1910, dziś rzymskokatolicki.",
+    "src": "https://pl.wikipedia.org/wiki/Kęsowo_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0403072": [
+   {
+    "ic": "subway",
+    "t": "Umocnienia Przedmościa Bydgoskiego",
+    "o": "W gminie wyznaczono szlak pieszy umocnień Przedmościa Bydgoskiego z Zielonczyna przez Kruszyn do Tryszczyna, o długości 15,6 km.",
+    "src": "https://pl.wikipedia.org/wiki/Sicienko_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "car",
+    "t": "Węzły trasy S5",
+    "o": "Na terenie gminy są węzły Bydgoszcz Zachód i Bydgoszcz Opławiec na trasie S5.",
+    "src": "https://pl.wikipedia.org/wiki/Sicienko_(gmina)",
+    "kat": "transport"
+   },
+   {
+    "ic": "users",
+    "t": "Ludność wzrosła o 41 procent",
+    "o": "W latach 1995-2021 liczba mieszkańców gminy podmiejskiej Sicienko wzrosła o 41 procent.",
+    "src": "https://pl.wikipedia.org/wiki/Sicienko_(gmina)",
+    "kat": "gospodarka"
+   }
+  ],
+  "0418011": [
+   {
+    "ic": "hammer",
+    "t": "Nazwa od grodu kowali",
+    "o": "Nazwa Kowala wywodzi się prawdopodobnie od warownego grodu Kowale, wokół którego rozwinęła się rzemieślnicza osada kowali.",
+    "src": "https://pl.wikipedia.org/wiki/Kowal_(miasto)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Krzyżacka komturia",
+    "o": "Po najazdach krzyżackich w 1327 i 1331 roku zburzono zamek, a w Kowalu ustanowiono krzyżacką komturię. Po pokoju kaliskim z 1343 roku miasto wróciło do Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Kowal_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto odzyskane po ponad 50 latach",
+    "o": "Kowal w 1867 roku stracił prawa miejskie i siedzibę władz powiatowych, a miasto odzyskał dopiero w 1919 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kowal_(miasto)",
+    "kat": "historia"
+   }
+  ],
+  "0404052": [
+   {
+    "ic": "castle-turret",
+    "t": "Ruiny zamku z 1288 roku",
+    "o": "W Papowie Biskupim stoją ruiny zamku krzyżackiego z 1288 roku oraz kościół parafialny z ok. 1300 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Papowo_Biskupie_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0402102": [
+   {
+    "ic": "leaf",
+    "t": "Siedem rezerwatów",
+    "o": "Na terenie gminy Zbiczno znajduje się 7 rezerwatów przyrody, od torfowisk Bachotek i Bagno Mostki po rezerwat wodny Rzeka Drwęca.",
+    "src": "https://pl.wikipedia.org/wiki/Zbiczno_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z 1330 roku",
+    "o": "W Żmijewie stoi kościół św. Jakuba z 1330 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Zbiczno_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0405062": [
+   {
+    "ic": "stamp",
+    "t": "Sokołowo zmienione w Zbójno",
+    "o": "Dawna gmina Sokołowo w 1940 roku została przekształcona przez Niemców w gminę Zbójno (Raudorf), a formalnie nazwę Zbójno nosi dopiero od 1973 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Zbójno_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Klasztor karmelitów w Oborach",
+    "o": "W Oborach stoi zespół klasztorny karmelitów z kościołem z lat 1627-1649 i klasztorem z lat 1741-1753.",
+    "src": "https://pl.wikipedia.org/wiki/Zbójno_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0411042": [
+   {
+    "ic": "church",
+    "t": "Kościół z połowy XII wieku",
+    "o": "W Kościelnej Wsi stoi kościół św. Wawrzyńca, datowany na połowę XII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Osięciny_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dwory i parki",
+    "o": "Gmina ma wiele zespołów dworskich i parków, m.in. w Jarantowicach z dworem z ok. 1920 roku i gorzelnią z 1907 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Osięciny_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0411032": [
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z 1863 roku",
+    "o": "W Krzywosądzy stoi drewniany kościół Wniebowzięcia NMP z 1863 roku, a obok zachowała się karczma z pierwszej połowy XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Dobre_(gmina_w_województwie_kujawsko-pomorskim)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Dawna gmina Sędzin",
+    "o": "Do 1954 roku gmina Dobre nosiła nazwę Sędzin.",
+    "src": "https://pl.wikipedia.org/wiki/Dobre_(gmina_w_województwie_kujawsko-pomorskim)",
+    "kat": "historia"
+   }
+  ],
+  "0401062": [
+   {
+    "ic": "factory",
+    "t": "Wiatrak paltrak z 1925 roku",
+    "o": "W Pomianach stoi drewniany wiatrak typu paltrak z 1925 roku, wpisany do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Koneck_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z 1780 roku",
+    "o": "W Straszewie zachował się drewniany kościół św. Marcina z 1780 roku. Do 1930 roku gmina nosiła nazwę Straszewo.",
+    "src": "https://pl.wikipedia.org/wiki/Koneck_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0402092": [
+   {
+    "ic": "leaf",
+    "t": "Reliktowe torfowisko",
+    "o": "W gminie leży rezerwat Mszar Płociczno, który chroni torfowisko przejściowe z gatunkami reliktowymi.",
+    "src": "https://pl.wikipedia.org/wiki/Świedziebnia_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "stamp",
+    "t": "Z Dzierzna do Schwetheim",
+    "o": "W 1940 roku Niemcy przekształcili gminę Dzierzno w gminę Świedziebnia (Schwetheim). Dopiero gmina z 1973 roku nosi formalnie nazwę Świedziebnia.",
+    "src": "https://pl.wikipedia.org/wiki/Świedziebnia_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół w Księtem",
+    "o": "W Księtem stoi drewniany kościół filialny NMP z przełomu XVIII i XIX wieku, wpisany do rejestru zabytków już w 1927 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Świedziebnia_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0402082": [
+   {
+    "ic": "stamp",
+    "t": "Lindenschanz",
+    "o": "W czasie II wojny światowej gminę Osiek włączono do Rzeszy pod nazwą Lindenschanz i znacznie zmieniono jej granice.",
+    "src": "https://pl.wikipedia.org/wiki/Osiek_(gmina_w_województwie_kujawsko-pomorskim)",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Most dawnej kolejki wąskotorowej",
+    "o": "W Łapinóżu zachował się stalowy most kolei wąskotorowej nad Rypienicą z przełomu XIX i XX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Osiek_(gmina_w_województwie_kujawsko-pomorskim)",
+    "kat": "transport"
+   },
+   {
+    "ic": "heart",
+    "t": "Kawalerowie Orderu Uśmiechu",
+    "o": "Szkoła Podstawowa w Osieku nosi imię Kawalerów Orderu Uśmiechu.",
+    "src": "https://pl.wikipedia.org/wiki/Osiek_(gmina_w_województwie_kujawsko-pomorskim)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Kościoły z XIV wieku",
+    "o": "W Osieku stoi kościół z przełomu XIV i XV wieku, a w Strzygach kościół św. Stanisława z XIV wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Osiek_(gmina_w_województwie_kujawsko-pomorskim)",
+    "kat": "zabytki"
+   }
+  ],
+  "0414022": [
+   {
+    "ic": "house",
+    "t": "Chaty holenderskie",
+    "o": "W gminie zachowały się drewniane chaty holenderskie, m.in. z 1859 roku w Bratwinie i z drugiej połowy XVIII wieku w Małym Lubieniu, oraz chata z 1740 roku w Dragaczu.",
+    "src": "https://pl.wikipedia.org/wiki/Dragacz_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Biała Karczma w Michalu",
+    "o": "W Michalu stoi Biała Karczma z 1898 roku wraz z ogrodem, wpisana do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Dragacz_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "leaf",
+    "t": "Cała gmina w parku krajobrazowym",
+    "o": "Gmina w całości leży na terenie Nadwiślańskiego Parku Krajobrazowego, a rezerwat chroni rynnę jeziora Fletnowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Dragacz_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0406052": [
+   {
+    "ic": "castle-turret",
+    "t": "Ruiny zamku krzyżackiego",
+    "o": "W Rogóźnie-Zamku stoją ruiny zamku z lat ok. 1280-1333 na wzgórzu, a w tutejszym lesie jest rezerwat Rogóźno Zamek.",
+    "src": "https://pl.wikipedia.org/wiki/Rogóźno_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "mountains",
+    "t": "Jaskinie na Kępie Fortecznej",
+    "o": "Na zboczu Kępy Fortecznej znajdują się dwie jaskinie: Jaskinia Klonowa i Jaskinia Pod Wierzbą.",
+    "src": "https://pl.wikipedia.org/wiki/Rogóźno_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "leaf",
+    "t": "Trzy rezerwaty",
+    "o": "Na terenie gminy są trzy rezerwaty przyrody, w tym część rezerwatu Dolina Osy i leśne Jamy z buczyną pomorską.",
+    "src": "https://pl.wikipedia.org/wiki/Rogóźno_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0415092": [
+   {
+    "ic": "map-trifold",
+    "t": "Gmina między Toruniem a Bydgoszczą",
+    "o": "Zławieś Wielka leży pomiędzy Toruniem a Bydgoszczą i oddziela oba miasta od siebie.",
+    "src": "https://pl.wikipedia.org/wiki/Zławieś_Wielka_(gmina)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Dwór, młyn i browar w Przysieku",
+    "o": "W Przysieku zachował się zespół dworski z dworem z 1739 roku, młynem z 1725 roku i browarem, który obecnie jest hotelem.",
+    "src": "https://pl.wikipedia.org/wiki/Zławieś_Wielka_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z lat 1661-1687",
+    "o": "W Górsku stoi dawny kościół ewangelicki z lat 1661-1687, dziś rzymskokatolicki.",
+    "src": "https://pl.wikipedia.org/wiki/Zławieś_Wielka_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0410013": [
+   {
+    "ic": "sparkle",
+    "t": "Kotwica w bagnie",
+    "o": "Miejscowa legenda wiąże nazwę Kcyni z kotwicą, którą rzekomo wyłowiono z wód Kcynki lub z bagien na północ od miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Kcynia",
+    "kat": "legenda"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Konfederacja Kcyńska",
+    "o": "W 1768 roku zawiązano w Kcyni słynną w Wielkopolsce Konfederację Kcyńską, a w 1770 roku pod miastem rosyjskie wojska rozbiły pułki konfederatów barskich.",
+    "src": "https://pl.wikipedia.org/wiki/Kcynia",
+    "kat": "historia"
+   },
+   {
+    "ic": "student",
+    "t": "Strajk dzieci",
+    "o": "W latach 1906-1907 w Kcyni trwał strajk dzieci przeciw germanizacji w szkole.",
+    "src": "https://pl.wikipedia.org/wiki/Kcynia",
+    "kat": "historia"
+   }
+  ],
+  "0410033": [
+   {
+    "ic": "books",
+    "t": "Gród z kroniki Galla",
+    "o": "Gall Anonim zapisał w kronice, że Pomorzanie oddali Polakom gród Nakieł, który w 1113 roku opanował Bolesław Krzywousty.",
+    "src": "https://pl.wikipedia.org/wiki/Nakło_nad_Notecią",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Jedna z pierwszych linii kolejowych",
+    "o": "Ukończona w 1851 roku jedna z pierwszych linii kolejowych na ziemiach polskich, razem z Kanałem Bydgoskim, przyczyniła się do rozwoju miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Nakło_nad_Notecią",
+    "kat": "transport"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Konik nakielski",
+    "o": "W latach 60. XX wieku archeolodzy znaleźli na Placu Zamkowym średniowieczną drewnianą zabawkę, a jej kopię jako Konika Nakielskiego odsłonięto w 2019 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Nakło_nad_Notecią",
+    "kat": "kultura"
+   },
+   {
+    "ic": "books",
+    "t": "Muzeum w spichrzu z muru pruskiego",
+    "o": "Muzeum Ziemi Krajeńskiej mieści się w dawnym spichrzu zbudowanym w technice szkieletowej, zwanej murem pruskim.",
+    "src": "https://pl.wikipedia.org/wiki/Nakło_nad_Notecią",
+    "kat": "zabytki"
+   }
+  ],
+  "0412042": [
+   {
+    "ic": "stamp",
+    "t": "Rippin-Land",
+    "o": "Gmina wiejska Rypin pojawiła się po raz pierwszy w 1940 roku pod niemiecką nazwą Rippin-Land, a formalnie nosi nazwę Rypin dopiero od 1973 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Rypin_(gmina_wiejska)",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac w Sadłowie",
+    "o": "W Sadłowie stoją pałac z przełomu XVIII i XIX wieku oraz kościół św. Jana Chrzciciela z lat 1752-1756.",
+    "src": "https://pl.wikipedia.org/wiki/Rypin_(gmina_wiejska)",
+    "kat": "zabytki"
+   }
+  ],
+  "0412052": [
+   {
+    "ic": "stamp",
+    "t": "Reselerwalde",
+    "o": "W czasie II wojny światowej gminę Skrwilno włączono do Rzeszy i nazwano Reselerwalde.",
+    "src": "https://pl.wikipedia.org/wiki/Skrwilno_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac w Okalewie",
+    "o": "W Okalewie stoi zespół pałacowy z przełomu XVIII i XIX wieku z parkiem, a w pobliżu jest rezerwat chroniący las z przewagą świerka na krańcu zasięgu.",
+    "src": "https://pl.wikipedia.org/wiki/Skrwilno_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0414072": [
+   {
+    "ic": "tree",
+    "t": "Gmina w Borach Tucholskich",
+    "o": "Gmina Osie leży w Borach Tucholskich i ma aż 6 rezerwatów przyrody, a lasy zajmują 69 procent jej powierzchni.",
+    "src": "https://pl.wikipedia.org/wiki/Osie_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "coins",
+    "t": "Najbogatsza wiejska w powiecie",
+    "o": "Osie jest najbogatszą gminą wiejską w powiecie świeckim pod względem przychodów podatkowych na mieszkańca.",
+    "src": "https://pl.wikipedia.org/wiki/Osie_(gmina)",
+    "kat": "gospodarka"
+   }
+  ],
+  "0415082": [
+   {
+    "ic": "mountains",
+    "t": "Wydmy nad Wisłą",
+    "o": "W okolicach Wielkiej i Małej Nieszawki leży jeden z najlepiej wykształconych w Polsce kompleksów wydm śródlądowych, sięgających 30 metrów wysokości.",
+    "src": "https://pl.wikipedia.org/wiki/Wielka_Nieszawka_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek i kaplica mennonicka",
+    "o": "W Małej Nieszawce stoją ruiny zamku z połowy XIII wieku oraz drewniana kaplica mennonicka z 1890 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Wielka_Nieszawka_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0407092": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałace i dwory",
+    "o": "W gminie Złotniki Kujawskie zachowało się kilkanaście zespołów dworskich, m.in. pałac z 1878 roku w Tucznie oraz dwory w Rucewie i Tupadłach.",
+    "src": "https://pl.wikipedia.org/wiki/Złotniki_Kujawskie_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z 1905 roku",
+    "o": "W Lisewie Kościelnym stoi kościół św. Marii Magdaleny z lat 1905-1907 z kaplicą grobową Trzebińskich.",
+    "src": "https://pl.wikipedia.org/wiki/Złotniki_Kujawskie_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0418072": [
+   {
+    "ic": "map-pin",
+    "t": "Eksklawa powiatu włocławskiego",
+    "o": "Gmina Fabianki jest eksklawą powiatu włocławskiego i nie ma lądowej granicy z resztą powiatu. Od północy sąsiaduje z czterema gminami powiatu lipnowskiego, a od południa z Włocławkiem.",
+    "src": "https://pl.wikipedia.org/wiki/Fabianki_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dwór obronny z XVI wieku",
+    "o": "W Szpetalu Górnym zachował się dwór obronny z XVI i XVII wieku, później używany jako lamus, a gmina do 1979 roku nazywała się Szpetal Górny.",
+    "src": "https://pl.wikipedia.org/wiki/Fabianki_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0403032": [
+   {
+    "ic": "leaf",
+    "t": "Len austriacki i Dolina Dolnej Wisły",
+    "o": "Część gminy Dobrcz leży w Parku Krajobrazowym Doliny Dolnej Wisły, a projektowany rezerwat Kozielec ma chronić stanowisko lnu austriackiego.",
+    "src": "https://pl.wikipedia.org/wiki/Dobrcz_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "tree",
+    "t": "Pomniki przyrody z jaskinią",
+    "o": "Na terenie gminy jest 46 pomników przyrody, wśród nich 24 pojedyncze drzewa, 2 aleje, 2 głazy narzutowe i jedna jaskinia.",
+    "src": "https://pl.wikipedia.org/wiki/Dobrcz_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z XVII wieku",
+    "o": "We Włókach stoi drewniany kościół św. Marii Magdaleny z XVII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Dobrcz_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0405011": [
+   {
+    "ic": "waves",
+    "t": "Dwa miasta nad Drwęcą",
+    "o": "Golub-Dobrzyń powstał formalnie w 1951 roku z połączenia Golubia i Dobrzynia nad Drwęcą, leżących po przeciwnych brzegach rzeki.",
+    "src": "https://pl.wikipedia.org/wiki/Golub-Dobrzyń",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Rzeka granica",
+    "o": "Drwęca była granicą między Polską a państwem krzyżackim, a w latach 1815-1918 dzieliła zabór pruski od rosyjskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Golub-Dobrzyń",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek krzyżacki",
+    "o": "W Golubiu stoi zamek krzyżacki z XIV wieku, przebudowany w XVI i XVII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Golub-Dobrzyń",
+    "kat": "zabytki"
+   }
+  ],
+  "0418052": [
+   {
+    "ic": "castle-turret",
+    "t": "Dwory i folwarki",
+    "o": "W gminie Choceń zachowało się wiele zespołów dworskich i folwarcznych, m.in. w Jarantowicach (dwór z lat 1914-1915), Kuźnicach i Olganowie.",
+    "src": "https://pl.wikipedia.org/wiki/Choceń_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0408032": [
+   {
+    "ic": "mountains",
+    "t": "Pagórki chrostkowskie",
+    "o": "Gmina ma największe zgrupowanie drumlinów, polodowcowych wzgórz, a wzniesienia pagórków chrostkowskich sięgają 50 metrów.",
+    "src": "https://pl.wikipedia.org/wiki/Chrostkowo_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "flame",
+    "t": "Bitwa pod Nietrzebą",
+    "o": "W 1865 roku w Nietrzebie stoczono największą walkę powstańczą w gminie, a dziś stoi tam pomnik 12 poległych powstańców.",
+    "src": "https://pl.wikipedia.org/wiki/Chrostkowo_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "waves",
+    "t": "Młyn wodny z 1850 roku",
+    "o": "W osadzie Nietrzeba zachował się drewniany młyn wodny z 1850 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Chrostkowo_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0401011": [
+   {
+    "ic": "train",
+    "t": "Spotkanie dwóch cesarzy na dworcu",
+    "o": "W 1879 roku w apartamentach dworca spotkali się car Aleksander II i cesarz Wilhelm I, by podtrzymać sojusz trzech cesarzy.",
+    "src": "https://pl.wikipedia.org/wiki/Aleksandrów_Kujawski",
+    "kat": "historia"
+   },
+   {
+    "ic": "house",
+    "t": "Z folwarku Aleksandrowo",
+    "o": "Miasto założono w 1834 roku jako Aleksandrowo, od imienia Aleksandra Sumińskiego. Przymiotnik pograniczny dodano, by odróżnić je od wielu osad o tej samej nazwie.",
+    "src": "https://pl.wikipedia.org/wiki/Aleksandrów_Kujawski",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Cerkiew na granicy",
+    "o": "W 1877 roku w Aleksandrowie zbudowano cerkiew prawosławną, mimo że wyznawców było niewielu, ponieważ miejscowość leżała przy granicy zaborów.",
+    "src": "https://pl.wikipedia.org/wiki/Aleksandrów_Kujawski",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Biała Lokomotywa",
+    "o": "W Aleksandrowie, Ciechocinku i w domu rodzinnym Edwarda Stachury odbywa się cykliczna impreza Biała Lokomotywa, łącząca poezję, muzykę i teatr.",
+    "src": "https://pl.wikipedia.org/wiki/Aleksandrów_Kujawski",
+    "kat": "kultura"
+   }
+  ],
+  "0407011": [
+   {
+    "ic": "calendar-dots",
+    "t": "Novus Wladislaw",
+    "o": "Pierwsza wzmianka o Inowrocławiu pochodzi z 1185 roku, z dokumentu księcia Leszka, który nazwał miejscowość Novus Wladislaw.",
+    "src": "https://pl.wikipedia.org/wiki/Inowrocław",
+    "kat": "historia"
+   },
+   {
+    "ic": "drop",
+    "t": "Uzdrowisko na soli",
+    "o": "Inowrocław ma status uzdrowiska, tężnię solankową i sanatoria, a sól kamienną wydobywano tu od starożytności do lat 80. XX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Inowrocław",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "leaf",
+    "t": "Najczystsze powietrze w badaniu WHO",
+    "o": "W 2016 roku Inowrocław okazał się jedynym miastem z najczystszym powietrzem w badaniu Światowej Organizacji Zdrowia obejmującym 153 polskie miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Inowrocław",
+    "kat": "natura"
+   },
+   {
+    "ic": "book-open",
+    "t": "Muzeum Kasprowicza",
+    "o": "W mieście działa Muzeum im. Jana Kasprowicza, a Dom Rodziny Kasprowicza stoi w Szymborzu i jest wpisany do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Inowrocław",
+    "kat": "kultura"
+   }
+  ],
+  "0419063": [
+   {
+    "ic": "coins",
+    "t": "Własna moneta arcybiskupów",
+    "o": "W 1284 roku Przemysł II dał arcybiskupowi gnieźnieńskiemu prawo bicia w Żninie własnej monety, która obiegała w całym państwie i była bardzo dochodowa.",
+    "src": "https://pl.wikipedia.org/wiki/Żnin",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "users",
+    "t": "Bractwo Strzeleckie z 1424 roku",
+    "o": "Założone w 1424 roku Bractwo Strzeleckie należy do najstarszych w Wielkopolsce, a od XV wieku w Żninie warzono też wyśmienite piwo.",
+    "src": "https://pl.wikipedia.org/wiki/Żnin",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Kolejka wąskotorowa od 1889",
+    "o": "Po tym, jak w 1887 roku Żnin został stolicą powiatu, dwa lata później wybudowano Powiatową Kolej Wąskotorową.",
+    "src": "https://pl.wikipedia.org/wiki/Żnin",
+    "kat": "transport"
+   },
+   {
+    "ic": "books",
+    "t": "Koncern wydawniczy Krzyckich",
+    "o": "W okresie międzywojennym koncern Anny i Alfreda Krzyckich zatrudniał ponad 300 osób i wydawał m.in. Ilustrowany Kurier Polski oraz Moją Przyjaciółkę.",
+    "src": "https://pl.wikipedia.org/wiki/Żnin",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "flame",
+    "t": "Powstanie w Wiośnie Ludów",
+    "o": "W kwietniu 1848 roku w Żninie wybuchło powstanie, a do połowy maja władzę w mieście przejęli Polacy.",
+    "src": "https://pl.wikipedia.org/wiki/Żnin",
+    "kat": "historia"
+   }
+  ],
+  "0412011": [
+   {
+    "ic": "calendar-dots",
+    "t": "Jeden z najstarszych w Polsce",
+    "o": "Pierwsze wzmianki o Rypinie pochodzą z przywileju Bolesława Śmiałego z 11 kwietnia 1065 roku, a już w XI wieku gród był stolicą kasztelanii.",
+    "src": "https://pl.wikipedia.org/wiki/Rypin",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto, które się przeniosło",
+    "o": "Pierwotny gród stał w dzisiejszym Starorypinie. Po najeździe krzyżackim w 1329 roku miasto odbudowano na nowym, łatwiejszym do obrony wzgórzu nad Rypienicą.",
+    "src": "https://pl.wikipedia.org/wiki/Rypin",
+    "kat": "historia"
+   },
+   {
+    "ic": "crane",
+    "t": "Czterokrotnie bez roli stolicy",
+    "o": "W ciągu tysiąca lat Rypin aż czterokrotnie tracił pozycję stolicy północnej części ziemi dobrzyńskiej, ostatnio po reformie z 1975 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Rypin",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Patron miasta Jan Chrzciciel",
+    "o": "Święto Rypina przypada 24 czerwca, w rocznicę lokacji z 1345 roku. Patronem miasta ogłoszono św. Jana Chrzciciela w 2010 roku, a hymnem jest Pieśń o Rypinie.",
+    "src": "https://pl.wikipedia.org/wiki/Rypin",
+    "kat": "kultura"
+   }
+  ],
+  "0413032": [
+   {
+    "ic": "church",
+    "t": "Barokowy kościół w Wąwelnie",
+    "o": "W Wąwelnie stoi barokowy kościół św. Marii Magdaleny z lat 1758-1767 i pałac z 1888 roku, a w gminie jest rezerwat Wąwelno chroniący las z okazami buków i dębów.",
+    "src": "https://pl.wikipedia.org/wiki/Sośno_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Gmina Wielowicz",
+    "o": "Dawniej gmina nosiła nazwę Wielowicz, a we wsi Wielowicz zachował się kościół szachulcowy z przełomu XVIII i XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Sośno_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "0413023": [
+   {
+    "ic": "map-pin",
+    "t": "Nazwa od miedzy",
+    "o": "Nazwa Sępólna pochodzi od prasłowiańskiego słowa oznaczającego miedzę, ziemię graniczną lub styk pól.",
+    "src": "https://pl.wikipedia.org/wiki/Sępólno_Krajeńskie",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Ród Ostrorogów",
+    "o": "Pierwszym znanym właścicielem Sępólna był Hektor Ostroróg, a jego potomkowie przyjęli nazwisko Sempelborskich.",
+    "src": "https://pl.wikipedia.org/wiki/Sępólno_Krajeńskie",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Spalone przez Krzyżaków",
+    "o": "W 1409, 1414 i 1422 roku Krzyżacy całkowicie spalili miasto. W 1409 roku ocalał tylko kościół św. Bartłomieja.",
+    "src": "https://pl.wikipedia.org/wiki/Sępólno_Krajeńskie",
+    "kat": "historia"
+   }
+  ],
+  "0414042": [
+   {
+    "ic": "waves",
+    "t": "Szlak wodny Wdy",
+    "o": "Przez gminę Jeżewo płynie Wda, wzdłuż której biegnie wodny szlak turystyczny, a na jej terenie są jeziora Stelchno (154 ha), Laskowickie i Bielskie.",
+    "src": "https://pl.wikipedia.org/wiki/Jeżewo_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "train",
+    "t": "Węzeł kolejowy w Laskowicach",
+    "o": "Przez gminę przebiegają trzy linie kolejowe, a stacja w Laskowicach obsługuje linie 131, 208 i 215.",
+    "src": "https://pl.wikipedia.org/wiki/Jeżewo_(gmina)",
+    "kat": "transport"
+   }
+  ],
+  "0415022": [
+   {
+    "ic": "church",
+    "t": "Kościoły z przełomu XIII i XIV wieku",
+    "o": "W gminie stoją gotyckie kościoły w Dźwierznie (ok. 1300), Grzywnie i Nawrze, a w Nawrze także pałac z lat 1798-1805.",
+    "src": "https://pl.wikipedia.org/wiki/Chełmża_(gmina_wiejska)",
+    "kat": "zabytki"
+   }
+  ],
+  "0417032": [
+   {
+    "ic": "church",
+    "t": "Kościół z 1618 roku",
+    "o": "W Osieczku stoi kościół św. Katarzyny z 1618 roku, a w Łopatkach kościół św. Marii Magdaleny z połowy XIV wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Książki_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół ewangelicki w Książkach",
+    "o": "W Książkach zachował się dawny kościół ewangelicki z lat 1868-1869, dziś rzymskokatolicki.",
+    "src": "https://pl.wikipedia.org/wiki/Książki_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0417042": [
+   {
+    "ic": "waves",
+    "t": "Gmina nad trzema jeziorami",
+    "o": "Gmina Płużnica leży nad trzema jeziorami: Wieczno, Płużnickim i Wieldządzkim.",
+    "src": "https://pl.wikipedia.org/wiki/Płużnica_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "church",
+    "t": "Kościoły z XIII i XIV wieku",
+    "o": "W Nowej Wsi Królewskiej stoi kościół św. Jana Chrzciciela z XIII i XIV wieku, a w Błędowie kościół św. Michała Archanioła z początku XIV wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Płużnica_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0403052": [
+   {
+    "ic": "map-trifold",
+    "t": "Wododział Odry i Wisły",
+    "o": "Przez gminę przebiega wododział między dorzeczami Odry i Wisły: Nowa Wieś Wielka leży w zlewni Odry, a Dąbrowa Wielka i Leszyce w zlewni Wisły.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Wieś_Wielka_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "waves",
+    "t": "Jezioro Jezuickie",
+    "o": "Jezioro Jezuickie ma 146 hektarów powierzchni i 10 metrów głębokości, a dzięki lasom wokół i bliskości Bydgoszczy jest centrum rekreacji.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Wieś_Wielka_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "mountains",
+    "t": "Wydmy Puszczy Bydgoskiej",
+    "o": "Najwyższy punkt gminy, 109 m n.p.m., leży na wydmie śródlądowej w Puszczy Bydgoskiej, a około 70 procent obszaru zajmują piaski eoliczne.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Wieś_Wielka_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0405032": [
+   {
+    "ic": "house",
+    "t": "Dom szachulcowy z Torunia",
+    "o": "W Podzamku Golubskim stoi dom szachulcowy z 1902 roku, który w 2007 roku przeniesiono tam z Torunia, i jest wpisany do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Golub-Dobrzyń_(gmina_wiejska)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z przełomu XIII i XIV wieku",
+    "o": "We Wrockach stoi kościół św. Marcina z przełomu XIII i XIV wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Golub-Dobrzyń_(gmina_wiejska)",
+    "kat": "zabytki"
+   }
+  ],
+  "0418043": [
+   {
+    "ic": "castle-turret",
+    "t": "Dawna stolica województwa",
+    "o": "Od XIV wieku Brześć Kujawski był stolicą województwa brzeskiego, później brzeskokujawskiego, które przetrwało do rozbiorów.",
+    "src": "https://pl.wikipedia.org/wiki/Brześć_Kujawski",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Ziemia dla Krzyżaków",
+    "o": "23 kwietnia 1228 roku w Starym Brześciu Konrad Mazowiecki uroczyście nadał ziemię zakonowi krzyżackiemu.",
+    "src": "https://pl.wikipedia.org/wiki/Brześć_Kujawski",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Cukrownia z 1894 roku",
+    "o": "Cukrownia z 1894 roku przez 100 lat była największym zakładem pracy w mieście, w 1939 roku trzecią co do wielkości cukrownią w Polsce, a zamknięto ją w 2008 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Brześć_Kujawski",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "users",
+    "t": "Hindenburg na plebanii",
+    "o": "W czasie I wojny światowej na plebanii w Brześciu stacjonował Paul von Hindenburg.",
+    "src": "https://pl.wikipedia.org/wiki/Brześć_Kujawski",
+    "kat": "ludzie"
+   }
+  ],
+  "0418083": [
+   {
+    "ic": "mountains",
+    "t": "Megality sprzed 5,5 tysiąca lat",
+    "o": "W lasach Izbicy Kujawskiej stoją megalityczne grobowce kujawskie sprzed około 5,5 tysiąca lat, wśród najstarszych zabytków prehistorycznych w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Izbica_Kujawska",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "heart",
+    "t": "Dwór matki Chopina",
+    "o": "W dawnym dworze szlacheckim w Izbicy przez około 8 lat mieszkała Tekla Krzyżanowska, późniejsza matka Fryderyka Chopina.",
+    "src": "https://pl.wikipedia.org/wiki/Izbica_Kujawska",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "train",
+    "t": "Kolejka wąskotorowa",
+    "o": "Przez miasto przebiega linia wąskotorowa łącząca Izbicę z Sompolnem, Krośniewicami i Włocławkiem.",
+    "src": "https://pl.wikipedia.org/wiki/Izbica_Kujawska",
+    "kat": "transport"
+   }
+  ],
+  "0409012": [
+   {
+    "ic": "tree",
+    "t": "Aleja modrzewiowa",
+    "o": "W Szczepankowie 32 modrzewie europejskie tworzą aleję modrzewiową, a w parku w Dąbrowie rośnie klon o obwodzie pnia 380 cm.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbrowa_(gmina_w_województwie_kujawsko-pomorskim)",
+    "kat": "natura"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z XVII wieku",
+    "o": "W Parlinie stoi drewniany kościół św. Wawrzyńca z XVII wieku z drewnianą dzwonnicą z pierwszej połowy XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbrowa_(gmina_w_województwie_kujawsko-pomorskim)",
+    "kat": "zabytki"
+   }
+  ],
+  "0411062": [
+   {
+    "ic": "map-trifold",
+    "t": "Zagmatwane dzieje gminy",
+    "o": "W 1870 roku do gminy Piotrków przyłączono pozbawiony praw miejskich Radziejów, który w 1919 roku odzyskał prawa miejskie i został z gminy wyłączony.",
+    "src": "https://pl.wikipedia.org/wiki/Radziejów_(gmina_wiejska)",
+    "kat": "historia"
+   }
+  ],
+  "1020052": [
+   {
+    "ic": "plant",
+    "t": "Wieś sadowników",
+    "o": "W Lubiankowie, wsi w gminie Głowno, większość mieszkańców utrzymuje się z sadownictwa.",
+    "src": "https://pl.wikipedia.org/wiki/Lubianków",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "stamp",
+    "t": "Dawna gmina Lubianków",
+    "o": "Do 1953 roku gmina nosiła nazwę Lubianków, a w latach 1953-1954 Antoniew.",
+    "src": "https://pl.wikipedia.org/wiki/Głowno_(gmina_wiejska)",
+    "kat": "historia"
+   }
+  ],
+  "1015042": [
+   {
+    "ic": "film-strip",
+    "t": "Dwór z Pana Tadeusza",
+    "o": "Dwór i park dworski w Turowej Woli posłużyły za plan zdjęciowy wielu filmów, m.in. Pana Tadeusza.",
+    "src": "https://pl.wikipedia.org/wiki/Kowiesy_(gmina)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "mountains",
+    "t": "Drugi co do wielkości głaz w Polsce",
+    "o": "Głaz Mszczonowski w Zawadach ma 12 m długości, 8,5 m szerokości i 3 m wysokości. To największy taki obiekt na Mazowszu, a drugi w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Kowiesy_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z 1334 roku",
+    "o": "W Chojnacie stoi kościół św. Marcina założony w 1334 roku, później wielokrotnie przebudowywany.",
+    "src": "https://pl.wikipedia.org/wiki/Kowiesy_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "1014062": [
+   {
+    "ic": "sparkle",
+    "t": "Turczynki goszczanowskie",
+    "o": "Według legendy kościół w Goszczanowie ufundowano jako wotum za powrót syna z tureckiej niewoli. Uciekł z niej dzięki dwóm Turczynkom, Sulejce i Fatimie, których trumny pokazuje się w podziemiach kościoła.",
+    "src": "https://pl.wikipedia.org/wiki/Goszczanów",
+    "kat": "legenda"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Wzmianka z 1136 roku",
+    "o": "Pierwsze wzmianki o Goszczanowie pochodzą z 1136 roku z bulli papieża Innocentego II, a wieś należała do arcybiskupów gnieźnieńskich aż do II rozbioru.",
+    "src": "https://pl.wikipedia.org/wiki/Goszczanów",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Barokowy kościół z 1666 roku",
+    "o": "Barokowy kościół św. Marcina i Stanisława z 1666 roku stoi na wzgórzu i jest wpisany do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Goszczanów",
+    "kat": "zabytki"
+   }
   ]
  }
 }
