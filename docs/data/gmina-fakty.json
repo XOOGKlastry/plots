@@ -15769,6 +15769,439 @@
     "src": "https://pl.wikipedia.org/wiki/Rokitno_(powiat_bialski)",
     "kat": "zabytki"
    }
+  ],
+  "0419023": [
+   {
+    "ic": "sparkle",
+    "t": "Zbrodnia gąsawska 1227",
+    "o": "W 1227 roku podczas zjazdu książąt w Gąsawie doszło do napadu, w którym zamordowano księcia krakowskiego Leszka Białego.",
+    "src": "https://pl.wikipedia.org/wiki/Gąsawa",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Pierwsza humanistyczna szkoła w Polsce",
+    "o": "W 1600 roku na czas epidemii cholery w Poznaniu przeniesiono do Gąsawy Kolegium Lubrańskiego, pierwszą humanistyczną szkołę w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Gąsawa",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z barokowymi malowidłami",
+    "o": "Kościół św. Mikołaja z około 1625 roku ma zespół barokowych malowideł ściennych i jest dziś głównym zabytkiem Gąsawy.",
+    "src": "https://pl.wikipedia.org/wiki/Gąsawa",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto, wieś i znów miasto",
+    "o": "Gąsawa straciła prawa miejskie w 1934 roku, a odzyskała je dopiero 1 stycznia 2024 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Gąsawa",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od rzeczki Gonzawy",
+    "o": "Nazwa miasta wywodzi się od dawnej nazwy rzeczki Gąsawki, która łączy jeziora Gąsawskie i Godawskie.",
+    "src": "https://pl.wikipedia.org/wiki/Gąsawa",
+    "kat": "legenda"
+   }
+  ],
+  "0408053": [
+   {
+    "ic": "stamp",
+    "t": "Miasto, które straciło prawa za powstanie",
+    "o": "Kikół w 1870 roku utracił prawa miejskie za udział w powstaniu styczniowym, a odzyskał je dopiero w 2024 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kikół",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Zboińskich w rękach miliardera",
+    "o": "Pałac z około 1790 roku zbudowała rodzina Zboińskich, a jego obecnym właścicielem jest inwestor giełdowy Roman Karkosik.",
+    "src": "https://pl.wikipedia.org/wiki/Kikół",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "tree",
+    "t": "Park założony w latach 40. XIX wieku",
+    "o": "Wokół pałacu w Kikole rozciąga się park założony przez Karola Zboińskiego w latach 40. XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Kikół",
+    "kat": "zabytki"
+   }
+  ],
+  "0418063": [
+   {
+    "ic": "stamp",
+    "t": "Miasto, które trzy razy traciło prawa",
+    "o": "Chodecz dostał prawa miejskie w 1442 roku, potem je tracił i odzyskiwał, ostatni raz w 1921 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Chodecz",
+    "kat": "historia"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Piłka nożna plażowa nad jeziorem",
+    "o": "W Chodczu gra Zgoda Chodecz Beach Soccer Team, klub piłki nożnej plażowej występujący w I lidze.",
+    "src": "https://pl.wikipedia.org/wiki/Chodecz",
+    "kat": "sport"
+   },
+   {
+    "ic": "church",
+    "t": "Neogotycki kościół i barokowa kaplica",
+    "o": "Kościół św. Dominika z lat 1849-1850 jest neogotycki, a cmentarna kaplica św. Jakuba z 1799 roku późnobarokowa.",
+    "src": "https://pl.wikipedia.org/wiki/Chodecz",
+    "kat": "zabytki"
+   }
+  ],
+  "0407053": [
+   {
+    "ic": "factory",
+    "t": "Pierwsza cukrownia na Kujawach",
+    "o": "W 1875 roku z inicjatywy doktora Zygmunta Wilkońskiego w Janikowie powstała pierwsza na Kujawach cukrownia.",
+    "src": "https://pl.wikipedia.org/wiki/Janikowo",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "factory",
+    "t": "Kombinat sodowy zamiast dobrych gleb",
+    "o": "Zakłady sodowe uruchomione w 1957 roku zajęły żyzne ziemie, a ich lokalizację przywołuje się obok Nowej Huty jako przykład wątpliwej decyzji.",
+    "src": "https://pl.wikipedia.org/wiki/Janikowo",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "waves",
+    "t": "Miasto na wyspie",
+    "o": "Janikowo leży między Jeziorem Pakoskim a rozwidleniem Noteci, dlatego zyskało miano miasta na wyspie.",
+    "src": "https://pl.wikipedia.org/wiki/Janikowo",
+    "kat": "natura"
+   },
+   {
+    "ic": "train",
+    "t": "Lokomotywa w jeziorze",
+    "o": "W 1983 roku pociąg pospieszny Wrocław-Gdynia najechał na wagony przed stacją, a lokomotywa wpadła do Jeziora Pakoskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Janikowo",
+    "kat": "transport"
+   },
+   {
+    "ic": "users",
+    "t": "Pierwszy dowódca powstania wielkopolskiego",
+    "o": "Gen. Stanisław Taczak, pierwszy dowódca powstania wielkopolskiego, przez wiele lat mieszkał w Janikowie, a jego imię nosi obwodnica.",
+    "src": "https://pl.wikipedia.org/wiki/Janikowo",
+    "kat": "ludzie"
+   }
+  ],
+  "0401021": [
+   {
+    "ic": "drop",
+    "t": "Solanka z największego odkrytego źródła",
+    "o": "Po I rozbiorze, gdy Austria zagarnęła Wieliczkę i Bochnię, szukano nowych źródeł soli, a największe odkryto w Ciechocinku.",
+    "src": "https://pl.wikipedia.org/wiki/Ciechocinek",
+    "kat": "historia"
+   },
+   {
+    "ic": "drop",
+    "t": "Tężnie z XIX wieku",
+    "o": "Tężnie I i II z lat 1824-1828 oraz tężnia III z 1859 roku zaprojektował Jakub Graff i uznaje się je za zabytek myśli technicznej.",
+    "src": "https://pl.wikipedia.org/wiki/Ciechocinek",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Fontanna Grzybek",
+    "o": "Fontanna Grzybek z 1925 roku to nadbudowa źródła o głębokości 415 metrów, z którego solanka płynie na tężnie.",
+    "src": "https://pl.wikipedia.org/wiki/Ciechocinek",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "train",
+    "t": "Przedmieście Warszawy",
+    "o": "Po otwarciu kolei w 1867 roku Ciechocinek nazywano niekiedy przedmieściem Warszawy, a pod koniec XIX wieku był największym uzdrowiskiem w Królestwie.",
+    "src": "https://pl.wikipedia.org/wiki/Ciechocinek",
+    "kat": "transport"
+   },
+   {
+    "ic": "heart",
+    "t": "Legenda o Ciechu i Cinie",
+    "o": "Według lokalnej legendy nazwę miejscowości dali zakochani Ciech i Cina, podobnie jak w warszawskiej legendzie o Warsie i Sawie.",
+    "src": "https://pl.wikipedia.org/wiki/Ciechocinek",
+    "kat": "legenda"
+   },
+   {
+    "ic": "leaf",
+    "t": "Rezerwat słonorośli",
+    "o": "W pobliżu tężni III działa rezerwat florystyczny Ciechocinek z solirodem zielnym i astrem solnym.",
+    "src": "https://pl.wikipedia.org/wiki/Ciechocinek",
+    "kat": "natura"
+   }
+  ],
+  "0413043": [
+   {
+    "ic": "castle-turret",
+    "t": "Rezydencja prezydenta Mościckiego",
+    "o": "W okresie międzywojennym w okolicach Więcborka mieściły się rezydencje rządu i prezydenta Ignacego Mościckiego, m.in. w zamku w Runowie Krajeńskim.",
+    "src": "https://pl.wikipedia.org/wiki/Więcbork",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Honorowe obywatelstwo dla Jana Pawła II",
+    "o": "W 2002 roku Jan Paweł II przyjął honorowe obywatelstwo miasta i gminy Więcbork.",
+    "src": "https://pl.wikipedia.org/wiki/Więcbork",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "mountains",
+    "t": "Najwyżej położone miasto województwa",
+    "o": "Góra Świętej Katarzyny (180 m n.p.m.) jest drugim co do wysokości wzniesieniem regionu i najwyższym położonym na terenie zamieszkałym.",
+    "src": "https://pl.wikipedia.org/wiki/Więcbork",
+    "kat": "natura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Ponad dziesięć nazw miasta",
+    "o": "Na przestrzeni wieków Więcbork nazywano m.in. Wanszowno, Wiązowno, Wiecborg i Vandsburg.",
+    "src": "https://pl.wikipedia.org/wiki/Więcbork",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Rokokowy kościół Potulickich",
+    "o": "Kościół z lat 1772-1778 zbudował Aleksander Hilary Potulicki i znajdują się w nim groby rodu Potulickich.",
+    "src": "https://pl.wikipedia.org/wiki/Więcbork",
+    "kat": "zabytki"
+   }
+  ],
+  "0416063": [
+   {
+    "ic": "castle-turret",
+    "t": "Stolica Borów Tucholskich",
+    "o": "Tuchola uchodzi etnograficznie za stolicę Borów Tucholskich i jest siedzibą Tucholskiego Parku Krajobrazowego.",
+    "src": "https://pl.wikipedia.org/wiki/Tuchola",
+    "kat": "natura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nagie miecze spod Grunwaldu",
+    "o": "Z Tucholi pochodziły dwa nagie miecze, które Krzyżacy przekazali Jagielle przed bitwą pod Grunwaldem; należały do komtura Heinricha von Schwelborna.",
+    "src": "https://pl.wikipedia.org/wiki/Tuchola",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar 1781 roku",
+    "o": "W 1781 roku Jan Filip Voigt podpalił zabudowania przykościelne i spłonęła fara, ratusz oraz większość miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Tuchola",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Siedziba komtura krzyżackiego",
+    "o": "W 1330 roku Tuchola stała się siedzibą komtura, a od komturstwa swą nazwę wzięły Wdzydze Tucholskie.",
+    "src": "https://pl.wikipedia.org/wiki/Tuchola",
+    "kat": "historia"
+   }
+  ],
+  "0403083": [
+   {
+    "ic": "coins",
+    "t": "Miasto od soli",
+    "o": "Nazwa Solca Kujawskiego prawdopodobnie pochodzi od handlu wiślaną solą, a niemiecką nazwą było Schulitz.",
+    "src": "https://pl.wikipedia.org/wiki/Solec Kujawski",
+    "kat": "legenda"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Solec nad Wisłą, Solec Spław i inne",
+    "o": "Po 1920 roku proponowano nazwy m.in. Solec Pomorski, Solec Drzewny i Solec Las, a obecną zatwierdzono 2 grudnia 1924 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Solec Kujawski",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Olędrzy z Holandii",
+    "o": "Większość dzisiejszego miasta tworzyły dawniej osady olęderskie Olędry Miejskie i Olędry Zamkowe, zasiedlone przez holenderskich osadników.",
+    "src": "https://pl.wikipedia.org/wiki/Solec Kujawski",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Puszcza Bydgoska",
+    "o": "Na południe od miasta rośnie Puszcza Bydgoska, jeden z największych kompleksów leśnych na Kujawach.",
+    "src": "https://pl.wikipedia.org/wiki/Solec Kujawski",
+    "kat": "natura"
+   }
+  ],
+  "0403022": [
+   {
+    "ic": "leaf",
+    "t": "Rezerwaty Chełmińskie",
+    "o": "W gminie są cztery rezerwaty przyrody połączone pieszym szlakiem Rezerwatów Chełmińskich o długości 48,4 km.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbrowa Chełmińska (gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "tree",
+    "t": "Pomnikowe drzewa w Ostromecku",
+    "o": "W gminie jest 145 pomników przyrody, najwięcej w Ostromecku, gdzie 64 pomnikowe drzewa rosną w parku pałacowym.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbrowa Chełmińska (gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "leaf",
+    "t": "Prawie cała gmina pod ochroną",
+    "o": "Około 75 procent powierzchni gminy objęte jest ochroną przyrody.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbrowa Chełmińska (gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0414112": [
+   {
+    "ic": "tree",
+    "t": "Rezerwat Biosfery Bory Tucholskie",
+    "o": "Cała gmina Warlubie leży w Rezerwacie Biosfery Bory Tucholskie, a na jej terenie jest pięć rezerwatów przyrody.",
+    "src": "https://pl.wikipedia.org/wiki/Warlubie (gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0416022": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac z lat 1770-1790",
+    "o": "W Kamienicy stoi zespół pałacowy z XVIII wieku z parkiem i spichrzem z 1759 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Gostycyn (gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "leaf",
+    "t": "Rezerwat nad Brdą",
+    "o": "Na terenie gminy leży rezerwat Uroczystko Kiełpinek oraz część rezerwatu Dolina rzeki Brdy.",
+    "src": "https://pl.wikipedia.org/wiki/Gostycyn (gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0414032": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac w Jastrzębiu",
+    "o": "W Jastrzębiu stoi zespół pałacowy z pałacem z 1910 roku i parkiem, wpisany do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Drzycim (gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "leaf",
+    "t": "Rezerwat Wąwóz Wyrwa",
+    "o": "W gminie jest część leśnego rezerwatu przyrody Wąwóz Wyrwa.",
+    "src": "https://pl.wikipedia.org/wiki/Drzycim (gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0418123": [
+   {
+    "ic": "users",
+    "t": "Seminarium Wyszyńskiego w Lubrańcu",
+    "o": "W kwietniu 1945 roku na plebanii w Lubrańcu zajęcia rozpoczęło Wyższe Seminarium Duchowne z ks. Stefanem Wyszyńskim, późniejszym prymasem Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Lubraniec",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od jeńców",
+    "o": "Według tradycji Jan Godziemba założył miasto z ludu wziętego w niewolę podczas wojny, stąd nazwa Ludbraniec, a potem Lubraniec.",
+    "src": "https://pl.wikipedia.org/wiki/Lubraniec",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac z 1827 roku",
+    "o": "Murowany pałac z 1827 roku zaprojektował Hilary Szpilowski, a otacza go park krajobrazowy z 1826 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Lubraniec",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "barbell",
+    "t": "Podnoszenie ciężarów",
+    "o": "W Lubrańcu działa Klub Sportów Siłowych Husaria Lubraniec, zajmujący się podnoszeniem ciężarów.",
+    "src": "https://pl.wikipedia.org/wiki/Lubraniec",
+    "kat": "sport"
+   }
+  ],
+  "0405052": [
+   {
+    "ic": "sparkle",
+    "t": "Ośrodek Chopinowski w Szafarni",
+    "o": "Pałacyk w Szafarni z połowy XIX wieku jest siedzibą Ośrodka Chopinowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Radomin (gmina)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "tree",
+    "t": "Modrzew polski w rezerwacie Bobrowisko",
+    "o": "Rezerwat Bobrowisko chroni stanowisko modrzewia polskiego na granicy jego zasięgu.",
+    "src": "https://pl.wikipedia.org/wiki/Radomin (gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "church",
+    "t": "Kościoły z XIV wieku",
+    "o": "W Płonnem i Radominie stoją kościoły z XIV wieku, a w Dulsku drewniany kościół z XVIII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Radomin (gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0405022": [
+   {
+    "ic": "church",
+    "t": "Kościół św. Małgorzaty z XIV wieku",
+    "o": "W Ciechocinie stoi kościół św. Małgorzaty z XIV wieku, wpisany do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Ciechocin (gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0417052": [
+   {
+    "ic": "map-pin",
+    "t": "Gmina o nazwie z jednej wsi, siedzibą w mieście obok",
+    "o": "Gmina nazywała się Wąbrzeźno, a od 2017 roku Ryńsk, choć jej siedziba nadal jest w Wąbrzeźnie.",
+    "src": "https://pl.wikipedia.org/wiki/Ryńsk (gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "mountains",
+    "t": "Najwyższe wzniesienie koło Jarantowic",
+    "o": "Najwyższe wzniesienie gminy, około 104 m n.p.m., leży w rejonie Jarantowic na Wysoczyźnie Chełmińskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Ryńsk (gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0407073": [
+   {
+    "ic": "church",
+    "t": "Kujawska Jerozolima",
+    "o": "Kalwaria Pakoska z XVII wieku to zespół 25 kaplic wzorowany na Miejscach Świętych w Jerozolimie, drugie po Kalwarii Zebrzydowskiej tego typu miejsce kultu w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Pakość",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od pakowania gruzu",
+    "o": "Według Oskara Kolberga nazwa miasta pochodzi od tłoczenia pali i kamieni w grząski grunt, by zbudować osadę na wysepce Noteci.",
+    "src": "https://pl.wikipedia.org/wiki/Pakość",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Klasztor na murach zamku Leszczyców",
+    "o": "Klasztor franciszkanów z kościołem św. Bonawentury powstał w XVII wieku z wykorzystaniem murów XIV-wiecznego zamku Leszczyców.",
+    "src": "https://pl.wikipedia.org/wiki/Pakość",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Katastrofa Ił-28 w 1969 roku",
+    "o": "11 grudnia 1969 roku koło Pakości, we wsi Giebnia, rozbił się wojskowy bombowiec Ił-28 z Powidza, a zginęło trzech członków załogi.",
+    "src": "https://pl.wikipedia.org/wiki/Pakość",
+    "kat": "historia"
+   }
   ]
  }
 }
