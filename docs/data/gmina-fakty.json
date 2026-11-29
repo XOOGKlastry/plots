@@ -21706,6 +21706,831 @@
     "src": "https://pl.wikipedia.org/wiki/Sulechów",
     "kat": "zabytki"
    }
+  ],
+  "1409023": [
+   {
+    "ic": "users",
+    "t": "Jedno z najmniejszych miast Polski",
+    "o": "Ciepielów odzyskał status miasta w 2024 roku i z 732 mieszkańcami jest trzecim najsłabiej zaludnionym miastem w kraju.",
+    "src": "https://pl.wikipedia.org/wiki/Ciepielów",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Grzymałów nad Iłżanką",
+    "o": "Jako miasto Ciepielów przez krótki czas nazywał się Grzymałów nad Iłżanką i obejmował kilka okolicznych wsi.",
+    "src": "https://pl.wikipedia.org/wiki/Ciepielów",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Ruiny synagogi",
+    "o": "W Ciepielowie stoją ruiny synagogi, a miasto ma prawa miejskie od 1548 roku, utracone w 1870 i odzyskane po ponad 150 latach.",
+    "src": "https://pl.wikipedia.org/wiki/Ciepielów",
+    "kat": "zabytki"
+   }
+  ],
+  "1423023": [
+   {
+    "ic": "book-open",
+    "t": "Pierwszy autor polskich pieśni",
+    "o": "Błogosławiony Władysław z Gielniowa, związany z tym miejscem, jest pierwszym znanym z imienia autorem pieśni religijnych w języku polskim.",
+    "src": "https://pl.wikipedia.org/wiki/Gielniów",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Jarmarki od Kazimierza Jagiellończyka",
+    "o": "Gielniów założono w 1455 roku przy szlaku z Radomia do Piotrkowa, a król nadał mu przywilej jarmarków.",
+    "src": "https://pl.wikipedia.org/wiki/Gielniów",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Drugie najmniejsze miasto województwa",
+    "o": "Po odzyskaniu praw miejskich w 2024 roku Gielniów z 776 mieszkańcami jest drugim najsłabiej zaludnionym miastem Mazowsza.",
+    "src": "https://pl.wikipedia.org/wiki/Gielniów",
+    "kat": "gospodarka"
+   }
+  ],
+  "1407023": [
+   {
+    "ic": "sparkle",
+    "t": "Siwaki z Głowaczowa",
+    "o": "Głowaczów był ośrodkiem garncarstwa, w którym wytwarzano przede wszystkim siwaki.",
+    "src": "https://pl.wikipedia.org/wiki/Głowaczów",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Wizyta króla Batorego",
+    "o": "W 1576 roku w Głowaczowie zatrzymał się król Stefan Batory, jadący do Radomia potwierdzić przywileje szlachty.",
+    "src": "https://pl.wikipedia.org/wiki/Głowaczów",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Bitwa o Głowaczów w 1944",
+    "o": "W sierpniu 1944 Armia Czerwona zdobyła Głowaczów, ale miasto odbili Niemcy, co zatrzymało planowaną ofensywę na Radom.",
+    "src": "https://pl.wikipedia.org/wiki/Głowaczów",
+    "kat": "historia"
+   }
+  ],
+  "1403073": [
+   {
+    "ic": "flame",
+    "t": "Bitwa pod Maciejowicami",
+    "o": "10 października 1794 koło Maciejowic gen. Tadeusz Kościuszko walczył z wojskami rosyjskimi w słynnej bitwie pod Maciejowicami.",
+    "src": "https://pl.wikipedia.org/wiki/Maciejowice",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Muzeum Kościuszki",
+    "o": "W Maciejowicach od 1988 roku działa Muzeum Tadeusza Kościuszki, a w mieście stoją dwa pomniki wodza.",
+    "src": "https://pl.wikipedia.org/wiki/Maciejowice",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "waves",
+    "t": "Prom przez Wisłę",
+    "o": "Na terenie gminy działa sezonowa przeprawa promowa przez Wisłę między Świerżami a Antoniówką Świerżowską.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Maciejowice",
+    "kat": "transport"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Hubal nad Wisłą",
+    "o": "W Maciejowicach jest wzmianka, że tędy Wisłę przekroczył oddział mjr. Hubala.",
+    "src": "https://pl.wikipedia.org/wiki/Maciejowice",
+    "kat": "historia"
+   }
+  ],
+  "1407063": [
+   {
+    "ic": "map-pin",
+    "t": "Miasto założone przez komesa Magnusa",
+    "o": "Magnuszew założył w XII wieku komes mazowiecki Magnus, od którego pochodzi nazwa miejscowości.",
+    "src": "https://pl.wikipedia.org/wiki/Magnuszew",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Przyczółek magnuszewski",
+    "o": "W 1944 roku w okolicach Magnuszewa walczono o przyczółek nad Wisłą, a w styczniu 1945 stąd ruszyła ofensywa Armii Czerwonej.",
+    "src": "https://pl.wikipedia.org/wiki/Magnuszew",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto trzy razy w historii",
+    "o": "Magnuszew miał prawa miejskie w latach 1377-1576 i 1776-1870, a trzecie odzyskał w 2024 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Magnuszew",
+    "kat": "historia"
+   }
+  ],
+  "1423043": [
+   {
+    "ic": "waves",
+    "t": "Most pontonowy pod Grunwald",
+    "o": "Odrzywół założono w 1418 roku w nagrodę za umożliwienie wojskom Jagiełły przeprawy przez Wisłę pod Grunwald, uznawanej za pierwszą taką w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Odrzywół",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Plebania z 1790 roku",
+    "o": "Przy kościele stoi zabytkowa plebania z 1790 roku, w której w 1809 roku przebywał książę Józef Poniatowski.",
+    "src": "https://pl.wikipedia.org/wiki/Odrzywół",
+    "kat": "zabytki"
+   }
+  ],
+  "1417063": [
+   {
+    "ic": "tree",
+    "t": "Osiek, czyli leśna warownia",
+    "o": "Nazwa Osieck pochodzi od staropolskiego osiek, oznaczającego warownię leśną z pni drzewnych.",
+    "src": "https://pl.wikipedia.org/wiki/Osieck",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Książęcy dwór myśliwski",
+    "o": "W XV wieku książęta mazowieccy założyli w Osiecku zwierzyniec i dwór myśliwski, do którego jeździli na polowania.",
+    "src": "https://pl.wikipedia.org/wiki/Osieck",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Król Zygmunt III w Osiecku",
+    "o": "Podczas epidemii w Warszawie w latach 1625-1630 w Osiecku schronił się wraz z dworem król Zygmunt III.",
+    "src": "https://pl.wikipedia.org/wiki/Osieck",
+    "kat": "historia"
+   }
+  ],
+  "1425093": [
+   {
+    "ic": "heart",
+    "t": "Ślub Jana Kochanowskiego",
+    "o": "W 1570 roku w Przytyku odbył się ślub poety Jana Kochanowskiego z Dorotą Podlodowską.",
+    "src": "https://pl.wikipedia.org/wiki/Przytyk",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Pępek Europy",
+    "o": "W Przytyku krzyżowały się Trakt Królewski i Trakt Wielkopolski, a skrzyżowanie nazywano środkiem lub Pępkiem Europy.",
+    "src": "https://pl.wikipedia.org/wiki/Przytyk",
+    "kat": "historia"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Targi w poniedziałki od 1488 roku",
+    "o": "Tradycja poniedziałkowych targów w Przytyku przetrwała ponad 500 lat od przywileju króla Kazimierza Jagiellończyka.",
+    "src": "https://pl.wikipedia.org/wiki/Przytyk",
+    "kat": "kultura"
+   }
+  ],
+  "1425122": [
+   {
+    "ic": "church",
+    "t": "Kościół w skansenie",
+    "o": "Pierwotny drewniany kościół parafii św. Doroty z Wolanowa uznano za zabytek sztuki ludowej i przeniesiono do Muzeum Wsi Radomskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Wolanów_(województwo_mazowieckie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto z nadania króla Stanisława Augusta",
+    "o": "Wolanów założył w 1773 roku Ignacy Jankowski, a prawa miejskie nadał mu król Stanisław August Poniatowski; dawniej wieś zwano Wolą Kowalską.",
+    "src": "https://pl.wikipedia.org/wiki/Wolanów_(województwo_mazowieckie)",
+    "kat": "historia"
+   }
+  ],
+  "1426053": [
+   {
+    "ic": "mask-happy",
+    "t": "Synod ariański w Mordach",
+    "o": "W 1563 roku w Mordach odbył się synod ariański, bo Mikołaj Radziwiłł Czarny wprowadził tu wcześniej protestanckiego ministra.",
+    "src": "https://pl.wikipedia.org/wiki/Mordy",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Z zamku pałac",
+    "o": "W Mordach zamek obronny Ciecierskich zniszczył potop szwedzki, a w 1717 roku w jego miejscu zbudowano barokowy pałac.",
+    "src": "https://pl.wikipedia.org/wiki/Mordy",
+    "kat": "zabytki"
+   }
+  ],
+  "1426082": [
+   {
+    "ic": "leaf",
+    "t": "Gołoborze nad Muchawką",
+    "o": "W dolinie Muchawki w gminie Siedlce leży rezerwat Gołoborze, a dolina Liwca ze stawami siedleckimi to obszar Natura 2000.",
+    "src": "https://pl.wikipedia.org/wiki/Siedlce_(gmina_wiejska)",
+    "kat": "natura"
+   }
+  ],
+  "1427072": [
+   {
+    "ic": "church",
+    "t": "Drewniany kościół św. Marcina",
+    "o": "Parafia w Zawidzu powstała około 1391 roku, a obecny drewniany kościół św. Marcina zastąpił świątynię z 1605 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Zawidz_Kościelny",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Generał z Zawidza",
+    "o": "W Zawidzu urodził się w 1928 roku gen. bryg. Jerzy Bończak, rektor Wojskowej Akademii Medycznej w Łodzi.",
+    "src": "https://pl.wikipedia.org/wiki/Zawidz_Kościelny",
+    "kat": "ludzie"
+   }
+  ],
+  "1429011": [
+   {
+    "ic": "flame",
+    "t": "Ksiądz Brzóska",
+    "o": "W okolicy Sokołowa działał ks. Stanisław Brzóska, słynny przywódca powstania styczniowego; w miejscu jego egzekucji stoi pomnik z 1925 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Sokołów_Podlaski",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "hammer",
+    "t": "Jedwabne chustki od Ogińskich",
+    "o": "Za rządów Ogińskich w Sokołowie rzemieślnicy sprowadzeni z Francji szyli chustki jedwabne, kapelusze, kobierce i pasy słuckie.",
+    "src": "https://pl.wikipedia.org/wiki/Sokołów_Podlaski",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "factory",
+    "t": "Cukrownia Elżbietów",
+    "o": "W 1845 roku w Przeździatce koło Sokołowa wybudowano cukrownię Elżbietów, która po wojnie nadal produkowała cukier.",
+    "src": "https://pl.wikipedia.org/wiki/Sokołów_Podlaski",
+    "kat": "gospodarka"
+   }
+  ],
+  "1429092": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Kubickiego w Sterdyni",
+    "o": "Sterdyński pałac przebudował według projektu znanego architekta Jakuba Kubickiego, a park urządzono w stylu angielskim.",
+    "src": "https://pl.wikipedia.org/wiki/Sterdyń",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z 1472 roku",
+    "o": "Pierwszy drewniany kościół w Sterdyni zbudowano około 1472 roku, a dokument fundacyjny zaginął, prawdopodobnie zniszczony przez Tatarów.",
+    "src": "https://pl.wikipedia.org/wiki/Sterdyń",
+    "kat": "historia"
+   }
+  ],
+  "1428011": [
+   {
+    "ic": "book-open",
+    "t": "Statuty Sochaczewskie",
+    "o": "W Sochaczewie książę Siemowit III zwołał zjazd, który uchwalił pierwszy zbiór praw dla całego Mazowsza, zakazujący m.in. zemsty rodowej.",
+    "src": "https://pl.wikipedia.org/wiki/Sochaczew",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od sochy",
+    "o": "Nazwa miasta prawdopodobnie pochodzi od prasłowiańskiej sochy, drewnianego narzędzia do uprawy roli, czyli prototypu pługa.",
+    "src": "https://pl.wikipedia.org/wiki/Sochaczew",
+    "kat": "legend"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek książąt mazowieckich",
+    "o": "Na Górze Zamkowej przy wjeździe do Sochaczewa zachowały się ruiny murowanego zamku książąt mazowieckich z XIV wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Sochaczew",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "users",
+    "t": "Jeden z najstarszych cmentarzy żydowskich",
+    "o": "W Sochaczewie znajduje się jeden z najstarszych cmentarzy żydowskich w Polsce, bo Żydzi mieszkali tu od 1427 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Sochaczew",
+    "kat": "historia"
+   }
+  ],
+  "1428032": [
+   {
+    "ic": "flame",
+    "t": "Kościół, który wiele razy płonął",
+    "o": "Barokowy kościół w Iłowie z 1781 roku spłonął w 1915 i 1969 roku, a w 1944 roku został zniszczony, i za każdym razem go odbudowywano.",
+    "src": "https://pl.wikipedia.org/wiki/Iłów",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Dywizjon myśliwski w Iłowie",
+    "o": "We wrześniu 1939 w Iłowie stacjonował dywizjon myśliwski III/3, a na miejscowym cmentarzu leży ponad 400 poległych żołnierzy.",
+    "src": "https://pl.wikipedia.org/wiki/Iłów",
+    "kat": "historia"
+   }
+  ],
+  "1428072": [
+   {
+    "ic": "speaker-high",
+    "t": "Tu urodził się Chopin",
+    "o": "W Żelazowej Woli 1 marca 1810 roku urodził się Fryderyk Chopin, a rodzina mieszkała w oficynie dworu Skarbków do października tego roku.",
+    "src": "https://pl.wikipedia.org/wiki/Żelazowa_Wola",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "house",
+    "t": "Dom bez drewnianych podłóg",
+    "o": "Lewa oficyna dworu w Żelazowej Woli, gdzie urodził się Chopin, według najnowszych badań nie miała nawet drewnianych podłóg, tylko klepisko.",
+    "src": "https://pl.wikipedia.org/wiki/Żelazowa_Wola",
+    "kat": "historia"
+   }
+  ],
+  "1428082": [
+   {
+    "ic": "users",
+    "t": "Z imienia żony",
+    "o": "Teresin powstał w 1823 roku, gdy Hipolit Rogowski kupił teren, a nazwę Rogów zmieniono później na Teresin od imienia jego żony.",
+    "src": "https://pl.wikipedia.org/wiki/Teresin_(powiat_sochaczewski)",
+    "kat": "legend"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Stąd pochodzą Rutkowski i Białas",
+    "o": "W Teresinie urodził się detektyw i poseł Krzysztof Rutkowski oraz raper Białas.",
+    "src": "https://pl.wikipedia.org/wiki/Teresin_(powiat_sochaczewski)",
+    "kat": "ludzie"
+   }
+  ],
+  "1433072": [
+   {
+    "ic": "hammer",
+    "t": "Nazwa od surowego korzenia",
+    "o": "Wieś Sadowne założono w 1514 roku na terenie dotąd nieużytkowanym, a jej nazwa pochodzi od posadowienia osady na surowym korzeniu.",
+    "src": "https://pl.wikipedia.org/wiki/Sadowne",
+    "kat": "legend"
+   },
+   {
+    "ic": "stamp",
+    "t": "Kościuszko z pomnika pańszczyźnianego",
+    "o": "W Sadownem pomnik wdzięczności za uwłaszczenie z 1867 roku przerobiono w 1917 roku na pomnik Tadeusza Kościuszki, który stoi do dziś.",
+    "src": "https://pl.wikipedia.org/wiki/Sadowne",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Muzeum Ziemi Sadowieńskiej",
+    "o": "W Sadownem działa muzeum, w którym wystawiona jest m.in. tablica upamiętniająca zniesienie pańszczyzny.",
+    "src": "https://pl.wikipedia.org/wiki/Sadowne",
+    "kat": "kultura"
+   }
+  ],
+  "1422072": [
+   {
+    "ic": "fork-knife",
+    "t": "Miasto piwowarów",
+    "o": "W 1564 roku w Przasnyszu naliczono 126 piwowarów, czyli cztery razy więcej niż w słynącej z piwa Warce.",
+    "src": "https://pl.wikipedia.org/wiki/Przasnysz",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Młynarz Przaśnik",
+    "o": "Według ludowych przekazów nazwa miasta pochodzi od młynarza Przaśnika, który ugościł zbłąkanego na polowaniu księcia Konrada I mazowieckiego i dostał za to szlachectwo.",
+    "src": "https://pl.wikipedia.org/wiki/Przasnysz",
+    "kat": "legend"
+   },
+   {
+    "ic": "church",
+    "t": "Tu ochrzczono Stanisława Kostkę",
+    "o": "Kościół Wniebowzięcia NMP w Przasnyszu jest miejscem chrztu św. Stanisława Kostki, patrona miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Przasnysz",
+    "kat": "historia"
+   }
+  ],
+  "1422042": [
+   {
+    "ic": "sparkle",
+    "t": "Legenda o jednorożcu",
+    "o": "Według legendy książę mazowiecki zastrzelił w Puszczy Zielonej jednorożca, a na pamiątkę kazał postawić chatę myśliwską nazwaną Jednorożcem.",
+    "src": "https://pl.wikipedia.org/wiki/Jednorożec_(wieś)",
+    "kat": "legend"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Jedyna taka wieś w Polsce",
+    "o": "Jednorożec to jedyna miejscowość o tej nazwie w Polsce, a jednorożec jest w herbie i fladze gminy oraz stoi jako pomnik na rondzie.",
+    "src": "https://pl.wikipedia.org/wiki/Jednorożec_(wieś)",
+    "kat": "kultura"
+   }
+  ],
+  "1429053": [
+   {
+    "ic": "speaker-high",
+    "t": "Kupą jak Kosowscy",
+    "o": "Rodzina Kosowskich, która wzięła nazwisko od Kosowa, przewodziła sejmikom szlacheckim, od czego powstało przysłowie kupą jak Kosowscy.",
+    "src": "https://pl.wikipedia.org/wiki/Kosów_Lacki",
+    "kat": "legend"
+   },
+   {
+    "ic": "flame",
+    "t": "Potyczka z potopu szwedzkiego",
+    "o": "Pod Kosowem Lackim Paweł Sapieha starł się z oddziałem szwedzkim i hetmanem Januszem Radziwiłłem, a w mieście są zbiorowe mogiły poległych.",
+    "src": "https://pl.wikipedia.org/wiki/Kosów_Lacki",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto z dwóch Kosowów",
+    "o": "W 1723 roku Kosów po raz pierwszy wspomniano jako miasto, które powstało z połączenia Kosowa Lackiego i Kosowa Ruskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Kosów_Lacki",
+    "kat": "historia"
+   }
+  ],
+  "1433062": [
+   {
+    "ic": "mask-happy",
+    "t": "Miedzna kalwińska",
+    "o": "W XVI wieku dziedzic Jan Wodyński przeszedł na kalwinizm i Miedzna stała się silnym ośrodkiem protestantyzmu, z ministrami w parafii.",
+    "src": "https://pl.wikipedia.org/wiki/Miedzna",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Postój króla Batorego",
+    "o": "W sierpniu 1576 roku Miedznę odwiedził Stefan Batory, który w drodze z Tyńca do Warszawy zrobił tu krótki postój.",
+    "src": "https://pl.wikipedia.org/wiki/Miedzna",
+    "kat": "historia"
+   }
+  ],
+  "1433032": [
+   {
+    "ic": "fork-knife",
+    "t": "Ser ronikierowski",
+    "o": "Majątek w Korytnicy należał do hrabiego Adama Ronikiera, który był producentem sera limburskiego zwanego ronikierowskim.",
+    "src": "https://pl.wikipedia.org/wiki/Korytnica_(powiat_węgrowski)",
+    "kat": "gospodarka"
+   }
+  ],
+  "1423032": [
+   {
+    "ic": "map-pin",
+    "t": "Nazwa od drogi do Lwowa",
+    "o": "Nazwa Klwów pochodzi od dawnego traktu Opoczno-Radom, który prowadził dalej aż do Lwowa.",
+    "src": "https://pl.wikipedia.org/wiki/Klwów",
+    "kat": "legend"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto do 1869 roku",
+    "o": "Klwów założył w 1413 roku Władysław Jagiełło, a miasto straciło prawa po powstaniu styczniowym; jego mieszkańcy wyrabiali sukno, kożuchy i pończochy.",
+    "src": "https://pl.wikipedia.org/wiki/Klwów",
+    "kat": "historia"
+   }
+  ],
+  "1425042": [
+   {
+    "ic": "church",
+    "t": "Kościół z remizy",
+    "o": "W 1929 roku drewnianą remizę w Jastrzębi przerobiono na pierwszy w historii wsi kościół.",
+    "src": "https://pl.wikipedia.org/wiki/Jastrzębia_(powiat_radomski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Wzmianka z 1191 roku",
+    "o": "Pierwsza pisana wzmianka o Jastrzębi pochodzi z 1191 roku, gdy Kazimierz II Sprawiedliwy przeznaczył dziesięciny z niej dla kolegiaty sandomierskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Jastrzębia_(powiat_radomski)",
+    "kat": "historia"
+   }
+  ],
+  "1420043": [
+   {
+    "ic": "waves",
+    "t": "Most łyżwowy przed Grunwaldem",
+    "o": "W lipcu 1410 roku wojska Jagiełły przeprawiły się pod Czerwińskiem przez Wisłę po moście łyżwowym zbudowanym przez mistrza Jarosława.",
+    "src": "https://pl.wikipedia.org/wiki/Czerwińsk_nad_Wisłą",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Przywilej czerwiński",
+    "o": "W lipcu 1422 roku Władysław Jagiełło wydał w Czerwińsku przywilej gwarantujący szlachcie nietykalność dóbr dziedzicznych bez wyroku sądu.",
+    "src": "https://pl.wikipedia.org/wiki/Czerwińsk_nad_Wisłą",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Klasztor kanoników z XII wieku",
+    "o": "Dzieje Czerwińska przez stulecia wiązały się z klasztorem kanoników regularnych z XII wieku, jednym z większych właścicieli ziemskich na Mazowszu.",
+    "src": "https://pl.wikipedia.org/wiki/Czerwińsk_nad_Wisłą",
+    "kat": "zabytki"
+   }
+  ],
+  "1415032": [
+   {
+    "ic": "castle-turret",
+    "t": "Dwór z przełomu XVIII i XIX wieku",
+    "o": "W Czerwinie stoi dwór z przełomu XVIII i XIX wieku, a wieś w XVI wieku była dużym ośrodkiem z jarmarkami i rzemieślnikami, zniszczonym w potopie szwedzkim.",
+    "src": "https://pl.wikipedia.org/wiki/Czerwin",
+    "kat": "zabytki"
+   }
+  ],
+  "1417011": [
+   {
+    "ic": "train",
+    "t": "Kolejka wąskotorowa do Warszawy",
+    "o": "W latach 1914-1952 Józefów był połączony z Warszawą kolejką wąskotorową, a przed wojną gościł w sezonie do 3 tysięcy letników.",
+    "src": "https://pl.wikipedia.org/wiki/Józefów_(powiat_otwocki)",
+    "kat": "transport"
+   },
+   {
+    "ic": "waves",
+    "t": "Rezerwat nad Świdrem",
+    "o": "W Józefowie leżą trzy rezerwaty, a rezerwat Świder chroni 41 kilometrów rzeki, czyli blisko połowę jej biegu.",
+    "src": "https://pl.wikipedia.org/wiki/Józefów_(powiat_otwocki)",
+    "kat": "natura"
+   }
+  ],
+  "1417032": [
+   {
+    "ic": "train",
+    "t": "Akcja pod Celestynowem",
+    "o": "20 maja 1943 roku oddział Zośki odbił na stacji w Celestynowie 49 więźniów wiezionych z Lublina do Oświęcimia.",
+    "src": "https://pl.wikipedia.org/wiki/Celestynów_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Skąd nazwa Celestynów",
+    "o": "Nazwa pochodzi prawdopodobnie od imienia miejscowego karczmarza Celestyna albo córki właściciela majątku Radzin, Celestyny Polakiewiczówny.",
+    "src": "https://pl.wikipedia.org/wiki/Celestynów_(gmina)",
+    "kat": "legend"
+   }
+  ],
+  "1437022": [
+   {
+    "ic": "graduation-cap",
+    "t": "Ojciec noblisty z Kuczborka",
+    "o": "W Kuczborku-Osadzie urodził się Jan Józef Chmielewski, fizyk, ojciec laureata Nagrody Nobla Johna Hopfielda.",
+    "src": "https://pl.wikipedia.org/wiki/Kuczbork-Osada",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto od 1384 roku",
+    "o": "Kuczbork miał prawa miejskie od 1384 roku, gdy książę Siemowit IV sprzedał go kasztelanowi Andrzejowi z Radzikowa, a straciły je w 1869.",
+    "src": "https://pl.wikipedia.org/wiki/Kuczbork-Osada",
+    "kat": "historia"
+   }
+  ],
+  "1418032": [
+   {
+    "ic": "users",
+    "t": "Rozmowy w Magdalence",
+    "o": "W Magdalence w latach 1988-1989 toczyły się tajne rokowania strony rządowej z Kiszczakiem i opozycji z Wałęsą przed Okrągłym Stołem.",
+    "src": "https://pl.wikipedia.org/wiki/Magdalenka_(województwo_mazowieckie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "house",
+    "t": "Kolonia z Badenii",
+    "o": "Stara Iwiczna powstała w latach 1801-1806 jako pruska kolonia Alt Ilvesheim, a jej nazwę wzięto prawdopodobnie od wsi w dzisiejszej Badenii-Wirtembergii.",
+    "src": "https://pl.wikipedia.org/wiki/Stara_Iwiczna",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Nazwa od bagna",
+    "o": "Nazwa wsi Mysiadło wywodzi się od bagna Myszadlo zaznaczonego na planie z 1780 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Mysiadło",
+    "kat": "legend"
+   }
+  ],
+  "1412123": [
+   {
+    "ic": "sparkle",
+    "t": "Letnisko artystów",
+    "o": "Na początku XX wieku Mrozy zasłynęły jako letnisko i uzdrowisko, a bywali tu malarze Józef Rapacki i Stanisław Masłowski oraz poeta Artur Oppman.",
+    "src": "https://pl.wikipedia.org/wiki/Mrozy",
+    "kat": "kultura"
+   },
+   {
+    "ic": "hammer",
+    "t": "Nożownia Gerlacha",
+    "o": "W zabytkowym młynie wodnym w Mrozach, zwanym Nożownią, mieściła się fabryka noży Gerlach.",
+    "src": "https://pl.wikipedia.org/wiki/Mrozy",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Zjazd opiekunów pracowni internetowych",
+    "o": "Od 2001 roku w Mrozach co roku odbywa się ogólnopolski zjazd opiekunów szkolnych pracowni internetowych.",
+    "src": "https://pl.wikipedia.org/wiki/Mrozy",
+    "kat": "kultura"
+   }
+  ],
+  "1419023": [
+   {
+    "ic": "sparkle",
+    "t": "Końskie targi w Bodzanowie",
+    "o": "Bodzanów, założony w 1351 roku jako miasto norbertanek płockich, słynął z końskich targów i handlu bydłem.",
+    "src": "https://pl.wikipedia.org/wiki/Bodzanów",
+    "kat": "gospodarka"
+   }
+  ],
+  "1403011": [
+   {
+    "ic": "fork-knife",
+    "t": "Garwolin piwem słynący",
+    "o": "W 1565 roku w Garwolinie działało 63 piwowarów, a miasto słynęło z warzenia przedniego piwa.",
+    "src": "https://pl.wikipedia.org/wiki/Garwolin",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Legenda o gawronach",
+    "o": "Wśród mieszkańców popularna jest legenda łącząca nazwę Garwolina z gawronami, choć nazwa pochodzi zapewne od imienia Garwoł.",
+    "src": "https://pl.wikipedia.org/wiki/Garwolin",
+    "kat": "legend"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Sztab Piłsudskiego w Garwolinie",
+    "o": "W dniach 17-18 sierpnia 1920 roku w Garwolinie stacjonował sztab Józefa Piłsudskiego, który dowodził stąd kontruderzeniem znad Wieprza.",
+    "src": "https://pl.wikipedia.org/wiki/Garwolin",
+    "kat": "historia"
+   }
+  ],
+  "1410012": [
+   {
+    "ic": "castle-turret",
+    "t": "Jedno z najlepszych grodzisk",
+    "o": "Grodzisko w Huszlewie jest jednym z najlepiej zachowanych wczesnośredniowiecznych grodzisk na Mazowszu i Podlasiu.",
+    "src": "https://pl.wikipedia.org/wiki/Huszlew",
+    "kat": "zabytki"
+   }
+  ],
+  "1406042": [
+   {
+    "ic": "stamp",
+    "t": "Miasto pod opieką królowej Bony",
+    "o": "W 1536 roku Goszczyn dostał się w ręce królowej Bony, która szczególnie opiekowała się miastem i potwierdziła jego przywileje.",
+    "src": "https://pl.wikipedia.org/wiki/Goszczyn",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożary zniszczyły dokumenty",
+    "o": "Z powodu częstych pożarów najstarszym zachowanym dokumentem Goszczyna jest parafialna księga narodzin z 1809 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Goszczyn",
+    "kat": "historia"
+   }
+  ],
+  "1403032": [
+   {
+    "ic": "leaf",
+    "t": "Z Jastrzębia w Borowie",
+    "o": "Wieś zwana dawniej Jastrzębie dostała w 1548 roku prawa miejskie i zmieniono jej nazwę na Borowie ze względu na rosnące wokół lasy.",
+    "src": "https://pl.wikipedia.org/wiki/Borowie",
+    "kat": "legend"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac jako urząd gminy",
+    "o": "W Borowiu zespół pałacowo-dworski z początku XIX wieku jest dziś siedzibą urzędu gminy, a w wiosce stoi barokowa dzwonnica-brama z 1715 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Borowie",
+    "kat": "zabytki"
+   }
+  ],
+  "1406022": [
+   {
+    "ic": "sparkle",
+    "t": "Malarz Wojciech Fangor w gminie",
+    "o": "W gminie Błędów mieszkał znany malarz, profesor Wojciech Fangor.",
+    "src": "https://pl.wikipedia.org/wiki/Błędów_(gmina)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "hammer",
+    "t": "Filia fabryki żyrardowskiej",
+    "o": "W XIX wieku w Błędowie działała filia fabryki żyrardowskiej, wyrabiająca na 60 ręcznych warsztatach płótno zgrzebne, worki i drelich.",
+    "src": "https://pl.wikipedia.org/wiki/Błędów_(powiat_grójecki)",
+    "kat": "gospodarka"
+   }
+  ],
+  "1411102": [
+   {
+    "ic": "map-pin",
+    "t": "Gmina bez miejscowości o tej nazwie",
+    "o": "Oficjalna siedziba gminy Szelków to Szelków, ale taka miejscowość nie istnieje, a urząd mieści się w Starym Szelkowie.",
+    "src": "https://pl.wikipedia.org/wiki/Szelków_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Dobra biskupów płockich z 1247 roku",
+    "o": "Stary Szelków wspomniano już w 1247 roku jako dobra biskupów płockich.",
+    "src": "https://pl.wikipedia.org/wiki/Stary_Szelków",
+    "kat": "historia"
+   }
+  ],
+  "1412011": [
+   {
+    "ic": "hammer",
+    "t": "Mosty dla całego imperium",
+    "o": "Fabryka Konstantego Rudzkiego z 1873 roku w Mińsku Mazowieckim wytwarzała m.in. konstrukcje stalowe do budowy mostów dla całego Imperium Rosyjskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Mińsk_Mazowiecki",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Nowomińsk",
+    "o": "Władze rosyjskie zmieniły nazwę miasta na nowomiński, żeby odróżnić je od Mińska na terenie dzisiejszej Białorusi.",
+    "src": "https://pl.wikipedia.org/wiki/Mińsk_Mazowiecki",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Jedna z najstarszych sosen w Polsce",
+    "o": "Tuż za Mińskiem Mazowieckim, niedaleko dworca kolejowego, rośnie jeden z najstarszych okazów sosny w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Mińsk_Mazowiecki",
+    "kat": "natura"
+   }
+  ],
+  "1412063": [
+   {
+    "ic": "bread",
+    "t": "Targi od 1530 roku",
+    "o": "Dobre dostało lokację miejską w 1530 roku z prawem cotygodniowych targów, a ta tradycja przetrwała do dziś.",
+    "src": "https://pl.wikipedia.org/wiki/Dobre",
+    "kat": "kultura"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Dwa miasteczka Dobre",
+    "o": "W XVI wieku istniały obok siebie Dobre Stare i Dobre Nowe, a gruntami dorównywały Mińskowi Mazowieckiemu.",
+    "src": "https://pl.wikipedia.org/wiki/Dobre",
+    "kat": "historia"
+   }
+  ],
+  "1412133": [
+   {
+    "ic": "map-pin",
+    "t": "Janów, który się nie przyjął",
+    "o": "W 1526 roku lokowano miasto Janów na terenie wsi Siennica, ale nazwa się nie przyjęła i w 1564 roku wróciła stara.",
+    "src": "https://pl.wikipedia.org/wiki/Siennica_(powiat_miński)",
+    "kat": "legend"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Seminarium w klasztorze",
+    "o": "Po kasacie klasztoru z lat 1749-1760 w Siennicy w 1864 roku w jego budynkach zaczęło działać seminarium nauczycielskie.",
+    "src": "https://pl.wikipedia.org/wiki/Siennica_(powiat_miński)",
+    "kat": "historia"
+   }
+  ],
+  "1412143": [
+   {
+    "ic": "stamp",
+    "t": "Miasto po 156 latach",
+    "o": "1 stycznia 2026 roku Stanisławów po 156 latach odzyskał status miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Stanisławów_(powiat_miński)",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Dwór myśliwski Cisek",
+    "o": "Zawiązkiem Stanisławowa był dwór myśliwski Cisek w dawnej Puszczy Sulejowskiej, a nazwę zmieniono, gdy książęta Stanisław i Janusz III nadali mu prawa miejskie.",
+    "src": "https://pl.wikipedia.org/wiki/Stanisławów_(powiat_miński)",
+    "kat": "legend"
+   }
+  ],
+  "1409053": [
+   {
+    "ic": "castle-turret",
+    "t": "Rodzinne gniazdo Oleśnickich",
+    "o": "Z Sienna pochodzili Oleśniccy, m.in. kardynał Zbigniew Oleśnicki, biskup krakowski, a po ich zamku zostało tylko wzgórze zwane Kopcem.",
+    "src": "https://pl.wikipedia.org/wiki/Sienno",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "church",
+    "t": "Gotycki kościół i obrazy z 1460 roku",
+    "o": "Gotycki kościół w Siennie ufundował w XV wieku Dobiesław Oleśnicki, a pięć gotyckich obrazów na desce z ok. 1460 roku trafiło do Muzeum Narodowego w Warszawie.",
+    "src": "https://pl.wikipedia.org/wiki/Sienno",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Kościół jako zbór kalwiński",
+    "o": "W XVI wieku Sebastian Sienieński zamienił kościół w Siennie na zbór kalwiński, a katolicy konsekrowali go ponownie na początku XVIII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Sienno",
+    "kat": "historia"
+   }
   ]
  }
 }
