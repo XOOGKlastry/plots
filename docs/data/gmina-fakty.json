@@ -1,15 +1,1418 @@
 {
-  "opis": "Ciekawostki o gminach: krótkie, zaskakujące fakty ogólne (ludzie, miejsca, historia, transport, rekordy). Bez budżetu i bieżących inwestycji. Klucz = TERYT. Każdy fakt: ic (ikona), t (nagłówek), o (opis 1-2 zdania), src (źródło).",
-  "zbudowano": "2026-11-29",
-  "gminy": {
-    "2477011": [
-      { "ic": "house", "t": "Osiedla od A do Z", "o": "Nowe Tychy budowano od lat 50. jako miasto planowane, a kolejne osiedla nazywano literami alfabetu: A, B, C, D, E i dalej aż do Z.", "src": "https://pl.wikipedia.org/wiki/Tychy" },
-      { "ic": "bus", "t": "Jeżdżą tu trolejbusy", "o": "Tychy są jednym z zaledwie trzech miast w Polsce z trolejbusami, obok Gdyni i Lublina.", "src": "https://pl.wikipedia.org/wiki/Trolejbusy_w_Tychach" },
-      { "ic": "speaker-high", "t": "Tu powstał Dżem", "o": "Zespół Dżem założono w Tychach w 1973 r. Mieszkał tu jego legendarny wokalista Ryszard Riedel, urodzony w Chorzowie.", "src": "https://pl.wikipedia.org/wiki/D%C5%BCem" },
-      { "ic": "factory", "t": "Browar od 1629 r.", "o": "Tyskie Browary Książęce warzą piwo od prawie 400 lat; marka Tyskie wzięła nazwę od miasta.", "src": "https://pl.wikipedia.org/wiki/Tyskie_Browary_Ksi%C4%85%C5%BC%C4%99ce" },
-      { "ic": "car", "t": "Stąd wyjeżdżały Maluchy i Fiaty 500", "o": "W tyskiej fabryce samochodów produkowano Fiata 126p, a później m.in. nowego Fiata 500.", "src": "https://pl.wikipedia.org/wiki/Stellantis_Tychy" },
-      { "ic": "ruler", "t": "Miasto z deski kreślarskiej", "o": "Plan Nowych Tychów przygotowali architekci Hanna Adamczewska-Wejchert i Kazimierz Wejchert.", "src": "https://pl.wikipedia.org/wiki/Kazimierz_Wejchert" },
-      { "ic": "soccer-ball", "t": "Hokejowe miasto", "o": "GKS Tychy wielokrotnie zdobywał mistrzostwo Polski w hokeju na lodzie.", "src": "https://pl.wikipedia.org/wiki/GKS_Tychy_(hokej_na_lodzie)" }
-    ]
-  }
+ "opis": "Ciekawostki o gminach: krótkie, zaskakujące fakty ogólne (ludzie, miejsca, historia, transport, rekordy). Bez budżetu i bieżących inwestycji. Klucz = TERYT. Każdy fakt: ic (ikona), t (nagłówek), o (opis 1-2 zdania), src (źródło).",
+ "zbudowano": "2026-11-29",
+ "gminy": {
+  "2477011": [
+   {
+    "ic": "house",
+    "t": "Osiedla od A do Z",
+    "o": "Nowe Tychy budowano od lat 50. jako miasto planowane, a kolejne osiedla nazywano literami alfabetu: A, B, C, D, E i dalej aż do Z.",
+    "src": "https://pl.wikipedia.org/wiki/Tychy"
+   },
+   {
+    "ic": "bus",
+    "t": "Jeżdżą tu trolejbusy",
+    "o": "Tychy są jednym z zaledwie trzech miast w Polsce z trolejbusami, obok Gdyni i Lublina.",
+    "src": "https://pl.wikipedia.org/wiki/Trolejbusy_w_Tychach"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Tu powstał Dżem",
+    "o": "Zespół Dżem założono w Tychach w 1973 r. Mieszkał tu jego legendarny wokalista Ryszard Riedel, urodzony w Chorzowie.",
+    "src": "https://pl.wikipedia.org/wiki/D%C5%BCem"
+   },
+   {
+    "ic": "factory",
+    "t": "Browar od 1629 r.",
+    "o": "Tyskie Browary Książęce warzą piwo od prawie 400 lat; marka Tyskie wzięła nazwę od miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Tyskie_Browary_Ksi%C4%85%C5%BC%C4%99ce"
+   },
+   {
+    "ic": "car",
+    "t": "Stąd wyjeżdżały Maluchy i Fiaty 500",
+    "o": "W tyskiej fabryce samochodów produkowano Fiata 126p, a później m.in. nowego Fiata 500.",
+    "src": "https://pl.wikipedia.org/wiki/Stellantis_Tychy"
+   },
+   {
+    "ic": "ruler",
+    "t": "Miasto z deski kreślarskiej",
+    "o": "Plan Nowych Tychów przygotowali architekci Hanna Adamczewska-Wejchert i Kazimierz Wejchert.",
+    "src": "https://pl.wikipedia.org/wiki/Kazimierz_Wejchert"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Hokejowe miasto",
+    "o": "GKS Tychy wielokrotnie zdobywał mistrzostwo Polski w hokeju na lodzie.",
+    "src": "https://pl.wikipedia.org/wiki/GKS_Tychy_(hokej_na_lodzie)"
+   }
+  ],
+  "2061011": [
+   {
+    "ic": "castle-turret",
+    "t": "Podlaski Wersal",
+    "o": "Pałac Branickich z ogrodami nazywano Wersalem Podlasia; dziś mieści się w nim Uniwersytet Medyczny.",
+    "src": "https://pl.wikipedia.org/wiki/Pałac_Branickich_w_Białymstoku"
+   },
+   {
+    "ic": "book-open",
+    "t": "Ojczyzna esperanto",
+    "o": "W Białymstoku urodził się Ludwik Zamenhof, twórca języka esperanto.",
+    "src": "https://pl.wikipedia.org/wiki/Ludwik_Zamenhof"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Tu urodził się Dziga Wiertow",
+    "o": "Pionier kina dokumentalnego, autor filmu Człowiek z kamerą, urodził się w Białymstoku.",
+    "src": "https://pl.wikipedia.org/wiki/Dziga_Wiertow"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Jagiellonia mistrzem",
+    "o": "Jagiellonia Białystok zdobyła mistrzostwo Polski w piłce nożnej w sezonie 2023/2024, pierwsze w historii klubu.",
+    "src": "https://pl.wikipedia.org/wiki/Jagiellonia_Białystok"
+   },
+   {
+    "ic": "users-three",
+    "t": "Miasto wielu kultur",
+    "o": "Przed II wojną światową dużą część mieszkańców Białegostoku stanowili Żydzi.",
+    "src": "https://pl.wikipedia.org/wiki/Białystok"
+   }
+  ],
+  "0461011": [
+   {
+    "ic": "waves",
+    "t": "Bydgoska Wenecja",
+    "o": "Zabudowa nad Młynówką i Brdą przy Wyspie Młyńskiej nosi nazwę Bydgoskiej Wenecji.",
+    "src": "https://pl.wikipedia.org/wiki/Wenecja_Bydgoska"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Łuczniczka",
+    "o": "Rzeźba nagiej Łuczniczki stoi w parku od 1910 r. i stała się symbolem miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Łuczniczka_(pomnik_w_Bydgoszczy)"
+   },
+   {
+    "ic": "waves",
+    "t": "Kanał Bydgoski",
+    "o": "Bydgoszcz leży przy Kanale Bydgoskim z XVIII w., łączącym Wisłę z Odrą przez Noteć.",
+    "src": "https://pl.wikipedia.org/wiki/Kanał_Bydgoski"
+   },
+   {
+    "ic": "train",
+    "t": "Pesa",
+    "o": "W Bydgoszczy działa Pesa, producent pociągów i tramwajów.",
+    "src": "https://pl.wikipedia.org/wiki/Pojazdy_Szynowe_Pesa_Bydgoszcz"
+   },
+   {
+    "ic": "users",
+    "t": "Tu urodził się Marian Rejewski",
+    "o": "Matematyk, który złamał szyfr Enigmy, urodził się w Bydgoszczy.",
+    "src": "https://pl.wikipedia.org/wiki/Marian_Rejewski"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Żużlowa Polonia",
+    "o": "Polonia Bydgoszcz to jeden z najbardziej utytułowanych klubów żużlowych w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Polonia_Bydgoszcz_(żużel)"
+   }
+  ],
+  "2261011": [
+   {
+    "ic": "calendar-dots",
+    "t": "Tu zaczęła się wojna",
+    "o": "Atak na Westerplatte 1 września 1939 r. uznaje się za początek II wojny światowej.",
+    "src": "https://pl.wikipedia.org/wiki/Obrona_Westerplatte"
+   },
+   {
+    "ic": "users-three",
+    "t": "Kolebka Solidarności",
+    "o": "Strajk w Stoczni Gdańskiej w sierpniu 1980 r. doprowadził do powstania NSZZ Solidarność.",
+    "src": "https://pl.wikipedia.org/wiki/Stocznia_Gdańska"
+   },
+   {
+    "ic": "book-open",
+    "t": "Tu urodził się Günter Grass",
+    "o": "Noblista, autor Blaszanego bębenka, urodził się w Wolnym Mieście Gdańsku.",
+    "src": "https://pl.wikipedia.org/wiki/Günter_Grass"
+   },
+   {
+    "ic": "users",
+    "t": "Schopenhauer i Fahrenheit",
+    "o": "W Gdańsku urodzili się filozof Arthur Schopenhauer i fizyk Daniel Gabriel Fahrenheit.",
+    "src": "https://pl.wikipedia.org/wiki/Gabriel_Fahrenheit"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Bursztynowa stolica",
+    "o": "Gdańsk słynie z obróbki bursztynu i ma Muzeum Bursztynu.",
+    "src": "https://pl.wikipedia.org/wiki/Muzeum_Bursztynu_w_Gdańsku"
+   }
+  ],
+  "2862011": [
+   {
+    "ic": "users",
+    "t": "Kopernik bronił zamku",
+    "o": "Mikołaj Kopernik zarządzał olsztyńskim zamkiem i kierował jego obroną przed Krzyżakami.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_Kapituły_Warmińskiej_w_Olsztynie"
+   },
+   {
+    "ic": "waves",
+    "t": "Miasto jezior",
+    "o": "W granicach Olsztyna leży kilkanaście jezior, największe to Ukiel.",
+    "src": "https://pl.wikipedia.org/wiki/Olsztyn"
+   },
+   {
+    "ic": "tram",
+    "t": "Powrót tramwajów",
+    "o": "Tramwaje zlikwidowane w 1965 r. wróciły do Olsztyna w 2015 r.",
+    "src": "https://pl.wikipedia.org/wiki/Tramwaje_w_Olsztynie"
+   },
+   {
+    "ic": "tree",
+    "t": "Las w mieście",
+    "o": "Las Miejski o powierzchni ok. 1416 ha leży w całości w granicach Olsztyna.",
+    "src": "https://pl.wikipedia.org/wiki/Las_Miejski_w_Olsztynie"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Planetarium na jubileusz",
+    "o": "Olsztyńskie planetarium otwarto w 1973 r., w 500. rocznicę urodzin Kopernika.",
+    "src": "https://pl.wikipedia.org/wiki/Planetarium_w_Olsztynie"
+   }
+  ],
+  "2469011": [
+   {
+    "ic": "house",
+    "t": "Nikiszowiec",
+    "o": "Zabytkowe osiedle robotnicze z czerwonej cegły jest Pomnikiem Historii i częstym planem filmowym.",
+    "src": "https://pl.wikipedia.org/wiki/Nikiszowiec"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Spodek",
+    "o": "Halę Spodek w kształcie latającego talerza otwarto w 1971 r.",
+    "src": "https://pl.wikipedia.org/wiki/Spodek_(hala_widowiskowa)"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Miasto muzyki UNESCO",
+    "o": "Katowice należą do Sieci Miast Kreatywnych UNESCO w dziedzinie muzyki.",
+    "src": "https://pl.wikipedia.org/wiki/Katowice"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Katowice jako Stalinogród",
+    "o": "W latach 1953–1956 miasto nosiło nazwę Stalinogród.",
+    "src": "https://pl.wikipedia.org/wiki/Katowice"
+   },
+   {
+    "ic": "house",
+    "t": "Superjednostka",
+    "o": "Blok Superjednostka mieści 764 mieszkania i jest jednym z największych budynków tego typu w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Superjednostka"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Filmy Kutza",
+    "o": "Nikiszowiec zagrał w filmie Kazimierza Kutza Paciorki jednego różańca.",
+    "src": "https://pl.wikipedia.org/wiki/Paciorki_jednego_różańca"
+   }
+  ],
+  "2661011": [
+   {
+    "ic": "mountains",
+    "t": "Rezerwat w centrum",
+    "o": "Kadzielnia to dawny kamieniołom z amfiteatrem i jaskiniami w środku miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Kadzielnia"
+   },
+   {
+    "ic": "users",
+    "t": "Szkoła Żeromskiego",
+    "o": "Stefan Żeromski uczył się w kieleckim gimnazjum, opisanym potem w Syzyfowych pracach.",
+    "src": "https://pl.wikipedia.org/wiki/Stefan_Żeromski"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Biskupów Krakowskich",
+    "o": "Wczesnobarokowy pałac z XVII w. to jeden z najcenniejszych zabytków tej epoki w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Pałac_Biskupów_Krakowskich_w_Kielcach"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Liga Mistrzów",
+    "o": "Kielecki klub piłki ręcznej wygrał Ligę Mistrzów EHF w 2016 r.",
+    "src": "https://pl.wikipedia.org/wiki/KS_Iskra_Kielce"
+   }
+  ],
+  "1261011": [
+   {
+    "ic": "paw-print",
+    "t": "Smok Wawelski",
+    "o": "Według legendy pod Wawelem żył smok, pokonany podstępem przez szewczyka Skubę.",
+    "src": "https://pl.wikipedia.org/wiki/Smok_wawelski"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Hejnał urwany w pół",
+    "o": "Hejnał mariacki urywa się w połowie, na pamiątkę trębacza trafionego strzałą.",
+    "src": "https://pl.wikipedia.org/wiki/Hejnał_mariacki"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Najstarszy uniwersytet",
+    "o": "Uniwersytet Jagielloński założony w 1364 r. jest najstarszą uczelnią w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Uniwersytet_Jagielloński"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Pierwsza lista UNESCO",
+    "o": "Stare Miasto w Krakowie w 1978 r. jako jedno z pierwszych trafiło na listę UNESCO.",
+    "src": "https://pl.wikipedia.org/wiki/Stare_Miasto_w_Krakowie"
+   },
+   {
+    "ic": "house",
+    "t": "Nowa Huta",
+    "o": "Nowa Huta to planowane miasto socrealistyczne budowane od 1949 r. przy kombinacie.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Huta_(Kraków)"
+   },
+   {
+    "ic": "bread",
+    "t": "Obwarzanek krakowski",
+    "o": "Obwarzanek krakowski ma unijne chronione oznaczenie geograficzne.",
+    "src": "https://pl.wikipedia.org/wiki/Obwarzanek"
+   }
+  ],
+  "1061011": [
+   {
+    "ic": "film-slate",
+    "t": "Hollyłódź",
+    "o": "W Łodzi działa słynna Szkoła Filmowa, którą ukończyli m.in. Polański, Wajda i Kieślowski.",
+    "src": "https://pl.wikipedia.org/wiki/Państwowa_Wyższa_Szkoła_Filmowa,_Telewizyjna_i_Teatralna_im._Leona_Schillera_w_Łodzi"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Piotrkowska",
+    "o": "Ulica Piotrkowska ma ok. 4,2 km i jest jedną z najdłuższych ulic handlowych w Europie.",
+    "src": "https://pl.wikipedia.org/wiki/Ulica_Piotrkowska_w_Łodzi"
+   },
+   {
+    "ic": "factory",
+    "t": "Ziemia obiecana",
+    "o": "Łódź wyrosła w XIX w. na przemyśle włókienniczym, co opisał Reymont w Ziemi obiecanej.",
+    "src": "https://pl.wikipedia.org/wiki/Ziemia_obiecana_(powieść)"
+   },
+   {
+    "ic": "users",
+    "t": "Tu urodził się Julian Tuwim",
+    "o": "Poeta Julian Tuwim urodził się w Łodzi; jego pomnik z ławeczką stoi na Piotrkowskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Julian_Tuwim"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Artur Rubinstein",
+    "o": "Wybitny pianista Artur Rubinstein urodził się w Łodzi.",
+    "src": "https://pl.wikipedia.org/wiki/Artur_Rubinstein"
+   },
+   {
+    "ic": "factory",
+    "t": "Manufaktura",
+    "o": "Dawna fabryka Poznańskiego to dziś centrum handlowo kulturalne Manufaktura.",
+    "src": "https://pl.wikipedia.org/wiki/Manufaktura_(Łódź)"
+   }
+  ],
+  "1661011": [
+   {
+    "ic": "speaker-high",
+    "t": "Stolica polskiej piosenki",
+    "o": "Od 1963 r. w Opolu odbywa się Krajowy Festiwal Piosenki Polskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Krajowy_Festiwal_Piosenki_Polskiej_w_Opolu"
+   },
+   {
+    "ic": "waves",
+    "t": "Opolska Wenecja",
+    "o": "Domy nad kanałem Młynówka nazywa się Opolską Wenecją.",
+    "src": "https://pl.wikipedia.org/wiki/Opole"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Wieża Piastowska",
+    "o": "Z zamku piastowskiego ocalała tylko wieża, jeden z najstarszych zabytków Opola.",
+    "src": "https://pl.wikipedia.org/wiki/Wieża_Piastowska_w_Opolu"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Teatr Grotowskiego",
+    "o": "Jerzy Grotowski założył w Opolu Teatr 13 Rzędów.",
+    "src": "https://pl.wikipedia.org/wiki/Teatr_13_Rzędów"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Zoo na wyspie",
+    "o": "Ogród zoologiczny leży na wyspie Bolko na Odrze.",
+    "src": "https://pl.wikipedia.org/wiki/Ogród_Zoologiczny_w_Opolu"
+   }
+  ],
+  "3064011": [
+   {
+    "ic": "paw-print",
+    "t": "Koziołki",
+    "o": "Codziennie w południe na wieży ratusza trykają się dwa blaszane koziołki.",
+    "src": "https://pl.wikipedia.org/wiki/Koziołki_poznańskie"
+   },
+   {
+    "ic": "church",
+    "t": "Najstarsza katedra",
+    "o": "Na Ostrowie Tumskim stoi najstarsza katedra w Polsce, miejsce pochówku pierwszych Piastów.",
+    "src": "https://pl.wikipedia.org/wiki/Bazylika_archikatedralna_Świętych_Apostołów_Piotra_i_Pawła_w_Poznaniu"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Rogale świętomarcińskie",
+    "o": "Rogale z białym makiem je się 11 listopada; mają unijne oznaczenie geograficzne.",
+    "src": "https://pl.wikipedia.org/wiki/Rogal_świętomarciński"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Poznański Czerwiec",
+    "o": "W czerwcu 1956 r. w Poznaniu wybuchł pierwszy masowy bunt robotników w PRL.",
+    "src": "https://pl.wikipedia.org/wiki/Poznański_Czerwiec"
+   },
+   {
+    "ic": "buildings",
+    "t": "Targi Poznańskie",
+    "o": "Międzynarodowe Targi Poznańskie odbywają się od 1921 r.",
+    "src": "https://pl.wikipedia.org/wiki/Międzynarodowe_Targi_Poznańskie"
+   },
+   {
+    "ic": "student",
+    "t": "Szyfranci Enigmy",
+    "o": "Rejewski, Różycki i Zygalski studiowali matematykę na Uniwersytecie Poznańskim.",
+    "src": "https://pl.wikipedia.org/wiki/Marian_Rejewski"
+   }
+  ],
+  "0663011": [
+   {
+    "ic": "calendar-dots",
+    "t": "Unia lubelska",
+    "o": "W 1569 r. zawarto tu unię Polski i Litwy, tworzącą Rzeczpospolitą Obojga Narodów.",
+    "src": "https://pl.wikipedia.org/wiki/Unia_lubelska"
+   },
+   {
+    "ic": "bus",
+    "t": "Trolejbusy",
+    "o": "Po Lublinie kursują trolejbusy, a sieć trakcyjna ma ok. 76 km długości.",
+    "src": "https://pl.wikipedia.org/wiki/Trolejbusy_w_Lublinie"
+   },
+   {
+    "ic": "church",
+    "t": "Bizantyjskie freski",
+    "o": "Kaplica Trójcy Świętej na zamku ma unikatowe rusko bizantyjskie freski z 1418 r.",
+    "src": "https://pl.wikipedia.org/wiki/Kaplica_Trójcy_Świętej_w_Lublinie"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Kozioł w herbie",
+    "o": "Herbem miasta jest kozioł wspinający się na krzew winorośli.",
+    "src": "https://pl.wikipedia.org/wiki/Herb_Lublina"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Cebularz",
+    "o": "Cebularz lubelski to placek z cebulą i makiem z unijną ochroną nazwy.",
+    "src": "https://pl.wikipedia.org/wiki/Cebularz_lubelski"
+   }
+  ],
+  "1863011": [
+   {
+    "ic": "map-pin",
+    "t": "Podziemna trasa",
+    "o": "Pod rynkiem biegnie Podziemna Trasa Turystyczna w dawnych piwnicach kupieckich.",
+    "src": "https://pl.wikipedia.org/wiki/Podziemna_Trasa_Turystyczna_w_Rzeszowie"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Dolina Lotnicza",
+    "o": "Rzeszów jest centrum Doliny Lotniczej, skupiska przemysłu lotniczego.",
+    "src": "https://pl.wikipedia.org/wiki/Dolina_Lotnicza"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Tu urodził się Tomasz Stańko",
+    "o": "Jazzowy trębacz Tomasz Stańko urodził się w Rzeszowie.",
+    "src": "https://pl.wikipedia.org/wiki/Tomasz_Stańko"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Lubomirskich",
+    "o": "W zamku Lubomirskich przez lata mieścił się sąd i więzienie.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Rzeszowie"
+   }
+  ],
+  "0264011": [
+   {
+    "ic": "paw-print",
+    "t": "Krasnale",
+    "o": "Po Wrocławiu rozsianych jest kilkaset figurek krasnali.",
+    "src": "https://pl.wikipedia.org/wiki/Wrocławskie_krasnale"
+   },
+   {
+    "ic": "buildings",
+    "t": "Hala Stulecia",
+    "o": "Hala Stulecia z 1913 r. jest wpisana na listę UNESCO.",
+    "src": "https://pl.wikipedia.org/wiki/Hala_Stulecia_we_Wrocławiu"
+   },
+   {
+    "ic": "waves",
+    "t": "Miasto mostów",
+    "o": "Wrocław ma ponad sto mostów i kładek na Odrze i jej odnogach.",
+    "src": "https://pl.wikipedia.org/wiki/Mosty_i_kładki_we_Wrocławiu"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Panorama Racławicka",
+    "o": "Gigantyczny obraz bitwy pod Racławicami ma ok. 114 m długości.",
+    "src": "https://pl.wikipedia.org/wiki/Panorama_Racławicka"
+   },
+   {
+    "ic": "users",
+    "t": "Noblista z Wrocławia",
+    "o": "We Wrocławiu urodził się Max Born, laureat Nagrody Nobla z fizyki.",
+    "src": "https://pl.wikipedia.org/wiki/Max_Born"
+   },
+   {
+    "ic": "waves",
+    "t": "Powódź tysiąclecia",
+    "o": "W 1997 r. dużą część Wrocławia zalała powódź tysiąclecia.",
+    "src": "https://pl.wikipedia.org/wiki/Powódź_tysiąclecia"
+   }
+  ],
+  "3262011": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Gryfitów",
+    "o": "Zamek Książąt Pomorskich był siedzibą dynastii Gryfitów.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_Książąt_Pomorskich_w_Szczecinie"
+   },
+   {
+    "ic": "users",
+    "t": "Tu urodziła się caryca",
+    "o": "W Szczecinie urodziła się Katarzyna II Wielka, cesarzowa Rosji.",
+    "src": "https://pl.wikipedia.org/wiki/Katarzyna_II_Wielka"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Paprykarz szczeciński",
+    "o": "Słynna konserwa rybna z ryżem powstała w Szczecinie w latach 60.",
+    "src": "https://pl.wikipedia.org/wiki/Paprykarz_szczeciński"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Pasztecik",
+    "o": "Pasztecik szczeciński, smażony od 1969 r., to kultowy fast food miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Pasztecik_szczeciński"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wały Chrobrego",
+    "o": "Taras widokowy nad Odrą to jedna z wizytówek miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Wały_Chrobrego"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Gwiaździste place",
+    "o": "Śródmieście ma układ placów gwiaździstych wzorowany na Paryżu.",
+    "src": "https://pl.wikipedia.org/wiki/Szczecin"
+   }
+  ],
+  "0463011": [
+   {
+    "ic": "users",
+    "t": "Tu urodził się Kopernik",
+    "o": "Mikołaj Kopernik urodził się w Toruniu w 1473 r.",
+    "src": "https://pl.wikipedia.org/wiki/Mikołaj_Kopernik"
+   },
+   {
+    "ic": "bread",
+    "t": "Pierniki",
+    "o": "Toruń od średniowiecza słynie z pierników; działa tu Muzeum Piernika.",
+    "src": "https://pl.wikipedia.org/wiki/Pierniki_toruńskie"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Krzywa Wieża",
+    "o": "Średniowieczna baszta jest odchylona od pionu o ponad metr.",
+    "src": "https://pl.wikipedia.org/wiki/Krzywa_Wieża_w_Toruniu"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Stare Miasto na UNESCO",
+    "o": "Średniowieczny zespół miejski Torunia jest na liście UNESCO.",
+    "src": "https://pl.wikipedia.org/wiki/Zespół_staromiejski_Torunia"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Dwa pokoje toruńskie",
+    "o": "W Toruniu zawarto pokoje z Krzyżakami w 1411 i 1466 r.",
+    "src": "https://pl.wikipedia.org/wiki/Drugi_pokój_toruński"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Żużlowy Apator",
+    "o": "Toruński klub żużlowy jest wielokrotnym mistrzem Polski.",
+    "src": "https://pl.wikipedia.org/wiki/KS_Toruń"
+   }
+  ],
+  "1465011": [
+   {
+    "ic": "sparkle",
+    "t": "Syrenka",
+    "o": "Herbem Warszawy jest syrena z mieczem i tarczą.",
+    "src": "https://pl.wikipedia.org/wiki/Syrenka_Warszawska"
+   },
+   {
+    "ic": "buildings",
+    "t": "Odbudowana Starówka",
+    "o": "Zniszczone w 1944 r. Stare Miasto odbudowano i wpisano na listę UNESCO.",
+    "src": "https://pl.wikipedia.org/wiki/Stare_Miasto_w_Warszawie"
+   },
+   {
+    "ic": "users",
+    "t": "Tu urodziła się Skłodowska",
+    "o": "Maria Skłodowska-Curie urodziła się przy ul. Freta.",
+    "src": "https://pl.wikipedia.org/wiki/Maria_Skłodowska-Curie"
+   },
+   {
+    "ic": "buildings",
+    "t": "Pałac Kultury",
+    "o": "Pałac Kultury i Nauki, dar ZSRR, był przez lata najwyższym budynkiem w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Pałac_Kultury_i_Nauki"
+   },
+   {
+    "ic": "subway",
+    "t": "Jedyne metro",
+    "o": "Warszawa ma jedyne metro w Polsce, otwarte w 1995 r.",
+    "src": "https://pl.wikipedia.org/wiki/Metro_w_Warszawie"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Chopin w Łazienkach",
+    "o": "Pod pomnikiem Chopina w Łazienkach latem odbywają się koncerty.",
+    "src": "https://pl.wikipedia.org/wiki/Pomnik_Fryderyka_Chopina_w_Warszawie"
+   }
+  ],
+  "0862011": [
+   {
+    "ic": "fork-knife",
+    "t": "Winobranie",
+    "o": "Zielona Góra słynie z winnic i święta Winobrania.",
+    "src": "https://pl.wikipedia.org/wiki/Winobranie_w_Zielonej_Górze"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Bachusiki",
+    "o": "Po mieście rozsiane są figurki bachusików nawiązujące do tradycji wina.",
+    "src": "https://pl.wikipedia.org/wiki/Zielona_Góra"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Falubaz",
+    "o": "Klub żużlowy Falubaz jest wielokrotnym mistrzem Polski.",
+    "src": "https://pl.wikipedia.org/wiki/ZKŻ_Zielona_Góra"
+   },
+   {
+    "ic": "plant",
+    "t": "Palmiarnia",
+    "o": "Na wzgórzu w dawnym domku winiarza działa Palmiarnia.",
+    "src": "https://pl.wikipedia.org/wiki/Palmiarnia_Zielonogórska"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Koszykarski Zastal",
+    "o": "Zastal Zielona Góra to wielokrotny mistrz Polski w koszykówce.",
+    "src": "https://pl.wikipedia.org/wiki/Zastal_Zielona_Góra"
+   }
+  ],
+  "0861011": [
+   {
+    "ic": "sparkle",
+    "t": "Stal Gorzów",
+    "o": "Stal Gorzów to wielokrotny drużynowy mistrz Polski na żużlu.",
+    "src": "https://pl.wikipedia.org/wiki/Stal_Gorzów_Wielkopolski_(żużel)"
+   },
+   {
+    "ic": "users",
+    "t": "Edward Jancarz",
+    "o": "Legenda żużla Edward Jancarz urodził się w Gorzowie.",
+    "src": "https://pl.wikipedia.org/wiki/Edward_Jancarz"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Wielkopolski, choć lubuski",
+    "o": "Mimo nazwy miasto leży w województwie lubuskim, nad Wartą.",
+    "src": "https://pl.wikipedia.org/wiki/Gorzów_Wielkopolski"
+   },
+   {
+    "ic": "book-open",
+    "t": "Tu urodziła się Christa Wolf",
+    "o": "W ówczesnym Landsbergu urodziła się niemiecka pisarka Christa Wolf.",
+    "src": "https://pl.wikipedia.org/wiki/Christa_Wolf"
+   },
+   {
+    "ic": "tram",
+    "t": "Tramwaje od 1899",
+    "o": "Gorzów ma sieć tramwajową działającą od 1899 r.",
+    "src": "https://pl.wikipedia.org/wiki/Tramwaje_w_Gorzowie_Wielkopolskim"
+   }
+  ],
+  "2401011": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Kazimierza Wielkiego",
+    "o": "Na miejscu dawnego grodu Kazimierz Wielki wzniósł kamienną warownię, dziś XIV-wieczny zamek królewski.",
+    "src": "https://pl.wikipedia.org/wiki/Będzin"
+   },
+   {
+    "ic": "users",
+    "t": "Żydowska większość",
+    "o": "W czasach zaborów Żydzi stanowili większość mieszkańców Będzina, miejscami nawet do 80%.",
+    "src": "https://pl.wikipedia.org/wiki/Będzin"
+   },
+   {
+    "ic": "factory",
+    "t": "Najstarsza cementownia",
+    "o": "Cementownia Grodziec, uruchomiona w 1857 roku, uchodzi za najstarszą w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Cementownia_Grodziec"
+   }
+  ],
+  "2462011": [
+   {
+    "ic": "calendar-dots",
+    "t": "Prawa miejskie z 1254",
+    "o": "Bytom należy do najstarszych miast Górnego Śląska, prawa miejskie otrzymał w 1254 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Bytom"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Opera Śląska",
+    "o": "W Bytomiu działa Opera Śląska, jedna z ważniejszych scen operowych w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Bytom"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Dwa mistrzowskie kluby",
+    "o": "Polonia Bytom zdobyła mistrzostwo Polski w 1954 i 1962 roku, a Szombierki Bytom w 1980 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Bytom"
+   }
+  ],
+  "2411022": [
+   {
+    "ic": "book-open",
+    "t": "Bracia Garno i Vac",
+    "o": "Według podania nazwa Kornowca pochodzi od imion dwóch braci, Garna i Vaca, którzy mieli się tu osiedlić.",
+    "src": "https://pl.wikipedia.org/wiki/Kornowac"
+   },
+   {
+    "ic": "church",
+    "t": "Wieś raciborskich dominikanek",
+    "o": "W 1308 roku książę Leszek nadał Kornowac na własność klasztorowi dominikanek z Raciborza.",
+    "src": "https://pl.wikipedia.org/wiki/Kornowac"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Kapliczka Świyntyjon",
+    "o": "Neogotycka, XIX-wieczna kapliczka św. Jana w Kornowcu nosi gwarową nazwę Świyntyjon.",
+    "src": "https://pl.wikipedia.org/wiki/Kornowac"
+   }
+  ],
+  "2403011": [
+   {
+    "ic": "book-open",
+    "t": "Legenda trzech braci",
+    "o": "Według legendy w 810 roku przy źródle spotkali się bracia Bolko, Leszko i Cieszko i z radości założyli Cieszyn. Miejsce upamiętnia Studnia Trzech Braci.",
+    "src": "https://pl.wikipedia.org/wiki/Cieszyn"
+   },
+   {
+    "ic": "money",
+    "t": "Rotunda na banknocie",
+    "o": "Romańska rotunda św. Mikołaja na Górze Zamkowej widnieje na banknocie 20 zł.",
+    "src": "https://pl.wikipedia.org/wiki/Cieszyn"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto przecięte granicą",
+    "o": "W 1920 roku miasto podzielono wzdłuż Olzy, a jego zachodnia część stała się Czeskim Cieszynem.",
+    "src": "https://pl.wikipedia.org/wiki/Cieszyn"
+   }
+  ],
+  "2464011": [
+   {
+    "ic": "church",
+    "t": "Jasna Góra",
+    "o": "Sanktuarium na Jasnej Górze to główny polski ośrodek kultu maryjnego i pielgrzymowania.",
+    "src": "https://pl.wikipedia.org/wiki/Częstochowa"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Obrona przed Szwedami",
+    "o": "W 1655 roku klasztor jasnogórski pod wodzą przeora Augustyna Kordeckiego odparł oblężenie szwedzkie.",
+    "src": "https://pl.wikipedia.org/wiki/Częstochowa"
+   },
+   {
+    "ic": "book-open",
+    "t": "Halina Poświatowska",
+    "o": "W Częstochowie urodziła się poetka Halina Poświatowska.",
+    "src": "https://pl.wikipedia.org/wiki/Halina_Poświatowska"
+   },
+   {
+    "ic": "flame",
+    "t": "Muzeum zapałek",
+    "o": "W fabryce zapałek z 1881 roku, która przestała produkować w 2010 roku, działa Muzeum Produkcji Zapałek.",
+    "src": "https://pl.wikipedia.org/wiki/Muzeum_Produkcji_Zapałek_w_Częstochowie"
+   }
+  ],
+  "2403092": [
+   {
+    "ic": "sparkle",
+    "t": "Koronka koniakowska",
+    "o": "W Koniakowie od pokoleń wyrabia się słynne szydełkowe koronki, znane w całej Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Koronka_koniakowska"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Trójstyk granic",
+    "o": "W Jaworzynce znajduje się trójstyk granic Polski, Czech i Słowacji.",
+    "src": "https://pl.wikipedia.org/wiki/Jaworzynka_(województwo_śląskie)"
+   },
+   {
+    "ic": "users-three",
+    "t": "Beskidzka Trójwieś",
+    "o": "Istebna, Jaworzynka i Koniaków tworzą Beskidzką Trójwieś z własną góralską kulturą.",
+    "src": "https://pl.wikipedia.org/wiki/Istebna"
+   },
+   {
+    "ic": "mountains",
+    "t": "Izba Kukuczki",
+    "o": "W Istebnej działa izba pamięci himalaisty Jerzego Kukuczki.",
+    "src": "https://pl.wikipedia.org/wiki/Istebna"
+   }
+  ],
+  "2414021": [
+   {
+    "ic": "church",
+    "t": "Wieś biskupów krakowskich",
+    "o": "W 1391 roku książę Jan II Żelazny oddał Imielin biskupowi krakowskiemu jako zadośćuczynienie za napaść na dobra kościelne.",
+    "src": "https://pl.wikipedia.org/wiki/Imielin"
+   },
+   {
+    "ic": "book-open",
+    "t": "Jemyelenye u Długosza",
+    "o": "Jan Długosz zapisał miejscowość w Liber beneficiorum w formie Jemyelenye.",
+    "src": "https://pl.wikipedia.org/wiki/Imielin"
+   },
+   {
+    "ic": "lightning",
+    "t": "Kaplica po uderzeniu pioruna",
+    "o": "Barokowa kaplica MB Częstochowskiej z 1706 roku stanęła w miejscu drewnianej, spalonej od pioruna.",
+    "src": "https://pl.wikipedia.org/wiki/Imielin"
+   }
+  ],
+  "2413011": [
+   {
+    "ic": "hammer",
+    "t": "Stalowy młot",
+    "o": "Niemiecka nazwa Kalet, Stahlhammer, nawiązuje do hutniczej przeszłości miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Kalety"
+   },
+   {
+    "ic": "factory",
+    "t": "Papiernia Donnersmarcków",
+    "o": "Guido Henckel von Donnersmarck zbudował tu fabrykę celulozy i papieru, która upadła dopiero w 1994 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kalety"
+   },
+   {
+    "ic": "tree",
+    "t": "Cis Donnersmarcka",
+    "o": "W lasach koło Kalet rośnie około 550-letni cis, najgrubszy w Lasach Państwowych.",
+    "src": "https://pl.wikipedia.org/wiki/Kalety"
+   }
+  ],
+  "2405042": [
+   {
+    "ic": "paw-print",
+    "t": "Koniki polskie",
+    "o": "W gminie działa Ośrodek Hodowli Zachowawczej Konika Polskiego Bazylia.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Pilchowice"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Kawałek za Knurowem",
+    "o": "Wilcza-Czuchów należy do gminy, choć od reszty jej obszaru oddziela go pas Knurowa.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Pilchowice"
+   }
+  ],
+  "2409023": [
+   {
+    "ic": "tree",
+    "t": "Stolica sztucznych choinek",
+    "o": "Koziegłowy słyną z dużego skupiska firm produkujących sztuczne choinki.",
+    "src": "https://pl.wikipedia.org/wiki/Koziegłowy_(miasto)"
+   },
+   {
+    "ic": "stamp",
+    "t": "Trzy kozie głowy",
+    "o": "Nazwa może pochodzić od przezwiska Kozia Głowa, a herb Zerwikaptur pierwszego właściciela przedstawia głowy trzech kozłów.",
+    "src": "https://pl.wikipedia.org/wiki/Koziegłowy_(miasto)"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Pytanie w Milionerach",
+    "o": "W 2023 roku w Milionerach padło pytanie za 40 tys. zł o nazwę mieszkanek Koziegłów (koziegłowianki).",
+    "src": "https://pl.wikipedia.org/wiki/Koziegłowy_(miasto)"
+   }
+  ],
+  "2403072": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Szybowce na Chełmie",
+    "o": "W 1934 roku na górze Chełm otwarto pierwszą na polskim Śląsku szkołę szybowcową.",
+    "src": "https://pl.wikipedia.org/wiki/Goleszów_(województwo_śląskie)"
+   },
+   {
+    "ic": "factory",
+    "t": "Wieś cementowni",
+    "o": "Cementownia w Goleszowie działała od 1885 do 1989 roku i dawała pracę większości mieszkańców.",
+    "src": "https://pl.wikipedia.org/wiki/Goleszów_(województwo_śląskie)"
+   },
+   {
+    "ic": "users",
+    "t": "Apoloniusz Tajner",
+    "o": "W Goleszowie urodził się Apoloniusz Tajner, później prezes Polskiego Związku Narciarskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Goleszów_(województwo_śląskie)"
+   }
+  ],
+  "2411033": [
+   {
+    "ic": "users",
+    "t": "Stolica polskich Moraw",
+    "o": "Gwary laskie przetrwały tu najlepiej w Polsce, a w 1910 roku 97% mieszkańców mówiło po czesku.",
+    "src": "https://pl.wikipedia.org/wiki/Krzanowice"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Od 1265 roku",
+    "o": "Pierwsza wzmianka pochodzi z dokumentu czeskiego króla Przemysła Ottokara II z 1265 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Krzanowice"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Konkurs gwary laskiej",
+    "o": "W Krzanowicach odbywa się Międzynarodowy Konkurs Gwary Laskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Krzanowice"
+   }
+  ],
+  "2407052": [
+   {
+    "ic": "heart",
+    "t": "Miejscowość miłości",
+    "o": "Nazwa Kochanowic wywodzi się od kochania, a w 1888 roku tłumaczono ją jako miejscowość miłości.",
+    "src": "https://pl.wikipedia.org/wiki/Kochanowice"
+   },
+   {
+    "ic": "church",
+    "t": "Kapliczki skłóconych",
+    "o": "Dwie XVII-wieczne kapliczki stoją naprzeciw siebie; według legendy ufundowali je dwaj skłóceni mężczyźni.",
+    "src": "https://pl.wikipedia.org/wiki/Kochanowice"
+   }
+  ],
+  "2415092": [
+   {
+    "ic": "book-open",
+    "t": "Wieś tatarczyków",
+    "o": "Według legendy Mszanę założyli Tatarzy rozbici pod Wodzisławiem, a mieszkańców długo przezywano tatarczykami.",
+    "src": "https://pl.wikipedia.org/wiki/Mszana_(województwo_śląskie)"
+   },
+   {
+    "ic": "church",
+    "t": "Nazwa od mszy",
+    "o": "Nazwę wiąże się z mszą dziękczynną po zwycięstwie nad Tatarami, stąd dzwon w herbie wsi.",
+    "src": "https://pl.wikipedia.org/wiki/Mszana_(województwo_śląskie)"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Bój o Bożą Górę",
+    "o": "1 września 1939 roku w okolicy toczył się bój o Bożą Górę.",
+    "src": "https://pl.wikipedia.org/wiki/Mszana_(województwo_śląskie)"
+   }
+  ],
+  "2408031": [
+   {
+    "ic": "tree",
+    "t": "Miasto orzechów",
+    "o": "Nazwa Orzesza wiąże się z miejscem, gdzie rosły orzechy, a w herbie jest krzew leszczyny.",
+    "src": "https://pl.wikipedia.org/wiki/Orzesze"
+   },
+   {
+    "ic": "barbell",
+    "t": "Olimpijczycy z Sokoła",
+    "o": "Z klubu Sokół Orzesze wywodzili się uczestnicy igrzysk w Amsterdamie w 1928 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Orzesze"
+   },
+   {
+    "ic": "factory",
+    "t": "Kuźnica od 1719",
+    "o": "Pierwsza huta powstała tu w 1719 roku, a miejscowa huta szkła działa do dziś.",
+    "src": "https://pl.wikipedia.org/wiki/Orzesze"
+   }
+  ],
+  "2404092": [
+   {
+    "ic": "users",
+    "t": "Pielgrzymki chasydów",
+    "o": "Co roku na przełomie stycznia i lutego chasydzi z całego świata odwiedzają grób cadyka Dawida Bidermana.",
+    "src": "https://pl.wikipedia.org/wiki/Lelów"
+   },
+   {
+    "ic": "cooking-pot",
+    "t": "Ciulim i czulent",
+    "o": "Lelów organizuje Święto Ciulimu i Czulentu, łącząc kuchnię polską i żydowską.",
+    "src": "https://pl.wikipedia.org/wiki/Lelów"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Utracone prawa miejskie",
+    "o": "Lelów był miastem od 1341 do 1869 roku, gdy stracił prawa miejskie po carskiej reformie.",
+    "src": "https://pl.wikipedia.org/wiki/Lelów"
+   }
+  ],
+  "2403031": [
+   {
+    "ic": "users",
+    "t": "Miasto Adama Małysza",
+    "o": "W Wiśle urodził się Adam Małysz, czterokrotny mistrz świata w skokach narciarskich.",
+    "src": "https://pl.wikipedia.org/wiki/Adam_Małysz"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zameczek Prezydenta",
+    "o": "Na Zadnim Groniu stoi Zameczek Prezydenta RP, rezydencja z lat 30. XX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Wisła_(miasto)"
+   },
+   {
+    "ic": "drop",
+    "t": "Źródła królowej rzek",
+    "o": "Ze źródeł na Baraniej Górze wypływają Czarna i Biała Wisełka, które dają początek Wiśle.",
+    "src": "https://pl.wikipedia.org/wiki/Wisła_(miasto)"
+   }
+  ],
+  "2415021": [
+   {
+    "ic": "crane",
+    "t": "Marcel z pseudonimu",
+    "o": "Kopalnia Marcel nosi imię od pseudonimu Józefa Kolorza, lokalnego działacza związkowego.",
+    "src": "https://pl.wikipedia.org/wiki/Radlin"
+   },
+   {
+    "ic": "barbell",
+    "t": "Dwudziestu olimpijczyków",
+    "o": "Z Radlinem związanych jest około dwudziestu olimpijczyków, pierwszy startował w Amsterdamie w 1928 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Radlin"
+   }
+  ],
+  "2413021": [
+   {
+    "ic": "factory",
+    "t": "Huta cynku",
+    "o": "Huta cynku Miasteczko Śląskie powstała w latach 60. na licencji angielskiej firmy.",
+    "src": "https://pl.wikipedia.org/wiki/Miasteczko_Śląskie"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Georgenberg",
+    "o": "W 1561 roku osada górnicza Żyglińskie Góry dostała prawa miejskie i nazwę Georgenberg.",
+    "src": "https://pl.wikipedia.org/wiki/Miasteczko_Śląskie"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół",
+    "o": "Drewniany kościół św. Jerzego z dzwonnicą z 1666 roku leży na Szlaku Architektury Drewnianej.",
+    "src": "https://pl.wikipedia.org/wiki/Miasteczko_Śląskie"
+   }
+  ],
+  "2472011": [
+   {
+    "ic": "buildings",
+    "t": "Miasto z dwóch",
+    "o": "Ruda Śląska powstała w 1959 roku z połączenia Rudy i Nowego Bytomia.",
+    "src": "https://pl.wikipedia.org/wiki/Ruda_Śląska"
+   },
+   {
+    "ic": "lightning",
+    "t": "Prąd przed innymi",
+    "o": "W 1889 roku Ruda jako pierwsza wieś w Cesarstwie Niemieckim dostała oświetlenie elektryczne.",
+    "src": "https://pl.wikipedia.org/wiki/Ruda_Śląska"
+   },
+   {
+    "ic": "church",
+    "t": "Grota z Lourdes",
+    "o": "Ołtarz sanktuarium w Kochłowicach zbudowano z cegły obsypanej gruzem skalnym przywiezionym z Lourdes.",
+    "src": "https://pl.wikipedia.org/wiki/Ruda_Śląska"
+   },
+   {
+    "ic": "factory",
+    "t": "Wielki piec Huty Pokój",
+    "o": "Wielki piec Huty Pokój z 1968 roku trafił w 2020 roku na Europejski Szlak Dziedzictwa Przemysłowego.",
+    "src": "https://pl.wikipedia.org/wiki/Ruda_Śląska"
+   }
+  ],
+  "2475011": [
+   {
+    "ic": "speaker-high",
+    "t": "Jan Kiepura",
+    "o": "W Sosnowcu urodził się słynny tenor Jan Kiepura.",
+    "src": "https://pl.wikipedia.org/wiki/Jan_Kiepura"
+   },
+   {
+    "ic": "users",
+    "t": "Fidel Castro w Sielcu",
+    "o": "Pod Pomnikiem Czynu Rewolucyjnego w Sielcu w 1972 roku gościł przywódca Kuby Fidel Castro.",
+    "src": "https://pl.wikipedia.org/wiki/Sosnowiec"
+   }
+  ],
+  "2411062": [
+   {
+    "ic": "train",
+    "t": "Wąskotorówka",
+    "o": "Przez gminę biegnie nieczynna linia wąskotorowa z dawną stacją Nędza Wąskotorowa.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Nędza"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Od 1292 roku",
+    "o": "Najstarsza wzmianka o miejscowości w gminie, z 1292 roku, dotyczy Ciechowic.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Nędza"
+   }
+  ],
+  "2407011": [
+   {
+    "ic": "church",
+    "t": "Patronka Edyta Stein",
+    "o": "Od 2008 roku patronką Lublińca jest św. Edyta Stein, której dziadkowie tu mieszkali.",
+    "src": "https://pl.wikipedia.org/wiki/Lubliniec"
+   },
+   {
+    "ic": "users-three",
+    "t": "Komandosi",
+    "o": "W Lublińcu stacjonuje Jednostka Wojskowa Komandosów.",
+    "src": "https://pl.wikipedia.org/wiki/Lubliniec"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Obraz w zamku",
+    "o": "W 1655 roku na zamku w Lublińcu przechowywano ikonę jasnogórską, wywiezioną przed oblężeniem szwedzkim.",
+    "src": "https://pl.wikipedia.org/wiki/Lubliniec"
+   }
+  ],
+  "2412052": [
+   {
+    "ic": "student",
+    "t": "Strajk szkolny 1920",
+    "o": "W Świerklanach wybuchł strajk szkolny w obronie nauki po polsku.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Świerklany"
+   },
+   {
+    "ic": "poland",
+    "t": "Przejęcie w 1922",
+    "o": "4 lipca 1922 roku Jankowice i Świerklany uroczyście przejęły władze polskie.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Świerklany"
+   }
+  ],
+  "2417092": [
+   {
+    "ic": "speaker-high",
+    "t": "Bracia Golcowie",
+    "o": "W Milówce urodzili się bliźniacy Paweł i Łukasz Golec z Golec uOrkiestry.",
+    "src": "https://pl.wikipedia.org/wiki/Milówka_(województwo_śląskie)"
+   },
+   {
+    "ic": "house",
+    "t": "Stara Chałupa",
+    "o": "Chałupa zrębowa z 1793 roku mieści dziś Muzeum Stara Chałupa.",
+    "src": "https://pl.wikipedia.org/wiki/Milówka_(województwo_śląskie)"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Miasto do 1934",
+    "o": "Milówka miała prawa miejskie w latach 1872 do 1934.",
+    "src": "https://pl.wikipedia.org/wiki/Milówka_(województwo_śląskie)"
+   }
+  ],
+  "2403021": [
+   {
+    "ic": "leaf",
+    "t": "Uzdrowisko",
+    "o": "Ustroń to jedno z dwóch uzdrowisk w województwie, położone między Równicą a Czantorią.",
+    "src": "https://pl.wikipedia.org/wiki/Ustroń"
+   },
+   {
+    "ic": "factory",
+    "t": "Pierwsza huta Księstwa",
+    "o": "W 1772 roku uruchomiono tu pierwszą hutę w Księstwie Cieszyńskim, ostatni wielki piec zgaszono w 1897 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Ustroń"
+   },
+   {
+    "ic": "mountains",
+    "t": "Kolej na Czantorię",
+    "o": "W latach 1965–1967 w Polanie zbudowano kolej krzesełkową na Czantorię.",
+    "src": "https://pl.wikipedia.org/wiki/Ustroń"
+   },
+   {
+    "ic": "flame",
+    "t": "Spalony przez Neapolitańczyków",
+    "o": "W 1621 roku, w czasie wojny trzydziestoletniej, Ustroń spaliły wojska neapolitańskie.",
+    "src": "https://pl.wikipedia.org/wiki/Ustroń"
+   }
+  ],
+  "2404152": [
+   {
+    "ic": "bus",
+    "t": "Gminne autobusy",
+    "o": "Rędziny należą do nielicznych gmin wiejskich z własną komunikacją autobusową.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Rędziny"
+   }
+  ],
+  "2478011": [
+   {
+    "ic": "heart",
+    "t": "Przeszczep Religi",
+    "o": "W 1985 roku w Zabrzu zespół prof. Zbigniewa Religi przeprowadził pierwszy w Polsce udany przeszczep serca.",
+    "src": "https://pl.wikipedia.org/wiki/Zabrze"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Górnik Zabrze",
+    "o": "Górnik Zabrze jest 14-krotnym mistrzem Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Górnik_Zabrze"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Hindenburg",
+    "o": "W latach 1915 do 1945 Zabrze nosiło nazwę Hindenburg.",
+    "src": "https://pl.wikipedia.org/wiki/Zabrze"
+   }
+  ],
+  "2413082": [
+   {
+    "ic": "plant",
+    "t": "Ogród w Brynku",
+    "o": "Wokół pałacu w Brynku rośnie park z ogrodem botanicznym liczącym około 3500 gatunków.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Tworóg"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Sztab powstańców",
+    "o": "W 1921 roku w pałacu w Tworogu kwaterował sztab powstańczej Grupy Północ.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Tworóg"
+   }
+  ],
+  "2405052": [
+   {
+    "ic": "church",
+    "t": "Kościół z XV wieku",
+    "o": "W Poniszowicach stoi XV-wieczny kościół św. Jana Chrzciciela i NMP.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Rudziniec"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dowództwo powstania",
+    "o": "W czerwcu 1921 roku Rudziniec był siedzibą dowództwa I Dywizji Wojsk Powstańczych.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Rudziniec"
+   }
+  ],
+  "2415082": [
+   {
+    "ic": "speaker-high",
+    "t": "Jan Cichy",
+    "o": "W Marklowicach urodził się muzyk jazzowy Jan Cichy.",
+    "src": "https://pl.wikipedia.org/wiki/Marklowice"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Jedna z najstarszych",
+    "o": "Zapiski z przełomu XIII i XIV wieku czynią Marklowice jedną z najstarszych wsi ziemi wodzisławskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Marklowice"
+   }
+  ],
+  "2402043": [
+   {
+    "ic": "flame",
+    "t": "Ostatnia fabryka zapałek",
+    "o": "Fabryka zapałek działała od 1919 do 2020 roku jako ostatnia czynna w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Czechowice-Dziedzice"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar rafinerii",
+    "o": "Czarny pas na fladze miasta upamiętnia ofiary pożaru rafinerii z 1971 roku i katastrof górniczych.",
+    "src": "https://pl.wikipedia.org/wiki/Czechowice-Dziedzice"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Kotulińskich",
+    "o": "Rokokowy pałac Kotulińskich z XVIII wieku otacza park z aleją bukową.",
+    "src": "https://pl.wikipedia.org/wiki/Czechowice-Dziedzice"
+   }
+  ],
+  "2401042": [
+   {
+    "ic": "paw-print",
+    "t": "Wieś bobrowników",
+    "o": "Nazwa pochodzi od mieszkańców opiekujących się królewskim rezerwatem bobrów nad Brynicą.",
+    "src": "https://pl.wikipedia.org/wiki/Bobrowniki_(powiat_będziński)"
+   },
+   {
+    "ic": "church",
+    "t": "Dwuwieżowy drewniak",
+    "o": "Kościół św. Wawrzyńca to rzadki przykład dwuwieżowego kościoła drewnianego.",
+    "src": "https://pl.wikipedia.org/wiki/Bobrowniki_(powiat_będziński)"
+   }
+  ],
+  "2405073": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek i Goethe",
+    "o": "Gotycki zamek w Toszku pamięta wizytę Goethego, co upamiętnia tablica.",
+    "src": "https://pl.wikipedia.org/wiki/Toszek"
+   },
+   {
+    "ic": "users",
+    "t": "Ludwig Guttmann",
+    "o": "W Toszku urodził się neurolog Ludwig Guttmann, ojciec ruchu paraolimpijskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Toszek"
+   }
+  ],
+  "2413062": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Lotnisko z czasów wojny",
+    "o": "Port lotniczy Katowice-Pyrzowice wyrósł z lotniska Luftwaffe zbudowanego koło Zendka.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Ożarowice"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Śląska gmina nie na Śląsku",
+    "o": "To jedyna gmina powiatu tarnogórskiego, która historycznie leży w Małopolsce.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Ożarowice"
+   }
+  ],
+  "2417142": [
+   {
+    "ic": "waves",
+    "t": "Wielka Soła",
+    "o": "Według legendy osadnicy nazwali rzekę Uj-Sol, czyli Wielka Soła.",
+    "src": "https://pl.wikipedia.org/wiki/Ujsoły"
+   },
+   {
+    "ic": "tree",
+    "t": "Drewno od Habsburga",
+    "o": "Drewno na szkołę z 1860 roku podarował Albrecht Fryderyk Habsburg, właściciel Żywca.",
+    "src": "https://pl.wikipedia.org/wiki/Ujsoły"
+   }
+  ],
+  "2411042": [
+   {
+    "ic": "speaker-high",
+    "t": "Goście Beethoven i Liszt",
+    "o": "W pałacu w Krzyżanowicach gościli Ludwig van Beethoven i Ferenc Liszt.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Krzyżanowice"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek w Chałupkach",
+    "o": "Zamek w Chałupkach otaczają ślady fosy i fortyfikacji bastionowych.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Krzyżanowice"
+   },
+   {
+    "ic": "church",
+    "t": "Krypta w Tworkowie",
+    "o": "W kościele w Tworkowie jest krypta z trumnami z 1650 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Krzyżanowice"
+   }
+  ],
+  "2408052": [
+   {
+    "ic": "users",
+    "t": "Najszybciej rosnąca",
+    "o": "W latach 2011 do 2021 gmina Wyry miała najszybszy przyrost ludności w województwie.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Wyry"
+   },
+   {
+    "ic": "tree",
+    "t": "Dwie wsie za lasem",
+    "o": "Wyry i Gostyń oddziela od siebie pas lasów.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Wyry"
+   }
+  ],
+  "2413052": [
+   {
+    "ic": "hammer",
+    "t": "Młynarz Krupa",
+    "o": "Nazwa pochodzi od młynarza Krupy, którego młyn stał nad Małą Panwią.",
+    "src": "https://pl.wikipedia.org/wiki/Krupski_Młyn"
+   },
+   {
+    "ic": "factory",
+    "t": "Fabryka materiałów wybuchowych",
+    "o": "Od 1874 roku działa tu fabryka materiałów wybuchowych, dziś Nitroerg.",
+    "src": "https://pl.wikipedia.org/wiki/Krupski_Młyn"
+   }
+  ],
+  "2404082": [
+   {
+    "ic": "paw-print",
+    "t": "Zielone mosty na A1",
+    "o": "Na odcinku A1 w gminie są trzy przejścia dla zwierząt, tzw. zielone mosty.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Kruszyna"
+   },
+   {
+    "ic": "train",
+    "t": "Dwie stacje na jedynce",
+    "o": "Na linii kolejowej nr 1 Warszawa–Katowice gmina ma stacje Widzów Teklinów i Jacków.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Kruszyna"
+   }
+  ],
+  "2417042": [
+   {
+    "ic": "fork-knife",
+    "t": "Stara Karczma",
+    "o": "Zabytkowa Stara Karczma stoi na dawnym szlaku miedziowym.",
+    "src": "https://pl.wikipedia.org/wiki/Jeleśnia"
+   },
+   {
+    "ic": "church",
+    "t": "Parafia królowej",
+    "o": "W 1628 roku królowa Konstancja założyła w Jeleśni samodzielną parafię.",
+    "src": "https://pl.wikipedia.org/wiki/Jeleśnia"
+   }
+  ],
+  "2417011": [
+   {
+    "ic": "bread",
+    "t": "Browar Arcyksiążęcy",
+    "o": "Browar w Żywcu powstał w 1856 roku z inicjatywy arcyksięcia Albrechta Fryderyka Habsburga.",
+    "src": "https://pl.wikipedia.org/wiki/Żywiec"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Nowy Zamek Habsburgów",
+    "o": "Habsburgowie zbudowali w Żywcu neoklasycystyczny pałac zwany Nowym Zamkiem i park w stylu angielskim.",
+    "src": "https://pl.wikipedia.org/wiki/Żywiec"
+   },
+   {
+    "ic": "sun",
+    "t": "Rekordowy mróz",
+    "o": "Do 1940 roku Żywiec był miejscem najniższej zmierzonej temperatury w Polsce, -40,6 stopnia.",
+    "src": "https://pl.wikipedia.org/wiki/Żywiec"
+   }
+  ]
+ }
 }
