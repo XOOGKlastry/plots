@@ -27213,6 +27213,649 @@
     "src": "https://pl.wikipedia.org/wiki/Głowaczowa",
     "kat": "ludzie"
    }
+  ],
+  "1420032": [
+   {
+    "ic": "book-open",
+    "t": "Chrześcijański Horacy z Mazowsza",
+    "o": "W Sarbiewie urodził się w 1595 roku poeta polskiego baroku Maciej Kazimierz Sarbiewski. Jego imię noszą organizowane tu Międzynarodowe Dni, nazwane od jego przydomka Chrześcijański Horacy z Mazowsza.",
+    "src": "https://pl.wikipedia.org/wiki/Sarbiewo_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "poland",
+    "t": "Obrońca Westerplatte z Sarbiewa",
+    "o": "W Sarbiewie przyszedł na świat w 1914 roku Stefan Nerć, późniejszy obrońca Westerplatte.",
+    "src": "https://pl.wikipedia.org/wiki/Sarbiewo_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "ludzie"
+   }
+  ],
+  "1421052": [
+   {
+    "ic": "users",
+    "t": "Polska centrala Świadków Jehowy",
+    "o": "W Nadarzynie mieści się Biuro Oddziału Świadków Jehowy, które nadzoruje działalność tego wyznania w całej Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Nadarzyn",
+    "kat": "kultura"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Największy ośrodek słuchu w Polsce",
+    "o": "W Kajetanach działa Światowe Centrum Słuchu Instytutu Fizjologii i Patologii Słuchu, największy polski ośrodek otorynolaryngologiczny.",
+    "src": "https://pl.wikipedia.org/wiki/Kajetany",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto z lokacji 1453 roku",
+    "o": "Nadarzyn uzyskał lokację miejską w 1453 roku, była to trzydziesta ósma lokacja na Mazowszu w XV wieku. Prawa miejskie stracił w 1870 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Nadarzyn",
+    "kat": "historia"
+   }
+  ],
+  "1421042": [
+   {
+    "ic": "book-open",
+    "t": "Dom Marii Dąbrowskiej w Komorowie",
+    "o": "W 1956 roku w Komorowie osiedliła się pisarka Maria Dąbrowska. Dziś w jej domu działa biblioteka.",
+    "src": "https://pl.wikipedia.org/wiki/Komor%C3%B3w_(powiat_pruszkowski)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "house",
+    "t": "Miasto Ogród Komorów",
+    "o": "Osiedle powstało po 1930 roku z parcelacji majątku Józefa Markowicza jako wzorowe Miasto Ogród. W akcie sprzedaży zastrzeżono nawet, że działkę wolno zabudować wyłącznie domem mieszkalnym.",
+    "src": "https://pl.wikipedia.org/wiki/Komor%C3%B3w_(powiat_pruszkowski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac na bankiety masonów",
+    "o": "W 1808 roku Jan Paweł Sapieha zbudował w Pęcicach pałac zwany cassino, miejsce podmiejskich bankietów warszawskich wolnomularzy.",
+    "src": "https://pl.wikipedia.org/wiki/P%C4%99cice",
+    "kat": "zabytki"
+   }
+  ],
+  "1403042": [
+   {
+    "ic": "book-open",
+    "t": "Szkoła otwarta przez prezydenta",
+    "o": "Szkołę Rolniczą w Miętnem otworzył w 1924 roku prezydent Stanisław Wojciechowski. W 1984 roku uczniowie zorganizowali tu strajk w obronie krzyży usuniętych z sal lekcyjnych.",
+    "src": "https://pl.wikipedia.org/wiki/Mi%C4%99tne",
+    "kat": "historia"
+   },
+   {
+    "ic": "cooking-pot",
+    "t": "Piwo z królewskiego folwarku",
+    "o": "Rębków był w średniowieczu znany z warzenia piwa, a jego folwark sprzedawał do Gdańska około 100 ton zboża rocznie.",
+    "src": "https://pl.wikipedia.org/wiki/R%C4%99bk%C3%B3w",
+    "kat": "gospodarka"
+   }
+  ],
+  "1403092": [
+   {
+    "ic": "film-slate",
+    "t": "Parysów na filmowym planie",
+    "o": "W Parysowie kręcono między innymi Pokłosie (2012), Kochaj i rób co chcesz (1998) oraz Wyrok na Franciszka Kłosa (2000).",
+    "src": "https://pl.wikipedia.org/wiki/Parys%C3%B3w_(powiat_garwoli%C5%84ski)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "flame",
+    "t": "Partyzanci zajęli miasteczko",
+    "o": "16 listopada 1942 roku 34 partyzantów Gwardii Ludowej na kilka godzin opanowało Parysów, spaliło posterunek policji i zniszczyło spisy osób wyznaczonych na roboty do Niemiec.",
+    "src": "https://pl.wikipedia.org/wiki/Parys%C3%B3w_(powiat_garwoli%C5%84ski)",
+    "kat": "historia"
+   }
+  ],
+  "1410062": [
+   {
+    "ic": "users",
+    "t": "Dyrektor muzeum w Moskwie ze wsi",
+    "o": "W Starej Kornicy urodził się w 1859 roku Mikołaj Jańczuk, etnograf, folklorysta i archeolog, późniejszy dyrektor Muzeum Etnograficznego w Moskwie.",
+    "src": "https://pl.wikipedia.org/wiki/Stara_Kornica",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "hammer",
+    "t": "Wieś znana z wydobycia kredy",
+    "o": "W XIX wieku Kornica słynęła z wydobycia kredy, a jej nazwa miała pierwotnie brzmieć Koronica.",
+    "src": "https://pl.wikipedia.org/wiki/Stara_Kornica",
+    "kat": "gospodarka"
+   }
+  ],
+  "1436053": [
+   {
+    "ic": "book-open",
+    "t": "Tu księdzem był Kochanowski",
+    "o": "W latach 1566-1575 prebendarzem zwoleńskiej parafii był poeta Jan Kochanowski. Co roku w mieście odbywają się Imieniny Pana Jana jemu poświęcone.",
+    "src": "https://pl.wikipedia.org/wiki/Zwole%C5%84_(powiat_zwole%C5%84ski)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "shovel",
+    "t": "Stanowisko neandertalczyków",
+    "o": "Wśród zabytków archeologicznych Zwolenia jest neandertalskie stanowisko Strzelnica.",
+    "src": "https://pl.wikipedia.org/wiki/Zwole%C5%84_(powiat_zwole%C5%84ski)",
+    "kat": "historia"
+   }
+  ],
+  "1411062": [
+   {
+    "ic": "users",
+    "t": "Generał z Płoniaw",
+    "o": "W Płoniawach-Bramurze urodził się Antoni Szylling, generał dywizji i dwukrotny kawaler Orderu Virtuti Militari.",
+    "src": "https://pl.wikipedia.org/wiki/P%C5%82oniawy-Bramura_(wie%C5%9B)",
+    "kat": "ludzie"
+   }
+  ],
+  "1405032": [
+   {
+    "ic": "book-open",
+    "t": "Dwóch Józefów Szymanowskich z Kasek",
+    "o": "W Kaskach urodzili się dwaj Józefowie Szymanowscy: poeta i uczestnik obiadów czwartkowych króla Stanisława Augusta oraz generał powstania listopadowego, autor Pamiętników.",
+    "src": "https://pl.wikipedia.org/wiki/Kaski_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "stamp",
+    "t": "Zjazd senatorów w czasie bezkrólewia",
+    "o": "W 1572 roku podczas bezkrólewia w Kaskach odbył się zjazd senatorski.",
+    "src": "https://pl.wikipedia.org/wiki/Kaski_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "historia"
+   }
+  ],
+  "1405052": [
+   {
+    "ic": "paw-print",
+    "t": "Tu żyła ostatnia turzyca",
+    "o": "W Puszczy Jaktorowskiej do 1627 roku żyła ostatnia turzyca, a nad Pisią Tuczną stoi pomnik z głazu narzutowego z napisem Tur.",
+    "src": "https://pl.wikipedia.org/wiki/Jaktor%C3%B3w",
+    "kat": "natura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od imienia Hektora",
+    "o": "Nazwa Jaktorowa pochodzi od imienia Jaktor, dawnego spolszczenia Hektora.",
+    "src": "https://pl.wikipedia.org/wiki/Jaktor%C3%B3w",
+    "kat": "legenda"
+   },
+   {
+    "ic": "crane",
+    "t": "Mięso dla wojsk Jagiełły",
+    "o": "W 1410 roku wojska Władysława Jagiełły ciągnące pod Grunwald zaopatrzyły się w Jaktorowie w mięso.",
+    "src": "https://pl.wikipedia.org/wiki/Jaktor%C3%B3w",
+    "kat": "historia"
+   }
+  ],
+  "1405062": [
+   {
+    "ic": "film-strip",
+    "t": "Dwór z planu Pana Tadeusza",
+    "o": "We wnętrzu dworu w Żabiej Woli kręcono niektóre sceny filmu Pan Tadeusz, a ówczesny właściciel statystował w kilku ujęciach.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%BBabia_Wola_(powiat_grodziski)",
+    "kat": "kultura"
+   }
+  ],
+  "1412043": [
+   {
+    "ic": "church",
+    "t": "Ośrodek mariawitów",
+    "o": "Na początku XX wieku Cegłów stał się drugim po Płocku ośrodkiem ruchu religijnego mariawitów.",
+    "src": "https://pl.wikipedia.org/wiki/Ceg%C5%82%C3%B3w",
+    "kat": "kultura"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto, które odzyskało prawa",
+    "o": "Cegłów miał prawa miejskie od 1621 roku, utracił je po powstaniu styczniowym, a odzyskał dopiero 1 stycznia 2022 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Ceg%C5%82%C3%B3w",
+    "kat": "historia"
+   }
+  ],
+  "1412052": [
+   {
+    "ic": "castle-turret",
+    "t": "Zwycięstwo Skrzyneckiego 1831",
+    "o": "31 marca 1831 roku pod Dębem Wielkim polskie oddziały gen. Jana Skrzyneckiego pokonały rosyjski korpus gen. Rosena.",
+    "src": "https://pl.wikipedia.org/wiki/D%C4%99be_Wielkie",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Tu aresztowano Dzierżyńskiego",
+    "o": "W 1898 roku podczas wiecu socjalistów w Dębem Wielkim aresztowano Feliksa Dzierżyńskiego.",
+    "src": "https://pl.wikipedia.org/wiki/D%C4%99be_Wielkie",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "train",
+    "t": "Pociąg pancerny Piłsudczyk",
+    "o": "We wrześniu 1939 roku w pobliżu stacji Dębe Wielkie utknęły pociągi ewakuacyjne, a pociąg pancerny Piłsudczyk bronił załogi i ludności przed atakiem Luftwaffe.",
+    "src": "https://pl.wikipedia.org/wiki/D%C4%99be_Wielkie",
+    "kat": "transport"
+   }
+  ],
+  "1412112": [
+   {
+    "ic": "tree",
+    "t": "Wszebora, najstarsza sosna w Polsce",
+    "o": "W lesie koło Gliniaka rośnie sosna Wszebora, uważana za najstarszą sosnę zwyczajną w Polsce (ok. 370 lat). Wiąże się z nią legenda o zakochanych i walentynkowe biegi.",
+    "src": "https://pl.wikipedia.org/wiki/Wszebora_(sosna)",
+    "kat": "natura"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Baza lotnicza w Janowie",
+    "o": "W gminie leży Janów z lotniskiem, gdzie stacjonuje 23 Baza Lotnictwa Taktycznego.",
+    "src": "https://pl.wikipedia.org/wiki/Mi%C5%84sk_Mazowiecki_(gmina_wiejska)",
+    "kat": "transport"
+   }
+  ],
+  "1426042": [
+   {
+    "ic": "bread",
+    "t": "Mąka z wody, czyli nazwa Mokobód",
+    "o": "Nazwa Mokobody bywa wiązana z młynami wodnymi nad Liwcem i wyrażeniem mąka z wody. Inna hipoteza wywodzi ją z nazwiska dzierżawcy Jana Mąkobodzkiego.",
+    "src": "https://pl.wikipedia.org/wiki/Mokobody",
+    "kat": "legenda"
+   },
+   {
+    "ic": "waves",
+    "t": "Rzeka graniczna Polski i Litwy",
+    "o": "Liwiec przez wieki stanowił granicę między Polską a Litwą oraz Mazowszem a Podlasiem, dlatego okolica była miejscem licznych najazdów.",
+    "src": "https://pl.wikipedia.org/wiki/Mokobody",
+    "kat": "historia"
+   }
+  ],
+  "1427032": [
+   {
+    "ic": "users",
+    "t": "Generał urodzony w Mochowie",
+    "o": "W Mochowie urodził się w 1775 roku Edward Żółtowski, generał polski i francuski, uczestnik bitwy pod Raszynem i kampanii 1812 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Edward_%C5%BB%C3%B3%C5%82towski",
+    "kat": "ludzie"
+   }
+  ],
+  "1428052": [
+   {
+    "ic": "church",
+    "t": "Konsekracja biskupa Litwy w Kozłowie",
+    "o": "W 1253 roku w Kozłowie Biskupim odbyła się konsekracja dominikanina Wita na biskupa Litwy.",
+    "src": "https://pl.wikipedia.org/wiki/Koz%C5%82%C3%B3w_Biskupi",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Postój Jagiełły w drodze pod Grunwald",
+    "o": "W 1410 roku w Kozłowie Biskupim zatrzymał się król Władysław Jagiełło, a tutejszy gotycki kościół stał się miejscem postoju przed przeprawą pod Czerwińskiem.",
+    "src": "https://pl.wikipedia.org/wiki/Koz%C5%82%C3%B3w_Biskupi",
+    "kat": "historia"
+   }
+  ],
+  "1428022": [
+   {
+    "ic": "church",
+    "t": "Tu ochrzczono Chopina",
+    "o": "W kościele w Brochowie 2 czerwca 1806 roku ślub wzięli rodzice Fryderyka Chopina, a kompozytor został tu ochrzczony.",
+    "src": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Rocha_i_%C5%9Bw._Jana_Chrzciciela_w_Brochowie",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Kościół jak twierdza",
+    "o": "Kościół w Brochowie z trzema cylindrycznymi wieżami i ganku ze strzelnicami ma charakter obronny. W 1939 roku na jednej z wież mieścił się polski punkt obserwacyjny.",
+    "src": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Rocha_i_%C5%9Bw._Jana_Chrzciciela_w_Brochowie",
+    "kat": "zabytki"
+   }
+  ],
+  "1403132": [
+   {
+    "ic": "house",
+    "t": "Letnisko nad Wisłą z 1929 roku",
+    "o": "W 1929 roku Stanisław Kostka Rostworowski rozparcelował lasy majątku Wilga pod osiedle letniskowe Wilga nad Wisłą. Po wojnie ośrodki miały tam liczne warszawskie zakłady pracy.",
+    "src": "https://pl.wikipedia.org/wiki/Wilga_(wojew%C3%B3dztwo_mazowieckie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Ośrodek Prezydenta RP w Promniku",
+    "o": "W gminie, przy ośrodku wypoczynkowym Prezydenta RP w Promniku, znajduje się lądowisko.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Wilga",
+    "kat": "transport"
+   }
+  ],
+  "1403143": [
+   {
+    "ic": "users",
+    "t": "Traugutt w Żelechowie",
+    "o": "Romuald Traugutt, późniejszy dyktator powstania styczniowego, mieszkał w Żelechowie i służył tu jako oficer batalionu saperów.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%BBelech%C3%B3w",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Legenda o żalu Lachów",
+    "o": "Według jednej z legend nazwa miasta pochodzi od przegranej bitwy Polan z Jaćwingami, po której miał paść okrzyk żal Lachów. Historycy uważają to za mało wiarygodne.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%BBelech%C3%B3w",
+    "kat": "legenda"
+   },
+   {
+    "ic": "bank",
+    "t": "Pierwszy prezydent Warszawy właścicielem",
+    "o": "W 1792 roku właścicielem Żelechowa został Ignacy Wyssogota Zakrzewski, pierwszy prezydent Warszawy. Wytyczono wtedy rynek i wybudowano ratusz.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%BBelech%C3%B3w",
+    "kat": "historia"
+   },
+   {
+    "ic": "hammer",
+    "t": "Miasto szewców",
+    "o": "Po powstaniu styczniowym Żelechów stał się znany z produkcji butów.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%BBelech%C3%B3w",
+    "kat": "gospodarka"
+   }
+  ],
+  "1422032": [
+   {
+    "ic": "train",
+    "t": "Lokomotywa po kolejce mławskiej",
+    "o": "W Czernicach Borowych stoi zabytkowa lokomotywa wąskotorowa, pozostałość Mławskiej Kolei Dojazdowej.",
+    "src": "https://pl.wikipedia.org/wiki/Czernice_Borowe",
+    "kat": "transport"
+   },
+   {
+    "ic": "church",
+    "t": "Szczyt skopiowany w Przasnyszu",
+    "o": "Późnogotycki kościół w Czernicach Borowych z wolno stojącą dzwonnicą to charakterystyczny przykład mazowieckiego gotyku. Jego szczyt powtórzono w kościele bernardynów w Przasnyszu.",
+    "src": "https://pl.wikipedia.org/wiki/Czernice_Borowe",
+    "kat": "zabytki"
+   }
+  ],
+  "1422062": [
+   {
+    "ic": "castle-turret",
+    "t": "Szarża ułanów na lance",
+    "o": "1 września 1939 roku w rejonie Krzynowłogi Małej ułani z 11 pułku Ułanów Legionowych zaatakowali niemiecką kawalerię w bitwie w Lasach Królewskich. Walczono lancami i szablami.",
+    "src": "https://pl.wikipedia.org/wiki/Bitwa_w_Lasach_Kr%C3%B3lewskich",
+    "kat": "historia"
+   }
+  ],
+  "1425011": [
+   {
+    "ic": "speaker-high",
+    "t": "Miasto płyt gramofonowych",
+    "o": "Pionki są słynne z produkcji płyt gramofonowych w zakładach Pronit. Miasto rozwinęło się wokół zakładów chemicznych.",
+    "src": "https://pl.wikipedia.org/wiki/Pionki",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "flame",
+    "t": "Pięć ton prochu w powietrzu",
+    "o": "W styczniu 1943 roku w wielkiej akcji sabotażowej wysadzono w powietrze 5 ton prochu.",
+    "src": "https://pl.wikipedia.org/wiki/Pionki",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Z Zagożdżonu w Pionki",
+    "o": "Państwowa Wytwórnia Prochu zaczęła powstawać w 1923 roku w Zagożdżonie. W 1932 roku wieś zmieniła nazwę na Pionki.",
+    "src": "https://pl.wikipedia.org/wiki/Pionki",
+    "kat": "gospodarka"
+   }
+  ],
+  "1413022": [
+   {
+    "ic": "stamp",
+    "t": "Pomnik Kościuszki ukryty przed Niemcami",
+    "o": "Pomnik Tadeusza Kościuszki z 1922 roku w Dzierzgowie mieszkańcy zdemontowali i ukryli w czasie okupacji. Odsłonięto go ponownie w 1946 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Dzierzgowo",
+    "kat": "historia"
+   }
+  ],
+  "1414022": [
+   {
+    "ic": "users",
+    "t": "Holenderscy mennonici pod Warszawą",
+    "o": "Cząstków Mazowiecki, do 1945 roku Cząstków Niemiecki, powstał w 1803 roku, gdy osiedlili się tu mennonici z Holandii.",
+    "src": "https://pl.wikipedia.org/wiki/Cz%C4%85stk%C3%B3w_Mazowiecki",
+    "kat": "historia"
+   }
+  ],
+  "1408022": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac dla brata króla",
+    "o": "Pałac w Jabłonnie projektował od 1774 roku Domenico Merlini dla prymasa Michała Poniatowskiego. Lewy pawilon przeznaczono dla jego brata, króla Stanisława Augusta.",
+    "src": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_w_Jab%C5%82onnie_(powiat_legionowski)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Altana Chińska i łuk dla księcia Józefa",
+    "o": "W parku pałacowym stoi Altana Chińska z 1782 roku oraz łuk triumfalny ku czci księcia Józefa Poniatowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_w_Jab%C5%82onnie_(powiat_legionowski)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Plan M jak miłość i Ojca Mateusza",
+    "o": "W pałacu w Jabłonnie kręcono sceny do wielu produkcji, między innymi Hans Kloss. Stawka większa niż śmierć, Ojciec Mateusz i M jak miłość (ślub Marty Mostowiak).",
+    "src": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_w_Jab%C5%82onnie_(powiat_legionowski)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Kolumny z zamku w Malborku",
+    "o": "Przy wjeździe na teren pałacu stoi brama, której częścią są dwie granitowe kolumny z zamku krzyżackiego w Malborku.",
+    "src": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_w_Jab%C5%82onnie_(powiat_legionowski)",
+    "kat": "zabytki"
+   }
+  ],
+  "1434082": [
+   {
+    "ic": "book-open",
+    "t": "Grób rodziny Lelewelów",
+    "o": "Na cmentarzu w Poświętnem znajduje się grób rodziny Lelewelów, właścicieli pobliskiej Woli Cygowskiej. Tablice w Woli Cygowskiej upamiętniają historyka Joachima Lelewela.",
+    "src": "https://pl.wikipedia.org/wiki/Po%C5%9Bwi%C4%99tne_(powiat_wo%C5%82omi%C5%84ski)",
+    "kat": "ludzie"
+   }
+  ],
+  "1416062": [
+   {
+    "ic": "waves",
+    "t": "Zbożowy port nad Bugiem",
+    "o": "W 1568 roku Zygmunt August zwolnił Nur z ceł na towary spławiane do Gdańska. Miasto stało się ważnym ośrodkiem handlu zbożem wysyłanym do Europy Zachodniej.",
+    "src": "https://pl.wikipedia.org/wiki/Nur",
+    "kat": "gospodarka"
+   }
+  ],
+  "1417043": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac na wyspie zrobionej przez jeńców",
+    "o": "Pałac Bielińskich w uroczysku Rokola stanął na sztucznej wyspie, którą według legendy usypali tureccy jeńcy wzięci do niewoli pod Wiedniem.",
+    "src": "https://pl.wikipedia.org/wiki/Karczew",
+    "kat": "legenda"
+   },
+   {
+    "ic": "users",
+    "t": "Tu internowano Lecha Wałęsę",
+    "o": "W pałacu Bielińskich w Otwocku Wielkim od grudnia 1981 do maja 1982 roku internowany był Lech Wałęsa.",
+    "src": "https://pl.wikipedia.org/wiki/Otwock_Wielki",
+    "kat": "historia"
+   },
+   {
+    "ic": "bank",
+    "t": "Pierwsza zawodowa straż pożarna",
+    "o": "5 lutego 1752 roku Franciszek Bieliński wydał w Otwocku Wielkim dokument powołujący w Ostrowie Wielkopolskim pierwszą w Polsce zawodową straż pożarną.",
+    "src": "https://pl.wikipedia.org/wiki/Otwock_Wielki",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Ambona w kształcie łodzi",
+    "o": "W kościele w Karczewie barokowa ambona ma kształt łodzi z żaglem, kotwicą i siecią rybacką. Wiszą w nim też obrazy Michała Elwira Andriollego.",
+    "src": "https://pl.wikipedia.org/wiki/Karczew",
+    "kat": "zabytki"
+   }
+  ],
+  "1408032": [
+   {
+    "ic": "stamp",
+    "t": "Tu król dowiedział się o wyborze",
+    "o": "W dworze Wazów w Nieporęcie Jan Kazimierz dowiedział się, że został wybrany królem Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Niepor%C4%99t",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Dzwon z rymowanym napisem",
+    "o": "Na jednym z dzwonów w nieporęckim kościele widnieje napis: Krzyknęli chłopięta, Jan Kazimierz wyszedł jako król z Nieporęta.",
+    "src": "https://pl.wikipedia.org/wiki/Niepor%C4%99t",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "waves",
+    "t": "Kanał Królewski Zygmunta III",
+    "o": "Zygmunt III kazał zebrać wody z puszczy koło Nieporętu i tak powstał Kanał Królewski, w 1963 roku przebudowany w Kanał Żerański.",
+    "src": "https://pl.wikipedia.org/wiki/Niepor%C4%99t",
+    "kat": "historia"
+   }
+  ],
+  "1437063": [
+   {
+    "ic": "speaker-high",
+    "t": "Wytwórnia disco polo z Żuromina",
+    "o": "Omega Music, wytwórnia z Żuromina, w latach 1991-2000 wydawała płyty i kasety disco polo, a w latach 1995-1997 organizowała koncerty Gwiazd Disco Relax.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%BBuromin",
+    "kat": "kultura"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Bobry albo legendarny Żyrosław",
+    "o": "Nazwa Żuromin bywa wiązana z żeremiami bobrów na bagnistej puszczańskiej polanie lub z legendarnym założycielem osady Żyrosławem.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%BBuromin",
+    "kat": "legenda"
+   }
+  ],
+  "1438011": [
+   {
+    "ic": "factory",
+    "t": "Osada fabryczna jak z XIX wieku",
+    "o": "Żyrardowska osada fabryczna to jedyny w Europie zachowany w całości zespół urbanistyczny miasta przemysłowego z tego okresu. W 2012 roku uznano ją za Pomnik historii.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%BByrard%C3%B3w",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Miasto nazwane od Girarda",
+    "o": "Nazwa Żyrardów pochodzi od nazwiska Filipa de Girarda, wynalazcy maszyn do mechanicznego przędzenia lnu zainstalowanych w miejscowych zakładach.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%BByrard%C3%B3w",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Bliźniak katedry w Pradze",
+    "o": "Kościół Matki Bożej Pocieszenia to bliźniak katedry warszawsko-praskiej i katedry w Białymstoku. Witraże powstały w pracowni Józefa Mehoffera.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%BByrard%C3%B3w",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Blok Wałęsy w Żyrardowie",
+    "o": "W Żyrardowie kręcono sceny do filmu Wałęsa. Człowiek z nadziei. Osiedle Wschód udawało blok rodzinny Lecha Wałęsy.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%BByrard%C3%B3w",
+    "kat": "kultura"
+   }
+  ],
+  "1420011": [
+   {
+    "ic": "users",
+    "t": "Rodzinny dom Ben Guriona",
+    "o": "W Płońsku urodził się David Ben Gurion, pierwszy premier Izraela. Jego rodzinny dom przy placu 15 Sierpnia nazywany jest Bengurionówką.",
+    "src": "https://pl.wikipedia.org/wiki/P%C5%82o%C5%84sk",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "book-open",
+    "t": "Guwerner Henryk Sienkiewicz",
+    "o": "W latach 1865-1866 przyszły noblista Henryk Sienkiewicz pracował w okolicy Płońska jako guwerner.",
+    "src": "https://pl.wikipedia.org/wiki/P%C5%82o%C5%84sk",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Gród z czasów Chrobrego",
+    "o": "Badania archeologiczne wskazują, że pod koniec 997 roku ścięto drzewa na konstrukcję grodu w Płońsku, który powstał z inicjatywy Bolesława Chrobrego.",
+    "src": "https://pl.wikipedia.org/wiki/P%C5%82o%C5%84sk",
+    "kat": "historia"
+   }
+  ],
+  "1403021": [
+   {
+    "ic": "sparkle",
+    "t": "Miasto nazwane od biskupa",
+    "o": "Łaskarzew prawa miejskie otrzymał w 1418 roku od Władysława Jagiełły na prośbę biskupa Andrzeja Łaskarza i od jego nazwiska wziął nazwę.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%81askarzew",
+    "kat": "legenda"
+   },
+   {
+    "ic": "tree",
+    "t": "Wczasy sanacyjnych polityków",
+    "o": "W latach 20. XX wieku powstał tu ośrodek wypoczynkowy pracowników skarbowych. Pojawiali się w nim Adam Koc, Bogusław Miedziński, Ignacy Matuszewski i Janusz Jędrzejewicz.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%81askarzew",
+    "kat": "historia"
+   }
+  ],
+  "1404052": [
+   {
+    "ic": "shovel",
+    "t": "Ponad 500 stanowisk archeologicznych",
+    "o": "Na terenie gminy odkryto 527 stanowisk archeologicznych, a badania osad w Białce, Helenowie, Annopolu i Witoldowie miały znaczenie ogólnopolskie.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Szczawin_Ko%C5%9Bcielny",
+    "kat": "historia"
+   }
+  ],
+  "1406062": [
+   {
+    "ic": "book-open",
+    "t": "Filozofka z Jasieńca",
+    "o": "W Jasieńcu urodziła się w 1819 roku Eleonora Ziemięcka, filozofka.",
+    "src": "https://pl.wikipedia.org/wiki/Jasieniec_(powiat_gr%C3%B3jecki)",
+    "kat": "ludzie"
+   }
+  ],
+  "1406073": [
+   {
+    "ic": "map-pin",
+    "t": "Miasto kopców",
+    "o": "Nazwa Mogielnicy wywodzi się od kopcowatego, mogilastego terenu. Lokacja z 1317 roku czyni ją jednym z najstarszych miast lokowanych na Mazowszu.",
+    "src": "https://pl.wikipedia.org/wiki/Mogielnica",
+    "kat": "legenda"
+   }
+  ],
+  "1407053": [
+   {
+    "ic": "stamp",
+    "t": "Tu urodził się Zygmunt Stary",
+    "o": "W 1467 roku w kozienickim dworze królowa Elżbieta Rakuszanka urodziła przyszłego króla Zygmunta I Starego. Kolumna z 1518 roku to najstarszy pomnik świecki w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Kozienice",
+    "kat": "historia"
+   },
+   {
+    "ic": "crane",
+    "t": "Most łyżwowy pod Grunwald",
+    "o": "Pod kierunkiem mistrza Jarosława zbudowano w Kozienicach most łyżwowy. Po spławieniu do Czerwińska posłużył wojskom polskim do przeprawy w 1410 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kozienice",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Kozie nic, czyli legenda nazwy",
+    "o": "Według podania król chybił sarnę, a łowcy zawołali Kozie nic, skąd miała wziąć się nazwa Kozienic. Językoznawcy wywodzą ją z osobowej nazwy Kozina.",
+    "src": "https://pl.wikipedia.org/wiki/Kozienice",
+    "kat": "legenda"
+   }
   ]
  }
 }
