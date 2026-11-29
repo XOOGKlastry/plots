@@ -25510,6 +25510,677 @@
     "src": "https://pl.wikipedia.org/wiki/Radom",
     "kat": "gospodarka"
    }
+  ],
+  "1402011": [
+   {
+    "ic": "sparkle",
+    "t": "Pierwsze w Polsce prawo bartne",
+    "o": "W 1559 roku w Ciechanowie spisano prawo bartne jako samodzielny dokument. Było to pierwsze takie prawo w Polsce, obejmowało starostwa ciechanowskie i przasnyskie.",
+    "src": "https://pl.wikipedia.org/wiki/Ciechanów",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek książąt mazowieckich",
+    "o": "Pod koniec XIV wieku na mokradłach Łydyni książę Janusz I Starszy zaczął budować zamek. Do dziś stoją jego ruiny, a w mieście jest też Muzeum Szlachty Mazowieckiej.",
+    "src": "https://pl.wikipedia.org/wiki/Ciechanów",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "crane",
+    "t": "Stolica własnego województwa",
+    "o": "W latach 1975-1998 Ciechanów był stolicą własnego województwa, a w latach 60. dostał filie warszawskich fabryk, m.in. obrabiarek Avia.",
+    "src": "https://pl.wikipedia.org/wiki/Ciechanów",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "book-open",
+    "t": "Fałszywa lokacja z 1266 roku",
+    "o": "W latach 90. XX wieku ogłoszono tzw. rocznik ciechanowski, który miał potwierdzać lokację miasta w 1266 roku. Okazał się dwudziestowiecznym fałszerstwem.",
+    "src": "https://pl.wikipedia.org/wiki/Ciechanów",
+    "kat": "historia"
+   }
+  ],
+  "1408043": [
+   {
+    "ic": "castle-turret",
+    "t": "Gród z 1065 roku nad Narwią",
+    "o": "Serock wymieniono już w 1065 roku w tzw. falsyfikacie mogileńskim. Wczesnośredniowieczne grodzisko Barbarka należy do najstarszych grodów Mazowsza.",
+    "src": "https://pl.wikipedia.org/wiki/Serock",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Napoleońska twierdza",
+    "o": "W 1806 roku z rozkazu Napoleona zaczęto w Serocku wznosić fortyfikacje, a od 1807 miasto było twierdzą. Zachowały się z nich wały ziemne.",
+    "src": "https://pl.wikipedia.org/wiki/Serock",
+    "kat": "historia"
+   },
+   {
+    "ic": "waves",
+    "t": "Stolica żeglarzy z 4500 działkami",
+    "o": "Po spiętrzeniu Bugu i Narwi powstało tu Jezioro Zegrzyńskie. Serock to ośrodek sportów wodnych, w którym jest około 4500 działek rekreacyjnych.",
+    "src": "https://pl.wikipedia.org/wiki/Serock",
+    "kat": "natura"
+   },
+   {
+    "ic": "swimming-pool",
+    "t": "Plaża Zegrza i forty Ordon",
+    "o": "13 czerwca 1963 roku otwarto plażę w Zegrzu, która stała się celem weekendowych wyjazdów warszawiaków. W Zegrzu stoją też forty twierdzy, zwane Ordon i Karlinek.",
+    "src": "https://pl.wikipedia.org/wiki/Zegrze",
+    "kat": "historia"
+   }
+  ],
+  "1404043": [
+   {
+    "ic": "speaker-high",
+    "t": "Chopin w sannickim pałacu",
+    "o": "W 1828 roku w pałacu w Sannikach gościł Fryderyk Chopin. Dziś w pałacu działają ośrodek chopinowski i małe muzeum kompozytora.",
+    "src": "https://pl.wikipedia.org/wiki/Sanniki",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od wyrobu sań",
+    "o": "Nazwa Sannik pochodzi od wyrobu sań, które miejscowa ludność robiła dla książąt płockich. W 1462 roku zmarł tu książę Siemowit VI.",
+    "src": "https://pl.wikipedia.org/wiki/Sanniki",
+    "kat": "legenda"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Klapoki, czyli wycinanki wstęgowe",
+    "o": "Sanniki to stolica własnego regionu folklorystycznego. Znane są stąd wycinanki wstęgowe zwane klapokami, które pokazują głównie sceny weselne.",
+    "src": "https://pl.wikipedia.org/wiki/Sanniki",
+    "kat": "kultura"
+   }
+  ],
+  "1420113": [
+   {
+    "ic": "coins",
+    "t": "Ścibor z Sochocina",
+    "o": "W 1404 roku Sochocin kupił Ścibor z Sochocina, jeden z najwybitniejszych możnowładców średniowiecznego Mazowsza i marszałek dworu Janusza I Starszego.",
+    "src": "https://pl.wikipedia.org/wiki/Sochocin",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto bez praw przez 150 lat",
+    "o": "Sochocin dostał prawa miejskie w 1385 roku, stracił je w 1870, a odzyskał dopiero 1 stycznia 2021 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Sochocin",
+    "kat": "historia"
+   }
+  ],
+  "1409063": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Kazimierza Wielkiego nad Wisłą",
+    "o": "Zamek w Solcu wzniósł w XIV wieku Kazimierz Wielki, by strzec przeprawy przez Wisłę. W XVII wieku przebudował go Krzysztof Zbaraski, a potop szwedzki niemal go zniszczył.",
+    "src": "https://pl.wikipedia.org/wiki/Solec_nad_Wisłą",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "coins",
+    "t": "Miasto od soli",
+    "o": "Nazwa Solca łączona jest z handlem solą. Miejscowość wymieniono już w 1136 roku w bulli gnieźnieńskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Solec_nad_Wisłą",
+    "kat": "historia"
+   },
+   {
+    "ic": "house",
+    "t": "Komendaria z podcieniami",
+    "o": "Drewniana Komendaria z 1787 roku ma szczyt oparty na czterech kolumnach. Mieściły się w niej kolejno plebania, zajazd, karczma i szkoła.",
+    "src": "https://pl.wikipedia.org/wiki/Solec_nad_Wisłą",
+    "kat": "zabytki"
+   }
+  ],
+  "1412151": [
+   {
+    "ic": "castle-turret",
+    "t": "Dworek Milusin Piłsudskiego",
+    "o": "W 1923 roku w Sulejówku zbudowano dla Józefa Piłsudskiego dworek Milusin. Dziś jest on wpisany do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Sulejówek",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "stamp",
+    "t": "Kapitulacja Warszawy w szkole",
+    "o": "27 września 1939 roku gen. Tadeusz Kutrzeba parafował w sulejóweckiej szkole przy ul. Paderewskiego warunki kapitulacji Warszawy.",
+    "src": "https://pl.wikipedia.org/wiki/Sulejówek",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Miasto z kolejowej Cechówki",
+    "o": "Okolice stacji Miłosna zaczęły się rozwijać po otwarciu linii kolejowej w 1866 roku. Wokół niej powstało osiedle kolejarzy zwane Cechówką.",
+    "src": "https://pl.wikipedia.org/wiki/Sulejówek",
+    "kat": "transport"
+   }
+  ],
+  "1424043": [
+   {
+    "ic": "map-pin",
+    "t": "Najdłuższy w Europie brukowany rynek",
+    "o": "Pułtusk szczyci się najdłuższym w Europie brukowanym rynkiem. Ma on 380 metrów długości.",
+    "src": "https://pl.wikipedia.org/wiki/Pułtusk",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Kamienie z nieba w 1868 roku",
+    "o": "30 stycznia 1868 roku w okolicy Pułtuska spadł meteoryt. Jego największe okazy trafiły do British Museum w Londynie i Muzeum Ziemi PAN w Warszawie.",
+    "src": "https://pl.wikipedia.org/wiki/Pułtusk",
+    "kat": "natura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Bitwa z Napoleonem na Łuku Triumfalnym",
+    "o": "W 1806 roku pod Pułtuskiem Napoleon walczył z Rosjanami. Bitwę upamiętniono na Łuku Triumfalnym w Paryżu.",
+    "src": "https://pl.wikipedia.org/wiki/Pułtusk",
+    "kat": "historia"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Jezuickie kolegium z 1566 roku",
+    "o": "W Pułtusku w 1566 roku powstało jezuickie kolegium, jedna z największych szkół w ówczesnej Rzeczypospolitej. Miasto przez wieki było własnością biskupów płockich.",
+    "src": "https://pl.wikipedia.org/wiki/Pułtusk",
+    "kat": "historia"
+   }
+  ],
+  "1433011": [
+   {
+    "ic": "book-open",
+    "t": "Kolebka braci polskich",
+    "o": "W 1565 roku Węgrów stał się kolebką ruchu braci polskich. Miasto było ważnym ośrodkiem reformacji, z własną drukarnią i szkołą ewangelicką.",
+    "src": "https://pl.wikipedia.org/wiki/Węgrów",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Miasto kilku wyznań",
+    "o": "Dzięki Radziwiłłom Węgrów stał się ośrodkiem kalwinizmu, a później także luteranizmu dla Podlasia i Mazowsza. Przeniesiono tu parafię luterańską z Warszawy.",
+    "src": "https://pl.wikipedia.org/wiki/Węgrów",
+    "kat": "historia"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Festiwal Obrzędów Weselnych",
+    "o": "Od 1997 do 2014 roku w Węgrowie odbywał się Festiwal Obrzędów Weselnych. Później zastąpiła go impreza Kraina Mistrza Twardowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Węgrów",
+    "kat": "kultura"
+   }
+  ],
+  "1425033": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek biskupów krakowskich",
+    "o": "Około 1340 roku biskup Jan Grot wzniósł w Iłży z miejscowego kamienia zamek. Gościli tam królowie, a Władysław IV spotkał tu pierwszy raz narzeczoną Cecylię Renatę.",
+    "src": "https://pl.wikipedia.org/wiki/Iłża",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Garnki z Iłży dla Krakowa",
+    "o": "Od XV wieku Iłża słynęła z ceramiki. W latach 1615-1619 miejscowi kupcy dostarczyli krakowskim kupcom 312 transportów garnków.",
+    "src": "https://pl.wikipedia.org/wiki/Iłża",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Baraban na osiem osób",
+    "o": "W Iłży od kilku wieków bije się w wielki baraban, na którym gra jednocześnie ośmiu mężczyzn. Chodzą z nim po mieście od północy Wielkiej Soboty do rezurekcji.",
+    "src": "https://pl.wikipedia.org/wiki/Iłża",
+    "kat": "kultura"
+   }
+  ],
+  "1401013": [
+   {
+    "ic": "sparkle",
+    "t": "Trakt krakowski przez Brzegi",
+    "o": "W XIX wieku Białobrzegi rosły dzięki traktowi krakowskiemu, który zaprojektował inż. Teodor Urbański. Miasto dostało prawa miejskie w 1540 roku od Zygmunta Starego.",
+    "src": "https://pl.wikipedia.org/wiki/Białobrzegi",
+    "kat": "transport"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto bez praw przez 89 lat",
+    "o": "Białobrzegi straciły prawa miejskie w 1869 roku, a odzyskały dopiero w 1958. W powstaniu styczniowym działał tu m.in. oddział płk. Dionizego Czachowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Białobrzegi",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Ławeczka Jeremiego Przybory",
+    "o": "W Białobrzegach stoi ławeczka Jeremiego Przybory.",
+    "src": "https://pl.wikipedia.org/wiki/Białobrzegi",
+    "kat": "kultura"
+   }
+  ],
+  "1401063": [
+   {
+    "ic": "heart",
+    "t": "Miasto błogosławionego",
+    "o": "W Wyśmierzycach urodził się w 1889 roku błogosławiony ks. Franciszek Rosłaniec, dziś patron miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Wyśmierzyce",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto z 1338 roku",
+    "o": "Wyśmierzyce dostały prawa miejskie 12 grudnia 1338 roku. Nazwa pochodzi od imienia Wyszemir, a w 1657 roku miasto zniszczył Jerzy II Rakoczy.",
+    "src": "https://pl.wikipedia.org/wiki/Wyśmierzyce",
+    "kat": "historia"
+   }
+  ],
+  "1412093": [
+   {
+    "ic": "castle-turret",
+    "t": "Trzy bitwy pod Kałuszynem",
+    "o": "W 1831 roku pod Kałuszynem stoczono trzy bitwy powstania listopadowego, a w 1939 roku walczyła tu 1 Dywizja Piechoty Legionów.",
+    "src": "https://pl.wikipedia.org/wiki/Kałuszyn",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Miasto żydowskie",
+    "o": "W 1827 roku Żydzi stanowili 80 procent mieszkańców Kałuszyna, a w 1913 było ich ponad 8 tysięcy.",
+    "src": "https://pl.wikipedia.org/wiki/Kałuszyn",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Oberża, w której gościł Napoleon",
+    "o": "Zachowały się tu dawne koszary królewskie zwane oberżą, w których gościł Napoleon Bonaparte.",
+    "src": "https://pl.wikipedia.org/wiki/Kałuszyn",
+    "kat": "zabytki"
+   }
+  ],
+  "1412073": [
+   {
+    "ic": "house",
+    "t": "Miasto-ogród z willami",
+    "o": "Halinów powstał z parcelacji majątków jako letniskowy projekt willowy z lat 1895-1933, wzorowany na miastach-ogrodach Konstancina, Otwocka i Podkowy Leśnej.",
+    "src": "https://pl.wikipedia.org/wiki/Halinów",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Letnisko przy kolei",
+    "o": "Parcelację traktowano jako atut kolei warszawsko-terespolskiej, a w centrum wciąż stoją drewniane domy letniskowe z przełomu XIX i XX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Halinów",
+    "kat": "transport"
+   }
+  ],
+  "1436013": [
+   {
+    "ic": "castle-turret",
+    "t": "Miasto Marcina Kazanowskiego",
+    "o": "Kazanów założył na gruntach wsi Miechów Marcin Kazanowski, a przywilej z prawami magdeburskimi dał mu Zygmunt August w 1566 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kazanów",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto na 300 mieszkańców",
+    "o": "Przez wieki Kazanów był bardzo małym miastem. W XVIII wieku mieszkało tu tylko 226 osób, a w 1870 roku miasto straciło prawa miejskie.",
+    "src": "https://pl.wikipedia.org/wiki/Kazanów",
+    "kat": "historia"
+   }
+  ],
+  "1432053": [
+   {
+    "ic": "sparkle",
+    "t": "Mennonici nad Wisłą",
+    "o": "Od XV-XVI wieku nad Wisłą w okolicach Łomianek osiedlali się mennonici. Przed wojną wieś zamieszkiwali Polacy, Niemcy i Żydzi.",
+    "src": "https://pl.wikipedia.org/wiki/Łomianki",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Prochownia generała Brühla",
+    "o": "W XVIII wieku w Łomiankach istniała prochownia założona przez generała Alojzego Fryderyka von Brühla.",
+    "src": "https://pl.wikipedia.org/wiki/Łomianki",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto od 1989 roku",
+    "o": "Łomianki powstały jako miasto 1 stycznia 1989 roku z obszarów sześciu wsi. Nazwa pochodzi od słów łominy, łomna, oznaczających miejsca z naniesionymi przez rzekę drzewami.",
+    "src": "https://pl.wikipedia.org/wiki/Łomianki",
+    "kat": "legenda"
+   }
+  ],
+  "1438042": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Radziejowskich i Kubickiego",
+    "o": "Obok klasycystycznego pałacu w Radziejowicach stała w XV wieku wieża mieszkalna rodu Radziejowskich. Obecną postać pałac dostał na przełomie XVIII i XIX wieku według projektu Jakuba Kubickiego.",
+    "src": "https://pl.wikipedia.org/wiki/Zespół_pałacowo-parkowy_w_Radziejowicach",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "books",
+    "t": "Dom pracy twórczej",
+    "o": "Od 1965 roku pałac w Radziejowicach jest domem pracy twórczej dla twórców kultury. Mieści też sale muzealne i galerię wystaw czasowych.",
+    "src": "https://pl.wikipedia.org/wiki/Zespół_pałacowo-parkowy_w_Radziejowicach",
+    "kat": "kultura"
+   }
+  ],
+  "1425052": [
+   {
+    "ic": "book-open",
+    "t": "Kalwiński Jedlińsk ze Szkotami",
+    "o": "W latach 1560-1630 Jedlińsk był ważnym ośrodkiem kalwinizmu z własnym zborem i szkołą, która konkurowała z Akademią Rakowską. Osiedliło się tu wtedy wielu Szkotów.",
+    "src": "https://pl.wikipedia.org/wiki/Jedlińsk",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Nazwa od jodeł",
+    "o": "Nazwa Jedlińska wywodzi się od licznych jodeł, które otaczały średniowieczną osadę. Miasto lokowano w 1530 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Jedlińsk",
+    "kat": "legenda"
+   }
+  ],
+  "1416072": [
+   {
+    "ic": "users",
+    "t": "Kurpie sprowadzeni przez biskupów",
+    "o": "W XVIII wieku biskupi płoccy sprowadzili do wyludnionej Grabownicy Kurpiów z Puszczy Zielonej. Ludwik Krzywicki nazwał wieś wprost kurpiowską.",
+    "src": "https://pl.wikipedia.org/wiki/Stara_Grabownica",
+    "kat": "historia"
+   }
+  ],
+  "1410052": [
+   {
+    "ic": "sparkle",
+    "t": "Rakieta V-2 z bagien pod Sarnakami",
+    "o": "Wiosną 1944 roku niewybuch rakiety V-2 utkwił w mokradłach koło Klimczyc. Żołnierze AK ją zdemontowali i dostarczyli do Londynu, a w Sarnakach stoi dziś pomnik z makietą pocisku.",
+    "src": "https://pl.wikipedia.org/wiki/Sarnaki",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto z kwadratowym rynkiem",
+    "o": "Sarnaki miały prawa miejskie od 1754 do 1870 roku. O dawnej roli świadczy kwadratowy rynek, na którym organizowano sześć jarmarków rocznie.",
+    "src": "https://pl.wikipedia.org/wiki/Sarnaki",
+    "kat": "historia"
+   }
+  ],
+  "1413072": [
+   {
+    "ic": "castle-turret",
+    "t": "Gród z przełomu IX i X wieku",
+    "o": "Pierwszy gród w Szreńsku powstał na rozlewisku Mławki i Szronki na przełomie IX i X wieku. Szreńsk jest stolicą historycznej krainy ziemi zawkrzeńskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Szreńsk",
+    "kat": "historia"
+   }
+  ],
+  "1417072": [
+   {
+    "ic": "coins",
+    "t": "Osada targowa biskupów poznańskich",
+    "o": "Sobienie-Jeziory od XIII wieku były osadą targową biskupów poznańskich na szlaku z Mazowsza na Ruś. W 1244 roku wymienił je książę Konrad I.",
+    "src": "https://pl.wikipedia.org/wiki/Sobienie-Jeziory",
+    "kat": "historia"
+   }
+  ],
+  "1417052": [
+   {
+    "ic": "sparkle",
+    "t": "Prążkowane tkaniny ze staciw",
+    "o": "Okolice Kołbieli słyną z odrębnej kultury ludowej. Na przenośnych warsztatach zwanych staciwami powstają lniano-wełniane tkaniny w drobne kolorowe prążki.",
+    "src": "https://pl.wikipedia.org/wiki/Kołbiel_(gmina)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Zamoyskich",
+    "o": "W 1806 roku Kołbiel nabyli Zamoyscy, którzy ożywili miejscowość. Kołbiel miała prawa miejskie od 1532 do 1869 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kołbiel",
+    "kat": "historia"
+   }
+  ],
+  "1413042": [
+   {
+    "ic": "castle-turret",
+    "t": "Gniazdo Radzanowskich z zamkiem na rozlewisku",
+    "o": "Radzanów był gniazdem rodu Radzanowskich, a w 1400 roku dostał prawa miejskie. Na rozlewisku Wkry stał murowany zamek z fosą, zniszczony w XVII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Radzanów_(powiat_mławski)",
+    "kat": "historia"
+   }
+  ],
+  "1401022": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac z parkiem Kronenberga",
+    "o": "W Rykałach stoi pałac z pierwszej połowy XIX wieku, otoczony parkiem zaprojektowanym przez Waleriana Kronenberga.",
+    "src": "https://pl.wikipedia.org/wiki/Rykały",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Przybyszew, miasto duchowne",
+    "o": "Przybyszew był miastem duchownym z lokacją przed 1396 rokiem. Prawa miejskie utracił w 1869 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Przybyszew_(województwo_mazowieckie)",
+    "kat": "historia"
+   }
+  ],
+  "1436032": [
+   {
+    "ic": "church",
+    "t": "Kaplica Lenkiewiczów w Grabowie",
+    "o": "W Grabowie nad Wisłą stoi zabytkowa kaplica św. Zofii, nekropolia rodziny Lenkiewiczów. Wieś powstała w 1425 roku, a w parku są liczne dęby-pomniki przyrody.",
+    "src": "https://pl.wikipedia.org/wiki/Grabów_nad_Wisłą",
+    "kat": "zabytki"
+   }
+  ],
+  "1402022": [
+   {
+    "ic": "barbell",
+    "t": "Mistrz olimpijski z Nużewa",
+    "o": "Z Nużewa pochodził sztangista, mistrz olimpijski Ireneusz Paliński.",
+    "src": "https://pl.wikipedia.org/wiki/Nużewo",
+    "kat": "sport"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościółek z 1644 roku",
+    "o": "W Chotumiu stoi drewniany kościółek, który prawdopodobnie powstał w 1644 roku jako kaplica dworska. Wewnątrz ma polichromię ornamentalną i barokowy ołtarz.",
+    "src": "https://pl.wikipedia.org/wiki/Chotum",
+    "kat": "zabytki"
+   }
+  ],
+  "1419092": [
+   {
+    "ic": "factory",
+    "t": "Cukrownia nad Wisłą",
+    "o": "Od 1845 do początku XX wieku w Nowym Duninowie działała duża cukrownia. Dziś jest tu port rzeczny na Wiśle.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Duninów",
+    "kat": "gospodarka"
+   }
+  ],
+  "1401042": [
+   {
+    "ic": "castle-turret",
+    "t": "Kościół na dawnym grodzisku",
+    "o": "We wsi Stara Błotnica w średniowieczu stało grodzisko, a dziś w tym miejscu stoi kościół parafialny z XVIII wieku. Wtedy wiódł tędy szlak handlowy z Radomia ku Ciechanowowi.",
+    "src": "https://pl.wikipedia.org/wiki/Stara_Błotnica",
+    "kat": "historia"
+   }
+  ],
+  "1407012": [
+   {
+    "ic": "map-pin",
+    "t": "Rambertów i Garbatka",
+    "o": "Do XV wieku na obszarze Garbatki-Letniska istniały dwie osady, Garbatka i Rambertów. O Rambertowie wspomina przywilej księcia Bolesława Wstydliwego z 1252 roku dla klasztoru sieciechowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Garbatka-Letnisko",
+    "kat": "historia"
+   }
+  ],
+  "1426012": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od Domana",
+    "o": "Nazwa Domanic pochodzi prawdopodobnie od imienia założyciela, Domana. Wieś królewską lokowano przed 1548 rokiem.",
+    "src": "https://pl.wikipedia.org/wiki/Domanice_(województwo_mazowieckie)",
+    "kat": "legenda"
+   }
+  ],
+  "1415052": [
+   {
+    "ic": "mask-happy",
+    "t": "Muzeum Kurpiowskie we wsi Wach",
+    "o": "We wsi Wach od 2009 roku działa prywatne Muzeum Kurpiowskie Laury i Zdzisława Bziukiewiczów. Miejscowa legenda wyprowadza nazwę wsi od Wachula, który osiedlił się tu w XVII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Wach_(województwo_mazowieckie)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Fabryka guzików z rogu i masy perłowej",
+    "o": "W 1886 roku w Kadzidle dzięki staraniom Krasińskich powstała fabryczka guzików z rogu, kości i masy perłowej.",
+    "src": "https://pl.wikipedia.org/wiki/Kadzidło_(województwo_mazowieckie)",
+    "kat": "gospodarka"
+   }
+  ],
+  "1415072": [
+   {
+    "ic": "leaf",
+    "t": "Bagna Serafińskie po jeziorze Krusko",
+    "o": "W gminie Łyse zachował się duży kompleks Bagien Serafińskich, pozostałość po jeziorze Krusko. W średniowieczu stał nad nim dwór myśliwski książąt mazowieckich, dziś jest tu rezerwat.",
+    "src": "https://pl.wikipedia.org/wiki/Łyse_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Serafin z wyschniętym jeziorem",
+    "o": "Okolica Serafina została zmeliorowana, przez co wyschło jezioro Serafin. Dziś jest tu rezerwat Torfowisko Serafin, a urodził się tu Alfred Ostroróg, kawaler Virtuti Militari.",
+    "src": "https://pl.wikipedia.org/wiki/Serafin_(wieś)",
+    "kat": "natura"
+   }
+  ],
+  "1415012": [
+   {
+    "ic": "sparkle",
+    "t": "Papier czerpany ze znakami wodnymi",
+    "o": "W latach 1840-1914 w Brodowych Łąkach działał młyn papierniczy, który produkował papier czerpany ze znakami wodnymi.",
+    "src": "https://pl.wikipedia.org/wiki/Brodowe_Łąki",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Kopalnia bursztynu w Adamczysze",
+    "o": "Od 1816 roku w Adamczysze działała kopalnia bursztynu. W końcu XIX wieku była tu też smolarnia.",
+    "src": "https://pl.wikipedia.org/wiki/Adamczycha",
+    "kat": "gospodarka"
+   }
+  ],
+  "1415042": [
+   {
+    "ic": "book-open",
+    "t": "Pierwsza szkoła w powiecie",
+    "o": "W Goworowie w 1463 roku wzmiankowano szkołę przyparafialną. Jest to pierwsza wzmianka o takiej szkole w powiecie.",
+    "src": "https://pl.wikipedia.org/wiki/Goworowo_(powiat_ostrołęcki)",
+    "kat": "historia"
+   }
+  ],
+  "1423012": [
+   {
+    "ic": "factory",
+    "t": "Pionier hutnictwa w Rzucowie",
+    "o": "W 1837 roku majątek Rzuców kupił Wojciech Krygier, pionier przemysłu metalurgicznego. Zbudował tu pierwszą w Królestwie Polskim walcownię blachy, drutarnię i gwoździarnię.",
+    "src": "https://pl.wikipedia.org/wiki/Rzuców",
+    "kat": "gospodarka"
+   }
+  ],
+  "1430012": [
+   {
+    "ic": "factory",
+    "t": "Zabytkowa huta żelaza",
+    "o": "W Chlewiskach stoi zabytkowa huta żelaza z instalacją gichtociągową oraz zabytkowy dwór. Kościół św. Stanisława wzniesiono w latach 1511-1512.",
+    "src": "https://pl.wikipedia.org/wiki/Chlewiska_(powiat_szydłowiecki)",
+    "kat": "zabytki"
+   }
+  ],
+  "1423082": [
+   {
+    "ic": "sparkle",
+    "t": "Rycerz, który powalił mistrza krzyżackiego",
+    "o": "Ze Skrzynnem wiąże się rycerz Mszczuj ze Skrzynna, wsławiony w bitwie pod Grunwaldem powaleniem Wielkiego Mistrza Ulricha von Jungingen. Skrzynno miało prawa miejskie w latach 1308-1870.",
+    "src": "https://pl.wikipedia.org/wiki/Skrzynno_(województwo_mazowieckie)",
+    "kat": "legenda"
+   }
+  ],
+  "1403112": [
+   {
+    "ic": "map-pin",
+    "t": "Obozowiska sprzed 6 tysięcy lat",
+    "o": "W Godziszu około 6 tys. lat temu nad Okrzejką stały czasowe obozowiska myśliwskie. Znaleziono tu narzędzia krzemienne i pozostałości obróbki krzemienia.",
+    "src": "https://pl.wikipedia.org/wiki/Godzisz_(powiat_garwoliński)",
+    "kat": "historia"
+   }
+  ],
+  "1403122": [
+   {
+    "ic": "book-open",
+    "t": "Tabliczki z Podebłocia",
+    "o": "W Podebłociu odkryto trzy gliniane tabliczki ze znakami z przełomu VIII i IX wieku. To najstarsze wczesnośredniowieczne zabytki pisma na ziemiach polskich.",
+    "src": "https://pl.wikipedia.org/wiki/Podebłocie",
+    "kat": "historia"
+   }
+  ],
+  "1420102": [
+   {
+    "ic": "castle-turret",
+    "t": "Potyczka powstania styczniowego w Uniecku",
+    "o": "28 stycznia 1863 roku w Uniecku doszło do przegranej przez Polaków potyczki powstania styczniowego.",
+    "src": "https://pl.wikipedia.org/wiki/Unieck",
+    "kat": "historia"
+   }
+  ],
+  "1401032": [
+   {
+    "ic": "castle-turret",
+    "t": "Ratoszyn przy grodzie w Radzanowie",
+    "o": "Ratoszyn powstał jako jedna z osad otaczających gród w Radzanowie, a nazwa pochodzi od Ratosza, protoplasty rodu Ratoszyńskich.",
+    "src": "https://pl.wikipedia.org/wiki/Ratoszyn",
+    "kat": "historia"
+   }
+  ],
+  "1402082": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac generała w Koziczynie",
+    "o": "Koziczyn podarowano awansowanemu generałowi pułkownikowi Arbeitsdienstu Wiesemannowi, który osiadł tu w pałacu.",
+    "src": "https://pl.wikipedia.org/wiki/Koziczyn_(województwo_mazowieckie)",
+    "kat": "historia"
+   }
+  ],
+  "1408052": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Poniatowskiego w Górze",
+    "o": "W Górze koło Wieliszewa stał około 1780 roku pałac Stanisława Zawadzkiego, letnia rezydencja Stanisława Poniatowskiego. Gościli w nim Ignacy Krasicki, Stanisław Trembecki i Józef Wybicki, a dziś są po nim ruiny.",
+    "src": "https://pl.wikipedia.org/wiki/Wieliszew_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "1409012": [
+   {
+    "ic": "shovel",
+    "t": "Partyzanci pod Chotczą",
+    "o": "W sierpniu 1942 roku w rejonie Chotczy zaczął działać oddział partyzancki Gwardii Ludowej, liczący około 120 osób. W 1944 roku po potyczce pod Chotczą oddziały Armii Ludowej przebiły się przez front.",
+    "src": "https://pl.wikipedia.org/wiki/Chotcza-Józefów",
+    "kat": "historia"
+   }
+  ],
+  "1434102": [
+   {
+    "ic": "house",
+    "t": "Dworek prababki Norwida",
+    "o": "W Strachówce stoi odbudowany dworek z pierwszej połowy XIX wieku, który należał do Hilarii Sobieskiej, prababki Cypriana Kamila Norwida.",
+    "src": "https://pl.wikipedia.org/wiki/Strachówka",
+    "kat": "ludzie"
+   }
   ]
  }
 }
