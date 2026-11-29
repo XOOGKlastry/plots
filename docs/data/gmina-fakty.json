@@ -182,40 +182,34 @@
   ],
   "2469011": [
    {
-    "ic": "house",
-    "t": "Nikiszowiec",
-    "o": "Zabytkowe osiedle robotnicze z czerwonej cegły jest Pomnikiem Historii i częstym planem filmowym.",
-    "src": "https://pl.wikipedia.org/wiki/Nikiszowiec"
-   },
-   {
-    "ic": "sparkle",
+    "ic": "buildings",
     "t": "Spodek",
-    "o": "Halę Spodek w kształcie latającego talerza otwarto w 1971 r.",
+    "o": "Hala Spodek otwarta w 1971 roku zawdzięcza nazwę kształtowi przypominającemu latający spodek z powieści science fiction.",
     "src": "https://pl.wikipedia.org/wiki/Spodek_(hala_widowiskowa)"
    },
    {
     "ic": "speaker-high",
-    "t": "Miasto muzyki UNESCO",
-    "o": "Katowice należą do Sieci Miast Kreatywnych UNESCO w dziedzinie muzyki.",
+    "t": "Filharmonia na kopalni",
+    "o": "Siedzibę Narodowej Orkiestry Symfonicznej Polskiego Radia zbudowano na terenach po kopalni Katowice.",
+    "src": "https://pl.wikipedia.org/wiki/Siedziba_Narodowej_Orkiestry_Symfonicznej_Polskiego_Radia_w_Katowicach"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Nikiszowiec u Kutza",
+    "o": "W Nikiszowcu, pomniku historii od 2011 roku, rozgrywają się filmy Kazimierza Kutza Sól ziemi czarnej i Perła w koronie.",
+    "src": "https://pl.wikipedia.org/wiki/Nikiszowiec"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Stalinogród",
+    "o": "W latach 1953-1956 Katowice nosiły nazwę Stalinogród.",
     "src": "https://pl.wikipedia.org/wiki/Katowice"
    },
    {
-    "ic": "calendar-dots",
-    "t": "Katowice jako Stalinogród",
-    "o": "W latach 1953–1956 miasto nosiło nazwę Stalinogród.",
-    "src": "https://pl.wikipedia.org/wiki/Katowice"
-   },
-   {
-    "ic": "house",
-    "t": "Superjednostka",
-    "o": "Blok Superjednostka mieści 764 mieszkania i jest jednym z największych budynków tego typu w Polsce.",
-    "src": "https://pl.wikipedia.org/wiki/Superjednostka"
-   },
-   {
-    "ic": "film-slate",
-    "t": "Filmy Kutza",
-    "o": "Nikiszowiec zagrał w filmie Kazimierza Kutza Paciorki jednego różańca.",
-    "src": "https://pl.wikipedia.org/wiki/Paciorki_jednego_różańca"
+    "ic": "book-open",
+    "t": "Muzeum pod ziemią",
+    "o": "Muzeum Śląskie zaprojektowano tak, by większość przestrzeni znalazła się pod ziemią, na terenie dawnej kopalni Katowice.",
+    "src": "https://pl.wikipedia.org/wiki/Muzeum_Śląskie_w_Katowicach"
    }
   ],
   "2661011": [
@@ -2670,6 +2664,512 @@
     "t": "Wincenty Kraiński",
     "o": "W Mierzęcicach urodził się pisarz i uczestnik powstania listopadowego Wincenty Kraiński.",
     "src": "https://pl.wikipedia.org/wiki/Mierzęcice"
+   }
+  ],
+  "2413072": [
+   {
+    "ic": "castle-turret",
+    "t": "Śląski Mały Wersal",
+    "o": "W Świerklańcu Guido Henckel von Donnersmarck wzniósł w latach 1868-1875 pałac zwany Małym Wersalem dla żony Blanki de Païva; spłonął w 1945 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Świerklaniec"
+   },
+   {
+    "ic": "park",
+    "t": "Pałac Kawalera i mauzoleum",
+    "o": "Z dawnej rezydencji Donnersmarcków przetrwały park, Pałac Kawalera oraz kościół Dobrego Pasterza z mauzoleum.",
+    "src": "https://pl.wikipedia.org/wiki/Świerklaniec"
+   },
+   {
+    "ic": "waves",
+    "t": "Zbiornik z wojskowym planem",
+    "o": "Zalew Kozłowa Góra zbudowano w latach 1935-1939 także po to, by w razie wojny zalać dolinę Brynicy przed Obszarem Warownym Śląsk.",
+    "src": "https://pl.wikipedia.org/wiki/Kozłowa_Góra_(zbiornik)"
+   }
+  ],
+  "2406013": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od nakrycia głowy",
+    "o": "Nazwa Kłobucka pochodzi od kłobuka, czyli nakrycia głowy, które według podania znaleziono w miejscu zakładanej osady i umieszczono w herbie.",
+    "src": "https://pl.wikipedia.org/wiki/Kłobuck"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z 1144 roku",
+    "o": "Według Długosza kościół św. Marcina i Małgorzaty ufundował w 1144 roku Piotr Włostowic, a klasztor kanoników regularnych założył tu Jan Długosz.",
+    "src": "https://pl.wikipedia.org/wiki/Kłobuck"
+   }
+  ],
+  "2416093": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Bąkowiec w Morsku",
+    "o": "Między Morskiem a Podlesicami stoją ruiny zamku zwanego w średniowieczu Bąkowcem, wzmiankowanego po raz pierwszy w 1389 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Morsko_(województwo_śląskie)"
+   },
+   {
+    "ic": "mountains",
+    "t": "Skały Rzędkowickie",
+    "o": "Skały Rzędkowickie to jeden z najpopularniejszych rejonów wspinaczkowych Jury, wspinano się tu już w latach 50. XX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Skały_Rzędkowickie"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto po 153 latach",
+    "o": "Włodowice straciły prawa miejskie w 1870 roku i odzyskały je dopiero 1 stycznia 2023 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Włodowice"
+   }
+  ],
+  "2404042": [
+   {
+    "ic": "factory",
+    "t": "Wieś na rudzie żelaza",
+    "o": "Kamienica Polska leży w Częstochowskim Obszarze Rudonośnym: w XVII wieku działała tu kuźnica, a w 1836 roku uruchomiono kopalnię rud żelaza.",
+    "src": "https://pl.wikipedia.org/wiki/Kamienica_Polska"
+   }
+  ],
+  "2465011": [
+   {
+    "ic": "factory",
+    "t": "Huta Katowice nie w Katowicach",
+    "o": "Największy i najnowocześniejszy kombinat metalurgiczny PRL, Hutę Katowice, zbudowano w latach 70. w Dąbrowie Górniczej z inicjatywy Edwarda Gierka.",
+    "src": "https://pl.wikipedia.org/wiki/Huta_Katowice"
+   },
+   {
+    "ic": "waves",
+    "t": "Pogorie z wyrobisk",
+    "o": "Zbiorniki Pogoria to zalane wyrobiska po piasku, dziś popularne kąpieliska.",
+    "src": "https://pl.wikipedia.org/wiki/Zbiorniki_Pogoria"
+   },
+   {
+    "ic": "leaf",
+    "t": "Polska pustynia",
+    "o": "Pustynia Błędowska, największy obszar lotnych piasków w Polsce, zaczyna się w dzielnicy Błędów Dąbrowy Górniczej.",
+    "src": "https://pl.wikipedia.org/wiki/Pustynia_Błędowska"
+   },
+   {
+    "ic": "shovel",
+    "t": "Kopalnia Reden z 1796 roku",
+    "o": "Już w 1796 roku Prusacy zaczęli budować tu odkrywkową kopalnię węgla Reden, od której wzięła nazwę robotnicza kolonia.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbrowa_Górnicza"
+   }
+  ],
+  "2402052": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek w Grodźcu",
+    "o": "Ród Grodzieckich zbudował w Grodźcu w latach 1542-1580 gotycko-renesansowy zamek.",
+    "src": "https://pl.wikipedia.org/wiki/Grodziec_(województwo_śląskie)"
+   }
+  ],
+  "2467011": [
+   {
+    "ic": "drop",
+    "t": "Uzdrowisko z poszukiwań węgla",
+    "o": "Solankę jodowo-bromową odkryto tu w 1859 roku podczas wierceń za węglem i przez ponad sto lat działało uzdrowisko.",
+    "src": "https://pl.wikipedia.org/wiki/Jastrzębie-Zdrój"
+   },
+   {
+    "ic": "shovel",
+    "t": "Z kurortu w miasto górnicze",
+    "o": "Odkrycie dużych złóż węgla w latach 50. XX wieku zmieniło uzdrowisko w ośrodek miejski i przemysłowy.",
+    "src": "https://pl.wikipedia.org/wiki/Jastrzębie-Zdrój"
+   },
+   {
+    "ic": "users-three",
+    "t": "Porozumienie jastrzębskie",
+    "o": "3 września 1980 roku przy kopalni Manifest Lipcowy podpisano porozumienie jastrzębskie strajkujących z komisją rządową.",
+    "src": "https://pl.wikipedia.org/wiki/Porozumienia_jastrzębskie"
+   },
+   {
+    "ic": "barbell",
+    "t": "Siatkarze w finale Ligi Mistrzów",
+    "o": "Jastrzębski klub siatkarski był czterokrotnym mistrzem Polski i dwukrotnym finalistą Ligi Mistrzów.",
+    "src": "https://pl.wikipedia.org/wiki/Jastrzębski_Węgiel"
+   }
+  ],
+  "2407022": [
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z 1611 roku",
+    "o": "W 1611 roku postawiono w Boronowie drewniany kościół, dziś na Szlaku Architektury Drewnianej.",
+    "src": "https://pl.wikipedia.org/wiki/Boronów"
+   },
+   {
+    "ic": "tree",
+    "t": "Rezerwat Rajchowa Góra",
+    "o": "Na terenie gminy leży rezerwat Rajchowa Góra i wiele pomników przyrody, głównie dębów.",
+    "src": "https://pl.wikipedia.org/wiki/Boronów_(gmina)"
+   }
+  ],
+  "2404123": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Kazimierza Wielkiego",
+    "o": "Zamek w Olsztynie rozbudował w XIV wieku Kazimierz Wielki; przetrwały m.in. cylindryczna wieża i wieża Starościańska.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Olsztynie_(województwo_śląskie)"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Śmierć głodowa Borkowica",
+    "o": "Według tradycji w olsztyńskim zamku więziono wojewodę Maćka Borkowica, skazanego przez króla na śmierć głodową.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Olsztynie_(województwo_śląskie)"
+   },
+   {
+    "ic": "mountains",
+    "t": "Jaskinie Sokolich Gór",
+    "o": "Rezerwat Sokole Góry kryje liczne jaskinie, m.in. Olsztyńską i Studnisko, gdzie zimują nietoperze.",
+    "src": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Sokole_Góry"
+   }
+  ],
+  "2408011": [
+   {
+    "ic": "lightning",
+    "t": "Najpotężniejsza w Polsce",
+    "o": "Elektrownia Łaziska powstała w 1917 roku przy fabryce karbidu księcia pszczyńskiego, a w 1929 roku stała się największą w kraju.",
+    "src": "https://pl.wikipedia.org/wiki/Elektrownia_Łaziska"
+   }
+  ],
+  "2411072": [
+   {
+    "ic": "church",
+    "t": "Drewniany kościół Świętego Krzyża",
+    "o": "W Pietrowicach Wielkich stoi drewniany, kryty gontem kościół pątniczy Świętego Krzyża z 1667 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Pietrowice_Wielkie"
+   }
+  ],
+  "2405021": [
+   {
+    "ic": "clock",
+    "t": "Miasto z XIII wieku",
+    "o": "Pyskowice prawdopodobnie otrzymały prawa miejskie około 1260 roku, a po zniszczeniach 1945 roku odbudowano je według XIII-wiecznego planu.",
+    "src": "https://pl.wikipedia.org/wiki/Pyskowice"
+   }
+  ],
+  "2417102": [
+   {
+    "ic": "sparkle",
+    "t": "Skąd nazwa Radziechowy",
+    "o": "Według podania zmarłych radzi tu byli chować, bo parafia była najstarsza po żywieckiej, choć bardziej prawdopodobne jest pochodzenie od imienia Radziesz.",
+    "src": "https://pl.wikipedia.org/wiki/Radziechowy"
+   },
+   {
+    "ic": "wind",
+    "t": "Szkółka paralotniarzy",
+    "o": "Na zboczach Matyski i Kopy Radziechowskiej swoje pierwsze kroki stawiają paralotniarze.",
+    "src": "https://pl.wikipedia.org/wiki/Radziechowy"
+   }
+  ],
+  "2403103": [
+   {
+    "ic": "church",
+    "t": "Miasto św. Jana Sarkandra",
+    "o": "W Skoczowie urodził się w 1576 roku św. Jan Sarkander, patron Moraw i Śląska, kanonizowany w 1995 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Jan_Sarkander"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Papieski krzyż na Kaplicówce",
+    "o": "Na Kaplicówce stoi krzyż z Muchowca, pod którym Jan Paweł II odprawił w 1995 roku mszę dziękczynną za kanonizację Sarkandra.",
+    "src": "https://pl.wikipedia.org/wiki/Kaplicówka"
+   },
+   {
+    "ic": "book-open",
+    "t": "Gustaw Morcinek",
+    "o": "Pisarz Gustaw Morcinek uczył w Skoczowie w latach 1919-1935, a jego dom stał się muzeum biograficznym.",
+    "src": "https://pl.wikipedia.org/wiki/Gustaw_Morcinek"
+   }
+  ],
+  "2404112": [
+   {
+    "ic": "house",
+    "t": "Wieś krakowskich klarysek",
+    "o": "Mykanów był wsią duchowną należącą do klasztoru klarysek w Krakowie, a dziś zachował się w nim zabytkowy pałac.",
+    "src": "https://pl.wikipedia.org/wiki/Mykanów"
+   }
+  ],
+  "2402032": [
+   {
+    "ic": "barbell",
+    "t": "Trener skoczków",
+    "o": "W Buczkowicach urodził się w 1975 roku Łukasz Kruczek, skoczek, a potem trener skoków narciarskich.",
+    "src": "https://pl.wikipedia.org/wiki/Buczkowice"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Niemiecka nazwa Fischendorf",
+    "o": "Rybarzowice wzmiankowano w 1592 roku jako Fischendorf, co wiąże się z bliskością bielskiej wyspy językowej.",
+    "src": "https://pl.wikipedia.org/wiki/Rybarzowice_(województwo_śląskie)"
+   }
+  ],
+  "2402011": [
+   {
+    "ic": "mountains",
+    "t": "Pod Skrzycznem",
+    "o": "Nad Szczyrkiem góruje Skrzyczne (1257 m n.p.m.), najwyższy szczyt Beskidu Śląskiego i część Korony Gór Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Skrzyczne"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Wyciąg z 1958 roku",
+    "o": "Od 1958 roku z Szczyrku na Skrzyczne kursuje kolej krzesełkowa, symbol narciarskiego kurortu.",
+    "src": "https://pl.wikipedia.org/wiki/Szczyrk"
+   },
+   {
+    "ic": "church",
+    "t": "Sanktuarium Na Górce",
+    "o": "W Szczyrku działa sanktuarium maryjne Na Górce, a drewniany kościół jest na Szlaku Architektury Drewnianej.",
+    "src": "https://pl.wikipedia.org/wiki/Szczyrk"
+   }
+  ],
+  "2416032": [
+   {
+    "ic": "sparkle",
+    "t": "Jej rządze",
+    "o": "Nazwę Irządz tradycyjnie wywodzono od słów jej rządze, czyli rządów kobiety, choć językoznawcy łączą ją z ptakiem jerzykiem.",
+    "src": "https://pl.wikipedia.org/wiki/Irządze_(województwo_śląskie)"
+   }
+  ],
+  "2473011": [
+   {
+    "ic": "shovel",
+    "t": "Kopalnia Ignacy",
+    "o": "Skansen Ignacy w Rybniku chwali się dwiema maszynami parowymi z 1900 i 1920 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Zabytkowa_Kopalnia_„Ignacy”"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Górecki w Rybniku",
+    "o": "Henryk Mikołaj Górecki, autor przebojowej III Symfonii, uczył się w Szkole Muzycznej w Rybniku i był honorowym obywatelem miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Henryk_Mikołaj_Górecki"
+   },
+   {
+    "ic": "waves",
+    "t": "Jezioro do chłodzenia",
+    "o": "Jezioro Rybnickie służyło do chłodzenia bloków elektrowni Rybnik.",
+    "src": "https://pl.wikipedia.org/wiki/Jezioro_Rybnickie"
+   }
+  ],
+  "2401062": [
+   {
+    "ic": "mountains",
+    "t": "Kotlina Psarska",
+    "o": "Gminę otaczają wyspowe wzgórza triasowe, a jej środek zajmuje Kotlina Psarska.",
+    "src": "https://pl.wikipedia.org/wiki/Psary_(gmina)"
+   }
+  ],
+  "2411082": [
+   {
+    "ic": "book-open",
+    "t": "Kolebka Eichendorffa",
+    "o": "W Łubowicach stoją ruiny pałacu rodu poety Josepha von Eichendorffa, a działa tu Centrum Kultury i Spotkań jego imienia.",
+    "src": "https://pl.wikipedia.org/wiki/Łubowice_(województwo_śląskie)"
+   }
+  ],
+  "2407032": [
+   {
+    "ic": "tree",
+    "t": "Trzy drzewa w pieczęci",
+    "o": "Gmina przez ponad sto lat używała pieczęci z trzema drzewami i gwiazdami, a lasy zajmują 40% jej powierzchni.",
+    "src": "https://pl.wikipedia.org/wiki/Ciasna_(gmina)"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac w Sierakowie",
+    "o": "W Sierakowie Śląskim stoi zabytkowy pałac z herbem rodu von Klitzing i parkiem.",
+    "src": "https://pl.wikipedia.org/wiki/Pałac_w_Sierakowie_Śląskim"
+   }
+  ],
+  "2417022": [
+   {
+    "ic": "waves",
+    "t": "Przełomy Soły",
+    "o": "Gmina Czernichów leży w Beskidzie Małym nad malowniczymi przełomami Soły.",
+    "src": "https://pl.wikipedia.org/wiki/Czernichów_(gmina_w_województwie_śląskim)"
+   },
+   {
+    "ic": "lightning",
+    "t": "Elektrownia na górze Żar",
+    "o": "W Międzybrodziu Bialskim działa elektrownia szczytowo-pompowa Porąbka-Żar, druga co do wielkości w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Elektrownia_Porąbka-Żar"
+   }
+  ],
+  "2417132": [
+   {
+    "ic": "clock",
+    "t": "Wieś Komorowskich",
+    "o": "Świnna, wzmiankowana w 1507 roku, w 1595 roku należała do kasztelana sądeckiego Krzysztofa Komorowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Świnna_(województwo_śląskie)"
+   }
+  ],
+  "2403113": [
+   {
+    "ic": "drop",
+    "t": "Żabi Kraj",
+    "o": "Okolice Strumienia pełne bagien i stawów nazywano Żabim Krajem.",
+    "src": "https://pl.wikipedia.org/wiki/Strumień_(miasto)"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od zaginionego potoku",
+    "o": "Strumień wziął nazwę od dziś nieistniejącego potoku, wzmiankowanego w 1293 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Strumień_(miasto)"
+   }
+  ],
+  "2415041": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Dietrichsteinów",
+    "o": "W Wodzisławiu stoi pałac Dietrichsteinów z lat 1742-1745, dziś Muzeum Regionalne.",
+    "src": "https://pl.wikipedia.org/wiki/Wodzisław_Śląski"
+   }
+  ],
+  "2410022": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałacyk w Promnicach",
+    "o": "Książęta pszczyńscy zbudowali w 1861 roku nad Jeziorem Paprocańskim pałacyk myśliwski, do którego wiodła dębowa aleja.",
+    "src": "https://pl.wikipedia.org/wiki/Kobiór"
+   }
+  ],
+  "2416063": [
+   {
+    "ic": "film-slate",
+    "t": "Zamek z filmów",
+    "o": "Na zamku Ogrodzieniec kręcono film Rycerz Lecha Majewskiego, a Iron Maiden nagrało tu w 1984 roku wstawkę do Live After Death.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_Ogrodzieniec"
+   },
+   {
+    "ic": "mountains",
+    "t": "Gród na Birowie",
+    "o": "Na wzgórzu Birów w Podzamczu archeolodzy odkryli resztki drewnianego grodu z końca XIII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Birów"
+   }
+  ],
+  "2405063": [
+   {
+    "ic": "church",
+    "t": "Kościół z 1447 roku",
+    "o": "Kościół parafialny w Sośnicowicach pochodzi z 1447 roku, a obok stoi późnobarokowy pałac.",
+    "src": "https://pl.wikipedia.org/wiki/Sośnicowice"
+   }
+  ],
+  "2414052": [
+   {
+    "ic": "stamp",
+    "t": "Nazwa z 1966 roku",
+    "o": "Obecna nazwa Chełm Śląski została nadana dopiero zarządzeniem premiera z 1966 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Chełm_Śląski"
+   }
+  ],
+  "2402082": [
+   {
+    "ic": "waves",
+    "t": "Zapora w Porąbce",
+    "o": "Jezioro Międzybrodzkie powstało w 1937 roku po wybudowaniu zapory w Porąbce na Sole.",
+    "src": "https://pl.wikipedia.org/wiki/Jezioro_Międzybrodzkie"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Szybowisko na Żarze",
+    "o": "Na szczycie Żaru w 1936 roku z inicjatywy LOPP powstało szybowisko, a dziś lata się tu także na paralotniach.",
+    "src": "https://pl.wikipedia.org/wiki/Żar_(761_m)"
+   }
+  ],
+  "2407062": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac zespołu Śląsk",
+    "o": "W pałacu w Koszęcinie ma siedzibę Zespół Pieśni i Tańca Śląsk, założony w 1953 roku przez Stanisława Hadynę i Elwirę Kamińską.",
+    "src": "https://pl.wikipedia.org/wiki/Zespół_Pieśni_i_Tańca_„Śląsk”_im._Stanisława_Hadyny"
+   }
+  ],
+  "2412022": [
+   {
+    "ic": "speaker-high",
+    "t": "Czernica Góreckiego",
+    "o": "W Czernicy w 1933 roku urodził się kompozytor Henryk Mikołaj Górecki.",
+    "src": "https://pl.wikipedia.org/wiki/Henryk_Mikołaj_Górecki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Legenda o rycerzu Gaszu",
+    "o": "Miejscowa legenda wywodzi nazwę Gaszowic od rycerza Gasza, który miał założyć osadę w XII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Gaszowice_(województwo_śląskie)"
+   }
+  ],
+  "2416053": [
+   {
+    "ic": "train",
+    "t": "Wieś z kolei",
+    "o": "Łazy pojawiły się na mapach pod koniec XVIII wieku, a rozwinęły dzięki linii kolejowej.",
+    "src": "https://pl.wikipedia.org/wiki/Łazy"
+   }
+  ],
+  "2402062": [
+   {
+    "ic": "drop",
+    "t": "Uzdrowisko Wincentego Pola",
+    "o": "Jaworze zostało uzdrowiskiem w 1862 roku, a jego propagatorem był poeta Wincenty Pol.",
+    "src": "https://pl.wikipedia.org/wiki/Jaworze_(województwo_śląskie)"
+   }
+  ],
+  "2406032": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek w Dankowie",
+    "o": "W Dankowie z zamkiem nad Liswartą bywał Henryk Brodaty, a w 1283 roku wymieniano go wśród miast obok Wielunia.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Dankowie"
+   }
+  ],
+  "2410062": [
+   {
+    "ic": "shovel",
+    "t": "Kopalnia Krupiński",
+    "o": "Kopalnia Krupiński w Suszcu wydobyła ok. 47 mln ton węgla i zakończyła produkcję w 2017 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kopalnia_Węgla_Kamiennego_Krupiński"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Suche pole",
+    "o": "Najstarsza nazwa Susza oznaczała suche pole.",
+    "src": "https://pl.wikipedia.org/wiki/Suszec"
+   }
+  ],
+  "2409032": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Bobolice",
+    "o": "Zamek w Bobolicach odbudowano z ruin według projektu prof. Janusza Bogdanowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Bobolicach"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Ruiny zamku Mirów",
+    "o": "Zamek Mirów zniszczony w potopie szwedzkim opuszczono w 1787 roku, a jego kamień rozbierali okoliczni mieszkańcy.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Mirowie"
+   }
+  ],
+  "2404072": [
+   {
+    "ic": "factory",
+    "t": "Pamiątki kopalni rud",
+    "o": "W Konopiskach zachowały się pozostałości kopalni rud żelaza, m.in. pierwsza parowozownia w Pałyszu i pomnik kopalni.",
+    "src": "https://pl.wikipedia.org/wiki/Konopiska"
+   }
+  ],
+  "2402072": [
+   {
+    "ic": "map-pin",
+    "t": "Największa wieś w Polsce",
+    "o": "Kozy były w 2020 roku największą wsią Polski, z prawie 13 tysiącami mieszkańców.",
+    "src": "https://pl.wikipedia.org/wiki/Kozy"
+   },
+   {
+    "ic": "mountains",
+    "t": "Krzyż na Chrobaczej Łące",
+    "o": "Nad Kozami na szczycie Chrobaczej Łąki stoi oświetlony nocą stalowy krzyż i schronisko.",
+    "src": "https://pl.wikipedia.org/wiki/Chrobacza_Łąka_(szczyt)"
    }
   ]
  }
