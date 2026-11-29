@@ -347,7 +347,7 @@
   }
   const card = (cls, ic, title, body, pin = "") => `<article class="dfun-card ${cls}"><header><span class="dfun-ic">${icon(ic)}</span><h3>${title}</h3>${pin ? `<button type="button" class="dfun-pin" data-fun-pin="${pin}" title="Pokaż na mapie">${icon("map-pin")}</button>` : ""}</header>${body}</article>`;
   /* Rekordy Polski: listy z warstw ciekawostek (data/rekordy-polski.json), kolorowe sekcje, klik w pozycję prowadzi na mapę. */
-  let funSub = "pl", recData = null;
+  let funSub = "pl", recData = null, factsData = null;
   const MEDAL = ["#ffd60a", "#d1d1d6", "#ff9f0a"];
   async function fun(k) {
     const box = $("#dashFun"); if (!box) return;
@@ -391,6 +391,11 @@
       <p class="dfun-note">Najczęściej rośnie <b>${esc(SP[o.ls] || o.ls || "brak danych")}</b>. Drzewostany ponad 100 lat: <b>${nf(o.l100 || 0, 1)}%</b>. Lasy państwowe: ${nf(o.lh || 0)} ha.</p>`));
     if (Number.isFinite(o.o)) out.push(card("dfun-nature", "shield-check", "Przyroda pod ochroną", `<div class="dfun-row">${ring(o.o)}<p>powierzchni gminy w formach ochrony przyrody, ${place("o", k)}</p></div>
       ${[["Natura 2000", o.n2, "#5aa9c9"], ["Park krajobrazowy", o.pk, "#6fae7b"], ["Obszar chronionego krajobrazu", o.ok, "#d9b45a"]].map(([n, v, c]) => `<div class="dfun-meter"><span>${n}</span><i><i style="width:${Math.min(100, v || 0)}%;background:${c}"></i></i><b>${nf(v || 0, 1)}%</b></div>`).join("")}`));
+    // Z życia gminy: fakty z artykułów i dokumentów (data/gmina-fakty.json), pogrupowane, z datą i linkiem do źródła
+    if (factsData === null) factsData = await fetch("data/gmina-fakty.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    const facts = factsData?.gminy?.[k] || [];
+    if (facts.length) { const grp = new Map(); for (const f of facts) (grp.get(f.p) || grp.set(f.p, []).get(f.p)).push(f);
+      out.unshift(`<article class="dfun-card dfun-facts dfun-wide"><header><span class="dfun-ic">${icon("sparkle")}</span><h3>Z życia gminy</h3></header>${[...grp].map(([g, fs]) => `<h4 class="dfx-g">${esc(g)}</h4><ul class="dfx">${fs.map(f => `<li><span class="dfx-ic">${icon(f.ic || "sparkle")}</span><span class="dfx-t">${esc(f.t)}${f.d || f.src ? `<small>${f.d ? esc(f.d) : ""}${f.src ? `${f.d ? " · " : ""}<a href="${esc(f.src)}" target="_blank" rel="noopener">${esc(new URL(f.src).hostname.replace(/^www\./, ""))}</a>` : ""}</small>` : ""}</span>${f.v ? `<b>${esc(f.v)}</b>` : ""}</li>`).join("")}</ul>`).join("")}</article>`); }
     box.innerHTML = `<div class="dfun-grid">${out.join("")}</div><p class="muted source-note">Źródła: ${esc(funData.zrodla)}. Miejsca liczone wśród wszystkich gmin z danymi.</p>`;
   }
   function setTab(t) { funTab = t; panel.classList.toggle("fun", t === "fun"); panel.querySelectorAll("[data-dtab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dtab === t)); if (t === "fun") fun(P.get("gmina")); }

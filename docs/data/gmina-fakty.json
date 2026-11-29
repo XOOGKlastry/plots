@@ -1,0 +1,17 @@
+{
+  "opis": "Ciekawe fakty o gminach wyciągnięte z artykułów i dokumentów; każdy z datą i linkiem do źródła. Klucz = TERYT.",
+  "zbudowano": "2026-11-29",
+  "gminy": {
+    "2477011": [
+      { "p": "Budżet", "ic": "coins", "t": "Dochody miasta zaplanowane na 2026 r.", "v": "1 353 mln zł", "d": "2026, plan", "src": "https://www.tychy.info/wiadomosci/26627-rada-miejska-przyjela-budzet-na-2026-rok-zalozono-deficyt-na-poziomie-113-mln-zl-tychy" },
+      { "p": "Budżet", "ic": "coins", "t": "Zaplanowany deficyt budżetu na 2026 r.", "v": "113 mln zł", "d": "2026, plan", "src": "https://www.tychy.info/wiadomosci/26627-rada-miejska-przyjela-budzet-na-2026-rok-zalozono-deficyt-na-poziomie-113-mln-zl-tychy" },
+      { "p": "Budżet", "ic": "crane", "t": "Wydatki majątkowe, czyli inwestycje, w 2026 r.", "v": "278 mln zł", "d": "2026, plan", "src": "https://www.tychy.info/wiadomosci/26627-rada-miejska-przyjela-budzet-na-2026-rok-zalozono-deficyt-na-poziomie-113-mln-zl-tychy" },
+      { "p": "Inwestycje", "ic": "road-horizon", "t": "Na drogi i oświetlenie w 2026 r.", "v": "88,4 mln zł", "d": "2026, plan" },
+      { "p": "Inwestycje", "ic": "bicycle", "t": "Największa inwestycja drogowa 2026: metropolitalna trasa rowerowa Tychy–Katowice", "v": "18,6 mln zł", "d": "2026, plan" },
+      { "p": "Inwestycje", "ic": "road-horizon", "t": "Rozbudowa ul. Oświęcimskiej", "v": "12,5 mln zł", "d": "2026, plan" },
+      { "p": "Inwestycje", "ic": "road-horizon", "t": "Rozbudowa ul. Goździków", "v": "8,3 mln zł", "d": "2026, plan" },
+      { "p": "Gospodarka", "ic": "factory", "t": "W mieście działa podstrefa Katowickiej Specjalnej Strefy Ekonomicznej", "src": "https://www.ksse.pl" },
+      { "p": "Gospodarka", "ic": "briefcase", "t": "Wśród największych pracodawców są m.in. Lear, Nexteer, HUF, Boryszew (Maflow) i Magna", "d": "2026", "src": "https://www.ksse.pl" }
+    ]
+  }
+}
