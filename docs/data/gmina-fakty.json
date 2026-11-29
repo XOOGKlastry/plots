@@ -6015,6 +6015,938 @@
     "o": "Żychlin stracił prawa miejskie w 1870 r. za udział mieszczan w powstaniu styczniowym; odzyskał je w 1924 r.",
     "src": "https://pl.wikipedia.org/wiki/Żychlin"
    }
+  ],
+  "1201022": [
+   {
+    "ic": "church",
+    "t": "Kościół pokuty za Esterkę",
+    "o": "Gotycki kościółek w Łapczycy z 1340 roku miał według legendy ufundować Kazimierz Wielki jako pokutę za romans z Esterką.",
+    "src": "https://pl.wikipedia.org/wiki/Bochnia_(gmina_wiejska)"
+   },
+   {
+    "ic": "users-three",
+    "t": "Pielgrzymka od czasów cholery",
+    "o": "Od 1849 roku z Bochni do Łapczycy co roku idzie pielgrzymka na pamiątkę ocalenia miasta od epidemii cholery.",
+    "src": "https://pl.wikipedia.org/wiki/Bochnia_(gmina_wiejska)"
+   },
+   {
+    "ic": "swimming-pool",
+    "t": "Wiejska kryta pływalnia",
+    "o": "Gmina ma jedną z nielicznych w Polsce wiejskich krytych pływalni, w Proszówkach.",
+    "src": "https://pl.wikipedia.org/wiki/Bochnia_(gmina_wiejska)"
+   },
+   {
+    "ic": "clock",
+    "t": "Wsie sprzed tysiąca lat",
+    "o": "Łapczyca, Chełm, Brzeźnica czy Bessów mają blisko tysiącletnią historię, a w Chełmie stoi kościół bożogrobców z charakterystycznymi podwójnymi krzyżami.",
+    "src": "https://pl.wikipedia.org/wiki/Bochnia_(gmina_wiejska)"
+   }
+  ],
+  "1213023": [
+   {
+    "ic": "factory",
+    "t": "Miasto z kopalni",
+    "o": "Węgiel wydobywa się tu od 1907 roku, a w międzywojniu była to jedyna kopalnia węgla kamiennego w całości należąca do państwa.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeszcze"
+   },
+   {
+    "ic": "tree",
+    "t": "Nazwa od brzostu",
+    "o": "Językoznawcy wywodzą nazwę od prasłowiańskiego określenia lasu brzostowego, czyli porośniętego wiązem.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeszcze"
+   },
+   {
+    "ic": "heart",
+    "t": "Krzyż za pomoc więźniom",
+    "o": "W czasie wojny działały tu dwa podobozy KL Auschwitz, a miasto otrzymało w 1967 roku Krzyż Grunwaldu za pomoc więźniom.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeszcze"
+   },
+   {
+    "ic": "users",
+    "t": "Flamandzcy założyciele",
+    "o": "Brzeszcze założyli prawdopodobnie osadnicy flamandzcy w XV wieku; Niemcy przemianowali je potem na Kohlendorf.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeszcze"
+   }
+  ],
+  "1210011": [
+   {
+    "ic": "castle-turret",
+    "t": "Miasto Kazimierza Wielkiego",
+    "o": "Grybów założył w 1340 roku Kazimierz Wielki dla kolonistów ze Śląska i Niemiec, stąd dawne nazwy Grünberg i Grynberg.",
+    "src": "https://pl.wikipedia.org/wiki/Grybów"
+   },
+   {
+    "ic": "heart",
+    "t": "Grottger przyjeżdżał do narzeczonej",
+    "o": "Do Grybowa przyjeżdżał Artur Grottger do narzeczonej Wandy Monné, a około 1900 roku bywali tu Wyspiański i Mehoffer.",
+    "src": "https://pl.wikipedia.org/wiki/Grybów"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Lokalny browar",
+    "o": "Wśród miejscowych zakładów działa Browar Grybów.",
+    "src": "https://pl.wikipedia.org/wiki/Grybów"
+   }
+  ],
+  "1218033": [
+   {
+    "ic": "church",
+    "t": "Jedyna kalwaria na liście UNESCO",
+    "o": "Tutejsze sanktuarium bernardynów wpisano w 1999 roku na listę UNESCO jako jedyną kalwarię na świecie.",
+    "src": "https://pl.wikipedia.org/wiki/Kalwaria_Zebrzydowska"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od trupiej czaszki",
+    "o": "Łacińskie calvaria to czaszka, odpowiednik Golgoty; człon Zebrzydowska dodano dopiero około 1890 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kalwaria_Zebrzydowska"
+   },
+   {
+    "ic": "hammer",
+    "t": "Stolica mebli",
+    "o": "W 1899 roku ruszyła tu parowa fabryka mebli Szczepana Łojka, a w 1914 roku odbyły się pierwsze targi meblowe.",
+    "src": "https://pl.wikipedia.org/wiki/Kalwaria_Zebrzydowska"
+   },
+   {
+    "ic": "users-three",
+    "t": "Dwóch papieży w sanktuarium",
+    "o": "Sanktuarium odwiedzali Jan Paweł II, pierwszy raz w 1979 roku, i Benedykt XVI w 2006 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kalwaria_Zebrzydowska"
+   }
+  ],
+  "1210073": [
+   {
+    "ic": "drop",
+    "t": "Woda Zuber",
+    "o": "Geolog Rudolf Zuber odkrył tu wodę z odwiertu na 810 m, jedną z najsilniejszych szczaw alkalicznych w Europie.",
+    "src": "https://pl.wikipedia.org/wiki/Krynica-Zdrój"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Willa i festiwal Kiepury",
+    "o": "Jan Kiepura zbudował tu w 1932 roku dom za pieniądze zarobione na scenach świata, a od 1967 roku trwa Festiwal im. Jana Kiepury.",
+    "src": "https://pl.wikipedia.org/wiki/Krynica-Zdrój"
+   },
+   {
+    "ic": "users",
+    "t": "Uzdrowisko elit",
+    "o": "Bywali tu m.in. Piłsudski, Matejko, Sienkiewicz, Modrzejewska, Reymont i Tuwim.",
+    "src": "https://pl.wikipedia.org/wiki/Krynica-Zdrój"
+   },
+   {
+    "ic": "house",
+    "t": "Najstarsza pijalnia",
+    "o": "Najstarszym budynkiem jest pijalnia Słotwinka z 1806 roku, a w mieście rozlewa się Kryniczankę i Muszyniankę.",
+    "src": "https://pl.wikipedia.org/wiki/Krynica-Zdrój"
+   },
+   {
+    "ic": "coins",
+    "t": "Forum Ekonomiczne",
+    "o": "Od 1990 roku we wrześniu spotykają się tu politycy i przedsiębiorcy na Forum Ekonomicznym.",
+    "src": "https://pl.wikipedia.org/wiki/Krynica-Zdrój"
+   }
+  ],
+  "1204073": [
+   {
+    "ic": "car",
+    "t": "Jedyne Muzeum Drogownictwa",
+    "o": "W Szczucinie działa jedyne w Polsce i Europie Muzeum Drogownictwa z kilkudziesięcioma starymi walcami, lokomobilami i znakami.",
+    "src": "https://pl.wikipedia.org/wiki/Szczucin"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Nazwa od szczupaka",
+    "o": "Pierwotny Szczuczyn należał w XIV wieku do Szczuki, a słowo szczuka oznaczało szczupaka.",
+    "src": "https://pl.wikipedia.org/wiki/Szczucin"
+   },
+   {
+    "ic": "church",
+    "t": "Figura zwana Markiem",
+    "o": "Kamienna kolumna z kapliczką z 1684 roku przy ulicy św. Marka jest otoczona miejscową legendą.",
+    "src": "https://pl.wikipedia.org/wiki/Szczucin"
+   }
+  ],
+  "1218093": [
+   {
+    "ic": "church",
+    "t": "Miasto Jana Pawła II",
+    "o": "W domu przy ul. Kościelnej 7 urodził się Karol Wojtyła, który jako papież odwiedził Wadowice trzy razy.",
+    "src": "https://pl.wikipedia.org/wiki/Wadowice"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto Pani",
+    "o": "Średniowieczna niemiecka nazwa Wadowic brzmiała Frauenstadt.",
+    "src": "https://pl.wikipedia.org/wiki/Wadowice"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Skawa od 1907 roku",
+    "o": "Klub MKS Skawa Wadowice założyły w 1907 roku cechy rzemieślnicze.",
+    "src": "https://pl.wikipedia.org/wiki/Wadowice"
+   }
+  ],
+  "1201063": [
+   {
+    "ic": "castle-turret",
+    "t": "Miasto Lubomirskich",
+    "o": "Prawa miejskie Nowy Wiśnicz dostał w 1616 roku dzięki Stanisławowi Lubomirskiemu, fundatorowi kościoła i ratusza.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Wiśnicz"
+   },
+   {
+    "ic": "flame",
+    "t": "Akcja Wiśnicz",
+    "o": "26 lipca 1944 roku AK zaatakowała niemieckie więzienie w jednej z największych akcji odbicia więźniów; więzienie mieści się w dawnym klasztorze.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Wiśnicz"
+   },
+   {
+    "ic": "stamp",
+    "t": "Pomnik historii",
+    "o": "Od 2020 roku zespół zamku, klasztoru, ratusza i kościoła jest pomnikiem historii.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Wiśnicz"
+   }
+  ],
+  "1215063": [
+   {
+    "ic": "sparkle",
+    "t": "Podhalański z woli kolei",
+    "o": "Po 1918 roku kolej chciała odróżnić Maków od Makowa Mazowieckiego; nazwa pochodzi zapewne od zasadźcy Maka, choć herb pokazuje mak.",
+    "src": "https://pl.wikipedia.org/wiki/Maków_Podhalański"
+   },
+   {
+    "ic": "student",
+    "t": "Szkoła krawiecka i haft",
+    "o": "Od 1896 roku działa tu szkoła krawiecka, w której uczy się haftu makowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Maków_Podhalański"
+   },
+   {
+    "ic": "bus",
+    "t": "Miejskie autobusy w miasteczku",
+    "o": "W latach 1990–2003 Maków miał własną komunikację miejską z ośmioma liniami.",
+    "src": "https://pl.wikipedia.org/wiki/Maków_Podhalański"
+   }
+  ],
+  "1219053": [
+   {
+    "ic": "hammer",
+    "t": "Kopalnia na liście UNESCO",
+    "o": "Kopalnię soli wpisano na listę UNESCO w 1978 roku, a w XIV wieku żupy dawały jedną trzecią dochodów państwa.",
+    "src": "https://pl.wikipedia.org/wiki/Wieliczka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Wielka Sól",
+    "o": "Nazwa pochodzi od łacińskiego Magnum Sal z dokumentu z lat 1123–1125.",
+    "src": "https://pl.wikipedia.org/wiki/Wieliczka"
+   },
+   {
+    "ic": "waves",
+    "t": "Katastrofa 1992 roku",
+    "o": "Wyciek wody w poprzeczni Mina spowodował zapadnięcie torowiska i pęknięcia murów klasztoru franciszkanów.",
+    "src": "https://pl.wikipedia.org/wiki/Wieliczka"
+   }
+  ],
+  "1203013": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa z Toskanii",
+    "o": "Alwernię nazwano od góry La Verna, gdzie św. Franciszek otrzymał stygmaty; założył ją Krzysztof Koryciński.",
+    "src": "https://pl.wikipedia.org/wiki/Alwernia"
+   },
+   {
+    "ic": "flame",
+    "t": "Muzeum Pożarnictwa",
+    "o": "W Alwerni działa najstarsze w Polsce Muzeum Pożarnictwa.",
+    "src": "https://pl.wikipedia.org/wiki/Alwernia"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Film o Alwerni",
+    "o": "W 2004 roku Konrad Szołajski nakręcił tu dokument Alwernia, inspirowany twórczością braci Grabowskich.",
+    "src": "https://pl.wikipedia.org/wiki/Alwernia"
+   },
+   {
+    "ic": "factory",
+    "t": "Zakłady Chemiczne",
+    "o": "Od lat 20. XX wieku działa tu fabryka chemiczna, znana później jako Zakłady Chemiczne Alwernia.",
+    "src": "https://pl.wikipedia.org/wiki/Alwernia"
+   }
+  ],
+  "1206072": [
+   {
+    "ic": "waves",
+    "t": "Zalew Kryspinowski",
+    "o": "Dwa zbiorniki z piaszczystymi plażami, Na Piaskach i Budzyński, to popularny Zalew Kryspinowski.",
+    "src": "https://pl.wikipedia.org/wiki/Liszki_(gmina)"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Wieś Śmierdząca",
+    "o": "Kryspinów do 1898 roku nazywał się Śmierdząca; nowa nazwa pochodzi od hrabiego Kryspina Żeleńskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Kryspinów"
+   },
+   {
+    "ic": "waves",
+    "t": "Zalew nie w Kryspinowie",
+    "o": "Słynny Zalew Kryspinowski leży w rzeczywistości w sąsiednim Budzyniu i Cholerzynie.",
+    "src": "https://pl.wikipedia.org/wiki/Kryspinów"
+   },
+   {
+    "ic": "leaf",
+    "t": "Nazwa od kurek",
+    "o": "Nazwa Liszki pochodzi od grzybów zwanych dawniej liszkami, czyli kurek, albo od lisich skórek oddawanych jako danina w Tyńcu.",
+    "src": "https://pl.wikipedia.org/wiki/Liszki_(województwo_małopolskie)"
+   },
+   {
+    "ic": "coins",
+    "t": "Drugi bank Stefczyka",
+    "o": "W 1900 roku otwarto w Liszkach kasę wzorowaną na kasie Franciszka Stefczyka, drugą taką w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Liszki_(województwo_małopolskie)"
+   },
+   {
+    "ic": "church",
+    "t": "Parafia z 1254 roku",
+    "o": "Parafię św. Mikołaja erygowano w 1254 roku, jako jedną z pierwszych w okolicach Krakowa.",
+    "src": "https://pl.wikipedia.org/wiki/Liszki_(województwo_małopolskie)"
+   }
+  ],
+  "1207112": [
+   {
+    "ic": "calendar-dots",
+    "t": "Gmina z jednej wsi",
+    "o": "Słopnice powstały w 1997 roku i składają się z jednej wsi oraz osady Zaświercze, z pięcioma sołectwami.",
+    "src": "https://pl.wikipedia.org/wiki/Słopnice_(gmina)"
+   },
+   {
+    "ic": "users-three",
+    "t": "Wieś królewska i szlachecka",
+    "o": "Pierwsi osadnicy z polecenia Kazimierza Wielkiego żyli w dwóch wsiach rozdzielonych potokiem: Słopnicy Królewskiej i Szlacheckiej.",
+    "src": "https://pl.wikipedia.org/wiki/Słopnice"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Trzy góralskie tradycje",
+    "o": "Miejscowy zespół regionalny łączy folklor Górali Białych, Lachów i Zagórzan, a w 2003 roku wystąpił przed papieżem.",
+    "src": "https://pl.wikipedia.org/wiki/Słopnice"
+   }
+  ],
+  "1210052": [
+   {
+    "ic": "church",
+    "t": "Dawne cerkwie greckokatolickie",
+    "o": "W Boguszy stoi drewniana cerkiew z 1858 roku, a w Królowej Górnej cerkiew z 1814 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kamionka_Wielka_(gmina)"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Wieś Łokietka",
+    "o": "Najstarszy Mystków założono w 1324 roku na przywileju Władysława Łokietka.",
+    "src": "https://pl.wikipedia.org/wiki/Kamionka_Wielka_(gmina)"
+   }
+  ],
+  "1211132": [
+   {
+    "ic": "map-trifold",
+    "t": "Gmina przecięta granicą",
+    "o": "W czasie wojny część wsi włączono do III Rzeszy, a część do Generalnego Gubernatorstwa.",
+    "src": "https://pl.wikipedia.org/wiki/Spytkowice_(gmina_w_powiecie_wadowickim)"
+   },
+   {
+    "ic": "users",
+    "t": "Zjazd Piastów w 1229 roku",
+    "o": "Pierwsza wzmianka o Spytkowicach dotyczy zjazdu książąt piastowskich zwołanego tu przez Henryka Brodatego w 1229 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Spytkowice_(powiat_wadowicki)"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Myszkowskich",
+    "o": "Zamek z fosą i kamiennym mostem zbudował w XVI wieku Wawrzyniec Myszkowski.",
+    "src": "https://pl.wikipedia.org/wiki/Spytkowice_(powiat_wadowicki)"
+   }
+  ],
+  "1209042": [
+   {
+    "ic": "sparkle",
+    "t": "Pcim Dolny, którego nie ma",
+    "o": "Pcim w żartach uchodzi za koniec świata i bywa nazywany Pcimiem Dolnym, choć takiej miejscowości w Polsce nie ma.",
+    "src": "https://pl.wikipedia.org/wiki/Pcim"
+   },
+   {
+    "ic": "film-strip",
+    "t": "John Cleese i ciocia z Pcimia",
+    "o": "W 2008 roku w reklamie banku John Cleese z Monty Pythona mówił: „My aunt from Pcim”, co rozsławiło wieś.",
+    "src": "https://pl.wikipedia.org/wiki/Pcim"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Zrękowiny u Druzgały",
+    "o": "W Pcimiu dzieje się ludowa sztuka o obyczajach górali Kliszczaków, a przy zakopiance działała znana karczma U Druzgały.",
+    "src": "https://pl.wikipedia.org/wiki/Pcim"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Osadnicy Leszka Białego",
+    "o": "Pierwszych osadników sprowadził tu na początku XIII wieku Leszek Biały, a parafię ustanowił w 1338 roku Kazimierz Wielki.",
+    "src": "https://pl.wikipedia.org/wiki/Pcim"
+   }
+  ],
+  "1216072": [
+   {
+    "ic": "book-open",
+    "t": "Muzeum przy kościele",
+    "o": "Od 1992 roku przy kościele w Rzepienniku Strzyżewskim działa muzeum parafialne, oddział Muzeum Diecezjalnego w Tarnowie.",
+    "src": "https://pl.wikipedia.org/wiki/Rzepiennik_Strzyżewski"
+   }
+  ],
+  "1206082": [
+   {
+    "ic": "castle-turret",
+    "t": "Wieś dworów",
+    "o": "W rejestrze zabytków są zespoły dworskie m.in. w Michałowicach, Książniczkach, Młodziejowicach i Sieborowicach.",
+    "src": "https://pl.wikipedia.org/wiki/Michałowice_(gmina_w_województwie_małopolskim)"
+   },
+   {
+    "ic": "church",
+    "t": "Gotyckie kościoły",
+    "o": "Do zabytków gminy należą kościół św. Małgorzaty w Raciborowicach i kościół św. Jakuba w Więcławicach Starych.",
+    "src": "https://pl.wikipedia.org/wiki/Michałowice_(gmina_w_województwie_małopolskim)"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Najstarsza wieś powiatu",
+    "o": "Michałowice to najstarsza wieś powiatu krakowskiego, nazwana od komesa Michała Adwańca zmarłego w 1115 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Michałowice_(województwo_małopolskie)"
+   }
+  ],
+  "1213082": [
+   {
+    "ic": "map-pin",
+    "t": "Tędy uciekał Walezy",
+    "o": "Przez Przeciszów prowadził średniowieczny szlak, którym w 1574 roku uciekał do Francji król Henryk Walezy.",
+    "src": "https://pl.wikipedia.org/wiki/Przeciszów"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Stawy Myszkowskich",
+    "o": "Właściciele wsi Myszkowscy rozwijali hodowlę ryb i mieli tu trzy stawy: Wawrzek, Kasztelan i Myszkowski.",
+    "src": "https://pl.wikipedia.org/wiki/Przeciszów"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Po góralsku Przejców",
+    "o": "Nazwa pochodzi od imienia Przedsław, a w gwarze wymawia się ją Przejców.",
+    "src": "https://pl.wikipedia.org/wiki/Przeciszów"
+   }
+  ],
+  "1206032": [
+   {
+    "ic": "house",
+    "t": "Muzeum w karczmie",
+    "o": "XVIII-wieczna karczma w centrum Iwanowic Włościańskich od 1992 roku mieści Muzeum Regionalne.",
+    "src": "https://pl.wikipedia.org/wiki/Iwanowice_Włościańskie"
+   }
+  ],
+  "1215011": [
+   {
+    "ic": "map-pin",
+    "t": "Miasto od Jordana",
+    "o": "Jordanów lokował w 1564 roku Wawrzyniec Spytek Jordan na surowym korzeniu.",
+    "src": "https://pl.wikipedia.org/wiki/Jordanów"
+   },
+   {
+    "ic": "house",
+    "t": "Zajazd Poczekaj",
+    "o": "Najstarszy budynek miasta to zajazd Poczekaj dla kupców ze szlaku solnego z Wieliczki na Węgry.",
+    "src": "https://pl.wikipedia.org/wiki/Jordanów"
+   },
+   {
+    "ic": "train",
+    "t": "Pierwszy elektryczny do Zakopanego",
+    "o": "3 grudnia 1975 roku do Jordanowa wjechał pierwszy pociąg elektryczny z Krakowa do Zakopanego.",
+    "src": "https://pl.wikipedia.org/wiki/Jordanów"
+   }
+  ],
+  "1208043": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac na Mirowie",
+    "o": "W 1595 roku ukończono pałac na Mirowie, siedzibę ordynacji Myszkowskich, później należący do Wielopolskich.",
+    "src": "https://pl.wikipedia.org/wiki/Książ_Wielki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Kyniese, Xanze, Xiąz",
+    "o": "Zapis nazwy sprawiał kłopot: notowano m.in. Kyniese w 1234, Xanze w 1328 i Xiąz w 1658 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Książ_Wielki"
+   },
+   {
+    "ic": "users",
+    "t": "Szlak Kadrówki",
+    "o": "7 sierpnia 1914 roku przez Książ przeszła Pierwsza Kompania Kadrowa maszerująca z Krakowa do Kielc.",
+    "src": "https://pl.wikipedia.org/wiki/Książ_Wielki"
+   }
+  ],
+  "1218102": [
+   {
+    "ic": "fork-knife",
+    "t": "Mleczarnia od 1911 roku",
+    "o": "W 1911 roku zarejestrowano Spółkę Mleczarską w Wieprzu, początek do dziś działającej mleczarni.",
+    "src": "https://pl.wikipedia.org/wiki/Wieprz_(gmina)"
+   },
+   {
+    "ic": "tree",
+    "t": "Łacińskie Vepres",
+    "o": "Nazwa Wieprz pochodzi od łacińskiego Vepres, które obejmowało niegdyś także tereny dzisiejszego Andrychowa.",
+    "src": "https://pl.wikipedia.org/wiki/Wieprz_(województwo_małopolskie)"
+   }
+  ],
+  "1217011": [
+   {
+    "ic": "mountains",
+    "t": "Najwyżej położone miasto",
+    "o": "Zakopane jest najwyżej położonym i najdalej wysuniętym na południe miastem Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Zakopane"
+   },
+   {
+    "ic": "heart",
+    "t": "Odkryte przez Chałubińskiego",
+    "o": "W latach 70. XIX wieku klimat Zakopanego rozsławił Tytus Chałubiński, a miasto nazwano duchową stolicą Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Zakopane"
+   },
+   {
+    "ic": "barbell",
+    "t": "Skoki na Wielkiej Krokwi",
+    "o": "Od 2002 roku na Wielkiej Krokwi co roku odbywa się Puchar Świata w skokach narciarskich, a miasto trzy razy gościło mistrzostwa świata.",
+    "src": "https://pl.wikipedia.org/wiki/Zakopane"
+   },
+   {
+    "ic": "hammer",
+    "t": "Szkoła snycerska",
+    "o": "W 1876 roku Towarzystwo Tatrzańskie otworzyło tu szkołę snycerską; bywali tu Sienkiewicz, Żeromski i Witkiewicz.",
+    "src": "https://pl.wikipedia.org/wiki/Zakopane"
+   }
+  ],
+  "1213011": [
+   {
+    "ic": "calendar-dots",
+    "t": "Jeden z najstarszych grodów",
+    "o": "Ślady grodu sięgają czasów Chrobrego, a prawa miejskie Oświęcim dostał około 1272 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Oświęcim"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Niemiecki Auschwitz",
+    "o": "Po wcieleniu do III Rzeszy Niemcy założyli tu obóz Auschwitz-Birkenau i wysiedlili miejscową ludność.",
+    "src": "https://pl.wikipedia.org/wiki/Oświęcim"
+   },
+   {
+    "ic": "book-open",
+    "t": "Ocalała synagoga",
+    "o": "W synagodze Chewra Lomdei Misznajot działa od 1998 roku Centrum Żydowskie z muzeum dawnej społeczności miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Oświęcim"
+   },
+   {
+    "ic": "flame",
+    "t": "Wielki pożar 1863 roku",
+    "o": "29 sierpnia 1863 roku spłonęła połowa miasta, w tym kościół, szpital i dwie synagogi.",
+    "src": "https://pl.wikipedia.org/wiki/Oświęcim"
+   }
+  ],
+  "1207102": [
+   {
+    "ic": "book-open",
+    "t": "Tu ochrzczono Orkana",
+    "o": "W kościele św. Sebastiana w Niedźwiedziu ochrzczono w 1875 roku Franciszka Smaciarza, czyli pisarza Władysława Orkana.",
+    "src": "https://pl.wikipedia.org/wiki/Niedźwiedź_(powiat_limanowski)"
+   },
+   {
+    "ic": "house",
+    "t": "Orkanówka",
+    "o": "Obok szlaku na Turbacz działa Muzeum Biograficzne Władysława Orkana, Orkanówka.",
+    "src": "https://pl.wikipedia.org/wiki/Niedźwiedź_(powiat_limanowski)"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Pomnik z Nowego Targu",
+    "o": "Od 2002 roku na rynku w Niedźwiedziu stoi pomnik Orkana przeniesiony z rynku w Nowym Targu.",
+    "src": "https://pl.wikipedia.org/wiki/Niedźwiedź_(powiat_limanowski)"
+   }
+  ],
+  "1205082": [
+   {
+    "ic": "drop",
+    "t": "Szukał złota, znalazł ropę",
+    "o": "W 1530 roku Seweryn Boner szukał tu złota, a jego kopalnię zalała ropa naftowa.",
+    "src": "https://pl.wikipedia.org/wiki/Ropa_(wieś)"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Smołą się opłukał",
+    "o": "Z tej historii pochodzi powiedzenie: „Ten co w Ropie złota szukał smołą się opłukał”.",
+    "src": "https://pl.wikipedia.org/wiki/Ropa_(wieś)"
+   },
+   {
+    "ic": "factory",
+    "t": "Rafineria zniszczona przez powódź",
+    "o": "W XIX wieku wydobywano tu ropę i zbudowano rafinerię, którą pod koniec stulecia zniszczyła powódź.",
+    "src": "https://pl.wikipedia.org/wiki/Ropa_(wieś)"
+   }
+  ],
+  "1208032": [
+   {
+    "ic": "calendar-dots",
+    "t": "Wzmianka z 1257 roku",
+    "o": "Kozłów pojawia się po raz pierwszy w przywileju Bolesława Wstydliwego dla klarysek z Zawichostu z 1257 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kozłów_(powiat_miechowski)"
+   },
+   {
+    "ic": "tree",
+    "t": "Nazwy od karczowania",
+    "o": "Nazwy okolicznych wsi, jak Karczowice, przypominają karczowanie lasów przez ród Comesów herbu Lis.",
+    "src": "https://pl.wikipedia.org/wiki/Kozłów_(powiat_miechowski)"
+   }
+  ],
+  "1203033": [
+   {
+    "ic": "train",
+    "t": "Pierwsza Fabryka Lokomotyw",
+    "o": "W 1920 roku powstał tu Fablok, Pierwsza Fabryka Lokomotyw w Polsce, wówczas jedyny krajowy producent parowozów.",
+    "src": "https://pl.wikipedia.org/wiki/Chrzanów"
+   },
+   {
+    "ic": "church",
+    "t": "Patron św. Mikołaj",
+    "o": "W 2008 roku Watykan uznał św. Mikołaja z Miry za patrona Chrzanowa, a dekret ogłoszono 6 grudnia.",
+    "src": "https://pl.wikipedia.org/wiki/Chrzanów"
+   },
+   {
+    "ic": "buildings",
+    "t": "Miasto bez murów",
+    "o": "Chrzanów nie miał murów obronnych, bo chroniły go rozlewiska, lasy i grzęzawiska.",
+    "src": "https://pl.wikipedia.org/wiki/Chrzanów"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Kasztelania z 1178 roku",
+    "o": "Pierwsze wzmianki o kasztelanii na granicy Śląska i Małopolski pochodzą z 1178 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Chrzanów"
+   }
+  ],
+  "1216122": [
+   {
+    "ic": "waves",
+    "t": "Prom przez Dunajec",
+    "o": "Przez cały rok kursuje tu prom przez Dunajec do Siedliszowic.",
+    "src": "https://pl.wikipedia.org/wiki/Wietrzychowice_(gmina)"
+   },
+   {
+    "ic": "users",
+    "t": "Prezydent Krakowa stąd",
+    "o": "Z Wietrzychowic pochodzi Mieczysław Kaplicki, lekarz i prezydent Krakowa.",
+    "src": "https://pl.wikipedia.org/wiki/Wietrzychowice_(województwo_małopolskie)"
+   }
+  ],
+  "1202052": [
+   {
+    "ic": "soccer-ball",
+    "t": "Turniej o Czarnego Konia",
+    "o": "Gnojnik słynie z Międzynarodowego Turnieju o Czarnego Konia, rozgrywanego co roku w ostatni weekend lutego.",
+    "src": "https://pl.wikipedia.org/wiki/Gnojnik_(Polska)"
+   },
+   {
+    "ic": "book-open",
+    "t": "Ariański pisarz",
+    "o": "Najprawdopodobniej w Gnojniku około 1592 roku urodził się Samuel Przypkowski, pisarz i pastor ariański.",
+    "src": "https://pl.wikipedia.org/wiki/Gnojnik_(Polska)"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Dawna gmina Uszew",
+    "o": "Do 1954 roku gmina nosiła nazwę Uszew.",
+    "src": "https://pl.wikipedia.org/wiki/Gnojnik_(gmina)"
+   }
+  ],
+  "1210142": [
+   {
+    "ic": "users-three",
+    "t": "Stolica Lachów Sądeckich",
+    "o": "Podegrodzie, jedna z najstarszych miejscowości Małopolski, uchodzi za stolicę regionu Lachów Sądeckich.",
+    "src": "https://pl.wikipedia.org/wiki/Podegrodzie_(województwo_małopolskie)"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Wieś pod grodami",
+    "o": "Nazwa pochodzi od położenia pod grodami kasztelańskimi Groblą i Zamczyskiem.",
+    "src": "https://pl.wikipedia.org/wiki/Podegrodzie_(województwo_małopolskie)"
+   },
+   {
+    "ic": "church",
+    "t": "Parafia Chrobrego",
+    "o": "Według tradycji najstarszą i największą parafię powołano tu za Bolesława Chrobrego w 1014 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Podegrodzie_(województwo_małopolskie)"
+   }
+  ],
+  "1207092": [
+   {
+    "ic": "film-slate",
+    "t": "Spielberg na stacji",
+    "o": "W 1993 roku Steven Spielberg kręcił na stacji w Kasinie Wielkiej sceny do Listy Schindlera, a Andrzej Wajda do filmu Katyń.",
+    "src": "https://pl.wikipedia.org/wiki/Kasina_Wielka"
+   },
+   {
+    "ic": "mountains",
+    "t": "Wyciąg na Śnieżnicy",
+    "o": "Na stokach Śnieżnicy działa krzesełkowy wyciąg narciarski o długości około 1300 m.",
+    "src": "https://pl.wikipedia.org/wiki/Kasina_Wielka"
+   },
+   {
+    "ic": "church",
+    "t": "Wieś cystersów",
+    "o": "Początki Kasiny wiążą się z cystersami ze Szczyrzyca, którym nadano tu ziemie za Bolesława Wstydliwego.",
+    "src": "https://pl.wikipedia.org/wiki/Kasina_Wielka"
+   }
+  ],
+  "1211011": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Najwyżej położone lotnisko",
+    "o": "W Nowym Targu działa najwyżej położone lotnisko w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Targ"
+   },
+   {
+    "ic": "bank",
+    "t": "Królewskie Wolne Miasto",
+    "o": "Przy uroczystych okazjach miasto używa nazwy Królewskie Wolne Miasto Nowy Targ, a górale nazywają je po prostu Miastem.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Targ"
+   },
+   {
+    "ic": "coins",
+    "t": "Stare Cło",
+    "o": "Już w 1233 roku wymieniano tu osadę Stare Cło, a w 1638 roku miasto uzyskało prawo składu.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Targ"
+   }
+  ],
+  "1209082": [
+   {
+    "ic": "sparkle",
+    "t": "Dawna gmina Łętownia",
+    "o": "Do 1954 roku gmina Tokarnia nosiła nazwę Łętownia.",
+    "src": "https://pl.wikipedia.org/wiki/Tokarnia_(gmina)"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Od tokowiska cietrzewi",
+    "o": "Nazwa Tokarnia pochodzi od tokowiska cietrzewi, dlatego cietrzew jest w herbie.",
+    "src": "https://pl.wikipedia.org/wiki/Tokarnia_(województwo_małopolskie)"
+   }
+  ],
+  "1216092": [
+   {
+    "ic": "heart",
+    "t": "Las w Buczynie",
+    "o": "W lesie bukowym w Zbylitowskiej Górze Niemcy w latach 1939–1944 zamordowali od 8 do 10 tysięcy osób.",
+    "src": "https://pl.wikipedia.org/wiki/Zbylitowska_Góra"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Góra Zbylitowskich",
+    "o": "Wieś nazywała się pierwotnie Góra, a człon Zbylitowska pochodzi od rodu Zbylitowskich herbu Strzemię.",
+    "src": "https://pl.wikipedia.org/wiki/Zbylitowska_Góra"
+   },
+   {
+    "ic": "bread",
+    "t": "Nazwa od koszyków",
+    "o": "Nazwa Koszyc Wielkich pochodzi od wiklinowych koszyków, a na pieczęci z 1909 roku jest kosz z kwiatami.",
+    "src": "https://pl.wikipedia.org/wiki/Koszyce_Wielkie"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Fabryka rumu i likierów",
+    "o": "Od 1883 roku działała tu nagradzana w Wiedniu parowa fabryka rumu, rosolisów i likierów Schwanenfelda.",
+    "src": "https://pl.wikipedia.org/wiki/Koszyce_Wielkie"
+   },
+   {
+    "ic": "book-open",
+    "t": "Goszczyński i Konarski",
+    "o": "W 1835 roku w Koszycach Wielkich kilka tygodni spędzili spiskowcy Seweryn Goszczyński i Szymon Konarski.",
+    "src": "https://pl.wikipedia.org/wiki/Koszyce_Wielkie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Największe grodzisko południa",
+    "o": "W Zawadzie odkryto największe w południowej Polsce wczesnośredniowieczne grodzisko, a w Tarnowcu miejsce pierwotnej osady Tarnów Mały.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnów_(gmina_wiejska)"
+   }
+  ],
+  "1215092": [
+   {
+    "ic": "calendar-dots",
+    "t": "Najstarsza wieś powiatu",
+    "o": "Zembrzyce, notowane w 1333 roku jako Zubrzic, to najstarsza wieś powiatu suskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Zembrzyce"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwisko od wsi",
+    "o": "Właściciele wsi przyjęli od niej nazwisko Zubrzyccy, a ostateczna nazwa Zembrzyce ustaliła się w XVI wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Zembrzyce"
+   }
+  ],
+  "1201082": [
+   {
+    "ic": "plant",
+    "t": "Nazwa od trzciny",
+    "o": "Nazwa Trzciana pochodzi od prasłowiańskiego słowa oznaczającego trzcinę i sitowie, tak jak słowacka Trstená.",
+    "src": "https://pl.wikipedia.org/wiki/Trzciana_(województwo_małopolskie)"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Dawna Libichowa",
+    "o": "W XIII wieku wieś nazywała się Libichowa, a w 1262 roku Bolesław Wstydliwy nadał ją komesowi Dzierżykrajowi.",
+    "src": "https://pl.wikipedia.org/wiki/Trzciana_(województwo_małopolskie)"
+   },
+   {
+    "ic": "heart",
+    "t": "Plutonowy Łukasiewicz",
+    "o": "We wrześniu 1939 roku zginął tu plutonowy Łukasiewicz, osłaniając odwrót swojego oddziału; ma grób i pomnik na cmentarzu wojennym.",
+    "src": "https://pl.wikipedia.org/wiki/Trzciana_(województwo_małopolskie)"
+   }
+  ],
+  "1204062": [
+   {
+    "ic": "fork-knife",
+    "t": "Majonezy z Radgoszczy",
+    "o": "Od 1991 roku we wsi działa Tarsmak, producent majonezów, keczupów i musztard.",
+    "src": "https://pl.wikipedia.org/wiki/Radgoszcz_(województwo_małopolskie)"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z 1860 roku",
+    "o": "W Radgoszczy stoi drewniany kościół św. Kazimierza z 1860 roku, a obok są cmentarze z I wojny światowej.",
+    "src": "https://pl.wikipedia.org/wiki/Radgoszcz_(województwo_małopolskie)"
+   }
+  ],
+  "1217052": [
+   {
+    "ic": "users",
+    "t": "Lenin w Poroninie",
+    "o": "W latach 1913–1914 w zajeździe Gutów-Mostowych bywał Lenin, a w 1947 roku urządzono tam Muzeum Lenina.",
+    "src": "https://pl.wikipedia.org/wiki/Poronin"
+   },
+   {
+    "ic": "sun",
+    "t": "Letnisko starsze od Zakopanego",
+    "o": "Już na początku XIX wieku Poronin był letniskiem znanym bardziej niż Zakopane; bywali tu Matejko, Tetmajer, Kasprowicz i Staff.",
+    "src": "https://pl.wikipedia.org/wiki/Poronin"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Polana wypasowa",
+    "o": "Nazwa Poronin pojawia się jako nazwa rzeki już w 1254 roku, a centrum gminy było we wczesnym średniowieczu wielką polaną wypasową.",
+    "src": "https://pl.wikipedia.org/wiki/Poronin"
+   }
+  ],
+  "1211082": [
+   {
+    "ic": "castle-turret",
+    "t": "Węgierska Niedzica",
+    "o": "Niedzica należała politycznie do Węgier aż do 1918 roku, a Polsce przyznano ją w 1920 roku; od 2014 roku przysiółek Zamek jest osobną wsią.",
+    "src": "https://pl.wikipedia.org/wiki/Niedzica"
+   },
+   {
+    "ic": "drop",
+    "t": "Nazwa od mokradła",
+    "o": "Nazwa Łapsze ma pochodzenie węgierskie: lápos oznacza mokradło.",
+    "src": "https://pl.wikipedia.org/wiki/Łapsze_Niżne"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Gmina przy Słowacji",
+    "o": "Gmina Łapsze Niżne leży na Spiszu i graniczy ze Słowacją.",
+    "src": "https://pl.wikipedia.org/wiki/Łapsze_Niżne_(gmina)"
+   }
+  ],
+  "1216153": [
+   {
+    "ic": "book-open",
+    "t": "Rudnicki z Żabna",
+    "o": "W Żabnie urodził się pisarz Adolf Rudnicki.",
+    "src": "https://pl.wikipedia.org/wiki/Żabno"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Wieś dla Gryfity",
+    "o": "Najstarsza wzmianka o Żabnie pochodzi z 1274 roku, gdy Bolesław Wstydliwy nadał je rycerzowi Świętosławowi z rodu Gryfitów.",
+    "src": "https://pl.wikipedia.org/wiki/Żabno"
+   }
+  ],
+  "1217032": [
+   {
+    "ic": "mountains",
+    "t": "Kotelnica Białczańska",
+    "o": "Białka Tatrzańska ma koleje linowe, baseny termalne i ośrodek narciarski Kotelnica Białczańska.",
+    "src": "https://pl.wikipedia.org/wiki/Białka_Tatrzańska"
+   },
+   {
+    "ic": "book-open",
+    "t": "Poetka Hanka Nowobielska",
+    "o": "W Białce mieszkała od dzieciństwa poetka Hanka Nowobielska; dawna nazwa wsi Nowa Białka dała nazwisko Nowobielskich.",
+    "src": "https://pl.wikipedia.org/wiki/Białka_Tatrzańska"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Tatrzańska od 1939 roku",
+    "o": "Nazwę Bukowina zmieniono na Bukowina Tatrzańska zarządzeniem z 18 kwietnia 1939 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Bukowina_Tatrzańska"
+   },
+   {
+    "ic": "house",
+    "t": "Z pasterskiej w turystyczną",
+    "o": "W międzywojniu Bukowina zmieniła się z wsi rolniczo-pasterskiej w ośrodek turystyczny.",
+    "src": "https://pl.wikipedia.org/wiki/Bukowina_Tatrzańska"
+   }
+  ],
+  "1207132": [
+   {
+    "ic": "calendar-dots",
+    "t": "Najmłodsza gmina",
+    "o": "Gmina Szczawa powstała z mocy rozporządzenia z 1 października 2024 roku, po próbie z 2015 roku, którą wstrzymano.",
+    "src": "https://pl.wikipedia.org/wiki/Szczawa_(gmina)"
+   },
+   {
+    "ic": "users-three",
+    "t": "Wieś Górali Białych",
+    "o": "Szczawę zamieszkują Górale Biali, a mieszkańcy liczą na status uzdrowiska.",
+    "src": "https://pl.wikipedia.org/wiki/Szczawa_(gmina)"
+   }
+  ],
+  "1209022": [
+   {
+    "ic": "car",
+    "t": "Brama zakopianki",
+    "o": "Gmina Lubień leży na trasie zakopianki i stanowi bramę od strony Krakowa do dawnego województwa nowosądeckiego.",
+    "src": "https://pl.wikipedia.org/wiki/Lubień_(gmina)"
+   }
+  ],
+  "1213093": [
+   {
+    "ic": "paw-print",
+    "t": "Karp królewski",
+    "o": "Zator słynie z hodowli karpia królewskiego i z imprezy Zatorskie Dni Karpia.",
+    "src": "https://pl.wikipedia.org/wiki/Zator_(miasto)"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od zatoru",
+    "o": "Nazwa oznacza zablokowanie nurtu: osada powstała tam, gdzie bieg rzeki został zahamowany.",
+    "src": "https://pl.wikipedia.org/wiki/Zator_(miasto)"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Gródek na szlaku",
+    "o": "W 1179 roku powstał tu zapewne gródek graniczny strzegący szlaku z Krakowa na Śląsk, a w 1292 roku Zator uzyskał prawa miejskie.",
+    "src": "https://pl.wikipedia.org/wiki/Zator_(miasto)"
+   }
   ]
  }
 }
