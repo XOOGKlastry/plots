@@ -8545,6 +8545,738 @@
     "o": "Nazwa pochodzi od imienia księcia Bolesława Wstydliwego, który założył Bolesław w 1279 roku.",
     "src": "https://pl.wikipedia.org/wiki/Bolesław_(powiat_olkuski)"
    }
+  ],
+  "1204023": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek wśród rozlewisk",
+    "o": "Mikołaj Spytek Ligęza zbudował w XVII w. zamek typu „palazzo in fortezza” z czterema bastionami, otoczony rozlewiskami rzeki Bagienicy.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbrowa_Tarnowska"
+   },
+   {
+    "ic": "tree",
+    "t": "Nazwa od dębowych gajów",
+    "o": "Nazwa Dąbrowy pochodzi od dębowych lasów zwanych dąbrowami; przydomek „Tarnowska” dodano w XX w., by odróżnić ją od innych Dąbrów.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbrowa_Tarnowska"
+   },
+   {
+    "ic": "buildings",
+    "t": "Synagoga jako muzeum",
+    "o": "Dawna synagoga przy ulicy Daszyńskiego mieści dziś Muzeum Judaistyczne.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbrowa_Tarnowska"
+   }
+  ],
+  "1202062": [
+   {
+    "ic": "plant",
+    "t": "Susorki iwkowskie",
+    "o": "Specjałem gminy są susorki iwkowskie, regionalny susz ze śliwek, jabłek i gruszek cięty w plastry; tradycje sadownicze sięgają tu XVI w.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Iwkowa"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z XV wieku",
+    "o": "Kościół Nawiedzenia NMP w Iwkowej to drewniana świątynia z XV w. z polichromią z XVII w.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Iwkowa"
+   },
+   {
+    "ic": "users",
+    "t": "Szotowie od Szkotów",
+    "o": "Najpopularniejsze nazwisko w Iwkowej, Szot, wywodzi się od bawarskiego Schotte, czyli Szkot.",
+    "src": "https://pl.wikipedia.org/wiki/Iwkowa"
+   }
+  ],
+  "1216133": [
+   {
+    "ic": "castle-turret",
+    "t": "Gród strzegący drogi na Węgry",
+    "o": "Gród z X w. należał do ciągu trzynastu zamków nad Dunajcem, które strzegły szlaku handlowego na Węgry.",
+    "src": "https://pl.wikipedia.org/wiki/Wojnicz"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół za zwycięstwo pod Nakłem",
+    "o": "Kościół św. Wawrzyńca wzniesiono w 1109 r., prawdopodobnie z fundacji Bolesława Krzywoustego jako wotum za zwycięstwo pod Nakłem.",
+    "src": "https://pl.wikipedia.org/wiki/Wojnicz"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Miasto po 73 latach przerwy",
+    "o": "Wojnicz miał prawa miejskie w latach 1278–1934, a odzyskał je dopiero 1 stycznia 2007 r.",
+    "src": "https://pl.wikipedia.org/wiki/Wojnicz"
+   }
+  ],
+  "1205092": [
+   {
+    "ic": "church",
+    "t": "Kościół z listy UNESCO",
+    "o": "Drewniany kościół św. Filipa i św. Jakuba w Sękowej trafił w 2003 r. na listę światowego dziedzictwa UNESCO.",
+    "src": "https://pl.wikipedia.org/wiki/Sękowa"
+   },
+   {
+    "ic": "drop",
+    "t": "Ropa sprzed Łukasiewicza",
+    "o": "Sękowa to jeden z najstarszych ośrodków wydobycia ropy: studnie ropne istniały tu już w 1790 r., a w 1854 r. udziały w kopalniach miał Ignacy Łukasiewicz.",
+    "src": "https://pl.wikipedia.org/wiki/Sękowa"
+   },
+   {
+    "ic": "users-three",
+    "t": "Bitwa pod Gorlicami na nowo",
+    "o": "Od 2010 r. w Sękowej odbywa się rekonstrukcja bitwy pod Gorlicami; w 2015 r. wzięło w niej udział 500 rekonstruktorów z wielu krajów.",
+    "src": "https://pl.wikipedia.org/wiki/Sękowa"
+   },
+   {
+    "ic": "church",
+    "t": "Cerkiew z 1653 roku",
+    "o": "W Owczarach, do 1948 r. zwanych Rychwałdem (od niem. Reichwald, „bogaty las”), stoi drewniana cerkiew z 1653 r.",
+    "src": "https://pl.wikipedia.org/wiki/Owczary_(powiat_gorlicki)"
+   }
+  ],
+  "1214023": [
+   {
+    "ic": "shovel",
+    "t": "Neolityczny grób zbiorowy",
+    "o": "W 2011 r. przy budowie wodociągu odkryto grób sprzed prawie 3 tys. lat p.n.e. z 15 osobami, pozostawiony przez ludność kultury amfor kulistych.",
+    "src": "https://pl.wikipedia.org/wiki/Koszyce_(województwo_małopolskie)"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Miasto po 150 latach",
+    "o": "Koszyce miały prawa miejskie w latach 1374–1869, gdy odebrał je car, i odzyskały je dopiero 1 stycznia 2019 r.",
+    "src": "https://pl.wikipedia.org/wiki/Koszyce_(województwo_małopolskie)"
+   }
+  ],
+  "1213033": [
+   {
+    "ic": "factory",
+    "t": "Fabryka obuwia Baty",
+    "o": "Od 1931 r. czeski potentat obuwniczy Tomáš Baťa budował tu fabrykę obuwia wraz z nowoczesnym osiedlem dla pracowników.",
+    "src": "https://pl.wikipedia.org/wiki/Chełmek"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Rzeka jako granica zaborów",
+    "o": "Po rozbiorach Przemsza pod Chełmkiem oddzielała zabór austriacki od Prus.",
+    "src": "https://pl.wikipedia.org/wiki/Chełmek"
+   },
+   {
+    "ic": "train",
+    "t": "Kolej z Wiednia do Wieliczki",
+    "o": "Kolej przez Chełmek zbudowano w 1856 r. na zlecenie cesarza Ferdynanda jako część linii z Wiednia do kopalni w Wieliczce.",
+    "src": "https://pl.wikipedia.org/wiki/Chełmek"
+   }
+  ],
+  "1218013": [
+   {
+    "ic": "factory",
+    "t": "Tkacze z Belgii i Saksonii",
+    "o": "Na początku XVIII w. osiedlono tu tkaczy z Belgii, Śląska i Saksonii, a andrychowskie drelichy i obrusy zasłynęły daleko poza regionem.",
+    "src": "https://pl.wikipedia.org/wiki/Andrychów"
+   },
+   {
+    "ic": "coins",
+    "t": "Chłopi kupcy w Stambule",
+    "o": "Pod koniec XVIII w. kwitły tu chłopskie kolegacje handlowe, a niepiśmienni często chłopi prowadzili interesy w Stambule, Aleksandrii i Wenecji.",
+    "src": "https://pl.wikipedia.org/wiki/Andrychów"
+   },
+   {
+    "ic": "factory",
+    "t": "Marka „ABC”",
+    "o": "Od 1908 r. działała tu Pierwsza Galicyjska Tkalnia Mechaniczna braci Czeczowiczka, której wyroby znakowano „ABC” (Andrychów, Bracia Cz.).",
+    "src": "https://pl.wikipedia.org/wiki/Andrychów"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek w parku",
+    "o": "W centrum miasta stoi Zamek Andrychowski (Pałac Bobrowskich) w parku ze stawem, pozostałości dworskiego założenia.",
+    "src": "https://pl.wikipedia.org/wiki/Andrychów"
+   }
+  ],
+  "1207052": [
+   {
+    "ic": "bread",
+    "t": "Papiernia i powstaniec",
+    "o": "Maksymilian Marszałkowicz zbudował w Kamienicy tartaki i papiernię, w której pracował Jan Kanty Andrusikiewicz, przywódca powstania chochołowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Kamienica_(powiat_limanowski)"
+   },
+   {
+    "ic": "stamp",
+    "t": "Krzyż Grunwaldu dla gminy",
+    "o": "W 1986 r. gminę Kamienica odznaczono Krzyżem Grunwaldu III klasy za walkę z niemieckim okupantem.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Kamienica"
+   },
+   {
+    "ic": "users",
+    "t": "Wieś klarysek",
+    "o": "Kamienicę lokowano w 1330 r. na nieurodzajnych lasach należących do klasztoru klarysek w Starym Sączu.",
+    "src": "https://pl.wikipedia.org/wiki/Kamienica_(powiat_limanowski)"
+   }
+  ],
+  "1210082": [
+   {
+    "ic": "church",
+    "t": "Cerkiew z pięcioma wieżyczkami",
+    "o": "Murowana cerkiew w Łabowej z 1784 r., ufundowana przez Lubomirskich, ma dach zwieńczony pięcioma wieżyczkami z latarniami.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Łabowa"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Wieś leczenia pszczołami",
+    "o": "Kamiannę rozsławił ksiądz Henryk Ostach jako centrum apiterapii, czyli leczenia produktami pszczelimi.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Łabowa"
+   },
+   {
+    "ic": "church",
+    "t": "Łemkowskie cerkwie",
+    "o": "W Roztoce Wielkiej, Maciejowej i Łosiem stoją drewniane cerkwie z lat 1819–1830 w stylu zachodniołemkowskim.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Łabowa"
+   }
+  ],
+  "1210163": [
+   {
+    "ic": "heart",
+    "t": "Miasto świętej Kingi",
+    "o": "Księżna Kinga, fundatorka klasztoru klarysek, wstąpiła do niego po śmierci męża; w 1999 r. Jan Paweł II kanonizował ją na starosądeckich błoniach.",
+    "src": "https://pl.wikipedia.org/wiki/Stary_Sącz"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Festiwal Muzyki Dawnej",
+    "o": "Od 1975 r. odbywa się tu Starosądecki Festiwal Muzyki Dawnej, a organy w kościele św. Elżbiety z 1679 r. odtworzono w latach 2021–2023.",
+    "src": "https://pl.wikipedia.org/wiki/Stary_Sącz"
+   },
+   {
+    "ic": "house",
+    "t": "Dom, który przetrwał pożar",
+    "o": "W pożarze z 1795 r. spłonęło niemal całe miasto; ocalał tylko XVII-wieczny „Dom na Dołkach”, dziś muzeum regionalne.",
+    "src": "https://pl.wikipedia.org/wiki/Stary_Sącz"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Wakacje z Madonną",
+    "o": "W 1983 r. Jerzy Kołodziejczyk nakręcił w plenerach Starego Sącza film „Wakacje z Madonną”, którego akcja dzieje się w mieście.",
+    "src": "https://pl.wikipedia.org/wiki/Stary_Sącz"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Sobieski u grobu Kingi",
+    "o": "Wracając spod Wiednia w 1683 r., Jan III Sobieski przyjechał tu, by pokłonić się szczątkom księżnej Kingi.",
+    "src": "https://pl.wikipedia.org/wiki/Stary_Sącz"
+   }
+  ],
+  "1214012": [
+   {
+    "ic": "users-three",
+    "t": "Kościuszkowcy w Koniuszy",
+    "o": "W czasie insurekcji, 3 kwietnia 1794 r., kwaterowały w Koniuszy wojska polskie, które przyszły tu z Luborzycy.",
+    "src": "https://pl.wikipedia.org/wiki/Koniusza_(województwo_małopolskie)"
+   }
+  ],
+  "1206022": [
+   {
+    "ic": "map-pin",
+    "t": "Eksklawa powiatu",
+    "o": "Gmina jest eksklawą powiatu krakowskiego, oddzieloną od reszty powiatu przez Kraków i gminę Koniusza.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Igołomia-Wawrzeńczyce"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Lotnisko w Pobiedniku",
+    "o": "Na terenie gminy leży lotnisko Kraków-Pobiednik Wielki.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Igołomia-Wawrzeńczyce"
+   },
+   {
+    "ic": "book-open",
+    "t": "Kuźnia z obrazu Grottgera",
+    "o": "Wnętrze kuźni przy pałacu Wodzickich w Igołomi Artur Grottger przedstawił na obrazie „Kucie kos” z cyklu „Polonia”.",
+    "src": "https://pl.wikipedia.org/wiki/Igołomia"
+   }
+  ],
+  "1216032": [
+   {
+    "ic": "church",
+    "t": "Krzyż niesiony z Tarnowa",
+    "o": "W 1861 r. w uroczystej procesji przeniesiono z katedry w Tarnowie do Lisiej Góry żelazny krzyż z koroną cierniową.",
+    "src": "https://pl.wikipedia.org/wiki/Lisia_Góra_(województwo_małopolskie)"
+   }
+  ],
+  "1204012": [
+   {
+    "ic": "sparkle",
+    "t": "Bardzo sławna wieś",
+    "o": "Nazwa wsi Bolesław pochodzi od staropolskiego imienia oznaczającego „bardzo sławny”.",
+    "src": "https://pl.wikipedia.org/wiki/Bolesław_(powiat_dąbrowski)"
+   }
+  ],
+  "1219012": [
+   {
+    "ic": "castle-turret",
+    "t": "Gród z epoki brązu",
+    "o": "Wykopaliska na Bukowej Górze w Biskupicach dowiodły, że istniał tu gród obronny z epoki brązu, kultury łużyckiej.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Biskupice"
+   },
+   {
+    "ic": "cooking-pot",
+    "t": "Szyb solny Bożogrobców",
+    "o": "W XII w. w Przebieczanach istniał szyb solny należący do zakonu Bożogrobców z Miechowa.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Biskupice"
+   }
+  ],
+  "1217042": [
+   {
+    "ic": "users",
+    "t": "Do 1867 razem z Zakopanem",
+    "o": "Kościelisko tworzyło jedną osadę z Zakopanem aż do pierwszych wyborów rad gminnych w 1867 r.",
+    "src": "https://pl.wikipedia.org/wiki/Kościelisko"
+   },
+   {
+    "ic": "church",
+    "t": "Witraże bratanka Matejki",
+    "o": "Drewniany kościół św. Kazimierza zbudowany w latach 1910–1914 zdobią witraże Stefana Matejki, bratanka Jana Matejki.",
+    "src": "https://pl.wikipedia.org/wiki/Kościelisko"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Wieś Sabały",
+    "o": "Z Kościeliskiem związany był Jan Krzeptowski Sabała, słynny góral gawędziarz.",
+    "src": "https://pl.wikipedia.org/wiki/Kościelisko"
+   }
+  ],
+  "1210102": [
+   {
+    "ic": "heart",
+    "t": "Pustelnia świętego Justa",
+    "o": "Według tradycji na górze Just w X w. miał pustelnię św. Just, zmarły tu w 1007 r.; obecny kościółek pochodzi z XVII w.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Łososina_Dolna"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Loty nad Jeziorem Rożnowskim",
+    "o": "Na lotnisku Aeroklubu Podhalańskiego w Łososinie Dolnej odbywa się Święto Kwitnących Sadów i można polecieć samolotem sportowym.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Łososina_Dolna"
+   }
+  ],
+  "1205072": [
+   {
+    "ic": "stamp",
+    "t": "Lokacja od Kazimierza Wielkiego",
+    "o": "Moszczenicę lokował król Kazimierz Wielki w 1348 r.; oryginał dokumentu zaginął, a kopia pochodzi z ksiąg bieckich z 1584 r.",
+    "src": "https://pl.wikipedia.org/wiki/Moszczenica_(powiat_gorlicki)"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniana kaplica z 1680 r.",
+    "o": "Drewniana kaplica cmentarna z około 1680 r. leży na Szlaku Architektury Drewnianej.",
+    "src": "https://pl.wikipedia.org/wiki/Moszczenica_(powiat_gorlicki)"
+   }
+  ],
+  "1209062": [
+   {
+    "ic": "heart",
+    "t": "Sanktuarium Anieli Salawy",
+    "o": "Siepraw jest licznie odwiedzanym miejscem kultu bł. Anieli Salawy, a na stoku Rusinki działa wyciąg narciarski.",
+    "src": "https://pl.wikipedia.org/wiki/Siepraw_(województwo_małopolskie)"
+   },
+   {
+    "ic": "waves",
+    "t": "Nad Zalewem Dobczyckim",
+    "o": "Gmina leży częściowo nad Zalewem Dobczyckim, w zlewni Raby i Skawinki.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Siepraw"
+   }
+  ],
+  "1201052": [
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z 1529 r.",
+    "o": "Drewniany kościół św. Bartłomieja w Łapanowie wzniesiono w 1529 r., a w 1614 r. dobudowano kaplicę Bractwa św. Anny.",
+    "src": "https://pl.wikipedia.org/wiki/Łapanów"
+   }
+  ],
+  "1216082": [
+   {
+    "ic": "factory",
+    "t": "Największa garbarnia Galicji",
+    "o": "W Ładnej przy gościńcu z Tarnowa do Pilzna działała największa w Galicji garbarnia.",
+    "src": "https://pl.wikipedia.org/wiki/Skrzyszów_(województwo_małopolskie)"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół hetmana Tarnowskiego",
+    "o": "Drewniany kościół św. Stanisława w Skrzyszowie ufundował w 1517 r. hetman Jan Amor Tarnowski.",
+    "src": "https://pl.wikipedia.org/wiki/Skrzyszów_(województwo_małopolskie)"
+   }
+  ],
+  "1206152": [
+   {
+    "ic": "castle-turret",
+    "t": "Ruiny na Zamkowej Skale",
+    "o": "W Wielkiej Wsi zachowały się ruiny zamku na Zamkowej Skale.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Wielka_Wieś"
+   },
+   {
+    "ic": "stamp",
+    "t": "Austriacka komora celna",
+    "o": "W Modlnicy stoi zabytkowa austriacka komora celna, ślad dawnej granicy.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Wielka_Wieś"
+   }
+  ],
+  "1207122": [
+   {
+    "ic": "drop",
+    "t": "Sok spod Tymbarku",
+    "o": "W 1935 r. założono tu Podhalańską Spółdzielnię Owocarsko-Warzywną, z której wyrósł zakład przetwórstwa owocowego spółki Tymbark.",
+    "src": "https://pl.wikipedia.org/wiki/Tymbark"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Niemiecki Tannenberg",
+    "o": "Kazimierz Wielki lokował tu w 1357 r. miasto dla kolonistów niemieckich pod nazwą Tannenberg, czyli „jodłowa góra”.",
+    "src": "https://pl.wikipedia.org/wiki/Tymbark"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Dzwon z 1349 roku",
+    "o": "W kościele parafialnym jest sygnaturka „Katarzyna” z 1349 r. i dzwon „Urban” z 1536 r.",
+    "src": "https://pl.wikipedia.org/wiki/Tymbark"
+   }
+  ],
+  "1210032": [
+   {
+    "ic": "swimming-pool",
+    "t": "Willa Hansa Franka",
+    "o": "Podczas okupacji gubernator Hans Frank zbudował w Gródku willę z pływającym basenem.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Gródek_nad_Dunajcem"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Rożenów",
+    "o": "W Rożnowie są ruiny XIV-wiecznego zamku Rożenów i beluard warowni hetmana Tarnowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Gródek_nad_Dunajcem"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Gródek Zawiszy Czarnego",
+    "o": "W 1425 r. Gródek przeszedł na własność Zawiszy Czarnego, gdyż Piotr z Kurowa nie oddał mu pożyczonych 800 grzywien.",
+    "src": "https://pl.wikipedia.org/wiki/Gródek_nad_Dunajcem"
+   },
+   {
+    "ic": "waves",
+    "t": "Małpia Wyspa",
+    "o": "Na Wyspie Grodzisko, zwanej „Małpią Wyspą”, stał zamek z XIV w., a archeolodzy znaleźli tam ślady osady sprzed 3000 lat.",
+    "src": "https://pl.wikipedia.org/wiki/Gródek_nad_Dunajcem"
+   }
+  ],
+  "1215032": [
+   {
+    "ic": "stamp",
+    "t": "Przywilej z zamku w Lanckoronie",
+    "o": "Budzów założono przywilejem Kazimierza Wielkiego ogłoszonym na zamku lanckorońskim 15 maja 1369 r.",
+    "src": "https://pl.wikipedia.org/wiki/Budzów_(województwo_małopolskie)"
+   }
+  ],
+  "1206063": [
+   {
+    "ic": "drop",
+    "t": "Siarczane zdroje",
+    "o": "Lecznicze wody siarczane odkryto tu w XVII w., a uzdrowisko rozwijali od XVIII w. książę August Czartoryski i Izabela Lubomirska.",
+    "src": "https://pl.wikipedia.org/wiki/Krzeszowice"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Letnia rezydencja Hansa Franka",
+    "o": "W czasie okupacji pałac Potockich jako Haus Kressendorf był letnią rezydencją gubernatora Hansa Franka, a miasto przemianowano na Kressendorf.",
+    "src": "https://pl.wikipedia.org/wiki/Krzeszowice"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Część Wolnego Miasta Krakowa",
+    "o": "W latach 1815–1846 Krzeszowice należały do Wolnego Miasta Kraków.",
+    "src": "https://pl.wikipedia.org/wiki/Krzeszowice"
+   }
+  ],
+  "1201011": [
+   {
+    "ic": "cooking-pot",
+    "t": "Kopalnia soli na liście UNESCO",
+    "o": "Najstarsza część kopalni soli działała w latach 1251–1990, a w 2013 r. trafiła na listę Światowego Dziedzictwa UNESCO.",
+    "src": "https://pl.wikipedia.org/wiki/Bochnia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Pierścień świętej Kingi",
+    "o": "Z Bochnią wiąże się legenda o pierścieniu królewny Kingi, która w posagu zamiast złota poprosiła o sól.",
+    "src": "https://pl.wikipedia.org/wiki/Bochnia"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Sól wzmiankowana w 1198 roku",
+    "o": "Pierwsza wzmianka z 1198 r. dotyczy daru soli z Bochni dla klasztoru Bożogrobców w Miechowie; prawa miejskie miasto dostało w 1253 r.",
+    "src": "https://pl.wikipedia.org/wiki/Bochnia"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Kino od 1913 roku",
+    "o": "W 1913 r. powstało w Bochni pierwsze stałe kino.",
+    "src": "https://pl.wikipedia.org/wiki/Bochnia"
+   }
+  ],
+  "1206162": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Lotnisko Kraków-Balice",
+    "o": "Na terenie gminy leży Port lotniczy Kraków-Balice z bazą Lotniczego Pogotowia Ratunkowego.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Zabierzów"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Radziwiłłów",
+    "o": "W Balicach stoi zabytkowy pałac Radziwiłłów.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Zabierzów"
+   }
+  ],
+  "1210152": [
+   {
+    "ic": "castle-turret",
+    "t": "Rycerski zamek",
+    "o": "Nazwa Rytra pochodzi od niemieckiego Ritter (rycerz), wzmiankowanego w 1312 r. jako castrum Ritter; zachowały się ruiny zamku.",
+    "src": "https://pl.wikipedia.org/wiki/Rytro"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Tu kręcono „Obławę”",
+    "o": "W grudniu 2011 r. w Rytrze ruszyły zdjęcia do thrillera wojennego „Obława” z Marcinem Dorocińskim i Maciejem Stuhrem.",
+    "src": "https://pl.wikipedia.org/wiki/Rytro"
+   },
+   {
+    "ic": "car",
+    "t": "Shermanem od Normandii",
+    "o": "Pochodzący z Rytra Jan Brzeski (1923–2024) jako kierowca czołgu Sherman przeszedł szlak od Normandii po północne Niemcy.",
+    "src": "https://pl.wikipedia.org/wiki/Rytro"
+   }
+  ],
+  "1205062": [
+   {
+    "ic": "church",
+    "t": "Kościół po arianach",
+    "o": "Właściciel Łużnej Wacław Potocki, nawrócony arianin, oddał katolikom kościół, który był przez pewien czas zborem braci polskich.",
+    "src": "https://pl.wikipedia.org/wiki/Łużna"
+   },
+   {
+    "ic": "users-three",
+    "t": "Bitwa o wzgórze Pustki",
+    "o": "W 1915 r. w Łużnej toczyła się bitwa o wzgórze Pustki, część operacji gorlickiej.",
+    "src": "https://pl.wikipedia.org/wiki/Łużna"
+   }
+  ],
+  "1208012": [
+   {
+    "ic": "cooking-pot",
+    "t": "Stolica kapusty",
+    "o": "Okolice Charsznicy to jeden z głównych w Polsce ośrodków uprawy kapusty i produkcji kapusty kiszonej, a we wrześniu odbywają się Dni Kapusty.",
+    "src": "https://pl.wikipedia.org/wiki/Charsznica"
+   }
+  ],
+  "1203053": [
+   {
+    "ic": "factory",
+    "t": "Rafineria, huty i kopalnie",
+    "o": "Od XIX w. Trzebinia była zagłębiem przemysłu: kopalnie węgla, huty cynku i szkła, a w XX w. rafineria nafty, elektrownia i cementownia.",
+    "src": "https://pl.wikipedia.org/wiki/Trzebinia"
+   },
+   {
+    "ic": "hammer",
+    "t": "Górnicze prawa od Jagiełły",
+    "o": "W 1415 r. Władysław Jagiełło nadał osadzie prawo magdeburskie i górnicze.",
+    "src": "https://pl.wikipedia.org/wiki/Trzebinia"
+   }
+  ],
+  "1219043": [
+   {
+    "ic": "castle-turret",
+    "t": "Druga stolica Polski",
+    "o": "Za Jagiellonów zamek w Niepołomicach był drugą po Wawelu siedzibą królewską, a Długosz nazywał miasto drugą po Krakowie stolicą.",
+    "src": "https://pl.wikipedia.org/wiki/Niepołomice"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Jedyne Muzeum Fonografii",
+    "o": "W Małopolskim Centrum Dźwięku i Słowa mieści się jedyne w Polsce Muzeum Fonografii.",
+    "src": "https://pl.wikipedia.org/wiki/Niepołomice"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Puszcza w Ekstraklasie",
+    "o": "Puszcza Niepołomice w 2023 r. po raz pierwszy w stuletniej historii awansowała do Ekstraklasy.",
+    "src": "https://pl.wikipedia.org/wiki/Niepołomice"
+   },
+   {
+    "ic": "tree",
+    "t": "Królewska puszcza łowiecka",
+    "o": "Puszcza Niepołomicka była ulubionym miejscem polowań władców, dla których Kazimierz Wielki zbudował tu zamek myśliwski.",
+    "src": "https://pl.wikipedia.org/wiki/Niepołomice"
+   }
+  ],
+  "1211112": [
+   {
+    "ic": "castle-turret",
+    "t": "Secesyjny pałac Głowińskich",
+    "o": "W 1902 r. w Rabie Wyżnej zbudowano secesyjny Pałac Głowińskich według projektu Konrada Khula.",
+    "src": "https://pl.wikipedia.org/wiki/Raba_Wyżna"
+   },
+   {
+    "ic": "train",
+    "t": "Stacja na trasie do Zakopanego",
+    "o": "W 1899 r. otwarto kolej Chabówka, Zakopane ze stacją Raba Wyżna.",
+    "src": "https://pl.wikipedia.org/wiki/Raba_Wyżna"
+   }
+  ],
+  "1209073": [
+   {
+    "ic": "stamp",
+    "t": "Order za ruch oporu",
+    "o": "Za działalność w ruchu oporu Sułkowice odznaczono w 1977 r. Orderem Krzyża Grunwaldu III klasy.",
+    "src": "https://pl.wikipedia.org/wiki/Sułkowice"
+   },
+   {
+    "ic": "church",
+    "t": "Msza raz w roku",
+    "o": "W kościółku św. Zofii z 1825 r. mszę odprawia się tylko w święto patronki.",
+    "src": "https://pl.wikipedia.org/wiki/Sułkowice"
+   }
+  ],
+  "1214053": [
+   {
+    "ic": "book-open",
+    "t": "Pierwszy ogród biblijny",
+    "o": "W 2008 r. otwarto w Proszowicach pierwszy w Polsce ogród biblijny.",
+    "src": "https://pl.wikipedia.org/wiki/Proszowice"
+   },
+   {
+    "ic": "users-three",
+    "t": "Burzliwe sejmiki",
+    "o": "W latach 1496–1793 obradowały tu sejmiki ziemskie województwa krakowskiego; bywały tak burzliwe, że doszło do rozlewu krwi w kościele.",
+    "src": "https://pl.wikipedia.org/wiki/Proszowice"
+   }
+  ],
+  "1206012": [
+   {
+    "ic": "student",
+    "t": "Najstarsza szkoła rolnicza",
+    "o": "Szkoła rolnicza w Czernichowie działa od 1860 r. i jest najstarszą w Polsce; jej profesor Franciszek Stefczyk założył tu w 1890 r. kasę, od której zaczęła się spółdzielczość wiejska.",
+    "src": "https://pl.wikipedia.org/wiki/Czernichów_(powiat_krakowski)"
+   }
+  ],
+  "1208072": [
+   {
+    "ic": "church",
+    "t": "Kościół Henryka Marconiego",
+    "o": "Neogotycki kościół św. Mikołaja w Słaboszowie zbudowano w latach 1854–1876 według projektu Henryka Marconiego.",
+    "src": "https://pl.wikipedia.org/wiki/Słaboszów"
+   }
+  ],
+  "1203043": [
+   {
+    "ic": "hammer",
+    "t": "Kopalnia „Janina”",
+    "o": "Kopalnia węgla „Janina” działa od 1907 r.; w mieście stoją pomniki Skarbnika i Janiny, dziewczyny, od której wzięła imię.",
+    "src": "https://pl.wikipedia.org/wiki/Libiąż"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Miasto od 1969 roku",
+    "o": "Dzięki rozwojowi kopalni osada Libiąż Mały uzyskała w 1969 r. prawa miejskie i zmieniła nazwę na Libiąż.",
+    "src": "https://pl.wikipedia.org/wiki/Libiąż"
+   }
+  ],
+  "1218022": [
+   {
+    "ic": "book-open",
+    "t": "Wieś pisarza romantyka",
+    "o": "Do 1876 r. Brzeźnica należała do Adama Gorczyńskiego, pisarza romantycznego i malarza; jego syn założył tu szkołę.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeźnica_(powiat_wadowicki)"
+   },
+   {
+    "ic": "stamp",
+    "t": "Komora celna książąt",
+    "o": "Już w XIV w. w Brzeźnicy działała komora celna książąt oświęcimskich.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeźnica_(powiat_wadowicki)"
+   }
+  ],
+  "1218062": [
+   {
+    "ic": "map-pin",
+    "t": "Gmina przecięta granicą",
+    "o": "W czasie II wojny część wsi gminy włączono do III Rzeszy, a reszta znalazła się w Generalnym Gubernatorstwie.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Spytkowice_(powiat_wadowicki)"
+   },
+   {
+    "ic": "users-three",
+    "t": "Zjazd książąt w 1229 r.",
+    "o": "Pierwsza wzmianka o Spytkowicach dotyczy zjazdu książąt piastowskich zwołanego tu przez Henryka Brodatego w 1229 r.",
+    "src": "https://pl.wikipedia.org/wiki/Spytkowice_(powiat_wadowicki)"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek z fosą",
+    "o": "Gotycko-renesansowy zamek z fosą zbudował w XVI w. Wawrzyniec Myszkowski, a przed 1630 r. przekształcono go w barokową rezydencję.",
+    "src": "https://pl.wikipedia.org/wiki/Spytkowice_(powiat_wadowicki)"
+   }
+  ],
+  "1204052": [
+   {
+    "ic": "house",
+    "t": "Zagroda w Zalipiu",
+    "o": "W gminie leży Zalipie z zabytkową zagrodą Felicji Curyłowej.",
+    "src": "https://pl.wikipedia.org/wiki/Olesno_(gmina_w_województwie_małopolskim)"
+   },
+   {
+    "ic": "park",
+    "t": "Park w stylu wersalskim",
+    "o": "W Brniu zachował się park w stylu wersalskim z II poł. XVIII w. i aleja lipowo-dębowa zwana Aleją Sobieskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Olesno_(gmina_w_województwie_małopolskim)"
+   }
+  ],
+  "1209033": [
+   {
+    "ic": "castle-turret",
+    "t": "Brona myślenicka",
+    "o": "W XIII w. Myślenice broniły dostępu do Krakowa od południa systemem umocnień zwanym broną myślenicką.",
+    "src": "https://pl.wikipedia.org/wiki/Myślenice"
+   },
+   {
+    "ic": "house",
+    "t": "Dom Grecki",
+    "o": "Dom Grecki z końca XVII w. zawdzięcza nazwę kupcom ormiańskim, których miejscowi nazywali Grekami.",
+    "src": "https://pl.wikipedia.org/wiki/Myślenice"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Od Myślimira",
+    "o": "Według jednej z hipotez nazwa miasta pochodzi od imienia założyciela osady, Myślimira.",
+    "src": "https://pl.wikipedia.org/wiki/Myślenice"
+   }
+  ],
+  "1218072": [
+   {
+    "ic": "sparkle",
+    "t": "Św. Onufry w herbie",
+    "o": "W herbie gminy obok lipy jest patron św. Onufry, którego posągi stoją w kapliczkach z 1564 i 1769 r.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Stryszów"
+   }
+  ],
+  "1211092": [
+   {
+    "ic": "church",
+    "t": "Religijne serce Podhala",
+    "o": "Sanktuarium w Ludźmierzu, gdzie cystersi zbudowali kościół już w 1238 r., jest religijnym centrum Podhala; w 2001 r. zostało bazyliką mniejszą.",
+    "src": "https://pl.wikipedia.org/wiki/Ludźmierz"
+   },
+   {
+    "ic": "users",
+    "t": "Siedziba Związku Podhalan",
+    "o": "W Ludźmierzu mieści się Zarząd Główny Związku Podhalan, a w 1819 r. klucz ludźmierski kupił Wojciech Przerwa Tetmajer.",
+    "src": "https://pl.wikipedia.org/wiki/Ludźmierz"
+   }
   ]
  }
 }
