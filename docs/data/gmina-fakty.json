@@ -10833,6 +10833,772 @@
     "o": "Według jednej z teorii nazwa Krapkowice pochodzi od słowiańskiego imienia Chrapek.",
     "src": "https://pl.wikipedia.org/wiki/Krapkowice"
    }
+  ],
+  "0219043": [
+   {
+    "ic": "train",
+    "t": "Muzeum z największą kolekcją taboru",
+    "o": "W dawnej parowozowni wachlarzowej działa Muzeum Kolejnictwa na Śląsku, które ma największą kolekcję taboru kolejowego w Polsce, z ok. 40 parowozami.",
+    "src": "https://pl.wikipedia.org/wiki/Muzeum_Kolejnictwa_na_Śląsku"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Królewski namiot Fryderyka",
+    "o": "Niemiecka nazwa Königszelt (królewski namiot) nawiązuje do stacjonowania tu wojsk Fryderyka II Wielkiego w czasie wojny siedmioletniej.",
+    "src": "https://pl.wikipedia.org/wiki/Jaworzyna_Śląska"
+   },
+   {
+    "ic": "factory",
+    "t": "Porcelana „Karolina”",
+    "o": "W 1863 r. Traugott Silber założył tu fabrykę porcelany, znaną później jako Zakłady Porcelany Stołowej „Karolina”.",
+    "src": "https://pl.wikipedia.org/wiki/Jaworzyna_Śląska"
+   },
+   {
+    "ic": "train",
+    "t": "Miasto wyrosło z węzła kolejowego",
+    "o": "Jaworzyna powstała jako osada przy rozgałęzieniu linii z Wrocławia do Świdnicy i Świebodzic, a prawa miejskie dostała dopiero w 1954 r.",
+    "src": "https://pl.wikipedia.org/wiki/Jaworzyna_Śląska"
+   }
+  ],
+  "0209082": [
+   {
+    "ic": "train",
+    "t": "Kolej granitowa do Odry",
+    "o": "Przez Ruję przez blisko sto lat (1902–1999) biegła kolej wożąca granit spod Strzegomia przez Jawor do portu w Malczycach.",
+    "src": "https://pl.wikipedia.org/wiki/Ruja_(wieś)"
+   },
+   {
+    "ic": "church",
+    "t": "Wieża z XIII wieku",
+    "o": "Kościół w Tyńcu Legnickim z XIX w. wykorzystał wieżę wcześniejszej świątyni z XIII stulecia.",
+    "src": "https://pl.wikipedia.org/wiki/Tyniec_Legnicki"
+   }
+  ],
+  "0208011": [
+   {
+    "ic": "speaker-high",
+    "t": "Pierwsze zagraniczne koncerty Chopina",
+    "o": "W 1826 r. 16-letni Fryderyk Chopin przyjechał tu na kurację i dał dwa koncerty na rzecz sierot, uważane za jego pierwsze występy za granicą.",
+    "src": "https://pl.wikipedia.org/wiki/Duszniki-Zdrój"
+   },
+   {
+    "ic": "book-open",
+    "t": "Młyn papierniczy z XVI wieku",
+    "o": "W Dusznikach stoi młyn papierniczy z 1562 r., w którym mieści się Muzeum Papiernictwa z czerpalnią produkującą papier tradycyjnymi metodami.",
+    "src": "https://pl.wikipedia.org/wiki/Duszniki-Zdrój"
+   },
+   {
+    "ic": "drop",
+    "t": "Uzdrowisko ze źródłem z XV wieku",
+    "o": "Pierwsze wzmianki o źródle leczniczym „Zimny Zdrój” pochodzą z XV wieku, a na początku XIX w. Duszniki były już popularnym uzdrowiskiem.",
+    "src": "https://pl.wikipedia.org/wiki/Duszniki-Zdrój"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Festiwal w Dworku Chopina",
+    "o": "W drewnianym Teatrze Zdrojowym z lat 1802–1805, gdzie grał Chopin, odbywa się Międzynarodowy Festiwal Chopinowski.",
+    "src": "https://pl.wikipedia.org/wiki/Duszniki-Zdrój"
+   }
+  ],
+  "0204043": [
+   {
+    "ic": "map-pin",
+    "t": "Nazwa od zbiegu rzek",
+    "o": "Nazwa Wąsosz pochodzi od staropolskiego „wąsosze”, czyli miejsca, gdzie coś się schodzi; chodzi o zbieg Baryczy i Orli.",
+    "src": "https://pl.wikipedia.org/wiki/Wąsosz_(miasto)"
+   },
+   {
+    "ic": "car",
+    "t": "Powozy konne",
+    "o": "Wśród lokalnych zakładów Wąsosza wymienia się produkcję powozów konnych.",
+    "src": "https://pl.wikipedia.org/wiki/Wąsosz_(miasto)"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto Pana",
+    "o": "Równolegle używano niemieckiej nazwy Herrnstadt („miasto Pana”), znanej od 1290 r.",
+    "src": "https://pl.wikipedia.org/wiki/Wąsosz_(miasto)"
+   }
+  ],
+  "0261011": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Chojnik nad urwiskiem",
+    "o": "Zamek Chojnik z XIV w. stoi na szczycie nad 150-metrowym urwiskiem w Karkonoskim Parku Narodowym.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_Chojnik"
+   },
+   {
+    "ic": "book-open",
+    "t": "Dom noblisty Hauptmanna",
+    "o": "W Jagniątkowie stoi secesyjna willa Gerharta Hauptmanna, laureata Nagrody Nobla, dziś muzeum z ogrodem pisarza.",
+    "src": "https://pl.wikipedia.org/wiki/Jelenia_Góra"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Pierwszy teatr Ziem Odzyskanych",
+    "o": "Po wojnie uruchomiono tu pierwszy teatr na Ziemiach Odzyskanych, w którym debiutowali m.in. Adam Hanuszkiewicz i Kazimierz Dejmek.",
+    "src": "https://pl.wikipedia.org/wiki/Jelenia_Góra"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół na 4 tysiące miejsc",
+    "o": "Największa świątynia miasta, z lat 1709–1718, mieści 4020 osób siedzących i drugie tyle stojących.",
+    "src": "https://pl.wikipedia.org/wiki/Jelenia_Góra"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Największy zbiór szkła artystycznego",
+    "o": "Muzeum Karkonoskie jest właścicielem największego w kraju zbioru szkła artystycznego.",
+    "src": "https://pl.wikipedia.org/wiki/Jelenia_Góra"
+   }
+  ],
+  "0220023": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Henryka III",
+    "o": "W 1254 r. Henryk III wrocławski zbudował w Prusicach zamek, a osada otrzymała prawa miejskie w 1287 r.",
+    "src": "https://pl.wikipedia.org/wiki/Prusice"
+   },
+   {
+    "ic": "church",
+    "t": "Kaplica Hatzfeldów",
+    "o": "Gotycki kościół św. Jakuba ma kaplicę grobową Hatzfelda z XVII w. z bogatymi barokowymi stiukami.",
+    "src": "https://pl.wikipedia.org/wiki/Prusice"
+   },
+   {
+    "ic": "clock",
+    "t": "Miasto odzyskane po 49 latach",
+    "o": "Prusice utraciły prawa miejskie w 1951 r., a odzyskały je dopiero w 2000 r.",
+    "src": "https://pl.wikipedia.org/wiki/Prusice"
+   }
+  ],
+  "0208021": [
+   {
+    "ic": "castle-turret",
+    "t": "Twierdza na 30 hektarach",
+    "o": "Twierdza Kłodzko, rozbudowana za panowania Fryderyka II, zajmuje ponad 30 ha na Górze Fortecznej.",
+    "src": "https://pl.wikipedia.org/wiki/Twierdza_Kłodzko"
+   },
+   {
+    "ic": "buildings",
+    "t": "Gotycki most jak w Pradze",
+    "o": "Gotycki most na Młynówce z lat ok. 1280–1390, z barokowymi figurami, jest stylistycznie powiązany z praskim mostem Karola.",
+    "src": "https://pl.wikipedia.org/wiki/Kłodzko"
+   },
+   {
+    "ic": "student",
+    "t": "Szkoła Arnoszta z Pardubic",
+    "o": "W szkole parafialnej joannitów uczył się Arnoszt z Pardubic, późniejszy arcybiskup praski i mecenas Kłodzka.",
+    "src": "https://pl.wikipedia.org/wiki/Kłodzko"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Nazwa od kłód",
+    "o": "Nazwa Kłodzko pochodzi od drewnianych kłód, z których budowano mosty i umocnienia grodu.",
+    "src": "https://pl.wikipedia.org/wiki/Kłodzko"
+   }
+  ],
+  "0207022": [
+   {
+    "ic": "church",
+    "t": "Krzeszów, nekropolia Piastów",
+    "o": "W opactwie cystersów w Krzeszowie spoczywają książęta świdniccy, m.in. Bolko I Surowy i Bolko II Mały.",
+    "src": "https://pl.wikipedia.org/wiki/Krzeszów_(województwo_dolnośląskie)"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Klasztor od 1242 roku",
+    "o": "Księżna Anna, wdowa po Henryku Pobożnym, ufundowała w 1242 r. w Krzeszowie klasztor benedyktynów, a w 1292 r. Bolko I sprowadził cystersów.",
+    "src": "https://pl.wikipedia.org/wiki/Krzeszów_(województwo_dolnośląskie)"
+   },
+   {
+    "ic": "tree",
+    "t": "Głazy Krasnoludków",
+    "o": "Rezerwat Głazy Krasnoludków chroni niezwykłe formy wietrzenia piaskowca.",
+    "src": "https://pl.wikipedia.org/wiki/Kamienna_Góra_(gmina_wiejska)"
+   }
+  ],
+  "0217053": [
+   {
+    "ic": "tree",
+    "t": "Wiąz czy wąż?",
+    "o": "Nazwę Wiązów wywodzi się albo od drzewa wiązu, albo od węża; obie wersje podawał Konstanty Damrot.",
+    "src": "https://pl.wikipedia.org/wiki/Wiązów"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Prawa miejskie od 1252 roku",
+    "o": "Wieś kapituły wrocławskiej wzmiankowana w 1155 r. dostała prawa miejskie od Henryka III Białego w 1252 r.",
+    "src": "https://pl.wikipedia.org/wiki/Wiązów"
+   }
+  ],
+  "0201022": [
+   {
+    "ic": "users",
+    "t": "Kazimierz Kutz w ogrodnictwie",
+    "o": "W 1943 r. w Bolesławicach na robotach przebywał przyszły reżyser Kazimierz Kutz, który pracował w ogrodnictwie.",
+    "src": "https://pl.wikipedia.org/wiki/Bolesławice_(powiat_bolesławiecki)"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Gród Bobrzan",
+    "o": "W miejscu Bolesławic istniał gród plemienny Bobrzan, a później piastowska kasztelania.",
+    "src": "https://pl.wikipedia.org/wiki/Bolesławice_(powiat_bolesławiecki)"
+   }
+  ],
+  "0220013": [
+   {
+    "ic": "drop",
+    "t": "Zielone płuca Wrocławia",
+    "o": "W 1835 r. Karol Wolfgang Schaubert zaczął budowę uzdrowiska przy źródłach szczawy żelazistej; Oborniki zwane są „zielonymi płucami Wrocławia”.",
+    "src": "https://pl.wikipedia.org/wiki/Oborniki_Śląskie"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Nazwa od obory",
+    "o": "Nazwa pochodzi od obory; legenda mówi o księżnej kąpiącej się w krowim mleku, której tabor znalazł tu łąkę dla krów.",
+    "src": "https://pl.wikipedia.org/wiki/Oborniki_Śląskie"
+   }
+  ],
+  "0210011": [
+   {
+    "ic": "bus",
+    "t": "Najstarszy most drogowy",
+    "o": "Most w Lubaniu z 1861 r. to najstarszy most drogowy użytkowany na drogach zarządzanych przez GDDKiA.",
+    "src": "https://pl.wikipedia.org/wiki/Lubań_(województwo_dolnośląskie)"
+   },
+   {
+    "ic": "users",
+    "t": "Dwukrotnie gościł Napoleona",
+    "o": "Napoleon Bonaparte był w Lubaniu w lipcu 1807 r. i ponownie w sierpniu 1813 r.",
+    "src": "https://pl.wikipedia.org/wiki/Lubań_(województwo_dolnośląskie)"
+   },
+   {
+    "ic": "buildings",
+    "t": "Związek Sześciu Miast",
+    "o": "W 1346 r. Lubań przystąpił do górnołużyckiego Związku Sześciu Miast.",
+    "src": "https://pl.wikipedia.org/wiki/Lubań_(województwo_dolnośląskie)"
+   }
+  ],
+  "0208103": [
+   {
+    "ic": "castle-turret",
+    "t": "Legenda Czarnej Wieży",
+    "o": "Według tradycji po spaleniu miasta ocalała tylko okopcona wieża zamkowa, zwana Czarną Wieżą, a miasto przez sto lat zarastało lasem.",
+    "src": "https://pl.wikipedia.org/wiki/Międzylesie"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Najdalej na południe",
+    "o": "Międzylesie to miasto leżące najdalej na południe w województwie dolnośląskim, przy linii kolejowej Wrocław, Praga.",
+    "src": "https://pl.wikipedia.org/wiki/Międzylesie"
+   },
+   {
+    "ic": "plant",
+    "t": "Róża kłodzka",
+    "o": "Na łąkach Międzylesia rośnie pełnik europejski, zwany „różą kłodzką”.",
+    "src": "https://pl.wikipedia.org/wiki/Międzylesie"
+   }
+  ],
+  "0226032": [
+   {
+    "ic": "mountains",
+    "t": "Wulkaniczna Ostrzyca",
+    "o": "Rezerwat Ostrzyca Proboszczowicka chroni stożek wulkaniczny, najwyższe wzniesienie regionu legnickiego (501 m n.p.m.), z gołoborzami bazaltowymi.",
+    "src": "https://pl.wikipedia.org/wiki/Pielgrzymka_(gmina)"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Pielgrzymowice",
+    "o": "Tuż po wojnie (1945–1946) wieś nazywano Pielgrzymowice, od niemieckiego Pilgramsdorf.",
+    "src": "https://pl.wikipedia.org/wiki/Pielgrzymka_(województwo_dolnośląskie)"
+   }
+  ],
+  "0201052": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Kliczków",
+    "o": "Zamek w Kliczkowie wzniósł pod koniec XIII w. Bolko I Surowy, a w parku zachował się cmentarz koński z kamiennymi nagrobkami koni.",
+    "src": "https://pl.wikipedia.org/wiki/Kliczków"
+   },
+   {
+    "ic": "shovel",
+    "t": "Jeden z największych poligonów Rzeszy",
+    "o": "Poligon w Świętoszowie powstał w 1898 r. i w czasie II wojny światowej należał do największych w Niemczech.",
+    "src": "https://pl.wikipedia.org/wiki/Świętoszów"
+   }
+  ],
+  "0218012": [
+   {
+    "ic": "bread",
+    "t": "Nazwa od młócenia kości",
+    "o": "Historycy wywodzą nazwę Kostomłoty od słów „kość” i „młócić”; niemiecka forma Kostenblut kojarzy się z „kosztami” i „krwią”.",
+    "src": "https://pl.wikipedia.org/wiki/Kostomłoty_(województwo_dolnośląskie)"
+   },
+   {
+    "ic": "users",
+    "t": "Ziemie Piotra Włostowica",
+    "o": "W 1137 r. Piotr Włost otrzymał od Bolesława Krzywoustego ziemie Kostomłotów, które przekazał klasztorowi św. Wincentego.",
+    "src": "https://pl.wikipedia.org/wiki/Kostomłoty_(województwo_dolnośląskie)"
+   }
+  ],
+  "0214053": [
+   {
+    "ic": "tree",
+    "t": "Miasto między borami",
+    "o": "Nazwa Międzybórz oznacza miejscowość leżącą między borami; w 1886 r. zastąpiono ją niemiecką formą Neumittelwalde.",
+    "src": "https://pl.wikipedia.org/wiki/Międzybórz"
+   },
+   {
+    "ic": "stamp",
+    "t": "Po polsku u Fryderyka II",
+    "o": "W 1750 r. Międzybórz jako „Międzyborze” wymieniono po polsku w zarządzeniu Fryderyka II dla mieszkańców Śląska.",
+    "src": "https://pl.wikipedia.org/wiki/Międzybórz"
+   }
+  ],
+  "0215033": [
+   {
+    "ic": "bus",
+    "t": "Miasto autobusów Jelcz",
+    "o": "W 1972 r. zdecydowano, że Jelczańskie Zakłady Samochodowe będą jedynym w Polsce producentem dużych autobusów i ciężarówek; zaczynały od „stonek”.",
+    "src": "https://pl.wikipedia.org/wiki/Jelcz-Laskowice"
+   },
+   {
+    "ic": "house",
+    "t": "Miasto z 1987 roku",
+    "o": "Jelcz-Laskowice powstały 1 stycznia 1987 r. z połączenia przemysłowego Jelcza i Laskowic Oławskich.",
+    "src": "https://pl.wikipedia.org/wiki/Jelcz-Laskowice"
+   },
+   {
+    "ic": "waves",
+    "t": "Jelec, czyli ryba",
+    "o": "Nazwa Jelcz może pochodzić od imienia lub od jelca, ryby z rodziny karpiowatych.",
+    "src": "https://pl.wikipedia.org/wiki/Jelcz-Laskowice"
+   }
+  ],
+  "0202041": [
+   {
+    "ic": "church",
+    "t": "Osada braci morawskich",
+    "o": "Ernst Julius von Seydlitz założył tu osadę braci morawskich Gnadenfrei, której zabudowa z lat 1744–1754 przetrwała.",
+    "src": "https://pl.wikipedia.org/wiki/Piława_Górna"
+   },
+   {
+    "ic": "hammer",
+    "t": "Stolica kamieniarstwa",
+    "o": "Piława Górna należy do największych ośrodków przemysłu kamieniarskiego w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Piława_Górna"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Kazimierz Górski na meczu",
+    "o": "W 1988 r. na mecz z „resztą świata” przyjechał do Piławy Górnej słynny trener Kazimierz Górski.",
+    "src": "https://pl.wikipedia.org/wiki/Piława_Górna"
+   }
+  ],
+  "0206041": [
+   {
+    "ic": "mask-happy",
+    "t": "Kolonia artystów Hauptmannów",
+    "o": "W 1890 r. pisarze Carl i Gerhart Hauptmannowie osiedlili się w Dolinie Siedmiu Domów, tworząc kolonię artystyczną.",
+    "src": "https://pl.wikipedia.org/wiki/Szklarska_Poręba"
+   },
+   {
+    "ic": "bicycle",
+    "t": "Bieg Piastów",
+    "o": "W pierwszy weekend marca odbywa się tu Bieg Piastów, największa masowa impreza narciarska w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Szklarska_Poręba"
+   },
+   {
+    "ic": "coins",
+    "t": "Największy samorodek złota",
+    "o": "Muzeum Mineralogiczne w Szklarskiej Porębie ma największy w Polsce samorodek złota.",
+    "src": "https://pl.wikipedia.org/wiki/Szklarska_Poręba"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Huta szkła z XIV wieku",
+    "o": "Huta szkła w Szklarskiej Porębie wzmiankowana jest w latach 1366–1372, a dokumenty mówią, że „stała tu od dawna”.",
+    "src": "https://pl.wikipedia.org/wiki/Szklarska_Poręba"
+   }
+  ],
+  "0209052": [
+   {
+    "ic": "calendar-dots",
+    "t": "Bitwa z Mongołami 1241",
+    "o": "9 kwietnia 1241 r. pod Legnicą rycerstwo Henryka II Pobożnego przegrało z Mongołami, a książę zginął w bitwie.",
+    "src": "https://pl.wikipedia.org/wiki/Bitwa_pod_Legnicą"
+   },
+   {
+    "ic": "church",
+    "t": "Klasztor w miejscu bitwy",
+    "o": "Po bitwie księżna Anna lub św. Jadwiga ufundowały w Legnickim Polu kościół; dziś działa tu Muzeum Bitwy pod Legnicą.",
+    "src": "https://pl.wikipedia.org/wiki/Legnickie_Pole"
+   },
+   {
+    "ic": "student",
+    "t": "Hindenburg kadetem",
+    "o": "W dawnym klasztorze benedyktynów działała pruska szkoła kadetów, której wychowankiem był Paul von Hindenburg.",
+    "src": "https://pl.wikipedia.org/wiki/Legnickie_Pole"
+   },
+   {
+    "ic": "users",
+    "t": "Blücher von Wahlstatt",
+    "o": "W 1818 r. król pruski podarował majątek marszałkowi Blücherowi, który otrzymał tytuł Fürst Blücher von Wahlstatt.",
+    "src": "https://pl.wikipedia.org/wiki/Legnickie_Pole"
+   }
+  ],
+  "0208133": [
+   {
+    "ic": "mountains",
+    "t": "Jaskinia Niedźwiedzia",
+    "o": "Najdłuższą jaskinię Sudetów odkryto w 1966 r. podczas odstrzału w kamieniołomie marmuru koło Kletna; znaleziono w niej kości prehistorycznych ssaków.",
+    "src": "https://pl.wikipedia.org/wiki/Jaskinia_Niedźwiedzia_(Sudety)"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Kryształy z huty „Violetta”",
+    "o": "Miasto słynęło z Huty Szkła Kryształowego „Violetta”, założonej w 1864 r. jako Oranienhütte królewny Marianny Orańskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Stronie_Śląskie"
+   },
+   {
+    "ic": "shovel",
+    "t": "Uran w Kletnie",
+    "o": "W Kletnie wydobywano od średniowiecza rudy żelaza i srebra, a nawet rudy uranu i złoto.",
+    "src": "https://pl.wikipedia.org/wiki/Kletno"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Kozice poza Tatrami",
+    "o": "Okolice Kletna to jedyne miejsce w Polsce poza Tatrami, gdzie można spotkać kozice.",
+    "src": "https://pl.wikipedia.org/wiki/Kletno"
+   }
+  ],
+  "0219021": [
+   {
+    "ic": "clock",
+    "t": "Zegary Gustava Beckera",
+    "o": "Warsztat zegarmistrzowski Gustava Beckera z 1847 r. przekształcił się w fabrykę zegarów znaną na całym świecie.",
+    "src": "https://pl.wikipedia.org/wiki/Świebodzice"
+   },
+   {
+    "ic": "train",
+    "t": "Pierwsza kolej w stronę Sudetów",
+    "o": "W 1843 r. otwarto linię kolejową Wrocław, Świebodzice, pierwszą w kierunku Sudetów.",
+    "src": "https://pl.wikipedia.org/wiki/Świebodzice"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wolne miasto",
+    "o": "Niemiecka nazwa Freiburg znaczy „wolne miasto”, a polska Świebodzice nawiązuje do staropolskiej „świebody”, czyli wolności.",
+    "src": "https://pl.wikipedia.org/wiki/Świebodzice"
+   },
+   {
+    "ic": "heart",
+    "t": "Pochówek Mikulicza",
+    "o": "W 1905 r. pochowano tu wybitnego chirurga Jana Mikulicza-Radeckiego, pioniera antyseptyki i aseptyki.",
+    "src": "https://pl.wikipedia.org/wiki/Świebodzice"
+   }
+  ],
+  "0201032": [
+   {
+    "ic": "castle-turret",
+    "t": "Wał Śląski",
+    "o": "Najważniejszym zabytkiem gminy jest Wał Śląski koło Wierzbowej, część średniowiecznych fortyfikacji granicznych.",
+    "src": "https://pl.wikipedia.org/wiki/Gromadka_(gmina)"
+   },
+   {
+    "ic": "church",
+    "t": "Ołtarz z Kresów",
+    "o": "W kościele w Wierzbowej stoi ołtarz z województwa tarnopolskiego, przywieziony przez Polaków wypędzonych z Kresów.",
+    "src": "https://pl.wikipedia.org/wiki/Gromadka_(gmina)"
+   },
+   {
+    "ic": "car",
+    "t": "Węzeł Krzyżowa",
+    "o": "Przy wsi Krzyżowa rozgałęziają się autostrady A4 i A18, a węzeł nazwano od tej wsi.",
+    "src": "https://pl.wikipedia.org/wiki/Krzyżowa_(powiat_bolesławiecki)"
+   }
+  ],
+  "0222013": [
+   {
+    "ic": "flame",
+    "t": "Tabun i sarin w Anorganie",
+    "o": "W czasie wojny zakłady „Anorgana” produkowały bojowe środki chemiczne tabun i sarin; po wojnie powstała tu „Rokita”.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeg_Dolny"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Nazwa od pana von Dyherna",
+    "o": "W 1663 r. Georg Abraham von Dyhern uzyskał prawa miejskie, a miasto nazwano od niego Dyhernfurth.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeg_Dolny"
+   },
+   {
+    "ic": "book-open",
+    "t": "Drukarnia z 1668 roku",
+    "o": "Już w 1668 r. otwarto w młodym mieście drukarnię.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeg_Dolny"
+   }
+  ],
+  "0212013": [
+   {
+    "ic": "users",
+    "t": "Ocalało 12 osób",
+    "o": "Epidemia w 1497 r. tak spustoszyła Gryfów, że przy życiu zostało zaledwie 12 osób.",
+    "src": "https://pl.wikipedia.org/wiki/Gryfów_Śląski"
+   },
+   {
+    "ic": "bank",
+    "t": "Ratusz z lnianych płócien",
+    "o": "W 1524 r. bogaci na płótnie lnianym mieszczanie wznieśli okazały ratusz z kramami solnym i mięsnym.",
+    "src": "https://pl.wikipedia.org/wiki/Gryfów_Śląski"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Gryfia góra",
+    "o": "Niemiecka nazwa Greiffenberg znaczy „gryfia góra”, a polską nazwę Gryfów nadano w 1945 r.",
+    "src": "https://pl.wikipedia.org/wiki/Gryfów_Śląski"
+   }
+  ],
+  "0225033": [
+   {
+    "ic": "shovel",
+    "t": "Kopalnia Turów od 1904",
+    "o": "Złoże Turów eksploatowane jest przemysłowo metodą odkrywkową od 1904 r., a odkrywka zajmuje 2400 ha.",
+    "src": "https://pl.wikipedia.org/wiki/Kopalnia_Węgla_Brunatnego_„Turów”"
+   },
+   {
+    "ic": "coins",
+    "t": "Jedna z najbogatszych gmin",
+    "o": "Dzięki kopalni i elektrowni Turów zatrudniającym ok. 5,5 tys. osób Bogatynia jest jedną z najbogatszych gmin w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Bogatynia"
+   },
+   {
+    "ic": "house",
+    "t": "Domy przysłupowe",
+    "o": "W XVIII w. tkacze budowali tu kunsztowne domy przysłupowo-zrębowe, które zniszczyła powódź z sierpnia 2010 r.",
+    "src": "https://pl.wikipedia.org/wiki/Bogatynia"
+   },
+   {
+    "ic": "drop",
+    "t": "Powódź 2010",
+    "o": "7 sierpnia 2010 r. po oberwaniu chmury spadło ok. 160 mm wody, z czego 140 mm w dwie godziny.",
+    "src": "https://pl.wikipedia.org/wiki/Bogatynia"
+   },
+   {
+    "ic": "poland",
+    "t": "W państwie polsko-saskim",
+    "o": "W latach 1697–1706 i 1709–1763 Bogatynia leżała w granicach unijnego państwa polsko-saskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Bogatynia"
+   }
+  ],
+  "0220052": [
+   {
+    "ic": "flame",
+    "t": "Żelazo dla cysterek",
+    "o": "W średniowieczu mieszkańcy Czeszowa dostarczali cysterkom z Trzebnicy żelazo wytapiane w miejscowej hucie.",
+    "src": "https://pl.wikipedia.org/wiki/Czeszów"
+   },
+   {
+    "ic": "buildings",
+    "t": "Miasto, które zniknęło",
+    "o": "Zawonia uzyskała lokację miejską w 1252 r., ale przed 1293 r. była już zdegradowana.",
+    "src": "https://pl.wikipedia.org/wiki/Zawonia_(województwo_dolnośląskie)"
+   }
+  ],
+  "0216013": [
+   {
+    "ic": "graduation-cap",
+    "t": "Noblista Carl Bosch",
+    "o": "Pod koniec XIX w. w hucie w Chocianowie pracował chemik Carl Bosch, późniejszy laureat Nagrody Nobla z 1931 r.",
+    "src": "https://pl.wikipedia.org/wiki/Chocianów"
+   },
+   {
+    "ic": "buildings",
+    "t": "Prawa miejskie od baronowej",
+    "o": "W 1703 r. baronowa Katarzyna von Stosch nadała miejscowości prawa miejskie i zwolniła mieszczan z poddaństwa.",
+    "src": "https://pl.wikipedia.org/wiki/Chocianów"
+   },
+   {
+    "ic": "factory",
+    "t": "Huta „Maria”",
+    "o": "W 1854 r. zbudowano hutę żelaza „Maria”, która korzystała z rud darniowych, a później ze szwedzkiego magnetytu.",
+    "src": "https://pl.wikipedia.org/wiki/Chocianów"
+   }
+  ],
+  "0206092": [
+   {
+    "ic": "plant",
+    "t": "Krokusy w Górzyńcu",
+    "o": "Rezerwat Krokusy w Górzyńcu chroni naturalne stanowisko szafranu w rejonie Karkonoszy.",
+    "src": "https://pl.wikipedia.org/wiki/Stara_Kamienica_(gmina)"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Brama Herkulesa",
+    "o": "W Starej Kamienicy zachowała się Brama Herkulesa z 1705 r., z rzeźbionym portalem do zespołu pałacowego.",
+    "src": "https://pl.wikipedia.org/wiki/Stara_Kamienica"
+   }
+  ],
+  "0219063": [
+   {
+    "ic": "hammer",
+    "t": "Polska Stolica Granitu",
+    "o": "Strzegom to duży ośrodek kamieniarski z licznymi kopalniami granitu strzegomskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Strzegom"
+   },
+   {
+    "ic": "mountains",
+    "t": "Miasto przy trzech górach",
+    "o": "Jedna z teorii wywodzi nazwę od zapisu Trzi gore z 1112 r., czyli „miasto przy trzech górach”.",
+    "src": "https://pl.wikipedia.org/wiki/Strzegom"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z 1149 roku",
+    "o": "W 1149 r. biskup Walter z Malonne konsekrował w Strzegomiu pierwszy kościół.",
+    "src": "https://pl.wikipedia.org/wiki/Strzegom"
+   }
+  ],
+  "0209032": [
+   {
+    "ic": "church",
+    "t": "Czerwony Kościół",
+    "o": "Wieś Czerwony Kościół (niem. Rothkirch) ma kościół z 1300 r., przebudowany w 1718 r.",
+    "src": "https://pl.wikipedia.org/wiki/Czerwony_Kościół"
+   }
+  ],
+  "0226021": [
+   {
+    "ic": "coins",
+    "t": "Najstarsze miasto Polski",
+    "o": "Złotoryja dostała prawa miejskie w 1211 r. od Henryka Brodatego, co jest najstarszą udokumentowaną lokacją na prawie magdeburskim na ziemiach polskich.",
+    "src": "https://pl.wikipedia.org/wiki/Złotoryja"
+   },
+   {
+    "ic": "shovel",
+    "t": "Miasto złota",
+    "o": "Pod koniec XII w. osiedlili się tu niemieccy górnicy, by wydobywać złoto, od którego pochodzą nazwy Goldberg i Złotoryja.",
+    "src": "https://pl.wikipedia.org/wiki/Złotoryja"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Górnicy pod Legnicą",
+    "o": "Kilkuset górników ze Złotoryi walczyło w 1241 r. z Mongołami pod Legnicą i większość zginęła.",
+    "src": "https://pl.wikipedia.org/wiki/Złotoryja"
+   }
+  ],
+  "0203022": [
+   {
+    "ic": "church",
+    "t": "Kościół odbudowany po wojnie",
+    "o": "Poewangelicki kościół w Serbach z 1911 r. odbudowano w latach 1957–1959 po zniszczeniach wojennych.",
+    "src": "https://pl.wikipedia.org/wiki/Serby"
+   }
+  ],
+  "0221072": [
+   {
+    "ic": "house",
+    "t": "Najstarszy dom na Dolnym Śląsku",
+    "o": "W Chwaliszowie stoi najstarszy dom mieszkalny na Dolnym Śląsku, dom z pruskiego muru z 1578 r.",
+    "src": "https://pl.wikipedia.org/wiki/Chwaliszów"
+   },
+   {
+    "ic": "church",
+    "t": "Dawny klasztor cystersów",
+    "o": "W Starych Bogaczowicach zachował się klasztor pocysterski i ruina XV-wiecznego kościoła św. Mikołaja.",
+    "src": "https://pl.wikipedia.org/wiki/Stare_Bogaczowice_(gmina)"
+   }
+  ],
+  "0223083": [
+   {
+    "ic": "lightning",
+    "t": "Elektrownia z 1911 roku",
+    "o": "W 1909 r. zlokalizowano tu elektrownię otwartą w 1911 r., dziś Elektrociepłownię Czechnica.",
+    "src": "https://pl.wikipedia.org/wiki/Siechnice"
+   },
+   {
+    "ic": "sun",
+    "t": "Łuna nad szklarniami",
+    "o": "Łunę nad siechnickimi szklarniami widać nawet z wrocławskiego Biskupina, z odległości 12 km.",
+    "src": "https://pl.wikipedia.org/wiki/Siechnice"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto bez gminy",
+    "o": "Do 2010 r. Siechnice były jednym z nielicznych miast niebędących siedzibą swojej gminy; była nią wieś Święta Katarzyna.",
+    "src": "https://pl.wikipedia.org/wiki/Siechnice"
+   }
+  ],
+  "0211011": [
+   {
+    "ic": "coins",
+    "t": "Stolica KGHM",
+    "o": "W Lubinie ma siedzibę KGHM Polska Miedź, jeden z czołowych producentów miedzi i srebra na świecie.",
+    "src": "https://pl.wikipedia.org/wiki/Lubin"
+   },
+   {
+    "ic": "book-open",
+    "t": "Kodeks lubiński",
+    "o": "Pierwszy książę lubiński Ludwik I Brzeski ufundował „Kodeks lubiński” z ilustrowaną legendą o św. Jadwidze.",
+    "src": "https://pl.wikipedia.org/wiki/Lubin"
+   },
+   {
+    "ic": "heart",
+    "t": "Ukochana miejscowość",
+    "o": "Według Heinricha Adamy’ego nazwa pochodzi od słowa „lubić” i znaczy „ukochana miejscowość”.",
+    "src": "https://pl.wikipedia.org/wiki/Lubin"
+   }
+  ],
+  "0205042": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Nostitzów w Luboradzu",
+    "o": "Pałac w Luboradzu z lat 1681–1686 ma salę balową z portretami właścicieli i renesansowe polichromowane stropy.",
+    "src": "https://pl.wikipedia.org/wiki/Pałac_w_Luboradzu"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Błotniak łąkowy",
+    "o": "Okolice zalewu w Mściwojowie to miejsce lęgowe błotniaka łąkowego, jednego z rzadszych drapieżników Dolnego Śląska.",
+    "src": "https://pl.wikipedia.org/wiki/Mściwojów"
+   }
+  ],
+  "0208031": [
+   {
+    "ic": "church",
+    "t": "Kaplica Czaszek",
+    "o": "Ks. Wacław Tomaszek z grabarzem przez ok. 20 lat zbierał kości ofiar wojen i epidemii, tworząc w Czermnej Kaplicę Czaszek.",
+    "src": "https://pl.wikipedia.org/wiki/Kaplica_Czaszek_w_Kudowie-Zdroju"
+   },
+   {
+    "ic": "ticket",
+    "t": "Muzeum Zabawek i Żaby",
+    "o": "W Kudowie działa Muzeum Zabawek oraz Muzeum Żaby z gadżetami związanymi z tym płazem.",
+    "src": "https://pl.wikipedia.org/wiki/Kudowa-Zdrój"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Chudoba, czyli bieda",
+    "o": "Czeska nazwa Lázně Chudoba miała odzwierciedlać ubogi status materialny mieszkańców.",
+    "src": "https://pl.wikipedia.org/wiki/Kudowa-Zdrój"
+   }
+  ],
+  "0216032": [
+   {
+    "ic": "church",
+    "t": "Sanktuarium w Grodowcu",
+    "o": "Sanktuarium Matki Bożej Grodowieckiej ma barokowy kościół z lat 1702–1724, kalwarię z XIX w. i 40-metrową wieżę.",
+    "src": "https://pl.wikipedia.org/wiki/Sanktuarium_Matki_Bożej_Grodowieckiej_–_Jutrzenki_Nadziei_w_Grodowcu"
+   }
+  ],
+  "0207042": [
+   {
+    "ic": "mountains",
+    "t": "Wspinaczka w Rudawach",
+    "o": "Marciszów leży u Rudaw Janowickich, które obok Gór Sokolich są głównym dolnośląskim rejonem wspinaczkowym.",
+    "src": "https://pl.wikipedia.org/wiki/Rudawy_Janowickie"
+   }
   ]
  }
 }
