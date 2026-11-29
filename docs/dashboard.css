@@ -480,3 +480,44 @@ html[data-vt]::view-transition-group(dash){animation:none}
 /* Końcówki nazw są w trybie Rekordy na mapie, nie w panelu warstw */
 .layer-entry:has(#x-nazwy-suf){display:none}
 .gs-old ul.gs-names{grid-template-columns:1fr}
+
+/* O gminie: okładka, prawa miejskie, skróty do działów, karty wjeżdżające przy przewijaniu */
+.gs-hero{position:relative;height:220px;margin:0 0 12px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#dfe9f7,#eef3ea);cursor:zoom-in}
+.gs-hero.gs-noimg{height:auto;min-height:110px;cursor:default}
+.gs-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:gsKen 18s ease-out both}
+@keyframes gsKen{from{transform:scale(1.12)}to{transform:scale(1)}}
+.gs-hero:not(.gs-noimg)::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.6))}
+.gs-hero-t{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;color:#fff;animation:stIn .8s cubic-bezier(.2,1,.3,1) both}
+.gs-noimg .gs-hero-t{position:relative;left:0;right:0;bottom:0;padding:18px 16px;color:#1c1c1e}
+.gs-hero-t small{font:600 12px/1 var(--ui,system-ui);opacity:.85;text-transform:uppercase;letter-spacing:.04em}
+.gs-hero-t h2{margin:4px 0 2px;font:700 28px/1.1 var(--ui,system-ui);letter-spacing:-.02em}
+.gs-hero-t p{margin:0;font:500 13.5px/1.3 var(--ui,system-ui);opacity:.92}
+@keyframes stIn{from{opacity:0;transform:translateY(10px);filter:blur(6px)}}
+.gs-rights{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:8px;margin:0 0 12px}
+.gs-right{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:#f2f6ff;box-shadow:inset 0 0 0 .5px #d6e2f7;text-decoration:none;color:inherit;transition:transform .2s}
+.gs-right:active{transform:scale(.98)}
+.gs-right .gs-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#007aff;color:#fff}.gs-right .gs-ic .ic{width:21px;height:21px}
+.gs-right small{display:block;font:600 11.5px/1.2 var(--ui,system-ui);color:#6b7280;text-transform:uppercase;letter-spacing:.03em}
+.gs-right b{display:block;font:700 15.5px/1.25 var(--ui,system-ui);color:#1c1c1e}
+.gs-right em{font:700 20px/1.2 var(--ui,system-ui);font-style:normal;color:#007aff;font-variant-numeric:tabular-nums}
+.gs-right i{display:block;font:400 12.5px/1.35 var(--ui,system-ui);font-style:normal;color:#48484a;margin-top:2px}
+.gs-nav{position:sticky;top:0;z-index:3;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0;margin:0 0 4px;background:linear-gradient(#fff 75%,rgba(255,255,255,0))}
+.gs-nav::-webkit-scrollbar{display:none}
+.gs-nav button{flex:none;display:flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:7px 12px;background:#f2f2f7;color:#1c1c1e;font:600 13px/1 var(--ui,system-ui);cursor:pointer;transition:background .2s,transform .15s}
+.gs-nav button:hover{background:#e5e5ea}.gs-nav button:active{transform:scale(.95)}.gs-nav .ic{width:15px;height:15px;color:#007aff}
+.gs-sec{scroll-margin-top:52px;margin:6px 0 14px}
+.gs-h{display:flex;align-items:center;gap:8px;margin:10px 0 2px;font:700 18px/1.2 var(--ui,system-ui);color:#1c1c1e}
+.gs-h .ic{width:22px;height:22px;padding:4px;border-radius:8px;box-sizing:content-box;background:hsl(var(--h,210) 45% 93%);color:hsl(var(--h,210) 45% 42%)}
+.gs-h small{font:600 12px/1 var(--ui,system-ui);color:#8e8e93;background:#f2f2f7;border-radius:999px;padding:3px 7px}
+.gs-src{display:inline-flex;align-items:center;gap:4px;margin-right:10px;font:600 12px/1.3 var(--ui,system-ui)!important;color:#007aff!important;text-decoration:none}
+.gs-src .ic{width:13px;height:13px}.gs-src:hover{text-decoration:underline}
+.gs-fact .gs-ic{transition:transform .5s cubic-bezier(.2,1.6,.3,1)}
+.gs-fact:hover .gs-ic{transform:rotate(-8deg) scale(1.08)}
+.gs-photo img{transition:transform .6s cubic-bezier(.2,1,.3,1)}.gs-photo:hover img{transform:scale(1.05)}
+.gs-rv{opacity:0;transform:translateY(16px) scale(.98);transition:opacity .55s ease var(--d,0ms),transform .65s cubic-bezier(.2,1.1,.3,1) var(--d,0ms)}
+.gs-rv.in{opacity:1;transform:none}
+.gs-rv.in .gs-ic{animation:gsPop .6s cubic-bezier(.2,1.6,.3,1) calc(var(--d,0ms) + 120ms) both}
+@keyframes gsPop{from{transform:scale(.4) rotate(-20deg);opacity:0}}
+#gs-wiki .metric-section{margin:0}
+@media(prefers-reduced-motion:reduce){.gs-rv{opacity:1;transform:none;transition:none}.gs-hero img,.gs-rv.in .gs-ic{animation:none}}
+@media(max-width:600px){.gs-hero{height:180px}.gs-hero-t h2{font-size:24px}}

@@ -85,28 +85,70 @@
   // keep: background refresh (e.g. GUS data arriving) keeps the scroll position and the expanded Wikipedia text.
   let storyFacts = null, oldNames = null, gNames = null;
   /* O gminie: ciekawostki (data/gmina-fakty.json) przeplatane zdjęciami z Wikimedia Commons. */
+  /* O gminie: okładka ze zdjęciem, prawa miejskie, skróty do działów, ciekawostki pogrupowane tematycznie ze zdjęciami pomiędzy,
+     nazwy miejscowości, artykuł z Wikipedii. Karty pojawiają się przy przewijaniu. */
+  const STORY_KAT = [["historia", "Historia", "clock-counter-clockwise", 30], ["ludzie", "Ludzie", "users", 210], ["zabytki", "Zabytki", "castle-turret", 280],
+    ["legenda", "Ciekawostki", "sparkle", 330], ["kultura", "Kultura", "film-strip", 250], ["sport", "Sport", "soccer-ball", 140],
+    ["transport", "Transport", "train", 195], ["natura", "Przyroda", "tree", 120], ["gospodarka", "Z czego słynie", "factory", 40]];
+  const STORY_IC = { users: "ludzie", "users-three": "ludzie", student: "ludzie", "graduation-cap": "ludzie", heart: "ludzie",
+    clock: "historia", "calendar-dots": "historia", stamp: "historia", poland: "historia", "map-trifold": "historia",
+    church: "zabytki", "castle-turret": "zabytki", bank: "zabytki", house: "zabytki", buildings: "zabytki",
+    mountains: "natura", tree: "natura", leaf: "natura", park: "natura", waves: "natura", drop: "natura", sun: "natura", wind: "natura", plant: "natura", "paw-print": "natura",
+    factory: "gospodarka", coins: "gospodarka", money: "gospodarka", hammer: "gospodarka", shovel: "gospodarka", crane: "gospodarka", lightning: "gospodarka", flame: "gospodarka", "fork-knife": "gospodarka", bread: "gospodarka", "cooking-pot": "gospodarka",
+    "film-strip": "kultura", "film-slate": "kultura", "speaker-high": "kultura", "mask-happy": "kultura", "book-open": "kultura", books: "kultura", ticket: "kultura",
+    "soccer-ball": "sport", barbell: "sport", "swimming-pool": "sport", bicycle: "sport", bus: "transport", tram: "transport", train: "transport", subway: "transport", car: "transport", "airplane-tilt": "transport" };
+  let cityRights = null;
   async function fillStory(g) {
-    const W = window.GminaWiki; if (storyFacts === null) storyFacts = await fetch("data/gmina-fakty.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));
-    if (gNames === null) gNames = await fetch("data/nazwy-gmin.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));
-    if (oldNames === null) oldNames = await fetch("data/dawne-nazwy.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));
-    const photos = W ? await W.loadPhotos(g.k).catch(() => []) : [];
+    const W = window.GminaWiki, J = u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    if (storyFacts === null) storyFacts = await J("data/gmina-fakty.json");
+    if (gNames === null) gNames = await J("data/nazwy-gmin.json");
+    if (oldNames === null) oldNames = await J("data/dawne-nazwy.json");
+    if (cityRights === null) cityRights = await J("data/prawa-miejskie.json");
+    const [photos, wiki] = W ? await Promise.all([W.loadPhotos(g.k).catch(() => []), W.load(g.k).catch(() => null)]) : [[], null];
     const el = $("#gminaStory"); if (!el || selected !== g || category !== "O gminie") return;
-    const facts = storyFacts?.gminy?.[g.k] || [], H = [210, 25, 280, 40, 0, 160, 195], out = [];
-    const fact = (f, n) => `<article class="gs-fact" style="--h:${H[n % 7]}"><span class="gs-ic">${Icons.svg(f.ic || "sparkle")}</span><div><h3>${esc(f.t)}</h3><p>${esc(f.o || "")}</p>${f.src ? `<a href="${esc(f.src)}" target="_blank" rel="noopener">${esc(new URL(f.src).hostname.replace(/^(www|pl)\./, ""))}</a>` : ""}</div></article>`;
-    const photo = i => `<button type="button" class="gs-photo" data-photo="${i}" aria-label="Powiększ zdjęcie"><img src="${esc(photos[i].t)}" alt="${esc(photos[i].f.replace(/\.[^.]+$/, "").replace(/_/g, " "))}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(photos[i].f.replace(/\.[^.]+$/, "").replace(/_/g, " "))}</span></button>`;
-    let pi = 0;
-    facts.forEach((f, n) => { out.push(fact(f, n)); if (n % 2 === 1 && pi < photos.length) out.push(photo(pi++)); });
-    const nm = gNames?.gminy?.[g.k];
+    const facts = storyFacts?.gminy?.[g.k] || [], cap = p => p.f.replace(/\.[^.]+$/, "").replace(/_/g, " ");
+    const wikiTitle = u => { try { return decodeURIComponent(new URL(u).pathname.split("/").pop()).replace(/_/g, " "); } catch { return "Wikipedia"; } };
+    const fact = (f, n, h) => `<article class="gs-fact gs-rv" style="--h:${h};--d:${(n % 4) * 70}ms"><span class="gs-ic">${Icons.svg(f.ic || "sparkle")}</span><div><h3>${esc(f.t)}</h3><p>${esc(f.o || "")}</p>${f.src ? `<a class="gs-src" href="${esc(f.src)}" target="_blank" rel="noopener">${Icons.svg("book-open")}${esc(wikiTitle(f.src))}</a>` : ""}</div></article>`;
+    const photo = i => `<button type="button" class="gs-photo gs-rv" data-photo="${i}" aria-label="Powiększ zdjęcie: ${esc(cap(photos[i]))}"><img src="${esc(photos[i].t)}" alt="${esc(cap(photos[i]))}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(cap(photos[i]))}</span></button>`;
+    const plural = (k, a, b, c) => k === 1 ? a : k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20) ? b : c;
+    // okładka
+    const hero = `<header class="gs-hero${photos.length ? "" : " gs-noimg"}"${photos.length ? ` data-photo="0"` : ""}>${photos.length ? `<img src="${esc(photos[0].t)}" alt="${esc(cap(photos[0]))}" referrerpolicy="no-referrer">` : ""}
+      <div class="gs-hero-t"><small>${esc(selected.typ)}</small><h2>${esc(g.n)}</h2>${facts.length ? `<p>${facts.length} ${plural(facts.length, "ciekawostka", "ciekawostki", "ciekawostek")}${photos.length ? ` · ${photos.length} ${plural(photos.length, "zdjęcie", "zdjęcia", "zdjęć")}` : ""}</p>` : ""}</div></header>`;
+    // prawa miejskie: [miasto, rok, opis z infoboksu, adres hasła]
+    const rights = cityRights?.gminy?.[g.k] || [];
+    const rightsHtml = rights.length ? `<section class="gs-rights gs-rv">${rights.map(([c, y, t, u]) => `<a class="gs-right" href="${esc(u || "https://pl.wikipedia.org/wiki/" + encodeURIComponent(c))}" target="_blank" rel="noopener"><span class="gs-ic">${Icons.svg("buildings")}</span><span><small>Prawa miejskie</small><b>${esc(c)}</b><em>${esc(y ? y + " r." : t)}</em>${y && t && t !== String(y) ? `<i>${esc(t)}</i>` : ""}</span></a>`).join("")}</section>` : "";
+    // działy ciekawostek
+    const groups = new Map(STORY_KAT.map(k => [k[0], []]));
+    facts.forEach(f => { const k = groups.has(f.kat) ? f.kat : STORY_IC[f.ic] || "legenda"; groups.get(k).push(f); });
+    // dział z jedną ciekawostką nie ma sensu: pojedyncze trafiają do Legend i ciekawostek
+    for (const [k, L] of groups) if (k !== "legenda" && L.length === 1 && facts.length > 3) { groups.get("legenda").push(...L); groups.set(k, []); }
+    let pi = photos.length ? 1 : 0, n = 0; const secs = [];
+    for (const [k, label, icn, h] of STORY_KAT) { const L = groups.get(k); if (!L.length) continue;
+      const items = []; L.forEach((f, j) => { items.push(fact(f, n++, h)); if (j % 2 === 1 && pi < photos.length) items.push(photo(pi++)); });
+      if (L.length === 1 && pi < photos.length) items.push(photo(pi++));
+      secs.push([k, label, icn, `<section class="gs-sec" id="gs-${k}"><h3 class="gs-h" style="--h:${h}">${Icons.svg(icn)}${esc(label)}<small>${L.length}</small></h3><div class="gs-flow">${items.join("")}</div></section>`]); }
+    // nazwy
+    const nm = gNames?.gminy?.[g.k], names = [];
     if (nm) { const li = [], NOPL = window.NOP || {};
       if (nm.s) li.push(nm.s[1] === 1 ? `<li><b>${esc(nm.s[0])}</b> to jedyna miejscowość o tej nazwie w Polsce.</li>` : `<li>W Polsce jest <b>${nm.s[1]}</b> miejscowości o nazwie ${esc(nm.s[0])}. Najbliższa leży w gminie ${esc(nm.s[2][0])} (woj. ${esc(nm.s[2][1])}), ${nm.s[2][2]} km stąd.</li>`);
-      for (const [k, n, rk] of nm.c || []) li.push(`<li>${esc((NOPL[k] || [k])[0])}: <b>${n}</b> w gminie, ${rk === 1 ? "najwięcej w Polsce" : rk + ". miejsce wśród gmin"}.</li>`);
+      for (const [k, c, rk] of nm.c || []) li.push(`<li>${esc((NOPL[k] || [k])[0])}: <b>${c}</b> w gminie, ${rk === 1 ? "najwięcej w Polsce" : rk + ". miejsce wśród gmin"}.</li>`);
       if (nm.u) li.push(`<li>Nazwy jedyne w Polsce: <b>${nm.u.map(esc).join(", ")}</b>${nm.un > nm.u.length ? ` i ${nm.un - nm.u.length} innych` : ""}.</li>`);
-      if (li.length) out.splice(Math.min(out.length, 1), 0, `<article class="gs-fact gs-old" style="--h:250"><span class="gs-ic">${Icons.svg("map-pin")}</span><div><h3>Nazwy na mapie Polski</h3><ul class="gs-names">${li.join("")}</ul><a href="https://www.gov.pl/web/gugik/panstwowy-rejestr-nazw-geograficznych" target="_blank" rel="noopener">Państwowy Rejestr Nazw Geograficznych</a></div></article>`); }
+      if (li.length) names.push(`<article class="gs-fact gs-old gs-rv" style="--h:250"><span class="gs-ic">${Icons.svg("map-pin")}</span><div><h3>Nazwy na mapie Polski</h3><ul class="gs-names">${li.join("")}</ul><a class="gs-src" href="https://www.gov.pl/web/gugik/panstwowy-rejestr-nazw-geograficznych" target="_blank" rel="noopener">${Icons.svg("link")}Państwowy Rejestr Nazw Geograficznych</a></div></article>`); }
     const dn = (oldNames?.de?.[g.k] || []).concat(oldNames?.gminy?.[g.k] || []);
-    if (dn.length) out.splice(Math.min(out.length, 3), 0, `<article class="gs-fact gs-old" style="--h:35"><span class="gs-ic">${Icons.svg("clock-counter-clockwise")}</span><div><h3>Kiedyś nazywały się inaczej</h3><ul>${dn.map(([n, o]) => `<li><s>${esc(o)}</s> <span>dziś</span> <b>${esc(n)}</b></li>`).join("")}</ul><a href="https://www.gov.pl/web/gugik/panstwowy-rejestr-nazw-geograficznych" target="_blank" rel="noopener">Państwowy Rejestr Nazw Geograficznych</a>${oldNames?.de?.[g.k] ? ` · <a href="https://www.wikidata.org" target="_blank" rel="noopener">nazwy niemieckie: Wikidata</a>` : ""}</div></article>`);
+    if (dn.length) names.push(`<article class="gs-fact gs-old gs-rv" style="--h:35"><span class="gs-ic">${Icons.svg("clock-counter-clockwise")}</span><div><h3>Kiedyś nazywały się inaczej</h3><ul>${dn.map(([a, o]) => `<li><s>${esc(o)}</s> <span>dziś</span> <b>${esc(a)}</b></li>`).join("")}</ul><a class="gs-src" href="https://www.gov.pl/web/gugik/panstwowy-rejestr-nazw-geograficznych" target="_blank" rel="noopener">${Icons.svg("link")}Państwowy Rejestr Nazw Geograficznych</a>${oldNames?.de?.[g.k] ? ` <a class="gs-src" href="https://www.wikidata.org" target="_blank" rel="noopener">${Icons.svg("link")}nazwy niemieckie: Wikidata</a>` : ""}</div></article>`);
+    if (names.length) secs.push(["nazwy", "Nazwy", "map-pin", `<section class="gs-sec" id="gs-nazwy"><h3 class="gs-h" style="--h:250">${Icons.svg("map-pin")}Nazwy miejscowości</h3><div class="gs-flow">${names.join("")}</div></section>`]);
+    if (W && wiki) secs.push(["wiki", "Wikipedia", "book-open", `<section class="gs-sec gs-rv" id="gs-wiki">${W.render(wiki, g.n).replace(/<h2>[\s\S]*?<\/h2>/, `<h3 class="gs-h" style="--h:220">${Icons.svg("book-open")}Z Wikipedii</h3>`)}</section>`]);
     const rest = photos.slice(pi).map((_, j) => photo(pi + j));
-    el.innerHTML = `<h2>${Icons.svg("sparkle")}O gminie</h2>${facts.length ? "" : `<p class="muted small">Ciekawostek o tej gminie jeszcze nie zebraliśmy.</p>`}<div class="gs-flow">${out.join("")}</div>${rest.length ? `<div class="gs-more">${rest.join("")}</div>` : ""}${photos.length ? `<p class="wiki-license">Zdjęcia: Wikimedia Commons, autorzy i licencje po powiększeniu.</p>` : ""}${facts.length ? `<p class="wiki-license">Ciekawostki na podstawie Wikipedii, linki przy każdej.</p>` : ""}`;
-    el.onclick = e => { const b = e.target.closest("[data-photo]"); if (b) W.openPhoto(photos, Number(b.dataset.photo), g.n); };
+    if (rest.length) secs.push(["zdjecia", "Zdjęcia", "image", `<section class="gs-sec" id="gs-zdjecia"><h3 class="gs-h" style="--h:200">${Icons.svg("image")}Więcej zdjęć<small>${rest.length}</small></h3><div class="gs-more">${rest.join("")}</div></section>`]);
+    const nav = secs.length > 1 ? `<nav class="gs-nav" aria-label="Działy">${secs.map(([k, l, i]) => `<button type="button" data-gs-go="${k}">${Icons.svg(i)}${esc(l)}</button>`).join("")}</nav>` : "";
+    el.innerHTML = `${hero}${rightsHtml}${nav}${facts.length ? "" : `<p class="muted small">Ciekawostek o tej gminie jeszcze nie zebraliśmy.</p>`}${secs.map(s => s[3]).join("")}
+      ${photos.length ? `<p class="wiki-license">Zdjęcia: Wikimedia Commons, autorzy i licencje po powiększeniu.</p>` : ""}${facts.length ? `<p class="wiki-license">Ciekawostki na podstawie haseł Wikipedii, link przy każdej.</p>` : ""}`;
+    el.onclick = e => { const go = e.target.closest("[data-gs-go]"); if (go) { el.querySelector("#gs-" + go.dataset.gsGo)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" }); return; }
+      const b = e.target.closest("[data-photo]"); if (b && W) W.openPhoto(photos, Number(b.dataset.photo), g.n); };
+    // karty wjeżdżają przy przewijaniu
+    const rv = el.querySelectorAll(".gs-rv");
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion:reduce)").matches) rv.forEach(x => x.classList.add("in"));
+    else { const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { root: $("#gminaDetails"), threshold: .08 }); rv.forEach(x => io.observe(x)); }
   }
   function renderDetails(opts = {}) {
     if (!selected) return;
