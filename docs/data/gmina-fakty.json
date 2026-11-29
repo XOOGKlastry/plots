@@ -20779,6 +20779,933 @@
     "src": "https://pl.wikipedia.org/wiki/Jemielno",
     "kat": "historia"
    }
+  ],
+  "0811033": [
+   {
+    "ic": "house",
+    "t": "Najmniejsze miasto Lubuskiego",
+    "o": "Brody odzyskały prawa miejskie 1 stycznia 2024 i z 892 mieszkańcami stały się najmniejszym miastem w województwie.",
+    "src": "https://pl.wikipedia.org/wiki/Brody_(powiat_żarski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Brama dla króla Augusta III",
+    "o": "W 1748 hrabia Henryk Brühl, minister Augusta III, wzniósł w Brodach Bramę Zasiecką na cześć wizyty króla.",
+    "src": "https://pl.wikipedia.org/wiki/Brody_(powiat_żarski)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Trasa królów z Warszawy do Drezna",
+    "o": "W XVIII wieku przez Brody biegła jedna z tras łączących Warszawę i Drezno, a August III odwiedzał miasto wielokrotnie.",
+    "src": "https://pl.wikipedia.org/wiki/Brody_(powiat_żarski)",
+    "kat": "historia"
+   }
+  ],
+  "0808032": [
+   {
+    "ic": "castle-turret",
+    "t": "Obóz oficerów w Ciborzu",
+    "o": "W 1940 roku w koszarach w Ciborzu działał oflag dla oficerów, a pierwsi jeńcy byli Belgami wziętymi do niewoli pod Liège i Brukselą.",
+    "src": "https://pl.wikipedia.org/wiki/Cibórz_(województwo_lubuskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Koszary zamienione w szpital",
+    "o": "Niemieckie koszary z 1936 roku w Ciborzu w 1958 roku zamieniono na szpital psychiatryczny, dziś największy w województwie lubuskim.",
+    "src": "https://pl.wikipedia.org/wiki/Cibórz_(województwo_lubuskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "hammer",
+    "t": "Schrony Ostwallu w lasach",
+    "o": "W pobliżu Cibora stoją schrony Międzyrzeckiego Rejonu Umocnionego, w tym jedyny dwukondygnacyjny na terenie gminy Skąpe.",
+    "src": "https://pl.wikipedia.org/wiki/Cibórz_(województwo_lubuskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z mauzoleami w Pałcku",
+    "o": "Barokowy kościół w Pałcku z 1732 roku stoi na planie ośmiokąta, a do wieży przylegają mauzolea rodziny fundatora von Stoschów.",
+    "src": "https://pl.wikipedia.org/wiki/Pałck",
+    "kat": "zabytki"
+   }
+  ],
+  "0808022": [
+   {
+    "ic": "graduation-cap",
+    "t": "Noblista urodzony w Łagowie",
+    "o": "W Łagowie w 1895 roku urodził się Gerhard Domagk, niemiecki biochemik i laureat Nagrody Nobla z medycyny z 1939 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Łagów_(powiat_świebodziński)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek joannitów nad jeziorami",
+    "o": "Łagów od 1285 roku był siedzibą komandorii templariuszy, a potem joannitów, którzy w XIV wieku zaczęli budować zamek na wzgórzu między jeziorami.",
+    "src": "https://pl.wikipedia.org/wiki/Łagów_(powiat_świebodziński)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Hejnał z wieży kościelnej",
+    "o": "Łagów nazywa się Perłą Ziemi Lubuskiej, a od 2017 roku codziennie w południe z wieży kościoła rozbrzmiewa jego własny hejnał.",
+    "src": "https://pl.wikipedia.org/wiki/Łagów_(powiat_świebodziński)",
+    "kat": "kultura"
+   }
+  ],
+  "0809022": [
+   {
+    "ic": "film-strip",
+    "t": "Pierwsze wiejskie kino w Polsce",
+    "o": "W Bojadłach powstało pierwsze w Polsce kino wiejskie o nazwie \"Start\".",
+    "src": "https://pl.wikipedia.org/wiki/Bojadła",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Kottwitzów w podkowę",
+    "o": "Pałac z połowy XVIII wieku zbudowano na planie podkowy, a nad oknem pierwszego piętra widnieje kartusz z herbami Kottwitzów i Dyhrnów.",
+    "src": "https://pl.wikipedia.org/wiki/Bojadła",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Szachulcowy kościół z 1757 roku",
+    "o": "Dawny kościół ewangelicki w Bojadłach, dziś rzymskokatolicki, wzniesiono w konstrukcji szachulcowej w 1757 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Bojadła",
+    "kat": "zabytki"
+   }
+  ],
+  "0809013": [
+   {
+    "ic": "plant",
+    "t": "Winnica najdalej na północ w Europie",
+    "o": "Babimost był najdalej na północ położoną miejscowością w Europie, w której uprawiano winorośl, a tradycja winiarska sięga XII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Babimost",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "book-open",
+    "t": "Nazwa od baby i mostu",
+    "o": "Nazwa Babimost nawiązuje do przeprawy przez grzęzawisko nad Gniłą Obrą, bo \"baba\" w staropolszczyźnie oznaczała m.in. mokradło.",
+    "src": "https://pl.wikipedia.org/wiki/Babimost",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Synagoga, która przetrwała noc kryształową",
+    "o": "Ostatni przewodniczący gminy żydowskiej sprzedał synagogę ewangelikom, dzięki czemu budynek przetrwał noc kryształową i stoi do dziś.",
+    "src": "https://pl.wikipedia.org/wiki/Babimost",
+    "kat": "historia"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Lotnisko Zielona Góra-Babimost",
+    "o": "Cztery kilometry od miasta leży port lotniczy Zielona Góra-Babimost, zbudowany w latach pięćdziesiątych XX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Babimost",
+    "kat": "transport"
+   }
+  ],
+  "0809033": [
+   {
+    "ic": "house",
+    "t": "Miasto założone przez elektora w 1690",
+    "o": "Rothenburg an der Oder założył w 1690 roku elektor Fryderyk III, a ratusz z tamtego roku do dziś jest siedzibą władz gminy.",
+    "src": "https://pl.wikipedia.org/wiki/Czerwieńsk",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Prawa miejskie traciło i odzyskiwało",
+    "o": "Po 1945 roku Czerwieńsk został osadą wiejską, a prawa miejskie odzyskał dopiero 1 stycznia 1969 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Czerwieńsk",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zaczęło się od pałacyku myśliwskiego",
+    "o": "W 1550 roku rodzina von Rothenburg zbudowała tu pałacyk myśliwski, wokół którego powstała osada Nowy Nietków.",
+    "src": "https://pl.wikipedia.org/wiki/Czerwieńsk",
+    "kat": "historia"
+   }
+  ],
+  "0811052": [
+   {
+    "ic": "church",
+    "t": "Kościół z czasów szlaku solnego",
+    "o": "Lipinki Łużyckie leżały na trakcie solnym, a późnogotycki kościół ufundował pod koniec XIV wieku rycerz Johann I Schoenaich.",
+    "src": "https://pl.wikipedia.org/wiki/Lipinki_Łużyckie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dwór z herbem Schönaichów",
+    "o": "Dwór z portalem zwieńczonym frontonem na dwóch kolumnach doryckich ma w tympanonie herb rodziny von Schöneich.",
+    "src": "https://pl.wikipedia.org/wiki/Lipinki_Łużyckie",
+    "kat": "zabytki"
+   }
+  ],
+  "0802052": [
+   {
+    "ic": "bread",
+    "t": "Chlebowo i jego Święto Chleba",
+    "o": "Nazwa wsi Chlebowo pochodzi od słowa \"chleb\", a od 2007 roku odbywa się tu Święto Chleba.",
+    "src": "https://pl.wikipedia.org/wiki/Chlebowo_(województwo_lubuskie)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Skarga o nabożeństwa po słowiańsku",
+    "o": "W 1664 roku parafianie z Chlebowa żądali od władcy Saksonii, by nabożeństwa w ich kościele odprawiano w języku słowiańskim.",
+    "src": "https://pl.wikipedia.org/wiki/Chlebowo_(województwo_lubuskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Muzycy z Wielotowa",
+    "o": "Z wsi Wielotów pochodzą muzycy Leonard Kuryłowicz i Edmund Rodziewicz.",
+    "src": "https://pl.wikipedia.org/wiki/Wielotów",
+    "kat": "ludzie"
+   }
+  ],
+  "0802011": [
+   {
+    "ic": "church",
+    "t": "Msze po łużycku do 1844 roku",
+    "o": "W Gubinie w 1563 roku powstał serbołużycki kościół i aż do 1844 roku odprawiano w nim msze w języku serbołużyckim.",
+    "src": "https://pl.wikipedia.org/wiki/Gubin",
+    "kat": "historia"
+   },
+   {
+    "ic": "coins",
+    "t": "Mennica, w której bito polskie szelągi",
+    "o": "W 1751 roku w Gubinie powstała mennica, w której bito polskie miedziane szelągi, a rok później miedziane grosze.",
+    "src": "https://pl.wikipedia.org/wiki/Gubin",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Trakt pocztowy Warszawa Drezno",
+    "o": "W 1749 roku przez Gubin poprowadzono trakt pocztowy łączący Warszawę z Dreznem.",
+    "src": "https://pl.wikipedia.org/wiki/Gubin",
+    "kat": "transport"
+   },
+   {
+    "ic": "plant",
+    "t": "Miasto słynące z wina",
+    "o": "W Gubinie uprawiano winorośl i wytwarzano wino, z którego miasto swego czasu słynęło.",
+    "src": "https://pl.wikipedia.org/wiki/Gubin",
+    "kat": "gospodarka"
+   }
+  ],
+  "0802032": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac księżnej Biron",
+    "o": "W 1808 roku pałac w Bytnicy przebudowano po przejęciu majątku przez Wilhelminę, córkę Piotra Birona, i jej męża, księcia Hohenzollern-Hechingen.",
+    "src": "https://pl.wikipedia.org/wiki/Bytnica",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "house",
+    "t": "Wieś, która była miastem",
+    "o": "Bytnica leży między dwoma jeziorami i w latach 1550 do 1627 miała prawa miejskie.",
+    "src": "https://pl.wikipedia.org/wiki/Bytnica",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Mauzoleum Hohenzollernów w Gryżynie",
+    "o": "W parku pałacowym w Gryżynie rosną magnolia japońska i cypryśnik błotny, a stoi tam mauzoleum rodziny von Hohenzollern z 1872 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Gryżyna_(województwo_lubuskie)",
+    "kat": "zabytki"
+   }
+  ],
+  "0803023": [
+   {
+    "ic": "books",
+    "t": "Największa kolekcja portretów trumiennych",
+    "o": "Muzeum Ziemi Międzyrzeckiej ma największą w Polsce kolekcję portretów trumiennych oraz tablic herbowych i inskrypcyjnych.",
+    "src": "https://pl.wikipedia.org/wiki/Międzyrzecz",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Pięciu Braci Męczenników",
+    "o": "W 1001 roku Bolesław Chrobry ufundował w pobliżu Międzyrzecza erem benedyktynów, a w 1003 zginęło tu pięciu mnichów, czczonych dziś jako Pięciu Braci Międzyrzeckich.",
+    "src": "https://pl.wikipedia.org/wiki/Międzyrzecz",
+    "kat": "historia"
+   },
+   {
+    "ic": "plant",
+    "t": "Pierwsze towarzystwo rolnicze",
+    "o": "W 1802 roku ziemianie międzyrzeccy założyli pierwsze na ziemiach polskich towarzystwo rolnicze propagujące nowoczesne rolnictwo.",
+    "src": "https://pl.wikipedia.org/wiki/Międzyrzecz",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Kazimierza Wielkiego",
+    "o": "Kazimierz Wielki wzniósł w Międzyrzeczu ceglany zamek, a w 1574 roku miasto gościło przybywającego do Polski Henryka Walezego.",
+    "src": "https://pl.wikipedia.org/wiki/Międzyrzecz",
+    "kat": "historia"
+   },
+   {
+    "ic": "hammer",
+    "t": "Przy nim Rejon Umocniony",
+    "o": "W XX wieku w sąsiedztwie Międzyrzecza powstał Międzyrzecki Rejon Umocniony, sieć niemieckich fortyfikacji przy dawnej granicy.",
+    "src": "https://pl.wikipedia.org/wiki/Międzyrzecz",
+    "kat": "historia"
+   }
+  ],
+  "0804023": [
+   {
+    "ic": "graduation-cap",
+    "t": "Kalwińska uczelnia z prawem do tytułów",
+    "o": "W latach 1601 do 1628 w Bytomiu działało znane w Europie gimnazjum akademickie Schönaichianum z prawem nadawania tytułów bakałarza i magistra.",
+    "src": "https://pl.wikipedia.org/wiki/Bytom_Odrzański",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Gród z kroniki Galla Anonima",
+    "o": "Słowiański gród Bytom w 1109 roku bronił się przed wojskami cesarza Henryka V, a odnotował to Gall Anonim.",
+    "src": "https://pl.wikipedia.org/wiki/Bytom_Odrzański",
+    "kat": "historia"
+   },
+   {
+    "ic": "crane",
+    "t": "Wysadzony most na Odrze",
+    "o": "Niemcy wysadzili w 1945 roku drogowy most w Bytomiu, a jego odbudowa ciągnęła się całe dziesięciolecia.",
+    "src": "https://pl.wikipedia.org/wiki/Bytom_Odrzański",
+    "kat": "transport"
+   }
+  ],
+  "0805033": [
+   {
+    "ic": "bread",
+    "t": "857 warzelni piwa",
+    "o": "W 1565 roku w Ośnie działało 857 warzelni piwa, a miasto słynęło z piwa ośnieńskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Ośno_Lubuskie",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Mury z głazów narzutowych",
+    "o": "Średniowieczne mury Ośna z 1477 roku mają 12 baszt, ciągną się na długości 1350 metrów i zbudowano je z głazów narzutowych.",
+    "src": "https://pl.wikipedia.org/wiki/Ośno_Lubuskie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "coins",
+    "t": "Własna moneta od 1369 roku",
+    "o": "W 1369 roku Ośno otrzymało prawo bicia własnej monety, a od 1447 roku było stolicą ziemi torzymskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Ośno_Lubuskie",
+    "kat": "historia"
+   }
+  ],
+  "0805053": [
+   {
+    "ic": "buildings",
+    "t": "Dawne przedmieście Frankfurtu",
+    "o": "Do 1945 roku Słubice były częścią Frankfurtu nad Odrą pod nazwą Dammvorstadt, a dziś oba miasta tworzą transgraniczną aglomerację.",
+    "src": "https://pl.wikipedia.org/wiki/Słubice",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Wosk z 1749 roku",
+    "o": "W 1749 roku w przedwojennych Słubicach powstała fabryka wyrobów z pszczelego wosku, najstarsze przedsiębiorstwo przemysłowe Frankfurtu.",
+    "src": "https://pl.wikipedia.org/wiki/Słubice",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Stadion nazywany olimpijskim",
+    "o": "Stadion przy ul. Sportowej wzniesiono w latach 1914 do 1927 jako Ostmarkstadion i błędnie nazywa się go olimpijskim.",
+    "src": "https://pl.wikipedia.org/wiki/Słubice",
+    "kat": "sport"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Kino Filmpalast z 1924 roku",
+    "o": "Dawne kino Piast zbudowano w 1924 roku jako Filmpalast Friedrichstraße w stylu ekspresjonizmu z elementami art déco.",
+    "src": "https://pl.wikipedia.org/wiki/Słubice",
+    "kat": "zabytki"
+   }
+  ],
+  "0807032": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek joannitów, który spłonął",
+    "o": "Joannici zbudowali w Słońsku potężny zamek w XV wieku, a pożar w 1975 roku zostawił z niego same mury.",
+    "src": "https://pl.wikipedia.org/wiki/Słońsk",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Ołtarz z zamku w Berlinie",
+    "o": "W gotyckim kościele w Słońsku stoi alabastrowy ołtarz z 1626 roku, który pochodzi z zamku Hohenzollernów w Berlinie.",
+    "src": "https://pl.wikipedia.org/wiki/Słońsk",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "leaf",
+    "t": "Park Narodowy Ujście Warty",
+    "o": "Ponad 80 procent gminy Słońsk objęto ochroną przyrody, a w miasteczku od 2022 roku działa ośrodek edukacyjny Parku Narodowego Ujście Warty.",
+    "src": "https://pl.wikipedia.org/wiki/Słońsk",
+    "kat": "natura"
+   },
+   {
+    "ic": "flame",
+    "t": "Zbrodnia w Sonnenburgu",
+    "o": "W nocy z 30 na 31 stycznia 1945 roku SS rozstrzelało w słońskim więzieniu 819 więźniów, co było jedną z największych zbrodni tego czasu na dzisiejszych ziemiach Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Słońsk",
+    "kat": "historia"
+   }
+  ],
+  "0801011": [
+   {
+    "ic": "speaker-high",
+    "t": "Przystanek Woodstock",
+    "o": "W Kostrzynie nad Odrą od 2004 do 2019 roku odbywał się Pol'and'Rock Festival, do 2017 roku znany jako Przystanek Woodstock.",
+    "src": "https://pl.wikipedia.org/wiki/Kostrzyn_nad_Odrą",
+    "kat": "kultura"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Stąd pochodzi Łukasz Fabiański",
+    "o": "W Kostrzynie nad Odrą urodził się bramkarz reprezentacji Polski Łukasz Fabiański, a także piłkarze Dariusz Dudka i Grzegorz Wojtkowiak.",
+    "src": "https://pl.wikipedia.org/wiki/Kostrzyn_nad_Odrą",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "train",
+    "t": "Dworzec na dwóch poziomach",
+    "o": "Dworzec Kostrzyn to jeden z dwóch w Polsce dworców dwupoziomowych, a niegdyś w mieście było pięć dworców kolejowych.",
+    "src": "https://pl.wikipedia.org/wiki/Kostrzyn_nad_Odrą",
+    "kat": "transport"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Twierdza i więzień Fryderyk II",
+    "o": "W latach 1730 do 1732 w kostrzyńskim więzieniu przebywał późniejszy król Prus Fryderyk II, a z twierdzy zachowały się m.in. bastiony i Brama Berlińska.",
+    "src": "https://pl.wikipedia.org/wiki/Kostrzyn_nad_Odrą",
+    "kat": "historia"
+   }
+  ],
+  "0807053": [
+   {
+    "ic": "paw-print",
+    "t": "Targi bydła, które rozsławiły miasto",
+    "o": "Handel bydłem rozsławił dawny Sternberg, bo rocznie odbywały się tu trzy targi bydła.",
+    "src": "https://pl.wikipedia.org/wiki/Torzym",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół według projektu Schinkla",
+    "o": "Obecny kościół parafialny w Torzymiu powstał w 1834 roku według projektu Karla Friedricha Schinkla.",
+    "src": "https://pl.wikipedia.org/wiki/Torzym",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Toruń Lubuski i Gwiazdowiec",
+    "o": "Tuż po wojnie Torzym nazywano Toruń Lubuski lub Gwiazdowiec, a prawa miejskie odzyskał dopiero w 1994 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Torzym",
+    "kat": "historia"
+   }
+  ],
+  "0810053": [
+   {
+    "ic": "factory",
+    "t": "Huta z 1800 roku",
+    "o": "Huta w Małomicach powstała około 1800 roku na miejscu dawnej hamerni, a pierwsze piece pracowały tu już w 1801 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Małomice",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac wzorowany na żagańskim",
+    "o": "Pałac w Małomicach z końca XVII wieku wzorowano na rezydencji Lobkowiczów w Żaganiu, ale zniszczyła go ostatnia wojna.",
+    "src": "https://pl.wikipedia.org/wiki/Małomice",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Ośmiokątny zbór z 1732 roku",
+    "o": "Barokowy kościół z 1732 roku zbudowano jako zbór ewangelicki na planie ośmiokąta, dziś należy do Kościoła Polskokatolickiego.",
+    "src": "https://pl.wikipedia.org/wiki/Małomice",
+    "kat": "zabytki"
+   }
+  ],
+  "0811011": [
+   {
+    "ic": "park",
+    "t": "Park Mużakowski na liście UNESCO",
+    "o": "Park Mużakowski po obu stronach Nysy Łużyckiej, założony przez księcia Pücklera, w 2004 roku wpisano na listę światowego dziedzictwa UNESCO.",
+    "src": "https://pl.wikipedia.org/wiki/Park_Mużakowski",
+    "kat": "natura"
+   },
+   {
+    "ic": "tree",
+    "t": "Dąb Odyna i Dąb Tora",
+    "o": "W Parku Mużakowskim rosną pomnikowe dęby: Dąb Odyna o obwodzie 854 cm i Dąb Tora o obwodzie 715 cm.",
+    "src": "https://pl.wikipedia.org/wiki/Łęknica",
+    "kat": "natura"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Nazwa zmieniana pięć razy",
+    "o": "Po wojnie miasto nazywano Łuknica, Ługnica i Łęknice, a obecną nazwę Łęknica ustalono dopiero w 1956 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Łęknica",
+    "kat": "historia"
+   }
+  ],
+  "0804063": [
+   {
+    "ic": "stamp",
+    "t": "Polska nazwa w pruskim dokumencie",
+    "o": "W dokumencie z 1750 roku wydanym w Berlinie przez Fryderyka Wielkiego po polsku wymieniono nazwę Nowe Miasteczko.",
+    "src": "https://pl.wikipedia.org/wiki/Nowe_Miasteczko",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Miasto jezuitów z Otynia",
+    "o": "W latach 1649 do 1776 Nowe Miasteczko należało do klasztoru jezuitów w Otyniu.",
+    "src": "https://pl.wikipedia.org/wiki/Nowe_Miasteczko",
+    "kat": "historia"
+   }
+  ],
+  "0806032": [
+   {
+    "ic": "book-open",
+    "t": "Papiernia od biletów kolejowych",
+    "o": "Na przełomie XIX i XX wieku w Starym Kurowie działała papiernia, w której powstawał m.in. papier afiszowy i bilety kolejowe.",
+    "src": "https://pl.wikipedia.org/wiki/Stare_Kurowo",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Wieś sprzedana z zamkiem krzyżakom",
+    "o": "Stare Kurowo było wsią służebną zamku w Drezdenku, który w 1407 roku sprzedano zakonowi krzyżackiemu za 700 marek.",
+    "src": "https://pl.wikipedia.org/wiki/Stare_Kurowo",
+    "kat": "historia"
+   }
+  ],
+  "0809072": [
+   {
+    "ic": "sparkle",
+    "t": "Meteoryt Wilkanówko",
+    "o": "22 marca 1841 roku na pola koło Wilkanowa spadł meteoryt Wilkanówko, a w 2002 roku stanął tam pamiątkowy głaz.",
+    "src": "https://pl.wikipedia.org/wiki/Wilkanowo_(województwo_lubuskie)",
+    "kat": "natura"
+   },
+   {
+    "ic": "shovel",
+    "t": "Tu odkryto węgiel brunatny",
+    "o": "W 1838 roku Carl Adolph Pohlenz odkrył w Wilkanowie pierwsze złoża węgla brunatnego, co dało początek zielonogórskiemu górnictwu.",
+    "src": "https://pl.wikipedia.org/wiki/Wilkanowo_(województwo_lubuskie)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Renesansowy pałac Kittlitzów",
+    "o": "Renesansowy pałac w Świdnicy z 1602 roku zbudowano dla komandora joannitów z rodu von Kittlitz, prawdopodobnie według projektu A. Albertiego z Urbino.",
+    "src": "https://pl.wikipedia.org/wiki/Świdnica_(województwo_lubuskie)",
+    "kat": "zabytki"
+   }
+  ],
+  "0809043": [
+   {
+    "ic": "house",
+    "t": "Kargowa jako Unrugowo",
+    "o": "W 1641 roku miasto kupił starosta Jerzy Unrug i nazwał je Unrugowo, a rodzina Unrugów była jego właścicielem do 1837 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kargowa",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Prawa miejskie za zasługi w potopie",
+    "o": "W 1661 roku Jan Kazimierz nadał miastu pełne prawa miejskie w uznaniu zasług Krzysztofa Unruga z czasów potopu szwedzkiego.",
+    "src": "https://pl.wikipedia.org/wiki/Kargowa",
+    "kat": "historia"
+   },
+   {
+    "ic": "cooking-pot",
+    "t": "Fabryka cukrów Dąbrówka",
+    "o": "Największym pracodawcą w powojennej Kargowej była Fabryka Cukrów Dąbrówka, dziś oddział Nestlé.",
+    "src": "https://pl.wikipedia.org/wiki/Kargowa",
+    "kat": "gospodarka"
+   }
+  ],
+  "0812013": [
+   {
+    "ic": "sparkle",
+    "t": "Międzynarodowy Kongres Brydża",
+    "o": "Co roku w lipcu w Sławie odbywa się Międzynarodowy Kongres Brydża Sportowego.",
+    "src": "https://pl.wikipedia.org/wiki/Sława_(miasto)",
+    "kat": "sport"
+   },
+   {
+    "ic": "book-open",
+    "t": "Schlesiersee zamiast Schlawa",
+    "o": "W 1937 roku naziści zastąpili słowiańsko brzmiącą nazwę Schlawa formą Schlesiersee, a Sława pochodzi od słowa spotykanego tylko u Słowian.",
+    "src": "https://pl.wikipedia.org/wiki/Sława_(miasto)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Pierwsza poczta na Ziemiach Odzyskanych",
+    "o": "Po 1945 roku w Sławie uruchomiono pierwszy na zachodnich Ziemiach Odzyskanych urząd pocztowy, który założył Jan Grellus z Kościana.",
+    "src": "https://pl.wikipedia.org/wiki/Sława_(miasto)",
+    "kat": "historia"
+   }
+  ],
+  "0804073": [
+   {
+    "ic": "church",
+    "t": "Wieża kościoła, która runęła",
+    "o": "Wieża kościoła w Otyniu zawaliła się 8 sierpnia 2012 roku i odbudowano ją w latach 2013 do 2014, a świątynia jest dziś sanktuarium Matki Bożej Klenickiej.",
+    "src": "https://pl.wikipedia.org/wiki/Otyń",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Jezuici na gotyckim zamku",
+    "o": "W latach 1649 do 1776 miasto należało do jezuitów, a po gotyckim zamku z XV wieku, później klasztorze, zostały ruiny.",
+    "src": "https://pl.wikipedia.org/wiki/Otyń",
+    "kat": "historia"
+   },
+   {
+    "ic": "bicycle",
+    "t": "Spalona fabryka rowerów",
+    "o": "Wchodząc do Otynia w lutym 1945 roku, Rosjanie spalili tu fabrykę rowerów, a prawa miejskie miasto odzyskało dopiero w 2018 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Otyń",
+    "kat": "gospodarka"
+   }
+  ],
+  "0801042": [
+   {
+    "ic": "tree",
+    "t": "Narodowa Kolekcja Lip",
+    "o": "W Chwalęcicach działa arboretum z kolekcją lip, której w sierpniu 2024 roku nadano status Kolekcji Narodowej.",
+    "src": "https://pl.wikipedia.org/wiki/Kłodawa_(gmina_w_województwie_lubuskim)",
+    "kat": "natura"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z końca XIII wieku",
+    "o": "Kościół w Wojcieszycach wzniesiono pod koniec XIII wieku, a barokową wieżę dobudowano na początku XVIII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Kłodawa_(gmina_w_województwie_lubuskim)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Magazyn zamieniony w kościół",
+    "o": "Kościół w Santocznie powstał w 1767 roku przez adaptację budynku magazynowego i rozbudowano go w latach 1780 do 1782.",
+    "src": "https://pl.wikipedia.org/wiki/Kłodawa_(gmina_w_województwie_lubuskim)",
+    "kat": "zabytki"
+   }
+  ],
+  "0803053": [
+   {
+    "ic": "church",
+    "t": "Cudowny obraz z Klewania",
+    "o": "Obraz Matki Boskiej Klewańskiej wywieziony z Klewania na Wołyniu trafił do Skwierzyny 6 czerwca 1945 roku i do dziś jest w kościele św. Mikołaja.",
+    "src": "https://pl.wikipedia.org/wiki/Skwierzyna",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Jeden z największych kirkutów regionu",
+    "o": "Cmentarz żydowski w Skwierzynie zajmuje ok. 2,23 ha i ma 247 macew, a najstarsze pochodzą z początków XVIII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Skwierzyna",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar w dzień św. Mateusza",
+    "o": "Wielki pożar w 1821 roku strawił południowe i wschodnie dzielnice miasta, a z nim spłonął ratusz z XVI wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Skwierzyna",
+    "kat": "historia"
+   }
+  ],
+  "0804082": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Karolat",
+    "o": "W 1597 roku Georg von Schönaich zawarł z budowniczym z Legnicy umowę na budowę zamku, którego wschodnie skrzydło ukończono w 1600 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Siedlisko_(powiat_nowosolski)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Niemiecka nazwa Karolat",
+    "o": "Po wojnie Siedlisko nieoficjalnie nazywano Karolat, bo wieś była główną siedzibą księstwa siedlisko-bytomskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Siedlisko_(powiat_nowosolski)",
+    "kat": "historia"
+   }
+  ],
+  "0807012": [
+   {
+    "ic": "heart",
+    "t": "Ostatni weteran wojny 1920",
+    "o": "Na cmentarzu w Krzeszycach pochowany jest Józef Kowalski, ostatni weteran wojny polsko-bolszewickiej z 1920 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Krzeszyce",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "users",
+    "t": "Malta założona przez kolonistów",
+    "o": "Wieś Malta w gminie Krzeszyce założono w latach 1774 do 1775, a na początku XIX wieku mieszkało w niej 220 kolonistów.",
+    "src": "https://pl.wikipedia.org/wiki/Malta_(województwo_lubuskie)",
+    "kat": "historia"
+   }
+  ],
+  "0807043": [
+   {
+    "ic": "map-pin",
+    "t": "Sulęcin przez chwilę jako Cielęcin",
+    "o": "W 1945 roku urzędowo używano dla miasta formy Cielęcin, a obecną nazwę Sulęcin zatwierdzono 19 maja 1946 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Sulęcin",
+    "kat": "legenda"
+   },
+   {
+    "ic": "users",
+    "t": "Powitanie Henryka Walezego",
+    "o": "W 1574 roku w Sulęcinie orszak Henryka Walezego jadący do Warszawy spotkał się z delegacją polskiej szlachty.",
+    "src": "https://pl.wikipedia.org/wiki/Sulęcin",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Fabryka silników Karla Kaisera",
+    "o": "W okresie międzywojennym fabryka silników elektrycznych Karla Kaisera dała miastu miejsca pracy, a Kaiser wybudował wiele obiektów użyteczności publicznej.",
+    "src": "https://pl.wikipedia.org/wiki/Sulęcin",
+    "kat": "gospodarka"
+   }
+  ],
+  "0809053": [
+   {
+    "ic": "buildings",
+    "t": "Miasto z dwóch miast",
+    "o": "Nowogród Bobrzański utworzono w 1988 roku z dwóch dawnych miast, Krzystkowic i Nowogrodu, które do dziś nie mają ze sobą styczności.",
+    "src": "https://pl.wikipedia.org/wiki/Nowogród_Bobrzański",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Na granicy Śląska i Łużyc",
+    "o": "Miasto przecina historyczną granicę Śląska i Łużyc, a w obu jego częściach działają osobne stacje kolejowe.",
+    "src": "https://pl.wikipedia.org/wiki/Nowogród_Bobrzański",
+    "kat": "historia"
+   }
+  ],
+  "0810082": [
+   {
+    "ic": "factory",
+    "t": "Huta szkła od 1677 roku",
+    "o": "Pierwszą hutę szkła w Wymiarkach założono w 1677 roku, a w XVIII wieku była najwydajniejszą na Śląsku.",
+    "src": "https://pl.wikipedia.org/wiki/Wymiarki_(województwo_lubuskie)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Szyby do pałacu w Poczdamie",
+    "o": "W 1770 roku Fryderyk II Wielki zamówił w wymiarskiej hucie szkło taflowe do okien Nowego Pałacu w Poczdamie.",
+    "src": "https://pl.wikipedia.org/wiki/Wymiarki_(województwo_lubuskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Rodzinne strony Zbigniewa Guta",
+    "o": "W Wymiarkach urodził się Zbigniew Gut, piłkarz i reprezentant Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Wymiarki_(województwo_lubuskie)",
+    "kat": "ludzie"
+   }
+  ],
+  "0810011": [
+   {
+    "ic": "hammer",
+    "t": "Miasto dachówek",
+    "o": "Gozdnica wyrosła na bogatych złożach iłów, a po 1885 roku Gotfryd Sturm uruchomił tu dwie fabryki dachówek.",
+    "src": "https://pl.wikipedia.org/wiki/Gozdnica",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "poland",
+    "t": "Rekord euroentuzjazmu",
+    "o": "W referendum akcesyjnym w gminie Gozdnica odnotowano największy w kraju euroentuzjazm, bo aż 92 procent.",
+    "src": "https://pl.wikipedia.org/wiki/Gozdnica",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Prawa miejskie odebrane i oddane",
+    "o": "Gozdnica dostała prawa miejskie w 1556 roku, straciła je w 1856, a odzyskała 1 stycznia 1967 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Gozdnica",
+    "kat": "historia"
+   }
+  ],
+  "0801073": [
+   {
+    "ic": "tree",
+    "t": "Nazwa od wierzbowej witki",
+    "o": "Nazwa Witnica pochodzi od słów wić i witka, czyli rodzaju wierzby.",
+    "src": "https://pl.wikipedia.org/wiki/Witnica",
+    "kat": "legenda"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Park Drogowskazów i Słupów Milowych",
+    "o": "W Witnicy znajduje się Park Drogowskazów i Słupów Milowych Cywilizacji.",
+    "src": "https://pl.wikipedia.org/wiki/Witnica",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Włości cystersów z Kołbacza",
+    "o": "W latach 1300 do 1559 Witnica była posiadłością cystersów z Kołbacza, a wcześniej należała do templariuszy.",
+    "src": "https://pl.wikipedia.org/wiki/Witnica",
+    "kat": "historia"
+   }
+  ],
+  "0804011": [
+   {
+    "ic": "crane",
+    "t": "Unikatowy most podnoszony",
+    "o": "Most podnoszony nad kanałem portowym z 1927 roku jest unikatowy w skali Europy i jedyny w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Sól",
+    "kat": "transport"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Stolica ogrodowych krasnali",
+    "o": "Produkcja figur ogrodowych rozwinęła się tu tak, że w mieście i okolicy działało nawet ok. 400 takich wytwórni.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Sól",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Solanin Film Festival",
+    "o": "Od 2009 roku w Nowej Soli odbywa się Solanin Film Festival z filmami niezależnymi i spotkaniami z twórcami.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Sól",
+    "kat": "kultura"
+   },
+   {
+    "ic": "factory",
+    "t": "Ruiny fabryki nici",
+    "o": "Po wielkiej fabryce nici, czyli przędzalni lnu i bawełny, zostały ruiny, których rozbiórkę zaczęto we wrześniu 2016 roku, a zachowała się willa Gruschwitza.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Sól",
+    "kat": "historia"
+   }
+  ],
+  "0806013": [
+   {
+    "ic": "castle-turret",
+    "t": "Największy obóz oficerski",
+    "o": "W latach 1940 do 1945 w Dobiegniewie działał największy obóz jeńców wojennych Oflag II C Woldenberg.",
+    "src": "https://pl.wikipedia.org/wiki/Dobiegniew",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Muzeum Woldenberczyków w baraku",
+    "o": "W jednym z baraków dawnego oflagu mieści się Muzeum Woldenberczyków.",
+    "src": "https://pl.wikipedia.org/wiki/Dobiegniew",
+    "kat": "kultura"
+   }
+  ],
+  "0806023": [
+   {
+    "ic": "church",
+    "t": "Najwyższy kościół w Lubuskiem",
+    "o": "Neogotycki kościół w Drezdenku z lat 1896 do 1902 ma wieżę o wysokości 78 metrów i jest najwyższym kościołem w województwie.",
+    "src": "https://pl.wikipedia.org/wiki/Drezdenko",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "house",
+    "t": "Miasto, które przetrwało wojnę",
+    "o": "Gdy sąsiednie miejscowości zniszczono w 70 do 80 procent, Drezdenko ucierpiało w ok. 10 do 15 procent i zachowało stary układ miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Drezdenko",
+    "kat": "historia"
+   },
+   {
+    "ic": "shovel",
+    "t": "Jaz na Noteci z Wału Pomorskiego",
+    "o": "Na Noteci koło Drezdenka stoi jaz klapowy, największy obiekt Wału Pomorskiego, czyli niemieckich umocnień sprzed II wojny.",
+    "src": "https://pl.wikipedia.org/wiki/Drezdenko",
+    "kat": "historia"
+   }
+  ],
+  "0802072": [
+   {
+    "ic": "castle-turret",
+    "t": "Grób kanclerza Capriviego",
+    "o": "W latach 1895 do 1899 w pałacu w Skórzynie mieszkał hrabia Leo von Caprivi, drugi kanclerz zjednoczonych Niemiec, i tam zachował się jego grób.",
+    "src": "https://pl.wikipedia.org/wiki/Skórzyn_(województwo_lubuskie)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "church",
+    "t": "Dobra Maszewa dla cystersów",
+    "o": "W 1251 roku książę Henryk III zatwierdził dar dóbr Maszewa dla cystersów z Lubiąża, a to najstarsza wzmianka o wsi.",
+    "src": "https://pl.wikipedia.org/wiki/Maszewo_(powiat_krośnieński)",
+    "kat": "historia"
+   },
+   {
+    "ic": "waves",
+    "t": "Prom na Odrze koło wsi",
+    "o": "Dwa kilometry od Maszewa działa prom na Odrze w ciągu drogi wojewódzkiej nr 138, a do 2004 roku istniał tu klub piłkarski Prom Maszewo.",
+    "src": "https://pl.wikipedia.org/wiki/Maszewo_(powiat_krośnieński)",
+    "kat": "transport"
+   }
+  ],
+  "0808053": [
+   {
+    "ic": "sparkle",
+    "t": "Najwyższy Chrystus na świecie",
+    "o": "Figura Chrystusa Króla w Świebodzinie w latach 2010 do 2011 była najwyższym posągiem Chrystusa na świecie, a ma 33 metry i stoi na kopcu o wysokości 16 metrów.",
+    "src": "https://pl.wikipedia.org/wiki/Świebodzin",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "hammer",
+    "t": "Sukno ze Świebodzina w całej Europie",
+    "o": "W 1700 roku produkty świebodzińskich sukienników sprzedawano w Lipsku, Norymberdze, Frankfurcie, Gdańsku i Królewcu.",
+    "src": "https://pl.wikipedia.org/wiki/Świebodzin",
+    "kat": "gospodarka"
+   }
+  ],
+  "0809063": [
+   {
+    "ic": "book-open",
+    "t": "Tu urodziła się Olga Tokarczuk",
+    "o": "W Sulechowie urodziła się Olga Tokarczuk, laureatka Nagrody Nobla w dziedzinie literatury za rok 2018.",
+    "src": "https://pl.wikipedia.org/wiki/Sulechów",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "barbell",
+    "t": "Czterech olimpijczyków",
+    "o": "W Sulechowie urodziło się czterech olimpijczyków: Ryszard Białowąs, Klaus-Dieter Ludwig, Aleksandra Miciul i Łukasz Żygadło.",
+    "src": "https://pl.wikipedia.org/wiki/Sulechów",
+    "kat": "sport"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Jedyna brama z czterech",
+    "o": "Barokowa brama Krośnieńska z 1704 roku jest jedyną zachowaną z czterech dawnych bram miejskich Sulechowa.",
+    "src": "https://pl.wikipedia.org/wiki/Sulechów",
+    "kat": "zabytki"
+   }
   ]
  }
 }
