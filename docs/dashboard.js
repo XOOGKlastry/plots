@@ -365,7 +365,7 @@
       if (!namesData) { box.innerHTML = sw + `<p class="muted">Dane są chwilowo niedostępne.</p>`; return; }
       if (!recData) recData = await fetch("data/rekordy-polski.json").then(r => r.json()).catch(() => null);
       const nameRec = (recData?.sections || []).filter(x => x.id === "nazwy").map(x => `<article class="drec-sec" style="--c:${x.color[0]}"><header><span class="dfun-ic">${icon(x.icon)}</span><h3>Rekordy nazw</h3></header><div class="drec-lists">${x.lists.map(l => list(l, x.color)).join("")}</div></article>`).join("");
-      const H = { wo: 212, li: 8, pl: 32, ru: 255, de: 215, ol: 170, sz: 295, ta: 30, wl: 120, hu: 18, bu: 95, gr: 8, st: 25, os: 212, mi: 170, za: 120, pr: 220, ro: 295, do: 215, gu: 30, ka: 18 }, SH = ["0", "212", "130", "255", "32", "180", "330", "45"];
+      const H = { wo: 212, li: 8, pl: 32, ru: 255, de: 215, ol: 170, sz: 295, ta: 30, wl: 120, hu: 18, bu: 95, gr: 8, st: 25, os: 212, mi: 170, za: 120, pr: 220, ro: 295, do: 215, gu: 30, ka: 18, dp: 32, dn: 255 }, SH = ["0", "212", "130", "255", "32", "180", "330", "45"];
       const tile = (h, ic, t, n, o, ex, btn, woj) => `<article class="dnm" style="--h:${h}"><header><span class="dnm-ic">${icon(ic)}</span><h4>${esc(t)}</h4><b>${nf(n)}</b></header><p>${esc(o)}</p>${woj ? `<p class="dnm-woj">Najwięcej: ${woj}</p>` : ""}${ex?.length ? `<p class="dnm-ex">${ex.map(esc).join(" · ")}</p>` : ""}<button type="button" class="dnm-go" ${btn}>${icon("map-trifold")}Pokaż na mapie</button></article>`;
       box.innerHTML = sw + `<p class="dnm-intro">${esc(namesData.intro)}</p>
         ${nameRec}

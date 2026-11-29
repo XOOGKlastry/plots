@@ -26,6 +26,8 @@ STORIES = [
   ("do", "Doliny, jary i doły", "drop", "Dolina, Kotlina, Jar, Wąwóz, Doły. Nazwy z dna obniżenia: wieś schowana w dolinie albo wąwozie.", "teren"),
   ("gu", "Góry, górki i kopce", "mountains", "Góra, Górki, Wzgórze, Kopiec, Grzbiet. Nazwy z wyniesienia, często tam, gdzie każde wzniesienie było widoczne z daleka, także na równinach.", "teren"),
   ("ka", "Karczunki i pogorzeliska", "flame", "Poręba, Trzebinia, Łazy, Żary, Pogorzela. Ślady wycinania i wypalania lasu pod pola: poręba to wyrąb, łaz to karczunek, żar i pogorzel to wypalisko. Leżą na styku dawnych puszcz i pól.", "teren"),
+  ("dp", "Spolszczone nazwy niemieckie", "poland", "Po 1945 r. Komisja Ustalania Nazw Miejscowości nadała nowe nazwy tysiącom miejscowości na Ziemiach Zachodnich i Północnych. Tu nowa nazwa brzmi podobnie do niemieckiej albo wraca do dawnej słowiańskiej: Mendrienen to Mędrzyny, Warschowitz to Warszowice.", "hist"),
+  ("dn", "Nazwy nadane od nowa", "stamp", "Tu nowa nazwa nie przypomina niemieckiej: została przetłumaczona (Schatzberg to Skarbiec) albo wymyślona od zera (Kleppelsdorf to Gościradz). Mapa pokazuje, jak gęsto przemianowano wsie na dawnych ziemiach niemieckich.", "hist"),
 ]
 SUF = [
   ("ice", "-ice, -owice", "Nazwy od ludzi założyciela: Bogusławice to ludzie Bogusława. Najstarsza warstwa nazw, przeważa na Śląsku, w Małopolsce i w Wielkopolsce."),
@@ -43,11 +45,11 @@ out = {"zrodla": "Państwowy Rejestr Nazw Geograficznych, Główny Urząd Geodez
        "stories": [], "suffixes": []}
 for k, t, ic, o, *gr in STORIES:
     xs = [f for f in op if P(f)["k"] == k]
-    woj = collections.Counter(P(f)["w"] for f in xs).most_common(3)
-    pairs = sorted([f for f in xs if P(f).get("t")], key=lambda f: P(f)["d"])[:3]
+    woj = collections.Counter(P(f)["w"] for f in xs if P(f).get("w")).most_common(3)
+    pairs = sorted([f for f in xs if P(f).get("t")], key=lambda f: P(f).get("d", 0))[:3]
     ex = list(dict.fromkeys(P(f)["n"] for f in xs[::max(1, len(xs) // 8)]))[:4]
     out["stories"].append({"k": k, "t": t, "ic": ic, "o": o, "g": (gr or ["hist"])[0], "n": len(xs), "woj": woj,
-        "ex": [f'{P(f)["n"]} i {P(f)["t"]} ({str(P(f)["d"]).replace(".", ",")} km)' for f in pairs] or ex})
+        "ex": [f'{P(f)["n"]} ({P(f)["t"]})' for f in xs[::max(1, len(xs) // 4)]][:4] if k in ("dp", "dn") else [f'{P(f)["n"]} i {P(f)["t"]} ({str(P(f)["d"]).replace(".", ",")} km)' for f in pairs] or ex})
 sf = F("nazwy_sufiksy"); cnt = collections.Counter(P(f)["s"] for f in sf)
 for s, lab, o in SUF:
     ex = [P(f)["n"] for f in sf if P(f)["s"] == s][::max(1, cnt[s] // 4)][:4]
