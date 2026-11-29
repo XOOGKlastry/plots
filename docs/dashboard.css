@@ -476,3 +476,6 @@ html[data-vt]::view-transition-group(dash){animation:none}
 .gs-old ul{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:4px 16px}
 .gs-old li{font:400 13.5px/1.45 var(--ui,system-ui);color:#3a3a3c}
 .gs-old s{color:#8e8e93}.gs-old li span{color:#8e8e93;font-size:12px}.gs-old b{font-weight:600;color:#1c1c1e}
+
+/* Końcówki nazw są w trybie Rekordy na mapie, nie w panelu warstw */
+.layer-entry:has(#x-nazwy-suf){display:none}

@@ -1082,7 +1082,9 @@
   const styleReady = () => map.style ? !!map.style._loaded : map.isStyleLoaded();
   /* warstwy kryjące całą Polskę: naraz tylko jedna, inaczej się zasłaniają i spowalniają mapę */
   const FULL = ["geografia", "susza", "wp-zlewnie", "wp-podziemne"];
-  const offOthers = id => { if (!FULL.includes(id)) return; for (const o of FULL) { if (o === id) continue; const cb = document.getElementById("x-" + o); if (cb?.checked) { cb.checked = false; app.store.set("extra." + o, false); const L = LAYERS.find(x => x.id === o); if (L) apply(L, false); } } };
+  const CURIO = () => LAYERS.filter(x => x.box === "curioLayers").map(x => x.id);
+  /* jedna warstwa naraz: w grupie pełnoekranowych i w rekordach/ciekawostkach */
+  const offOthers = id => { const grp = FULL.includes(id) ? FULL : CURIO().includes(id) ? CURIO() : null; if (!grp) return; for (const o of grp) { if (o === id) continue; const cb = document.getElementById("x-" + o); if (cb?.checked) { cb.checked = false; app.store.set("extra." + o, false); const L = LAYERS.find(x => x.id === o); if (L) apply(L, false); } } };
   const firstSymbol = () => map.getStyle().layers.find(l => l.type === "symbol")?.id;
   const added = new Set();
   let pmOn = false;  /* kafle wektorowe z jednego pliku PMTiles obok strony */
@@ -1156,7 +1158,7 @@
     }
   }
   mount();
-  function init() { { const f = FULL.find(id => document.getElementById("x-" + id)?.checked); if (f) offOthers(f); } for (const L of LAYERS) if (document.getElementById("x-" + L.id)?.checked) apply(L, true); document.getElementById("layerPanel")?.dispatchEvent(new Event("change", { bubbles: true })); }
+  function init() { { const f = FULL.find(id => document.getElementById("x-" + id)?.checked); if (f) offOthers(f); } { const c = CURIO().find(id => document.getElementById("x-" + id)?.checked); if (c) offOthers(c); } for (const L of LAYERS) if (document.getElementById("x-" + L.id)?.checked) apply(L, true); document.getElementById("layerPanel")?.dispatchEvent(new Event("change", { bubbles: true })); }
   if (map._loaded) init(); else map.once("load", init);
   let sdT = 0; map.on("styledata", () => { clearTimeout(sdT); sdT = setTimeout(restyle, 120); });
   function restyle() { for (const L of LAYERS) if (added.has(L.id) && !map.getLayer(L._l0 || (L._l0 = L.layers("x-" + L.id)[0].id))) { added.delete(L.id); if (document.getElementById("x-" + L.id)?.checked) apply(L, true); } }

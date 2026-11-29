@@ -353,15 +353,25 @@
     const box = $("#dashFun"); if (!box) return;
     const sw = `<div class="dfun-sub" role="group" aria-label="Rodzaj ciekawostek"><button type="button" data-fsub="pl" aria-pressed="${funSub === "pl"}">${icon("poland")}Rekordy Polski</button><button type="button" data-fsub="n" aria-pressed="${funSub === "n"}">${icon("map-pin")}Skąd te nazwy</button><button type="button" data-fsub="g" aria-pressed="${funSub === "g"}">${icon("map-pin")}Twoja gmina</button></div>`;
     if (funSub === "g") { box.innerHTML = sw + `<div id="dashFunG"></div>`; return funGmina(k, box.querySelector("#dashFunG")); }
+    const list = (l, c) => {
+      const nums = l.rows.map(r => parseFloat(String(r[1]).replace(/\s/g, "").replace(",", "."))), max = Math.max(...nums.filter(Number.isFinite).map(Math.abs), 0) || 1, barred = nums.every(Number.isFinite) && !/: 1|kondygnacji|^-/.test(l.rows[0]?.[1] || "") && !/Najkrót|Najmniej|Najniż|poszarpane/.test(l.title);
+      return `<section class="drec-list"><h4>${esc(l.title)}</h4>${l.note ? `<p class="drec-note">${esc(l.note)}</p>` : ""}<ol>${l.rows.map((r, i) => `<li${r[3] ? ` data-rec-pin="${r[3].join(",")}" tabindex="0" title="Pokaż na mapie"` : ""}>
+        <span class="drec-n${i < 3 ? " m" + i : ""}">${i + 1}</span>
+        <span class="drec-t"><b>${esc(r[0])}</b><small>${esc(r[2] || "")}</small>${barred ? `<i class="drec-bar"><i style="width:${(Math.abs(nums[i]) / max * 100).toFixed(1)}%;background:var(--c)"></i></i>` : ""}</span>
+        ${r[1] ? `<span class="drec-v">${esc(r[1])}</span>` : ""}${r[3] ? `<span class="drec-pin">${icon("map-pin")}</span>` : ""}</li>`).join("")}</ol></section>`;
+    };
     if (funSub === "n") {
       if (!namesData) { box.innerHTML = sw + `<p class="muted">Wczytuję…</p>`; namesData = await fetch("data/nazwy-opowiesci.json").then(r => r.json()).catch(() => null); }
       if (!namesData) { box.innerHTML = sw + `<p class="muted">Dane są chwilowo niedostępne.</p>`; return; }
+      if (!recData) recData = await fetch("data/rekordy-polski.json").then(r => r.json()).catch(() => null);
+      const nameRec = (recData?.sections || []).filter(x => x.id === "nazwy").map(x => `<article class="drec-sec" style="--c:${x.color[0]}"><header><span class="dfun-ic">${icon(x.icon)}</span><h3>Rekordy nazw</h3></header><div class="drec-lists">${x.lists.map(l => list(l, x.color)).join("")}</div></article>`).join("");
       const H = { wo: 212, li: 8, pl: 32, ru: 255, de: 215, ol: 170, sz: 295, ta: 30, wl: 120, hu: 18, bu: 95, gr: 8, st: 25, os: 212, mi: 170, za: 120, pr: 220, ro: 295, do: 215, gu: 30, ka: 18 }, SH = ["0", "212", "130", "255", "32", "180", "330", "45"];
       const tile = (h, ic, t, n, o, ex, btn, woj) => `<article class="dnm" style="--h:${h}"><header><span class="dnm-ic">${icon(ic)}</span><h4>${esc(t)}</h4><b>${nf(n)}</b></header><p>${esc(o)}</p>${woj ? `<p class="dnm-woj">Najwięcej: ${woj}</p>` : ""}${ex?.length ? `<p class="dnm-ex">${ex.map(esc).join(" · ")}</p>` : ""}<button type="button" class="dnm-go" ${btn}>${icon("map-trifold")}Pokaż na mapie</button></article>`;
       box.innerHTML = sw + `<p class="dnm-intro">${esc(namesData.intro)}</p>
+        ${nameRec}
+        <section class="dnm-sec"><h3>Końcówki nazw wsi</h3><p class="dnm-intro">Mapa końcówek dzieli Polskę na regiony: na zachodzie i północy przeważa -owo i -in, na południu -ice i -ów, na wschodzie i Mazowszu -ki i -y.</p><div class="dnm-grid">${namesData.suffixes.map((s, i) => tile(SH[i], "list-bullets", s.t, s.n, s.o, s.ex, `data-nsuf="${esc(s.s)}"`)).join("")}</div></section>
         <section class="dnm-sec"><h3>Nazwy, które opisują teren</h3><p class="dnm-intro">Te nazwy niosą informację o miejscu: co otacza wieś, po której stronie bariery leży, gdzie przechodzono przez rzekę, gdzie wycinano las. Na mapie układają się w pasy dawnych granic, wzdłuż rzek i na skraju puszcz.</p><div class="dnm-grid">${namesData.stories.filter(s => s.g === "teren").map(s => tile(H[s.k] ?? 210, s.ic, s.t, s.n, s.o, s.ex, `data-nop="${s.k}"`, s.woj.map(w => `${esc(w[0])} (${w[1]})`).join(", "))).join("")}</div></section>
         <section class="dnm-sec"><h3>Nazwy, które opowiadają historię</h3><div class="dnm-grid">${namesData.stories.filter(s => s.g !== "teren").map(s => tile(H[s.k] ?? 210, s.ic, s.t, s.n, s.o, s.ex, `data-nop="${s.k}"`, s.woj.map(w => `${esc(w[0])} (${w[1]})`).join(", "))).join("")}</div></section>
-        <section class="dnm-sec"><h3>Końcówki nazw wsi</h3><p class="dnm-intro">Mapa końcówek dzieli Polskę na regiony: na zachodzie i północy przeważa -owo i -in, na południu -ice i -ów, na wschodzie i Mazowszu -ki i -y.</p><div class="dnm-grid">${namesData.suffixes.map((s, i) => tile(SH[i], "list-bullets", s.t, s.n, s.o, s.ex, `data-nsuf="${esc(s.s)}"`)).join("")}</div></section>
         <p class="muted source-note">Źródło: ${esc(namesData.zrodla)}.</p>`;
       return;
     }
@@ -370,15 +380,9 @@
       recData = await fetch("data/rekordy-polski.json").then(r => r.json()).catch(() => null);
       if (!recData) { box.innerHTML = sw + `<p class="muted">Rekordy są chwilowo niedostępne.</p>`; return; }
     }
-    const nav = `<nav class="drec-nav">${recData.sections.map(x => `<a href="#drec-${x.id}" style="--c:${x.color[0]}">${icon(x.icon)}${esc(x.title)}</a>`).join("")}</nav>`;
-    const list = (l, c) => {
-      const nums = l.rows.map(r => parseFloat(String(r[1]).replace(/\s/g, "").replace(",", "."))), max = Math.max(...nums.filter(Number.isFinite).map(Math.abs), 0) || 1, barred = nums.every(Number.isFinite) && !/: 1|kondygnacji|^-/.test(l.rows[0]?.[1] || "") && !/Najkrót|Najmniej|Najniż|poszarpane/.test(l.title);
-      return `<section class="drec-list"><h4>${esc(l.title)}</h4>${l.note ? `<p class="drec-note">${esc(l.note)}</p>` : ""}<ol>${l.rows.map((r, i) => `<li${r[3] ? ` data-rec-pin="${r[3].join(",")}" tabindex="0" title="Pokaż na mapie"` : ""}>
-        <span class="drec-n${i < 3 ? " m" + i : ""}">${i + 1}</span>
-        <span class="drec-t"><b>${esc(r[0])}</b><small>${esc(r[2] || "")}</small>${barred ? `<i class="drec-bar"><i style="width:${(Math.abs(nums[i]) / max * 100).toFixed(1)}%;background:var(--c)"></i></i>` : ""}</span>
-        ${r[1] ? `<span class="drec-v">${esc(r[1])}</span>` : ""}${r[3] ? `<span class="drec-pin">${icon("map-pin")}</span>` : ""}</li>`).join("")}</ol></section>`;
-    };
-    box.innerHTML = sw + nav + recData.sections.map(x => `<article class="drec-sec" id="drec-${x.id}" style="--c:${x.color[0]}"><header><span class="dfun-ic">${icon(x.icon)}</span><h3>${esc(x.title)}</h3></header>
+    const recSecs = recData.sections.filter(x => x.id !== "nazwy" && x.id !== "koncowki");
+    const nav = `<nav class="drec-nav">${recSecs.map(x => `<a href="#drec-${x.id}" style="--c:${x.color[0]}">${icon(x.icon)}${esc(x.title)}</a>`).join("")}</nav>`;
+    box.innerHTML = sw + nav + recSecs.map(x => `<article class="drec-sec" id="drec-${x.id}" style="--c:${x.color[0]}"><header><span class="dfun-ic">${icon(x.icon)}</span><h3>${esc(x.title)}</h3></header>
       <div class="drec-lists">${x.lists.map(l => list(l, x.color)).join("")}</div></article>`).join("") + `<p class="muted source-note">Źródła: ${esc(recData.zrodla)}.</p>`;
   }
   async function funGmina(k, box) {
