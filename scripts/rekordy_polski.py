@@ -41,7 +41,6 @@ sec("budynki", "Rekordy budynków", "buildings", ["#e59a3c", "#e59a3c"], [
     L("Najwyższe budynki", [[P(f)["nz"] or P(f)["f"], f'{int(P(f)["v"])} kondygnacji', P(f)["g"], pt(f)] for f in top(br, "N", "v", sortkey="v")]),
     L("Największe budynki", [[P(f)["nz"] or P(f)["f"], f'{nf(P(f)["v"] / 1e4, 1)} ha', P(f)["g"], pt(f)] for f in top(br, "A", "v", sortkey="v")]),
     L("Najdłuższe budynki", [[P(f)["nz"] or P(f)["f"], f'{nf(P(f)["v"])} m', P(f)["g"], pt(f)] for f in top(br, "L", "v", sortkey="v")]),
-    L("Najmniejsze budynki mieszkalne", [[P(f)["nz"] or P(f)["f"], f'{nf(P(f)["v"])} m²', P(f)["g"], pt(f)] for f in top(br, "S", "v", sortkey="v", rev=True)]),
 ])
 # Ulice
 ut = F("ulice_tem"); uw = F("ulice_woj")
