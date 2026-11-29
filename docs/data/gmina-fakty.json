@@ -15805,6 +15805,27 @@
     "o": "Nazwa miasta wywodzi się od dawnej nazwy rzeczki Gąsawki, która łączy jeziora Gąsawskie i Godawskie.",
     "src": "https://pl.wikipedia.org/wiki/Gąsawa",
     "kat": "legenda"
+   },
+   {
+    "ic": "shovel",
+    "t": "Biskupin, polskie Pompeje",
+    "o": "Gród w Biskupinie odkryty w 1933 roku, uznany w 1994 roku za pomnik historii, porównywany jest do osad palowych w Szwajcarii i do Pompejów.",
+    "src": "https://pl.wikipedia.org/wiki/Biskupin",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Dęby ścięte w 748 roku p.n.e.",
+    "o": "Badania drewnianych bali wykazały, że połowę dębów użytych do budowy grodu w Biskupinie ścięto w 748 roku p.n.e.",
+    "src": "https://pl.wikipedia.org/wiki/Biskupin",
+    "kat": "historia"
+   },
+   {
+    "ic": "hammer",
+    "t": "Pierwszy festyn archeologiczny w Polsce",
+    "o": "W Biskupinie w trzecim tygodniu września odbywa się festyn biskupiński, który był pierwszym festynem archeologicznym w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Biskupin",
+    "kat": "kultura"
    }
   ],
   "0408053": [
@@ -16052,6 +16073,13 @@
     "o": "Około 75 procent powierzchni gminy objęte jest ochroną przyrody.",
     "src": "https://pl.wikipedia.org/wiki/Dąbrowa Chełmińska (gmina)",
     "kat": "natura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac w Ostromecku i park Lenného",
+    "o": "W Ostromecku stoi zespół pałacowy rodziny Schönbornów, a 36-hektarowy park w stylu angielskim zaprojektował Peter Joseph Lenné, współtwórca ogrodów Sanssouci.",
+    "src": "https://pl.wikipedia.org/wiki/Ostromecko",
+    "kat": "zabytki"
    }
   ],
   "0414112": [
@@ -16160,7 +16188,7 @@
   "0417052": [
    {
     "ic": "map-pin",
-    "t": "Gmina o nazwie z jednej wsi, siedzibą w mieście obok",
+    "t": "Gmina Ryńsk z siedzibą w Wąbrzeźnie",
     "o": "Gmina nazywała się Wąbrzeźno, a od 2017 roku Ryńsk, choć jej siedziba nadal jest w Wąbrzeźnie.",
     "src": "https://pl.wikipedia.org/wiki/Ryńsk (gmina)",
     "kat": "historia"
@@ -20237,6 +20265,518 @@
     "t": "Powstańczy konwój pod Żyrzynem",
     "o": "8 sierpnia 1863 roku pod Żyrzynem około 3000 powstańców zaatakowało konwój z 201 tysiącami rubli i zdobyło ok. 400 karabinów, tracąc 10 zabitych wobec 181 Rosjan.",
     "src": "https://pl.wikipedia.org/wiki/Bitwa_pod_Żyrzynem",
+    "kat": "historia"
+   }
+  ],
+  "0418113": [
+   {
+    "ic": "castle-turret",
+    "t": "Gród na wyspie i dwór obronny",
+    "o": "Na wyspie jeziora Lubieńskiego stał gród z XIV wieku, a w mieście zachował się dwór obronny z XIV-XVII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Lubień Kujawski",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Ród Lubieńskich",
+    "o": "Miasto było prywatne, a jego pierwsi właściciele z rodu Doliwów przyjęli nazwisko Lubieńskich.",
+    "src": "https://pl.wikipedia.org/wiki/Lubień Kujawski",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Neoromański kościół Goebla",
+    "o": "Kościół Najświętszego Serca Pana Jezusa z lat 1884-1886 zaprojektował Artur Goebel.",
+    "src": "https://pl.wikipedia.org/wiki/Lubień Kujawski",
+    "kat": "zabytki"
+   }
+  ],
+  "0401072": [
+   {
+    "ic": "castle-turret",
+    "t": "Ruiny zamku w Raciążku",
+    "o": "W Raciążku stoją ruiny zamku z XIV-XVIII wieku, a obok kościół Wszystkich Świętych z lat 1597-1612.",
+    "src": "https://pl.wikipedia.org/wiki/Raciążek (gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0406062": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałace w Linowie i Lisnowie",
+    "o": "W gminie stoją pałace z drugiej połowy XIX wieku w Linowie i Lisnowie oraz kościół św. Michała z XVI wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Świecie nad Osą (gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0412062": [
+   {
+    "ic": "castle-turret",
+    "t": "Ruiny zamku w Radzikach Dużych",
+    "o": "W Radzikach Dużych zachowały się ruiny zamku z XIV-XV wieku oraz kościół św. Katarzyny z drugiej połowy XIV wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Wąpielsk (gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0415062": [
+   {
+    "ic": "church",
+    "t": "Kościoły z XIII wieku",
+    "o": "W gminie stoją kościoły z przełomu XIII i XIV wieku, m.in. w Gostkowie, Papowie Toruńskim i Świerczynkach.",
+    "src": "https://pl.wikipedia.org/wiki/Łysomice (gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0404072": [
+   {
+    "ic": "church",
+    "t": "Kościół z XIII wieku",
+    "o": "W Unisławiu stoi kościół św. Bartłomieja z XIII wieku, a w Kokocku szachulcowy zbór z 1829 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Unisław (gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0418092": [
+   {
+    "ic": "leaf",
+    "t": "Rezerwaty Rakutowskie",
+    "o": "W gminie są rezerwaty Jezioro Rakutowskie i Olszyny Rakutowskie, chroniące rzadkie ptaki, olsy i łęgi.",
+    "src": "https://pl.wikipedia.org/wiki/Kowal (gmina wiejska)",
+    "kat": "natura"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z 1765 roku",
+    "o": "W Nakonowie stoi drewniany kościół św. Marka Ewangelisty z 1765 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kowal (gmina wiejska)",
+    "kat": "zabytki"
+   }
+  ],
+  "0404042": [
+   {
+    "ic": "castle-turret",
+    "t": "Ruiny zamku w Lipienku",
+    "o": "W Lipienku zachowały się ruiny zamku z początku XIV wieku, a w Lisewie kościół z końca XIII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Lisewo (gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "car",
+    "t": "Węzeł autostrady A1",
+    "o": "W Lisewie zaplanowano węzeł drogowy na projektowanym odcinku autostrady A1.",
+    "src": "https://pl.wikipedia.org/wiki/Lisewo (gmina)",
+    "kat": "transport"
+   }
+  ],
+  "0418102": [
+   {
+    "ic": "calendar-dots",
+    "t": "Gmina reaktywowana trzy razy",
+    "o": "Gmina Lubanie powstała w 1867 roku, a potem była reaktywowana w 1973 i ponownie w 1982 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Lubanie (gmina)",
+    "kat": "historia"
+   }
+  ],
+  "0416052": [
+   {
+    "ic": "church",
+    "t": "Kościół z grotą lourdzką",
+    "o": "W Śliwicach stoi zespół kościelny św. Katarzyny z kościołem z 1830 roku i grotą Matki Boskiej z Lourdes z 1908 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Śliwice (gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "tree",
+    "t": "Gmina leśna",
+    "o": "Lasy zajmują 65 procent powierzchni gminy Śliwice, a użytki rolne tylko 25 procent.",
+    "src": "https://pl.wikipedia.org/wiki/Śliwice (gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0408023": [
+   {
+    "ic": "castle-turret",
+    "t": "Hołd ziemi dobrzyńskiej w 1392 roku",
+    "o": "10 sierpnia 1392 roku w Bobrownikach mieszkańcy ziemi dobrzyńskiej złożyli hołd wielkiemu mistrzowi krzyżackiemu Konradowi von Jungingen.",
+    "src": "https://pl.wikipedia.org/wiki/Bobrowniki (miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek, w którym nadano prawa Lipnu",
+    "o": "Pierwsze wzmianki o zamku w Bobrownikach pochodzą z 1345 roku, a to tu książę Władysław nadał prawa miejskie Lipnu.",
+    "src": "https://pl.wikipedia.org/wiki/Bobrowniki (miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto bez praw przez ponad 150 lat",
+    "o": "Za Aleksandra II w 1870 roku Bobrowniki pozbawiono praw miejskich, a odzyskały je dopiero w 2024 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Bobrowniki (miasto)",
+    "kat": "historia"
+   }
+  ],
+  "0407082": [
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z XVIII wieku",
+    "o": "W Liszkowie stoi drewniany kościół św. Anny z XVIII wieku z nieczynnym cmentarzem przykościelnym.",
+    "src": "https://pl.wikipedia.org/wiki/Rojewo (gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0408092": [
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z 1793 roku",
+    "o": "W Czarnem stoi drewniany kościół św. Michała z 1793 roku, wpisany do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Wielgie (gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "shovel",
+    "t": "Osadnictwo sprzed 5 tysięcy lat",
+    "o": "Na terenie gminy odkryto ślady osadnictwa z neolitu, związane z kulturą pucharów lejkowatych i amfor kulistych.",
+    "src": "https://pl.wikipedia.org/wiki/Wielgie (gmina)",
+    "kat": "historia"
+   }
+  ],
+  "0408082": [
+   {
+    "ic": "flame",
+    "t": "Powstańcy styczniowi z Mysłakówka",
+    "o": "W Mysłakówku przebywał gen. Zygmunt Padlewski, który 20 kwietnia 1863 roku wyruszył stamtąd na ostatnią wyprawę, a przy kościele w Tłuchowie jest mogiła poległych powstańców.",
+    "src": "https://pl.wikipedia.org/wiki/Tłuchowo (gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "student",
+    "t": "Szkoła z 1825 roku",
+    "o": "Szkoła początkowa w Tłuchowie istniała już w 1825 roku, a za zaboru rosyjskiego uczono w niej po rosyjsku w sali urzędu gminy.",
+    "src": "https://pl.wikipedia.org/wiki/Tłuchowo (gmina)",
+    "kat": "historia"
+   }
+  ],
+  "0411011": [
+   {
+    "ic": "users",
+    "t": "Miejsce obrad sejmików ziemskich",
+    "o": "Od XVI do połowy XVIII wieku w Radziejowie odbywały się sejmiki ziemskie województw brzeskokujawskiego i inowrocławskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Radziejów",
+    "kat": "historia"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Wzmianka z 1142 roku",
+    "o": "Pierwsza wzmianka o Radziejowie pochodzi z 1142 roku i mówi o nadaniu grodu klasztorowi w Mogilnie.",
+    "src": "https://pl.wikipedia.org/wiki/Radziejów",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Wieś po powstaniu styczniowym",
+    "o": "W 1867 roku, za karę po powstaniu styczniowym, Radziejów stał się osadą wiejską, podobnie jak Osięciny i Piotrków Kujawski.",
+    "src": "https://pl.wikipedia.org/wiki/Radziejów",
+    "kat": "historia"
+   }
+  ],
+  "0402073": [
+   {
+    "ic": "sparkle",
+    "t": "Dawne Sadlinki",
+    "o": "Jabłonowo Pomorskie nazywało się Sadlinki, a w 1903 roku Niemcy zmienili nazwę na Goßlershausen; obecną nazwę nadano w 1927 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Jabłonowo Pomorskie",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Węzeł kolejowy od 1871 roku",
+    "o": "W Jabłonowie krzyżują się linie kolejowe nr 208 i 353, a najstarszą pobliską linię otwarto 20 listopada 1871 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Jabłonowo Pomorskie",
+    "kat": "transport"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Dobra znane od 1222 roku",
+    "o": "Dobra rycerskie Jabłonowo są znane z dokumentu z 1222 roku, w którym Konrad mazowiecki nadał osadę.",
+    "src": "https://pl.wikipedia.org/wiki/Jabłonowo Pomorskie",
+    "kat": "historia"
+   }
+  ],
+  "0402022": [
+   {
+    "ic": "church",
+    "t": "Kościoły z XIV wieku",
+    "o": "W gminie stoją kościoły z XIII-XIV wieku, m.in. św. Jakuba w Bobrowie z wieżą z 1755 roku i św. Mikołaja w Kruszynach.",
+    "src": "https://pl.wikipedia.org/wiki/Bobrowo (gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "drop",
+    "t": "Młyn wodny w Lisim Młynie",
+    "o": "W Lisim Młynie zachował się drewniany młyn wodny z lat 1880-1890, wpisany do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Bobrowo (gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "0402053": [
+   {
+    "ic": "soccer-ball",
+    "t": "Mistrzynie Polski w futsalu",
+    "o": "Kobiecy klub KS Nowy Świt Górzno grający w II lidze zdobył mistrzostwo Polski w futsalu 2024/25 oraz Puchar Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Górzno",
+    "kat": "sport"
+   },
+   {
+    "ic": "church",
+    "t": "Bożogrobcy w Górznie",
+    "o": "W 1325 roku biskup płocki Florian erygował w Górznie parafię i osadził zakon bożogrobców, czyli Stróżów Świętego Grobu Jerozolimskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Górzno",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Wielki pożar w 1773 roku",
+    "o": "W wielkim pożarze Górzna w 1773 roku spłonął kościół św. Anny.",
+    "src": "https://pl.wikipedia.org/wiki/Górzno",
+    "kat": "historia"
+   }
+  ],
+  "0404022": [
+   {
+    "ic": "leaf",
+    "t": "Stepowy rezerwat Góra św. Wawrzyńca",
+    "o": "Rezerwat chroni roślinność stepową, m.in. pięciornika piaskowego i ostnicę włosowatą.",
+    "src": "https://pl.wikipedia.org/wiki/Chełmno (gmina wiejska)",
+    "kat": "natura"
+   },
+   {
+    "ic": "tree",
+    "t": "Łęgi na Ostrowiu Panieńskim",
+    "o": "W gminie są rezerwaty Ostrów Panieński i Łęgi na Ostrowiu Panieńskim chroniące las łęgowy.",
+    "src": "https://pl.wikipedia.org/wiki/Chełmno (gmina wiejska)",
+    "kat": "natura"
+   }
+  ],
+  "0407042": [
+   {
+    "ic": "castle-turret",
+    "t": "Dwory i pałace z XIX wieku",
+    "o": "W gminie stoi wiele zespołów dworskich i pałacowych z parkami, m.in. w Cieślinie, Czystem, Kłopocie i Łojewie.",
+    "src": "https://pl.wikipedia.org/wiki/Inowrocław (gmina wiejska)",
+    "kat": "zabytki"
+   }
+  ],
+  "0410023": [
+   {
+    "ic": "barbell",
+    "t": "Dom mistrza olimpijskiego",
+    "o": "Z Mroczy pochodzi sztangista Adrian Zieliński, mistrz olimpijski z Londynu 2012 w wadze do 85 kg z wynikiem 385 kg w dwuboju.",
+    "src": "https://pl.wikipedia.org/wiki/Mrocza",
+    "kat": "sport"
+   },
+   {
+    "ic": "barbell",
+    "t": "Bracia sztangiści",
+    "o": "Młodszy brat mistrza, Tomasz Zieliński, także reprezentuje Polskę i klub z Mroczy na igrzyskach.",
+    "src": "https://pl.wikipedia.org/wiki/Mrocza",
+    "kat": "sport"
+   }
+  ],
+  "0412022": [
+   {
+    "ic": "factory",
+    "t": "Cukrownia Ostrowite z 1900 roku",
+    "o": "W Ostrowitem zachował się zespół budynków Cukrowni Ostrowite z 1900 roku oraz dwór z XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Brzuze (gmina)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "users",
+    "t": "Chopin i gen. Anders w Gulbinach",
+    "o": "W Gulbinach, w lesie bukowym z pomnikami przyrody, przebywali Fryderyk Chopin i gen. Władysław Anders.",
+    "src": "https://pl.wikipedia.org/wiki/Brzuze (gmina)",
+    "kat": "ludzie"
+   }
+  ],
+  "0414102": [
+   {
+    "ic": "waves",
+    "t": "Dziewięć jezior",
+    "o": "W gminie jest 9 jezior, a jeziorność wynosi około 4,2 procent powierzchni.",
+    "src": "https://pl.wikipedia.org/wiki/Świekatowo (gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "train",
+    "t": "Stacja na linii 201",
+    "o": "W Świekatowie działa dworzec kolejowy na linii kolejowej nr 201.",
+    "src": "https://pl.wikipedia.org/wiki/Świekatowo (gmina)",
+    "kat": "transport"
+   }
+  ],
+  "0419052": [
+   {
+    "ic": "paw-print",
+    "t": "Targi kóz i pojedynek kóz z rabarbarami",
+    "o": "Nazwa Rogowa według podania pochodzi od koziego rogu, a derby hokeja na trawie z Gąsawą nazywa się pojedynkiem kóz (LKS Rogowo) z rabarberami (LKS Gąsawa).",
+    "src": "https://pl.wikipedia.org/wiki/Rogowo (powiat żniński)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Największy park dinozaurów w Polsce",
+    "o": "Park Dinozaurów Zaurolandia w Rogowie, otwarty 28 kwietnia 2007 roku, jest największym tego typu parkiem w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Rogowo (powiat żniński)",
+    "kat": "kultura"
+   }
+  ],
+  "0401031": [
+   {
+    "ic": "film-slate",
+    "t": "Plan filmowy",
+    "o": "W Nieszawie kręcono m.in. Wiosnę, Panie sierżancie (1974), Wesele Smarzowskiego (2021) i serial Lipowo. Zmowa milczenia.",
+    "src": "https://pl.wikipedia.org/wiki/Nieszawa",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Miasto przeniesione spod zamku",
+    "o": "Pierwotna Nieszawa powstała przy krzyżackim zamku, a po jego rozebraniu w 1424 roku miasto lokowano na obecnym miejscu w 1460 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Nieszawa",
+    "kat": "historia"
+   }
+  ],
+  "0407033": [
+   {
+    "ic": "users",
+    "t": "Najdłuższa sztafeta w Polsce",
+    "o": "W 2016 roku, w 1050. rocznicę Chrztu Polski, w Gniewkowie zorganizowano sztafetę z 3168 okrążeniami rynku, najdłuższą w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Gniewkowo",
+    "kat": "sport"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Argenau",
+    "o": "W 1879 roku pruska administracja zgermanizowała nazwę miasta na Argenau i utrzymała ją do 1920 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Gniewkowo",
+    "kat": "historia"
+   }
+  ],
+  "0410053": [
+   {
+    "ic": "castle-turret",
+    "t": "Jagiełło po Grunwaldzie w Szubinie",
+    "o": "Po zwycięskiej bitwie pod Grunwaldem w Szubinie przebywał król Władysław Jagiełło, goszczony przez Macieja z Wąsosza.",
+    "src": "https://pl.wikipedia.org/wiki/Szubin",
+    "kat": "historia"
+   },
+   {
+    "ic": "plant",
+    "t": "Winnica Kazimierza Wielkiego",
+    "o": "Za Kazimierza Wielkiego sadzono w Szubinie szczepy winne, o czym przypomina nazwa ulicy Winnica.",
+    "src": "https://pl.wikipedia.org/wiki/Szubin",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Bitwa o pociąg pancerny",
+    "o": "W powstaniu wielkopolskim pod Rynarzewem, koło Szubina, toczyła się bitwa o pociąg pancerny.",
+    "src": "https://pl.wikipedia.org/wiki/Szubin",
+    "kat": "historia"
+   }
+  ],
+  "0408011": [
+   {
+    "ic": "users",
+    "t": "Sejmiki ziemi dobrzyńskiej",
+    "o": "Od XVI wieku do pierwszej połowy XVIII wieku w Lipnie odbywały się popisy szlachty i sejmiki ziemskie ziemi dobrzyńskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Lipno",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Gotycki kościół z 1388 roku",
+    "o": "Kościół zbudowany w 1388 roku w stylu gotyckim po remoncie został obniżony, co odebrało mu typowe cechy gotyku.",
+    "src": "https://pl.wikipedia.org/wiki/Lipno",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "train",
+    "t": "Kolej wąskotorowa z 1915 roku",
+    "o": "Kolej wąskotorowa dotarła do Lipna w 1915 roku, a w 1937 roku otwarto też normalnotorową stację na linii nr 27.",
+    "src": "https://pl.wikipedia.org/wiki/Lipno",
+    "kat": "transport"
+   }
+  ],
+  "0411053": [
+   {
+    "ic": "calendar-dots",
+    "t": "Dokument z 1259 roku",
+    "o": "Najstarszy zachowany dokument o Piotrkowie pochodzi z 29 stycznia 1259 roku i dotyczy darowizny dóbr biskupstwu kujawskiemu.",
+    "src": "https://pl.wikipedia.org/wiki/Piotrków Kujawski",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Kolej Chorzów Batory - Tczew",
+    "o": "W 1933 roku przez Piotrków Kujawski poprowadzono linię kolejową nr 131 Chorzów Batory - Tczew, co przyspieszyło rozwój miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Piotrków Kujawski",
+    "kat": "transport"
+   }
+  ],
+  "0413013": [
+   {
+    "ic": "calendar-dots",
+    "t": "Wzmianka z 1107 roku",
+    "o": "Kamień Krajeński jest jedną z najstarszych miejscowości województwa, a pierwsza wzmianka o nim pochodzi z 1107 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kamień Krajeński",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Dawniej Wawrzeszkowo",
+    "o": "Przed lokacją w 1359 roku osada nazywała się Wawrzeszkowo, a w 1951 roku Kamień Pomorski przemianowano na Kamień Krajeński.",
+    "src": "https://pl.wikipedia.org/wiki/Kamień Krajeński",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Arcybiskupie miasto z zamkiem",
+    "o": "Arcybiskup gnieźnieński Jarosław z Bogorii i Skotnik zamienił wieś w miasto, a niedługo potem wzniesiono zamek, który przetrwał do 1721 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kamień Krajeński",
+    "kat": "historia"
+   }
+  ],
+  "0414083": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od Prusaka",
+    "o": "Nazwa Pruszcz wywodzi się od nazwy osobowej Prus(e)k, a zbitka sk przeszła w szcz pod wpływem głoski j.",
+    "src": "https://pl.wikipedia.org/wiki/Pruszcz",
+    "kat": "legenda"
+   },
+   {
+    "ic": "users",
+    "t": "Centrum niemieckich kolonii",
+    "o": "W XIX wieku Pruszcz był centrum niemieckich kolonii, a rozwój przyspieszyła wytyczona linia kolejowa.",
+    "src": "https://pl.wikipedia.org/wiki/Pruszcz",
+    "kat": "historia"
+   }
+  ],
+  "0204022": [
+   {
+    "ic": "church",
+    "t": "Kościół z początku XVI wieku",
+    "o": "W Jemielnie stoi kościół Chrystusa Króla i św. Katarzyny z początku XVI wieku, przebudowany w latach 1779-82.",
+    "src": "https://pl.wikipedia.org/wiki/Jemielno",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "books",
+    "t": "Gemelno w księdze biskupstwa",
+    "o": "Jemielno pojawia się w zlatynizowanej formie Gemelno w księdze uposażeń biskupstwa wrocławskiego z lat 1295-1305.",
+    "src": "https://pl.wikipedia.org/wiki/Jemielno",
     "kat": "historia"
    }
   ]
