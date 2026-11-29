@@ -19650,6 +19650,595 @@
     "src": "https://pl.wikipedia.org/wiki/Goszczanów",
     "kat": "zabytki"
    }
+  ],
+  "0606072": [
+   {
+    "ic": "church",
+    "t": "Arcybiskup z Łopiennika",
+    "o": "W Łopienniku Górnym urodził się w 1921 roku Bolesław Pylak, późniejszy biskup, a od 1992 arcybiskup metropolita lubelski.",
+    "src": "https://pl.wikipedia.org/wiki/Bolesław_Pylak",
+    "kat": "ludzie"
+   }
+  ],
+  "0609042": [
+   {
+    "ic": "factory",
+    "t": "Cukrownia w Garbowie",
+    "o": "W Garbowie przez prawie sto lat, w latach 1908-2004, działała cukrownia.",
+    "src": "https://pl.wikipedia.org/wiki/Garbów_(powiat_lubelski)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "shovel",
+    "t": "Pogańska świątynia i grodzisko",
+    "o": "Okolice Garbowa zamieszkiwano już 3000 lat p.n.e., a w VIII-IX wieku stało tu grodzisko z fosą i wałami oraz pogańska świątynia.",
+    "src": "https://pl.wikipedia.org/wiki/Garbów_(powiat_lubelski)",
+    "kat": "historia"
+   }
+  ],
+  "0620032": [
+   {
+    "ic": "castle-turret",
+    "t": "Największa bitwa kawalerii 1920",
+    "o": "W 1920 roku pod Komarowem 6 polskich i 20 sowieckich pułków starło się w największej bitwie kawalerii wojny polsko-bolszewickiej, a Polacy pokonali Armię Konną Budionnego.",
+    "src": "https://pl.wikipedia.org/wiki/Bitwa_pod_Komarowem",
+    "kat": "historia"
+   }
+  ],
+  "0601072": [
+   {
+    "ic": "sparkle",
+    "t": "Dawniej Kozierady, dziś Konstantynów",
+    "o": "Miejscowość nazywała się Kozierady, a w 1729 roku nowy właściciel nadał jej nazwę Konstantynów na cześć swojej żony Konstancji z Branickich.",
+    "src": "https://pl.wikipedia.org/wiki/Konstantynów_(województwo_lubelskie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Pojedynek Paska pod Konstantynowem",
+    "o": "W 1660 roku wojska Czarnieckiego koncentrowały się tu przed wyprawą na Moskwę i wtedy Jan Chryzostom Pasek pojedynkował się z braćmi Nuczyńskimi, o czym opisał w Pamiętnikach.",
+    "src": "https://pl.wikipedia.org/wiki/Konstantynów_(województwo_lubelskie)",
+    "kat": "ludzie"
+   }
+  ],
+  "0603022": [
+   {
+    "ic": "leaf",
+    "t": "Orlik krzykliwy w rezerwacie",
+    "o": "Na terenie gminy leży rezerwat Siedliszcze, który chroni miejsce lęgowe orlika krzykliwego i fragment naturalnego lasu grądowego.",
+    "src": "https://pl.wikipedia.org/wiki/Białopole_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0603132": [
+   {
+    "ic": "users",
+    "t": "Frankiści w Wojsławicach",
+    "o": "W 1761 roku do miasta przybyła żydowska sekta frankistów, którzy wypędzili stąd ortodoksów, ale po epidemii czarnej ospy opuścili miasto w 1763 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Wojsławice_(województwo_lubelskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Wzmianka w albumie studentów",
+    "o": "Najstarsza znana wzmianka o Wojsławicach pochodzi z albumu studentów Akademii Krakowskiej z 1404 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Wojsławice_(województwo_lubelskie)",
+    "kat": "historia"
+   }
+  ],
+  "0605012": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od mongolskiego bohatera",
+    "o": "Nazwa Batorz pochodzi prawdopodobnie od mongolskiego słowa bator, czyli bohater.",
+    "src": "https://pl.wikipedia.org/wiki/Batorz",
+    "kat": "legenda"
+   },
+   {
+    "ic": "stamp",
+    "t": "Gmina zasłużona dla województwa",
+    "o": "W 1989 roku gmina Batorz została wpisana do Księgi zasłużonych dla województwa tarnobrzeskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Batorz",
+    "kat": "historia"
+   }
+  ],
+  "0605053": [
+   {
+    "ic": "sparkle",
+    "t": "Najstarszy pomnik Kościuszki na świecie",
+    "o": "W Janowie Lubelskim stoi pomnik Tadeusza Kościuszki z 1818 roku, uznawany za najstarszy taki pomnik na świecie.",
+    "src": "https://pl.wikipedia.org/wiki/Janów_Lubelski",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Największa bitwa partyzancka",
+    "o": "Porytowe Wzgórze pod Janowem to miejsce największej bitwy partyzanckiej na ziemiach polskich w czasie II wojny światowej.",
+    "src": "https://pl.wikipedia.org/wiki/Janów_Lubelski",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Objawienia maryjne z lat 1645-1646",
+    "o": "W Janowie w latach 1645-1646 doszło do serii objawień maryjnych uznanych przez Kościół katolicki.",
+    "src": "https://pl.wikipedia.org/wiki/Janów_Lubelski",
+    "kat": "legenda"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Skąd nazwa Janów",
+    "o": "Miasto zakładano w 1640 roku jako Białą, a nazwa Janów prawdopodobnie upamiętnia syna fundatorki, Jana Sobiepana Zamoyskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Janów_Lubelski",
+    "kat": "legenda"
+   },
+   {
+    "ic": "park",
+    "t": "Jeden z pierwszych parków w Królestwie",
+    "o": "Park miejski w Janowie założono około 1820 roku i był jednym z pierwszych w Królestwie Polskim.",
+    "src": "https://pl.wikipedia.org/wiki/Janów_Lubelski",
+    "kat": "historia"
+   }
+  ],
+  "0605072": [
+   {
+    "ic": "church",
+    "t": "Parafia z 1326 roku",
+    "o": "Potok Wielki wzmiankowano w 1326 roku jako siedzibę parafii, jednej z najstarszych na Lubelszczyźnie, a tutejszy kościół z po 1460 roku należy do najstarszych zabytków południowej części regionu.",
+    "src": "https://pl.wikipedia.org/wiki/Potok_Wielki_(województwo_lubelskie)",
+    "kat": "zabytki"
+   }
+  ],
+  "0620153": [
+   {
+    "ic": "tree",
+    "t": "Miasto z dworu myśliwskiego",
+    "o": "Zwierzyniec powstał w 1593 roku wokół dworu myśliwskiego Zamoyskich, przy którym trzymano w ogrodzonym zwierzyńcu jelenie, łosie i dziki.",
+    "src": "https://pl.wikipedia.org/wiki/Zwierzyniec_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Pomnik psa Marysieńki",
+    "o": "Na wyspie na Stawie Kościelnym stoi pomnik zwany pomnikiem psa Marysieńki Sobieskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Zwierzyniec_(miasto)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Letnia Akademia Filmowa w browarze",
+    "o": "Od 2000 roku na dziedzińcu zabytkowego browaru odbywa się Letnia Akademia Filmowa.",
+    "src": "https://pl.wikipedia.org/wiki/Zwierzyniec_(miasto)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Konik polski jako symbol parku",
+    "o": "Roztoczański Park Narodowy powstał w 1974 roku, a jego symbolem jest konik polski, hodowany tu na wolności od 1982 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Roztoczański_Park_Narodowy",
+    "kat": "natura"
+   },
+   {
+    "ic": "house",
+    "t": "Borek z drewnianych domów",
+    "o": "W Zwierzyńcu zachował się Borek, zespół 71 drewnianych domów z przełomu lat 20. i 30. XX wieku, z niezwykle szeroką ulicą Wąską.",
+    "src": "https://pl.wikipedia.org/wiki/Zwierzyniec_(miasto)",
+    "kat": "zabytki"
+   }
+  ],
+  "0615052": [
+   {
+    "ic": "calendar-dots",
+    "t": "Miasto prywatne z 1672 roku",
+    "o": "Komarówkę w 1672 roku założył jako miasto prywatne marszałek grodzieński Jan Kazimierz Kierdej, który zezwolił na dwa jarmarki.",
+    "src": "https://pl.wikipedia.org/wiki/Komarówka_Podlaska",
+    "kat": "historia"
+   }
+  ],
+  "0618092": [
+   {
+    "ic": "tree",
+    "t": "Modrzew polski w rezerwacie",
+    "o": "W rezerwacie Skrzypny Ostrów chroniony jest fragment starego lasu mieszanego ze stanowiskiem modrzewia polskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Skrzypny_Ostrów",
+    "kat": "natura"
+   },
+   {
+    "ic": "church",
+    "t": "Cerkiew zamieniona na kościół",
+    "o": "Dawna prawosławna cerkiew z 1890 roku według projektu architekta Syczugowa od 1921 roku jest rzymskokatolickim kościołem.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnawatka",
+    "kat": "zabytki"
+   }
+  ],
+  "0618082": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Pierwsza katastrofa pasażerskiego samolotu",
+    "o": "28 grudnia 1936 roku pod Suścem rozbił się lądujący awaryjnie Lockheed Electra PLL LOT, co było pierwszą taką katastrofą na ziemiach polskich.",
+    "src": "https://pl.wikipedia.org/wiki/Susiec",
+    "kat": "transport"
+   },
+   {
+    "ic": "waves",
+    "t": "Wodospady nad Tanwią",
+    "o": "W rezerwacie Nad Tanwią jest 24 progi skalne tworzące wodospady, a przebiega tędy jedyna w Polsce wyraźnie widoczna granica geologiczna Europy Zachodniej i Wschodniej.",
+    "src": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Nad_Tanwią",
+    "kat": "natura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Wzgórze Kościółek z legendami",
+    "o": "Niedaleko Suśca leży owiane legendami wzgórze Kościółek, gdzie niegdyś stał klasztor bazylianów.",
+    "src": "https://pl.wikipedia.org/wiki/Susiec",
+    "kat": "legenda"
+   }
+  ],
+  "0618102": [
+   {
+    "ic": "church",
+    "t": "Cerkiew w Telatynie",
+    "o": "W Telatynie po 1875 roku wzniesiono cerkiew św. Michała w stylu bizantyjsko-rosyjskim, opuszczoną po wywózkach ludności ukraińskiej i rozebraną.",
+    "src": "https://pl.wikipedia.org/wiki/Telatyn",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "train",
+    "t": "Stacja kolejki wąskotorowej",
+    "o": "W Telatynie była stacja kolei wąskotorowej.",
+    "src": "https://pl.wikipedia.org/wiki/Telatyn",
+    "kat": "transport"
+   }
+  ],
+  "0619032": [
+   {
+    "ic": "paw-print",
+    "t": "Najwięcej żółwi błotnych w kraju",
+    "o": "Rezerwat Żółwiowe Błota przy Hańsku ma najliczniejsze w Polsce stanowisko lęgowe żółwia błotnego.",
+    "src": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Żółwiowe_Błota",
+    "kat": "natura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Jeden Hańsk podzielony na dwa",
+    "o": "Do 1967 roku istniała jedna wieś Hańsk, z której wydzielono dzisiejsze Hańsk Pierwszy, Hańsk Drugi i Hańsk-Kolonię.",
+    "src": "https://pl.wikipedia.org/wiki/Hańsk_Pierwszy",
+    "kat": "historia"
+   }
+  ],
+  "0619042": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od osełki",
+    "o": "Nazwa Brus pochodzi od słowa oznaczającego dawniej osełkę, czyli kamień do ostrzenia noży.",
+    "src": "https://pl.wikipedia.org/wiki/Stary_Brus",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Cerkiew z 1702 roku w Holi",
+    "o": "W Holi stoi cerkiew z 1702 roku, zbudowana po spaleniu starszej, a tamtejszy skansen ma wiatrak koźlak z Wołoskowoli.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Stary_Brus",
+    "kat": "zabytki"
+   }
+  ],
+  "0610033": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek i Duża Synagoga",
+    "o": "W Łęcznej stoi XV-wieczny zamek nad Wieprzem i Świnką oraz Duża Synagoga z połowy XVII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Łęczna",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Rok pierwszy w Łęcznej",
+    "o": "W Łęcznej kręcono film wojenny Rok pierwszy z 1960 roku w reżyserii Witolda Lesiewicza.",
+    "src": "https://pl.wikipedia.org/wiki/Łęczna",
+    "kat": "kultura"
+   }
+  ],
+  "0613022": [
+   {
+    "ic": "castle-turret",
+    "t": "Neogotycki pałac Zamoyskich",
+    "o": "W gminie stoją neogotycki pałac Zamoyskich w Jabłoniu i pałac Łubieńskich w Kolanie.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Jabłoń",
+    "kat": "zabytki"
+   }
+  ],
+  "0603122": [
+   {
+    "ic": "soccer-ball",
+    "t": "Patron szkoły: Kazimierz Górski",
+    "o": "Szkole w Wierzbicy patronuje Kazimierz Górski, trener reprezentacji Polski w piłce nożnej.",
+    "src": "https://pl.wikipedia.org/wiki/Wierzbica_(gmina_w_województwie_lubelskim)",
+    "kat": "sport"
+   }
+  ],
+  "0613052": [
+   {
+    "ic": "church",
+    "t": "Czerwony i biały kościół",
+    "o": "W Podedwórzu są dwa kościoły, czerwony z lat 1911-1914 i biały z lat 1805-1811, w którego krypcie pochowano gen. Filipa Haumana.",
+    "src": "https://pl.wikipedia.org/wiki/Podedwórze",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "users",
+    "t": "Najmniej ludna gmina województwa",
+    "o": "Gmina Podedwórze jest najmniej ludną gminą w województwie lubelskim.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Podedwórze",
+    "kat": "gospodarka"
+   }
+  ],
+  "0607032": [
+   {
+    "ic": "map-pin",
+    "t": "Siedziba w miejscowości, której nie ma",
+    "o": "Oficjalną siedzibą gminy są Dzierzkowice, ale taka miejscowość nie istnieje, a urząd mieści się w Terpentynie.",
+    "src": "https://pl.wikipedia.org/wiki/Dzierzkowice_(gmina)",
+    "kat": "legenda"
+   }
+  ],
+  "0607072": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac w Olbięcinie z Arką",
+    "o": "W Olbięcinie stoi pałac z końca XIX wieku i oficyna zwana Arką z około 1787 roku, a wieś założyli bracia Olbięccy.",
+    "src": "https://pl.wikipedia.org/wiki/Olbięcin",
+    "kat": "zabytki"
+   }
+  ],
+  "0608072": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Sanguszków w Lubartowie",
+    "o": "Barokowy pałac w Lubartowie zbudował Tylman z Gameren w XVII wieku na miejscu obronnego dworu Firlejów.",
+    "src": "https://pl.wikipedia.org/wiki/Pałac_Sanguszków_w_Lubartowie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Lubartów jako ośrodek kalwinizmu",
+    "o": "Miasto założył w 1543 roku Piotr Firlej, a w następnych latach stało się ważnym ośrodkiem kalwinizmu.",
+    "src": "https://pl.wikipedia.org/wiki/Lubartów",
+    "kat": "historia"
+   }
+  ],
+  "0603142": [
+   {
+    "ic": "waves",
+    "t": "Zbiornik Dębowy Las",
+    "o": "W gminie Żmudź znajduje się największy zbiornik retencyjny Dębowy Las o powierzchni 27 ha, z polem namiotowym i plażą.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Żmudź",
+    "kat": "natura"
+   }
+  ],
+  "0609092": [
+   {
+    "ic": "sparkle",
+    "t": "Krczonow, Chrzanów, Krzczonów",
+    "o": "Wieś zapisywano w 1359 roku jako Krczonow, a w 1491 jako Chrzanów, a po 1386 roku Jagiełło skonfiskował ją szlachcicowi Pszonce i uczynił królewską.",
+    "src": "https://pl.wikipedia.org/wiki/Krzczonów_(województwo_lubelskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "wind",
+    "t": "Wiatraki wśród pól",
+    "o": "Na polach wokół Krzczonowa stoi kilka zabytkowych młynów wiatraków.",
+    "src": "https://pl.wikipedia.org/wiki/Krzczonów_(województwo_lubelskie)",
+    "kat": "zabytki"
+   }
+  ],
+  "0620043": [
+   {
+    "ic": "drop",
+    "t": "Kaplica na Wodzie",
+    "o": "Przy kościele w Krasnobrodzie stoi Kaplica na Wodzie, przy której wypływa woda słynąca z uzdrawiania, w miejscu objawień Matki Bożej.",
+    "src": "https://pl.wikipedia.org/wiki/Krasnobród",
+    "kat": "legenda"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Szarża ułanów w 1939 roku",
+    "o": "23 września 1939 roku pod Krasnobrodem 25 Pułk Ułanów Wielkopolskich stoczył zwycięską szarżę w okolicy Kaplicy na Wodzie.",
+    "src": "https://pl.wikipedia.org/wiki/Krasnobród",
+    "kat": "historia"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Miasto bez praw i z prawami",
+    "o": "Krasnobród stracił prawa miejskie w 1869 roku za udział w powstaniu styczniowym, a odzyskał je w 1994 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Krasnobród",
+    "kat": "historia"
+   }
+  ],
+  "0620022": [
+   {
+    "ic": "map-pin",
+    "t": "Stolica powiatu przez 400 lat",
+    "o": "Grabowiec był stolicą powiatu grabowieckiego w latach 1368-1772 i miejscem sesji sądów grodzkiego i ziemskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Grabowiec_(powiat_zamojski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Wzmianka z kroniki ruskiej z 1268",
+    "o": "Pierwsze wzmianki o Grabowcu pochodzą z 1268 roku z kroniki ruskiej, gdy był grodem obronnym na szlaku z Włodzimierza Wołyńskiego do Zawichostu.",
+    "src": "https://pl.wikipedia.org/wiki/Grabowiec_(powiat_zamojski)",
+    "kat": "historia"
+   }
+  ],
+  "0601092": [
+   {
+    "ic": "stamp",
+    "t": "Dwa sejmy w Łomazach",
+    "o": "W Łomazach w 1451 i 1464 roku obradował sejm Polski i Litwy, a król Kazimierz Jagiellończyk sam sprowadził tu posłów litewskich z Brześcia.",
+    "src": "https://pl.wikipedia.org/wiki/Łomazy",
+    "kat": "historia"
+   }
+  ],
+  "0606112": [
+   {
+    "ic": "sparkle",
+    "t": "Pomnik hetmana Żółkiewskiego",
+    "o": "W 2022 roku odsłonięto w Żółkiewce pierwszy w Polsce okazały monument poświęcony hetmanowi Stanisławowi Żółkiewskiemu, zwycięzcy spod Kłuszyna.",
+    "src": "https://pl.wikipedia.org/wiki/Żółkiewka-Osada",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Gmina z siedzibą w nieistniejącej wsi",
+    "o": "Siedzibą gminy jest z mocy prawa nieistniejąca miejscowość Żółkiewka, a urząd mieści się w osadzie Żółkiewka-Osada.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Żółkiewka",
+    "kat": "legenda"
+   }
+  ],
+  "0603113": [
+   {
+    "ic": "map-pin",
+    "t": "Miasto z trzech miejscowości",
+    "o": "Siedliszcze do 2011 roku składało się z trzech odrębnych miejscowości, a Siedliszcze-Wieś otacza Siedliszcze-Osadę jak obwarzanek.",
+    "src": "https://pl.wikipedia.org/wiki/Siedliszcze",
+    "kat": "historia"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Przywilej z 1760 roku",
+    "o": "Podstoli chełmski Wojciech Węgliński wyjednał w 1760 roku przywilej na założenie miasteczka i jarmarki.",
+    "src": "https://pl.wikipedia.org/wiki/Siedliszcze",
+    "kat": "historia"
+   }
+  ],
+  "0605063": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od imienia Modlibor",
+    "o": "Nazwa Modliborzyc pochodzi od staropolskiego imienia Modlibor, złożonego z członów modli- i bor, czyli walka.",
+    "src": "https://pl.wikipedia.org/wiki/Modliborzyce",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Synagoga w roli domu kultury",
+    "o": "Synagoga z około 1760 roku pełni dziś funkcję Gminnego Ośrodka Kultury.",
+    "src": "https://pl.wikipedia.org/wiki/Modliborzyce",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Miasto od 1631 i od 2014",
+    "o": "Modliborzyce miały prawa miejskie od 1631 do 1869 roku i odzyskały je dopiero 1 stycznia 2014 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Modliborzyce",
+    "kat": "historia"
+   }
+  ],
+  "0603153": [
+   {
+    "ic": "sparkle",
+    "t": "Miasto nazwane od założyciela",
+    "o": "Rejowiec założył w 1547 roku Mikołaj Rej, od którego nazwiska pochodzi nazwa miasta, a założyciel stworzył tu silny ośrodek kalwinizmu.",
+    "src": "https://pl.wikipedia.org/wiki/Rejowiec",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Cukrownia i gorzelnia",
+    "o": "W XIX wieku w Rejowcu powstały cukrownia i gorzelnia, które istnieją do dziś.",
+    "src": "https://pl.wikipedia.org/wiki/Rejowiec",
+    "kat": "gospodarka"
+   }
+  ],
+  "0602112": [
+   {
+    "ic": "drop",
+    "t": "Dziewiczy Potok",
+    "o": "W XVI wieku wieś nosiła nazwę Dziewiczy Potok, a po przejęciu przez Ordynację Zamojską w 1792 roku nazywała się Potok Ordynacki.",
+    "src": "https://pl.wikipedia.org/wiki/Potok_Górny",
+    "kat": "legenda"
+   },
+   {
+    "ic": "heart",
+    "t": "Cholera w 1777 roku",
+    "o": "Epidemia cholery w 1777 roku zmniejszyła liczbę mieszkańców Potoka Górnego mniej więcej o połowę.",
+    "src": "https://pl.wikipedia.org/wiki/Potok_Górny",
+    "kat": "historia"
+   }
+  ],
+  "0603062": [
+   {
+    "ic": "leaf",
+    "t": "Torfowiska węglanowe Roskoszy",
+    "o": "W gminie leży rezerwat Roskosz, chroniący torfowiska węglanowe i ostoję rzadkich ptaków.",
+    "src": "https://pl.wikipedia.org/wiki/Kamień_(gmina_w_województwie_lubelskim)",
+    "kat": "natura"
+   }
+  ],
+  "0603082": [
+   {
+    "ic": "factory",
+    "t": "Miasto od cementowni",
+    "o": "Nazwa Rejowca Fabrycznego odnosi się do cementowni budowanej w latach 1914-1924 na miejscowym złożu margla, która zapoczątkowała rozwój miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Rejowiec_Fabryczny",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "stamp",
+    "t": "Najmłodsza gmina województwa",
+    "o": "Gmina Rejowiec Fabryczny jest najmłodszą jednostką terytorialną województwa lubelskiego, samodzielną od lipca 1991 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Rejowiec_Fabryczny",
+    "kat": "historia"
+   }
+  ],
+  "0604032": [
+   {
+    "ic": "stamp",
+    "t": "Unia horodelska 1413",
+    "o": "W Horodle w 1413 roku zawarto unię polsko-litewską, a Jagiełło i Witold zrównali w prawach bojarów litewskich.",
+    "src": "https://pl.wikipedia.org/wiki/Unia_horodelska",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Adopcja herbowa bojarów",
+    "o": "Na mocy unii 47 litewskich bojarów katolików zostało adoptowanych przez polskie rody herbowe i otrzymało polskie herby.",
+    "src": "https://pl.wikipedia.org/wiki/Unia_horodelska",
+    "kat": "historia"
+   }
+  ],
+  "0615062": [
+   {
+    "ic": "castle-turret",
+    "t": "Rokokowy pałac Potockich",
+    "o": "Pałac Potockich w Radzyniu, budowany w latach 1685-1709 i przebudowany w latach 1750-1759, to jedna z najpiękniejszych rezydencji rokoka w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Pałac_Potockich_w_Radzyniu_Podlaskim",
+    "kat": "zabytki"
+   }
+  ],
+  "0619072": [
+   {
+    "ic": "castle-turret",
+    "t": "Gród Uhrusk z 1204 roku",
+    "o": "Gród Uhrusk istniał już w 1204 roku, a w 1218 umocnił go książę halicki Daniel Romanowicz, który wzniósł wieżę obronną.",
+    "src": "https://pl.wikipedia.org/wiki/Uhrusk",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Huta Szkła Nadbużanka",
+    "o": "W 1921 roku powołano w Woli Uhruskiej spółkę Huta Szkła Nadbużanka, a hutnicy ze swoich składek pobudowali w 1928 roku kapliczkę.",
+    "src": "https://pl.wikipedia.org/wiki/Wola_Uhruska",
+    "kat": "gospodarka"
+   }
+  ],
+  "0614112": [
+   {
+    "ic": "castle-turret",
+    "t": "Powstańczy konwój pod Żyrzynem",
+    "o": "8 sierpnia 1863 roku pod Żyrzynem około 3000 powstańców zaatakowało konwój z 201 tysiącami rubli i zdobyło ok. 400 karabinów, tracąc 10 zabitych wobec 181 Rosjan.",
+    "src": "https://pl.wikipedia.org/wiki/Bitwa_pod_Żyrzynem",
+    "kat": "historia"
+   }
   ]
  }
 }
