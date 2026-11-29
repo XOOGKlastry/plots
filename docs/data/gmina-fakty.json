@@ -24545,6 +24545,971 @@
     "src": "https://pl.wikipedia.org/wiki/Otwock",
     "kat": "transport"
    }
+  ],
+  "1424012": [
+   {
+    "ic": "books",
+    "t": "Znajomy Mickiewicza z Pękowa",
+    "o": "Teodor Bogdan Jański, dobry znajomy Adama Mickiewicza z czasów emigracji, spędził lata młodości w Pękowie, które dzierżawili jego rodzice.",
+    "src": "https://pl.wikipedia.org/wiki/Pękowo_(województwo_mazowieckie)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Wieś „Polskiej Wandei”",
+    "o": "W Szyszkach i sąsiednich wsiach działali po wojnie żołnierze wyklęci. Zginął tu w 1951 roku legendarny partyzant Mieczysław Dziemieszkiewicz „Rój”.",
+    "src": "https://pl.wikipedia.org/wiki/Szyszki_(województwo_mazowieckie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dwór i park w Pękowie",
+    "o": "W drugiej połowie XIX wieku właściciele Pękowa wybudowali dwór i urządzili park, wpisane dziś do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Pękowo_(województwo_mazowieckie)",
+    "kat": "zabytki"
+   }
+  ],
+  "1421011": [
+   {
+    "ic": "stamp",
+    "t": "Nazwę wybrał 14-letni harcerz",
+    "o": "W 1926 roku mieszkańcy wybrali nazwę Piastów w konkursie, a zwyciężył czternastoletni harcerz Zygmunt Kosewski, później honorowy obywatel miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Piastów",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Najmniejsza gmina województwa",
+    "o": "Piastów ma zaledwie 5,76 km2 i jest najmniejszą gminą w województwie mazowieckim, a jednocześnie jedną z najgęściej zaludnionych.",
+    "src": "https://pl.wikipedia.org/wiki/Piastów",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "house",
+    "t": "Czerwoniaki dla kolejarzy",
+    "o": "Przy Kolei Warszawsko-Wiedeńskiej powstało osiedle dla kolejarzy w typowych czerwonych, ceglanych domach zwanych „czerwoniakami”.",
+    "src": "https://pl.wikipedia.org/wiki/Piastów",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Akumulatory z Piastowa",
+    "o": "W 1925 roku przeniesiono tu z Warszawy Zakłady Akumulatorowe „Tudor”, a od 1928 roku produkowano m.in. obudowy akumulatorów.",
+    "src": "https://pl.wikipedia.org/wiki/Piastów",
+    "kat": "gospodarka"
+   }
+  ],
+  "1425072": [
+   {
+    "ic": "sparkle",
+    "t": "Szlachecki zaścianek Parznice",
+    "o": "Parznice były jedyną wsią w okolicy, która była typowym zaściankiem szlacheckim. Dwór ubogiej szlachty różnił się od chłopskiej chaty tym, że miał ganek.",
+    "src": "https://pl.wikipedia.org/wiki/Parznice",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Bitwa powstańcza pod Kowalą",
+    "o": "W sierpniu 1863 roku w okolicach Kowali doszło do bitwy powstańców styczniowych z wojskami rosyjskimi.",
+    "src": "https://pl.wikipedia.org/wiki/Kowala_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Dąbrówka „za błotem”",
+    "o": "Nazwa Dąbrówka Zabłotnia wywodzi się od „dąbrowy”, czyli lasu sosnowego, oraz od położenia „za błotem”.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbrówka_Zabłotnia",
+    "kat": "legenda"
+   }
+  ],
+  "1415062": [
+   {
+    "ic": "house",
+    "t": "Skansen kurpiowskiej kultury",
+    "o": "W Lelisie działa Ośrodek Etnograficzny Dziedzictwa Kulturowego i Przyrodniczego Kurpiów, z eksponatami od końca XIX wieku do lat 80. XX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Lelis",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Kaplica Objawień w Dąbrówce",
+    "o": "W Dąbrówce stoi sanktuarium z Kaplicą Objawień Matki Boskiej Dąbrowskiej, zbudowane w 2004 roku na pamiątkę objawień z 1850 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbrówka_(wieś_w_powiecie_ostrołęckim)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "barbell",
+    "t": "Ultramaratończyk z gminy",
+    "o": "Waldemar Pędzich w 2008 roku podczas Mistrzostw Polski w Krakowie przebiegł w ciągu 24 godzin 243 km 621 m.",
+    "src": "https://pl.wikipedia.org/wiki/Lelis",
+    "kat": "sport"
+   },
+   {
+    "ic": "leaf",
+    "t": "Olsy Płoszyckie",
+    "o": "W okolicach Dąbrówki i Płoszyc leży rezerwat przyrody Olsy Płoszyckie, utworzony w 1997 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbrówka_(wieś_w_powiecie_ostrołęckim)",
+    "kat": "natura"
+   }
+  ],
+  "1416032": [
+   {
+    "ic": "books",
+    "t": "Okolica szlachecka Boguty",
+    "o": "Boguty powstały na początku XV wieku jako tzw. okolica szlachecka, zasiedlona przez Boguckich herbu Pobóg.",
+    "src": "https://pl.wikipedia.org/wiki/Boguty-Pianki",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Zabytki w Muzeum Rolnictwa",
+    "o": "Drewniana dzwonnica z XIX wieku z Bogutów-Pianek została w 2010 roku przeniesiona do Muzeum Rolnictwa w Ciechanowcu.",
+    "src": "https://pl.wikipedia.org/wiki/Boguty-Pianki",
+    "kat": "zabytki"
+   }
+  ],
+  "1413102": [
+   {
+    "ic": "flame",
+    "t": "Dowódca Batalionów Chłopskich",
+    "o": "W Żurominku urodził się w 1911 roku ppłk Antoni Załęski, organizator Batalionów Chłopskich Podokręgu Wkra, zamęczony przez Gestapo w Ciechanowie.",
+    "src": "https://pl.wikipedia.org/wiki/Żurominek",
+    "kat": "ludzie"
+   }
+  ],
+  "1413062": [
+   {
+    "ic": "heart",
+    "t": "Ośrodek dla chorych na SM",
+    "o": "W Dąbku działa pierwszy w Europie Środkowo-Wschodniej ośrodek rehabilitacyjny dla chorych na stwardnienie rozsiane.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbek_(powiat_mławski)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Cichociemny z Konopek",
+    "o": "W Konopkach urodził się Władysław Śmietanko, żołnierz Armii Andersa i cichociemny.",
+    "src": "https://pl.wikipedia.org/wiki/Konopki_(województwo_mazowieckie)",
+    "kat": "ludzie"
+   }
+  ],
+  "1403103": [
+   {
+    "ic": "factory",
+    "t": "Największa huta szkła",
+    "o": "Huta „Czechy” w Trąbkach była największą fabryką szkła w Królestwie Polskim, a jej właściciele nazwali osiedle Czechy z sentymentu do ojczyzny.",
+    "src": "https://pl.wikipedia.org/wiki/Trąbki_(powiat_garwoliński)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "train",
+    "t": "Węzeł kolejowy od 1877 roku",
+    "o": "Pilawa to duży węzeł kolejowy ze stacją działającą od 1877 roku, z połączeniami m.in. do Warszawy, Lublina i Skierniewic.",
+    "src": "https://pl.wikipedia.org/wiki/Pilawa_(miasto)",
+    "kat": "transport"
+   },
+   {
+    "ic": "tree",
+    "t": "Rezerwat Rogalec",
+    "o": "Półtora kilometra od stacji kolejowej w Pilawie leży leśny rezerwat przyrody Rogalec.",
+    "src": "https://pl.wikipedia.org/wiki/Pilawa_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "1414043": [
+   {
+    "ic": "film-strip",
+    "t": "Kolorowy film z 1938 roku",
+    "o": "W 1938 roku Dawid i Lena Kurtzowie, Żydzi pochodzący z Nasielska, nakręcili w mieście kolorowy film, jeden z niewielu takich w przedwojennej Polsce. Dziś jest w Muzeum Holokaustu w Waszyngtonie.",
+    "src": "https://pl.wikipedia.org/wiki/Nasielsk",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Gród wspomniany w 1065 roku",
+    "o": "Gród w Nasielsku pojawia się w źródłach już w 1065 roku, w tzw. falsyfikacie mogileńskim, a ślady osadnictwa sięgają najprawdopodobniej VII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Nasielsk",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Bitwa Davouta pod miastem",
+    "o": "W 1806 roku pod Nasielskiem stoczono bitwę między armią francuską marszałka Davouta a wojskami rosyjskimi.",
+    "src": "https://pl.wikipedia.org/wiki/Nasielsk",
+    "kat": "historia"
+   }
+  ],
+  "1417082": [
+   {
+    "ic": "film-slate",
+    "t": "Pałac z planu „Trędowatej”",
+    "o": "Pałac w Wiązownie zainspirował opisy w powieści „Trędowata” Heleny Mniszkówny, a w latach 30. XX wieku kręcono tu sceny do filmów „Ułan księcia Józefa” i „Trędowata”.",
+    "src": "https://pl.wikipedia.org/wiki/Wiązowna",
+    "kat": "kultura"
+   },
+   {
+    "ic": "flame",
+    "t": "Odezwa Poniatowskiego z Wiązowny",
+    "o": "6 maja 1809 roku książę Józef Poniatowski ogłosił w Wiązownie odezwę „Do Polaków w zaborze austriackim”.",
+    "src": "https://pl.wikipedia.org/wiki/Wiązowna",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Fabryka amfetaminy w Woli Karczewskiej",
+    "o": "We wrześniu 1995 roku policja zlikwidowała w Woli Karczewskiej największą w Europie Środkowej fabrykę amfetaminy gangu wołomińskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Wola_Karczewska",
+    "kat": "historia"
+   },
+   {
+    "ic": "crane",
+    "t": "Glinianka z prawami miejskimi",
+    "o": "Glinianka dostała prawa miejskie 3 lipca 1557 roku od króla Zygmunta Augusta, a jej nazwa wywodzi się od zalegającej w okolicy gliny.",
+    "src": "https://pl.wikipedia.org/wiki/Glinianka_(województwo_mazowieckie)",
+    "kat": "historia"
+   }
+  ],
+  "1437013": [
+   {
+    "ic": "books",
+    "t": "Pierwszy rabin Wielkiej Synagogi",
+    "o": "W Bieżuniu urodził się Izaak Cylkow, pierwszy rabin Wielkiej Synagogi w Warszawie.",
+    "src": "https://pl.wikipedia.org/wiki/Bieżuń",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "barbell",
+    "t": "Wicemistrz olimpijski z Bieżunia",
+    "o": "Z Bieżunia pochodzi Piotr Małachowski, wicemistrz olimpijski z Pekinu w rzucie dyskiem.",
+    "src": "https://pl.wikipedia.org/wiki/Bieżuń",
+    "kat": "sport"
+   },
+   {
+    "ic": "buildings",
+    "t": "Muzeum Małego Miasta",
+    "o": "W Bieżuniu działa Muzeum Małego Miasta, rozwinięte z Muzeum Regionalnego z 1974 roku, dokumentujące kulturę małych miast północnego Mazowsza.",
+    "src": "https://pl.wikipedia.org/wiki/Bieżuń",
+    "kat": "kultura"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto bez praw miejskich",
+    "o": "W 1869 roku po powstaniu styczniowym Bieżuń stracił prawa miejskie, jak 338 z 452 ówczesnych miast Królestwa Polskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Bieżuń",
+    "kat": "historia"
+   }
+  ],
+  "1430042": [
+   {
+    "ic": "mask-happy",
+    "t": "Pałacyk malarza Brandta",
+    "o": "W Orońsku stoi posiadłość i pałacyk należące niegdyś do malarza Józefa Brandta ze szkoły monachijskiej, główna atrakcja wsi.",
+    "src": "https://pl.wikipedia.org/wiki/Orońsko",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "hammer",
+    "t": "Centrum Rzeźby Polskiej",
+    "o": "W dawnych zabudowaniach gospodarczych pałacyku Brandta mieści się Centrum Rzeźby Polskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Orońsko",
+    "kat": "kultura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Bitwa rokoszan pod Guzowem",
+    "o": "W lipcu 1607 roku w Guzowie starły się siły rokoszan z wojskami królewskimi.",
+    "src": "https://pl.wikipedia.org/wiki/Guzów_(powiat_szydłowiecki)",
+    "kat": "historia"
+   }
+  ],
+  "1405021": [
+   {
+    "ic": "train",
+    "t": "Miasto z kolejki EKD",
+    "o": "Podkowa Leśna powstała w związku z Elektryczną Koleją Dojazdową, a w 1927 roku linia połączyła ją ze śródmieściem Warszawy.",
+    "src": "https://pl.wikipedia.org/wiki/Podkowa_Leśna",
+    "kat": "transport"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Miasto-ogród w całości zabytkiem",
+    "o": "Plan miasta oparto na koncentrycznych ulicach-alejach wokół dworca kolejki, a w 1981 roku Podkowa Leśna została wpisana do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Podkowa_Leśna",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Radiostacja z powstania",
+    "o": "W Podkowie mieściła się jedyna radiostacja, która uratowała się z powstańczej Warszawy, obsługiwana przez Zofię i Stefana Korbońskich.",
+    "src": "https://pl.wikipedia.org/wiki/Podkowa_Leśna",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Muzeum Iwaszkiewiczów",
+    "o": "W willi Stawisko, dawnej własności Jarosława Iwaszkiewicza, mieści się Muzeum Anny i Jarosława Iwaszkiewiczów.",
+    "src": "https://pl.wikipedia.org/wiki/Podkowa_Leśna",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Pierwsza msza beatowa",
+    "o": "W kościele w Podkowie Leśnej w 1968 roku odbyło się pierwsze wykonanie tzw. mszy beatowej (rockowej).",
+    "src": "https://pl.wikipedia.org/wiki/Podkowa_Leśna",
+    "kat": "kultura"
+   }
+  ],
+  "1462011": [
+   {
+    "ic": "sparkle",
+    "t": "Stolica Polski w latach 1079-1138",
+    "o": "Płock był stolicą Polski w latach 1079-1138 oraz historyczną stolicą Mazowsza, założono go pod koniec X wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Płock",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Największa nekropolia Piastów",
+    "o": "Katedra w Płocku to największa nekropolia Piastów w Polsce. W Kaplicy Królewskiej stoi sarkofag Władysława Hermana i Bolesława Krzywoustego.",
+    "src": "https://pl.wikipedia.org/wiki/Płock",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Jedna z najstarszych szkół w Polsce",
+    "o": "„Małachowianka” przy ul. Małachowskiego 1 to jedna z najstarszych w Polsce szkół średnich, założona według tradycji w 1180 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Płock",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Prezydent, premier i pilot 303",
+    "o": "W Płocku związani byli m.in. prezydent Ignacy Mościcki, premier Tadeusz Mazowiecki, podróżnik Tony Halik i dowódca Dywizjonu 303 Jan Zumbach.",
+    "src": "https://pl.wikipedia.org/wiki/Płock",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "factory",
+    "t": "Rafineria od 1964 roku",
+    "o": "W Płocku działa rafineria ropy naftowej, uruchomiona w 1964 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Płock",
+    "kat": "gospodarka"
+   }
+  ],
+  "1419032": [
+   {
+    "ic": "film-slate",
+    "t": "Młyn ze „Znachora”",
+    "o": "Młyn w Radotkach, gdzie przyjmował zielarz Różycki, zainspirował Tadeusza Dołęgę-Mostowicza do napisania „Znachora”. Kręcono w nim plenery do „Profesora Wilczura”.",
+    "src": "https://pl.wikipedia.org/wiki/Radotki",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Najstarsza murowana budowla ziemi dobrzyńskiej",
+    "o": "Ceglany kościół w Rokiciu z XIII wieku w stylu późnoromańskim to najstarsza zachowana murowana budowla na terenie ziemi dobrzyńskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Rokicie_(powiat_płocki)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "books",
+    "t": "Muzeum i obserwatorium w Murzynowie",
+    "o": "W Murzynowie działa Mazowieckie Obserwatorium Geograficzne Uniwersytetu Warszawskiego oraz muzeum ze zbiorami etnograficznymi.",
+    "src": "https://pl.wikipedia.org/wiki/Murzynowo_(województwo_mazowieckie)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Piwnickich w Sikorzu",
+    "o": "W Sikorzu stoi kompleks pałacowo-parkowy ostatnich właścicieli, Piwnickich, a do neogotyckiego kościoła prowadzi zabytkowa aleja lipowo-kasztanowcowa.",
+    "src": "https://pl.wikipedia.org/wiki/Sikórz_(województwo_mazowieckie)",
+    "kat": "zabytki"
+   }
+  ],
+  "1418052": [
+   {
+    "ic": "sparkle",
+    "t": "Bitwa powstańcza pod Prażmowem",
+    "o": "W okolicy Prażmowa podczas powstania styczniowego doszło do bitwy oddziału Władysława Grabowskiego z wojskiem rosyjskim.",
+    "src": "https://pl.wikipedia.org/wiki/Prażmów_(województwo_mazowieckie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dwór Ryxów z 1820 roku",
+    "o": "W Prażmowie zachowały się dwa dwory, w jednym z nich, dawnym dworze Ryxów z 1820 roku, mieści się dziś ośrodek zdrowia.",
+    "src": "https://pl.wikipedia.org/wiki/Prażmów_(województwo_mazowieckie)",
+    "kat": "zabytki"
+   }
+  ],
+  "1438023": [
+   {
+    "ic": "swimming-pool",
+    "t": "Najgłębszy basen na świecie",
+    "o": "W listopadzie 2020 roku w Mszczonowie otwarto basen do nurkowania Deepspot, wówczas najgłębszy na świecie (45,4 m).",
+    "src": "https://pl.wikipedia.org/wiki/Mszczonów",
+    "kat": "sport"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Zwycięstwo strzelców kaniowskich",
+    "o": "11 września 1939 roku 31 Pułk Strzelców Kaniowskich pod dowództwem ppłk. Wincentego Wnuka kontratakował w Mszczonowie oddziały Wehrmachtu.",
+    "src": "https://pl.wikipedia.org/wiki/Mszczonów",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Jedyny w kraju keramzyt",
+    "o": "W latach 1962-1964 wybudowano w Mszczonowie Zakłady Produkcji Kruszywa Lekkiego, które jako jedyne w kraju produkowały keramzyt.",
+    "src": "https://pl.wikipedia.org/wiki/Mszczonów",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "waves",
+    "t": "Baseny geotermalne",
+    "o": "W 2008 roku w Mszczonowie otwarto kompleks basenów geotermalnych.",
+    "src": "https://pl.wikipedia.org/wiki/Mszczonów",
+    "kat": "sport"
+   }
+  ],
+  "1419122": [
+   {
+    "ic": "castle-turret",
+    "t": "Najstarsze umocnienia w Polsce",
+    "o": "W Szeligach stoi grodzisko słowiańskie z VII-VIII wieku, pozostałość najstarszych wczesnośredniowiecznych umocnień obronnych na ziemiach polskich.",
+    "src": "https://pl.wikipedia.org/wiki/Szeligi_(powiat_płocki)",
+    "kat": "historia"
+   }
+  ],
+  "1420062": [
+   {
+    "ic": "sparkle",
+    "t": "Wieś założona przez Sobieskiego",
+    "o": "Joniec założył król Jan III Sobieski. Była tu królewska stajnia, a Sobieski przyjeżdżał w okolice na polowania.",
+    "src": "https://pl.wikipedia.org/wiki/Joniec",
+    "kat": "historia"
+   },
+   {
+    "ic": "mountains",
+    "t": "Czerwony głaz pomnik przyrody",
+    "o": "W Nowej Wronie leży 2,5-metrowy głaz narzutowy z czerwonego granitu, uznany w 1955 roku za pomnik przyrody.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Wrona_(powiat_płoński)",
+    "kat": "natura"
+   }
+  ],
+  "1420092": [
+   {
+    "ic": "drop",
+    "t": "Największa w Polsce hodowla ryb",
+    "o": "W Bońkach w 2011 roku rozpoczęto budowę największej w Polsce hodowli ryb w obiegu zamkniętym wody.",
+    "src": "https://pl.wikipedia.org/wiki/Bońki",
+    "kat": "gospodarka"
+   }
+  ],
+  "1421062": [
+   {
+    "ic": "castle-turret",
+    "t": "Bitwa pod Raszynem 1809",
+    "o": "19 kwietnia 1809 roku pod Raszynem wojska polskie stoczyły bitwę z austriackim korpusem w czasie wojny austriacko-polskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Raszyn_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Stawy Raszyńskie",
+    "o": "Od 1978 roku działa tu rezerwat Stawy Raszyńskie o powierzchni 110 ha, gdzie gniazduje około 100 gatunków ptaków błotnych.",
+    "src": "https://pl.wikipedia.org/wiki/Raszyn_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "books",
+    "t": "Poeta poległy pod Raszynem",
+    "o": "Przy ulicy Godebskiego stoi pomnik poety Cypriana Godebskiego, który zginął w bitwie pod Raszynem.",
+    "src": "https://pl.wikipedia.org/wiki/Raszyn_(gmina)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Barokowy pałac z XVII wieku",
+    "o": "Na terenie gminy stoi barokowy pałac z I połowy XVII wieku, później przebudowywany.",
+    "src": "https://pl.wikipedia.org/wiki/Raszyn_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "1422023": [
+   {
+    "ic": "film-strip",
+    "t": "Niemiecki film kręcony w Chorzelach",
+    "o": "W Chorzelach kręcono niemiecki film propagandowy „Powrót do ojczyzny”.",
+    "src": "https://pl.wikipedia.org/wiki/Chorzele",
+    "kat": "kultura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Bitwa pod Chorzelami 1920",
+    "o": "23 sierpnia 1920 roku pod Chorzelami odbyła się bitwa, w której Brygada Syberyjska poniosła porażkę.",
+    "src": "https://pl.wikipedia.org/wiki/Chorzele",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Powrót pociągów po 22 latach",
+    "o": "Połączenie kolejowe Chorzel z Ostrołęką reaktywowano 11 czerwca 2023 roku po 22 latach przerwy, a od grudnia 2024 roku jeżdżą też pociągi do Olsztyna.",
+    "src": "https://pl.wikipedia.org/wiki/Chorzele",
+    "kat": "transport"
+   }
+  ],
+  "1410042": [
+   {
+    "ic": "stamp",
+    "t": "Nazwa od Broel-Platerów",
+    "o": "Platerów wziął nazwę od rodu hrabiów Broel-Platerów, szlachty pochodzenia niemieckiego z Westfalii.",
+    "src": "https://pl.wikipedia.org/wiki/Platerów",
+    "kat": "legenda"
+   },
+   {
+    "ic": "train",
+    "t": "Stacja z 24 grudnia 1906",
+    "o": "Stację Platerowo oddano do użytku 24 grudnia 1906 roku, a osada przy niej szybko wyprzedziła gospodarczo starsze Górki i Rusków.",
+    "src": "https://pl.wikipedia.org/wiki/Platerów",
+    "kat": "transport"
+   },
+   {
+    "ic": "church",
+    "t": "Barokowy kościół w Górkach",
+    "o": "Kościół w Górkach ufundowano w 1471 roku, a obecną murowaną świątynię konsekrował w 1698 roku biskup łucki Franciszek Prażmowski.",
+    "src": "https://pl.wikipedia.org/wiki/Górki_(powiat_łosicki)",
+    "kat": "zabytki"
+   }
+  ],
+  "1411052": [
+   {
+    "ic": "users",
+    "t": "Najmniejsza gmina Mazowsza",
+    "o": "Młynarze to najmniejsza pod względem ludności gmina województwa mazowieckiego, w siedemnastu miejscowościach mieszka tu około 1700 osób.",
+    "src": "https://pl.wikipedia.org/wiki/Młynarze_(gmina)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "stamp",
+    "t": "Sieluń dawniej miastem",
+    "o": "Sieluń otrzymał prawa miejskie w 1393 roku, a do 1791 roku był centrum księstwa sieluńskiego, własności prepozyta płockiej katedry.",
+    "src": "https://pl.wikipedia.org/wiki/Sieluń",
+    "kat": "historia"
+   }
+  ],
+  "1405011": [
+   {
+    "ic": "heart",
+    "t": "Serce Chopina w Milanówku",
+    "o": "W czasie II wojny światowej w kościele św. Jadwigi w Milanówku przechowywano urnę z sercem Fryderyka Chopina, przeniesioną z kościoła Świętego Krzyża w Warszawie.",
+    "src": "https://pl.wikipedia.org/wiki/Milanówek",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "„Mały Londyn”",
+    "o": "Po kapitulacji powstania warszawskiego do Milanówka przeniosły się najważniejsze organy Polskiego Państwa Podziemnego, co dało mu przydomek „małego Londynu”.",
+    "src": "https://pl.wikipedia.org/wiki/Milanówek",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Letnik Bolesław Prus",
+    "o": "Najsłynniejszym letnikiem z pierwszych lat Milanówka był Bolesław Prus.",
+    "src": "https://pl.wikipedia.org/wiki/Milanówek",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "factory",
+    "t": "Jedwab z Milanówka",
+    "o": "W Milanówku działała Stacja Jedwabnicza, po wojnie przekształcona w Zakłady Jedwabiu Naturalnego „Milanówek”.",
+    "src": "https://pl.wikipedia.org/wiki/Milanówek",
+    "kat": "gospodarka"
+   }
+  ],
+  "1412103": [
+   {
+    "ic": "castle-turret",
+    "t": "Dwór królowej Bony",
+    "o": "Latowicz w latach 1548-1556 należał do królowej Bony, która na miejscu dawnej rezydencji książęcej wybudowała nowy, drewniany dwór obronny.",
+    "src": "https://pl.wikipedia.org/wiki/Latowicz",
+    "kat": "historia"
+   },
+   {
+    "ic": "waves",
+    "t": "Największy staw na Mazowszu",
+    "o": "Staw okalający Latowicz był największy na Mazowszu, a na grobli wybudowano dwa młyny.",
+    "src": "https://pl.wikipedia.org/wiki/Latowicz",
+    "kat": "natura"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Rynek 260 na 180 metrów",
+    "o": "Po lokacji w Latowiczu wytyczono obszerny rynek o wymiarach 260 na 180 m, wybudowano ratusz, wagę, postrzygalnię i łaźnię miejską.",
+    "src": "https://pl.wikipedia.org/wiki/Latowicz",
+    "kat": "historia"
+   }
+  ],
+  "1404022": [
+   {
+    "ic": "flame",
+    "t": "Bitwa nad jeziorem w Gaśnie",
+    "o": "Nad brzegiem jeziora w Gaśnie stoi pomnik upamiętniający bitwę oddziału powstańców Łakińskiego z Rosjanami 12 marca 1863 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Gaśno_(wieś_w_województwie_mazowieckim)",
+    "kat": "historia"
+   },
+   {
+    "ic": "plant",
+    "t": "Wieś nazwana od grzybów",
+    "o": "Nazwa Belna pochodzi od słowa „bedły”, czyli grzyby, w które obfitowały tutejsze lasy.",
+    "src": "https://pl.wikipedia.org/wiki/Belno_(województwo_mazowieckie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Cichociemny z Kozic",
+    "o": "W Kozicach urodził się Eugeniusz Chyliński, oficer Polskich Sił Zbrojnych na Zachodzie i cichociemny.",
+    "src": "https://pl.wikipedia.org/wiki/Kozice_(powiat_gostyniński)",
+    "kat": "ludzie"
+   }
+  ],
+  "1406053": [
+   {
+    "ic": "plant",
+    "t": "Stolica polskich jabłek",
+    "o": "Okolice Grójca to najważniejszy polski region uprawy i przetwórstwa jabłek, a „jabłka grójeckie” stały się naturalną marką. Uprawę jabłoni promowała już królowa Bona.",
+    "src": "https://pl.wikipedia.org/wiki/Grójec",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Kostiumy do „Syzyfowych prac”",
+    "o": "Z Grójca pochodzi kostiumografka Maria Wiłun, nominowana do Orła w 2001 roku za kostiumy do filmu „Syzyfowe prace”.",
+    "src": "https://pl.wikipedia.org/wiki/Grójec",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "barbell",
+    "t": "Olimpijka z Montrealu",
+    "o": "W Grójcu urodziła się wioślarka Anna Karbowiak, medalistka mistrzostw Europy i olimpijka z Montrealu 1976.",
+    "src": "https://pl.wikipedia.org/wiki/Grójec",
+    "kat": "sport"
+   }
+  ],
+  "1421021": [
+   {
+    "ic": "film-strip",
+    "t": "Magneto z Pruszkowa",
+    "o": "W amerykańskim filmie „X-Men: Apocalypse” z 2016 roku Magneto zamieszkiwał i pracował właśnie w Pruszkowie.",
+    "src": "https://pl.wikipedia.org/wiki/Pruszków",
+    "kat": "kultura"
+   },
+   {
+    "ic": "users-three",
+    "t": "Obóz Dulag 121",
+    "o": "Niemcy zorganizowali w Pruszkowie obóz przejściowy Dulag 121 dla mieszkańców Warszawy wypędzonych w trakcie i po powstaniu warszawskim. Przeszło przez niego około 400 tysięcy osób.",
+    "src": "https://pl.wikipedia.org/wiki/Pruszków",
+    "kat": "historia"
+   },
+   {
+    "ic": "lightning",
+    "t": "Fabryka ze światłem i telefonem",
+    "o": "Fabryka maszyn Kuczyńskiego w Pruszkowie w 1885 roku była pierwszą w mieście z oświetleniem elektrycznym i telefonem do Warszawy.",
+    "src": "https://pl.wikipedia.org/wiki/Pruszków",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "hammer",
+    "t": "Strajk 1905 roku",
+    "o": "30 stycznia 1905 roku w Żbikowie rozpoczął się pierwszy w rejonie Warszawy strajk robotniczy, a w Pruszkowie strajkowało kilka tysięcy osób.",
+    "src": "https://pl.wikipedia.org/wiki/Pruszków",
+    "kat": "historia"
+   }
+  ],
+  "1423063": [
+   {
+    "ic": "sparkle",
+    "t": "Ośrodek chasydyzmu",
+    "o": "Na przełomie XVIII i XIX wieku Przysucha była głównym ośrodkiem chasydyzmu na zachód od Wisły dzięki cadykowi Jakowowi Icchakowi Rabinowiczowi, zwanemu Świętym Żydem.",
+    "src": "https://pl.wikipedia.org/wiki/Przysucha",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Muzeum Kolberga w dworze",
+    "o": "Dwór Dembińskich z XIX wieku, w którym rodzina mieszkała do 1945 roku, mieści dziś Muzeum im. Oskara Kolberga.",
+    "src": "https://pl.wikipedia.org/wiki/Przysucha",
+    "kat": "kultura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Papiernictwo i przywilej z 1710 roku",
+    "o": "11 grudnia 1710 roku August II Mocny wydał przywilej pozwalający osiedlać się rzemieślnikom i odbywać targi, w czasie rozwoju papiernictwa między Wisłą i Pilicą.",
+    "src": "https://pl.wikipedia.org/wiki/Przysucha",
+    "kat": "gospodarka"
+   }
+  ],
+  "1426062": [
+   {
+    "ic": "sparkle",
+    "t": "Legenda o rycerzu z Łoz",
+    "o": "Według legendy wieś Łozy otrzymał w nadaniu rycerz, który poległ w walkach z Krzyżakami.",
+    "src": "https://pl.wikipedia.org/wiki/Łozy_(województwo_mazowieckie)",
+    "kat": "legenda"
+   }
+  ],
+  "1426112": [
+   {
+    "ic": "sparkle",
+    "t": "Czołg T-34 w centrum wsi",
+    "o": "Za zasługi w walce z Niemcami Wiśniew otrzymał czołg T-34, który stoi przy kościele. W 2004 roku wypożyczono go do filmu o inwazji na Czechosłowację w 1968 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Wiśniew_(powiat_siedlecki)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Inscenizacja bitwy pod Iganiami",
+    "o": "W 2008 roku w parku dworskim w Mościbrodach odbyła się inscenizacja bitwy pod Iganiami.",
+    "src": "https://pl.wikipedia.org/wiki/Mościbrody",
+    "kat": "kultura"
+   }
+  ],
+  "1426092": [
+   {
+    "ic": "users",
+    "t": "Urodził się tu Skrzynecki",
+    "o": "W Żebraku 8 lutego 1787 roku urodził się Jan Zygmunt Skrzynecki.",
+    "src": "https://pl.wikipedia.org/wiki/Żebrak_(powiat_siedlecki)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Żołnierz Batalionów Chłopskich",
+    "o": "W Trzcińcu urodził się Stanisław Sulej, żołnierz Batalionów Chłopskich.",
+    "src": "https://pl.wikipedia.org/wiki/Trzciniec_(powiat_siedlecki)",
+    "kat": "ludzie"
+   }
+  ],
+  "1426102": [
+   {
+    "ic": "church",
+    "t": "Klasztor w Krześlinie",
+    "o": "W Krześlinie w XVIII wieku ufundowano klasztor dominikański, od 1765 roku mieszkali w nim bernardyni, a w 1865 roku władze carskie go skasowały.",
+    "src": "https://pl.wikipedia.org/wiki/Krześlin",
+    "kat": "zabytki"
+   }
+  ],
+  "1411092": [
+   {
+    "ic": "church",
+    "t": "Kapliczka jak latarnia umarłych",
+    "o": "W Batogowie stoi słupowa kapliczka przydrożna w typie latarni umarłych z połowy XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Batogowo",
+    "kat": "zabytki"
+   }
+  ],
+  "1427062": [
+   {
+    "ic": "map-pin",
+    "t": "Szczutowo jako Schüttau",
+    "o": "W czasie II wojny światowej gminę włączono do Rzeszy i nazwano Schüttau.",
+    "src": "https://pl.wikipedia.org/wiki/Szczutowo_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Nazwa Gójska od lasu",
+    "o": "Pierwotna nazwa Gójska pochodziła od staropolskiego słowa „gozd”, oznaczającego las i drzewo.",
+    "src": "https://pl.wikipedia.org/wiki/Gójsk",
+    "kat": "legenda"
+   }
+  ],
+  "1427011": [
+   {
+    "ic": "books",
+    "t": "Skansen Muzeum Wsi Mazowieckiej",
+    "o": "Na obrzeżach Sierpca działa Muzeum Wsi Mazowieckiej, a klasycystyczny ratusz jest siedzibą muzeum.",
+    "src": "https://pl.wikipedia.org/wiki/Sierpc",
+    "kat": "kultura"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Plan filmu „Generał Nil”",
+    "o": "Wiosną 2008 roku w Sierpcu kręcono zdjęcia do filmu „Generał Nil”.",
+    "src": "https://pl.wikipedia.org/wiki/Sierpc",
+    "kat": "kultura"
+   },
+   {
+    "ic": "train",
+    "t": "Czterokierunkowy węzeł kolejowy",
+    "o": "Sierpc jest węzłem kolejowym z liniami do Nasielska, Torunia, Płocka i Brodnicy, choć ruch pasażerski jest dziś znikomy.",
+    "src": "https://pl.wikipedia.org/wiki/Sierpc",
+    "kat": "transport"
+   },
+   {
+    "ic": "stamp",
+    "t": "Nazwa podobna do sierpa",
+    "o": "Nazwa Sierpca pochodzi od nazwy osobowej Sierpek, ale z czasem upodobniła się do nazwy narzędzia rolniczego, sierpa.",
+    "src": "https://pl.wikipedia.org/wiki/Sierpc",
+    "kat": "legenda"
+   }
+  ],
+  "1429032": [
+   {
+    "ic": "tree",
+    "t": "Kadłuby Podborne",
+    "o": "Według proboszcza Jana Jakubika pierwotna nazwa miejscowości miała brzmieć Kadłuby Podborne od starych, spróchniałych drzew zwanych kadłubami.",
+    "src": "https://pl.wikipedia.org/wiki/Ceranów",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Górskich z 1877 roku",
+    "o": "Pałac w Ceranowie zbudowano w 1877 roku według projektu Bolesława Podczaszyńskiego. Po pożarze w latach 50. odbudowano go jako dom wypoczynkowy PKP, dziś mieści szkołę.",
+    "src": "https://pl.wikipedia.org/wiki/Ceranów",
+    "kat": "zabytki"
+   }
+  ],
+  "1428042": [
+   {
+    "ic": "film-slate",
+    "t": "Tu zginął Wojciech Siemion",
+    "o": "W Ruszkach 24 kwietnia 2010 roku zginął w wypadku samochodowym znany aktor Wojciech Siemion.",
+    "src": "https://pl.wikipedia.org/wiki/Ruszki_(Janów)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "waves",
+    "t": "Przeprawa przez Bzurę w 1939",
+    "o": "We wrześniu 1939 roku w Witkowicach była miejscem przeprawy przez Bzurę Armii „Poznań” i „Pomorze” w odwrocie do Warszawy po bitwie nad Bzurą.",
+    "src": "https://pl.wikipedia.org/wiki/Witkowice_(województwo_mazowieckie)",
+    "kat": "historia"
+   }
+  ],
+  "1428062": [
+   {
+    "ic": "sparkle",
+    "t": "Napoleon modlił się w Rybnie",
+    "o": "Według lokalnej tradycji Napoleon Bonaparte podczas marszu na Moskwę w 1812 roku modlił się w rybniańskiej świątyni.",
+    "src": "https://pl.wikipedia.org/wiki/Rybno_(powiat_sochaczewski)",
+    "kat": "legenda"
+   }
+  ],
+  "1416043": [
+   {
+    "ic": "castle-turret",
+    "t": "Letni pałac biskupów płockich",
+    "o": "Biskup płocki Henryk Firlej zaczął w 1607 roku budowę letniego pałacu z cechami obronnymi przy ujściu Turki do Bugu. Spłonął w 1831 roku, a korpus rozebrali chłopi w 1910 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Brok",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Kurhan z ofiarami zarazy",
+    "o": "Kurhan grzebalny obok cmentarza żydowskiego, zwany żydowską górką, pochowano około 1500 zmarłych podczas epidemii dżumy na przełomie XVII i XVIII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Brok",
+    "kat": "historia"
+   }
+  ],
+  "1416053": [
+   {
+    "ic": "film-slate",
+    "t": "Stanisław Tym z Małkini",
+    "o": "W Małkini Górnej urodził się aktor i satyryk Stanisław Tym, autor scenariuszy do filmów „Miś”, „Rozmowy kontrolowane” i „Ryś”.",
+    "src": "https://pl.wikipedia.org/wiki/Małkinia_Górna",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "train",
+    "t": "Węzeł kolejowy i drogowy",
+    "o": "Małkinia Górna powstała z połączenia wsi z osiedlem kolejowym i stanowi węzeł kolejowy na linii Warszawa-Białystok.",
+    "src": "https://pl.wikipedia.org/wiki/Małkinia_Górna",
+    "kat": "transport"
+   }
+  ],
+  "1433053": [
+   {
+    "ic": "sparkle",
+    "t": "Hitler na stacji w Łochowie",
+    "o": "Pod koniec września 1939 roku Łochów odwiedził Adolf Hitler, który wizytował jednostki Wehrmachtu biorące udział w walkach o Warszawę.",
+    "src": "https://pl.wikipedia.org/wiki/Łochów",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Zbombardowany pociąg pancerny",
+    "o": "10 września 1939 roku na stacji w Łochowie zbombardowano polski pociąg pancerny „Generał Sosnkowski”.",
+    "src": "https://pl.wikipedia.org/wiki/Łochów",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Kolej dała początek miastu",
+    "o": "Otwarcie linii kolejowej w 1862 roku rozwinęło Łochów, a w 1873 roku w pobliskich Baczkach otwarto fabrykę podkładów kolejowych.",
+    "src": "https://pl.wikipedia.org/wiki/Łochów",
+    "kat": "gospodarka"
+   }
+  ],
+  "1433082": [
+   {
+    "ic": "heart",
+    "t": "Założycielka mariawityzmu",
+    "o": "W Wielicznej urodziła się Feliksa Maria Franciszka Kozłowska, założycielka mariawityzmu.",
+    "src": "https://pl.wikipedia.org/wiki/Wieliczna_(województwo_mazowieckie)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Lipki od Tatarów?",
+    "o": "Legenda mówi, że nazwa Starych Lipek wzięła się od osiadłych w XVII wieku Tatarów zwanych „Lipkami”, choć nazwa jest udokumentowana od XV wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Stare_Lipki",
+    "kat": "legenda"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Ostatnia z rodu Kossaków",
+    "o": "W Starych Lipkach mieszkała Teresa Kossak, córka Karola Kossaka, ostatnia z rodu słynnych malarzy.",
+    "src": "https://pl.wikipedia.org/wiki/Stare_Lipki",
+    "kat": "ludzie"
+   }
+  ],
+  "1463011": [
+   {
+    "ic": "books",
+    "t": "Konstytucja Nihil novi",
+    "o": "W 1505 roku obradujący w Radomiu sejm uchwalił konstytucję Nihil novi oraz zatwierdził „Statut Łaskiego”, pierwszy zbiór praw państwa polskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Radom",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Zimowa rezydencja Jagiellonów",
+    "o": "Renesansowy zamek królewski w Radomiu był ulubioną zimową rezydencją Jagiellonów, gdzie większość z nich spędzała święta Bożego Narodzenia.",
+    "src": "https://pl.wikipedia.org/wiki/Radom",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Legenda o srebrnopiórym orle",
+    "o": "Według legendy „O srebrnopiórym orle i radomskim grodzie” młodzieniec trafił niesiony głodem do pięknej, zaklętej wioski, z której wyrósł gród.",
+    "src": "https://pl.wikipedia.org/wiki/Radom",
+    "kat": "legenda"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Radom Air Show",
+    "o": "Radom organizuje międzynarodowe pokazy lotnicze Radom Air Show, a kulturalną wizytówką są Festiwal Gombrowiczowski i Radomski Festiwal Jazzowy.",
+    "src": "https://pl.wikipedia.org/wiki/Radom",
+    "kat": "kultura"
+   },
+   {
+    "ic": "drop",
+    "t": "Kanalizacja w 1867 roku",
+    "o": "W 1867 roku Radom jako jedno z pierwszych miast w Królestwie Polskim otrzymał kanalizację.",
+    "src": "https://pl.wikipedia.org/wiki/Radom",
+    "kat": "gospodarka"
+   }
   ]
  }
 }
