@@ -4589,6 +4589,734 @@
     "o": "W Strykowie działało państwowe gospodarstwo hodowli zwierząt futerkowych.",
     "src": "https://pl.wikipedia.org/wiki/Stryków"
    }
+  ],
+  "1018013": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Kazimierza Wielkiego",
+    "o": "W 1370 roku Kazimierz Wielki zbudował tu murowany zamek, który Szwedzi zburzyli w czasie potopu; do dziś pozostaje w ruinie.",
+    "src": "https://pl.wikipedia.org/wiki/Bolesławiec_(województwo_łódzkie)"
+   },
+   {
+    "ic": "stamp",
+    "t": "Nazwa od Bolesława Pobożnego",
+    "o": "Miasto lokował w 1266 roku książę Bolesław Pobożny i od jego imienia pochodzi nazwa. To drugi Bolesławiec w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Bolesławiec_(województwo_łódzkie)"
+   },
+   {
+    "ic": "users",
+    "t": "Ostatnie bractwo prasołów",
+    "o": "Działa tu Bractwo Prasalskie, jedyne zachowane do dziś w Polsce stowarzyszenie braci prasołów.",
+    "src": "https://pl.wikipedia.org/wiki/Bolesławiec_(województwo_łódzkie)"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Miasto po 154 latach",
+    "o": "Bolesławiec stracił prawa miejskie w 1870 roku, a odzyskał je dopiero 1 stycznia 2024 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Bolesławiec_(województwo_łódzkie)"
+   }
+  ],
+  "1017053": [
+   {
+    "ic": "hammer",
+    "t": "Żelazo z rudy darniowej",
+    "o": "Od dawna wydobywano tu rudę darniową, pierwsza kuźnica powstała w 1563 roku, a rudę z okolic wożono jeszcze między wojnami do hut na Śląsku.",
+    "src": "https://pl.wikipedia.org/wiki/Osjaków"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar odebrał prawa miejskie",
+    "o": "Osjaków stracił prawa miejskie w 1793 roku po pożarze, który strawił większość zabudowań. Odzyskał je w 2024 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Osjaków"
+   },
+   {
+    "ic": "waves",
+    "t": "Przystanek kajakarzy",
+    "o": "Miasteczko nad Wartą jest miejscem etapowym spływów kajakowych.",
+    "src": "https://pl.wikipedia.org/wiki/Osjaków"
+   }
+  ],
+  "1015022": [
+   {
+    "ic": "student",
+    "t": "Uniwersytet w dawnym folwarku",
+    "o": "W 1935 roku w budynkach dawnego folwarku otwarto Regionalny Uniwersytet Wiejski, poświęcony przez kapelana prezydenta Mościckiego.",
+    "src": "https://pl.wikipedia.org/wiki/Głuchów_(powiat_skierniewicki)"
+   },
+   {
+    "ic": "train",
+    "t": "Kolejka wąskotorowa",
+    "o": "W Głuchowie jest stacja zabytkowej Rogowskiej Kolei Wąskotorowej, łączącej wieś z Rogowem i Rawą Mazowiecką.",
+    "src": "https://pl.wikipedia.org/wiki/Głuchów_(powiat_skierniewicki)"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z fasadą Bellottiego",
+    "o": "Późnobarokowy kościół św. Wacława ma fasadę zbudowaną po 1786 roku według projektu Tommaso Bellottiego z Warszawy.",
+    "src": "https://pl.wikipedia.org/wiki/Głuchów_(powiat_skierniewicki)"
+   }
+  ],
+  "1010083": [
+   {
+    "ic": "map-pin",
+    "t": "Nazwa od sporu",
+    "o": "Nazwa pochodzi prawdopodobnie od słowa „rozprza”, czyli przedmiot sporu, co wiąże się z sądami kasztelanii.",
+    "src": "https://pl.wikipedia.org/wiki/Rozprza"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Gród starszy niż Polska",
+    "o": "Najstarszy gród w Rozprzy istniał już między VI a IX wiekiem, a później był siedzibą jednej z ośmiu kasztelanii prowincji łęczyckiej.",
+    "src": "https://pl.wikipedia.org/wiki/Rozprza"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Miasto znów od 2023",
+    "o": "Rozprza straciła prawa miejskie w 1870 roku i odzyskała je 1 stycznia 2023 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Rozprza"
+   }
+  ],
+  "1012122": [
+   {
+    "ic": "tree",
+    "t": "Gmina w lasach",
+    "o": "Lasy zajmują 43% powierzchni gminy, a jej siedzibą jest miasto Radomsko, za II RP zwane Stobiecko Miejskie.",
+    "src": "https://pl.wikipedia.org/wiki/Radomsko_(gmina_wiejska)"
+   }
+  ],
+  "1009013": [
+   {
+    "ic": "factory",
+    "t": "Cementownia Warta",
+    "o": "W 1964 roku uruchomiono tu cementownię „Warta”, która mocno zmieniła okolicę.",
+    "src": "https://pl.wikipedia.org/wiki/Działoszyn"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Amonity w skałach",
+    "o": "W Załęczańskim Parku Krajobrazowym pod miastem są wapienne skały ze skamieniałościami, głównie amonitami.",
+    "src": "https://pl.wikipedia.org/wiki/Działoszyn"
+   },
+   {
+    "ic": "lightning",
+    "t": "Zabytkowa elektrownia wodna",
+    "o": "Na liście zabytków jest elektrownia wodna z drewnianym budynkiem.",
+    "src": "https://pl.wikipedia.org/wiki/Działoszyn"
+   },
+   {
+    "ic": "flame",
+    "t": "Zrównany z ziemią w 1939",
+    "o": "W dniach 1–3 września 1939 roku miasto zostało doszczętnie zniszczone podczas ciężkich walk 30 Dywizji Piechoty.",
+    "src": "https://pl.wikipedia.org/wiki/Działoszyn"
+   }
+  ],
+  "1020011": [
+   {
+    "ic": "house",
+    "t": "Karczma Ostatni Grosz",
+    "o": "Drewniana karczma z 1740 roku przy ul. Łowickiej to prawdopodobnie najstarszy zachowany budynek w mieście.",
+    "src": "https://pl.wikipedia.org/wiki/Głowno"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół rotunda",
+    "o": "Kościół św. Jakuba, odbudowany w latach 1922–1930 po zniszczeniach I wojny, zaprojektowano w formie rotundy.",
+    "src": "https://pl.wikipedia.org/wiki/Głowno"
+   },
+   {
+    "ic": "waves",
+    "t": "Trzy zalewy",
+    "o": "Miasto leży u zbiegu trzech rzek i ma trzy zalewy zasilane wodami Mrogi i Mrożycy.",
+    "src": "https://pl.wikipedia.org/wiki/Głowno"
+   }
+  ],
+  "1014023": [
+   {
+    "ic": "church",
+    "t": "Grób przywódcy insurekcji",
+    "o": "W późnobarokowym kościele św. Anny jest nagrobek gen. Józefa Lipskiego, przywódcy insurekcji kościuszkowskiej w Sieradzkiem.",
+    "src": "https://pl.wikipedia.org/wiki/Błaszki"
+   },
+   {
+    "ic": "coins",
+    "t": "Targi od Jana Kazimierza",
+    "o": "W 1652 roku król Jan Kazimierz nadał Błaszkom przywilej na targi niedzielne, a wielki rynek dziś dzieli się na dwa place.",
+    "src": "https://pl.wikipedia.org/wiki/Błaszki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Niemieckie Schwarzau",
+    "o": "Podczas okupacji Niemcy przemianowali Błaszki na Schwarzau.",
+    "src": "https://pl.wikipedia.org/wiki/Błaszki"
+   }
+  ],
+  "1015092": [
+   {
+    "ic": "tree",
+    "t": "700-letnia topola",
+    "o": "W Nowej Krosnowie rośnie 700-letnia topola balsamiczna.",
+    "src": "https://pl.wikipedia.org/wiki/Słupia_(gmina_w_województwie_łódzkim)"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół św. Mikołaja",
+    "o": "W Słupi stoi zabytkowy drewniany kościół św. Mikołaja z drewnianą kapliczką.",
+    "src": "https://pl.wikipedia.org/wiki/Słupia_(gmina_w_województwie_łódzkim)"
+   }
+  ],
+  "1013032": [
+   {
+    "ic": "users-three",
+    "t": "Kapelan spod Arnhem",
+    "o": "Na cmentarzu pochowany jest ks. płk Franciszek Mientki, szef duszpasterstwa 1 Samodzielnej Brygady Spadochronowej walczącej o Arnhem.",
+    "src": "https://pl.wikipedia.org/wiki/Cielądz"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto z 1773 roku",
+    "o": "Cielądz, dziś wieś, otrzymał lokację miejską w 1773 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Cielądz"
+   }
+  ],
+  "1001062": [
+   {
+    "ic": "leaf",
+    "t": "Nazwa od rudej gleby",
+    "o": "Nazwa wsi pochodzi od rudej, „rusej” gleby; w 1389 roku zapisano ją jako Ruszyecz.",
+    "src": "https://pl.wikipedia.org/wiki/Rusiec_(województwo_łódzkie)"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dwór wieżowy Korycińskich",
+    "o": "W XVI wieku Korycińscy wznieśli tu obronny murowany dwór wieżowy, porównywany z siedzibą Zygmunta Starego w Piotrkowie.",
+    "src": "https://pl.wikipedia.org/wiki/Rusiec_(województwo_łódzkie)"
+   },
+   {
+    "ic": "stamp",
+    "t": "Dawne miasteczko",
+    "o": "Rusiec uzyskał lokację miejską przed 1609 rokiem i stracił ją w 1741 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Rusiec_(województwo_łódzkie)"
+   }
+  ],
+  "1015082": [
+   {
+    "ic": "tree",
+    "t": "Cztery rezerwaty",
+    "o": "Na terenie gminy są rezerwaty Kopanicha, Rokita, Ruda Chlebacz oraz część rezerwatu Rawka.",
+    "src": "https://pl.wikipedia.org/wiki/Skierniewice_(gmina_wiejska)"
+   }
+  ],
+  "1009062": [
+   {
+    "ic": "castle-turret",
+    "t": "Zameczek na wyspie",
+    "o": "Dwór obronny w Siemkowicach pochodzi zapewne z XV wieku; według tradycji Werszowicowie postawili tu zameczek na wyspie.",
+    "src": "https://pl.wikipedia.org/wiki/Siemkowice"
+   },
+   {
+    "ic": "book-open",
+    "t": "Żona kronikarza Bielskiego",
+    "o": "Z rodu Siemkowskich herbu Oksza pojął żonę kronikarz Marcin Bielski.",
+    "src": "https://pl.wikipedia.org/wiki/Siemkowice"
+   },
+   {
+    "ic": "tree",
+    "t": "Lipa na 7,5 metra",
+    "o": "Przy dawnym dworku rośnie lipa szerokolistna o obwodzie ponad 750 cm.",
+    "src": "https://pl.wikipedia.org/wiki/Siemkowice"
+   },
+   {
+    "ic": "leaf",
+    "t": "Rezerwat z jodłą",
+    "o": "W gminie jest rezerwat Mokry Las, chroniący wilgotne lasy z udziałem jodły.",
+    "src": "https://pl.wikipedia.org/wiki/Siemkowice_(gmina)"
+   }
+  ],
+  "1016022": [
+   {
+    "ic": "tree",
+    "t": "Lipa Reymonta",
+    "o": "W Prażkach rośnie około 400-letnia Lipa Reymonta, a obok stał dom rodzinny Reymontów i ich młyn wodny.",
+    "src": "https://pl.wikipedia.org/wiki/Prażki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto od 1462 roku",
+    "o": "Król Kazimierz Jagiellończyk podniósł Będków do rangi miasta w 1462 roku; prawa miejskie stracił w 1870 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Będków_(powiat_tomaszowski)"
+   }
+  ],
+  "1007072": [
+   {
+    "ic": "sparkle",
+    "t": "Skamieniałości sprzed 148 mln lat",
+    "o": "W 2005 roku paleontolog Adrian Kin odkrył w miejscowym kamieniołomie liczne, doskonale zachowane skamieniałości z późnojurajskiego morza.",
+    "src": "https://pl.wikipedia.org/wiki/Sławno_(województwo_łódzkie)"
+   }
+  ],
+  "1062011": [
+   {
+    "ic": "bank",
+    "t": "Kolebka parlamentaryzmu",
+    "o": "W 1493 roku odbył się tu pierwszy sejm z wydzieloną izbą poselską i senatem, uznawany za początek polskiego parlamentaryzmu.",
+    "src": "https://pl.wikipedia.org/wiki/Piotrków_Trybunalski"
+   },
+   {
+    "ic": "train",
+    "t": "Pierwszy pociąg",
+    "o": "2 września 1846 roku z piotrkowskiego dworca odjechał pierwszy pociąg Kolei Warszawsko-Wiedeńskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Piotrków_Trybunalski"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Breakdance po raz pierwszy",
+    "o": "W 1985 roku w Piotrkowie odbyły się pierwsze w Polsce mistrzostwa breakdance.",
+    "src": "https://pl.wikipedia.org/wiki/Piotrków_Trybunalski"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Stuletnia Concordia",
+    "o": "Concordia Piotrków to jeden z najstarszych klubów w Polsce, w 2009 roku obchodziła stulecie.",
+    "src": "https://pl.wikipedia.org/wiki/Piotrków_Trybunalski"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Śmigłowcowe mistrzostwa świata",
+    "o": "W 1981 roku odbyły się tu po raz pierwszy w Polsce Śmigłowcowe Mistrzostwa Świata.",
+    "src": "https://pl.wikipedia.org/wiki/Piotrków_Trybunalski"
+   }
+  ],
+  "1004072": [
+   {
+    "ic": "church",
+    "t": "Tu urodziła się św. Faustyna",
+    "o": "We wsi Głogowiec urodziła się św. Faustyna Kowalska; działa tu muzeum poświęcone jej dzieciństwu.",
+    "src": "https://pl.wikipedia.org/wiki/Głogowiec_(powiat_łęczycki)"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wieś arcybiskupa Świnki",
+    "o": "Według legendy wieś założył na początku XIV wieku arcybiskup gnieźnieński Jakub Świnka.",
+    "src": "https://pl.wikipedia.org/wiki/Świnice_Warckie"
+   },
+   {
+    "ic": "church",
+    "t": "Sanktuarium chrztu Faustyny",
+    "o": "Kościół w Świnicach Warckich pełni rolę Sanktuarium chrztu i narodzin św. Faustyny.",
+    "src": "https://pl.wikipedia.org/wiki/Świnice_Warckie"
+   }
+  ],
+  "1008042": [
+   {
+    "ic": "church",
+    "t": "Modrzewiowy kościół",
+    "o": "Drewniany kościół św. Wojciecha zbudowano w latach 1763–1779 z modrzewia, na planie krzyża.",
+    "src": "https://pl.wikipedia.org/wiki/Dobroń"
+   },
+   {
+    "ic": "shovel",
+    "t": "Osada sprzed 4,5 tys. lat",
+    "o": "W 1982 roku archeolodzy odkryli w Dobroniu osadę kultury pucharów lejkowych z około 2,5 tys. lat p.n.e.",
+    "src": "https://pl.wikipedia.org/wiki/Dobroń"
+   },
+   {
+    "ic": "mountains",
+    "t": "Góry Dobrońskie",
+    "o": "Między Dobroniem a Chechłem ciągnie się wał wydmowy zwany Górami Dobrońskimi.",
+    "src": "https://pl.wikipedia.org/wiki/Dobroń"
+   }
+  ],
+  "1017022": [
+   {
+    "ic": "paw-print",
+    "t": "Nazwa od dzięcioła",
+    "o": "Dawniej Czarneżołny: staropolska „żołna” oznaczała dzięcioła, więc osadę założono tam, gdzie było ich wiele.",
+    "src": "https://pl.wikipedia.org/wiki/Czarnożyły_(gmina)"
+   },
+   {
+    "ic": "plant",
+    "t": "Pionier nowoczesnego rolnictwa",
+    "o": "W 1722 roku urodził się tu Adam Brzostowski, reformator rolnictwa, który wprowadził obowiązek nauczania dzieci chłopskich.",
+    "src": "https://pl.wikipedia.org/wiki/Czarnożyły_(gmina)"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Jedenaście gwiazd w herbie",
+    "o": "Herb gminy ma złote strzemię Brzostowskich i jedenaście gwiazd symbolizujących sołectwa.",
+    "src": "https://pl.wikipedia.org/wiki/Czarnożyły_(gmina)"
+   }
+  ],
+  "1017072": [
+   {
+    "ic": "users",
+    "t": "Rekord Samoobrony",
+    "o": "W wyborach w 2005 roku Samoobrona dostała tu 70,59% głosów, rekord poparcia, głównie dzięki posłowi Edwardowi Kiedosowi ze wsi Cieśle.",
+    "src": "https://pl.wikipedia.org/wiki/Pątnów_(gmina)"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół pod patronatem króla",
+    "o": "W 1520 roku stanął w Pątnowie kościół św. Jana Ewangelisty, którego patronem był król Zygmunt I Stary.",
+    "src": "https://pl.wikipedia.org/wiki/Pątnów_(województwo_łódzkie)"
+   }
+  ],
+  "1001042": [
+   {
+    "ic": "coins",
+    "t": "Najbogatsza gmina w Polsce",
+    "o": "Dzięki kopalni węgla brunatnego Bełchatów Kleszczów stał się najbogatszą gminą w Polsce, z dochodem 44 tys. zł na mieszkańca w 2019 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kleszczów_(gmina)"
+   },
+   {
+    "ic": "lightning",
+    "t": "Kopalnia i elektrownia",
+    "o": "Na terenie gminy jest odkrywkowa kopalnia węgla brunatnego, a do 2021 roku leżała tu także elektrownia „Bełchatów”.",
+    "src": "https://pl.wikipedia.org/wiki/Kleszczów_(gmina)"
+   },
+   {
+    "ic": "shovel",
+    "t": "Odkrycie z 1960 roku",
+    "o": "Złoża węgla odkryto 9 grudnia 1960 roku w Piaskach koło Bełchatowa, a wydobycie ruszyło 20 lat później.",
+    "src": "https://pl.wikipedia.org/wiki/Kleszczów_(gmina)"
+   }
+  ],
+  "1008052": [
+   {
+    "ic": "calendar-dots",
+    "t": "Gmina trzech wcieleń",
+    "o": "Gmina Ksawerów była tworzona trzykrotnie: w 1953, 1973 i 1997 roku; do 1953 nazywała się gmina Widzew.",
+    "src": "https://pl.wikipedia.org/wiki/Ksawerów_(gmina)"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Kindlera",
+    "o": "W Widzewie stoi zabytkowy pałac Kindlera z 1897 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Ksawerów_(powiat_pabianicki)"
+   }
+  ],
+  "1012132": [
+   {
+    "ic": "tree",
+    "t": "Najgrubszy dąb województwa",
+    "o": "W parku w Krzętowie rośnie najgrubszy dąb w województwie, w 2013 roku miał 786 cm obwodu; w Wielgomłynach rośnie Dąb Wolności.",
+    "src": "https://pl.wikipedia.org/wiki/Wielgomłyny_(gmina)"
+   },
+   {
+    "ic": "users-three",
+    "t": "Spotkanie z misją SOE",
+    "o": "W leśniczówce „Zacisze” brytyjska misja SOE Freston spotkała się z dowódcą AK gen. Leopoldem Okulickim.",
+    "src": "https://pl.wikipedia.org/wiki/Wielgomłyny_(gmina)"
+   }
+  ],
+  "1015062": [
+   {
+    "ic": "film-slate",
+    "t": "Tu kręcono „Chłopów”",
+    "o": "W latach 1971–1972 w Pszczonowie nakręcono najważniejsze sceny filmu „Chłopi” Jana Rybkowskiego, z udziałem mieszkańców.",
+    "src": "https://pl.wikipedia.org/wiki/Maków_(gmina)"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Księżacki folklor",
+    "o": "W Sielcach urodził się Marian Moskwa, autor antologii „Łowicki folklor muzyczny”.",
+    "src": "https://pl.wikipedia.org/wiki/Maków_(gmina)"
+   },
+   {
+    "ic": "drop",
+    "t": "Źródła Borówki",
+    "o": "Od 1989 roku w lesie Kraszewka chroniony jest rezerwat Źródła Borówki.",
+    "src": "https://pl.wikipedia.org/wiki/Maków_(gmina)"
+   }
+  ],
+  "1010093": [
+   {
+    "ic": "church",
+    "t": "Opactwo cystersów",
+    "o": "Opactwo cysterskie ufundował tu w latach 1176–1177 Kazimierz Sprawiedliwy, a w 1410 roku zatrzymały się w nim wojska Jagiełły idące pod Grunwald.",
+    "src": "https://pl.wikipedia.org/wiki/Sulejów"
+   },
+   {
+    "ic": "bank",
+    "t": "Wiec o koronacji Łokietka",
+    "o": "Na wiecu w Sulejowie w 1318 roku postanowiono prosić papieża o zgodę na koronację Władysława Łokietka.",
+    "src": "https://pl.wikipedia.org/wiki/Sulejów"
+   },
+   {
+    "ic": "flame",
+    "t": "Miasto wapna",
+    "o": "Sulejów zasłynął z wypalania wapna z okolicznych złóż kamienia wapiennego.",
+    "src": "https://pl.wikipedia.org/wiki/Sulejów"
+   },
+   {
+    "ic": "waves",
+    "t": "Zalew Sulejowski",
+    "o": "Po spiętrzeniu Pilicy w latach 1969–1973 przy mieście powstał Zalew Sulejowski.",
+    "src": "https://pl.wikipedia.org/wiki/Sulejów"
+   }
+  ],
+  "1010032": [
+   {
+    "ic": "train",
+    "t": "Kościół spalony przez parowóz",
+    "o": "Drewniany kościół spłonął w 1895 roku od iskry parowozu; nowy, murowany, wzniesiono w latach 1896–98.",
+    "src": "https://pl.wikipedia.org/wiki/Gorzkowice"
+   },
+   {
+    "ic": "wind",
+    "t": "Dwie trąby powietrzne",
+    "o": "Przez wieś dwukrotnie przeszła trąba powietrzna: w sierpniu 2008 i lipcu 2009 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Gorzkowice"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto na 14 lat",
+    "o": "Gorzkowice miały prawa miejskie w latach 1494–1508; zachował się dawny rynek.",
+    "src": "https://pl.wikipedia.org/wiki/Gorzkowice"
+   }
+  ],
+  "1011052": [
+   {
+    "ic": "church",
+    "t": "Kościół przeniesiony do skansenu",
+    "o": "Drewniany kościół z 1719 roku rozebrano w 1997 roku i przeniesiono do Wielkopolskiego Parku Etnograficznego.",
+    "src": "https://pl.wikipedia.org/wiki/Wartkowice"
+   },
+   {
+    "ic": "users-three",
+    "t": "Ułani Jazłowieccy",
+    "o": "10 września 1939 roku szwadron 14 Pułku Ułanów Jazłowieckich wyróżnił się w walkach w Wartkowicach i Gostkowie.",
+    "src": "https://pl.wikipedia.org/wiki/Wartkowice"
+   }
+  ],
+  "1005011": [
+   {
+    "ic": "map-trifold",
+    "t": "Trójkątny rynek",
+    "o": "W Łowiczu jest jedyny w Polsce trójkątny rynek z zachowanym średniowiecznym układem.",
+    "src": "https://pl.wikipedia.org/wiki/Łowicz"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Stolica Księżaków",
+    "o": "Jako historyczna stolica księstwa łowickiego Łowicz jest ośrodkiem księżackiej kultury ludowej; muzeum ma skansen w Maurzycach.",
+    "src": "https://pl.wikipedia.org/wiki/Łowicz"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Księżna łowicka",
+    "o": "W 1820 roku dobra łowickie dostał wielki książę Konstanty i jego żona Joanna Grudzińska, która otrzymała tytuł księżnej łowickiej.",
+    "src": "https://pl.wikipedia.org/wiki/Łowicz"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Wzmianka z 1136 roku",
+    "o": "Najstarsza wzmianka o Łowiczu pochodzi z bulli papieża Innocentego II z 1136 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Łowicz"
+   },
+   {
+    "ic": "users-three",
+    "t": "Bitwa nad Bzurą",
+    "o": "We wrześniu 1939 roku w pobliżu miasta rozegrała się bitwa nad Bzurą, największa bitwa kampanii wrześniowej.",
+    "src": "https://pl.wikipedia.org/wiki/Łowicz"
+   }
+  ],
+  "1021022": [
+   {
+    "ic": "tree",
+    "t": "Parowy Janinowskie",
+    "o": "W gminie jest rezerwat Parowy Janinowskie, chroniący las bukowy z erozyjnymi parowami na krawędzi Wyżyny Łódzkiej.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeziny_(gmina_wiejska_w_województwie_łódzkim)"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wieś Syberia",
+    "o": "Jedno z sołectw gminy nosi nazwę Syberia.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeziny_(gmina_wiejska_w_województwie_łódzkim)"
+   }
+  ],
+  "1019023": [
+   {
+    "ic": "bank",
+    "t": "Sejmiki ziemi sieradzkiej",
+    "o": "Od XVI do pierwszej połowy XVIII wieku w Szadku obradowały sejmiki ziemskie województwa sieradzkiego.",
+    "src": "https://pl.wikipedia.org/wiki/Szadek"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Profesorowie z Szadka",
+    "o": "W XV i XVI wieku synowie szadkowskich mieszczan studiowali w Krakowie; znani są m.in. Jan, Jakub i Stanisław z Szadka.",
+    "src": "https://pl.wikipedia.org/wiki/Szadek"
+   },
+   {
+    "ic": "bicycle",
+    "t": "Na magistrali rowerowej",
+    "o": "Przez Szadek przebiega Łódzka magistrala rowerowa.",
+    "src": "https://pl.wikipedia.org/wiki/Szadek"
+   }
+  ],
+  "1012053": [
+   {
+    "ic": "train",
+    "t": "Wykolejony pociąg",
+    "o": "W czerwcu 1863 roku powstańcy wykoleili tu pociąg z wojskiem rosyjskim, co dało początek bitwie w Kamieńsku.",
+    "src": "https://pl.wikipedia.org/wiki/Kamieńsk"
+   },
+   {
+    "ic": "users-three",
+    "t": "Nocny wypad ułanów",
+    "o": "W nocy z 3 na 4 września 1939 roku 2 pułk strzelców konnych wdarł się bez wystrzału do Kamieńska i podpalił niemieckie cysterny.",
+    "src": "https://pl.wikipedia.org/wiki/Kamieńsk"
+   },
+   {
+    "ic": "car",
+    "t": "Autostrada i kolej",
+    "o": "Przez miasto przebiega autostrada z Gorzyczek do Gdańska oraz dawna Kolej Warszawsko-Wiedeńska.",
+    "src": "https://pl.wikipedia.org/wiki/Kamieńsk"
+   }
+  ],
+  "1004052": [
+   {
+    "ic": "map-pin",
+    "t": "Z dwóch gmin",
+    "o": "Gmina powstała z dawnych gmin Topola i Tkaczew, a jej siedzibą jest miasto Łęczyca.",
+    "src": "https://pl.wikipedia.org/wiki/Łęczyca_(gmina_wiejska)"
+   }
+  ],
+  "1019042": [
+   {
+    "ic": "tree",
+    "t": "Jodły na granicy zasięgu",
+    "o": "Rezerwaty Jabłecznik i Wojsławice chronią lasy z jodłą na północnej granicy jej zasięgu.",
+    "src": "https://pl.wikipedia.org/wiki/Zduńska_Wola_(gmina_wiejska)"
+   }
+  ],
+  "1006073": [
+   {
+    "ic": "train",
+    "t": "Węzeł kolejowy",
+    "o": "Pociąg z Koluszek do Piotrkowa ruszył w 1846 roku, a w 1865 roku Koluszki wybrano na stację węzłową linii do Łodzi Fabrycznej.",
+    "src": "https://pl.wikipedia.org/wiki/Koluszki"
+   },
+   {
+    "ic": "factory",
+    "t": "Odlewnia od Amerykanów",
+    "o": "W 1976 roku amerykańska firma Swindell-Dressler zbudowała tu odlewnię żeliwa, w której w 1981 roku wybuchł strajk okupacyjny.",
+    "src": "https://pl.wikipedia.org/wiki/Koluszki"
+   }
+  ],
+  "1017062": [
+   {
+    "ic": "shovel",
+    "t": "Złoże Złoczew",
+    "o": "Na terenie gminy leży część złoża węgla brunatnego „Złoczew” o zasobności około 490 mln ton.",
+    "src": "https://pl.wikipedia.org/wiki/Ostrówek_(gmina_w_województwie_łódzkim)"
+   }
+  ],
+  "1012092": [
+   {
+    "ic": "waves",
+    "t": "Gmina nad Wartą",
+    "o": "Gmina leży w dolinie Warty, a lasy i rzeka służą rekreacji; w Zakrzówku Szlacheckim jest zbiornik wodny.",
+    "src": "https://pl.wikipedia.org/wiki/Ładzice_(gmina)"
+   }
+  ],
+  "1002052": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Wodzińskich",
+    "o": "Ktery należały do Wodzińskich herbu Jastrzębiec od 1762 do 1945 roku; ich pałac z herbem we frontonie jest zabytkiem.",
+    "src": "https://pl.wikipedia.org/wiki/Ktery"
+   }
+  ],
+  "1009082": [
+   {
+    "ic": "barbell",
+    "t": "Korzenie mistrza boksu",
+    "o": "Z Sulmierzyc wyemigrowali do USA rodzice Stanleya Ketchela, mistrza świata w boksie wspomnianego w powieści Hemingwaya.",
+    "src": "https://pl.wikipedia.org/wiki/Sulmierzyce_(województwo_łódzkie)"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Nazwa od Sulimira",
+    "o": "Nazwa pochodzi od imienia Sulimir lub Sulimierz; w 1402 roku zapisano ją jako Sulimirzyce.",
+    "src": "https://pl.wikipedia.org/wiki/Sulmierzyce_(województwo_łódzkie)"
+   }
+  ],
+  "1020021": [
+   {
+    "ic": "tram",
+    "t": "Najdłuższa linia tramwajowa",
+    "o": "Do Ozorkowa dojeżdżała z Łodzi linia 46, najdłuższa w Polsce i uznawana za drugą najdłuższą na świecie; zawieszono ją w 2018 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Ozorków"
+   },
+   {
+    "ic": "factory",
+    "t": "Sukiennicy z Saksonii",
+    "o": "W 1807 roku Ignacy Starzyński sprowadził tu sukienników z Saksonii, a Schlösserowie zbudowali drugą co do wielkości przędzalnię bawełny w Królestwie.",
+    "src": "https://pl.wikipedia.org/wiki/Ozorków"
+   }
+  ],
+  "1008063": [
+   {
+    "ic": "tram",
+    "t": "Zabytkowy tramwaj 43",
+    "o": "Latem kursowała do Lutomierska turystyczna linia tramwajowa 43 z zabytkowym taborem i obsługą w historycznych mundurach.",
+    "src": "https://pl.wikipedia.org/wiki/Lutomiersk"
+   },
+   {
+    "ic": "church",
+    "t": "Klasztor w zamku",
+    "o": "W 1650 roku Jędrzej Grudziński oddał reformatom zamek, przebudowany na klasztor z kościołem.",
+    "src": "https://pl.wikipedia.org/wiki/Lutomiersk"
+   },
+   {
+    "ic": "book-open",
+    "t": "Synody ariańskie",
+    "o": "W latach 1573–1589 w Lutomiersku odbywały się synody ariańskie.",
+    "src": "https://pl.wikipedia.org/wiki/Lutomiersk"
+   }
+  ],
+  "1012032": [
+   {
+    "ic": "church",
+    "t": "Sanktuarium Matki Bożej Gidelskiej",
+    "o": "Dominikańskie sanktuarium istniejące od XVII wieku przyciąga licznych pielgrzymów.",
+    "src": "https://pl.wikipedia.org/wiki/Gidle"
+   },
+   {
+    "ic": "book-open",
+    "t": "Gniazdo rodu Reymonta",
+    "o": "Gidle uchodzą za matecznik rodziny Rejmentów, z której wywodził się noblista Władysław Reymont.",
+    "src": "https://pl.wikipedia.org/wiki/Gidle"
+   }
+  ],
+  "1003032": [
+   {
+    "ic": "tree",
+    "t": "Jodły Łaskie",
+    "o": "Rezerwat Jodły Łaskie chroni las z jodłą przy północnej granicy zasięgu i liczne pomnikowe dęby, jodły i sosny.",
+    "src": "https://pl.wikipedia.org/wiki/Sędziejowice_(gmina)"
+   }
+  ],
+  "1008011": [
+   {
+    "ic": "factory",
+    "t": "Osada dla sukienników",
+    "o": "Miasto założono w 1821 roku na gruntach wsi Żabice Wielkie jako osadę fabryczną dla sukienników z Niemiec; nazwę Konstantynów nadano w 1824 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Konstantynów_Łódzki"
+   },
+   {
+    "ic": "book-open",
+    "t": "Gazeta od tramwaju",
+    "o": "Nazwa „Wiadomości 43bis”, najstarszej gazety w województwie, pochodzi od linii tramwajowej 43bis.",
+    "src": "https://pl.wikipedia.org/wiki/Konstantynów_Łódzki"
+   },
+   {
+    "ic": "users",
+    "t": "Obóz przesiedleńczy",
+    "o": "W 1940 roku Niemcy urządzili w fabryce przy ul. Łódzkiej obóz przesiedleńczy, w którym zginęło około 1200 więźniów.",
+    "src": "https://pl.wikipedia.org/wiki/Konstantynów_Łódzki"
+   }
   ]
  }
 }
