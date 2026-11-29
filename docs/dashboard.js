@@ -411,7 +411,10 @@
     const fs = e.target.closest("[data-fsub]"); if (fs) { funSub = fs.dataset.fsub; return fun(P.get("gmina")); }
     const nb = e.target.closest("[data-nop],[data-nsuf]");
     if (nb) { const id = nb.dataset.nop ? "nazwy-op" : "nazwy-suf", v = nb.dataset.nop || nb.dataset.nsuf;
-      Promise.resolve(go("mapa")).then(() => { const cb = document.getElementById("x-" + id); if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event("change")); }
+      Promise.resolve(go("mapa")).then(() => {
+        // tylko wybrana grupa: wyłącz inne warstwy ciekawostek (rekordy, inne nazwy)
+        document.querySelectorAll("#curioLayers input[type=checkbox][id^='x-']:checked, #funLayers input[type=checkbox][id^='x-']:checked").forEach(c => { if (c.id !== "x-" + id) { c.checked = false; c.dispatchEvent(new Event("change")); } });
+        const cb = document.getElementById("x-" + id); if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event("change")); }
         const set = () => { if (nb.dataset.nop) { window.NazwySel?.("x-nazwy-op", v); const s = document.querySelector("#x-leg-nazwy-op select"); if (s) { s.value = v; s.nextElementSibling.textContent = window.NOP?.[v]?.[2] || ""; } } else { window.NazwySuf?.(v); const s = document.querySelector("#x-leg-nazwy-suf select"); if (s) s.value = v; } };
         set(); setTimeout(set, 600); setTimeout(set, 1500); window.PLOTS?.map?.flyTo({ center: [19.4, 52], zoom: 5.4 }); }); return; }
     const rp = e.target.closest("[data-rec-pin]"); if (rp) { const [x, y] = rp.dataset.recPin.split(",").map(Number); Promise.resolve(go("mapa")).then(() => window.PLOTS?.map?.flyTo({ center: [x, y], zoom: 15 })); return; }
