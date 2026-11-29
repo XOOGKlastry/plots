@@ -3171,6 +3171,742 @@
     "o": "Nad Kozami na szczycie Chrobaczej Łąki stoi oświetlony nocą stalowy krzyż i schronisko.",
     "src": "https://pl.wikipedia.org/wiki/Chrobacza_Łąka_(szczyt)"
    }
+  ],
+  "1016053": [
+   {
+    "ic": "church",
+    "t": "Kościół z czasów Hermana",
+    "o": "Romański kościół św. Idziego ufundował według tradycji Władysław Herman w 1086 roku, a wzmianka o nim pochodzi z 1145 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Inowłódz"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Kazimierza Wielkiego",
+    "o": "Król Kazimierz Wielki nadał Inowłodzowi prawa miejskie i wzniósł tu zamek strzegący brodu na Pilicy; dziś pozostały ruiny.",
+    "src": "https://pl.wikipedia.org/wiki/Inowłódz"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Plener Pancernych i Wołodyjowskiego",
+    "o": "W Inowłodzu i okolicy kręcono m.in. Czterech pancernych i psa, Pana Wołodyjowskiego oraz Jak rozpętałem drugą wojnę światową.",
+    "src": "https://pl.wikipedia.org/wiki/Inowłódz"
+   },
+   {
+    "ic": "drop",
+    "t": "Niedoszłe uzdrowisko",
+    "o": "Po odkryciu żelazistych wód mineralnych i borowin próbowano utworzyć tu uzdrowisko, ale plany przerwała I wojna światowa.",
+    "src": "https://pl.wikipedia.org/wiki/Inowłódz"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto po 154 latach",
+    "o": "Inowłódz stracił prawa miejskie w 1870 roku za powstanie styczniowe, a odzyskał je 1 stycznia 2024 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Inowłódz"
+   }
+  ],
+  "1007083": [
+   {
+    "ic": "castle-turret",
+    "t": "Jedna z najstarszych kasztelanii",
+    "o": "Żarnów był grodem kasztelańskim już w XII wieku; bulla papieża Innocentego II z 1136 roku wymienia go jako Sarnov.",
+    "src": "https://pl.wikipedia.org/wiki/Żarnów"
+   },
+   {
+    "ic": "church",
+    "t": "Romańska okrągła wieża",
+    "o": "Kościół św. Mikołaja z XII wieku ma emporę i okrągłą wieżę uchodzącą za jedną z najlepiej zachowanych romańskich w kraju.",
+    "src": "https://pl.wikipedia.org/wiki/Żarnów"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto odzyskane w 2024",
+    "o": "Prawa miejskie odebrano Żarnowowi m.in. za udział w powstaniu styczniowym; status miasta wrócił 1 stycznia 2024 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Żarnów"
+   }
+  ],
+  "1013042": [
+   {
+    "ic": "train",
+    "t": "Przez gminę jedzie wąskotorówka",
+    "o": "Przez gminę biegnie trasa zabytkowej Rogowskiej Kolei Wąskotorowej.",
+    "src": "https://pl.wikipedia.org/wiki/Rawa_Mazowiecka_(gmina_wiejska)"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Brytyjski zrzut broni",
+    "o": "25 marca 1943 roku lotnictwo brytyjskie zrzuciło w pobliżu Kurzeszyna broń i amunicję dla działających tu partyzantów.",
+    "src": "https://pl.wikipedia.org/wiki/Kurzeszyn"
+   },
+   {
+    "ic": "shovel",
+    "t": "Grodzisko nad Rawką",
+    "o": "W Kurzeszynie nad rzeką zachowały się fragmenty grodziska z połowy XII wieku, pozostałości drewnianego grodu.",
+    "src": "https://pl.wikipedia.org/wiki/Kurzeszyn"
+   }
+  ],
+  "1010022": [
+   {
+    "ic": "church",
+    "t": "Wieś biskupa Prus",
+    "o": "W 1223 roku książę Konrad I nadał Czarnocin biskupowi Chrystianowi, a od 1289 roku wieś należała do biskupów włocławskich.",
+    "src": "https://pl.wikipedia.org/wiki/Czarnocin_(województwo_łódzkie)"
+   },
+   {
+    "ic": "bicycle",
+    "t": "Na magistrali rowerowej",
+    "o": "Przez Czarnocin biegnie Łódzka Magistrala Rowerowa.",
+    "src": "https://pl.wikipedia.org/wiki/Czarnocin_(województwo_łódzkie)"
+   }
+  ],
+  "1012042": [
+   {
+    "ic": "soccer-ball",
+    "t": "LKS Gomunice",
+    "o": "W Gomunicach, siedzibie gminy, działa klub piłkarski LKS Gomunice.",
+    "src": "https://pl.wikipedia.org/wiki/Gomunice"
+   }
+  ],
+  "1002022": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac w Bedlnie",
+    "o": "We wsi stoi zabytkowy zespół pałacowy z parkiem z drugiej połowy XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Bedlno_(województwo_łódzkie)"
+   }
+  ],
+  "1009052": [
+   {
+    "ic": "shovel",
+    "t": "Wieś zjedzona przez kopalnię",
+    "o": "Do gminy należała wieś Zabrzezie, która przestała istnieć; jej teren zajmuje dziś kopalnia KWB Bełchatów.",
+    "src": "https://pl.wikipedia.org/wiki/Rząśnia_(gmina)"
+   },
+   {
+    "ic": "barbell",
+    "t": "Siatkarze z Rząśni",
+    "o": "Siatkarze LKS Czarni Rząśnia w sezonie 2007/2008 zajęli 2. miejsce w II lidze.",
+    "src": "https://pl.wikipedia.org/wiki/Rząśnia"
+   }
+  ],
+  "1021052": [
+   {
+    "ic": "tree",
+    "t": "Arboretum z rekordem klonów",
+    "o": "Arboretum SGGW założone w 1923 roku liczy ok. 3200 gatunków i odmian roślin, w tym największą w Polsce kolekcję klonów.",
+    "src": "https://pl.wikipedia.org/wiki/Rogów_(powiat_brzeziński)"
+   },
+   {
+    "ic": "train",
+    "t": "Wojskowa kolejka z I wojny",
+    "o": "Kolej wąskotorowa Rogów–Rawa–Biała powstała jako niemiecka kolej polowa w I wojnie światowej; po likwidacji w 2001 roku uratowali ją wolontariusze.",
+    "src": "https://pl.wikipedia.org/wiki/Rogów_(powiat_brzeziński)"
+   },
+   {
+    "ic": "coins",
+    "t": "Napad bojowców PPS",
+    "o": "8 listopada 1906 roku Organizacja Bojowa PPS pod dowództwem Józefa Montwiłła-Mireckiego napadła tu na konwój pocztowy.",
+    "src": "https://pl.wikipedia.org/wiki/Rogów_(powiat_brzeziński)"
+   },
+   {
+    "ic": "student",
+    "t": "Kryminolog z Rogowa",
+    "o": "Z Rogowa pochodzi Brunon Hołyst, wybitny prawnik, specjalista od kryminalistyki i kryminologii.",
+    "src": "https://pl.wikipedia.org/wiki/Rogów_(powiat_brzeziński)"
+   }
+  ],
+  "1016072": [
+   {
+    "ic": "buildings",
+    "t": "Urząd w innej wsi",
+    "o": "Oficjalną siedzibą gminy są Rokiciny, ale urząd gminy mieści się we wsi Rokiciny-Kolonia.",
+    "src": "https://pl.wikipedia.org/wiki/Rokiciny_(gmina)"
+   },
+   {
+    "ic": "tree",
+    "t": "Jodły na granicy zasięgu",
+    "o": "Rezerwat Łaznów chroni zbiorowiska leśne z dominacją jodły rosnącej tu na granicy swojego zasięgu.",
+    "src": "https://pl.wikipedia.org/wiki/Rokiciny_(gmina)"
+   }
+  ],
+  "1014072": [
+   {
+    "ic": "flame",
+    "t": "Huta szkła dla Śląska",
+    "o": "W XVIII wieku w Klonowej zbudowano hutę szkła, której wyroby eksportowano m.in. na Śląsk; spłonęła w 1899 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Klonowa_(województwo_łódzkie)"
+   },
+   {
+    "ic": "hammer",
+    "t": "Średniowieczne żelazo",
+    "o": "Przywilej Leszka Czarnego z 1279 roku wskazuje, że w Klonowej wydobywano rudy żelaza.",
+    "src": "https://pl.wikipedia.org/wiki/Klonowa_(województwo_łódzkie)"
+   },
+   {
+    "ic": "wind",
+    "t": "Dwa wiatraki koźlaki",
+    "o": "We wsi stoją dwa nieczynne wiatraki koźlaki z 1877 i 1932 roku oraz drewniane chałupy z XVIII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Klonowa_(województwo_łódzkie)"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Bitwa z kozakami 1863",
+    "o": "27 lutego 1863 roku między Klonową a Kuźnicą Grabowską oddział powstańczy stoczył bitwę z kozakami.",
+    "src": "https://pl.wikipedia.org/wiki/Klonowa_(województwo_łódzkie)"
+   }
+  ],
+  "1008072": [
+   {
+    "ic": "buildings",
+    "t": "Urząd poza gminą",
+    "o": "Urząd Gminy Pabianice nie leży na jej terenie, lecz w sąsiednim mieście Pabianice.",
+    "src": "https://pl.wikipedia.org/wiki/Pabianice_(gmina_wiejska)"
+   }
+  ],
+  "1018052": [
+   {
+    "ic": "stamp",
+    "t": "Układ podpisany przez Jagiełłę",
+    "o": "12 czerwca 1397 roku przy łubnickim młynie zawarto układ na zjeździe książąt śląskich, podpisany osobiście przez Władysława Jagiełłę.",
+    "src": "https://pl.wikipedia.org/wiki/Łubnice_(województwo_łódzkie)"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto, które się nie udało",
+    "o": "Łubnice próbowano lokować jako miasto w XIII wieku i ponownie w 1440 roku, ale wygrała konkurencja Bolesławca.",
+    "src": "https://pl.wikipedia.org/wiki/Łubnice_(województwo_łódzkie)"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z XIV wieku",
+    "o": "Najcenniejszym zabytkiem gminy jest kościół Wniebowzięcia NMP w Łubnicach z XIV wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Łubnice_(gmina_w_województwie_łódzkim)"
+   }
+  ],
+  "1002082": [
+   {
+    "ic": "tree",
+    "t": "Cztery rezerwaty leśne",
+    "o": "Na terenie gminy są cztery rezerwaty, m.in. Dąbrowa Świetlista z bogatą florą i Ostrowy-Bażantarnia.",
+    "src": "https://pl.wikipedia.org/wiki/Nowe_Ostrowy_(gmina)"
+   }
+  ],
+  "1005082": [
+   {
+    "ic": "castle-turret",
+    "t": "Letnia siedziba prymasów",
+    "o": "Łyszkowice były letnią siedzibą prymasów, a prymas Wacław Leszczyński założył tu w XVII wieku ogród włoski z posągami i fontannami.",
+    "src": "https://pl.wikipedia.org/wiki/Łyszkowice_(powiat_łowicki)"
+   },
+   {
+    "ic": "factory",
+    "t": "Od cukrowni do Polfy",
+    "o": "Dawna cukrownia stała się fabryką laktozy, potem zakładami Polfa, a od 2021 roku należy do duńskiej firmy Orifarm.",
+    "src": "https://pl.wikipedia.org/wiki/Łyszkowice_(powiat_łowicki)"
+   },
+   {
+    "ic": "hammer",
+    "t": "Wieś drewnianych łyżek",
+    "o": "Łyszkowice słynęły z wyrobu drewnianych narzędzi i naczyń: soch, bron, talerzy, kubków i łyżek.",
+    "src": "https://pl.wikipedia.org/wiki/Łyszkowice_(powiat_łowicki)"
+   },
+   {
+    "ic": "tree",
+    "t": "Kwaśna buczyna",
+    "o": "Rezerwat Kwaśna Buczyna chroni las bukowo-dębowy.",
+    "src": "https://pl.wikipedia.org/wiki/Łyszkowice_(gmina)"
+   }
+  ],
+  "1014011": [
+   {
+    "ic": "castle-turret",
+    "t": "Stolica księstwa",
+    "o": "W latach 1264–1339 Sieradz był stolicą księstwa sieradzkiego, a potem przez ponad cztery wieki województwa sieradzkiego.",
+    "src": "https://pl.wikipedia.org/wiki/Sieradz"
+   },
+   {
+    "ic": "users-three",
+    "t": "Tu wybrano Kazimierza Jagiellończyka",
+    "o": "W 1445 roku szlachta dokonała w Sieradzu elekcji Kazimierza Jagiellończyka na króla.",
+    "src": "https://pl.wikipedia.org/wiki/Sieradz"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Fryzjer Antoine",
+    "o": "Na cmentarzu spoczywa Antoni Cierplikowski, sławny fryzjer Antoine; jego postać inspiruje pierwszy w Polsce plenerowy festiwal fryzur.",
+    "src": "https://pl.wikipedia.org/wiki/Sieradz"
+   },
+   {
+    "ic": "stamp",
+    "t": "Czerwony lak po Grunwaldzie",
+    "o": "Według historyków po Grunwaldzie Jagiełło dał województwu sieradzkiemu przywilej używania czerwonego laku, zastrzeżonego dla królów i książąt.",
+    "src": "https://pl.wikipedia.org/wiki/Sieradz"
+   }
+  ],
+  "1015013": [
+   {
+    "ic": "flame",
+    "t": "Pierwszy atak gazowy",
+    "o": "31 stycznia 1915 roku pod Bolimowem armia niemiecka po raz pierwszy użyła broni chemicznej, ale w mrozie gaz nie parował.",
+    "src": "https://pl.wikipedia.org/wiki/Bolimów"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto od 2022",
+    "o": "Bolimów stracił prawa miejskie w 1870 roku i odzyskał je w 2022 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Bolimów"
+   }
+  ],
+  "1010012": [
+   {
+    "ic": "paw-print",
+    "t": "Wieś hodowców bydła",
+    "o": "Nazwa Skotniki nad Pilicą pochodzi od średniowiecznych mieszkańców zajmujących się głównie hodowlą bydła.",
+    "src": "https://pl.wikipedia.org/wiki/Skotniki_(powiat_piotrkowski)"
+   }
+  ],
+  "1005032": [
+   {
+    "ic": "map-pin",
+    "t": "Siedziba ze zmienioną nazwą",
+    "o": "Siedziba gminy do 30 grudnia 1999 roku nosiła nazwę Chąśno Drugie.",
+    "src": "https://pl.wikipedia.org/wiki/Chąśno_(gmina)"
+   }
+  ],
+  "1020062": [
+   {
+    "ic": "drop",
+    "t": "Sól pod wsią",
+    "o": "Pod Solcą Wielką odkryto sól kamienną; nazwa wsi pochodzi zapewne od warzelni soli, a rośnie tu roślinność słonolubna.",
+    "src": "https://pl.wikipedia.org/wiki/Solca_Wielka"
+   },
+   {
+    "ic": "wind",
+    "t": "Wiatrak z XVIII wieku",
+    "o": "We wsi stoi zabytkowy wiatrak koźlak z połowy XVIII wieku, nieczynny od 1949 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Solca_Wielka"
+   }
+  ],
+  "1014052": [
+   {
+    "ic": "map-pin",
+    "t": "Dawne miasto na szlaku solnym",
+    "o": "Burzenin był miastem od XIV wieku do 1870 roku i do XVI wieku zarabiał na tranzycie soli.",
+    "src": "https://pl.wikipedia.org/wiki/Burzenin"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Wieś zamieniona w poligon",
+    "o": "W czasie II wojny światowej mieszkańców wysiedlono, bo Niemcy urządzili tu poligon wojsk pancernych.",
+    "src": "https://pl.wikipedia.org/wiki/Burzenin"
+   },
+   {
+    "ic": "shovel",
+    "t": "Złoże Złoczew",
+    "o": "Na terenie gminy leży część złoża węgla brunatnego Złoczew o zasobności ok. 490 mln ton.",
+    "src": "https://pl.wikipedia.org/wiki/Burzenin_(gmina)"
+   }
+  ],
+  "1016103": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Piotra Dunina",
+    "o": "W 1476 roku słynny wódz Piotr Dunin kupił Ujazd z zamkiem za 8 tysięcy florenów i rozbudował warownię.",
+    "src": "https://pl.wikipedia.org/wiki/Ujazd_(powiat_tomaszowski)"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Drugi Ujazd-miasto",
+    "o": "Ujazd odzyskał prawa miejskie 1 stycznia 2023 roku i jest drugim miastem w Polsce o tej nazwie.",
+    "src": "https://pl.wikipedia.org/wiki/Ujazd_(powiat_tomaszowski)"
+   },
+   {
+    "ic": "train",
+    "t": "Kolej z 1885 roku",
+    "o": "W 1885 roku przez Ujazd poprowadzono linię kolejową z Koluszek do Tomaszowa.",
+    "src": "https://pl.wikipedia.org/wiki/Ujazd_(powiat_tomaszowski)"
+   }
+  ],
+  "1007023": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek prymasa",
+    "o": "Zamek w Drzewicy wzniósł w latach 1527–1535 prymas Maciej Drzewicki; to jedna z lepiej zachowanych rezydencji z początku XVI wieku w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Drzewicy"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar od świec",
+    "o": "Według podania zamek spłonął w 1814 roku, bo mieszkające w nim bernardynki nie zgasiły świec po roratach.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Drzewicy"
+   }
+  ],
+  "1010042": [
+   {
+    "ic": "mask-happy",
+    "t": "Aktor z Grabicy",
+    "o": "W Grabicy urodził się Jerzy Block, aktor i reżyser teatralny.",
+    "src": "https://pl.wikipedia.org/wiki/Grabica_(powiat_piotrkowski)"
+   }
+  ],
+  "1011022": [
+   {
+    "ic": "waves",
+    "t": "Nad Jeziorskiem",
+    "o": "Pęczniew leży nad zbiornikiem Jeziorsko, którego część chroni rezerwat ostoi ptactwa wodno-błotnego.",
+    "src": "https://pl.wikipedia.org/wiki/Pęczniew"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z 1761",
+    "o": "We wsi stoi drewniany kościół św. Katarzyny z 1761 roku z tablicą 6 Pułku Strzelców Konnych.",
+    "src": "https://pl.wikipedia.org/wiki/Pęczniew"
+   },
+   {
+    "ic": "shovel",
+    "t": "Gródek zniszczony w 1331",
+    "o": "Archeolodzy odkryli tu cmentarzysko kultury łużyckiej oraz gródek rycerski zniszczony być może przez Krzyżaków w 1331 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Pęczniew"
+   }
+  ],
+  "1015072": [
+   {
+    "ic": "tree",
+    "t": "Bolimowski Park i Rawka",
+    "o": "Na terenie gminy leżą Bolimowski Park Krajobrazowy i rezerwat Rawka.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Kawęczyn_(gmina)"
+   }
+  ],
+  "1012102": [
+   {
+    "ic": "mountains",
+    "t": "Góra Chełmo z grodziskiem",
+    "o": "Rezerwat Góra Chełmo chroni ostaniec z piaskowców z grodziskiem na szczycie.",
+    "src": "https://pl.wikipedia.org/wiki/Masłowice_(gmina)"
+   },
+   {
+    "ic": "users",
+    "t": "Lider Solidarności",
+    "o": "Z Masłowic pochodzą malarka Laura Siemieńska i Aleksander Przygodziński, przywódca częstochowskiej Solidarności.",
+    "src": "https://pl.wikipedia.org/wiki/Masłowice_(powiat_radomszczański)"
+   }
+  ],
+  "1001022": [
+   {
+    "ic": "map-trifold",
+    "t": "Obwarzanek wokół miasta",
+    "o": "Gmina wiejska Bełchatów otacza miasto Bełchatów i składa się z 86 miejscowości w 42 sołectwach.",
+    "src": "https://pl.wikipedia.org/wiki/Bełchatów_(gmina_wiejska)"
+   }
+  ],
+  "1021032": [
+   {
+    "ic": "flame",
+    "t": "Miasto spalone przez Szwedów",
+    "o": "Dmosin był miastem, ale w 1657 roku spłonął w czasie najazdu szwedzkiego i na jego gruzach wyrosła wieś.",
+    "src": "https://pl.wikipedia.org/wiki/Dmosin"
+   },
+   {
+    "ic": "church",
+    "t": "Mariawici w gminie",
+    "o": "W gminie żyją wyznawcy dwóch Kościołów mariawickich z parafią w Woli Cyrusowej Kolonii.",
+    "src": "https://pl.wikipedia.org/wiki/Dmosin_(gmina)"
+   }
+  ],
+  "1020043": [
+   {
+    "ic": "factory",
+    "t": "Skarpetkowo",
+    "o": "Aleksandrów uważany jest za kolebkę polskiego przemysłu pończoszniczego i bywa nazywany Skarpetkowem.",
+    "src": "https://pl.wikipedia.org/wiki/Aleksandrów_Łódzki"
+   },
+   {
+    "ic": "users",
+    "t": "Nazwa na cześć cara",
+    "o": "Założyciel Rafał Bratoszewski nazwał miasto na cześć cara Aleksandra I, co pomogło zdobyć prawa miejskie w 1822 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Aleksandrów_Łódzki"
+   },
+   {
+    "ic": "tram",
+    "t": "Tramwaj do Łodzi",
+    "o": "W 1910 roku Aleksandrów uzyskał elektryczne połączenie tramwajowe z Łodzią, zlikwidowane po 1991 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Aleksandrów_Łódzki"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Kolebka Smolarka",
+    "o": "Wychowankiem dawnego klubu AKS Włókniarz był reprezentant Polski Włodzimierz Smolarek.",
+    "src": "https://pl.wikipedia.org/wiki/Aleksandrów_Łódzki"
+   }
+  ],
+  "1019011": [
+   {
+    "ic": "church",
+    "t": "Sanktuarium Kolbego",
+    "o": "W mieście jest sanktuarium św. Maksymiliana Kolbego i zabytkowy drewniany dom tkacki Kolbego przy ulicy jego imienia.",
+    "src": "https://pl.wikipedia.org/wiki/Zduńska_Wola"
+   },
+   {
+    "ic": "train",
+    "t": "Węzeł magistrali węglowej",
+    "o": "W 1930 roku w Karsznicach powstała osada kolejarska dla linii ze Śląska do Gdyni; stała się jednym z największych węzłów w kraju.",
+    "src": "https://pl.wikipedia.org/wiki/Zduńska_Wola"
+   },
+   {
+    "ic": "tree",
+    "t": "Wiąz-olbrzym",
+    "o": "W parku przy Dworku Złotnickich rośnie wiąz polny o obwodzie 590 cm, jeden z najokazalszych w kraju.",
+    "src": "https://pl.wikipedia.org/wiki/Zduńska_Wola"
+   }
+  ],
+  "1020031": [
+   {
+    "ic": "tram",
+    "t": "Najdłuższa linia tramwajowa",
+    "o": "W latach 1922–2018 przez Zgierz biegła najdłuższa linia tramwajowa w Polsce, z Łodzi do Ozorkowa.",
+    "src": "https://pl.wikipedia.org/wiki/Zgierz"
+   },
+   {
+    "ic": "users-three",
+    "t": "Umowa zgierska",
+    "o": "30 marca 1821 roku zawarto umowę zgierską o osiedleniu się w mieście 300 zagranicznych sukienników.",
+    "src": "https://pl.wikipedia.org/wiki/Zgierz"
+   },
+   {
+    "ic": "clock",
+    "t": "Jedno z najstarszych w regionie",
+    "o": "Zgierz uzyskał prawa miejskie przed 1288 rokiem i należy do najstarszych miast regionu.",
+    "src": "https://pl.wikipedia.org/wiki/Zgierz"
+   }
+  ],
+  "1018022": [
+   {
+    "ic": "sparkle",
+    "t": "Czas za stary",
+    "o": "Pochodzenie nazwy jest niejasne; legenda wywodzi ją od słów czas za stary, inna wersja od czeskich robotników drogowych.",
+    "src": "https://pl.wikipedia.org/wiki/Czastary"
+   },
+   {
+    "ic": "train",
+    "t": "Akcja w pociągu",
+    "o": "W lutym 1946 roku oddział NSZ opanował na stacji w Józefowie pociąg z żołnierzami Armii Czerwonej.",
+    "src": "https://pl.wikipedia.org/wiki/Czastary"
+   },
+   {
+    "ic": "tree",
+    "t": "Dąb Wolności",
+    "o": "W 1928 roku, w 10. rocznicę odzyskania niepodległości, posadzono we wsi Dąb Wolności.",
+    "src": "https://pl.wikipedia.org/wiki/Czastary"
+   }
+  ],
+  "1001011": [
+   {
+    "ic": "lightning",
+    "t": "Energetyczne serce Polski",
+    "o": "Ok. 10 km od miasta leży największe w Polsce zagłębie paliwowo-energetyczne: kopalnia i elektrownia Bełchatów.",
+    "src": "https://pl.wikipedia.org/wiki/Bełchatów"
+   },
+   {
+    "ic": "shovel",
+    "t": "Miliardowa tona węgla",
+    "o": "W 2013 roku koparka K-41 wydobyła miliardową tonę węgla z kopalni Bełchatów, jednej z największych odkrywek Europy.",
+    "src": "https://pl.wikipedia.org/wiki/Kopalnia_Węgla_Brunatnego_„Bełchatów”"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Festiwal Nakręceni",
+    "o": "W mieście odbywa się Festiwal Filmów Niepoważnych Nakręceni, od 2007 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Bełchatów"
+   }
+  ],
+  "1004011": [
+   {
+    "ic": "mask-happy",
+    "t": "Diabeł Boruta",
+    "o": "Z Łęczycą związana jest legenda o diable Borucie.",
+    "src": "https://pl.wikipedia.org/wiki/Łęczyca"
+   },
+   {
+    "ic": "books",
+    "t": "Dziadek Leśmiana i Brzechwy",
+    "o": "W 1815 roku urodził się tu Bernard Lessmann, wydawca i dziadek Bolesława Leśmiana oraz Jana Brzechwy.",
+    "src": "https://pl.wikipedia.org/wiki/Łęczyca"
+   },
+   {
+    "ic": "bank",
+    "t": "Stolica księstwa",
+    "o": "Od XI do XIV wieku Łęczyca była stolicą księstwa łęczyckiego, a potem województwa łęczyckiego.",
+    "src": "https://pl.wikipedia.org/wiki/Łęczyca"
+   }
+  ],
+  "1009043": [
+   {
+    "ic": "paw-print",
+    "t": "Legenda o olbrzymim pająku",
+    "o": "Według podań miasto terroryzował olbrzymi pająk, którego mieszkańcy musieli żywić; stoi tu pomnik pająka.",
+    "src": "https://pl.wikipedia.org/wiki/Pajęczno"
+   },
+   {
+    "ic": "book-open",
+    "t": "Grób Marcina Bielskiego",
+    "o": "W 1575 roku w podziemiach kościoła pochowano kronikarza Marcina Bielskiego, autora Kroniki wszytkiego świata.",
+    "src": "https://pl.wikipedia.org/wiki/Pajęczno"
+   },
+   {
+    "ic": "clock",
+    "t": "Jedno z najstarszych miast",
+    "o": "Kronika Ortlieba już w 1276 roku wymienia Pajęczno jako miasto.",
+    "src": "https://pl.wikipedia.org/wiki/Pajęczno"
+   }
+  ],
+  "1017042": [
+   {
+    "ic": "book-open",
+    "t": "Podręcznik z Mokrska",
+    "o": "W 1732 roku w Mokrsku wydano zbiór konstytucji sejmowych, który w szkołach pijarskich służył za podręcznik historii Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Mokrsko"
+   },
+   {
+    "ic": "church",
+    "t": "Wieża na 31 metrów",
+    "o": "Kościół św. Stanisława sprzed 1520 roku ma barokową wieżę wysoką na 31 metrów.",
+    "src": "https://pl.wikipedia.org/wiki/Mokrsko"
+   }
+  ],
+  "1016112": [
+   {
+    "ic": "waves",
+    "t": "Rezerwat Rawka",
+    "o": "Na terenie gminy częściowo leży rezerwat Rawka chroniący koryto rzeki z rozgałęzieniami.",
+    "src": "https://pl.wikipedia.org/wiki/Żelechlinek_(gmina)"
+   },
+   {
+    "ic": "church",
+    "t": "Parafia z XIV wieku",
+    "o": "W XIV wieku utworzono w Żelechlinku parafię św. Bartłomieja.",
+    "src": "https://pl.wikipedia.org/wiki/Żelechlinek"
+   }
+  ],
+  "1002102": [
+   {
+    "ic": "church",
+    "t": "Parafia od 1389",
+    "o": "Rzymskokatolicka parafia Świętej Trójcy działa w Strzelcach od 1389 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Strzelce_(powiat_kutnowski)"
+   },
+   {
+    "ic": "car",
+    "t": "Przy autostradzie A1",
+    "o": "3 km od Strzelec, w Sójkach, jest węzeł Kutno-Północ na autostradzie A1.",
+    "src": "https://pl.wikipedia.org/wiki/Strzelce_(powiat_kutnowski)"
+   }
+  ],
+  "1002092": [
+   {
+    "ic": "castle-turret",
+    "t": "Gotycki zamek na wyspie",
+    "o": "Zamek wyrósł z rycerskiej wieży na sztucznej wyspie na Słudwi; ceglaną budowlę wzniósł w latach 1434–1449 biskup Władysław Oporowski.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Oporowie"
+   },
+   {
+    "ic": "bank",
+    "t": "Dziś muzeum",
+    "o": "Zamek w Oporowie od 2007 roku jest wpisany do Państwowego Rejestru Muzeów.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Oporowie"
+   }
+  ],
+  "1012142": [
+   {
+    "ic": "map-pin",
+    "t": "Miasto do 1760",
+    "o": "Żytno było osadą miejską od XV wieku i utraciło prawa miejskie w 1760 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Żytno"
+   },
+   {
+    "ic": "hammer",
+    "t": "Średniowieczne hutnictwo",
+    "o": "Z XIV wieku pochodzą pierwsze wzmianki o przetwórstwie rud metali w Żytnie.",
+    "src": "https://pl.wikipedia.org/wiki/Żytno"
+   },
+   {
+    "ic": "leaf",
+    "t": "Torfowisko Sowin",
+    "o": "W gminie są rezerwaty Dębowiec, Liczydło Górskie i Torfowisko Sowin z borem bagiennym.",
+    "src": "https://pl.wikipedia.org/wiki/Żytno_(gmina)"
+   }
+  ],
+  "1002043": [
+   {
+    "ic": "train",
+    "t": "Krośniewicka wąskotorówka",
+    "o": "W 1915 roku zbudowano tu kolejkę wąskotorową; do dziś działa stacja Krośniewickich Kolei Dojazdowych.",
+    "src": "https://pl.wikipedia.org/wiki/Krośniewice"
+   },
+   {
+    "ic": "car",
+    "t": "Koniec słynnych korków",
+    "o": "Krośniewice słynęły z zatorów na skrzyżowaniu krajowych jedynki i dwójki, aż w 2009 roku otwarto obwodnicę.",
+    "src": "https://pl.wikipedia.org/wiki/Krośniewice"
+   },
+   {
+    "ic": "church",
+    "t": "Mariawici w Krośniewicach",
+    "o": "W 1906 roku zawiązała się tu parafia mariawicka.",
+    "src": "https://pl.wikipedia.org/wiki/Krośniewice"
+   }
+  ],
+  "1018043": [
+   {
+    "ic": "calendar-dots",
+    "t": "Bitwa kosynierów 1863",
+    "o": "15 czerwca 1863 roku pod Lututowem ok. 250 powstańców, głównie z kosami, zostało rozbitych przez 1630 Rosjan.",
+    "src": "https://pl.wikipedia.org/wiki/Lututów"
+   },
+   {
+    "ic": "student",
+    "t": "Szkoła rolnicza dla chłopów",
+    "o": "Alojzy Prosper Biernacki, późniejszy minister skarbu, założył w Lututowie szkołę rolniczą dla młodzieży chłopskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Lututów"
+   }
+  ],
+  "1014093": [
+   {
+    "ic": "stamp",
+    "t": "Statut warcki",
+    "o": "28 października 1423 roku Władysław Jagiełło wydał w Warcie tzw. statut warcki.",
+    "src": "https://pl.wikipedia.org/wiki/Warta_(miasto)"
+   },
+   {
+    "ic": "church",
+    "t": "Bernardyni od 1467",
+    "o": "Klasztor Bernardynów założony w 1467 roku działa w Warcie do dziś.",
+    "src": "https://pl.wikipedia.org/wiki/Warta_(miasto)"
+   },
+   {
+    "ic": "flame",
+    "t": "Spalona przez Krzyżaków",
+    "o": "W 1331 roku Warta została doszczętnie spalona przez wyprawę krzyżacką.",
+    "src": "https://pl.wikipedia.org/wiki/Warta_(miasto)"
+   }
+  ],
+  "1008021": [
+   {
+    "ic": "sparkle",
+    "t": "Szpetna księżna Pabianka",
+    "o": "Legenda mówi o brzydkiej księżnej Pabiance, która chodziła do kościoła podziemnym przejściem z zamku.",
+    "src": "https://pl.wikipedia.org/wiki/Pabianice"
+   },
+   {
+    "ic": "factory",
+    "t": "Krusche-Ender",
+    "o": "Zakłady włókiennicze Krusche-Ender zatrudniały pod koniec XIX wieku 4000 robotników.",
+    "src": "https://pl.wikipedia.org/wiki/Pabianice"
+   },
+   {
+    "ic": "factory",
+    "t": "Miasto wielu przemysłów",
+    "o": "Po wojnie Pabianice, tuż po Gliwicach, miały najwięcej różnych gałęzi przemysłu w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Pabianice"
+   }
   ]
  }
 }
