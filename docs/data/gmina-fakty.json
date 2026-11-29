@@ -14962,6 +14962,813 @@
     "src": "https://pl.wikipedia.org/wiki/Kruszwica",
     "kat": "gospodarka"
    }
+  ],
+  "0601042": [
+   {
+    "ic": "sparkle",
+    "t": "Meteoryt nazwany od gminy",
+    "o": "W lutym 2025 w gminie Drelów znaleziono pierwszy odłamek bolidu, a chondryt nazwano na cześć gminy: meteoryt Drelów.",
+    "src": "https://pl.wikipedia.org/wiki/Drelów_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "tree",
+    "t": "Rezerwaty Liski i Omelno",
+    "o": "Na terenie gminy chronione są dwa rezerwaty: Liski z lasem o charakterze naturalnym i Omelno z naturalnym lasem lipowym.",
+    "src": "https://pl.wikipedia.org/wiki/Drelów_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0601053": [
+   {
+    "ic": "paw-print",
+    "t": "Najstarsza państwowa stadnina koni",
+    "o": "Stadnina Koni Janów Podlaski, założona w 1817 roku, to najstarsza państwowa stadnina w Polsce, słynąca z koni czystej krwi arabskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Janów_Podlaski",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto trzy razy bez praw miejskich",
+    "o": "Janów Podlaski miał prawa miejskie od 1465 roku, tracił je i odzyskiwał, a po raz ostatni odzyskał 1 stycznia 2026.",
+    "src": "https://pl.wikipedia.org/wiki/Janów_Podlaski",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od biskupa Jana",
+    "o": "W 1465 roku Porchów dostał prawa miejskie i od imienia biskupa Jana Łosowicza przyjął nazwę Janów Biskupi.",
+    "src": "https://pl.wikipedia.org/wiki/Janów_Podlaski",
+    "kat": "legenda"
+   }
+  ],
+  "0601152": [
+   {
+    "ic": "map-pin",
+    "t": "Dawna gmina Romanów",
+    "o": "Gmina Sosnówka do 1954 roku nazywała się gmina Romanów, a w 1795 roku trafiła pod zabór austriacki w cyrkule bialskim.",
+    "src": "https://pl.wikipedia.org/wiki/Sosnówka_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "0601172": [
+   {
+    "ic": "sparkle",
+    "t": "Koniec walk WiN z UPA",
+    "o": "W chacie w Tucznej 27 października 1945 roku zawarto porozumienie WiN i UPA, które zakończyło walki na Podlasiu.",
+    "src": "https://pl.wikipedia.org/wiki/Tuczna",
+    "kat": "historia"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Generał z Tucznej",
+    "o": "W Tucznej urodził się Ryszard Olszewski, generał broni pilot i dowódca Sił Powietrznych RP.",
+    "src": "https://pl.wikipedia.org/wiki/Tuczna",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "hammer",
+    "t": "Konstruktor z Tucznej",
+    "o": "Z Tucznej pochodzi Stanisław Hempel, inżynier i projektant nowatorskich konstrukcji drewnianych, stalowych i betonowych.",
+    "src": "https://pl.wikipedia.org/wiki/Tuczna",
+    "kat": "ludzie"
+   }
+  ],
+  "0607083": [
+   {
+    "ic": "stamp",
+    "t": "Miasto z sejmikami ziemi lubelskiej",
+    "o": "Urzędów lokowano w 1405 roku, a od 1474 był siedzibą władz rozległego powiatu i miejscem sejmików ziemi lubelskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Urzędów",
+    "kat": "historia"
+   },
+   {
+    "ic": "book-open",
+    "t": "Wójtostwo Mikołaja Reja",
+    "o": "W 1548 roku wójtostwo urzędowskie otrzymał Mikołaj Rej.",
+    "src": "https://pl.wikipedia.org/wiki/Urzędów",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "63 studentów w Krakowie",
+    "o": "W latach 1550-1625 Urzędów rozwijał się tak, że kształciło się z niego 63 studentów Akademii Krakowskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Urzędów",
+    "kat": "historia"
+   }
+  ],
+  "0602073": [
+   {
+    "ic": "books",
+    "t": "Drukarnia ksiąg hebrajskich",
+    "o": "Od 1820 roku do lat 50. XIX wieku w Józefowie działała znana w całym kraju drukarnia ksiąg hebrajskich rodziny Waxów.",
+    "src": "https://pl.wikipedia.org/wiki/Józefów_(powiat_biłgorajski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od imienia ordynata",
+    "o": "Miasto założył w 1725 roku ordynat Tomasz Józef Zamoyski, a nazwa pochodzi od jego drugiego imienia.",
+    "src": "https://pl.wikipedia.org/wiki/Józefów_(powiat_biłgorajski)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Bitwa i grób poety",
+    "o": "W bitwie pod Józefowem 24 kwietnia 1863 roku zginął poeta Mieczysław Romanowski, pochowany na miejscowym cmentarzu.",
+    "src": "https://pl.wikipedia.org/wiki/Józefów_(powiat_biłgorajski)",
+    "kat": "historia"
+   }
+  ],
+  "0602123": [
+   {
+    "ic": "map-trifold",
+    "t": "Jeden z największych rynków w Polsce",
+    "o": "Rynek Tarnogrodu ma około 4 ha, czyli mniej więcej tyle co krakowski.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnogród",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Stolica Teatrów Wsi Polskiej",
+    "o": "Dzięki sejmikom teatralnym odbywającym się od 1975 roku Tarnogród nazywany jest Stolicą Teatrów Wsi Polskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnogród",
+    "kat": "kultura"
+   },
+   {
+    "ic": "buildings",
+    "t": "Siódme miasto Królestwa Polskiego",
+    "o": "W 1816 roku Tarnogród zajmował siódme miejsce wśród 481 miast Królestwa Polskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnogród",
+    "kat": "historia"
+   }
+  ],
+  "0602132": [
+   {
+    "ic": "sparkle",
+    "t": "Wieś nazwana od hrabiny",
+    "o": "Nazwa Tereszpola pochodzi od imienia Teresy Anieli z Michowskich, żony ordynata Tomasza Antoniego Zamoyskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Tereszpol-Zaorenda",
+    "kat": "legenda"
+   },
+   {
+    "ic": "tree",
+    "t": "Wieś w Puszczy Solskiej",
+    "o": "Tereszpol to trzy wsie ciągnące się ponad 5 km wśród lasów Puszczy Solskiej, założone w XVII wieku przez ordynatów zamojskich.",
+    "src": "https://pl.wikipedia.org/wiki/Tereszpol-Zaorenda",
+    "kat": "natura"
+   }
+  ],
+  "0603092": [
+   {
+    "ic": "factory",
+    "t": "Wieś wyrosła z huty szkła",
+    "o": "Nazwę Ruda-Huta nadano w 1921 roku od huty szkła, która działała tu od połowy XIX wieku do zamknięcia w 1929 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Ruda-Huta",
+    "kat": "gospodarka"
+   }
+  ],
+  "0603042": [
+   {
+    "ic": "book-open",
+    "t": "Poseł mongolski w Dorohusku",
+    "o": "Kronika halicka pod 1250 rokiem wspomina o przybyciu posła mongolskiego do książąt przebywających w Dorohowsku.",
+    "src": "https://pl.wikipedia.org/wiki/Dorohusk",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Patron braci polskich",
+    "o": "Około 1550 roku w Dorohusku urodził się Paweł Orzechowski, wojski krasnostawski i patron braci polskich.",
+    "src": "https://pl.wikipedia.org/wiki/Dorohusk",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "train",
+    "t": "Przejście graniczne nad Bugiem",
+    "o": "Dorohusk leży przy granicy z Ukrainą na Bugu i ma drogowe oraz kolejowe przejście graniczne Dorohusk-Jagodzin.",
+    "src": "https://pl.wikipedia.org/wiki/Dorohusk",
+    "kat": "transport"
+   }
+  ],
+  "0604042": [
+   {
+    "ic": "map-pin",
+    "t": "Najdalej na wschód wysunięte miasto",
+    "o": "Hrubieszów jest najdalej na wschód wysuniętym miastem Polski, około 5 km od Bugu.",
+    "src": "https://pl.wikipedia.org/wiki/Hrubieszów",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "users-three",
+    "t": "Pierwsza przedspółdzielnia w Europie",
+    "o": "Stanisław Staszic założył w 1816 roku Towarzystwo Rolnicze Hrubieszowskie, uznawane za pierwszą w Europie organizację przedspółdzielczą.",
+    "src": "https://pl.wikipedia.org/wiki/Hrubieszów",
+    "kat": "historia"
+   },
+   {
+    "ic": "book-open",
+    "t": "Tu urodził się Bolesław Prus",
+    "o": "W Hrubieszowie 20 sierpnia 1847 roku urodził się pisarz Bolesław Prus.",
+    "src": "https://pl.wikipedia.org/wiki/Hrubieszów",
+    "kat": "ludzie"
+   }
+  ],
+  "0606011": [
+   {
+    "ic": "sparkle",
+    "t": "Dwa karpie w herbie",
+    "o": "Herb Krasnegostawu przedstawia dwa karpie, choć wcześniejsze pieczęcie mogły wyobrażać jesiotry.",
+    "src": "https://pl.wikipedia.org/wiki/Krasnystaw",
+    "kat": "historia"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Chmielaki Krasnostawskie",
+    "o": "Od 1971 roku w mieście odbywa się Ogólnopolskie Święto Chmielarzy i Piwowarów, czyli Chmielaki Krasnostawskie.",
+    "src": "https://pl.wikipedia.org/wiki/Krasnystaw",
+    "kat": "kultura"
+   },
+   {
+    "ic": "books",
+    "t": "Muzeum w kolegium jezuickim",
+    "o": "Barokowe kolegium jezuickie z 1720 roku mieści dziś Muzeum Regionalne i bibliotekę.",
+    "src": "https://pl.wikipedia.org/wiki/Krasnystaw",
+    "kat": "zabytki"
+   }
+  ],
+  "0604062": [
+   {
+    "ic": "church",
+    "t": "Neogotycki kościół i pałac Bielskich",
+    "o": "W Trzeszczanach Pierwszych stoją neogotycki kościół z początku XX wieku i zespół pałacowo-parkowy dziedziców Bielskich.",
+    "src": "https://pl.wikipedia.org/wiki/Trzeszczany_Pierwsze",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Cmentarz z pomnikiem z 1765 roku",
+    "o": "Na zabytkowym cmentarzu w Trzeszczanach najstarszy pomnik pochodzi z 1765 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Trzeszczany_Pierwsze",
+    "kat": "zabytki"
+   }
+  ],
+  "0605042": [
+   {
+    "ic": "sparkle",
+    "t": "Najbardziej przeciw Unii",
+    "o": "W referendum akcesyjnym w 2003 roku gmina Godziszów miała najwyższy w Polsce odsetek głosów przeciw integracji: 88 procent.",
+    "src": "https://pl.wikipedia.org/wiki/Godziszów_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Największa wieś powiatu",
+    "o": "Godziszów był największą wsią powiatu janowskiego i jedną z 20 największych wsi w województwie lubelskim.",
+    "src": "https://pl.wikipedia.org/wiki/Godziszów_(województwo_lubelskie)",
+    "kat": "gospodarka"
+   }
+  ],
+  "0605022": [
+   {
+    "ic": "stamp",
+    "t": "Gmina z 1377 roku",
+    "o": "Gmina Chrzanów powstała według Wikipedii w 1377 roku, w 1977 ją zlikwidowano, a reaktywowano po usilnych staraniach 1 października 1982.",
+    "src": "https://pl.wikipedia.org/wiki/Chrzanów_(gmina_w_województwie_lubelskim)",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Wieś najbardziej przeciw Unii",
+    "o": "W referendum w 2003 roku miejscowością o największym w Polsce udziale głosów na nie okazał się Chrzanów.",
+    "src": "https://pl.wikipedia.org/wiki/Godziszów_(województwo_lubelskie)",
+    "kat": "historia"
+   }
+  ],
+  "0606062": [
+   {
+    "ic": "stamp",
+    "t": "Najmniejsze miasteczko powiatu",
+    "o": "Kraśniczyn miał lokację miejską przed 1500 rokiem i w 1564 był najmniejszym miasteczkiem powiatu krasnostawskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Kraśniczyn",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Modrzewie i punkt widokowy",
+    "o": "W lesie koło wsi rosną modrzewie o obwodzie pnia 240-375 cm, uznane za pomniki przyrody, a w pobliżu jest punkt widokowy na 282 m n.p.m.",
+    "src": "https://pl.wikipedia.org/wiki/Kraśniczyn",
+    "kat": "natura"
+   }
+  ],
+  "0617033": [
+   {
+    "ic": "church",
+    "t": "Ariański zbór ze słynnym pastorem",
+    "o": "W latach 1573-1642 w Piaskach działał zbór ariański, którego pastorem był słynny Marcin Krowicki.",
+    "src": "https://pl.wikipedia.org/wiki/Piaski_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "cooking-pot",
+    "t": "Flaki piaseckie",
+    "o": "Piaski znane są z flaków piaseckich, czyli specjalnego przepisu na flaki podawanego w kilku restauracjach.",
+    "src": "https://pl.wikipedia.org/wiki/Piaski_(miasto)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Targi końskie",
+    "o": "Do lat 80. XX wieku w Piaskach odbywały się znane w całym regionie cotygodniowe targi końskie.",
+    "src": "https://pl.wikipedia.org/wiki/Piaski_(miasto)",
+    "kat": "gospodarka"
+   }
+  ],
+  "0617022": [
+   {
+    "ic": "church",
+    "t": "Kościół z opoki z 1730 roku",
+    "o": "Po pożarze drewnianego kościoła w 1726 roku właściciel Jacek Stoiński zbudował w Mełgwi murowaną świątynię z opoki, ukończoną w 1730.",
+    "src": "https://pl.wikipedia.org/wiki/Mełgiew",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Rulikowskich w Podzamczu",
+    "o": "Dwór i pałac Rulikowskich w Podzamczu we wrześniu 1939 zajęło niemieckie wojsko, a rodzina ostatnich właścicieli wyjechała w 1944 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Mełgiew",
+    "kat": "zabytki"
+   }
+  ],
+  "0618132": [
+   {
+    "ic": "train",
+    "t": "Kolejka dojazdowa w Ulhówku",
+    "o": "W Ulhówku od 1925 do 1985 roku działał przystanek Hrubieszowskiej Kolei Dojazdowej, zamkniętej i rozebranej.",
+    "src": "https://pl.wikipedia.org/wiki/Ulhówek",
+    "kat": "transport"
+   },
+   {
+    "ic": "church",
+    "t": "Cerkiew znana od 1472 roku",
+    "o": "Pierwsza wzmianka o cerkwi w Ulhówku pochodzi z 1472 roku, a ostatnią, XVIII-wieczną cerkiew w 1964 roku przeniesiono.",
+    "src": "https://pl.wikipedia.org/wiki/Ulhówek",
+    "kat": "zabytki"
+   }
+  ],
+  "0619082": [
+   {
+    "ic": "tree",
+    "t": "Najrzadziej zaludniona gmina Lubelszczyzny",
+    "o": "Gmina Wyryki ma tylko 13 osób na km2, czyli najmniej w województwie lubelskim, a lasy zajmują 54 procent powierzchni.",
+    "src": "https://pl.wikipedia.org/wiki/Wyryki_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Dron nad Wyrykami",
+    "o": "10 września 2025 jeden z obiektów, które wtargnęły nad Polskę, uderzył w dom w Wyrykach-Woli.",
+    "src": "https://pl.wikipedia.org/wiki/Wyryki_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "0610012": [
+   {
+    "ic": "church",
+    "t": "Dawna cerkiew z XV wieku",
+    "o": "W Cycowie przed 1473 rokiem stanęła prawosławna cerkiew, a obecny kościół to dawna cerkiew unicka św. Michała Archanioła z lat 1860-1870.",
+    "src": "https://pl.wikipedia.org/wiki/Cyców",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Bitwa pod Cycowem",
+    "o": "W dniach 15-16 sierpnia 1920 roku podczas wojny polsko-bolszewickiej w okolicy odbyła się bitwa pod Cycowem.",
+    "src": "https://pl.wikipedia.org/wiki/Cyców",
+    "kat": "historia"
+   }
+  ],
+  "0611062": [
+   {
+    "ic": "sparkle",
+    "t": "Epizod bitwy pod Kockiem",
+    "o": "W październiku 1939 roku Serokomla została znacznie zniszczona w jednym z epizodów bitwy pod Kockiem.",
+    "src": "https://pl.wikipedia.org/wiki/Serokomla",
+    "kat": "historia"
+   }
+  ],
+  "0661011": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Podlaska Wytwórnia Samolotów",
+    "o": "W okresie międzywojennym Biała Podlaska słynęła przede wszystkim z Podlaskiej Wytwórni Samolotów (PWS).",
+    "src": "https://pl.wikipedia.org/wiki/Biała_Podlaska",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Wirtuoz skrzypiec z Białej",
+    "o": "W Białej Podlaskiej w 1778 roku urodził się światowej sławy czarnoskóry skrzypek George Bridgetower.",
+    "src": "https://pl.wikipedia.org/wiki/Biała_Podlaska",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "users",
+    "t": "Błogosławiony Honorat Koźmiński",
+    "o": "W 1829 roku w Białej urodził się bł. Honorat Koźmiński, kapucyn i założyciel zgromadzeń honorackich.",
+    "src": "https://pl.wikipedia.org/wiki/Biała_Podlaska",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "bank",
+    "t": "Austeria z 1777 roku",
+    "o": "W mieście stoi austeria z 1777 roku, najstarszy dom zajezdny w Białej Podlaskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Biała_Podlaska",
+    "kat": "zabytki"
+   }
+  ],
+  "0619011": [
+   {
+    "ic": "castle-turret",
+    "t": "Śmierć Franciszka Ksawerego Pułaskiego",
+    "o": "W bitwie 14-15 września 1769 roku w odwrocie z Włodawy poległ Franciszek Ksawery Pułaski, śpieszący z pomocą bratu Kazimierzowi.",
+    "src": "https://pl.wikipedia.org/wiki/Włodawa",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Barokowy kościół projektu Fontany",
+    "o": "Kościół św. Ludwika z lat 1739-1752 zaprojektował włoski architekt Paweł Fontana, a obok stoi klasztor paulinów.",
+    "src": "https://pl.wikipedia.org/wiki/Włodawa",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "books",
+    "t": "Muzeum w dawnych synagogach",
+    "o": "Muzeum Zespół Synagogalny we Włodawie powstało w 1981 roku w dawnych synagogach miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Włodawa",
+    "kat": "kultura"
+   },
+   {
+    "ic": "book-open",
+    "t": "Włodawa w kronice z 1242 roku",
+    "o": "Włodawę wymienia w 1242 roku Kronika Halicko-Wołyńska jako jeden z grodów księstwa halicko-wołyńskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Włodawa",
+    "kat": "historia"
+   }
+  ],
+  "0611052": [
+   {
+    "ic": "castle-turret",
+    "t": "Templariusze w Łukowie",
+    "o": "W połowie XIII wieku Bolesław Wstydliwy osadził w Łukowie templariuszy i wystarał się o misyjne biskupstwo, wymienione w bulli z 1257 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Łuków",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od łuku",
+    "o": "Nazwa Łuków pojawia się po raz pierwszy w dokumencie z 1233 roku i pochodzi od słowiańskiego rdzenia łuk.",
+    "src": "https://pl.wikipedia.org/wiki/Łuków",
+    "kat": "legenda"
+   },
+   {
+    "ic": "train",
+    "t": "Węzeł kolejowy i przemysł obuwniczy",
+    "o": "Łuków to węzeł kolejowy ze stacją węzłową, znany z przemysłu obuwniczego, mięsnego i spożywczego.",
+    "src": "https://pl.wikipedia.org/wiki/Łuków",
+    "kat": "transport"
+   }
+  ],
+  "0614103": [
+   {
+    "ic": "book-open",
+    "t": "Wzmianka z 1027 roku",
+    "o": "Wąwolnica uchodzi za jedną z najstarszych osad Małopolski, a jej wiek potwierdza rękopis z 1027 roku z klasztoru na Świętym Krzyżu.",
+    "src": "https://pl.wikipedia.org/wiki/Wąwolnica",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto o nazwie Königsberg",
+    "o": "Przed 1370 rokiem Wąwolnica dostała prawa miejskie, a na najstarszej pieczęci miejskiej jej nazwa brzmiała Königsberg.",
+    "src": "https://pl.wikipedia.org/wiki/Wąwolnica",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Kult Matki Boskiej Kębelskiej",
+    "o": "W Wąwolnicy datuje się początek kultu Matki Boskiej Kębelskiej, a przy kościele stoi kaplica Matki Bożej Kębelskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Wąwolnica",
+    "kat": "zabytki"
+   }
+  ],
+  "0614072": [
+   {
+    "ic": "castle-turret",
+    "t": "Miasto Firlejów",
+    "o": "Markuszów od 1317 roku należał do rodu, który przyjął nazwisko Firlej, a około 1550 roku uzyskał prawa miejskie.",
+    "src": "https://pl.wikipedia.org/wiki/Markuszów",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Miasteczko pełne Żydów",
+    "o": "W 1827 roku mieszkańcy żydowscy stanowili 42,5 procent ludności Markuszowa, a pierwsza wzmianka o nich pochodzi z 1630 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Markuszów",
+    "kat": "historia"
+   }
+  ],
+  "0607062": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Przedwojenne lotnisko",
+    "o": "Przed II wojną światową w Szastarce istniało polskie lotnisko, spalone, by nie wpadło w ręce Niemców.",
+    "src": "https://pl.wikipedia.org/wiki/Szastarka",
+    "kat": "transport"
+   },
+   {
+    "ic": "train",
+    "t": "Atak na stację kolejową",
+    "o": "14 września 1942 roku oddział Gwardii Ludowej pod dowództwem Grzegorza Korczyńskiego zaatakował stację kolejową w Szastarce.",
+    "src": "https://pl.wikipedia.org/wiki/Szastarka",
+    "kat": "historia"
+   }
+  ],
+  "0620112": [
+   {
+    "ic": "sparkle",
+    "t": "Stary Zamość starszy niż Zamość",
+    "o": "Wieś wspominana od XIV wieku jako Zamoście zaczęła być nazywana Starym Zamościem dopiero po założeniu Zamościa.",
+    "src": "https://pl.wikipedia.org/wiki/Stary_Zamość",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z 1592 roku",
+    "o": "W Starym Zamościu stoi wpisany do rejestru zabytków kościół Wniebowzięcia NMP z 1592 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Stary_Zamość",
+    "kat": "zabytki"
+   }
+  ],
+  "0611112": [
+   {
+    "ic": "map-pin",
+    "t": "Wsie Głupianki i Zawaliny",
+    "o": "W gminie leżą wsie o nietypowych nazwach Głupianki i Zawaliny, a sama gmina powstała z dawnych gmin Jarczew i Mysłów.",
+    "src": "https://pl.wikipedia.org/wiki/Wola_Mysłowska_(gmina)",
+    "kat": "kultura"
+   }
+  ],
+  "0608092": [
+   {
+    "ic": "sparkle",
+    "t": "Kopalnia bursztynu pod Niedźwiadą",
+    "o": "W 2019 roku koło wsi uruchomiono odkrywkową kopalnię, która z głębokości poniżej 15 m wydobywa glaukonit i bursztyn (sukcynit).",
+    "src": "https://pl.wikipedia.org/wiki/Niedźwiada_(województwo_lubelskie)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "leaf",
+    "t": "Bursztyn w Lubelskiem",
+    "o": "Największym bogactwem naturalnym gminy Niedźwiada są złoża bursztynu i glaukonitu w jej zachodniej części.",
+    "src": "https://pl.wikipedia.org/wiki/Niedźwiada_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "0607011": [
+   {
+    "ic": "buildings",
+    "t": "Dwa miasta w jednym",
+    "o": "W 1975 roku połączono Kraśnik Lubelski i Kraśnik Fabryczny oraz wsie Piaski i Budzyń w jedno miasto.",
+    "src": "https://pl.wikipedia.org/wiki/Kraśnik",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Fabryka Łożysk Tocznych",
+    "o": "Nazwa Kraśnika Fabrycznego pochodzi od Fabryki Łożysk Tocznych, przy której od lat 30. XX wieku powstawało osiedle.",
+    "src": "https://pl.wikipedia.org/wiki/Kraśnik",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Mury z dwiema bramami",
+    "o": "Około 1465 roku z inicjatywy Jana Tęczyńskiego zbudowano w Kraśniku mury obronne z bramami Lubelską i Sandomierską.",
+    "src": "https://pl.wikipedia.org/wiki/Kraśnik",
+    "kat": "zabytki"
+   }
+  ],
+  "0618053": [
+   {
+    "ic": "tree",
+    "t": "Skrzemieniałe drzewa w rezerwacie",
+    "o": "Rezerwat Jalinka chroni m.in. fragmenty skrzemieniałych drzew trzeciorzędowych w glebie.",
+    "src": "https://pl.wikipedia.org/wiki/Lubycza_Królewska_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto na krótko",
+    "o": "Lubycza Królewska miała prawa miejskie tylko w latach 1759-1787, a przed 1939 rokiem 90 procent jej mieszkańców stanowili Żydzi.",
+    "src": "https://pl.wikipedia.org/wiki/Lubycza_Królewska",
+    "kat": "historia"
+   },
+   {
+    "ic": "car",
+    "t": "Przejście graniczne w Hrebennem",
+    "o": "Droga krajowa nr 17 kończy się w gminie przejściem granicznym w Hrebennem.",
+    "src": "https://pl.wikipedia.org/wiki/Lubycza_Królewska_(gmina)",
+    "kat": "transport"
+   }
+  ],
+  "0602053": [
+   {
+    "ic": "ruler",
+    "t": "Idealny plan miasta",
+    "o": "Frampol zaplanowano według teoretycznego projektu idealnego miasta: wokół kwadratowego rynku narysowano coraz większe kwadraty ulic połączone ośmioma ulicami wychodzącymi promieniście.",
+    "src": "https://pl.wikipedia.org/wiki/Frampol",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto Marka Antoniego Butlera",
+    "o": "Początek miasta wiąże się z 1717 rokiem, kiedy hrabia Marek Antoni Butler ogłosił w akcie parafii Radzięcin, że funduje nowe miasto.",
+    "src": "https://pl.wikipedia.org/wiki/Frampol",
+    "kat": "historia"
+   }
+  ],
+  "0602082": [
+   {
+    "ic": "church",
+    "t": "Cerkiew z 1507 roku, dziś kościół",
+    "o": "Prawosławną cerkiew w Księżpolu notują dokumenty podatkowe z 1507 roku, a obecny kościół to dawna cerkiew unicka z 1858 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Księżpol",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Cerkiew zburzona w 1938 roku",
+    "o": "Drewnianą cerkiew postawioną w 1937 roku zburzono rok później w akcji niszczenia świątyń prawosławnych na Chełmszczyźnie.",
+    "src": "https://pl.wikipedia.org/wiki/Księżpol",
+    "kat": "historia"
+   }
+  ],
+  "0603011": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od Mikołaja Reja",
+    "o": "Pierwszy człon nazwy Rejowiec Fabryczny pochodzi od Mikołaja Reja, założyciela pobliskiego Rejowca, który miał tu dwa folwarki.",
+    "src": "https://pl.wikipedia.org/wiki/Rejowiec_Fabryczny",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dwór Morawskich",
+    "o": "Jedynym zachowanym zabytkiem miasta jest dwór z parkiem, zbudowany przez rodzinę Morawskich po 1876 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Rejowiec_Fabryczny",
+    "kat": "zabytki"
+   }
+  ],
+  "0604022": [
+   {
+    "ic": "church",
+    "t": "Cerkiew św. Symeona Słupnika",
+    "o": "W Dołhobyczowie stoi murowana neobizantyjska cerkiew św. Symeona Słupnika z lat 1900-1904.",
+    "src": "https://pl.wikipedia.org/wiki/Dołhobyczów",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac z zameczkiem",
+    "o": "Późnoklasycystyczny pałac Rastawieckich ma powozownię w formie pawilonu o wyglądzie zameczku z basztą.",
+    "src": "https://pl.wikipedia.org/wiki/Dołhobyczów",
+    "kat": "zabytki"
+   }
+  ],
+  "0602011": [
+   {
+    "ic": "sparkle",
+    "t": "Miasto sitarzy",
+    "o": "W Biłgoraju od XVII wieku działał cech sitarski, a produkcja sit stała się rodzinnym zajęciem większości mieszczan, wokół którego powstały lokalne zwyczaje i obrzędy.",
+    "src": "https://pl.wikipedia.org/wiki/Biłgoraj",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac wzorowany na Łazienkach",
+    "o": "Około 1820 roku Stanisław Kostka Nowakowski wzniósł w Biłgoraju pałac wzorowany na warszawskich Łazienkach, z parkiem i folwarkiem Różnówka.",
+    "src": "https://pl.wikipedia.org/wiki/Biłgoraj",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wyspa wśród dóbr Zamoyskich",
+    "o": "Biłgoraj jako samotna wyspa na terenach Ordynacji Zamojskiej nigdy nie znalazł się w rękach rodu Zamoyskich.",
+    "src": "https://pl.wikipedia.org/wiki/Biłgoraj",
+    "kat": "historia"
+   }
+  ],
+  "0616043": [
+   {
+    "ic": "fork-knife",
+    "t": "Stolica karpia",
+    "o": "W 1836 roku hrabia Jan Jezierski założył w Rykach 31 stawów hodowlanych, dzięki czemu miasto nazywano stolicą karpia.",
+    "src": "https://pl.wikipedia.org/wiki/Ryki",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od imienia Ryk",
+    "o": "Nazwa Ryki pojawia się po raz pierwszy w 1439 roku i prawdopodobnie pochodzi od osobowego imienia Ryk.",
+    "src": "https://pl.wikipedia.org/wiki/Ryki",
+    "kat": "legenda"
+   }
+  ],
+  "0618022": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od bielenia się",
+    "o": "Nazwa Bełżec pochodzi od dawnego słowa bełżyć się, czyli bielić się, zachowanego tylko w polskim.",
+    "src": "https://pl.wikipedia.org/wiki/Bełżec",
+    "kat": "legenda"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto z 1607 roku, które się nie rozwinęło",
+    "o": "Zygmunt III Waza wydał 1 marca 1607 roku dokument lokacyjny miasta Bełżec, ale mimo to miasto się nie rozwinęło.",
+    "src": "https://pl.wikipedia.org/wiki/Bełżec",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Muzeum - Miejsce Pamięci",
+    "o": "Na miejscu niemieckiego obozu zagłady od 2004 roku działa Muzeum - Miejsce Pamięci w Bełżcu.",
+    "src": "https://pl.wikipedia.org/wiki/Bełżec",
+    "kat": "historia"
+   }
+  ],
+  "0615082": [
+   {
+    "ic": "stamp",
+    "t": "Przywileje od Zygmunta Starego",
+    "o": "W 1519 roku król Zygmunt I Stary nadał Wohyniowi pierwsze przywileje, a miasto miało rządzić się prawem magdeburskim.",
+    "src": "https://pl.wikipedia.org/wiki/Wohyń",
+    "kat": "historia"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Nalot na eskadrę bombową",
+    "o": "We wrześniu 1939 Wohyń zbombardowało lotnictwo niemieckie, szukając miejsca postoju 55 Samodzielnej Eskadry Bombowej.",
+    "src": "https://pl.wikipedia.org/wiki/Wohyń",
+    "kat": "historia"
+   }
+  ],
+  "0620102": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od skarbnika",
+    "o": "Nazwa Skierbieszów pochodzi od staropolskiego słowa skierbiesz, czyli skarbnik, lub od imienia Skarbisz.",
+    "src": "https://pl.wikipedia.org/wiki/Skierbieszów",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek i rezydencja biskupów",
+    "o": "Do zabytków Skierbieszowa należą renesansowy kościół z XVII wieku, zamek z XVI wieku i XVIII-wieczna rezydencja biskupów chełmskich.",
+    "src": "https://pl.wikipedia.org/wiki/Skierbieszów",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "tree",
+    "t": "Skierbieszowski Park Krajobrazowy",
+    "o": "Park utworzony w 1995 roku ma 35 488 ha i chroni unikatowe walory Działów Grabowieckich.",
+    "src": "https://pl.wikipedia.org/wiki/Skierbieszów",
+    "kat": "natura"
+   }
+  ],
+  "0601122": [
+   {
+    "ic": "church",
+    "t": "Męczennicy z Pratulina",
+    "o": "26 stycznia 1874 roku w Pratulinie wojsko rosyjskie zastrzeliło trzynastu unitów, którzy nie chcieli wpuścić do cerkwi nowego kapłana.",
+    "src": "https://pl.wikipedia.org/wiki/Pratulin",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od łąk",
+    "o": "Józef Franciszek Sapieha zmienił w 1732 roku nazwę wsi na Pratulin od łacińskiego słowa pratum, czyli łąka, i wystarał się dla niej o prawa miejskie.",
+    "src": "https://pl.wikipedia.org/wiki/Pratulin",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Cerkiew w roli kościoła",
+    "o": "Kościół parafialny w Rokitnie to dawna unicka, a potem prawosławna cerkiew wzniesiona w latach 1852-1859.",
+    "src": "https://pl.wikipedia.org/wiki/Rokitno_(powiat_bialski)",
+    "kat": "zabytki"
+   }
   ]
  }
 }
