@@ -22531,6 +22531,1010 @@
     "src": "https://pl.wikipedia.org/wiki/Sienno",
     "kat": "historia"
    }
+  ],
+  "0810043": [
+   {
+    "ic": "map-pin",
+    "t": "Pół wsi nad Czerną",
+    "o": "Pierwsza niemiecka nazwa Iłowej, Halbe Dorf, znaczyła dosłownie „pół wsi nad Czerną”. Z czasem przekształciła się w Halbau.",
+    "src": "https://pl.wikipedia.org/wiki/Iłowa",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Chrobry i Otton III pod Iłową",
+    "o": "Według Joachima Lelewela w roku 1000 Bolesław Chrobry miał w okolicach Iłowej uroczyście powitać cesarza Ottona III i stąd udać się z nim na zjazd do Gniezna.",
+    "src": "https://pl.wikipedia.org/wiki/Iłowa",
+    "kat": "historia"
+   },
+   {
+    "ic": "bread",
+    "t": "Słynne iłowskie pierniki",
+    "o": "W XVIII wieku miasto słynęło z pierników produkowanych według receptury chronionej przywilejem.",
+    "src": "https://pl.wikipedia.org/wiki/Iłowa",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Miasto na granicy Łużyc i Śląska",
+    "o": "Iłowa leży na pograniczu Górnych Łużyc i Dolnego Śląska, a jej dwie części rozdzielała rzeka. Dawne dobra hrabiowskie tworzyły łużycką enklawę w śląskim księstwie żagańskim.",
+    "src": "https://pl.wikipedia.org/wiki/Iłowa",
+    "kat": "historia"
+   }
+  ],
+  "0811082": [
+   {
+    "ic": "castle-turret",
+    "t": "Stolica państwa stanowego",
+    "o": "Od XIV wieku do 1815 roku Trzebiel był stolicą trzebielskiego państwa stanowego, dziś jest wsią z zamkiem-pałacem i fragmentami murów.",
+    "src": "https://pl.wikipedia.org/wiki/Trzebiel",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Ocalało tylko 180 mieszkańców",
+    "o": "W wojnie trzydziestoletniej miasto zostało niemal całkowicie zniszczone, przeżyło zaledwie 180 osób.",
+    "src": "https://pl.wikipedia.org/wiki/Trzebiel",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Huty szkła w dawnym mieście",
+    "o": "W drugiej połowie XIX wieku w Trzebielu powstały dwie huty szkła, w 1924 roku zatrudniały 283 robotników. Po wojnie miejscowość utraciła prawa miejskie.",
+    "src": "https://pl.wikipedia.org/wiki/Trzebiel",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "hammer",
+    "t": "Szubienica studniowa z XVI wieku",
+    "o": "W Trzebielu zachowało się miejsce straceń z pozostałością szubienicy studniowej z XVI wieku, wpisane do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Trzebiel",
+    "kat": "zabytki"
+   }
+  ],
+  "0801052": [
+   {
+    "ic": "factory",
+    "t": "Wieś, którą założyła huta szkła",
+    "o": "Lubiszyn powstał w 1707 roku jako osada przyfabryczna przy hucie szkła w lasach koło Tarnowa.",
+    "src": "https://pl.wikipedia.org/wiki/Lubiszyn",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Dwie nazwy: Spokój Ludwika i własność Lubisza",
+    "o": "Niemiecka nazwa Ludwigsruh oznaczała „spokój Ludwika” od imienia ostatniego właściciela huty. Polską nazwę Lubiszyn wymyślono jako neologizm dzierżawczy, czyli „własność Lubisza”.",
+    "src": "https://pl.wikipedia.org/wiki/Lubiszyn",
+    "kat": "legenda"
+   },
+   {
+    "ic": "tree",
+    "t": "Bagno Chłopiny",
+    "o": "Na terenie gminy leży rezerwat Bagno Chłopiny, chroniący torfowisko przejściowe i lasy bagienne z charakterystyczną roślinnością.",
+    "src": "https://pl.wikipedia.org/wiki/Lubiszyn",
+    "kat": "natura"
+   }
+  ],
+  "0803042": [
+   {
+    "ic": "church",
+    "t": "Herb z mitrą i pastorałem",
+    "o": "Herb Pszczewa z początku XV wieku ma mitrę i pastorał, bo miasto należało do biskupów poznańskich. Do tego dodano łódź z herbu biskupa Andrzeja z Bnina.",
+    "src": "https://pl.wikipedia.org/wiki/Pszczew",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Archidiakonat obejmujący 60 parafii",
+    "o": "W 1298 roku Pszczew został siedzibą jednego z czterech archidiakonatów diecezji poznańskiej, obejmującego sześćdziesiąt parafii.",
+    "src": "https://pl.wikipedia.org/wiki/Pszczew",
+    "kat": "historia"
+   },
+   {
+    "ic": "mountains",
+    "t": "Wieżowa Góra, czyli Ślimacza Góra",
+    "o": "Średniowieczne grodzisko stożkowate w Pszczewie ma około 20 m wysokości, a na szczycie punkt widokowy na jezioro. Dawniej nazywano je Schneckenberg.",
+    "src": "https://pl.wikipedia.org/wiki/Pszczew",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "books",
+    "t": "Muzeum Dom Szewca",
+    "o": "W drewnianym domu mieszczańskim z II połowy XVIII wieku działa od 1984 roku muzeum pokazujące dawne rzemiosło i historię miejscowości.",
+    "src": "https://pl.wikipedia.org/wiki/Pszczew",
+    "kat": "kultura"
+   },
+   {
+    "ic": "waves",
+    "t": "Rynna Jezior Pszczewskich",
+    "o": "Pszczew jest bazą wypadową do parku krajobrazowego z około 20 jeziorami tworzącymi Rynnę Jezior Pszczewskich.",
+    "src": "https://pl.wikipedia.org/wiki/Pszczew",
+    "kat": "natura"
+   }
+  ],
+  "0801062": [
+   {
+    "ic": "castle-turret",
+    "t": "Klucz do królestwa",
+    "o": "Gall Anonim nazwał Santok „strażnicą i kluczem Królestwa Polskiego”, co uwidoczniono w herbie miejscowości.",
+    "src": "https://pl.wikipedia.org/wiki/Santok",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Santok w Księdze Rogera",
+    "o": "W 1154 roku arabski geograf Al-Idrisi wymienił nazwę identyfikowaną z Santokiem wśród ważnych polskich miast, obok Krakowa i Gniezna.",
+    "src": "https://pl.wikipedia.org/wiki/Santok",
+    "kat": "historia"
+   },
+   {
+    "ic": "shovel",
+    "t": "Dwanaście warstw osadniczych",
+    "o": "Archeolodzy odkryli w Santoku gród z dwunastoma warstwami osadniczymi z VIII-XIV wieku. Wał podgrodzia zbudowano z drewna ściętego około 967 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Santok",
+    "kat": "historia"
+   },
+   {
+    "ic": "waves",
+    "t": "Sątok, czyli spływ rzek",
+    "o": "Nazwa wsi pochodzi od staropolskiego sątok, czyli spływ rzek. Tu Noteć wpada do Warty.",
+    "src": "https://pl.wikipedia.org/wiki/Santok",
+    "kat": "legenda"
+   }
+  ],
+  "0805013": [
+   {
+    "ic": "sparkle",
+    "t": "Jedno z najmłodszych miast ziemi lubuskiej",
+    "o": "Cybinka dostała prawa miejskie dopiero w 1945 roku, więc należy do najmłodszych miast historycznej ziemi lubuskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Cybinka",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac i park Finckensteinów",
+    "o": "W 1802 roku Wilhelm von Finckenstein, prezydent rejencji frankfurckiej, zbudował tu klasycystyczny pałac z parkiem. Rodzina mieszkała w Cybince do 1945 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Cybinka",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "hammer",
+    "t": "Kopalnia węgla brunatnego",
+    "o": "Przed wojną w Cybince istniała kopalnia głębinowa węgla brunatnego.",
+    "src": "https://pl.wikipedia.org/wiki/Cybinka",
+    "kat": "gospodarka"
+   }
+  ],
+  "0808042": [
+   {
+    "ic": "church",
+    "t": "Wczesny ośrodek luteranizmu",
+    "o": "W 1538 roku pierwszym protestanckim księdzem w Szczańcu został Martin Fechner, który studiował pod kierunkiem Marcina Lutra. Parafia odłączyła się wtedy od Kościoła rzymskokatolickiego.",
+    "src": "https://pl.wikipedia.org/wiki/Szczaniec",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Wieś na granicy z Polską",
+    "o": "Do końca I Rzeczypospolitej Szczaniec był miejscowością graniczną, a granica biegła kanałem Gniłej Obry. W 1436 roku wzniesiono tu zamek Biały Dwór jako twierdzę graniczną.",
+    "src": "https://pl.wikipedia.org/wiki/Szczaniec",
+    "kat": "historia"
+   },
+   {
+    "ic": "house",
+    "t": "Wieś, którą oszczędziła wojna",
+    "o": "Szczaniec nie został poważnie zniszczony w 1945 roku, więc zachował dawny układ z trójkątnym placem w centrum i zwartą zabudową z przełomu XIX i XX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Szczaniec",
+    "kat": "zabytki"
+   }
+  ],
+  "0810073": [
+   {
+    "ic": "castle-turret",
+    "t": "Spotkanie Chrobrego z Ottonem III",
+    "o": "W roku 1000 w Szprotawie, a według innych w Iłowej, miało dojść do spotkania Bolesława Chrobrego z cesarzem Ottonem III jadącym na zjazd w Gnieźnie. Upamiętnia je pomnik na rogatkach miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Szprotawa",
+    "kat": "historia"
+   },
+   {
+    "ic": "coins",
+    "t": "Własna moneta od 1407 roku",
+    "o": "W 1407 roku Szprotawa zyskała prawo bicia własnej monety. Miasto miało też prawo mili i wolny targ solą, a słynęło z sukiennictwa.",
+    "src": "https://pl.wikipedia.org/wiki/Szprotawa",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Oblężenie przez Macieja Korwina",
+    "o": "Od listopada 1488 do stycznia 1489 miasto oblegały wojska węgierskie Macieja Korwina, a kilkanaście lat wcześniej spłonęła cała zabudowa razem z zamkiem.",
+    "src": "https://pl.wikipedia.org/wiki/Szprotawa",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od karczowania pni",
+    "o": "Szwajcarski kartograf Merian w 1650 roku pisał, że nazwa miasta jest polska i oznacza miejsce, gdzie wykarczowano wiele pniaków i krzaków pod zabudowę.",
+    "src": "https://pl.wikipedia.org/wiki/Szprotawa",
+    "kat": "legenda"
+   }
+  ],
+  "0810062": [
+   {
+    "ic": "graduation-cap",
+    "t": "Tu urodził się noblista",
+    "o": "W Niegosławicach urodził się w 1936 roku Günter Blobel, biochemik, laureat Nagrody Nobla z medycyny z 1999 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Niegosławice_(województwo_lubuskie)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "heart",
+    "t": "Lekarz niemieckich olimpijczyków",
+    "o": "Brat noblisty, Karl Blobel, urodzony w Niegosławicach weterynarz, ponad 30 lat opiekował się końmi reprezentacji Niemiec we wszechstronnym konkursie konia wierzchowego, także na olimpiadach.",
+    "src": "https://pl.wikipedia.org/wiki/Niegosławice_(województwo_lubuskie)",
+    "kat": "sport"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z polichromią z około 1300 roku",
+    "o": "Wczesnogotycki kościół św. Anny z II połowy XIII wieku ma wewnątrz ślady polichromii z około 1300 roku i barokowe wyposażenie.",
+    "src": "https://pl.wikipedia.org/wiki/Niegosławice_(województwo_lubuskie)",
+    "kat": "zabytki"
+   }
+  ],
+  "0811072": [
+   {
+    "ic": "castle-turret",
+    "t": "Wieża głodowa",
+    "o": "Gotycka baszta zamkowa z XIV wieku w Przewozie ma 20 metrów wysokości i mury grubości 4 metrów. W 1472 roku zmarł w niej książę żagański Baltazar I, którego według podań uwięził brat Jan II Szalony.",
+    "src": "https://pl.wikipedia.org/wiki/Przewóz_(powiat_żarski)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "stamp",
+    "t": "Raz na Łużycach, raz na Śląsku",
+    "o": "Prawa miejskie nadał Przewozowi w 1280 roku książę żagański Przemko. Miejscowość na przemian należała do Łużyc i Śląska, a słynęła z noży, kos i sierpów.",
+    "src": "https://pl.wikipedia.org/wiki/Przewóz_(powiat_żarski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "car",
+    "t": "Dawne przejście graniczne",
+    "o": "Do grudnia 2007 roku w Przewozie działało drogowe przejście graniczne Przewóz-Podrosche, zlikwidowane po wejściu do strefy Schengen.",
+    "src": "https://pl.wikipedia.org/wiki/Przewóz_(powiat_żarski)",
+    "kat": "transport"
+   }
+  ],
+  "0811063": [
+   {
+    "ic": "map-pin",
+    "t": "Sommerfeld i powojenny Zemsz",
+    "o": "Do 1945 roku miasto nazywało się Sommerfeld, a tuż po wojnie nosiło krótko nazwę Zemsz. W 1258 roku pojawiła się pierwsza wzmianka.",
+    "src": "https://pl.wikipedia.org/wiki/Lubsko",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Ostatni Piast w Lubsku",
+    "o": "Ostatnim księciem z dynastii Piastów władającym Lubskiem był Jan II Szalony. Miasto złożyło mu przysięgę wierności w 1476 roku, a utracił je na rzecz Brandenburgii po wojnie o sukcesję głogowską.",
+    "src": "https://pl.wikipedia.org/wiki/Lubsko",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Polscy ułani w Lubsku",
+    "o": "W lutym 1813 roku w mieście kwaterowali polscy ułani.",
+    "src": "https://pl.wikipedia.org/wiki/Lubsko",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Renesansowy ratusz z 1580 roku",
+    "o": "W Lubsku zachował się renesansowy ratusz z 1580 roku, gotycka baszta Bramy Żarskiej i zamek z 1570 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Lubsko",
+    "kat": "zabytki"
+   }
+  ],
+  "0812023": [
+   {
+    "ic": "church",
+    "t": "Miasto założone przez brata polskiego",
+    "o": "Szlichtyngową założył w swoich dobrach Jan Jerzy Szlichtyng, członek wspólnoty braci polskich, który w 1644 roku uzyskał od Władysława IV Wazy przywilej lokacyjny. Miasto rozwijało się dzięki protestanckim uchodźcom ze Śląska.",
+    "src": "https://pl.wikipedia.org/wiki/Szlichtyngowa",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Szlichtinkowo",
+    "o": "Pierwotna nazwa miejscowości brzmiała Schlichtinkowo. Od 1653 roku działał tu skład płótna przeznaczonego na eksport.",
+    "src": "https://pl.wikipedia.org/wiki/Szlichtyngowa",
+    "kat": "legenda"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar kościoła szachulcowego",
+    "o": "W 1995 roku spłonął w Szlichtyngowej szachulcowy kościół z XVII wieku. W okolicy wydobywa się gaz ziemny.",
+    "src": "https://pl.wikipedia.org/wiki/Szlichtyngowa",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Turniej mini siatkówki",
+    "o": "W Szlichtyngowej odbywa się Virtus Volley Cup, jeden z największych w Polsce turniejów w mini piłce siatkowej dziewcząt.",
+    "src": "https://pl.wikipedia.org/wiki/Szlichtyngowa",
+    "kat": "sport"
+   }
+  ],
+  "0803012": [
+   {
+    "ic": "church",
+    "t": "Cystersi z Doberlugu nad Obrą",
+    "o": "W latach 1232-1235 książę Władysław Odonic sprowadził siedmiu cystersów z klasztoru Dobrilugk i osadził ich nad Obrą, którą nazwał Nowym Doberlukiem. Po 30 latach mnisi opuścili pierwotną siedzibę z powodu wylewów rzeki.",
+    "src": "https://pl.wikipedia.org/wiki/Bledzew",
+    "kat": "historia"
+   },
+   {
+    "ic": "waves",
+    "t": "Powódź, która zalała kościół",
+    "o": "W 1265 roku Obra wezbrała i zalała kościół klasztorny na półtora łokcia, więc mnisi rozebrali go i przenieśli do pobliskiej wsi.",
+    "src": "https://pl.wikipedia.org/wiki/Bledzew",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "487 lat miasta",
+    "o": "Bledzew miał lokację miejską od 1433 roku, a po wojnie nowa władza zdegradowała go do rangi wsi z powodu rolniczego charakteru.",
+    "src": "https://pl.wikipedia.org/wiki/Bledzew",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Bitwa czy ucieczka",
+    "o": "W styczniu 1945 oddziały radzieckie zatrzymały się przy Bledzewie na umocnieniach Międzyrzeckiego Rejonu Umocnionego. Według źródeł nie napotkały dużego oporu, bo dwie kompanie obrońców opuściły pozycje.",
+    "src": "https://pl.wikipedia.org/wiki/Bledzew",
+    "kat": "historia"
+   }
+  ],
+  "0811092": [
+   {
+    "ic": "train",
+    "t": "Zabytkowa linia z 1858 roku",
+    "o": "W Tuplicach zabytkiem jest linia kolejowa z 1858 roku i dworzec z 1871 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Tuplice",
+    "kat": "transport"
+   },
+   {
+    "ic": "house",
+    "t": "Szachulcowy dom z 1726 roku",
+    "o": "Wśród zabytków wsi jest szachulcowy dom przy ulicy Parkowej z 1726 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Tuplice",
+    "kat": "zabytki"
+   }
+  ],
+  "0809092": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac cesarzowej",
+    "o": "W barokowym zamku w Zaborze z 1677 roku mieszkała Hermina, druga żona ostatniego cesarza Niemiec Wilhelma II. Przebywała tu do 1922 roku, a po śmierci cesarza jeszcze do kwietnia 1945 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Zabór_(wieś)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "heart",
+    "t": "Z pałacu sanatorium dla dzieci",
+    "o": "Od 1956 roku w zaborskim zamku mieściło się prewentorium przeciwgruźlicze dla dzieci, potem sanatorium dziecięce, a dziś Centrum Leczenia Dzieci i Młodzieży.",
+    "src": "https://pl.wikipedia.org/wiki/Zabór_(wieś)",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Fürsteneich zamiast Saabor",
+    "o": "W 1936 roku nazistowska administracja zmieniła nazwę Saabor na Fürsteneich. Polska nazwa Zabór pochodzi od staropolskiego określenia boru i znaczy tyle co „za lasem”.",
+    "src": "https://pl.wikipedia.org/wiki/Zabór_(wieś)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Partyzanci z czasów potopu",
+    "o": "Z Zaboru Krzysztof Jan Żegocki kierował partyzantami w pierwszym okresie walk przeciw Szwedom w czasie potopu szwedzkiego.",
+    "src": "https://pl.wikipedia.org/wiki/Zabór_(wieś)",
+    "kat": "historia"
+   }
+  ],
+  "0801022": [
+   {
+    "ic": "sparkle",
+    "t": "Imię radzieckiego generała",
+    "o": "Polska nazwa Bogdaniec pochodzi prawdopodobnie od nazwiska radzieckiego generała Siemiona Bogdanowa, dowódcy 2 Gwardyjskiej Armii Pancernej. Wcześniej wieś nazywała się Düringshofen.",
+    "src": "https://pl.wikipedia.org/wiki/Bogdaniec_(województwo_lubuskie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "house",
+    "t": "Kolonia fryderycjańska",
+    "o": "W latach 1767-1768 osiedliło się tu 32 rodziny w ramach kolonizacji Fryderyka II, a kolonię nazwano na cześć generała z wojny siedmioletniej. Koloniści byli na 6 lat zwolnieni z ciężarów.",
+    "src": "https://pl.wikipedia.org/wiki/Bogdaniec_(województwo_lubuskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Wieś z browarem i fabryką likierów",
+    "o": "Przed wojną Bogdaniec był zasobną wsią z 6 młynami, 2 tartakami, browarem, fabryką likierów, wytwórnią soków i palarnią kawy. Rozwój przyspieszyła Kolej Wschodnia z 1857 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Bogdaniec_(województwo_lubuskie)",
+    "kat": "gospodarka"
+   }
+  ],
+  "0802022": [
+   {
+    "ic": "lightning",
+    "t": "Elektrownia szczytowo-pompowa",
+    "o": "Zespół 17 elektrowni wodnych ma siedzibę w Dychowie. Aż 88 MW z jego 103 MW daje elektrownia szczytowo-pompowa Dychów.",
+    "src": "https://pl.wikipedia.org/wiki/Zespół_Elektrowni_Wodnych_Dychów",
+    "kat": "gospodarka"
+   }
+  ],
+  "0803032": [
+   {
+    "ic": "sparkle",
+    "t": "Święto Pomidora i bitwa pomidorowa",
+    "o": "Od 2007 roku w Przytocznej odbywa się Święto Pomidora, a od 2008 roku bitwa pomidorowa wzorowana na hiszpańskiej Tomatinie. Impreza przyciąga turystów i ogólnopolskie media.",
+    "src": "https://pl.wikipedia.org/wiki/Przytoczna",
+    "kat": "kultura"
+   },
+   {
+    "ic": "drop",
+    "t": "Nazwa od przetoku",
+    "o": "Nazwa wsi pochodzi od polskiego słowa przetok, przytok, oznaczającego wąski pas wody, dopływ albo rzekę poboczną.",
+    "src": "https://pl.wikipedia.org/wiki/Przytoczna",
+    "kat": "legenda"
+   }
+  ],
+  "0808063": [
+   {
+    "ic": "train",
+    "t": "Miasto zbudowane przy stacji granicznej",
+    "o": "Zbąszynek powstał w latach 1923-1939 jako niemiecka osada Neu Bentschen, placówka celna przy stacji granicznej. Zaprojektowano go jako kolonię w koncepcji miasta ogrodu.",
+    "src": "https://pl.wikipedia.org/wiki/Zbąszynek",
+    "kat": "historia"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Plan zdjęciowy Szpiegów w Warszawie",
+    "o": "Neu Bentschen pojawia się w pierwszym odcinku polsko-brytyjskiego miniserialu Szpiedzy w Warszawie, w którym część akcji toczy się w tej miejscowości granicznej.",
+    "src": "https://pl.wikipedia.org/wiki/Zbąszynek",
+    "kat": "kultura"
+   },
+   {
+    "ic": "train",
+    "t": "Ważny węzeł na trasie Berlin-Warszawa",
+    "o": "W latach 1945-1989 kolej była głównym zakładem pracy w mieście, a Zbąszynek był jednym z ważniejszych węzłów na trasie Berlin-Warszawa.",
+    "src": "https://pl.wikipedia.org/wiki/Zbąszynek",
+    "kat": "transport"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Region Kozła",
+    "o": "Miasto należy do Regionu Kozła, który kultywuje tradycje ludowe.",
+    "src": "https://pl.wikipedia.org/wiki/Zbąszynek",
+    "kat": "kultura"
+   }
+  ],
+  "0806043": [
+   {
+    "ic": "castle-turret",
+    "t": "Mury z 36 basztami",
+    "o": "Średniowieczne mury Strzelec Krajeńskich z lat 1272-1290 mają 1640 m długości i do 8 m wysokości, zachowały się prawie w całości. Baszta Więzienna ma platformę widokową.",
+    "src": "https://pl.wikipedia.org/wiki/Strzelce_Krajeńskie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Husyci zdobyli miasto podkopem",
+    "o": "W 1433 roku pod miasto stanęły wojska husyckie Jana Čapka, wspierające oddziały polskie. Po dwudniowym szturmie 7 czerwca zdobyły je przez podkop i spaliły.",
+    "src": "https://pl.wikipedia.org/wiki/Strzelce_Krajeńskie",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Droga ucieczki powstańców",
+    "o": "Przez Strzelce prowadziła jedna z głównych dróg ucieczki powstańców listopadowych na Wielką Emigrację.",
+    "src": "https://pl.wikipedia.org/wiki/Strzelce_Krajeńskie",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Friedeberg",
+    "o": "W latach 1272-1286 margrabiowie brandenburscy zlokalizowali tu miasto Friedeberg, po zniszczeniu przez księcia Przemysła II ich gródka.",
+    "src": "https://pl.wikipedia.org/wiki/Strzelce_Krajeńskie",
+    "kat": "legenda"
+   }
+  ],
+  "0807023": [
+   {
+    "ic": "heart",
+    "t": "Park Miłości imienia Wisłockiej",
+    "o": "W Lubniewicach znajduje się Park Miłości imienia dr Michaliny Wisłockiej.",
+    "src": "https://pl.wikipedia.org/wiki/Lubniewice",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Bracia polscy w Lubniewicach",
+    "o": "Po uchwale sejmowej z 1658 roku nakazującej braciom polskim opuszczenie Rzeczypospolitej grupa z nich osiedliła się m.in. w Lubniewicach.",
+    "src": "https://pl.wikipedia.org/wiki/Lubniewice",
+    "kat": "historia"
+   },
+   {
+    "ic": "hammer",
+    "t": "Kopalnia ałunu",
+    "o": "W 1751 roku w Lubniewicach odkryto złoża ałunu i otwarto kopalnię, co przyspieszyło rozwój miasta. Później hodowano tu jedwabniki i działała przędzalnia jedwabiu.",
+    "src": "https://pl.wikipedia.org/wiki/Lubniewice",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "leaf",
+    "t": "Najbardziej ekologiczna gmina",
+    "o": "W 1994 roku gmina Lubniewice dostała tytuł Najbardziej Ekologicznej Gminy w Polsce. Tego samego roku wieś odzyskała prawa miejskie.",
+    "src": "https://pl.wikipedia.org/wiki/Lubniewice",
+    "kat": "natura"
+   }
+  ],
+  "0808012": [
+   {
+    "ic": "shovel",
+    "t": "Podziemia Pętli Boryszyńskiej",
+    "o": "W gminie leży turystyczna trasa Pętla Boryszyńska, część niemieckich fortyfikacji z lat 1935-1939, największego takiego systemu w Europie. Bunkry łączą tunele na głębokości 30-50 metrów, o łącznej długości około 30 km.",
+    "src": "https://pl.wikipedia.org/wiki/Lubrza_(gmina_w_województwie_lubuskim)",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Wieś nad trzema jeziorami",
+    "o": "Lubrza leży nad jeziorami Goszcza, Lubie i Lubrza, w pobliżu obiektów Międzyrzeckiego Rejonu Umocnionego.",
+    "src": "https://pl.wikipedia.org/wiki/Lubrza_(województwo_lubuskie)",
+    "kat": "natura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Osada sprzed 7 tysięcy lat",
+    "o": "Okolice Lubrzy zamieszkiwano już w neolicie około 5000 lat p.n.e. Wieś miała prawa miejskie od 1319 roku do XVII wieku i w latach 1857-1946.",
+    "src": "https://pl.wikipedia.org/wiki/Lubrza_(województwo_lubuskie)",
+    "kat": "historia"
+   }
+  ],
+  "0812033": [
+   {
+    "ic": "sparkle",
+    "t": "Nieoficjalna stolica Polski",
+    "o": "W XVIII wieku we Wschowie często rezydowali August II i August III, obradował tu senat, więc miasto pełniło rolę drugiej, nieoficjalnej stolicy Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Wschowa",
+    "kat": "historia"
+   },
+   {
+    "ic": "coins",
+    "t": "Jedno z siedmiu najbogatszych miast",
+    "o": "Wschowę uważano za jedno z siedmiu najbogatszych miast Królestwa Polskiego, a pod koniec XVI wieku była po Poznaniu najważniejszym miastem wielkopolskim. Działało w niej 50 cechów.",
+    "src": "https://pl.wikipedia.org/wiki/Wschowa",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "heart",
+    "t": "Ślub Kazimierza Wielkiego",
+    "o": "W 1365 roku Kazimierz III Wielki zawarł tu małżeństwo z księżniczką Jadwigą żagańską i na pamiątkę zostawił w mieście relikwie św. Stanisława.",
+    "src": "https://pl.wikipedia.org/wiki/Wschowa",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Pierwsza w Polsce manufaktura farbiarska",
+    "o": "W XVII wieku Włoch Niccolò Bacaralli założył we Wschowie pierwszą w Polsce manufakturę farbiarską sukna.",
+    "src": "https://pl.wikipedia.org/wiki/Wschowa",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Szwedzi pod Wschową",
+    "o": "13 lutego 1706 roku między wsiami Dębowa Łęka i Osowa Sień odbyła się bitwa, w której Szwedzi pokonali siły Saksonii i Rosji.",
+    "src": "https://pl.wikipedia.org/wiki/Wschowa",
+    "kat": "historia"
+   }
+  ],
+  "0804043": [
+   {
+    "ic": "castle-turret",
+    "t": "Stolica udzielnego księstwa",
+    "o": "W latach 1397-1467 Kożuchów był stolicą udzielnego księstwa i miał prawo bicia monet. Należy do najstarszych miast Dolnego Śląska.",
+    "src": "https://pl.wikipedia.org/wiki/Kożuchów",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Freystadt, czyli wolne miasto",
+    "o": "Dawna niemiecka nazwa miasta brzmiała Freystadt, a łacińska Eleutheropolis. Pierwsza wzmianka o Kożuchowie pochodzi z 1273 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kożuchów",
+    "kat": "legenda"
+   },
+   {
+    "ic": "factory",
+    "t": "Fabryka maszyn rolniczych",
+    "o": "W XIX wieku Kożuchów stał się ośrodkiem przemysłowym z fabryką maszyn rolniczych i zakładami ceramicznymi. Wcześniej słynął z sukiennictwa, garbarstwa i piwowarstwa.",
+    "src": "https://pl.wikipedia.org/wiki/Kożuchów",
+    "kat": "gospodarka"
+   }
+  ],
+  "0805043": [
+   {
+    "ic": "map-pin",
+    "t": "Rypin Lubuski",
+    "o": "Tuż po wojnie Rzepin nosił krótko nazwę Rypin Lubuski. Obecną nazwę wprowadzono rozporządzeniem w maju 1946 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Rzepin",
+    "kat": "legenda"
+   },
+   {
+    "ic": "train",
+    "t": "Węzeł kolejowy na trzech liniach",
+    "o": "W latach 1869-1890 w Rzepinie zbiegły się linie z Frankfurtu nad Odrą do Poznania, ze Szczecina do Głogowa i do Międzyrzecza. Miasto było siedzibą powiatu rzepińskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Rzepin",
+    "kat": "transport"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Gród nad Ilanką",
+    "o": "Rzepin powstał na miejscu X-wiecznego grodu przy przeprawie przez Ilankę. Średniowieczne miasto miało kształt prostokąta 300 na 400 m.",
+    "src": "https://pl.wikipedia.org/wiki/Rzepin",
+    "kat": "historia"
+   }
+  ],
+  "0810021": [
+   {
+    "ic": "stamp",
+    "t": "Kepler w Żaganiu",
+    "o": "W 1627 roku Albrecht Wallenstein, który kupił księstwo żagańskie, sprowadził do miasta astronoma Jana Keplera. Ten prowadził tu obserwacje astronomiczne i meteorologiczne, a jego zięć otworzył drukarnię, w której wydano ostatnie dzieła uczonego.",
+    "src": "https://pl.wikipedia.org/wiki/Żagań",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Wielka ucieczka ze Stalagu Luft III",
+    "o": "W nocy z 24 na 25 marca 1944 roku z żagańskiego obozu jenieckiego Stalag Luft III uciekło tunelem 76 alianckich lotników. Wydarzenie doczekało się filmu z Steve'em McQueenem z 1963 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Żagań",
+    "kat": "historia"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Plan Czterech pancernych",
+    "o": "W 1965 roku Żagań i okoliczne poligony posłużyły jako plan filmowy serialu Czterej pancerni i pies oraz filmu Potem nastąpi cisza.",
+    "src": "https://pl.wikipedia.org/wiki/Żagań",
+    "kat": "kultura"
+   },
+   {
+    "ic": "lightning",
+    "t": "Pierwszy piorunochron na Śląsku",
+    "o": "W 1771 roku na wieży kościoła Najświętszej Marii Panny w Żaganiu zainstalowano pierwszy na Śląsku piorunochron.",
+    "src": "https://pl.wikipedia.org/wiki/Żagań",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Pomnik niedźwiedzia Wojtka",
+    "o": "W 2013 roku na placu Słowiańskim w Żaganiu odsłonięto pomnik Niedźwiedzia Wojtka.",
+    "src": "https://pl.wikipedia.org/wiki/Żagań",
+    "kat": "kultura"
+   }
+  ],
+  "0811021": [
+   {
+    "ic": "sparkle",
+    "t": "Wypalone miejsce",
+    "o": "Nazwa Żar wywodzi się prawdopodobnie od łużyckiej nazwy Žarow, oznaczającej wypalone, wyżarzone miejsce po wypalaniu lasów. Dawna niemiecka nazwa brzmiała Sorau.",
+    "src": "https://pl.wikipedia.org/wiki/Żary",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Wolne Państwo Stanowe Żary-Trzebiel",
+    "o": "Przez setki lat Żary były ośrodkiem Wolnego Państwa Stanowego Żary-Trzebiel, a ich właścicielami byli m.in. Bibersteinowie i Promnitzowie.",
+    "src": "https://pl.wikipedia.org/wiki/Żary",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Płótno z Żar dla Ameryki",
+    "o": "Na początku XX wieku 55 procent całego niemieckiego eksportu płótna do Stanów Zjednoczonych pochodziło z Żar. W 1830 roku Frenzel jako pierwszy użył tu pary do napędu mechanicznej tkalni.",
+    "src": "https://pl.wikipedia.org/wiki/Żary",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Focke-Wulf w Żarach",
+    "o": "Od 1942 roku w Żarach działał oddział zakładów lotniczych Focke-Wulf przeniesiony z Bremy. Po nalocie 11 kwietnia 1944 roku spłonęła duża część starego miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Żary",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Augusta II Mocnego gościli trzykrotnie",
+    "o": "W mieście gościli królowie Polski August II Mocny w 1705, 1718 i 1730 roku oraz August III w 1748 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Żary",
+    "kat": "historia"
+   }
+  ],
+  "0806052": [
+   {
+    "ic": "sparkle",
+    "t": "Noc króla Fryderyka II",
+    "o": "W 1773 roku we wsi Zwierzyn noc spędził król pruski Fryderyk II Wielki. Wieś założono w 1756 roku i nazywano Neu Mecklenburg.",
+    "src": "https://pl.wikipedia.org/wiki/Zwierzyn_(województwo_lubuskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Rodzinna wieś żużlowca",
+    "o": "W Zwierzynie urodził się Zenon Plech, znakomity żużlowiec, a później trener żużlowy.",
+    "src": "https://pl.wikipedia.org/wiki/Zwierzyn_(województwo_lubuskie)",
+    "kat": "sport"
+   },
+   {
+    "ic": "shovel",
+    "t": "Schrony Wału Pomorskiego",
+    "o": "W 1937 roku we wsi i okolicach wybudowano czternaście żelbetowych schronów, element Wału Pomorskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Zwierzyn_(województwo_lubuskie)",
+    "kat": "historia"
+   }
+  ],
+  "0802042": [
+   {
+    "ic": "castle-turret",
+    "t": "Bitwa pod Dąbiem",
+    "o": "W 1478 roku między Dąbiem a wsią Pław miała miejsce bitwa w czasie głogowskiej wojny sukcesyjnej.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbie_(województwo_lubuskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Nazwa od dębów",
+    "o": "Nazwa Dąbie oznaczała w staropolszczyźnie teren z dębami. Wieś leży w widłach Odry i Bobru, a w pobliżu są jeziora Dąbie i Pławie.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbie_(województwo_lubuskie)",
+    "kat": "legenda"
+   }
+  ],
+  "0811043": [
+   {
+    "ic": "stamp",
+    "t": "Prawa miejskie dla trzystu mieszkańców",
+    "o": "W 1660 roku książę sasko-merseburski nadał prawa miejskie Jasieniowi, który miał wtedy zaledwie około 300 mieszkańców. Miasto dostało prawo mili i przywileje cechowe.",
+    "src": "https://pl.wikipedia.org/wiki/Jasień_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Protestanci ze Śląska i Moraw",
+    "o": "W 1652 roku Rudolf von Bünau sprowadził prześladowanych za wiarę protestantów ze Śląska i Moraw i oddał im zniszczone w wojnie trzydziestoletniej gospodarstwa.",
+    "src": "https://pl.wikipedia.org/wiki/Jasień_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar z 1731 roku",
+    "o": "W 1731 roku wybuchł w Jasieniu wielki pożar, który strawił prawie całe miasto. Odbudowano je z cegły, a w 1733 roku zaczęto budować kościół stojący do dziś.",
+    "src": "https://pl.wikipedia.org/wiki/Jasień_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Gocław po wojnie",
+    "o": "Niemiecka nazwa miasta brzmiała Gassen, a tuż po wojnie nazywano je przejściowo Gocław.",
+    "src": "https://pl.wikipedia.org/wiki/Jasień_(miasto)",
+    "kat": "legenda"
+   }
+  ],
+  "0805022": [
+   {
+    "ic": "church",
+    "t": "Zaginiona katedra biskupów lubuskich",
+    "o": "W 1276 roku Górzyca stała się siedzibą biskupstwa i kapituły lubuskiej. Katedrę zniszczyli około 1326 roku mieszczanie frankfurccy, a jej relikty odkryto na Kępie Targacz w 2013 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Górzyca_(województwo_lubuskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto, które miało prawa miejskie pięć razy",
+    "o": "Górzyca dostawała prawa miejskie i traciła je kilkakrotnie: przed 1299, w 1375, w 1808, ostatnią degradację przeszła w 1947 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Górzyca_(województwo_lubuskie)",
+    "kat": "historia"
+   }
+  ],
+  "0810032": [
+   {
+    "ic": "tree",
+    "t": "Brzozowa wieś",
+    "o": "Nazwa Brzeźnicy wywodzi się ze staropolskiego brzeziny, czyli brzozowego lasu. Heinrich Adamy podawał pierwotną formę Bresnicha i tłumaczył ją jako Birkendorf, czyli brzozowa wieś.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeźnica_(powiat_żagański)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Wieś kanoników z Nowogrodu",
+    "o": "Brzeźnica jest wzmiankowana już w 1217 roku, wtedy należała do zakonu kanoników regularnych z Nowogrodu Bobrzańskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeźnica_(powiat_żagański)",
+    "kat": "historia"
+   }
+  ],
+  "0804032": [
+   {
+    "ic": "waves",
+    "t": "Wodnik z Konotopu",
+    "o": "Według tradycji nazwa Konotop wzięła się od mokradła, w którym topiły się konie. Inna wersja głosi, że to imię wodnika wciągającego do bagien przejeżdżających kupców.",
+    "src": "https://pl.wikipedia.org/wiki/Konotop_(województwo_lubuskie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Rycerze-rabusie von Zabel",
+    "o": "Rycerski ród von Zabel, który władał Konotopem do 1482 roku, trudnił się rozbojem. Książę głogowski Jan II skazał dwóch jego członków na śmierć.",
+    "src": "https://pl.wikipedia.org/wiki/Konotop_(województwo_lubuskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "bank",
+    "t": "Skupisko Polaków na zachód od Odry",
+    "o": "Między XVI a XVIII wiekiem Konotop wraz z Nową Solą, Otyniem, Kolskiem i Klenicą było jednym z nielicznych skupisk polskiej ludności po zachodnim brzegu Odry.",
+    "src": "https://pl.wikipedia.org/wiki/Konotop_(województwo_lubuskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "waves",
+    "t": "Największe jezioro zachodniej Polski",
+    "o": "Około 4 km na południe od Kolska leży Jezioro Sławskie, największy akwen w zachodniej Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Kolsko",
+    "kat": "natura"
+   }
+  ],
+  "0810092": [
+   {
+    "ic": "church",
+    "t": "Romański kościół z XII wieku",
+    "o": "W Starym Żaganiu stoi romański kościół z połowy XII wieku, dawniej pod wezwaniem św. Wincentego, zbudowany w ośrodku kasztelańskim.",
+    "src": "https://pl.wikipedia.org/wiki/Stary_Żagań",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Stary Żagań, Antiquum Zaganum",
+    "o": "Już w 1295 roku miejscowość wymieniano jako Antiquum Zaganum, czyli Stary Żagań. Polską nazwę oficjalnie nadano w 1947 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Stary_Żagań",
+    "kat": "legenda"
+   },
+   {
+    "ic": "books",
+    "t": "Siostry Boženy Němcovej",
+    "o": "Czeska pisarka Božena Němcová umieściła akcję opowiadania Sestry z 1855 roku m.in. w Żaganiu i Dzietrzychowicach, opisując park zamkowy i bal księżnej.",
+    "src": "https://pl.wikipedia.org/wiki/Żagań",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Wieża rycerska w Dzietrzychowicach",
+    "o": "W Dzietrzychowicach zachowała się wieża rycerska z XIV wieku, a przy kościele bramka ze średniowiecznym krzyżem pokutnym.",
+    "src": "https://pl.wikipedia.org/wiki/Dzietrzychowice",
+    "kat": "zabytki"
+   }
+  ],
+  "0811102": [
+   {
+    "ic": "sparkle",
+    "t": "Wieś Albrechta Dziewina",
+    "o": "Nazwa Olbrachtowa pochodzi od Albrechta Dziewina, który był właścicielem Żar w średniowieczu. Obok wsi bije źródło rzeki Lubsza.",
+    "src": "https://pl.wikipedia.org/wiki/Olbrachtów",
+    "kat": "legenda"
+   },
+   {
+    "ic": "hammer",
+    "t": "Zagłębie kopalń węgla brunatnego",
+    "o": "Przed wojną w okolicach Olbrachtowa działało sześć kopalń węgla brunatnego, m.in. Augusta, Oscar i Urban.",
+    "src": "https://pl.wikipedia.org/wiki/Olbrachtów",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół św. Barbary w Mirostowicach",
+    "o": "W Mirostowicach Dolnych stoi wczesnogotycki kościół św. Barbary z drugiej połowy XIII wieku otoczony kamiennym murem z XIV wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Mirostowice_Dolne",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "factory",
+    "t": "Mirostowickie Zakłady Ceramiczne",
+    "o": "W Mirostowicach Dolnych od lat 70. XIX wieku do początku lat 90. XX wieku działały zakłady ceramiczne, wcześniej Ullersdorfer Werke.",
+    "src": "https://pl.wikipedia.org/wiki/Mirostowice_Dolne",
+    "kat": "gospodarka"
+   }
+  ],
+  "0801032": [
+   {
+    "ic": "church",
+    "t": "Spór o świętopietrze",
+    "o": "Około 1405 roku biskup poznański Wojciech Jastrzębiec spierał się z mieszczanami Landsbergu, dzisiejszego Gorzowa, o świętopietrze z wsi Deszczno.",
+    "src": "https://pl.wikipedia.org/wiki/Deszczno",
+    "kat": "historia"
+   }
+  ],
+  "0804052": [
+   {
+    "ic": "church",
+    "t": "Kościół z rudy darniowej",
+    "o": "W Rudnie stoi kościół z XIII wieku zbudowany z rudy darniowej i kamienia polnego, otoczony kamiennym murem, z drewnianą dzwonnicą z 1774 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Rudno_(województwo_lubuskie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "wind",
+    "t": "Drewniany wiatrak koźlak",
+    "o": "W Kiełczu nad Odrą zachował się drewniany wiatrak koźlak z XIX wieku wpisany do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Kiełcz",
+    "kat": "zabytki"
+   }
+  ],
+  "0802063": [
+   {
+    "ic": "castle-turret",
+    "t": "Walki Chrobrego pod Krosnem",
+    "o": "Krosno Odrzańskie było miejscem walk Bolesława Chrobrego z Henrykiem II w latach 1005 i 1015, a pierwsza wzmianka o nim pochodzi z kroniki Thietmara.",
+    "src": "https://pl.wikipedia.org/wiki/Krosno_Odrzańskie",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa nie od krosna",
+    "o": "Nazwa miasta nie pochodzi od krosna tkackiego, jak sądził Heinrich Adamy. Prawdopodobnie wywodzi się od słów krost, czyli nierówność, i chrost, czyli gąszcz.",
+    "src": "https://pl.wikipedia.org/wiki/Krosno_Odrzańskie",
+    "kat": "legenda"
+   },
+   {
+    "ic": "books",
+    "t": "Korespondentka Kartezjusza",
+    "o": "W XVII wieku w Krośnie przebywała Elisabeth Simmern van Pallandt, która w latach 1646-1649 prowadziła stąd korespondencję z Kartezjuszem.",
+    "src": "https://pl.wikipedia.org/wiki/Krosno_Odrzańskie",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Śmierć Henryka Brodatego",
+    "o": "W 1238 roku na zamku w Krośnie zmarł książę Henryk I Brodaty. W XIII wieku w grodzie powstała pierwsza mennica.",
+    "src": "https://pl.wikipedia.org/wiki/Krosno_Odrzańskie",
+    "kat": "historia"
+   }
+  ],
+  "0803063": [
+   {
+    "ic": "map-pin",
+    "t": "Dwa miasta w jednym",
+    "o": "Trzciel był tradycyjnie podzielony na prawobrzeżny Trzciel Stary i lewobrzeżny Trzciel Nowy, które miały własne rynki.",
+    "src": "https://pl.wikipedia.org/wiki/Trzciel",
+    "kat": "historia"
+   },
+   {
+    "ic": "hammer",
+    "t": "Hamernia od 1508 roku",
+    "o": "Od 1508 roku w Trzcielu notowano hamernię, czyli kuźnicę napędzaną wodą, która miała najpierw jedno, a potem dwa i trzy koła.",
+    "src": "https://pl.wikipedia.org/wiki/Trzciel",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Odsiecz dla Malborka",
+    "o": "W czasie wojny trzynastoletniej Trzciel wystawił w 1458 roku dwóch pieszych na odsiecz oblężonej polskiej załogi zamku w Malborku.",
+    "src": "https://pl.wikipedia.org/wiki/Trzciel",
+    "kat": "historia"
+   }
+  ],
+  "0809082": [
+   {
+    "ic": "leaf",
+    "t": "Klenickie Zakole",
+    "o": "W gminie Trzebiechów chronione są m.in. rezerwat Klenickie Zakole ze starorzeczem i lasami łęgowymi oraz rezerwat Radowice z łęgiem jesionowo-olszowym.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Trzebiechów",
+    "kat": "natura"
+   }
   ]
  }
 }
