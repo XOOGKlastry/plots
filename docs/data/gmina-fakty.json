@@ -39531,6 +39531,998 @@
     "src": "https://pl.wikipedia.org/wiki/Krotoszyn",
     "kat": "sport"
    }
+  ],
+  "3030033": [
+   {
+    "ic": "sparkle",
+    "t": "Twardowski i grobla przez bagna",
+    "o": "Legenda głosi, że w karczmie „Wygoda” zatrzymał się czarnoksiężnik Twardowski, a na jego rozkaz diabli usypali groblę przez bagna, od czego miało się zacząć miasto.",
+    "src": "https://pl.wikipedia.org/wiki/Nekla",
+    "kat": "legenda"
+   },
+   {
+    "ic": "train",
+    "t": "Stacja daleko, bo hrabina chciała spać",
+    "o": "Według podania stacja kolejowa stoi tak daleko od Nekli, ponieważ hrabina Żółtowska, właścicielka wsi, nie chciała, aby budził ją łoskot przejeżdżających pociągów.",
+    "src": "https://pl.wikipedia.org/wiki/Nekla",
+    "kat": "legenda"
+   },
+   {
+    "ic": "users",
+    "t": "Olędrzy, którzy uciekli do Australii",
+    "o": "Staroluteranie osiedleni w XVIII wieku osuszyli tutejsze bagna i założyli osadę Nekielkę. W 1846 roku część rodzin wyemigrowała do Australii, a ich potomkowie przyjechali na otwarcie odnowionego cmentarza olęderskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Nekla",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto z przerwą 207 lat",
+    "o": "Nekla dostała prawa miejskie w 1727 roku, straciła je w 1793, a odzyskała dopiero 1 stycznia 2000 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Nekla",
+    "kat": "historia"
+   }
+  ],
+  "3022033": [
+   {
+    "ic": "soccer-ball",
+    "t": "Baseballowa stolica małego miasta",
+    "o": "Drużyna „Demony” z Miejskiej Górki zdobyła brązowe medale mistrzostw Polski seniorów w baseballu w 2007 i 2008 roku, a w sezonie 2009 została mistrzem kraju.",
+    "src": "https://pl.wikipedia.org/wiki/Miejska_Górka",
+    "kat": "sport"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Miasto rodu Górków",
+    "o": "Od średniowiecza było prywatnym miastem możnego rodu Górków herbu Łodzia. W 1458 roku wystawiło czterech pieszych na odsiecz oblężonemu zamkowi w Malborku.",
+    "src": "https://pl.wikipedia.org/wiki/Miejska_Górka",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Klasztor franciszkanów",
+    "o": "W mieście stoi klasztor franciszkanów, który w dawnych dokumentach nazywano Goruszkami.",
+    "src": "https://pl.wikipedia.org/wiki/Miejska_Górka",
+    "kat": "zabytki"
+   }
+  ],
+  "3025053": [
+   {
+    "ic": "castle-turret",
+    "t": "Trzy tysiące Krzyżaków pod Zaniemyślem",
+    "o": "W 1331 roku miejscowa ludność pokonała tu trzytysięczny oddział krzyżacki. Według Długosza obrońcy zbudowali między jeziorami wały obronne, zwane Wałami Zaniemyskimi.",
+    "src": "https://pl.wikipedia.org/wiki/Zaniemyśl",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wyspa Edwarda na jeziorze",
+    "o": "W 1815 roku Edward Raczyński otrzymał od Józefa Jaraczewskiego wyspę na Jeziorze Raczyńskim, do dziś zwaną Wyspą Edwarda.",
+    "src": "https://pl.wikipedia.org/wiki/Zaniemyśl",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto, które traciło i odzyskiwało prawa",
+    "o": "Zaniemyśl miał prawa miejskie od 1742 roku, stracił je w 1934, a odzyskał dopiero 1 stycznia 2025 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Zaniemyśl",
+    "kat": "historia"
+   },
+   {
+    "ic": "waves",
+    "t": "Zaniemyskie Bitwy Morskie",
+    "o": "Co roku odbywa się tu impreza Zaniemyskie Bitwy Morskie.",
+    "src": "https://pl.wikipedia.org/wiki/Zaniemyśl",
+    "kat": "kultura"
+   }
+  ],
+  "3007053": [
+   {
+    "ic": "church",
+    "t": "Synod, który połączył kalwinistów i braci",
+    "o": "W 1555 roku w Koźminku zwołano synod, na którym kalwiniści i bracia czescy zawarli unię. Był to doniosły moment w dziejach polskiego protestantyzmu, choć unia okazała się krótkotrwała.",
+    "src": "https://pl.wikipedia.org/wiki/Koźminek",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Szkoła i drukarnia braci czeskich",
+    "o": "Za starosty Jakuba z Ostroroga Koźminek stał się jednym z ważniejszych ośrodków dysydenckich w Polsce. Bracia czescy otworzyli w mieście szkołę i drukarnię.",
+    "src": "https://pl.wikipedia.org/wiki/Koźminek",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Prawa miejskie wróciły po 151 latach",
+    "o": "Rosjanie odebrali Koźminkowi prawa miejskie w 1870 roku, a odzyskał je dopiero 1 stycznia 2021 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Koźminek",
+    "kat": "historia"
+   }
+  ],
+  "3003023": [
+   {
+    "ic": "books",
+    "t": "Pomnik zakazany na rynku",
+    "o": "Pomnik ks. Onufrego Kopczyńskiego, urodzonego w Czerniejewie, stanął w parku pałacowym, bo pruska policja nie pozwoliła umieścić go na rynku z polskim napisem.",
+    "src": "https://pl.wikipedia.org/wiki/Czerniejewo",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Jedno z najmniejszych miast Wielkopolski",
+    "o": "W 1458 roku Czerniejewo miało dostarczyć na wyprawę do Malborka tylko czterech pieszych. Stefan Batory nadał mu w 1581 roku przywilej czterech jarmarków.",
+    "src": "https://pl.wikipedia.org/wiki/Czerniejewo",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Aleja szeroka na 50 metrów",
+    "o": "Przed 1780 rokiem wytyczono tu ulicę Pałacową: 850 m długości i 50 m szerokości, wysadzaną drzewami, z pałacem na jednym końcu i kościołem na drugim.",
+    "src": "https://pl.wikipedia.org/wiki/Czerniejewo",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "train",
+    "t": "Stacja 4,5 km od miasta",
+    "o": "Stację kolejową linii Oleśnica–Gniezno zbudowano w 1875 roku w dużej odległości od Czerniejewa, aż 4,5 km od miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Czerniejewo",
+    "kat": "transport"
+   }
+  ],
+  "3003093": [
+   {
+    "ic": "church",
+    "t": "Pięć lat spoczywało tu ciało św. Wojciecha",
+    "o": "Według przekazów Bolesław Chrobry kazał przechowywać w Trzemesznie przez 5 lat ciało św. Wojciecha, wykupione od Prusów. Dlatego patron jest w herbie miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Trzemeszno",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Klasztor kanoników regularnych",
+    "o": "Klasztor kanoników regularnych w Trzemesznie powstał w XII wieku, prawdopodobnie z fundacji Bolesława Krzywoustego. Dokument Mieszka III z 1145 roku okazał się falsyfikatem z XIII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Trzemeszno",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Jan Kiliński urodził się w Trzemesznie",
+    "o": "W mieście urodził się Jan Kiliński, bohater powstania kościuszkowskiego. W pobliskich Ławkach urodził się Hipolit Cegielski, późniejszy przedsiębiorca, który uczęszczał do gimnazjum w Trzemesznie.",
+    "src": "https://pl.wikipedia.org/wiki/Trzemeszno",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "waves",
+    "t": "Miasto nad trzema jeziorami",
+    "o": "Trzemeszno leży nad jeziorami Trzemeszeńskim, Bystrzyckim i Popielewskim. Nazwa miała pochodzić od staropolskiej „trzemchy”, czyli czeremchy rosnącej nad Popielewskim.",
+    "src": "https://pl.wikipedia.org/wiki/Trzemeszno",
+    "kat": "natura"
+   }
+  ],
+  "3031053": [
+   {
+    "ic": "church",
+    "t": "Kościół od Wykupu Niewolników",
+    "o": "Neogotycki kościół z 1854 roku ma niespotykane wezwanie Matki Bożej od Wykupu Niewolników.",
+    "src": "https://pl.wikipedia.org/wiki/Okonek",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wieża Tecława dla Bismarcka",
+    "o": "Wieża na Tecławskiej Górze oddana w 1912 roku była pierwotnie poświęcona Bismarckowi, dziś służy jako obserwacyjna.",
+    "src": "https://pl.wikipedia.org/wiki/Okonek",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "coins",
+    "t": "Jedyny zachodniopomorski punkt celny",
+    "o": "Osada była jedynym punktem celnym Pomorza Zachodniego na szlaku z Gdańska i Królewca do Niemiec i dzięki temu stopniowo nabrała miejskiego charakteru.",
+    "src": "https://pl.wikipedia.org/wiki/Okonek",
+    "kat": "historia"
+   }
+  ],
+  "3015043": [
+   {
+    "ic": "leaf",
+    "t": "Chmiel większy niż w całych Prusach",
+    "o": "W 1873 roku plantacje chmielu wokół Nowego Tomyśla były największe w Prusach i dawały utrzymanie około 10 tysiącom ludzi. Rozwinął je Józef Jakub Flatau, który sprowadzał szlachetne odmiany i hodował własne.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Tomyśl",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "church",
+    "t": "Jedyne miasto bez kościoła katolickiego",
+    "o": "Pod koniec XIX wieku Nowy Tomyśl był jedynym miastem w Wielkopolsce bez kościoła katolickiego, a katolicy należeli do parafii w oddalonym o 8 km Wytomyślu.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Tomyśl",
+    "kat": "historia"
+   },
+   {
+    "ic": "hammer",
+    "t": "Stolica wikliniarzy",
+    "o": "Miasto słynie z wikliniarstwa, a Muzeum Wikliniarstwa i Chmielarstwa założono tu w 1985 roku. Na koniec wakacji odbywa się Jarmark Chmielo-Wikliniarski.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Tomyśl",
+    "kat": "kultura"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Jedno z najmłodszych miast",
+    "o": "Nowy Tomyśl powstał w XVIII wieku jako osada olęderska i prawa miejskie dostał 8 kwietnia 1786 roku, więc jest jednym z najmłodszych miast Wielkopolski.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Tomyśl",
+    "kat": "historia"
+   }
+  ],
+  "3002011": [
+   {
+    "ic": "mountains",
+    "t": "Szwajcaria Czarnkowska ze skocznią",
+    "o": "Wzgórza morenowe wokół miasta nazywane są Szwajcarią Czarnkowską. Jest tu jedna z niewielu nizinnych skoczni narciarskich, obecnie nieczynna.",
+    "src": "https://pl.wikipedia.org/wiki/Czarnków",
+    "kat": "natura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Miasto króla Leszczyńskiego",
+    "o": "Przez pięć wieków do 1727 roku miasto należało do Czarnkowskich. Potem dziedzicem został król Stanisław Leszczyński, a później Stanisław Poniatowski, ojciec ostatniego króla Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Czarnków",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Czerwony Czarnków",
+    "o": "W wyborach do parlamentu niemieckiego w 1912 roku socjaliści dostali w Czarnkowie 2754 głosy, przy 12 967 głosach w całym Poznańskiem, więc miasto wyróżniało się silnym ruchem socjalistycznym.",
+    "src": "https://pl.wikipedia.org/wiki/Czarnków",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Pomnik cesarza wysadzony na rynku",
+    "o": "Pod koniec powstania wielkopolskiego polscy żołnierze wysadzili stojący na rynku pomnik Wilhelma II, który wcześniej został jeszcze wysmarowany nieczystościami.",
+    "src": "https://pl.wikipedia.org/wiki/Czarnków",
+    "kat": "historia"
+   }
+  ],
+  "3020013": [
+   {
+    "ic": "church",
+    "t": "Kardynał Lipski i jego serce",
+    "o": "Kardynał Jan Aleksander Lipski, biskup krakowski, był prepozytem w Choczu. Ciało spoczywa na Wawelu, a urnę z zabalsamowanym sercem złożono w ścianie chockiego kościoła.",
+    "src": "https://pl.wikipedia.org/wiki/Chocz",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Proboszcz musiał być Lipskim",
+    "o": "W 1629 roku Andrzej Lipski założył w Choczu kapitułę, a fundacja zakładała, że proboszczem może być tylko Lipski herbu Grabie lub osoba przez nich wskazana.",
+    "src": "https://pl.wikipedia.org/wiki/Chocz",
+    "kat": "historia"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Próbna V-1 spadła na Chocz",
+    "o": "Pod koniec 1944 roku na Chocz spadła próbna rakieta V-1.",
+    "src": "https://pl.wikipedia.org/wiki/Chocz",
+    "kat": "historia"
+   },
+   {
+    "ic": "hammer",
+    "t": "Wiklinowe meble dla USA i Kanady",
+    "o": "Chocz był ośrodkiem wyrobu wikliny. Meble wiklinowe stąd trafiały na eksport do krajów Europy, USA i Kanady.",
+    "src": "https://pl.wikipedia.org/wiki/Chocz",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto, które odzyskało prawa po 145 latach",
+    "o": "Rosjanie zdegradowali Chocz do osady w 1870 roku, a prawa miejskie wróciły 1 stycznia 2015 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Chocz",
+    "kat": "historia"
+   }
+  ],
+  "3006013": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Amerykański bombowiec w polu",
+    "o": "9 lutego 1945 roku na polu pod Jaraczewem rozbił się amerykański bombowiec, w katastrofie zginęło pięciu żołnierzy. Miejsce upamiętnia krzyż i tablica.",
+    "src": "https://pl.wikipedia.org/wiki/Jaraczewo",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Gniazdo Jaraczewskich herbu Zaremba",
+    "o": "Przez cztery wieki miasto należało do rodu Jaraczewskich herbu Zaremba, który ufundował tu kościół z portretami fundatorów i grobami rodowymi.",
+    "src": "https://pl.wikipedia.org/wiki/Jaraczewo",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Maleńkie miasto z prawami od nowa",
+    "o": "Jaraczewo miało prawa miejskie w latach 1519-1934 i odzyskało je 1 stycznia 2016 roku. W 2022 roku mieszkało tu 1374 osoby.",
+    "src": "https://pl.wikipedia.org/wiki/Jaraczewo",
+    "kat": "historia"
+   }
+  ],
+  "3015063": [
+   {
+    "ic": "users",
+    "t": "Obóz dla wypędzonych w 1938 roku",
+    "o": "W październiku 1938 roku Niemcy wypędzili do Polski około 17 tysięcy polskich Żydów, a około 6 tysięcy zostało internowanych w obozie w Zbąszyniu.",
+    "src": "https://pl.wikipedia.org/wiki/Zbąszyń",
+    "kat": "historia"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Region Kozła",
+    "o": "Okolice Zbąszynia zaliczane są do Regionu Kozła, nazwanego od ludowego instrumentu kozła. Muzeum Ziemi Zbąszyńskiej i Regionu Kozła stoi na Rynku.",
+    "src": "https://pl.wikipedia.org/wiki/Zbąszyń",
+    "kat": "kultura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Syn Kazimierza Wielkiego i Esterki?",
+    "o": "Według legendy wojewoda Jan Głowacz Leżeński, któremu król Jagiełło oddał Zbąszyń, miał być nieślubnym synem Kazimierza Wielkiego i Esterki, co ma potwierdzać zwyczaj nadawania jego potomkom imienia Abraham.",
+    "src": "https://pl.wikipedia.org/wiki/Zbąszyń",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek, który Niemcy rozebrali",
+    "o": "Szwedzi Karola XII zrujnowali zamek w 1705 roku, a w 1907 Niemcy rozebrali go do końca. Zostały brama wjazdowa, renesansowa wieża i park.",
+    "src": "https://pl.wikipedia.org/wiki/Zbąszyń",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Wielkopolska odłączona i przyłączona",
+    "o": "W 1975 roku Zbąszyń trafił do województwa zielonogórskiego, a do Wielkopolski wrócił w 1999 roku. Lokalny satyryk napisał o tym wiersz „Swojski Zbąszyń”.",
+    "src": "https://pl.wikipedia.org/wiki/Zbąszyń",
+    "kat": "kultura"
+   }
+  ],
+  "3006023": [
+   {
+    "ic": "speaker-high",
+    "t": "Festiwal największy w Europie Wschodniej",
+    "o": "Festiwal w Jarocinie był największym rockowym wydarzeniem w Europie Wschodniej. Zaczął się w 1970 roku jako skromna impreza „Wielkopolskie Rytmy Młodych”, a grały tu m.in. Dżem, Maanam, TSA, T.Love i Republika.",
+    "src": "https://pl.wikipedia.org/wiki/Jarocin",
+    "kat": "kultura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Pomnik glana",
+    "o": "W 2011 roku odsłonięto w Jarocinie ponadmetrowy pomnik glana, wykonany z żywic epoksydowych.",
+    "src": "https://pl.wikipedia.org/wiki/Jarocin",
+    "kat": "kultura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Pierwsze trzęsienie ziemi",
+    "o": "6 stycznia 2012 roku Jarocin nawiedziło trzęsienie ziemi o sile około 4 stopni, pierwsze odnotowane w tym rejonie.",
+    "src": "https://pl.wikipedia.org/wiki/Jarocin",
+    "kat": "natura"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Kesselberg",
+    "o": "W latach 1283-1369 Jarocin występował także pod niemiecką nazwą Kesselberg.",
+    "src": "https://pl.wikipedia.org/wiki/Jarocin",
+    "kat": "historia"
+   }
+  ],
+  "3018073": [
+   {
+    "ic": "church",
+    "t": "Maksymilian Kolbe w obozie jenieckim",
+    "o": "Od 11 listopada do 8 grudnia 1939 roku w obozie jenieckim w Ostrzeszowie przebywała grupa 47 franciszkanów z Niepokalanowa, wśród nich o. Maksymilian Maria Kolbe, który uzyskał zgodę komendanta na rozdanie komunii.",
+    "src": "https://pl.wikipedia.org/wiki/Ostrzeszów",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Polichromie z sześciu epok",
+    "o": "W kościele farnym odsłonięto fragmenty malowideł z sześciu różnych okresów. Takiej różnorodności polichromii nie ma w żadnym innym wielkopolskim kościele.",
+    "src": "https://pl.wikipedia.org/wiki/Ostrzeszów",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Kazimierza Wielkiego",
+    "o": "Zamek nizinny zbudowany na sztucznie usypanym wzniesieniu miał ceglaną, 24-metrową wieżę. Był siedzibą starosty ostrzeszowskiego, a zburzyli go Szwedzi.",
+    "src": "https://pl.wikipedia.org/wiki/Ostrzeszów",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "users",
+    "t": "Obozy jenieckie dla 125 tysięcy ludzi",
+    "o": "W latach 1939-1945 przebywało w Ostrzeszowie co najmniej 125 tysięcy jeńców polskich i alianckich, a w szczytowym okresie ponad 30 tysięcy naraz.",
+    "src": "https://pl.wikipedia.org/wiki/Ostrzeszów",
+    "kat": "historia"
+   }
+  ],
+  "3011011": [
+   {
+    "ic": "hammer",
+    "t": "Pierwszy znak towarowy w Rzeczypospolitej",
+    "o": "Kościańskie sukno słynęło z jakości, a w 1472 roku Kazimierz Jagiellończyk nadał mu ołowianą pieczęć ochronną, uznawaną za pierwszy znak przemysłowy w Rzeczypospolitej. Miasto było siedzibą ogólnopolskiego związku cechów sukienniczych.",
+    "src": "https://pl.wikipedia.org/wiki/Kościan",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Fortel w szwedzkich mundurach",
+    "o": "W czasie potopu szwedzkiego starosta Krzysztof Jan Żegocki przebrał swoich żołnierzy w szwedzkie mundury i zaskoczył okupantów w Kościanie. W odwecie Szwedzi spalili miasto i zburzyli zamek.",
+    "src": "https://pl.wikipedia.org/wiki/Kościan",
+    "kat": "historia"
+   },
+   {
+    "ic": "poland",
+    "t": "Pierwsze powstanie wielkopolskie 1794",
+    "o": "W 1794 roku w Kościanie pod wodzą gen. Józefa Niemojewskiego zawiązało się pierwsze powstanie wielkopolskie, które związało siły pruskie podczas insurekcji kościuszkowskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Kościan",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Pierwsza drużyna skautowa",
+    "o": "W 1912 roku w Kościanie założono pierwszą drużynę skautową im. Jana Sobieskiego, inspirowaną ruchem Roberta Baden-Powella.",
+    "src": "https://pl.wikipedia.org/wiki/Kościan",
+    "kat": "historia"
+   }
+  ],
+  "3026043": [
+   {
+    "ic": "map-pin",
+    "t": "Śrem z bulli z 1136 roku",
+    "o": "Śrem jest jednym z najstarszych miast w Polsce: grodzisko wspomina już złota bulla papieża Innocentego II z 1136 roku. W 1393 roku miasto przeniesiono na wyspę Ostrów, zwaną też Kobylcem.",
+    "src": "https://pl.wikipedia.org/wiki/Śrem",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Dżuma zabrała 70 procent miasta",
+    "o": "W latach 1653-1656 epidemia dżumy zabiła w Śremie ponad tysiąc osób, czyli blisko 70 procent ówczesnych mieszkańców.",
+    "src": "https://pl.wikipedia.org/wiki/Śrem",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Rynek nazwany od egzekucji",
+    "o": "Śremski rynek nosi nazwę placu 20 Października na cześć 19 śremian rozstrzelanych w tym dniu w 1939 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Śrem",
+    "kat": "historia"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Jedna z najstarszych szkół Wielkopolski",
+    "o": "Ceglany gmach gimnazjum z 1869 roku to dziś liceum imienia Józefa Wybickiego. W 1939 roku stacjonował tu sztab Wielkopolskiej Brygady Kawalerii.",
+    "src": "https://pl.wikipedia.org/wiki/Śrem",
+    "kat": "historia"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Śremsong",
+    "o": "Od 1991 roku w Śremie odbywa się ogólnopolski przegląd piosenki religijnej Śremsong.",
+    "src": "https://pl.wikipedia.org/wiki/Śrem",
+    "kat": "kultura"
+   }
+  ],
+  "3024053": [
+   {
+    "ic": "castle-turret",
+    "t": "Oblężenie zamku w 1383 roku",
+    "o": "W lutym 1383 roku Dzierżek Grochola z rodu Nałęczów bronił fortalicji w Ostrorogu przed wojskami Grzymałów, co opisał kronikarz Janko z Czarnkowa. Zamek stał na wyspie Jeziora Wielkiego, dziś półwyspie, a w XVIII wieku z jego materiałów postawiono browar.",
+    "src": "https://pl.wikipedia.org/wiki/Ostroróg",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Bracia czescy w Ostrorogu",
+    "o": "W XVI i XVII wieku Ostroróg był ważnym ośrodkiem reformacji. Bracia czescy prowadzili tu archiwum, bibliotekę, szkołę i seminarium, a w 1555 roku oddano im kościół.",
+    "src": "https://pl.wikipedia.org/wiki/Ostroróg",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Tu urodził się Jan Ostroróg",
+    "o": "W 1436 roku w Ostrorogu urodził się pisarz polityczny i wojewoda poznański Jan Ostroróg.",
+    "src": "https://pl.wikipedia.org/wiki/Ostroróg",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "buildings",
+    "t": "Miasteczko mniejsze od Wronek",
+    "o": "W 1458 roku Ostroróg wysłał na wojnę z Krzyżakami tylko czterech piechurów, podczas gdy Wronki dziesięciu, a Pniewy sześciu.",
+    "src": "https://pl.wikipedia.org/wiki/Ostroróg",
+    "kat": "historia"
+   }
+  ],
+  "3027011": [
+   {
+    "ic": "church",
+    "t": "Mehoffer w kościele w Turku",
+    "o": "W 1936 roku Józef Mehoffer, rektor krakowskiej Akademii Sztuk Pięknych, ozdobił malowidłami wnętrze kościoła Najświętszego Serca Pana Jezusa w Turku.",
+    "src": "https://pl.wikipedia.org/wiki/Turek",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Turcoviste z bulli z 1136 roku",
+    "o": "Pierwsza wzmianka o Turku, wtedy jako Turcoviste, pochodzi z bulli gnieźnieńskiej papieża Innocentego II z 1136 roku. Aż do końca XVIII wieku miasto należało do arcybiskupów gnieźnieńskich.",
+    "src": "https://pl.wikipedia.org/wiki/Turek",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Węgiel brunatny i elektrownia Adamów",
+    "o": "W 1959 roku odkryto pod Turkiem złoża węgla brunatnego. Od 1960 roku powstawały elektrownia i kopalnia „Adamów”, które zmieniły miasto.",
+    "src": "https://pl.wikipedia.org/wiki/Turek",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "clock",
+    "t": "Ratusz z wieżą zegarową",
+    "o": "Ratusz z wieżą zegarową zbudowany w 1872 roku jest dziś siedzibą Muzeum Rzemiosła Tkackiego, związanego z tradycją włókienniczą miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Turek",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Proces czarownicy w 1644 roku",
+    "o": "W 1644 roku po procesie spalono w Turku na stosie Agnieszkę Bogdankę, podejrzaną o kontakty z diabłem.",
+    "src": "https://pl.wikipedia.org/wiki/Turek",
+    "kat": "historia"
+   }
+  ],
+  "3011032": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac, w którym wypoczywał prezydent",
+    "o": "W międzywojniu pałac w Racocie był rezydencją Prezydenta Rzeczypospolitej. W lipcu 1927 roku Ignacy Mościcki spędził tu dwutygodniowy wypoczynek z żoną i adiutantem.",
+    "src": "https://pl.wikipedia.org/wiki/Racot",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Dobra króla Niderlandów",
+    "o": "Majątek Racot kupił książę Wilhelm Orański-Nassau, który w 1815 roku został królem Niderlandów, więc przez lata należał do władcy innego państwa.",
+    "src": "https://pl.wikipedia.org/wiki/Racot",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Państwowa Stadnina Koni z 1928 roku",
+    "o": "Na mocy dekretu Prezydenta RP z 1 listopada 1928 roku w Racocie powstała Państwowa Stadnina Koni. Działa tu do dziś, już jako spółka.",
+    "src": "https://pl.wikipedia.org/wiki/Racot",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Goście pałacu w Racocie",
+    "o": "W klasycystycznym pałacu zbudowanym dla księcia Antoniego Barnaby Jabłonowskiego bywali Tadeusz Kościuszko, książę Józef Poniatowski i Józef Wybicki.",
+    "src": "https://pl.wikipedia.org/wiki/Racot",
+    "kat": "ludzie"
+   }
+  ],
+  "3018042": [
+   {
+    "ic": "mountains",
+    "t": "Najwyższy punkt Wielkopolski",
+    "o": "Wzgórze Kobyla Góra na Wzgórzach Ostrzeszowskich ma 284 m n.p.m. i jest najwyższym punktem Wielkopolski.",
+    "src": "https://pl.wikipedia.org/wiki/Kobyla_Góra_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Koło młyńskie w herbie",
+    "o": "W średniowieczu miejscowa gospodarka opierała się na młynach, garncarstwie i hutnictwie. Do dziś koło młyńskie jest herbem Kobylej Góry.",
+    "src": "https://pl.wikipedia.org/wiki/Kobyla_Góra_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Skreślona z rejestru miast",
+    "o": "W sierpniu 1793 roku Kobyla Góra została skreślona z rejestru miast polskich i do dziś jest wsią. Jarmarki dostała od Zygmunta Starego w 1509 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kobyla_Góra_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "3023072": [
+   {
+    "ic": "train",
+    "t": "Początek Europy w Strzałkowie",
+    "o": "W czasach zaborów Strzałkowo uchodziło za początek Europy, bo dochodziła tu kolej berlińska. Podróżni z Rosji jechali do Kutna szerokim torem, a stąd mogli ruszać dalej koleją po całej Europie.",
+    "src": "https://pl.wikipedia.org/wiki/Strzałkowo_(gmina)",
+    "kat": "transport"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Strajk dzieci również w Strzałkowie",
+    "o": "Znany Strajk Dzieci Wrzesińskich miał swój epizod w szkole podstawowej w Strzałkowie.",
+    "src": "https://pl.wikipedia.org/wiki/Strzałkowo_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "3028072": [
+   {
+    "ic": "church",
+    "t": "Rotunda z czasów Chrobrego w Łeknie",
+    "o": "Na grodzie w Łeknie odkryto fundamenty rotundy z XI wieku, jednej z najwcześniejszych murowanych świątyń Wielkopolski. Później stał tu klasztor cystersów, który po katastrofie budowlanej kościoła przenoszono do Wągrowca przez około sto lat.",
+    "src": "https://pl.wikipedia.org/wiki/Łekno_(województwo_wielkopolskie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Rgielsko od słowiańskiego boga",
+    "o": "Nazwa wsi Rgielsko pochodzi od imienia Rgieł, słowiańskiego boga urodzaju. Wieś mogła być przez wieki sanktuarium tego boga, podobnie jak Arkona na Rugii.",
+    "src": "https://pl.wikipedia.org/wiki/Rgielsko",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Cystersi i misja w Prusach",
+    "o": "Od około 1205 roku cystersi z Łekna, którym nadano m.in. Rgielsko, prowadzili misję chrystianizacyjną w Prusach.",
+    "src": "https://pl.wikipedia.org/wiki/Rgielsko",
+    "kat": "historia"
+   }
+  ],
+  "3003062": [
+   {
+    "ic": "buildings",
+    "t": "Skansen i muzeum w Dziekanowicach",
+    "o": "W Dziekanowicach mieści się siedziba Muzeum Pierwszych Piastów na Lednicy, które jest jedynym w Polsce skansenem jednocześnie archeologicznym, etnograficznym i przyrodniczym.",
+    "src": "https://pl.wikipedia.org/wiki/Muzeum_Pierwszych_Piastów_na_Lednicy",
+    "kat": "kultura"
+   },
+   {
+    "ic": "house",
+    "t": "Wielkopolska wieś zbudowana od nowa",
+    "o": "Wielkopolski Park Etnograficzny w Dziekanowicach to od podstaw zrekonstruowana owalnicowa wieś wielkopolska z obiektami kultury ludowej.",
+    "src": "https://pl.wikipedia.org/wiki/Muzeum_Pierwszych_Piastów_na_Lednicy",
+    "kat": "kultura"
+   }
+  ],
+  "3024032": [
+   {
+    "ic": "sparkle",
+    "t": "Czy tu mieszkali Pięciu Braci Męczenników?",
+    "o": "Według hipotezy Wojciecha Kętrzyńskiego i Władysława Abrahama pierwotną siedzibą Pięciu Braci Męczenników, eremitów z czasów Mieszka II, mógł być Kaźmierz koło Szamotuł, a nie Kazimierz Biskupi.",
+    "src": "https://pl.wikipedia.org/wiki/Kaźmierz",
+    "kat": "legenda"
+   },
+   {
+    "ic": "drop",
+    "t": "Szlak piwny",
+    "o": "Kaźmierz znany jest z corocznie organizowanego „Szlaku piwnego”.",
+    "src": "https://pl.wikipedia.org/wiki/Kaźmierz",
+    "kat": "kultura"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Szlak bursztynowy przez gminę",
+    "o": "Badania wskazują, że przez teren gminy przechodził szlak bursztynowy, a w dolinie Samy osadnictwo trwa około 10 tysięcy lat.",
+    "src": "https://pl.wikipedia.org/wiki/Kaźmierz",
+    "kat": "historia"
+   }
+  ],
+  "3024022": [
+   {
+    "ic": "barbell",
+    "t": "Medalista z Dusznik",
+    "o": "W Dusznikach urodził się Piotr Lisek, medalista mistrzostw świata i halowych mistrzostw świata oraz dwukrotny halowy medalista mistrzostw Europy.",
+    "src": "https://pl.wikipedia.org/wiki/Duszniki_(województwo_wielkopolskie)",
+    "kat": "sport"
+   }
+  ],
+  "3026012": [
+   {
+    "ic": "books",
+    "t": "Dom Józefa Wybickiego",
+    "o": "W 1781 roku Józef Wybicki kupił Manieczki, mieszkał tu łącznie około 18 lat i zmarł w 1822 roku. W Manieczkach powstało wiele jego utworów, a w parku stoi jego popiersie. Kaplicę-rotundę wystawił w 1786 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Manieczki",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Rocznica Mazurka Dąbrowskiego",
+    "o": "Gdy 26 lutego 1927 roku Sejm uchwalił Mazurek Dąbrowskiego hymnem Polski, w kaplicy Wybickiego i w parku w Manieczkach zaczęto co roku to upamiętniać.",
+    "src": "https://pl.wikipedia.org/wiki/Manieczki",
+    "kat": "kultura"
+   },
+   {
+    "ic": "factory",
+    "t": "Pierwszy kombinat PGR w Polsce",
+    "o": "W lipcu 1960 roku w Manieczkach utworzono pierwszy w Polsce kombinat PGR, który obejmował kilkadziesiąt majątków na około 4700 hektarach.",
+    "src": "https://pl.wikipedia.org/wiki/Manieczki",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "heart",
+    "t": "Pojedynek braci Kołaczkowskich",
+    "o": "Dwie kolumny w parku z 1766 roku upamiętniają pojedynek o dziewczynę dwóch braci Kołaczkowskich.",
+    "src": "https://pl.wikipedia.org/wiki/Manieczki",
+    "kat": "legenda"
+   }
+  ],
+  "3031072": [
+   {
+    "ic": "map-pin",
+    "t": "Rodło zaprojektowane w Zakrzewie",
+    "o": "Artystka Janina Kłopocka, związana z Zakrzewem, zaprojektowała Rodło, symbol graficzny Związku Polaków w Niemczech. Jej malowidła zdobią salę w Domu Polskim.",
+    "src": "https://pl.wikipedia.org/wiki/Zakrzewo_(powiat_złotowski)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "users",
+    "t": "Silny ośrodek polskości",
+    "o": "Dzięki księdzu Bolesławowi Domańskiemu w Zakrzewie powstał silny ruch spółdzielczy, kulturalny i sportowy. W 1966 roku wieś odznaczono Orderem Sztandaru Pracy II klasy za zachowanie ducha narodowego.",
+    "src": "https://pl.wikipedia.org/wiki/Zakrzewo_(powiat_złotowski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Blues Express",
+    "o": "W Zakrzewie odbywa się cykliczna impreza muzyczna Blues Express.",
+    "src": "https://pl.wikipedia.org/wiki/Zakrzewo_(powiat_złotowski)",
+    "kat": "kultura"
+   }
+  ],
+  "3019062": [
+   {
+    "ic": "church",
+    "t": "Skrzatusz, miejsce pielgrzymek",
+    "o": "W 1575 roku do kościoła w Skrzatuszu sprowadzono gotycką figurę Matki Bożej Bolesnej z XV wieku. Miejsce stało się znane w całej Wielkopolsce jako cel pielgrzymek.",
+    "src": "https://pl.wikipedia.org/wiki/Skrzatusz",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół jako wotum za Wiedeń",
+    "o": "Barokowy kościół Wniebowzięcia Najświętszej Maryi Panny w Skrzatuszu zbudowano w latach 1687-1694 jako wotum za odsiecz wiedeńską.",
+    "src": "https://pl.wikipedia.org/wiki/Skrzatusz",
+    "kat": "zabytki"
+   }
+  ],
+  "3023052": [
+   {
+    "ic": "graduation-cap",
+    "t": "Do Powidza po rozum",
+    "o": "W XV wieku w Powidzu istniała szkoła podległa Akademii Krakowskiej, stąd powiedzenie: „Dokąd idziesz? Do Powidza po rozum”.",
+    "src": "https://pl.wikipedia.org/wiki/Powidz_(województwo_wielkopolskie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "waves",
+    "t": "Granica zaborów na jeziorze",
+    "o": "W czasach zaborów przez środek Jeziora Powidzkiego biegła granica pruskorosyjska, a Powidz był punktem przerzutowym ochotników do powstań listopadowego i styczniowego.",
+    "src": "https://pl.wikipedia.org/wiki/Powidz_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Najmniejsza gmina Wielkopolski",
+    "o": "Powidz jest najmniejszą pod względem ludności gminą województwa wielkopolskiego, a mieści się tu 33 Baza Lotnictwa Transportowego z lotniskiem.",
+    "src": "https://pl.wikipedia.org/wiki/Powidz_(gmina)",
+    "kat": "transport"
+   },
+   {
+    "ic": "drop",
+    "t": "Dawne uzdrowisko",
+    "o": "W XIX wieku Powidz był uzdrowiskiem słynącym ze zdrojowych wód, a w międzywojniu nad jeziorem zbudowano hotel i 60-metrowy pomost.",
+    "src": "https://pl.wikipedia.org/wiki/Powidz_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "3021052": [
+   {
+    "ic": "sparkle",
+    "t": "Wielka Dama Polskiej Fotografii",
+    "o": "W majątku w Konarzewie w 1934 roku urodziła się Urszula Czartoryska, krytyczka fotografii i kuratorka wystaw, nazywana Wielką Damą Polskiej Fotografii.",
+    "src": "https://pl.wikipedia.org/wiki/Konarzewo_(powiat_poznański)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Barokowy pałac po pożarze",
+    "o": "Barokowy pałac z końca XVII wieku w Konarzewie 11 lipca 2023 roku stracił w pożarze cały dach.",
+    "src": "https://pl.wikipedia.org/wiki/Konarzewo_(powiat_poznański)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Nazwa od koniarzy",
+    "o": "Nazwa Konarzewa pochodzi od słowa „koniarz”, czyli człowiek zajmujący się końmi.",
+    "src": "https://pl.wikipedia.org/wiki/Konarzewo_(powiat_poznański)",
+    "kat": "legenda"
+   }
+  ],
+  "3021132": [
+   {
+    "ic": "cooking-pot",
+    "t": "Rumpuć z wielkim garnkiem zupy",
+    "o": "Od 2008 roku w gminie odbywa się „Rumpuć”, impreza promująca wielkopolskie zwyczaje, której centrum stanowi wielki garnek zupy zwanej rumpuciem.",
+    "src": "https://pl.wikipedia.org/wiki/Rokietnica_(gmina_w_województwie_wielkopolskim)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Rektor, syn sołtysa z Napachania",
+    "o": "W Napachaniu syn sołtysa został profesorem Uniwersytetu Krakowskiego i trzykrotnie wybrano go rektorem tej uczelni.",
+    "src": "https://pl.wikipedia.org/wiki/Rokietnica_(gmina_w_województwie_wielkopolskim)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Pianista z gminy Rokietnica",
+    "o": "Z gminy pochodzi Jacek Kortus, pianista, laureat wyróżnienia na XV Międzynarodowym Konkursie Pianistycznym im. Fryderyka Chopina.",
+    "src": "https://pl.wikipedia.org/wiki/Rokietnica_(gmina_w_województwie_wielkopolskim)",
+    "kat": "ludzie"
+   }
+  ],
+  "3021083": [
+   {
+    "ic": "stamp",
+    "t": "Starszy od Poznania",
+    "o": "Przemysł I zezwolił 11 listopada 1251 roku lokować Kostrzyn na prawie niemieckim. To jedna z najstarszych udokumentowanych lokacji miejskich w Wielkopolsce, wyprzedzająca Poznań o 2 lata.",
+    "src": "https://pl.wikipedia.org/wiki/Kostrzyn",
+    "kat": "historia"
+   },
+   {
+    "ic": "poland",
+    "t": "Niepodległość ogłoszona w 1848 roku",
+    "o": "Podczas Wiosny Ludów 1848 roku w Kostrzynie ogłoszono niepodległość Polski i zrzucono z budynków pruskie orły.",
+    "src": "https://pl.wikipedia.org/wiki/Kostrzyn",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Słup Światowida",
+    "o": "W Kostrzynie stoi Słup Światowida, który jest drogowskazem pokazującym drogę na Ostrów Lednicki.",
+    "src": "https://pl.wikipedia.org/wiki/Kostrzyn",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Trzy drewniane kościoły",
+    "o": "W gminie Kostrzyn stoją trzy zabytkowe kościoły drewniane: w Czerlejnie, Gułtowach i Siekierkach.",
+    "src": "https://pl.wikipedia.org/wiki/Kostrzyn_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "3012063": [
+   {
+    "ic": "buildings",
+    "t": "Miasto z trzech miast",
+    "o": "Zduny to trójmiasto: Zduny Stare (miasto 1267-1761), Zduny Nowe (od 1637) i Sieniutowo (od 1646). Połączono je aktem z 30 czerwca 1761 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Zduny",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Cukrownia od 1882 do 2003",
+    "o": "Przez ponad 120 lat głównym zakładem miasta była cukrownia, której pierwsze budynki powstały w 1882 roku. Ostatnia kampania odbyła się w 2003 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Zduny",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "clock",
+    "t": "Ratusz z szachulcową wieżą",
+    "o": "Ratusz z 1684 roku ma szachulcową wieżę z barokowym hełmem i latarnią.",
+    "src": "https://pl.wikipedia.org/wiki/Zduny",
+    "kat": "zabytki"
+   }
+  ],
+  "3013052": [
+   {
+    "ic": "hammer",
+    "t": "Kamienie młyńskie ze Święciechowy",
+    "o": "W XVII i XVIII wieku specjalnością miejscowych rzemieślników było ciosanie kamieni młyńskich.",
+    "src": "https://pl.wikipedia.org/wiki/Święciechowa",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "users",
+    "t": "Niemcy katolicy",
+    "o": "Do końca II wojny światowej Święciechowa była w dużej mierze zamieszkana przez Niemców, którzy w przeciwieństwie do większości wielkopolskich Niemców byli katolikami. W 1946 roku wywieziono ich na zachód.",
+    "src": "https://pl.wikipedia.org/wiki/Święciechowa",
+    "kat": "historia"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Lotnisko pod Lesznem",
+    "o": "We wsi Strzyżewice w gminie leży cywilne lotnisko Leszno-Strzyżewice, użytkowane m.in. przez Aeroklub Leszczyński.",
+    "src": "https://pl.wikipedia.org/wiki/Lotnisko_Leszno-Strzyżewice",
+    "kat": "transport"
+   }
+  ],
+  "3020022": [
+   {
+    "ic": "church",
+    "t": "Błogosławiony wikary w Czerminie",
+    "o": "W latach 1910-1914 jako wikariusz, a w 1914 roku jako administrator pracował w Czerminie bł. ks. Jan Nepomucen Chrzan.",
+    "src": "https://pl.wikipedia.org/wiki/Czermin_(powiat_pleszewski)",
+    "kat": "ludzie"
+   }
+  ],
+  "3023032": [
+   {
+    "ic": "sparkle",
+    "t": "Średniowieczny szyszak z jeziora",
+    "o": "W 1969 roku w Jeziorze Orchowskim odnaleziono średniowieczny żelazny szyszak z dużym nosalem.",
+    "src": "https://pl.wikipedia.org/wiki/Orchowo",
+    "kat": "historia"
+   },
+   {
+    "ic": "leaf",
+    "t": "Jedno z pierwszych kółek rolniczych",
+    "o": "W 1866 roku w Orchowie założono włościańskie kółko rolnicze, jedno z pierwszych w Wielkim Księstwie Poznańskim.",
+    "src": "https://pl.wikipedia.org/wiki/Orchowo",
+    "kat": "historia"
+   }
+  ],
+  "3027062": [
+   {
+    "ic": "drop",
+    "t": "Zalew po kopalni węgla",
+    "o": "W okolicach Przykony wydobywa się węgiel brunatny, co przyczyniło się do powstania zbiornika retencyjnego „Przykona”.",
+    "src": "https://pl.wikipedia.org/wiki/Przykona",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Przykuna w bulli z 1136 roku",
+    "o": "Wieś wymieniono w 1136 roku w bulli gnieźnieńskiej, jednym z najcenniejszych zabytków polskiej historiografii. Dawna nazwa brzmiała Przykuna.",
+    "src": "https://pl.wikipedia.org/wiki/Przykona",
+    "kat": "historia"
+   }
+  ],
+  "3010052": [
+   {
+    "ic": "speaker-high",
+    "t": "Własna gwara Kramska",
+    "o": "Kramsk ma własną gwarę, którą w 1968 roku opisał pochodzący stąd językoznawca Piotr Bąk.",
+    "src": "https://pl.wikipedia.org/wiki/Kramsk",
+    "kat": "kultura"
+   },
+   {
+    "ic": "stamp",
+    "t": "Dawne miasteczko",
+    "o": "Kramsk uzyskał lokację miejską w 1440 roku, ale stracił ją już przed 1550 rokiem i został wsią.",
+    "src": "https://pl.wikipedia.org/wiki/Kramsk",
+    "kat": "historia"
+   }
+  ],
+  "3010062": [
+   {
+    "ic": "mountains",
+    "t": "Złota Góra",
+    "o": "Na południu gminy Krzymów leży Złota Góra (181 m n.p.m.), największe wzniesienie powiatu konińskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Krzymów_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "3009032": [
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z kropielnicą",
+    "o": "Drewniany kościół Podwyższenia Świętego Krzyża w Chodowie pochodzi z XVI lub początku XVII wieku. Wewnątrz jest stara kropielnica z piaskowca z charakterystycznymi dołkami.",
+    "src": "https://pl.wikipedia.org/wiki/Chodów_(województwo_wielkopolskie)",
+    "kat": "zabytki"
+   }
+  ],
+  "3031042": [
+   {
+    "ic": "fork-knife",
+    "t": "Porzeczki i wino z PGR",
+    "o": "W czasach PRL w Lipce działała wytwórnia win PGR-Lipka, a wokół rosły jedne z największych w Polsce plantacji porzeczek.",
+    "src": "https://pl.wikipedia.org/wiki/Lipka_(powiat_złotowski)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "books",
+    "t": "Izba pamięci o Polonii",
+    "o": "W Gminnym Ośrodku Kultury w Lipce działa Izba Pamięci Narodowej, która pokazuje działalność Polonii na ziemi złotowskiej przed 1939 rokiem.",
+    "src": "https://pl.wikipedia.org/wiki/Lipka_(powiat_złotowski)",
+    "kat": "historia"
+   }
   ]
  }
 }
