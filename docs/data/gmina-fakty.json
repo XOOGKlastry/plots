@@ -42719,6 +42719,992 @@
     "src": "https://pl.wikipedia.org/wiki/Sorkwity",
     "kat": "zabytki"
    }
+  ],
+  "3004013": [
+   {
+    "ic": "castle-turret",
+    "t": "Zdzież, miasto, które znikło",
+    "o": "Około 1392 roku Henryk Zimnowodzki założył tu miasto Zdzież z zamkiem i ratuszem, ale spalono je w 1423 roku. Do 1435 roku miasto stopniowo wchłonął Borek.",
+    "src": "https://pl.wikipedia.org/wiki/Borek_Wielkopolski",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Cudowny obraz Matki Bożej Boreckiej",
+    "o": "W sanktuarium z XVII wieku czczony jest obraz Matki Bożej Boreckiej z lat 1550-1575, uznawany za cudowny.",
+    "src": "https://pl.wikipedia.org/wiki/Borek_Wielkopolski",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "users",
+    "t": "Cadyk w zachodniej Polsce",
+    "o": "W połowie XIX wieku w Borku działał Elijahu Guttmacher, jeden z nielicznych cadyków na zachodzie kraju. W 1855 roku miejscowa gmina żydowska zbudowała murowaną synagogę.",
+    "src": "https://pl.wikipedia.org/wiki/Borek_Wielkopolski",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek rozebrany przez Westfalczyka",
+    "o": "W 1833 roku Karol Graeve z Westfalii kupił miasto za 55 050 talarów. Ze względu na zły stan kazał zburzyć zamek i przeniósł się do nowego pałacu w Karolewie.",
+    "src": "https://pl.wikipedia.org/wiki/Borek_Wielkopolski",
+    "kat": "historia"
+   }
+  ],
+  "3004033": [
+   {
+    "ic": "church",
+    "t": "Miasto biskupów poznańskich",
+    "o": "Krobia jest głównym miastem Biskupizny, bo przez wieki należała do biskupów poznańskich, a ich dobra przetrwały tu aż do końca XVIII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Krobia",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Romańska kaplica św. Idziego",
+    "o": "Kaplica św. Idziego z XII wieku to jeden z najstarszych obiektów sakralnych w Wielkopolsce. Zbudowano ją w stylu romańskim, a barokową fasadę dostała w XVII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Krobia",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto powiatowe do 1887 roku",
+    "o": "Pod koniec XVIII wieku Krobia została siedzibą powiatu pruskiego i była nią aż do 1887 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Krobia",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac w Pudliszkach, gdzie bywał Norwid",
+    "o": "W 1823 roku w Pudliszkach wybudowano dla Józefa Łubieńskiego klasycystyczny pałac. Gościł w nim Adam Mickiewicz w 1831 roku, a Cyprian Kamil Norwid dwukrotnie, w 1842 i 1846 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Pudliszki",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Pudliszki, znana przetwórnia warzyw",
+    "o": "We wsi Pudliszki na zachód od Krobi działa jedna z najbardziej znanych w Polsce przetwórni warzyw i owoców.",
+    "src": "https://pl.wikipedia.org/wiki/Krobia",
+    "kat": "gospodarka"
+   }
+  ],
+  "3010013": [
+   {
+    "ic": "book-open",
+    "t": "Golina w kronice Galla Anonima",
+    "o": "Miejscowość pojawia się w najstarszej polskiej kronice Galla Anonima z lat 1112-1116 jako Galli. To jedna z najwcześniejszych wzmianek o wsi w regionie.",
+    "src": "https://pl.wikipedia.org/wiki/Golina",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto, które wróciło do statusu wsi",
+    "o": "Golina uzyskała prawa miejskie w 1330 roku, straciła je w 1870 i przez ponad 50 lat była zwykłą wsią. Odzyskała je dopiero w 1921 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Golina",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z 1765 roku",
+    "o": "Kościół św. Jakuba Apostoła w Golinie jest drewnianą budowlą z 1765 roku, a obok stoi murowana kaplica z 1696 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Golina",
+    "kat": "zabytki"
+   }
+  ],
+  "3011053": [
+   {
+    "ic": "wind",
+    "t": "Miasto wiatraków",
+    "o": "Śmigiel nazywany jest miastem wiatraków. Według legendy stało tu kiedyś niemal sto wiatraków, a pod koniec XVIII wieku naprawdę około pięćdziesięciu.",
+    "src": "https://pl.wikipedia.org/wiki/Śmigiel",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Ośrodek braci polskich",
+    "o": "W latach 70. XVI wieku właściciel miasta Eliasz Arciszewski założył tu zbór braci polskich, który stał się jednym z głównych ośrodków arian w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Śmigiel",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Kolejka, która wiozła powstańców",
+    "o": "Śmigielska Kolej Dojazdowa ruszyła w 1900 roku. W styczniu 1919 roku, w czasie powstania wielkopolskiego, wąskotorówka przewiozła pół Kompanii Krzywińskiej do Krzywinia i posłużyła do szybkiego przerzutu oddziałów.",
+    "src": "https://pl.wikipedia.org/wiki/Śmigielska_Kolej_Dojazdowa",
+    "kat": "transport"
+   }
+  ],
+  "3015053": [
+   {
+    "ic": "bicycle",
+    "t": "Pierwszy polski motocykl seryjny",
+    "o": "W latach 1929-1932 działała tu pierwsza w Polsce fabryka motocykli, która produkowała model Lech. Był to pierwszy polski motocykl wytwarzany seryjnie.",
+    "src": "https://pl.wikipedia.org/wiki/Opalenica",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "train",
+    "t": "Najstarsza wąskotorówka w Wielkopolsce",
+    "o": "Opalenicką Kolej Wąskotorową otwarto w 1886 roku. Wikipedia podaje, że jest to najstarsza kolej wąskotorowa w Wielkopolsce.",
+    "src": "https://pl.wikipedia.org/wiki/Opalenica",
+    "kat": "transport"
+   },
+   {
+    "ic": "factory",
+    "t": "Druga co do wielkości cukrownia w kraju",
+    "o": "Cukrownię w Opalenicy założono w 1884 roku. W czasach PRL była drugą co do wielkości w Polsce i największym zakładem w mieście.",
+    "src": "https://pl.wikipedia.org/wiki/Opalenica",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "train",
+    "t": "Awantura na dworcu w 1896 roku",
+    "o": "W 1896 roku tłum z orkiestrą witał na dworcu arcybiskupa Stablewskiego. Policjant uznał to za manifestację antyniemiecką i aresztował 14 osób, a sprawa trafiła do parlamentu Rzeszy.",
+    "src": "https://pl.wikipedia.org/wiki/Opalenica",
+    "kat": "historia"
+   }
+  ],
+  "3024073": [
+   {
+    "ic": "books",
+    "t": "Pierwsza drukarnia w Wielkopolsce",
+    "o": "Prawdopodobnie w 1551 roku w oficynie szamotulskiego zamku powstała pierwsza w Wielkopolsce drukarnia. Czeski drukarz Aleksander Aujezdecki wydał w niej osiem książek po polsku, czesku i łacinie.",
+    "src": "https://pl.wikipedia.org/wiki/Szamotuły",
+    "kat": "historia"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Wacław z Szamotuł",
+    "o": "Po 1520 roku urodził się tu Wacław z Szamotuł, nadworny muzyk Zygmunta Augusta i jeden z najwybitniejszych polskich kompozytorów renesansu, autor m.in. lamentacji czterogłosowych.",
+    "src": "https://pl.wikipedia.org/wiki/Szamotuły",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Górków i Baszta Halszki",
+    "o": "W latach 1518-1521 Łukasz II Górka rozbudował zamek w rezydencję z czterema basztami i fosą. Do dziś stoi zamek i jedna baszta, zwana Basztą Halszki, w której działa muzeum.",
+    "src": "https://pl.wikipedia.org/wiki/Szamotuły",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "plant",
+    "t": "Olej ze świdwy i ród Świdwów",
+    "o": "Gęste krzewy derenia świdwy rosły nad Samą, a z ich nasion tłoczono olej do oświetlenia, co dało początek szamotulskiemu olejarstwu. Od świdwy wzięli nazwę też miejscowi Nałęczowie, ród Świdwów.",
+    "src": "https://pl.wikipedia.org/wiki/Szamotuły",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Pierwsze polskie towarzystwo archeologiczne",
+    "o": "W 1840 roku członkowie Szamotulskiego Kasyna założyli Towarzystwo Zbieraczów Starożytności Krajowych, uznawane za pierwsze polskie towarzystwo archeologiczne. Pruskie władze zlikwidowały je w 1848 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Szamotuły",
+    "kat": "historia"
+   }
+  ],
+  "3007093": [
+   {
+    "ic": "ruler",
+    "t": "Najmniejsze miasto Polski",
+    "o": "Stawiszyn ma tylko 0,99 km2 i jest najmniejszym pod względem powierzchni miastem w Polsce. Prawa miejskie dostał w 1291 roku, stracił je w 1870 i odzyskał w 1919.",
+    "src": "https://pl.wikipedia.org/wiki/Stawiszyn",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Kazimierza Wielkiego",
+    "o": "Kazimierz III Wielki wybudował tu w XIV wieku zamek królewski, zniszczony w czasie potopu szwedzkiego. Miasto otrzymało wtedy też mury obronne, które przypisuje się temu królowi.",
+    "src": "https://pl.wikipedia.org/wiki/Stawiszyn",
+    "kat": "historia"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Starcie dzień przed bitwą pod Kaliszem",
+    "o": "12 lutego 1813 roku, dzień przed bitwą pod Kaliszem, oddział płk. Gabriela Biernackiego starł się tu z rosyjską awangardą. Polacy przegrali, a ranny dowódca trafił do niewoli.",
+    "src": "https://pl.wikipedia.org/wiki/Stawiszyn",
+    "kat": "historia"
+   }
+  ],
+  "3017063": [
+   {
+    "ic": "books",
+    "t": "Tłumacz Kroniki Miechowity",
+    "o": "W XVI wieku Raszków należał do Chwalczewskich. Stanisław Chwalczewski był tłumaczem i historykiem, który przełożył z łaciny Kronikę Polski Macieja Miechowity.",
+    "src": "https://pl.wikipedia.org/wiki/Raszków",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Bitwa pod Raszkowem",
+    "o": "25 kwietnia 1848 roku w okolicach Raszkowa doszło do nierozstrzygniętej bitwy powstańców wielkopolskich z wojskiem pruskim.",
+    "src": "https://pl.wikipedia.org/wiki/Raszków",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Kurkowe Bractwo Strzeleckie od 1854 roku",
+    "o": "W 1854 roku w Raszkowie powstało Kurkowe Bractwo Strzeleckie. Wcześniej, w 1839 roku, szlachta założyła tu kasyno obywatelskie i przeniosła z Ostrowa bibliotekę polską.",
+    "src": "https://pl.wikipedia.org/wiki/Raszków",
+    "kat": "historia"
+   }
+  ],
+  "3001011": [
+   {
+    "ic": "sparkle",
+    "t": "Miasto porcelany",
+    "o": "Rozwój Chodzieży od 1855 roku wiązał się z produkcją ceramiczną, która zaczęła się od fabryki fajansu w zamku Grudzińskich. Po 1945 roku działały tu Zakłady Ceramiki Szlachetnej produkujące porcelanę.",
+    "src": "https://pl.wikipedia.org/wiki/Chodzież",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Jedne z najstarszych warsztatów jazzowych",
+    "o": "Chodzieskie Warsztaty Jazzowe działają od 1970 roku. To najstarsza taka letnia szkoła jazzu w tej części Europy i jedna z najstarszych na świecie.",
+    "src": "https://pl.wikipedia.org/wiki/Chodzież",
+    "kat": "kultura"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Jedno z największych starć powstania",
+    "o": "8 stycznia 1919 roku pod Chodzieżą rozegrała się bitwa o miasto, jedno z największych starć całego powstania wielkopolskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Chodzież",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Tkacze z Leszna",
+    "o": "W 1656 roku na zaproszenie Grudzińskich do Chodzieży przybyli niemieccy tkacze ze spalonego Leszna. Ich domy dały początek Nowemu Miastu.",
+    "src": "https://pl.wikipedia.org/wiki/Chodzież",
+    "kat": "historia"
+   }
+  ],
+  "3014033": [
+   {
+    "ic": "map-pin",
+    "t": "Najdalej na zachód wysunięte miasto II RP",
+    "o": "W latach 1920-1939 Międzychód był najdalej wysuniętym na zachód miastem II Rzeczypospolitej. Granica z Niemcami biegła zaledwie 4 km od miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Międzychód",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Największa w Polsce kopalnia ropy i gazu",
+    "o": "Na pograniczu gmin Międzychód i Drezdenko leży kopalnia Lubiatów, największa w Polsce kopalnia ropy naftowej i gazu ziemnego, otwarta oficjalnie w 2013 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Międzychód",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "tree",
+    "t": "Gruszka w herbie",
+    "o": "Niemiecka nazwa miasta, Birnbaum, oznacza gruszę, co znalazło odbicie w herbie miejskim. Polska nazwa Międzychód pochodzi od chodzenia między brodami zalewanej Warty.",
+    "src": "https://pl.wikipedia.org/wiki/Międzychód",
+    "kat": "legenda"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Keczup Międzychód",
+    "o": "Zakład przetwórstwa owocowo-warzywnego Pomona działa tu od 1904 roku. Produkowano w nim keczup marki Międzychód, który zniknął po przejęciu fabryki przez Pudliszki.",
+    "src": "https://pl.wikipedia.org/wiki/Międzychód",
+    "kat": "gospodarka"
+   }
+  ],
+  "3021123": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od zwycięstwa Kazimierza Odnowiciela",
+    "o": "Według miejscowej tradycji Kazimierz Odnowiciel nadał osadzie w 1048 roku nazwę od słowa pobieda, czyli zwycięstwo. Chodzi o bitwę z zbuntowanym namiestnikiem Mazowsza Masławem.",
+    "src": "https://pl.wikipedia.org/wiki/Pobiedziska",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Wiejska rezydencja Przemysła I",
+    "o": "W latach 1246-1258 w Pobiedziskach wystawiono wiele dokumentów księcia Przemysła I, co sugeruje, że miał tu wiejską rezydencję. W 1278 roku odbył się tu zjazd dostojników wielkopolskich.",
+    "src": "https://pl.wikipedia.org/wiki/Pobiedziska",
+    "kat": "historia"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Pradziadkowie Obraniaka z Pobiedzisk",
+    "o": "Piłkarz reprezentacji Polski Ludovic Obraniak, urodzony we Francji, ma przodków, którzy wyemigrowali z Pobiedzisk. Został honorowym obywatelem miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Pobiedziska",
+    "kat": "sport"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Arena młodzieżowych mistrzostw Europy",
+    "o": "Stadion miejski w Pobiedziskach był jedną z aren piłkarskich Mistrzostw Europy U-19 w 2006 roku i mistrzostw Europy U-18 w rugby w 2014 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Pobiedziska",
+    "kat": "sport"
+   }
+  ],
+  "3019083": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Tu urodził się Wernher von Braun",
+    "o": "W Wyrzysku, dawnym Wirsitz, urodził się Wernher von Braun, niemiecki konstruktor rakiet, później współtwórca amerykańskiego programu kosmicznego.",
+    "src": "https://pl.wikipedia.org/wiki/Wyrzysk",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "stamp",
+    "t": "Stolica powiatu przez 157 lat",
+    "o": "W latach 1818-1975 Wyrzysk był stolicą powiatu wyrzyskiego. Nie przywrócono go nawet w 1999 roku, a miasto trafiło do powiatu pilskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Wyrzysk",
+    "kat": "historia"
+   }
+  ],
+  "3007102": [
+   {
+    "ic": "plant",
+    "t": "Pierwsze ziemniaki w Polsce?",
+    "o": "Według Mariana Brandysa Feliks Łubieński jako pierwszy sprowadził do Polski ziemniaki i uprawiał je w Szczytnikach. Łubieńscy rozwinęli tu też hodowlę, tkactwo płócienne, pasieki i chmielniki.",
+    "src": "https://pl.wikipedia.org/wiki/Szczytniki_(powiat_kaliski)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Król pruski w gościnie u Łubieńskiego",
+    "o": "W październiku 1793 roku, objeżdżając świeżo zajęte ziemie, Fryderyk Wilhelm II odwiedził Feliksa Łubieńskiego w Szczytnikach. Gościł tu w obecności około stu przedstawicieli szlachty.",
+    "src": "https://pl.wikipedia.org/wiki/Szczytniki_(powiat_kaliski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Pomnik obrońcy Jasnej Góry",
+    "o": "W Szczytnikach stoi pomnik Augustyna Kordeckiego, przeora paulinów z Jasnej Góry urodzonego w Iwanowicach. Odsłonił go w 1938 roku marszałek Edward Śmigły-Rydz.",
+    "src": "https://pl.wikipedia.org/wiki/Szczytniki_(powiat_kaliski)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "users",
+    "t": "Rodzinna wieś generała Łubieńskiego",
+    "o": "W Szczytnikach urodził się Tomasz Łubieński, generał wojsk Królestwa Polskiego i założyciel firmy Łubieński i Ska.",
+    "src": "https://pl.wikipedia.org/wiki/Szczytniki_(powiat_kaliski)",
+    "kat": "ludzie"
+   }
+  ],
+  "3022023": [
+   {
+    "ic": "church",
+    "t": "Witraże Mehoffera w małym miasteczku",
+    "o": "Neoromański kościół św. Elżbiety z początku XX wieku ma witraże według projektu Józefa Mehoffera, a jego wyposażenie wykonali m.in. Julian Fałat i Zdzisław Pabisiak.",
+    "src": "https://pl.wikipedia.org/wiki/Jutrosin",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "flame",
+    "t": "Miasto spłonęło w dwie godziny",
+    "o": "W 1861 roku pożar w ciągu dwóch godzin zamienił Jutrosin w pogorzelisko. Spłonęło 83 domy, kościół ewangelicki i 40 stodół.",
+    "src": "https://pl.wikipedia.org/wiki/Jutrosin",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Nowe miasto dla śląskich protestantów",
+    "o": "W 1642 roku założono tu tzw. nowe miasto dla protestantów pochodzących ze Śląska, a imigracja ożywiła rozwój Jutrosina. Zbór luterański działał tu do 1719 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Jutrosin",
+    "kat": "historia"
+   }
+  ],
+  "3002073": [
+   {
+    "ic": "sparkle",
+    "t": "Prezent od Napoleona dla marszałka",
+    "o": "W czasach Księstwa Warszawskiego Napoleon podarował Trzciankę marszałkowi Francji Louisowi-Alexandre'owi Berthierowi.",
+    "src": "https://pl.wikipedia.org/wiki/Trzcianka",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Własność ojca ostatniego króla",
+    "o": "W latach 1738-1755 Trzcianka należała do Stanisława Poniatowskiego, ojca ostatniego króla Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Trzcianka",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "hammer",
+    "t": "Sukienniczy ośrodek Wielkopolski",
+    "o": "W XVIII wieku Trzcianka była jednym z największych ośrodków sukienniczych Wielkopolski i miała ponad 200 warsztatów tkackich. Osiedlali się tu niemieccy tkacze i żydowscy handlarze wełną.",
+    "src": "https://pl.wikipedia.org/wiki/Trzcianka",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Schönlanke w granicach Niemiec",
+    "o": "Z powodu dominacji ludności niemieckiej traktat wersalski pozostawił Trzciankę w 1919 roku w Rzeszy. Miasto wróciło do Polski dopiero w 1945 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Trzcianka",
+    "kat": "historia"
+   }
+  ],
+  "3027073": [
+   {
+    "ic": "users",
+    "t": "Janusz z Tuliszkowa, bohater Grunwaldu",
+    "o": "Najsławniejszą postacią miasta jest XV-wieczny kasztelan kaliski Janusz z Tuliszkowa, współpracownik Jagiełły. Za zasługi pod Grunwaldem został starostą Gdańska, a w imieniu króla posłował na sobór w Konstancji.",
+    "src": "https://pl.wikipedia.org/wiki/Tuliszków",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "tree",
+    "t": "Dąb Wolności z 1919 roku",
+    "o": "Na rynku rośnie Dąb Wolności, który w 1919 roku posadził weteran powstania styczniowego Bartłomiej Patrzykąt. Obok stoi popiersie Kościuszki, odsłonięte w 1962 roku po tym, jak hitlerowcy zniszczyli pierwsze z 1934 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Tuliszków",
+    "kat": "historia"
+   }
+  ],
+  "3003103": [
+   {
+    "ic": "sparkle",
+    "t": "Pasterz Witek i księżniczka",
+    "o": "Legenda mówi, że księżniczkę ze Skubarczewa zaskoczyła burza, a pasterz Witek dał jej schronienie w szałasie. W podzięce podarowała mu osadę, którą nazwała Witkowo.",
+    "src": "https://pl.wikipedia.org/wiki/Witkowo",
+    "kat": "legenda"
+   },
+   {
+    "ic": "coins",
+    "t": "Rewolucja Witkowska i marka witkowska",
+    "o": "W listopadzie 1918 roku w Witkowie powstała Rada Robotniczo-Żołnierska, która przejęła władzę w powiecie. Przywrócono polskie nazwy, wywieszono czerwone sztandary i wprowadzono własną walutę, markę witkowską.",
+    "src": "https://pl.wikipedia.org/wiki/Witkowo",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Parowóz na wąskich torach",
+    "o": "Przez Witkowo prowadzi fragment Gnieźnieńskiej Kolei Wąskotorowej, jednej z niewielu kolei w Europie, na której kursują pociągi z parowozem Px48.",
+    "src": "https://pl.wikipedia.org/wiki/Witkowo",
+    "kat": "transport"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Samoloty jako pomniki",
+    "o": "W mieście stoją samoloty-pomniki: bombowiec Ił-28 i szkolno-treningowy PZL TS-8 Bies. W Witkowie działa też klub 3. Skrzydła Lotnictwa Transportowego.",
+    "src": "https://pl.wikipedia.org/wiki/Witkowo",
+    "kat": "transport"
+   }
+  ],
+  "3012023": [
+   {
+    "ic": "map-pin",
+    "t": "Kobylin zwany Wenecją",
+    "o": "Pierwszą nazwą miasta była Wenecja. Kobylin był prywatnym miastem szlacheckim lokowanym w 1303 roku, w którym odbywało się nawet dziewięć jarmarków rocznie.",
+    "src": "https://pl.wikipedia.org/wiki/Kobylin",
+    "kat": "historia"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Szkoła, z której wyszedł nauczyciel Kopernika",
+    "o": "Od 1456 roku w Kobylinie działała szkoła przyklasztorna bernardynów. Uczył się w niej Maciej z Kobylina, nauczyciel Mikołaja Kopernika, oraz Piotr z Kobylina, autor podręcznika o ratowaniu położnic z 1541 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kobylin",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "church",
+    "t": "Franciszkanie i barokowe obrazy",
+    "o": "Franciszkanie osiedlili się w Kobylinie w 1456 roku. W kościele klasztornym wisi kolekcja ośmiu obrazów z prowincjałami wielkopolskimi, a w podziemiach pochowano m.in. poetę i historyka Samuela Twardowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Kobylin",
+    "kat": "zabytki"
+   }
+  ],
+  "3004063": [
+   {
+    "ic": "house",
+    "t": "Szachulcowe stodoły z gliną i strzechą",
+    "o": "W Pogorzeli zachowały się miejskie stodoły o konstrukcji szachulcowej wypełnianej gliną, w większości kryte strzechą. Stoi tu też wiatrak-koźlak z 1870 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Pogorzela",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Tyszkiewiczów w mieście",
+    "o": "Pałac Tyszkiewiczów z 1880 roku w Pogorzeli przez lata służył jako szkoła, a otaczający go park z przełomu XVIII i XIX wieku jest dziś Parkiem Miejskim.",
+    "src": "https://pl.wikipedia.org/wiki/Pogorzela",
+    "kat": "zabytki"
+   }
+  ],
+  "3023083": [
+   {
+    "ic": "paw-print",
+    "t": "Zagórowskie gęsi",
+    "o": "Przez wiele pokoleń mieszkańcy Zagórowa słynęli z hodowli gęsi. Powstały o tym telewizyjne reportaże, m.in. Ludzie i gęsi oraz Uciec z Zagórowa.",
+    "src": "https://pl.wikipedia.org/wiki/Zagórów",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Targ w każdą środę od 1407 roku",
+    "o": "Prawa miejskie nadał Zagórowowi Jagiełło w 1407 roku w Niepołomicach, razem z prawem do targu w każdą środę. Targ odbywa się w środy do dziś.",
+    "src": "https://pl.wikipedia.org/wiki/Zagórów",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Początek Sióstr Westiarek",
+    "o": "W drugiej połowie XIX wieku s. Sabina Kawecka przy udziale św. Honorata Koźmińskiego założyła w Zagórowie zgromadzenie Sióstr Westiarek.",
+    "src": "https://pl.wikipedia.org/wiki/Zagórów",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Wąskotorówka do Witaszyc",
+    "o": "W latach 1947-1991 między Zagórowem a Witaszycami kursowała kolej wąskotorowa, która wożyła ludzi i towary.",
+    "src": "https://pl.wikipedia.org/wiki/Zagórów",
+    "kat": "transport"
+   }
+  ],
+  "3016013": [
+   {
+    "ic": "users",
+    "t": "Goście ziemi obornickiej",
+    "o": "W dworach ziemi obornickiej, m.in. w Łukowie i Objezierzu, bywali Adam Mickiewicz, Józef Ignacy Kraszewski i Julian Ursyn Niemcewicz. Mickiewicza odwiedzał tu także brat Franciszek.",
+    "src": "https://pl.wikipedia.org/wiki/Oborniki",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "train",
+    "t": "Paderewski na dworcu w Obornikach",
+    "o": "26 grudnia 1918 roku mieszkańcy Obornik entuzjastycznie powitali jadącego do Poznania Ignacego Jana Paderewskiego. Wkrótce wzięli udział w powstaniu wielkopolskim.",
+    "src": "https://pl.wikipedia.org/wiki/Oborniki",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Stolica powiatu ze 224 miejscowościami",
+    "o": "Po 1793 roku Prusacy ustanowili w Obornikach stolicę powiatu, który obejmował aż 224 miejscowości, w tym Rogoźno, Szamotuły, Wronki i Murowaną Goślinę.",
+    "src": "https://pl.wikipedia.org/wiki/Oborniki",
+    "kat": "historia"
+   }
+  ],
+  "3019053": [
+   {
+    "ic": "house",
+    "t": "Pochowany twórca słynnego wozu",
+    "o": "Michał Drzymała, który w 1904 roku zamieszkał w cyrkowym wozie, bo pruskie prawo nie pozwalało mu zbudować domu, został pochowany w Miasteczku Krajeńskim. Zmarł w 1937 roku w Grabównie, a pogrzeb odbył się cztery dni później.",
+    "src": "https://pl.wikipedia.org/wiki/Michał_Drzymała",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasteczko, które straciło prawa miejskie",
+    "o": "Od 1973 roku Miasteczko Krajeńskie było zwykłą wsią w gminie Białośliwie, a jego nazwa zniknęła z mapy administracyjnej. Dopiero w 1992 roku wróciło jako siedziba reaktywowanej gminy.",
+    "src": "https://pl.wikipedia.org/wiki/Miasteczko_Krajeńskie",
+    "kat": "historia"
+   }
+  ],
+  "3003072": [
+   {
+    "ic": "sparkle",
+    "t": "Komnata masońska w pałacu",
+    "o": "W pierwszej połowie XX wieku w pałacu w Przysiece spotykali się masoni. Na strychu zachowała się komnata masońska ze ścianami pokrytymi kolorowymi autografami z datami, prawdopodobnie związanymi z przyjęciem do loży.",
+    "src": "https://pl.wikipedia.org/wiki/Pałac_w_Przysiece",
+    "kat": "zabytki"
+   }
+  ],
+  "3020033": [
+   {
+    "ic": "stamp",
+    "t": "Miasto, które straciło prawa z braku ludzi",
+    "o": "W 1934 roku Dobrzyca straciła prawa miejskie, bo miała 1187 mieszkańców, a wymagane minimum wynosiło 3000. Odzyskała je w 2014 roku, jako pierwsza w Wielkopolsce w XXI wieku po Nekli z 2000 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Dobrzyca",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac współtwórcy Konstytucji 3 maja",
+    "o": "Dobrzycą władał Augustyn Gorzeński, adiutant króla Stanisława Augusta i współtwórca Konstytucji 3 maja, który przebudował tu rodową rezydencję. Dziś w pałacu Gorzeńskich mieści się muzeum z parkiem.",
+    "src": "https://pl.wikipedia.org/wiki/Dobrzyca",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Wicepremier chrzestnym w Dobrzycy",
+    "o": "3 grudnia 1945 roku do chrztu dziecka w dobrzyckim kościele trzymał wicepremier Stanisław Mikołajczyk, szwagier ojca chłopca. Na wieść o jego przyjeździe miasto przystroiło się we flagi.",
+    "src": "https://pl.wikipedia.org/wiki/Dobrzyca",
+    "kat": "historia"
+   }
+  ],
+  "3009022": [
+   {
+    "ic": "church",
+    "t": "Obraz spod Grunwaldu w Brdowie",
+    "o": "Według legendy paulińskiego obrazu Matki Bożej Brdowskiej używał Jagiełło w bitwie pod Grunwaldem. Brak dokumentów, które to potwierdzają, ale legendę spisano i wydano drukiem już w 1635 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Brdów",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Klasztor ufundowany przez Warneńczyka",
+    "o": "16 czerwca 1436 roku Władysław III Warneńczyk ufundował w Brdowie klasztor paulinów. Miejscowość miała wtedy prawa miejskie, które utraciła w 1870 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Brdów",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Kujawski grobowiec sprzed 5500 lat",
+    "o": "W okolicach Brdowa, w Gaju Stolarskim, zachował się megalityczny grobowiec kultury pucharów lejkowatych z około 3500 roku p.n.e., jeden z tzw. kopców kujawskich.",
+    "src": "https://pl.wikipedia.org/wiki/Brdów",
+    "kat": "zabytki"
+   }
+  ],
+  "3010092": [
+   {
+    "ic": "sparkle",
+    "t": "Skulscy obraźnicy",
+    "o": "Skulsk był jednym z ośrodków ludowych malarzy i twórców drzeworytów zwanych obraźnikami. W latach 1818-1825 działało tu około 10 warsztatów malarskich, a obrazy rozwożono aż na Białoruś.",
+    "src": "https://pl.wikipedia.org/wiki/Skulsk",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Korona nałożona przez Jana Pawła II",
+    "o": "Figurkę Matki Boskiej Bolesnej ze skulskiego sanktuarium ukoronował 3 czerwca 1997 roku w Gnieźnie papież Jan Paweł II.",
+    "src": "https://pl.wikipedia.org/wiki/Skulsk",
+    "kat": "historia"
+   }
+  ],
+  "3007072": [
+   {
+    "ic": "coins",
+    "t": "Skarb ze Słuszkowa",
+    "o": "Niedaleko Mycielina, we wsi Słuszków, odkryto skarb z około 1105 roku: ponad 20 tysięcy denarów krzyżowych i biżuterię. Znaleziska pochodzą z lat 1935 i 2020, a skarb przypisuje się hipotetycznie księciu Zbigniewowi.",
+    "src": "https://pl.wikipedia.org/wiki/Mycielin_(powiat_kaliski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Gniazdo rodowe Mycielskich",
+    "o": "Mycielin jest gniazdem rodowym Mycielskich herbu Dołęga, a nazwa rodu pochodzi od nazwy wsi. Rodzina posiadała tu majątek około 140 lat, do 1574 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Mycielin_(powiat_kaliski)",
+    "kat": "ludzie"
+   }
+  ],
+  "3008012": [
+   {
+    "ic": "users",
+    "t": "Wsie nazwane od imion dzieci",
+    "o": "Mroczeń, Łęka Mroczeńska, Joanka, Marianka Mroczeńska i Feliksów należały do Wężyków. Nazwy tych miejscowości nadała rodzina od imion swoich potomków.",
+    "src": "https://pl.wikipedia.org/wiki/Mroczeń",
+    "kat": "legenda"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Mroczne bory i wilcze doły",
+    "o": "Nazwa Mroczenia pochodzi od mrocznych borów wśród trzęsawisk, w których żyły wilki chwytane w wilcze doły. Według legendy w pobliżu zatopiono skarb nieznanego żołnierza, którego koń nie uniósł już pieniędzy.",
+    "src": "https://pl.wikipedia.org/wiki/Mroczeń",
+    "kat": "legenda"
+   }
+  ],
+  "3012052": [
+   {
+    "ic": "stamp",
+    "t": "W księstwie Thurn und Taxis",
+    "o": "Rozdrażew leżał w obrębie księstwa krotoszyńskiego, którym w latach 1819-1927 władali książęta z rodu Thurn und Taxis.",
+    "src": "https://pl.wikipedia.org/wiki/Rozdrażew",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Kompania Rozdrażewska",
+    "o": "W powstaniu wielkopolskim ks. Tadeusz Zieliński zorganizował Kompanię Rozdrażewską ze 120 ochotników. Walczyła pod Zdunami, a poległo w niej 17 uczestników.",
+    "src": "https://pl.wikipedia.org/wiki/Rozdrażew",
+    "kat": "historia"
+   }
+  ],
+  "3025043": [
+   {
+    "ic": "stamp",
+    "t": "Miasto szlacheckich sejmików",
+    "o": "Od 1419 roku aż do rozbiorów Środa była stałym miejscem sejmików ziemskich województw poznańskiego i kaliskiego, bo leżała w środku obu. Pierwszy odnotowany sejmik odbył się tu w 1378 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Środa_Wielkopolska",
+    "kat": "historia"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Nazwa od środowych targów",
+    "o": "Nazwa miasta pochodzi od środy, dnia, w którym odbywały się tu średniowieczne targi. Człon Wielkopolska dodano dopiero w 1968 roku, aby odróżnić ją od Środy Śląskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Środa_Wielkopolska",
+    "kat": "legenda"
+   },
+   {
+    "ic": "users",
+    "t": "Konfederacja 1716 roku",
+    "o": "W kwietniu 1716 roku w Środzie utworzono konfederację województw wielkopolskich przed szturmem na Poznań. Wcześniej Chryzostom Gniazdowski zadał pod miastem krwawe straty Sasom.",
+    "src": "https://pl.wikipedia.org/wiki/Środa_Wielkopolska",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Parowóz do Zaniemyśla",
+    "o": "Zachowanym 14-kilometrowym szlakiem Średzkiej Powiatowej Kolei Wąskotorowej z Środy Miasto do Zaniemyśla kursują pociągi turystyczne z trakcją parową.",
+    "src": "https://pl.wikipedia.org/wiki/Środa_Wielkopolska",
+    "kat": "transport"
+   }
+  ],
+  "3020052": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek, który Czartoryska ocaliła przed konfiskatą",
+    "o": "Jan Działyński finansował powstanie styczniowe, więc Prusacy skazali go zaocznie. Dla ochrony Gołuchowa przed konfiskatą jego żona Izabella z Czartoryskich formalnie odkupiła zamek.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Gołuchowie",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Muzeum z kominkami z całej Europy",
+    "o": "Przy przebudowie zamku Izabella Czartoryska wmontowała marmurowe kominki, obramowania okien i mozaiki sprowadzone z Włoch, Francji i Hiszpanii. W zamku urządziła publiczne muzeum swojej kolekcji sztuki.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Gołuchowie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "tree",
+    "t": "Arboretum i dąb Jan",
+    "o": "Zamek otacza 158-hektarowy park-arboretum z rzadkimi drzewami, a najokazalszy jest dąb szypułkowy zwany Janem, o obwodzie 540 cm i wysokości 25 m.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Gołuchowie",
+    "kat": "natura"
+   }
+  ],
+  "3004052": [
+   {
+    "ic": "church",
+    "t": "Wenecka bazylika pod Gostyniem",
+    "o": "Barokowa bazylika na Świętej Górze w Głogówku powstała w latach 1675-1698 na wzór weneckiego kościoła Santa Maria della Salute, bo fundatorka Zofia Konarzewska widziała go we Włoszech. W 2008 roku uznano ją za pomnik historii.",
+    "src": "https://pl.wikipedia.org/wiki/Bazylika_na_Świętej_Górze",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Cudowny obraz z 1540 roku",
+    "o": "W 1540 roku wielkopolski malarz namalował obraz Matki Bożej z Dzieciątkiem, który szybko zasłynął cudami i stał się celem pielgrzymek. Biskupia komisja uznała go za cudowny w 1726 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Bazylika_na_Świętej_Górze",
+    "kat": "historia"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Kula armatnia z bitwy 1761 roku",
+    "o": "W czasie wojny siedmioletniej pod Gostyniem Rosjanie i Prusacy stoczyli w 1761 roku bitwę, ale klasztor ocalał. Pamiątką jest kula armatnia wmurowana nad bocznym wejściem do kościoła.",
+    "src": "https://pl.wikipedia.org/wiki/Bazylika_na_Świętej_Górze",
+    "kat": "historia"
+   }
+  ],
+  "3017052": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Schinkla w Antoninie",
+    "o": "Drewniany pałac myśliwski książąt Radziwiłłów w Antoninie zaprojektował w latach 1822-1824 Karl Friedrich Schinkel. Zbudowano go na planie krzyża greckiego, a w środku mieści się trzykondygnacyjna sala.",
+    "src": "https://pl.wikipedia.org/wiki/Pałac_w_Antoninie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Chopin w Antoninie",
+    "o": "Gościem księcia Antoniego Radziwiłła był w Antoninie Fryderyk Chopin, dwukrotnie, w 1827 i 1829 roku. Do dziś odbywa się tu festiwal Chopin w barwach jesieni.",
+    "src": "https://pl.wikipedia.org/wiki/Pałac_w_Antoninie",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac podarowany Hitlerowi",
+    "o": "W 1939 roku książę Michał Radziwiłł podarował pałac Adolfowi Hitlerowi, który był jego właścicielem do 1944 roku. Po wojnie obiekt stał opuszczony, a remont w latach 1975-1978 przeprowadzono z inicjatywy Jerzego Waldorffa.",
+    "src": "https://pl.wikipedia.org/wiki/Pałac_w_Antoninie",
+    "kat": "historia"
+   }
+  ],
+  "3014022": [
+   {
+    "ic": "film-slate",
+    "t": "Stąd pochodzi Walerian Borowczyk",
+    "o": "W Kwilczu urodził się Walerian Borowczyk, współtwórca polskiej szkoły plakatu i polskiej szkoły animacji.",
+    "src": "https://pl.wikipedia.org/wiki/Kwilcz",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "users",
+    "t": "Rodzinna wieś Pługa",
+    "o": "Urodził się tu także Łukasz Ciepliński ps. Pług, oficer Armii Krajowej i prezes IV Zarządu Głównego Zrzeszenia Wolność i Niezawisłość.",
+    "src": "https://pl.wikipedia.org/wiki/Kwilcz",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Kwileckich",
+    "o": "Wieś dała nazwisko rodowi Kwileckich, który tu mieszkał. Zespół pałacowy z pałacem z około 1830 roku otacza park krajobrazowy z powozownią i stajnią koni wyjazdowych.",
+    "src": "https://pl.wikipedia.org/wiki/Kwilcz",
+    "kat": "zabytki"
+   }
+  ],
+  "3004042": [
+   {
+    "ic": "church",
+    "t": "Obraz z Rzymu z 57 postaciami",
+    "o": "W kościele w Skoraszewicach wisi obraz Pokłon Trzech Króli z początku XVII wieku, sprowadzony z Rzymu przez Melchiora Konarzewskiego. Na pierwszym planie widać 57 postaci, częściowo portrety fundatora i jego rodziny.",
+    "src": "https://pl.wikipedia.org/wiki/Skoraszewice",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Obraz uznany za cudowny",
+    "o": "W XVIII wieku obraz uznano za cudowny. Proboszcz ksiądz Czwojdziński w 1783 roku zapisał historie uzdrowień, w których pomagała kartka z wizerunkiem Trzech Króli.",
+    "src": "https://pl.wikipedia.org/wiki/Skoraszewice",
+    "kat": "legenda"
+   },
+   {
+    "ic": "wind",
+    "t": "Wiatrak koźlak z Kobylina",
+    "o": "W Pępowie stoi wiatrak Franciszek typu koźlak, którego główne elementy konstrukcji pochodzą z wiatraka z Kobylina z 1754 roku. W latach 1901-1977 stał w Magdalenkach.",
+    "src": "https://pl.wikipedia.org/wiki/Pępowo_(województwo_wielkopolskie)",
+    "kat": "zabytki"
+   }
+  ],
+  "3020042": [
+   {
+    "ic": "drop",
+    "t": "Wieś, którą zalewała Prosna",
+    "o": "Tomice nosiły dawniej nazwę Toplice od częstych powodzi Prosny. Wieś leży na szlaku bursztynowym wzdłuż Prosny, a szkoła nosi imię Obrońców Tobruku.",
+    "src": "https://pl.wikipedia.org/wiki/Tomice_(powiat_pleszewski)",
+    "kat": "historia"
+   }
+  ],
+  "3015012": [
+   {
+    "ic": "castle-turret",
+    "t": "Neogotycki zamek von Hardtów",
+    "o": "W Wąsowie stoi neogotycki zamek von Hardtów, dziś hotel, który 19 lutego 2011 roku w dużej części spłonął, ale został odbudowany. Obok jest pałac Sczanieckich w 50-hektarowym parku i skansen.",
+    "src": "https://pl.wikipedia.org/wiki/Wąsowo",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Bolesław Chrobry na łowach w Chraplewie",
+    "o": "Według przekazów nazwa Chraplewa wiąże się z Bolesławem Chrobrym, który miał polować w okolicznych lasach na grubego zwierza. Inne źródła wiążą nazwę z zamarzniętymi błotami.",
+    "src": "https://pl.wikipedia.org/wiki/Chraplewo_(wieś_w_powiecie_nowotomyskim)",
+    "kat": "legenda"
+   }
+  ],
+  "3010022": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek grojecki w wierszu Bełzy",
+    "o": "W czasie III wojny północnej wojska szwedzkie Karola XII zdobyły miejscowy zamek po długiej walce. Opowiada o tym wiersz Władysława Bełzy Zamek grojecki.",
+    "src": "https://pl.wikipedia.org/wiki/Grodziec_(województwo_wielkopolskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "hammer",
+    "t": "Kuźnica na rudzie darniowej",
+    "o": "W drugiej połowie XVII wieku w Grodźcu działała kuźnica oparta na miejscowych złożach rudy darniowej. Na początku lat 70. XVIII wieku osiedlili się tu ewangeliccy olędrzy zaproszeni przez Józefa Wężyka.",
+    "src": "https://pl.wikipedia.org/wiki/Grodziec_(województwo_wielkopolskie)",
+    "kat": "gospodarka"
+   }
+  ],
+  "3019093": [
+   {
+    "ic": "calendar-dots",
+    "t": "Powstańcza placówka najdalej na północ",
+    "o": "2 stycznia 1919 roku władzę w Wysokiej przejęli powstańcy wielkopolscy, a miasto było jedną z najdalej na północ wysuniętych placówek powstania. Już 4 stycznia zajęli je Niemcy z Piły, a do Polski wróciło w styczniu 1920 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Wysoka_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "mountains",
+    "t": "Góra Wysoka 157 m",
+    "o": "Kilometr na zachód od miasta wznosi się Góra Wysoka, 157 m n.p.m., najwyższe wzniesienie pasma moren zwanego Górami Wysockimi i porośnięte sosnowym lasem.",
+    "src": "https://pl.wikipedia.org/wiki/Wysoka_(miasto)",
+    "kat": "natura"
+   }
+  ],
+  "3010132": [
+   {
+    "ic": "shovel",
+    "t": "Schrony z września 1939 roku",
+    "o": "Wiosną 1939 roku na terenie dzisiejszej gminy zbudowano pozycje obronne odcinka Skulsk-Ślesin z siedmioma schronami. Na tej linii we wrześniu miały osłaniać odwrót Armii Poznań bataliony Obrony Narodowej.",
+    "src": "https://pl.wikipedia.org/wiki/Wierzbinek_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "3008042": [
+   {
+    "ic": "paw-print",
+    "t": "Ostatnie dropie w Polsce",
+    "o": "W latach osiemdziesiątych w Siemianicach hodowano dropie, jedne z największych polskich ptaków. W 1980 roku nieznani sprawcy zatłukli w wolierze 9 z 14 ptaków, a populacja dropi w Polsce wymarła ostatecznie w 1989 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Siemianice_(województwo_wielkopolskie)",
+    "kat": "natura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dwór wielkiego księcia Badenii",
+    "o": "W Ustroniu koło Opatowa stoi dwór wielkiego księcia Fryderyka z Badenii z 1877 roku. Później mieścił się w nim Dom Pracy Twórczej dla pracowników nauki, kultury i sztuki.",
+    "src": "https://pl.wikipedia.org/wiki/Opatów_(województwo_wielkopolskie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Szembeków",
+    "o": "Pałac w Siemianicach wzniósł w 1835 roku Piotr Szembek, a w 1894 roku przebudowano go w stylu neorenesansowym. Zgromadzono w nim m.in. akwarele Juliusza Kossaka i obrazy szkoły francuskiej z XVII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Siemianice_(województwo_wielkopolskie)",
+    "kat": "zabytki"
+   }
+  ],
+  "3009102": [
+   {
+    "ic": "plant",
+    "t": "Zioła i olejki w Dębach Szlacheckich",
+    "o": "W latach międzywojennych w majątku w Dębach Szlacheckich zaczęto uprawiać zioła lecznicze i wyrabiać olejki eteryczne. Później działał tu Zielarski Zakład Doświadczalny Herbapol z uprawami na ponad 512 ha.",
+    "src": "https://pl.wikipedia.org/wiki/Dęby_Szlacheckie",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Gmina znana z hodowli owiec",
+    "o": "W latach 70. XX wieku gmina Osiek Mały była znana z hodowli owiec. Przez jej teren biegła wtedy jedyna w województwie konińskim nieutwardzona droga państwowa Koło-Lubstów.",
+    "src": "https://pl.wikipedia.org/wiki/Osiek_Mały_(gmina)",
+    "kat": "gospodarka"
+   }
+  ],
+  "3007022": [
+   {
+    "ic": "plant",
+    "t": "Rezerwat długosza królewskiego",
+    "o": "Rezerwat Brzeziny z 1958 roku chroni stanowiska długosza królewskiego, paproci, która zwartym płatem porasta prawie całą jego powierzchnię. Rośnie tu też chronione bagno zwyczajne.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeziny_(gmina_w_województwie_wielkopolskim)",
+    "kat": "natura"
+   },
+   {
+    "ic": "tree",
+    "t": "Północna granica jodły",
+    "o": "Rezerwat Olbina chroni najpiękniejszy w Wielkopolsce fragment boru mieszanego z jodłą pospolitą, rosnącą tu na północnej granicy swego naturalnego zasięgu.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeziny_(gmina_w_województwie_wielkopolskim)",
+    "kat": "natura"
+   }
+  ],
+  "3003042": [
+   {
+    "ic": "sparkle",
+    "t": "Ślusarz zawinił, kowala powiesili",
+    "o": "Kiszkowo zasłynęło przysłowiem Ślusarz zawinił, kowala powiesili. Wyrok skazał na śmierć jedynego w miasteczku ślusarza, ale ponieważ miasto miało dwóch kowali, powieszono kowala.",
+    "src": "https://pl.wikipedia.org/wiki/Kiszkowo_(województwo_wielkopolskie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "coins",
+    "t": "Miasto założone przez faworyta króla",
+    "o": "Kiszkowo założył faworyt Kazimierza Wielkiego o nazwisku Kiszka, stąd nazwa. Miasto miało prawo do czterech jarmarków, choć przed 1900 rokiem straciło prawa miejskie.",
+    "src": "https://pl.wikipedia.org/wiki/Kiszkowo_(województwo_wielkopolskie)",
+    "kat": "historia"
+   }
+  ],
+  "3016032": [
+   {
+    "ic": "users",
+    "t": "Tu zmarł Karol Marcinkowski",
+    "o": "W pobliskiej Dąbrówce Ludomskiej przebywał i zmarł Karol Marcinkowski, wielkopolski lekarz, filantrop i inicjator budowy Bazaru w Poznaniu. W Ludomach upamiętnia go głaz z tablicą przy szkole.",
+    "src": "https://pl.wikipedia.org/wiki/Ludomy",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Gniazdo Ludomskich i owczarze Lipscy",
+    "o": "Ludomy były gniazdem rodowym Ludomskich herbu Łodzia, a później należały do Lipskich, znaczących hodowców owiec. W 1831 roku odwiedził tu Ignacego Lipskiego Seweryn Goszczyński.",
+    "src": "https://pl.wikipedia.org/wiki/Ludomy",
+    "kat": "historia"
+   }
   ]
  }
 }
