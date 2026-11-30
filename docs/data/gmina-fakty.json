@@ -44854,6 +44854,458 @@
     "src": "https://pl.wikipedia.org/wiki/Karlino",
     "kat": "historia"
    }
+  ],
+  "3202012": [
+   {
+    "ic": "church",
+    "t": "Cystersi z Kołbacza w Bierzwniku",
+    "o": "W 1294 roku do Bierzwnika przybyli cystersi z Kołbacza. Klasztor spłonął doszczętnie w 1347, a opactwo zlikwidowano w 1539.",
+    "src": "https://pl.wikipedia.org/wiki/Bierzwnik_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Cztery rezerwaty, w tym torfowisko Konotop",
+    "o": "Na terenie gminy są cztery rezerwaty przyrody, a jeden z nich, Torfowisko Konotop, leży w granicach Drawieńskiego Parku Narodowego.",
+    "src": "https://pl.wikipedia.org/wiki/Bierzwnik_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "3202023": [
+   {
+    "ic": "map-pin",
+    "t": "Założyciel Choszcz z mieczem i tarczą",
+    "o": "Według legendy miasto założył wojownik Choszcz, od którego wzięło nazwę. Dziś stoi tu jego drewniana rzeźba z mieczem i tarczą z herbem miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Choszczno",
+    "kat": "legenda"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Królowa Luiza i bitwa pod Waterloo",
+    "o": "W 1806 roku w Choszcznie zatrzymała się uciekająca przed Francuzami królowa pruska Luiza. Dziewięć lat później miejscowy garnizon walczył pod Waterloo.",
+    "src": "https://pl.wikipedia.org/wiki/Choszczno",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Pociąg przyjechał już w 1847 roku",
+    "o": "Pierwszy pociąg z Poznania i Szczecina dotarł do Choszczna w 1847 roku. W połowie XIX wieku zbudowano tu też fabrykę zapałek.",
+    "src": "https://pl.wikipedia.org/wiki/Choszczno",
+    "kat": "transport"
+   },
+   {
+    "ic": "flame",
+    "t": "Strażacy mistrzami Europy",
+    "o": "Strażacy z Team Choszczno w 2015 roku zdobyli mistrzostwo Europy w Firefighter Combat Challenge.",
+    "src": "https://pl.wikipedia.org/wiki/Choszczno",
+    "kat": "sport"
+   }
+  ],
+  "3216052": [
+   {
+    "ic": "train",
+    "t": "Wąskotorówka do Sławoborza",
+    "o": "Sławoborze uzyskały połączenie kolejowe w 1895 roku dzięki linii wąskotorowej z Gościna. Drugą, o torze 750 mm, zbudowano w 1909, a obie zamknięto w 1991.",
+    "src": "https://pl.wikipedia.org/wiki/Sławoborze_(gmina)",
+    "kat": "transport"
+   }
+  ],
+  "3214011": [
+   {
+    "ic": "buildings",
+    "t": "Brama Młyńska nad rzeką",
+    "o": "Stargardzka Brama Młyńska z połowy XV wieku jest jedyną w Polsce bramą miejską stojącą nad korytem rzeki. Na świecie są tylko dwie takie.",
+    "src": "https://pl.wikipedia.org/wiki/Stargard",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Największa baszta miejska w Polsce",
+    "o": "Baszta Morze Czerwone ma 34 m i jest najokazalszą basztą miejską w kraju. Zbudowano ją na przełomie XV i XVI wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Stargard",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Wieża i dzwon kościoła św. Jana",
+    "o": "Kościół św. Jana ma wieżę o wysokości 99 m i jedyne na Pomorzu sklepienie kryształowe. Wisi w nim jeden z największych w Polsce średniowiecznych dzwonów, ważący 3,5 t.",
+    "src": "https://pl.wikipedia.org/wiki/Stargard",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "drop",
+    "t": "Wieża ciśnień rekordzistka",
+    "o": "Stargardzka wieża ciśnień o wysokości 67 m jest największym wodozbiorem w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Stargard",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Miasto, które odzyskało krótką nazwę",
+    "o": "Aż do 2016 roku miasto nazywało się Stargard Szczeciński. Dawna, krótka nazwa wróciła 1 stycznia 2016, po kampanii mieszkańców.",
+    "src": "https://pl.wikipedia.org/wiki/Stargard",
+    "kat": "historia"
+   }
+  ],
+  "3212053": [
+   {
+    "ic": "flame",
+    "t": "Pierwsza ciepłownia geotermalna w Polsce",
+    "o": "Pyrzyce jako pierwsze miasto w Polsce miały ciepłownię geotermalną.",
+    "src": "https://pl.wikipedia.org/wiki/Pyrzyce",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "coins",
+    "t": "Mennica Barnima I już w 1248",
+    "o": "Z 1248 roku pochodzi najstarsza wzmianka o książęcej mennicy księcia pomorskiego Barnima I w Pyrzycach.",
+    "src": "https://pl.wikipedia.org/wiki/Pyrzyce",
+    "kat": "historia"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Pyrzyckie Spotkania z Folklorem",
+    "o": "Od 1980 roku w Pyrzycach odbywa się jedna z największych imprez folklorystycznych w kraju.",
+    "src": "https://pl.wikipedia.org/wiki/Pyrzyce",
+    "kat": "kultura"
+   }
+  ],
+  "3204062": [
+   {
+    "ic": "tree",
+    "t": "Najliczniejsze w Polsce cisy",
+    "o": "W rezerwacie Cisy Rokickie w Puszczy Goleniowskiej rośnie najliczniejsza w Polsce populacja cisa pospolitego, ponad 5000 okazów.",
+    "src": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Cisy_Rokickie",
+    "kat": "natura"
+   }
+  ],
+  "3203033": [
+   {
+    "ic": "sparkle",
+    "t": "Kamień do szlifowania języków",
+    "o": "W Kaliszu Pomorskim stoi Kamień Szlifierski, który według legendy służył do szlifowania języków kłamcom i gburom. Po wojnie zaginął, a odnaleziono go w 2003 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kalisz_Pomorski",
+    "kat": "legenda"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Osadnicy z Kalisza dali nazwę miastu",
+    "o": "Nazwa miasta powstała prawdopodobnie w połowie XIII wieku, gdy książę Przemysł I sprowadził tu osadników z Kalisza dla wzmocnienia granicy.",
+    "src": "https://pl.wikipedia.org/wiki/Kalisz_Pomorski",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar 1771 i pomoc Fryderyka Wielkiego",
+    "o": "Wielki pożar w 1771 roku strawił większość miasta. Fryderyk Wielki przeznaczył na odbudowę 80 tysięcy talarów.",
+    "src": "https://pl.wikipedia.org/wiki/Kalisz_Pomorski",
+    "kat": "historia"
+   }
+  ],
+  "3216011": [
+   {
+    "ic": "sparkle",
+    "t": "Bitwa o krowę z Białogardem",
+    "o": "W 1469 roku w Świdwinie miała miejsce słynna Bitwa o krowę między mieszkańcami Świdwina a mieszczanami Białogardu.",
+    "src": "https://pl.wikipedia.org/wiki/Świdwin",
+    "kat": "historia"
+   },
+   {
+    "ic": "heart",
+    "t": "Tu urodził się Rudolf Virchow",
+    "o": "W 1821 roku w Świdwinie urodził się Rudolf Virchow, wybitny niemiecki patolog i antropolog, profesor uniwersytetów w Würzburgu i Berlinie.",
+    "src": "https://pl.wikipedia.org/wiki/Świdwin",
+    "kat": "ludzie"
+   }
+  ],
+  "3217011": [
+   {
+    "ic": "barbell",
+    "t": "Ośrodek Przygotowań Olimpijskich",
+    "o": "Nad jeziorem Raduń działa Ośrodek Przygotowań Olimpijskich, należący do Centralnego Ośrodka Sportu.",
+    "src": "https://pl.wikipedia.org/wiki/Wałcz",
+    "kat": "sport"
+   }
+  ],
+  "3203063": [
+   {
+    "ic": "castle-turret",
+    "t": "Nazistowski Ordensburg nad Krosinem",
+    "o": "W latach 1936-1945 nad jeziorem Krosino działał jeden z trzech w Rzeszy ośrodków szkoleniowych NSDAP. W 1937 roku odwiedził go Edward VIII, który rok wcześniej abdykował.",
+    "src": "https://pl.wikipedia.org/wiki/Ordensburg_Krössinsee",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od sokoła i chryzantemy",
+    "o": "Niemiecka nazwa Falkenburg pochodziła od sokoła. Polska nazwa Złocieniec wywodzi się od złocienia, czyli chryzantemy.",
+    "src": "https://pl.wikipedia.org/wiki/Złocieniec",
+    "kat": "legenda"
+   }
+  ],
+  "3218023": [
+   {
+    "ic": "sparkle",
+    "t": "Najstarsze bractwo kurkowe",
+    "o": "Łobeskie Bractwo Kurkowe założył w 1400 roku ród Borcke i było to najstarsze takie bractwo na Pomorzu Zachodnim.",
+    "src": "https://pl.wikipedia.org/wiki/Łobez",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Pomorska Stadnina Koni od 1876",
+    "o": "W 1876 roku władze pruskie utworzyły w Łobzie Pomorską Stadninę Koni.",
+    "src": "https://pl.wikipedia.org/wiki/Łobez",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Słynne pantofle łobeskie",
+    "o": "Jedna z ulic nosi nazwę od pantofli łobeskich, znanych na całym Pomorzu.",
+    "src": "https://pl.wikipedia.org/wiki/Łobez",
+    "kat": "kultura"
+   }
+  ],
+  "3206012": [
+   {
+    "ic": "castle-turret",
+    "t": "Templariusze i mury z 20 basztami",
+    "o": "Ziemię bańską książę Barnim I nadał w 1234 roku templariuszom. W XIV wieku zaczęto budować mury z dwiema bramami i dwudziestoma basztami.",
+    "src": "https://pl.wikipedia.org/wiki/Banie",
+    "kat": "historia"
+   }
+  ],
+  "3209063": [
+   {
+    "ic": "church",
+    "t": "Pogański chram na Świętej Górze",
+    "o": "Na pobliskiej Świętej Górze stał pogański chram, a po przyjęciu chrześcijaństwa kaplica, do której szły pielgrzymki z Pomorza i Wielkopolski.",
+    "src": "https://pl.wikipedia.org/wiki/Polanów",
+    "kat": "legenda"
+   },
+   {
+    "ic": "flame",
+    "t": "Wielkie pożary i zniszczone miasto",
+    "o": "Polanów trzykrotnie niszczyły wielkie pożary, w 1609, 1653 i 1736 roku, a w 1945 zniszczeniu uległo 80% zabudowy.",
+    "src": "https://pl.wikipedia.org/wiki/Polanów",
+    "kat": "historia"
+   }
+  ],
+  "3210033": [
+   {
+    "ic": "factory",
+    "t": "Największa w Polsce kopalnia ropy",
+    "o": "W 2000 roku w okolicach Dębna uruchomiono kopalnię ropy i gazu Dębno ze złóż BMB, największą w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Dębno",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "hammer",
+    "t": "Kapelusze jak w Zagłębiu Ruhry",
+    "o": "Dębno słynęło z fabryk kapeluszy. Poziom uprzemysłowienia miasta porównywano z Zagłębiem Ruhry.",
+    "src": "https://pl.wikipedia.org/wiki/Dębno",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "barbell",
+    "t": "Mistrzostwa Polski w Maratonie",
+    "o": "Co roku w Dębnie odbywają się Międzynarodowe Mistrzostwa Polski w Maratonie.",
+    "src": "https://pl.wikipedia.org/wiki/Dębno",
+    "kat": "sport"
+   }
+  ],
+  "3211022": [
+   {
+    "ic": "poland",
+    "t": "Tu poddano Szczecin w 1945",
+    "o": "Wieś Kurów w gminie jest wspominana w pamiętnikach gen. Batowa jako miejsce, gdzie 26 kwietnia 1945 niemiecki burmistrz Szczecina poddał miasto.",
+    "src": "https://pl.wikipedia.org/wiki/Kołbaskowo_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "3213011": [
+   {
+    "ic": "sparkle",
+    "t": "Król trzech państw urodził się w Darłowie",
+    "o": "W 1382 w Darłowie urodził się Eryk Pomorski, późniejszy król Norwegii, Danii i Szwecji. Po detronizacji wrócił tu i został pochowany.",
+    "src": "https://pl.wikipedia.org/wiki/Darłowo",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Nadmorski zamek książąt",
+    "o": "Zamek Książąt Pomorskich to jedyny w Polsce nadmorski gotycki zamek na planie zbliżonym do kwadratu, z wieżą o wysokości 24 m.",
+    "src": "https://pl.wikipedia.org/wiki/Darłowo",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Testy największych dział świata",
+    "o": "Na początku 1941 roku na poligonie w Darłowie zmontowano i testowano działa Dora i Gustav, największe w historii.",
+    "src": "https://pl.wikipedia.org/wiki/Darłowo",
+    "kat": "historia"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Darłowski Festiwal Filmów Skandynawskich",
+    "o": "Od 2001 roku w lipcu i sierpniu odbywa się w Darłowie Festiwal Filmów Skandynawskich.",
+    "src": "https://pl.wikipedia.org/wiki/Darłowo",
+    "kat": "kultura"
+   }
+  ],
+  "3215023": [
+   {
+    "ic": "church",
+    "t": "Templariusze dostali wieś w 1286",
+    "o": "Pierwsza wzmianka o Barwicach z 1286 roku mówi, że Przemysł II podarował wieś templariuszom. Osada leżała na szlaku solnym z Kołobrzegu.",
+    "src": "https://pl.wikipedia.org/wiki/Barwice",
+    "kat": "historia"
+   }
+  ],
+  "3204033": [
+   {
+    "ic": "castle-turret",
+    "t": "Mury obronne dookoła miasta",
+    "o": "Średniowieczne mury Maszewa zachowały się na całym obwodzie miasta. Wzniesiono je z granitu i cegły na przełomie XIII i XIV wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Maszewo",
+    "kat": "zabytki"
+   }
+  ],
+  "3204023": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Papież na lotnisku w Goleniowie",
+    "o": "W 1987 roku na goleniowskim lotnisku gościł papież Jan Paweł II.",
+    "src": "https://pl.wikipedia.org/wiki/Goleniów",
+    "kat": "historia"
+   }
+  ],
+  "3203023": [
+   {
+    "ic": "flame",
+    "t": "Poligon Drawski",
+    "o": "Na południe od miasta od 1946 roku działa Poligon Drawski, jeden z największych poligonów w Polsce i Europie.",
+    "src": "https://pl.wikipedia.org/wiki/Drawsko_Pomorskie",
+    "kat": "historia"
+   }
+  ],
+  "3207043": [
+   {
+    "ic": "waves",
+    "t": "Molo z 1895 roku i Festiwal Gwiazd",
+    "o": "Drewniane molo w Międzyzdrojach oddano do użytku 1 lipca 1895 roku. Dziś miasto słynie z lipcowego Festiwalu Gwiazd i Promenady Gwiazd.",
+    "src": "https://pl.wikipedia.org/wiki/Międzyzdroje",
+    "kat": "kultura"
+   }
+  ],
+  "3206092": [
+   {
+    "ic": "map-pin",
+    "t": "Gród przy odrzańskiej przeprawie",
+    "o": "Widuchowa była słowiańskim grodem przy przeprawie przez Odrę, z komorą celną wspomnianą w 1159 roku. Od 1653 do 1679 należała do Szwecji.",
+    "src": "https://pl.wikipedia.org/wiki/Widuchowa_(województwo_zachodniopomorskie)",
+    "kat": "historia"
+   }
+  ],
+  "3201022": [
+   {
+    "ic": "castle-turret",
+    "t": "Rodowe gniazdo Podewilsów",
+    "o": "Podwilcze było rodowym gniazdem pomorskiego rodu von Podewils, wymienionym już w XIV wieku. Neogotycki pałac przebudował baron Max von Hewald, a jego inicjały MvH widać na fasadzie.",
+    "src": "https://pl.wikipedia.org/wiki/Podwilcze",
+    "kat": "zabytki"
+   }
+  ],
+  "3201043": [
+   {
+    "ic": "mountains",
+    "t": "Trygław, największy głaz w Polsce",
+    "o": "Na cmentarzu w Tychowie leży głaz narzutowy Trygław, największy w Polsce i drugi w Europie. Ma obwód 44 m, a objętość około 700 metrów sześciennych.",
+    "src": "https://pl.wikipedia.org/wiki/Tychowo",
+    "kat": "natura"
+   }
+  ],
+  "3210013": [
+   {
+    "ic": "heart",
+    "t": "Lasker i Zmarzlik z Barlinka",
+    "o": "W Barlinku urodził się Emanuel Lasker, jeden z najwybitniejszych szachistów w historii. Z miastem związany jest też żużlowy mistrz świata Bartosz Zmarzlik.",
+    "src": "https://pl.wikipedia.org/wiki/Barlinek",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "swimming-pool",
+    "t": "Plaża w stylu alpejskim",
+    "o": "Miejska plaża nad Jeziorem Barlineckim z 1927 roku jest zbudowana w unikalnym na Pomorzu stylu alpejskim.",
+    "src": "https://pl.wikipedia.org/wiki/Barlinek",
+    "kat": "zabytki"
+   }
+  ],
+  "3212062": [
+   {
+    "ic": "waves",
+    "t": "Miedwie to największa kryptodepresja",
+    "o": "Jezioro Miedwie, zajmujące zachodnią część gminy, ma 43,8 m głębokości i dno 29,8 m poniżej poziomu morza. To największa kryptodepresja w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Jezioro_Miedwie",
+    "kat": "natura"
+   },
+   {
+    "ic": "plant",
+    "t": "Reliktowe stepowe murawy Brodogór",
+    "o": "Rezerwat Brodogóry chroni reliktowe i unikatowe na Pomorzu murawy kserotermiczne, na których rośnie m.in. ostnica włosowata.",
+    "src": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Brodogóry",
+    "kat": "natura"
+   }
+  ],
+  "3213052": [
+   {
+    "ic": "map-pin",
+    "t": "Jarosławiec, który rabował statki",
+    "o": "Nazwa dawnej osady Röwershof miała pochodzić od niemieckiego rauben (rabować), bo mieszkańcy plądrowali statki rozbijane na płyciznach. Rybacy wyławiali tu też bursztyn, nawet w bryłkach po 2 kg.",
+    "src": "https://pl.wikipedia.org/wiki/Jarosławiec_(województwo_zachodniopomorskie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "lightning",
+    "t": "Latarnia, która czekała 20 lat",
+    "o": "O budowie latarni w Jarosławcu pisano w 1818 roku, ale światło rozbłysło dopiero po 20 latach. Wieża ma 33 m, a zasięg światła 23 mile morskie.",
+    "src": "https://pl.wikipedia.org/wiki/Latarnia_Morska_Jarosławiec",
+    "kat": "zabytki"
+   }
+  ],
+  "3214042": [
+   {
+    "ic": "tree",
+    "t": "Rezerwat Dęby Sądowskie",
+    "o": "Rezerwat Dęby Sądowskie w gminie Dolice chroni dojrzały las z licznymi pomnikowymi dębami szypułkowymi.",
+    "src": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Dęby_Sądowskie",
+    "kat": "natura"
+   }
+  ],
+  "3215011": [
+   {
+    "ic": "waves",
+    "t": "Wyciąg nart wodnych 1100 metrów",
+    "o": "W Szczecinku działa wyciąg do nart wodnych o długości 1100 m, uznawany za największy w Europie i trzeci na świecie.",
+    "src": "https://pl.wikipedia.org/wiki/Szczecinek",
+    "kat": "sport"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek na wyspie jeziora",
+    "o": "Zamek Książąt Pomorskich z XIV wieku stał początkowo na wyspie jeziora Trzesiecko, a po obniżeniu poziomu wód znalazł się na półwyspie.",
+    "src": "https://pl.wikipedia.org/wiki/Szczecinek",
+    "kat": "zabytki"
+   }
+  ],
+  "3215033": [
+   {
+    "ic": "church",
+    "t": "Najmłodszy zabytek w Polsce",
+    "o": "W Białym Borze stoi cerkiew z lat 1992-1997, według projektu Jerzego Nowosielskiego, wpisana do rejestru zabytków w 2019 roku i uznana za najmłodszy zabytek w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Biały_Bór",
+    "kat": "zabytki"
+   }
   ]
  }
 }
