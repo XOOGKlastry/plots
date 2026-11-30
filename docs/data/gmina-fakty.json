@@ -42269,6 +42269,456 @@
     "src": "https://pl.wikipedia.org/wiki/Bralin_(wieś_w_województwie_wielkopolskim)",
     "kat": "transport"
    }
+  ],
+  "2861011": [
+   {
+    "ic": "graduation-cap",
+    "t": "Pierwsza szkoła średnia w kraju",
+    "o": "Gimnazjum Elbląskie powstało w 1535 roku i według hasła było pierwszą szkołą średnią w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Elbląg",
+    "kat": "historia"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Pierwszy Szekspir w Polsce",
+    "o": "W sierpniu 1601 roku angielska trupa Johna Greena zagrała w elbląskim Domu Pod Siedmioma Szczytami pierwsze w Polsce przedstawienie sztuk Szekspira.",
+    "src": "https://pl.wikipedia.org/wiki/Elbląg",
+    "kat": "kultura"
+   },
+   {
+    "ic": "crane",
+    "t": "Galeon Smok z elbląskiej stoczni",
+    "o": "W 1571 roku Zygmunt II August zamówił w Elblągu budowę pierwszego polskiego okrętu wojennego, galeonu Smok. Śmierć króla przerwała prace, których nigdy nie wznowiono.",
+    "src": "https://pl.wikipedia.org/wiki/Elbląg",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Najstarsze miasto regionu",
+    "o": "Elbląg, założony w 1237 roku, jest najstarszym miastem województwa i jednym z najstarszych w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Elbląg",
+    "kat": "historia"
+   }
+  ],
+  "2807021": [
+   {
+    "ic": "books",
+    "t": "Kopernik na zamku w Lubawie",
+    "o": "W latach 1535–1539 Mikołaj Kopernik czterokrotnie mieszkał na zamku biskupów chełmińskich w Lubawie. W 1539 roku zapadła tu decyzja o wydaniu drukiem jego dzieła o obrotach sfer niebieskich.",
+    "src": "https://pl.wikipedia.org/wiki/Lubawa",
+    "kat": "historia"
+   },
+   {
+    "ic": "book-open",
+    "t": "Biblia Gutenberga z Lubawy",
+    "o": "Biskup Mikołaj Chrapicki kupił Biblię Gutenberga dla lubawskiego zamku. Dziś znana jest jako Biblia Pelplińska, bo razem ze stolicą diecezji trafiła do Pelplina.",
+    "src": "https://pl.wikipedia.org/wiki/Lubawa",
+    "kat": "zabytki"
+   }
+  ],
+  "2801063": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Lotnisko przy kwaterze Hitlera",
+    "o": "Pod Sępopolem zbudowano w czasie II wojny duże lotnisko wojskowe, będące zapleczem kwatery Hitlera w Gierłoży. Rozbudowę przyspieszono w 1944 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Sępopol",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto ze statkiem w herbie",
+    "o": "Najstarsza pieczęć Sępopola z XV wieku pokazuje miasto pływające na okręcie. Miejscowość oblewały wówczas Łyna, Guber i kanał między nimi, a nazwa może wiązać się z żeglugą.",
+    "src": "https://pl.wikipedia.org/wiki/Sępopol",
+    "kat": "legenda"
+   }
+  ],
+  "2808043": [
+   {
+    "ic": "train",
+    "t": "Trzy wieże ciśnień przy dworcu",
+    "o": "W Korszach stoją trzy wieże ciśnień, a jedna ma stalowy kulisty zbiornik typu Klönne. W Polsce są tylko trzy takie wieże.",
+    "src": "https://pl.wikipedia.org/wiki/Korsze",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "train",
+    "t": "Węzeł na szlakach Prus Wschodnich",
+    "o": "Korsze rozwinęły się dzięki węzłowi kolejowemu na skrzyżowaniu dwóch najstarszych linii Prus Wschodnich: z Królewca do Ełku i z Torunia do Wystruci.",
+    "src": "https://pl.wikipedia.org/wiki/Korsze",
+    "kat": "transport"
+   },
+   {
+    "ic": "book-open",
+    "t": "Przodkowie Tolkiena w Tołkinach?",
+    "o": "Według jednej z hipotez tolkienistów przodkowie J.R.R. Tolkiena wywodzili się z rodu Tolk, który mieszkał w dzisiejszych Tołkinach.",
+    "src": "https://pl.wikipedia.org/wiki/Tołkiny",
+    "kat": "legenda"
+   },
+   {
+    "ic": "heart",
+    "t": "Elisabet Boehm z Garbna",
+    "o": "Mieszkająca w Garbnie Elisabet Boehm założyła Towarzystwa Wiejskich Kobiet i zasłynęła w całych Niemczech. W 1993 roku poczta niemiecka wydała znaczek z jej podobizną.",
+    "src": "https://pl.wikipedia.org/wiki/Garbno_(gmina_Korsze)",
+    "kat": "ludzie"
+   }
+  ],
+  "2802053": [
+   {
+    "ic": "castle-turret",
+    "t": "Czarci las i cegły dla Warszawy",
+    "o": "Dawna pruska nazwa Pieniężna, Melcekuke, miała znaczyć czarci las. Po nalocie w 1944 roku cegły ze zrujnowanych domów posłużyły do odbudowy Warszawy.",
+    "src": "https://pl.wikipedia.org/wiki/Pieniężno",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Kopernik na zamku kapituły",
+    "o": "W 1518 i 1519 roku na zamku kapituły warmińskiej w Pieniężnie mieszkał Mikołaj Kopernik.",
+    "src": "https://pl.wikipedia.org/wiki/Pieniężno",
+    "kat": "historia"
+   }
+  ],
+  "2806083": [
+   {
+    "ic": "waves",
+    "t": "Ryn jak Ren",
+    "o": "Według legendy jezioro i zamek przypominały Krzyżakom Ren z zamkami nad nim, stąd miała wziąć się nazwa Ryn.",
+    "src": "https://pl.wikipedia.org/wiki/Ryn",
+    "kat": "legenda"
+   },
+   {
+    "ic": "book-open",
+    "t": "Poeta Morsztyn w Rudówce",
+    "o": "Arianin i poeta Zbigniew Morsztyn dzierżawił Starą Rudówkę od 1663 roku. Pogrzeb po jego śmierci w 1689 roku odbył się właśnie tam.",
+    "src": "https://pl.wikipedia.org/wiki/Stara_Rudówka",
+    "kat": "ludzie"
+   }
+  ],
+  "2813043": [
+   {
+    "ic": "map-trifold",
+    "t": "Największy rynek w Polsce",
+    "o": "Rynek w Olecku ma wymiary około 255 na 215 metrów i pod względem powierzchni jest największy w Polsce. Zaliczany jest też do największych w Europie.",
+    "src": "https://pl.wikipedia.org/wiki/Olecko",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Margrabowa i Augustów",
+    "o": "Po spotkaniu księcia Albrechta z królem założono dwa miasta w puszczy po obu stronach granicy: Augustów od imienia króla i Margrabową, dzisiejsze Olecko, od tytułu księcia.",
+    "src": "https://pl.wikipedia.org/wiki/Olecko",
+    "kat": "legenda"
+   }
+  ],
+  "2817043": [
+   {
+    "ic": "film-slate",
+    "t": "Pasym w filmach",
+    "o": "W Pasymiu kręcono polskie filmy Południk zero z 1970 roku i Cudownie ocalony z 2004 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Pasym",
+    "kat": "kultura"
+   },
+   {
+    "ic": "book-open",
+    "t": "Bohater reportażu Wańkowicza",
+    "o": "W Tylkowie urodził się August Kiwicki, bojownik o polskość Warmii i Mazur w czasie plebiscytu. Opisał go Melchior Wańkowicz w reportażu Na tropach Smętka.",
+    "src": "https://pl.wikipedia.org/wiki/Tylkowo",
+    "kat": "ludzie"
+   }
+  ],
+  "2807073": [
+   {
+    "ic": "coins",
+    "t": "Skarb 86 rzymskich denarów",
+    "o": "W maju 2016 roku na polu pod Zalewem przypadkiem znaleziono skarb 86 srebrnych denarów z I i końca II wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Zalewo",
+    "kat": "historia"
+   }
+  ],
+  "2814052": [
+   {
+    "ic": "church",
+    "t": "Objawienia w Gietrzwałdzie",
+    "o": "Od czerwca do września 1877 roku dwie dziewczynki, Justyna Szafryńska i Barbara Samulowska, miały widzieć Matkę Bożą na klonie przy kościele. Do sanktuarium przybywa dziś nawet milion pielgrzymów rocznie.",
+    "src": "https://pl.wikipedia.org/wiki/Gietrzwałd",
+    "kat": "legenda"
+   }
+  ],
+  "2808011": [
+   {
+    "ic": "map-pin",
+    "t": "Nazwany na cześć historyka",
+    "o": "Rastenburg przemianowano w 1946 roku na Kętrzyn od nazwiska Wojciecha Kętrzyńskiego, XIX-wiecznego historyka walczącego z germanizacją Mazur.",
+    "src": "https://pl.wikipedia.org/wiki/Kętrzyn",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Wileńska Ostra Brama w Kętrzynie",
+    "o": "Bramę obok kościoła św. Jerzego ukształtowano po wojnie na wzór Ostrej Bramy w Wilnie. Stąd na początku lipca wyruszają piesze pielgrzymki do Wilna.",
+    "src": "https://pl.wikipedia.org/wiki/Kętrzyn",
+    "kat": "zabytki"
+   }
+  ],
+  "2815022": [
+   {
+    "ic": "castle-turret",
+    "t": "Spalone dwa dni przed Grunwaldem",
+    "o": "W lipcu 1410 roku wojska Jagiełły zdobyły i spaliły Dąbrówno na dwa dni przed bitwą pod Grunwaldem. Zamek krzyżacki spłonął, potem go odbudowano.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbrówno_(województwo_warmińsko-mazurskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Pierwsza biblioteka na Mazurach",
+    "o": "W 1878 roku w Lewałdzie Wielkim powstała pierwsza na Mazurach, i długo jedyna, biblioteka Towarzystwa Czytelni Ludowych.",
+    "src": "https://pl.wikipedia.org/wiki/Lewałd_Wielki",
+    "kat": "kultura"
+   }
+  ],
+  "2809032": [
+   {
+    "ic": "sparkle",
+    "t": "Napoleońska bitwa pod Ignalinem",
+    "o": "W czerwcu 1807 roku pod dzisiejszym Ignalinem wojska napoleońskie starły się z armią prusko-rosyjską. Zginęło lub zostało rannych 7–8 tysięcy żołnierzy. Na Górze Wiatracznej, zwanej też Napoleońską, zostały szańce.",
+    "src": "https://pl.wikipedia.org/wiki/Ignalin_(województwo_warmińsko-mazurskie)",
+    "kat": "historia"
+   }
+  ],
+  "2817062": [
+   {
+    "ic": "sparkle",
+    "t": "Wieś o tajnym więzieniu CIA",
+    "o": "W 2005 i 2006 roku media pisały o Starych Kiejkutach, bo według raportu Rady Europy CIA przesłuchiwała tam więźniów podejrzewanych o terroryzm. We wsi mieści się ośrodek szkolenia Agencji Wywiadu.",
+    "src": "https://pl.wikipedia.org/wiki/Stare_Kiejkuty",
+    "kat": "historia"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Jedyny port lotniczy na Mazurach",
+    "o": "Obok wsi Szymany leży Port Lotniczy Olsztyn-Mazury, jedyny port lotniczy na Mazurach.",
+    "src": "https://pl.wikipedia.org/wiki/Szymany_(powiat_szczycieński)",
+    "kat": "transport"
+   }
+  ],
+  "2812032": [
+   {
+    "ic": "student",
+    "t": "Strajk dzieci w Mroczniu",
+    "o": "Od listopada 1906 roku przez około cztery miesiące dzieci w Mroczniu strajkowały przeciwko nauczaniu religii po niemiecku. Była to część akcji, która objęła ponad 460 szkół.",
+    "src": "https://pl.wikipedia.org/wiki/Mroczno",
+    "kat": "historia"
+   }
+  ],
+  "2813052": [
+   {
+    "ic": "church",
+    "t": "Kościół oszczędzony przez Tatarów",
+    "o": "W 1656 roku napad Tatarów ominął kościół w Cichych, bo polski oficer zobaczył w nim obraz Matki Boskiej z Dzieciątkiem i uznał wieś za katolicką.",
+    "src": "https://pl.wikipedia.org/wiki/Cichy_(województwo_warmińsko-mazurskie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "book-open",
+    "t": "Poeta mazurski z Cichych",
+    "o": "W XVIII wieku rektorem szkoły w Cichych był poeta Michał Grodzki, autor utworu Mór w Prusiech 1709 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Cichy_(województwo_warmińsko-mazurskie)",
+    "kat": "ludzie"
+   }
+  ],
+  "2814063": [
+   {
+    "ic": "church",
+    "t": "Legenda o puszce w lesie",
+    "o": "Sanktuarium św. Rocha w Tłokowie wiąże się z legendą o znalezieniu w lesie w 1652 roku puszki z Najświętszym Sakramentem. Kościół konsekrował biskup Ignacy Krasicki.",
+    "src": "https://pl.wikipedia.org/wiki/Tłokowo",
+    "kat": "legenda"
+   }
+  ],
+  "2809042": [
+   {
+    "ic": "church",
+    "t": "Najstarszy kościół na Warmii",
+    "o": "Kościół w Ełdytach Wielkich jest prawdopodobnie najstarszym zachowanym murowanym kościołem na Warmii. Zachodni portal miał nawet zaporę, bo świątynia służyła za schronienie.",
+    "src": "https://pl.wikipedia.org/wiki/Ełdyty_Wielkie",
+    "kat": "zabytki"
+   }
+  ],
+  "2814112": [
+   {
+    "ic": "fork-knife",
+    "t": "Pierwsza w Polsce hodowla barramundi",
+    "o": "W pobliżu Wymoju działa pierwszy w Polsce obiekt hodowli barramundi. Ryby żyją w obiegu zamkniętym, a woda zasila szklarnię z hydroponiczną sałatą.",
+    "src": "https://pl.wikipedia.org/wiki/Wymój",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Bartążek, najstarsza osada pod Olsztynem",
+    "o": "Bartążek założono w 1335 roku i uchodzi za najstarszą miejscowość w okolicach Olsztyna. W 1348 roku przyjechali tu przedstawiciele kapituły, by wybrać miejsce pod miasto Olsztyn.",
+    "src": "https://pl.wikipedia.org/wiki/Bartążek",
+    "kat": "historia"
+   }
+  ],
+  "2807063": [
+   {
+    "ic": "castle-turret",
+    "t": "Napoleon w pałacu w Kamieńcu",
+    "o": "Od kwietnia do czerwca 1807 roku w pałacu Finckensteinów w Kamieńcu rezydował Napoleon. Przyjechała tu do niego incognito Maria Walewska i spędziła z nim kilka tygodni.",
+    "src": "https://pl.wikipedia.org/wiki/Kamieniec_(województwo_warmińsko-mazurskie)",
+    "kat": "historia"
+   }
+  ],
+  "2801052": [
+   {
+    "ic": "sparkle",
+    "t": "Generał Napoleona pochowany w Worynach",
+    "o": "W Worynach pochowano generała Nicolasa Dahlmanna, który zginął w 1807 roku w bitwie pod Iławą Pruską.",
+    "src": "https://pl.wikipedia.org/wiki/Woryny",
+    "kat": "historia"
+   }
+  ],
+  "2803022": [
+   {
+    "ic": "map-pin",
+    "t": "Pierwszy pomnik grunwaldzki na Mazurach",
+    "o": "W Uzdowie w 1931 roku odsłonięto pierwszy na Mazurach pomnik zwycięstwa pod Grunwaldem. Niemcy wysadzili go we wrześniu 1939 roku, a kopię odsłonięto w 2006 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Uzdowo",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Gdzie nocował Napoleon",
+    "o": "Według miejscowej legendy w uzdowskiej karczmie w 1806 roku nocował sam Napoleon Bonaparte.",
+    "src": "https://pl.wikipedia.org/wiki/Uzdowo",
+    "kat": "legenda"
+   }
+  ],
+  "2814102": [
+   {
+    "ic": "speaker-high",
+    "t": "Tu urodził się twórca Maanamu",
+    "o": "W Starym Olsztynie urodził się Marek Jackowski, gitarzysta, kompozytor i założyciel zespołu Maanam.",
+    "src": "https://pl.wikipedia.org/wiki/Stary_Olsztyn",
+    "kat": "ludzie"
+   }
+  ],
+  "2811022": [
+   {
+    "ic": "heart",
+    "t": "Legenda o czterech Janach",
+    "o": "Według legendy książę Jan Starszy spadł podczas polowania z konia i złamał nogę. Opiekowali się nim kolejni Janowie: cieśla, zielarz, piekarz i medyk, a w podzięce książę założył Janowo.",
+    "src": "https://pl.wikipedia.org/wiki/Janowo_(powiat_nidzicki)",
+    "kat": "legenda"
+   }
+  ],
+  "2805052": [
+   {
+    "ic": "mountains",
+    "t": "Święty głaz w Juchach",
+    "o": "Już w czasach pogańskich w Starych Juchach składano ofiary na leżącym w lesie głazie narzutowym o obwodzie 11,5 metra.",
+    "src": "https://pl.wikipedia.org/wiki/Stare_Juchy",
+    "kat": "historia"
+   }
+  ],
+  "2813032": [
+   {
+    "ic": "tree",
+    "t": "Najliczniejsze cisy na Mazurach",
+    "o": "W rezerwacie Cisowy Jar pod Kowalami Oleckimi rośnie około 1,4 tys. cisów, najwięcej na Mazurach. Niektóre mają po 2–3 metry w obwodzie.",
+    "src": "https://pl.wikipedia.org/wiki/Kowale_Oleckie",
+    "kat": "natura"
+   }
+  ],
+  "2814023": [
+   {
+    "ic": "speaker-high",
+    "t": "Płyta Armii nagrana w Stanclewie",
+    "o": "W 1990 roku w Stanclewie powstała płyta Legenda zespołu Armia.",
+    "src": "https://pl.wikipedia.org/wiki/Stanclewo",
+    "kat": "kultura"
+   }
+  ],
+  "2803043": [
+   {
+    "ic": "map-pin",
+    "t": "Skąd nazwa Lidzbark",
+    "o": "Językoznawcy wywodzą nazwę miasta od XIV-wiecznego komtura chełmińskiego Ottona von Lutterberga, który miał wyjednać mu prawa miejskie. Stąd niemiecka forma Lautenburg.",
+    "src": "https://pl.wikipedia.org/wiki/Lidzbark",
+    "kat": "legenda"
+   }
+  ],
+  "2812011": [
+   {
+    "ic": "map-pin",
+    "t": "Nowy Targ nad Drwęcą",
+    "o": "Założone w 1325 roku miasto Krzyżacy nazwali Nuwenmarkt, czyli Nowy Targ. W czasach Rzeczypospolitej obradowały tu sejmiki elekcyjne województwa chełmińskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Nowe_Miasto_Lubawskie",
+    "kat": "historia"
+   }
+  ],
+  "2803032": [
+   {
+    "ic": "train",
+    "t": "Graniczna stacja na styku imperiów",
+    "o": "Po 1877 roku pod Iłowem stanęła graniczna stacja Kolei Malborsko-Mławskiej, gdzie przeładowywano towary między torem pruskim a rosyjskim szerokim torem.",
+    "src": "https://pl.wikipedia.org/wiki/Iłowo-Osada",
+    "kat": "transport"
+   }
+  ],
+  "2818012": [
+   {
+    "ic": "users",
+    "t": "Ukraińcy w Baniach Mazurskich",
+    "o": "Po 1945 roku wieś zasiedlono głównie Ukraińcami przesiedlonymi w akcji Wisła. Do dziś działa tu zespół folklorystyczny i szkoła z ukraińskim językiem nauczania.",
+    "src": "https://pl.wikipedia.org/wiki/Banie_Mazurskie",
+    "kat": "kultura"
+   }
+  ],
+  "2803062": [
+   {
+    "ic": "mountains",
+    "t": "Głaz Cyryl w Rybnie",
+    "o": "Przy szkole w Rybnie stoi granitowy głaz narzutowy Cyryl o obwodzie 910 cm i wysokości 250 cm, od 2015 roku pomnik przyrody.",
+    "src": "https://pl.wikipedia.org/wiki/Rybno_(powiat_działdowski)",
+    "kat": "natura"
+   }
+  ],
+  "2803052": [
+   {
+    "ic": "mask-happy",
+    "t": "Płośnickie Lato Teatralne",
+    "o": "Od 1988 roku w Płośnicy co roku odbywa się Ogólnopolski Przegląd Teatrów Amatorskich zwany Płośnickim Latem Teatralnym.",
+    "src": "https://pl.wikipedia.org/wiki/Płośnica",
+    "kat": "kultura"
+   }
+  ],
+  "2805022": [
+   {
+    "ic": "map-pin",
+    "t": "Wieś założona przez Rusinów",
+    "o": "Ruska Wieś powstała w 1376 roku, założona przez Rusinów, i prawdopodobnie jest najstarszą miejscowością w gminie Ełk.",
+    "src": "https://pl.wikipedia.org/wiki/Ruska_Wieś_(powiat_ełcki)",
+    "kat": "historia"
+   }
+  ],
+  "2806062": [
+   {
+    "ic": "book-open",
+    "t": "Pastor z Miłek, tłumacz pieśni",
+    "o": "W Miłkach urodził się pastor Jan Jakub Hoynovius, który tłumaczył na polski pieśni religijne do kancjonałów.",
+    "src": "https://pl.wikipedia.org/wiki/Miłki",
+    "kat": "ludzie"
+   }
+  ],
+  "2810052": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Mirbachów nad jeziorem",
+    "o": "Neogotycki pałac w Sorkwitach zbudowała w latach 1850–1856 rodzina von Mirbach. Spłonął w 1914 roku, a po wojnie mieścił dom wczasowy Ursusa.",
+    "src": "https://pl.wikipedia.org/wiki/Sorkwity",
+    "kat": "zabytki"
+   }
   ]
  }
 }
