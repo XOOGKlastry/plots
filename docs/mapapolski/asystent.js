@@ -51,13 +51,69 @@
     if (!names) names = new Map((await getJson("../data/gminy.json")).gminy.map(g => [A.fold(g.n), g.n]));
     return names;
   }
-  let lastNominatim = 0;
-  async function nominatim(q) {
-    const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=pl&limit=6&addressdetails=1&accept-language=pl&q=" + encodeURIComponent(q);
-    if (!cache.has(url)) { const wait = lastNominatim + 1100 - Date.now(); if (wait > 0) await new Promise(r => setTimeout(r, wait)); lastNominatim = Date.now(); }
-    return getJson(url);
+  /* serwer Plots (baza gisss): adresy z PRG, miejscowości z PRNG */
+  const BASE = (new URLSearchParams(location.search).get("tiles") || window.PLOTS_CONFIG?.TILES_URL || "http://127.0.0.1:5001").replace(/\/$/, "");
+  async function api(path) {
+    let r;
+    try { r = await fetch(BASE + path, { signal: AbortSignal.timeout(20000) }); }
+    catch { throw new Stop("Serwer z danymi Plots nie odpowiada. Sprawdź, czy działa serwer i tunel."); }
+    if (!r.ok) { const e = new Stop("Serwer z danymi odpowiedział błędem " + r.status + "."); e.status = r.status; throw e; }
+    return r.json();
   }
-  const label = r => { const a = r.address || {}; return [...new Set([r.name || r.display_name.split(",")[0], a.city || a.town || a.village, a.county, a.state].filter(Boolean))].join(", "); };
+  const PRG = ["Państwowy Rejestr Granic, punkty adresowe, Główny Urząd Geodezji i Kartografii", "https://www.geoportal.gov.pl/"];
+  const PRNG = ["Państwowy Rejestr Nazw Geograficznych, Główny Urząd Geodezji i Kartografii", "https://www.gov.pl/web/gugik/panstwowy-rejestr-nazw-geograficznych"];
+  const addresses = async q => (await api("/api/adres?q=" + encodeURIComponent(q))).wyniki || [];
+  const middle = L => { const m = k => L.map(x => +x[k]).sort((a, b) => a - b)[Math.floor(L.length / 2)]; return { lon: m("lon"), lat: m("lat") }; };
+  const label = r => [r.nazwa, r.rodzaj !== "miasto" && r.gmina ? "gm. " + r.gmina.replace(/-gmina.*$/, "") : "", r.powiat ? "pow. " + r.powiat : "", r.wojewodztwo].filter(Boolean).join(", ");
+
+  /* możliwe mianowniki nazwy (także wielowyrazowej), najwyżej 150 */
+  function variants(phrase, lemma) {
+    let combos = [""];
+    phrase.split(/([ -])/).forEach((part, i) => { const o = i % 2 ? [part] : A.wordForms(part); combos = combos.flatMap(c => o.map(x => c + x)).slice(0, 150); });
+    return [...new Set([lemma, phrase, ...combos].filter(Boolean))].slice(0, 150);
+  }
+  async function locality(phrase) {
+    const lemma = A.lemmaName(phrase, await dictionary());
+    let rows;
+    try { rows = (await api("/api/miejsce?" + variants(phrase, lemma).map(v => "q=" + encodeURIComponent(v)).join("&"))).wyniki; }
+    catch (e) { if (e.status !== 404) throw e; return fromAddresses(lemma || phrase); }
+    if (!rows.length) return null;
+    // kolejność zaufania: nazwa wpisana dosłownie, dopełniacz, nazwa gminy ze słownika, pozostałe warianty
+    const f = A.fold, tiers = [r => r.rodzaj === "miasto" && (f(r.nazwa) === f(phrase) || (lemma && f(r.nazwa) === f(lemma))), r => f(r.nazwa) === f(phrase) && !(lemma && f(lemma) !== f(phrase)), r => r.po_dopelniaczu && !lemma, r => lemma && f(r.nazwa) === f(lemma), () => true];
+    let L = []; for (const t of tiers) { L = rows.filter(t); if (L.length) break; }
+    if (L.some(r => r.rodzaj === "miasto")) L = L.filter(r => r.rodzaj === "miasto");
+    else if (L.some(r => r.rodzaj === "wieś")) L = L.filter(r => r.rodzaj === "wieś");
+    const r = L.length > 1 ? await choose(`Pasujących miejscowości: ${L.length}${L.length > 12 ? " (pokazuję 12, w razie czego wpisz pełny adres)" : ""}. Która?`, L.slice(0, 12).map(x => ({ label: label(x), value: x }))) : L[0];
+    return { lon: r.lon, lat: r.lat, name: label(r), nominative: r.nazwa, zoom: r.rodzaj === "miasto" ? 13 : 14, note: "To umowny punkt miejscowości, nie konkretny adres.", src: [PRNG] };
+  }
+  /* zapas, dopóki serwer nie ma jeszcze /api/miejsce */
+  async function fromAddresses(name) {
+    const L = (await addresses(name)).filter(r => A.fold(r.miejscowosc || "") === A.fold(name));
+    if (!L.length) return null;
+    const first = L.filter(r => r.TERYT_GMI === L[0].TERYT_GMI);
+    return { ...middle(first), name: [L[0].miejscowosc, "gm. " + (L[0].gmina || "")].join(", "), nominative: L[0].miejscowosc, zoom: 14, note: "Punkt policzony z kilku adresów w tej miejscowości, to nie jest jej dokładny środek. Przy powtarzających się nazwach sprawdź, czy to właściwa gmina.", src: [PRG] };
+  }
+  /* „rynek w Pszczynie”, „ulica Długa 5 w Gdańsku”, „Rynek 1, Pszczyna” */
+  async function street(what, town) {
+    const place = await locality(town); if (!place) return null;
+    const name = what.replace(/^(ulic\S*|ul\.)\s+/i, "").replace(/^(rynek|rynku|rynkiem)(?=$|\s)/i, "Rynek");
+    const nr = name.match(/\s(\d+[a-z]?(?:\/\d+)?)$/i)?.[1], base = nr ? name.slice(0, -nr.length).trim() : name;
+    let L = (await addresses(`${name} ${place.nominative}`)).filter(r => A.fold(r.miejscowosc || "") === A.fold(place.nominative) && A.fold(r.ulica || r.miejscowosc || "").includes(A.fold(base)) && (!nr || A.fold(r.numer) === A.fold(nr)));
+    if (!L.length) return null;
+    L = L.filter(r => r.TERYT_GMI === L[0].TERYT_GMI);
+    const road = L[0].ulica || L[0].miejscowosc;
+    return { ...(nr ? { lon: +L[0].lon, lat: +L[0].lat } : middle(L)), name: [`${road}${nr ? " " + L[0].numer : ""}`, L[0].miejscowosc].join(", "), zoom: 16.5, note: nr ? "" : "Punkt pośrodku kilku adresów przy tej ulicy.", src: [PRG] };
+  }
+  async function plot(id) {
+    let d = null;
+    try { d = await api("/api/dzialka?id=" + encodeURIComponent(id)); } catch (e) { console.warn(e); }
+    // granicę działki do bufora daje usługa ULDK
+    try { return await parcel(d ? d.id_dzialki : id); }
+    catch (e) {
+      if (!d) throw e;
+      return { lon: (d.bbox[0][0] + d.bbox[1][0]) / 2, lat: (d.bbox[0][1] + d.bbox[1][1]) / 2, name: "działka " + d.id_dzialki, zoom: 17, note: "Nie udało się pobrać granicy, pokazuję środek działki.", src: [["Ewidencja Gruntów i Budynków", "https://www.geoportal.gov.pl/"]] };
+    }
+  }
 
   async function bornPlace(person) {
     // odmienione nazwisko: Reja → Rej, Kopernika → Kopernik, Chopina → Chopin
@@ -111,28 +167,11 @@
     if (m) return bornPlace(m[1]);
     m = phrase.match(/^(-?\d{2}\.\d+)\s*[,; ]\s*(-?\d{2}\.\d+)$/);
     if (m) { const a = +m[1], b = +m[2], lat = Math.max(a, b), lon = Math.min(a, b); return { lat, lon, name: `${lat}, ${lon}`, zoom: 15 }; }
-    if (/^dzialk/.test(f) || /^\d{6}_\d\./.test(f)) return parcel(phrase.replace(/^dzia[łl]\S*\s+(?:nr\s+)?/i, ""));
-    const dict = await dictionary();
-    const queries = [];
-    // „rynek w Pszczynie”, „ulica Długa w Gdańsku”
-    m = phrase.match(/^(.+?)\s+(?:w|we)\s+(.+)$/i);
-    if (m) {
-      const town = A.lemmaName(m[2], dict) || m[2];
-      const what = m[1].replace(/^(rynek|rynku|rynkiem)$/i, "Rynek").replace(/^(ulic\S*|ul\.)\s+/i, "ulica ").replace(/^dworc\S*/i, "dworzec").replace(/^kości\S*/i, "kościół").replace(/^(zamek|zamku|zamkiem)$/i, "zamek").replace(/^ratusz\S*/i, "ratusz");
-      queries.push(`${what}, ${town}`);
-    }
-    const lemma = A.lemmaName(phrase, dict); if (lemma) queries.push(lemma);
-    queries.push(phrase);
-    let res = [], used = "";
-    for (const q of [...new Set(queries)].slice(0, 3)) { res = await nominatim(q); if (res.length) { used = q; break; } }
-    if (!res.length) throw new Stop(`Nie znalazłem miejsca „${phrase}”. Spróbuj podać nazwę w mianowniku, np. „Pszczyna”.`);
-    const seen = new Set(), uniq = res.filter(r => { const k = label(r); if (seen.has(k)) return false; seen.add(k); return true; });
-    const similar = uniq.slice(1).filter(r => A.fold(r.name || "") === A.fold(uniq[0].name || "") && (r.importance || 0) > (uniq[0].importance || 0) - .12 && turf.distance([+r.lon, +r.lat], [+uniq[0].lon, +uniq[0].lat]) > 8);
-    const r = similar.length ? await choose(`Znalazłem kilka miejsc dla „${used}”. Które?`, [uniq[0], ...similar].slice(0, 5).map(x => ({ label: label(x), value: x }))) : uniq[0];
-    const area = ["city", "town", "village", "hamlet", "municipality", "administrative", "suburb"].includes(r.addresstype || r.type);
-    return { lon: +r.lon, lat: +r.lat, name: label(r), zoom: area ? 13 : 16,
-      note: area ? "To umowny środek miejscowości lub obszaru, nie konkretny adres." : "",
-      src: [["© autorzy OpenStreetMap, wyszukiwarka Nominatim", "https://www.openstreetmap.org/" + r.osm_type + "/" + r.osm_id]] };
+    if (/^dzialk/.test(f) || /^\d{6}_\d\./.test(f)) return plot(phrase.replace(/^dzia[łl]\S*\s+(?:nr\s+)?/i, ""));
+    m = phrase.match(/^(.+?)(?:\s+(?:w|we)\s+|\s*,\s*)(.+)$/i);
+    const hit = m ? await street(m[1], m[2]) : await locality(phrase);
+    if (hit) return hit;
+    throw new Stop(m ? `Nie znalazłem w adresach „${m[1]}” w miejscowości „${m[2]}”. Umiem szukać ulic, rynku i adresów, a budynków po nazwie jeszcze nie.` : `Nie znalazłem miejscowości „${phrase}”. Spróbuj w mianowniku, a dla adresu napisz np. „Rynek 1, Pszczyna”.`);
   }
 
   const foot = p => `${p.note ? `<span class="warn">${esc(p.note)}</span>` : ""}${p.src ? `<span class="small">Źródło: ${p.src.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</span>` : ""}`;

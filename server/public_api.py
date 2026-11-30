@@ -275,6 +275,24 @@ def api_adres():
     return Response(json.dumps({"wyniki": rows}, default=str, ensure_ascii=False),
                     mimetype="application/json; charset=utf-8")
 
+@app.get("/api/miejsce")
+def api_miejsce():
+    """Miejscowości z PRNG po nazwie lub dopełniaczu. Parametr q można powtórzyć (warianty odmienionej nazwy)."""
+    names = list({t.strip().lower() for t in request.args.getlist("q") if 1 < len(t.strip()) <= 60})[:150]
+    if not names:
+        abort(400)
+    with POOL.connection() as c:
+        cur = c.execute("""SELECT "NAZWAGLOWNA" nazwa, "RODZAJOBIEKTU" rodzaj, "GMINA" gmina, "POWIAT" powiat,
+              "WOJEWODZTWO" wojewodztwo, "IDENTYFIKATORGMINY" teryt, lower("DOPELNIACZ") = ANY(%(n)s) po_dopelniaczu,
+              ST_X(ST_Transform(geom,4326)) lon, ST_Y(ST_Transform(geom,4326)) lat
+            FROM prng.miejscowsci_urzed
+            WHERE lower("NAZWAGLOWNA") = ANY(%(n)s) OR lower("DOPELNIACZ") = ANY(%(n)s)
+            ORDER BY CASE "RODZAJOBIEKTU" WHEN 'miasto' THEN 0 WHEN 'wieś' THEN 1 ELSE 2 END, "WOJEWODZTWO", "POWIAT"
+            LIMIT 60""", {"n": names})
+        cols = [d.name for d in cur.description]
+        rows = [dict(zip(cols, r)) for r in cur.fetchall()]
+    return Response(json.dumps({"wyniki": rows}, default=str, ensure_ascii=False), mimetype="application/json; charset=utf-8")
+
 @app.get("/api/adres-punkt")
 def api_adres_punkt():
     try:
