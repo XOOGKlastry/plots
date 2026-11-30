@@ -38568,6 +38568,969 @@
     "src": "https://pl.wikipedia.org/wiki/W%C5%82oszczowa_P%C3%B3%C5%82noc",
     "kat": "transport"
    }
+  ],
+  "3028043": [
+   {
+    "ic": "stamp",
+    "t": "Miasto po 90 latach przerwy",
+    "o": "Mieścisko dostało prawa miejskie od Kazimierza Jagiellończyka w 1474 roku, w 1934 odebrano mu je, a odzyskało dopiero 1 stycznia 2024.",
+    "src": "https://pl.wikipedia.org/wiki/Mieścisko",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniane kościoły z XVII i XVIII wieku",
+    "o": "W gminie stoją dwa drewniane kościoły: Zwiastowania NMP w Popowie Kościelnym z 1629 roku i św. Anny w Podlesiu Kościelnym z 1712 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Mieścisko",
+    "kat": "zabytki"
+   }
+  ],
+  "3008063": [
+   {
+    "ic": "map-pin",
+    "t": "Kraik Rychtalski wrócił do Polski",
+    "o": "Rychtal do 1920 roku należał do Śląska. Na mocy traktatu wersalskiego razem z okolicą, zwaną Kraikiem Rychtalskim, przyłączono go do Polski, a polskie oddziały wkroczyły 19 stycznia 1920.",
+    "src": "https://pl.wikipedia.org/wiki/Rychtal",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Najdalej na południe w Wielkopolsce",
+    "o": "Rychtal to najbardziej na południe wysunięte miasto województwa wielkopolskiego, około 10 km od trójstyku granic województw wielkopolskiego, opolskiego i dolnośląskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Rychtal",
+    "kat": "natura"
+   },
+   {
+    "ic": "tree",
+    "t": "Sosna rychtalska i organy Bacha",
+    "o": "W okolicach Rychtala rośnie odmiana zwana sosną rychtalską, a w mieście działała dawniej fabryka organów Bacha.",
+    "src": "https://pl.wikipedia.org/wiki/Rychtal",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Niemiecka nazwa znaczyła bogatą dolinę",
+    "o": "Dawny Reichtal, czyli bogata dolina, zaczął szybko się rozwijać gospodarczo po 1787 roku, a prawa miejskie miał już w 1294.",
+    "src": "https://pl.wikipedia.org/wiki/Rychtal",
+    "kat": "historia"
+   }
+  ],
+  "3021163": [
+   {
+    "ic": "sun",
+    "t": "Nazwa od słowiańskiego boga Swaroga",
+    "o": "Według etymologii Swarzędz wziął nazwę prawdopodobnie od Swaroga, a dawny gród mógł być ważnym miejscem słowiańskiego kultu.",
+    "src": "https://pl.wikipedia.org/wiki/Swarzędz",
+    "kat": "legenda"
+   },
+   {
+    "ic": "hammer",
+    "t": "Stolica stolarzy i tapicerów",
+    "o": "Dawny ośrodek włókienniczy stał się miejscem słynnych warsztatów stolarskich, tapicerskich i meblowych. Dziś mieści się tu też Skansen i Muzeum Pszczelarstwa.",
+    "src": "https://pl.wikipedia.org/wiki/Swarzędz",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto, które miało się nazywać Grzymałowo",
+    "o": "W 1638 roku wojewoda Zygmunt Grudziński nadał osadzie prawa miejskie pod nazwą Grzymałowo, ale z czasem wróciła dawna nazwa Swarzędz.",
+    "src": "https://pl.wikipedia.org/wiki/Swarzędz",
+    "kat": "historia"
+   }
+  ],
+  "3019073": [
+   {
+    "ic": "book-open",
+    "t": "Gród znany z kroniki Galla Anonima",
+    "o": "Ujście wspomina już kronika Galla Anonima z początku XII wieku, opisując walki Bolesława Krzywoustego z Pomorzanami o gród na kresach państwa.",
+    "src": "https://pl.wikipedia.org/wiki/Ujście_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Kalwaria zburzona i odbudowywana",
+    "o": "Kalwaria ujska z lat 1890-1907 stoi na stromej skarpie Doliny Noteci. Hitlerowcy zburzyli ją w 1941, a od 1998 jest odbudowywana.",
+    "src": "https://pl.wikipedia.org/wiki/Ujście_(miasto)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto na granicy po 1920",
+    "o": "Po powrocie do Polski w 1920 Ujście stało się miastem granicznym, bo granicę z Niemcami wytyczono na Noteci i Gwdzie. Stacjonowała tu placówka Straży Granicznej.",
+    "src": "https://pl.wikipedia.org/wiki/Ujście_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Bitwa ze Szwedami w 1655",
+    "o": "W lipcu 1655 pod Ujściem pospolite ruszenie szlachty wielkopolskiej poddało się Szwedom, co oznaczało oddanie Wielkopolski.",
+    "src": "https://pl.wikipedia.org/wiki/Ujście_(miasto)",
+    "kat": "historia"
+   }
+  ],
+  "3021033": [
+   {
+    "ic": "sparkle",
+    "t": "Legenda o śmierci Mieszka I",
+    "o": "Według legendy podczas polowania na żubry zmarł tu w 992 roku książę Mieszko I.",
+    "src": "https://pl.wikipedia.org/wiki/Buk_(miasto)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "hammer",
+    "t": "Sukno bukowskie",
+    "o": "W XV i XVI wieku Buk słynął z sukiennictwa, a biskup poznański postanowił, że miejscowe sukno ma być folowane tylko w jednym, wskazanym foluszu.",
+    "src": "https://pl.wikipedia.org/wiki/Buk_(miasto)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Powiat przeniesiony po powstaniu",
+    "o": "Od 1815 Buk był siedzibą powiatu bukowskiego, ale ze względu na aktywny udział bukowskich kosynierów w powstaniu wielkopolskim siedzibę przeniesiono do Nowego Tomyśla.",
+    "src": "https://pl.wikipedia.org/wiki/Buk_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Cudowny obraz spłonął w 1945",
+    "o": "Tuż przed wkroczeniem wojsk radzieckich Niemcy podpalili kościół farny wraz z cudownym obrazem Matki Boskiej Literackiej.",
+    "src": "https://pl.wikipedia.org/wiki/Buk_(miasto)",
+    "kat": "zabytki"
+   }
+  ],
+  "3010142": [
+   {
+    "ic": "castle-turret",
+    "t": "Bitwa konfederatów barskich w 1769",
+    "o": "W 1769 roku pod Wilczynem konfederaci barscy rotmistrza Antoniego Morawskiego starli się z Rosjanami. Zginęło 200 Polaków, a drugie tyle zamordowano po wzięciu do niewoli.",
+    "src": "https://pl.wikipedia.org/wiki/Wilczyn_(województwo_wielkopolskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół św. Tekli",
+    "o": "Obok kościoła parafialnego z 1566 roku stoi drewniany kościół św. Tekli z 1781. Chrzcielnicę do niego wykonał malarz Antoni Szulczyński.",
+    "src": "https://pl.wikipedia.org/wiki/Wilczyn_(województwo_wielkopolskie)",
+    "kat": "zabytki"
+   }
+  ],
+  "3010103": [
+   {
+    "ic": "train",
+    "t": "Kolej wąskotorowa w Sompolnie",
+    "o": "Kolej wąskotorowa ruszyła tu w 1916 roku, a zlikwidowano ją dopiero w 2001.",
+    "src": "https://pl.wikipedia.org/wiki/Sompolno",
+    "kat": "transport"
+   },
+   {
+    "ic": "stamp",
+    "t": "103 lata bez praw miejskich",
+    "o": "Car odebrał Sompolnu prawa miejskie w 1870 roku, a odzyskało je w 1973, po 103 latach.",
+    "src": "https://pl.wikipedia.org/wiki/Sompolno",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Synagoga z 1910 jako biblioteka",
+    "o": "Murowana synagoga z 1910 roku mieści dziś Bibliotekę Miejską.",
+    "src": "https://pl.wikipedia.org/wiki/Sompolno",
+    "kat": "zabytki"
+   }
+  ],
+  "3009043": [
+   {
+    "ic": "train",
+    "t": "Wąskotorówka Dąbie, Koło, Sompolno",
+    "o": "W Dąbiu zaczynała się nieistniejąca już linia wąskotorowa do Koła i Sompolna.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbie",
+    "kat": "transport"
+   },
+   {
+    "ic": "buildings",
+    "t": "Klasycystyczny ratusz z pawilonami",
+    "o": "Ratusz z 1814 roku ma portyk z dwiema kolumnami i dwa wolnostojące pawilony.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbie",
+    "kat": "zabytki"
+   }
+  ],
+  "3008072": [
+   {
+    "ic": "map-pin",
+    "t": "Wieś przy granicy Wielkopolski i Śląska",
+    "o": "Trzcinica leżała przy granicy Wielkopolski i Śląska, a w XVII wieku miejscowy pleban Piotr Krupecki ufundował we wsi szpital.",
+    "src": "https://pl.wikipedia.org/wiki/Trzcinica_(powiat_kępiński)",
+    "kat": "historia"
+   }
+  ],
+  "3009063": [
+   {
+    "ic": "mountains",
+    "t": "Najgłębsza podziemna trasa turystyczna",
+    "o": "Kopalnia Soli Kłodawa, największa czynna kopalnia soli kamiennej w Polsce, ma najgłębszą na świecie podziemną trasę turystyczną, na poziomie 600 metrów.",
+    "src": "https://pl.wikipedia.org/wiki/Kopalnia_Soli_Kłodawa",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Czterdzieści koni pod ziemią",
+    "o": "Gdy w 1956 roku ruszyła eksploatacja soli, siłę pociągową pod ziemią stanowiło 40 koni, które pracowały tam dziesięć lat, aż do uruchomienia trakcji elektrycznej w 1966.",
+    "src": "https://pl.wikipedia.org/wiki/Kopalnia_Soli_Kłodawa",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Rekord Guinnessa pod ziemią",
+    "o": "W kwietniu 2007 roku w kopalni w Kłodawie odbył się koncert Filharmonii Kaliskiej, najgłębiej pod ziemią w historii filharmonii. Gwiazdą był skrzypek Dmitry Wasiliev.",
+    "src": "https://pl.wikipedia.org/wiki/Kłodawa",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z wdzięczności za syna",
+    "o": "W 1085 roku książę Władysław Herman kazał zbudować w Kłodawie kościół św. Idziego w podziękowaniu za narodziny syna Bolesława.",
+    "src": "https://pl.wikipedia.org/wiki/Kłodawa",
+    "kat": "historia"
+   }
+  ],
+  "3010032": [
+   {
+    "ic": "sparkle",
+    "t": "Pięciu Braci Męczenników",
+    "o": "W nocy z 10 na 11 listopada 1003 roku w okolicach Kazimierza Biskupiego zamordowano w napadzie rabunkowym Pięciu Braci Męczenników, ku czci których powstały tu kaplice i bractwo.",
+    "src": "https://pl.wikipedia.org/wiki/Kazimierz_Biskupi",
+    "kat": "legenda"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Egzekucja szwedzkiego generała",
+    "o": "W 1707 roku z rozkazu Karola XII wykonano tu karę śmierci przez łamanie kołem na inflanckim generale Janie Patkulu, a pamięta o tym głaz Patkul na rynku.",
+    "src": "https://pl.wikipedia.org/wiki/Kazimierz_Biskupi",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto wróci po 156 latach",
+    "o": "Kazimierz Biskupi utracił prawa miejskie w 1870, a 1 stycznia 2027 ma je odzyskać.",
+    "src": "https://pl.wikipedia.org/wiki/Kazimierz_Biskupi",
+    "kat": "historia"
+   }
+  ],
+  "3012033": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek i tunel do Dobrzycy",
+    "o": "Zamek z XIV wieku, dziś Muzeum Ziemi Koźmińskiej, według legendy był połączony tunelem z pałacem w Dobrzycy.",
+    "src": "https://pl.wikipedia.org/wiki/Koźmin_Wielkopolski",
+    "kat": "legenda"
+   },
+   {
+    "ic": "heart",
+    "t": "Miasto podarowane kochankowi",
+    "o": "W pierwszej połowie XVIII wieku Janusz Aleksander Sanguszko podarował Koźmin z siedemnastoma wsiami swojemu kochankowi Karolowi Szydłowskiemu.",
+    "src": "https://pl.wikipedia.org/wiki/Koźmin_Wielkopolski",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z 1570",
+    "o": "Cmentarny kościół Trójcy Świętej w Koźminie jest drewniany, kryty gontem i pochodzi z 1570 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Koźmin_Wielkopolski",
+    "kat": "zabytki"
+   }
+  ],
+  "3025032": [
+   {
+    "ic": "castle-turret",
+    "t": "Wieża rodu Doliwów",
+    "o": "W XIII i XIV wieku Nowe Miasto było siedzibą rodu Doliwów, którzy mieli tu ufortyfikowaną wieżę mieszkalną na Kopcu.",
+    "src": "https://pl.wikipedia.org/wiki/Nowe_Miasto_nad_Wartą",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Bliźniacze miasto Laskówka",
+    "o": "W 1664 roku obok Nowego Miasta założono drugie miasto, Laskówkę, które później stało się przedmieściem.",
+    "src": "https://pl.wikipedia.org/wiki/Nowe_Miasto_nad_Wartą",
+    "kat": "historia"
+   }
+  ],
+  "3028033": [
+   {
+    "ic": "castle-turret",
+    "t": "Ruiny zamku i klasztor bernardynów",
+    "o": "W Gołańczy zachowały się ruiny zamku z XIV i XV wieku oraz gotycko-barokowy kościół i klasztor pobernardyński.",
+    "src": "https://pl.wikipedia.org/wiki/Gołańcz",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Schwertburg w czasie okupacji",
+    "o": "W 1941 roku Niemcy nazwali miasto Schwertburg, a w czasie okupacji działała tu placówka ZWZ-AK.",
+    "src": "https://pl.wikipedia.org/wiki/Gołańcz",
+    "kat": "historia"
+   }
+  ],
+  "3018033": [
+   {
+    "ic": "train",
+    "t": "Grabowska Toczka na drezynach",
+    "o": "Linia z Ostrzeszowa do Grabowa zamknięta w 1999 roku została otwarta w 2008 jako turystyczna kolej drezynowa Grabowska Toczka.",
+    "src": "https://pl.wikipedia.org/wiki/Grabów_nad_Prosną",
+    "kat": "transport"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Pruskie miasto nad graniczną rzeką",
+    "o": "Po 1815 granica prusko-rosyjska biegła rzeką Prosną, więc Grabów przez ponad sto lat był pruskim miastem granicznym.",
+    "src": "https://pl.wikipedia.org/wiki/Grabów_nad_Prosną",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Pelikan w herbie",
+    "o": "Herbem Grabowa jest pelikan karmiący własną krwią pisklęta.",
+    "src": "https://pl.wikipedia.org/wiki/Grabów_nad_Prosną",
+    "kat": "kultura"
+   }
+  ],
+  "3001043": [
+   {
+    "ic": "heart",
+    "t": "Legenda o rycerzu Margo",
+    "o": "Według legendy nazwa pochodzi od krzyżackiego rycerza Margo, który zachwycił się Niną, córką właściciela wsi Sułaszewo, uprowadził ją i osiadł nad jeziorem.",
+    "src": "https://pl.wikipedia.org/wiki/Margonin",
+    "kat": "legenda"
+   },
+   {
+    "ic": "tree",
+    "t": "Pałac Królewskiej Szkoły Leśnej",
+    "o": "Neogotycki pałac z lat 1842-1852 rozbudowano w 1905-1907, by mógł być siedzibą Królewskiej Szkoły Leśnej. Otacza go park z 1788 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Margonin",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "tree",
+    "t": "Aleja lipowa z 1765",
+    "o": "Aleję lipową w Margoninie założył w 1765 roku gen. Franciszek Skórzewski.",
+    "src": "https://pl.wikipedia.org/wiki/Margonin",
+    "kat": "zabytki"
+   }
+  ],
+  "3002032": [
+   {
+    "ic": "map-pin",
+    "t": "Wieś nad dawną granicą",
+    "o": "W średniowieczu Drawsko leżało na pograniczu Korony i Nowej Marchii, a w okresie międzywojennym granica polsko-niemiecka biegła na Noteci tuż obok zabudowań wsi.",
+    "src": "https://pl.wikipedia.org/wiki/Drawsko_(wieś)",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dobra Hohenzollernów",
+    "o": "W XIX wieku Drawsko było centrum rozległych dóbr książąt Hohenzollern-Sigmaringen, którzy mieli tu około 50 tysięcy mórg ziemi.",
+    "src": "https://pl.wikipedia.org/wiki/Drawsko_(wieś)",
+    "kat": "historia"
+   }
+  ],
+  "3002062": [
+   {
+    "ic": "map-pin",
+    "t": "Pruskie Guldenau",
+    "o": "Po rozbiorach pruska administracja nadała Połajewu niemiecką nazwę Guldenau. Od nazwy wsi pochodzi też nazwisko szlacheckiego rodu Połajewskich.",
+    "src": "https://pl.wikipedia.org/wiki/Połajewo_(województwo_wielkopolskie)",
+    "kat": "historia"
+   }
+  ],
+  "3013072": [
+   {
+    "ic": "speaker-high",
+    "t": "Tu urodził się Karol Kurpiński",
+    "o": "We Włoszakowicach w 1785 roku urodził się kompozytor i dyrygent Karol Kurpiński, syn miejscowego organisty. Upamiętnia go wystawa w pałacu i pomnik z 1975 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Włoszakowice",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Organy z 1750 roku",
+    "o": "W barokowym kościele Świętej Trójcy z lat 1640-1643 stoją organy z 1750 roku, na których grywał Kurpiński, uchodzące za najstarsze w Wielkopolsce.",
+    "src": "https://pl.wikipedia.org/wiki/Włoszakowice",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac myśliwski z grotą",
+    "o": "Późnobarokowy pałac z lat 1749-1752 dla Aleksandra Józefa Sułkowskiego otacza fosa i park. Pod centralnym wnętrzem zachowała się grota z ceramiczną wykładziną ścian.",
+    "src": "https://pl.wikipedia.org/wiki/Włoszakowice",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "plant",
+    "t": "Znane z pomidorów",
+    "o": "Włoszakowice są znane z pomidorów oraz innych warzyw i owoców szklarniowych z tutejszych ogrodnictw.",
+    "src": "https://pl.wikipedia.org/wiki/Włoszakowice",
+    "kat": "gospodarka"
+   }
+  ],
+  "3013043": [
+   {
+    "ic": "castle-turret",
+    "t": "Pomnik historii",
+    "o": "Zespół rezydencjalno-urbanistyczny Rydzyny, z zamkiem Leszczyńskich i miastem projektowanym przez Karola Marcina Frantza, w 2017 roku wpisano na listę Pomników historii.",
+    "src": "https://pl.wikipedia.org/wiki/Rydzyna",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Goście Augusta II Mocnego",
+    "o": "August II Mocny przyjmował w rydzyńskim zamku posłów tatarskich w 1714 roku oraz tureckich i rosyjskich w 1718.",
+    "src": "https://pl.wikipedia.org/wiki/Rydzyna",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Zamek podpalony w 1945",
+    "o": "W styczniu 1945 żołnierze radzieccy podpalili zamek, uznając go za siedzibę Hitlerjugend, i nie pozwolili mieszkańcom gasić pożaru.",
+    "src": "https://pl.wikipedia.org/wiki/Rydzyna",
+    "kat": "historia"
+   },
+   {
+    "ic": "wind",
+    "t": "Jedyne w Polsce muzeum w wiatraku",
+    "o": "Drewniany wiatrak typu koźlak o imieniu Józef w 2004 roku dostał status Muzeum Rolnictwa i Młynarstwa, jedynego takiego muzeum w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Rydzyna",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Eksperymentalne gimnazjum w zamku",
+    "o": "W latach 1927-1939 w zamku działało gimnazjum i liceum im. Sułkowskich prowadzone przez Fundację Sułkowskich.",
+    "src": "https://pl.wikipedia.org/wiki/Rydzyna",
+    "kat": "historia"
+   }
+  ],
+  "3018012": [
+   {
+    "ic": "factory",
+    "t": "Wielki piec w Czajkowie",
+    "o": "W czasach pruskich, w latach 1795-1807, w Czajkowie działał wysoki piec hutniczy, a potem fryszerka.",
+    "src": "https://pl.wikipedia.org/wiki/Czajków_(powiat_ostrzeszowski)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Rodzinna wieś aktora",
+    "o": "W Czajkowie w 1954 roku urodził się aktor Kazimierz Wysota.",
+    "src": "https://pl.wikipedia.org/wiki/Czajków_(powiat_ostrzeszowski)",
+    "kat": "ludzie"
+   }
+  ],
+  "3019033": [
+   {
+    "ic": "paw-print",
+    "t": "Legenda o kaczkach",
+    "o": "Według legendy nazwa Kaczor wiąże się z właścicielami Morzewa, którzy przyjeżdżali tu dobrze zjeść i popić, a potem polować na kaczki.",
+    "src": "https://pl.wikipedia.org/wiki/Kaczory",
+    "kat": "legenda"
+   },
+   {
+    "ic": "stamp",
+    "t": "Pierwsze prawa miejskie w historii",
+    "o": "Kaczory po raz pierwszy w swojej historii uzyskały prawa miejskie 1 stycznia 2022 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kaczory",
+    "kat": "historia"
+   },
+   {
+    "ic": "leaf",
+    "t": "Torfowisko i jezioro jak rzeka",
+    "o": "Nieopodal leży rezerwat Torfowisko Kaczory oraz trzykilometrowe jezioro Kopcze, przypominające kształtem rzekę.",
+    "src": "https://pl.wikipedia.org/wiki/Kaczory",
+    "kat": "natura"
+   }
+  ],
+  "3019011": [
+   {
+    "ic": "graduation-cap",
+    "t": "Rodzinne miasto Stanisława Staszica",
+    "o": "W Pile urodził się Stanisław Staszic. Jego dom z połowy XVIII wieku, zbudowany z muru pruskiego i odbudowany po wojnie, mieści dziś Muzeum Stanisława Staszica.",
+    "src": "https://pl.wikipedia.org/wiki/Piła_(miasto)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "church",
+    "t": "Własny Kościół Jana Czerskiego",
+    "o": "W 1844 roku Jan Czerski odłączył się od kościoła katolickiego i utworzył w Pile własną gminę chrześcijańsko-apostolskokatolicką z kościołem na starym rynku.",
+    "src": "https://pl.wikipedia.org/wiki/Piła_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Miasto kolejarzy",
+    "o": "Linia kolejowa do Piły, otwarta w 1851 roku, należała do Królewsko-Pruskiej Kolei Wschodniej z Berlina do Królewca. Po wojnie pierwszą zwartą grupą Polaków, którzy tu przybyli, byli kolejarze z Bydgoszczy.",
+    "src": "https://pl.wikipedia.org/wiki/Piła_(miasto)",
+    "kat": "transport"
+   },
+   {
+    "ic": "flame",
+    "t": "Miasto zniszczone w 80 procentach",
+    "o": "W 1945 roku zniszczenia zabudowy Piły oszacowano na około 80 procent, a przemysł zniszczono całkowicie.",
+    "src": "https://pl.wikipedia.org/wiki/Piła_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Polski konsulat w niemieckiej Schneidemühl",
+    "o": "W latach 1934-1939 w budynku z około 1875 roku, dziś Muzeum Okręgowym, mieścił się konsulat polski.",
+    "src": "https://pl.wikipedia.org/wiki/Piła_(miasto)",
+    "kat": "historia"
+   }
+  ],
+  "3031023": [
+   {
+    "ic": "book-open",
+    "t": "Pierwszy dzień wolności",
+    "o": "Leon Kruczkowski przebywał w Jastrowiu w lutym 1945 po uwolnieniu z obozu jenieckiego, a wydarzenia z miasta stały się tłem jego sztuki Pierwszy dzień wolności.",
+    "src": "https://pl.wikipedia.org/wiki/Jastrowie",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Dawny kościół ewangelicki",
+    "o": "Kościół NMP Królowej Polski z 1882 roku nosi cechy budowli romańskiej. Był ewangelicki, a od 1947 jest katolicki.",
+    "src": "https://pl.wikipedia.org/wiki/Jastrowie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "train",
+    "t": "Zwalony most nad Gwdą",
+    "o": "Nad Gwdą leży zwalony most z nieistniejącej linii kolejowej Jastrowie-Węgierce, wysadzony w czasie walk o miasto w 1945.",
+    "src": "https://pl.wikipedia.org/wiki/Jastrowie",
+    "kat": "transport"
+   }
+  ],
+  "3021062": [
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z 1762",
+    "o": "W Kleszczewie stoi zabytkowy drewniany kościół Wszystkich Świętych z 1762 roku, a w parku popałacowym rośnie topola biała o obwodzie ponad 430 cm.",
+    "src": "https://pl.wikipedia.org/wiki/Kleszczewo_(powiat_poznański)",
+    "kat": "zabytki"
+   }
+  ],
+  "3024042": [
+   {
+    "ic": "sparkle",
+    "t": "Okno z Portugalii w ścianie ratusza",
+    "o": "W jednej ze ścian ratusza w Obrzycku jest renesansowe obramowanie okienne z 1527 roku, przywiezione z Portugalii w 1843 przez Atanazego Raczyńskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Obrzycko",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Raczyńskich nad Wartą",
+    "o": "Na drugim brzegu Warty stoi pałac Raczyńskich z około 1856 roku, otoczony parkiem krajobrazowym.",
+    "src": "https://pl.wikipedia.org/wiki/Obrzycko",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Skarb srebrny z X wieku",
+    "o": "W okolicy Obrzycka w 1842 roku odkryto wczesnośredniowieczny skarb srebrny z X wieku, a przy ujściu Samy do Warty stoi grodzisko stożkowe związane z legendą.",
+    "src": "https://pl.wikipedia.org/wiki/Obrzycko",
+    "kat": "historia"
+   }
+  ],
+  "3028053": [
+   {
+    "ic": "books",
+    "t": "Skoki w rękach potomków Mikołaja Reja",
+    "o": "W latach 1630-1668 właścicielami Skoków byli Rejowie, potomkowie Mikołaja Reja z Nagłowic. W XVI i XVII wieku miasto było ośrodkiem braci czeskich.",
+    "src": "https://pl.wikipedia.org/wiki/Skoki_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z pruskiego muru",
+    "o": "Drewniany kościół św. Mikołaja z 1737 roku ma konstrukcję słupowo-ramową z wypełnieniem z cegły, czyli tak zwanym pruskim murem.",
+    "src": "https://pl.wikipedia.org/wiki/Skoki_(miasto)",
+    "kat": "zabytki"
+   }
+  ],
+  "3061011": [
+   {
+    "ic": "book-open",
+    "t": "Najstarsze miasto Polski?",
+    "o": "Podobieństwo nazwy Kalisza do antycznej Kalisii, o której w 158 roku pisał Ptolemeusz, sprawiło, że Jan Długosz nazwał Kalisz najstarszym miastem Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Kalisz",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Pierwsze w Polsce obserwacje lunetą",
+    "o": "W 1613 roku z wieży kościoła św. Wojciecha i św. Stanisława prowadzono w Kaliszu pierwsze w Polsce obserwacje astronomiczne przy użyciu lunety. Wynaleziono tu też montaż paralaktyczny.",
+    "src": "https://pl.wikipedia.org/wiki/Kalisz",
+    "kat": "historia"
+   },
+   {
+    "ic": "park",
+    "t": "Najstarszy park miejski w Polsce",
+    "o": "Park Miejski w Kaliszu założono w 1798 roku, co czyni go najstarszym parkiem miejskim w Polsce. Przecina go Prosna z kanałami.",
+    "src": "https://pl.wikipedia.org/wiki/Kalisz",
+    "kat": "natura"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Polska Wenecja Północy",
+    "o": "Przez Kalisz przechodzi około 30 mostów drogowych i pieszych, dlatego miasto nazywane jest polską Wenecją Północy.",
+    "src": "https://pl.wikipedia.org/wiki/Kalisz",
+    "kat": "transport"
+   },
+   {
+    "ic": "flame",
+    "t": "Miasto spalone w 1914",
+    "o": "W sierpniu 1914 wojska niemieckie ostrzelały, zbombardowały i spaliły Kalisz, a staromiejskie śródmieście zniszczono w 95 procentach.",
+    "src": "https://pl.wikipedia.org/wiki/Kalisz",
+    "kat": "historia"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Najstarsze towarzystwo muzyczne",
+    "o": "Założone w 1818 roku Kaliskie Towarzystwo Muzyczne jest najstarszym towarzystwem muzycznym w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Kalisz",
+    "kat": "kultura"
+   }
+  ],
+  "3021172": [
+   {
+    "ic": "church",
+    "t": "Gotycki kościół z 1464 roku",
+    "o": "Kościół Wszystkich Świętych w Tarnowie Podgórnym zbudowano w 1464 roku w stylu gotyckim, a w XVIII wieku przebudowano.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnowo_Podgórne",
+    "kat": "zabytki"
+   }
+  ],
+  "3001023": [
+   {
+    "ic": "flame",
+    "t": "Budzyń w powstaniu wielkopolskim",
+    "o": "W styczniu 1919 powstańcy z Rogoźna usunęli z Budzynia pruską administrację, a miasto stało się strategicznie ważne. W lutym mieszkańcy pomogli udaremnić atak niemiecki na Rogoźno.",
+    "src": "https://pl.wikipedia.org/wiki/Budzyń",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Orzeł i klucz w herbie",
+    "o": "Król Władysław IV w 1641 roku odnowił prawa miejskie Budzynia i potwierdził jako herb wizerunek orła białego i klucza.",
+    "src": "https://pl.wikipedia.org/wiki/Budzyń",
+    "kat": "historia"
+   }
+  ],
+  "3010073": [
+   {
+    "ic": "tree",
+    "t": "Nazwa od bogatego lasu",
+    "o": "Nazwa Rychwał pochodzi od niemieckiego Reichwald, czyli bogaty las, co wskazuje na udział niemieckich osadników w zakładaniu miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Rychwał",
+    "kat": "legenda"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Piknik orkiestr dętych",
+    "o": "Co roku w drugi weekend września w Rychwale odbywają się Rychwalskie Impresje Muzyczne, czyli piknik orkiestr dętych.",
+    "src": "https://pl.wikipedia.org/wiki/Rychwał",
+    "kat": "kultura"
+   }
+  ],
+  "3010123": [
+   {
+    "ic": "paw-print",
+    "t": "Gęsi podkuwane smołą",
+    "o": "Według legendy gęsi hodowane na pierze podkuwano tu, przeganiając stado przez smołę i rozsypane pierze, by ptaki mogły wędrować wiele kilometrów.",
+    "src": "https://pl.wikipedia.org/wiki/Ślesin",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Brama Napoleona",
+    "o": "W 1812 roku w Ślesinie zbudowano Łuk Triumfalny na cześć Napoleona, który miał go witać po zwycięskiej kampanii rosyjskiej. To najcenniejszy zabytek miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Ślesin",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Żargon ochweśników",
+    "o": "W okolicy używano tajnego żargonu zwanego kminą ochweśnicką, zapożyczonego od malarzy obrazów religijnych, a w Ślesinie mówili nim wędrowni handlarze.",
+    "src": "https://pl.wikipedia.org/wiki/Ślesin",
+    "kat": "kultura"
+   }
+  ],
+  "3063011": [
+   {
+    "ic": "books",
+    "t": "Komeński i bracia czescy w Lesznie",
+    "o": "Od 1516 osiedlali się tu bracia czescy, a w 1628 przybył z nimi Jan Amos Komeński. W 1626 założyli szkołę wyższą, a w mieście działało gimnazjum akademickie z biblioteką i teatrem.",
+    "src": "https://pl.wikipedia.org/wiki/Leszno",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Stolica drukarstwa Wielkopolski",
+    "o": "XVII-wieczne Leszno było największym w Wielkopolsce ośrodkiem drukarstwa, a w XIX wieku wydano tu Małą Encyklopedię Polską Stanisława Platera.",
+    "src": "https://pl.wikipedia.org/wiki/Leszno",
+    "kat": "kultura"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Mistrzostwa Świata w szybownictwie",
+    "o": "W Lesznie powstało jedno z największych w Europie lotnisk szybowcowych. W 1958 roku odbyły się na nim VII Szybowcowe Mistrzostwa Świata.",
+    "src": "https://pl.wikipedia.org/wiki/Leszno",
+    "kat": "sport"
+   },
+   {
+    "ic": "church",
+    "t": "Synagoga z 1626 roku",
+    "o": "W Lesznie zachowała się synagoga z 1626 roku, z czasów gdy miasto rosło dzięki braciom czeskim i tkaczom śląskim.",
+    "src": "https://pl.wikipedia.org/wiki/Leszno",
+    "kat": "zabytki"
+   }
+  ],
+  "3003053": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek spalony przez Krzyżaków",
+    "o": "W 1331 roku Krzyżacy splądrowali i spalili murowany zamek w Kłecku i wymordowali większość mieszkańców grodu.",
+    "src": "https://pl.wikipedia.org/wiki/Kłecko",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Dąb Zawisza",
+    "o": "Przy ulicy Gnieźnieńskiej rośnie pomnik przyrody, dąb Zawisza.",
+    "src": "https://pl.wikipedia.org/wiki/Kłecko",
+    "kat": "natura"
+   },
+   {
+    "ic": "church",
+    "t": "Ołtarz sprowadzony z Padwy przez humanistę",
+    "o": "Późnorenesansowy ołtarz główny wykonał Mateusz Kossior, którego do Kłecka sprowadził Marcin z Kłecka, humanista wykształcony w Padwie.",
+    "src": "https://pl.wikipedia.org/wiki/Kłecko",
+    "kat": "zabytki"
+   }
+  ],
+  "3009113": [
+   {
+    "ic": "church",
+    "t": "Wikary Stefan Wyszyński",
+    "o": "Od 1930 roku wikariuszem przedeckiej parafii był Stefan Wyszyński, późniejszy prymas Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Przedecz",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "coins",
+    "t": "Starostwo dla królowych",
+    "o": "Od 1454 roku starostwo przedeckie należało do uposażenia żon królewskich, m.in. Elżbiety Rakuszanki, Barbary Zapolyi i Bony Sforzy.",
+    "src": "https://pl.wikipedia.org/wiki/Przedecz",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Kościół na ruinach zamku",
+    "o": "Zamek Kazimierza Wielkiego z okrągłą wieżą w narożu zastąpił neogotycki kościół ewangelicki, który niemieccy koloniści zbudowali w latach 1824-1828 na jego ruinach.",
+    "src": "https://pl.wikipedia.org/wiki/Przedecz",
+    "kat": "zabytki"
+   }
+  ],
+  "3009011": [
+   {
+    "ic": "users",
+    "t": "Stolica sejmików Wielkopolski",
+    "o": "Od XV wieku do 1716 roku Koło było miejscem sejmików generalnych prowincji wielkopolskiej, a nazwa miasta według jednej z tez pochodzi od zgromadzeń zwanych kołami.",
+    "src": "https://pl.wikipedia.org/wiki/Koło_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Nazwa od zakola Warty",
+    "o": "Nazwa Koła wywodzi się prawdopodobnie od zakola Warty, która w tym miejscu zmienia kierunek z północnego na zachodni i tworzy szeroki łuk.",
+    "src": "https://pl.wikipedia.org/wiki/Koło_(miasto)",
+    "kat": "natura"
+   }
+  ],
+  "3009092": [
+   {
+    "ic": "castle-turret",
+    "t": "Szyszak sprzed tysiąca lat",
+    "o": "W 1919 roku w Olszówce znaleziono szyszak stożkowaty z czterech pozłacanych blach żelaznych. Takie hełmy używano w Polsce od końca X do XII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Olszówka_(powiat_kolski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "leaf",
+    "t": "Nazwa od grzyba krowiarza",
+    "o": "Nazwa Olszówka pochodzi prawdopodobnie od potocznej nazwy grzyba krowiarza, który licznie rósł w tym regionie.",
+    "src": "https://pl.wikipedia.org/wiki/Olszówka_(powiat_kolski)",
+    "kat": "legenda"
+   }
+  ],
+  "3004073": [
+   {
+    "ic": "map-pin",
+    "t": "Miasto na granicy Korony i Śląska",
+    "o": "Poniec leżał przy granicy Korony i księstwa głogowskiego na trakcie z Wrocławia do Poznania. Przed 1309 Henryk III głogowski uczynił go siedzibą okręgu.",
+    "src": "https://pl.wikipedia.org/wiki/Poniec",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Oblężenie z 1383 roku",
+    "o": "W 1383 roku Konrad III Stary, książę oleśnicki, oblegał Poniec i zniszczył dużą część zabudowy oraz zamek, którego ruiny rozebrano dopiero w XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Poniec",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Ponieccy herbu Ostoja",
+    "o": "Od nazwy miasta pochodzi nazwisko szlacheckiej rodziny Ponieckich herbu Ostoja, dawnych właścicieli miejscowości.",
+    "src": "https://pl.wikipedia.org/wiki/Poniec",
+    "kat": "ludzie"
+   }
+  ],
+  "3012011": [
+   {
+    "ic": "books",
+    "t": "Tu urodził się Sebastian Klonowic",
+    "o": "W Sulmierzycach urodził się Sebastian Fabian Klonowic, poeta i pisarz, który został burmistrzem Lublina. Jego imię nosi dziś miejscowe muzeum.",
+    "src": "https://pl.wikipedia.org/wiki/Sulmierzyce",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "buildings",
+    "t": "Drewniany ratusz z 1743 roku",
+    "o": "Unikatowy drewniany ratusz z 1743 roku, otynkowany, z cebulastą wieżą i drewnianymi schodami, mieści Muzeum Ziemi Sulmierzyckiej im. Klonowica.",
+    "src": "https://pl.wikipedia.org/wiki/Sulmierzyce",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "wind",
+    "t": "Wiatrak Jakub z 1795 roku",
+    "o": "W Sulmierzycach stoi drewniany wiatrak-koźlak Jakub z 1795 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Sulmierzyce",
+    "kat": "zabytki"
+   }
+  ],
+  "3011043": [
+   {
+    "ic": "flame",
+    "t": "Kompania krzywińska w powstaniu",
+    "o": "Część mieszkańców Krzywinia walczyła w powstaniu wielkopolskim, tworząc kompanię krzywińską, której imię nosi dziś szkoła podstawowa.",
+    "src": "https://pl.wikipedia.org/wiki/Krzywiń",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Szlak świętego Jakuba",
+    "o": "Przez Krzywiń prowadzi szlak pątniczy, Wielkopolska Droga św. Jakuba.",
+    "src": "https://pl.wikipedia.org/wiki/Krzywiń",
+    "kat": "kultura"
+   }
+  ],
+  "3062011": [
+   {
+    "ic": "map-pin",
+    "t": "Słup milowy z 1151 roku",
+    "o": "W Koninie stoi słup milowy z inskrypcją o ufundowaniu przez komesa Piotra Włostowica w 1151 roku. Do 1828 stał przy zamku i wskazywał połowę drogi z Kalisza do Kruszwicy.",
+    "src": "https://pl.wikipedia.org/wiki/Konin",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "lightning",
+    "t": "Pierwsza elektrownia na węgiel brunatny",
+    "o": "W latach 1953-1958 w Koninie budowano elektrownię Konin, pierwszą w kraju, która wykorzystywała węgiel brunatny jako paliwo.",
+    "src": "https://pl.wikipedia.org/wiki/Konin",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "factory",
+    "t": "Jedyna w Polsce huta aluminium",
+    "o": "W Koninie działa jedyna w Polsce huta aluminium, która zużywała dużo energii z konińskich elektrowni.",
+    "src": "https://pl.wikipedia.org/wiki/Konin",
+    "kat": "gospodarka"
+   }
+  ],
+  "3021093": [
+   {
+    "ic": "book-open",
+    "t": "Tu urodziła się Wisława Szymborska",
+    "o": "W 1923 roku na Prowencie, dziś części Kórnika, urodziła się noblistka Wisława Szymborska, córka zarządcy dóbr hrabiego Zamoyskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Kórnik",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "tree",
+    "t": "Arboretum z 3 tysiącami gatunków",
+    "o": "Kórnickie arboretum liczy około 3 tysięcy gatunków i odmian drzew i krzewów, a najstarsze drzewa to około 300-letnie lipy drobnolistne.",
+    "src": "https://pl.wikipedia.org/wiki/Kórnik",
+    "kat": "natura"
+   },
+   {
+    "ic": "books",
+    "t": "Biblioteka w zamku",
+    "o": "W zamku w Kórniku od 1828 roku ma siedzibę Biblioteka Kórnicka.",
+    "src": "https://pl.wikipedia.org/wiki/Kórnik",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "heart",
+    "t": "Majątek oddany narodowi",
+    "o": "Hrabia Władysław Zamoyski w 1924 roku oddał Narodowi Polskiemu majątki w Kórniku i Zakopanem, tworząc fundację Zakłady Kórnickie.",
+    "src": "https://pl.wikipedia.org/wiki/Kórnik",
+    "kat": "historia"
+   }
+  ],
+  "3031033": [
+   {
+    "ic": "church",
+    "t": "Ambona w kształcie dzioba okrętu",
+    "o": "W kościele św. Anny i św. Mikołaja w Krajence stoi zabytkowa ambona w kształcie dzioba okrętu oraz organy z 1886 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Krajenka",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "flame",
+    "t": "Miasto spalone w 70 procentach",
+    "o": "W styczniu 1945 Krajenka została zajęta przez Armię Czerwoną i spalona w 70 procentach. Spłonęło stare centrum z wieloma zabytkami.",
+    "src": "https://pl.wikipedia.org/wiki/Krajenka",
+    "kat": "historia"
+   }
+  ],
+  "3012043": [
+   {
+    "ic": "castle-turret",
+    "t": "Księstwo krotoszyńskie Thurn und Taxis",
+    "o": "W 1819 roku Krotoszyn kupił bawarski książę Karol Aleksander von Thurn und Taxis, a jego ród utworzył tu latyfundium zwane księstwem krotoszyńskim, istniejące do 1927 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Krotoszyn",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Pociąg pancerny Poznańczyk",
+    "o": "Krotoszyn Polacy zdobyli 1 stycznia 1919 roku w powstaniu wielkopolskim, między innymi dzięki interwencji pociągu pancernego Poznańczyk.",
+    "src": "https://pl.wikipedia.org/wiki/Krotoszyn",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół dla braci czeskich",
+    "o": "Późnogotycki kościół farny św. Jana Chrzciciela zbudowano w latach 1592-1597 dla braci czeskich, a od 1601 roku jest katolicki.",
+    "src": "https://pl.wikipedia.org/wiki/Krotoszyn",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "barbell",
+    "t": "Mistrzostwa Europy w sumo",
+    "o": "W 2016 roku Krotoszyn gościł Mistrzostwa Europy w Sumo.",
+    "src": "https://pl.wikipedia.org/wiki/Krotoszyn",
+    "kat": "sport"
+   }
   ]
  }
 }
