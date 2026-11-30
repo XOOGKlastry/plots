@@ -63,7 +63,7 @@
     const Y = y => invert ? T + (y - lo) / (hi - lo) * (H - T - B) : H - B - (y - lo) / (hi - lo) * (H - T - B);
     const ticks = [0, .25, .5, .75, 1].map(t => lo + (hi - lo) * t), step = Math.max(1, Math.ceil(xs.length / Math.max(3, Math.floor(W / 70))));
     const legend = `<div class="ch-legend">${series.filter(s => s.points.some(p => Number.isFinite(p.y))).map(s => { const last = s.points.filter(p => Number.isFinite(p.y)).at(-1);
-      return `<span class="${s.sel ? "sel" : ""}"><i style="--c:${s.color}" class="${s.dash ? "dash" : ""}"></i>${esc(s.label)}<b>${esc(format(last.y))}</b></span>`; }).join("")}</div>`;
+      return `<span class="${s.sel ? "sel" : ""}"><i style="--c:${s.color}" class="${s.dash ? "ch-dash" : ""}"></i>${esc(s.label)}<b>${esc(format(last.y))}</b></span>`; }).join("")}</div>`;
     return legend + `<svg class="ch-lines" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Zmiany w czasie">
       ${ticks.map(t => `<line x1="${L}" x2="${W - Rr}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}" class="ch-grid"/><text x="${L - 8}" y="${(Y(t) + 4).toFixed(1)}" text-anchor="end" class="ch-tick">${esc(format(t))}</text>`).join("")}
       ${xs.map((x, i) => i % step && i !== xs.length - 1 ? "" : `<text x="${X(x).toFixed(1)}" y="${H - 5}" text-anchor="middle" class="ch-tick">${x}</text>`).join("")}

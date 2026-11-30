@@ -5,64 +5,71 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <title>mapapolski.com</title>
 <link rel="icon" href="ikona.png" type="image/png">
 <link rel="apple-touch-icon" href="ikona.png">
 <style>
-:root{--blue:#087CFC;--sel:#E9F2FF;--bg:#F1F1F5;--card:#FBFBFD;--ink:#202126;--muted:#737780;--ui:system-ui,"Segoe UI",Inter,sans-serif;color-scheme:light}
+:root{--blue:#087CFC;--sel:#E9F2FF;--bg:#F1F1F5;--ink:#202126;--muted:#5f636c;--ui:system-ui,"Segoe UI",Inter,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{font-family:var(--ui);color:var(--ink);background:#fff;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-header{flex:none;display:flex;align-items:center;gap:clamp(10px,2.6vw,40px);padding:7px 24px;background:#fff}
-/* oryginalny PNG 669x297: tabliczka zajmuje x 6..661, y 6..290; wycięcie samej tabliczki bez tła planszy */
-.logo{--h:68px;flex:none;display:block;width:calc(var(--h)*656/285);height:var(--h);overflow:hidden;border-radius:calc(var(--h)*.15);position:relative}
+body{font-family:var(--ui);color:var(--ink);background:#fff;height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template:auto minmax(0,1fr)/auto minmax(0,1fr)}
+/* oryginalny PNG 669x297: tabliczka zajmuje x 6..661, y 6..290; widać samą tabliczkę bez tła planszy */
+.top{display:flex;align-items:center;padding:8px 28px 8px max(20px,env(safe-area-inset-left))}
+.logo{--h:56px;flex:none;display:block;width:calc(var(--h)*656/285);height:var(--h);overflow:hidden;border-radius:calc(var(--h)*.15);position:relative}
 .logo img{position:absolute;width:calc(var(--h)*669/285);height:calc(var(--h)*297/285);left:calc(var(--h)*-6/285);top:calc(var(--h)*-6/285);max-width:none}
-nav{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:9px 18px;border-radius:9px}
-nav a:hover{background:var(--bg)}
-nav a.on{background:var(--sel);color:var(--blue)}
-form{margin-left:auto;flex:0 1 380px;min-width:130px;position:relative;display:flex}
-form svg{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;pointer-events:none}
-input{width:100%;height:44px;border:1px solid #cfd2d8;border-radius:10px;background:var(--card);padding:0 12px 0 42px;font:400 16px var(--ui);color:var(--ink);appearance:none}
-input::placeholder{color:var(--muted)}
+nav{display:flex;align-items:center;gap:4px}
+nav button{border:0;background:none;font:600 15.5px/1 var(--ui);color:var(--ink);display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+nav svg{width:20px;height:20px;flex:none;fill:currentColor}
+nav button:hover{background:var(--bg)}
+nav button[aria-pressed=true]{background:var(--sel);color:#0066d6}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.banner{flex:none;margin:0 12px 6px;display:block;width:calc(100% - 24px);aspect-ratio:1512/181;max-height:22vh;min-height:72px;object-fit:cover;border-radius:12px}
-iframe{flex:1;min-height:0;width:100%;border:0;display:block;background:var(--bg)}
-@media(max-width:900px){header{flex-wrap:wrap;gap:6px 12px;padding:6px 12px}.logo{--h:48px}form{flex:1 1 150px}nav{order:3;width:100%}nav a{font-size:15px;padding:7px 12px}}
-/* telefon: wyszukiwarkę i tryby ma już sam portal, miejsce zostaje dla mapy */
-@media(max-width:640px){nav,form{display:none}header{padding:5px 12px}.logo{--h:42px}}
-@media(max-height:560px){.banner{display:none}}
+iframe{grid-column:1/-1;width:100%;height:100%;border:0;display:block;background:var(--bg)}
+/* telefon: logo u góry, zakładki na dole pod kciukiem */
+@media(max-width:767px){
+  body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+  .top{justify-content:center;padding:calc(6px + env(safe-area-inset-top)) 12px 6px}.logo{--h:40px}
+  nav{order:3;gap:0;padding:4px max(4px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));border-top:1px solid #e2e3e8}
+  nav button{flex:1;min-width:0;min-height:52px;flex-direction:column;justify-content:center;gap:4px;padding:4px 0;font-size:12px;color:var(--muted)}
+  nav button[aria-pressed=true],nav button:hover{background:none}
+  nav button[aria-pressed=true] svg{background:var(--sel);box-shadow:0 0 0 4px var(--sel),-10px 0 0 4px var(--sel),10px 0 0 4px var(--sel);border-radius:9px}
+  nav svg{width:22px;height:22px}
+}
+/* telefon poziomo: wszystko w jednym niskim pasku */
+@media(max-height:480px){
+  body{grid-template:auto minmax(0,1fr)/auto minmax(0,1fr)}
+  .top{padding:4px 12px 4px max(12px,env(safe-area-inset-left))}.logo{--h:36px}
+  nav{order:0;border:0;padding:0}nav button{flex:none;flex-direction:row;min-height:40px;padding:4px 10px;font-size:13px}nav svg{width:18px;height:18px}
+}
 </style>
 </head>
 <body>
-<header>
-  <a class="logo" href="./" aria-label="mapapolski.com, strona główna"><img src="logo.png" alt="mapapolski.com"></a>
-  <nav aria-label="Nawigacja">
-    <a class="on" href="../" target="portal">Mapa</a><a href="../?gmina=2477011" data-profil>Profile</a><a href="../?stat=ludnosc" target="portal">Polska</a><a href="../?tryb=ciekawostki" target="portal" data-tryb="ciekawostki">Rekordy</a>
-  </nav>
-  <form action="../" target="portal" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="#737780" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input name="id" type="search" required placeholder="Szukaj gminy, miejscowości, działki..." aria-label="Szukaj gminy, miejscowości, działki"></form>
-</header>
-<img class="banner" src="baner.png" alt="">
-<iframe name="portal" src="../" title="Mapa" allow="geolocation; clipboard-write; fullscreen"></iframe>
+<header class="top"><a class="logo" href="./" aria-label="mapapolski.com, strona główna"><img src="logo.png" alt="mapapolski.com"></a></header>
+<nav aria-label="Zakładki"><button type="button" data-t="mapa" aria-pressed="true"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#map-trifold"/></svg>Mapa</button><button type="button" data-t="profil" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#buildings"/></svg>Profil</button><button type="button" data-t="statystyki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#poland"/></svg>Polska</button><button type="button" data-t="dashboard" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#chart-bar"/></svg>Wykresy</button><button type="button" data-t="ciekawostki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#sparkle"/></svg>Rekordy</button></nav>
+<iframe src="../" title="mapapolski.com" allow="geolocation; clipboard-write; fullscreen"></iframe>
 <script>
-const links = document.querySelectorAll("nav a");
-links.forEach(a => a.addEventListener("click", () => links.forEach(x => x.classList.toggle("on", x === a))));
-// Profile: pełny profil gminy wybranej w portalu, a bez wyboru Tychy
-const frame = document.querySelector("iframe");
-document.querySelector("[data-profil]").addEventListener("click", e => {
-  e.preventDefault();
-  const w = frame.contentWindow, k = w.PLOTS_GMINY?.current() || "2477011";
-  const open = n => { const G = frame.contentWindow.PLOTS_GMINY; if (G?.current() && frame.contentWindow.document.querySelector("[data-gmina-details]")) G.openDetails(); else if (n) setTimeout(open, 250, n - 1); };
-  if (w.PLOTS_GMINY?.current() && !/[?&](tryb|stat)=/.test(w.location.search)) return open(1);
-  frame.addEventListener("load", () => open(60), { once: true });
-  w.location.href = new URL("../?gmina=" + k, location.href);
+const frame = document.querySelector("iframe"), tabs = [...document.querySelectorAll("nav button")];
+const doc = () => { try { return frame.contentDocument; } catch { return null; } };
+const profil = d => d.querySelector("#gminaDetails")?.closest("dialog");
+// przyciski trybów są już w zakładkach, więc portal nie pokazuje własnych
+const CSS = `.mode-switch{display:none!important}:is(.side-mods,.quick-actions)>:is([data-open-stats],[data-mode-go]){display:none!important}`;
+function sync() {
+  const d = doc(), w = frame.contentWindow; if (!d?.head || !w.PlotsState) return;
+  if (!d.getElementById("mpStyl")) { const s = d.createElement("style"); s.id = "mpStyl"; s.textContent = CSS; d.head.append(s); }
+  const now = profil(d)?.open ? "profil" : w.PlotsState.get("tryb");
+  tabs.forEach(b => b.setAttribute("aria-pressed", b.dataset.t === now));
+}
+setInterval(sync, 200); frame.addEventListener("load", sync);
+document.querySelector("nav").addEventListener("click", e => {
+  const t = e.target.closest("button")?.dataset.t, d = doc(), w = frame.contentWindow; if (!t || !d) return;
+  if (t === "profil") {
+    if (profil(d)?.open) return;
+    if (w.PLOTS_GMINY?.current()) return w.PLOTS_GMINY.openDetails();
+    d.querySelector('.mode-switch [data-mode-go="mapa"]')?.click(); d.querySelector("#gminaCard input")?.focus(); return;
+  }
+  if (profil(d)?.open) profil(d).close();
+  d.querySelector(`.mode-switch [data-mode-go="${t}"]`)?.click();
 });
-// Rekordy: przycisk trybu w portalu działa od razu, bez przeładowania i czekania na kafle mapy
-document.querySelector("[data-tryb]").addEventListener("click", e => {
-  const d = frame.contentDocument, b = d?.querySelector('[data-mode-go="ciekawostki"]');
-  if (b) { e.preventDefault(); d.querySelector("dialog[open]")?.close(); b.click(); }
-});
-document.querySelector("form").addEventListener("submit", () => links.forEach((x, i) => x.classList.toggle("on", !i)));
 </script>
 </body>
 </html>
