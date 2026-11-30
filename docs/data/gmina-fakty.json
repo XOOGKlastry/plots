@@ -38063,6 +38063,511 @@
     "src": "https://pl.wikipedia.org/wiki/Daleszyce",
     "kat": "historia"
    }
+  ],
+  "2602072": [
+   {
+    "ic": "student",
+    "t": "Tajny uniwersytet i Witos we dworze",
+    "o": "W czasie II wojny światowej w Słupi działała tajna filia Uniwersytetu Jagiellońskiego, a pod koniec wojny w tamtejszym dworze ukrywał się Wincenty Witos.",
+    "src": "https://pl.wikipedia.org/wiki/S%C5%82upia_(powiat_j%C4%99drzejowski)",
+    "kat": "historia"
+   }
+  ],
+  "2611011": [
+   {
+    "ic": "car",
+    "t": "Ciężarówki Star",
+    "o": "W latach 1948–1991 w Starachowicach działała Fabryka Samochodów Ciężarowych Star, produkująca lekkie i średnie ciężarówki.",
+    "src": "https://pl.wikipedia.org/wiki/Starachowice",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "factory",
+    "t": "Jedyny w Polsce zakład topienia bazaltu",
+    "o": "Starachowicki Zakład Topienia Bazaltu był jedynym takim zakładem w Polsce i produkuje do dziś.",
+    "src": "https://pl.wikipedia.org/wiki/Starachowice",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "flame",
+    "t": "Ostatni wielki piec nad Kamienną",
+    "o": "Wzdłuż Kamiennej stało kiedyś kilka podobnych pieców, ale przetrwał tylko starachowicki, w którym dziś mieści się Muzeum Przyrody i Techniki.",
+    "src": "https://pl.wikipedia.org/wiki/Starachowice",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Rodem ze Starachowic, dookoła świata",
+    "o": "Żeglarz Władysław Wagner, urodzony w Krzyżowej Woli (dziś dzielnicy Starachowic), był pierwszym Polakiem, który opłynął kulę ziemską pod żaglami.",
+    "src": "https://pl.wikipedia.org/wiki/Starachowice",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "train",
+    "t": "Kolejka wąskotorowa w ruchu",
+    "o": "Dawna przemysłowa sieć kolejek wąskotorowych przetrwała w postaci Starachowickiej Kolei Dojazdowej, reaktywowanej w 2004 roku na trasie do Lipia.",
+    "src": "https://pl.wikipedia.org/wiki/Starachowice",
+    "kat": "transport"
+   }
+  ],
+  "2604162": [
+   {
+    "ic": "student",
+    "t": "Akademia Rakowska",
+    "o": "W latach 1602–1638 w Rakowie działała Akademia Rakowska o międzynarodowej sławie, uczelnia braci polskich z własnymi podręcznikami.",
+    "src": "https://pl.wikipedia.org/wiki/Rak%C3%B3w_(powiat_kielecki)",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Drukarnia braci polskich",
+    "o": "Pod koniec XVI wieku w Rakowie założono drukarnię braci polskich. W 1638 roku sąd królewski zakazał działalności zboru, szkoły i drukarni.",
+    "src": "https://pl.wikipedia.org/wiki/Rak%C3%B3w_(powiat_kielecki)",
+    "kat": "historia"
+   }
+  ],
+  "2606072": [
+   {
+    "ic": "cooking-pot",
+    "t": "Garncarze z Tarłowa",
+    "o": "W 1664 roku król Jan Kazimierz nadał tarłowskim garncarzom przywilej wolnego handlu i spławu towarów Wisłą aż do Gdańska.",
+    "src": "https://pl.wikipedia.org/wiki/Tar%C5%82%C3%B3w",
+    "kat": "gospodarka"
+   }
+  ],
+  "2611053": [
+   {
+    "ic": "sparkle",
+    "t": "Sołtys z Wąchocka",
+    "o": "Wąchock słynie z dowcipów o swoim sołtysie, któremu miasto odsłoniło pomnik w 2003 roku.",
+    "src": "https://pl.wikipedia.org/wiki/W%C4%85chock",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Najstarsza podpisana budowla w Polsce",
+    "o": "Cysterski kościół z przełomu XII i XIII wieku nosi na fasadzie podpis włoskiego budowniczego, mistrza Simona, i jest najstarszą sygnowaną budowlą w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/W%C4%85chock",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "hammer",
+    "t": "Cystersi i kuźnie",
+    "o": "Cystersi z Wąchocka zakładali nad Kamienną kopalnie, kuźnie i zakłady metalowe, które dały początek przemysłowi regionu.",
+    "src": "https://pl.wikipedia.org/wiki/W%C4%85chock",
+    "kat": "gospodarka"
+   }
+  ],
+  "2606082": [
+   {
+    "ic": "sparkle",
+    "t": "Gontyna w miejscu kościoła",
+    "o": "Według lokalnej tradycji w pogańskich czasach stała w Wojciechowicach gontyna, na miejscu której powstał później kościół.",
+    "src": "https://pl.wikipedia.org/wiki/Wojciechowice_(powiat_opatowski)",
+    "kat": "legenda"
+   }
+  ],
+  "2607022": [
+   {
+    "ic": "paw-print",
+    "t": "Park Jurajski po odkryciu dinozaurzych tropów",
+    "o": "Największą atrakcją Bałtowa jest Park Jurajski założony w 2004 roku po odkryciu w miejscowości skamieniałych tropów dinozaurów.",
+    "src": "https://pl.wikipedia.org/wiki/Ba%C5%82t%C3%B3w_(wojew%C3%B3dztwo_%C5%9Bwi%C4%99tokrzyskie)",
+    "kat": "natura"
+   }
+  ],
+  "2613052": [
+   {
+    "ic": "book-open",
+    "t": "Początek braci polskich",
+    "o": "Na synodzie w Seceminie w 1556 roku po raz pierwszy w Polsce jawnie wystąpiono przeciw dogmatowi o Trójcy Świętej, co zapoczątkowało odrębny ruch braci polskich.",
+    "src": "https://pl.wikipedia.org/wiki/Secemin",
+    "kat": "historia"
+   }
+  ],
+  "2604083": [
+   {
+    "ic": "buildings",
+    "t": "Pałac Marconiego",
+    "o": "Pałac Dobieckich w Łopusznie z 1897 roku zaprojektował Władysław Marconi.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%81opuszno",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Najnowsze miasto gminy",
+    "o": "Łopuszno prawa miejskie otrzymało dopiero w 2023 roku.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%81opuszno",
+    "kat": "historia"
+   }
+  ],
+  "2606032": [
+   {
+    "ic": "church",
+    "t": "Kościół, w którym chrzczono Kadłubka",
+    "o": "Według tradycji kościół we Włostowie ufundował Piotr Dunin i właśnie tam ochrzczono przyszłego biskupa i kronikarza Wincentego Kadłubka.",
+    "src": "https://pl.wikipedia.org/wiki/W%C5%82ost%C3%B3w_(wojew%C3%B3dztwo_%C5%9Bwi%C4%99tokrzyskie)",
+    "kat": "legenda"
+   }
+  ],
+  "2604192": [
+   {
+    "ic": "tree",
+    "t": "Dąb Bartek",
+    "o": "Pod Zagnańskiem rośnie dąb Bartek, który w 1934 roku uznano za najokazalsze drzewo w Polsce, a dziś należy do najstarszych dębów w kraju.",
+    "src": "https://pl.wikipedia.org/wiki/D%C4%85b_Bartek",
+    "kat": "natura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Skarby w dziupli",
+    "o": "Legenda głosi, że król Jan III Sobieski z Marysieńką ukryli w Bartku skarby, albo że w jego dziupli zostawił flaszkę wina i turecką szablę.",
+    "src": "https://pl.wikipedia.org/wiki/D%C4%85b_Bartek",
+    "kat": "legenda"
+   }
+  ],
+  "2607043": [
+   {
+    "ic": "cooking-pot",
+    "t": "Porcelana z Ćmielowa",
+    "o": "W 1804 roku (według innych źródeł 1809) hrabia Jacek Małachowski założył w Ćmielowie fabrykę fajansu i porcelany, która działa do dziś.",
+    "src": "https://pl.wikipedia.org/wiki/%C4%86miel%C3%B3w",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "hammer",
+    "t": "Krzemień na eksport",
+    "o": "Już w pradziejach na wzgórzu Gawroniec wyrabiano narzędzia z krzemienia pasiastego, które trafiały na tereny ówczesnej Europy.",
+    "src": "https://pl.wikipedia.org/wiki/%C4%86miel%C3%B3w",
+    "kat": "historia"
+   }
+  ],
+  "2611022": [
+   {
+    "ic": "flame",
+    "t": "Rozgromiony obóz powstańców",
+    "o": "W kwietniu 1863 roku pod Brodami wojska rosyjskie całkowicie rozgromiły obóz powstańców Faustyna Grylińskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Brody_(powiat_starachowicki)",
+    "kat": "historia"
+   }
+  ],
+  "2607053": [
+   {
+    "ic": "film-slate",
+    "t": "Plan filmu Wszyscy i nikt",
+    "o": "Większość scen filmu Wszyscy i nikt z 1977 roku kręcono w Kunowie, między innymi w kościele i przy dzwonnicy.",
+    "src": "https://pl.wikipedia.org/wiki/Kun%C3%B3w",
+    "kat": "kultura"
+   },
+   {
+    "ic": "hammer",
+    "t": "Kamieniarze z Kunowa",
+    "o": "Kunów zasłynął z kamienia budowlanego, który wykorzystywano do budowy dworów i pałaców w całej Polsce, a miejscowi kamieniarze mieli własny cech.",
+    "src": "https://pl.wikipedia.org/wiki/Kun%C3%B3w",
+    "kat": "gospodarka"
+   }
+  ],
+  "2613032": [
+   {
+    "ic": "stamp",
+    "t": "Podkanclerzy z Moskorzewa",
+    "o": "Klemens z Moskorzewa był podkanclerzym Władysława Jagiełły, uczestniczył w zakładaniu Uniwersytetu i w 1394 roku zbudował kościół, w którym go pochowano.",
+    "src": "https://pl.wikipedia.org/wiki/Moskorzew_(gmina)",
+    "kat": "ludzie"
+   }
+  ],
+  "2604153": [
+   {
+    "ic": "stamp",
+    "t": "Miasto, które odzyskało prawa po 150 latach",
+    "o": "Pierzchnica straciła prawa miejskie w 1869 roku za pomoc powstańcom styczniowym i odzyskała je dopiero 1 stycznia 2019.",
+    "src": "https://pl.wikipedia.org/wiki/Pierzchnica",
+    "kat": "historia"
+   }
+  ],
+  "2602093": [
+   {
+    "ic": "stamp",
+    "t": "Miasto zapisane w testamencie króla",
+    "o": "Umierający Kazimierz Wielki zapisał w testamencie Wodzisław braciom z rodu Zadorów. Później miastem władali Lanckorońscy.",
+    "src": "https://pl.wikipedia.org/wiki/Wodzis%C5%82aw",
+    "kat": "historia"
+   }
+  ],
+  "2603012": [
+   {
+    "ic": "church",
+    "t": "Kaplica podobna do wawelskiej",
+    "o": "Kaplica grobowa Firlejów w Bejscach jest bardzo podobna do Kaplicy Zygmuntowskiej na Wawelu i zaliczana do najpiękniejszych kaplic renesansowych w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Bejsce",
+    "kat": "zabytki"
+   }
+  ],
+  "2604033": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek królowej Bony",
+    "o": "Na chęcińskim zamku mieszkała między innymi Bona Sforza. Dziś zamek jest trwałą ruiną po zniszczeniach z czasów potopu szwedzkiego.",
+    "src": "https://pl.wikipedia.org/wiki/Ch%C4%99ciny",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "mountains",
+    "t": "Jaskinia Raj",
+    "o": "Jaskinia Raj należy do unikatowych w Polsce obiektów krasowych dzięki wyjątkowo bogatej szacie naciekowej.",
+    "src": "https://pl.wikipedia.org/wiki/Jaskinia_Raj",
+    "kat": "natura"
+   },
+   {
+    "ic": "house",
+    "t": "Skansen w Tokarni",
+    "o": "W Tokarni koło Chęcin stoi Park Etnograficzny, skansen zabytków wiejskiego i małomiasteczkowego budownictwa Kielecczyzny.",
+    "src": "https://pl.wikipedia.org/wiki/Muzeum_Wsi_Kieleckiej",
+    "kat": "kultura"
+   }
+  ],
+  "2604023": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek biskupów krakowskich",
+    "o": "W 1365 roku biskup Florian z Mokrska wzniósł w Bodzentynie zamek i otoczył miasto murami, a w XVI wieku zamek przebudowano na pałacową rezydencję.",
+    "src": "https://pl.wikipedia.org/wiki/Bodzentyn",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "flame",
+    "t": "Defilada powstańców",
+    "o": "23 stycznia 1864 roku w Bodzentynie odbyła się defilada oddziałów powstańczych, którą odebrał generał Józef Hauke-Bosak.",
+    "src": "https://pl.wikipedia.org/wiki/Bodzentyn",
+    "kat": "historia"
+   }
+  ],
+  "2609093": [
+   {
+    "ic": "speaker-high",
+    "t": "Miasto z komunikatów o stanie wód",
+    "o": "Zawichost znany jest dziś głównie z komunikatów o stanie wód w największych rzekach, podawanych codziennie w I Programie Polskiego Radia.",
+    "src": "https://pl.wikipedia.org/wiki/Zawichost",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek, który runął do Wisły",
+    "o": "Królewski zamek strzegący przeprawy przez Wisłę spłonął, a jego mury runęły do rzeki w 1813 roku podczas wielkiej powodzi.",
+    "src": "https://pl.wikipedia.org/wiki/Zawichost",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Bitwa 1205 roku",
+    "o": "W 1205 roku w bitwie pod Zawichostem Leszek Biały i Konrad mazowiecki pokonali księcia halickiego Romana, który poległ w walce.",
+    "src": "https://pl.wikipedia.org/wiki/Zawichost",
+    "kat": "historia"
+   }
+  ],
+  "2606012": [
+   {
+    "ic": "sparkle",
+    "t": "Wieś od bocianów",
+    "o": "Według legendy nazwa Baćkowic pochodzi od licznie występujących w okolicy bocianów.",
+    "src": "https://pl.wikipedia.org/wiki/Ba%C4%87kowice",
+    "kat": "legenda"
+   }
+  ],
+  "2608022": [
+   {
+    "ic": "stamp",
+    "t": "Trzech królów w jednej wsi",
+    "o": "Podczas bitwy pod Kliszowem w 1702 roku w Kijach gościło naraz trzech królów: August II, Karol XII i Stanisław Leszczyński.",
+    "src": "https://pl.wikipedia.org/wiki/Kije_(wojew%C3%B3dztwo_%C5%9Bwi%C4%99tokrzyskie)",
+    "kat": "historia"
+   }
+  ],
+  "2612073": [
+   {
+    "ic": "map-trifold",
+    "t": "Miasto jak z linijki",
+    "o": "Staszów założono na wzór miast na prawie magdeburskim, z zaplanowanym rynkiem, ratuszem pośrodku i prostopadłymi ulicami, a za założyciela uważa się Hieronima Łaskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Stasz%C3%B3w",
+    "kat": "historia"
+   }
+  ],
+  "2603043": [
+   {
+    "ic": "users",
+    "t": "Najmniejsze miasto w Polsce",
+    "o": "Opatowiec odzyskał prawa miejskie w 2019 roku i jest najmniejszym miastem w kraju, w 2024 roku mieszkało w nim 307 osób.",
+    "src": "https://pl.wikipedia.org/wiki/Opatowiec",
+    "kat": "historia"
+   }
+  ],
+  "2612033": [
+   {
+    "ic": "church",
+    "t": "Rodzinne strony kardynała",
+    "o": "Z Oleśnicy pochodził biskup Zbigniew Oleśnicki, uczestnik bitwy pod Grunwaldem i późniejszy kardynał.",
+    "src": "https://pl.wikipedia.org/wiki/Ole%C5%9Bnica_(wojew%C3%B3dztwo_%C5%9Bwi%C4%99tokrzyskie)",
+    "kat": "ludzie"
+   }
+  ],
+  "2602023": [
+   {
+    "ic": "clock",
+    "t": "Zegary słoneczne Przypkowskich",
+    "o": "Muzeum Przypkowskich w Jędrzejowie ma ponad 600 zegarów słonecznych i astronomicznych przyrządów, a pod względem liczebności i wartości kolekcji jest trzecie na świecie.",
+    "src": "https://pl.wikipedia.org/wiki/J%C4%99drzej%C3%B3w",
+    "kat": "kultura"
+   },
+   {
+    "ic": "book-open",
+    "t": "Ojciec kultury polskiej",
+    "o": "W jędrzejowskim klasztorze cystersów osiadł i zmarł Wincenty Kadłubek, biskup krakowski i autor Kroniki dziejów Polski.",
+    "src": "https://pl.wikipedia.org/wiki/J%C4%99drzej%C3%B3w",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "train",
+    "t": "Kolejką po rozlewisku Nidy",
+    "o": "Latem w niedziele z Jędrzejowa Wąskotorowego rusza kolejka na wycieczkę po rozlewisku Nidy.",
+    "src": "https://pl.wikipedia.org/wiki/J%C4%99drzej%C3%B3w",
+    "kat": "transport"
+   }
+  ],
+  "2603033": [
+   {
+    "ic": "shovel",
+    "t": "Największe grobowce neolitu w Europie",
+    "o": "W okolicach Kazimierzy Wielkiej odkryto pozostałości monumentalnych drewniano-ziemnych grobowców ze Słonowic, największego takiego kompleksu w Europie Środkowej.",
+    "src": "https://pl.wikipedia.org/wiki/Kazimierza_Wielka",
+    "kat": "historia"
+   }
+  ],
+  "2607011": [
+   {
+    "ic": "waves",
+    "t": "Piłkarze wodni z mistrzostwami",
+    "o": "Piłkarze wodni KSZO Ostrowiec kilkukrotnie zdobywali mistrzostwo Polski: w latach 1994, 1995, 1997, 1998 i 2001.",
+    "src": "https://pl.wikipedia.org/wiki/Ostrowiec_%C5%9Awi%C4%99tokrzyski",
+    "kat": "sport"
+   },
+   {
+    "ic": "factory",
+    "t": "Huta Klimkiewiczów",
+    "o": "Huta zbudowana w latach 1837–1839 stała się drugim co do wielkości takim zakładem w Królestwie Polskim i dała początek miastu przemysłowemu.",
+    "src": "https://pl.wikipedia.org/wiki/Ostrowiec_%C5%9Awi%C4%99tokrzyski",
+    "kat": "gospodarka"
+   }
+  ],
+  "2606062": [
+   {
+    "ic": "shovel",
+    "t": "Cmentarzysko ze zwierzętami",
+    "o": "W Sadowiu odkryto duże neolityczne cmentarzysko kultury amfor kulistych, w którym obok ludzi grzebano też zwierzęta gospodarskie.",
+    "src": "https://pl.wikipedia.org/wiki/Sadowie_(wojew%C3%B3dztwo_%C5%9Bwi%C4%99tokrzyskie)",
+    "kat": "historia"
+   }
+  ],
+  "2610022": [
+   {
+    "ic": "stamp",
+    "t": "Nocleg Jagiełły przed Grunwaldem",
+    "o": "Władysław Jagiełło nocował w Bliżynie z 21 na 22 czerwca 1410 roku w drodze pod Grunwald, a miejscowość ma dziś pomnik króla.",
+    "src": "https://pl.wikipedia.org/wiki/Bli%C5%BCyn",
+    "kat": "historia"
+   }
+  ],
+  "2609033": [
+   {
+    "ic": "book-open",
+    "t": "Rodzinne miasto Jasieńskiego",
+    "o": "W Klimontowie urodził się w 1901 roku poeta Bruno Jasieński, któremu przez kilka lat poświęcano festiwal Brunonalia.",
+    "src": "https://pl.wikipedia.org/wiki/Klimont%C3%B3w",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "buildings",
+    "t": "Miasto Ossolińskich",
+    "o": "Klimontów założył na mocy królewskiego przywileju Jan Zbigniew Ossoliński w 1604 roku, a Jerzy Ossoliński ufundował barokową kolegiatę.",
+    "src": "https://pl.wikipedia.org/wiki/Klimont%C3%B3w",
+    "kat": "historia"
+   }
+  ],
+  "2603022": [
+   {
+    "ic": "shovel",
+    "t": "Jedno z największych grodzisk w kraju",
+    "o": "W Stradowie zachowało się słowiańskie grodzisko z VIII–XII wieku o powierzchni około 25 ha, z wałów którego przy dobrej pogodzie widać Beskidy.",
+    "src": "https://pl.wikipedia.org/wiki/Strad%C3%B3w_(wojew%C3%B3dztwo_%C5%9Bwi%C4%99tokrzyskie)",
+    "kat": "historia"
+   }
+  ],
+  "2605043": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Jagiełły w Radoszycach",
+    "o": "W Radoszycach stał zamek zbudowany przez Władysława Jagiełłę, który bywał w nim aż 14 razy, a ocalały fragment nazywany jest Winiarnią.",
+    "src": "https://pl.wikipedia.org/wiki/Radoszyce",
+    "kat": "zabytki"
+   }
+  ],
+  "2604143": [
+   {
+    "ic": "church",
+    "t": "Cudowny obraz w Piekoszowie",
+    "o": "W 1705 roku do Piekoszowa trafił obraz Matki Bożej z Dzieciątkiem słynący łaskami, dziś w tamtejszym sanktuarium.",
+    "src": "https://pl.wikipedia.org/wiki/Piekosz%C3%B3w",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "mountains",
+    "t": "Kamieniołom do wspinaczki",
+    "o": "Kamieniołom Stokówka w Gałęzicach to jedno z nielicznych miejsc w regionie, gdzie można trenować wspinaczkę skałkową.",
+    "src": "https://pl.wikipedia.org/wiki/Piekosz%C3%B3w",
+    "kat": "sport"
+   }
+  ],
+  "2612053": [
+   {
+    "ic": "leaf",
+    "t": "Największy blok na biomasie",
+    "o": "Otwarty w 2013 roku Zielony Blok w Połańcu o mocy 205 MW jest największym na świecie blokiem energetycznym opalanym w 100 procentach biomasą.",
+    "src": "https://pl.wikipedia.org/wiki/Po%C5%82aniec",
+    "kat": "gospodarka"
+   }
+  ],
+  "2609043": [
+   {
+    "ic": "church",
+    "t": "Cystersi z Burgundii",
+    "o": "W 1185 roku książę Kazimierz Sprawiedliwy sprowadził do Koprzywnicy cystersów z burgundzkiego Morimondu, a ich opactwo wysyłało wychowanków do klasztorów w całej Europie.",
+    "src": "https://pl.wikipedia.org/wiki/Koprzywnica",
+    "kat": "historia"
+   }
+  ],
+  "2609022": [
+   {
+    "ic": "book-open",
+    "t": "Dom pisarza",
+    "o": "W Dwikozach urodził się pisarz Wiesław Myśliwski, autor powieści Nagi sad, Pałac i Kamień na kamieniu.",
+    "src": "https://pl.wikipedia.org/wiki/Dwikozy",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "plant",
+    "t": "Step w Dwikozach",
+    "o": "W rezerwacie w Dwikozach rośnie roślinność stepowa, ostnica włosowata i pierzasta, spotykana w Polsce tylko w dwóch miejscach.",
+    "src": "https://pl.wikipedia.org/wiki/Dwikozy",
+    "kat": "natura"
+   }
+  ],
+  "2613063": [
+   {
+    "ic": "train",
+    "t": "Ekspresy na Magistrali",
+    "o": "Stacja Włoszczowa Północ to jedna z trzech stacji na Centralnej Magistrali Kolejowej, na których zatrzymują się pociągi pasażerskie.",
+    "src": "https://pl.wikipedia.org/wiki/W%C5%82oszczowa_P%C3%B3%C5%82noc",
+    "kat": "transport"
+   }
   ]
  }
 }
