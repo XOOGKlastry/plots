@@ -44143,6 +44143,717 @@
     "src": "https://pl.wikipedia.org/wiki/Szczecinek_(gmina_wiejska)",
     "kat": "natura"
    }
+  ],
+  "3204052": [
+   {
+    "ic": "map-pin",
+    "t": "Kurhany z epoki brązu",
+    "o": "W Osinie zachowało się cmentarzysko kurhanowe z epoki brązu, a obok stoi gotycki kościół z XIV wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Osina_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "3205023": [
+   {
+    "ic": "castle-turret",
+    "t": "Bitwa pod Niekładzem",
+    "o": "Około 1121 roku pod Gryficami Bolesław Krzywousty pobił wojska Pomorza Zachodniego dowodzone przez Warcisława I i Świętopełka.",
+    "src": "https://pl.wikipedia.org/wiki/Gryfice",
+    "kat": "historia"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Najstarsza szkoła łacińska",
+    "o": "Dokument z 1386 roku wymienia w Gryficach szkołę łacińską, uważaną za najstarszą na Pomorzu.",
+    "src": "https://pl.wikipedia.org/wiki/Gryfice",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Dwie z trzech bram miejskich",
+    "o": "Gryfice są jedynym miastem w dorzeczu Regi, w którym ocalały dwie z trzech średniowiecznych bram miejskich.",
+    "src": "https://pl.wikipedia.org/wiki/Gryfice",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "train",
+    "t": "Parowozy kolei wąskotorowej",
+    "o": "Na stałej wystawie w Gryficach można obejrzeć kilkanaście parowozów wąskotorowych z Pomorza Zachodniego.",
+    "src": "https://pl.wikipedia.org/wiki/Gryfice",
+    "kat": "transport"
+   }
+  ],
+  "3207033": [
+   {
+    "ic": "church",
+    "t": "Stolica biskupstwa pomorskiego",
+    "o": "Od 1176 do 1810 roku Kamień Pomorski był siedzibą biskupstwa pomorskiego, a wcześniej pierwszą stolicą Pomorza Zachodniego.",
+    "src": "https://pl.wikipedia.org/wiki/Kamień_Pomorski",
+    "kat": "historia"
+   },
+   {
+    "ic": "coins",
+    "t": "Pierwsze pomorskie monety",
+    "o": "Około 1180 roku w Kamieniu powstała mennica, która biła pierwsze pomorskie monety.",
+    "src": "https://pl.wikipedia.org/wiki/Kamień_Pomorski",
+    "kat": "historia"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Najstarszy festiwal organowy",
+    "o": "Międzynarodowy Festiwal Muzyki Organowej i Kameralnej odbywa się od 1964 roku i jest najstarszą taką imprezą na Pomorzu Zachodnim.",
+    "src": "https://pl.wikipedia.org/wiki/Kamień_Pomorski",
+    "kat": "kultura"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Głaz Królewski",
+    "o": "Głaz Królewski służył jako znak żeglarski i przyczynił się do powstania nazwy miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Kamień_Pomorski",
+    "kat": "legenda"
+   }
+  ],
+  "3203052": [
+   {
+    "ic": "shovel",
+    "t": "Walki o Wał Pomorski",
+    "o": "W gminie stoją liczne tablice upamiętniające walki o przełamanie Wału Pomorskiego, m.in. w Garbowie i Nowych Laskach.",
+    "src": "https://pl.wikipedia.org/wiki/Wierzchowo_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "3205072": [
+   {
+    "ic": "map-pin",
+    "t": "Latarnia w Niechorzu",
+    "o": "Latarnię w Niechorzu zbudowano w latach 1863-1866 na wysokim klifie. Kilka scen filmu Beata z 1964 roku nakręcono na jej wieży.",
+    "src": "https://pl.wikipedia.org/wiki/Latarnia_Morska_Niechorze",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "train",
+    "t": "Jedyna wąskotorówka w regionie",
+    "o": "Linia z Gryfic do Pogorzelicy to jedyna czynna kolej wąskotorowa w województwie zachodniopomorskim.",
+    "src": "https://pl.wikipedia.org/wiki/Rewal_(gmina)",
+    "kat": "transport"
+   },
+   {
+    "ic": "poland",
+    "t": "Rekordowa frekwencja",
+    "o": "W drugiej turze wyborów prezydenckich w 2010 roku gmina Rewal miała największą frekwencję w kraju, 90,03%.",
+    "src": "https://pl.wikipedia.org/wiki/Rewal_(gmina)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "waves",
+    "t": "Kościół w Trzęsaczu",
+    "o": "W Trzęsaczu zachowały się ruiny kościoła z przełomu XIV i XV wieku, wpisane do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Rewal_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "3212033": [
+   {
+    "ic": "fork-knife",
+    "t": "Piwo Zaczynaj",
+    "o": "W średniowieczu Lipiany słynęły z browarów i lokalnego piwa lipiańskiego Zaczynaj.",
+    "src": "https://pl.wikipedia.org/wiki/Lipiany",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "bicycle",
+    "t": "Mistrz świata w kolarstwie",
+    "o": "Z Lipian pochodzi Lech Piasecki, mistrz świata amatorów i zawodowców na torze, zwycięzca Wyścigu Pokoju i lider Tour de France.",
+    "src": "https://pl.wikipedia.org/wiki/Lipiany",
+    "kat": "sport"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Biegaczka z Lipian",
+    "o": "W Lipianach wychowała się Sofia Ennaoui, medalistka halowych Mistrzostw Europy w 2017 roku i Mistrzostw Europy w 2018 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Lipiany",
+    "kat": "sport"
+   }
+  ],
+  "3208011": [
+   {
+    "ic": "drop",
+    "t": "Miasto zbudowane na soli",
+    "o": "Kołobrzeg to jedna z najstarszych osad Pomorza Zachodniego, która rozwinęła się dzięki warzeniu soli.",
+    "src": "https://pl.wikipedia.org/wiki/Kołobrzeg",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Zniszczony w 95 procentach",
+    "o": "Podczas bitwy o Kołobrzeg w 1945 roku miasto zostało zniszczone w 95%.",
+    "src": "https://pl.wikipedia.org/wiki/Kołobrzeg",
+    "kat": "historia"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Film Kolberg",
+    "o": "Pod koniec II wojny światowej nazistowska propaganda nakręciła o obronie miasta w 1807 roku wielkobudżetowy film Kolberg.",
+    "src": "https://pl.wikipedia.org/wiki/Kołobrzeg",
+    "kat": "kultura"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Festiwal Piosenki Żołnierskiej",
+    "o": "W latach 1968-1990 w Kołobrzegu odbywał się Festiwal Piosenki Żołnierskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Kołobrzeg",
+    "kat": "kultura"
+   }
+  ],
+  "3208033": [
+   {
+    "ic": "speaker-high",
+    "t": "Pierwsza wiejska centrala",
+    "o": "W 1986 roku w Gościnie uruchomiono wzorcową wiejską centralę telefoniczną, pierwszą taką w PRL.",
+    "src": "https://pl.wikipedia.org/wiki/Gościno",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "church",
+    "t": "Chrzcielnica z jednego kamienia",
+    "o": "W kościele stoi chrzcielnica z przełomu XII i XIII wieku, wykuta z pojedynczego bloku wapienia gotlandzkiego.",
+    "src": "https://pl.wikipedia.org/wiki/Gościno",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "house",
+    "t": "Miasto od 2011 roku",
+    "o": "Gościno, dawna wieś, status miasta uzyskało dopiero 1 stycznia 2011 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Gościno",
+    "kat": "historia"
+   }
+  ],
+  "3208042": [
+   {
+    "ic": "castle-turret",
+    "t": "Praprzodek Kołobrzegu",
+    "o": "W Budzistowie w połowie IX wieku powstał gród, uznawany za zalążek Kołobrzegu. Pierwszy raz wspomniał o nim Thietmar w 1000 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Budzistowo",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Pierwsza kołobrzeska katedra",
+    "o": "W Budzistowie, dawniej zwanym Altstadt, stała pierwsza katedra biskupstwa solno-kołobrzeskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Budzistowo",
+    "kat": "historia"
+   }
+  ],
+  "3208062": [
+   {
+    "ic": "shovel",
+    "t": "Sztab dywizji w Charzynie",
+    "o": "W Charzynie stoi obelisk upamiętniający pobyt sztabu 3 Dywizji Piechoty podczas bitwy o Kołobrzeg w marcu 1945 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Charzyno",
+    "kat": "historia"
+   }
+  ],
+  "3209012": [
+   {
+    "ic": "park",
+    "t": "Labirynt grabowy i wieża widokowa",
+    "o": "W Dobrzycy działają ogrody tematyczne Hortulus z wieżą widokową i labiryntem grabowym.",
+    "src": "https://pl.wikipedia.org/wiki/Będzino_(gmina)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "leaf",
+    "t": "Wierzchomińskie Bagna",
+    "o": "Na obszarze gminy leży rezerwat florystyczny Wierzchomińskie Bagna, a pałacom i dworom towarzyszą drzewa pomnikowe.",
+    "src": "https://pl.wikipedia.org/wiki/Będzino_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "3202053": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek, po którym został wzgórek",
+    "o": "Zamek z 1315 roku przetrwał do wojny trzydziestoletniej, po czym go rozebrano i dziś zostało po nim tylko wzgórze.",
+    "src": "https://pl.wikipedia.org/wiki/Pełczyce",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Targi koni",
+    "o": "W XVI i XVII wieku Pełczyce słynęły z targów końskich.",
+    "src": "https://pl.wikipedia.org/wiki/Pełczyce",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "church",
+    "t": "Klasztor cysterek",
+    "o": "Nowe miasto powstało po 1290 roku z fundacji margrabiego Albrechta III razem z klasztorem cysterek.",
+    "src": "https://pl.wikipedia.org/wiki/Pełczyce",
+    "kat": "historia"
+   }
+  ],
+  "3215043": [
+   {
+    "ic": "castle-turret",
+    "t": "Miasto zamknięte dla Polaków",
+    "o": "Garnizon zbudowany w latach 30. XX wieku zajęła w 1945 roku Armia Czerwona i do 1992 roku miasto było wyłączone spod polskiej administracji.",
+    "src": "https://pl.wikipedia.org/wiki/Borne_Sulinowo",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nuklearny skład",
+    "o": "Niedaleko, w Brzeźnicy, znajdował się jeden z magazynów radzieckiej broni nuklearnej przechowywanej w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Borne_Sulinowo",
+    "kat": "historia"
+   },
+   {
+    "ic": "book-open",
+    "t": "Oflag z Kruczkowskim",
+    "o": "W niemieckim obozie Oflag II D przetrzymywano m.in. pisarza Leona Kruczkowskiego i żołnierzy powstania warszawskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Borne_Sulinowo",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Prawa miejskie w 1993",
+    "o": "Miasto otwarto 5 czerwca 1993 roku, a 1 października tego roku dostało prawa miejskie.",
+    "src": "https://pl.wikipedia.org/wiki/Borne_Sulinowo",
+    "kat": "historia"
+   }
+  ],
+  "3217023": [
+   {
+    "ic": "users",
+    "t": "Uczestnik Grunwaldu",
+    "o": "Mikołaj Czarnkowski, który pisał się ze Człopy, walczył pod Grunwaldem i podpisał unię horodelską oraz pokój toruński.",
+    "src": "https://pl.wikipedia.org/wiki/Człopa",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "hammer",
+    "t": "Rzeźbiarz Wrighta",
+    "o": "Z Człopą wiąże się amerykański rzeźbiarz Richard Bock, współpracownik architekta Franka Lloyda Wrighta.",
+    "src": "https://pl.wikipedia.org/wiki/Człopa",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "train",
+    "t": "Mosty zlikwidowanej kolei",
+    "o": "Zespół mostów i wiaduktów zlikwidowanej linii Człopa-Wałcz z początku XX wieku wpisano do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Człopa",
+    "kat": "zabytki"
+   }
+  ],
+  "3218043": [
+   {
+    "ic": "leaf",
+    "t": "Deszczowy Las",
+    "o": "Dawna niemiecka nazwa Regenwalde oznacza w wolnym tłumaczeniu Deszczowy Las.",
+    "src": "https://pl.wikipedia.org/wiki/Resko",
+    "kat": "legenda"
+   },
+   {
+    "ic": "student",
+    "t": "Akademia Rolnicza Sprengla",
+    "o": "W 1842 roku Carl Sprengel założył w Resku Akademię Rolniczą i fabrykę maszyn rolniczych.",
+    "src": "https://pl.wikipedia.org/wiki/Resko",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "shovel",
+    "t": "Tajna Polska Armia Powstania",
+    "o": "W latach 1939-1945 w mieście działała konspiracyjna organizacja, która stworzyła silny oddział partyzancki.",
+    "src": "https://pl.wikipedia.org/wiki/Resko",
+    "kat": "historia"
+   }
+  ],
+  "3206072": [
+   {
+    "ic": "church",
+    "t": "Opactwo w Kołbaczu",
+    "o": "Cystersów sprowadzono do Kołbacza w 1173 roku z Danii, a klasztor stał się jednym z najważniejszych ośrodków księstwa pomorskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Kołbacz",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "crane",
+    "t": "Jedyna taka stodoła",
+    "o": "Gotycka stodoła z XIV wieku w Kołbaczu to jedyny budynek tego typu na Pomorzu Zachodnim.",
+    "src": "https://pl.wikipedia.org/wiki/Kołbacz",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "mountains",
+    "t": "Najwyższe wzniesienie okolic Szczecina",
+    "o": "W Puszczy Bukowej leży Góra Bukowiec o wysokości 148,4 m, najwyższe wzniesienie okolic Szczecina.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Stare_Czarnowo",
+    "kat": "natura"
+   }
+  ],
+  "3214102": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek w Pęzinie",
+    "o": "W 1657 roku w pogoni za Szwedami zatrzymał się w pęzińskim zamku hetman Stefan Czarniecki.",
+    "src": "https://pl.wikipedia.org/wiki/Pęzino",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Polichromie z XV wieku",
+    "o": "Kościół w Grzędzicach ma unikatowe polichromie z XV wieku, najstarsze na Pomorzu Zachodnim.",
+    "src": "https://pl.wikipedia.org/wiki/Stargard_(gmina_wiejska)",
+    "kat": "zabytki"
+   }
+  ],
+  "3211043": [
+   {
+    "ic": "factory",
+    "t": "Fabryka benzyny syntetycznej",
+    "o": "W 1938 roku w Policach zbudowano wielką fabrykę benzyny syntetycznej Hydrierwerke Pölitz, ważną dla przemysłu wojennego III Rzeszy.",
+    "src": "https://pl.wikipedia.org/wiki/Police",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Chemia od 1969 roku",
+    "o": "Azotowo-fosforowe zakłady nawozów sztucznych uruchomiono w 1969 roku i dziś działają jako Grupa Azoty Zakłady Chemiczne Police.",
+    "src": "https://pl.wikipedia.org/wiki/Police",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "leaf",
+    "t": "Chmiel z Polic",
+    "o": "Od XVI do XVIII wieku Police słynęły z produkcji i handlu chmielem.",
+    "src": "https://pl.wikipedia.org/wiki/Police",
+    "kat": "gospodarka"
+   }
+  ],
+  "3212042": [
+   {
+    "ic": "heart",
+    "t": "Wielka miłość księcia",
+    "o": "Z pałacem w Przelewicach wiąże się historia wielkiej miłości księcia Augusta Pruskiego do córki berlińskiego kupca, z którą miał siedmioro dzieci.",
+    "src": "https://pl.wikipedia.org/wiki/Przelewice_(powiat_pyrzycki)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "park",
+    "t": "Ogród dendrologiczny",
+    "o": "W 1923 roku ostatni właściciel założył w Przelewicach ogród dendrologiczny na bazie angielskiego parku.",
+    "src": "https://pl.wikipedia.org/wiki/Przelewice_(powiat_pyrzycki)",
+    "kat": "natura"
+   }
+  ],
+  "3214033": [
+   {
+    "ic": "map-pin",
+    "t": "Zmienne nazwy miasta",
+    "o": "Dobrzany nazywały się dawniej Jacobshagen, a po wojnie kolejno Jakubowo i Dobrzanek, zanim utrwaliła się obecna nazwa.",
+    "src": "https://pl.wikipedia.org/wiki/Dobrzany",
+    "kat": "historia"
+   },
+   {
+    "ic": "house",
+    "t": "Domy ryglowe",
+    "o": "W mieście zachowały się liczne ryglowe domy z XVIII i XIX wieku, a muzeum pokazuje pamiątki rodziny Knape.",
+    "src": "https://pl.wikipedia.org/wiki/Dobrzany",
+    "kat": "zabytki"
+   }
+  ],
+  "3263011": [
+   {
+    "ic": "sun",
+    "t": "Najwięcej słońca",
+    "o": "Świnoujście jako najbardziej wysunięte na zachód miasto polskiego wybrzeża ma największą liczbę dni słonecznych w roku.",
+    "src": "https://pl.wikipedia.org/wiki/Świnoujście",
+    "kat": "natura"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Jelonek rogacz",
+    "o": "Na wyspach Świnoujścia żyje jelonek rogacz, największy w Polsce chrząszcz.",
+    "src": "https://pl.wikipedia.org/wiki/Świnoujście",
+    "kat": "natura"
+   },
+   {
+    "ic": "factory",
+    "t": "Fabryka torped",
+    "o": "W lesie koło Ognicy stała fabryka torped okrętowych z własnym torem kolejowym i betonową przystanią.",
+    "src": "https://pl.wikipedia.org/wiki/Świnoujście",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Baza niemieckiej floty",
+    "o": "Świnoujście było największą bazą morską niemieckiej floty na zachodnim Bałtyku, a w 1945 roku połowę mieszkańców stanowili żołnierze.",
+    "src": "https://pl.wikipedia.org/wiki/Świnoujście",
+    "kat": "historia"
+   }
+  ],
+  "3205032": [
+   {
+    "ic": "church",
+    "t": "Studnia św. Ottona",
+    "o": "W gminie stoi kamienna studnia z XII wieku, przy której pomnik upamiętnia chrzest Pomorzan w 1124 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Karnice",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "wind",
+    "t": "Wiatrak holenderski",
+    "o": "W Lędzinie stoi zabytkowy wiatrak holenderski z końca XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Karnice",
+    "kat": "zabytki"
+   }
+  ],
+  "3206083": [
+   {
+    "ic": "buildings",
+    "t": "Jeden z najstarszych ratuszy",
+    "o": "Dawny dom kupiecki pełniący rolę ratusza uchodzi za jeden z najstarszych i najlepiej zachowanych takich zabytków w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Trzcińsko-Zdrój",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "drop",
+    "t": "Nazwa od uzdrowiska",
+    "o": "W XIX wieku założono kąpielisko i zakład leczniczy, do którego przyjeżdżali chorzy z północnej Europy, a miasto dostało człon Zdrój.",
+    "src": "https://pl.wikipedia.org/wiki/Trzcińsko-Zdrój",
+    "kat": "historia"
+   }
+  ],
+  "3201011": [
+   {
+    "ic": "speaker-high",
+    "t": "Czesław Niemen",
+    "o": "W młodości w Białogardzie mieszkał Czesław Niemen.",
+    "src": "https://pl.wikipedia.org/wiki/Białogard",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "barbell",
+    "t": "Medaliści olimpijscy",
+    "o": "Z Białogardu pochodzą m.in. kajakarz Dariusz Białkowski, dwukrotny brązowy medalista olimpijski, i piłkarz Dariusz Szubert, srebrny medalista z 1992 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Białogard",
+    "kat": "sport"
+   },
+   {
+    "ic": "factory",
+    "t": "Elektronika w Białogardzie",
+    "o": "W XX wieku miasto było znaczącym ośrodkiem przemysłu elektronicznego, z filią Rawaru, potem zakładem Unitra-Eltra.",
+    "src": "https://pl.wikipedia.org/wiki/Białogard",
+    "kat": "gospodarka"
+   }
+  ],
+  "3216062": [
+   {
+    "ic": "waves",
+    "t": "Rega dla kajakarzy",
+    "o": "Przez gminę płynie Rega, jedna z dłuższych rzek pobrzeża Bałtyku, dostępna dla kajaków od Świdwina do ujścia.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Świdwin",
+    "kat": "natura"
+   }
+  ],
+  "3217052": [
+   {
+    "ic": "map-trifold",
+    "t": "Największa gmina wiejska",
+    "o": "Gmina wiejska Wałcz jest drugą co do powierzchni gminą w Polsce, po Piszu, i największą gminą wiejską.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Wałcz",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wieś Szwecja",
+    "o": "Wieś Szwecja prawdopodobnie wzięła nazwę od sympatii politycznych wojewody Hieronima Gostomskiego, zwolennika szwedzkiego kandydata do tronu.",
+    "src": "https://pl.wikipedia.org/wiki/Szwecja_(województwo_zachodniopomorskie)",
+    "kat": "legenda"
+   }
+  ],
+  "3206053": [
+   {
+    "ic": "sparkle",
+    "t": "Ozdoby sprzed 3500 lat",
+    "o": "Na początku XX wieku w Mieszkowicach znaleziono zestaw kobiecych ozdób z około 1500 roku p.n.e.",
+    "src": "https://pl.wikipedia.org/wiki/Mieszkowice",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Mury z głazów",
+    "o": "Średniowieczne mury miejskie z głazów narzutowych mają 1,5 km długości, a Baszta Prochowa pochodzi z XV wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Mieszkowice",
+    "kat": "zabytki"
+   }
+  ],
+  "3206063": [
+   {
+    "ic": "paw-print",
+    "t": "Wielki Rak",
+    "o": "W Moryniu stoi fontanna Wielkiego Raka, nawiązująca do legendy o zwierzęciu żyjącym w pobliskim jeziorze.",
+    "src": "https://pl.wikipedia.org/wiki/Moryń",
+    "kat": "legenda"
+   },
+   {
+    "ic": "book-open",
+    "t": "Pan Samochodzik w Moryniu",
+    "o": "Zbigniew Nienacki umieścił w Moryniu część akcji Księgi strachów z cyklu o Panu Samochodziku.",
+    "src": "https://pl.wikipedia.org/wiki/Moryń",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pełny wieniec murów",
+    "o": "W Moryniu zachował się pełny wieniec granitowych murów miejskich z początków XV wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Moryń",
+    "kat": "zabytki"
+   }
+  ],
+  "3209082": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałace w Strzekęcinie",
+    "o": "W Strzekęcinie stoją dwa pałace, Bursztynowy z lat 1899-1901 stylizowany na zamek oraz Biały z 1921 roku, zbudowany jako prezent ślubny.",
+    "src": "https://pl.wikipedia.org/wiki/Strzekęcino",
+    "kat": "zabytki"
+   }
+  ],
+  "3211033": [
+   {
+    "ic": "flame",
+    "t": "Szwedzkie Warpno",
+    "o": "Po wojnie trzydziestoletniej miasto należało do Szwecji aż do 1720 roku, a Szwedzi planowali tu wielką twierdzę.",
+    "src": "https://pl.wikipedia.org/wiki/Nowe_Warpno",
+    "kat": "historia"
+   },
+   {
+    "ic": "waves",
+    "t": "Pierwsza bitwa pruskiej floty",
+    "o": "10 września 1759 roku na Zalewie Szczecińskim koło Nowego Warpna stoczono pierwszą bitwę morską w historii pruskiej floty.",
+    "src": "https://pl.wikipedia.org/wiki/Nowe_Warpno",
+    "kat": "historia"
+   }
+  ],
+  "3214113": [
+   {
+    "ic": "sparkle",
+    "t": "Osadnicy z Bornholmu",
+    "o": "Koło Suchania odkryto w 2006 roku osadę z ziemiankami, założoną około V wieku przez przybyszów z wyspy Bornholm.",
+    "src": "https://pl.wikipedia.org/wiki/Suchań",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Siedziba komtura joannitów",
+    "o": "W 1312 roku zamek w Suchaniu stał się siedzibą komtura joannitów.",
+    "src": "https://pl.wikipedia.org/wiki/Suchań",
+    "kat": "historia"
+   }
+  ],
+  "3207023": [
+   {
+    "ic": "castle-turret",
+    "t": "Biskup w zamku",
+    "o": "W 1304 roku biskup kamieński kupił zamek golczewski za 1200 marek i jako pierwszy biskup zamieszkał w Golczewie.",
+    "src": "https://pl.wikipedia.org/wiki/Golczewo",
+    "kat": "historia"
+   },
+   {
+    "ic": "waves",
+    "t": "Łodzie dla rybaków",
+    "o": "W XIX wieku rzemieślnicy z Golczewa budowali łodzie dla rybaków znad Zalewu Szczecińskiego i Dziwny.",
+    "src": "https://pl.wikipedia.org/wiki/Golczewo",
+    "kat": "gospodarka"
+   }
+  ],
+  "3217033": [
+   {
+    "ic": "users",
+    "t": "Największa gmina żydowska",
+    "o": "W dawnym Frydlądzie Żydzi stanowili ponad połowę ludności, a ich gmina była największa na Pomorzu Zachodnim.",
+    "src": "https://pl.wikipedia.org/wiki/Mirosławiec",
+    "kat": "historia"
+   },
+   {
+    "ic": "shovel",
+    "t": "Muzeum Wału Pomorskiego",
+    "o": "W Mirosławcu działa Muzeum Walk o Wał Pomorski, a na kamienicy namalowano mural z mapą Wału.",
+    "src": "https://pl.wikipedia.org/wiki/Mirosławiec",
+    "kat": "kultura"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Baza lotnicza",
+    "o": "Około 5 km na północ od miasta działa wojskowa 12 Baza Lotnicza.",
+    "src": "https://pl.wikipedia.org/wiki/Mirosławiec",
+    "kat": "transport"
+   }
+  ],
+  "3208022": [
+   {
+    "ic": "train",
+    "t": "Kolejka do Włościborza",
+    "o": "W gminie jeździła kolej wąskotorowa z Karlina do Włościborza, otwarta w 1915 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Dygowo",
+    "kat": "transport"
+   }
+  ],
+  "3208072": [
+   {
+    "ic": "tree",
+    "t": "Dęby Bolesław i Warcisław",
+    "o": "W gminie rosną pomnikowe dęby: Bolesław liczy około 800 lat, a Warcisław około 640.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Ustronie_Morskie",
+    "kat": "natura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Księżniczka z Bagicza",
+    "o": "W klifie koło Bagicza w 1899 roku odkryto w dębowym pniu szkielet kobiety z II lub III wieku z biżuterią, zwanej księżniczką.",
+    "src": "https://pl.wikipedia.org/wiki/Bagicz",
+    "kat": "historia"
+   }
+  ],
+  "3209073": [
+   {
+    "ic": "factory",
+    "t": "Miasto zapałek",
+    "o": "Zakłady Przemysłu Zapałczanego Polmatch w Sianowie zlikwidowano dopiero w 2007 roku, a zapałki były dawniej głównym towarem eksportowym.",
+    "src": "https://pl.wikipedia.org/wiki/Sianów",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Książę pojmany w zamku",
+    "o": "W 1480 roku podczas pobytu w sianowskim zamku książę Bogusław X został pojmany przez zbuntowanych mieszczan z Koszalina.",
+    "src": "https://pl.wikipedia.org/wiki/Sianów",
+    "kat": "historia"
+   }
+  ],
+  "3201033": [
+   {
+    "ic": "flame",
+    "t": "Płonąca ropa",
+    "o": "Na przełomie lat 1980 i 1981 w podkarlińskich Krzywopłotach podczas wierceń doszło do wybuchu i zapłonu ropy naftowej.",
+    "src": "https://pl.wikipedia.org/wiki/Karlino",
+    "kat": "historia"
+   },
+   {
+    "ic": "car",
+    "t": "Rajd Monte Karlino",
+    "o": "Rajd Monte Karlino organizowany od 1971 roku to najstarsza impreza rajdowa w regionie.",
+    "src": "https://pl.wikipedia.org/wiki/Karlino",
+    "kat": "sport"
+   },
+   {
+    "ic": "buildings",
+    "t": "Ratusz spłonął na urodziny cesarza",
+    "o": "Poprzedni ratusz spłonął 27 stycznia 1907 roku podczas obchodów urodzin cesarza Wilhelma II.",
+    "src": "https://pl.wikipedia.org/wiki/Karlino",
+    "kat": "historia"
+   }
   ]
  }
 }
