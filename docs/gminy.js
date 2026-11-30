@@ -107,7 +107,7 @@
     const [photos, wiki] = W ? await Promise.all([W.loadPhotos(g.k).catch(() => []), W.load(g.k).catch(() => null)]) : [[], null];
     const el = $("#gminaStory"); if (!el || selected !== g || category !== "O gminie") return;
     const facts = storyFacts?.gminy?.[g.k] || [], cap = p => p.f.replace(/\.[^.]+$/, "").replace(/_/g, " ");
-    const wikiTitle = u => { try { return decodeURIComponent(new URL(u).pathname.split("/").pop()).replace(/_/g, " "); } catch { return "Wikipedia"; } };
+    const wikiTitle = u => { try { const a = new URL(u); return a.hostname.endsWith("wikipedia.org") ? decodeURIComponent(a.pathname.split("/").pop()).replace(/_/g, " ") : a.hostname.replace(/^www\./, ""); } catch { return "Wikipedia"; } };
     const fact = (f, n, h) => `<article class="gs-fact gs-rv" style="--h:${h};--d:${(n % 4) * 70}ms"><span class="gs-ic">${Icons.svg(f.ic || "sparkle")}</span><div><h3>${esc(f.t)}</h3><p>${esc(f.o || "")}</p>${f.src ? `<a class="gs-src" href="${esc(f.src)}" target="_blank" rel="noopener">${Icons.svg("book-open")}${esc(wikiTitle(f.src))}</a>` : ""}</div></article>`;
     const photo = i => `<button type="button" class="gs-photo gs-rv" data-photo="${i}" aria-label="Powiększ zdjęcie: ${esc(cap(photos[i]))}"><img src="${esc(photos[i].t)}" alt="${esc(cap(photos[i]))}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(cap(photos[i]))}</span></button>`;
     const plural = (k, a, b, c) => k === 1 ? a : k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20) ? b : c;
