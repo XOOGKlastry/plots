@@ -32562,6 +32562,676 @@
     "src": "https://pl.wikipedia.org/wiki/Wysin",
     "kat": "zabytki"
    }
+  ],
+  "2201023": [
+   {
+    "ic": "train",
+    "t": "Kratownica z Szczecina w Bytowie",
+    "o": "Przedwojenny wiadukt nad torami w Bytowie uszkodzono w czasie wojny. Zastąpiono go przęsłem przewiezionym ze Szczecina, gdzie zburzono podobny Most Kłodny.",
+    "src": "https://pl.wikipedia.org/wiki/Bytów",
+    "kat": "transport"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Mecz z Wisłą na 5000 widzów",
+    "o": "W 2009 roku na stadionie Bytovii II z rozkładanymi trybunami mecz Pucharu Polski z Wisłą Kraków obejrzało 5000 osób, choć stadion ma około 2000 miejsc.",
+    "src": "https://pl.wikipedia.org/wiki/Bytów",
+    "kat": "sport"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Krzyżacki zamek nad rzeką Borują",
+    "o": "Zamek w Bytowie wznieśli Krzyżacy, a w 1409 roku zdobyły go wojska polskie. Dziś mieści się w nim Muzeum Zachodniokaszubskie.",
+    "src": "https://pl.wikipedia.org/wiki/Bytów",
+    "kat": "zabytki"
+   }
+  ],
+  "2215021": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Lotnisko z różowego marmuru",
+    "o": "W Rumi-Zagórzu od 1935 roku działał Port Lotniczy Gdynia. Dworzec wyłożono różowym marmurem, a samoloty LOT latały stąd m.in. do Rzymu, Budapesztu i Kopenhagi.",
+    "src": "https://pl.wikipedia.org/wiki/Rumia",
+    "kat": "transport"
+   },
+   {
+    "ic": "users",
+    "t": "Największe miasto bez powiatu",
+    "o": "Rumia z ponad 54 tys. mieszkańców jest największym polskim miastem, które nie jest siedzibą powiatu.",
+    "src": "https://pl.wikipedia.org/wiki/Rumia",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "leaf",
+    "t": "Kurort Zagórze sprzed stu lat",
+    "o": "Po otwarciu linii kolejowej Zagórze i Szmelta zmieniły się w kurort Luftkurort Sagorsch, z hotelami, pensjonatami i leśną restauracją.",
+    "src": "https://pl.wikipedia.org/wiki/Rumia",
+    "kat": "historia"
+   }
+  ],
+  "2216053": [
+   {
+    "ic": "castle-turret",
+    "t": "Letnia rezydencja wielkiego mistrza",
+    "o": "Krzyżacki zamek w Sztumie był siedzibą wójta, a także letnią rezydencją wielkiego mistrza zakonu. Dziś jest oddziałem Muzeum Zamkowego w Malborku.",
+    "src": "https://pl.wikipedia.org/wiki/Sztum",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Przegląd Sztuki Więziennej",
+    "o": "W Sztumie co roku odbywa się Międzynarodowy i Ogólnopolski Przegląd Sztuki Więziennej. Wystawiane są prace i spektakle osadzonych.",
+    "src": "https://pl.wikipedia.org/wiki/Sztum",
+    "kat": "kultura"
+   },
+   {
+    "ic": "car",
+    "t": "Zlot miłośników Garbusów",
+    "o": "W Sztumie organizowany jest Międzynarodowy Zlot Miłośników VW Garbusa, który przyciąga uczestników z Polski i zagranicy.",
+    "src": "https://pl.wikipedia.org/wiki/Sztum",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Wodny Zamek w Białej Górze",
+    "o": "Śluza na Nogacie w Białej Górze nazywana jest Wodnym Zamkiem, bo wieńczą ją neogotyckie wieże. Do 1939 roku przebiegała tu granica Wolnego Miasta Gdańska i Niemiec.",
+    "src": "https://pl.wikipedia.org/wiki/Biała_Góra_(województwo_pomorskie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "waves",
+    "t": "Wieś o nazwie Piekło",
+    "o": "Nazwa wsi Piekło może pochodzić od częstych powodzi albo od flisaków, którzy nazywali tak to miejsce z powodu trudnego przepływu i licznych wirów.",
+    "src": "https://pl.wikipedia.org/wiki/Piekło_(województwo_pomorskie)",
+    "kat": "legenda"
+   }
+  ],
+  "2215011": [
+   {
+    "ic": "lightning",
+    "t": "Osiedle dla elektrowni, której nie ma",
+    "o": "Gwałtowny rozwój Redy pod koniec XX wieku wiązał się z budową osiedla dla pracowników Elektrowni Jądrowej w Żarnowcu, budowanej w latach 1982-1990.",
+    "src": "https://pl.wikipedia.org/wiki/Reda_(miasto)",
+    "kat": "gospodarka"
+   }
+  ],
+  "2202023": [
+   {
+    "ic": "book-open",
+    "t": "Strajk dzieci przeciw niemieckiemu",
+    "o": "Zimą 1906 i 1907 dzieci w Brusach strajkowały przeciwko nauce religii po niemiecku. Strajk był częścią akcji, która objęła ponad 460 szkół w Prusach Zachodnich.",
+    "src": "https://pl.wikipedia.org/wiki/Brusy",
+    "kat": "historia"
+   }
+  ],
+  "2210052": [
+   {
+    "ic": "flame",
+    "t": "Najdłużej działający obóz poza Niemcami",
+    "o": "W Sztutowie od 2 września 1939 do 9 maja 1945 działał niemiecki obóz Stutthof, przez który przeszło około 110 tysięcy więźniów z 28 państw.",
+    "src": "https://pl.wikipedia.org/wiki/Stutthof_(KL)",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Jedna z największych kolonii kormoranów",
+    "o": "W rezerwacie w Kątach Rybackich na Mierzei Wiślanej gnieździ się jedna z największych w Europie kolonii lęgowych kormorana czarnego.",
+    "src": "https://pl.wikipedia.org/wiki/Kąty_Rybackie",
+    "kat": "natura"
+   }
+  ],
+  "2209062": [
+   {
+    "ic": "heart",
+    "t": "Tu urodziła się błogosławiona Dorota",
+    "o": "W Mątowach Wielkich w 1347 roku przyszła na świat błogosławiona Dorota z Mątowów. W gotyckim kościele zachowała się chrzcielnica, w której ją ochrzczono.",
+    "src": "https://pl.wikipedia.org/wiki/Mątowy_Wielkie",
+    "kat": "ludzie"
+   }
+  ],
+  "2210032": [
+   {
+    "ic": "church",
+    "t": "Jedyny drewniany kościół na Żuławach",
+    "o": "W Palczewie stoi drewniany kościół z 1712 roku, uważany za jedyny drewniany kościół na Żuławach.",
+    "src": "https://pl.wikipedia.org/wiki/Palczewo_(województwo_pomorskie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "wind",
+    "t": "Wiatrak holender nad Wisłą",
+    "o": "Palczewski wiatrak typu holender z przełomu XVIII i XIX wieku jest wpisany do rejestru zabytków. Uznano go za zabytek techniki jeszcze przed II wojną światową.",
+    "src": "https://pl.wikipedia.org/wiki/Palczewo_(województwo_pomorskie)",
+    "kat": "zabytki"
+   }
+  ],
+  "2207032": [
+   {
+    "ic": "train",
+    "t": "Most z Korzeniewa pojechał do Torunia",
+    "o": "W Korzeniewie w latach 1905-1909 zbudowano most przez Wisłę. Po latach rozebrano go, a konstrukcję wykorzystano przy mostach w Toruniu i Koninie.",
+    "src": "https://pl.wikipedia.org/wiki/Korzeniewo_(województwo_pomorskie)",
+    "kat": "transport"
+   },
+   {
+    "ic": "waves",
+    "t": "Wisła jako granica w Korzeniewie",
+    "o": "Po plebiscycie w 1920 roku Korzeniewo zostało w Niemczech, a granica biegła wschodnim brzegiem Wisły. Port rzeczny oddano polskiemu zarządowi dróg wodnych jako tranzytowy.",
+    "src": "https://pl.wikipedia.org/wiki/Korzeniewo_(województwo_pomorskie)",
+    "kat": "historia"
+   }
+  ],
+  "2216022": [
+   {
+    "ic": "users",
+    "t": "Tu urodził się twórca Unii lubelskiej",
+    "o": "W zamku w Stążkach urodził się Jan Kostka ze Sztemberku, sekretarz Zygmunta Augusta i jeden z twórców Unii lubelskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Stążki_(powiat_sztumski)",
+    "kat": "ludzie"
+   }
+  ],
+  "2206072": [
+   {
+    "ic": "speaker-high",
+    "t": "Muzeum Hymnu Narodowego we dworze",
+    "o": "W będomińskim dworku z XVIII wieku, należącym kiedyś do Józefa Wybickiego, mieści się Muzeum Hymnu Narodowego.",
+    "src": "https://pl.wikipedia.org/wiki/Będomin",
+    "kat": "kultura"
+   },
+   {
+    "ic": "tree",
+    "t": "Dąb Wybickiego, Drzewo Roku 2013",
+    "o": "Przy muzeum w Będominie rośnie około 400-letni dąb szypułkowy zwany Dębem Wybickiego. W 2013 roku wygrał konkurs Drzewo Roku.",
+    "src": "https://pl.wikipedia.org/wiki/Będomin",
+    "kat": "natura"
+   }
+  ],
+  "2201012": [
+   {
+    "ic": "leaf",
+    "t": "Rezerwat grodziska bez grodziska",
+    "o": "Rezerwat Grodzisko Borzytuchom wziął nazwę od rzekomego grodu, ale badania archeologiczne go nie potwierdziły. Chroni za to Jezioro Diabelskie, jezioro lobeliowe.",
+    "src": "https://pl.wikipedia.org/wiki/Grodzisko_Borzytuchom",
+    "kat": "natura"
+   }
+  ],
+  "2216013": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac, w którym polował cesarz",
+    "o": "W Prakwicach stał barokowy pałac myśliwski, w którym w latach 1884-1906 często gościł na polowaniach cesarz Wilhelm II. W parku zostały głazy z wykutymi sukcesami myśliwskimi właściciela.",
+    "src": "https://pl.wikipedia.org/wiki/Prakwice",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "tree",
+    "t": "Buk, pod którym żegnano rekrutów",
+    "o": "W 1813 roku pastor Hartwich żegnał pod bukiem na Lisiej Górze w Jasnej dwóch synów idących na wojnę z Napoleonem. Od tego czasu panny żegnały tu chłopców idących do wojska.",
+    "src": "https://pl.wikipedia.org/wiki/Jasna_(wieś)",
+    "kat": "legenda"
+   }
+  ],
+  "2212102": [
+   {
+    "ic": "church",
+    "t": "Ostatnie kazanie po słowińsku",
+    "o": "W Rowach w 1799 roku po raz ostatni wygłoszono kazanie w języku słowińskim. Wieś była zamieszkana wyłącznie przez ludność słowińską.",
+    "src": "https://pl.wikipedia.org/wiki/Rowy_(województwo_pomorskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Mistrzostwa świata w szachach w Rowach",
+    "o": "W dniach 10-24 września 2000 roku w nadmorskich Rowach odbyły się mistrzostwa świata seniorów w szachach.",
+    "src": "https://pl.wikipedia.org/wiki/Rowy_(województwo_pomorskie)",
+    "kat": "sport"
+   }
+  ],
+  "2212032": [
+   {
+    "ic": "car",
+    "t": "Montownia białoruskich ciężarówek",
+    "o": "Od 1998 roku w Dębnicy Kaszubskiej działała montownia białoruskich ciężarówek MAZ.",
+    "src": "https://pl.wikipedia.org/wiki/Dębnica_Kaszubska",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "church",
+    "t": "Ostatnie nabożeństwo po kaszubsku",
+    "o": "W kościele w Motarzynie w 1799 roku odbyło się ostatnie nabożeństwo dla Kaszubów w ich języku. Wieś zachowała kaszubski charakter jeszcze do około 1860 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Motarzyno",
+    "kat": "historia"
+   }
+  ],
+  "2201102": [
+   {
+    "ic": "shovel",
+    "t": "Cmentarzysko kultury pomorskiej",
+    "o": "W Trzebiatkowej odkryto jedno z najwspanialszych cmentarzysk kultury pomorskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Trzebiatkowa",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Opozycjonista z Tuchomia",
+    "o": "W Tuchomiu w 1956 roku urodził się Ludwik Prądzyński, polski związkowiec i działacz opozycji demokratycznej w okresie PRL.",
+    "src": "https://pl.wikipedia.org/wiki/Tuchomie",
+    "kat": "ludzie"
+   }
+  ],
+  "2204082": [
+   {
+    "ic": "sparkle",
+    "t": "Trąbki w Trąbkach",
+    "o": "Od 2005 roku w Trąbkach Wielkich odbywa się impreza połączona z biciem rekordu Polski w liczbie osób grających jednocześnie na trąbce.",
+    "src": "https://pl.wikipedia.org/wiki/Trąbki_Wielkie",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek rozebrany, by nie było załogi",
+    "o": "Krzyżacki zamek w Sobowidzu rozebrano w 1459 roku z decyzji Gdańska. Miasto, które trzymało go w zastawie, nie chciało tam stałej polskiej załogi.",
+    "src": "https://pl.wikipedia.org/wiki/Sobowidz",
+    "kat": "zabytki"
+   }
+  ],
+  "2211023": [
+   {
+    "ic": "sparkle",
+    "t": "Kurort Jurata z bursztynowej legendy",
+    "o": "Jurata wzięła nazwę od bohaterki litewskiej opowieści o władczyni Bałtyku mieszkającej w bursztynowym pałacu. W latach 30. powstał tu modernistyczny kurort projektowany przez Biuro Zabudowy Wybrzeża.",
+    "src": "https://pl.wikipedia.org/wiki/Jurata_(osada)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "heart",
+    "t": "Kuźnica, czyli Miejsce Pocałunku",
+    "o": "Według kaszubskiego podania dawna nazwa Kuźnicy, Kùsfeld, oznaczała Miejsce Pocałunku, bo morze i zatoka dotykają się tu na wąskiej Mierzei Helskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Kuźnica_(województwo_pomorskie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "MiG-21 między domami na Syberii",
+    "o": "W 1999 roku wojskowy MiG-21 przeleciał nisko między dwoma budynkami osiedla Syberia w Kuźnicy i spadł do zatoki.",
+    "src": "https://pl.wikipedia.org/wiki/Syberia_(Kuźnica)",
+    "kat": "transport"
+   },
+   {
+    "ic": "money",
+    "t": "Pieniądz lokalny „3 merki”",
+    "o": "Od 2006 roku latem w gminie Jastarnia turyści mogą kupić żeton „3 merki”, wart 3 złote, wymieniany na towary i usługi w gminie. Żetony bije Mennica Polska.",
+    "src": "https://pl.wikipedia.org/wiki/Jastarnia",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "house",
+    "t": "Chata zbudowana z części wraków",
+    "o": "Zabytkowa chata rybacka z 1881 roku w Jastarni została zbudowana z wykorzystaniem części statków i okrętów wyrzuconych przez morze.",
+    "src": "https://pl.wikipedia.org/wiki/Jastarnia",
+    "kat": "zabytki"
+   }
+  ],
+  "2202052": [
+   {
+    "ic": "users",
+    "t": "Kaszub w armii Konfederacji",
+    "o": "Z Żychc pochodził Heros von Borcke, pruski rotmistrz kawalerii i podpułkownik Armii Stanów Skonfederowanych w amerykańskiej wojnie secesyjnej.",
+    "src": "https://pl.wikipedia.org/wiki/Żychce_(wieś)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Droga do Chojnic przez Niemcy",
+    "o": "Po 1920 roku nowa granica sprawiła, że droga z Konarzyn do Chojnic przez 5 kilometrów biegła przez terytorium Niemiec.",
+    "src": "https://pl.wikipedia.org/wiki/Konarzyny_(powiat_chojnicki)",
+    "kat": "historia"
+   }
+  ],
+  "2204042": [
+   {
+    "ic": "church",
+    "t": "Z Rusocina do Kartuz",
+    "o": "Jan z Rusocina sprowadził do Polski zakonników z Pragi i w 1380 roku założył w Kartuzach klasztor, od którego miasto wzięło nazwę.",
+    "src": "https://pl.wikipedia.org/wiki/Rusocin_(województwo_pomorskie)",
+    "kat": "historia"
+   }
+  ],
+  "2203023": [
+   {
+    "ic": "flame",
+    "t": "Bitwa pod Czarnem w 1627 roku",
+    "o": "W kwietniu 1627 roku wojska hetmana Koniecpolskiego odbiły Czarne od Szwedów. Walki o miasto trwały od 12 do 18 kwietnia i zakończyły się polskim zwycięstwem.",
+    "src": "https://pl.wikipedia.org/wiki/Czarne",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Stalag II B i więzienie w Czarnem",
+    "o": "Niemcy zbudowali przy poligonie obóz jeniecki Stalag II B Hammerstein. Dziś na jego terenie działa jedno z większych więzień w kraju.",
+    "src": "https://pl.wikipedia.org/wiki/Czarne",
+    "kat": "historia"
+   }
+  ],
+  "2205023": [
+   {
+    "ic": "church",
+    "t": "Dach kolegiaty jak wieko trumny",
+    "o": "Gotycka kolegiata zakonu kartuzów w Kartuzach ma dach przypominający wieko trumny. Od kartuskiego klasztoru miasto wzięło nazwę.",
+    "src": "https://pl.wikipedia.org/wiki/Kartuzy",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wieś, która miała starostę i rynek",
+    "o": "W latach 1473-1772 Mirachowo było siedzibą polskiego starosty i miejscem lokalnych sejmików. Powstał tu rynek z kamieniczkami, choć dziś to wieś.",
+    "src": "https://pl.wikipedia.org/wiki/Mirachowo_(wieś)",
+    "kat": "historia"
+   }
+  ],
+  "2206062": [
+   {
+    "ic": "tree",
+    "t": "Orzeł z drzew widoczny z samolotów",
+    "o": "Po nawałnicy w 2017 roku w lasach koło Lipusza w 2018 roku zasadzono 10 hektarów drzew tak, by utworzyły godło Polski widoczne z samolotów. Sadziło około 3 tys. harcerzy i wolontariuszy.",
+    "src": "https://pl.wikipedia.org/wiki/Lipusz",
+    "kat": "natura"
+   }
+  ],
+  "2215052": [
+   {
+    "ic": "soccer-ball",
+    "t": "Hiszpanie w Gniewinie na Euro 2012",
+    "o": "W czerwcu 2012 roku, podczas mistrzostw Europy w piłce nożnej, w ośrodku w Gniewinie zamieszkała reprezentacja Hiszpanii.",
+    "src": "https://pl.wikipedia.org/wiki/Gniewino",
+    "kat": "sport"
+   },
+   {
+    "ic": "mountains",
+    "t": "Wieża z 212 schodami nad Żarnowcem",
+    "o": "Wieża widokowa Kaszubskie Oko w Strzebielinku stoi na wzgórzu nad zbiornikiem elektrowni szczytowo-pompowej Żarnowiec. Ma 44 m wysokości i 212 schodów.",
+    "src": "https://pl.wikipedia.org/wiki/Kaszubskie_Oko",
+    "kat": "natura"
+   }
+  ],
+  "2215031": [
+   {
+    "ic": "church",
+    "t": "Duchowa stolica Kaszub",
+    "o": "Wejherowo bywa nazywane duchową stolicą Kaszub. Kalwarię Wejherowską zbudowano w latach 1649-1655 z fundacji założyciela miasta Jakuba Wejhera i jego krewnych.",
+    "src": "https://pl.wikipedia.org/wiki/Wejherowo",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto Wejhera, potem Sobieskiego",
+    "o": "Wejherowo założył w 1643 roku wojewoda Jakub Wejher, a w 1685 roku miasto stało się własnością Jana III Sobieskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Wejherowo",
+    "kat": "historia"
+   },
+   {
+    "ic": "book-open",
+    "t": "Stolica Kaszub według słownika z 1880 roku",
+    "o": "Wydany w 1880 roku Słownik geograficzny Królestwa Polskiego uznał Wejherowo za stolicę Kaszub.",
+    "src": "https://pl.wikipedia.org/wiki/Wejherowo",
+    "kat": "historia"
+   }
+  ],
+  "2215102": [
+   {
+    "ic": "flame",
+    "t": "Piaśnica, pomorski Katyń",
+    "o": "W lasach piaśnickich koło Wejherowa od października 1939 do kwietnia 1940 roku Niemcy zamordowali od 12 do 14 tysięcy ludzi. To największe po Stutthofie miejsce kaźni ludności polskiej na Pomorzu.",
+    "src": "https://pl.wikipedia.org/wiki/Zbrodnia_w_Piaśnicy",
+    "kat": "historia"
+   }
+  ],
+  "2211052": [
+   {
+    "ic": "lightning",
+    "t": "Świecąca woda w zatoce",
+    "o": "Od 1997 roku w sierpniowe noce w małej zatoce w Rewie można obserwować bioluminescencję. Ruch ryb lub przedmiotów zostawia w wodzie smugi turkusowego światła.",
+    "src": "https://pl.wikipedia.org/wiki/Rewa_(Polska)",
+    "kat": "natura"
+   },
+   {
+    "ic": "waves",
+    "t": "Dziesięć szkut z biało-czerwonymi banderami",
+    "o": "10 lutego 1920 roku w dniu zaślubin Polski z morzem w Rewie na dziesięciu szkutach podniesiono polskie bandery. Ta flota była zalążkiem Polskiej Marynarki Handlowej.",
+    "src": "https://pl.wikipedia.org/wiki/Rewa_(Polska)",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Pierwszy wójt Gdyni z Dębogórza",
+    "o": "W Dębogórzu urodził się w 1872 roku Jan Radtke, pierwszy wójt Gdyni po odzyskaniu przez Polskę niepodległości.",
+    "src": "https://pl.wikipedia.org/wiki/Dębogórze_(wieś)",
+    "kat": "ludzie"
+   }
+  ],
+  "2212092": [
+   {
+    "ic": "mountains",
+    "t": "Rowokół, wzgórze legend",
+    "o": "Na wzgórzu Rowokół od XII do XVI wieku stało sanktuarium. Z miejscem wiążą się legendy o zatopionych dzwonach, gorejących pieniądzach i skarbie Bandemerów.",
+    "src": "https://pl.wikipedia.org/wiki/Rowokół",
+    "kat": "legenda"
+   },
+   {
+    "ic": "flame",
+    "t": "Ogniska na wzgórzu dla żeglarzy",
+    "o": "Rowokół jest widoczny z morza i oznaczony na najstarszych mapach morskich. Palone na szczycie ogniska ułatwiały nocną żeglugę.",
+    "src": "https://pl.wikipedia.org/wiki/Rowokół",
+    "kat": "transport"
+   },
+   {
+    "ic": "house",
+    "t": "Skansen Słowińców w Klukach",
+    "o": "W Klukach działa Muzeum Wsi Słowińskiej, skansen kultury Słowińców, od 1963 roku. Co maja odbywa się tu Czarne Wesele nawiązujące do wspólnego kopania torfu.",
+    "src": "https://pl.wikipedia.org/wiki/Muzeum_Wsi_Słowińskiej",
+    "kat": "kultura"
+   },
+   {
+    "ic": "lightning",
+    "t": "Latarnia z cegłą wożoną barkami",
+    "o": "Latarnię w Czołpinie na wysokiej wydmie budowano trzy lata od 1872 roku. Cały materiał dowożono drogą morską barkami, a prace zakończono 15 stycznia 1875 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Latarnia_Morska_Czołpino",
+    "kat": "zabytki"
+   }
+  ],
+  "2213093": [
+   {
+    "ic": "church",
+    "t": "Zbór zbudowany w jedną noc",
+    "o": "W nocy z 14 na 15 września 1741 roku w Skarszewach w ciągu 24 godzin rozebrano stary zbór luterański i postawiono nowy. Elementy przywieziono potajemnie z Gdańska na 131 wozach.",
+    "src": "https://pl.wikipedia.org/wiki/Skarszewy",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Herb z głową Jana Chrzciciela",
+    "o": "Herb Skarszew przedstawia głowę Jana Chrzciciela, patrona joannitów, którzy założyli miasto około 1320 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Skarszewy",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Gród, którego nigdy nie było",
+    "o": "Wiadomości o grodzie Reueninov na skarszewskim wzgórzu zamkowym okazały się wymysłem. Joannici dostali w 1198 roku wieś, a miasto lokowano dopiero około 1320 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Skarszewy",
+    "kat": "legenda"
+   }
+  ],
+  "2203072": [
+   {
+    "ic": "tree",
+    "t": "Jedno z największych stanowisk cisa",
+    "o": "W rezerwacie Cisy w Czarnem w gminie Rzeczenica rośnie jedno z największych w Polsce skupisk cisa pospolitego. Wiek drzewostanu dochodzi do 300 lat.",
+    "src": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Cisy_w_Czarnem",
+    "kat": "natura"
+   }
+  ],
+  "2204052": [
+   {
+    "ic": "speaker-high",
+    "t": "Korzenie Rocka nad jeziorem",
+    "o": "Nad jeziorem w Przywidzu stoi Bulwar Zespołu Czerwone Gitary z pomnikiem Korzenie Rocka. Co roku upamiętnia się tu kolejne zespoły polskiej estrady.",
+    "src": "https://pl.wikipedia.org/wiki/Przywidz_(województwo_pomorskie)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "tree",
+    "t": "Rezerwat na wyspie jeziora",
+    "o": "W Jeziorze Przywidzkim Wielkim leży wyspa objęta rezerwatem. Rosną na niej bukowo-dębowy las, a niektóre drzewa mają ponad 180 lat.",
+    "src": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Wyspa_na_Jeziorze_Przywidz",
+    "kat": "natura"
+   }
+  ],
+  "2204062": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac według planów Schinkla",
+    "o": "W Ulkowach stał pałac zbudowany według planów wybitnego berlińskiego architekta Karla Friedricha Schinkla dla gdańskiego kupca i senatora. Do dziś nie przetrwał, został tylko park.",
+    "src": "https://pl.wikipedia.org/wiki/Ulkowy",
+    "kat": "zabytki"
+   }
+  ],
+  "2208052": [
+   {
+    "ic": "waves",
+    "t": "Sztorm 1497 roku i nowy pałac",
+    "o": "Po silnym sztormie z 15 września 1497 roku fala zalewowa zniszczyła w Łebie siedzibę rodu von Wejherów. Ród wzniósł wtedy nowy pałac Neuer Hof, dzisiejszy Nowęcin, dziś hotel.",
+    "src": "https://pl.wikipedia.org/wiki/Pałac_w_Nowęcinie",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Pierwszy w Polsce Sea Park",
+    "o": "W czerwcu 2012 roku w Sarbsku powstał pierwszy w Polsce Sea Park z basenem dla fok i kotików południowoamerykańskich.",
+    "src": "https://pl.wikipedia.org/wiki/Sarbsk",
+    "kat": "gospodarka"
+   }
+  ],
+  "2201052": [
+   {
+    "ic": "map-pin",
+    "t": "Osada Bydgoszcz z czterema mieszkańcami",
+    "o": "W gminie Lipnica leży osada o nazwie Bydgoszcz. W 2007 roku mieszkały w niej cztery osoby.",
+    "src": "https://pl.wikipedia.org/wiki/Bydgoszcz_(województwo_pomorskie)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wieś z przejściem granicznym",
+    "o": "W dwudziestoleciu międzywojennym Wojsk było miejscowością graniczną z oficjalnym przejściem, gdzie robiono kontrolę paszportową i celną. Granica z Niemcami biegła na północ od wsi.",
+    "src": "https://pl.wikipedia.org/wiki/Wojsk",
+    "kat": "historia"
+   }
+  ],
+  "2203062": [
+   {
+    "ic": "paw-print",
+    "t": "Kormorany, które zniszczyły własny las",
+    "o": "W rezerwacie Osiedle Kormoranów w 1969 roku liczono 800 kormoranów i 480 czapli siwych. Ptasie odchody tak zniszczyły las, że kormorany same odleciały, a w 1984 roku już ich nie było.",
+    "src": "https://pl.wikipedia.org/wiki/Osiedle_Kormoranów",
+    "kat": "natura"
+   }
+  ],
+  "2213042": [
+   {
+    "ic": "church",
+    "t": "Kościół z końca XIII wieku",
+    "o": "Kościół św. Wojciecha w Bobowie pochodzi z końca XIII wieku. Był przebudowywany w 1700 roku oraz w latach 1909-1911.",
+    "src": "https://pl.wikipedia.org/wiki/Bobowo",
+    "kat": "zabytki"
+   }
+  ],
+  "2213072": [
+   {
+    "ic": "tree",
+    "t": "Wieś założona przy smolarniach",
+    "o": "Szlachta w Borach Tucholskich zaczęła się w XVIII wieku od pieców smolnych, zwanych smolarniami. To jedyna wieś gminy Osieczna zamieszkana przez Borowiaków Tucholskich.",
+    "src": "https://pl.wikipedia.org/wiki/Szlachta_(województwo_pomorskie)",
+    "kat": "historia"
+   }
+  ],
+  "2206011": [
+   {
+    "ic": "speaker-high",
+    "t": "Jedyne w Polsce Muzeum Akordeonu",
+    "o": "W Kościerzynie działa jedyne w Polsce i jedno z trzech w Europie Muzeum Akordeonu.",
+    "src": "https://pl.wikipedia.org/wiki/Kościerzyna",
+    "kat": "kultura"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Niedźwiedź pod dębem w herbie",
+    "o": "Według legendy niedźwiedź nękał osadników na terenie dzisiejszej Kościerzyny, dopóki nie pokonał go syn kowala. Stąd w herbie miasta niedźwiedź pod dębem.",
+    "src": "https://pl.wikipedia.org/wiki/Kościerzyna",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Dwa sanktuaria w jednej parafii",
+    "o": "Kościerzyna jest jedynym miastem w Europie z dwoma sanktuariami w obrębie jednej parafii.",
+    "src": "https://pl.wikipedia.org/wiki/Kościerzyna",
+    "kat": "zabytki"
+   }
+  ],
+  "2263011": [
+   {
+    "ic": "mask-happy",
+    "t": "Największy na świecie zbiór Witkacego",
+    "o": "Muzeum Pomorza Środkowego w Zamku Książąt Pomorskich w Słupsku ma największy na świecie zbiór prac Witkacego.",
+    "src": "https://pl.wikipedia.org/wiki/Słupsk",
+    "kat": "kultura"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Najstarsza pizzeria w Polsce",
+    "o": "W 1975 roku przy barze mlecznym Poranek w Słupsku otwarto najstarszą w Polsce pizzerię. Działa do dziś i w 2025 roku świętowała 50-lecie.",
+    "src": "https://pl.wikipedia.org/wiki/Słupsk",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "factory",
+    "t": "Najstarszy zachowany budynek przemysłowy",
+    "o": "Młyn Zamkowy w Słupsku jest najstarszym zachowanym budynkiem przemysłowym w Polsce. Dziś mieści wystawę stałą Muzeum Pomorza Środkowego.",
+    "src": "https://pl.wikipedia.org/wiki/Słupsk",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "bus",
+    "t": "Trolejbusy z Kapeny miały jechać do Ustki",
+    "o": "W 1985 roku Słupsk uruchomił trolejbusy, a część wozów zbudowano w lokalnej Kapenie. Sieć miała połączyć Słupsk z Ustką, ale komunikacja działała 14 lat.",
+    "src": "https://pl.wikipedia.org/wiki/Słupsk",
+    "kat": "transport"
+   }
+  ],
+  "2201032": [
+   {
+    "ic": "paw-print",
+    "t": "Rezerwat dla orła bielika",
+    "o": "Rezerwat Gniazda Orła Bielika w gminie Czarna Dąbrówka leży w niedostępnej części Parku Krajobrazowego Dolina Słupi. Chroni starodrzew sosnowy będący ostoją orła bielika.",
+    "src": "https://pl.wikipedia.org/wiki/Gniazda_orła_bielika_(rezerwat_przyrody)",
+    "kat": "natura"
+   }
+  ],
+  "2201092": [
+   {
+    "ic": "castle-turret",
+    "t": "Puttkamerowie w trzech pałacach",
+    "o": "Ród Puttkamerów miał w gminie Trzebielino aż kilka pałaców, w tym neoklasycystyczny z 1810 roku w Trzebielinie, w Cetyniu z 1880 roku i w Poborowie.",
+    "src": "https://pl.wikipedia.org/wiki/Trzebielino",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Puttkamerowie i ich pałace",
+    "o": "Ród Puttkamerów miał pałace w kilku wsiach gminy Trzebielino: neoklasycystyczny z 1810 roku w Trzebielinie, w Cetyniu z 1880 roku oraz w Poborowie.",
+    "src": "https://pl.wikipedia.org/wiki/Trzebielino",
+    "kat": "zabytki"
+   }
   ]
  }
 }
