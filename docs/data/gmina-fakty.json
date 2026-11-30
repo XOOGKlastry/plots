@@ -41479,6 +41479,796 @@
     "src": "https://pl.wikipedia.org/wiki/Milcz",
     "kat": "ludzie"
    }
+  ],
+  "3003011": [
+   {
+    "ic": "map-trifold",
+    "t": "Miasto na siedmiu wzgórzach",
+    "o": "Gniezno, podobnie jak Rzym, zbudowano na siedmiu wzniesieniach. Największe z nich to Wzgórze Lecha z katedrą i dawnym grodem.",
+    "src": "https://pl.wikipedia.org/wiki/Gniezno",
+    "kat": "natura"
+   },
+   {
+    "ic": "poland",
+    "t": "Zjazd z cesarzem i królewska koronacja",
+    "o": "W 1000 roku Bolesław Chrobry gościł w Gnieźnie cesarza Ottona III, wtedy utworzono tu metropolię. W 1025 roku koronowano w mieście Chrobrego na króla.",
+    "src": "https://pl.wikipedia.org/wiki/Gniezno",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Legenda o orlim gnieździe",
+    "o": "Według legendy Lech znalazł w tym miejscu orle gniazdo na wysokim drzewie i postanowił się osiedlić. Stąd miała wziąć się nazwa Gniezno.",
+    "src": "https://pl.wikipedia.org/wiki/Gniezno",
+    "kat": "legenda"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Samolot i lodowiec o nazwie Gniezno",
+    "o": "Na cześć miasta nazwano pierwszy polski ośmioosobowy samolot pasażerski PWS-20 z 1929 roku oraz lodowiec na Antarktydzie.",
+    "src": "https://pl.wikipedia.org/wiki/Gniezno",
+    "kat": "transport"
+   },
+   {
+    "ic": "church",
+    "t": "Drzwi z życiorysem świętego",
+    "o": "W katedrze gnieźnieńskiej zachowały się Drzwi Gnieźnieńskie, na których przedstawiono życiorys św. Wojciecha.",
+    "src": "https://pl.wikipedia.org/wiki/Gniezno",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "books",
+    "t": "Sejm w auli liceum",
+    "o": "29 kwietnia 2000 roku w auli I Liceum Ogólnokształcącego odbyło się wyjazdowe posiedzenie Sejmu RP, pierwsze i jedyne w historii odrodzonej Rzeczypospolitej.",
+    "src": "https://pl.wikipedia.org/wiki/Gniezno",
+    "kat": "historia"
+   }
+  ],
+  "3010043": [
+   {
+    "ic": "factory",
+    "t": "Siedziba kopalni węgla brunatnego",
+    "o": "Po wojnie w okolicy zaczęto wydobywać węgiel brunatny w odkrywkach, a do Kleczewa przeniesiono siedzibę i dyrekcję Kopalni Węgla Brunatnego Konin.",
+    "src": "https://pl.wikipedia.org/wiki/Kleczew",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Potyczka konfederatów barskich",
+    "o": "21 marca 1769 roku w Kleczewie doszło do potyczki wojsk carskich z oddziałem konfederatów barskich dowodzonym przez Ignacego Malczewskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Kleczew",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto bez praw miejskich",
+    "o": "W 1870 roku władze carskie odebrały Kleczewowi prawa miejskie. Przywrócono je dopiero w 1919 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kleczew",
+    "kat": "historia"
+   }
+  ],
+  "3030023": [
+   {
+    "ic": "sparkle",
+    "t": "Pierwszy pomnik Słowackiego",
+    "o": "W parku pałacowym w Miłosławiu stoi pierwszy pomnik Juliusza Słowackiego na ziemiach polskich. Przy jego odsłonięciu w 1899 roku przemawiał Henryk Sienkiewicz.",
+    "src": "https://pl.wikipedia.org/wiki/Miłosław",
+    "kat": "kultura"
+   },
+   {
+    "ic": "flame",
+    "t": "Zwycięska bitwa Wiosny Ludów",
+    "o": "30 kwietnia 1848 roku pod Miłosławiem powstańcy wielkopolscy pokonali wojska pruskie w jednej z bitew Wiosny Ludów.",
+    "src": "https://pl.wikipedia.org/wiki/Miłosław",
+    "kat": "historia"
+   },
+   {
+    "ic": "book-open",
+    "t": "Nagroda Fundacji Kościelskich",
+    "o": "Uroczystość wręczania Nagrody Fundacji im. Kościelskich odbywa się w Miłosławiu przemiennie z Warszawą i Krakowem. Rodzina Kościelskich była właścicielem miasta do 1939 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Miłosław",
+    "kat": "kultura"
+   },
+   {
+    "ic": "tree",
+    "t": "Drzewa w parku pałacowym",
+    "o": "W parku przy pałacu rosną pomnikowe drzewa, m.in. miłorząb dwuklapowy, a wśród zieleni biegną kanały i mostki.",
+    "src": "https://pl.wikipedia.org/wiki/Miłosław",
+    "kat": "natura"
+   }
+  ],
+  "3029033": [
+   {
+    "ic": "heart",
+    "t": "Tu Koch odkrył zarazek wąglika",
+    "o": "W latach 1872–1880 przyszły noblista Robert Koch pracował w Wolsztynie jako lekarz powiatowy i wykrył zarazek wąglika. Dziś w mieście działa jego muzeum.",
+    "src": "https://pl.wikipedia.org/wiki/Wolsztyn",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "train",
+    "t": "Ostatnie parowozy w rozkładzie jazdy",
+    "o": "Wolsztyńska parowozownia była ostatnim miejscem w Europie, gdzie parowozy prowadziły regularne pociągi pasażerskie. Od 1991 roku odbywają się tu Parady Parowozów.",
+    "src": "https://pl.wikipedia.org/wiki/Parowozownia_Wolsztyn",
+    "kat": "transport"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Filozof i matematyk z Wolsztyna",
+    "o": "W Wolsztynie w 1776 roku urodził się Józef Hoene-Wroński, filozof i matematyk.",
+    "src": "https://pl.wikipedia.org/wiki/Wolsztyn",
+    "kat": "ludzie"
+   }
+  ],
+  "3006032": [
+   {
+    "ic": "speaker-high",
+    "t": "Festiwal akordeonistów",
+    "o": "Co roku w pierwszej połowie października w Kotlinie odbywa się Festiwal Solistów i Zespołów Akordeonowych.",
+    "src": "https://pl.wikipedia.org/wiki/Kotlin_(wieś)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Ruiny pałacyku Ogończyków",
+    "o": "W Kotlinie stoją ruiny XVIII-wiecznego pałacyku rodu Ogończyków. Wieś miała prawa miejskie jeszcze przed 1300 rokiem.",
+    "src": "https://pl.wikipedia.org/wiki/Kotlin_(wieś)",
+    "kat": "zabytki"
+   }
+  ],
+  "3008033": [
+   {
+    "ic": "stamp",
+    "t": "Układ w Kępnie z 1282 roku",
+    "o": "15 lutego 1282 roku w Kępnie spotkali się książę wielkopolski Przemysł II i książę pomorski Mściwoj II, którzy zawarli układ o przeżycie. Na pamiątkę u podnóża grodziska stoi głaz.",
+    "src": "https://pl.wikipedia.org/wiki/Kępno",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Dwupoziomowy dworzec",
+    "o": "Kępno ma unikatowy dwupoziomowy dworzec z krzyżowo ułożonymi peronami. W Polsce są tylko dwa takie obiekty, drugi stoi w Kostrzynie nad Odrą.",
+    "src": "https://pl.wikipedia.org/wiki/Kępno",
+    "kat": "transport"
+   },
+   {
+    "ic": "hammer",
+    "t": "Kępińskie zagłębie meblowe",
+    "o": "Wokół Kępna działa ponad 600 firm meblarskich, dlatego okolicę nazywa się kępińskim zagłębiem meblowym.",
+    "src": "https://pl.wikipedia.org/wiki/Kępno",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Łabędź na zielonej kępie",
+    "o": "W herbie Kępna, nadanym w 1661 roku, na niebieskim tle stoi biały łabędź na zielonej kępie.",
+    "src": "https://pl.wikipedia.org/wiki/Kępno",
+    "kat": "historia"
+   }
+  ],
+  "3005012": [
+   {
+    "ic": "castle-turret",
+    "t": "Granowski spod Grunwaldu",
+    "o": "Wincenty Granowski, właściciel Granowa, dowodził własną chorągwią w bitwie pod Grunwaldem. Jego wdowa Elżbieta w 1417 roku została trzecią żoną Jagiełły i królową Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Granowo_(województwo_wielkopolskie)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "coins",
+    "t": "Skarb z epoki brązu",
+    "o": "W Granowie wykopano skarb z 29 wyrobami z brązu z kultury unietyckiej, m.in. berła, broń i biżuterię. To jeden z liczniejszych takich skarbów w Wielkopolsce.",
+    "src": "https://pl.wikipedia.org/wiki/Granowo_(województwo_wielkopolskie)",
+    "kat": "historia"
+   }
+  ],
+  "3011023": [
+   {
+    "ic": "paw-print",
+    "t": "Stacja leczenia ptaków drapieżnych",
+    "o": "W Czempiniu działa jedyna taka w Polsce stacja badawcza Polskiego Związku Łowieckiego, która hoduje i leczy ptaki drapieżne.",
+    "src": "https://pl.wikipedia.org/wiki/Czempiń",
+    "kat": "natura"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Z Piechnina w Czempiń",
+    "o": "Miasto lokowano na gruntach wsi Piechnino, a nazwa Czempiń pojawiła się w 1403 roku. Stara wieś, dziś Piechanin, została dwa kilometry dalej.",
+    "src": "https://pl.wikipedia.org/wiki/Czempiń",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac spalony przez Szwedów",
+    "o": "Barokowy pałac w Czempiniu spalili Szwedzi w 1709 roku. W 1904 roku jego wnętrza przebudowano w stylu secesyjnym.",
+    "src": "https://pl.wikipedia.org/wiki/Czempiń",
+    "kat": "zabytki"
+   }
+  ],
+  "3031011": [
+   {
+    "ic": "sparkle",
+    "t": "Zdrajca i partyzant",
+    "o": "Andrzej Karol Grudziński, właściciel Złotowa, podczas potopu przeszedł na stronę Szwedów, a potem prowadził przeciw nim wojnę partyzancką. W odwecie spalili miasto i zamek w 1657 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Złotów",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Pusta trumna z portretem dziecka",
+    "o": "W kościele farnym spoczywa Zygmunt Grudziński, zmarły w wieku trzech lat. Jego trumnę zdobi unikatowy w skali kraju dziecięcy portret trumienny, a podczas konserwacji okazało się, że jest pusta.",
+    "src": "https://pl.wikipedia.org/wiki/Złotów",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Jeleń w herbie i na rondzie",
+    "o": "Jeleń jest godłem Złotowa, a jego pomnik stoi przed ratuszem. Tradycja stawiania tu posągu jelenia sięga co najmniej czasów przedwojennych.",
+    "src": "https://pl.wikipedia.org/wiki/Złotów",
+    "kat": "kultura"
+   },
+   {
+    "ic": "train",
+    "t": "Kolej wschodnia do Królewca",
+    "o": "W 1871 roku przez Złotów poprowadzono linię Piła–Chojnice, część tzw. kolei wschodniej łączącej Berlin z Królewcem.",
+    "src": "https://pl.wikipedia.org/wiki/Złotów",
+    "kat": "transport"
+   }
+  ],
+  "3005043": [
+   {
+    "ic": "heart",
+    "t": "Pierwsza praktyka Roberta Kocha",
+    "o": "W latach 1869–1872 swoją pierwszą praktykę lekarską prowadził w Rakoniewicach Robert Koch, późniejszy odkrywca prątków gruźlicy.",
+    "src": "https://pl.wikipedia.org/wiki/Rakoniewice",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "flame",
+    "t": "Muzeum Pożarnictwa w kościele",
+    "o": "Dawny kościół szkieletowy z 1763 roku przekształcono w Wielkopolskie Muzeum Pożarnictwa.",
+    "src": "https://pl.wikipedia.org/wiki/Rakoniewice",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "drop",
+    "t": "Pijawki i młynki do kawy",
+    "o": "W dawnych czasach mieszkańcy Rakoniewic wyróżniali się hodowlą i handlem pijawkami oraz produkcją młynków do kawy.",
+    "src": "https://pl.wikipedia.org/wiki/Rakoniewice",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od komesa Raczona",
+    "o": "Rakoniewice wzięły nazwę od komesa Raczona, który w 1252 roku dostał wieś od książąt za pomoc w odzyskaniu grodów Zbąszyń i Drzeń.",
+    "src": "https://pl.wikipedia.org/wiki/Rakoniewice",
+    "kat": "legenda"
+   }
+  ],
+  "3002083": [
+   {
+    "ic": "map-trifold",
+    "t": "Miasto podzielone granicą",
+    "o": "Po traktacie wersalskim południowa część Wielenia wróciła do Polski, a północna została w Niemczech. Dawna granica do dziś dzieli dwie diecezje.",
+    "src": "https://pl.wikipedia.org/wiki/Wieleń",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac na miejscu zamku",
+    "o": "Barokowy Pałac Sapiehów stanął w miejscu średniowiecznego zamku, w którym w 1335 roku przebywał Kazimierz Wielki.",
+    "src": "https://pl.wikipedia.org/wiki/Wieleń",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "crane",
+    "t": "Pierwszy żelazny most na Noteci",
+    "o": "We wrześniu 1894 roku otwarto w Wieleniu pierwszy żelazny most nad Notecią.",
+    "src": "https://pl.wikipedia.org/wiki/Wieleń",
+    "kat": "transport"
+   }
+  ],
+  "3017042": [
+   {
+    "ic": "map-pin",
+    "t": "Miasto, które zniknęło",
+    "o": "Kwiatków był w XV wieku miastem o nazwie Wiesiołów, ale do dziś nie wiadomo, gdzie dokładnie leżał jego rynek ani samo miasto.",
+    "src": "https://pl.wikipedia.org/wiki/Kwiatków_(powiat_ostrowski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dawne miasto Sobótka",
+    "o": "Sobótka była miastem od XV wieku do początku XVIII wieku i gniazdem rodowym Sobockich herbu Korab. Wczesnogotycki kościół z końca XIII wieku ma dzwon z 1558 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Sobótka_(powiat_ostrowski)",
+    "kat": "historia"
+   }
+  ],
+  "3018052": [
+   {
+    "ic": "hammer",
+    "t": "Huta żelaza z rudy darniowej",
+    "o": "Do początku XIX wieku w Kraszewicach działała huta wytapiająca żelazo z rudy darniowej, pozyskiwanej z okolicznych łąk.",
+    "src": "https://pl.wikipedia.org/wiki/Kraszewice_(województwo_wielkopolskie)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "tree",
+    "t": "Dąb Wolności z 1920 roku",
+    "o": "W 1920 roku mieszkańcy Kraszewic posadzili przed kościołem Dąb Wolności, na pamiątkę odrodzenia niepodległej Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Kraszewice_(województwo_wielkopolskie)",
+    "kat": "historia"
+   }
+  ],
+  "3021143": [
+   {
+    "ic": "sparkle",
+    "t": "Czarownica i diabeł Pacholica",
+    "o": "W 1645 roku w Poznaniu spalono na stosie Reginę Boroszkę ze Stęszewa. Pod wpływem tortur zeznała, że była czarownicą, która obcowała z lokalnym diabłem Pacholicą.",
+    "src": "https://pl.wikipedia.org/wiki/Stęszew",
+    "kat": "legenda"
+   }
+  ],
+  "3024083": [
+   {
+    "ic": "flame",
+    "t": "Jedna z najstarszych straży w Polsce",
+    "o": "Ochotnicza Straż Pożarna we Wronkach powstała w 1857 roku i jest jedną z najstarszych w obecnych granicach Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Wronki",
+    "kat": "historia"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Amica w Ekstraklasie",
+    "o": "W latach 1995–2006 we Wronkach grał klub Amica Wronki, występujący w Ekstraklasie. Jego stadion gościł dwa mecze reprezentacji Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Wronki",
+    "kat": "sport"
+   },
+   {
+    "ic": "bank",
+    "t": "Największe zamknięte więzienie",
+    "o": "Zakład karny we Wronkach, otwarty w 1894 roku, jest największym w Polsce więzieniem typu zamkniętego.",
+    "src": "https://pl.wikipedia.org/wiki/Wronki",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Klasztor z 1279 roku",
+    "o": "W 1279 roku książę Przemysł II ufundował we Wronkach klasztor dominikanów, co historycy uznają za dowód wcześniejszej lokacji miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Wronki",
+    "kat": "zabytki"
+   }
+  ],
+  "3024011": [
+   {
+    "ic": "coins",
+    "t": "Srebrny skarb z X wieku",
+    "o": "W 1842 roku w okolicy Obrzycka znaleziono wczesnośredniowieczny skarb srebrny z X wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Obrzycko",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Bractwo Kurkowe od 1691 roku",
+    "o": "W Obrzycku od 1691 roku działa Bractwo Kurkowe. Miasto straciło prawa miejskie w 1934 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Obrzycko",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół Pompeo Ferrariego",
+    "o": "Barokowy kościół katolicki zaczęto budować w 1714 roku według projektu Pompeo Ferrariego.",
+    "src": "https://pl.wikipedia.org/wiki/Obrzycko",
+    "kat": "zabytki"
+   }
+  ],
+  "3023011": [
+   {
+    "ic": "coins",
+    "t": "Mennica Łokietka",
+    "o": "W 1314 roku Władysław Łokietek nadał Słupcy przywilej założenia mennicy i bicia monety.",
+    "src": "https://pl.wikipedia.org/wiki/Słupca",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Kopiec szwedzki sprzed 2,5 tysiąca lat",
+    "o": "Na Jeziorze Słupeckim zachowało się grodzisko kultury łużyckiej, potocznie zwane Szwedzkim Kopcem. Osadę zbudowano tu między 750 a 400 rokiem p.n.e.",
+    "src": "https://pl.wikipedia.org/wiki/Słupca",
+    "kat": "historia"
+   },
+   {
+    "ic": "waves",
+    "t": "Sztuczne jezioro",
+    "o": "Jezioro Słupeckie powstało w 1955 roku przez spiętrzenie rzeki Meszny.",
+    "src": "https://pl.wikipedia.org/wiki/Słupca",
+    "kat": "natura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Pierwszy w kraju Ośrodek Postępu Rolniczego",
+    "o": "W 1977 roku w Słupcy otwarto pierwszy w kraju Gminny Ośrodek Postępu Rolniczego.",
+    "src": "https://pl.wikipedia.org/wiki/Słupca",
+    "kat": "gospodarka"
+   }
+  ],
+  "3023042": [
+   {
+    "ic": "flame",
+    "t": "Potyczka powstańców z 1864 roku",
+    "o": "W marcu 1864 roku na polach między Ostrowitem a Kąpielem oddział powstańców Franciszka Budziszewskiego starł się z Rosjanami. Zginęło 15 powstańców.",
+    "src": "https://pl.wikipedia.org/wiki/Ostrowite_(powiat_słupecki)",
+    "kat": "historia"
+   }
+  ],
+  "3026033": [
+   {
+    "ic": "flame",
+    "t": "Bitwa pod Książem 1848",
+    "o": "29 kwietnia 1848 roku pod Książem powstańcy polscy ponieśli klęskę z przeważającymi wojskami pruskimi. Rocznicę obchodzi się tu co roku do dziś, a bitwę opisała powieść Stach Wichura.",
+    "src": "https://pl.wikipedia.org/wiki/Książ_Wielkopolski",
+    "kat": "historia"
+   },
+   {
+    "ic": "books",
+    "t": "Autor historii Żydów",
+    "o": "W Książu w 1817 roku urodził się Heinrich Graetz, autor pierwszej syntetycznej, jedenastotomowej historii Żydów od czasów biblijnych do jego epoki.",
+    "src": "https://pl.wikipedia.org/wiki/Książ_Wielkopolski",
+    "kat": "ludzie"
+   }
+  ],
+  "3023022": [
+   {
+    "ic": "church",
+    "t": "Najstarsze opactwo cysterskie",
+    "o": "Opactwo w Lądzie nad Wartą uważa się powszechnie za najstarsze opactwo cysterskie w Rzeczypospolitej. W 2009 roku uznano je za Pomnik historii.",
+    "src": "https://pl.wikipedia.org/wiki/Opactwo_Cystersów_w_Lądzie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Patena Mieszka Starego",
+    "o": "Najstarszym dziełem sztuki związanym z Lądem jest romańska srebrna patena z fundacji Mieszka Starego, powstała po 1193 roku. Dziś znajduje się w kolegiacie w Kaliszu.",
+    "src": "https://pl.wikipedia.org/wiki/Opactwo_Cystersów_w_Lądzie",
+    "kat": "historia"
+   }
+  ],
+  "3022053": [
+   {
+    "ic": "lightning",
+    "t": "Jeden z pierwszych piorunochronów",
+    "o": "Na ratuszu w Rawiczu w 1783 roku założono jeden z pierwszych piorunochronów na ziemiach polskich.",
+    "src": "https://pl.wikipedia.org/wiki/Rawicz",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Pojedynek w lesie łaszczyńskim",
+    "o": "W 1863 roku w lesie łaszczyńskim pod Rawiczem zginął w pojedynku Stefan Bobrowski, przywódca powstania styczniowego.",
+    "src": "https://pl.wikipedia.org/wiki/Rawicz",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "crane",
+    "t": "Szwedzki król w Rawiczu",
+    "o": "W latach 1704–1705, podczas okupacji szwedzkiej, przez kilka miesięcy przebywał w Rawiczu król Karol XII.",
+    "src": "https://pl.wikipedia.org/wiki/Rawicz",
+    "kat": "historia"
+   },
+   {
+    "ic": "hammer",
+    "t": "Fabryka cygar i tabaki",
+    "o": "W XIX wieku najważniejszym zakładem Rawicza była fabryka cygar i tytoniu, słynąca w całym Księstwie Poznańskim.",
+    "src": "https://pl.wikipedia.org/wiki/Rawicz",
+    "kat": "gospodarka"
+   }
+  ],
+  "3004023": [
+   {
+    "ic": "church",
+    "t": "Bazylika jak w Wenecji",
+    "o": "Barokowa bazylika na Świętej Górze została zbudowana w latach 1675–1698 na wzór weneckiej bazyliki Santa Maria della Salute według projektu Baltazara Longheny.",
+    "src": "https://pl.wikipedia.org/wiki/Gostyń",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Pierwsi filipini w Polsce",
+    "o": "W 1668 roku na Świętej Górze w Gostyniu rozpoczęła działalność pierwsza na polskiej ziemi Kongregacja Oratorium św. Filipa Neri.",
+    "src": "https://pl.wikipedia.org/wiki/Gostyń",
+    "kat": "historia"
+   },
+   {
+    "ic": "car",
+    "t": "Muzeum starych aut",
+    "o": "W Gostyniu działa prywatne Muzeum Automobilizmu Jana Pedy, w którym mechanik i rajdowiec zgromadził stare samochody.",
+    "src": "https://pl.wikipedia.org/wiki/Gostyń",
+    "kat": "transport"
+   }
+  ],
+  "3006043": [
+   {
+    "ic": "mountains",
+    "t": "Szwajcaria Żerkowska",
+    "o": "Wokół Żerkowa rozciąga się Szwajcaria Żerkowska, kraina niewysokich wzgórz i rozlewisk Warty. W jej sercu leży Śmiełów.",
+    "src": "https://pl.wikipedia.org/wiki/Żerków",
+    "kat": "natura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Malarz z Żerkowa",
+    "o": "W Żerkowie w 1887 roku urodził się Jakub Steinhardt, wybitny malarz i grafik.",
+    "src": "https://pl.wikipedia.org/wiki/Żerków",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "book-open",
+    "t": "Muzeum Mickiewicza i filmowa Wilczyca",
+    "o": "W klasycystycznym pałacu w Śmiełowie, gdzie latem 1831 roku przebywał Adam Mickiewicz, mieści się jego muzeum. Nakręcono tu wiele scen do filmu Wilczyca z 1982 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Śmiełów",
+    "kat": "kultura"
+   }
+  ],
+  "3005053": [
+   {
+    "ic": "soccer-ball",
+    "t": "Dwaj medaliści olimpijscy",
+    "o": "W Wielichowie urodzili się lekkoatleci Zdzisław Krzyszkowiak, mistrz olimpijski i mistrz Europy, oraz Marian Dudziak, wicemistrz olimpijski.",
+    "src": "https://pl.wikipedia.org/wiki/Wielichowo",
+    "kat": "sport"
+   },
+   {
+    "ic": "flame",
+    "t": "Złoża gazu ziemnego",
+    "o": "Pod Wielichowem leżą złoża gazu ziemnego zaazotowanego, których zasoby szacuje się na ponad 3,5 mld metrów sześciennych.",
+    "src": "https://pl.wikipedia.org/wiki/Wielichowo",
+    "kat": "gospodarka"
+   }
+  ],
+  "3007083": [
+   {
+    "ic": "crane",
+    "t": "Najstarszy żeliwny most w Polsce",
+    "o": "Żelazny most w Opatówku, zbudowany w 1824 roku, jest najstarszym żeliwnym mostem w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Opatówek",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Namiestnik w Opatówku",
+    "o": "W 1810 roku Józef Zajączek, pierwszy namiestnik Królestwa Polskiego, przebudował dawny pałac prymasowski. Pochowano go w opatówkowskim kościele w 1826 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Opatówek",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "books",
+    "t": "Bracia Gillerowie",
+    "o": "W Opatówku urodzili się bracia Agaton Giller, działacz powstania styczniowego, i Stefan Giller, poeta znany jako Stefan z Opatówka.",
+    "src": "https://pl.wikipedia.org/wiki/Opatówek",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "factory",
+    "t": "Fabryka sukna z 1824 roku",
+    "o": "W 1824 roku w Opatówku powstała fabryka sukna. Dziś w mieście działa Muzeum Historii Przemysłu i zakład grupy Colian.",
+    "src": "https://pl.wikipedia.org/wiki/Opatówek",
+    "kat": "gospodarka"
+   }
+  ],
+  "3002052": [
+   {
+    "ic": "castle-turret",
+    "t": "Klasycystyczny pałac Miaskowskich",
+    "o": "Gorajscy w 1546 roku wznieśli w Lubaszu nową siedzibę, a w połowie XVIII wieku ród Miaskowskich zbudował na jej miejscu okazały klasycystyczny pałac.",
+    "src": "https://pl.wikipedia.org/wiki/Lubasz_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "3017072": [
+   {
+    "ic": "coins",
+    "t": "Skarb monet na polu",
+    "o": "W 1901 roku w Sieroszewicach znaleziono na polu skarb z około 200 monetami, m.in. arabskimi, czeskimi i niemieckimi. Wieś wzmiankowano już w 1136 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Sieroszewice",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac i grodzisko w Rososzycy",
+    "o": "W Rososzycy stoi neorenesansowy pałac Skórzewskich z lat 70. XIX wieku, a przy nim średniowieczne grodzisko otoczone fosą szeroką na około 10 metrów.",
+    "src": "https://pl.wikipedia.org/wiki/Rososzyca",
+    "kat": "zabytki"
+   }
+  ],
+  "3024063": [
+   {
+    "ic": "heart",
+    "t": "Dom świętej Urszuli Ledóchowskiej",
+    "o": "W 1920 roku Urszula Ledóchowska kupiła w Pniewach posiadłość na szkołę dla dziewcząt i dom urszulanek. W 1989 roku jej ciało sprowadzono z Rzymu do kaplicy w Pniewach.",
+    "src": "https://pl.wikipedia.org/wiki/Pniewy",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Wspólny kat dla Wielkopolski",
+    "o": "W latach 1462–1571 Pniewy dokładały się do utrzymania wspólnego kata, który mieszkał w Poznaniu i w razie potrzeby obsługiwał inne miasta Wielkopolski.",
+    "src": "https://pl.wikipedia.org/wiki/Pniewy",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Szołdrskich",
+    "o": "Późnobarokowy pałac Szołdrskich z XVIII wieku stoi w parku, w którym zachowały się relikty średniowiecznego grodziska z fosą.",
+    "src": "https://pl.wikipedia.org/wiki/Pniewy",
+    "kat": "zabytki"
+   }
+  ],
+  "3021113": [
+   {
+    "ic": "sparkle",
+    "t": "Najstarsze znalezisko Wielkopolski",
+    "o": "W okolicach Murowanej Gośliny znaleziono motykę z poroża renifera z końca paleolitu, sprzed około 8 tysięcy lat p.n.e., najstarsze takie znalezisko archeologiczne w Wielkopolsce.",
+    "src": "https://pl.wikipedia.org/wiki/Murowana_Goślina",
+    "kat": "historia"
+   },
+   {
+    "ic": "hammer",
+    "t": "Dlaczego Murowana",
+    "o": "Około 1200 roku rycerski ród wzniósł tu wieżę mieszkalną z granitowych ciosów. Dlatego dawną Gośliną Kościelną zaczęto nazywać Murowaną Gośliną.",
+    "src": "https://pl.wikipedia.org/wiki/Murowana_Goślina",
+    "kat": "legenda"
+   }
+  ],
+  "3021042": [
+   {
+    "ic": "car",
+    "t": "Fabryka autobusów Solaris",
+    "o": "W Bolechowie-Osiedlu od 1996 roku mieści się fabryka autobusów Solaris Bus & Coach, początkowo działająca jako Neoplan Polska.",
+    "src": "https://pl.wikipedia.org/wiki/Bolechowo-Osiedle",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Czerwony młyn zamiast czerwca",
+    "o": "Nazwa Czerwonak pochodzi od Czerwonego Młyna z czerwonej cegły. Opowieść o czerwcu polskim hodowanym przez cysterki z Owińsk na barwnik uznaje się za nieprawdziwą.",
+    "src": "https://pl.wikipedia.org/wiki/Czerwonak_(wieś)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Pocysterskie Owińska",
+    "o": "Owińska znane są z barokowego zespołu pocysterskiego z kościołem projektu Pompeo Ferrariego. W XIX wieku mieścił się w nim szpital psychiatryczny, a od 1952 roku ośrodek dla dzieci niewidomych.",
+    "src": "https://pl.wikipedia.org/wiki/Owińska",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "train",
+    "t": "Królewski pociąg w Bolechowie",
+    "o": "28 czerwca 1937 roku na stację w Bolechowie przybył pociąg króla Rumunii Karola II, którego powitał marszałek Edward Śmigły-Rydz.",
+    "src": "https://pl.wikipedia.org/wiki/Bolechowo-Osiedle",
+    "kat": "historia"
+   }
+  ],
+  "3021072": [
+   {
+    "ic": "book-open",
+    "t": "Muzeum Rolnictwa w pałacu",
+    "o": "W 1962 roku Ministerstwo Rolnictwa postanowiło utworzyć w pałacowym majątku w Szreniawie Muzeum Narodowe Rolnictwa i Przemysłu Rolno-Spożywczego.",
+    "src": "https://pl.wikipedia.org/wiki/Szreniawa_(województwo_wielkopolskie)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Festiwal organowy i barokowa orkiestra",
+    "o": "Gmina Komorniki gości Ogólnopolski Festiwal Muzyki Organowej i Kameralnej i jest siedzibą stowarzyszenia Polska Orkiestra Barokowa.",
+    "src": "https://pl.wikipedia.org/wiki/Komorniki_(gmina)",
+    "kat": "kultura"
+   }
+  ],
+  "3022013": [
+   {
+    "ic": "church",
+    "t": "Centrum polskiego luteranizmu",
+    "o": "Bojanowo założył w 1638 roku protestancki szlachcic Stefan Bojanowski. W mieście działało gimnazjum luterańskie i odbywały się generalne synody luterańskie.",
+    "src": "https://pl.wikipedia.org/wiki/Bojanowo",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Bliźniacze miasto Bogusławów",
+    "o": "W 1663 roku Bogusław Bojanowski założył obok Bojanowa bliźniacze miasto, nazwane od jego imienia Bogusławowem.",
+    "src": "https://pl.wikipedia.org/wiki/Bojanowo",
+    "kat": "historia"
+   },
+   {
+    "ic": "hammer",
+    "t": "Drugi po Rawiczu ośrodek sukiennictwa",
+    "o": "Bojanowo było po Rawiczu drugim w Wielkopolsce ośrodkiem sukiennictwa. Tradycje piwowarskie sięgające końca XVII wieku kontynuuje tamtejszy browar.",
+    "src": "https://pl.wikipedia.org/wiki/Bojanowo",
+    "kat": "gospodarka"
+   }
+  ],
+  "3027052": [
+   {
+    "ic": "coins",
+    "t": "Skarb 236 monet",
+    "o": "W 1959 roku w Malanowie odkopano skarb z 236 monetami, głównie polskimi, z czasów od Kazimierza Jagiellończyka do Zygmunta III Wazy.",
+    "src": "https://pl.wikipedia.org/wiki/Malanów_(województwo_wielkopolskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Powstańcy na plebanii",
+    "o": "Podczas powstania styczniowego w gminie doszło do potyczki wojsk rosyjskich z powstańcami, którzy schronili się na malanowskiej plebanii.",
+    "src": "https://pl.wikipedia.org/wiki/Malanów_(województwo_wielkopolskie)",
+    "kat": "historia"
+   }
+  ],
+  "3027033": [
+   {
+    "ic": "flame",
+    "t": "Klęska konfederatów pod Dobrą",
+    "o": "23 stycznia 1770 roku pod Dobrą Rosjanie rozbili konfederatów barskich. Poległo około 500 konfederatów, a podobno tyluż jeńców wymordowano po bitwie.",
+    "src": "https://pl.wikipedia.org/wiki/Dobra_(powiat_turecki)",
+    "kat": "historia"
+   }
+  ],
+  "3027092": [
+   {
+    "ic": "hammer",
+    "t": "Tkacze z Czech i Saksonii",
+    "o": "Władysławów rozwinął się dzięki tkactwu. W 1738 roku osiedlili się tu tkacze z Czech i Saksonii, a do dziś zachowały się domki tkaczy z przełomu XVIII i XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Władysławów_(powiat_turecki)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "crane",
+    "t": "Bryczki i wozy z Władysławowa",
+    "o": "W XIX wieku we Władysławowie rozwinęła się produkcja bryczek i wozów. Miejscowość miała prawa miejskie w latach 1727–1870 i 1919–1934.",
+    "src": "https://pl.wikipedia.org/wiki/Władysławów_(powiat_turecki)",
+    "kat": "historia"
+   }
+  ],
+  "3027022": [
+   {
+    "ic": "sparkle",
+    "t": "Pomnik nauczyciela Kopernika",
+    "o": "W centrum Brudzewa stoi pomnik Wojciecha z Brudzewa, astronoma, filozofa i matematyka, który był nauczycielem Mikołaja Kopernika.",
+    "src": "https://pl.wikipedia.org/wiki/Brudzew_(powiat_turecki)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Mistrz świata w rzutkach",
+    "o": "Administrator majątku brudzewskiego Józef Kiszkurno był trzykrotnym mistrzem świata w strzelaniu do rzutków.",
+    "src": "https://pl.wikipedia.org/wiki/Brudzew_(powiat_turecki)",
+    "kat": "sport"
+   }
+  ],
+  "3007112": [
+   {
+    "ic": "castle-turret",
+    "t": "Dwór Lessla w Żelazkowie",
+    "o": "Dwór w Żelazkowie przebudowano w latach 1796–1798 według projektu Fryderyka Alberta Lessla. W latach 1914–1917 do wsi dotarła kolej wąskotorowa, Kaliska Kolej Dojazdowa.",
+    "src": "https://pl.wikipedia.org/wiki/Żelazków_(powiat_kaliski)",
+    "kat": "zabytki"
+   }
+  ],
+  "3008022": [
+   {
+    "ic": "map-trifold",
+    "t": "Wieś przyłączona do Polski bez plebiscytu",
+    "o": "Bralin należał od początków do Śląska i dopiero na mocy traktatu wersalskiego w 1920 roku włączono go bez plebiscytu do Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Bralin_(wieś_w_województwie_wielkopolskim)",
+    "kat": "historia"
+   },
+   {
+    "ic": "bus",
+    "t": "Pocztowy szlak z Warszawy do Drezna",
+    "o": "W XVIII wieku przez Bralin przebiegał szlak Królewskiej Poczty Polskiej łączący Warszawę i Drezno.",
+    "src": "https://pl.wikipedia.org/wiki/Bralin_(wieś_w_województwie_wielkopolskim)",
+    "kat": "transport"
+   }
   ]
  }
 }
