@@ -28555,6 +28555,656 @@
     "src": "https://pl.wikipedia.org/wiki/Naruszewo",
     "kat": "ludzie"
    }
+  ],
+  "1434113": [
+   {
+    "ic": "train",
+    "t": "Wieża ciśnień z 1912 roku",
+    "o": "Kolejowa wieża ciśnień przy ul. Warszawskiej w Tłuszczu, zbudowana w 1912 roku, dopiero w 2022 roku została wpisana do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Tłuszcz_(miasto)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac w Chrzęsnem z 1635 roku",
+    "o": "We wsi Chrzęsne stoi wczesnobarokowy pałac zbudowany w 1635 roku dla Stefana Dobrogosta Grzybowskiego, starosty warszawskiego i kasztelana lubelskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Chrzęsne",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Postoliska starsze niż Tłuszcz",
+    "o": "Postoliska to jedna z najstarszych wsi w powiecie wołomińskim. W XVI wieku rozwijały się lepiej niż Tłuszcz i Wołomin, pełniąc funkcję osady targowej.",
+    "src": "https://pl.wikipedia.org/wiki/Postoliska",
+    "kat": "historia"
+   }
+  ],
+  "1419153": [
+   {
+    "ic": "map-pin",
+    "t": "Najdłuższy drewniany most w Europie",
+    "o": "W 1946 roku w Wyszogrodzie zbudowano najdłuższy drewniany most w Europie. Przetrwał do oddania nowego mostu stalowego w 1999 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Wyszogród_(województwo_mazowieckie)",
+    "kat": "transport"
+   },
+   {
+    "ic": "book-open",
+    "t": "Wyszegrad u Galla Anonima",
+    "o": "Miejscowość pojawia się w najstarszej polskiej kronice Galla Anonima z lat 1112-1116 jako castellum Wysegrad, czyli gród Wyszegrad.",
+    "src": "https://pl.wikipedia.org/wiki/Wyszogród_(województwo_mazowieckie)",
+    "kat": "historia"
+   }
+  ],
+  "1416102": [
+   {
+    "ic": "book-open",
+    "t": "Wąsewo w „Potopie” Sienkiewicza",
+    "o": "Wąsewo i okolica pojawiają się na kartach „Potopu” Henryka Sienkiewicza, w scenie nocnego marszu księcia ku Wąsowu i Jelonce.",
+    "src": "https://pl.wikipedia.org/wiki/Wąsewo_(gmina)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Sanktuarium Maryjne w Wąsewie",
+    "o": "We wsi Wąsewo, siedzibie gminy, działa Sanktuarium Maryjne, które jest zarazem kościołem parafii Narodzenia NMP.",
+    "src": "https://pl.wikipedia.org/wiki/Wąsewo_(województwo_mazowieckie)",
+    "kat": "zabytki"
+   }
+  ],
+  "1435053": [
+   {
+    "ic": "film-strip",
+    "t": "Wajda kręcił „Katyń” na moście na Bugu",
+    "o": "W 2006 roku na moście kolejowym na Bugu w Wyszkowie Andrzej Wajda nakręcił początkowe sceny filmu „Katyń”.",
+    "src": "https://pl.wikipedia.org/wiki/Wyszków",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac w Rybienku Starym",
+    "o": "Klasycystyczny pałac w Rybienku Starym z 1780 roku w międzywojniu był pensjonatem, w którym gościli m.in. Kossak i Kotarbiński.",
+    "src": "https://pl.wikipedia.org/wiki/Wyszków",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "bank",
+    "t": "Prawa miejskie od biskupa płockiego",
+    "o": "Wyszków był miastem prywatnym biskupów płockich. Prawa miejskie chełmińskie nadał mu 10 marca 1502 roku biskup Wincenty Przerębski.",
+    "src": "https://pl.wikipedia.org/wiki/Wyszków",
+    "kat": "historia"
+   }
+  ],
+  "1435062": [
+   {
+    "ic": "book-open",
+    "t": "Tu urodził się Cyprian Norwid",
+    "o": "We wsi Głuchy w gminie Zabrodzie 24 września 1821 roku urodził się poeta Cyprian Kamil Norwid, który spędził tu wczesne dzieciństwo.",
+    "src": "https://pl.wikipedia.org/wiki/Głuchy_(województwo_mazowieckie)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "tree",
+    "t": "Dęby w Adelinie",
+    "o": "W Adelinie rosną zabytkowe, ponad 300-letnie dęby o obwodzie przekraczającym 4 metry.",
+    "src": "https://pl.wikipedia.org/wiki/Zabrodzie_(gmina)",
+    "kat": "natura"
+   }
+  ],
+  "1415022": [
+   {
+    "ic": "sparkle",
+    "t": "Bandyci, a może wywołańcy z puszczy",
+    "o": "Nazwę wsi Bandysie wywodzono od bandytów-zbiegów albo od człowieka wydalonego z bractwa bartnego. W aktach bartnych bandysiami nazywano wywołańców z puszczy.",
+    "src": "https://pl.wikipedia.org/wiki/Bandysie",
+    "kat": "legenda"
+   }
+  ],
+  "1418023": [
+   {
+    "ic": "heart",
+    "t": "Uzdrowisko pod samą Warszawą",
+    "o": "Konstancin to jedyne uzdrowisko w województwie mazowieckim leżące tuż przy Warszawie, z leczniczymi wodami i mikroklimatem sosnowych lasów.",
+    "src": "https://pl.wikipedia.org/wiki/Konstancin-Jeziorna",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "drop",
+    "t": "Solanka z głębokości 1750 metrów",
+    "o": "Źródła solanki odkryto w Skolimowie w 1965 roku. Solanka o temperaturze 29 stopni zasila tężnię w Parku Zdrojowym.",
+    "src": "https://pl.wikipedia.org/wiki/Konstancin-Jeziorna",
+    "kat": "natura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Miasto nazwane od hrabiny",
+    "o": "Nazwa Konstancina pochodzi od imienia hrabiny Konstancji z Potulickich Skórzewskiej, której teren dóbr oborskich zapisano w testamencie.",
+    "src": "https://pl.wikipedia.org/wiki/Konstancin-Jeziorna",
+    "kat": "legenda"
+   }
+  ],
+  "1419042": [
+   {
+    "ic": "paw-print",
+    "t": "Rzeźbiarz zwierząt z Nadułek",
+    "o": "W Nadułkach 12 listopada 1906 roku urodził się Stanisław Komaszewski, polski rzeźbiarz-animalista.",
+    "src": "https://pl.wikipedia.org/wiki/Nadułki",
+    "kat": "ludzie"
+   }
+  ],
+  "1419063": [
+   {
+    "ic": "users",
+    "t": "Składkowski urodził się w Gąbinie",
+    "o": "Najstarsza kamienica na Starym Rynku w Gąbinie, z 1809 roku, to miejsce narodzin Felicjana Sławoja Składkowskiego. Dziś mieści się w niej Muzeum Ziemi Gąbińskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Gąbin",
+    "kat": "ludzie"
+   }
+  ],
+  "1420083": [
+   {
+    "ic": "map-trifold",
+    "t": "Osiem gościńców i czwartkowe targi",
+    "o": "Nowe Miasto było węzłem drogowym, z którego wychodziło osiem gościńców, a w każdy czwartek odbywały się tu słynne targi i jarmarki.",
+    "src": "https://pl.wikipedia.org/wiki/Nowe_Miasto_(powiat_płoński)",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Książęcy zamek i stolica powiatu",
+    "o": "Stanął tu zamek będący siedzibą książąt mazowieckich, a w 1398 roku miasto było stolicą powiatu sądowego ziemi zakroczymskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Nowe_Miasto_(powiat_płoński)",
+    "kat": "historia"
+   }
+  ],
+  "1420021": [
+   {
+    "ic": "cooking-pot",
+    "t": "Największa proszkownia mleka",
+    "o": "W 1974 roku w Raciążu uruchomiono największą wówczas w Polsce proszkownię mleka.",
+    "src": "https://pl.wikipedia.org/wiki/Raciąż",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "stamp",
+    "t": "Układ z Krzyżakami w 1254 roku",
+    "o": "W Raciążu w 1254 roku książę Siemowit i Daniel Halicki zawarli układ z zakonem krzyżackim, dzięki któremu Mazowsze zyskało prawo do 1/3 ziem Jaćwingów.",
+    "src": "https://pl.wikipedia.org/wiki/Raciąż",
+    "kat": "historia"
+   }
+  ],
+  "1414063": [
+   {
+    "ic": "church",
+    "t": "Klasztor kapucynów i muzeum",
+    "o": "Barokowy kościół i klasztor kapucynów z 1758 roku ufundował Józef Młocki. Dziś działa tu Muzeum Warszawskiej Prowincji Kapucynów.",
+    "src": "https://pl.wikipedia.org/wiki/Zakroczym",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Przeprawa Napoleona w 1806 roku",
+    "o": "W 1806 roku w Zakroczymiu znajdowało się miejsce przeprawy wojsk napoleońskich przed bitwą pod Pułtuskiem.",
+    "src": "https://pl.wikipedia.org/wiki/Zakroczym",
+    "kat": "historia"
+   }
+  ],
+  "1411032": [
+   {
+    "ic": "castle-turret",
+    "t": "Rycerski gródek na wyspie",
+    "o": "W parku dworskim w Karniewie, na wyspie stawu, zachował się rycerski gródek typu motte z XIV-XV wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Karniewo_(powiat_makowski)",
+    "kat": "zabytki"
+   }
+  ],
+  "1404011": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek w Gostyninie",
+    "o": "Gostynin był siedzibą kasztelana od 1329 roku. Mury zamku rozebrali Prusacy po 1793 roku, a dziś zamek został odbudowany.",
+    "src": "https://pl.wikipedia.org/wiki/Gostynin",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Stadion imienia Kusocińskiego",
+    "o": "Stadion miejski w Gostyninie nosi imię Janusza Kusocińskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Gostynin",
+    "kat": "sport"
+   }
+  ],
+  "1405043": [
+   {
+    "ic": "sparkle",
+    "t": "Legenda o źródełku",
+    "o": "Według legendy król zachwycony smakiem wody z grodziskiego źródełka nakazał nadać osadzie Grodzisko prawa miejskie.",
+    "src": "https://pl.wikipedia.org/wiki/Grodzisk_Mazowiecki",
+    "kat": "legenda"
+   },
+   {
+    "ic": "train",
+    "t": "Siedziba Warszawskiej Kolei Dojazdowej",
+    "o": "W Grodzisku Mazowieckim mieści się siedziba Warszawskiej Kolei Dojazdowej, czyli kolejki wąskotorowej.",
+    "src": "https://pl.wikipedia.org/wiki/Grodzisk_Mazowiecki",
+    "kat": "transport"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Herb Bogoria ze złamanymi strzałami",
+    "o": "Legenda mówi, że król Bolesław Śmiały własnoręcznie wyciągnął z rany rycerza Bogorii tatarskie strzały i nadał mu herb ze złamanymi strzałami.",
+    "src": "https://pl.wikipedia.org/wiki/Grodzisk_Mazowiecki",
+    "kat": "legenda"
+   }
+  ],
+  "1406012": [
+   {
+    "ic": "users",
+    "t": "Grób bohatera spod Somosierry",
+    "o": "W kościele w Belsku Dużym pochowany jest Jan Leon Kozietulski, dowódca słynnej szarży polskiej jazdy pod Somosierrą.",
+    "src": "https://pl.wikipedia.org/wiki/Belsk_Duży_(gmina)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac wojewody w Małej Wsi",
+    "o": "Klasycystyczny pałac w Małej Wsi z lat 1783-1786 zbudował dla wojewody rawskiego Bazylego Walickiego Hilary Szpilowski.",
+    "src": "https://pl.wikipedia.org/wiki/Mała_Wieś_(powiat_grójecki)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Klasztor paulinów w Łęczeszycach",
+    "o": "W Łęczeszycach stoi klasztor ojców paulinów z kościołem z 1639 roku i polichromowanymi ołtarzami.",
+    "src": "https://pl.wikipedia.org/wiki/Łęczeszyce",
+    "kat": "zabytki"
+   }
+  ],
+  "1406113": [
+   {
+    "ic": "fork-knife",
+    "t": "Piwo z Warki od XV wieku",
+    "o": "W 1478 roku książę Bolesław V nadał Warce wyłączność dostaw piwa na swój dwór i do piwnicy warszawskiego ratusza.",
+    "src": "https://pl.wikipedia.org/wiki/Warka",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Piwo, które zachwyciło przyszłego papieża",
+    "o": "Legenda głosi, że nuncjusz Hipolit Aldobrandini, późniejszy papież Klemens VIII, tak polubił wareckie piwo, że zachwalał je jako wyborne.",
+    "src": "https://pl.wikipedia.org/wiki/Warka",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac i muzeum Pułaskiego",
+    "o": "W dzielnicy Winiary stoi pałac Pułaskich z końca XVII wieku, w którym działa Muzeum im. Kazimierza Pułaskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Warka",
+    "kat": "kultura"
+   }
+  ],
+  "1425132": [
+   {
+    "ic": "stamp",
+    "t": "Wieś z prawami magdeburskimi od 1300",
+    "o": "Zakrzew otrzymał prawa magdeburskie już w 1300 roku, a w 1417 roku ufundowano tu kościół św. Jana Chrzciciela.",
+    "src": "https://pl.wikipedia.org/wiki/Zakrzew_(powiat_radomski)",
+    "kat": "historia"
+   }
+  ],
+  "1426032": [
+   {
+    "ic": "paw-print",
+    "t": "Stawy Broszkowskie",
+    "o": "W Broszkowie na dawnych stawach rybnych założonych na początku XX wieku utworzono w 1984 roku rezerwat ptaków Stawy Broszkowskie.",
+    "src": "https://pl.wikipedia.org/wiki/Kotuń_(województwo_mazowieckie)",
+    "kat": "natura"
+   }
+  ],
+  "1426122": [
+   {
+    "ic": "bank",
+    "t": "Dawne miasto Wodynie",
+    "o": "Wodynie były dawniej miastem, a na przełomie XVII i XVIII wieku wzmiankowano go na przemian jako wieś lub miasto.",
+    "src": "https://pl.wikipedia.org/wiki/Wodynie",
+    "kat": "historia"
+   },
+   {
+    "ic": "mountains",
+    "t": "Wojska Prądzyńskiego w Wodyniach",
+    "o": "9 kwietnia 1831 roku w Wodyniach stacjonowały wojska gen. Prądzyńskiego, który następnego ranka ruszył do zwycięskiej bitwy pod Nowymi Iganiami.",
+    "src": "https://pl.wikipedia.org/wiki/Wodynie",
+    "kat": "historia"
+   }
+  ],
+  "1420122": [
+   {
+    "ic": "users",
+    "t": "Jan z Załusek, starosta wyszogrodzki",
+    "o": "Najwybitniejszą postacią XVI-wiecznych Załusk był Jan z Załusek, sędzia i starosta wyszogrodzki.",
+    "src": "https://pl.wikipedia.org/wiki/Załuski_(powiat_płoński)",
+    "kat": "ludzie"
+   }
+  ],
+  "1415102": [
+   {
+    "ic": "poland",
+    "t": "Wieś, która zostanie miastem",
+    "o": "Rzekuń z dniem 1 stycznia 2027 roku ma uzyskać prawa miejskie.",
+    "src": "https://pl.wikipedia.org/wiki/Rzekuń",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Neogotycki kościół z 21 lat budowy",
+    "o": "Duży neogotycki kościół w Rzekuniu według projektu Józefa Dziekońskiego wznoszono w latach 1914-1935.",
+    "src": "https://pl.wikipedia.org/wiki/Rzekuń",
+    "kat": "zabytki"
+   }
+  ],
+  "1403062": [
+   {
+    "ic": "paw-print",
+    "t": "Hodowca z Rowów",
+    "o": "W osadzie Rowy urodził się Stanisław Antoni Chaniewski, hodowca, profesor Akademii Rolniczej w Dublanach i poseł na Sejm Ustawodawczy II RP.",
+    "src": "https://pl.wikipedia.org/wiki/Rowy_(powiat_garwoliński)",
+    "kat": "ludzie"
+   }
+  ],
+  "1416112": [
+   {
+    "ic": "calendar-dots",
+    "t": "Początki w 1410 roku",
+    "o": "Zaręby Kościelne wywodzą się z Borkowa, które powstało w 1410 roku, gdy książę Janusz I nadał rycerzowi Świętosławowi z Zarembina 20 włók ziemi nad rzeką Brok.",
+    "src": "https://pl.wikipedia.org/wiki/Zaręby_Kościelne",
+    "kat": "historia"
+   }
+  ],
+  "1432042": [
+   {
+    "ic": "lightning",
+    "t": "Pierwsza w Polsce turbina parowa",
+    "o": "W 1888 roku do cukrowni Michałów w Lesznie sprowadzono pierwszą w Polsce turbinę parową.",
+    "src": "https://pl.wikipedia.org/wiki/Leszno_(powiat_warszawski_zachodni)",
+    "kat": "gospodarka"
+   }
+  ],
+  "1432072": [
+   {
+    "ic": "church",
+    "t": "Kościół fundacji kanclerza Szembeka",
+    "o": "Murowany kościół w Starych Babicach z 1728 roku ufundował kanclerz wielki koronny Jan Sebastian Szembek, a w latach 1899-1902 przebudował go Józef Pius Dziekoński.",
+    "src": "https://pl.wikipedia.org/wiki/Stare_Babice",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Klaudyn od Klaudyny Potockiej",
+    "o": "Nazwa wsi Klaudyn pochodzi od Klaudyny z Działyńskich Potockiej, żony Bernarda Potockiego, która dostała tu część dóbr Babice.",
+    "src": "https://pl.wikipedia.org/wiki/Klaudyn",
+    "kat": "legenda"
+   }
+  ],
+  "1433022": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od „pomarszczonego”",
+    "o": "Językoznawca Stanisław Rospond wywodził nazwę Grębków od słowa „gręby”, czyli pomarszczony, chropowaty.",
+    "src": "https://pl.wikipedia.org/wiki/Grębków",
+    "kat": "legenda"
+   }
+  ],
+  "1433092": [
+   {
+    "ic": "tree",
+    "t": "Rezerwat Las Jaworski",
+    "o": "W gminie Wierzbno w 2015 roku utworzono rezerwat Las Jaworski, chroniący łęgi wiązowo-jesionowe i grądy na 23,5 ha.",
+    "src": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Las_Jaworski",
+    "kat": "natura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dwór obronny w Ossównie",
+    "o": "W Ossównie w XVI wieku stał murowany gotycki dwór obronny. Ossowińscy przybrali nazwisko od nazwy wsi, a zachowały się fragmenty fos.",
+    "src": "https://pl.wikipedia.org/wiki/Ossówno",
+    "kat": "historia"
+   }
+  ],
+  "1401052": [
+   {
+    "ic": "castle-turret",
+    "t": "Król szwedzki w stromeckim dworze",
+    "o": "W czasie potopu osada leśna Stromiec została zniszczona, a w miejscowym dworze stanął król szwedzki Karol X Gustaw.",
+    "src": "https://pl.wikipedia.org/wiki/Stromiec",
+    "kat": "historia"
+   },
+   {
+    "ic": "waves",
+    "t": "Pływanki pilickie",
+    "o": "W XVI i pierwszej połowie XVII wieku w Stromcu przystań z palami i bindugami służyła do spławiania zboża i drewna ku Wiśle szlakiem pływanek pilickich.",
+    "src": "https://pl.wikipedia.org/wiki/Stromiec",
+    "kat": "gospodarka"
+   }
+  ],
+  "1402042": [
+   {
+    "ic": "castle-turret",
+    "t": "Bitwa pod Gołyminem",
+    "o": "26 grudnia 1806 roku w Gołyminie wojska francuskie pod Davoutem i Napoleonem stoczyły krwawą bitwę z Rosjanami dowodzonymi przez Golicyna.",
+    "src": "https://pl.wikipedia.org/wiki/Gołymin-Ośrodek",
+    "kat": "historia"
+   }
+  ],
+  "1402033": [
+   {
+    "ic": "factory",
+    "t": "Największa cukrownia w Europie",
+    "o": "W gminie działa cukrownia uchodząca za największą w Europie Środkowo-Wschodniej, a jej początki sięgają założonej w 1859 roku cukrowni Izabelin.",
+    "src": "https://pl.wikipedia.org/wiki/Glinojeck",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "users",
+    "t": "Robotnicy z cukrowni w powstaniu",
+    "o": "Robotnicy cukrowni Izabelin wzięli udział w styczniowej potyczce pod Unieckiem, a tablicę ku czci walki ufundowała załoga w 1963 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Glinojeck",
+    "kat": "historia"
+   }
+  ],
+  "1424072": [
+   {
+    "ic": "castle-turret",
+    "t": "Potyczka pod Zatorami w 1807 roku",
+    "o": "25 maja 1807 roku na polach między Zatorami a Gładczynem doszło do potyczki wojsk rosyjskich z napoleońskimi.",
+    "src": "https://pl.wikipedia.org/wiki/Zatory",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Barokowo-klasycystyczny dwór",
+    "o": "W Zatorach stoi dwór z lat 1739-1801 w stylu barokowo-klasycystycznym, z portykiem o czterech toskańskich kolumnach.",
+    "src": "https://pl.wikipedia.org/wiki/Zatory",
+    "kat": "zabytki"
+   }
+  ],
+  "1422052": [
+   {
+    "ic": "tree",
+    "t": "Najdłuższa aleja grabowa w Polsce",
+    "o": "Krasne ma najdłuższą w Polsce aleję grabową.",
+    "src": "https://pl.wikipedia.org/wiki/Krasne_(województwo_mazowieckie)",
+    "kat": "natura"
+   },
+   {
+    "ic": "users",
+    "t": "Rezydencja gauleitera Kocha",
+    "o": "W czasie II wojny światowej Krasne było rezydencją gauleitera Prus Wschodnich Ericha Kocha, a wcześniej gniazdem Krasińskich.",
+    "src": "https://pl.wikipedia.org/wiki/Krasne_(województwo_mazowieckie)",
+    "kat": "historia"
+   }
+  ],
+  "1424032": [
+   {
+    "ic": "paw-print",
+    "t": "Narwiańskie ptactwo w Dzierżeninie",
+    "o": "W rezerwacie Dzierżenińska Kępa z brzegu Narwi lub z łodzi można obserwować liczne ptactwo wodne.",
+    "src": "https://pl.wikipedia.org/wiki/Pokrzywnica_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Reżyser z Gzowa",
+    "o": "We wsi Gzowo mieszkał i tworzył reżyser Andrzej Kondratiuk.",
+    "src": "https://pl.wikipedia.org/wiki/Gzowo",
+    "kat": "ludzie"
+   }
+  ],
+  "1425022": [
+   {
+    "ic": "sparkle",
+    "t": "Malarz z Gozdu",
+    "o": "W Goździe urodził się w 1859 roku Franciszek Teodor Ejsmond, polski malarz.",
+    "src": "https://pl.wikipedia.org/wiki/Gózd_(powiat_radomski)",
+    "kat": "ludzie"
+   }
+  ],
+  "1425112": [
+   {
+    "ic": "barbell",
+    "t": "Mistrz olimpijski z Atlanty",
+    "o": "Z Wierzbicą związany jest zapaśnik Włodzimierz Zawadzki, mistrz olimpijski z Atlanty. We wsi działa też klub zapaśniczy Orlik Wierzbica.",
+    "src": "https://pl.wikipedia.org/wiki/Wierzbica_(powiat_radomski)",
+    "kat": "sport"
+   },
+   {
+    "ic": "factory",
+    "t": "Cementownia Przyjaźń",
+    "o": "W latach 1952-1955 wzniesiono tu cementownię Przyjaźń na bazie lokalnych kopalni wapienia i radzieckiej technologii.",
+    "src": "https://pl.wikipedia.org/wiki/Wierzbica_(powiat_radomski)",
+    "kat": "gospodarka"
+   }
+  ],
+  "1413032": [
+   {
+    "ic": "users",
+    "t": "Powstańcy w Lipowcu Kościelnym",
+    "o": "Na cmentarzu w Lipowcu Kościelnym pochowano siedemnastu powstańców styczniowych, którzy polegli w 1864 roku we wsi Kęczewo.",
+    "src": "https://pl.wikipedia.org/wiki/Lipowiec_Kościelny",
+    "kat": "historia"
+   }
+  ],
+  "1413052": [
+   {
+    "ic": "church",
+    "t": "Drewniany kościół św. Anny nad Wkrą",
+    "o": "Stary drewniany kościół św. Anny w Strzegowie z 1756 roku stoi na urwistym brzegu Wkry.",
+    "src": "https://pl.wikipedia.org/wiki/Strzegowo_(województwo_mazowieckie)",
+    "kat": "zabytki"
+   }
+  ],
+  "1413092": [
+   {
+    "ic": "heart",
+    "t": "Żona Baczyńskiego z Wieczfni",
+    "o": "W Wieczfni Kościelnej urodziła się Barbara Drapczyńska, żona poety Krzysztofa Kamila Baczyńskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Wieczfnia_Kościelna",
+    "kat": "ludzie"
+   }
+  ],
+  "1414032": [
+   {
+    "ic": "book-open",
+    "t": "Rodzinne strony Singera",
+    "o": "W Leoncinie w 1902 roku urodził się Isaac Bashevis Singer, późniejszy laureat literackiej Nagrody Nobla z 1978 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Leoncin",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Plan filmowy Wajdy",
+    "o": "W Leoncinie Andrzej Wajda kręcił sceny do „Brzeziny” i „Pana Tadeusza”, w tym spotkanie Tadeusza i Telimeny.",
+    "src": "https://pl.wikipedia.org/wiki/Leoncin",
+    "kat": "kultura"
+   }
+  ],
+  "1409042": [
+   {
+    "ic": "bank",
+    "t": "Grabowiec, dawne miasto",
+    "o": "W gminie leży Grabowiec, który miał prawa miejskie od 1601 do 1870 roku i jest dziś wsią.",
+    "src": "https://pl.wikipedia.org/wiki/Rzeczniów_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "1430053": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek na sztucznej wyspie",
+    "o": "Gotycki zamek Szydłowieckich z lat 1470-1480 stoi na sztucznie usypanej wyspie w Parku Radziwiłłowskim, a Mikołaj Szydłowiecki przebudował go na renesansową rezydencję.",
+    "src": "https://pl.wikipedia.org/wiki/Szydłowiec",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Muzeum ludowych instrumentów",
+    "o": "W Szydłowcu działa Muzeum Ludowych Instrumentów Muzycznych.",
+    "src": "https://pl.wikipedia.org/wiki/Szydłowiec",
+    "kat": "kultura"
+   },
+   {
+    "ic": "users",
+    "t": "Włoska kolonia w mieście",
+    "o": "Od pierwszej połowy XVII wieku w Szydłowcu istniała kolonia włoska, a w 1610 roku burmistrzem był Włoch.",
+    "src": "https://pl.wikipedia.org/wiki/Szydłowiec",
+    "kat": "historia"
+   }
+  ],
+  "1434031": [
+   {
+    "ic": "sparkle",
+    "t": "Wola Ząbkowa",
+    "o": "Pierwotna nazwa Ząbek brzmiała Wola Ząbkowa. Wieś lokował w 1533 roku król Zygmunt I Stary, a wójtostwo dostał Jan Zambek z Grochowa.",
+    "src": "https://pl.wikipedia.org/wiki/Ząbki",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Msza ks. Skorupki przed Ossowem",
+    "o": "W 1920 roku w Ząbkach działał szpital dla rannych spod Ossowa, a w przeddzień bitwy ks. Ignacy Skorupka odprawił mszę na wzgórzu przed kościołem.",
+    "src": "https://pl.wikipedia.org/wiki/Ząbki",
+    "kat": "historia"
+   }
+  ],
+  "1418013": [
+   {
+    "ic": "church",
+    "t": "Nowa Jerozolima z 1670 roku",
+    "o": "Góra Kalwaria w 1670 roku dostała prawa miejskie i nazwę Nowa Jerozolima, a jej układ dróg kalwaryjskich zaprojektowano do nabożeństw pasyjnych.",
+    "src": "https://pl.wikipedia.org/wiki/Góra_Kalwaria",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Dwór cadyka Altera",
+    "o": "W Górze Kalwarii zachował się dwór cadyka Altera przy ul. Pijarskiej, związany z chasydzką dynastią Ger.",
+    "src": "https://pl.wikipedia.org/wiki/Góra_Kalwaria",
+    "kat": "zabytki"
+   }
+  ],
+  "1418043": [
+   {
+    "ic": "castle-turret",
+    "t": "Bitwa pod Gołkowem",
+    "o": "W dniach 9-10 lipca 1794 roku pod Gołkowem rozegrała się największa bitwa w dziejach gminy, w której gen. Zajączek walczył z Fersenem.",
+    "src": "https://pl.wikipedia.org/wiki/Gołków",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Kolejka wąskotorowa do Warszawy",
+    "o": "W XIX wieku uruchomiono kolejkę wąskotorową łączącą Piaseczno z Warszawą.",
+    "src": "https://pl.wikipedia.org/wiki/Piaseczno",
+    "kat": "transport"
+   }
   ]
  }
 }
