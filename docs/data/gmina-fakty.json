@@ -37193,6 +37193,876 @@
     "src": "https://pl.wikipedia.org/wiki/Skolity",
     "kat": "zabytki"
    }
+  ],
+  "2612013": [
+   {
+    "ic": "sparkle",
+    "t": "Miasto nazwane od herbu",
+    "o": "Bogorię w 1616 roku założył Krzysztof Bogoria Podłęcki i nadał jej nazwę od herbu Bogoria, którego używał ród ze Skotnik.",
+    "src": "https://pl.wikipedia.org/wiki/Bogoria_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Legioniści pod Konarami",
+    "o": "Na cmentarzu w Bogorii pochowano żołnierzy I Brygady Legionów Polskich, którzy polegli lub zmarli z ran po bitwie pod Konarami.",
+    "src": "https://pl.wikipedia.org/wiki/Bogoria_(miasto)",
+    "kat": "historia"
+   }
+  ],
+  "2605023": [
+   {
+    "ic": "castle-turret",
+    "t": "Gród w kształcie ósemki",
+    "o": "We wczesnym średniowieczu w Gowarczowie stał gród zbudowany na planie ósemki, zamieszkany w latach 1100-1250.",
+    "src": "https://pl.wikipedia.org/wiki/Gowarczów",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Wielki piec w Korytkowie",
+    "o": "W Korytkowie w XVIII wieku stał wielki piec wzniesiony przez Dembińskiego, a w 1875 roku wytopiono tu ponad 30 tysięcy pudów żelaza.",
+    "src": "https://pl.wikipedia.org/wiki/Korytków_(województwo_świętokrzyskie)",
+    "kat": "gospodarka"
+   }
+  ],
+  "2601043": [
+   {
+    "ic": "paw-print",
+    "t": "Rodzinne miasto Koziołka Matołka",
+    "o": "Pacanów zawdzięcza sławę Koziołkowi Matołkowi z książek Makuszyńskiego i Walentynowicza. Działa tu Europejskie Centrum Bajki im. Koziołka Matołka.",
+    "src": "https://pl.wikipedia.org/wiki/Pacanów",
+    "kat": "kultura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "W Pacanowie kozy kują",
+    "o": "Żartobliwe powiedzenie „w Pacanowie kozy kują” jest starsze od Koziołka Matołka. Jedna wersja mówi o kowalu, który podkuł kozę burmistrza, a druga o wykuwaniu kóz, czyli elementów małych statków.",
+    "src": "https://pl.wikipedia.org/wiki/Pacanów",
+    "kat": "legenda"
+   },
+   {
+    "ic": "stamp",
+    "t": "Prawa miejskie od 1265 do dziś",
+    "o": "Pacanów miał prawa miejskie od 1265 do 1869 roku i odzyskał je od 1 stycznia 2019 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Pacanów",
+    "kat": "historia"
+   }
+  ],
+  "2602042": [
+   {
+    "ic": "books",
+    "t": "Tu mieszkał Mikołaj Rej",
+    "o": "W Nagłowicach przez pewien czas mieszkał i tworzył Mikołaj Rej, nazywany ojcem literatury polskiej. Odziedziczył wieś po stryju.",
+    "src": "https://pl.wikipedia.org/wiki/Nagłowice",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "book-open",
+    "t": "Muzeum Reja w dworze Walewskich",
+    "o": "W murowanym dworze Walewskich działa Muzeum Mikołaja Reja z kopiami rękopisów i współczesnymi drzeworytami.",
+    "src": "https://pl.wikipedia.org/wiki/Nagłowice",
+    "kat": "kultura"
+   },
+   {
+    "ic": "tree",
+    "t": "Park z perukowcami podolskimi",
+    "o": "W parku dworskim rosną stare dęby, orzech szary i perukowce podolskie, które są wyjątkowe na terenie Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Nagłowice",
+    "kat": "natura"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Ludwik de Laveaux z Jaronowic",
+    "o": "W Jaronowicach w 1868 roku urodził się Ludwik de Laveaux, polski malarz.",
+    "src": "https://pl.wikipedia.org/wiki/Jaronowice",
+    "kat": "ludzie"
+   }
+  ],
+  "2602063": [
+   {
+    "ic": "heart",
+    "t": "Teściowie Mikołaja Reja z Sędziszowa",
+    "o": "Jakub Koścień, właściciel Sędziszowa w 1525 roku, miał córkę, która wyszła za Mikołaja Reja z Nagłowic.",
+    "src": "https://pl.wikipedia.org/wiki/Sędziszów",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Wodny zamek w Krzelowie",
+    "o": "W Krzelowie rycerski ród herbu Lis miał w XIV wieku zamek otoczony wodą, wzmiankowany w 1409 roku. W XVII wieku wieś była ośrodkiem braci polskich, czyli arian.",
+    "src": "https://pl.wikipedia.org/wiki/Krzelów_(województwo_świętokrzyskie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "factory",
+    "t": "Kotły z Sędziszowa",
+    "o": "Od 1974 roku w Sędziszowie działa Fabryka Kotłów Sefako, która produkuje kotły energetyczne.",
+    "src": "https://pl.wikipedia.org/wiki/Sędziszów",
+    "kat": "gospodarka"
+   }
+  ],
+  "2602012": [
+   {
+    "ic": "users",
+    "t": "Urodziny Piłsudskiego w Grudzynach",
+    "o": "W Grudzynach stacjonował Józef Piłsudski ze swoimi legionistami i tu 19 marca 1914 roku świętowano jego urodziny.",
+    "src": "https://pl.wikipedia.org/wiki/Grudzyny",
+    "kat": "historia"
+   },
+   {
+    "ic": "shovel",
+    "t": "Najdalej na północ wysunięta osada Celtów",
+    "o": "Przy budowie gazociągu w Opatkowicach Cysterskich odkryto ponad 200 obiektów archeologicznych, m.in. osadę celtycką z I wieku p.n.e. Archeolodzy uważają ją za najdalej wysuniętą na północ stałą osadę Celtów w Małopolsce.",
+    "src": "https://pl.wikipedia.org/wiki/Opatkowice_Cysterskie",
+    "kat": "historia"
+   }
+  ],
+  "2604012": [
+   {
+    "ic": "poland",
+    "t": "Premier i prezydent z Bielin",
+    "o": "W Bielinach w 1913 roku urodził się Kazimierz Sabbat, premier i prezydent RP na uchodźstwie.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Bieliny",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "plant",
+    "t": "Zagłębie Truskawkowe",
+    "o": "Gmina Bieliny nazywana jest Zagłębiem Truskawkowym, a lokalna truskawka bielińska od 2009 roku jest na Liście produktów tradycyjnych.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Bieliny",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Legenda o zbóju Kaku",
+    "o": "Z Kakoninem związana jest legenda o zbóju Kaku, który dawno temu grabił kupców jadących leśnymi traktami.",
+    "src": "https://pl.wikipedia.org/wiki/Kakonin",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół za zbójeckie skarby",
+    "o": "Według legendy szklarz, który znalazł skarby zbójców, dostał od proboszcza radę, by wybudował za nie kościół w Bielinach.",
+    "src": "https://pl.wikipedia.org/wiki/Kościół_św._Józefa_Oblubieńca_Najświętszej_Maryi_Panny_w_Bielinach",
+    "kat": "legenda"
+   },
+   {
+    "ic": "hammer",
+    "t": "Średniowieczna osada w Hucie Szklanej",
+    "o": "W Hucie Szklanej stoją zrekonstruowane chaty z wyposażeniem, czyli Osada Średniowieczna należąca do Centrum Tradycji i Turystyki Gór Świętokrzyskich.",
+    "src": "https://pl.wikipedia.org/wiki/Huta_Szklana_(województwo_świętokrzyskie)",
+    "kat": "kultura"
+   }
+  ],
+  "2604112": [
+   {
+    "ic": "sparkle",
+    "t": "Diabelski Kamień z Kontrewersu",
+    "o": "W centrum Mniowa stoi szklana piramida z kamieniem sprzed 3000-4000 lat. Wyryto na nim dwie postacie podobne do duszków Kokopelli z mitologii Indian Hopi, a to jedyne takie znalezisko w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Mniów",
+    "kat": "legenda"
+   }
+  ],
+  "2605033": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac i park Małachowskich",
+    "o": "Kanclerz Jan Małachowski w latach 40. XVIII wieku wzniósł w Końskich klasycystyczny zespół pałacowo-parkowy, uważany za jeden z najpiękniejszych parków w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Końskie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "users",
+    "t": "Pierwszy oddział Hubala",
+    "o": "W Końskich działał pierwszy oddział legendarnego majora Henryka Dobrzańskiego „Hubala”.",
+    "src": "https://pl.wikipedia.org/wiki/Końskie",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Romański tympanon w gotyckim kościele",
+    "o": "Gotycki kościół parafialny z przełomu XV i XVI wieku zachował romański tympanon z poprzedniej świątyni z XIII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Końskie",
+    "kat": "zabytki"
+   }
+  ],
+  "2601083": [
+   {
+    "ic": "stamp",
+    "t": "Statuty wiślickie",
+    "o": "W 1347 roku Kazimierz Wielki zatwierdził w Wiślicy statuty wiślickie.",
+    "src": "https://pl.wikipedia.org/wiki/Wiślica",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Najstarszy dwunawowy kościół w Polsce",
+    "o": "Kolegiata w Wiślicy jest najstarszym i największym kościołem dwunawowym w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Wiślica",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "drop",
+    "t": "Wodociągi w 1528 roku",
+    "o": "W 1528 roku w Wiślicy powstały wodociągi, na które zgodę dał król Zygmunt I Stary.",
+    "src": "https://pl.wikipedia.org/wiki/Wiślica",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Książę Wiślimir i legenda panońska",
+    "o": "Według jednej z teorii nazwa osady pochodzi od księcia Wiślan Wiślimira, który miał przyjąć chrzest w 880 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Wiślica",
+    "kat": "legenda"
+   }
+  ],
+  "2605083": [
+   {
+    "ic": "factory",
+    "t": "Piec lepszy niż na Górnym Śląsku",
+    "o": "W XVIII wieku wielki piec w Stąporkowie dawał 130 cetnarów surówki tygodniowo, więcej niż podobne zakłady górnośląskie.",
+    "src": "https://pl.wikipedia.org/wiki/Stąporków",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "hammer",
+    "t": "Miasto od kuźnicy Stąpor",
+    "o": "Stąporków wziął początek od kuźnicy Stąpor z połowy XVI wieku, a jej nazwa pochodziła prawdopodobnie od nazwiska właściciela.",
+    "src": "https://pl.wikipedia.org/wiki/Stąporków",
+    "kat": "historia"
+   }
+  ],
+  "2606053": [
+   {
+    "ic": "buildings",
+    "t": "Cztery miasta w jednej gminie",
+    "o": "Poza Ożarowem na terenie gminy leżą trzy dawne miasta: Gliniany, Janików i Lasocin.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Ożarów",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Kalwiński synod w Ożarowie",
+    "o": "W XVII wieku Ożarów był ważnym ośrodkiem protestanckim, a w 1628 roku odbył się tu kalwiński synod prowincjonalny.",
+    "src": "https://pl.wikipedia.org/wiki/Ożarów",
+    "kat": "historia"
+   }
+  ],
+  "2609082": [
+   {
+    "ic": "paw-print",
+    "t": "Obozowisko łowców sprzed 15 tys. lat",
+    "o": "W 1994 roku w Wilczycach odkryto obozowisko łowców z kultury magdaleńskiej. Znaleziono m.in. naszyjnik z ponad stu kłów lisa polarnego i figurki kobiet, a to jedno z najbogatszych takich stanowisk w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Wilczyce_(województwo_świętokrzyskie)",
+    "kat": "historia"
+   }
+  ],
+  "2608043": [
+   {
+    "ic": "books",
+    "t": "Biblia brzeska powstała w Pińczowie",
+    "o": "W latach 1556-1563 środowisko pińczowskiej uczelni przełożyło całą Biblię na polski bezpośrednio z hebrajskiego, aramejskiego i greki. Dlatego bywa też nazywana Biblią pińczowską.",
+    "src": "https://pl.wikipedia.org/wiki/Pińczów",
+    "kat": "historia"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Sarmackie Ateny i hymn Kochanowskiego",
+    "o": "Pińczowskie gimnazjum słynęło w Europie jako sarmackie Ateny. W 1559 roku w tutejszym kościele po raz pierwszy publicznie odczytano „Czego chcesz od nas, Panie” Jana Kochanowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Pińczów",
+    "kat": "kultura"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Wieloryb sprzed 15 milionów lat",
+    "o": "W kamieniołomie wapienia pińczowskiego znaleziono szkielet wieloryba sprzed około 15 mln lat, bo kiedyś w tym miejscu było morze.",
+    "src": "https://pl.wikipedia.org/wiki/Pińczów",
+    "kat": "natura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pińczowscy Gonzagowie z Mantui",
+    "o": "Myszkowscy, właściciele miasta, ok. 1597 roku zostali adoptowani do włoskiego rodu książęcego Gonzagów. Zaczęli używać ich nazwiska i herbu oraz tytułu margrabiów.",
+    "src": "https://pl.wikipedia.org/wiki/Pińczów",
+    "kat": "historia"
+   }
+  ],
+  "2612043": [
+   {
+    "ic": "factory",
+    "t": "Kopalnia siarki w Osieku",
+    "o": "W Osieku działa kopalnia siarki, opisywana jako jedyna w Polsce kopalnia otworowa.",
+    "src": "https://pl.wikipedia.org/wiki/Osiek_(powiat_staszowski)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Przystanek książęcy z XIII wieku",
+    "o": "Już książę Bolesław Wstydliwy miał w Osieku stację podróżną na drodze z Krakowa do Sandomierza.",
+    "src": "https://pl.wikipedia.org/wiki/Osiek_(powiat_staszowski)",
+    "kat": "historia"
+   }
+  ],
+  "2609011": [
+   {
+    "ic": "film-slate",
+    "t": "Tu kręcą Ojca Mateusza",
+    "o": "Na Starym Mieście w Sandomierzu kręcony jest serial „Ojciec Mateusz” z Arturem Żmijewskim. W mieście działa nawet muzeum figur woskowych z serialowymi bohaterami.",
+    "src": "https://pl.wikipedia.org/wiki/Sandomierz",
+    "kat": "kultura"
+   },
+   {
+    "ic": "books",
+    "t": "Collegium Gostomianum",
+    "o": "Kolegium jezuickie z 1602 roku to jedna z najstarszych szkół średnich w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Sandomierz",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "hammer",
+    "t": "Zgoda sandomierska 1570",
+    "o": "W 1570 roku w Sandomierzu zjechali przedstawiciele nurtów reformacji i podpisali zgodę sandomierską, czyli porozumienie w obronie przed kontrreformacją.",
+    "src": "https://pl.wikipedia.org/wiki/Sandomierz",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Mały Rzym na siedmiu wzgórzach",
+    "o": "Sandomierz leży na siedmiu wzgórzach, więc bywa nazywany małym Rzymem. Jego centrum w 2017 roku uznano za pomnik historii.",
+    "src": "https://pl.wikipedia.org/wiki/Sandomierz",
+    "kat": "natura"
+   },
+   {
+    "ic": "mountains",
+    "t": "Góry Pieprzowe",
+    "o": "W Sandomierzu jest rezerwat Góry Pieprzowe zbudowany z łupków kambryjskich, wypiętrzonych 500 milionów lat temu.",
+    "src": "https://pl.wikipedia.org/wiki/Sandomierz",
+    "kat": "natura"
+   }
+  ],
+  "2609072": [
+   {
+    "ic": "sparkle",
+    "t": "Kultura złocka od wsi Złota",
+    "o": "Od nazwy wsi Złota pochodzi nazwa kultury złockiej z końca IV tysiąclecia p.n.e. W pobliżu stoi pradziejowy kurhan z lat 3700-3200 p.n.e. zwany kopcem Kwacała.",
+    "src": "https://pl.wikipedia.org/wiki/Złota_(powiat_sandomierski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Arcybiskup ze Skotnik",
+    "o": "W Skotnikach urodził się Jarosław Bogoria Skotnicki, późniejszy arcybiskup gnieźnieński i zaufany doradca Kazimierza Wielkiego.",
+    "src": "https://pl.wikipedia.org/wiki/Skotniki_(województwo_świętokrzyskie)",
+    "kat": "ludzie"
+   }
+  ],
+  "2613012": [
+   {
+    "ic": "book-open",
+    "t": "Poetka z dworu w Kluczewsku",
+    "o": "W dworze w Kluczewsku urodziła się w 1910 roku poetka Krystyna Konarska-Łosiowa.",
+    "src": "https://pl.wikipedia.org/wiki/Kluczewsko",
+    "kat": "ludzie"
+   }
+  ],
+  "2601063": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od śladów stóp",
+    "o": "Według legendy nazwa Stopnica wzięła się od śladów stóp rabusiów, za którymi Władysław Łokietek ruszył z wojskiem.",
+    "src": "https://pl.wikipedia.org/wiki/Stopnica",
+    "kat": "legenda"
+   },
+   {
+    "ic": "book-open",
+    "t": "Grób rodziny Paska",
+    "o": "W klasztorze sercanów pochowano matkę Jana Chryzostoma Paska, a on sam prawdopodobnie spoczął tu w 1701 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Klasztor_sercanów_w_Stopnicy",
+    "kat": "ludzie"
+   }
+  ],
+  "2601013": [
+   {
+    "ic": "drop",
+    "t": "Solanki znane od 1252 roku",
+    "o": "Najstarsza wzmianka o buskich solankach pochodzi z 1252 roku, gdy książę nadał miejscowemu klasztorowi prawo warzenia soli.",
+    "src": "https://pl.wikipedia.org/wiki/Busko-Zdrój",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "waves",
+    "t": "Statek o imieniu Busko-Zdrój",
+    "o": "Imię miasta nosił drobnicowiec MS „Busko-Zdrój”.",
+    "src": "https://pl.wikipedia.org/wiki/Busko-Zdrój",
+    "kat": "transport"
+   },
+   {
+    "ic": "users",
+    "t": "Podkanclerzy z Buska",
+    "o": "Jan z Buska został w 1347 roku sekretarzem, a w 1360 roku podkanclerzem Kazimierza Wielkiego.",
+    "src": "https://pl.wikipedia.org/wiki/Busko-Zdrój",
+    "kat": "ludzie"
+   }
+  ],
+  "2604043": [
+   {
+    "ic": "church",
+    "t": "Centrum polskiego kalwinizmu",
+    "o": "Od połowy XVI wieku do 1689 roku Chmielnik był jednym z ważniejszych ośrodków kalwinizmu w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Chmielnik_(województwo_świętokrzyskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Bitwa z Mongołami w 1241",
+    "o": "Pierwsze wzmianki o Chmielniku wiążą się z bitwą z wojskami mongolskimi w 1241 roku. Przy trasie na Szydłów stoi pamiątkowy obelisk.",
+    "src": "https://pl.wikipedia.org/wiki/Chmielnik_(województwo_świętokrzyskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Sanktuarium loretańskie w Piotrkowicach",
+    "o": "Po cudownym uzdrowieniu kasztelanowa Zofia Rokszycka ufundowała w 1627 roku drewnianą kaplicę z klasztorem, co uważa się za początek sanktuarium Matki Bożej Loretańskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Piotrkowice_(powiat_kielecki)",
+    "kat": "zabytki"
+   }
+  ],
+  "2604062": [
+   {
+    "ic": "users",
+    "t": "Spisek księdza Ściegiennego",
+    "o": "W 1844 roku w Górnie spiskował przeciw zaborcom ksiądz Piotr Ściegienny, a 20 lat później tutejsi chłopi brali udział w powstaniu styczniowym.",
+    "src": "https://pl.wikipedia.org/wiki/Górno_(województwo_świętokrzyskie)",
+    "kat": "historia"
+   }
+  ],
+  "2604123": [
+   {
+    "ic": "users",
+    "t": "Ksiądz Ściegienny z Bilczy",
+    "o": "W Bilczy urodził się ksiądz Piotr Ściegienny, znany działacz polityczny XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Bilcza_(powiat_kielecki)",
+    "kat": "ludzie"
+   }
+  ],
+  "2606023": [
+   {
+    "ic": "castle-turret",
+    "t": "Krzyżtopór z kalendarza",
+    "o": "Pałac Krzyżtopór w Ujeździe miał według przekazów 4 baszty jak pory roku, 12 sal jak miesiące, 52 pokoje jak tygodnie i 365 okien. Nad jedną z komnat miał być szklany dach ze zbiornikiem ze złotymi rybkami.",
+    "src": "https://pl.wikipedia.org/wiki/Ujazd_(województwo_świętokrzyskie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "barbell",
+    "t": "Mistrz Europy z Iwanisk",
+    "o": "Wśród osób związanych z Iwaniskami jest bokser Mateusz Masternak, mistrz Europy federacji EBU.",
+    "src": "https://pl.wikipedia.org/wiki/Iwaniska",
+    "kat": "sport"
+   }
+  ],
+  "2605012": [
+   {
+    "ic": "users",
+    "t": "Słynny przestępca z Czermna",
+    "o": "Z Czermna pochodzi Zdzisław Najmrodzki, jeden z najsłynniejszych polskich przestępców okresu PRL.",
+    "src": "https://pl.wikipedia.org/wiki/Czermno_(województwo_świętokrzyskie)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Ruina dworu obronnego",
+    "o": "W Fałkowie stoją ruiny kamienno-ceglanego budynku, który historycy sztuki uznają za dwór obronny, a nie zamek. Zniszczyli go w XVII wieku głównie Szwedzi.",
+    "src": "https://pl.wikipedia.org/wiki/Fałków",
+    "kat": "zabytki"
+   }
+  ],
+  "2610011": [
+   {
+    "ic": "church",
+    "t": "Ostra Brama w Skarżysku",
+    "o": "Bazylika mniejsza Matki Boskiej Ostrobramskiej w Skarżysku-Kamiennej jest kopią wileńskiej Ostrej Bramy.",
+    "src": "https://pl.wikipedia.org/wiki/Skarżysko-Kamienna",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "factory",
+    "t": "Jedyny zachowany gar wielkiego pieca",
+    "o": "Pozostałości wielkiego pieca z XVIII i XIX wieku to jedyny zachowany gar wielkiego pieca w Staropolskim Okręgu Przemysłowym.",
+    "src": "https://pl.wikipedia.org/wiki/Skarżysko-Kamienna",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto zwane kiedyś Kamienną",
+    "o": "Do 1928 roku miasto nazywało się po prostu Kamienna. Dodano „Skarżysko”, aby odróżnić je od innych miejscowości o tej nazwie.",
+    "src": "https://pl.wikipedia.org/wiki/Skarżysko-Kamienna",
+    "kat": "historia"
+   }
+  ],
+  "2608032": [
+   {
+    "ic": "flame",
+    "t": "Dowódca spod Grunwaldu z Michałowa",
+    "o": "W 1410 roku kroniki zanotowały Mikołaja z Michałowa jako jednego z dowódców pod Grunwaldem.",
+    "src": "https://pl.wikipedia.org/wiki/Michałów_(powiat_pińczowski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Cudowny obraz z Rusi",
+    "o": "W Wrocieryżu czczony jest cudowny obraz Matki Bożej z Dzieciątkiem, który Wojciech Kaszowski sprowadził z dalekiej Rusi.",
+    "src": "https://pl.wikipedia.org/wiki/Wrocieryż",
+    "kat": "legenda"
+   }
+  ],
+  "2607032": [
+   {
+    "ic": "hammer",
+    "t": "Kopalnie krzemienia z epoki kamienia",
+    "o": "Krzemionki to neolityczne kopalnie krzemienia pasiastego, eksploatowane w latach ok. 3900-1600 p.n.e. Wydobyty krzemień rozwożono nawet na 660 km, a z kopalń robiono głównie czworościenne siekiery i dłuta.",
+    "src": "https://pl.wikipedia.org/wiki/Krzemionki_Opatowskie",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Odkryte w 1922 roku",
+    "o": "Kopalnie krzemienia w Krzemionkach odkrył w 1922 roku geolog Jan Samsonowicz. Rysunki węglem drzewnym zachowały się na ścianach niektórych chodników.",
+    "src": "https://pl.wikipedia.org/wiki/Krzemionki_Opatowskie",
+    "kat": "historia"
+   }
+  ],
+  "2612062": [
+   {
+    "ic": "film-slate",
+    "t": "Plan filmowy Czarnych chmur",
+    "o": "W 1973 roku przy klasztorze pokamedulskim w Rytwianach nakręcono IV i X odcinek serialu „Czarne chmury”. Dziś w refektarzu działa muzeum serialu, a w ogrodach rośnie aleja drzew z imionami osób związanych z filmem.",
+    "src": "https://pl.wikipedia.org/wiki/Rytwiany",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Pustelnia Złotego Lasu",
+    "o": "Pustelnia kamedułów w Rytwianach powstała w 1624 roku, a w 2018 roku została wpisana na listę pomników historii.",
+    "src": "https://pl.wikipedia.org/wiki/Pustelnia_Złotego_Lasu",
+    "kat": "zabytki"
+   }
+  ],
+  "2613022": [
+   {
+    "ic": "bread",
+    "t": "Muzeum Chleba w wiatraku",
+    "o": "Od 1979 roku w wiatraku w Krasocinie działa Muzeum Chleba, które otworzył ludowy poeta Feliks Rak. Po remoncie w 2020 roku wiatrak znów się kręci.",
+    "src": "https://pl.wikipedia.org/wiki/Krasocin",
+    "kat": "kultura"
+   },
+   {
+    "ic": "leaf",
+    "t": "Ojciec polskiej fizjologii roślin",
+    "o": "W Krasocinie urodził się Emil Godlewski, botanik i chemik, twórca polskiej szkoły fizjologii roślin.",
+    "src": "https://pl.wikipedia.org/wiki/Krasocin",
+    "kat": "ludzie"
+   }
+  ],
+  "2612083": [
+   {
+    "ic": "plant",
+    "t": "Śliwkowa stolica Polski",
+    "o": "W okolicach Szydłowa rośnie około tysiąca sadów śliwkowych, więc miasto nazywane jest śliwkową stolicą Polski. Co roku odbywa się tu Święto Śliwki.",
+    "src": "https://pl.wikipedia.org/wiki/Szydłów",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół jako zadośćuczynienie",
+    "o": "Kazimierz Wielki wzniósł w Szydłowie około 1355 roku murowany kościół jako zadośćuczynienie za wyrok śmierci na księdza Baryczkę. Wybudował też zamek i otoczył miasto murem z bramami.",
+    "src": "https://pl.wikipedia.org/wiki/Szydłów",
+    "kat": "historia"
+   }
+  ],
+  "2601033": [
+   {
+    "ic": "castle-turret",
+    "t": "Ulubiony zamek Jagiełły",
+    "o": "Władysław Jagiełło przebywał w zamku w Nowym Korczynie aż 83 razy, bo była to jego ulubiona rezydencja.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Korczyn",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Hołd lenny wielkiego mistrza",
+    "o": "W 1479 roku wielki mistrz krzyżacki złożył na zamku w Korczynie hołd lenny polskiemu królowi.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Korczyn",
+    "kat": "historia"
+   }
+  ],
+  "2602033": [
+   {
+    "ic": "flame",
+    "t": "Generałowie z Małogoszcza",
+    "o": "Po bitwie pod Szczekocinami zatrzymał się tu Kościuszko, a w mieście zmarli ranni generałowie Jan Grochowski i Józef Wodzicki.",
+    "src": "https://pl.wikipedia.org/wiki/Małogoszcz",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Najkrwawsza bitwa powstania",
+    "o": "W 1863 roku pod Małogoszczem rozegrała się jedna z najkrwawszych bitew powstania styczniowego, a sztab generała Langiewicza mieścił się w tutejszej plebanii.",
+    "src": "https://pl.wikipedia.org/wiki/Małogoszcz",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Premier z Rembieszyc",
+    "o": "W Rembieszycach urodził się Leon Kozłowski, archeolog, profesor Uniwersytetu Lwowskiego i premier RP w latach 1934-1935.",
+    "src": "https://pl.wikipedia.org/wiki/Rembieszyce",
+    "kat": "ludzie"
+   }
+  ],
+  "2601072": [
+   {
+    "ic": "cooking-pot",
+    "t": "Młyn z 1850 roku",
+    "o": "W Nizinach stoi młyn wodny zbudowany około 1850 roku, który ma ponad 150 lat i dziś jest lokalnym muzeum. Większość jego urządzeń pochodzi sprzed II wojny.",
+    "src": "https://pl.wikipedia.org/wiki/Niziny_(powiat_buski)",
+    "kat": "zabytki"
+   }
+  ],
+  "2601052": [
+   {
+    "ic": "sparkle",
+    "t": "Egipska figurka w słowiańskiej popielnicy",
+    "o": "W Solcu-Zdroju archeolodzy znaleźli egipską figurkę uszebti wydobytą z popielicy, w której Słowianie chowali prochy zmarłych.",
+    "src": "https://pl.wikipedia.org/wiki/Solec-Zdrój",
+    "kat": "historia"
+   },
+   {
+    "ic": "drop",
+    "t": "Solanka z ośmiokrotnie większym siarkowodorem",
+    "o": "Badania geologiczne wykazały w Solcu-Zdroju solankę z zawartością siarkowodoru 8 razy większą niż w dotychczasowych źródłach. To ujęcie opisywane jest jako unikalne na świecie.",
+    "src": "https://pl.wikipedia.org/wiki/Solec-Zdrój",
+    "kat": "natura"
+   }
+  ],
+  "2606043": [
+   {
+    "ic": "church",
+    "t": "Lament Opatowski z brązu",
+    "o": "W kolegiacie św. Marcina wisi odlany z brązu Lament Opatowski, który przedstawia rozpacz 41 mieszkańców po śmierci kanclerza Krzysztofa Szydłowieckiego.",
+    "src": "https://pl.wikipedia.org/wiki/Opatów",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Pierwszy biskup Rusi z siedzibą w Opatowie",
+    "o": "W 1236 roku cysterski opat Gerard został pierwszym biskupem Rusi, a jego siedzibą został Opatów. Później odbywały się tu sejmiki województwa sandomierskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Opatów",
+    "kat": "historia"
+   }
+  ],
+  "2604102": [
+   {
+    "ic": "car",
+    "t": "Tor Kielce",
+    "o": "W 1977 roku oddano do użytku Tor Kielce, drugi po Torze Poznań największy ośrodek sportów samochodowych i motorowych w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Miedziana_Góra_(powiat_kielecki)",
+    "kat": "sport"
+   },
+   {
+    "ic": "barbell",
+    "t": "Największa impreza motocyklowa świata",
+    "o": "W gminie w 2004 roku odbyły się 79. Sześciodniowe Zawody Motocyklowe Enduro (ISDE), opisywane jako największa impreza w sportach motocyklowych na świecie.",
+    "src": "https://pl.wikipedia.org/wiki/Miedziana_Góra_(powiat_kielecki)",
+    "kat": "sport"
+   },
+   {
+    "ic": "mountains",
+    "t": "Piaskowiec z triasowych wydm",
+    "o": "Piaskowiec tumliński z kamieniołomów, m.in. w Ćmińsku, powstał w triasie z wydm lub barchanów. Użyto go m.in. do elewacji gmachu MSZ w Warszawie.",
+    "src": "https://pl.wikipedia.org/wiki/Piaskowiec_tumliński",
+    "kat": "natura"
+   }
+  ],
+  "2604073": [
+   {
+    "ic": "flame",
+    "t": "Bitwa z Mongołami w 1287",
+    "o": "W 1287 roku podczas trzeciego najazdu mongolskiego pod Łagowem rozegrała się bitwa.",
+    "src": "https://pl.wikipedia.org/wiki/Łagów_(województwo_świętokrzyskie)",
+    "kat": "historia"
+   }
+  ],
+  "2604092": [
+   {
+    "ic": "book-open",
+    "t": "Dom Stefana Żeromskiego",
+    "o": "W Ciekotach w latach 1871-1883 mieszkał Stefan Żeromski, którego rodzice wydzierżawili tu dwór. Po spalonym dworze w 2010 roku powstał ośrodek Szklany Dom.",
+    "src": "https://pl.wikipedia.org/wiki/Ciekoty",
+    "kat": "ludzie"
+   }
+  ],
+  "2611032": [
+   {
+    "ic": "users",
+    "t": "Wicemarszałek Sejmu z Mircu",
+    "o": "W Mircu urodził się poseł i wicemarszałek Sejmu Jan Dębski.",
+    "src": "https://pl.wikipedia.org/wiki/Mirzec",
+    "kat": "ludzie"
+   }
+  ],
+  "2610042": [
+   {
+    "ic": "bread",
+    "t": "Czynsz w jajkach i kogutach",
+    "o": "Według Długosza chłopi ze Skarżyska Kościelnego płacili klasztorowi w Wąchocku czynsz m.in. 30 jaj, 4 koguty i 2 sery od łanu.",
+    "src": "https://pl.wikipedia.org/wiki/Skarżysko_Kościelne",
+    "kat": "historia"
+   },
+   {
+    "ic": "hammer",
+    "t": "Kopalnia żelaza z 1578 roku",
+    "o": "W Majkowie najstarsze zapiski o kopalni żelaza pochodzą z 1578 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Majków_(województwo_świętokrzyskie)",
+    "kat": "gospodarka"
+   }
+  ],
+  "2610053": [
+   {
+    "ic": "paw-print",
+    "t": "Tropy gadów sprzed dinozaurów",
+    "o": "W kamieniołomie Kopulak koło Suchedniowa odkryto tropy płazów i gadów z triasu, m.in. archozaurów, z których wyewoluowały dinozaury.",
+    "src": "https://pl.wikipedia.org/wiki/Suchedniów",
+    "kat": "natura"
+   },
+   {
+    "ic": "hammer",
+    "t": "Jedyne w Polsce blachownie",
+    "o": "W okolicach Suchedniowa działały jedyne w Polsce blachownie w Parszowie i Mostkach. W czasach Królestwa Kongresowego produkowano tu karabiny, lance i kosy.",
+    "src": "https://pl.wikipedia.org/wiki/Suchedniów",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "heart",
+    "t": "Mauzoleum w Michniowie",
+    "o": "W Michniowie, wsi spalonej podczas pacyfikacji, w 2021 roku otwarto Mauzoleum Martyrologii Wsi Polskich.",
+    "src": "https://pl.wikipedia.org/wiki/Michniów",
+    "kat": "historia"
+   }
+  ],
+  "2608013": [
+   {
+    "ic": "factory",
+    "t": "Piece kaflowe Borlickich",
+    "o": "Fabryka Borlickich z 1859 roku robiła kaflowe piece tak cenione, że kupowali je bogaci przemysłowcy z Warszawy i Łodzi. Stały nawet w nowym gmachu Towarzystwa Kredytowego Ziemskiego w Kielcach.",
+    "src": "https://pl.wikipedia.org/wiki/Działoszyce",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "users",
+    "t": "Miasteczko, w którym 90 proc. byli Żydami",
+    "o": "W 1899 roku z 5170 mieszkańców Działoszyc aż 4673 było Żydami.",
+    "src": "https://pl.wikipedia.org/wiki/Działoszyce",
+    "kat": "historia"
+   }
+  ],
+  "2604133": [
+   {
+    "ic": "sparkle",
+    "t": "Rycerz, który skamieniał",
+    "o": "Według legendy pyszny rycerz skamieniał, gdy powiedział, że dzwony na Świętym Krzyżu biją na jego cześć. Co roku ma się przesuwać o ziarenko piasku, a gdy dotrze na szczyt, nastąpi koniec świata.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Słupia",
+    "kat": "legenda"
+   },
+   {
+    "ic": "hammer",
+    "t": "Dymarki Świętokrzyskie",
+    "o": "W Nowej Słupi odkryto pozostałości dymarek z I-III wieku. Dziś działa tu Muzeum Starożytnego Hutnictwa, a co roku odbywa się festyn Dymarki Świętokrzyskie z pokazami dawnego wytopu żelaza.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Słupia",
+    "kat": "kultura"
+   }
+  ],
+  "2605062": [
+   {
+    "ic": "sparkle",
+    "t": "Gmina z nawiasem w nazwie",
+    "o": "Do końca 2017 roku Słupia Konecka była jedną z dwóch polskich gmin, których część nazwy stała w nawiasie: oficjalnie nazywała się Słupia (Konecka).",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Słupia_(powiat_konecki)",
+    "kat": "kultura"
+   }
+  ],
+  "2602083": [
+   {
+    "ic": "castle-turret",
+    "t": "Fortalicja Sobków",
+    "o": "Fortalicję w Sobkowie z basztami na narożach wzniósł w latach 1560-1570 Stanisław Sobek. Dziś w jej murach działa restauracja i ekspozycja powozów.",
+    "src": "https://pl.wikipedia.org/wiki/Sobków",
+    "kat": "zabytki"
+   }
+  ],
+  "2602052": [
+   {
+    "ic": "book-open",
+    "t": "Miasto założone przez Reja",
+    "o": "Oksę w 1554 roku założył Mikołaj Rej, a jej nazwa pochodzi od jego herbu Oksza. Osadnicy dostali działkę budowlaną i 16 lat wolnizny.",
+    "src": "https://pl.wikipedia.org/wiki/Oksa",
+    "kat": "historia"
+   }
+  ],
+  "2601022": [
+   {
+    "ic": "map-pin",
+    "t": "Wieś na bursztynowym szlaku",
+    "o": "Historia Gnojna sięga czasów rzymskich, bo wieś leżała na bursztynowym szlaku, a grodzisko założyli ludzie kultury łużyckiej.",
+    "src": "https://pl.wikipedia.org/wiki/Gnojno_(województwo_świętokrzyskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Zbór ariański Gnoińskich",
+    "o": "W Gnojnie rodzina Gnoińskich ufundowała zbór braci polskich, który zburzono w 1945 roku. Wzmianka o wsi z 1241 roku dotyczy spalenia kościoła przez Tatarów w czasie bitwy pod Chmielnikiem.",
+    "src": "https://pl.wikipedia.org/wiki/Gnojno_(województwo_świętokrzyskie)",
+    "kat": "historia"
+   }
+  ],
+  "2603053": [
+   {
+    "ic": "sparkle",
+    "t": "Legenda o oślepionym Skarbimirze",
+    "o": "Według legendy osadę i kościół założył Skarbimir, rycerz Bolesława Krzywoustego, który został oślepiony i wygnany z kraju.",
+    "src": "https://pl.wikipedia.org/wiki/Skalbmierz",
+    "kat": "legenda"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Ćwierćkolisty rynek",
+    "o": "Rynek w Skalbmierzu ma kształt ćwierci koła, co jest jednym z nielicznych takich układów w Europie.",
+    "src": "https://pl.wikipedia.org/wiki/Skalbmierz",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Order Krzyża Grunwaldu dla miasta",
+    "o": "W 25. rocznicę walk z Niemcami o miasto, podczas pacyfikacji, Skalbmierz otrzymał Order Krzyża Grunwaldu III klasy.",
+    "src": "https://pl.wikipedia.org/wiki/Skalbmierz",
+    "kat": "historia"
+   }
+  ],
+  "2604053": [
+   {
+    "ic": "clock",
+    "t": "Zegar słoneczny z 1629 roku",
+    "o": "W południowej ścianie kaplicy kościoła w Daleszycach znajduje się zegar słoneczny z 1629 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Daleszyce",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Prawa miejskie dzięki biskupowi",
+    "o": "W 1569 roku za wstawiennictwem biskupa Filipa Padniewskiego Daleszyce dostały prawa miejskie. Utraciły je w 1869 roku, a odzyskały w 2007.",
+    "src": "https://pl.wikipedia.org/wiki/Daleszyce",
+    "kat": "historia"
+   }
   ]
  }
 }
