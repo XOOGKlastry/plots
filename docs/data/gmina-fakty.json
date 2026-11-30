@@ -29205,6 +29205,929 @@
     "src": "https://pl.wikipedia.org/wiki/Piaseczno",
     "kat": "transport"
    }
+  ],
+  "1807023": [
+   {
+    "ic": "castle-turret",
+    "t": "Pierwsza ordynacja w Polsce",
+    "o": "W 1366 roku kanclerz Janusz Suchywilk przekazał Duklę i okoliczne wsie bratankom, ustanawiając w ten sposób pierwszą w Polsce ordynację, którą zatwierdził Kazimierz Wielki.",
+    "src": "https://pl.wikipedia.org/wiki/Dukla",
+    "kat": "historia"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Miasto, które żyło z handlu winem",
+    "o": "Dukla leżała na trakcie z Polski przez Przełęcz Dukielską na Węgry i na początku swojego istnienia utrzymywała się głównie z handlu winem.",
+    "src": "https://pl.wikipedia.org/wiki/Dukla",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Teatr i loża wolnomularska w pałacu",
+    "o": "W XVIII wieku Jerzy August Mniszech z żoną Marią Amalią z Brühlów urządził w Dukli teatr, kapelę i lożę wolnomularską, chcąc przyćmić Puławy Czartoryskich.",
+    "src": "https://pl.wikipedia.org/wiki/Dukla",
+    "kat": "kultura"
+   },
+   {
+    "ic": "flame",
+    "t": "Zniszczona w 85 procentach",
+    "o": "W czasie operacji dukielsko-preszowskiej we wrześniu 1944 roku Dukla została zniszczona w 85%, a w pobliżu rozegrała się bitwa pancerna o drogę do Nowego Żmigrodu.",
+    "src": "https://pl.wikipedia.org/wiki/Dukla",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Tu mieszkał święty Jan z Dukli",
+    "o": "W lasach na górze Cergowej w latach 1436-1438 żył św. Jan z Dukli, a wierni wiążą z jego pobytem legendę o Złotej Studzience przy kapliczce.",
+    "src": "https://pl.wikipedia.org/wiki/Cergowa",
+    "kat": "legenda"
+   }
+  ],
+  "1816102": [
+   {
+    "ic": "castle-turret",
+    "t": "Gród Okop z wałami i fosą",
+    "o": "W Lubeni zachowały się pozostałości wczesnośredniowiecznego grodu obronnego Okop, z dobrze zachowanymi wałami ziemnymi i fosą.",
+    "src": "https://pl.wikipedia.org/wiki/Lubenia_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "1817022": [
+   {
+    "ic": "paw-print",
+    "t": "Nazwa od bociana",
+    "o": "Nazwa Besko pochodzi od starosłowiańskiego słowa bośko, czyli bocian.",
+    "src": "https://pl.wikipedia.org/wiki/Besko",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Jagiełło w Besku",
+    "o": "W 1419 roku przez Besko przejeżdżał król Władysław Jagiełło i wystawił tu jeden z dokumentów, a osada należała wtedy do króla.",
+    "src": "https://pl.wikipedia.org/wiki/Besko",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z fundacji Mniszcha",
+    "o": "Parafię rzymskokatolicką założył tu w 1594 roku król Zygmunt III Waza, a obecny drewniany kościół wzniesiono w 1755 roku z fundacji Jerzego Augusta Wandalina Mniszcha.",
+    "src": "https://pl.wikipedia.org/wiki/Besko",
+    "kat": "zabytki"
+   }
+  ],
+  "1817052": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od morzenia głodem",
+    "o": "Według miejscowej tradycji dawną Tyrawę przemianowano na Mrzygłód po epidemii tyfusu i powodzi, która zniszczyła zbiory, a nowa nazwa miała pochodzić od morzenia głodem.",
+    "src": "https://pl.wikipedia.org/wiki/Mrzygłód",
+    "kat": "legenda"
+   },
+   {
+    "ic": "drop",
+    "t": "Słone źródła z epoki brązu",
+    "o": "Tyrawa Solna leży w Górach Słonnych, a nazwa wsi i gór pochodzi od słonych źródeł, z których warzono sól już w epoce brązu.",
+    "src": "https://pl.wikipedia.org/wiki/Tyrawa_Solna",
+    "kat": "natura"
+   },
+   {
+    "ic": "mountains",
+    "t": "Skocznia zbudowana przez entuzjastów",
+    "o": "W Strachocinie grupa entuzjastów zbudowała skocznię narciarską z punktem konstrukcyjnym na 30 metrze, a rekord skoczni od 2021 roku wynosi 35 metrów.",
+    "src": "https://pl.wikipedia.org/wiki/Strachocina",
+    "kat": "sport"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Wielkie grodzisko na wzgórzu Fajka",
+    "o": "W Trepczy na wzgórzu Fajka odkryto dwa grodziska z VIII-XIII wieku, jedno z czterech zachowanych wielkich grodzisk z przełomu IX i X wieku w południowo-wschodniej Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Trepcza",
+    "kat": "historia"
+   },
+   {
+    "ic": "shovel",
+    "t": "Pierwsze w Karpatach cmentarzysko",
+    "o": "W Prusieku odkryto pierwsze w Karpatach cmentarzysko kultury przeworskiej, datowane na drugą połowę II wieku naszej ery.",
+    "src": "https://pl.wikipedia.org/wiki/Prusiek",
+    "kat": "historia"
+   }
+  ],
+  "1821033": [
+   {
+    "ic": "stamp",
+    "t": "Przez dwa wieki Lisko",
+    "o": "Od 1745 do 1931 roku oficjalna nazwa miasta brzmiała Lisko, a dawną nazwę Lesko przywrócono z inicjatywy hrabiego Augusta Krasickiego.",
+    "src": "https://pl.wikipedia.org/wiki/Lesko",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Kolej ominęła miasto",
+    "o": "W 1872 roku Krasiccy nie zgodzili się na linię kolejową przez park zamkowy, więc Pierwsza Węgiersko-Galicyjska Kolej Żelazna stanęła trzy kilometry od miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Lesko",
+    "kat": "transport"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Poeta odbudował zamek",
+    "o": "Wincenty Pol odrestaurował zrujnowany zamek w Lesku według własnego planu i zamieszkał w nim w 1839 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Lesko",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "heart",
+    "t": "Pułaski pochowany w Lesku",
+    "o": "Ranny w 1769 roku w bitwie z Rosjanami Franciszek Pułaski, kuzyn Kazimierza Pułaskiego, zmarł na leskim zamku i został pochowany w kościele w Lesku.",
+    "src": "https://pl.wikipedia.org/wiki/Lesko",
+    "kat": "historia"
+   }
+  ],
+  "1809023": [
+   {
+    "ic": "sparkle",
+    "t": "Sobieski pod Cieszanowem",
+    "o": "W 1672 roku hetman wielki koronny Jan Sobieski stoczył pod Cieszanowem zwycięską potyczkę z Tatarami.",
+    "src": "https://pl.wikipedia.org/wiki/Cieszanów",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Siedziba własnego powiatu",
+    "o": "Od 1867 do końca 1922 roku Cieszanów był siedzibą starostwa powiatu cieszanowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Cieszanów",
+    "kat": "historia"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Cieszanów Rock Festiwal",
+    "o": "Od 2010 roku w Cieszanowie odbywa się Cieszanów Rock Festiwal, będący formą promocji miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Cieszanów",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Jedna z najstarszych cerkwi w Polsce",
+    "o": "W Gorajcu stoi drewniana cerkiew Narodzenia NMP z 1586 roku, uznawana za jedną z najstarszych w Polsce i zaliczana do szlaku architektury drewnianej.",
+    "src": "https://pl.wikipedia.org/wiki/Gorajec",
+    "kat": "zabytki"
+   }
+  ],
+  "1809042": [
+   {
+    "ic": "flame",
+    "t": "Wybuch gazu i płonący krater",
+    "o": "W 1956 roku koło Szczutkowa odkryto duże złoża gazu ziemnego, a w 1963 roku nastąpił samoczynny wybuch: nad Lubaczówką wystrzelił słup ognia do 30 metrów, a gaz płonął kilka miesięcy.",
+    "src": "https://pl.wikipedia.org/wiki/Szczutków",
+    "kat": "historia"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Najstarsza wieś z dokumentu Lubaczowa",
+    "o": "Młodów jest najstarszą wsią wzmiankowaną w dokumencie lokacyjnym Lubaczowa z 1376 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Młodów_(województwo_podkarpackie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "house",
+    "t": "Józefińska kolonia Felsendorf",
+    "o": "Dąbków założono w latach 80. XVIII wieku w ramach kolonizacji józefińskiej pod niemiecką nazwą Felsendorf, którą w 1939 roku zmieniono na Dąbków.",
+    "src": "https://pl.wikipedia.org/wiki/Dąbków",
+    "kat": "historia"
+   }
+  ],
+  "1809082": [
+   {
+    "ic": "drop",
+    "t": "Miasto od dwóch stawów",
+    "o": "Nazwa Wielkich Oczu pochodzi prawdopodobnie od dwóch stawów, które istniały tu niegdyś, a miejscowość była miastem od 1671 do 1935 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Wielkie_Oczy",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Granica przecięła gminę",
+    "o": "Po II wojnie światowej obszar gminy przedzieliła nowa granica państwowa, a wschodnie wsie, między innymi Boża Wola i Świdnica, trafiły do Ukraińskiej SRR.",
+    "src": "https://pl.wikipedia.org/wiki/Wielkie_Oczy_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniana cerkiew z 1821 roku",
+    "o": "W Bihalach stoi drewniana cerkiew greckokatolicka z 1821 roku, którą po 1948 roku zaadaptowano na kościół parafialny.",
+    "src": "https://pl.wikipedia.org/wiki/Bihale",
+    "kat": "zabytki"
+   }
+  ],
+  "1810052": [
+   {
+    "ic": "heart",
+    "t": "Rodzina Ulmów",
+    "o": "24 marca 1944 roku niemieccy żandarmi rozstrzelali w Markowej ośmioosobową rodzinę Józefa i Wiktorii Ulmów oraz ukrywanych przez nich ośmioro Żydów; w 2016 roku otwarto tu muzeum ich imienia.",
+    "src": "https://pl.wikipedia.org/wiki/Markowa_(województwo_podkarpackie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "users-three",
+    "t": "Pierwsza w Polsce spółdzielnia zdrowia",
+    "o": "W międzywojennej Markowej powstała pierwsza w Polsce spółdzielnia zdrowia, choć żaden lekarz nie chciał wtedy pracować na wsi.",
+    "src": "https://pl.wikipedia.org/wiki/Markowa_(województwo_podkarpackie)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "flame",
+    "t": "Jasyr z Markowej",
+    "o": "W 1624 roku na wieś napadli Tatarzy i wzięli w jasyr 900 osób, które odbił hetman Stanisław Koniecpolski pod Martynowem nad Dniestrem.",
+    "src": "https://pl.wikipedia.org/wiki/Markowa_(województwo_podkarpackie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "house",
+    "t": "Skansen stworzony przez mieszkańców",
+    "o": "Muzeum Skansen Zagroda otwarto w 1985 roku siłami Towarzystwa Przyjaciół Markowej; stoją w nim obok siebie zagrody bogaczy i biedaków.",
+    "src": "https://pl.wikipedia.org/wiki/Skansen_w_Markowej",
+    "kat": "kultura"
+   }
+  ],
+  "1812053": [
+   {
+    "ic": "map-pin",
+    "t": "Dawne Niżsko",
+    "o": "Pierwotna nazwa miejscowości brzmiała Niżsko, a jej ślad przetrwał do dziś w przymiotniku niżański.",
+    "src": "https://pl.wikipedia.org/wiki/Nisko",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Siedziba powiatu bez praw miejskich",
+    "o": "Nisko było siedzibą powiatu od 1855 roku, a oficjalnie prawa miejskie uzyskało dopiero w 1933 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Nisko",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Plan Eichmanna na Podkarpaciu",
+    "o": "W październiku 1939 roku Adolf Eichmann uznał okolice Niska za miejsce na wydzielone terytorium dla Żydów; pierwszy obóz przejściowy powstał w Zarzeczu, a 18 października na stację w Nisku przybył transport z Wiednia i Pragi.",
+    "src": "https://pl.wikipedia.org/wiki/Nisko",
+    "kat": "historia"
+   }
+  ],
+  "1802062": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac według projektu Fredry",
+    "o": "Pałac w Nozdrzcu wzniesiono w 1843 roku z inicjatywy Ludwika Skrzyńskiego według projektu Seweryna Fredry, a w 1915 roku spalili go Rosjanie.",
+    "src": "https://pl.wikipedia.org/wiki/Nozdrzec",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Patriarcha z Hłudna",
+    "o": "W Hłudnie urodził się w 1915 roku Wołodymyr Jarema, późniejszy patriarcha autokefalicznej Cerkwi prawosławnej Ukrainy, znany jako Dymitrij.",
+    "src": "https://pl.wikipedia.org/wiki/Hłudno",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "stamp",
+    "t": "Honorowi obywatele gminy z 1939 roku",
+    "o": "Na początku 1939 roku honorowe obywatelstwo gminy nadano Ignacemu Mościckiemu, Edwardowi Śmigłemu-Rydzowi, Felicjanowi Sławojowi Składkowskiemu i Eugeniuszowi Kwiatkowskiemu.",
+    "src": "https://pl.wikipedia.org/wiki/Nozdrzec_(gmina)",
+    "kat": "historia"
+   },
+   {
+    "ic": "shovel",
+    "t": "Bunkry Linii Mołotowa",
+    "o": "W Siedliskach zachowało się pięć bunkrów z tak zwanych umocnień Linii Mołotowa.",
+    "src": "https://pl.wikipedia.org/wiki/Siedliska_(powiat_brzozowski)",
+    "kat": "historia"
+   }
+  ],
+  "1803052": [
+   {
+    "ic": "users",
+    "t": "Rodzinna wieś zapaśnika Zbyszki",
+    "o": "W Jodłowej urodził się zapaśnik Zbyszko Cyganiewicz, a poeta Mieczysław Jastrun przyjął tu chrzest w 1920 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Jodłowa",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "coins",
+    "t": "Jarmark miedzią i winem",
+    "o": "Jodłowa leżała na dawnym trakcie kupieckim z Koszyc do Sandomierza i słynęła z jarmarku miedzią, winem i żywnością odbywającego się 13 listopada.",
+    "src": "https://pl.wikipedia.org/wiki/Jodłowa",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "church",
+    "t": "Barokowy kościół z drewna",
+    "o": "Najcenniejszym zabytkiem Jodłowej jest drewniany barokowy kościół św. Stanisława wzniesiony w latach 1670-1679 po pożarze wcześniejszej świątyni.",
+    "src": "https://pl.wikipedia.org/wiki/Jodłowa",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Pomnik na 500-lecie Grunwaldu",
+    "o": "W Jodłowej stoi Pomnik Grunwaldzki i Konstytucji 3 maja, którego budowę rozpoczęto w 1910 roku, w 500. rocznicę bitwy pod Grunwaldem, a odsłonięto w 1914.",
+    "src": "https://pl.wikipedia.org/wiki/Jodłowa",
+    "kat": "historia"
+   }
+  ],
+  "1803011": [
+   {
+    "ic": "train",
+    "t": "Kolej wybrała Dębicę zamiast Pilzna",
+    "o": "W połowie XIX wieku Austriacy postanowili poprowadzić linię kolejową nie przez ludniejsze Pilzno, lecz przez Dębicę, i 15 października 1855 roku przyjechał tu pierwszy pociąg.",
+    "src": "https://pl.wikipedia.org/wiki/Dębica",
+    "kat": "transport"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto bez praw miejskich",
+    "o": "Po I rozbiorze władze austriackie pozbawiły Dębicę praw miejskich, bo było tu mało mieszkańców, a większość żyła z uprawy pól.",
+    "src": "https://pl.wikipedia.org/wiki/Dębica",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Kauczuk z Centralnego Okręgu Przemysłowego",
+    "o": "W ramach Centralnego Okręgu Przemysłowego w Dębicy zbudowano wytwórnię kauczuku, a dziś miasto znane jest z przemysłu gumowego i oponiarskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Dębica",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "tram",
+    "t": "Trolejbusy kombinatu Igloopol",
+    "o": "W latach 1988-1990 w Dębicy kursowały trolejbusy należące do kombinatu Igloopol, co odróżniało je od pozostałych polskich systemów trolejbusowych.",
+    "src": "https://pl.wikipedia.org/wiki/Dębica",
+    "kat": "transport"
+   }
+  ],
+  "1801083": [
+   {
+    "ic": "sparkle",
+    "t": "Pomnik Stalina w Ustrzykach",
+    "o": "W latach 1944-1951 miasto należało do ZSRR i postawiono tu pomnik Stalina, jeden z trzech takich pomników w Europie poza ZSRR, obok Pragi i Budapesztu.",
+    "src": "https://pl.wikipedia.org/wiki/Ustrzyki_Dolne",
+    "kat": "historia"
+   },
+   {
+    "ic": "coins",
+    "t": "Zamiana na rejon Sokala",
+    "o": "Ustrzyki Dolne wróciły do Polski w 1951 roku w zamian za bogaty w węgiel rejon Sokala, na mocy umowy o zmianie granic z 15 lutego 1951.",
+    "src": "https://pl.wikipedia.org/wiki/Ustrzyki_Dolne",
+    "kat": "historia"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Szkoła szybowcowa pod Ustrzykami",
+    "o": "W okresie międzywojennym w pobliskiej Ustjanowej Górnej działała szkoła szybowcowa i jedno z największych w Europie szybowisk.",
+    "src": "https://pl.wikipedia.org/wiki/Ustrzyki_Dolne",
+    "kat": "sport"
+   },
+   {
+    "ic": "drop",
+    "t": "Ujście rzeki",
+    "o": "Nazwa Ustrzyki miała powstać ze staropolskich słów us, czyli ujście, i rzyk, czyli rzeka, a więc znaczy tyle co ujście rzeki.",
+    "src": "https://pl.wikipedia.org/wiki/Ustrzyki_Dolne",
+    "kat": "legenda"
+   }
+  ],
+  "1806012": [
+   {
+    "ic": "church",
+    "t": "Sanktuarium z wielkim ołtarzem",
+    "o": "W Cmolasie działa Sanktuarium Jezusa Przemienionego z cudownym obrazem Przemienienia Pańskiego, a przy nim stoi jeden z największych ołtarzy stałych w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Cmolas_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "hammer",
+    "t": "Najlepsze iły krakowieckie",
+    "o": "Hadykówka ma jedne z najwartościowszych w Polsce jednorodnych złóż iłów krakowieckich, z których wypalane wyroby mają bardzo dobre właściwości.",
+    "src": "https://pl.wikipedia.org/wiki/Hadykówka",
+    "kat": "gospodarka"
+   }
+  ],
+  "1807043": [
+   {
+    "ic": "flame",
+    "t": "Rafineria z 1899 roku",
+    "o": "Rafineria w Jedliczu działa od 1899 roku, a w 1963 jako pierwsza w Polsce zaczęła regenerować oleje odpadowe.",
+    "src": "https://pl.wikipedia.org/wiki/Jedlicze",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "users",
+    "t": "Sołtys spod Grunwaldu",
+    "o": "W pierwszych wzmiankach o Jedliczu, z 1410 roku, występuje sołtys Piotr z Jedlicza jako uczestnik bitwy pod Grunwaldem.",
+    "src": "https://pl.wikipedia.org/wiki/Jedlicze",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac naftowego przemysłowca",
+    "o": "Pałac Stawiarskich wzniesiono w latach 1921-1925 obok starszego dworu jako siedzibę rodziny przemysłowców naftowych.",
+    "src": "https://pl.wikipedia.org/wiki/Jedlicze",
+    "kat": "zabytki"
+   }
+  ],
+  "1816092": [
+   {
+    "ic": "sparkle",
+    "t": "Pod komendą Mazarakiego walczył Brat Albert",
+    "o": "Dzierżawcą majątku Krasne był Jan Mazaraki, weteran powstania styczniowego i autor pamiętników; w 1863 roku pod jego komendą walczył Adam Chmielowski, późniejszy św. Brat Albert.",
+    "src": "https://pl.wikipedia.org/wiki/Krasne_(powiat_rzeszowski)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "users",
+    "t": "Niemieckie nazwiska pod Rzeszowem",
+    "o": "Potoccy sprowadzali do Krasnego osadników z Niemiec, a po nich zostały nazwiska takie jak Wisz (Weiss), Szajnar, Kluz (Klose) czy Balawender.",
+    "src": "https://pl.wikipedia.org/wiki/Krasne_(powiat_rzeszowski)",
+    "kat": "historia"
+   }
+  ],
+  "1803063": [
+   {
+    "ic": "calendar-dots",
+    "t": "Wzmianka z lat 1123-1125",
+    "o": "Pilzno po raz pierwszy wymieniono w dokumentach legata papieskiego Idziego z lat 1123-1125, zatwierdzających posiadłości opactwa benedyktynów w Tyńcu.",
+    "src": "https://pl.wikipedia.org/wiki/Pilzno_(Polska)",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Kolej ominęła Pilzno",
+    "o": "Rozkwit Pilzna zahamowało między innymi ominięcie go przy budowie kolei łączącej Wiedeń z Krakowem i Lwowem, przez co miasto traciło znaczenie na rzecz Tarnowa i Dębicy.",
+    "src": "https://pl.wikipedia.org/wiki/Pilzno_(Polska)",
+    "kat": "transport"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Cyrkuł pilzneński z siedzibą w Rzeszowie",
+    "o": "W 1773 roku utworzono cyrkuł pilzneński obejmujący 10 powiatów, ale jego siedziba mieściła się w rzeczywistości w Rzeszowie.",
+    "src": "https://pl.wikipedia.org/wiki/Pilzno_(Polska)",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Rosyjski dowódca w Pilźnie",
+    "o": "W czasie I wojny światowej Radko Dimitriew, dowódca odcinka frontu, wybrał Pilzno na swoją siedzibę.",
+    "src": "https://pl.wikipedia.org/wiki/Pilzno_(Polska)",
+    "kat": "historia"
+   }
+  ],
+  "1816052": [
+   {
+    "ic": "train",
+    "t": "Kolejka wąskotorowa z Bachórza",
+    "o": "Przez gminę biegnie Przeworska Kolej Dojazdowa; po zakończeniu kursów pasażerskich w latach 80. wpisano ją w 1991 roku do rejestru zabytków, a latem kursują nią pociągi turystyczne.",
+    "src": "https://pl.wikipedia.org/wiki/Dynów_(gmina_wiejska)",
+    "kat": "transport"
+   },
+   {
+    "ic": "shovel",
+    "t": "Stanowisko na lotnisku z 1940 roku",
+    "o": "W 1940 roku podczas budowy niemieckiego lotniska w Chodorówce, części Bachórza, odkryto wielokulturowe stanowisko archeologiczne od epoki brązu do wczesnego średniowiecza.",
+    "src": "https://pl.wikipedia.org/wiki/Bachórz",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dwór Krasickich w Bachórzu",
+    "o": "W Bachórzu znajdowała się jedna z dwóch znaczących siedzib rodu Krasickich, obok pobliskiego Dubiecka, gdzie urodził się Ignacy Krasicki.",
+    "src": "https://pl.wikipedia.org/wiki/Bachórz",
+    "kat": "ludzie"
+   }
+  ],
+  "1817011": [
+   {
+    "ic": "sparkle",
+    "t": "Największa kolekcja Beksińskiego",
+    "o": "Muzeum Historyczne w Sanoku jest siedzibą największej na świecie kolekcji prac Zdzisława Beksińskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Muzeum_Historyczne_w_Sanoku",
+    "kat": "kultura"
+   },
+   {
+    "ic": "house",
+    "t": "Pierwszy skansen po wojnie",
+    "o": "Muzeum Budownictwa Ludowego w Sanoku było pierwszym muzeum etnograficznym założonym w Polsce po II wojnie światowej i od początku największym skansenem pod względem liczby obiektów.",
+    "src": "https://pl.wikipedia.org/wiki/Muzeum_Budownictwa_Ludowego_w_Sanoku",
+    "kat": "kultura"
+   },
+   {
+    "ic": "bus",
+    "t": "Fabryka z 1894 roku, z której wyrósł Autosan",
+    "o": "Kazimierz Lipiński założył Pierwsze Galicyjskie Towarzystwo Budowy Maszyn i Wagonów i w latach 1894-1895 zbudował fabrykę, której tradycje kontynuuje Sanocka Fabryka Autobusów Autosan.",
+    "src": "https://pl.wikipedia.org/wiki/Sanok",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Film z 1927 roku",
+    "o": "W 1927 roku wiedeńska wytwórnia Sascha Film nakręciła film Sąd polowy w Sanoku (Das Feldgericht von Sanok) z Igo Symem w roli głównej.",
+    "src": "https://pl.wikipedia.org/wiki/Sanok",
+    "kat": "kultura"
+   }
+  ],
+  "1819022": [
+   {
+    "ic": "map-pin",
+    "t": "Freistadt, czyli wolne miasto",
+    "o": "Nazwa Frysztak pochodzi od niemieckiego słowa oznaczającego wolne miasto (Freistadt) i świadczy o osadzeniu tu niemieckich kolonistów.",
+    "src": "https://pl.wikipedia.org/wiki/Frysztak",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Gogoły i król Kazimierz",
+    "o": "Według legendy nazwa Gogołowa pochodzi od dzikich kaczek gogołów, na które polował tu Kazimierz Wielki.",
+    "src": "https://pl.wikipedia.org/wiki/Gogołów_(województwo_podkarpackie)",
+    "kat": "legenda"
+   }
+  ],
+  "1819012": [
+   {
+    "ic": "map-pin",
+    "t": "Granica między Rzeszowem a Czudcem",
+    "o": "W 1264 roku książę Daniel Halicki spotkał się w Tarnawie z Bolesławem Wstydliwym i obaj rozgraniczyli księstwa, a granica miała przebiegać między Rzeszowem a Czudcem.",
+    "src": "https://pl.wikipedia.org/wiki/Czudec",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Prawa miejskie wracają po 243 latach",
+    "o": "Czudec miał prawa miejskie od 1427 do 1784 roku, a 1 stycznia 2027 roku ma je odzyskać.",
+    "src": "https://pl.wikipedia.org/wiki/Czudec",
+    "kat": "historia"
+   }
+  ],
+  "1819032": [
+   {
+    "ic": "sparkle",
+    "t": "Feldmarszałek z Gwoźnicy",
+    "o": "W Gwoźnicy urodził się w 1837 roku Seweryn Ritter von Jelita Żelawski, który w 1899 roku został feldmarszałkiem Austrii.",
+    "src": "https://pl.wikipedia.org/wiki/Gwoźnica_Górna",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "book-open",
+    "t": "Pochowany poeta Przyboś",
+    "o": "Na cmentarzu w Gwoźnicy Górnej pochowano Juliana Przybosia, wybitnego poetę awangardowego.",
+    "src": "https://pl.wikipedia.org/wiki/Gwoźnica_Górna",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "plant",
+    "t": "Dożynki Malinowe w Połomi",
+    "o": "Połomia słynie z uprawy malin, a Dożynki Malinowe odbywają się tu w lipcu od 1973 roku, od 2010 jako Podkarpackie Dożynki Malinowe.",
+    "src": "https://pl.wikipedia.org/wiki/Połomia_(powiat_strzyżowski)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Mistrzostwa w karambolu",
+    "o": "W Gwoźnicy kilkakrotnie odbywały się mistrzostwa Polski w karambolu.",
+    "src": "https://pl.wikipedia.org/wiki/Gwoźnica_Górna",
+    "kat": "sport"
+   }
+  ],
+  "1808042": [
+   {
+    "ic": "tree",
+    "t": "Królewskie łowisko w Brzózie",
+    "o": "Brzóza Królewska została odnotowana w 1565 roku jako łowisko leśne, w którym polowali Kazimierz Wielki, Władysław Jagiełło i Zygmunt Stary.",
+    "src": "https://pl.wikipedia.org/wiki/Brzóza_Królewska",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Diabeł łańcucki kontra starosta",
+    "o": "Na początku XVII wieku okolice Brzózy Królewskiej były areną walk między Łukaszem Opalińskim, starostą leżajskim, a Stanisławem Stadnickim zwanym Diabłem, panem na Łańcucie.",
+    "src": "https://pl.wikipedia.org/wiki/Brzóza_Królewska",
+    "kat": "historia"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Modelarze z Wierzawic",
+    "o": "W Wierzawicach działa Modelarski Klub Lotniczy, na którego torze odbywały się otwarte Mistrzostwa Polski i zawody modeli latających zaliczane do Pucharu Świata.",
+    "src": "https://pl.wikipedia.org/wiki/Wierzawice",
+    "kat": "sport"
+   },
+   {
+    "ic": "leaf",
+    "t": "Torfowisko w rezerwacie Suchy Łuk",
+    "o": "Rezerwat Suchy Łuk powstał w 1990 roku, by chronić śródleśne torfowisko wysokie i otaczający je las.",
+    "src": "https://pl.wikipedia.org/wiki/Brzóza_Królewska",
+    "kat": "natura"
+   }
+  ],
+  "1808032": [
+   {
+    "ic": "sparkle",
+    "t": "Tarnawiec na cześć męża",
+    "o": "Na początku XVII wieku dziedziczka Zofia ze Sprowy Odrowąż nadała przysiółkowi Kuryłówki nazwę Tarnawiec na cześć nieżyjącego męża, Jana Krzysztofa Tarnowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Kuryłówka",
+    "kat": "legenda"
+   },
+   {
+    "ic": "flame",
+    "t": "Walki na linii Sanu",
+    "o": "W 1915 roku nad Sanem toczyły się walki pozycyjne, które ogromnie zniszczyły Kuryłówkę, Tarnawiec i Kolonię Polską.",
+    "src": "https://pl.wikipedia.org/wiki/Kuryłówka",
+    "kat": "historia"
+   }
+  ],
+  "1808053": [
+   {
+    "ic": "factory",
+    "t": "Miasto z COP bez starej zabudowy",
+    "o": "Budowę zakładów chemicznych z osiedlem rozpoczęto tu w ramach Centralnego Okręgu Przemysłowego w 1937 roku, dlatego Nowa Sarzyna nie ma starej zabudowy i wygląda jak duże osiedle.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Sarzyna",
+    "kat": "historia"
+   },
+   {
+    "ic": "plant",
+    "t": "Różanecznik żółty w Kołaczni",
+    "o": "W Woli Zarczyckiej leży rezerwat Kołacznia z wyjątkowym w skali ogólnopolskiej stanowiskiem różanecznika żółtego.",
+    "src": "https://pl.wikipedia.org/wiki/Wola_Zarczycka",
+    "kat": "natura"
+   }
+  ],
+  "1809063": [
+   {
+    "ic": "stamp",
+    "t": "74 lata bez praw miejskich",
+    "o": "Po wielkim pożarze w 1901 roku Oleszyce utraciły prawa miejskie w 1915 roku i odzyskały je dopiero w 1989.",
+    "src": "https://pl.wikipedia.org/wiki/Oleszyce",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Wnuk Działyńskiego urodził się w Oleszycach",
+    "o": "Po powstaniu listopadowym w Oleszycach mieszkał Tytus Działyński, a w 1867 roku urodził się tu jego wnuk Jan Nepomucen Potocki.",
+    "src": "https://pl.wikipedia.org/wiki/Oleszyce",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Sieniawskich z bastionami",
+    "o": "Z zespołu pałacowego Sieniawskich zostały resztki parku, ziemne bastiony i ślady pałacu stojącego na miejscu dworu obronnego Ramszów z około 1480 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Oleszyce",
+    "kat": "zabytki"
+   }
+  ],
+  "1810011": [
+   {
+    "ic": "map-pin",
+    "t": "Landshut nad Wisłokiem",
+    "o": "Łańcut założyli koloniści z bawarskiego Landshut, w 1650 roku nazwę miasta nadal zapisywano jako Landshut, a w 1941 roku Niemcy wprowadzili ją znów.",
+    "src": "https://pl.wikipedia.org/wiki/Łańcut",
+    "kat": "legenda"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Festiwal w zamku od 1960 roku",
+    "o": "Co roku w maju w łańcuckim zamku odbywa się festiwal, który zaczynał jako Dni Muzyki Kameralnej, a od 1981 roku jako Festiwal Muzyki ma dyrektora artystycznego Bogusława Kaczyńskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Łańcucie",
+    "kat": "kultura"
+   },
+   {
+    "ic": "books",
+    "t": "Największa magnacka biblioteka w Polsce",
+    "o": "W łańcuckim zamku jest największy w Polsce i najlepiej zachowany przykład biblioteki magnackiej z 22 tysiącami woluminów oraz kolekcja pojazdów konnych.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Łańcucie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Zamek na planie filmowym",
+    "o": "W zamku w Łańcucie kręcono sceny do Trędowatej z 1976 roku i Hrabiny Cosel z 1968 roku, a plenery pojawiają się też w filmie Pałac.",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Łańcucie",
+    "kat": "kultura"
+   }
+  ],
+  "1802032": [
+   {
+    "ic": "sparkle",
+    "t": "Prezydent z wizytą w Wydrnej",
+    "o": "W 1929 roku do dworku w Wydrnej przyjechał prezydent Ignacy Mościcki, by podziękować chemikowi Kazimierzowi Klingowi, że przeniósł się ze Lwowa do Warszawy na stanowisko dyrektora Instytutu Chemii.",
+    "src": "https://pl.wikipedia.org/wiki/Wydrna",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "drop",
+    "t": "Łodzie do spływu soli",
+    "o": "W Uluczu wyrabiano łodzie do spływu soli z żup tyrawskich do Przemyśla, a wieś słynęła też z wyrobów koronkarskich.",
+    "src": "https://pl.wikipedia.org/wiki/Ulucz",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniana cerkiew z 1659 roku",
+    "o": "Na wzgórzu Dębnik nad Sanem stoi drewniana cerkiew Wniebowstąpienia Pańskiego z 1659 roku, a po wysiedleniu wsi w 1947 roku z dawnego Ulucza zostały tylko jeden dom, cmentarz i cerkiew.",
+    "src": "https://pl.wikipedia.org/wiki/Ulucz",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Podziemny tunel ze dworu",
+    "o": "Według legendy dwór w Temeszowie miał podziemne połączenie ze skałami pod pobliskim Oniaczem.",
+    "src": "https://pl.wikipedia.org/wiki/Temeszów",
+    "kat": "legenda"
+   }
+  ],
+  "1806052": [
+   {
+    "ic": "tree",
+    "t": "Mięso z puszczy na wyprawę grunwaldzką",
+    "o": "W Raniżowie Kazimierz Wielki zbudował zameczek myśliwski, a podczas wielkich polowań w 1409 roku zaopatrywano się tu w mięso na wyprawę przeciwko Krzyżakom.",
+    "src": "https://pl.wikipedia.org/wiki/Raniżów",
+    "kat": "historia"
+   }
+  ],
+  "1811073": [
+   {
+    "ic": "stamp",
+    "t": "Miasto, które wróciło po 91 latach",
+    "o": "Przecław stracił prawa miejskie w 1919 roku, a Rada Ministrów przyznała mu je ponownie od 1 stycznia 2010 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Przecław",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Koniecpolskich",
+    "o": "Na wzgórzu nad potokiem Słowik stoi pałac, który Andrzej Koniecpolski wzniósł na miejscu drewnianego dworu Ligęzów; dziś mieści hotel i restaurację.",
+    "src": "https://pl.wikipedia.org/wiki/Przecław",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "shovel",
+    "t": "Rzymski grób w parku",
+    "o": "W 1910 roku w parku zamkowym w Przecławiu odkryto grób, którego powstanie szacuje się na czasy rzymskie.",
+    "src": "https://pl.wikipedia.org/wiki/Przecław",
+    "kat": "historia"
+   }
+  ],
+  "1812063": [
+   {
+    "ic": "plant",
+    "t": "Wiklinowa stolica",
+    "o": "Rudnik nad Sanem jest ośrodkiem wikliniarstwa w Polsce, a na Expo 2005 tutejsi rzemieślnicy wykonali wiklinową elewację polskiego pawilonu.",
+    "src": "https://pl.wikipedia.org/wiki/Rudnik_nad_Sanem",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "book-open",
+    "t": "Michałko z Potopu",
+    "o": "Henryk Sienkiewicz w Potopie opisał bohaterskiego rudniczanina Michałkę i potyczkę straży przybocznej Karola X Gustawa z oddziałem Stefana Czarnieckiego, która rzeczywiście miała miejsce.",
+    "src": "https://pl.wikipedia.org/wiki/Rudnik_nad_Sanem",
+    "kat": "kultura"
+   },
+   {
+    "ic": "flame",
+    "t": "Bitwa, która zniszczyła miasto",
+    "o": "W czasie I wojny światowej pod Rudnikiem stoczono bitwę, w której zniszczono 75% zabudowy miasta, a w mogiłach pochowano 20-30 tysięcy żołnierzy obu stron.",
+    "src": "https://pl.wikipedia.org/wiki/Rudnik_nad_Sanem",
+    "kat": "historia"
+   }
+  ],
+  "1814062": [
+   {
+    "ic": "church",
+    "t": "Piotr Skarga na zamku w Gorliczynie",
+    "o": "W 1566 roku na zamek kasztelana Jana Tarnowskiego w Gorliczynie przybył Piotr Skarga, by nawrócić śmiertelnie chorego kasztelana, i został tu nadwornym kapelanem do jego śmierci w 1567 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Gorliczyna",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Kolejka wąskotorowa w Urzejowicach",
+    "o": "W Urzejowicach znajduje się przystanek wpisanej do rejestru zabytków kolei wąskotorowej, która dziś ma znaczenie turystyczne.",
+    "src": "https://pl.wikipedia.org/wiki/Urzejowice",
+    "kat": "transport"
+   },
+   {
+    "ic": "house",
+    "t": "Wieś w kształcie owalnicy",
+    "o": "Urzejowice to wieś niwowa typu owalnicy, w której zagrody ułożono regularnie wokół owalnego placu zwanego nawsiem.",
+    "src": "https://pl.wikipedia.org/wiki/Urzejowice",
+    "kat": "historia"
+   }
+  ],
+  "1805062": [
+   {
+    "ic": "sparkle",
+    "t": "Filary Jurkoviča",
+    "o": "Na cmentarzu wojennym nr 6 w Krempnej stoi pomnik projektu Dušana Jurkoviča, który tworzą potężne kamienne filary ustawione w okrąg.",
+    "src": "https://pl.wikipedia.org/wiki/Krempna",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Niemiecka kolonia Krummbach",
+    "o": "Krempna została lokowana w pierwszej połowie XV wieku jako niemiecka kolonia Krummbach.",
+    "src": "https://pl.wikipedia.org/wiki/Krempna",
+    "kat": "historia"
+   },
+   {
+    "ic": "leaf",
+    "t": "Ożenna od jeżyn",
+    "o": "Nazwa wsi Ożenna pochodzi od słowa ożyna, które oznacza jeżynę.",
+    "src": "https://pl.wikipedia.org/wiki/Ożenna",
+    "kat": "legenda"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Ksiądz, malarz i rzeźbiarz",
+    "o": "W 1807 roku w Krempnej urodził się Jan Wendziłowicz, greckokatolicki duchowny, malarz i rzeźbiarz.",
+    "src": "https://pl.wikipedia.org/wiki/Krempna",
+    "kat": "ludzie"
+   }
+  ],
+  "1814073": [
+   {
+    "ic": "castle-turret",
+    "t": "Forteca nazwana od założyciela",
+    "o": "W 1650 roku w Dybkowie zbudowano fortecę Sieniawa, nazwaną od nazwiska jej założyciela Mikołaja Sieniawskiego, a miasto założono w 1672, prawa miejskie otrzymując w 1676.",
+    "src": "https://pl.wikipedia.org/wiki/Sieniawa",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Kościuszko w pałacu",
+    "o": "W 1792 roku sieniawski pałac odwiedził Tadeusz Kościuszko, a w XIX wieku był on centrum intelektualnym regionu, w którym chętnie bywał Julian Ursyn Niemcewicz.",
+    "src": "https://pl.wikipedia.org/wiki/Sieniawa",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "heart",
+    "t": "Sieniawa przeszła do Czartoryskich",
+    "o": "Gdy córka Adama Mikołaja Sieniawskiego, Zofia, wyszła w 1731 roku za Augusta Czartoryskiego, Sieniawa od 1734 roku należała do Czartoryskich.",
+    "src": "https://pl.wikipedia.org/wiki/Sieniawa",
+    "kat": "historia"
+   }
+  ],
+  "1816072": [
+   {
+    "ic": "sparkle",
+    "t": "Dzieciństwo generała Sikorskiego",
+    "o": "W Hyżnem spędził dziecięce lata gen. Władysław Sikorski, którego ojciec Tomasz był tu organistą i nauczycielem w szkole ludowej.",
+    "src": "https://pl.wikipedia.org/wiki/Hyżne",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "poland",
+    "t": "Rzeczpospolita Hyżneńsko-Niebylecka",
+    "o": "W czasie II wojny światowej Armia Krajowa nazwała tereny Hyżnego i Niebylca Rzeczpospolitą Hyżneńsko-Niebylecką, zarządzaną przez kpt. Józefa Maciołka.",
+    "src": "https://pl.wikipedia.org/wiki/Hyżne",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Cudowny obraz i trzeci kościół",
+    "o": "Obecny, trzeci kościół w Hyżnem, z lat 1727-1739, jest sanktuarium maryjnym z cudownym obrazem Matki Bożej z XVI wieku, koronowanym w 1932 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Hyżne",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "train",
+    "t": "Tunel kolejki w Szklarach",
+    "o": "Wieś Szklary słynie z Przeworskiej Kolei Dojazdowej i położonego na jej terenie tunelu tej kolejki.",
+    "src": "https://pl.wikipedia.org/wiki/Szklary_(powiat_rzeszowski)",
+    "kat": "transport"
+   }
+  ],
+  "1815022": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Niemiecki poligon rakiet V-2",
+    "o": "W latach 1943-1944 w Bliźnie działał niemiecki poligon rakiet V-2, z którego odpalono ponad 200 rakiet, a około 80 procent z nich nie dotarło do celu.",
+    "src": "https://pl.wikipedia.org/wiki/Blizna_(województwo_podkarpackie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dwór ze zborem ariańskim",
+    "o": "W Skrzyszowie stoi renesansowy dwór Hieronima Mieleckiego z XVI wieku, w którym niegdyś mieścił się między innymi zbór ariański.",
+    "src": "https://pl.wikipedia.org/wiki/Skrzyszów_(województwo_podkarpackie)",
+    "kat": "zabytki"
+   }
+  ],
+  "1811102": [
+   {
+    "ic": "mountains",
+    "t": "Geolog, który opisał kredę Tatr",
+    "o": "W Wadowicach Górnych urodził się geolog Edward Passendorfer, którego monografia kredy wierchowej Tatr przez pół wieku była podstawowym źródłem wiedzy o tych utworach.",
+    "src": "https://pl.wikipedia.org/wiki/Edward_Passendorfer",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Stryj reżysera Janosika",
+    "o": "Brat Edwarda Passendorfera, urodzonego w Wadowicach Górnych, miał syna Jerzego, reżysera filmowego i twórcę serialu telewizyjnego Janosik.",
+    "src": "https://pl.wikipedia.org/wiki/Edward_Passendorfer",
+    "kat": "ludzie"
+   }
   ]
  }
 }
