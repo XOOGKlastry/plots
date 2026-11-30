@@ -30782,6 +30782,707 @@
     "src": "https://pl.wikipedia.org/wiki/Tyrawa_Wołoska_(gmina)",
     "kat": "transport"
    }
+  ],
+  "1819043": [
+   {
+    "ic": "train",
+    "t": "Tunel dla pociągu Hitlera",
+    "o": "Pod Żarnowską Górą w Strzyżowie powstał podziemny schron kolejowy dla pociągu „Amerika”, część kwatery Anlage Süd. W 1941 roku odwiedzili go Hitler i Mussolini.",
+    "src": "https://pl.wikipedia.org/wiki/Tunel_schronowy_w_Strzy%C5%BCowie",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Wiślimir i gród Strzeżno",
+    "o": "Według legendy miasto wywodzi się z grodu Strzeżno, który w IX wieku miał zbudować w widłach Stobnicy i Wisłoka pogański książę Wiślimir.",
+    "src": "https://pl.wikipedia.org/wiki/Strzy%C5%BC%C3%B3w",
+    "kat": "legenda"
+   },
+   {
+    "ic": "flame",
+    "t": "Dziewięć wielkich pożarów",
+    "o": "Strzyżów płonął tak często, że pożar z 1895 roku był już dziewiątym wielkim w historii miasta. Dopiero wtedy zaczęto je odbudowywać z murowanych budynków.",
+    "src": "https://pl.wikipedia.org/wiki/Strzy%C5%BC%C3%B3w",
+    "kat": "historia"
+   }
+  ],
+  "1820043": [
+   {
+    "ic": "factory",
+    "t": "Miasto z fabryki amunicji",
+    "o": "Nowa Dęba wyrosła w latach 30. wokół wytwórni amunicji, budowanej w ramach Centralnego Okręgu Przemysłowego. Dla pracowników zbudowano osiedle, szkołę, szpital, a nawet basen o długości 50 m.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_D%C4%99ba",
+    "kat": "historia"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Czy Paulus mieszkał w Paulusówce?",
+    "o": "Według miejscowego przekazu generał Paulus przygotowywał tu w 1941 roku atak na ZSRR i mieszkał w białej willi, zwanej Paulusówką. Lokalny historyk twierdził później, że to mit.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_D%C4%99ba",
+    "kat": "legenda"
+   }
+  ],
+  "1809053": [
+   {
+    "ic": "castle-turret",
+    "t": "Sobieski pod Narolem",
+    "o": "W 1672 roku hetman Jan Sobieski rozbił pod Narolem Tatarów Dżambet-Gireja i uwolnił około 20 tysięcy osób wziętych w jasyr.",
+    "src": "https://pl.wikipedia.org/wiki/Narol",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Narol powstał „na roli”",
+    "o": "Pierwszą osadę, Florianów, zniszczyli w 1648 roku Kozacy. Mieszkańcy założyli nieco dalej nową, nazwaną Narol od miejsca „na roli”.",
+    "src": "https://pl.wikipedia.org/wiki/Narol",
+    "kat": "legenda"
+   },
+   {
+    "ic": "stamp",
+    "t": "Prawa miejskie po 100 latach",
+    "o": "Narol dostał prawa miejskie w 1592 roku, stracił je w 1896, a odzyskał dopiero w 1996 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Narol",
+    "kat": "historia"
+   }
+  ],
+  "1809072": [
+   {
+    "ic": "poland",
+    "t": "Tu zginął generał Kustroń",
+    "o": "We wrześniu 1939 roku w zasadzce pod Ułazowem poległ gen. Józef Kustroń, dowódca 21 Dywizji Piechoty Górskiej. Niemcy pochowali go z honorami na cmentarzu przy cerkwi, a po latach rodzina przeniosła szczątki do Nowego Sącza.",
+    "src": "https://pl.wikipedia.org/wiki/U%C5%82az%C3%B3w",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wieś, która była Łominami",
+    "o": "W latach 1977-1981 Ułazów oficjalnie nazywał się Łominy, a powody tej zmiany nazwy są niewiadome.",
+    "src": "https://pl.wikipedia.org/wiki/U%C5%82az%C3%B3w",
+    "kat": "historia"
+   }
+  ],
+  "1805022": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac, który był urzędem gminy",
+    "o": "W XVII-wiecznym pałacu Kotarskich i Łosiów mieściły się po wojnie szkoła, sklepy, poczta, posterunek, przedszkole i urząd gminy. Dziś stoi opuszczony.",
+    "src": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_w_Brzyskach",
+    "kat": "zabytki"
+   }
+  ],
+  "1805053": [
+   {
+    "ic": "cooking-pot",
+    "t": "Słynne garnki kołaczyckie",
+    "o": "Pod koniec XVIII wieku pisano, że Kołaczyce słyną z glinianych naczyń, które wożono na galarach aż do Warszawy, Torunia i Gdańska.",
+    "src": "https://pl.wikipedia.org/wiki/Ko%C5%82aczyce",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto, które wróciło po 91 latach",
+    "o": "Kołaczyce straciły prawa miejskie w 1919 roku, a odzyskały je 1 stycznia 2010. Dziś to drugie po Jaśle miasto powiatu jasielskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Ko%C5%82aczyce",
+    "kat": "historia"
+   }
+  ],
+  "1811032": [
+   {
+    "ic": "users",
+    "t": "Niemcy znad Renu w Czerminie",
+    "o": "W 1783 roku osadnicy z Nadrenii zasiedlili część wsi zwaną Hohenbach. Zbudowali dom modlitwy i szkołę, w której jeszcze w międzywojniu uczono po niemiecku.",
+    "src": "https://pl.wikipedia.org/wiki/Czermin_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "shovel",
+    "t": "Celtowie pod Czerminem?",
+    "o": "Przy wsi odkryto najstarsze w powiecie mieleckim ślady człowieka. Największą sensacją okazała się osada o cechach celtyckich.",
+    "src": "https://pl.wikipedia.org/wiki/Czermin_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Kopce szwedzkie",
+    "o": "W czasie potopu szwedzkiego pod Czerminem polskie wojska biły się ze Szwedami. Do dziś zachowały się ziemne fortyfikacje, zwane kopcami szwedzkimi.",
+    "src": "https://pl.wikipedia.org/wiki/Czermin_(gmina_w_wojew%C3%B3dztwie_podkarpackim)",
+    "kat": "historia"
+   }
+  ],
+  "1814032": [
+   {
+    "ic": "shovel",
+    "t": "Cmentarzysko, które dało nazwę kulturze",
+    "o": "W Gaci w latach 1904-1905 Karol Hadaczek badał cmentarzysko ciałopalne ze 180 grobami. Od tego odkrycia wzięła nazwę kultura przeworska.",
+    "src": "https://pl.wikipedia.org/wiki/Ga%C4%87_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Uniwersytet Ludowy w Gaci",
+    "o": "W latach 1932-1939 działał tu Wiejski Uniwersytet Orkanowy, a po wojnie Uniwersytet Ludowy. Budynek zbudowano według planów J. Witkiewicza.",
+    "src": "https://pl.wikipedia.org/wiki/Ga%C4%87_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "kultura"
+   }
+  ],
+  "1815033": [
+   {
+    "ic": "sparkle",
+    "t": "Tu urodził się Józef Mehoffer",
+    "o": "W drewnianym domu przy ul. Najświętszej Marii Panny urodził się malarz i witrażysta Józef Mehoffer. Dom rozebrano w 1995 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Ropczyce",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Skąd nazwa Ropczyce?",
+    "o": "Etnograf Józef Sulisz twierdził w 1906 roku, że niemieccy osadnicy nazwali osadę Raub-schütze, by mieć się na baczności przed rozbójnikami.",
+    "src": "https://pl.wikipedia.org/wiki/Ropczyce",
+    "kat": "legenda"
+   },
+   {
+    "ic": "waves",
+    "t": "Stocznia jachtowa w Ropczycach",
+    "o": "Wśród zakładów przemysłowych Ropczyc działa stocznia jachtowa, choć miasto leży daleko od morza.",
+    "src": "https://pl.wikipedia.org/wiki/Ropczyce",
+    "kat": "gospodarka"
+   }
+  ],
+  "1807083": [
+   {
+    "ic": "sparkle",
+    "t": "Rymanów i noblista Rabi",
+    "o": "W Rymanowie urodził się Isidor Isaac Rabi, laureat Nagrody Nobla.",
+    "src": "https://pl.wikipedia.org/wiki/Ryman%C3%B3w",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "users",
+    "t": "Cmentarz cadyków z Rymanowa",
+    "o": "Na żydowskim cmentarzu, założonym w drugiej połowie XVI wieku, stoi około 800 macew i ohele cadyków Menachema Mendla oraz Cwi Hirscha.",
+    "src": "https://pl.wikipedia.org/wiki/Ryman%C3%B3w",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto Reymanna",
+    "o": "Miasto założył w 1376 roku Mikołaj Reyman z polecenia księcia Władysława Opolczyka. Pierwotnie nazywało się Ladisslaulia, prawdopodobnie na cześć księcia.",
+    "src": "https://pl.wikipedia.org/wiki/Ryman%C3%B3w",
+    "kat": "historia"
+   }
+  ],
+  "1807102": [
+   {
+    "ic": "film-slate",
+    "t": "Oscarowe Jaśliska",
+    "o": "W Jaśliskach kręcono „Boże Ciało” (2019), film nominowany do Oscara, oraz „Wino truskawkowe” (2007).",
+    "src": "https://pl.wikipedia.org/wiki/Ja%C5%9Bliska",
+    "kat": "kultura"
+   },
+   {
+    "ic": "church",
+    "t": "Cudowny obraz z Czech i Węgier",
+    "o": "W kościele wisi obraz Matki Boskiej namalowany w XV wieku na styku Czech i Węgier. W 1997 roku koronował go Jan Paweł II.",
+    "src": "https://pl.wikipedia.org/wiki/Ja%C5%9Bliska",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "drop",
+    "t": "Piwnice na wino pod rynkiem",
+    "o": "Pod niektórymi domami przy rynku przetrwały XVI-wieczne piwnice do przechowywania wina. Jaśliska były miastem na szlaku handlowym na Węgry.",
+    "src": "https://pl.wikipedia.org/wiki/Ja%C5%9Bliska",
+    "kat": "historia"
+   }
+  ],
+  "1818042": [
+   {
+    "ic": "mask-happy",
+    "t": "Turki w Radomyślu",
+    "o": "Co roku w Wielkanoc mieszkańcy przebierają się za Turków i stają na wartach w kościołach. Zwyczaj wywodzi się z czasów, gdy rzemieślnicy z Radomyśla pojechali z Sobieskim pod Wiedeń.",
+    "src": "https://pl.wikipedia.org/wiki/Radomy%C5%9Bl_nad_Sanem",
+    "kat": "kultura"
+   }
+  ],
+  "1821012": [
+   {
+    "ic": "flame",
+    "t": "Tu zginął generał Świerczewski",
+    "o": "28 marca 1947 roku pod Jabłonkami koło Baligrodu zginął w zasadzce UPA generał Karol Świerczewski.",
+    "src": "https://pl.wikipedia.org/wiki/Baligr%C3%B3d",
+    "kat": "historia"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Baligród w filmie",
+    "o": "W plenerach Baligrodu Ewa i Czesław Petelscy nakręcili w 1961 roku film „Ogniomistrz Kaleń”, oparty na książce „Łuny w Bieszczadach”.",
+    "src": "https://pl.wikipedia.org/wiki/Baligr%C3%B3d",
+    "kat": "kultura"
+   },
+   {
+    "ic": "crane",
+    "t": "Ostatni czołg T-70",
+    "o": "Stojący tu w latach powojennych czołg T-70 był ostatnim zachowanym w Polsce. W 1975 roku wywieziono go do Poznania, a w Baligrodzie stanął T-34.",
+    "src": "https://pl.wikipedia.org/wiki/Baligr%C3%B3d",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "coins",
+    "t": "Targi i prawo składu wina",
+    "o": "Król Władysław IV potwierdził w 1634 roku, że miasto może mieć skład wina i dwa jarmarki rocznie. Baligród słynął z wielkich targów na szlaku na Węgry.",
+    "src": "https://pl.wikipedia.org/wiki/Baligr%C3%B3d",
+    "kat": "historia"
+   }
+  ],
+  "1808022": [
+   {
+    "ic": "mask-happy",
+    "t": "Parada Turków",
+    "o": "Grodzisko Dolne i sąsiednie Górne organizują Paradę Straży Grobowych, zwanych Turkami.",
+    "src": "https://pl.wikipedia.org/wiki/Grodzisko_Dolne",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Wieś z legendą o Chrobrym",
+    "o": "Według legendy Grodzisko założył Bolesław Chrobry. Ślady osadnictwa archeolodzy datują tu na około 12 tysięcy lat p.n.e.",
+    "src": "https://pl.wikipedia.org/wiki/Grodzisko_Dolne",
+    "kat": "legenda"
+   },
+   {
+    "ic": "hammer",
+    "t": "Wieś tkaczy",
+    "o": "W 1664 roku Jerzy Sebastian Lubomirski zatwierdził statut cechu tkaczy, który zrzeszał 40 członków. Grodzisko słynęło z tkanin i targów suknem.",
+    "src": "https://pl.wikipedia.org/wiki/Grodzisko_Dolne",
+    "kat": "gospodarka"
+   }
+  ],
+  "1809011": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Kazimierza Wielkiego",
+    "o": "Między 1340 a 1360 rokiem Kazimierz Wielki zbudował w Lubaczowie zamek obronny. Na wzgórzu zamkowym dziś działa Muzeum Kresów w dawnym spichrzu.",
+    "src": "https://pl.wikipedia.org/wiki/Lubacz%C3%B3w",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Ksiądz w tyralierze",
+    "o": "W grudniu 1918 roku w walkach o Lubaczów ks. mjr Stanisław Sinkowski szedł w tyralierze z żołnierzami, opatrywał rannych i zagrzewał do walki.",
+    "src": "https://pl.wikipedia.org/wiki/Lubacz%C3%B3w",
+    "kat": "historia"
+   }
+  ],
+  "1802022": [
+   {
+    "ic": "house",
+    "t": "Najbardziej zasiedziała gmina w Polsce",
+    "o": "W gminie Domaradz aż 90,9% mieszkańców mieszka od urodzenia, co według badań z lat 1960-2002 było najwyższym wynikiem w kraju.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Domaradz",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z XV wieku",
+    "o": "Kościół św. Mikołaja z około 1485 roku należy do najstarszych drewnianych kościołów w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Domaradz_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Honorowi obywatele gminy w 1939",
+    "o": "Na początku 1939 roku honorowe obywatelstwo gminy Domaradz dostali Ignacy Mościcki, Śmigły-Rydz, Sławoj Składkowski i Kwiatkowski.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Domaradz",
+    "kat": "historia"
+   }
+  ],
+  "1802042": [
+   {
+    "ic": "church",
+    "t": "Największy drewniany kościół gotycki",
+    "o": "Kościół z końca XIV wieku w Haczowie jest największym drewnianym kościołem gotyckim w Europie. Od 2003 roku wpisano go na listę UNESCO.",
+    "src": "https://pl.wikipedia.org/wiki/Hacz%C3%B3w",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "shovel",
+    "t": "Odkrywca miedzi z Haczowa",
+    "o": "Z Haczowem związany jest geolog Jan Wyżykowski, który odkrył złoża rud miedzi na Dolnym Śląsku.",
+    "src": "https://pl.wikipedia.org/wiki/Hacz%C3%B3w",
+    "kat": "ludzie"
+   }
+  ],
+  "1813072": [
+   {
+    "ic": "castle-turret",
+    "t": "Fort XI Twierdzy Przemyśl",
+    "o": "W Duńkowiczkach można zwiedzać Fort XI, jeden z głównych fortów Twierdzy Przemyśl.",
+    "src": "https://pl.wikipedia.org/wiki/Du%C5%84kowiczki",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Jedna z najmłodszych wsi",
+    "o": "Orły powstały w latach 20. XX wieku. Gminę utworzono 1 października 1927 roku z części trzech rozparcelowanych gmin.",
+    "src": "https://pl.wikipedia.org/wiki/Or%C5%82y_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "historia"
+   }
+  ],
+  "1806023": [
+   {
+    "ic": "sparkle",
+    "t": "Herb z krzyżem i gwiazdą Dawida",
+    "o": "W 1866 roku Kolbuszowa przyjęła wyjątkowy herb z krzyżem greckim, gwiazdą Dawida i splecionymi dłońmi.",
+    "src": "https://pl.wikipedia.org/wiki/Kolbuszowa",
+    "kat": "kultura"
+   },
+   {
+    "ic": "house",
+    "t": "Skansen Lasowiaków",
+    "o": "Od 1978 roku działa tu skansen pokazujący budownictwo Lasowiaków i Rzeszowiaków, głównie w Brzezówce.",
+    "src": "https://pl.wikipedia.org/wiki/Kolbuszowa",
+    "kat": "kultura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Od zasadźcy Kolbusza",
+    "o": "Nazwa pochodzi od zasadźcy Kolbuskiego i po raz pierwszy pojawiła się w 1504 roku na miejscu dawnych Porąb Wielkich.",
+    "src": "https://pl.wikipedia.org/wiki/Kolbuszowa",
+    "kat": "historia"
+   }
+  ],
+  "1806042": [
+   {
+    "ic": "users",
+    "t": "Wieś wielu narodów",
+    "o": "Niwiska lokowano w 1575 roku, a mieszkańcy byli mieszanką Polaków, Tatarów, Wołochów, Niemców, Rusinów, Czechów i Szwedów. Ślady widać do dziś w nazwiskach.",
+    "src": "https://pl.wikipedia.org/wiki/Niwiska_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół za Piotra Skargę",
+    "o": "W 1593 roku Zofia Tarnowska ufundowała na Niedźwiedziej Górze modrzewiowy kościół jako wotum za powrót braci polskich do katolicyzmu dzięki kazaniom Piotra Skargi.",
+    "src": "https://pl.wikipedia.org/wiki/Niwiska_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "lightning",
+    "t": "Poligon SS i rakiety V-2",
+    "o": "W czasie okupacji teren Niwisk włączono do poligonu SS Heidelager. W sąsiedniej Bliznie Niemcy testowali rakiety V-1 i V-2, co zainteresowało wywiad AK.",
+    "src": "https://pl.wikipedia.org/wiki/Niwiska_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "historia"
+   }
+  ],
+  "1805011": [
+   {
+    "ic": "flame",
+    "t": "Akcja „Pensjonat”",
+    "o": "W nocy z 5 na 6 sierpnia 1943 roku żołnierze AK w niemieckich mundurach weszli do jasielskiego więzienia i uwolnili 120 więźniów.",
+    "src": "https://pl.wikipedia.org/wiki/Jas%C5%82o",
+    "kat": "historia"
+   },
+   {
+    "ic": "drop",
+    "t": "Stolica Polskiego Wina",
+    "o": "Jasło nazywa się Stolicą Polskiego Wina, a co roku w sierpniu odbywają się tu Międzynarodowe Dni Wina.",
+    "src": "https://pl.wikipedia.org/wiki/Jas%C5%82o",
+    "kat": "kultura"
+   }
+  ],
+  "1805032": [
+   {
+    "ic": "castle-turret",
+    "t": "Rycerz z Dębowca w tureckiej niewoli",
+    "o": "Marcin z Dębowca pod Warną w 1444 roku dostał się do niewoli tureckiej i przebywał w niej około 20 lat.",
+    "src": "https://pl.wikipedia.org/wiki/D%C4%99bowiec_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "coins",
+    "t": "Pierwsza parcelacja w Galicji",
+    "o": "Helena Ziemiałkowska doprowadziła w Dębowcu do pierwszej w Galicji parcelacji całego majątku.",
+    "src": "https://pl.wikipedia.org/wiki/D%C4%99bowiec_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "historia"
+   }
+  ],
+  "1811052": [
+   {
+    "ic": "cooking-pot",
+    "t": "Pierwsza w Galicji serownia",
+    "o": "W Chorzelowie otwarto pierwszą w Galicji serownię.",
+    "src": "https://pl.wikipedia.org/wiki/Chorzel%C3%B3w",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "hammer",
+    "t": "Chłopi szturmują Mielec",
+    "o": "W lutym 1846 roku podczas rabacji galicyjskiej chłopi splądrowali dwór w Podleszanach i kilka razy bezskutecznie atakowali stamtąd Mielec.",
+    "src": "https://pl.wikipedia.org/wiki/Podleszany",
+    "kat": "historia"
+   }
+  ],
+  "1811022": [
+   {
+    "ic": "map-trifold",
+    "t": "Przerzut broni do Królestwa",
+    "o": "W czasie powstań 1831 i 1863 okolice Borowej i Górek były punktami przerzutu broni i ochotników z Galicji do Królestwa.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Borowa",
+    "kat": "historia"
+   }
+  ],
+  "1811062": [
+   {
+    "ic": "sparkle",
+    "t": "Skąd „Narodowa” w nazwie",
+    "o": "Polską część wsi nazwano narodową, a część zamieszkaną przez niemieckojęzycznych kolonistów Fallbrunn lub Padew. Po wojnie została tylko Padew Narodowa.",
+    "src": "https://pl.wikipedia.org/wiki/Padew_Narodowa",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Republika Tarnobrzeska i Grunwald",
+    "o": "Z Padwią związany jest Franciszek Krempa, współorganizator Republiki Tarnobrzeskiej, który mocno zabiegał o budowę pomnika grunwaldzkiego.",
+    "src": "https://pl.wikipedia.org/wiki/Padew_Narodowa",
+    "kat": "ludzie"
+   }
+  ],
+  "1810072": [
+   {
+    "ic": "tree",
+    "t": "Najgrubsza sosna w Polsce",
+    "o": "W Żołyni rośnie najgrubsza w Polsce sosna zwyczajna o pojedynczym pniu, o obwodzie 442 cm. Legenda mówi, że odpoczywał pod nią Sobieski.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%BBo%C5%82ynia",
+    "kat": "natura"
+   }
+  ],
+  "1814011": [
+   {
+    "ic": "shovel",
+    "t": "Kultura przeworska",
+    "o": "Okres od I w. p.n.e. do V w. n.e. archeolodzy nazwali kulturą przeworską z powodu licznych znalezisk wokół miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Przeworsk",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Jedwabne pasy kontuszowe",
+    "o": "W 1771 roku Zofia Lubomirska założyła w Przeworsku fabrykę jedwabiu, znaną w całym kraju z obić i pasów kontuszowych.",
+    "src": "https://pl.wikipedia.org/wiki/Przeworsk",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "factory",
+    "t": "Pierwsza cukrownia w Galicji",
+    "o": "W 1895 roku w Przeworsku zbudowano pierwszą w Galicji cukrownię.",
+    "src": "https://pl.wikipedia.org/wiki/Przeworsk",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "hammer",
+    "t": "Tysiąc tkaczy",
+    "o": "W okresie rozkwitu w Przeworsku pracowało tysiąc tkaczy w 600 warsztatach.",
+    "src": "https://pl.wikipedia.org/wiki/Przeworsk",
+    "kat": "gospodarka"
+   }
+  ],
+  "1816011": [
+   {
+    "ic": "castle-turret",
+    "t": "Jagiełło w Dynowie po Grunwaldzie",
+    "o": "W 1410 roku po bitwie pod Grunwaldem w Dynowie zatrzymał się król Jagiełło. W bitwie mieli się odznaczyć mieszkańcy Dynowa.",
+    "src": "https://pl.wikipedia.org/wiki/Dyn%C3%B3w",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół fundacji Małgorzaty Mościcowej",
+    "o": "Kościół w Dynowie ufundowała w 1462 roku Małgorzata z Kmitów Mościcowa, wcześniej pozbawiona spadku przez stryja.",
+    "src": "https://pl.wikipedia.org/wiki/Dyn%C3%B3w",
+    "kat": "zabytki"
+   }
+  ],
+  "1816023": [
+   {
+    "ic": "sun",
+    "t": "Złotowieniec Jagiełły",
+    "o": "Według legendy Jagiełło nazwał osadę Złotowieniec, gdy zobaczył wokół złociste łany zboża. Dziś stoi tu pomnik króla z 1910 roku.",
+    "src": "https://pl.wikipedia.org/wiki/B%C5%82a%C5%BCowa",
+    "kat": "legenda"
+   }
+  ],
+  "1804011": [
+   {
+    "ic": "castle-turret",
+    "t": "Miasto księcia Jarosława",
+    "o": "Według tradycji miasto założył w 1031 roku wielki książę kijowski Jarosław Mądry.",
+    "src": "https://pl.wikipedia.org/wiki/Jaros%C5%82aw_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "coins",
+    "t": "Jarmark większy niż we Frankfurcie",
+    "o": "W XVI wieku jarosławskie jarmarki należały do największych w Europie. Przyjeżdżało na nie 30 tysięcy ludzi przy 3 tysiącach stałych mieszkańców.",
+    "src": "https://pl.wikipedia.org/wiki/Jaros%C5%82aw_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "users",
+    "t": "Sejm Czterech Ziem w Jarosławiu",
+    "o": "W czasie jarmarków obradował tu Sejm Czterech Ziem, przedstawicielstwo Żydów z Korony.",
+    "src": "https://pl.wikipedia.org/wiki/Jaros%C5%82aw_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "shovel",
+    "t": "Lochy ucieczkowe",
+    "o": "Według tradycji po najeździe Tatarów w 1489 roku zaczęto kopać długie tunele ucieczkowe, prowadzące daleko poza miasto.",
+    "src": "https://pl.wikipedia.org/wiki/Jaros%C5%82aw_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "legenda"
+   }
+  ],
+  "1804062": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac zniszczony w 1915",
+    "o": "Pałac w Pawłosiowie uległ całkowitemu zniszczeniu w 1915 roku w czasie bitwy. Po wojnie część zabudowań zajęły szkoła rolnicza i technikum weterynaryjne.",
+    "src": "https://pl.wikipedia.org/wiki/Paw%C5%82osi%C3%B3w",
+    "kat": "historia"
+   }
+  ],
+  "1813102": [
+   {
+    "ic": "tree",
+    "t": "Arboretum w Bolestraszycach",
+    "o": "Arboretum założono w 1975 roku, a dziś zajmuje ponad 300 ha. Rosną w nim cisy, magnolie, różaneczniki i cypryśniki błotne.",
+    "src": "https://pl.wikipedia.org/wiki/Arboretum_w_Bolestraszycach",
+    "kat": "natura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Malarz w Bolestraszycach",
+    "o": "W latach 1840-1848 w Bolestraszycach mieszkał malarz Piotr Michałowski i zarządzał tu majątkiem teścia.",
+    "src": "https://pl.wikipedia.org/wiki/Bolestraszyce",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Krzyżacy w Żurawicy",
+    "o": "Według tradycji po bitwie pod Grunwaldem osadzono w Żurawicy jeńców krzyżackich.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%BBurawica_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "legenda"
+   }
+  ],
+  "1816082": [
+   {
+    "ic": "users",
+    "t": "Kolonia Steinau",
+    "o": "W czasie kolonizacji józefińskiej założono tu kolonię Steinau, a ewangeliccy osadnicy utworzyli filię zboru luterańskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Kamie%C5%84_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "historia"
+   }
+  ],
+  "1803072": [
+   {
+    "ic": "tram",
+    "t": "Trolejbusem do Straszęcina",
+    "o": "Do Straszęcina, gdzie miał bazę kombinat Igloopol, przez krótki czas jeździł trolejbus z Dębicy. Odbywały się tam zgrupowania piłkarskiej reprezentacji Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Strasz%C4%99cin",
+    "kat": "transport"
+   }
+  ],
+  "1818032": [
+   {
+    "ic": "drop",
+    "t": "Pyszna woda króla Zygmunta",
+    "o": "Według legendy król Zygmunt August, polując w Puszczy Solskiej, napił się ze strumyka „pysznej” wody i kazał założyć tu osadę.",
+    "src": "https://pl.wikipedia.org/wiki/Pysznica",
+    "kat": "legenda"
+   }
+  ],
+  "1820013": [
+   {
+    "ic": "castle-turret",
+    "t": "Mały Wawel",
+    "o": "Zamek w Baranowie zbudowano w latach 1591-1606 według projektu Santi Gucciego. Z powodu podobieństwa nazywany jest Małym Wawelem.",
+    "src": "https://pl.wikipedia.org/wiki/Baran%C3%B3w_Sandomierski",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Córka „barana”",
+    "o": "Według legendy nazwa wzięła się od przezwiska dzierżawcy, zwanego baranem. Jego córka Anna uratowała Mściuga Jaksę i dostała w nagrodę zamek.",
+    "src": "https://pl.wikipedia.org/wiki/Baran%C3%B3w_Sandomierski",
+    "kat": "legenda"
+   },
+   {
+    "ic": "users",
+    "t": "Baranowska dynastia chasydów",
+    "o": "W Baranowie urzędowali rabini z dynastii chasydów, założonej przez Israela Horowica, wnuka Naftalego z Ropczyc.",
+    "src": "https://pl.wikipedia.org/wiki/Baran%C3%B3w_Sandomierski",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Bitwa z Potopu",
+    "o": "W 1656 roku pod miastem starli się Szwedzi Karola Gustawa z wojskami Jana Sapiehy. Bitwa jest wspomniana w „Potopie”.",
+    "src": "https://pl.wikipedia.org/wiki/Baran%C3%B3w_Sandomierski",
+    "kat": "historia"
+   }
+  ],
+  "1820032": [
+   {
+    "ic": "hammer",
+    "t": "Kopiec chłopów z 1937",
+    "o": "W 1937 roku chłopi usypali kopiec w miejscu, gdzie policja zabiła mieszkańca Grębowa.",
+    "src": "https://pl.wikipedia.org/wiki/Gr%C4%99b%C3%B3w_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "historia"
+   }
+  ],
+  "1821042": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Maryny Mniszchówny",
+    "o": "W początkach XVII wieku w Olszanicy stał zamek Mniszchów, w którym przebywała Maryna Mniszchówna, późniejsza carowa Rosji.",
+    "src": "https://pl.wikipedia.org/wiki/Olszanica_(wojew%C3%B3dztwo_podkarpackie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół obronny w Uhercach",
+    "o": "Barokowy kościół z lat 1754-1757 w Uhercach Mineralnych otacza mur obronny ze strzelnicami. To jeden z dwóch takich obiektów w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Uherce_Mineralne",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "lightning",
+    "t": "Ropa w Bieszczadach już przed 1866",
+    "o": "Uherce były pierwszą miejscowością w Bieszczadach, w której przed 1866 rokiem zaczęto szukać ropy naftowej.",
+    "src": "https://pl.wikipedia.org/wiki/Uherce_Mineralne",
+    "kat": "gospodarka"
+   }
+  ],
+  "1808011": [
+   {
+    "ic": "map-pin",
+    "t": "Miasto przeniesione o 5 km",
+    "o": "Po najazdach Tatarów król Zygmunt Stary przeniósł w 1524 roku Leżajsk znad Sanu na bardziej obronne miejsce, 5 km dalej, i nazwał go Leżajsk Zygmuntowski.",
+    "src": "https://pl.wikipedia.org/wiki/Le%C5%BCajsk",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Bazylika za zwycięstwo",
+    "o": "Obecną świątynię bernardynów wzniesiono w latach 1618-1628 z wdzięczności Łukasza Opalińskiego za zwycięstwo pod Tarnawcem w 1610 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Le%C5%BCajsk",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "users",
+    "t": "Grób cadyka Elimelecha",
+    "o": "Cadyk Elimelech z Leżajska działał tu od 1772 roku. Jego ohel jest celem pielgrzymek Żydów z całego świata.",
+    "src": "https://pl.wikipedia.org/wiki/Le%C5%BCajsk",
+    "kat": "kultura"
+   }
   ]
  }
 }
