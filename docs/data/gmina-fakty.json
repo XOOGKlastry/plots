@@ -32058,6 +32058,510 @@
     "src": "https://pl.wikipedia.org/wiki/Sokoły_(powiat_wysokomazowiecki)",
     "kat": "legenda"
    }
+  ],
+  "2203043": [
+   {
+    "ic": "church",
+    "t": "Błogosławiony jałmużnik Warszawy",
+    "o": "W Debrznie w 1875 roku urodził się ojciec Anicet Kopliński, kapucyn zwany jałmużnikiem Warszawy. Zginął w Auschwitz, a w 1999 roku został ogłoszony błogosławionym.",
+    "src": "https://pl.wikipedia.org/wiki/Debrzno",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Miasto, którego Krzyżacy nie zdobyli",
+    "o": "W 1462 roku Debrzno oblegały wojska polskie przez osiem dni, ale krzyżackiej załogi nie zdobyły. Krzyżacy opuścili miasto dwa lata później, uprzednio je grabiąc i paląc.",
+    "src": "https://pl.wikipedia.org/wiki/Debrzno",
+    "kat": "historia"
+   }
+  ],
+  "2264011": [
+   {
+    "ic": "waves",
+    "t": "Najdłuższe drewniane molo w Europie",
+    "o": "Sopockie molo ma 511,5 m i jest najdłuższym drewnianym molo w Europie. Pierwszy pomost miał w 1827 roku zaledwie 31,5 m.",
+    "src": "https://pl.wikipedia.org/wiki/Molo_w_Sopocie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Leśna scena nad morzem",
+    "o": "Opera Leśna powstała w 1909 roku. W latach 20. i 30. odbywał się tu festiwal wagnerowski wzorowany na Bayreuth, a od 1961 roku konkursy piosenki Sopot Festival.",
+    "src": "https://pl.wikipedia.org/wiki/Opera_Leśna",
+    "kat": "kultura"
+   },
+   {
+    "ic": "house",
+    "t": "Krzywy Domek na liście dziwnych budynków",
+    "o": "Krzywy Domek przy ul. Bohaterów Monte Cassino zajął pierwsze miejsce w rankingu 50 najdziwniejszych budynków świata. Inspiracją były rysunki Jana Marcina Szancera i Pera Dahlberga.",
+    "src": "https://pl.wikipedia.org/wiki/Krzywy_Domek",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "users",
+    "t": "Najmniejsze miasto na prawach powiatu",
+    "o": "Sopot jest najmniejszym pod względem liczby ludności miastem na prawach powiatu w Polsce. Jest też najmniejszym miastem, którym rządzi prezydent, a nie burmistrz.",
+    "src": "https://pl.wikipedia.org/wiki/Sopot",
+    "kat": "gospodarka"
+   }
+  ],
+  "2262011": [
+   {
+    "ic": "sparkle",
+    "t": "Najstarszy niszczyciel świata",
+    "o": "ORP Błyskawica zbudowany w 1937 roku walczył na Atlantyku, w Dunkierce i w operacji Overlord. Dziś stoi w Porcie Gdynia i jest najstarszym zachowanym niszczycielem na świecie.",
+    "src": "https://pl.wikipedia.org/wiki/ORP_Błyskawica",
+    "kat": "historia"
+   },
+   {
+    "ic": "waves",
+    "t": "Dar Pomorza dookoła świata",
+    "o": "Żaglowiec Dar Pomorza jako pierwszy statek polskiej bandery handlowej opłynął dookoła świat. Od 1982 roku jest statkiem-muzeum zacumowanym w Gdyni.",
+    "src": "https://pl.wikipedia.org/wiki/Dar_Pomorza",
+    "kat": "historia"
+   },
+   {
+    "ic": "tram",
+    "t": "Trolejbusy nad Bałtykiem",
+    "o": "Gdynia jest jednym z trzech polskich miast z rozbudowaną siecią trolejbusową. Linie mają blisko 60 km, a najnowsze pojazdy mogą przejechać ok. 50 km bez sieci.",
+    "src": "https://pl.wikipedia.org/wiki/Gdynia",
+    "kat": "transport"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Miasto z decyzji o porcie",
+    "o": "Gdynia dostała prawa miejskie 4 marca 1926 roku, a jej rozwój napędziła budowa portu. Polska budowała go, bo dostęp do morza przez Gdańsk był niepewny.",
+    "src": "https://pl.wikipedia.org/wiki/Gdynia",
+    "kat": "historia"
+   }
+  ],
+  "2211011": [
+   {
+    "ic": "flame",
+    "t": "Ostatni bastion września 1939",
+    "o": "Rejon Umocniony Hel bronił się do 2 października 1939 roku. Polscy saperzy wysadzili wtedy helską latarnię, żeby utrudnić niemieckiej artylerii namierzanie celów.",
+    "src": "https://pl.wikipedia.org/wiki/Hel_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Pociąg na koniec półwyspu",
+    "o": "Linię kolejową przez cały półwysep do Helu zbudowano w 1921 roku, a pierwszy pociąg pasażerski dojechał tu w 1922. Dziś Hel to jej ostatnia stacja.",
+    "src": "https://pl.wikipedia.org/wiki/Hel_(miasto)",
+    "kat": "transport"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Helskie Fokarium",
+    "o": "W Helu działa Helskie Fokarium, należące do Stacji Morskiej Uniwersytetu Gdańskiego. To jedna z atrakcji miasta obok Muzeum Obrony Wybrzeża.",
+    "src": "https://pl.wikipedia.org/wiki/Hel_(miasto)",
+    "kat": "natura"
+   }
+  ],
+  "2211062": [
+   {
+    "ic": "leaf",
+    "t": "Legenda sarny z Żarnowca",
+    "o": "Według legendy nazwa Żarnowca pochodzi od sarny, która wyprowadziła zabłąkanego księcia Sambora z puszczy. Sarna z kluczami widnieje w herbie wsi.",
+    "src": "https://pl.wikipedia.org/wiki/Żarnowiec_(województwo_pomorskie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "lightning",
+    "t": "Polska elektrownia jądrowa, która nie powstała",
+    "o": "Przy Żarnowcu, na miejscu wsi Kartoszyno, do 1990 roku budowano pierwszą w Polsce elektrownię jądrową. Inwestycję wstrzymano.",
+    "src": "https://pl.wikipedia.org/wiki/Żarnowiec_(województwo_pomorskie)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Rycerze Dunina pod Żarnowcem",
+    "o": "W 1462 roku oddziały Piotra Dunina pokonały tu Krzyżaków, a ich dowódca Fritz von Raveneck zginął. Pochowały go siostry cysterki w krypcie klasztoru.",
+    "src": "https://pl.wikipedia.org/wiki/Żarnowiec_(województwo_pomorskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Dębki w Dniu świra",
+    "o": "W 2002 roku w Dębkach kręcono zdjęcia do filmu Marka Koterskiego Dzień świra. U wybrzeży zatonął w 1785 roku brytyjski statek, a jego wrak odnaleziono w 1989.",
+    "src": "https://pl.wikipedia.org/wiki/Dębki",
+    "kat": "kultura"
+   },
+   {
+    "ic": "train",
+    "t": "Kolej od cukrowni do pałacu",
+    "o": "Linię Puck-Krokowa o długości 22,39 km otwarto we wrześniu 1903 roku. Finansowała ją głównie rodzina von Krockow, a dziś w jej miejscu biegnie asfaltowa trasa rowerowa.",
+    "src": "https://pl.wikipedia.org/wiki/Krokowa",
+    "kat": "transport"
+   }
+  ],
+  "2214043": [
+   {
+    "ic": "book-open",
+    "t": "Biblia Gutenberga w Pelplinie",
+    "o": "W Muzeum Diecezjalnym w Pelplinie przechowywany jest egzemplarz Biblii Gutenberga wpisany na listę UNESCO. Muzeum ma też tabulaturę pelplińską, zabytek muzyczny z XVII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Pelplin",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "548 lat cystersów",
+    "o": "Cystersi mieszkali w Pelplinie od 1258 roku do kasaty opactwa w 1823. Ostatni z nich, Wilhelm Miecznikowski, zmarł w 1859 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Pelplin",
+    "kat": "historia"
+   }
+  ],
+  "2207011": [
+   {
+    "ic": "castle-turret",
+    "t": "Groby wielkich mistrzów krzyżackich",
+    "o": "W 2007 roku w kryptach kwidzyńskiej konkatedry odnaleziono szczątki trzech wielkich mistrzów: Wernera von Orselna, Ludolfa Königa i Henryka von Plauena. Udało się ustalić tożsamość każdego z nich.",
+    "src": "https://pl.wikipedia.org/wiki/Kwidzyn",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Cela błogosławionej Doroty",
+    "o": "W katedrze w Kwidzyniu zachowała się cela przy kościele, w której ostatni rok życia spędziła błogosławiona Dorota z Mątowów.",
+    "src": "https://pl.wikipedia.org/wiki/Kwidzyn",
+    "kat": "zabytki"
+   }
+  ],
+  "2208021": [
+   {
+    "ic": "waves",
+    "t": "Łeba zabrana przez sztorm",
+    "o": "11 stycznia 1558 roku sztorm zniszczył całkowicie dawną Łebę (dziś Starą Łebę), razem z portem i kościołem. Cofające się morze wyżłobiło nowe koryto rzeki.",
+    "src": "https://pl.wikipedia.org/wiki/Łeba",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Poligon rakiet w Rąbce",
+    "o": "W Rąbce, dzielnicy Łeby, w czasie II wojny światowej działał niemiecki doświadczalny poligon broni rakietowej Rheintochter.",
+    "src": "https://pl.wikipedia.org/wiki/Łeba",
+    "kat": "historia"
+   }
+  ],
+  "2215062": [
+   {
+    "ic": "sparkle",
+    "t": "Kaszubskie duchy na szlaku",
+    "o": "W 2009 roku wytyczono tu 85-kilometrowy szlak Poczuj kaszubskiego ducha z 13 drewnianymi figurami demonów i duchów, m.in. Rétnika z Linii, który podmienia muzykom instrumenty.",
+    "src": "https://pl.wikipedia.org/wiki/Linia_(gmina)",
+    "kat": "legenda"
+   }
+  ],
+  "2208032": [
+   {
+    "ic": "tree",
+    "t": "Dąb Świętopełk ma ok. 640 lat",
+    "o": "W leśnictwie Maszewo rośnie dąb Świętopełk, jeden z najstarszych w kraju. W 2016 roku miał około 640 lat i 770 cm obwodu pnia, a pień nosi ślady uderzeń piorunów.",
+    "src": "https://pl.wikipedia.org/wiki/Cewice_(gmina)",
+    "kat": "natura"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Lotnisko dla marynarki wojennej",
+    "o": "W 1950 roku w Siemirowicach rozpoczęto budowę lotniska dla lotnictwa Polskiej Marynarki Wojennej. Wybrano to miejsce ze względu na położenie i niewielu mieszkańców okolicy.",
+    "src": "https://pl.wikipedia.org/wiki/Cewice_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "2212042": [
+   {
+    "ic": "users",
+    "t": "Tu urodził się Andrzej Lepper",
+    "o": "W Stowięcinie w 1954 roku urodził się Andrzej Lepper, przewodniczący Samoobrony i późniejszy wicepremier.",
+    "src": "https://pl.wikipedia.org/wiki/Stowięcino",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "book-open",
+    "t": "Ostatnie kaszubskie nabożeństwo",
+    "o": "W Główczycach i Cecenowie w 1828 roku dwie trzecie mieszkańców mówiło po kaszubsku, a ostatnie nabożeństwo w tym języku odbyło się w 1886 roku. Pastor Lorek z Cecenowa opisał tu kaszubski strój i obrzędy już w 1821 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Główczyce_(gmina)",
+    "kat": "kultura"
+   }
+  ],
+  "2212072": [
+   {
+    "ic": "shovel",
+    "t": "Gród z IX wieku w buczynie",
+    "o": "W rezerwacie Grodzisko Runowo ochrania się buczynę i pozostałości słowiańskiego grodu, osady i cmentarzyska kurhanowego. Osada działała od połowy IX do pierwszej połowy XII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Grodzisko_Runowo",
+    "kat": "historia"
+   }
+  ],
+  "2205072": [
+   {
+    "ic": "speaker-high",
+    "t": "Jazz w Lesie",
+    "o": "Od 1996 roku w Sulęczynie co lipiec odbywa się plenerowy festiwal Jazz w Lesie. Koncerty organizowane są w XVIII-wiecznym zespole pałacowo-dworskim, dawnej rezydencji Heidensteinów i Łaszewskich.",
+    "src": "https://pl.wikipedia.org/wiki/Sulęczyno",
+    "kat": "kultura"
+   }
+  ],
+  "2201042": [
+   {
+    "ic": "lightning",
+    "t": "Elektrownia wodna z zameczkiem",
+    "o": "W Gałąźni Małej na Słupi działa elektrownia wodna zaczęta w 1912 roku. Po I wojnie była największa w środkowej i północnej Europie, a jej budynek ma kształt zameczku z wieżyczką.",
+    "src": "https://pl.wikipedia.org/wiki/Gałąźnia_Mała",
+    "kat": "zabytki"
+   }
+  ],
+  "2205012": [
+   {
+    "ic": "cooking-pot",
+    "t": "Ceramika Neclów w Chmielnie",
+    "o": "W Chmielnie od czterech pokoleń garncarstwem zajmuje się rodzina Neclów i prowadzi tu Muzeum Ceramiki Kaszubskiej Neclów.",
+    "src": "https://pl.wikipedia.org/wiki/Chmielno_(województwo_pomorskie)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Gród spalony w 1308 roku",
+    "o": "W sierpniu 1308 roku gród w Chmielnie, należący do Władysława Łokietka, spalili Brandenburczycy. Zachowało się po nim grodzisko na przesmyku między jeziorami Białym i Kłodno.",
+    "src": "https://pl.wikipedia.org/wiki/Chmielno_(województwo_pomorskie)",
+    "kat": "historia"
+   }
+  ],
+  "2210042": [
+   {
+    "ic": "train",
+    "t": "Żuławska Kolej Dojazdowa",
+    "o": "Ze Stegny kursują wąskotorowe pociągi z odkrytymi wagonami do Nowego Dworu Gdańskiego, Sztutowa i Mikoszewa.",
+    "src": "https://pl.wikipedia.org/wiki/Stegna_(województwo_pomorskie)",
+    "kat": "transport"
+   },
+   {
+    "ic": "coins",
+    "t": "Beczki ze złotem w Mikoszewie",
+    "o": "Według legendy bogaty szlachcic Niklas ugościł wielkiego mistrza krzyżackiego, sadzając gości na beczkach pełnych złota. Część beczek wrzucił potem do Wisły w ramach pokuty.",
+    "src": "https://pl.wikipedia.org/wiki/Mikoszewo",
+    "kat": "legenda"
+   }
+  ],
+  "2211043": [
+   {
+    "ic": "map-pin",
+    "t": "Port nazwany na cześć króla",
+    "o": "Wielka Wieś zyskała nazwę Władysławowo, gdy w 1938 roku otwarto tu port rybacki, nazwany na cześć króla Władysława IV. Wcześniej, po wizycie gen. Hallera w 1920 roku, jego oficer nazwał tu nową osadę Hallerowo.",
+    "src": "https://pl.wikipedia.org/wiki/Władysławowo",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Najdalej na północ w Polsce",
+    "o": "Jastrzębia Góra w gminie Władysławowo jest najbardziej wysuniętą na północ miejscowością Polski. W 1930 roku w jednym z domów wczasowych przy ul. Bałtyckiej przebywał Józef Piłsudski.",
+    "src": "https://pl.wikipedia.org/wiki/Jastrzębia_Góra",
+    "kat": "natura"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Pierwsza kaszubska stacja radiowa",
+    "o": "We Władysławowie działała pierwsza w historii kaszubskojęzyczna rozgłośnia radiowa Radio Kaszëbë, nadająca od grudnia 2004 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Władysławowo",
+    "kat": "kultura"
+   }
+  ],
+  "2210011": [
+   {
+    "ic": "mountains",
+    "t": "Wielbłądzi Grzbiet z dwoma morzami",
+    "o": "Wielbłądzi Grzbiet to najwyższa wydma Mierzei Wiślanej (49,5 m). Tylko stąd widać jednocześnie Zatokę Gdańską i Zalew Wiślany.",
+    "src": "https://pl.wikipedia.org/wiki/Krynica_Morska",
+    "kat": "natura"
+   },
+   {
+    "ic": "ticket",
+    "t": "Jedyna ulica od programu telewizyjnego",
+    "o": "W Krynicy Morskiej jest jedyna w Polsce ulica nazwana od audycji telewizyjnej: ulica Teleexpressu.",
+    "src": "https://pl.wikipedia.org/wiki/Krynica_Morska",
+    "kat": "kultura"
+   }
+  ],
+  "2207043": [
+   {
+    "ic": "sparkle",
+    "t": "Gród olbrzyma z maczugą",
+    "o": "Niemiecka nazwa Prabut, Riesenburg, bywa tłumaczona jako gród olbrzyma. Stąd olbrzym z maczugą w herbie miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Prabuty",
+    "kat": "legenda"
+   }
+  ],
+  "2204011": [
+   {
+    "ic": "sparkle",
+    "t": "Najstarsza fajka w Polsce",
+    "o": "W 2014 roku w Pruszczu Gdańskim odkryto najstarszą fajkę znalezioną w Polsce, liczącą do 2,5 tys. lat i pochodzącą z kręgu wpływów fenickich lub arabskich.",
+    "src": "https://pl.wikipedia.org/wiki/Pruszcz_Gdański",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Pierwsza polska poczta w 1945 roku",
+    "o": "Już 30 marca 1945 roku przy ul. Dworcowej w Pruszczu zaczął pracę urząd pocztowy, uznawany za pierwszą polską instytucję w mieście.",
+    "src": "https://pl.wikipedia.org/wiki/Pruszcz_Gdański",
+    "kat": "historia"
+   }
+  ],
+  "2208011": [
+   {
+    "ic": "castle-turret",
+    "t": "Ziemia lęborsko-bytowska jako lenno",
+    "o": "W XV wieku Lębork z Bytowem król Polski oddał w lenno książętom pomorskim. Po bezpotomnej śmierci Bogusława XIV w 1637 roku lenno przyłączono bezpośrednio do Korony.",
+    "src": "https://pl.wikipedia.org/wiki/Lębork",
+    "kat": "historia"
+   }
+  ],
+  "2213122": [
+   {
+    "ic": "heart",
+    "t": "Szpęgawsk i Bogdan Wenta",
+    "o": "W Szpęgawsku w 1961 roku urodził się Bogdan Wenta, piłkarz ręczny, który grał dla Polski i Niemiec. Później był selekcjonerem polskiej reprezentacji, trenerem Vive Kielce i prezydentem Kielc.",
+    "src": "https://pl.wikipedia.org/wiki/Bogdan_Wenta",
+    "kat": "ludzie"
+   }
+  ],
+  "2214062": [
+   {
+    "ic": "car",
+    "t": "Pierwszy bezkolizyjny węzeł na Pomorzu",
+    "o": "W Czarlinie Niemcy zbudowali ok. 1940 roku pierwszy na Pomorzu bezkolizyjny węzeł drogowy. Działał bez zmian do 2018 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Czarlin",
+    "kat": "transport"
+   }
+  ],
+  "2214052": [
+   {
+    "ic": "book-open",
+    "t": "Strajk dzieci w 1906 roku",
+    "o": "Od 1 do 6 listopada 1906 roku w szkole w Subkowach dzieci strajkowały przeciwko nauczaniu religii po niemiecku. Była to część akcji, która objęła ponad 460 szkół Prus Zachodnich.",
+    "src": "https://pl.wikipedia.org/wiki/Subkowy_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "2206082": [
+   {
+    "ic": "castle-turret",
+    "t": "Krzyżacki zamek pod Starą Kiszewą",
+    "o": "W XIV wieku Krzyżacy zbudowali 1,5 km od wsi murowany zamek z siedzibą wójta. W wojnie trzynastoletniej w 1454 roku zdobyły go wojska gdańskie, a w 1459 odbili Krzyżacy.",
+    "src": "https://pl.wikipedia.org/wiki/Stara_Kiszewa",
+    "kat": "historia"
+   }
+  ],
+  "2209032": [
+   {
+    "ic": "car",
+    "t": "Wielki konstruktor z Tropiszewa",
+    "o": "W Tropiszewie urodził się Franz Komnick, samouk i konstruktor. W 1906 roku otworzył w Elblągu pierwszą na wschodzie fabrykę samochodów.",
+    "src": "https://pl.wikipedia.org/wiki/Franz_Komnick",
+    "kat": "ludzie"
+   }
+  ],
+  "2205062": [
+   {
+    "ic": "ruler",
+    "t": "Najdłuższa deska świata",
+    "o": "W Szymbarku w 2002 roku wycięto deskę o długości 36,83 m z daglezji, wpisaną do Księgi Guinnessa. W 2012 roku rekord wrócił tu z deską o długości 46,53 m.",
+    "src": "https://pl.wikipedia.org/wiki/Centrum_Edukacji_i_Promocji_Regionu_w_Szymbarku",
+    "kat": "kultura"
+   },
+   {
+    "ic": "house",
+    "t": "Dom do góry nogami",
+    "o": "W Szymbarku stoi drewniany dom ustawiony do góry nogami. Powstał, by pokazać nienormalny świat PRL. Obok jest też stół Lecha Wałęsy dla ok. 200 osób, największy wykonany z jednego drzewa.",
+    "src": "https://pl.wikipedia.org/wiki/Centrum_Edukacji_i_Promocji_Regionu_w_Szymbarku",
+    "kat": "kultura"
+   }
+  ],
+  "2206042": [
+   {
+    "ic": "house",
+    "t": "Najstarszy skansen w Polsce",
+    "o": "We Wdzydzach Kiszewskich w 1906 roku Izydor i Teodora Gulgowscy założyli Kaszubski Park Etnograficzny, najstarszy skansen w Polsce. Co roku w lipcu odbywa się tu Jarmark Wdzydzki.",
+    "src": "https://pl.wikipedia.org/wiki/Wdzydze_(wieś)",
+    "kat": "zabytki"
+   }
+  ],
+  "2213013": [
+   {
+    "ic": "map-pin",
+    "t": "Najmłodsze miasto Kociewia",
+    "o": "Czarna Woda uzyskała prawa miejskie 1 stycznia 1993 roku i jest najmłodszym miastem Kociewia. Wcześniej była sołectwem gminy Kaliska, a od lat 50. działa tu fabryka płyt pilśniowych.",
+    "src": "https://pl.wikipedia.org/wiki/Czarna_Woda_(miasto)",
+    "kat": "historia"
+   }
+  ],
+  "2204022": [
+   {
+    "ic": "house",
+    "t": "Domy podcieniowe Żuław",
+    "o": "W latach 50. na terenie gminy stało ponad 20 domów podcieniowych. Dziś zostały 3: w Trutnowach, Koszwałach i Miłocinie, a ten z Trutnów pochodzi z 1720 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Cedry_Wielkie_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "2215092": [
+   {
+    "ic": "shovel",
+    "t": "Brązowy skarb z Bojana",
+    "o": "W 1891 roku w Bojanie odkryto skarb z brązowych naramienników, nagolennika i szpil. W okolicy znaleziono też płyty z megalitycznego grobowca i cmentarzysko kultury łużyckiej sprzed ok. 3 tys. lat.",
+    "src": "https://pl.wikipedia.org/wiki/Bojano_(województwo_pomorskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "book-open",
+    "t": "Poeta i szef wywiadu z Kielna",
+    "o": "W Kielnie urodził się kaszubski poeta Alojzy Nagel. Pochodził stąd też ppor. Klemens Wicki, szef siatki wywiadowczej Związku Walki Zbrojnej, pośmiertnie odznaczony Orderem Krzyża Niepodległości.",
+    "src": "https://pl.wikipedia.org/wiki/Kielno_(województwo_pomorskie)",
+    "kat": "ludzie"
+   }
+  ],
+  "2208042": [
+   {
+    "ic": "ruler",
+    "t": "Deska z Wilkowa Nowowiejskiego",
+    "o": "W Wilkowie Nowowiejskim wycięto ręcznie deskę z daglezji o długości 40,815 m. Zakończono to 17 maja 2009 roku i deska miała wpis do Księgi Rekordów Guinnessa.",
+    "src": "https://pl.wikipedia.org/wiki/Wilkowo_Nowowiejskie",
+    "kat": "kultura"
+   }
+  ],
+  "2206022": [
+   {
+    "ic": "sparkle",
+    "t": "Szukają Bursztynowej Komnaty",
+    "o": "W 2025 roku w Dziemianach ruszyły poszukiwania domniemanego depozytu wywiezionych przez Niemców precjozów z Królewca, wśród których miałaby być Bursztynowa Komnata.",
+    "src": "https://pl.wikipedia.org/wiki/Dziemiany",
+    "kat": "legenda"
+   }
+  ],
+  "2212011": [
+   {
+    "ic": "lightning",
+    "t": "Latarnia z 1892 roku w stacji pilotów",
+    "o": "Ustecka latarnia z 1892 roku ma ośmiokątną wieżę o wysokości 19,5 m zbudowaną razem ze stacją pilotów. Po wojnie przez dwa lata pracowała pod nazwą Postomino, a ostatni latarnik zakończył służbę w 2010 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Latarnia_Morska_Ustka",
+    "kat": "zabytki"
+   }
+  ],
+  "2206052": [
+   {
+    "ic": "train",
+    "t": "Węzeł kolejowy, który nie powstał",
+    "o": "Stacja Liniewo miała na początku XX wieku stać się węzłem, w którym zeszłaby się linia Czersk-Gdańsk Wrzeszcz. Odcinka między Bąkiem a Starą Piłą nigdy nie zbudowano.",
+    "src": "https://pl.wikipedia.org/wiki/Liniewo",
+    "kat": "transport"
+   },
+   {
+    "ic": "church",
+    "t": "Gotycka Pietà w Wysinie",
+    "o": "W kościele w Wysinie najcenniejszym zabytkiem jest późnogotycka Pietà, dzieło pomorskiego snycerza z XV wieku. Figura ma ok. 70 cm wysokości i zachowała polichromię.",
+    "src": "https://pl.wikipedia.org/wiki/Wysin",
+    "kat": "zabytki"
+   }
   ]
  }
 }
