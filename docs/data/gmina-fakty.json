@@ -30128,6 +30128,660 @@
     "src": "https://pl.wikipedia.org/wiki/Edward_Passendorfer",
     "kat": "ludzie"
    }
+  ],
+  "1816113": [
+   {
+    "ic": "tree",
+    "t": "Nazwa od szkółki sokolniczej",
+    "o": "Według miejscowej legendy Kazimierz Wielki ujrzał na dębie sokole gniazdo i kazał tu założyć leśnictwo ze szkółką, w której uczono sokoły polować.",
+    "src": "https://pl.wikipedia.org/wiki/Sokołów_Małopolski",
+    "kat": "legenda"
+   },
+   {
+    "ic": "flame",
+    "t": "Zniszczony przez Diabła Łańcuckiego",
+    "o": "W 1608 roku miasto zniszczył i ograbił Stanisław Stadnicki, zwany Diabłem Łańcuckim, który prowadził wtedy prywatną wojnę z mężem właścicielki Sokołowa.",
+    "src": "https://pl.wikipedia.org/wiki/Sokołów_Małopolski",
+    "kat": "historia"
+   }
+  ],
+  "1862011": [
+   {
+    "ic": "castle-turret",
+    "t": "Trzecia twierdza Europy",
+    "o": "Przemyśl zamieniono w Twierdzę Przemyśl, trzecią co do wielkości w Europie. Jej oblężenie w czasie I wojny światowej było najdłuższe w całej wojnie.",
+    "src": "https://pl.wikipedia.org/wiki/Przemyśl",
+    "kat": "historia"
+   },
+   {
+    "ic": "book-open",
+    "t": "Nazwa w kronice z 981 roku",
+    "o": "Kronika Nestora pod rokiem 981 mówi, że książę Włodzimierz zajął Lachom grody Przemyśl i Czerwień. To najstarszy znany dokument z nazwą miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Przemyśl",
+    "kat": "historia"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Ławeczka Szwejka i manewry",
+    "o": "W Przemyślu stoi pomnik-ławeczka dobrego wojaka Szwejka, a stowarzyszenie jego przyjaciół urządza Wielkie Manewry Szwejkowskie.",
+    "src": "https://pl.wikipedia.org/wiki/Przemyśl",
+    "kat": "kultura"
+   },
+   {
+    "ic": "buildings",
+    "t": "Pomnik historii z 2018 roku",
+    "o": "Zespół staromiejski Przemyśla razem z kompleksem Twierdzy Przemyśl wpisano w 2018 roku na listę pomników historii.",
+    "src": "https://pl.wikipedia.org/wiki/Przemyśl",
+    "kat": "zabytki"
+   }
+  ],
+  "1802013": [
+   {
+    "ic": "book-open",
+    "t": "Tu księdzem został Krasicki",
+    "o": "W brzozowskim kościele w 1759 roku święcenia kapłańskie przyjął Ignacy Krasicki, późniejszy arcybiskup gnieźnieński, zwany księciem poetów.",
+    "src": "https://pl.wikipedia.org/wiki/Brzozów",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "church",
+    "t": "Rezydencja biskupów przemyskich",
+    "o": "Pod koniec XIV wieku miasto trafiło w ręce biskupów przemyskich i do końca XVIII wieku było ich rezydencją.",
+    "src": "https://pl.wikipedia.org/wiki/Brzozów",
+    "kat": "historia"
+   },
+   {
+    "ic": "drop",
+    "t": "Miasto z ropą naftową",
+    "o": "W XIX wieku w Brzozowie zaczęto wydobywać ropę naftową, co przyspieszyło rozwój miasta. W międzywojniu powstały tu dwa uzdrowiska.",
+    "src": "https://pl.wikipedia.org/wiki/Brzozów",
+    "kat": "gospodarka"
+   }
+  ],
+  "1864011": [
+   {
+    "ic": "poland",
+    "t": "Republika Tarnobrzeska",
+    "o": "W listopadzie 1918 roku chłopskie wystąpienia doprowadziły do powstania samozwańczej Republiki Tarnobrzeskiej, która faktycznie sprawowała władzę. W 1919 roku rozbiły ją wojska polskie.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnobrzeg",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Stolica polskiej siarki",
+    "o": "Do początku lat 90. Tarnobrzeg był największym w Polsce ośrodkiem wydobycia i przetwórstwa siarki. W miejscu dawnego zagłębia powstało Jezioro Tarnobrzeskie.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnobrzeg",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Nazwa od Tarnowskich",
+    "o": "Nazwa miasta nawiązuje do rodziny Tarnowskich, która założyła też Tarnogród i Tarnopol.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnobrzeg",
+    "kat": "historia"
+   }
+  ],
+  "1812073": [
+   {
+    "ic": "waves",
+    "t": "Flisem do Gdańska",
+    "o": "W 1993 roku zorganizowano spław tratwiany z Ulanowa do Gdańska „Flis Szlakiem Praojców”. Tratwy w 26 dni przebyły 724 km.",
+    "src": "https://pl.wikipedia.org/wiki/Ulanów",
+    "kat": "historia"
+   },
+   {
+    "ic": "hammer",
+    "t": "Miasto flisaków i szkutników",
+    "o": "Od XVII do XIX wieku Ulanów słynął ze szkutnictwa i flisu. U ujścia Tanwi do Sanu była przystań zwana palem, a od 2015 roku działa Muzeum Flisactwa Polskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Ulanów",
+    "kat": "gospodarka"
+   }
+  ],
+  "1817032": [
+   {
+    "ic": "speaker-high",
+    "t": "Bas z Metropolitan Opera",
+    "o": "W Woli Sękowej urodził się Adam Didur, jeden z najznakomitszych basów przełomu XIX i XX wieku. W 1908 roku śpiewał w Metropolitan Opera obok Caruso, a dyrygował Toscanini.",
+    "src": "https://pl.wikipedia.org/wiki/Adam_Didur",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "coins",
+    "t": "Wino węgierskie w Nowotańcu",
+    "o": "W 1647 roku Władysław IV nadał Nowotańcowi przywilej na skład wina węgierskiego. Miejscowość miała wtedy prawa miejskie od 1444 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Nowotaniec",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Ośrodek reformacji na Pogórzu",
+    "o": "Bukowsko sprzyjało braciom polskim i było jednym ze znaczniejszych ośrodków reformacji w regionie.",
+    "src": "https://pl.wikipedia.org/wiki/Bukowsko",
+    "kat": "historia"
+   }
+  ],
+  "1806062": [
+   {
+    "ic": "poland",
+    "t": "Kapral i ultimatum dla Litwy",
+    "o": "Stanisław Serafin z Dzikowca zginął w 1938 roku na granicy litewskiej. Jego śmierć stała się pretekstem do polskiego ultimatum wobec Litwy.",
+    "src": "https://pl.wikipedia.org/wiki/Stanisław_Serafin",
+    "kat": "historia"
+   }
+  ],
+  "1806032": [
+   {
+    "ic": "sparkle",
+    "t": "Huta szkła z 1674 roku",
+    "o": "W Hucie Komorowskiej starostowie sandomierscy założyli około 1674 roku hutę szkła, w której pracowali m.in. Czesi. Obok powstała potażnia zwana „Maydan”, od której wywodzi się Majdan.",
+    "src": "https://pl.wikipedia.org/wiki/Huta_Komorowska",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Poligon, który zlikwidował gminę",
+    "o": "Przez gminę i Nową Dębę rozciąga się drugi co do wielkości poligon wojskowy w Polsce. Niemcy zniosły tu gminę, bo budowali poligon Süd Dęba.",
+    "src": "https://pl.wikipedia.org/wiki/Majdan_Królewski",
+    "kat": "historia"
+   },
+   {
+    "ic": "heart",
+    "t": "Kardynał z Huty Komorowskiej",
+    "o": "Adam Kozłowiecki, późniejszy kardynał i misjonarz Afryki, pochodził z rodu właścicieli Huty Komorowskiej. Na początku wojny trafił do Auschwitz i Dachau.",
+    "src": "https://pl.wikipedia.org/wiki/Huta_Komorowska",
+    "kat": "ludzie"
+   }
+  ],
+  "1805042": [
+   {
+    "ic": "shovel",
+    "t": "Karpacka Troja",
+    "o": "Trzcinicę nazywa się Troją Północy. W skansenie archeologicznym pokazano osadę obronną z epoki brązu i słowiański gród z lat 770–780, spalony około 1031 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Trzcinica_(województwo_podkarpackie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Piwo znane w całej Polsce",
+    "o": "W 1845 roku Czech Jan Klominek założył w Trzcinicy największy w regionie browar parowy. Jego piwo znano w całej Polsce, a browar działał do 1936 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Trzcinica_(województwo_podkarpackie)",
+    "kat": "gospodarka"
+   }
+  ],
+  "1807052": [
+   {
+    "ic": "church",
+    "t": "Tu urodził się św. Pelczar",
+    "o": "W Korczynie urodził się Józef Sebastian Pelczar, biskup przemyski i święty Kościoła katolickiego.",
+    "src": "https://pl.wikipedia.org/wiki/Korczyna_(województwo_podkarpackie)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "heart",
+    "t": "Ślub Aleksandra Fredry",
+    "o": "W korczyńskim kościele 8 czerwca 1826 roku komediopisarz Aleksander Fredro wziął ślub z Zofią Jabłonowską.",
+    "src": "https://pl.wikipedia.org/wiki/Korczyna_(województwo_podkarpackie)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "bank",
+    "t": "Płótna znane aż na Węgrzech",
+    "o": "Korczyna słynęła z fabryki płócien i obrusów oraz z handlu płótnem na Węgry. W 1882 roku powstało tu Towarzystwo Tkaczy z ponad tysiącem wytwórców.",
+    "src": "https://pl.wikipedia.org/wiki/Korczyna_(województwo_podkarpackie)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "mountains",
+    "t": "Prządki, czyli dziewczęta z kamienia",
+    "o": "Legenda mówi, że skały rezerwatu Prządki to dziewczęta zamienione w kamień za przędzenie lnu w święto.",
+    "src": "https://pl.wikipedia.org/wiki/Czarnorzeki",
+    "kat": "legenda"
+   }
+  ],
+  "1812042": [
+   {
+    "ic": "map-pin",
+    "t": "Jedyne galicyjskie miasto w Księstwie",
+    "o": "W 1809 roku Krzeszów jako jedyne galicyjskie miasto znalazł się w Księstwie Warszawskim, przez co jarmarki straciły klientów zza Sanu.",
+    "src": "https://pl.wikipedia.org/wiki/Krzeszów_(województwo_podkarpackie)",
+    "kat": "historia"
+   }
+  ],
+  "1815052": [
+   {
+    "ic": "mask-happy",
+    "t": "Dom urodzin Kantora",
+    "o": "W dawnej plebanii zwanej Kantorówką urodził się Tadeusz Kantor, reformator teatru. Dziś mieści się tu muzeum, a odbywa się przegląd Kantoralia.",
+    "src": "https://pl.wikipedia.org/wiki/Wielopole_Skrzyńskie",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Bęben Sobieskiego",
+    "o": "W Wielką Sobotę o północy strażacy chodzą po domach, bijąc w zabytkowy turecki bęben, który według legendy pozostawił tu Jan III Sobieski.",
+    "src": "https://pl.wikipedia.org/wiki/Wielopole_Skrzyńskie",
+    "kat": "legenda"
+   }
+  ],
+  "1804092": [
+   {
+    "ic": "mountains",
+    "t": "Wzgórze czarownic",
+    "o": "W Tuligłowach na wzgórzu Borusz zachowało się wczesnośredniowieczne grodzisko z wałami i fosami. Legenda mówi, że śpią tam uśpione wiedźmy.",
+    "src": "https://pl.wikipedia.org/wiki/Tuligłowy_(województwo_podkarpackie)",
+    "kat": "legenda"
+   }
+  ],
+  "1804032": [
+   {
+    "ic": "castle-turret",
+    "t": "Wieś księcia Rakoczego",
+    "o": "W latach 1707–1713 Chłopice należały do węgierskiego księcia Franciszka II Rakoczego, który zastawił je u Sieniawskiej za 350 000 złotych.",
+    "src": "https://pl.wikipedia.org/wiki/Chłopice",
+    "kat": "historia"
+   },
+   {
+    "ic": "shovel",
+    "t": "Nazwa dla kultury sprzed tysięcy lat",
+    "o": "Archeolodzy znaleźli w Chłopicach wyroby kultury ceramiki sznurowej. Razem z podobnym znaleziskiem z Vesele na Słowacji dały nazwę grupie Chłopice–Vesele.",
+    "src": "https://pl.wikipedia.org/wiki/Chłopice",
+    "kat": "historia"
+   }
+  ],
+  "1817073": [
+   {
+    "ic": "castle-turret",
+    "t": "Klasztor-twierdza karmelitów",
+    "o": "W 1710 roku wojewoda Jan Adam Stadnicki zbudował w Zagórzu obronny klasztor karmelitów, od 1713 także szpital dla inwalidów wojennych. Dziś to malownicza ruina.",
+    "src": "https://pl.wikipedia.org/wiki/Zagórz",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "book-open",
+    "t": "Grób Nieczui",
+    "o": "Zygmunt Kaczkowski w powieści „Ostatni z Nieczujów” opisał legendarny grób Nieczui w zagórskim klasztorze.",
+    "src": "https://pl.wikipedia.org/wiki/Zagórz",
+    "kat": "kultura"
+   },
+   {
+    "ic": "train",
+    "t": "Węzeł tysięcy kolejarzy",
+    "o": "Po budowie kolei w 1872 roku Zagórz stał się ważnym węzłem, w którym pracowało około 3000 kolejarzy.",
+    "src": "https://pl.wikipedia.org/wiki/Zagórz",
+    "kat": "transport"
+   }
+  ],
+  "1818011": [
+   {
+    "ic": "crane",
+    "t": "Miasto zbudowane w kilka miesięcy",
+    "o": "Stalowa Wola powstała w latach 1937–1939 w ramach Centralnego Okręgu Przemysłowego. Miasto zaplanowano i zbudowano w kilka miesięcy.",
+    "src": "https://pl.wikipedia.org/wiki/Stalowa_Wola",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od słów generała",
+    "o": "Nazwa pochodzi od słów gen. Kasprzyckiego, który o planie budowy COP mówił, że to „stalowa wola narodu polskiego”.",
+    "src": "https://pl.wikipedia.org/wiki/Stalowa_Wola",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Najwyższa topola w Polsce",
+    "o": "W gminie rośnie Topola Pławianka, najwyższa topola biała w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Stalowa_Wola",
+    "kat": "natura"
+   }
+  ],
+  "1818053": [
+   {
+    "ic": "church",
+    "t": "Tabliczki z trumien na ścianie",
+    "o": "Na zewnętrznych ścianach modrzewiowego kościoła św. Anny wiesza się tabliczki z nazwiskami z trumien zmarłych parafian. To zwyczaj niespotykany gdzie indziej.",
+    "src": "https://pl.wikipedia.org/wiki/Zaklików",
+    "kat": "kultura"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Rzeźba ze szkoły Wita Stwosza",
+    "o": "W barokowym kościele Trójcy najcenniejszą pamiątką jest XV-wieczna płaskorzeźba w drewnie lipowym ze szkoły Wita Stwosza.",
+    "src": "https://pl.wikipedia.org/wiki/Zaklików",
+    "kat": "zabytki"
+   }
+  ],
+  "1820022": [
+   {
+    "ic": "church",
+    "t": "Pierwsza parafia w puszczy",
+    "o": "Około 1138 roku w Gorzycach erygowano pierwszą parafię na obszarze całej Puszczy Sandomierskiej. Kościół św. Wita wymieniono w bulli papieskiej w 1148 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Gorzyce_(powiat_tarnobrzeski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Bitwa pod Wrzawami",
+    "o": "W dniach 12–13 czerwca 1809 roku pod Wrzawami książę Józef Poniatowski walczył z przeważającą armią austriacką i musiał się cofnąć za San.",
+    "src": "https://pl.wikipedia.org/wiki/Gorzyce_(powiat_tarnobrzeski)",
+    "kat": "historia"
+   }
+  ],
+  "1821052": [
+   {
+    "ic": "waves",
+    "t": "Najwyższa zapora w Polsce",
+    "o": "Zapora w Solinie ma 81,8 m wysokości i jest najwyższa w Polsce, a Jezioro Solińskie ma największą w kraju pojemność, 472 mln m³.",
+    "src": "https://pl.wikipedia.org/wiki/Jezioro_Solińskie",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "drop",
+    "t": "Wieś Solina na dnie jeziora",
+    "o": "Historyczna wieś Solina została zatopiona podczas napełniania zbiornika. Jej pozostałości leżą dziś na dnie jeziora.",
+    "src": "https://pl.wikipedia.org/wiki/Jezioro_Solińskie",
+    "kat": "historia"
+   },
+   {
+    "ic": "leaf",
+    "t": "Uzdrowisko nad zalewem",
+    "o": "Polańczyk po powstaniu Zalewu Solińskiego zmienił oblicze, a w 1999 roku uznano go za uzdrowisko.",
+    "src": "https://pl.wikipedia.org/wiki/Polańczyk",
+    "kat": "natura"
+   }
+  ],
+  "1810022": [
+   {
+    "ic": "mountains",
+    "t": "Wały Chmielnickiego",
+    "o": "W Korniaktowie Północnym stoją porośnięte sosnami wydmy polodowcowe, zwane Wałami Chmielnickiego od legendy z czasów walk polsko-kozackich.",
+    "src": "https://pl.wikipedia.org/wiki/Korniaktów_Północny",
+    "kat": "legenda"
+   }
+  ],
+  "1815012": [
+   {
+    "ic": "cooking-pot",
+    "t": "Pierogi świętego Jacka",
+    "o": "Pieczone pierogi św. Jacka z Nockowej wpisano w 2010 roku na listę produktów tradycyjnych Ministerstwa Rolnictwa.",
+    "src": "https://pl.wikipedia.org/wiki/Nockowa",
+    "kat": "kultura"
+   }
+  ],
+  "1818062": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Rekord świata nad Turbią",
+    "o": "W 1964 roku Stanisław Kluk z pasażerem ustanowił rekord świata w locie szybowcem Bocian na trójkącie 100 km, ze średnią 107,8 km/h.",
+    "src": "https://pl.wikipedia.org/wiki/Turbia",
+    "kat": "sport"
+   }
+  ],
+  "1816063": [
+   {
+    "ic": "ruler",
+    "t": "Miasto z renesansowego planu",
+    "o": "Głogów miał być pierwszym w Polsce miastem prawdziwie nowoczesnym. Wytyczono kwadratowy rynek o boku 168 m z 40 placami pod domy.",
+    "src": "https://pl.wikipedia.org/wiki/Głogów_Małopolski",
+    "kat": "historia"
+   },
+   {
+    "ic": "clock",
+    "t": "Burmistrz na jeden miesiąc",
+    "o": "Radę miejską tworzyło czterech rajców, a urząd burmistrza pełnili kolejno, każdy przez miesiąc.",
+    "src": "https://pl.wikipedia.org/wiki/Głogów_Małopolski",
+    "kat": "historia"
+   }
+  ],
+  "1807072": [
+   {
+    "ic": "stamp",
+    "t": "Nazwę nadał Sejm Galicyjski",
+    "o": "W 1897 roku Sejm Galicyjski na wniosek bł. ks. Bronisława Markiewicza ustalił nazwę Miejsce Piastowe.",
+    "src": "https://pl.wikipedia.org/wiki/Miejsce_Piastowe",
+    "kat": "historia"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Zakład ks. Bosko w Miejscu",
+    "o": "W 1892 roku ks. Markiewicz założył tu Zgromadzenie Michalitów. Otworzył zakład dla biednych dzieci, szkołę zawodową i drukarnię.",
+    "src": "https://pl.wikipedia.org/wiki/Miejsce_Piastowe",
+    "kat": "ludzie"
+   }
+  ],
+  "1807062": [
+   {
+    "ic": "book-open",
+    "t": "Dwór gościnny dla poetów",
+    "o": "We dworze Jabłonowskich w Krościenku gościli m.in. Wincenty Pol i Seweryn Goszczyński oraz siostra żony Fredry, Cecylia Jabłonowska.",
+    "src": "https://pl.wikipedia.org/wiki/Krościenko_Wyżne",
+    "kat": "kultura"
+   }
+  ],
+  "1813042": [
+   {
+    "ic": "castle-turret",
+    "t": "Cztery wieże, cztery role",
+    "o": "Zamek w Krasiczynie ma cztery narożne baszty: Boską, Papieską, Królewską i Szlachecką, symbolizujące Kościół, papieża, króla i szlachtę.",
+    "src": "https://pl.wikipedia.org/wiki/Krasiczyn",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Tu urodził się kardynał Sapieha",
+    "o": "Na zamku w Krasiczynie urodził się Adam Stefan Sapieha, arcybiskup krakowski i kardynał.",
+    "src": "https://pl.wikipedia.org/wiki/Krasiczyn",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Film kręcony na zamku",
+    "o": "W 1940 roku radzieccy filmowcy kręcili na zamku w Krasiczynie film „Wiatr ze wschodu”, usprawiedliwiający inwazję na Polskę.",
+    "src": "https://pl.wikipedia.org/wiki/Krasiczyn",
+    "kat": "kultura"
+   }
+  ],
+  "1813062": [
+   {
+    "ic": "plant",
+    "t": "Pierwsza w Galicji szkoła ogrodnicza",
+    "o": "W 1830 roku Gwalbert Pawlikowski założył w Medyce pierwszą w Galicji szkołę ogrodniczą i kolekcję drzew w parku.",
+    "src": "https://pl.wikipedia.org/wiki/Medyka",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "users",
+    "t": "Popisy szlachty ziemi przemyskiej",
+    "o": "Medyka była miejscem popisów szlachty ziemi przemyskiej w czasach I Rzeczypospolitej.",
+    "src": "https://pl.wikipedia.org/wiki/Medyka",
+    "kat": "historia"
+   }
+  ],
+  "1813032": [
+   {
+    "ic": "castle-turret",
+    "t": "Klasztor jak forteca",
+    "o": "Klasztor franciszkanów w Kalwarii Pacławskiej ufundował w 1665 roku Andrzej Maksymilian Fredro. Wzgórze na wysokości 465 m ufortyfikowano jako pięciobokową twierdzę bastionową.",
+    "src": "https://pl.wikipedia.org/wiki/Kalwaria_Pacławska",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Ruiny zamku Fredrów",
+    "o": "We Fredropolu stoją ruiny zamku z XVI wieku, zbudowanego przez rodzinę Fredrów. Miał cztery skrzydła z basztami na rogach i fosę.",
+    "src": "https://pl.wikipedia.org/wiki/Fredropol",
+    "kat": "zabytki"
+   }
+  ],
+  "1817082": [
+   {
+    "ic": "church",
+    "t": "Wieś świętego Andrzeja Boboli",
+    "o": "Strachocina jest ośrodkiem kultu św. Andrzeja Boboli, patrona Polski. Miejscowi wiążą go z dawnym dworkiem Bobolów, zwanym Bobolówką.",
+    "src": "https://pl.wikipedia.org/wiki/Strachocina",
+    "kat": "historia"
+   },
+   {
+    "ic": "barbell",
+    "t": "Skocznia zbudowana przez pasjonatów",
+    "o": "W Strachocinie grupa entuzjastów zbudowała własną skocznię narciarską. Rekord od 2021 roku wynosi 35 metrów.",
+    "src": "https://pl.wikipedia.org/wiki/Strachocina",
+    "kat": "sport"
+   }
+  ],
+  "1814092": [
+   {
+    "ic": "buildings",
+    "t": "Pałac z rotundą i parkietem z pięciu drzew",
+    "o": "Klasycystyczny pałac Dzieduszyckich w Zarzeczu z lat 1817–1819 ma okrągłą rotundę z parkietem z pięciu gatunków drewna. Zaprojektowała go Magdalena z Dzieduszyckich Morska.",
+    "src": "https://pl.wikipedia.org/wiki/Zarzecze_(powiat_przeworski)",
+    "kat": "zabytki"
+   }
+  ],
+  "1805072": [
+   {
+    "ic": "book-open",
+    "t": "Młody poeta Balassi",
+    "o": "Węgierski poeta renesansu Bálint Balassi mieszkał w Nowym Żmigrodzie podczas pierwszego pobytu w Polsce w latach 1570–1572.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Żmigród",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "shovel",
+    "t": "Cztery miecze z epoki brązu",
+    "o": "W okolicy Nowego Żmigrodu przypadkowo odkryto cztery brązowe miecze typu liptowskiego z lat 1200–1050 p.n.e.",
+    "src": "https://pl.wikipedia.org/wiki/Nowy_Żmigród",
+    "kat": "historia"
+   }
+  ],
+  "1805082": [
+   {
+    "ic": "book-open",
+    "t": "Wieś, gdzie kląskają sowy",
+    "o": "Dawna nazwa Samoklęski brzmiała Sowoklęski. Językoznawca tłumaczył ją miejscem, gdzie kląskają sowy.",
+    "src": "https://pl.wikipedia.org/wiki/Samoklęski_(województwo_podkarpackie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Rodzinna wieś biskupa Gamrata",
+    "o": "W Samoklęskach w 1487 roku urodził się Piotr Gamrat, późniejszy biskup krakowski.",
+    "src": "https://pl.wikipedia.org/wiki/Samoklęski_(województwo_podkarpackie)",
+    "kat": "ludzie"
+   }
+  ],
+  "1811092": [
+   {
+    "ic": "poland",
+    "t": "Tu urodził się gen. Sikorski",
+    "o": "W Tuszowie Narodowym urodził się gen. Władysław Sikorski. W domu jego urodzin działa dziś Izba Pamięci i biblioteka.",
+    "src": "https://pl.wikipedia.org/wiki/Tuszów_Narodowy",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Dzieciństwo Marii Koterbskiej",
+    "o": "Piosenkarka Maria Koterbska w dzieciństwie bywała w Tuszowie Narodowym u stryja, miejscowego proboszcza.",
+    "src": "https://pl.wikipedia.org/wiki/Tuszów_Narodowy",
+    "kat": "ludzie"
+   }
+  ],
+  "1814022": [
+   {
+    "ic": "users",
+    "t": "Wieś założona przez jeńców",
+    "o": "Majdan Sieniawski założył Mikołaj Sieniawski, a pierwszymi osadnikami byli jeńcy tatarscy, którzy karczowali lasy i obsługiwali smolarnie.",
+    "src": "https://pl.wikipedia.org/wiki/Majdan_Sieniawski",
+    "kat": "historia"
+   },
+   {
+    "ic": "heart",
+    "t": "Rodzinna wieś ortopedy Gruca",
+    "o": "W Majdanie Sieniawskim w 1883 roku urodził się prof. Adam Gruca, polski ortopeda.",
+    "src": "https://pl.wikipedia.org/wiki/Majdan_Sieniawski",
+    "kat": "ludzie"
+   }
+  ],
+  "1816033": [
+   {
+    "ic": "lightning",
+    "t": "Izolatory dla całego kraju",
+    "o": "W Boguchwale działa ZAPEL, największy z trzech w kraju producentów izolatorów porcelanowych. Fabrykę zbudowano w ramach Centralnego Okręgu Przemysłowego.",
+    "src": "https://pl.wikipedia.org/wiki/Boguchwała",
+    "kat": "gospodarka"
+   }
+  ],
+  "1803023": [
+   {
+    "ic": "sparkle",
+    "t": "Apteka Ignacego Łukasiewicza",
+    "o": "W 1852 roku Ignacy Łukasiewicz, twórca lampy naftowej, otworzył w Brzostku swoją aptekę.",
+    "src": "https://pl.wikipedia.org/wiki/Brzostek",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "flame",
+    "t": "Krwawa bitwa o rynek",
+    "o": "7 maja 1915 roku w operacji gorlickiej wojska austriackie i rosyjskie biły się o rynek, kościół i wzgórze cmentarne. W okolicy zginęło 2000 żołnierzy.",
+    "src": "https://pl.wikipedia.org/wiki/Brzostek",
+    "kat": "historia"
+   }
+  ],
+  "1804021": [
+   {
+    "ic": "book-open",
+    "t": "Tu aresztowano Kołłątaja",
+    "o": "6 grudnia 1794 roku w Radymnie Austriacy aresztowali Hugona Kołłątaja, który jechał przez Galicję i Węgry do Wenecji.",
+    "src": "https://pl.wikipedia.org/wiki/Radymno",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Srebrna głowa byka z Sanu",
+    "o": "W 1826 roku rybacy wyłowili z Sanu prawdopodobnie koło Radymna srebrną głowę byka, która miała trafić do zbiorów starożytności w Wiedniu.",
+    "src": "https://pl.wikipedia.org/wiki/Radymno",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Twierdza, której nie było",
+    "o": "Austriacy rozważali budowę twierdzy w Radymnie zamiast w Przemyślu. Zbudowali tylko ufortyfikowany przyczółek mostowy nad Sanem.",
+    "src": "https://pl.wikipedia.org/wiki/Radymno",
+    "kat": "historia"
+   }
+  ],
+  "1804112": [
+   {
+    "ic": "hammer",
+    "t": "Hutnicy sprzed tysiąca lat",
+    "o": "W VIII–X wieku Manasterz był ośrodkiem hutniczym. Archeolodzy odkryli tu pozostałości siedmiu pieców do wytopu rudy darniowej.",
+    "src": "https://pl.wikipedia.org/wiki/Manasterz_(powiat_jarosławski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "barbell",
+    "t": "Olimpijka z Wiązownicy",
+    "o": "Weronika Budny, związana z Wiązownicą, trzykrotnie startowała w zimowych igrzyskach olimpijskich jako biegaczka narciarska: w Innsbrucku, Grenoble i Sapporo.",
+    "src": "https://pl.wikipedia.org/wiki/Wiązownica_(województwo_podkarpackie)",
+    "kat": "sport"
+   }
+  ],
+  "1816122": [
+   {
+    "ic": "mask-happy",
+    "t": "Ogólnopolski konkurs tańca",
+    "o": "W Trzcianie odbywa się Ogólnopolski Konkurs Tradycyjnego Tańca Ludowego. W 2014 roku odbyła się jego 30. edycja.",
+    "src": "https://pl.wikipedia.org/wiki/Trzciana_(powiat_rzeszowski)",
+    "kat": "kultura"
+   }
+  ],
+  "1817062": [
+   {
+    "ic": "car",
+    "t": "Najdłuższe serpentyny w Polsce",
+    "o": "Przez gminę biegną najdłuższe w Polsce serpentyny, fragment drogi krajowej nr 28, na których urządza się samochodowe rajdy górskie.",
+    "src": "https://pl.wikipedia.org/wiki/Tyrawa_Wołoska_(gmina)",
+    "kat": "transport"
+   }
   ]
  }
 }
