@@ -40523,6 +40523,962 @@
     "src": "https://pl.wikipedia.org/wiki/Lipka_(powiat_złotowski)",
     "kat": "historia"
    }
+  ],
+  "3021011": [
+   {
+    "ic": "sparkle",
+    "t": "Legenda o wodzu Lubomie",
+    "o": "Według miejscowej legendy ród Puszczyków, myśliwych i bartników, pod wodzą Luboma zbuntował się przeciw Mieszkowi I, gdy ten odesłał jego siostrę Sławkę po ślubie z Dąbrówką. Pamięć o bitwie ma przetrwać w nazwach Lubonia i Puszczykowa.",
+    "src": "https://pl.wikipedia.org/wiki/Luboń",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Sanktuarium bł. Edmunda Bojanowskiego",
+    "o": "W kaplicy sióstr Służebniczek w Luboniu od 1930 roku spoczywa sarkofag Edmunda Bojanowskiego. Po jego beatyfikacji w 1999 roku miejsce uznano za sanktuarium.",
+    "src": "https://pl.wikipedia.org/wiki/Luboń",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "factory",
+    "t": "Szkoła rolnicza w Żabikowie",
+    "o": "Z inicjatywy Augusta Cieszkowskiego w dzisiejszym Żabikowie, części Lubonia, w latach 1870-1877 działała Wyższa Szkoła Rolnicza. Dziś jego imię nosi jedna z lubońskich szkół.",
+    "src": "https://pl.wikipedia.org/wiki/Luboń",
+    "kat": "historia"
+   },
+   {
+    "ic": "park",
+    "t": "Siewca z brązu i granitu",
+    "o": "Prawie trzymetrowy pomnik Siewcy z 1923 roku, dzieło rzeźbiarza Marcina Rożka, kupił dla Lubonia koncern chemiczny dr. Romana Maya. Stoi na sześciometrowym cokole z fontanną i delfinami.",
+    "src": "https://pl.wikipedia.org/wiki/Luboń",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "factory",
+    "t": "Fabryka chemiczna sprzed 1914 roku",
+    "o": "Zakłady chemiczne z lat 1909-1914, dziś Luvena, wraz z kolonią mieszkalną dla pracowników należą do zabytków miasta. Fabryka nawozów fosforowych napędziła jego gwałtowny rozwój.",
+    "src": "https://pl.wikipedia.org/wiki/Luboń",
+    "kat": "gospodarka"
+   }
+  ],
+  "3018063": [
+   {
+    "ic": "sparkle",
+    "t": "Miasto komara",
+    "o": "Mikstat nosił pierwotnie nazwę Komorów, a jego niemiecka nazwa Mixstadt wywodzi się od słów oznaczających komara i miasto. Prawa miejskie miał już przed 1366 rokiem.",
+    "src": "https://pl.wikipedia.org/wiki/Mikstat",
+    "kat": "legenda"
+   }
+  ],
+  "3016023": [
+   {
+    "ic": "castle-turret",
+    "t": "Tu zginął król Przemysł II",
+    "o": "8 lutego 1296 roku w Rogoźnie w zasadzce zamordowano króla Przemysła II. Miał tu drewniany zamek, o którym pisał Jan Długosz.",
+    "src": "https://pl.wikipedia.org/wiki/Rogoźno",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Miecz z napisem INIOINI",
+    "o": "Muzeum Regionalne w dawnym ratuszu pokazuje żelazny miecz z XII wieku z tajemniczym napisem +INIOINI+ na obu stronach głowni. Znaleziono go w okolicy dawnego grodu kasztelańskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Rogoźno",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "buildings",
+    "t": "Dwa miasta w jednym",
+    "o": "W 1750 roku obok Starego Miasta wytyczono w Rogoźnie Nowe Miasto, do którego sprowadzono niemieckich sukienników. Oba ośrodki połączono formalnie dopiero w 1794 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Rogoźno",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół fundowany przez Mieszka I",
+    "o": "Według tradycji kościół św. Wita w Rogoźnie ufundowali Mieszko I i Dobrawa. Obecny, gotycki z 1526 roku, ma w środku chrzcielnicę z medalionem rusko-bizantyjskim z XII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Rogoźno",
+    "kat": "zabytki"
+   }
+  ],
+  "3014043": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Opalińskich z kryptą",
+    "o": "Zamek w Sierakowie powstał w XIV wieku na sztucznym kopcu, a po rekonstrukcji w 1995 roku mieści muzeum. W jego piwnicach urządzono kryptę z sarkofagami rodu Opalińskich, odnalezionymi w 1991 roku pod kościołem.",
+    "src": "https://pl.wikipedia.org/wiki/Sieraków",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Stado Ogierów od 1829 roku",
+    "o": "Poznańskie Stado Ogierów założono w Sierakowie w lipcu 1829 roku. Do dziś hoduje się tu konie rasy wielkopolskiej, a zabudowania stada są zabytkiem.",
+    "src": "https://pl.wikipedia.org/wiki/Sieraków",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "crane",
+    "t": "Betonowy most na Warcie",
+    "o": "Dziesięcioprzęsłowy most przez Wartę z lat 1908-1909 jest jedną z najstarszych betonowych konstrukcji w Wielkopolsce.",
+    "src": "https://pl.wikipedia.org/wiki/Sieraków",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Perła Sierakowa",
+    "o": "Barokowy kościół pobernardyński z lat 1624-1639 nazywany jest Perłą Sierakowa dzięki bogato zdobionemu wnętrzu.",
+    "src": "https://pl.wikipedia.org/wiki/Sieraków",
+    "kat": "zabytki"
+   }
+  ],
+  "3019043": [
+   {
+    "ic": "coins",
+    "t": "Własna mennica w Łobżenicy",
+    "o": "W latach 1612-1630 działała w Łobżenicy prywatna mennica, w której bito m.in. denary i trzeciaki.",
+    "src": "https://pl.wikipedia.org/wiki/Łobżenica",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Szkoccy kupcy w Łobżenicy",
+    "o": "W 1607 roku osiedlili się tu kupcy szkoccy i założyli tzw. Nowe Miasto.",
+    "src": "https://pl.wikipedia.org/wiki/Łobżenica",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Kolejka wąskotorowa z 1895 roku",
+    "o": "Wyrzyskie Koleje Powiatowe uruchomiły w 1895 roku linię do Łobżenicy, a do 1906 roku mieściła się tu ich dyrekcja i parowozownia. W 1905 roku sieć liczyła ponad 150 km, a kolejka jeździ do dziś sezonowo.",
+    "src": "https://pl.wikipedia.org/wiki/Łobżenica",
+    "kat": "transport"
+   }
+  ],
+  "3017011": [
+   {
+    "ic": "flame",
+    "t": "Po pożarze zostało czterech mieszczan",
+    "o": "W 1579 roku wielki pożar zniszczył niemal cały Ostrów, a ocalało w nim tylko czterech mieszczan.",
+    "src": "https://pl.wikipedia.org/wiki/Ostrów_Wielkopolski",
+    "kat": "historia"
+   },
+   {
+    "ic": "poland",
+    "t": "Republika Ostrowska",
+    "o": "W listopadzie 1918 roku w Ostrowie doszło do bezkrwawego przewrotu, w którym Polacy przejęli władzę w mieście. Epizod zapisał się w historii jako Republika Ostrowska.",
+    "src": "https://pl.wikipedia.org/wiki/Ostrów_Wielkopolski",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Błękitna Armia na ostrowskim dworcu",
+    "o": "W niedzielę wielkanocną 1919 roku przez Ostrów wracała koleją do Polski Błękitna Armia, czyli Armia Polska utworzona we Francji.",
+    "src": "https://pl.wikipedia.org/wiki/Ostrów_Wielkopolski",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Synagoga w stylu mauretańskim",
+    "o": "Nowa Synagoga z lat 1857-1860 powstała w stylu mauretańskim w dawnej dzielnicy żydowskiej. Dziś mieści się w niej Forum Synagoga, instytucja kultury.",
+    "src": "https://pl.wikipedia.org/wiki/Ostrów_Wielkopolski",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "tree",
+    "t": "Jeden z najstarszych czynnych cmentarzy",
+    "o": "Stary Cmentarz w Ostrowie z 1784 roku zaliczany jest do najstarszych czynnych cmentarzy w Polsce. Spoczywają na nim wybitni mieszkańcy miasta i Wielkopolski.",
+    "src": "https://pl.wikipedia.org/wiki/Ostrów_Wielkopolski",
+    "kat": "zabytki"
+   }
+  ],
+  "3021103": [
+   {
+    "ic": "buildings",
+    "t": "Komin widoczny z daleka",
+    "o": "Najwyższą budowlą w Mosinie jest 150-metrowy komin dawnej Fabryki Mebli. Służy dziś do transmisji sygnałów telefonicznych i radiowych i widać go z dużych odległości.",
+    "src": "https://pl.wikipedia.org/wiki/Mosina",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "bicycle",
+    "t": "Darmowy Rower Małomiasteczkowy",
+    "o": "We wrześniu 2021 roku Mosina uruchomiła bezpłatne rowery miejskie, z których każdy może korzystać. Inicjatywa była pionierska w Polsce.",
+    "src": "https://pl.wikipedia.org/wiki/Mosina",
+    "kat": "transport"
+   },
+   {
+    "ic": "tree",
+    "t": "Lech, Czech i Rus w Rogalinie",
+    "o": "Wśród około 2000 rogalińskich dębów najsłynniejsze to Lech, Czech i Rus. Według legendy tu na polowaniu spotkali się trzej bracia, którzy dali początek Polsce, Czechom i Rusi Kijowskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Rogalin",
+    "kat": "legenda"
+   },
+   {
+    "ic": "tree",
+    "t": "Najstarszy dąb w Polsce został sklonowany",
+    "o": "Badania dendrochronologiczne wykazały, że rogaliński dąb Rus ma ponad 800 lat i jest najstarszym dębem w Polsce. Udało się go sklonować, a młode drzewko o tym samym genotypie posadzono w parku koło pałacu.",
+    "src": "https://pl.wikipedia.org/wiki/Rogalin",
+    "kat": "natura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Największy pomnik historii w Polsce",
+    "o": "Zespół pałacowo-parkowy Raczyńskich w Rogalinie od 2018 roku jest pomnikiem historii, a od 2020 roku ochroną objęto cały dawny majątek. Zajmuje około 1100 hektarów i jest największym pomnikiem historii w kraju.",
+    "src": "https://pl.wikipedia.org/wiki/Rogalin",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "poland",
+    "t": "Gospodarz pałacu, prezydent na uchodźstwie",
+    "o": "Ostatnim właścicielem majątku w Rogalinie był Edward Bernard Raczyński, który w 1990 roku przekazał pałac i park fundacji przy Muzeum Narodowym w Poznaniu. W latach 1979-1986 był prezydentem RP na uchodźstwie.",
+    "src": "https://pl.wikipedia.org/wiki/Rogalin",
+    "kat": "ludzie"
+   }
+  ],
+  "3028011": [
+   {
+    "ic": "waves",
+    "t": "Rzeki krzyżują się pod kątem prostym",
+    "o": "W centrum Wągrowca Wełna i Nielba przecinają się pod kątem prostym. Zjawisko uchodzi za unikalne w Europie, choć hydrologicznie nie jest to prawdziwa bifurkacja.",
+    "src": "https://pl.wikipedia.org/wiki/Wągrowiec",
+    "kat": "natura"
+   },
+   {
+    "ic": "book-open",
+    "t": "Tu mieszkał tłumacz Biblii",
+    "o": "W Wągrowcu mieszkał Jakub Wujek, który przetłumaczył Biblię na język polski. Miejscowe gimnazjum, dziś I Liceum, ukończył też Stanisław Przybyszewski.",
+    "src": "https://pl.wikipedia.org/wiki/Wągrowiec",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "church",
+    "t": "Miasto założone przez cystersów",
+    "o": "Wągrowiec założyli cystersi z klasztoru w Łeknie na wyspie otoczonej ramionami Wełny i Nielby. Pierwsza wzmianka o mieście pochodzi z 22 grudnia 1381 roku, a około 1396 roku opactwo zaczęło przenosić tu swoją siedzibę.",
+    "src": "https://pl.wikipedia.org/wiki/Wągrowiec",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Dąb Korfanty w rezerwacie Dębina",
+    "o": "Najsłynniejszym pomnikiem przyrody Wągrowca jest dąb szypułkowy „Korfanty” w rezerwacie Dębina. W 2007 roku czytelnicy lokalnego tygodnika wybrali go jednym z siedmiu cudów powiatu.",
+    "src": "https://pl.wikipedia.org/wiki/Wągrowiec",
+    "kat": "natura"
+   }
+  ],
+  "3017023": [
+   {
+    "ic": "map-pin",
+    "t": "Miasto bez siedziby gminy",
+    "o": "Nowe Skalmierzyce są jedynym miastem w Polsce, w którym nie ma siedziby gminy. Urząd gminy mieści się we wsi Skalmierzyce.",
+    "src": "https://pl.wikipedia.org/wiki/Nowe_Skalmierzyce",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "train",
+    "t": "Dworzec na granicy dwóch zaborów",
+    "o": "Neogotycki dworzec z lat 1905-1906 był stacją graniczną między Prusami a Rosją, a granicznym charakter miał do 1919 roku. Wpisano go do rejestru zabytków w 2017 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Nowe_Skalmierzyce",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "hammer",
+    "t": "Skwer na dawnej granicy zaborów",
+    "o": "W 2015 roku przy granicy z Kaliszem urządzono Skwer historyczny, który przypomina przejście graniczne między Prusami a Rosją. Powstał wtedy także hejnał miasta inspirowany melodiami regionalnymi.",
+    "src": "https://pl.wikipedia.org/wiki/Nowe_Skalmierzyce",
+    "kat": "historia"
+   }
+  ],
+  "3017033": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od rozbójników z Bogdaju",
+    "o": "Według jednej z wersji nazwę Odolanowa wymyślili mieszkańcy pobliskiego Bogdaju, którzy mieli rozbojem zdobywać łupy i chować je w miejscu otoczonym wodą i bagnami.",
+    "src": "https://pl.wikipedia.org/wiki/Odolanów",
+    "kat": "legenda"
+   },
+   {
+    "ic": "church",
+    "t": "Konstancja, miasto dla uchodźców",
+    "o": "Przedmieście Górka było na początku XVII wieku odrębnym miastem o nazwie Konstancja. Założono je w 1629 roku z myślą o uchodźcach religijnych ze Śląska.",
+    "src": "https://pl.wikipedia.org/wiki/Odolanów",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Hel i ciekły azot z Odolanowa",
+    "o": "W Odolanowie działa zakład przetwórstwa gazu ziemnego, w którym wytwarza się gaz wysokometanowy, skroplony metan, ciekły azot, hel i tlen.",
+    "src": "https://pl.wikipedia.org/wiki/Odolanów",
+    "kat": "gospodarka"
+   }
+  ],
+  "3005023": [
+   {
+    "ic": "coins",
+    "t": "Moneta z napisem DE GRODIS",
+    "o": "W latach 1306-1314 w Grodzisku działała książęca mennica, w której wybijano kwartniki z łacińskim napisem „De Grodis”.",
+    "src": "https://pl.wikipedia.org/wiki/Grodzisk_Wielkopolski",
+    "kat": "historia"
+   },
+   {
+    "ic": "book-open",
+    "t": "Reformacja i drukarnia Glicznera",
+    "o": "W latach 1563-1593 Grodzisk był ośrodkiem reformacji ze słynną szkołą, w której wykładał Erazm Gliczner. W latach 1572-1573 działała tu oficyna Jana Glicznera, druga w Wielkopolsce po szamotulskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Grodzisk_Wielkopolski",
+    "kat": "historia"
+   },
+   {
+    "ic": "bread",
+    "t": "Pierwsza polska spółka mleczarska",
+    "o": "W 1874 roku w Grodzisku powstała pierwsza polska spółka mleczarska w zaborze pruskim.",
+    "src": "https://pl.wikipedia.org/wiki/Grodzisk_Wielkopolski",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Dyskobolia założona przez gimnazjalistów",
+    "o": "Klub sportowy Dyskobolia Grodzisk Wielkopolski założyła w 1922 roku grupa gimnazjalistów. Do dziś stoi tu stadion z zabytkową trybuną z 1925 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Grodzisk_Wielkopolski",
+    "kat": "sport"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Plan filmu Skrzydlate świnie",
+    "o": "Akcja filmu „Skrzydlate świnie” o zagorzałych kibicach piłkarskich dzieje się w Grodzisku Wielkopolskim, gdzie też go kręcono od września do 12 października 2009 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Grodzisk_Wielkopolski",
+    "kat": "kultura"
+   }
+  ],
+  "3015023": [
+   {
+    "ic": "sparkle",
+    "t": "Lwówek miał być Lwowem",
+    "o": "Miasto nazywało się pierwotnie Lwów, a zdrobniałą nazwę Lwówek przyjęło w drugiej połowie XV wieku, by odróżnić się od Lwowa na Rusi Czerwonej. Pochodzi od osoby o imieniu Lew i herbu Lew.",
+    "src": "https://pl.wikipedia.org/wiki/Lwówek",
+    "kat": "legenda"
+   },
+   {
+    "ic": "drop",
+    "t": "Średniowieczna łaźnia i szpital",
+    "o": "Gdy w 1419 roku wojewoda Sędziwój z Ostroroga lokował Lwówek, w akcie wymieniono miejską łaźnię. W 1430 roku założył tu też szpital św. Ducha.",
+    "src": "https://pl.wikipedia.org/wiki/Lwówek",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół na planie greckiego krzyża",
+    "o": "Późnobarokowy kościół cmentarny św. Krzyża z około 1780 roku zbudowano w Lwówku na planie greckiego krzyża.",
+    "src": "https://pl.wikipedia.org/wiki/Lwówek",
+    "kat": "zabytki"
+   }
+  ],
+  "3020063": [
+   {
+    "ic": "train",
+    "t": "Pleszewska kolejka wąskotorowa",
+    "o": "Linię kolei wąskotorowej z Pleszewa do Kowalewa zbudowano w 1903 roku z inicjatywy hrabiego Zygmunta Czarneckiego. W czasie II wojny światowej wydłużono ją do Broniszewic.",
+    "src": "https://pl.wikipedia.org/wiki/Pleszew",
+    "kat": "transport"
+   },
+   {
+    "ic": "poland",
+    "t": "Obóz powstańców Wiosny Ludów",
+    "o": "W okresie Wiosny Ludów (1848-1849) pod Pleszewem znajdował się jeden z głównych obozów powstańczych.",
+    "src": "https://pl.wikipedia.org/wiki/Pleszew",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar zniszczył dwie trzecie miasta",
+    "o": "W 1806 roku pożar strawił 2/3 Pleszewa, w tym ratusz i kościół.",
+    "src": "https://pl.wikipedia.org/wiki/Pleszew",
+    "kat": "historia"
+   }
+  ],
+  "3013033": [
+   {
+    "ic": "sparkle",
+    "t": "Osieczna zwana Storchnest",
+    "o": "Po niemiecku Osieczna nazywała się Storchnest, czyli dosłownie bocianie gniazdo. Herb miasta z rogatą głową jelenia pochodzi od rodu Borkowiców.",
+    "src": "https://pl.wikipedia.org/wiki/Osieczna",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek nad Jeziorem Łoniewskim",
+    "o": "Pierwszy zamek nad Jeziorem Łoniewskim przypisuje się Wojsławowi Borkowicowi, a dzisiejszy kształt nadała mu przebudowa z lat 1895-1906. Rodzina von Heydebrandt miała Osieczną od 1877 aż do 1945 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Osieczna",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "flame",
+    "t": "Miasto spłonęło doszczętnie w 1793 roku",
+    "o": "Osieczna paliła się w latach 1657, 1761 i 1793, a ostatni pożar strawił miasto doszczętnie.",
+    "src": "https://pl.wikipedia.org/wiki/Osieczna",
+    "kat": "historia"
+   }
+  ],
+  "3001053": [
+   {
+    "ic": "hammer",
+    "t": "Domki sukienników",
+    "o": "W XVIII i XIX wieku Szamocin był ośrodkiem sukiennictwa, a pamiątką po tym są zabytkowe domki sukienników. Po wielkim pożarze w 1840 roku miasto się odbudowało.",
+    "src": "https://pl.wikipedia.org/wiki/Szamocin",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "train",
+    "t": "Kolej z 1908 roku",
+    "o": "W 1908 roku Szamocin dostał połączenie kolejowe z Chodzieżą i Gołańczą.",
+    "src": "https://pl.wikipedia.org/wiki/Szamocin",
+    "kat": "transport"
+   }
+  ],
+  "3002043": [
+   {
+    "ic": "train",
+    "t": "Miasto od skrzyżowania kolei",
+    "o": "Krzyż Wielkopolski wyrósł na skrzyżowaniu linii Poznań-Szczecin (1848) i Berlin-Królewiec (1851), stąd jego nazwa. Do dziś jest ważnym węzłem kolejowym.",
+    "src": "https://pl.wikipedia.org/wiki/Krzyż_Wielkopolski",
+    "kat": "transport"
+   },
+   {
+    "ic": "house",
+    "t": "Olędrzy z Oleandrów Sapieżyńskich",
+    "o": "Nowożytne osadnictwo zaczęło się tu w 1701 roku, gdy książę Jan Kazimierz Sapieha założył osadę Oleandry Sapieżyńskie. Nazwa była zbyt trudna dla osadników, więc zaczęto mówić Łokacz.",
+    "src": "https://pl.wikipedia.org/wiki/Krzyż_Wielkopolski",
+    "kat": "historia"
+   }
+  ],
+  "3021021": [
+   {
+    "ic": "book-open",
+    "t": "Muzeum Arkadego Fiedlera",
+    "o": "W dawnej pracowni literackiej podróżnika i pisarza Arkadego Fiedlera działa muzeum z trofeami z wypraw. Stoją tu repliki w skali 1:1: karaweli Santa Maria Kolumba i brytyjskiego myśliwca Hawker Hurricane Mk I.",
+    "src": "https://pl.wikipedia.org/wiki/Puszczykowo",
+    "kat": "kultura"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Miasto nazwane od sowy",
+    "o": "Nazwa Puszczykowa wywodzi się od nazwiska Puszczyk, które pochodzi od puszczyka, gatunku sowy.",
+    "src": "https://pl.wikipedia.org/wiki/Puszczykowo",
+    "kat": "legenda"
+   },
+   {
+    "ic": "tree",
+    "t": "Drewno na odbudowę poznańskiej katedry",
+    "o": "Po pożarze katedry poznańskiej w 1613 roku drewno na jej odbudowę dostarczono z lasów w okolicy dzisiejszego Puszczykowa.",
+    "src": "https://pl.wikipedia.org/wiki/Puszczykowo",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Pociągi co 10 minut na wycieczki",
+    "o": "Od początku XX wieku do 1939 roku wycieczkowicze jeździli z Poznania do Puszczykowa tak licznie, że pociągi kursowały co 10 minut, a dla nich wybudowano dodatkowy tor.",
+    "src": "https://pl.wikipedia.org/wiki/Puszczykowo",
+    "kat": "transport"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Dom treningowy Angelique Kerber",
+    "o": "W Puszczykowie działa Centrum Tenisowe Angie, w którym trenuje niemiecka tenisistka polskiego pochodzenia Angelique Kerber.",
+    "src": "https://pl.wikipedia.org/wiki/Puszczykowo",
+    "kat": "sport"
+   }
+  ],
+  "3026023": [
+   {
+    "ic": "plant",
+    "t": "Pierwsze kółko rolnicze w Wielkopolsce",
+    "o": "22 kwietnia 1866 roku w Dolsku powstało pierwsze w Wielkopolsce kółko rolnicze, czyli Dolskie Kółko Włościańsko-Rolnicze. Statut podpisało 19 osób.",
+    "src": "https://pl.wikipedia.org/wiki/Dolsk",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Koza, pomnik i surfująca maskotka",
+    "o": "W Dolsku stoi Pomnik Kozy z 2010 roku, a od 2025 roku także surfująca maskotka kozy o imieniu Serfik.",
+    "src": "https://pl.wikipedia.org/wiki/Dolsk",
+    "kat": "kultura"
+   },
+   {
+    "ic": "books",
+    "t": "Wzmianka z 1136 roku",
+    "o": "Dolsk pojawia się już w tzw. Bulli gnieźnieńskiej papieża Innocentego II z 1136 roku jako własność arcybiskupstwa gnieźnieńskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Dolsk",
+    "kat": "historia"
+   }
+  ],
+  "3030053": [
+   {
+    "ic": "student",
+    "t": "Strajk dzieci wrzesińskich",
+    "o": "20 maja 1901 roku we Wrześni 118 uczniów zastrajkowało przeciw karze cielesnej za odmowę odpowiadania po niemiecku na religii. Ich rodziców ukarano więzieniem, a sprawa obiegła Europę.",
+    "src": "https://pl.wikipedia.org/wiki/Września",
+    "kat": "historia"
+   },
+   {
+    "ic": "users-three",
+    "t": "Strajk, który ogarnął zabór",
+    "o": "W 1906 roku za przykładem wrzesińskich dzieci strajkowało około 75 tysięcy uczniów w około 800 z 1100 szkół zaboru pruskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Września",
+    "kat": "historia"
+   },
+   {
+    "ic": "car",
+    "t": "Fabryka Volkswagena pod miastem",
+    "o": "W 2014 roku w Białężycach pod Wrześnią ruszyła budowa fabryki samochodów Volkswagena, a pierwsze auta zjechały z linii pod koniec 2016 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Września",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Fabryka głośników Tonsil",
+    "o": "Po wojnie we Wrześni powstała m.in. fabryka głośników Tonsil, zakłady zielarskie Herbapol i zakłady silników elektrycznych Mikroma.",
+    "src": "https://pl.wikipedia.org/wiki/Września",
+    "kat": "gospodarka"
+   }
+  ],
+  "3030043": [
+   {
+    "ic": "sparkle",
+    "t": "Pierwsza armata na ziemiach polskich",
+    "o": "Pierwsze udokumentowane użycie armaty na ziemiach polskich miało miejsce w 1383 roku podczas oblężenia Pyzdr, o czym pisał Jan z Czarnkowa. Wydarzenie wspomina impreza „Wystrzałowe Pyzdry”.",
+    "src": "https://pl.wikipedia.org/wiki/Pyzdry",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Statuty Kazimierza Wielkiego",
+    "o": "6 czerwca 1346 roku król Kazimierz Wielki ogłosił w Pyzdrach statuty prawne dla Wielkopolski. W 1318 roku Łokietek zwołał tu zjazd, który zdecydował o poselstwie do papieża w sprawie jego koronacji.",
+    "src": "https://pl.wikipedia.org/wiki/Pyzdry",
+    "kat": "historia"
+   },
+   {
+    "ic": "film-slate",
+    "t": "Zbójnik Pyzdra z Janosika",
+    "o": "Honorowym obywatelem Pyzdr jest aktor Witold Pyrkosz, który w serialu „Janosik” zagrał zbójnika Pyzdrę. W mieście urodziła się też reżyserka i scenarzystka Ewa Petelska.",
+    "src": "https://pl.wikipedia.org/wiki/Pyzdry",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Najbardziej na zachód wysunięte miasto Królestwa",
+    "o": "Po 1817 roku Pyzdry należały do Królestwa Polskiego i były jego najdalej na zachód wysuniętym miastem. Przejście graniczne z Prusami znajdowało się w Borzykowie.",
+    "src": "https://pl.wikipedia.org/wiki/Pyzdry",
+    "kat": "historia"
+   }
+  ],
+  "3013012": [
+   {
+    "ic": "sparkle",
+    "t": "Pałac, w którym badają zwierzęta",
+    "o": "Pałac Mielżyńskich w Pawłowicach od 1951 roku mieści Zakład Doświadczalny Instytutu Zootechniki. Zakład gospodaruje na ponad 2000 hektarów, a w miejscowym kościele spoczywa generał Stanisław Kostka Mielżyński.",
+    "src": "https://pl.wikipedia.org/wiki/Pawłowice_(powiat_leszczyński)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Uczestnik Wielkiej ucieczki",
+    "o": "Wśród osób związanych z Pawłowicami jest lotnik Włodzimierz Kolanowski, uczestnik Wielkiej ucieczki ze Stalagu Luft III. Urodził się tu także Jerzy Ozdowski, wicemarszałek Sejmu PRL.",
+    "src": "https://pl.wikipedia.org/wiki/Pawłowice_(powiat_leszczyński)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "coins",
+    "t": "Skarb srebrny z Górzna",
+    "o": "W 1930 roku w okolicy Górzna archeolodzy odkryli skarb srebrny ukryty po roku 1038. Przy drodze nad jezioro stoi też krzyż poświęcony Szwedom poległym w czasie potopu.",
+    "src": "https://pl.wikipedia.org/wiki/Górzno_(powiat_leszczyński)",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Gród na wyspie w stawie",
+    "o": "W Luboni na wyspie na stawie zachowały się pozostałości średniowiecznego grodu. Z powodu krążących legend ktoś rozkopał go już w 1823 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Lubonia_(województwo_wielkopolskie)",
+    "kat": "legenda"
+   }
+  ],
+  "3005032": [
+   {
+    "ic": "paw-print",
+    "t": "Wieś, która jadła konie",
+    "o": "Według legendy zanotowanej przez Oskara Kolberga Konojad wziął nazwę od jedzenia koniny, bo w czasie potopu szwedzkiego Szwedzi mieli tu zjeść własne konie. Autorzy hasła uważają to za mało prawdopodobne, bo nazwa istnieje od średniowiecza.",
+    "src": "https://pl.wikipedia.org/wiki/Konojad",
+    "kat": "legenda"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dwór z pawilonem jak pagoda",
+    "o": "Dwór w Ujeździe z pierwszej połowy XVIII wieku, fundacji Kaspra Rogalińskiego, ma po bokach pawilony. Jeden z nich ma dach cebulasty, a drugi w typie chińskiej pagody.",
+    "src": "https://pl.wikipedia.org/wiki/Ujazd_(powiat_grodziski)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "coins",
+    "t": "Skarb srebrny z Kotusza",
+    "o": "W Kotuszu archeolodzy znaleźli skarb srebrny ukryty po 1016 roku, a w pobliżu stoi średniowieczne grodzisko zwane szwedzkim szańcem.",
+    "src": "https://pl.wikipedia.org/wiki/Kotusz_(Polska)",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Wicemarszałek Sejmu z Karczewa",
+    "o": "W Karczewie urodził się Leon Pluciński, ziemianin i wicemarszałek Sejmu. Tu przyszedł na świat także podpułkownik Bronisław Piniecki, ofiara zbrodni katyńskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Karczewo_(powiat_grodziski)",
+    "kat": "ludzie"
+   }
+  ],
+  "3019022": [
+   {
+    "ic": "train",
+    "t": "Węzeł dwóch kolei w Białośliwiu",
+    "o": "W Białośliwiu zachował się zespół stacji Pruskiej Kolei Wschodniej Berlin-Królewiec z dworcem z 1851 roku oraz stacji wąskotorowej Wyrzyskiej Kolei Dojazdowej z 1895 roku z parowozownią i halą napraw wagonów.",
+    "src": "https://pl.wikipedia.org/wiki/Białośliwie_(wieś)",
+    "kat": "transport"
+   }
+  ],
+  "3002022": [
+   {
+    "ic": "church",
+    "t": "Rodzinna wieś prymasa",
+    "o": "W Gębicach urodził się Wawrzyniec Gembicki, arcybiskup gnieźnieński i prymas Polski. Neogotycki kościół św. Andrzeja Boboli z 1879 roku jest ikoną wsi.",
+    "src": "https://pl.wikipedia.org/wiki/Gębice_(powiat_czarnkowsko-trzcianecki)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "hammer",
+    "t": "Kuźnica z rudy darniowej",
+    "o": "Kuźnica Czarnkowska wzięła nazwę od kopalni rudy żelaza i hamerni, która wytwarzała żelazo z miejscowej rudy darniowej. Już w 1497 roku dobra czarnkowskie miały kopalnię rudy, z której górnicy płacili daniny zwane sobotnicami.",
+    "src": "https://pl.wikipedia.org/wiki/Kuźnica_Czarnkowska",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "waves",
+    "t": "Prom na Noteci w Ciszkowie",
+    "o": "W Ciszkowie na Noteci kursuje całoroczny drogowy prom rzeczny o nośności 7 ton. W 2019 roku złożono wniosek o dofinansowanie budowy w tym miejscu mostu.",
+    "src": "https://pl.wikipedia.org/wiki/Ciszkowo",
+    "kat": "transport"
+   }
+  ],
+  "3013062": [
+   {
+    "ic": "paw-print",
+    "t": "Brenno od błota",
+    "o": "Nazwa Brenno pochodzi od słów brnąć i błoto. Jan Długosz nazwał osadę miastem, a dziś stoją tu dwa wiatraki koźlaki z 1676 i 1794 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Brenno",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Miastko, które było miastem",
+    "o": "Miastko w gminie Wijewo było w XV wieku miastem, a później znów stało się wsią.",
+    "src": "https://pl.wikipedia.org/wiki/Miastko_(województwo_wielkopolskie)",
+    "kat": "historia"
+   }
+  ],
+  "3017082": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac obłożony korą z Portugalii",
+    "o": "Pałac myśliwski w Mojej Woli z lat 1854-1855 ma elewację wyłożoną korą dębu korkowego sprowadzoną z Portugalii. Prawdopodobnie jest jedynym takim obiektem w Europie.",
+    "src": "https://pl.wikipedia.org/wiki/Moja_Wola",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "hammer",
+    "t": "Osada, która była hutą żelaza",
+    "o": "Moja Wola powstała w pierwszej połowie XIX wieku jako huta żelaza, a nazwę przejęła od wybudowanego tu pałacu myśliwskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Moja_Wola",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Wrocławskie ołtarze w Cieszynie",
+    "o": "Cieszyn w gminie Sośnie przez wieki dzielił losy Śląska i w latach 1622-1939 należał do kapituły katedralnej we Wrocławiu. Ołtarze barokowego kościoła przeniesiono z kolegiaty we Wrocławiu po 1812 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Cieszyn_(województwo_wielkopolskie)",
+    "kat": "historia"
+   }
+  ],
+  "3007032": [
+   {
+    "ic": "map-pin",
+    "t": "Na szlaku bursztynowym",
+    "o": "Ceków leży na prastarym szlaku bursztynowym łączącym Imperium Rzymskie z wybrzeżem Bałtyku. Prace archeologiczne polsko-jugosłowiańskich ekip w 1961 roku odkryły tu wczesnośredniowieczne grodzisko.",
+    "src": "https://pl.wikipedia.org/wiki/Ceków",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Synod w Kamieniu w 1271 roku",
+    "o": "W 1271 roku w Kamieniu odbył się synod archidiecezji gnieźnieńskiej podczas zjazdu książąt polskich. Później działały tu m.in. fabryka likierów i fabryka octu produkowana na wielką skalę.",
+    "src": "https://pl.wikipedia.org/wiki/Kamień_(powiat_kaliski)",
+    "kat": "historia"
+   }
+  ],
+  "3010082": [
+   {
+    "ic": "hammer",
+    "t": "Fajans ze Sławska",
+    "o": "W połowie XIX wieku w Sławsku działała fabryka fajansu, założona przez właściciela wsi, architekta, malarza i rzeźbiarza Jana Wężyk-Rudzkiego.",
+    "src": "https://pl.wikipedia.org/wiki/Sławsk_(Polska)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "church",
+    "t": "Rzgów, który nie został miastem",
+    "o": "W Rzgowie dokonano niegdyś nieudanej lokacji miejskiej, której śladem jest układ wsi z częściowo zachowanym rynkiem. Stoi tu drewniany kościół św. Jakuba z XVI wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Rzgów_(województwo_wielkopolskie)",
+    "kat": "historia"
+   }
+  ],
+  "3028022": [
+   {
+    "ic": "train",
+    "t": "Kolejarze ze wsi pod Gnieznem",
+    "o": "W powstaniu wielkopolskim polskie załogi kolejowe pod Damasławkiem, Zdziechową i Łopiennem wstrzymały transporty niemieckich żołnierzy w stronę Gniezna. Pomogło to utrzymać miasto w polskich rękach.",
+    "src": "https://pl.wikipedia.org/wiki/Damasławek",
+    "kat": "historia"
+   }
+  ],
+  "3028062": [
+   {
+    "ic": "users",
+    "t": "Założyciel uzdrowiska ze Stołężyna",
+    "o": "W Stołężynie urodził się Zygmunt Wilkoński, założyciel uzdrowiska Solanki Inowrocławskie i twórca pierwszej na Kujawach cukrowni w Janikowie.",
+    "src": "https://pl.wikipedia.org/wiki/Stołężyn",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "buildings",
+    "t": "Miasto, które przestało nim być",
+    "o": "Srebrna Góra na początku XVI wieku była jeszcze miastem i najludniejszą miejscowością okolicy. Przed 1577 rokiem zdegradowano ją do wsi.",
+    "src": "https://pl.wikipedia.org/wiki/Srebrna_Góra_(województwo_wielkopolskie)",
+    "kat": "historia"
+   }
+  ],
+  "3014012": [
+   {
+    "ic": "film-strip",
+    "t": "Teledysk nad Jeziorem Chrzypskim",
+    "o": "W Chrzypsku Wielkim kręcono teledysk Sylwii Grzeszczak „Kiedy tylko spojrzę”, który promował jej trzeci album „Komponując siebie”. Po niemiecku wieś nazywała się Seeberg.",
+    "src": "https://pl.wikipedia.org/wiki/Chrzypsko_Wielkie",
+    "kat": "kultura"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Białokosz",
+    "o": "Dwór w Białokoszu z lat 1804-1805 stoi w parku nad jeziorem, a dziś działa jako hotel. Od lat 70. do 2005 roku mieścił się tu też ośrodek wczasowy zbudowany przez kopalnię 1 Maja z Wodzisławia Śląskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Białokosz",
+    "kat": "zabytki"
+   }
+  ],
+  "3007062": [
+   {
+    "ic": "users",
+    "t": "Wzorowa wieś spółdzielcza",
+    "o": "Przed wojną Lisków był wzorową wsią spółdzielczą dzięki proboszczowi ks. Wacławowi Blizińskiemu, który przejął w 1900 roku parafię z walącymi się chałupami. Wystawę „Wieś polska” w 1925 roku obejrzało 47 tysięcy osób, w tym prezydent Stanisław Wojciechowski.",
+    "src": "https://pl.wikipedia.org/wiki/Lisków",
+    "kat": "historia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Lisków był kiedyś miastem",
+    "o": "Lisków dostał lokację miejską przed 1458 rokiem, a przed 1600 rokiem stracił status miasta. W 1458 roku wystawił czterech pieszych na odsiecz załogi zamku w Malborku.",
+    "src": "https://pl.wikipedia.org/wiki/Lisków",
+    "kat": "historia"
+   }
+  ],
+  "3003032": [
+   {
+    "ic": "church",
+    "t": "Biskup krakowski z Jankowa",
+    "o": "Biskup krakowski Bodzęta urodził się w Jankowie, dzisiejszym Jankowie Dolnym, i był tu dziedzicem. W 1356 roku arcybiskup Jarosław z Bogorii ufundował we wsi kościół śś. Szymona i Judy.",
+    "src": "https://pl.wikipedia.org/wiki/Jankowo_Dolne",
+    "kat": "ludzie"
+   }
+  ],
+  "3009052": [
+   {
+    "ic": "map-pin",
+    "t": "Miasto zdegradowane w 1870 roku",
+    "o": "Grzegorzew uzyskał lokację miejską przed 1339 rokiem, a w 1870 roku został zdegradowany do wsi. Do dziś zachował układ z dużym prostokątnym rynkiem.",
+    "src": "https://pl.wikipedia.org/wiki/Grzegorzew",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Bobry w Rgilewce",
+    "o": "W dokumencie Władysława Odonica z 1236 roku, którym darował wieś arcybiskupowi Pełce, wynika że w przepływającej przez Grzegorzew Rgilewce polowano na bobry. Nazwa wsi została urobiona prawdopodobnie na cześć papieża Grzegorza IX.",
+    "src": "https://pl.wikipedia.org/wiki/Grzegorzew",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Drewniany kościół z 1776 roku",
+    "o": "Drewniany kościół św. Mikołaja w Grzegorzewie zbudowano w 1776 roku z fundacji ks. Jana Rachlewskiego. W latach 1885-1887 został przedłużony ku zachodowi.",
+    "src": "https://pl.wikipedia.org/wiki/Grzegorzew",
+    "kat": "zabytki"
+   }
+  ],
+  "3018022": [
+   {
+    "ic": "flame",
+    "t": "Wzgórze Czarownic",
+    "o": "Pod Doruchowem leży Wzgórze Czarownic, gdzie według relacji z 1835 roku w 1775 roku spalono 11 kobiet. Badacz Janusz Tazbir znalazł dokument z 1783 roku mówiący o skazaniu na stos sześciu kobiet.",
+    "src": "https://pl.wikipedia.org/wiki/Doruchów",
+    "kat": "legenda"
+   },
+   {
+    "ic": "users",
+    "t": "Arcybiskup i geograf z Doruchowa",
+    "o": "W Doruchowie urodził się Teofil Wolicki, arcybiskup poznańsko-gnieźnieński, a w sąsiednim Tokarzewie jeden z najznamienitszych polskich geografów, prof. Zbyszko Chojnicki.",
+    "src": "https://pl.wikipedia.org/wiki/Doruchów",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "hammer",
+    "t": "Huty żelaza i wapień",
+    "o": "W XV i XIV wieku w Doruchowie działały huty żelaza na rudzie z okolicy, a do 1852 roku czynna była kopalnia wapienia. Podczas powstania wielkopolskiego mieścił się tu sztab Frontu Południowego.",
+    "src": "https://pl.wikipedia.org/wiki/Doruchów",
+    "kat": "historia"
+   }
+  ],
+  "3015032": [
+   {
+    "ic": "hammer",
+    "t": "Kuźnica miedzi nad Czarną Strugą",
+    "o": "W XVII wieku w Miedzichowie działała kuźnica miedzi i żelaza zwana Kopernym Młynem, stąd niemiecka nazwa wsi Kupferhammer. Dziś Miedzichowo znane jest z produkcji wikliny.",
+    "src": "https://pl.wikipedia.org/wiki/Miedzichowo",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "users",
+    "t": "Kardynał z gminy Miedzichowo",
+    "o": "Na terenie gminy Miedzichowo urodził się i spędził pierwsze lata życia kardynał Zenon Grocholewski, a w samym Miedzichowie miał praktyki szkolne.",
+    "src": "https://pl.wikipedia.org/wiki/Miedzichowo",
+    "kat": "ludzie"
+   }
+  ],
+  "3029022": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac z mottem Nie sobie, lecz następcom",
+    "o": "W barokowym pałacu w Chobienicach, przebudowanym w XIX wieku, pod portykiem widnieje napis „Nie sobie, lecz następcom”. Kilka lat dzieciństwa spędzili tu bracia Edward i Atanazy Raczyńscy, a akcja tragikomedii „Historia o Gogolewskim” toczy się w tym pałacu.",
+    "src": "https://pl.wikipedia.org/wiki/Chobienice",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Wieś od łabędzia",
+    "o": "Nazwa Kiełpiny pochodzi od słowa kiełp, oznaczającego łabędzia. Wieś wymieniona została w dokumencie już w 1259 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kiełpiny_(województwo_wielkopolskie)",
+    "kat": "legenda"
+   }
+  ],
+  "3029012": [
+   {
+    "ic": "church",
+    "t": "Sanktuarium Ucieczki Grzeszników",
+    "o": "W Wieleniu stoi późnobarokowy kościół z lat 1731-1742, w którym czczona jest gotycka rzeźba Matki Boskiej Ucieczki Grzeszników z drugiej połowy XV wieku. Koronowano ją 3 lipca 2005 roku koronami pobłogosławionymi przez Jana Pawła II.",
+    "src": "https://pl.wikipedia.org/wiki/Wieleń_(powiat_wolsztyński)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Graffa w Popowie Starym",
+    "o": "Pałac w Popowie Starym z lat 80. XVIII wieku zaprojektował Ignacy Graff, nadworny architekt książąt Sułkowskich. Ukrywał się w nim w 1832 roku generał Klemens Kołaczkowski, jeden z przywódców powstania listopadowego.",
+    "src": "https://pl.wikipedia.org/wiki/Popowo_Stare",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "mountains",
+    "t": "Kopalnia kredy jeziornej",
+    "o": "Między Sączkowem a Buczem przez kilka lat działała kopalnia kredy jeziornej. Po jej zamknięciu wyrobiska zalano, tworząc zarybione stawy.",
+    "src": "https://pl.wikipedia.org/wiki/Sączkowo",
+    "kat": "gospodarka"
+   }
+  ],
+  "3021152": [
+   {
+    "ic": "film-slate",
+    "t": "Poligon w Biedrusku jako plan filmowy",
+    "o": "Poligon w Biedrusku był planem filmów „Ogniem i mieczem”, serialu „Czterej pancerni i pies”, „Kazimierza Wielkiego” i amerykańskiego „Dowodu życia”, na którego planie bywał Russell Crowe.",
+    "src": "https://pl.wikipedia.org/wiki/Biedrusko",
+    "kat": "kultura"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Jedyny most na Warcie",
+    "o": "Most w Biedrusku jest jedyną przeprawą przez Wartę na odcinku między Poznaniem a Obornikami. Obok rozciąga się duży poligon wojskowy, a długo wyłączony z użytku teren stał się ostoją Natura 2000.",
+    "src": "https://pl.wikipedia.org/wiki/Biedrusko",
+    "kat": "transport"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Niemiecki bombowiec w Złotnikach",
+    "o": "2 września 1939 roku w pobliżu Złotnik spadł niemiecki samolot Heinkel, zestrzelony przez ppor. Włodzimierza Gedymina, który startował z lądowiska w Kobylepolu.",
+    "src": "https://pl.wikipedia.org/wiki/Złotniki_(powiat_poznański)",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Osiedle z grzybowymi ulicami",
+    "o": "Ulice Osiedla Grzybowego w Złotnikach noszą nazwy grzybów i ptaków, jak Muchomorowa, Kurkowa, Koźlarzowa, Skowronkowa czy Bociania. Budowę osiedla rozpoczęto w 1996 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Osiedle_Grzybowe",
+    "kat": "kultura"
+   }
+  ],
+  "3003082": [
+   {
+    "ic": "airplane-tilt",
+    "t": "Dowódca batalionu Parasol",
+    "o": "W Niechanowie urodził się Adam Borys, podpułkownik, cichociemny, organizator i pierwszy dowódca batalionu „Parasol”.",
+    "src": "https://pl.wikipedia.org/wiki/Niechanowo",
+    "kat": "ludzie"
+   }
+  ],
+  "3030012": [
+   {
+    "ic": "book-open",
+    "t": "Izba Pamięci Reymonta",
+    "o": "Zespół pałacowy z I połowy XIX wieku w Kołaczkowie nazywany jest pałacem Władysława Reymonta, a w miejscowości działa Izba Pamięci poświęcona temu pisarzowi.",
+    "src": "https://pl.wikipedia.org/wiki/Kołaczkowo_(powiat_wrzesiński)",
+    "kat": "kultura"
+   }
+  ],
+  "3007042": [
+   {
+    "ic": "church",
+    "t": "Drewniany kościół z grupą pasyjną",
+    "o": "Drewniany kościół św. Bartłomieja w Godzieszach Wielkich z lat 1781-1782 ma wewnątrz późnogotycką grupę pasyjną z początku XVI wieku na belce tęczowej.",
+    "src": "https://pl.wikipedia.org/wiki/Gmina_Godziesze_Wielkie",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Kakawa z herbem Świnka",
+    "o": "Stara i Nowa Kakawa były do czasów powojennych jedną wsią o nazwie Kakawa. Od niej nazwisko przyjął ród Kakawskich herbu Świnka, a w czasie okupacji niemieckiej wieś nazywano Kurenberg.",
+    "src": "https://pl.wikipedia.org/wiki/Stara_Kakawa",
+    "kat": "historia"
+   }
+  ],
+  "3025012": [
+   {
+    "ic": "house",
+    "t": "Marianowo dla byłych poddanych",
+    "o": "W 1823 roku z majątku Dominowa wydzielono grunty i pobudowano 7 zagród dla byłych chłopów pańszczyźnianych. Tak powstała nowa wieś Marianowo.",
+    "src": "https://pl.wikipedia.org/wiki/Dominowo",
+    "kat": "historia"
+   }
+  ],
+  "3001032": [
+   {
+    "ic": "users",
+    "t": "Senator i europoseł z Milcza",
+    "o": "W Milczu urodził się Zygmunt Cybulski, chemik, profesor, senator, poseł i europoseł. Dawna nazwa wsi brzmiała Olędry Milczewskie.",
+    "src": "https://pl.wikipedia.org/wiki/Milcz",
+    "kat": "ludzie"
+   }
   ]
  }
 }
