@@ -521,3 +521,21 @@ html[data-vt]::view-transition-group(dash){animation:none}
 #gs-wiki .metric-section{margin:0}
 @media(prefers-reduced-motion:reduce){.gs-rv{opacity:1;transform:none;transition:none}.gs-hero img,.gs-rv.in .gs-ic{animation:none}}
 @media(max-width:600px){.gs-hero{height:180px}.gs-hero-t h2{font-size:24px}}
+
+/* raport: na kafelkach przeglądu ikona nad nazwą, żeby nazwa wskaźnika mieściła się w całości */
+.report .key-tiles .key-tile{min-width:0}.report .key-tiles .kt-head{flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.report .key-tiles .kt-label{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;font-size:11.5px;line-height:1.25;overflow-wrap:break-word;hyphens:auto}
+.report .rep-tab td:first-child{min-width:150px}.report .rep-tab td:first-child b{display:block;line-height:1.3}
+/* raport na telefonie: wiersz tabeli układa się w kartę, nic nie wychodzi poza ekran (wydruk zostaje tabelą) */
+@media screen and (max-width:767px){
+  .report .rep-tab,.report .rep-tab tbody{display:block;width:100%}.report .rep-tab thead{display:none}
+  .report .rep-tab tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;padding:9px 0;border-bottom:1px solid #e5e5ea}
+  .report .rep-tab td{display:block;padding:0;border:0}
+  .report .rep-tab td:first-child{flex:1 0 100%;min-width:0}
+  .report .rep-tab .t-v{white-space:normal;text-align:left;font-size:13.5px;margin-right:auto}
+  .report .rep-tab .t-pill{white-space:normal}
+  .report .rep-tab .t-n{white-space:normal;font-size:11px}
+  .report .rep-tab .t-n:empty{display:none}
+  .report .rep-tab td:nth-child(4){flex-basis:auto}.report .rep-tab td:nth-child(4):not(:empty)::before{content:"Pozycja "}
+  .report .rep-tab td:nth-child(5){display:block}.report .rep-tab td:nth-child(5):empty{display:none}.report .rep-tab td:nth-child(5):not(:empty)::before{content:"Zmiana "}
+}

@@ -88,7 +88,7 @@
     return section("chart-line", `Prognoza ludności do 2060`, `<div class="pop-chart ext-fc" data-fc='${esc(JSON.stringify({ k: g.k.slice(0, 4) }))}'>
       <div class="pop-summary"><strong>${pp(ch60)}%</strong> <span>do 2060 r. (${fmt(P.t[0])} → ${fmt(P.t[last])})</span><span class="pop-peak">Do 2040 r.: ${pp(ch40)}%. Polska do 2060 r.: ${pp(pl60)}%.</span></div>
       ${line(P.t, D.lata[0], { ref: plNorm })}
-      <p class="ext-legend"><span class="ext-sw"></span>${esc(P.n.replace(/^Powiat /i, "powiat "))}<span class="ext-sw dash"></span>Polska w tej samej skali</p></div>`,
+      <p class="ext-legend"><span class="ext-sw"></span>${esc(P.n.replace(/^Powiat /i, "powiat "))}<span class="ext-sw dashed"></span>Polska w tej samej skali</p></div>`,
       `Prognoza GUS jest liczona dla ${city ? "miasta na prawach powiatu" : `całego powiatu (${esc(P.n)}), nie dla pojedynczych gmin`}. GUS, Prognoza ludności rezydującej na lata 2023–2060.`);
   }
   function bindForecast(root, g) {
@@ -382,7 +382,7 @@
     const sumN = a => sum((a || []).filter(Number.isFinite).slice(-5));
     const zm = sumN(m.zm), zw = sumN(m.zwies), wm = sumN(m.wm), ww = sumN(m.wwies), zz = sumN(m.zz), wz = sumN(m.wz);
     let html = `<div class="ext-card">`;
-    if (s.some(Number.isFinite)) html += `<p class="pop-summary"><strong>${pp(s[last])}</strong> <span>osób na 1000 mieszkańców w ${y0 + last} r. (saldo migracji, na plusie = więcej osób się melduje, niż wymeldowuje)</span></p>${line(s, y0, { zero: true, ref: PL?.migr?.s1000 || [], unit: "‰" })}<p class="ext-legend"><span class="ext-sw"></span>gmina<span class="ext-sw dash"></span>Polska</p>`;
+    if (s.some(Number.isFinite)) html += `<p class="pop-summary"><strong>${pp(s[last])}</strong> <span>osób na 1000 mieszkańców w ${y0 + last} r. (saldo migracji, na plusie = więcej osób się melduje, niż wymeldowuje)</span></p>${line(s, y0, { zero: true, ref: PL?.migr?.s1000 || [], unit: "‰" })}<p class="ext-legend"><span class="ext-sw"></span>gmina<span class="ext-sw dashed"></span>Polska</p>`;
     if (zm + zw + wm + ww) html += `<div class="ext-mig"><div><b>Skąd przybywają</b><small>ostatnie 5 lat</small>${stackBar([{ n: "z miast", v: zm, c: "#0a84ff" }, { n: "ze wsi", v: zw, c: "#34c759" }, { n: "z zagranicy", v: zz, c: "#af52de" }], zm + zw + zz)}</div>
       <div><b>Dokąd wyjeżdżają</b><small>ostatnie 5 lat</small>${stackBar([{ n: "do miast", v: wm, c: "#0a84ff" }, { n: "na wieś", v: ww, c: "#34c759" }, { n: "za granicę", v: wz, c: "#af52de" }], wm + ww + wz)}</div></div>`;
     html += migYears(m);

@@ -62,7 +62,7 @@
       if (!val || /^(—|–|-|brak.*|b\.d\.)$/i.test(val)) return "";
       const tone = (c.className.match(/score-(\w+)/) || [])[1] || "neutral";
       const [pos = "", tr = ""] = [...c.querySelectorAll(".indicator-context span")].map(txt);
-      return `<tr class="t-${tone}"><td><b>${esc(txt(c.querySelector(".metric-caption span")))}</b><small>${esc(txt(c.querySelector("footer span")))}</small></td><td class="t-v"><b>${esc(val)}</b> ${esc(unit)}</td><td><span class="t-pill">${esc(txt(c.querySelector(".score-pill")))}</span></td><td class="t-n">${esc(pos.replace(/^Pozycja\s*/, "").replace("—", ""))}</td><td class="t-n">${esc(/brak danych/i.test(tr) ? "" : tr)}</td></tr>`;
+      return `<tr class="t-${tone}"><td><b>${esc(txt(c.querySelector(".metric-caption > span:last-child")))}</b><small>${esc(txt(c.querySelector("footer span")))}</small></td><td class="t-v"><b>${esc(val)}</b> ${esc(unit)}</td><td><span class="t-pill">${esc(txt(c.querySelector(".score-pill")))}</span></td><td class="t-n">${esc(pos.replace(/^Pozycja\s*/, "").replace("—", ""))}</td><td class="t-n">${esc(/brak danych/i.test(tr) ? "" : tr)}</td></tr>`;
     }).join("");
     return rows ? `<table class="rep-tab"><thead><tr><th>Wskaźnik</th><th>Wartość</th><th>Ocena</th><th>Pozycja</th><th>Zmiana</th></tr></thead><tbody>${rows}</tbody></table>` : "";
   }
