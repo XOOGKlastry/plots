@@ -331,6 +331,18 @@
     "o": "W 1957 r. powstało w Tychach Przedsiębiorstwo Przemysłu Chłodniczego, pierwszy taki zakład w Polsce.",
     "kat": "gospodarka",
     "src": "https://pl.wikipedia.org/wiki/Tychy#Kalendarium"
+   },
+   {
+    "ic": "buildings",
+    "t": "Stella, osiedle przyszłości",
+    "o": "Wejchertowie zaprojektowali na Żwakowie osiedle-eksperyment Stella dla ok. 10 tys. osób, z ulicami dwupoziomowymi: auta na dole, piesi na górze. Kryzys lat 80. przekreślił budowę.",
+    "src": "https://www.umtychy.pl/artykul/9165/spacer-historyczno-urbanistyczny-od-przysiolka-zwakow-po-projekt-pr5"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Gitarowa stolica od 1986",
+    "o": "Od 1986 r. co dwa lata Tychy goszczą festiwal Śląska Jesień Gitarowa. Jego pomysłodawca Jan Edmund Jurkowski opatentował własną konstrukcję gitary.",
+    "src": "https://muzeum.tychy.pl/wystawa/40-lat-slaskiej-jesieni-gitarowej/"
    }
   ],
   "2061011": [
@@ -5324,6 +5336,78 @@
     "o": "Od 1865 r. miasto nosiło nazwę Bieruń Stary (Alt Berun). Nazwa osady „de Beruna” pojawia się w źródłach w 1376 r.",
     "kat": "historia",
     "src": "https://pl.wikipedia.org/wiki/Bieruń#Historia"
+   },
+   {
+    "ic": "mountains",
+    "t": "Miasto wyrosło z kopca",
+    "o": "Bieruń zaczął się od wieży strażniczej i komory celnej na kopcu, tam gdzie szlak Kraków–Opawa schodził w bagna Mlecznej. Kopiec to jeden z najlepiej zachowanych na Śląsku śladów wczesnośredniowiecznego gródka.",
+    "src": "https://www.bierun.pl/turystyka/historia"
+   },
+   {
+    "ic": "waves",
+    "t": "Wielki Staw i grobla",
+    "o": "W 1536 r. Turzonowie rozbudowali tu stawy w Wielki Staw Bieruński, jeden z największych na Śląsku. Osuszono go w XIX w., ale do dziś stoi 1,5-kilometrowa grobla, która chroniła miasto przed wodą.",
+    "src": "https://www.bierun.pl/turystyka/historia"
+   },
+   {
+    "ic": "road-horizon",
+    "t": "Pierwsza szosa przez granice",
+    "o": "W 1824 r. przez Bieruń poprowadzono pierwszą na Górnym Śląsku szosę międzypaństwową z Wrocławia do Krakowa. Przy jej skrzyżowaniu z drogą Bytom–Oświęcim wyrosła osada nazwana w 1833 r. Nowym Bieruniem.",
+    "src": "https://www.bierun.pl/turystyka/historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Drewniane do 1847 roku",
+    "o": "Aż do wielkiego pożaru w 1847 r. miasteczko było drewniane. Murowany był tylko kościół i kilka domów przy rynku.",
+    "src": "https://www.bierun.pl/turystyka/historia"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Wsie starsze od miasta",
+    "o": "Ściernie wzmiankowano już w 1272 r., a Bijasowice w 1360 r., czyli wcześniej niż sam Bieruń, który pojawia się w źródłach w 1376 r.",
+    "src": "https://www.bierun.pl/turystyka/historia"
+   },
+   {
+    "ic": "train",
+    "t": "Msze w poczekalni dworca",
+    "o": "Od Bożego Narodzenia 1917 r. do 1922 r. msze w Nowym Bieruniu odprawiano w poczekalni III i IV klasy dworca. Zakrystią była dawna kapliczka wbudowana w piwnice dworca z 1858 r.",
+    "src": "https://www.bierun.pl/download/25-swiadek-poczatkow,3049.pdf"
+   },
+   {
+    "ic": "palette",
+    "t": "Obraz ze śmietnika",
+    "o": "Obraz Chrystusa z piwnic dworca, namalowany na deskach z wagonu kolejowego, robotnicy wyrzucili w 2021 r. na śmietnik. Mieszkańcy go uratowali, a po konserwacji od 2025 r. wisi w muzeum na dworcu.",
+    "src": "https://www.bierun.pl/download/25-swiadek-poczatkow,3049.pdf"
+   },
+   {
+    "ic": "drop",
+    "t": "Studnia z utopcami",
+    "o": "Na rynku, odnowionym w latach 2004–2005, stoi studnia z postaciami utopców, wodnych duchów z bieruńskich podań. Rynek wyróżniono jako Najlepszą Przestrzeń Województwa Śląskiego 2005.",
+    "src": "https://www.bierun.pl/turystyka/historia"
+   },
+   {
+    "ic": "coins",
+    "t": "Przemytnicy na pruskiej granicy",
+    "o": "W XIX w. Bieruń leżał przy granicy pruskiej. Przemytnicy bydła tworzyli czasem uzbrojone oddziały, które atakowały straż graniczną.",
+    "src": "https://www.bierun.pl/turystyka/zeszyty-bierunskie"
+   },
+   {
+    "ic": "book-open",
+    "t": "Najstarszy opis miasta",
+    "o": "Najstarszy znany opis Bierunia zostawił niemiecki podróżnik Karl Borromaeus Fayerabend, który jeździł po regionie w latach 1795–1798. Zachwycał się Wielkim Stawem i widokiem Karpat.",
+    "src": "https://www.bierun.pl/turystyka/zeszyty-bierunskie"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Szesnaście pylonów historii",
+    "o": "Bieruński Szlak Historyczny tworzy 16 pylonów z tekstami muzeum, po 8 w części nowobieruńskiej i starobieruńskiej.",
+    "src": "https://www.bierun.pl/turystyka/bierunski-szlak-historyczny"
+   },
+   {
+    "ic": "house",
+    "t": "Homera wróciła do Bierunia",
+    "o": "Po odzyskaniu samodzielności w 1991 r. osiedle Homera zostało przy Tychach. Po ośmiu latach starań mieszkańców włączono je do Bierunia.",
+    "src": "https://www.bierun.pl/turystyka/historia"
    }
   ],
   "2411053": [
@@ -19027,6 +19111,54 @@
     "t": "Zamek Kazimierza",
     "o": "Według Janka z Czarnkowa Kazimierz Wielki polecił zbudować w Brzeźnicy murowany zamek.",
     "src": "https://pl.wikipedia.org/wiki/Nowa_Brzeźnica"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto przez prawie sześć wieków",
+    "o": "Brzeźnica dostała prawa miejskie w 1287 r. jako miasto królewskie i straciła je w 1870 r., po powstaniach. Do dziś jest wsią z dawnym rynkiem.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Brzeźnica"
+   },
+   {
+    "ic": "church",
+    "t": "Dzwonnica Jagiełły",
+    "o": "W 1417 r. Władysław Jagiełło ufundował tu murowany kościół. Jego gotycką dzwonnicę wbudowano w neogotycki kościół z lat 1904–1908.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Brzeźnica"
+   },
+   {
+    "ic": "shield",
+    "t": "Starostwo na twierdzę Jasnej Góry",
+    "o": "W 1717 r. Sejm przekazał starostwo brzeźnickie paulinom z Częstochowy. Dochody z dóbr szły na utrzymanie twierdzy jasnogórskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Brzeźnica"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar 70 domów",
+    "o": "W 1727 r. pożar strawił w Brzeźnicy 70 domów, a kolejny w 1790 r. większość miasteczka.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Brzeźnica"
+   },
+   {
+    "ic": "shield",
+    "t": "Zbiórka Wołyńskiej Brygady",
+    "o": "We wrześniu 1939 r., po bitwie pod Mokrą, płk Julian Filipowicz wyznaczył Brzeźnicę na miejsce koncentracji Wołyńskiej Brygady Kawalerii.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Brzeźnica"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Kompozytor z Brzeźnicy",
+    "o": "W Brzeźnicy urodził się w 1927 r. kompozytor Juliusz Łuciuk.",
+    "src": "https://pl.wikipedia.org/wiki/Juliusz_Łuciuk"
+   },
+   {
+    "ic": "factory",
+    "t": "Terminal gazu płynnego",
+    "o": "W Nowej Brzeźnicy działa jeden z sześciu w Polsce terminali gazu płynnego Orlen Gaz.",
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Brzeźnica"
+   },
+   {
+    "ic": "drop",
+    "t": "Czysta Liswarta",
+    "o": "Przez gminę płynie Liswarta, jedna z najmniej zanieczyszczonych rzek regionu. W Ważnych Młynach nad Wartą jest przystań kajakowa.",
+    "src": "http://www.nowabrzeznica.pl/asp/charakterystyka-gminy,17"
    }
   ],
   "1006022": [
