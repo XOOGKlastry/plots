@@ -56,6 +56,15 @@
     UE: ["użytek ekologiczny", "#f08c00"], OchK: ["obszar chronionego krajobrazu", "#c0eb75"], ZPK: ["zespół przyrodniczo-krajobrazowy", "#a9e34b"], SD: ["stanowisko dokumentacyjne", "#ae3ec9"], PP: ["pomnik przyrody", "#9c36b5"] };
   const ochColor = ["match", ["get", "t"], ...Object.entries(OCH).flatMap(([k, v]) => [k, v[1]]), "#868e96"];
 
+  /* ---------- Ciekawostki z opisów skrytek Opencaching.PL (mapgen/nowe/opencaching/ciekawostki.py): punkty + fragmenty w plikach na województwo ---------- */
+  const OC_K = [["architektura", "#5f3dc4"], ["bunkry i fortyfikacje", "#495057"], ["cmentarze i mogiły", "#868e96"], ["folklor i legendy", "#ae3ec9"], ["dawne linie i stacje", "#c2255c"], ["młyny i tartaki", "#1c7ed6"],
+    ["nieistniejące osady", "#a61e4d"], ["pomniki i miejsca pamięci", "#e03131"], ["przemysł i technika", "#e8590c"], ["przyroda i widoki", "#2b8a3e"], ["ruiny", "#8a5a2b"], ["stare mosty", "#0b7285"], ["murale i sztuka uliczna", "#f08c00"]];
+  const ocCache = {};
+  function ocFr(c, w) {
+    const put = d => { const el = document.querySelector(`[data-ocfr="${c}"]`); if (el) el.textContent = (d && d[c] && d[c][0]) || "Brak fragmentu."; };
+    (ocCache[w] || (ocCache[w] = fetch(`data/ciekawostki/opisy-${w}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})))).then(d => requestAnimationFrame(() => put(d)));
+  }
+
   /* ---------- Stare mapy: zeskanowane arkusze z georeferencją z narożników ramki, kafle XYZ w data/stare/<seria> (mapgen/stare_mapy/stare.py) ---------- */
   const GPW = "https://mapy.geoportal.gov.pl/wss/service";
   const wmsT = (u, layers, extra = "", fmt = "image/jpeg") => `${u}?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=${layers}&STYLES=&SRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=256&HEIGHT=256&FORMAT=${fmt}${extra}`;
@@ -608,6 +617,17 @@
         { t: "Najmniejsze zamieszkane", c: "#82c91e", items: [...d.features].filter(x => P(x).b > 0).sort((a, b) => P(a).a - P(b).a).slice(0, 40).map(x => [P(x).n || P(x).m || "wyspa bez nazwy", P(x).a / 1e4, "ha", XY(x), "gm. " + P(x).g + ", " + P(x).b + " domów", 15]) }],
       card: p => ({ title: p.n || (p.m ? "Wyspa: " + p.m.split(", ").slice(0, 2).join(", ") : "Wyspa bez nazwy"), src: "GUGiK BDOT10k, PRG, PRNG (obliczenia własne)",
         body: `<p class="gs-st"><i style="background:#2b8a3e"></i>${p.r}. miejsce pod względem liczby adresów</p><p><b>${fmt(p.ad, 0)}</b> adresów, <b>${fmt(p.b, 0)}</b> domów, ${fmt(p.a / 1e4, 1)} ha</p>${p.m ? `<p>Miejscowości i części: ${esc(p.m)}</p>` : ""}<p>Gmina ${esc(p.g)}</p>` }) },
+    { id: "oc-ciek", box: "curioLayers", label: "Ciekawostki z opisów skrytek", desc: "Historia, legendy, pomniki i ciekawe miejsca opisane przez geocacherów Opencaching.PL", kw: "ciekawostki geocaching opencaching skrytki kesze legendy historia pomniki cmentarze bunkry młyny murale ciekawe miejsca",
+      icon: ["book-open", "#e8590c"], url: "data/ciekawostki/punkty.geojson", attr: "Opencaching.PL (CC BY-SA 3.0 PL)",
+      layers: s => [
+        { id: "x-oc-ciek", type: "circle", source: s, paint: { "circle-color": ["match", ["get", "k"], ...OC_K.flatMap((c, i) => [i, c[1]]), "#868e96"], "circle-opacity": ["case", ["==", ["get", "a"], 1], 1, .55],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 2, 10, 4.5, 14, 8], "circle-stroke-color": "#fff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 0, 9, 1] } },
+        { id: "x-oc-ciek-lbl", type: "symbol", source: s, minzoom: 13, layout: { "text-field": ["get", "n"], "text-size": 10.5, "text-font": ["Noto Sans Regular"], "text-offset": [0, 1.1], "text-anchor": "top", "text-max-width": 11 }, paint: { "text-color": "#5c3d1e", "text-halo-color": "#fff", "text-halo-width": 1.5 }, noClick: true }],
+      legend: () => legendRow(OC_K.map(([l, c]) => [c, l])) + note("Fragmenty opisów skrytek z Opencaching.PL, w których autor podaje fakt o miejscu: datę, historię, legendę albo rekord. Zdania o samym szukaniu skrytki zostały odsiane automatycznie, ale treść pisali użytkownicy i nie była weryfikowana. Bledsze punkty to skrytki już zarchiwizowane. Źródło: Opencaching.PL, licencja CC BY-SA 3.0 PL."),
+      card: p => { ocFr(p.c, p.w); const k = OC_K[p.k] || ["ciekawostka", "#868e96"];
+        return { title: p.n || "Ciekawostka", src: "Opencaching.PL, opis skrytki " + p.c + " (CC BY-SA 3.0 PL)",
+          body: `<p class="gs-st"><i style="background:${k[1]}"></i>${esc(k[0])}${p.a ? "" : " · skrytka zarchiwizowana"}</p><blockquote class="oc-fr" data-ocfr="${esc(p.c)}" style="margin:6px 0;padding:6px 10px;border-left:3px solid ${k[1]};background:#f8f9fa;border-radius:6px">…</blockquote>` +
+            `<p class="small muted">Fragment opisu autora skrytki, niezweryfikowany.</p><p>${link("https://opencaching.pl/viewcache.php?wp=" + p.c, "Pełny opis w Opencaching.PL")}</p>` }; } },
     { id: "przyr-ob", box: "curioLayers", label: "Jaskinie, wodospady, głazy i bagna", desc: "Nazwane obiekty przyrody z rejestru nazw: jaskinie, wodospady, źródła, głazy, skały, wąwozy, wydmy, bagna i torfowiska", kw: "jaskinia grota wodospad źródło wywierzysko głaz narzutowy skała skałki wąwóz wydma bagno błoto torfowisko mokradło przyroda prng ciekawostki",
       icon: ["mountains", "#5c940d"], url: "data/granice/przyroda_obiekty.geojson",
       layers: s => [
