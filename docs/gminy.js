@@ -132,6 +132,9 @@
     if (nm) { const li = [], NOPL = window.NOP || {};
       if (nm.s) li.push(nm.s[1] === 1 ? `<li><b>${esc(nm.s[0])}</b> to jedyna miejscowość o tej nazwie w Polsce.</li>` : `<li>W Polsce jest <b>${nm.s[1]}</b> miejscowości o nazwie ${esc(nm.s[0])}. Najbliższa leży w gminie ${esc(nm.s[2][0])} (woj. ${esc(nm.s[2][1])}), ${nm.s[2][2]} km stąd.</li>`);
       for (const [k, c, rk] of nm.c || []) li.push(`<li>${esc((NOPL[k] || [k])[0])}: <b>${c}</b> w gminie, ${rk === 1 ? "najwięcej w Polsce" : rk + ". miejsce wśród gmin"}.</li>`);
+      if (nm.z) li.push(`<li>Nazwę ${esc(nm.s[0])} ma w sobie też ${nm.z.length > 1 ? "miasta" : "miasto"} <b>${nm.z.map(([a, w]) => `${esc(a)}</b> (woj. ${esc(w)})`).join(", <b>")}.</li>`);
+      if (nm.zw) li.push(`<li>Ta nazwa kryje się też w ${nm.zw[0]} ${nm.zw[0] === 1 ? "nazwie wsi" : "nazwach wsi"}, np. <b>${nm.zw[1].map(esc).join("</b>, <b>")}</b>.</li>`);
+      if (nm.w) li.push(`<li>W nazwie kryje się ${nm.w.length > 1 ? "nazwa miast" : "miasto"} <b>${nm.w.map(([a, w]) => `${esc(a)}</b> (woj. ${esc(w)})`).join(", <b>")}.</li>`);
       if (nm.u) li.push(`<li>Nazwy jedyne w Polsce: <b>${nm.u.map(esc).join(", ")}</b>${nm.un > nm.u.length ? ` i ${nm.un - nm.u.length} innych` : ""}.</li>`);
       if (li.length) names.push(`<article class="gs-fact gs-old gs-rv" style="--h:250"><span class="gs-ic">${Icons.svg("map-pin")}</span><div><h3>Nazwy na mapie Polski</h3><ul class="gs-names">${li.join("")}</ul><a class="gs-src" href="https://www.gov.pl/web/gugik/panstwowy-rejestr-nazw-geograficznych" target="_blank" rel="noopener">${Icons.svg("link")}Państwowy Rejestr Nazw Geograficznych</a></div></article>`); }
     const dn = (oldNames?.de?.[g.k] || []).concat(oldNames?.gminy?.[g.k] || []);
