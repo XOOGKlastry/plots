@@ -77,18 +77,33 @@
     const result=window.IndicatorModel.rank(item,peers),trend=window.IndicatorModel.trend(item);
     return {...result,trend,peers};
   }
-  /* Pasek pozycji: ranking gmin województwa od 1. miejsca (lewa) do ostatniego (prawa), pinezka tej gminy,
-     podpisane oba końce. Dotknięcie paska pokazuje gminę z tego miejsca rankingu, „Otwórz” przenosi do niej. */
+  /* Pasek pozycji: ranking gmin od 1. miejsca (lewa) do ostatniego (prawa) w województwie albo w Polsce (przełącznik),
+     pinezka tej gminy, podpisane końce, gminy tuż przed i tuż za. Przeciągnięcie palcem po pasku pokazuje gminę z danego miejsca. */
+  const pbStore=new Map();let pbSeq=0;
+  function pbData(id,scope){
+    const st=pbStore.get(id);if(!st)return null;if(st[scope])return st[scope];
+    const {item,a}=st,yr=p=>item.year?p.year===item.year:!p.year&&p.reference,wk=String(selected?.k||"").slice(0,2),list=[];
+    a.peers.forEach((p,i)=>{const g=data.gminy[i];if(p&&yr(p)&&Number.isFinite(p.value)&&g&&(scope==="pl"||String(g.k).slice(0,2)===wk))list.push([p.value,g.k,g.n]);});
+    const dir=a.direction||1;list.sort((p,r)=>(r[0]-p[0])*dir);
+    const fv=v=>model.formatValue({...item,value:v},false)+(item.unit?" "+item.unit:""),n=list.length;
+    return st[scope]={n,dir,pts:list.map(([v,k,nm],r)=>({x:n>1?r/(n-1)*100:50,k,n:nm,v:fv(v),r:r+1}))};
+  }
+  function pbInner(id,scope){
+    const d=pbData(id,scope);if(!d||d.n<3)return "";
+    const {n,dir,pts}=d,mi=pts.findIndex(p=>p.k===selected.k);if(mi<0)return "";
+    const me=pts[mi],wk=String(selected.k).slice(0,2),wn=data.wojewodztwa.find(w=>w.k===wk)?.n||"";
+    const nb=(p,lab)=>p?`<button type="button" class="pb-nb" data-neighbor="${esc(p.k)}"><small>${lab}</small><em><b>${p.r}.</b> ${esc(p.n)}</em><span>${esc(p.v)}</span></button>`:"";
+    return `<div class="pb-head"><span class="pb-rank"><b>${me.r}.</b> miejsce na ${n.toLocaleString("pl-PL")} gmin${scope==="pl"?" w Polsce":wn?` · woj. ${esc(wn)}`:""}</span><span class="pb-seg" role="group" aria-label="Zakres rankingu"><button type="button" data-pb-scope="woj" aria-pressed="${scope==="woj"}">Województwo</button><button type="button" data-pb-scope="pl" aria-pressed="${scope==="pl"}">Polska</button></span></div>
+      <div class="pb-dir">1. miejsce = ${dir>0?"najwyższa":"najniższa"} wartość</div>
+      <div class="pb-track" tabindex="0" aria-label="Ranking gmin; przeciągnij, by zobaczyć gminę z danego miejsca"><span class="pb-bar"></span><i class="pb-scrub" hidden></i><b class="pb-me" style="left:${me.x.toFixed(1)}%"><span class="pb-pin pb-${me.x<50?"left":"right"}">${esc(selected.n)}</span></b></div>
+      <div class="pb-lab"><span><b>1.</b> ${esc(pts[0].n)}<br>${esc(pts[0].v)}</span><span><b>${n.toLocaleString("pl-PL")}.</b> ${esc(pts[n-1].n)}<br>${esc(pts[n-1].v)}</span></div>
+      <div class="pb-info" data-def="1">${nb(pts[mi-1],"tuż przed")}${nb(pts[mi+1],"tuż za")}</div>`;
+  }
   function posBar(item,a){
-    const yr=p=>item.year?p.year===item.year:!p.year&&p.reference;
-    const woj=[],wk=String(selected?.k||"").slice(0,2);
-    a.peers.forEach((p,i)=>{const g=data.gminy[i];if(p&&yr(p)&&Number.isFinite(p.value)&&String(g?.k||"").slice(0,2)===wk)woj.push([p.value,g.k,g.n]);});
-    if(woj.length<3||!Number.isFinite(item.value))return "";
-    const dir=a.direction||1,n=woj.length;woj.sort((p,r)=>(r[0]-p[0])*dir);
-    const fv=v=>model.formatValue({...item,value:v},false)+(item.unit?" "+item.unit:"");
-    const pts=woj.map(([v,k,nm],r)=>[+(r/(n-1)*100).toFixed(1),k,nm,fv(v),r+1]),me=pts.find(p=>p[1]===selected.k);if(!me)return "";
-    const wn=data.wojewodztwa.find(w=>w.k===wk)?.n||"",first=pts[0],last=pts[n-1],side=me[0]<50?"left":"right";
-    return `<div class="posbar" data-pb="${esc(JSON.stringify(pts))}" data-me="${esc(selected.k)}"><div class="pb-head"><b>${me[4]}.</b> miejsce na ${n} gmin${wn?` · woj. ${esc(wn)}`:""}<small>${dir>0?"ranking od najwyższej wartości":"ranking od najniższej wartości"}</small></div><div class="pb-track" tabindex="0" aria-label="Ranking gmin województwa; dotknij, by zobaczyć gminę z danego miejsca"><span class="pb-bar"></span><b class="pb-me" style="left:${me[0]}%"><span class="pb-pin pb-${side}">${esc(selected.n)}</span></b><span class="pb-tip" hidden></span></div><div class="pb-lab"><span><b>1.</b> ${esc(first[2])}<br>${esc(first[3])}</span><span><b>${n}.</b> ${esc(last[2])}<br>${esc(last[3])}</span></div></div>`;
+    if(!Number.isFinite(item.value)||!a.peers)return "";
+    if(pbStore.size>400)pbStore.clear();
+    const id=++pbSeq;pbStore.set(id,{item,a});const h=pbInner(id,"woj");
+    return h?`<div class="posbar" data-pbid="${id}" data-scope="woj">${h}</div>`:"";
   }
   function metricCard(item) {
     const a=assessment(item);
@@ -403,9 +418,17 @@
   $("#gminaDetails").addEventListener("input", (e) => { if (e.target.id === "indSearch") { indQuery = e.target.value; runIndicatorSearch(indQuery); } });
   $("#gminaDetails").addEventListener("click", (e) => { const more=e.target.closest("[data-wiki-more]");if(more){const open=more.getAttribute("aria-expanded")!=="true";more.setAttribute("aria-expanded",open);more.textContent=open?"Zwiń":"Czytaj dalej";more.closest(".wiki-card").classList.toggle("open",open);} });
   $("#gminaDetails").addEventListener("click", (e) => { if (e.target.closest("[data-gmina-report]")) window.GminaReport?.open(); if (e.target.closest("[data-gmina-map]")) { dialog.close(); select(selected.k, true); } const n=e.target.closest("[data-neighbor]"); if (n) { select(n.dataset.neighbor, false).then(()=>{$("#gminaDetails").scrollTop=0;}); } });
-  { const det=$("#gminaDetails"),tip=(tr,cx)=>{const pb=tr.closest(".posbar"),pts=JSON.parse(pb.dataset.pb),r=tr.getBoundingClientRect(),px=(cx-r.left)/r.width*100;let b=pts[0];for(const p of pts)if(Math.abs(p[0]-px)<Math.abs(b[0]-px))b=p;const t=tr.querySelector(".pb-tip");t.hidden=false;t.innerHTML=`${b[4]}. miejsce: <b>${esc(b[2])}</b> ${esc(b[3])}${b[1]!==pb.dataset.me?`<button type="button" data-neighbor="${esc(b[1])}">Otwórz</button>`:""}`;const w=t.offsetWidth;t.style.left=Math.max(w/2,Math.min(r.width-w/2,b[0]/100*r.width))+"px";tr.querySelectorAll("i.on").forEach(e=>e.classList.remove("on"));tr.querySelector(`i[data-k="${b[1]}"]`)?.classList.add("on");};
-    det.addEventListener("pointermove",e=>{const tr=e.target.closest(".pb-track");if(tr&&e.pointerType==="mouse"&&!e.target.closest(".pb-tip"))tip(tr,e.clientX);});
-    det.addEventListener("click",e=>{const tr=e.target.closest(".pb-track");if(tr&&!e.target.closest(".pb-tip"))tip(tr,e.clientX);}); }
+  { const det=$("#gminaDetails");
+    const scrub=(tr,cx)=>{const pb=tr.closest(".posbar"),d=pbData(+pb.dataset.pbid,pb.dataset.scope);if(!d)return;const r=tr.getBoundingClientRect(),f=Math.max(0,Math.min(1,(cx-r.left)/r.width)),p=d.pts[Math.round(f*(d.n-1))];
+      const m=tr.querySelector(".pb-scrub");m.hidden=false;m.style.left=p.x+"%";
+      const info=pb.querySelector(".pb-info");info.dataset.def="";info.innerHTML=`<span class="pb-cur"><b>${p.r}.</b> ${esc(p.n)} <span>${esc(p.v)}</span></span>${p.k!==selected.k?`<button type="button" class="pb-open" data-neighbor="${esc(p.k)}">Otwórz</button>`:""}<button type="button" class="pb-x" data-pb-reset aria-label="Wróć do sąsiadów w rankingu">×</button>`;};
+    let drag=null;
+    det.addEventListener("pointerdown",e=>{const tr=e.target.closest(".pb-track");if(!tr)return;drag=tr;tr.setPointerCapture?.(e.pointerId);scrub(tr,e.clientX);});
+    det.addEventListener("pointermove",e=>{const tr=drag||(e.pointerType==="mouse"&&e.target.closest(".pb-track"));if(tr)scrub(tr,e.clientX);});
+    det.addEventListener("pointerup",()=>{drag=null;});det.addEventListener("pointercancel",()=>{drag=null;});
+    det.addEventListener("keydown",e=>{const tr=e.target.closest?.(".pb-track");if(!tr||!["ArrowLeft","ArrowRight"].includes(e.key))return;e.preventDefault();const pb=tr.closest(".posbar"),d=pbData(+pb.dataset.pbid,pb.dataset.scope),m=tr.querySelector(".pb-scrub");
+      const cur=m.hidden?d.pts.find(p=>p.k===selected.k).x:parseFloat(m.style.left),st=100/Math.max(1,d.n-1),nx=Math.max(0,Math.min(100,cur+(e.key==="ArrowRight"?st:-st))),r=tr.getBoundingClientRect();scrub(tr,r.left+nx/100*r.width);});
+    det.addEventListener("click",e=>{const x=e.target.closest("[data-pb-reset]");if(x){const pb=x.closest(".posbar");pb.innerHTML=pbInner(+pb.dataset.pbid,pb.dataset.scope);return;}const b=e.target.closest("[data-pb-scope]");if(!b)return;const pb=b.closest(".posbar");pb.dataset.scope=b.dataset.pbScope;pb.innerHTML=pbInner(+pb.dataset.pbid,b.dataset.pbScope);}); }
   $("#gminaDetails").addEventListener("click", async e=>{const b=e.target.closest("[data-refresh-gus]");if(b){b.disabled=true;b.textContent="Pobieram…";try{await loadGus(selected,true);}finally{if(b.isConnected){b.disabled=false;b.textContent="Odśwież z GUS";}}}});
   $("#gminaDetails").addEventListener("change",e=>{if(e.target.id==="dataYear"){selectedYear=e.target.value?Number(e.target.value):null;renderDetails();
     // Older years live in the per-indicator history files: load them for the indicators of this category, then redraw.
