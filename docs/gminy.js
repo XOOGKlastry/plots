@@ -218,18 +218,13 @@
       const i = dykPick.i, f = facts[i], pj = match.has(i) ? match.get(i) : photos.length ? (i % photos.length) : -1, ph = pj >= 0 ? photos[pj] : null, [sic, slab] = f.src ? srcLabel(f.src) : [];
       el.innerHTML = `<section class="dyk${ph ? "" : " dyk-noimg"}">${ph ? `<button type="button" class="dyk-ph" data-dyk-photo="${pj}" aria-label="Powiększ zdjęcie"><img src="${esc(ph.t)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>` : ""}
         <div class="dyk-b"><p class="dyk-k">${Icons.svg("sparkle")}Czy wiesz, że… <small>${i + 1}/${facts.length}</small></p><h3><span class="dyk-ic">${Icons.svg(factIcon(f))}</span>${esc(f.t)}</h3><p class="dyk-t">${esc(f.o || "")}</p>
-        <div class="dyk-acts"><button type="button" class="dyk-btn" data-dyk-next>${Icons.svg("arrow-right")}Następna</button><button type="button" class="dyk-btn dyk-all" data-dyk-all>Wszystkie ciekawostki</button><button type="button" class="dyk-btn dyk-all" data-dyk-rand>${Icons.svg("compass")}Losowa gmina</button><button type="button" class="dyk-btn dyk-sh" data-dyk-share aria-label="Udostępnij">${Icons.svg("share-network")}</button>${f.src ? `<a class="gs-src" href="${esc(f.src)}" target="_blank" rel="noopener">${Icons.svg(sic)}${esc(slab)}</a>` : ""}</div></div></section>`;
+        <div class="dyk-acts"><button type="button" class="dyk-btn" data-dyk-next>${Icons.svg("arrow-right")}Następna</button><button type="button" class="dyk-btn dyk-all" data-dyk-all>Wszystkie ciekawostki</button><button type="button" class="dyk-btn dyk-sh" data-dyk-share aria-label="Udostępnij">${Icons.svg("share-network")}</button>${f.src ? `<a class="gs-src" href="${esc(f.src)}" target="_blank" rel="noopener">${Icons.svg(sic)}${esc(slab)}</a>` : ""}</div></div></section>`;
     };
     draw(false);
     el.onclick = e => {
       if (e.target.closest("[data-dyk-next]")) { draw(true); return; }
       if (e.target.closest("[data-dyk-all]")) { changeCategory("O gminie"); $("#gminaDetails").scrollTop = 0; return; }
-      if (e.target.closest("[data-dyk-share]")) { shareFact(g, facts[dykPick.i]); return; }
-      if (e.target.closest("[data-dyk-rand]")) { // skok do losowej gminy z co najmniej trzema ciekawostkami
-        const ks = Object.keys(storyFacts.gminy).filter(k => k !== g.k && storyFacts.gminy[k].length >= 3);
-        if (ks.length) { dykPick = null; $("#gminaDetails").scrollTop = 0; select(ks[Math.floor(Math.random() * ks.length)], true).then(() => syncUrl(true)); }
-        return; }
-      const b = e.target.closest("[data-dyk-photo]"); if (b && W) W.openPhoto(photos, Number(b.dataset.dykPhoto), g.n);
+      if (e.target.closest("[data-dyk-share]")) { shareFact(g, facts[dykPick.i]); return; }      const b = e.target.closest("[data-dyk-photo]"); if (b && W) W.openPhoto(photos, Number(b.dataset.dykPhoto), g.n);
     };
   }
   async function fillStory(g) {
@@ -281,7 +276,13 @@
     const rest = pool.slice(pp).map(photo);
     if (rest.length) secs.push(["zdjecia", "Zdjęcia", "image", `<section class="gs-sec" id="gs-zdjecia"><h3 class="gs-h" style="--h:200">${Icons.svg("image")}Więcej zdjęć<small>${rest.length}</small></h3><div class="gs-more">${rest.join("")}</div></section>`]);
     // oś czasu: ciekawostki z rokiem (z tytułu, a gdy go nie ma, z treści) i prawa miejskie, od najstarszych
-    const yr = f => { const m = f.t.match(/\b(9[0-9]{2}|1[0-9]{3}|20[0-2][0-9])\b/) || (f.o || "").match(/\b(1[0-9]{3}|20[0-2][0-9])\s*(?:r\.|roku|rok\b)/) || (f.o || "").match(/\b[wW] (1[0-9]{3}|20[0-2][0-9])\b/); return m ? +m[1] : null; };
+    // tylko pewna data: bez przedziałów (1922–2018, w latach, od…do, przełom, około), a bez roku w tytule jedna data w treści
+    const RANGE = /\b\d{3,4}\s*[-–—\/]\s*\d{2,4}\b|\bw latach\b|\blat(a|ach)? \d0\.|\bod \d{3,4}\b.{0,40}\bdo \d{3,4}\b|\bprzełom|\bokoło \d|\bok\. \d|\bprzed \d{3,4}|\bpo \d{3,4}\b|\bdo \d{3,4}\b|\baż do\b|\b[XVI]+[-–][XVI]+ w/i;
+    const YR = /\b(9[0-9]{2}|1[0-9]{3}|20[0-2][0-9])\b/g;
+    const yr = f => { const t = f.t, o = f.o || "";
+      if (RANGE.test(t) || RANGE.test(o)) return null;
+      const inT = [...new Set(t.match(YR) || [])]; if (inT.length === 1) return +inT[0]; if (inT.length > 1) return null;
+      const inO = [...new Set(o.replace(/\([^)]*\)/g, " ").match(YR) || [])]; return inO.length === 1 ? +inO[0] : null; };
     const tlT = t => t.replace(/\s*[:(]?\s*(?:\b(?:z|w|od|do|roku)\s+)?\b\d{4}(?:\s*r\.)?\)?$/, "") || t;
     const tl = []; facts.forEach((f, i) => { const y = yr(f); if (y && y <= new Date().getFullYear()) tl.push([y, i, f]); });
     rights.forEach(([c, y]) => { if (y && !tl.some(t => t[0] === +y && /praw/i.test(t[2].t))) tl.push([+y, -1, { t: `Prawa miejskie: ${c}`, ic: "buildings" }]); });
