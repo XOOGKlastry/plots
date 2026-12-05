@@ -77,17 +77,21 @@
     const result=window.IndicatorModel.rank(item,peers),trend=window.IndicatorModel.trend(item);
     return {...result,trend,peers};
   }
-  /* Pasek pozycji: kreski gmin z tego województwa na skali wartości całej Polski (2.–98. percentyl), kreska mediany Polski, kropka tej gminy. */
+  /* Pasek pozycji: gminy województwa jako kropki na skali wartości całej Polski (2.–98. percentyl), romb mediany Polski,
+     ta gmina wyróżniona. Dotknięcie lub najechanie pokazuje najbliższą gminę z wartością i miejscem, klik przenosi do niej. */
   function posBar(item,a){
     const yr=p=>item.year?p.year===item.year:!p.year&&p.reference;
     const all=[],woj=[],wk=String(selected?.k||"").slice(0,2);
-    a.peers.forEach((p,i)=>{if(!p||!yr(p)||!Number.isFinite(p.value))return;all.push(p.value);if(String(data.gminy[i]?.k||"").slice(0,2)===wk)woj.push(p.value);});
-    if(all.length<30||!woj.length||!Number.isFinite(item.value))return "";
+    a.peers.forEach((p,i)=>{if(!p||!yr(p)||!Number.isFinite(p.value))return;all.push(p.value);const g=data.gminy[i];if(String(g?.k||"").slice(0,2)===wk)woj.push([p.value,g.k,g.n]);});
+    if(all.length<30||woj.length<2||!Number.isFinite(item.value))return "";
     const so=[...all].sort((x,y)=>x-y),q=f=>so[Math.min(so.length-1,Math.floor(f*(so.length-1)))],lo=q(.02),hi=q(.98);
     const x=v=>hi>lo?Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100)):50,dir=a.direction||1;
-    const wr=woj.filter(v=>(v-item.value)*dir>0).length+1;
-    const ticks=woj.map(v=>`<i style="left:${x(v).toFixed(1)}%"></i>`).join("");
-    return `<div class="posbar" role="img" aria-label="Pozycja ${wr} na ${woj.length} gmin w województwie"><span class="pb-track">${ticks}<i class="pb-med" style="left:${x(q(.5)).toFixed(1)}%" title="Mediana Polski"></i><b class="pb-dot" style="left:${x(item.value).toFixed(1)}%"></b></span><span class="pb-lab"><span>mniej</span><span><b>${wr}.</b> z ${woj.length} w województwie</span><span>więcej</span></span></div>`;
+    woj.sort((p,r)=>(r[0]-p[0])*dir);
+    const bins=new Map(),pts=woj.map(([v,k,n],r)=>{const px=x(v),b=Math.round(px/2.5),h=bins.get(b)||0;bins.set(b,h+1);return {px,h,k,n,v,r:r+1};});
+    const me=pts.find(p=>p.k===selected.k),fv=v=>model.formatValue({...item,value:v},false)+(item.unit?" "+item.unit:"");
+    const dots=pts.filter(p=>p!==me).map(p=>`<i data-k="${p.k}" style="left:${p.px.toFixed(1)}%;bottom:${4+Math.min(p.h,5)*7}px"></i>`).join("");
+    const json=esc(JSON.stringify(pts.map(p=>[+p.px.toFixed(1),p.k,p.n,fv(p.v),p.r])));
+    return `<div class="posbar" data-pb="${json}" data-me="${esc(selected.k)}"><div class="pb-head"><span><b>${me?.r??"?"}.</b> miejsce z ${woj.length} w województwie</span></div><div class="pb-track" tabindex="0" aria-label="Rozkład gmin województwa, dotknij, by zobaczyć gminę">${dots}<em class="pb-med" style="left:${x(q(.5)).toFixed(1)}%" title="Mediana Polski"></em><b class="pb-me" style="left:${(me?.px??x(item.value)).toFixed(1)}%"></b><span class="pb-tip" hidden></span></div><div class="pb-lab"><span>${esc(fv(lo))}</span><span class="pb-mlab">◆ mediana Polski</span><span>${esc(fv(hi))}</span></div></div>`;
   }
   function metricCard(item) {
     const a=assessment(item);
@@ -402,6 +406,9 @@
   $("#gminaDetails").addEventListener("input", (e) => { if (e.target.id === "indSearch") { indQuery = e.target.value; runIndicatorSearch(indQuery); } });
   $("#gminaDetails").addEventListener("click", (e) => { const more=e.target.closest("[data-wiki-more]");if(more){const open=more.getAttribute("aria-expanded")!=="true";more.setAttribute("aria-expanded",open);more.textContent=open?"Zwiń":"Czytaj dalej";more.closest(".wiki-card").classList.toggle("open",open);} });
   $("#gminaDetails").addEventListener("click", (e) => { if (e.target.closest("[data-gmina-report]")) window.GminaReport?.open(); if (e.target.closest("[data-gmina-map]")) { dialog.close(); select(selected.k, true); } const n=e.target.closest("[data-neighbor]"); if (n) { select(n.dataset.neighbor, false).then(()=>{$("#gminaDetails").scrollTop=0;}); } });
+  { const det=$("#gminaDetails"),tip=(tr,cx)=>{const pb=tr.closest(".posbar"),pts=JSON.parse(pb.dataset.pb),r=tr.getBoundingClientRect(),px=(cx-r.left)/r.width*100;let b=pts[0];for(const p of pts)if(Math.abs(p[0]-px)<Math.abs(b[0]-px))b=p;const t=tr.querySelector(".pb-tip");t.hidden=false;t.innerHTML=`<b>${esc(b[2])}</b> ${esc(b[3])} · ${b[4]}. w woj.${b[1]!==pb.dataset.me?`<button type="button" data-neighbor="${esc(b[1])}">Otwórz</button>`:""}`;const w=t.offsetWidth;t.style.left=Math.max(w/2,Math.min(r.width-w/2,b[0]/100*r.width))+"px";tr.querySelectorAll("i.on").forEach(e=>e.classList.remove("on"));tr.querySelector(`i[data-k="${b[1]}"]`)?.classList.add("on");};
+    det.addEventListener("pointermove",e=>{const tr=e.target.closest(".pb-track");if(tr&&e.pointerType==="mouse"&&!e.target.closest(".pb-tip"))tip(tr,e.clientX);});
+    det.addEventListener("click",e=>{const tr=e.target.closest(".pb-track");if(tr&&!e.target.closest(".pb-tip"))tip(tr,e.clientX);}); }
   $("#gminaDetails").addEventListener("click", async e=>{const b=e.target.closest("[data-refresh-gus]");if(b){b.disabled=true;b.textContent="Pobieram…";try{await loadGus(selected,true);}finally{if(b.isConnected){b.disabled=false;b.textContent="Odśwież z GUS";}}}});
   $("#gminaDetails").addEventListener("change",e=>{if(e.target.id==="dataYear"){selectedYear=e.target.value?Number(e.target.value):null;renderDetails();
     // Older years live in the per-indicator history files: load them for the indicators of this category, then redraw.
