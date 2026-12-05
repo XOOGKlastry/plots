@@ -83,7 +83,7 @@
   }
   function rows(items) {return `<div class="indicator-grid">${items.map(metricCard).join('')}</div>`;}
   // keep: background refresh (e.g. GUS data arriving) keeps the scroll position and the expanded Wikipedia text.
-  let storyFacts = null, oldNames = null, gNames = null;
+  let storyFacts = null, oldNames = null, gNames = null, gRek = null;
   /* O gminie: ciekawostki (data/gmina-fakty.json) przeplatane zdjęciami z Wikimedia Commons. */
   /* O gminie: okładka ze zdjęciem, prawa miejskie, skróty do działów, ciekawostki pogrupowane tematycznie ze zdjęciami pomiędzy,
      nazwy miejscowości, artykuł z Wikipedii. Karty pojawiają się przy przewijaniu. */
@@ -102,6 +102,7 @@
     const W = window.GminaWiki, J = u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}));
     if (storyFacts === null) storyFacts = await J("data/gmina-fakty.json");
     if (gNames === null) gNames = await J("data/nazwy-gmin.json");
+    if (gRek === null) gRek = await J("data/rekordy-gmin.json");
     if (oldNames === null) oldNames = await J("data/dawne-nazwy.json");
     if (cityRights === null) cityRights = await J("data/prawa-miejskie.json");
     const [photos, wiki] = W ? await Promise.all([W.loadPhotos(g.k).catch(() => []), W.load(g.k).catch(() => null)]) : [[], null];
@@ -141,6 +142,10 @@
     const dn = (oldNames?.de?.[g.k] || []).concat(oldNames?.gminy?.[g.k] || []);
     if (dn.length) names.push(`<article class="gs-fact gs-old gs-rv" style="--h:35"><span class="gs-ic">${Icons.svg("clock-counter-clockwise")}</span><div><h3>Kiedyś nazywały się inaczej</h3><ul>${dn.map(([a, o]) => `<li><s>${esc(o)}</s> <span>dziś</span> <b>${esc(a)}</b></li>`).join("")}</ul><a class="gs-src" href="https://www.gov.pl/web/gugik/panstwowy-rejestr-nazw-geograficznych" target="_blank" rel="noopener">${Icons.svg("link")}Państwowy Rejestr Nazw Geograficznych</a>${oldNames?.de?.[g.k] ? ` <a class="gs-src" href="https://www.wikidata.org" target="_blank" rel="noopener">${Icons.svg("link")}nazwy niemieckie: Wikidata</a>` : ""}</div></article>`);
     if (names.length) secs.push(["nazwy", "Nazwy", "map-pin", `<section class="gs-sec" id="gs-nazwy"><h3 class="gs-h" style="--h:250">${Icons.svg("map-pin")}Nazwy miejscowości</h3><div class="gs-flow">${names.join("")}</div></section>`]);
+    const rk = gRek?.gminy?.[g.k];
+    if (rk?.length) { const pl = rk.filter(r => r[3] === "Polska").sort((a, b) => a[4] - b[4]), wj = rk.filter(r => r[3] !== "Polska");
+      const li = [...pl.map(([t, v, y, , m]) => `<li><b>${m === 1 ? esc(t[0].toUpperCase() + t.slice(1)) + " w Polsce" : m + ". miejsce w Polsce: " + esc(t)}</b>: ${esc(v)} <small>(${y})</small></li>`), ...wj.map(([t, v, y]) => `<li><b>${esc(t[0].toUpperCase() + t.slice(1))} w województwie</b>: ${esc(v)} <small>(${y})</small></li>`)];
+      secs.push(["rekordy", "Rekordy", "chart-bar", `<section class="gs-sec" id="gs-rekordy"><h3 class="gs-h" style="--h:45">${Icons.svg("chart-bar")}Rekordy<small>${rk.length}</small></h3><div class="gs-flow"><article class="gs-fact gs-old gs-rv" style="--h:45"><span class="gs-ic">${Icons.svg("chart-bar")}</span><div><h3>Gmina na tle Polski i województwa</h3><ul class="gs-names">${li.join("")}</ul><a class="gs-src" href="https://bdl.stat.gov.pl/" target="_blank" rel="noopener noreferrer">GUS Bank Danych Lokalnych</a></div></article></div></section>`]); }
     if (W && wiki) secs.push(["wiki", "Wikipedia", "book-open", `<section class="gs-sec gs-rv" id="gs-wiki">${W.render(wiki, g.n).replace(/<h2>[\s\S]*?<\/h2>/, `<h3 class="gs-h" style="--h:220">${Icons.svg("book-open")}Z Wikipedii</h3>`)}</section>`]);
     const rest = photos.slice(pi).map((_, j) => photo(pi + j));
     if (rest.length) secs.push(["zdjecia", "Zdjęcia", "image", `<section class="gs-sec" id="gs-zdjecia"><h3 class="gs-h" style="--h:200">${Icons.svg("image")}Więcej zdjęć<small>${rest.length}</small></h3><div class="gs-more">${rest.join("")}</div></section>`]);
