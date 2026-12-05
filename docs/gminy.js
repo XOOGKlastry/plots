@@ -204,7 +204,7 @@
     else navigator.clipboard?.writeText(text + "\n" + url.href).then(() => app.toast("Skopiowano ciekawostkę z linkiem"), () => app.toast("Nie udało się skopiować"));
   }
   /* Przegląd: „Czy wiesz, że…” z losową ciekawostką gminy, ze zdjęciem i przejściem do wszystkich. */
-  let dykPick = null;
+  let dykPick = null, storyFocus = null; // storyFocus: numer ciekawostki do pokazania po wejściu z „W okolicy”
   async function fillDyk(g) {
     const W = window.GminaWiki, J = u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}));
     if (storyFacts === null) storyFacts = await J("data/gmina-fakty.json");
@@ -233,7 +233,7 @@
     if (gNames === null) gNames = await J("data/nazwy-gmin.json");
     if (oldNames === null) oldNames = await J("data/dawne-nazwy.json");
     if (cityRights === null) cityRights = await J("data/prawa-miejskie.json");
-    const [gal, wiki] = W ? await Promise.all([W.loadPhotos(g.k).catch(() => []), W.load(g.k).catch(() => null)]) : [[], null];
+    const [gal, wiki, nks] = W ? await Promise.all([W.loadPhotos(g.k).catch(() => []), W.load(g.k).catch(() => null), W.neighbours ? W.neighbours(g.k).catch(() => []) : []]) : [[], null, []];
     const el = $("#gminaStory"); if (!el || selected !== g || category !== "O gminie") return;
     const facts = storyFacts?.gminy?.[g.k] || [], cap = p => p.c || p.f.replace(/\.[^.]+$/, "").replace(/_/g, " ");
     const wikiTitle = u => { try { const a = new URL(u); return a.hostname.endsWith("wikipedia.org") ? decodeURIComponent(a.pathname.split("/").pop()).replace(/_/g, " ") : a.hostname.replace(/^www\./, ""); } catch { return "Wikipedia"; } };
@@ -275,6 +275,13 @@
     if (W && wiki) secs.push(["wiki", "Wikipedia", "book-open", `<section class="gs-sec gs-rv" id="gs-wiki">${W.render(wiki, g.n).replace(/<h2>[\s\S]*?<\/h2>/, `<h3 class="gs-h" style="--h:220">${Icons.svg("book-open")}Z Wikipedii</h3>`)}</section>`]);
     const rest = pool.slice(pp).map(photo);
     if (rest.length) secs.push(["zdjecia", "Zdjęcia", "image", `<section class="gs-sec" id="gs-zdjecia"><h3 class="gs-h" style="--h:200">${Icons.svg("image")}Więcej zdjęć<small>${rest.length}</small></h3><div class="gs-more">${rest.join("")}</div></section>`]);
+    // W okolicy: po jednej ciekawostce z sąsiednich gmin; najpierw ze zdjęciem dobranym ręcznie, potem ręczne, na końcu automatyczne
+    const rank = f => f.img ? 0 : !f.auto ? 1 : f.auto === 2 ? 2 : 3;
+    const near = (nks || []).map(k => { const L = storyFacts?.gminy?.[k] || [], gx = data.gminy.find(x => x.k === k); if (!L.length || !gx) return null;
+      const i = L.reduce((b, f, j) => rank(f) < rank(L[b]) ? j : b, 0); return { k, n: gx.n, f: L[i], i }; })
+      .filter(Boolean).sort((a, b) => rank(a.f) - rank(b.f) || a.n.localeCompare(b.n, "pl")).slice(0, 6);
+    if (near.length) secs.push(["okolica", "W okolicy", "compass", `<section class="gs-sec" id="gs-okolica"><h3 class="gs-h" style="--h:160">${Icons.svg("compass")}W okolicy<small>${near.length}</small></h3><div class="gs-near-list">${near.map(({ k, n, f, i }) =>
+      `<button type="button" class="gs-near" data-near="${esc(k)}" data-near-f="${i}"><span class="gs-near-ph">${f.img?.t ? `<img src="${esc(f.img.t)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : Icons.svg(factIcon(f))}</span><span class="gs-near-b"><small>${esc(n)}</small><b>${esc(f.t)}</b><span>${esc(f.o || "")}</span></span></button>`).join("")}</div></section>`]);
     // oś czasu: ciekawostki z rokiem (z tytułu, a gdy go nie ma, z treści) i prawa miejskie, od najstarszych
     // tylko pewna data: bez przedziałów (1922–2018, w latach, od…do, przełom, około), a bez roku w tytule jedna data w treści
     const RANGE = /\b\d{3,4}\s*[-–—\/]\s*\d{2,4}\b|\bw latach\b|\blat(a|ach)? \d0\.|\bod \d{3,4}\b.{0,40}\bdo \d{3,4}\b|\bprzełom|\bokoło \d|\bok\. \d|\bprzed \d{3,4}|\bpo \d{3,4}\b|\bdo \d{3,4}\b|\baż do\b|\b[XVI]+[-–][XVI]+ w/i;
@@ -294,6 +301,7 @@
     const smooth = () => matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth";
     const show = x => { x?.classList.add("in"); x?.querySelectorAll(".gs-rv").forEach(y => y.classList.add("in")); return x; }; // bez pustych miejsc po skoku
     el.onclick = e => { const go = e.target.closest("[data-gs-go]"); if (go) { show(el.querySelector("#gs-" + go.dataset.gsGo))?.scrollIntoView({ behavior: smooth(), block: "start" }); return; }
+      const nr = e.target.closest("[data-near]"); if (nr) { storyFocus = { k: nr.dataset.near, i: Number(nr.dataset.nearF), until: Date.now() + 5000 }; pendingTab = "o-gminie"; $("#gminaDetails").scrollTop = 0; select(nr.dataset.near, false); return; }
       const tf = e.target.closest("[data-gs-fact]"); if (tf) { const a = show(el.querySelector("#gs-f" + tf.dataset.gsFact)); if (a) { a.scrollIntoView({ behavior: smooth(), block: "center" }); a.classList.remove("gs-flash"); void a.offsetWidth; a.classList.add("gs-flash"); } return; }
       const sh = e.target.closest("[data-gs-share]"); if (sh) { shareFact(g, facts[Number(sh.dataset.gsShare)]); return; }
       const b = e.target.closest("[data-photo]"); if (b && W) W.openPhoto(photos, Number(b.dataset.photo), g.n); };
@@ -301,6 +309,13 @@
     const rv = el.querySelectorAll(".gs-rv");
     if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion:reduce)").matches) rv.forEach(x => x.classList.add("in"));
     else { const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { root: $("#gminaDetails"), threshold: .08 }); rv.forEach(x => io.observe(x)); }
+    // W okolicy: karty bez zdjęcia ciekawostki dostają pierwsze zdjęcie z galerii sąsiedniej gminy
+    el.querySelectorAll(".gs-near").forEach(b => { if (b.querySelector("img") || !W) return;
+      W.loadPhotos(b.dataset.near).then(ps => { const p = ps?.[0]; if (!p?.t || !b.isConnected) return; const im = new Image(); im.alt = ""; im.referrerPolicy = "no-referrer"; im.loading = "lazy"; im.src = p.t; b.querySelector(".gs-near-ph").append(im); }).catch(() => {}); });
+    // wejście z „W okolicy” innej gminy: przewiń do wybranej ciekawostki i ją podświetl
+    // (panel bywa rysowany drugi raz po wczytaniu danych GUS, dlatego cel obowiązuje przez kilka sekund)
+    if (storyFocus?.k === g.k && Date.now() < storyFocus.until) { const a = show(el.querySelector("#gs-f" + storyFocus.i));
+      if (a) setTimeout(() => { if (!a.isConnected) return; a.scrollIntoView({ behavior: smooth(), block: "center" }); a.classList.remove("gs-flash"); void a.offsetWidth; a.classList.add("gs-flash"); }, 250); }
     // pasek działów podświetla dział, który jest właśnie na ekranie
     const navEl = el.querySelector(".gs-nav");
     if (navEl && "IntersectionObserver" in window) {
