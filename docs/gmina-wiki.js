@@ -263,7 +263,7 @@
     box._show = i => {
       const list = box._photos; box._i = (i + list.length) % list.length; const p = list[box._i];
       box.querySelector("img").src = safeUrl(large(p.t)) || ""; box.querySelector("img").alt = `${box._name} – ${p.f.replace(/\.[^.]+$/, "")}`;
-      box.querySelector("figcaption").innerHTML = `${esc(p.f.replace(/\.[^.]+$/, "").replace(/_/g, " "))}<br><span>${esc(p.a || "autor nieznany")} · ${esc(p.l || "licencja w opisie")} · <a href="${esc(safeUrl(p.u) || "#")}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · ${box._i + 1}/${list.length}</span>`;
+      box.querySelector("figcaption").innerHTML = `${esc(p.c || p.f.replace(/\.[^.]+$/, "").replace(/_/g, " "))}<br><span>${esc(p.a || "autor nieznany")} · ${esc(p.l || "licencja w opisie")} · <a href="${esc(safeUrl(p.u) || "#")}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · ${box._i + 1}/${list.length}</span>`;
     };
     box._photos = photos; box._name = name; box._show(index);
     if (!box.open) box.showModal();

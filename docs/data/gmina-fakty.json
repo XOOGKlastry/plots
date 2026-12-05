@@ -13,7 +13,16 @@
     "ic": "bus",
     "t": "Jeżdżą tu trolejbusy",
     "o": "Tychy są jednym z zaledwie trzech miast w Polsce z trolejbusami, obok Gdyni i Lublina.",
-    "src": "https://pl.wikipedia.org/wiki/Trolejbusy_w_Tychach"
+    "src": "https://pl.wikipedia.org/wiki/Trolejbusy_w_Tychach",
+    "img": {
+     "f": "MOs810 WG 23 2016 (Zaglebiowskie Zakamarki) (Tychy Trolejbus) (Pilsudskiego).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/MOs810_WG_23_2016_%28Zaglebiowskie_Zakamarki%29_%28Tychy_Trolejbus%29_%28Pilsudskiego%29.jpg/960px-MOs810_WG_23_2016_%28Zaglebiowskie_Zakamarki%29_%28Tychy_Trolejbus%29_%28Pilsudskiego%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:MOs810_WG_23_2016_(Zaglebiowskie_Zakamarki)_(Tychy_Trolejbus)_(Pilsudskiego).jpg",
+     "a": "MOs810",
+     "l": "CC BY-SA 4.0",
+     "r": 1.41,
+     "c": "Trolejbus na ulicy Piłsudskiego w Tychach"
+    }
    },
    {
     "ic": "speaker-high",
@@ -617,7 +626,16 @@
     "ic": "buildings",
     "t": "Spodek",
     "o": "Hala Spodek otwarta w 1971 roku zawdzięcza nazwę kształtowi przypominającemu latający spodek z powieści science fiction.",
-    "src": "https://pl.wikipedia.org/wiki/Spodek_(hala_widowiskowa)"
+    "src": "https://pl.wikipedia.org/wiki/Spodek_(hala_widowiskowa)",
+    "img": {
+     "f": "Katowice Spodek E aerial 2026.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Katowice_Spodek_E_aerial_2026.jpg/960px-Katowice_Spodek_E_aerial_2026.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Katowice_Spodek_E_aerial_2026.jpg",
+     "a": "Adrian Tync",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Spodek z lotu ptaka"
+    }
    },
    {
     "ic": "speaker-high",
@@ -704,7 +722,16 @@
     "t": "Spodek z 1971 r.",
     "o": "Hala widowiskowo-sportowa Spodek, zaprojektowana przez Macieja Gintowta i Macieja Krasińskiego, została oddana do użytku 9 maja 1971 r. i stała się jednym z symboli miasta.",
     "kat": "zabytki",
-    "src": "https://pl.wikipedia.org/wiki/Katowice#Architektura_i_urbanistyka"
+    "src": "https://pl.wikipedia.org/wiki/Katowice#Architektura_i_urbanistyka",
+    "img": {
+     "f": "Katowice - Spodek by night.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Katowice_-_Spodek_by_night.jpg/960px-Katowice_-_Spodek_by_night.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Katowice_-_Spodek_by_night.jpg",
+     "a": "Lestat (Jan Mehlich)",
+     "l": "CC BY-SA 3.0",
+     "r": 1.49,
+     "c": "Spodek nocą"
+    }
    },
    {
     "ic": "factory",
@@ -1723,7 +1750,16 @@
     "ic": "bus",
     "t": "Trolejbusy",
     "o": "Po Lublinie kursują trolejbusy, a sieć trakcyjna ma ok. 76 km długości.",
-    "src": "https://pl.wikipedia.org/wiki/Trolejbusy_w_Lublinie"
+    "src": "https://pl.wikipedia.org/wiki/Trolejbusy_w_Lublinie",
+    "img": {
+     "f": "Solaris Trollino 18AC 3933, trolleybus line 153, Lublin, 2014.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Solaris_Trollino_18AC_3933%2C_trolleybus_line_153%2C_Lublin%2C_2014.jpg/960px-Solaris_Trollino_18AC_3933%2C_trolleybus_line_153%2C_Lublin%2C_2014.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Solaris_Trollino_18AC_3933,_trolleybus_line_153,_Lublin,_2014.jpg",
+     "a": "ZTM w Lublinie",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Trolejbus linii 153 w Lublinie"
+    }
    },
    {
     "ic": "church",
@@ -21082,7 +21118,16 @@
     "ic": "film-strip",
     "t": "Tu powstał Miś Uszatek",
     "o": "W tuszyńskim studiu Se-ma-for kręcono zdjęcia do lalkowych seriali „Miś Uszatek”, „Przygody Misia Colargola” i „Mały pingwin Pik-Pok”.",
-    "src": "https://pl.wikipedia.org/wiki/Tuszyn"
+    "src": "https://pl.wikipedia.org/wiki/Tuszyn",
+    "img": {
+     "f": "Muzeum dobranocek w rzeszowie 7.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Muzeum_dobranocek_w_rzeszowie_7.jpg/960px-Muzeum_dobranocek_w_rzeszowie_7.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Muzeum_dobranocek_w_rzeszowie_7.jpg",
+     "a": "Przemysław Woźnica",
+     "l": "CC BY-SA 3.0",
+     "r": 1.5,
+     "c": "Scenografia z planu „Misia Uszatka”"
+    }
    },
    {
     "ic": "sparkle",
@@ -23263,7 +23308,16 @@
     "ic": "film-slate",
     "t": "Tu kręcono Samych swoich",
     "o": "W Kruplinie w 1966 r. nakręcono sceny do filmu Sami swoi; filmowa wieś nazywała się Krużewniki.",
-    "src": "https://pl.wikipedia.org/wiki/Nowa_Brzeźnica_(gmina)"
+    "src": "https://pl.wikipedia.org/wiki/Nowa_Brzeźnica_(gmina)",
+    "img": {
+     "f": "POL Wacław Kowalski Władysław Hańcza.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/POL_Wac%C5%82aw_Kowalski_W%C5%82adys%C5%82aw_Ha%C5%84cza.jpg/960px-POL_Wac%C5%82aw_Kowalski_W%C5%82adys%C5%82aw_Ha%C5%84cza.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:POL_Wac%C5%82aw_Kowalski_W%C5%82adys%C5%82aw_Ha%C5%84cza.jpg",
+     "a": "Hubert Śmietanka",
+     "l": "CC BY 2.5",
+     "r": 1.33,
+     "c": "Płaskorzeźba Kargula i Pawlaka (Władysław Hańcza i Wacław Kowalski) przy kinie Praha w Warszawie"
+    }
    },
    {
     "ic": "book-open",
@@ -29714,7 +29768,16 @@
     "ic": "film-strip",
     "t": "Miasteczko z „Samych swoich”",
     "o": "Lubomierz jest znany z miasteczkowych scen filmu „Sami swoi”, działa tu Muzeum Kargula i Pawlaka oraz Festiwal Filmów Komediowych.",
-    "src": "https://pl.wikipedia.org/wiki/Lubomierz"
+    "src": "https://pl.wikipedia.org/wiki/Lubomierz",
+    "img": {
+     "f": "Lubomierz, Muzeum Kargula i Pawlaka, fasada.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Lubomierz%2C_Muzeum_Kargula_i_Pawlaka%2C_fasada.jpg/960px-Lubomierz%2C_Muzeum_Kargula_i_Pawlaka%2C_fasada.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Lubomierz,_Muzeum_Kargula_i_Pawlaka,_fasada.jpg",
+     "a": "PiotrMig",
+     "l": "CC0",
+     "r": 1.33,
+     "c": "Muzeum Kargula i Pawlaka w Lubomierzu"
+    }
    },
    {
     "ic": "book-open",
@@ -41838,7 +41901,16 @@
     "t": "Tramwaj konny do Rudki",
     "o": "Drewniany tramwaj konny kursował ze stacji Mrozy do sanatorium w Rudce w latach 1908–1967; był jednym z dwóch takich pojazdów w Europie. Odbudowę rozpoczęto w 2011 r.",
     "kat": "transport",
-    "src": "https://pl.wikipedia.org/wiki/Mrozy#Wąskotorowy_tramwaj_konny"
+    "src": "https://pl.wikipedia.org/wiki/Mrozy#Wąskotorowy_tramwaj_konny",
+    "img": {
+     "f": "2024 tramwaj konny Mrozy – Rudka, stacja Mrozy Stadion, wagon.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/2024_tramwaj_konny_Mrozy_%E2%80%93_Rudka%2C_stacja_Mrozy_Stadion%2C_wagon.jpg/960px-2024_tramwaj_konny_Mrozy_%E2%80%93_Rudka%2C_stacja_Mrozy_Stadion%2C_wagon.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:2024_tramwaj_konny_Mrozy_%E2%80%93_Rudka,_stacja_Mrozy_Stadion,_wagon.jpg",
+     "a": "Bartosz Nadolski",
+     "l": "CC0",
+     "r": 1.33,
+     "c": "Wagon tramwaju konnego Mrozy – Rudka, 2024"
+    }
    },
    {
     "ic": "train",
@@ -43202,14 +43274,32 @@
     "t": "Wielka ucieczka ze Stalagu Luft III",
     "o": "W nocy z 24 na 25 marca 1944 roku z żagańskiego obozu jenieckiego Stalag Luft III uciekło tunelem 76 alianckich lotników. Wydarzenie doczekało się filmu z Steve'em McQueenem z 1963 roku.",
     "src": "https://pl.wikipedia.org/wiki/Żagań",
-    "kat": "historia"
+    "kat": "historia",
+    "img": {
+     "f": "Model Stalag Luft III.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Model_Stalag_Luft_III.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Model_Stalag_Luft_III.jpg",
+     "a": "This image was improved or created by the Wikigraphists of the Graphic Lab (fr).",
+     "l": "CC BY-SA 3.0",
+     "r": 1.13,
+     "c": "Model obozu Stalag Luft III, odtworzonego na potrzeby filmu „Wielka ucieczka”"
+    }
    },
    {
     "ic": "film-slate",
     "t": "Plan Czterech pancernych",
     "o": "W 1965 roku Żagań i okoliczne poligony posłużyły jako plan filmowy serialu Czterej pancerni i pies oraz filmu Potem nastąpi cisza.",
     "src": "https://pl.wikipedia.org/wiki/Żagań",
-    "kat": "kultura"
+    "kat": "kultura",
+    "img": {
+     "f": "Rudy 102 RB1.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Rudy_102_RB1.JPG/960px-Rudy_102_RB1.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Rudy_102_RB1.JPG",
+     "a": "Radomil",
+     "l": "CC BY-SA 3.0",
+     "r": 1.33,
+     "c": "Czołg T-34 „Rudy 102” z serialu „Czterej pancerni i pies”"
+    }
    },
    {
     "ic": "lightning",
@@ -48103,7 +48193,16 @@
     "t": "Kamienie z nieba w 1868 roku",
     "o": "30 stycznia 1868 roku w okolicy Pułtuska spadł meteoryt. Jego największe okazy trafiły do British Museum w Londynie i Muzeum Ziemi PAN w Warszawie.",
     "src": "https://pl.wikipedia.org/wiki/Pułtusk",
-    "kat": "natura"
+    "kat": "natura",
+    "img": {
+     "f": "Meteoryt Pułtusk 1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Meteoryt_Pu%C5%82tusk_1.jpg/960px-Meteoryt_Pu%C5%82tusk_1.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Meteoryt_Pu%C5%82tusk_1.jpg",
+     "a": "Koefbac",
+     "l": "Public domain",
+     "r": 1.33,
+     "c": "Okaz meteorytu Pułtusk"
+    }
    },
    {
     "ic": "sparkle",
@@ -52051,7 +52150,16 @@
     "t": "Meteoryt z Pułtuska spadł tutaj",
     "o": "W okolicach Rzewnia spadły największe okazy meteorytu Pułtuskiego.",
     "src": "https://pl.wikipedia.org/wiki/Rzewnie",
-    "kat": "natura"
+    "kat": "natura",
+    "img": {
+     "f": "Pultusk meteorite - Museum of Technology in Warsaw.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Pultusk_meteorite_-_Museum_of_Technology_in_Warsaw.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Pultusk_meteorite_-_Museum_of_Technology_in_Warsaw.jpg",
+     "a": "Meteoryt_Pułtusk_wystawa_2010.jpg: Wikipek\nderivative work: Basilicofresco (msg)",
+     "l": "Public domain",
+     "r": 1.1,
+     "c": "Meteoryt Pułtusk w Muzeum Techniki w Warszawie"
+    }
    }
   ],
   "1406083": [
@@ -53228,7 +53336,16 @@
     "t": "Wajda kręcił „Katyń” na moście na Bugu",
     "o": "W 2006 roku na moście kolejowym na Bugu w Wyszkowie Andrzej Wajda nakręcił początkowe sceny filmu „Katyń”.",
     "src": "https://pl.wikipedia.org/wiki/Wyszków",
-    "kat": "kultura"
+    "kat": "kultura",
+    "img": {
+     "f": "Wyszkow most kolejowy.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Wyszkow_most_kolejowy.JPG/960px-Wyszkow_most_kolejowy.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Wyszkow_most_kolejowy.JPG",
+     "a": "Brzeszczot brzeszczot gmail com",
+     "l": "CC BY 2.5",
+     "r": 1.42,
+     "c": "Most kolejowy na Bugu w Wyszkowie"
+    }
    },
    {
     "ic": "castle-turret",
@@ -57861,7 +57978,16 @@
     "t": "Leśna scena nad morzem",
     "o": "Opera Leśna powstała w 1909 roku. W latach 20. i 30. odbywał się tu festiwal wagnerowski wzorowany na Bayreuth, a od 1961 roku konkursy piosenki Sopot Festival.",
     "src": "https://pl.wikipedia.org/wiki/Opera_Leśna",
-    "kat": "kultura"
+    "kat": "kultura",
+    "img": {
+     "f": "Sopot - Opera Leśna (3).JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Sopot_-_Opera_Le%C5%9Bna_%283%29.JPG/960px-Sopot_-_Opera_Le%C5%9Bna_%283%29.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Sopot_-_Opera_Le%C5%9Bna_(3).JPG",
+     "a": "Gdaniec",
+     "l": "CC BY 3.0",
+     "r": 1.33,
+     "c": "Opera Leśna w Sopocie"
+    }
    },
    {
     "ic": "house",
@@ -57891,14 +58017,32 @@
     "t": "Dar Pomorza dookoła świata",
     "o": "Żaglowiec Dar Pomorza jako pierwszy statek polskiej bandery handlowej opłynął dookoła świat. Od 1982 roku jest statkiem-muzeum zacumowanym w Gdyni.",
     "src": "https://pl.wikipedia.org/wiki/Dar_Pomorza",
-    "kat": "historia"
+    "kat": "historia",
+    "img": {
+     "f": "Dar Pomorza, Gdynia 2018.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Dar_Pomorza%2C_Gdynia_2018.jpg/960px-Dar_Pomorza%2C_Gdynia_2018.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Dar_Pomorza,_Gdynia_2018.jpg",
+     "a": "Maximilianvegas",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Dar Pomorza w porcie w Gdyni"
+    }
    },
    {
     "ic": "tram",
     "t": "Trolejbusy nad Bałtykiem",
     "o": "Gdynia jest jednym z trzech polskich miast z rozbudowaną siecią trolejbusową. Linie mają blisko 60 km, a najnowsze pojazdy mogą przejechać ok. 50 km bez sieci.",
     "src": "https://pl.wikipedia.org/wiki/Gdynia",
-    "kat": "transport"
+    "kat": "transport",
+    "img": {
+     "f": "Gdynia trolejbus 3252.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Gdynia_trolejbus_3252.jpg/960px-Gdynia_trolejbus_3252.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Gdynia_trolejbus_3252.jpg",
+     "a": "Andrzej Otrębski",
+     "l": "CC BY-SA 4.0",
+     "r": 1.18,
+     "c": "Trolejbus Solaris Trollino w Gdyni"
+    }
    },
    {
     "ic": "map-pin",
@@ -58127,7 +58271,16 @@
     "t": "Żuławska Kolej Dojazdowa",
     "o": "Ze Stegny kursują wąskotorowe pociągi z odkrytymi wagonami do Nowego Dworu Gdańskiego, Sztutowa i Mikoszewa.",
     "src": "https://pl.wikipedia.org/wiki/Stegna_(województwo_pomorskie)",
-    "kat": "transport"
+    "kat": "transport",
+    "img": {
+     "f": "Stegna Gdańska 01.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Stegna_Gda%C5%84ska_01.jpg/960px-Stegna_Gda%C5%84ska_01.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Stegna_Gda%C5%84ska_01.jpg",
+     "a": "Karol Szapsza",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Pociąg Żuławskiej Kolei Dojazdowej w Stegnie"
+    }
    },
    {
     "ic": "coins",
@@ -59090,7 +59243,16 @@
     "t": "Trolejbusy z Kapeny miały jechać do Ustki",
     "o": "W 1985 roku Słupsk uruchomił trolejbusy, a część wozów zbudowano w lokalnej Kapenie. Sieć miała połączyć Słupsk z Ustką, ale komunikacja działała 14 lat.",
     "src": "https://pl.wikipedia.org/wiki/Słupsk",
-    "kat": "transport"
+    "kat": "transport",
+    "img": {
+     "f": "Jelcz PR110E 627, trolleybus line A, Słupsk, 1999.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Jelcz_PR110E_627%2C_trolleybus_line_A%2C_S%C5%82upsk%2C_1999.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Jelcz_PR110E_627,_trolleybus_line_A,_S%C5%82upsk,_1999.jpg",
+     "a": "Michał P.",
+     "l": "CC BY-SA 3.0",
+     "r": 1.46,
+     "c": "Trolejbus Jelcz PR110E w Słupsku, 1999"
+    }
    },
    {
     "ic": "drop",
@@ -63390,7 +63552,16 @@
     "t": "Rodzinne miasto Koziołka Matołka",
     "o": "Pacanów zawdzięcza sławę Koziołkowi Matołkowi z książek Makuszyńskiego i Walentynowicza. Działa tu Europejskie Centrum Bajki im. Koziołka Matołka.",
     "src": "https://pl.wikipedia.org/wiki/Pacanów",
-    "kat": "kultura"
+    "kat": "kultura",
+    "img": {
+     "f": "Pacanów pomnik koziołka.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Pacan%C3%B3w_pomnik_kozio%C5%82ka.JPG/960px-Pacan%C3%B3w_pomnik_kozio%C5%82ka.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Pacan%C3%B3w_pomnik_kozio%C5%82ka.JPG",
+     "a": "No machine-readable author provided. Piotrus assumed (based on copyright claims)",
+     "l": "CC BY-SA 3.0",
+     "r": 0.75,
+     "c": "Pomnik Koziołka Matołka w Pacanowie"
+    }
    },
    {
     "ic": "sparkle",
@@ -63675,7 +63846,16 @@
     "t": "Tu kręcą Ojca Mateusza",
     "o": "Na Starym Mieście w Sandomierzu kręcony jest serial „Ojciec Mateusz” z Arturem Żmijewskim. W mieście działa nawet muzeum figur woskowych z serialowymi bohaterami.",
     "src": "https://pl.wikipedia.org/wiki/Sandomierz",
-    "kat": "kultura"
+    "kat": "kultura",
+    "img": {
+     "f": "Sandomierz, Ojciec Mateusz.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Sandomierz%2C_Ojciec_Mateusz.jpg/960px-Sandomierz%2C_Ojciec_Mateusz.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Sandomierz,_Ojciec_Mateusz.jpg",
+     "a": "Pawel Rosiak",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Plan zdjęciowy serialu „Ojciec Mateusz” w Sandomierzu"
+    }
    },
    {
     "ic": "books",
@@ -64370,7 +64550,16 @@
     "t": "Kolejka wąskotorowa w ruchu",
     "o": "Dawna przemysłowa sieć kolejek wąskotorowych przetrwała w postaci Starachowickiej Kolei Dojazdowej, reaktywowanej w 2004 roku na trasie do Lipia.",
     "src": "https://pl.wikipedia.org/wiki/Starachowice",
-    "kat": "transport"
+    "kat": "transport",
+    "img": {
+     "f": "Wls75 Starachowicka KW (2).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Wls75_Starachowicka_KW_%282%29.jpg/960px-Wls75_Starachowicka_KW_%282%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Wls75_Starachowicka_KW_(2).jpg",
+     "a": "Krzysztof Dobrzański",
+     "l": "CC BY-SA 4.0",
+     "r": 1.48,
+     "c": "Pociąg Starachowickiej Kolei Wąskotorowej"
+    }
    },
    {
     "ic": "palette",
@@ -69903,7 +70092,16 @@
     "t": "Parowóz na wąskich torach",
     "o": "Przez Witkowo prowadzi fragment Gnieźnieńskiej Kolei Wąskotorowej, jednej z niewielu kolei w Europie, na której kursują pociągi z parowozem Px48.",
     "src": "https://pl.wikipedia.org/wiki/Witkowo",
-    "kat": "transport"
+    "kat": "transport",
+    "img": {
+     "f": "PX48-1919.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/PX48-1919.jpg/960px-PX48-1919.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:PX48-1919.jpg",
+     "a": "Lichen99",
+     "l": "CC BY-SA 3.0",
+     "r": 1.33,
+     "c": "Parowóz Px48-1919 wjeżdża do Witkowa"
+    }
    },
    {
     "ic": "airplane-tilt",
@@ -71080,7 +71278,16 @@
     "t": "Parowozy kolei wąskotorowej",
     "o": "Na stałej wystawie w Gryficach można obejrzeć kilkanaście parowozów wąskotorowych z Pomorza Zachodniego.",
     "src": "https://pl.wikipedia.org/wiki/Gryfice",
-    "kat": "transport"
+    "kat": "transport",
+    "img": {
+     "f": "GRYFICE, AB-075.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/GRYFICE%2C_AB-075.jpg/960px-GRYFICE%2C_AB-075.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:GRYFICE,_AB-075.jpg",
+     "a": "Antekbojar",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Zabytkowe parowozy w Gryficach"
+    }
    },
    {
     "ic": "house",

@@ -189,6 +189,13 @@
     for (const [, i, j] of pairs) if (!out.has(i) && !used.has(j)) { out.set(i, j); used.add(j); }
     return out;
   }
+  /* Zdjęcia dobrane ręcznie do ciekawostek (pole img, np. kadr z filmu) mają pierwszeństwo przed dopasowaniem po słowach.
+     Dokleja je na koniec listy zdjęć gminy i zwraca [zdjęcia, dopasowanie ciekawostka → zdjęcie]. */
+  function factPhotos(facts, photos, gname, skip = 0) {
+    const match = matchPhotos(facts, photos, gname, skip), all = photos.slice();
+    facts.forEach((f, i) => { if (f.img?.t) { match.set(i, all.length); all.push(f.img); } });
+    return [all, match];
+  }
   const srcLabel = u => { try { const a = new URL(u), h = a.hostname.replace(/^www\./, ""); if (h.endsWith("wikipedia.org")) return ["book-open", decodeURIComponent(a.pathname.split("/").pop()).replace(/_/g, " ")]; if (h.includes("opencaching")) return ["compass", "Opencaching.pl"]; return ["link", h]; } catch { return ["link", "Źródło"]; } };
   function shareFact(g, f) {
     const url = new URL(location.pathname, location.origin); url.searchParams.set("q", g.k); url.searchParams.set("tab", "o-gminie");
@@ -202,9 +209,9 @@
     const W = window.GminaWiki, J = u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}));
     if (storyFacts === null) storyFacts = await J("data/gmina-fakty.json");
     const facts = storyFacts?.gminy?.[g.k] || []; if (!facts.length) return;
-    const photos = W ? await W.loadPhotos(g.k).catch(() => []) : [];
+    const gal = W ? await W.loadPhotos(g.k).catch(() => []) : [];
     const el = $("#gminaDyk"); if (!el || selected !== g || category !== "Przegląd") return;
-    const match = matchPhotos(facts, photos, g.n);
+    const [photos, match] = factPhotos(facts, gal, g.n);
     const draw = step => {
       if (!dykPick || dykPick.k !== g.k) dykPick = { k: g.k, i: Math.floor(Math.random() * facts.length) };
       else if (step) dykPick.i = (dykPick.i + 1) % facts.length;
@@ -227,18 +234,18 @@
     if (gNames === null) gNames = await J("data/nazwy-gmin.json");
     if (oldNames === null) oldNames = await J("data/dawne-nazwy.json");
     if (cityRights === null) cityRights = await J("data/prawa-miejskie.json");
-    const [photos, wiki] = W ? await Promise.all([W.loadPhotos(g.k).catch(() => []), W.load(g.k).catch(() => null)]) : [[], null];
+    const [gal, wiki] = W ? await Promise.all([W.loadPhotos(g.k).catch(() => []), W.load(g.k).catch(() => null)]) : [[], null];
     const el = $("#gminaStory"); if (!el || selected !== g || category !== "O gminie") return;
-    const facts = storyFacts?.gminy?.[g.k] || [], cap = p => p.f.replace(/\.[^.]+$/, "").replace(/_/g, " ");
+    const facts = storyFacts?.gminy?.[g.k] || [], cap = p => p.c || p.f.replace(/\.[^.]+$/, "").replace(/_/g, " ");
     const wikiTitle = u => { try { const a = new URL(u); return a.hostname.endsWith("wikipedia.org") ? decodeURIComponent(a.pathname.split("/").pop()).replace(/_/g, " ") : a.hostname.replace(/^www\./, ""); } catch { return "Wikipedia"; } };
-    const match = matchPhotos(facts, photos, g.n, 1), usedPh = new Set(match.values()), fIdx = new Map(facts.map((f, i) => [f, i]));
+    const [photos, match] = factPhotos(facts, gal, g.n, 1), usedPh = new Set(match.values()), fIdx = new Map(facts.map((f, i) => [f, i]));
     const fact = (f, n, h) => { const i = fIdx.get(f), pj = match.get(i), [sic, slab] = f.src ? srcLabel(f.src) : [];
       return `<article class="gs-fact gs-rv${pj !== undefined ? " gs-hasph" : ""}" style="--h:${h};--d:${(n % 4) * 70}ms">${pj !== undefined ? `<button type="button" class="gs-fph" data-photo="${pj}" aria-label="Powiększ zdjęcie: ${esc(cap(photos[pj]))}"><img src="${esc(photos[pj].t)}" alt="${esc(cap(photos[pj]))}" loading="lazy" referrerpolicy="no-referrer"></button>` : ""}<span class="gs-ic">${Icons.svg(factIcon(f))}</span><div><h3>${esc(f.t)}</h3><p>${esc(f.o || "")}</p><div class="gs-foot">${f.src ? `<a class="gs-src" href="${esc(f.src)}" target="_blank" rel="noopener">${Icons.svg(sic)}${esc(slab)}</a>` : "<span></span>"}<button type="button" class="gs-share" data-gs-share="${i}" aria-label="Udostępnij ciekawostkę">${Icons.svg("share-network")}</button></div></div></article>`; };
     const photo = i => `<button type="button" class="gs-photo gs-rv" data-photo="${i}" aria-label="Powiększ zdjęcie: ${esc(cap(photos[i]))}"><img src="${esc(photos[i].t)}" alt="${esc(cap(photos[i]))}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(cap(photos[i]))}</span></button>`;
     const plural = (k, a, b, c) => k === 1 ? a : k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20) ? b : c;
     // okładka
     const hero = `<header class="gs-hero${photos.length ? "" : " gs-noimg"}"${photos.length ? ` data-photo="0"` : ""}>${photos.length ? `<img src="${esc(photos[0].t)}" alt="${esc(cap(photos[0]))}" referrerpolicy="no-referrer">` : ""}
-      <div class="gs-hero-t"><small>${esc(selected.typ)}</small><h2>${esc(g.n)}</h2>${facts.length ? `<p>${facts.length} ${plural(facts.length, "ciekawostka", "ciekawostki", "ciekawostek")}${photos.length ? ` · ${photos.length} ${plural(photos.length, "zdjęcie", "zdjęcia", "zdjęć")}` : ""}</p>` : ""}</div></header>`;
+      <div class="gs-hero-t"><small>${esc(selected.typ)}</small><h2>${esc(g.n)}</h2>${facts.length ? `<p>${facts.length} ${plural(facts.length, "ciekawostka", "ciekawostki", "ciekawostek")}${gal.length ? ` · ${gal.length} ${plural(gal.length, "zdjęcie", "zdjęcia", "zdjęć")}` : ""}</p>` : ""}</div></header>`;
     // prawa miejskie: [miasto, rok, opis z infoboksu, adres hasła]
     const rights = cityRights?.gminy?.[g.k] || [];
     const rightsHtml = rights.length ? `<section class="gs-rights gs-rv">${rights.map(([c, y, t, u]) => `<a class="gs-right" href="${esc(u || "https://pl.wikipedia.org/wiki/" + encodeURIComponent(c))}" target="_blank" rel="noopener"><span class="gs-ic">${Icons.svg("buildings")}</span><span><small>Prawa miejskie</small><b>${esc(c)}</b><em>${esc(y ? y + " r." : t)}</em>${y && t && t !== String(y) ? `<i>${esc(t)}</i>` : ""}</span></a>`).join("")}</section>` : "";
