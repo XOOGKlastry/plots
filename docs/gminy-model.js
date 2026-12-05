@@ -81,7 +81,9 @@
   function metrics(gmina) { return definitions.map((d) => metric(gmina, d)); }
   function formatValue(item, withUnit = true) {
     if (item.value === null) return "Brak danych";
-    const value = item.value.toLocaleString("pl-PL", { maximumFractionDigits: item.digits });
+    // kwoty w złotych od 100 zł bez groszy i bez ułamków (7 724 zł zamiast 7724,4 zł)
+    const zl = /^zł/.test(item.unit || "") && Math.abs(item.value) >= 100;
+    const value = item.value.toLocaleString("pl-PL", { maximumFractionDigits: zl ? 0 : item.digits, useGrouping: zl ? "always" : "auto" });
     return value + (withUnit && item.unit ? " " + item.unit : "");
   }
   let external = null;

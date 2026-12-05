@@ -68,6 +68,7 @@
       if(fly){if(!(await shown)&&context===contextRevision&&Number.isFinite(g.lon)&&Number.isFinite(g.lat))app.framePoint(g.lon,g.lat,11);}
 
       if (dialog.open) renderDetails();
+      if (pendingTab) { const c = categories.find(c => slugCat(c) === pendingTab); pendingTab = null; if (c) window.PLOTS_GMINY.openDetails(false, c); }
       loadGus(g, false).catch(error=>console.warn(error.message));
     } catch (error) { failure(error); }
   }
@@ -86,7 +87,7 @@
     a.peers.forEach((p,i)=>{const g=data.gminy[i];if(p&&yr(p)&&Number.isFinite(p.value)&&g&&(scope==="pl"||String(g.k).slice(0,2)===wk))list.push([p.value,g.k,g.n]);});
     const dir=a.direction||1;list.sort((p,r)=>(r[0]-p[0])*dir);
     const fv=v=>model.formatValue({...item,value:v},false)+(item.unit?" "+item.unit:""),n=list.length;
-    return st[scope]={n,dir,pts:list.map(([v,k,nm],r)=>({x:n>1?r/(n-1)*100:50,k,n:nm,v:fv(v),r:r+1}))};
+    return st[scope]={n,dir,key:item.key,pts:list.map(([v,k,nm],r)=>({x:n>1?r/(n-1)*100:50,k,n:nm,v:fv(v),r:r+1}))};
   }
   function pbInner(id,scope){
     const d=pbData(id,scope);if(!d||d.n<3)return "";
@@ -107,9 +108,39 @@
   }
   function metricCard(item) {
     const a=assessment(item);
-    return `<article class="indicator-card score-${a.tone}"><header><span class="metric-caption">${window.IndicatorIcons?window.IndicatorIcons.html(item,'metric-symbol'):Icons.svg(categoryIcons[item.category]||'buildings','metric-symbol')}<span>${esc(item.label)}</span></span><span class="score-pill">${Icons.svg(a.tone==='good'?'check-circle':a.tone==='bad'?'warning-circle':'minus-circle')} ${esc(a.label)}</span></header><div class="indicator-value">${esc(model.formatValue(item,false))}<small>${esc(item.unit)}</small></div><div class="indicator-context"><span>${a.rank?`Pozycja <b>${a.rank.toLocaleString('pl-PL')}</b> / ${a.n.toLocaleString('pl-PL')}`:'Pozycja —'}</span><span>${a.trend.direction?Icons.svg(a.trend.direction==='up'?'trend-up':a.trend.direction==='down'?'trend-down':'minus'):""}${esc(a.trend.text)}</span></div>${posBar(item,a)}<footer><span>${item.year?item.year+' · ':''}${esc(item.source)}</span>${window.IndHistory?.available(item.key)?`<button type="button" class="stat-map-link ih-btn" data-ind-hist="${esc(item.key)}" aria-expanded="false">${Icons.svg('chart-line')}W latach</button>`:''}${window.StatsMap&&Number.isFinite(item.value)?`<button type="button" class="stat-map-link" data-stat-map="${esc(item.key)}">${Icons.svg('poland')}Polska</button>${window.Dashboard?`<button type="button" class="stat-map-link" data-stat-chart="${esc(item.key)}" data-k="${esc(selected?.k||'')}">${Icons.svg('chart-bar')}Wykresy</button>`:''}`:''}</footer></article>`;
+    return `<article class="indicator-card score-${a.tone}" data-ind="${esc(item.key)}"><header><span class="metric-caption">${window.IndicatorIcons?window.IndicatorIcons.html(item,'metric-symbol'):Icons.svg(categoryIcons[item.category]||'buildings','metric-symbol')}<span>${esc(item.label)}</span></span><span class="score-pill">${Icons.svg(a.tone==='good'?'check-circle':a.tone==='bad'?'warning-circle':'minus-circle')} ${esc(a.label)}</span></header><div class="indicator-value">${esc(model.formatValue(item,false))}<small>${esc(item.unit)}</small></div><div class="indicator-context"><span>${a.rank?`Pozycja <b>${a.rank.toLocaleString('pl-PL')}</b> / ${a.n.toLocaleString('pl-PL')}`:'Pozycja —'}</span><span>${a.trend.direction?Icons.svg(a.trend.direction==='up'?'trend-up':a.trend.direction==='down'?'trend-down':'minus'):""}${esc(a.trend.text)}</span></div>${posBar(item,a)}<footer><span>${item.year?item.year+' · ':''}${esc(item.source)}</span>${window.IndHistory?.available(item.key)?`<button type="button" class="stat-map-link ih-btn" data-ind-hist="${esc(item.key)}" aria-expanded="false">${Icons.svg('chart-line')}W latach</button>`:''}${window.StatsMap&&Number.isFinite(item.value)?`<button type="button" class="stat-map-link" data-stat-map="${esc(item.key)}">${Icons.svg('poland')}Polska</button>${window.Dashboard?`<button type="button" class="stat-map-link" data-stat-chart="${esc(item.key)}" data-k="${esc(selected?.k||'')}">${Icons.svg('chart-bar')}Wykresy</button>`:''}`:''}</footer></article>`;
   }
   function rows(items) {return `<div class="indicator-grid">${items.map(metricCard).join('')}</div>`;}
+  /* Długie działy: grupy zwijane (pierwsza otwarta), w grupie najpierw 6 kart, reszta po „Pokaż jeszcze”. */
+  const openSecs=new Set(),closedSecs=new Set();let reportAll=false;
+  const plWsk=n=>n===1?"wskaźnik":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"wskaźniki":"wskaźników";
+  function secHtml(g,i,many){
+    const id=category+"|"+g.label,open=reportAll||openSecs.has(id)||(!closedSecs.has(id)&&i===0);
+    const tones=g.items.filter(x=>Number.isFinite(x.value)).map(x=>assessment(x).tone),good=tones.filter(t=>t==="good").length,bad=tones.filter(t=>t==="bad").length;
+    const ic=many?Icons.svg(window.IndicatorIcons.of(g.items[0]).gicon):Icons.svg(categoryIcons[category]||"buildings");
+    const LIM=6,cut=!reportAll&&g.items.length>LIM+2,first=cut?g.items.slice(0,LIM):g.items,rest=cut?g.items.slice(LIM):[];
+    return `<details class="metric-section msec" data-sec="${esc(id)}"${open?" open":""}><summary><span class="msec-ic">${ic}</span><span class="msec-t"><b>${esc(g.label)}</b><small>${g.items.length} ${plWsk(g.items.length)}${good?` · <i class="msec-g">${good} mocn${good===1?"y":"e"}</i>`:""}${bad?` · <i class="msec-b">${bad} słab${bad===1?"y":"e"}</i>`:""}</small></span>${Icons.svg("caret-down","msec-car")}</summary><div class="indicator-grid">${first.map(metricCard).join("")}</div>${cut?`<div class="indicator-grid msec-rest" hidden>${rest.map(metricCard).join("")}</div><button type="button" class="msec-more" data-msec-more>Pokaż jeszcze ${rest.length} ${plWsk(rest.length)}</button>`:""}</details>`;
+  }
+  const slugCat=c=>norm(c).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  let pendingTab=new URLSearchParams(location.search).get("tab");
+  function syncUrl(open){try{const u=new URL(location.href);if(open&&selected){u.searchParams.set("q",selected.k);u.searchParams.set("tab",slugCat(category));}else{u.searchParams.delete("tab");}history.replaceState(history.state,"",u);}catch{}}
+  /* Przejście do karty wskaźnika (kafelki przeglądu, wyniki szukajki): właściwy dział, rozwinięta grupa, mignięcie karty. */
+  function gotoInd(key){
+    const def=model.definitions.find(d=>d.key===key);if(!def||!selected)return;const cat=model.metric(selected,def).category||def.category;
+    if(cat&&cat!==category&&categories.includes(cat)){category=cat;renderDetails();syncUrl(true);}
+    const card=$(`#gminaDetails [data-ind="${CSS.escape(key)}"]`);if(!card)return;
+    const det=card.closest("details");if(det)det.open=true;const rest=card.closest(".msec-rest");if(rest){rest.hidden=false;rest.nextElementSibling?.matches(".msec-more")&&rest.nextElementSibling.remove();}
+    requestAnimationFrame(()=>{card.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});card.classList.remove("ind-flash");void card.offsetWidth;card.classList.add("ind-flash");});
+  }
+  function openCatGrid(){
+    let g=$("#catGrid");
+    if(!g){g=document.createElement("div");g.id="catGrid";g.className="cat-grid";g.hidden=true;dialog.append(g);
+      g.addEventListener("click",e=>{const b=e.target.closest("[data-cat-go]");if(b){g.hidden=true;changeCategory(b.dataset.catGo);$("#gminaDetails").scrollTop=0;}else if(e.target===g||e.target.closest("[data-cat-close]"))g.hidden=true;});
+      g.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();g.hidden=true;}});}
+    const col=c=>window.IndicatorIcons?.categories?.[c]?.color||({"O gminie":"#e0a100","Porównanie":"#5c6ac4","Źródła":"#8e8e93"})[c]||"#0a84ff";
+    g.innerHTML=`<div class="cat-sheet" role="dialog" aria-label="Wszystkie działy"><header><b>Wszystkie działy</b><button type="button" class="icbtn" data-cat-close aria-label="Zamknij">${Icons.svg("x")}</button></header><div class="cat-tiles">${categories.map(c=>`<button type="button" data-cat-go="${esc(c)}" aria-current="${c===category}" style="--c:${col(c)}"><span>${Icons.svg(categoryIcons[c]||"buildings")}</span>${esc(c)}</button>`).join("")}</div></div>`;
+    g.hidden=false;g.querySelector('[aria-current="true"]')?.focus();
+  }
   // keep: background refresh (e.g. GUS data arriving) keeps the scroll position and the expanded Wikipedia text.
   let storyFacts = null, oldNames = null, gNames = null;
   /* O gminie: ciekawostki (data/gmina-fakty.json) przeplatane zdjęciami z Wikimedia Commons. */
@@ -126,6 +157,70 @@
     "film-strip": "kultura", "film-slate": "kultura", "speaker-high": "kultura", "mask-happy": "kultura", "book-open": "kultura", books: "kultura", ticket: "kultura",
     "soccer-ball": "sport", barbell: "sport", "swimming-pool": "sport", bicycle: "sport", bus: "transport", tram: "transport", train: "transport", subway: "transport", car: "transport", "airplane-tilt": "transport" };
   let cityRights = null;
+  /* Ikona ciekawostki z treści, gdy zapisana jest ogólna (pierwsze trafienie w tekście wygrywa). */
+  const FACT_IC = [[/kolej|pociąg|dworc|dworzec|parowóz|lokomotyw/, "train"], [/młyn|wiatrak/, "wind"], [/król|książ|cesarz|hrabi|magnat|szlachc/, "crown"],
+    [/bitw|wojn|powstań|powstani|żołnierz|front|partyzan|okop|bunkr|schron/, "sword"], [/legend|podani|diab|czarown|duch|upiór|zaklęt|skarb/, "magic-wand"],
+    [/zamek|zamk|gród|grodzisk|warown/, "castle-turret"], [/synagog/, "synagogue"], [/kości|kaplic|parafi|klasztor|ołtarz|dzwon|organy|cerkiew|cerkw/, "church"],
+    [/pożar|spłon|płomie/, "fire"], [/kopal|górnik|górnic|węgl|szyb|sztolni/, "shovel"], [/browar|piwo|piwa/, "beer-stein"], [/winnic|wino |wina /, "wine"],
+    [/hut[aęy]|fabryk|zakład|przemysł|cegieln|gorzel|tkalni|przędzal/, "factory"], [/szkoł|uczni|nauczyc|uniwersyt|akadem/, "student"], [/most[^a-z]|mostu|mosty/, "bridge"],
+    [/lotnisk|samolot|lotnik|szybowc/, "airplane-takeoff"], [/kopiec|wzgórz|szczyt|góra |góry /, "mountains"], [/jezior|rzek|staw|źródł|wodospad/, "waves"],
+    [/puszcz|las[ uóy]|lasów|dąb|dęb|lipa|lipy|drzew|pomnik przyrody/, "tree"], [/bocian|ptak|ptaki|orzeł|żuraw/, "bird"], [/ryb[ayn]|karp|pstrąg/, "fish"],
+    [/koń |konie|koni|stadnin|jeździec/, "horse"], [/klub|mistrz|olimpij|medal|stadion|piłk/, "trophy"], [/muzyk|kompozyt|zespół|pieśń|piosen|koncert|festiwal|orkiestr/, "music-notes"],
+    [/film|serial|kręcon|aktor/, "film-slate"], [/pisarz|poet|powieś|książk|wiersz/, "feather"], [/pałac|dwór|dwor[uz]|folwark|rezydencj/, "bank"],
+    [/cmentarz|mogił|grób|grobow|nagrob/, "cross"], [/meteor|gwiazd|astronom|kosmos|kosmonaut/, "planet"], [/ratusz|prawa miejsk|lokacj|wzmiank/, "scroll"],
+    [/jaskini|grota|skał/, "mountains"], [/najstarsz|największ|najwyższ|najdłuższ|jedyn|pierwsz/, "star"], [/urodził|mieszkał|zmarł|pochodzi/, "users"]];
+  const GENERIC_IC = new Set(["sparkle", "clock-counter-clockwise", "stamp", "map-pin", "book-open", "clock", "calendar-dots", "poland", "map-trifold"]);
+  function factIcon(f) {
+    if (f.ic && !GENERIC_IC.has(f.ic) && Icons.has?.(f.ic)) return f.ic;
+    const t = (f.t + " " + (f.o || "")).toLocaleLowerCase("pl-PL"); let best = null;
+    for (const [re, ic] of FACT_IC) { const m = t.search(re); if (m >= 0 && (!best || m < best[0])) best = [m, ic]; }
+    return best ? best[1] : (f.ic || "sparkle");
+  }
+  /* Zdjęcie do ciekawostki: wspólne słowa (pierwsze 5 liter, bez polskich znaków) w podpisie pliku i w treści. */
+  const PH_STOP = new Set(["widok", "miast", "dawny", "dawna", "dawne", "obecn", "nowej", "stary", "stara", "stare", "panor", "ulica", "fotog", "zdjec", "polsk", "polan", "gmina", "gminy", "powia", "wojew", "okoli", "budyn", "centr", "early", "views", "front", "przed", "strona", "stron", "obiek", "zabyt", "rejes", "numer", "photo", "image", "sierp", "lipie", "czerw", "kwiec", "wrzes", "pazdz", "listo", "grudz", "stycz", "lutyg", "marze", "rokun", "latac", "wieku", "roku"]);
+  const PH_GEN = new Set(["kosci", "fabry", "willa", "kamie", "palac", "dworu", "dwore", "zamek", "zamku", "mlyna", "kapli", "ratus", "cerkw", "pleba", "parku", "rynek", "rynku", "dworz", "stacj", "budow", "szkol", "cment"]);
+  function matchPhotos(facts, photos, gname, skip = 0) {
+    const st = t => new Set((norm(t).match(/[a-z]{5,}/g) || []).map(w => w.slice(0, 5)));
+    const own = st(gname), bad = w => PH_STOP.has(w) || own.has(w);
+    const ps = photos.map(p => st(p.f.replace(/\.[^.]+$/, "")));
+    const pairs = [];
+    facts.forEach((f, i) => { const fs = st(f.t + " " + (f.o || "")); ps.forEach((w, j) => { if (j < skip) return; let sc = 0; for (const x of w) if (fs.has(x) && !bad(x)) sc += PH_GEN.has(x) ? 1 : 2; if (sc >= 2) pairs.push([sc, i, j]); }); });
+    pairs.sort((a, b) => b[0] - a[0]); const out = new Map(), used = new Set();
+    for (const [, i, j] of pairs) if (!out.has(i) && !used.has(j)) { out.set(i, j); used.add(j); }
+    return out;
+  }
+  const srcLabel = u => { try { const a = new URL(u), h = a.hostname.replace(/^www\./, ""); if (h.endsWith("wikipedia.org")) return ["book-open", decodeURIComponent(a.pathname.split("/").pop()).replace(/_/g, " ")]; if (h.includes("opencaching")) return ["compass", "Opencaching.pl"]; return ["link", h]; } catch { return ["link", "Źródło"]; } };
+  function shareFact(g, f) {
+    const url = new URL(location.pathname, location.origin); url.searchParams.set("q", g.k); url.searchParams.set("tab", "o-gminie");
+    const text = `${g.n}: ${f.t}. ${f.o || ""}`.trim();
+    if (navigator.share) navigator.share({ title: `Ciekawostka: ${g.n}`, text, url: url.href }).catch(() => {});
+    else navigator.clipboard?.writeText(text + "\n" + url.href).then(() => app.toast("Skopiowano ciekawostkę z linkiem"), () => app.toast("Nie udało się skopiować"));
+  }
+  /* Przegląd: „Czy wiesz, że…” z losową ciekawostką gminy, ze zdjęciem i przejściem do wszystkich. */
+  let dykPick = null;
+  async function fillDyk(g) {
+    const W = window.GminaWiki, J = u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    if (storyFacts === null) storyFacts = await J("data/gmina-fakty.json");
+    const facts = storyFacts?.gminy?.[g.k] || []; if (!facts.length) return;
+    const photos = W ? await W.loadPhotos(g.k).catch(() => []) : [];
+    const el = $("#gminaDyk"); if (!el || selected !== g || category !== "Przegląd") return;
+    const match = matchPhotos(facts, photos, g.n);
+    const draw = step => {
+      if (!dykPick || dykPick.k !== g.k) dykPick = { k: g.k, i: Math.floor(Math.random() * facts.length) };
+      else if (step) dykPick.i = (dykPick.i + 1) % facts.length;
+      const i = dykPick.i, f = facts[i], pj = match.has(i) ? match.get(i) : photos.length ? (i % photos.length) : -1, ph = pj >= 0 ? photos[pj] : null, [sic, slab] = f.src ? srcLabel(f.src) : [];
+      el.innerHTML = `<section class="dyk${ph ? "" : " dyk-noimg"}">${ph ? `<button type="button" class="dyk-ph" data-dyk-photo="${pj}" aria-label="Powiększ zdjęcie"><img src="${esc(ph.t)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>` : ""}
+        <div class="dyk-b"><p class="dyk-k">${Icons.svg("sparkle")}Czy wiesz, że… <small>${i + 1}/${facts.length}</small></p><h3><span class="dyk-ic">${Icons.svg(factIcon(f))}</span>${esc(f.t)}</h3><p class="dyk-t">${esc(f.o || "")}</p>
+        <div class="dyk-acts"><button type="button" class="dyk-btn" data-dyk-next>${Icons.svg("arrow-right")}Następna</button><button type="button" class="dyk-btn dyk-all" data-dyk-all>Wszystkie ciekawostki</button><button type="button" class="dyk-btn dyk-sh" data-dyk-share aria-label="Udostępnij">${Icons.svg("share-network")}</button>${f.src ? `<a class="gs-src" href="${esc(f.src)}" target="_blank" rel="noopener">${Icons.svg(sic)}${esc(slab)}</a>` : ""}</div></div></section>`;
+    };
+    draw(false);
+    el.onclick = e => {
+      if (e.target.closest("[data-dyk-next]")) { draw(true); return; }
+      if (e.target.closest("[data-dyk-all]")) { changeCategory("O gminie"); $("#gminaDetails").scrollTop = 0; return; }
+      if (e.target.closest("[data-dyk-share]")) { shareFact(g, facts[dykPick.i]); return; }
+      const b = e.target.closest("[data-dyk-photo]"); if (b && W) W.openPhoto(photos, Number(b.dataset.dykPhoto), g.n);
+    };
+  }
   async function fillStory(g) {
     const W = window.GminaWiki, J = u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}));
     if (storyFacts === null) storyFacts = await J("data/gmina-fakty.json");
@@ -136,7 +231,9 @@
     const el = $("#gminaStory"); if (!el || selected !== g || category !== "O gminie") return;
     const facts = storyFacts?.gminy?.[g.k] || [], cap = p => p.f.replace(/\.[^.]+$/, "").replace(/_/g, " ");
     const wikiTitle = u => { try { const a = new URL(u); return a.hostname.endsWith("wikipedia.org") ? decodeURIComponent(a.pathname.split("/").pop()).replace(/_/g, " ") : a.hostname.replace(/^www\./, ""); } catch { return "Wikipedia"; } };
-    const fact = (f, n, h) => `<article class="gs-fact gs-rv" style="--h:${h};--d:${(n % 4) * 70}ms"><span class="gs-ic">${Icons.svg(f.ic || "sparkle")}</span><div><h3>${esc(f.t)}</h3><p>${esc(f.o || "")}</p>${f.src ? `<a class="gs-src" href="${esc(f.src)}" target="_blank" rel="noopener">${Icons.svg("book-open")}${esc(wikiTitle(f.src))}</a>` : ""}</div></article>`;
+    const match = matchPhotos(facts, photos, g.n, 1), usedPh = new Set(match.values()), fIdx = new Map(facts.map((f, i) => [f, i]));
+    const fact = (f, n, h) => { const i = fIdx.get(f), pj = match.get(i), [sic, slab] = f.src ? srcLabel(f.src) : [];
+      return `<article class="gs-fact gs-rv${pj !== undefined ? " gs-hasph" : ""}" style="--h:${h};--d:${(n % 4) * 70}ms">${pj !== undefined ? `<button type="button" class="gs-fph" data-photo="${pj}" aria-label="Powiększ zdjęcie: ${esc(cap(photos[pj]))}"><img src="${esc(photos[pj].t)}" alt="${esc(cap(photos[pj]))}" loading="lazy" referrerpolicy="no-referrer"></button>` : ""}<span class="gs-ic">${Icons.svg(factIcon(f))}</span><div><h3>${esc(f.t)}</h3><p>${esc(f.o || "")}</p><div class="gs-foot">${f.src ? `<a class="gs-src" href="${esc(f.src)}" target="_blank" rel="noopener">${Icons.svg(sic)}${esc(slab)}</a>` : "<span></span>"}<button type="button" class="gs-share" data-gs-share="${i}" aria-label="Udostępnij ciekawostkę">${Icons.svg("share-network")}</button></div></div></article>`; };
     const photo = i => `<button type="button" class="gs-photo gs-rv" data-photo="${i}" aria-label="Powiększ zdjęcie: ${esc(cap(photos[i]))}"><img src="${esc(photos[i].t)}" alt="${esc(cap(photos[i]))}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(cap(photos[i]))}</span></button>`;
     const plural = (k, a, b, c) => k === 1 ? a : k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20) ? b : c;
     // okładka
@@ -150,10 +247,10 @@
     facts.forEach(f => { const k = groups.has(f.kat) ? f.kat : STORY_IC[f.ic] || "legenda"; groups.get(k).push(f); });
     // dział z jedną ciekawostką nie ma sensu: pojedyncze trafiają do Legend i ciekawostek
     for (const [k, L] of groups) if (k !== "legenda" && L.length === 1 && facts.length > 3) { groups.get("legenda").push(...L); groups.set(k, []); }
-    let pi = photos.length ? 1 : 0, n = 0; const secs = [];
+    const pool = photos.map((_, j) => j).filter(j => j > 0 && !usedPh.has(j)); let pp = 0, n = 0; const secs = [];
     for (const [k, label, icn, h] of STORY_KAT) { const L = groups.get(k); if (!L.length) continue;
-      const items = []; L.forEach((f, j) => { items.push(fact(f, n++, h)); if (j % 2 === 1 && pi < photos.length) items.push(photo(pi++)); });
-      if (L.length === 1 && pi < photos.length) items.push(photo(pi++));
+      const items = []; L.forEach((f, j) => { items.push(fact(f, n++, h)); if (j % 2 === 1 && pp < pool.length) items.push(photo(pool[pp++])); });
+      if (L.length === 1 && pp < pool.length) items.push(photo(pool[pp++]));
       secs.push([k, label, icn, `<section class="gs-sec" id="gs-${k}"><h3 class="gs-h" style="--h:${h}">${Icons.svg(icn)}${esc(label)}<small>${L.length}</small></h3><div class="gs-flow">${items.join("")}</div></section>`]); }
     // nazwy
     const nm = gNames?.gminy?.[g.k], names = [];
@@ -170,12 +267,13 @@
     if (dn.length) names.push(`<article class="gs-fact gs-old gs-rv" style="--h:35"><span class="gs-ic">${Icons.svg("clock-counter-clockwise")}</span><div><h3>Kiedyś nazywały się inaczej</h3><ul>${dn.map(([a, o]) => `<li><s>${esc(o)}</s> <span>dziś</span> <b>${esc(a)}</b></li>`).join("")}</ul><a class="gs-src" href="https://www.gov.pl/web/gugik/panstwowy-rejestr-nazw-geograficznych" target="_blank" rel="noopener">${Icons.svg("link")}Państwowy Rejestr Nazw Geograficznych</a>${oldNames?.de?.[g.k] ? ` <a class="gs-src" href="https://www.wikidata.org" target="_blank" rel="noopener">${Icons.svg("link")}nazwy niemieckie: Wikidata</a>` : ""}</div></article>`);
     if (names.length) secs.push(["nazwy", "Nazwy", "map-pin", `<section class="gs-sec" id="gs-nazwy"><h3 class="gs-h" style="--h:250">${Icons.svg("map-pin")}Nazwy miejscowości</h3><div class="gs-flow">${names.join("")}</div></section>`]);
     if (W && wiki) secs.push(["wiki", "Wikipedia", "book-open", `<section class="gs-sec gs-rv" id="gs-wiki">${W.render(wiki, g.n).replace(/<h2>[\s\S]*?<\/h2>/, `<h3 class="gs-h" style="--h:220">${Icons.svg("book-open")}Z Wikipedii</h3>`)}</section>`]);
-    const rest = photos.slice(pi).map((_, j) => photo(pi + j));
+    const rest = pool.slice(pp).map(photo);
     if (rest.length) secs.push(["zdjecia", "Zdjęcia", "image", `<section class="gs-sec" id="gs-zdjecia"><h3 class="gs-h" style="--h:200">${Icons.svg("image")}Więcej zdjęć<small>${rest.length}</small></h3><div class="gs-more">${rest.join("")}</div></section>`]);
     const nav = secs.length > 1 ? `<nav class="gs-nav" aria-label="Działy">${secs.map(([k, l, i]) => `<button type="button" data-gs-go="${k}">${Icons.svg(i)}${esc(l)}</button>`).join("")}</nav>` : "";
     el.innerHTML = `${hero}${rightsHtml}${nav}${facts.length ? "" : `<p class="muted small">Ciekawostek o tej gminie jeszcze nie zebraliśmy.</p>`}${secs.map(s => s[3]).join("")}
       ${photos.length ? `<p class="wiki-license">Zdjęcia: Wikimedia Commons, autorzy i licencje po powiększeniu.</p>` : ""}${facts.length ? `<p class="wiki-license">Ciekawostki na podstawie haseł Wikipedii, link przy każdej.</p>` : ""}`;
     el.onclick = e => { const go = e.target.closest("[data-gs-go]"); if (go) { el.querySelector("#gs-" + go.dataset.gsGo)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" }); return; }
+      const sh = e.target.closest("[data-gs-share]"); if (sh) { shareFact(g, facts[Number(sh.dataset.gsShare)]); return; }
       const b = e.target.closest("[data-photo]"); if (b && W) W.openPhoto(photos, Number(b.dataset.photo), g.n); };
     // karty wjeżdżają przy przewijaniu
     const rv = el.querySelectorAll(".gs-rv");
@@ -186,12 +284,12 @@
     if (!selected) return;
     const box = $("#gminaDetails"), keepTop = opts.keep ? box.scrollTop : 0, wikiOpen = opts.keep && !!box.querySelector(".wiki-card.open");
     selected._selectedYear = selectedYear;
-    $("#dataCategories").innerHTML = categories.map((c) => `<button type="button" data-category="${esc(c)}" aria-current="${c === category}">${Icons.svg(categoryIcons[c])}<span>${esc(c)}</span></button>`).join("");
+    $("#dataCategories").innerHTML = `<button type="button" class="cat-all" data-cat-grid aria-label="Wszystkie działy" title="Wszystkie działy">${Icons.svg("stack")}<span>Działy</span></button>` + categories.map((c) => `<button type="button" data-category="${esc(c)}" aria-current="${c === category}">${Icons.svg(categoryIcons[c])}<span>${esc(c)}</span></button>`).join("");
     const m = model.metrics(selected);
     let body;
     if (category === "Przegląd") {
       const groups=[{label:'Ludność i demografia',icon:'users',keys:['ludnosc','przyrost_naturalny']},{label:'Finanse i przedsiębiorczość',icon:'trend-up',keys:['firmy_na_1000','pit_na_mieszk']},{label:'Mieszkanie i infrastruktura',icon:'house-line',keys:['mieszkanie_m2_os','kanalizacja_proc']},{label:'Energia i planowanie',icon:'lightning',keys:['gaz_proc','mpzp_proc']}];
-      body=`${indicatorSearchHtml()}<section class="overview-hero"><div class="overview-facts">${keyTiles(selected)}<dl id="gminaQuick" class="quick-facts"></dl></div>${window.GminaWiki?GminaWiki.minimapHtml(selected.n):""}</section><div id="gminaHighlights"></div><div id="gminaZmiany"></div><div id="gminaNeighbors"></div><div id="gminaPodobne"></div><div id="gminaWiki" class="wiki-slot"><p class="muted small">Wczytuję opis gminy z Wikipedii…</p></div><div id="gminaPopChart"></div><div id="gminaHeritage"></div><div id="gminaNature"></div>`;
+      body=`${indicatorSearchHtml()}<section class="overview-hero"><div class="overview-facts">${keyTiles(selected)}<dl id="gminaQuick" class="quick-facts"></dl></div>${window.GminaWiki?GminaWiki.minimapHtml(selected.n):""}</section><div id="gminaDyk"></div><div id="gminaHighlights"></div><div id="gminaZmiany"></div><div id="gminaNeighbors"></div><div id="gminaPodobne"></div><div id="gminaWiki" class="wiki-slot"><p class="muted small">Wczytuję opis gminy z Wikipedii…</p></div><div id="gminaGallery"></div><div id="gminaPopChart"></div><div id="gminaHeritage"></div><div id="gminaNature"></div>`;
     } else if (category === "O gminie") {
       body = `<div id="gminaStory" class="gstory"><p class="muted small">Wczytuję zdjęcia i ciekawostki…</p></div>`;
     } else if (category === "Źródła") {
@@ -203,16 +301,19 @@
     } else {
       const items=m.filter((x)=>x.category===category),grouped=window.IndicatorIcons?window.IndicatorIcons.group(items)[0]?.groups||[]:[{label:category,items}];
       // Subgroups (e.g. Gaz / Ciepło / Prąd) keep long categories readable; a single group needs no extra heading.
-      body=(EXTRA.includes(category)?'<div id="gminaProfileTop"></div>':'')+(grouped.length>1?grouped.map(g=>`<section class="metric-section"><h2>${Icons.svg(window.IndicatorIcons.of(g.items[0]).gicon)}${esc(g.label)}</h2>${rows(g.items)}</section>`).join(''):`<h2>${esc(category)}</h2>`+rows(items));
+      const secs=grouped.length>1?grouped:[{label:category,items}];
+      body=(EXTRA.includes(category)?'<div id="gminaProfileTop"></div>':'')+(category==="Turystyka"?'<div id="gminaTourPhotos"></div>':'')+secs.map((g,i)=>secHtml(g,i,secs.length>1)).join('');
     }
     $("#gminaDetails").innerHTML = `<header class="data-heading"><div><div class="eyebrow">${esc(selected.typ)} · ${esc(region(selected))}${window.DawneWoj?.dawne[selected.k]?` · kiedyś stolica województwa ${esc(window.DawneWoj.dawne[selected.k][0])}`:""}</div><div class="municipality-title">${window.MunicipalityCrests.render(selected)}<h1 id="gminaDialogTitle">${esc(selected.n)}${popTag(selected)}</h1></div><p>TERYT ${esc(selected.k)} · ${esc(category)}</p></div><div class="dh-acts"><button type="button" class="map-button report-button" data-gmina-report>${Icons.svg("file-text")}Raport PDF</button><button type="button" class="map-button" data-gmina-map>Pokaż na mapie ${icon("arrow")}</button></div></header>${["Przegląd","O gminie","Wybory","Porównanie"].includes(category)?"":`<div class="data-tools"><label>Rok <select id="dataYear" aria-label="Rok danych"><option value="">Najnowsze dostępne</option>${(window.GusClient.allYears?.()||window.GusClient.years()).map(y=>`<option value="${y}" ${selectedYear===y?"selected":""}>${y}</option>`).join("")}</select></label><button type="button" data-refresh-gus>Odśwież z GUS</button></div><p class="gus-status" role="status">${esc(selected._gusStatus || "Pobieranie wskaźników GUS…")}</p><details class="score-method"><summary>Jak czytać oceny i pozycje?</summary><p>Zielony: najlepsze 20%, szary: środkowe 60%, czerwony: najsłabsze 20%. Pozycja dotyczy gmin z dostępnym tym samym wskaźnikiem i rocznikiem. Remisy przekraczające próg pozostają szare. Dla bezrobocia, zgonów, obciążenia demograficznego i odpadów niższa wartość jest oceniana wyżej. Wielkości opisowe, np. ludność i powierzchnia, mają pozycję według wielkości, ale pozostają szare. Brak rocznika lub dostatecznego pokrycia oznacza brak oceny. Trend pokazuje zmianę względem poprzedniego roku, a nie zmianę pozycji.</p></details>`}${body}${nextCard()}`;
     fillProfile(selected); if (category === "Porównanie") fillCompare(selected);
     if (category === "O gminie") fillStory(selected);
+    if (category === "Przegląd") fillDyk(selected);
+    if (category === "Turystyka" && window.GminaWiki) { const g = selected; window.GminaWiki.loadPhotos(g.k).then(ph => { const el = $("#gminaTourPhotos"); if (!el || selected !== g) return; el.innerHTML = window.GminaWiki.galleryHtml(ph, g.n); el.onclick = e => { const b = e.target.closest("[data-photo]"); if (b) window.GminaWiki.openPhoto(ph, Number(b.dataset.photo), g.n); }; }).catch(() => {}); }
     if (category === "Przegląd") { fillCompendium(selected, wikiOpen, keepTop); if (indQuery) { $("#indSearch").value = indQuery; runIndicatorSearch(indQuery); } }
     $("#gminaDetails").scrollTop = keepTop;const active=$("#dataCategories [aria-current=true]");if(active&&app.isMobile())$("#dataCategories").scrollTo({left:Math.max(0,active.offsetLeft-20),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"});
   }
   const EXTRA=["Ludność","Migracje","Dojazdy","Rodziny","Finanse i firmy","Warunki życia","Energia i ciepło"];
-  function changeCategory(value){if(!categories.includes(value)||value===category)return;category=value;window.Track?.("dane_gminy",{gmina:selected?.n,teryt:selected?.k,kategoria:value});renderDetails();const content=$('#gminaDetails');content.classList.remove('category-arrive');void content.offsetWidth;content.classList.add('category-arrive');}
+  function changeCategory(value){if(!categories.includes(value)||value===category)return;category=value;syncUrl(true);window.Track?.("dane_gminy",{gmina:selected?.n,teryt:selected?.k,kategoria:value});renderDetails();const content=$('#gminaDetails');content.classList.remove('category-arrive');void content.offsetWidth;content.classList.add('category-arrive');}
   /* End of a category: a card with the next one. Scrolling on past the bottom moves there, like turning a page. */
   function nextCard(){const n=categories[categories.indexOf(category)+1];return n?`<button type="button" class="next-cat" data-next-cat="${esc(n)}"><span class="nc-bar"></span><small>Przewiń dalej lub dotknij</small><b>${Icons.svg(categoryIcons[n]||"arrow-right")}${esc(n)}</b>${Icons.svg("arrow-right")}</button>`:"";}
   function goNext(){const n=categories[categories.indexOf(category)+1];if(n){changeCategory(n);$("#gminaDetails").scrollTop=0;}}
@@ -259,6 +360,13 @@
     saldo_migracji:`<g transform="translate(-4 0)">${MAN}</g><path d="M14 8h7M18.6 5.6 21 8l-2.4 2.4M21 15.5h-7M16.4 13.1 14 15.5l2.4 2.4"/>`
   };
   const KEY_TILES=[["ludnosc","Mieszkańcy","#0a84ff","#e6f1ff"],["powierzchnia","Powierzchnia","#28a060","#e4f5ea"],["gestosc_ludnosci","Gęstość zaludnienia","#8e5bd6","#f1eafb"],["dochod_na_mieszk","Dochody budżetu na mieszkańca","#c08400","#fff3d4"],["bezrobocie_proc","Bezrobocie","#e1601a","#fdeee4"],["saldo_migracji","Saldo migracji","#0f97b0","#e1f4f7"]];
+  /* Mały wykres z ostatnich lat (GUS BDL), gdy seria jest wczytana. */
+  function spark(key,k){
+    const s=window.GusClient?.series?.(key);if(!s)return"";const i=s.index.get(k);if(i===undefined)return"";
+    const p=s.years.map((y,j)=>[y,s.values[j]?.[i]]).filter(x=>Number.isFinite(x[1])).sort((a,b)=>a[0]-b[0]).slice(-11);if(p.length<3)return"";
+    const vs=p.map(x=>x[1]),mn=Math.min(...vs),mx=Math.max(...vs),y=v=>(21-(mx===mn?.5:(v-mn)/(mx-mn))*18).toFixed(1);
+    return `<span class="kt-spark"><svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><polyline points="${p.map((x,j)=>`${(j/(p.length-1)*100).toFixed(1)},${y(x[1])}`).join(" ")}"/></svg><small>${p[0][0]}–${p.at(-1)[0]}</small></span>`;
+  }
   function keyTiles(g){
     return `<div class="key-tiles">${KEY_TILES.map(([key,title,c,b])=>{
       const def=model.definitions.find(d=>d.key===key);if(!def)return"";
@@ -266,7 +374,8 @@
       const r=nationalRank(def,item.value),tr=window.IndicatorModel?.trend(item),desc=["ludnosc","powierzchnia","gestosc_ludnosci"].includes(key);
       const pos=r?`${r.rank.toLocaleString("pl-PL")}. z ${r.n.toLocaleString("pl-PL")}`:"",how=r?(desc?"pozycja według wielkości":r.low?"pozycja od najniższej wartości":"pozycja od najwyższej wartości"):"";
       const trend=key==="ludnosc"&&tr?.direction?`<span class="kt-trend kt-${tr.direction}">${esc(tr.text)}</span>`:"";
-      return `<div class="key-tile" style="--kc:${c};--kb:${b}"><span class="kt-head"><svg class="kt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${KT_ICON[key]||""}</svg><span class="kt-label">${esc(title)}</span></span><strong>${esc(model.formatValue(item,false))}<small>${esc(item.unit||"")}</small></strong><span class="kt-sub" title="${esc(how)}">${pos?`<b>${esc(pos)}</b> w kraju`:""}${item.year?" · "+esc(String(item.year)):""}</span>${trend}</div>`;
+      const bar=r&&r.n>1?`<span class="kt-bar" aria-hidden="true"><i style="left:${((r.rank-1)/(r.n-1)*100).toFixed(1)}%"></i></span>`:"";
+      return `<button type="button" class="key-tile" data-goto-ind="${key}" style="--kc:${c};--kb:${b}" aria-label="${esc(title)}: przejdź do karty wskaźnika"><span class="kt-head"><svg class="kt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${KT_ICON[key]||""}</svg><span class="kt-label">${esc(title)}</span></span><strong>${esc(model.formatValue(item,false))}<small>${esc(item.unit||"")}</small></strong><span class="kt-sub" title="${esc(how)}">${pos?`<b>${esc(pos)}</b> w kraju`:""}${item.year?" · "+esc(String(item.year)):""}</span>${bar}${trend}${spark(key,g.k)}</button>`;
     }).join("")}</div>`;
   }
   // Indicator finder on the overview: every indicator of the gmina, matched by name, unit or category (diacritics ignored).
@@ -275,9 +384,9 @@
   function runIndicatorSearch(q){
     const box=$("#indResults");if(!box||!selected)return;
     const words=norm(q).split(/\s+/).filter(Boolean);if(!words.length){box.innerHTML="";return;}
-    const found=model.metrics(selected).filter(x=>{const hay=norm(`${x.label} ${x.category} ${x.unit||""} ${x.key}`);return words.every(w=>hay.includes(w));});
-    const shown=found.filter(x=>Number.isFinite(x.value)).concat(found.filter(x=>!Number.isFinite(x.value))).slice(0,12);
-    box.innerHTML=found.length?`<p class="muted small">${found.length===1?"1 wskaźnik":found.length+" wskaźników"}${found.length>shown.length?`, pokazuję ${shown.length}. Dopisz więcej słów, aby zawęzić`:""}</p>${rows(shown)}`:`<p class="muted small">Brak wskaźnika pasującego do „${esc(q)}”.</p>`;
+    const found=model.metrics(selected).filter(x=>{const hay=norm(`${x.label} ${x.category} ${x.unit||""} ${x.key}`).split(/[^a-z0-9]+/);return words.every(w=>hay.some(t=>t.startsWith(w)));});
+    const shown=found.filter(x=>Number.isFinite(x.value)).concat(found.filter(x=>!Number.isFinite(x.value))).slice(0,20);
+    box.innerHTML=found.length?`<p class="muted small">${found.length===1?"1 wskaźnik":found.length+" wskaźników"}${found.length>shown.length?`, pokazuję ${shown.length}. Dopisz więcej słów, aby zawęzić`:""}. Dotknij, aby przejść do karty.</p><div class="ind-hits">${shown.map(x=>`<button type="button" class="ind-hit" data-goto-ind="${esc(x.key)}"><span class="ind-hit-ic">${Icons.svg(categoryIcons[x.category]||"buildings")}</span><span class="ind-hit-t"><b>${esc(x.label)}</b><small>${esc(x.category)}${x.year?" · "+esc(String(x.year)):""}</small></span><strong>${esc(model.formatValue(x,true))}</strong>${Icons.svg("caret-right")}</button>`).join("")}</div>`:`<p class="muted small">Brak wskaźnika pasującego do „${esc(q)}”.</p>`;
   }
   /* Profile sections (charts, heritage, nature, elections) filled after render from data/profil, dziedzictwo, wybory. */
   let electionPick=null;
@@ -387,7 +496,7 @@
   }
   window.PLOTS_GMINY = {
     select,
-    openDetails(replace=false,cat=null){if(!selected)return;if(cat&&categories.includes(cat))category=cat;window.Track?.("dane_gminy",{gmina:selected.n,teryt:selected.k,kategoria:category});renderDetails();if(dialog.open)return;dialog.showModal();window.UIHistory?.open("gmina-details",()=>dialog.close(),replace);},
+    openDetails(replace=false,cat=null){if(!selected)return;if(cat&&categories.includes(cat))category=cat;window.Track?.("dane_gminy",{gmina:selected.n,teryt:selected.k,kategoria:category});renderDetails();syncUrl(true);if(dialog.open)return;dialog.showModal();window.UIHistory?.open("gmina-details",()=>dialog.close(),replace);},
     async setContext(id,message='') {
       const context=++contextRevision;await load();if(context!==contextRevision)return;const g=id?data.gminy.find(item=>item.k===id):null;
       const changed=selected?.k!==g?.k;selected=g||null;selectedYear=null;
@@ -398,7 +507,7 @@
     current: () => selected?.k || null,
     /* For the PDF report: render one category into #gminaDetails and hand the element back. */
     report: { gmina: () => selected, region: g => region(g), categories: () => categories.filter(c => c !== "O gminie"), category: () => category, icon: c => categoryIcons[c],
-      render(c) { category = c; renderDetails(); return $("#gminaDetails"); }, restore(c) { category = c; if (selected) renderDetails(); } },
+      render(c) { category = c; reportAll = true; try { renderDetails(); } finally { reportAll = false; } return $("#gminaDetails"); }, restore(c) { category = c; if (selected) renderDetails(); } },
     async all() { await load(); return data.gminy; },
     async search(query) { await load(); return model.search(data.gminy, query).map((g) => ({ kind: "gmina", data: g, title: g.n, sub: `${g.typ || "Gmina"} · ${region(g)} · TERYT ${g.k}` })); }
   };
@@ -410,7 +519,10 @@
     if (button.hasAttribute("data-gmina-report")) { window.PLOTS_GMINY.openDetails(); window.GminaReport?.open(); }
     if (button.hasAttribute("data-gmina-retry")) initialize();
   });
-  $("#dataCategories").addEventListener("click", (e) => { const b = e.target.closest("[data-category]"); if (b) { changeCategory(b.dataset.category); } });
+  $("#dataCategories").addEventListener("click", (e) => { if (e.target.closest("[data-cat-grid]")) { openCatGrid(); return; } const b = e.target.closest("[data-category]"); if (b) { changeCategory(b.dataset.category); } });
+  $("#gminaDetails").addEventListener("toggle", e => { const d = e.target; if (!d.matches?.("details.msec")) return; const id = d.dataset.sec; if (d.open) { openSecs.add(id); closedSecs.delete(id); } else { closedSecs.add(id); openSecs.delete(id); } }, true);
+  $("#gminaDetails").addEventListener("click", e => { const m = e.target.closest("[data-msec-more]"); if (m) { m.previousElementSibling.hidden = false; m.remove(); return; } const go = e.target.closest("[data-goto-ind]"); if (go) gotoInd(go.dataset.gotoInd); });
+  dialog.addEventListener("close", () => { syncUrl(false); const g = $("#catGrid"); if (g) g.hidden = true; });
   dialog.addEventListener("close",()=>window.UIHistory?.dismiss("gmina-details"));
   $("#closeGmina").onclick = () => dialog.close();
   $("#gminaDetails").addEventListener("input", compareEvents); $("#gminaDetails").addEventListener("click", compareEvents);
@@ -421,14 +533,14 @@
   { const det=$("#gminaDetails");
     const scrub=(tr,cx)=>{const pb=tr.closest(".posbar"),d=pbData(+pb.dataset.pbid,pb.dataset.scope);if(!d)return;const r=tr.getBoundingClientRect(),f=Math.max(0,Math.min(1,(cx-r.left)/r.width)),p=d.pts[Math.round(f*(d.n-1))];
       const m=tr.querySelector(".pb-scrub");m.hidden=false;m.style.left=p.x+"%";
-      const info=pb.querySelector(".pb-info");info.dataset.def="";info.innerHTML=`<span class="pb-cur"><b>${p.r}.</b> ${esc(p.n)} <span>${esc(p.v)}</span></span>${p.k!==selected.k?`<button type="button" class="pb-open" data-neighbor="${esc(p.k)}">Otwórz</button>`:""}<button type="button" class="pb-x" data-pb-reset aria-label="Wróć do sąsiadów w rankingu">×</button>`;};
+      const info=pb.querySelector(".pb-info");info.dataset.def="";info.innerHTML=`<span class="pb-cur"><b>${p.r}.</b> ${esc(p.n)} <span>${esc(p.v)}</span></span>${p.k!==selected.k?`<button type="button" class="pb-open" data-neighbor="${esc(p.k)}">Otwórz</button><button type="button" class="pb-open" data-pb-cmp="${esc(p.k)}" data-key="${esc(d.key||"")}">Porównaj</button>`:""}<button type="button" class="pb-x" data-pb-reset aria-label="Wróć do sąsiadów w rankingu">×</button>`;};
     let drag=null;
     det.addEventListener("pointerdown",e=>{const tr=e.target.closest(".pb-track");if(!tr)return;drag=tr;tr.setPointerCapture?.(e.pointerId);scrub(tr,e.clientX);});
     det.addEventListener("pointermove",e=>{const tr=drag||(e.pointerType==="mouse"&&e.target.closest(".pb-track"));if(tr)scrub(tr,e.clientX);});
     det.addEventListener("pointerup",()=>{drag=null;});det.addEventListener("pointercancel",()=>{drag=null;});
     det.addEventListener("keydown",e=>{const tr=e.target.closest?.(".pb-track");if(!tr||!["ArrowLeft","ArrowRight"].includes(e.key))return;e.preventDefault();const pb=tr.closest(".posbar"),d=pbData(+pb.dataset.pbid,pb.dataset.scope),m=tr.querySelector(".pb-scrub");
       const cur=m.hidden?d.pts.find(p=>p.k===selected.k).x:parseFloat(m.style.left),st=100/Math.max(1,d.n-1),nx=Math.max(0,Math.min(100,cur+(e.key==="ArrowRight"?st:-st))),r=tr.getBoundingClientRect();scrub(tr,r.left+nx/100*r.width);});
-    det.addEventListener("click",e=>{const x=e.target.closest("[data-pb-reset]");if(x){const pb=x.closest(".posbar");pb.innerHTML=pbInner(+pb.dataset.pbid,pb.dataset.scope);return;}const b=e.target.closest("[data-pb-scope]");if(!b)return;const pb=b.closest(".posbar");pb.dataset.scope=b.dataset.pbScope;pb.innerHTML=pbInner(+pb.dataset.pbid,b.dataset.pbScope);}); }
+    det.addEventListener("click",e=>{const c=e.target.closest("[data-pb-cmp]");if(c){compareFor=selected.k;comparePicks=[c.dataset.pbCmp];const key=c.dataset.key;if(key){const l=compareKeyList();compareKeys=[key,...l.filter(k=>k!==key)];}changeCategory("Porównanie");$("#gminaDetails").scrollTop=0;return;}const x=e.target.closest("[data-pb-reset]");if(x){const pb=x.closest(".posbar");pb.innerHTML=pbInner(+pb.dataset.pbid,pb.dataset.scope);return;}const b=e.target.closest("[data-pb-scope]");if(!b)return;const pb=b.closest(".posbar");pb.dataset.scope=b.dataset.pbScope;pb.innerHTML=pbInner(+pb.dataset.pbid,b.dataset.pbScope);}); }
   $("#gminaDetails").addEventListener("click", async e=>{const b=e.target.closest("[data-refresh-gus]");if(b){b.disabled=true;b.textContent="Pobieram…";try{await loadGus(selected,true);}finally{if(b.isConnected){b.disabled=false;b.textContent="Odśwież z GUS";}}}});
   $("#gminaDetails").addEventListener("change",e=>{if(e.target.id==="dataYear"){selectedYear=e.target.value?Number(e.target.value):null;renderDetails();
     // Older years live in the per-indicator history files: load them for the indicators of this category, then redraw.
