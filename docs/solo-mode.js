@@ -7,7 +7,7 @@
   const MODES = [
     ["struct-open", s => s.startsWith("st-")],
     ["dash-open", () => false],
-    ["stats-open", s => s === "stats-gminy"],
+    ["stats-open", s => s === "stats-gminy" || s.startsWith("zabory-")],
     ["transit-module", s => s.startsWith("transit-") || DIST.includes(s)],
     ["distance-mode", s => DIST.includes(s)]
   ];

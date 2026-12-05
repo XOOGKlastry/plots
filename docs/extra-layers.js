@@ -11,6 +11,12 @@
   const row = (k, v) => v || v === 0 ? `<p><span class="muted">${esc(k)}:</span> <b>${esc(String(v))}</b></p>` : "";
   const legendRow = items => `<div class="terr-legend">${items.map(([c, l, kind]) => `<span><i style="${kind === "line" ? `background:${c};height:3px;border-radius:2px` : kind === "dash" ? `background:repeating-linear-gradient(90deg,${c} 0 5px,transparent 5px 8px);height:3px;border:0` : kind === "box" ? `background:${c};opacity:.75;border-radius:2px` : kind === "ring" ? `background:#fff;border:2px solid ${c};border-radius:50%;box-sizing:border-box` : `background:${c};border-radius:50%`}"></i>${esc(l)}</span>`).join("")}</div>`;
   const note = t => `<small class="terr-unit">${esc(t)}</small>`;
+  /* zabory: nazwa, kolor, państwo i lata, krótki opis (własnymi słowami) */
+  const ZAB = {
+    ros: ["Zabór rosyjski", "#2f9e44", "Imperium Rosyjskie, 1795–1915", "Największy z zaborów. Od 1815 r. jego centralna część tworzyła Królestwo Polskie (Kongresówkę) z Warszawą, ale po powstaniach Rosja odbierała mu kolejne swobody. W 1915 r. ziemie te zajęły wojska niemieckie i austriackie."],
+    pru: ["Zabór pruski", "#1c7ed6", "Królestwo Prus, od 1871 r. Cesarstwo Niemieckie, do 1918–1920", "Wielkopolska, Pomorze Gdańskie i część Śląska wróciły do Polski po powstaniu wielkopolskim, traktacie wersalskim i powstaniach śląskich. Ziemie dalej na zachód i północ zostały w Niemczech aż do 1945 r."],
+    aus: ["Zabór austriacki", "#e8590c", "Monarchia Habsburgów (Galicja), 1772–1918", "Galicja z Krakowem i Lwowem. Od lat 60. XIX w. miała szeroką autonomię: polski był językiem urzędów i szkół, działały polskie uniwersytety w Krakowie i Lwowie."]
+  };
   const dist = (a, b) => { const k = Math.PI / 180, x = (b.lon - a.lon) * k * Math.cos((a.lat + b.lat) / 2 * k), y = (b.lat - a.lat) * k; return Math.hypot(x, y) * 6371000; };
   const fmtD = m => m < 950 ? `${Math.round(m / 10) * 10} m` : `${fmt(m / 1000, m < 10000 ? 1 : 0)} km`;
 
@@ -534,6 +540,19 @@
         body: `<p class="gs-st"><i style="background:${p.k === "un" ? "#1c7ed6" : "#c08b00"}"></i>${p.k === "un" ? "Światowe dziedzictwo UNESCO" : "Pomnik historii"}${p.d ? ", wpis " + esc(p.d) : ""}</p>` +
           (p.o ? `<p>${esc(p.o)}</p>` : "") + (p.r ? `<p>${esc(p.r)}</p>` : "") + (p.m ? `<p class="small">${esc(p.m)}</p>` : "") +
           (p.u ? `<p>${link(p.u, "Opis w zabytek.pl")}</p>` : "") }) },
+    { id: "zabory", box: "heritageLayers", label: "Zabory", desc: "Ziemie dzisiejszej Polski w 1914 r.: zabór rosyjski, pruski i austriacki, granica z lat 1922–1939", kw: "zabory zabór rosyjski pruski austriacki galicja królestwo polskie kongresówka rozbiory 1914 granica 1939 ii rp prusy austro-węgry",
+      icon: ["zabory", "#1c7ed6"], url: "data/zabory.json", fillClick: true, showGmina: true, attr: "Granice: OpenHistoricalMap (CC0)",
+      toGeo: d => ({ type: "FeatureCollection", features: [...(d.obszary?.features || []), ...(d.granice?.features || []),
+        ...Object.entries({ ros: [20.4, 52.6], pru: [16.4, 52.9], aus: [21.0, 49.85] }).map(([z, c]) => ({ type: "Feature", properties: { lbl: ZAB[z][0] }, geometry: { type: "Point", coordinates: c } }))] }),
+      layers: s => [
+        { id: "x-zabory", type: "fill", source: s, filter: ["has", "z"], paint: { "fill-color": ["match", ["get", "z"], "ros", ZAB.ros[1], "pru", ZAB.pru[1], ZAB.aus[1]], "fill-opacity": 0.2 } },
+        { id: "x-zabory-1939", type: "line", source: s, filter: ["==", ["get", "t"], "1939"], paint: { "line-color": "#111318", "line-opacity": 0.7, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1.2, 9, 2.2], "line-dasharray": [2, 1.6] }, noClick: true },
+        { id: "x-zabory-line", type: "line", source: s, filter: ["==", ["get", "t"], "1914"], paint: { "line-color": "#111318", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 2, 9, 3.5] }, noClick: true },
+        { id: "x-zabory-lbl", type: "symbol", source: s, filter: ["has", "lbl"], maxzoom: 9, layout: { "text-field": ["get", "lbl"], "text-size": ["interpolate", ["linear"], ["zoom"], 5, 12, 8, 17], "text-font": ["Noto Sans Regular"], "text-transform": "uppercase", "text-letter-spacing": 0.08, "text-allow-overlap": true }, paint: { "text-color": "#111318", "text-halo-color": "#fff", "text-halo-width": 2 }, noClick: true }],
+      legend: () => legendRow([[ZAB.ros[1], ZAB.ros[0], "box"], [ZAB.pru[1], ZAB.pru[0], "box"], [ZAB.aus[1], ZAB.aus[0], "box"], ["#111318", "granica zaborów w 1914 r.", "line"], ["#111318", "granica polsko-niemiecka 1922–1939", "dash"]]) +
+        note("Kolor pokazuje państwo, do którego dany teren należał w 1914 r. Zabór pruski obejmuje tu też ziemie, które do 1945 r. były w Niemczech (Śląsk, Pomorze Zachodnie, Warmia i Mazury). Kliknij na mapie, aby zobaczyć opis i swoją gminę. Źródło: OpenHistoricalMap (CC0)."),
+      card: (p, d) => { const z = ZAB[p.z]; if (!z) return null;
+        return { title: z[0], src: "OpenHistoricalMap (CC0)", body: `<p class="gs-st"><i style="background:${z[1]}"></i>${esc(z[2])}</p><p>${esc(z[3])}</p>` }; } },
     { id: "ulice-dl", box: "curioLayers", label: "Najdłuższe i najkrótsze ulice", desc: "Najdłuższe ulice jako ciągły odcinek i najkrótsze ulice w gminie, według osi ulic z PRG", kw: "najdłuższa ulica w polsce długość ulicy aleja ranking ciekawostki prg",
       icon: ["road-horizon", "#e8590c"], url: "data/granice/daleko.geojson",
       layers: s => [{ id: "x-ulice-dl", type: "line", source: s, filter: ["==", ["get", "k"], "u"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#e8590c", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 3, 12, 6] } },

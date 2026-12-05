@@ -16,7 +16,7 @@
     ["Powietrze", "cloud", "", ["zas-air", "x-gios", "x-eprtr"], "ceeb_kociol_pozakl_proc"],
     ["Drogi i kolej", "road-horizon", "", ["x-canard", "x-msbd", "x-mapa-drogowa", "x-drogi", "x-zrid", "terr-ruch", "x-kolej", "x-kdp", "x-kolej-daleko", "x-kolej-dawna", "x-tramwaje"], "sewik_zabici_100k"],
     ["Lotnictwo i wojsko", "airplane-tilt", "", ["x-lotniska", "x-wojsko"]],
-    ["Historia", "castle-turret", "hist-section", ["x-stare-mapy", "x-zabytki", "x-archeo", "x-grodziska", "x-pomniki"], "nid_rejestr_100km2"],
+    ["Historia", "castle-turret", "hist-section", ["x-stare-mapy", "x-zabory", "x-zabytki", "x-archeo", "x-grodziska", "x-pomniki"], "nid_rejestr_100km2"],
     ["Przygoda", "warning", "adv-section", ["x-urbex", "x-bunkry", "x-zanikle", "x-odludzia"]]
   ];
   /* Warstwy, które można łączyć z innymi. Pozostałe włączają się pojedynczo: nowa wyłącza poprzednią. */
