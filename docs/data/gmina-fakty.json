@@ -368,6 +368,13 @@
     "auto": 1
    },
    {
+    "ic": "train",
+    "t": "Kolej (1868)",
+    "o": "W listopadzie 1868 roku do Tychów dotarła kolej żelazna – uruchomiono linię kolejową łączącą Czechowice-Dziedzice, Tychy i Murcki z Szopienicami.",
+    "src": "https://pl.wikipedia.org/wiki/Tychy",
+    "auto": 1
+   },
+   {
     "ic": "map-pin",
     "t": "Pomnik Augusta Kissa",
     "o": "W 1822 roku wyjechał do Berlina, gdzie kształcił się na rzeźbiarza. Jego prace z żelaza i brązu szybko stały się znane, a on sam zyskał uznanie. Stworzył wiele pomników dla Berlina, Poczdamu i Królewca.",
@@ -641,7 +648,16 @@
     "ic": "tram",
     "t": "Powrót tramwajów",
     "o": "Tramwaje zlikwidowane w 1965 r. wróciły do Olsztyna w 2015 r.",
-    "src": "https://pl.wikipedia.org/wiki/Tramwaje_w_Olsztynie"
+    "src": "https://pl.wikipedia.org/wiki/Tramwaje_w_Olsztynie",
+    "img": {
+     "f": "Infrastructure - tram line in Olsztyn (23558211720).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Infrastructure_-_tram_line_in_Olsztyn_%2823558211720%29.jpg/960px-Infrastructure_-_tram_line_in_Olsztyn_%2823558211720%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Infrastructure_-_tram_line_in_Olsztyn_(23558211720).jpg",
+     "a": "Janusz Jakubowski from Warsaw, Poland",
+     "l": "CC BY-SA 2.0",
+     "r": 1.33,
+     "c": "Nowa linia tramwajowa w Olsztynie, 2015"
+    }
    },
    {
     "ic": "tree",
@@ -682,7 +698,16 @@
     "ic": "film-strip",
     "t": "Nikiszowiec u Kutza",
     "o": "W Nikiszowcu, pomniku historii od 2011 roku, rozgrywają się filmy Kazimierza Kutza Sól ziemi czarnej i Perła w koronie.",
-    "src": "https://pl.wikipedia.org/wiki/Nikiszowiec"
+    "src": "https://pl.wikipedia.org/wiki/Nikiszowiec",
+    "img": {
+     "f": "Podwórze w dzielnicy Nikiszowiec widok na kościół św. Anny.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Podw%C3%B3rze_w_dzielnicy_Nikiszowiec_widok_na_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Anny.jpg/960px-Podw%C3%B3rze_w_dzielnicy_Nikiszowiec_widok_na_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Anny.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Podw%C3%B3rze_w_dzielnicy_Nikiszowiec_widok_na_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Anny.jpg",
+     "a": "Marta Morawa",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.5,
+     "c": "Podwórze w Nikiszowcu z widokiem na kościół św. Anny"
+    }
    },
    {
     "ic": "map-pin",
@@ -1829,7 +1854,16 @@
     "t": "Elektrownia tramwajowa dla Muzeum Powstania",
     "o": "Dawna Elektrownia Tramwajowa na Woli jest od 2004 r. siedzibą Muzeum Powstania Warszawskiego.",
     "kat": "zabytki",
-    "src": "https://pl.wikipedia.org/wiki/Warszawa#Wola,_Bemowo_i_Włochy"
+    "src": "https://pl.wikipedia.org/wiki/Warszawa#Wola,_Bemowo_i_Włochy",
+    "img": {
+     "f": "Budynek Muzeum Powstania Warszawskiego 2017.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Budynek_Muzeum_Powstania_Warszawskiego_2017.jpg/960px-Budynek_Muzeum_Powstania_Warszawskiego_2017.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Budynek_Muzeum_Powstania_Warszawskiego_2017.jpg",
+     "a": "Adrian Grycuk",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.39,
+     "c": "Muzeum Powstania Warszawskiego w dawnej elektrowni tramwajowej"
+    }
    },
    {
     "ic": "soccer-ball",
@@ -1998,7 +2032,16 @@
     "ic": "tram",
     "t": "Tramwaje od 1899",
     "o": "Gorzów ma sieć tramwajową działającą od 1899 r.",
-    "src": "https://pl.wikipedia.org/wiki/Tramwaje_w_Gorzowie_Wielkopolskim"
+    "src": "https://pl.wikipedia.org/wiki/Tramwaje_w_Gorzowie_Wielkopolskim",
+    "img": {
+     "f": "Gorzów Wielkopolski, replika tramwaju Herbrandt z 1899.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Gorz%C3%B3w_Wielkopolski%2C_replika_tramwaju_Herbrandt_z_1899.jpg/960px-Gorz%C3%B3w_Wielkopolski%2C_replika_tramwaju_Herbrandt_z_1899.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Gorz%C3%B3w_Wielkopolski,_replika_tramwaju_Herbrandt_z_1899.jpg",
+     "a": "Stiopa",
+     "l": "CC BY-SA 3.0",
+     "r": 1.5,
+     "c": "Replika tramwaju Herbrandt z 1899 roku w Gorzowie"
+    }
    },
    {
     "ic": "palette",
@@ -2199,7 +2242,16 @@
     "t": "Najstarszy kursujący tramwaj",
     "o": "Na linii 38 w soboty i niedziele jeździ Konstal N z 1949 r. – najstarszy regularnie kursujący tramwaj w Polsce.",
     "kat": "transport",
-    "src": "https://pl.wikipedia.org/wiki/Bytom#Atrakcje_turystyczne"
+    "src": "https://pl.wikipedia.org/wiki/Bytom#Atrakcje_turystyczne",
+    "img": {
+     "f": "Tram 38 in Bytom 9.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Tram_38_in_Bytom_9.jpg/960px-Tram_38_in_Bytom_9.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Tram_38_in_Bytom_9.jpg",
+     "a": "Smiley.toerist",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Zabytkowe tramwaje linii 38 w Bytomiu"
+    }
    },
    {
     "ic": "tree",
@@ -3097,13 +3149,6 @@
     "auto": 1
    },
    {
-    "ic": "drop",
-    "t": "Młyn (1830)",
-    "o": "W roku 1830 młyn został sprzedany Landgrafowi von Hessen Rotenburg, księciu na Raciborzu.",
-    "src": "https://pilchowice.pl/wp-content/uploads/2019/03/05_Historia_www.pdf",
-    "auto": 1
-   },
-   {
     "ic": "tree",
     "t": "Lipa Sobieskiego",
     "o": "Legenda głosi, że to 500-letnie drzewo zasadził sam Jan III Sobieski prowadząc swoje wojska na odsiecz Wiednia.",
@@ -3194,17 +3239,24 @@
     "src": "https://pl.wikipedia.org/wiki/Koziegłowy_(miasto)"
    },
    {
-    "ic": "stamp",
-    "t": "Prawa miejskie (1472)",
-    "o": "W latach 1470–1480 miejscowość stanowiła własność Jana Koziegłowskiego herbu Lis, który w 1472 uzyskał dla wsi prawo miejskie na wzór prawa magdeburskiego .",
-    "src": "https://pl.wikipedia.org/wiki/Kozieg%C5%82owy_(miasto)",
+    "ic": "castle-turret",
+    "t": "Zamek (1495)",
+    "o": "W 1495 r. na zamku koziegłowskim wystawiony był dokument na staw w Wojsławicach dla kościoła w Koziegłowach.",
+    "src": "https://pl.wikipedia.org/wiki/Wojs%C5%82awice_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
     "auto": 1
    },
    {
-    "ic": "drop",
-    "t": "Młyn (1472)",
-    "o": "W 1472 zanotowano młyn miejski oraz młyn słodowy mielący słód na gorzałkę i piwo, 14 jatek mięsnych, 12 kramów piekarskich i 12 kramów solnych.",
-    "src": "https://pl.wikipedia.org/wiki/Kozieg%C5%82owy_(miasto)",
+    "ic": "house",
+    "t": "Krusin: folwark (1443)",
+    "o": "W akcie sprzedaży Księstwa Siewierskiego z 1443 r., wymieniony jest Krusin („Cruschin\") - folwark rycerski.",
+    "src": "https://pl.wikipedia.org/wiki/Winowno_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
+    "auto": 1
+   },
+   {
+    "ic": "church",
+    "t": "Kościół w Koziegłówkach (1529)",
+    "o": "„Liber retaxationum\" z 1529 r. podaje, że jeden kmieć z Winowna płacił dziesięcinę pieniężną kościołowi w Koziegłówkach, wartości 12 groszy.",
+    "src": "https://pl.wikipedia.org/wiki/Winowno_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
     "auto": 1
    },
    {
@@ -3491,6 +3543,13 @@
     "o": "Pawełki w północnej części gminy Kochanowice leżą na obszarze Parku Krajobrazowego Lasy nad Górną Liswartą.",
     "kat": "natura",
     "src": "https://pl.wikipedia.org/wiki/Pawełki_(województwo_śląskie)"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Skąd ta nazwa (1888)",
+    "o": "W swoim dziele o nazwach miejscowych na Śląsku wydanym w 1888 roku we Wrocławiu jako najstarszą nazwę miejscowości wymienia Sklarnia podając jej znaczenie \"Glashutte\" czyli w języku polskim \"Huta szkła\".",
+    "src": "https://pl.wikipedia.org/wiki/Szklarnia_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
+    "auto": 1
    }
   ],
   "2415092": [
@@ -3879,6 +3938,34 @@
     "o": "W 1911 r. z inicjatywy Ochorowicza i Bogdana Hoffa otwarto w centrum nowoczesny zakład kąpielowy. Latem tego roku w Wiśle wypoczywało ok. 300 gości.",
     "kat": "historia",
     "src": "https://pl.wikipedia.org/wiki/Wisła_(miasto)#Wisła_jako_miejscowość_wypoczynkowa"
+   },
+   {
+    "ic": "clock-counter-clockwise",
+    "t": "Najstarszy ślad (1644)",
+    "o": "Najstarsza księga gruntowa Wisły z 1644 r. przynosi informację o zamknięciu drewnianego kościoła ewangelickiego, co świadczyć może o tym, że od samego początku Wisła była wsią protestancką.",
+    "src": "https://pl.wikipedia.org/wiki/Wis%C5%82a_(miasto)",
+    "auto": 1
+   },
+   {
+    "ic": "crown",
+    "t": "Maria Teresa (1771)",
+    "o": "Pewną ulgę przyniósł dopiero tzw. patent urbarialny cesarzowej Marii Teresy Habsburg z 1771 r., który ograniczył pańszczyznę i poprawił pozycję prawną chłopów.",
+    "src": "https://pl.wikipedia.org/wiki/Wis%C5%82a_(miasto)",
+    "auto": 1
+   },
+   {
+    "ic": "church",
+    "t": "Kościół (1783)",
+    "o": "Patent religijny cesarza Józefa II z 1783 r. nadał równe prawa religijne protestantom, co w późniejszym okresie pozwoliło im na wystawienie kościoła.",
+    "src": "https://pl.wikipedia.org/wiki/Wis%C5%82a_(miasto)",
+    "auto": 1
+   },
+   {
+    "ic": "flag",
+    "t": "Początki (1792)",
+    "o": "W 1792 r. baron Jan Mattencloit próbował tu założyć wioskę nazwaną Josefsdorf na cześć Józefa II Habsburga, jednak ostatecznie nowa nazwa się nie przyjęła.",
+    "src": "https://pl.wikipedia.org/wiki/Tokarnia_(Wis%C5%82a)",
+    "auto": 1
    }
   ],
   "2415021": [
@@ -4550,6 +4637,13 @@
     "src": "https://pl.wikipedia.org/wiki/Nędza_(gmina)#Geografia"
    },
    {
+    "ic": "clock-counter-clockwise",
+    "t": "Najstarszy ślad (1888)",
+    "o": "W swoim dziele o nazwach miejscowości na Śląsku wydanym w 1888 roku we Wrocławiu wymienia on jako najstarszą zanotowaną nazwę miejscowości Szymonowice podając jej znaczenie \"Dorf des Simon\" czyli po polsku \"Wieś Simona\" łacińskiego odpowiednika Szymona.",
+    "src": "https://pl.wikipedia.org/wiki/Szymocice",
+    "auto": 1
+   },
+   {
     "ic": "flame",
     "t": "Wielki pożar (1854)",
     "o": "W 1854 roku wybudowano w Nędzy młyn Wiktor, jednak spłonął on w 1880 roku.",
@@ -5110,7 +5204,16 @@
     "t": "Kopalnia Guido – punkt kotwiczny ERIH",
     "o": "Zabytkową Kopalnię Guido otwarto dla turystów 16 czerwca 2007 r. na poziomach 170 i 320 m. Wyróżniono ją jako „punkt kotwiczny” Europejskiego Szlaku Dziedzictwa Przemysłowego.",
     "kat": "zabytki",
-    "src": "https://pl.wikipedia.org/wiki/Zabrze"
+    "src": "https://pl.wikipedia.org/wiki/Zabrze",
+    "img": {
+     "f": "Zabrze kopalnia Guido 09.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Zabrze_kopalnia_Guido_09.jpg/960px-Zabrze_kopalnia_Guido_09.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zabrze_kopalnia_Guido_09.jpg",
+     "a": "Andrzej Otrębski",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Kopalnia Guido w Zabrzu"
+    }
    },
    {
     "ic": "factory",
@@ -5883,9 +5986,9 @@
    },
    {
     "ic": "map-trifold",
-    "t": "Pisarzowice: skąd ta nazwa (1888)",
-    "o": "W swoim dziele o nazwach miejscowych na Śląsku wydanym w 1888 roku we Wrocławiu jako najstarszą zanotowaną nazwę miejscowości, starszą od niemieckiej wymienia Pisarzowice podając jej znaczenie \"Schreiberdorf\" czyli po polsku \"Wieś pisarzy\".",
-    "src": "https://pl.wikipedia.org/wiki/Pisarzowice_(powiat_gliwicki)",
+    "t": "Skąd ta nazwa (1888)",
+    "o": "W swoim dziele o nazwach miejscowych na Śląsku wydanym w 1888 roku we Wrocławiu jako najstarszą nazwę miejscowości wymienia Sklarnia podając jej znaczenie \"Glashutte\" czyli w języku polskim \"Huta szkła\".",
+    "src": "https://pl.wikipedia.org/wiki/Szklarnia_(Kotulin)",
     "auto": 1
    },
    {
@@ -6168,10 +6271,24 @@
     "src": "https://pl.wikipedia.org/wiki/Bieńkowice_(województwo_śląskie)"
    },
    {
+    "ic": "map-trifold",
+    "t": "Tworków: skąd ta nazwa (1888)",
+    "o": "W swoim dziele o nazwach miejscowych na Śląsku wydanym w 1888 roku we Wrocławiu jako najstarszą nazwę miejscowości wymienia Tworków podając jej znaczenie \"Kasemacherdorf\" czyli w języku polskim \"Wieś wytwórców sera, twarogu\".",
+    "src": "https://pl.wikipedia.org/wiki/Twork%C3%B3w",
+    "auto": 1
+   },
+   {
     "ic": "castle-turret",
     "t": "Zamek (1938)",
     "o": "W latach 1844–1938 zamek był własnością rodziny Rothschild – znanych w Europie właścicieli banków.",
     "src": "https://pl.wikipedia.org/wiki/Cha%C5%82upki_(powiat_raciborski)",
+    "auto": 1
+   },
+   {
+    "ic": "stamp",
+    "t": "Tworków: pierwsza wzmianka (1350)",
+    "o": "Pierwsze wzmianki o miejscowości pochodzą z 1350, kiedy stała się własnością rodziny Tworkowskich.",
+    "src": "https://pl.wikipedia.org/wiki/Twork%C3%B3w",
     "auto": 1
    }
   ],
@@ -7333,7 +7450,16 @@
     "ic": "speaker-high",
     "t": "Najwyższa drewniana wieża w Europie",
     "o": "Wieża Radiostacji Gliwice ma 111 m i jest najwyższą drewnianą konstrukcją w Europie oraz najwyższą drewnianą wieżą antenową na świecie.",
-    "src": "https://pl.wikipedia.org/wiki/Radiostacja_gliwicka"
+    "src": "https://pl.wikipedia.org/wiki/Radiostacja_gliwicka",
+    "img": {
+     "f": "Gliwice Radio Tower 2024 (P376).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Gliwice_Radio_Tower_2024_%28P376%29.jpg/960px-Gliwice_Radio_Tower_2024_%28P376%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Gliwice_Radio_Tower_2024_(P376).jpg",
+     "a": "Zalasem1",
+     "l": "CC BY 4.0",
+     "r": 0.77,
+     "c": "Drewniana wieża radiostacji w Gliwicach"
+    }
    },
    {
     "ic": "calendar-dots",
@@ -7491,7 +7617,16 @@
     "ic": "stamp",
     "t": "Kopalnia srebra na liście UNESCO",
     "o": "Zabytkowa Kopalnia Srebra wraz z systemem wodnym jest od 2017 r. wpisana na Listę światowego dziedzictwa UNESCO.",
-    "src": "https://pl.wikipedia.org/wiki/Zabytkowa_Kopalnia_Srebra"
+    "src": "https://pl.wikipedia.org/wiki/Zabytkowa_Kopalnia_Srebra",
+    "img": {
+     "f": "2014-06 Tarnowskie Góry Kopalnia Srebra (3).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/2014-06_Tarnowskie_G%C3%B3ry_Kopalnia_Srebra_%283%29.jpg/960px-2014-06_Tarnowskie_G%C3%B3ry_Kopalnia_Srebra_%283%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:2014-06_Tarnowskie_G%C3%B3ry_Kopalnia_Srebra_(3).jpg",
+     "a": "Marek Mróz",
+     "l": "CC BY 4.0",
+     "r": 1.5,
+     "c": "Zabytkowa Kopalnia Srebra w Tarnowskich Górach"
+    }
    },
    {
     "ic": "waves",
@@ -7532,7 +7667,16 @@
     "t": "Sztolnia Czarnego Pstrąga",
     "o": "Sztolnia Czarnego Pstrąga w Parku Repeckim jest pomnikiem historii i obiektem Szlaku Zabytków Techniki; należy do tarnogórskiego wpisu UNESCO.",
     "kat": "legenda",
-    "src": "https://pl.wikipedia.org/wiki/Tarnowskie_Góry"
+    "src": "https://pl.wikipedia.org/wiki/Tarnowskie_Góry",
+    "img": {
+     "f": "SZTOLNIA GŁĘBOKA FRYDERYK.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/SZTOLNIA_G%C5%81%C4%98BOKA_FRYDERYK.jpg/960px-SZTOLNIA_G%C5%81%C4%98BOKA_FRYDERYK.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:SZTOLNIA_G%C5%81%C4%98BOKA_FRYDERYK.jpg",
+     "a": "Stowarzyszenie Miłośników Ziemi Tarnogórskiej",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Wnętrze Sztolni Czarnego Pstrąga"
+    }
    },
    {
     "ic": "train",
@@ -7595,6 +7739,13 @@
     "t": "Bobrowniki: kopalnia (1900)",
     "o": "Do utworzonej przez niego w 1900 roku rodzinnej spółki, należały kopalnia żelaza, kamieniołomy i piaskownia w Bobrownikach.",
     "src": "https://tarnowskiegory.pl/2018/08/historia-miasta/",
+    "auto": 1
+   },
+   {
+    "ic": "first-aid",
+    "t": "Zaraza (1676)",
+    "o": "W 1676 roku w Tarnowskich Górach wybuchła zaraza, która ustąpiła po procesji błagalnej do Piekar.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnowskie_G%C3%B3ry",
     "auto": 1
    }
   ],
@@ -7981,6 +8132,13 @@
     "o": "Od 2013 r. gmina wydaje miesięcznik „Głos Gminy Wilkowice”.",
     "kat": "kultura",
     "src": "https://pl.wikipedia.org/wiki/Wilkowice_(gmina)"
+   },
+   {
+    "ic": "house",
+    "t": "Dwór (1850)",
+    "o": "Około 1850 roku na życzenie Leonarda Wilskiego w Wilkowicach został wybudowany neoklasycystyczny dwór.",
+    "src": "https://pl.wikipedia.org/wiki/Wilkowice_(powiat_bielski)",
+    "auto": 1
    }
   ],
   "2406082": [
@@ -8071,7 +8229,16 @@
     "ic": "waves",
     "t": "Jezioro Goczałkowickie",
     "o": "Zbiornik z prawie 3 km zaporą zaopatruje w wodę część Górnośląskiego Okręgu Przemysłowego.",
-    "src": "https://pl.wikipedia.org/wiki/Jezioro_Goczałkowickie"
+    "src": "https://pl.wikipedia.org/wiki/Jezioro_Goczałkowickie",
+    "img": {
+     "f": "POL Goczałkowice Zapora 1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/POL_Gocza%C5%82kowice_Zapora_1.jpg/960px-POL_Gocza%C5%82kowice_Zapora_1.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:POL_Gocza%C5%82kowice_Zapora_1.jpg",
+     "a": "D T G",
+     "l": "CC BY-SA 3.0",
+     "r": 2.25,
+     "c": "Zapora Jeziora Goczałkowickiego"
+    }
    },
    {
     "ic": "sparkle",
@@ -9438,6 +9605,13 @@
     "o": "W Kłomnicach przez wiele lat działał młyn zbożowy i oddział Herbapolu. Dziś działają odlewnia stopów aluminium i tartak.",
     "kat": "gospodarka",
     "src": "https://pl.wikipedia.org/wiki/Kłomnice#Przemysł"
+   },
+   {
+    "ic": "clock-counter-clockwise",
+    "t": "Witkowice: najstarszy ślad (1925)",
+    "o": "Po jego śmierci w 1925 roku Witkowice odziedziczyła najstarsza córka jego brata Edwarda, Helena.",
+    "src": "https://pl.wikipedia.org/wiki/Witkowice_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
+    "auto": 1
    },
    {
     "ic": "church",
@@ -10915,7 +11089,16 @@
     "ic": "film-strip",
     "t": "Ojczyzna Bolka i Lolka",
     "o": "W bielskim Studiu Filmów Rysunkowych, działającym od 1947 r., powstały m.in. Reksio, Bolek i Lolek oraz Porwanie Baltazara Gąbki.",
-    "src": "https://pl.wikipedia.org/wiki/Bielsko-Biała"
+    "src": "https://pl.wikipedia.org/wiki/Bielsko-Biała",
+    "img": {
+     "f": "Bolek i Lolek pomnik.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Bolek_i_Lolek_pomnik.jpg/960px-Bolek_i_Lolek_pomnik.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Bolek_i_Lolek_pomnik.jpg",
+     "a": "Jacek Proszyk",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Pomnik Bolka i Lolka w Bielsku-Białej"
+    }
    },
    {
     "ic": "buildings",
@@ -11211,14 +11394,32 @@
     "t": "Planetarium z 1955 r.",
     "o": "Planetarium Śląskie na Górze Parkowej (320 m n.p.m.) działa od 1955 r. i jest najbardziej znanym obserwatorium astronomicznym w Polsce.",
     "kat": "kultura",
-    "src": "https://pl.wikipedia.org/wiki/Chorzów"
+    "src": "https://pl.wikipedia.org/wiki/Chorzów",
+    "img": {
+     "f": "Chorzów Planetarium Śląskie 2025 1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Chorz%C3%B3w_Planetarium_%C5%9Al%C4%85skie_2025_1.jpg/960px-Chorz%C3%B3w_Planetarium_%C5%9Al%C4%85skie_2025_1.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Chorz%C3%B3w_Planetarium_%C5%9Al%C4%85skie_2025_1.jpg",
+     "a": "Adrian Tync",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Planetarium Śląskie w Chorzowie"
+    }
    },
    {
     "ic": "mountains",
     "t": "Elka – nizinna kolej linowa",
     "o": "Kolej linowa „Elka” w Parku Śląskim była najdłuższą i jedyną w Europie nizinną kolejką linową. Zamknięto ją w 2007 r., a dwa odcinki uruchomiono ponownie 6 września 2013 r.",
     "kat": "transport",
-    "src": "https://pl.wikipedia.org/wiki/Chorzów"
+    "src": "https://pl.wikipedia.org/wiki/Chorzów",
+    "img": {
+     "f": "Kolejka linowa Elka2.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Kolejka_linowa_Elka2.jpg/960px-Kolejka_linowa_Elka2.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Kolejka_linowa_Elka2.jpg",
+     "a": "Pan weterynarz",
+     "l": "CC BY-SA 3.0",
+     "r": 1.49,
+     "c": "Kolej linowa Elka w Parku Śląskim"
+    }
    },
    {
     "ic": "waves",
@@ -11275,20 +11476,6 @@
     "o": "Śląski Ogród Zoologiczny działa w Parku Śląskim, obok Planetarium i Legendii.",
     "kat": "natura",
     "src": "https://pl.wikipedia.org/wiki/Chorzów"
-   },
-   {
-    "ic": "factory",
-    "t": "Huta (1852)",
-    "o": "Rozwój Królewskiej Huty wpłynął na erygowanie w 1852 r. parafii św. Barbary (obecnie dzielnica Chorzów II).",
-    "src": "https://pl.wikipedia.org/wiki/Chorz%C3%B3w",
-    "auto": 1
-   },
-   {
-    "ic": "shovel",
-    "t": "Kopalnia Król (1797)",
-    "o": "Königsgrube, późniejsza kopalnia Król), a następnie, w 1797 r. państwową hutę żelaza König – ‘król’ (niem.",
-    "src": "https://pl.wikipedia.org/wiki/Chorz%C3%B3w",
-    "auto": 1
    },
    {
     "ic": "cross",
@@ -14351,6 +14538,13 @@
     "auto": 1
    },
    {
+    "ic": "house",
+    "t": "Dwór w Wiśle Polskiej (1427)",
+    "o": "Dokładnie 13 września 1427 Helena Korybutówna, księżna raciborska i pani na Pszczynie, sprzedała dwór w Wiśle Polskiej wraz z 14 prętami roli, łąkami, pastwiskami i innymi przynależnościami Andrzejowi Jałowcowi ze Strumienia.",
+    "src": "https://pl.wikipedia.org/wiki/Wis%C5%82a_Wielka",
+    "auto": 1
+   },
+   {
     "ic": "church",
     "t": "Stara Wieś: kościół (1200)",
     "o": "W jego pobliżu już około 1200 r. miał istnieć kościół, wokół którego wyrosła osada, późniejsza Stara Wieś.",
@@ -15445,6 +15639,13 @@
     "o": "W wykazie poradlnego z 1490 roku wieś podana jest jako własność należąca do grodu we Włodowicach.",
     "src": "https://pl.wikipedia.org/wiki/Parkoszowice_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
     "auto": 1
+   },
+   {
+    "ic": "house",
+    "t": "Pałac (1734)",
+    "o": "W XVIII w. pałac należał do rodziny Męcińskich, którzy zmienili wystrój wnętrz, nadając im wygląd klasycystyczny. 12 marca 1734 roku nocował tu król August III Sas.",
+    "src": "https://pl.wikipedia.org/wiki/W%C5%82odowice",
+    "auto": 1
    }
   ],
   "2404042": [
@@ -16177,7 +16378,16 @@
     "ic": "lightning",
     "t": "Najpotężniejsza w Polsce",
     "o": "Elektrownia Łaziska powstała w 1917 roku przy fabryce karbidu księcia pszczyńskiego, a w 1929 roku stała się największą w kraju.",
-    "src": "https://pl.wikipedia.org/wiki/Elektrownia_Łaziska"
+    "src": "https://pl.wikipedia.org/wiki/Elektrownia_Łaziska",
+    "img": {
+     "f": "Agfacolor Elektrownia Łaziska Polska 1939 Henryk Poddębski.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Agfacolor_Elektrownia_%C5%81aziska_Polska_1939_Henryk_Podd%C4%99bski.jpg/960px-Agfacolor_Elektrownia_%C5%81aziska_Polska_1939_Henryk_Podd%C4%99bski.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Agfacolor_Elektrownia_%C5%81aziska_Polska_1939_Henryk_Podd%C4%99bski.jpg",
+     "a": "Henryk Poddębski",
+     "l": "Public domain",
+     "r": 1.53,
+     "c": "Elektrownia Łaziska w 1939 roku"
+    }
    },
    {
     "ic": "clock-counter-clockwise",
@@ -16655,6 +16865,13 @@
     "o": "W 1550 r. miasto uzyskało prawo warzenia piwa. Pierwszym cechem z potwierdzonym statutem byli w 1547 r. szewcy.",
     "kat": "gospodarka",
     "src": "https://pl.wikipedia.org/wiki/Skoczów#Wiek_XVI_–_reformacja"
+   },
+   {
+    "ic": "stamp",
+    "t": "Uchylany: pierwsza wzmianka (1722)",
+    "o": "Uchylany były wzmiankowane po raz pierwszy w 1722 roku jako Uchylan względnie jako las Uchylaner Waldt.",
+    "src": "https://pl.wikipedia.org/wiki/Uchylany",
+    "auto": 1
    },
    {
     "ic": "castle-turret",
@@ -17300,6 +17517,13 @@
     "o": "Pierwsza udokumentowana wzmianka o Preczowie pochodzi z 1665 roku jako o własności szlacheckiej, która płaciła dziesięcinę z ról folwarcznych plebanowi będzińskiemu.",
     "src": "https://pl.wikipedia.org/wiki/Precz%C3%B3w",
     "auto": 1
+   },
+   {
+    "ic": "shovel",
+    "t": "Kopalnia Prywatna (1885)",
+    "o": "Kopalnia Prywatna została uruchomiona w 1885 roku, nie wiadomo jak długo trwało wydobycie.",
+    "src": "https://pl.wikipedia.org/wiki/Strzy%C5%BCowice_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
+    "auto": 1
    }
   ],
   "2411082": [
@@ -17757,6 +17981,13 @@
     "o": "W 2011 r. władze przygotowały projekt herbu z połową śląskiego orła i św. Barbarą, nawiązujący do herbu z 1503 r. Projekt wywołał kontrowersje.",
     "kat": "historia",
     "src": "https://pl.wikipedia.org/wiki/Strumień_(miasto)#Historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Pierwsza wzmianka (1407)",
+    "o": "Sama wieś Strumień wzmiankowana została po raz pierwszy w 1407 jako Swarczenwassir.",
+    "src": "https://pl.wikipedia.org/wiki/Strumie%C5%84_(miasto)",
+    "auto": 1
    }
   ],
   "2415041": [
@@ -17962,7 +18193,16 @@
     "ic": "film-slate",
     "t": "Zamek z filmów",
     "o": "Na zamku Ogrodzieniec kręcono film Rycerz Lecha Majewskiego, a Iron Maiden nagrało tu w 1984 roku wstawkę do Live After Death.",
-    "src": "https://pl.wikipedia.org/wiki/Zamek_Ogrodzieniec"
+    "src": "https://pl.wikipedia.org/wiki/Zamek_Ogrodzieniec",
+    "img": {
+     "f": "Ogrodzieniec Zamek 01.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Ogrodzieniec_Zamek_01.jpg/960px-Ogrodzieniec_Zamek_01.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Ogrodzieniec_Zamek_01.jpg",
+     "a": "MMWroński",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Ruiny zamku Ogrodzieniec w Podzamczu"
+    }
    },
    {
     "ic": "mountains",
@@ -18244,7 +18484,16 @@
     "ic": "waves",
     "t": "Zapora w Porąbce",
     "o": "Jezioro Międzybrodzkie powstało w 1937 roku po wybudowaniu zapory w Porąbce na Sole.",
-    "src": "https://pl.wikipedia.org/wiki/Jezioro_Międzybrodzkie"
+    "src": "https://pl.wikipedia.org/wiki/Jezioro_Międzybrodzkie",
+    "img": {
+     "f": "Zapora w Porąbce widziana z powietrza.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Zapora_w_Por%C4%85bce_widziana_z_powietrza.jpg/960px-Zapora_w_Por%C4%85bce_widziana_z_powietrza.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zapora_w_Por%C4%85bce_widziana_z_powietrza.jpg",
+     "a": "Zuluanonymous",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Zapora w Porąbce z lotu ptaka"
+    }
    },
    {
     "ic": "airplane-tilt",
@@ -18420,6 +18669,13 @@
     "o": "Rezerwat Jeleniak Mikuliny koło Piłki (gmina Koszęcin) z 1957 r. chroni lęgowisko żurawia, który gniazduje tu co najmniej od 1840 r. W 2012 r. rezerwat powiększono do 120 ha.",
     "kat": "natura",
     "src": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Jeleniak_Mikuliny"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Kurzychowe: skąd ta nazwa",
+    "o": "Od końca XVIII w. posiadała własną pieczęć gminną, na której wizerunku przedstawiono świerk (być może jodłę) Kurzychowe – dawna nazwa określająca odległą część przysiółka Łaz Łazy Strzebiń Stary – najstarsza część miejscowości Strzebiń.",
+    "src": "https://pl.wikipedia.org/wiki/Strzebi%C5%84",
+    "auto": 1
    },
    {
     "ic": "music-notes",
@@ -18982,7 +19238,16 @@
     "t": "Pan Samochodzik w Mirowie",
     "o": "Zamek w Mirowie (gmina Niegowa) był planem filmów „Przyjaciel wesołego diabła” (1986) i „Pan Samochodzik i praskie tajemnice” (1988).",
     "kat": "kultura",
-    "src": "https://pl.wikipedia.org/wiki/Mirów_(województwo_śląskie)"
+    "src": "https://pl.wikipedia.org/wiki/Mirów_(województwo_śląskie)",
+    "img": {
+     "f": "Mirów, zamek.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Mir%C3%B3w%2C_zamek.jpg/960px-Mir%C3%B3w%2C_zamek.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Mir%C3%B3w,_zamek.jpg",
+     "a": "1bumer",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.54,
+     "c": "Ruiny zamku w Mirowie"
+    }
    },
    {
     "ic": "mountains",
@@ -19765,6 +20030,13 @@
     "t": "Kolej z 1885 roku",
     "o": "W 1885 roku przez Ujazd poprowadzono linię kolejową z Koluszek do Tomaszowa.",
     "src": "https://pl.wikipedia.org/wiki/Ujazd_(powiat_tomaszowski)"
+   },
+   {
+    "ic": "stamp",
+    "t": "Pierwsza wzmianka (1283)",
+    "o": "Ujazd wzmiankowany został po raz pierwszy w 1283 r. jako włość rycerska Racibora, podłowczego łęczyckiego.",
+    "src": "https://pl.wikipedia.org/wiki/Ujazd_(powiat_tomaszowski)",
+    "auto": 1
    }
   ],
   "1007023": [
@@ -20777,6 +21049,13 @@
     "t": "21 pomników przyrody",
     "o": "We wsi rośnie 21 pomników przyrody, a przy drodze na łąki leży wielki głaz narzutowy.",
     "src": "https://pl.wikipedia.org/wiki/Skomlin"
+   },
+   {
+    "ic": "drop",
+    "t": "Młyn (1780)",
+    "o": "We wsi młyn wodny zbudowany prawdopodobnie w 1780 r., dawniej stał przy korycie Prosny, która zmieniła swój bieg.",
+    "src": "https://pl.wikipedia.org/wiki/Toplin",
+    "auto": 1
    }
   ],
   "1001052": [
@@ -20956,6 +21235,13 @@
     "t": "Arsonium u Ptolemeusza",
     "o": "Gród nad Prosną, z którego wyrósł Wieruszów, to zapewne Arsonium z mapy szlaku bursztynowego Ptolemeusza.",
     "src": "https://pl.wikipedia.org/wiki/Wieruszów"
+   },
+   {
+    "ic": "stamp",
+    "t": "Prawa miejskie (1870)",
+    "o": "Mimo miejskiego charakteru, w 1870 roku Wieruszów utracił prawa miejskie.",
+    "src": "https://pl.wikipedia.org/wiki/Wierusz%C3%B3w",
+    "auto": 1
    }
   ],
   "1013023": [
@@ -20975,7 +21261,16 @@
     "ic": "film-slate",
     "t": "„Polskie drogi” w pałacu",
     "o": "W pałacu w Białej Rawskiej kręcono sceny serialu „Polskie drogi” Janusza Morgensterna.",
-    "src": "https://pl.wikipedia.org/wiki/Biała_Rawska"
+    "src": "https://pl.wikipedia.org/wiki/Biała_Rawska",
+    "img": {
+     "f": "Biała Rawska - pałac 001.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Bia%C5%82a_Rawska_-_pa%C5%82ac_001.JPG/960px-Bia%C5%82a_Rawska_-_pa%C5%82ac_001.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Bia%C5%82a_Rawska_-_pa%C5%82ac_001.JPG",
+     "a": "Radosław Drożdżewski (Zwiadowca21)",
+     "l": "CC BY-SA 3.0",
+     "r": 1.33,
+     "c": "Pałac w Białej Rawskiej"
+    }
    },
    {
     "ic": "flag",
@@ -21029,6 +21324,27 @@
     "t": "Niedźwiedź z herbu",
     "o": "Z herbem wiąże się legenda o księżniczce Klotyldzie skazanej na pożarcie przez niedźwiedzia, do której nawiązuje logo komunikacji miejskiej.",
     "src": "https://pl.wikipedia.org/wiki/Tomaszów_Mazowiecki"
+   },
+   {
+    "ic": "factory",
+    "t": "Fabryka (1920)",
+    "o": "Podczas wojny polsko-bolszewickiej z 1920 roku największe zakłady przemysłu chemicznego, czyli Tomaszowska Fabryka Sztucznego Jedwabiu produkowała ładunki wybuchowe dla armii.",
+    "src": "https://pl.wikipedia.org/wiki/Tomasz%C3%B3w_Mazowiecki",
+    "auto": 1
+   },
+   {
+    "ic": "shield",
+    "t": "Cekanów: bitwa (1939)",
+    "o": "W podtomaszowskim Cekanowie podczas wojny obronnej Polski we wrześniu 1939 rozegrała się bitwa pod Tomaszowem Mazowieckim.",
+    "src": "https://pl.wikipedia.org/wiki/Tomasz%C3%B3w_Mazowiecki",
+    "auto": 1
+   },
+   {
+    "ic": "clock-counter-clockwise",
+    "t": "Najstarszy ślad",
+    "o": "Od początku XXI wieku w Tomaszowie istnieje certyfikowana przez MON szkoła kadetów powstała na bazie najstarszej szkoły technicznej – ZSP1.",
+    "src": "https://pl.wikipedia.org/wiki/Tomasz%C3%B3w_Mazowiecki",
+    "auto": 1
    }
   ],
   "1004063": [
@@ -21109,6 +21425,27 @@
     "o": "Uniejów otrzymał przywilej lokacyjny przed rokiem 1290 z rąk arcybiskupa Jakuba Świnki, który w 1283 r. ufundował szpital i kościół św. Ducha.",
     "src": "https://uniejow.pl/twoja-gmina-twoj-urzad/historia/",
     "auto": 1
+   },
+   {
+    "ic": "stamp",
+    "t": "Spycimierz: prawa miejskie (1357)",
+    "o": "Spycimierz uzyskał lokację miejską około 1357 roku, zdegradowany po 1450 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Spycimierz",
+    "auto": 1
+   },
+   {
+    "ic": "flame",
+    "t": "Wielki pożar (1807)",
+    "o": "Po pożarze w 1807 r. przebudowę kościoła ufundował Józef Załustkowski - sędzia sieradzki, a po jego śmierci fundację kontynuował jego syn Leon.",
+    "src": "https://pl.wikipedia.org/wiki/Wilam%C3%B3w_(powiat_podd%C4%99bicki)",
+    "auto": 1
+   },
+   {
+    "ic": "church",
+    "t": "Stanisławów: kościół (1894)",
+    "o": "Obecna świątynia - pod wezwaniem Świętych Wojciecha i Stanisława - została wzniesiona w 1894 r. przez biskupstwo włocławskie, przy pomocy Stanisława Pieczyńskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Wilam%C3%B3w_(powiat_podd%C4%99bicki)",
+    "auto": 1
    }
   ],
   "1005022": [
@@ -21123,6 +21460,13 @@
     "t": "Łazin: budowa (1608)",
     "o": "Zbór braci polskich ufundował najpóźniej w 1608 (a może nawet i przed 1603 r.) Cyriak Łaziński (zm. po 1619).",
     "src": "https://pl.wikipedia.org/wiki/%C5%81azin",
+    "auto": 1
+   },
+   {
+    "ic": "house",
+    "t": "Walewice: pałac (1939)",
+    "o": "W nocy z 9 na 10 września 1939 ciężkie walki o wieś Walewice, folwark, dwór i pałac stoczyła Wielkopolska Brygada Kawalerii.",
+    "src": "https://pl.wikipedia.org/wiki/Walewice_(wie%C5%9B_w_powiecie_%C5%82owickim)",
     "auto": 1
    }
   ],
@@ -21175,6 +21519,13 @@
     "t": "Królewskie łowy",
     "o": "W XV wieku Tuszyn był bazą królewskich polowań; Kazimierz Jagiellończyk bywał tu trzykrotnie.",
     "src": "https://pl.wikipedia.org/wiki/Tuszyn"
+   },
+   {
+    "ic": "church",
+    "t": "Tuszynek: kościół (1504)",
+    "o": "W 1504 roku Jan oraz Jerzy Paniewscy herbu Godzięba stają się właścicielami części królewszczyzn oraz największymi posiadaczami w Tuszynie gdzie swoje własności ma także kościół katolicki, a także drobniejsza szlachta oraz zamożniejsi mieszczanie .",
+    "src": "https://pl.wikipedia.org/wiki/Tuszyn",
+    "auto": 1
    }
   ],
   "1013062": [
@@ -21232,10 +21583,31 @@
     "src": "https://pl.wikipedia.org/wiki/Wieluń"
    },
    {
+    "ic": "flame",
+    "t": "Wielki pożar (1631)",
+    "o": "W 1631 r. w Wieluniu wybuchł wielki pożar, który strawił niemal całe miasto.",
+    "src": "https://pl.wikipedia.org/wiki/Wielu%C5%84",
+    "auto": 1
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek (1656)",
+    "o": "Wojska szwedzkie wycofując się z Wielunia wiosną 1656 r. spaliły zamek.",
+    "src": "https://pl.wikipedia.org/wiki/Wielu%C5%84",
+    "auto": 1
+   },
+   {
     "ic": "stamp",
     "t": "Ruda: prawa miejskie (1419)",
     "o": "Ruda uzyskała lokację miejską przed 1264 rokiem, zdegradowana około 1419 roku.",
     "src": "https://pl.wikipedia.org/wiki/Ruda_(powiat_wielu%C5%84ski)",
+    "auto": 1
+   },
+   {
+    "ic": "stamp",
+    "t": "Prawa miejskie (1283)",
+    "o": "Przypuszcza się, że prawa miejskie Wieluń uzyskał przed 1281, ale jako miasto wymieniono go po raz pierwszy w 1283 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Wielu%C5%84",
     "auto": 1
    }
   ],
@@ -21705,6 +22077,13 @@
     "t": "Cztery rezerwaty",
     "o": "Na terenie gminy są rezerwaty Kopanicha, Rokita, Ruda Chlebacz oraz część rezerwatu Rawka.",
     "src": "https://pl.wikipedia.org/wiki/Skierniewice_(gmina_wiejska)"
+   },
+   {
+    "ic": "factory",
+    "t": "Strobów: browar (1907)",
+    "o": "W Strobowie właściciel skierniewickiego browaru osiadł tuż po ślubie z Michaliną Mankielewiczówną (1907).",
+    "src": "https://pl.wikipedia.org/wiki/Strob%C3%B3w",
+    "auto": 1
    }
   ],
   "1009062": [
@@ -21889,6 +22268,13 @@
     "o": "Pierwsza wzmianka o Grodzisku pochodzi z 1301 r., lecz zarówno nazwa wsi jak i usytuowanie kościoła na pagórku otoczonego mokrymi łąkami świadczą o istnieniu tu wczesnośredniowiecznego grodziska.",
     "src": "https://pl.wikipedia.org/wiki/Grodzisko_(powiat_%C5%82%C4%99czycki)",
     "auto": 1
+   },
+   {
+    "ic": "stamp",
+    "t": "Stemplew: prawa miejskie (1412)",
+    "o": "Stemplew po raz pierwszy odnotowany jest w źródłach w 1412 roku (Księgi grodzkie sieradzkie, ks. 1-2, k.86), jako wieś szlachecka, lokowana na prawie niemieckim, która na początku XVI w. uległa przejściowemu spustoszeniu.",
+    "src": "https://pl.wikipedia.org/wiki/Stemplew_(wie%C5%9B)",
+    "auto": 1
    }
   ],
   "1008042": [
@@ -22047,6 +22433,20 @@
     "t": "Spotkanie z misją SOE",
     "o": "W leśniczówce „Zacisze” brytyjska misja SOE Freston spotkała się z dowódcą AK gen. Leopoldem Okulickim.",
     "src": "https://pl.wikipedia.org/wiki/Wielgomłyny_(gmina)"
+   },
+   {
+    "ic": "stamp",
+    "t": "Pierwsza wzmianka (1369)",
+    "o": "Pierwsza wzmianka o Wielgomłynach pochodzi z 1369 roku, kiedy miejscowość odnotowano pod nazwą Welgy Mlyn.",
+    "src": "https://pl.wikipedia.org/wiki/Wielgom%C5%82yny_(wie%C5%9B)",
+    "auto": 1
+   },
+   {
+    "ic": "drop",
+    "t": "Młyn (1885)",
+    "o": "W 1885 roku dobra wielgomłyńskie obejmowały folwarki Wielgomłyny i Anielin o łącznej powierzchni 1082 mórg.",
+    "src": "https://pl.wikipedia.org/wiki/Wielgom%C5%82yny_(wie%C5%9B)",
+    "auto": 1
    }
   ],
   "1015062": [
@@ -22141,6 +22541,13 @@
     "t": "Ułani Jazłowieccy",
     "o": "10 września 1939 roku szwadron 14 Pułku Ułanów Jazłowieckich wyróżnił się w walkach w Wartkowicach i Gostkowie.",
     "src": "https://pl.wikipedia.org/wiki/Wartkowice"
+   },
+   {
+    "ic": "church",
+    "t": "Dąbrowa: kościół św. Piotra (1754)",
+    "o": "Obecny kościół św. Piotra i Pawła został wzniesiony w 1754 r. nakładem Jakuba Dąbrowskiego, chorążego smoleńskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Tur_(wojew%C3%B3dztwo_%C5%82%C3%B3dzkie)",
+    "auto": 1
    }
   ],
   "1005011": [
@@ -22896,6 +23303,13 @@
     "o": "W okolicznych lasach w 1863 r. zorganizował partię powstańczą Napoleon Urbanowski, przemysłowiec z Poznania, który następnie udał się w Piotrkowskie pod rozkazy Józefa Oxińskiego.",
     "src": "https://pl.wikipedia.org/wiki/Sadokrzyce",
     "auto": 1
+   },
+   {
+    "ic": "house",
+    "t": "Dwór w Tubądzinie (1796)",
+    "o": "Dwór w Tubądzinie zbudowany został przed 1796 r. przez Macieja Zbijewskiego Rola, kasztelana konarskiego sieradzkiego.",
+    "src": "https://pl.wikipedia.org/wiki/Tub%C4%85dzin",
+    "auto": 1
    }
   ],
   "1007043": [
@@ -23020,6 +23434,13 @@
     "t": "Mierzyce: prawa miejskie (1462)",
     "o": "W 1462 r. otrzymał prawa miejskie i miał drewniany kościół filialny parafii Mierzyce.",
     "src": "https://pl.wikipedia.org/wiki/Kamion_(wojew%C3%B3dztwo_%C5%82%C3%B3dzkie)",
+    "auto": 1
+   },
+   {
+    "ic": "stamp",
+    "t": "Mierzyce: pierwsza wzmianka (1386)",
+    "o": "Pierwsza wzmianka o niej pochodzi z 1386, gdy Wiktor z Mierzyc herbu Topór, starosta ruski, halicki, kasztelan jarosławski, posiadał wieś.",
+    "src": "https://pl.wikipedia.org/wiki/Topor%C3%B3w_(wojew%C3%B3dztwo_%C5%82%C3%B3dzkie)",
     "auto": 1
    }
   ],
@@ -23243,6 +23664,20 @@
     "t": "Torfowisko Korzeń",
     "o": "Rezerwat Korzeń chroni torfowisko przejściowe i ols torfowcowy.",
     "src": "https://pl.wikipedia.org/wiki/Zapolice_(gmina)"
+   },
+   {
+    "ic": "stamp",
+    "t": "Strońsko: pierwsza wzmianka (1389)",
+    "o": "Pierwsza wzmianka o niej pochodzi z 1389 r., kiedy to wymieniono Stanisława Mikołaja de Strońsko.",
+    "src": "https://pl.wikipedia.org/wiki/Stro%C5%84sko",
+    "auto": 1
+   },
+   {
+    "ic": "shovel",
+    "t": "Archeologia (1873)",
+    "o": "W 1873 r. na terenie przykościelnym odkrył cmentarzysko kultury pomorskiej Edmund Stawiski z Podłężyc.",
+    "src": "https://pl.wikipedia.org/wiki/Stro%C5%84sko",
+    "auto": 1
    },
    {
     "ic": "cross",
@@ -23623,6 +24058,13 @@
     "t": "Dworek Porazińskiej",
     "o": "Z gminą związana jest pisarka Janina Porazińska, która miała dworek we wsi Chrusty.",
     "src": "https://pl.wikipedia.org/wiki/Widawa_(gmina)"
+   },
+   {
+    "ic": "stamp",
+    "t": "Pierwsza wzmianka (1370)",
+    "o": "Miejscowość istniała zapewne w XII wieku, ale pierwsza wzmianka o niej pochodzi z 1370 roku i dotyczy podkomorzego sieradzkiego Jakuba z Widawy.",
+    "src": "https://pl.wikipedia.org/wiki/Widawa_(wojew%C3%B3dztwo_%C5%82%C3%B3dzkie)",
+    "auto": 1
    }
   ],
   "1002113": [
@@ -23910,7 +24352,16 @@
     "ic": "hammer",
     "t": "Kopalnia na liście UNESCO",
     "o": "Kopalnię soli wpisano na listę UNESCO w 1978 roku, a w XIV wieku żupy dawały jedną trzecią dochodów państwa.",
-    "src": "https://pl.wikipedia.org/wiki/Wieliczka"
+    "src": "https://pl.wikipedia.org/wiki/Wieliczka",
+    "img": {
+     "f": "Kaplica św.Kingi, kopalnia soli \"Wieliczka\".jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Kaplica_%C5%9Bw.Kingi%2C_kopalnia_soli_%22Wieliczka%22.jpg/960px-Kaplica_%C5%9Bw.Kingi%2C_kopalnia_soli_%22Wieliczka%22.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Kaplica_%C5%9Bw.Kingi,_kopalnia_soli_%22Wieliczka%22.jpg",
+     "a": "EwelinaSow",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.5,
+     "c": "Kaplica św. Kingi w kopalni soli Wieliczka"
+    }
    },
    {
     "ic": "sparkle",
@@ -26482,7 +26933,16 @@
     "ic": "drop",
     "t": "Zapora z 1942 roku",
     "o": "W 1942 roku oddano do użytku zaporę na Dunajcu w Czchowie, która utworzyła Jezioro Czchowskie.",
-    "src": "https://pl.wikipedia.org/wiki/Czchów"
+    "src": "https://pl.wikipedia.org/wiki/Czchów",
+    "img": {
+     "f": "Czchow zapora 1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Czchow_zapora_1.jpg/960px-Czchow_zapora_1.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Czchow_zapora_1.jpg",
+     "a": "Andrzej Otrębski",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Zapora na Dunajcu w Czchowie"
+    }
    },
    {
     "ic": "castle-turret",
@@ -28133,7 +28593,16 @@
     "ic": "waves",
     "t": "Ręczny prom na Odrze",
     "o": "Prom w Zdzieszowicach jest jedynym w województwie ręcznym promem dolnonapędowym.",
-    "src": "https://pl.wikipedia.org/wiki/Zdzieszowice"
+    "src": "https://pl.wikipedia.org/wiki/Zdzieszowice",
+    "img": {
+     "f": "Prom na Odrze w Zdzieszowicach.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Prom_na_Odrze_w_Zdzieszowicach.jpg/960px-Prom_na_Odrze_w_Zdzieszowicach.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Prom_na_Odrze_w_Zdzieszowicach.jpg",
+     "a": "Miko00stb",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Prom na Odrze w Zdzieszowicach"
+    }
    },
    {
     "ic": "train",
@@ -29033,7 +29502,16 @@
     "ic": "film-strip",
     "t": "Plan filmu Jasminum",
     "o": "We wnętrzach niemodlińskiego zamku Jan Jakub Kolski nakręcił film Jasminum z 2006 roku.",
-    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Niemodlinie"
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Niemodlinie",
+    "img": {
+     "f": "SM Niemodlin Zamek(8470) 2023.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/SM_Niemodlin_Zamek%288470%29_2023.jpg/960px-SM_Niemodlin_Zamek%288470%29_2023.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:SM_Niemodlin_Zamek(8470)_2023.jpg",
+     "a": "Sławomir Milejski",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Zamek w Niemodlinie"
+    }
    },
    {
     "ic": "sparkle",
@@ -32148,7 +32626,16 @@
     "ic": "airplane-tilt",
     "t": "Góra Szybowcowa",
     "o": "Lotnisko na Górze Szybowcowej działa od 1924 roku; w szkole Wolfa Hirtha uczyła się latać słynna pilotka Hanna Reitsch.",
-    "src": "https://pl.wikipedia.org/wiki/Jeżów_Sudecki"
+    "src": "https://pl.wikipedia.org/wiki/Jeżów_Sudecki",
+    "img": {
+     "f": "Góra Szybowcowa - widok na szybowce Grunau Baby.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/G%C3%B3ra_Szybowcowa_-_widok_na_szybowce_Grunau_Baby.jpg/960px-G%C3%B3ra_Szybowcowa_-_widok_na_szybowce_Grunau_Baby.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:G%C3%B3ra_Szybowcowa_-_widok_na_szybowce_Grunau_Baby.jpg",
+     "a": "Piotr Klementowski",
+     "l": "CC0",
+     "r": 1.33,
+     "c": "Szybowce Grunau Baby na Górze Szybowcowej"
+    }
    },
    {
     "ic": "factory",
@@ -32986,7 +33473,16 @@
     "ic": "film-slate",
     "t": "Zamek z „Wiedźmina”",
     "o": "Od 2001 r. na zamku w Bolkowie kręcono sceny do filmu i serialu „Wiedźmin”.",
-    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Bolkowie"
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Bolkowie",
+    "img": {
+     "f": "2018 Zamek w Bolkowie 02.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/2018_Zamek_w_Bolkowie_02.jpg/960px-2018_Zamek_w_Bolkowie_02.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:2018_Zamek_w_Bolkowie_02.jpg",
+     "a": "Jacek Halicki",
+     "l": "CC BY 3.0",
+     "r": 1.75,
+     "c": "Zamek w Bolkowie"
+    }
    },
    {
     "ic": "speaker-high",
@@ -33050,7 +33546,16 @@
     "ic": "wind",
     "t": "Wiatrak z restauracją",
     "o": "W Jerzmanowicach stoi XVIII-wieczny wiatrak holenderski, w którym działa dziś restauracja.",
-    "src": "https://pl.wikipedia.org/wiki/Chojn%C3%B3w_%28gmina_wiejska%29"
+    "src": "https://pl.wikipedia.org/wiki/Chojn%C3%B3w_%28gmina_wiejska%29",
+    "img": {
+     "f": "SM Jerzmanowice-wiatrak (3) ID 593334.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/SM_Jerzmanowice-wiatrak_%283%29_ID_593334.jpg/960px-SM_Jerzmanowice-wiatrak_%283%29_ID_593334.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:SM_Jerzmanowice-wiatrak_(3)_ID_593334.jpg",
+     "a": "Sławomir Milejski",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 0.92,
+     "c": "Wiatrak holenderski w Jerzmanowicach"
+    }
    }
   ],
   "0213022": [
@@ -36013,7 +36518,16 @@
     "t": "Tężnie z XIX wieku",
     "o": "Tężnie I i II z lat 1824-1828 oraz tężnia III z 1859 roku zaprojektował Jakub Graff i uznaje się je za zabytek myśli technicznej.",
     "src": "https://pl.wikipedia.org/wiki/Ciechocinek",
-    "kat": "zabytki"
+    "kat": "zabytki",
+    "img": {
+     "f": "Ciechocinek, tężnia I (HB6).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Ciechocinek%2C_t%C4%99%C5%BCnia_I_%28HB6%29.jpg/960px-Ciechocinek%2C_t%C4%99%C5%BCnia_I_%28HB6%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Ciechocinek,_t%C4%99%C5%BCnia_I_(HB6).jpg",
+     "a": "Henryk Bielamowicz",
+     "l": "CC BY-SA 4.0",
+     "r": 0.67,
+     "c": "Tężnia I w Ciechocinku"
+    }
    },
    {
     "ic": "sparkle",
@@ -36583,7 +37097,16 @@
     "t": "Prom do Kazimierza Dolnego",
     "o": "Janowiec leży przy ujściu Plewki do Wisły i jest połączony z Kazimierzem Dolnym przeprawą promową. Wieś współorganizuje festiwal filmu i sztuki Dwa Brzegi.",
     "src": "https://pl.wikipedia.org/wiki/Janowiec_(województwo_lubelskie)",
-    "kat": "transport"
+    "kat": "transport",
+    "img": {
+     "f": "Prom Kazimierz Dolny - Janowiec 25.7.2022.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Prom_Kazimierz_Dolny_-_Janowiec_25.7.2022.jpg/960px-Prom_Kazimierz_Dolny_-_Janowiec_25.7.2022.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Prom_Kazimierz_Dolny_-_Janowiec_25.7.2022.jpg",
+     "a": "Bartek z Polski",
+     "l": "CC0",
+     "r": 1.33,
+     "c": "Prom na Wiśle między Janowcem a Kazimierzem Dolnym"
+    }
    },
    {
     "ic": "clock-counter-clockwise",
@@ -41361,7 +41884,16 @@
     "t": "Największy park dinozaurów w Polsce",
     "o": "Park Dinozaurów Zaurolandia w Rogowie, otwarty 28 kwietnia 2007 roku, jest największym tego typu parkiem w Polsce.",
     "src": "https://pl.wikipedia.org/wiki/Rogowo (powiat żniński)",
-    "kat": "kultura"
+    "kat": "kultura",
+    "img": {
+     "f": "Zaurolandia, Rogowo, Poland (zaurolandia.pl) - panoramio.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Zaurolandia%2C_Rogowo%2C_Poland_%28zaurolandia.pl%29_-_panoramio.jpg/960px-Zaurolandia%2C_Rogowo%2C_Poland_%28zaurolandia.pl%29_-_panoramio.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zaurolandia,_Rogowo,_Poland_(zaurolandia.pl)_-_panoramio.jpg",
+     "a": "Almondox",
+     "l": "CC BY 3.0",
+     "r": 1.33,
+     "c": "Park dinozaurów Zaurolandia w Rogowie"
+    }
    },
    {
     "ic": "tree",

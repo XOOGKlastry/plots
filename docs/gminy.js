@@ -218,13 +218,17 @@
       const i = dykPick.i, f = facts[i], pj = match.has(i) ? match.get(i) : photos.length ? (i % photos.length) : -1, ph = pj >= 0 ? photos[pj] : null, [sic, slab] = f.src ? srcLabel(f.src) : [];
       el.innerHTML = `<section class="dyk${ph ? "" : " dyk-noimg"}">${ph ? `<button type="button" class="dyk-ph" data-dyk-photo="${pj}" aria-label="Powiększ zdjęcie"><img src="${esc(ph.t)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>` : ""}
         <div class="dyk-b"><p class="dyk-k">${Icons.svg("sparkle")}Czy wiesz, że… <small>${i + 1}/${facts.length}</small></p><h3><span class="dyk-ic">${Icons.svg(factIcon(f))}</span>${esc(f.t)}</h3><p class="dyk-t">${esc(f.o || "")}</p>
-        <div class="dyk-acts"><button type="button" class="dyk-btn" data-dyk-next>${Icons.svg("arrow-right")}Następna</button><button type="button" class="dyk-btn dyk-all" data-dyk-all>Wszystkie ciekawostki</button><button type="button" class="dyk-btn dyk-sh" data-dyk-share aria-label="Udostępnij">${Icons.svg("share-network")}</button>${f.src ? `<a class="gs-src" href="${esc(f.src)}" target="_blank" rel="noopener">${Icons.svg(sic)}${esc(slab)}</a>` : ""}</div></div></section>`;
+        <div class="dyk-acts"><button type="button" class="dyk-btn" data-dyk-next>${Icons.svg("arrow-right")}Następna</button><button type="button" class="dyk-btn dyk-all" data-dyk-all>Wszystkie ciekawostki</button><button type="button" class="dyk-btn dyk-all" data-dyk-rand>${Icons.svg("compass")}Losowa gmina</button><button type="button" class="dyk-btn dyk-sh" data-dyk-share aria-label="Udostępnij">${Icons.svg("share-network")}</button>${f.src ? `<a class="gs-src" href="${esc(f.src)}" target="_blank" rel="noopener">${Icons.svg(sic)}${esc(slab)}</a>` : ""}</div></div></section>`;
     };
     draw(false);
     el.onclick = e => {
       if (e.target.closest("[data-dyk-next]")) { draw(true); return; }
       if (e.target.closest("[data-dyk-all]")) { changeCategory("O gminie"); $("#gminaDetails").scrollTop = 0; return; }
       if (e.target.closest("[data-dyk-share]")) { shareFact(g, facts[dykPick.i]); return; }
+      if (e.target.closest("[data-dyk-rand]")) { // skok do losowej gminy z co najmniej trzema ciekawostkami
+        const ks = Object.keys(storyFacts.gminy).filter(k => k !== g.k && storyFacts.gminy[k].length >= 3);
+        if (ks.length) { dykPick = null; $("#gminaDetails").scrollTop = 0; select(ks[Math.floor(Math.random() * ks.length)], true).then(() => syncUrl(true)); }
+        return; }
       const b = e.target.closest("[data-dyk-photo]"); if (b && W) W.openPhoto(photos, Number(b.dataset.dykPhoto), g.n);
     };
   }
@@ -240,7 +244,7 @@
     const wikiTitle = u => { try { const a = new URL(u); return a.hostname.endsWith("wikipedia.org") ? decodeURIComponent(a.pathname.split("/").pop()).replace(/_/g, " ") : a.hostname.replace(/^www\./, ""); } catch { return "Wikipedia"; } };
     const [photos, match] = factPhotos(facts, gal, g.n, 1), usedPh = new Set(match.values()), fIdx = new Map(facts.map((f, i) => [f, i]));
     const fact = (f, n, h) => { const i = fIdx.get(f), pj = match.get(i), [sic, slab] = f.src ? srcLabel(f.src) : [];
-      return `<article class="gs-fact gs-rv${pj !== undefined ? " gs-hasph" : ""}" style="--h:${h};--d:${(n % 4) * 70}ms">${pj !== undefined ? `<button type="button" class="gs-fph" data-photo="${pj}" aria-label="Powiększ zdjęcie: ${esc(cap(photos[pj]))}"><img src="${esc(photos[pj].t)}" alt="${esc(cap(photos[pj]))}" loading="lazy" referrerpolicy="no-referrer"></button>` : ""}<span class="gs-ic">${Icons.svg(factIcon(f))}</span><div><h3>${esc(f.t)}</h3><p>${esc(f.o || "")}</p><div class="gs-foot">${f.src ? `<a class="gs-src" href="${esc(f.src)}" target="_blank" rel="noopener">${Icons.svg(sic)}${esc(slab)}</a>` : "<span></span>"}<button type="button" class="gs-share" data-gs-share="${i}" aria-label="Udostępnij ciekawostkę">${Icons.svg("share-network")}</button></div></div></article>`; };
+      return `<article id="gs-f${i}" class="gs-fact gs-rv${pj !== undefined ? " gs-hasph" : ""}" style="--h:${h};--d:${(n % 4) * 70}ms">${pj !== undefined ? `<button type="button" class="gs-fph" data-photo="${pj}" aria-label="Powiększ zdjęcie: ${esc(cap(photos[pj]))}"><img src="${esc(photos[pj].t)}" alt="${esc(cap(photos[pj]))}" loading="lazy" referrerpolicy="no-referrer"></button>` : ""}<span class="gs-ic">${Icons.svg(factIcon(f))}</span><div><h3>${esc(f.t)}</h3><p>${esc(f.o || "")}</p><div class="gs-foot">${f.src ? `<a class="gs-src" href="${esc(f.src)}" target="_blank" rel="noopener">${Icons.svg(sic)}${esc(slab)}</a>` : "<span></span>"}<button type="button" class="gs-share" data-gs-share="${i}" aria-label="Udostępnij ciekawostkę">${Icons.svg("share-network")}</button></div></div></article>`; };
     const photo = i => `<button type="button" class="gs-photo gs-rv" data-photo="${i}" aria-label="Powiększ zdjęcie: ${esc(cap(photos[i]))}"><img src="${esc(photos[i].t)}" alt="${esc(cap(photos[i]))}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(cap(photos[i]))}</span></button>`;
     const plural = (k, a, b, c) => k === 1 ? a : k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20) ? b : c;
     // okładka
@@ -276,16 +280,35 @@
     if (W && wiki) secs.push(["wiki", "Wikipedia", "book-open", `<section class="gs-sec gs-rv" id="gs-wiki">${W.render(wiki, g.n).replace(/<h2>[\s\S]*?<\/h2>/, `<h3 class="gs-h" style="--h:220">${Icons.svg("book-open")}Z Wikipedii</h3>`)}</section>`]);
     const rest = pool.slice(pp).map(photo);
     if (rest.length) secs.push(["zdjecia", "Zdjęcia", "image", `<section class="gs-sec" id="gs-zdjecia"><h3 class="gs-h" style="--h:200">${Icons.svg("image")}Więcej zdjęć<small>${rest.length}</small></h3><div class="gs-more">${rest.join("")}</div></section>`]);
+    // oś czasu: ciekawostki z rokiem (z tytułu, a gdy go nie ma, z treści) i prawa miejskie, od najstarszych
+    const yr = f => { const m = f.t.match(/\b(9[0-9]{2}|1[0-9]{3}|20[0-2][0-9])\b/) || (f.o || "").match(/\b(1[0-9]{3}|20[0-2][0-9])\s*(?:r\.|roku|rok\b)/) || (f.o || "").match(/\b[wW] (1[0-9]{3}|20[0-2][0-9])\b/); return m ? +m[1] : null; };
+    const tlT = t => t.replace(/\s*[:(]?\s*(?:\b(?:z|w|od|do|roku)\s+)?\b\d{4}(?:\s*r\.)?\)?$/, "") || t;
+    const tl = []; facts.forEach((f, i) => { const y = yr(f); if (y && y <= new Date().getFullYear()) tl.push([y, i, f]); });
+    rights.forEach(([c, y]) => { if (y && !tl.some(t => t[0] === +y && /praw/i.test(t[2].t))) tl.push([+y, -1, { t: `Prawa miejskie: ${c}`, ic: "buildings" }]); });
+    tl.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (tl.length >= 3) secs.unshift(["os", "Oś czasu", "clock-counter-clockwise", `<section class="gs-sec" id="gs-os"><h3 class="gs-h" style="--h:35">${Icons.svg("clock-counter-clockwise")}Oś czasu<small>${tl[0][0]}–${tl.at(-1)[0]}</small></h3><ol class="gs-tl">${tl.map(([y, i, f]) => `<li><button type="button"${i >= 0 ? ` data-gs-fact="${i}"` : " disabled"}><b>${y}</b><span>${Icons.svg(factIcon(f))}${esc(tlT(f.t))}</span></button></li>`).join("")}</ol></section>`]);
     const nav = secs.length > 1 ? `<nav class="gs-nav" aria-label="Działy">${secs.map(([k, l, i]) => `<button type="button" data-gs-go="${k}">${Icons.svg(i)}${esc(l)}</button>`).join("")}</nav>` : "";
     el.innerHTML = `${hero}${rightsHtml}${nav}${facts.length ? "" : `<p class="muted small">Ciekawostek o tej gminie jeszcze nie zebraliśmy.</p>`}${secs.map(s => s[3]).join("")}
-      ${photos.length ? `<p class="wiki-license">Zdjęcia: Wikimedia Commons, autorzy i licencje po powiększeniu.</p>` : ""}${facts.length ? `<p class="wiki-license">Ciekawostki na podstawie haseł Wikipedii, link przy każdej.</p>` : ""}`;
-    el.onclick = e => { const go = e.target.closest("[data-gs-go]"); if (go) { el.querySelector("#gs-" + go.dataset.gsGo)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" }); return; }
+      ${photos.length ? `<p class="wiki-license">Zdjęcia: Wikimedia Commons, autorzy i licencje po powiększeniu.</p>` : ""}${facts.length ? `<p class="wiki-license">Ciekawostki z Wikipedii, stron urzędów gmin i opisów skrytek Opencaching, źródło przy każdej.</p>` : ""}`;
+    const smooth = () => matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth";
+    const show = x => { x?.classList.add("in"); x?.querySelectorAll(".gs-rv").forEach(y => y.classList.add("in")); return x; }; // bez pustych miejsc po skoku
+    el.onclick = e => { const go = e.target.closest("[data-gs-go]"); if (go) { show(el.querySelector("#gs-" + go.dataset.gsGo))?.scrollIntoView({ behavior: smooth(), block: "start" }); return; }
+      const tf = e.target.closest("[data-gs-fact]"); if (tf) { const a = show(el.querySelector("#gs-f" + tf.dataset.gsFact)); if (a) { a.scrollIntoView({ behavior: smooth(), block: "center" }); a.classList.remove("gs-flash"); void a.offsetWidth; a.classList.add("gs-flash"); } return; }
       const sh = e.target.closest("[data-gs-share]"); if (sh) { shareFact(g, facts[Number(sh.dataset.gsShare)]); return; }
       const b = e.target.closest("[data-photo]"); if (b && W) W.openPhoto(photos, Number(b.dataset.photo), g.n); };
     // karty wjeżdżają przy przewijaniu
     const rv = el.querySelectorAll(".gs-rv");
     if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion:reduce)").matches) rv.forEach(x => x.classList.add("in"));
     else { const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { root: $("#gminaDetails"), threshold: .08 }); rv.forEach(x => io.observe(x)); }
+    // pasek działów podświetla dział, który jest właśnie na ekranie
+    const navEl = el.querySelector(".gs-nav");
+    if (navEl && "IntersectionObserver" in window) {
+      const spy = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return;
+        const b = navEl.querySelector(`[data-gs-go="${x.target.id.slice(3)}"]`); if (!b || b.classList.contains("on")) return;
+        navEl.querySelectorAll(".on").forEach(o => o.classList.remove("on")); b.classList.add("on");
+        navEl.scrollTo({ left: b.offsetLeft - (navEl.clientWidth - b.offsetWidth) / 2, behavior: smooth() }); }), { root: $("#gminaDetails"), rootMargin: "-70px 0px -65% 0px" });
+      el.querySelectorAll(".gs-sec[id]").forEach(s => spy.observe(s));
+    }
   }
   function renderDetails(opts = {}) {
     if (!selected) return;
