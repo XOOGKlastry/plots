@@ -75,11 +75,23 @@
     const definition=model.definitions.find(d=>d.key===item.key);
     const peers=data.gminy.map(g=>model.metric({...g,_selectedYear:item.year},definition));
     const result=window.IndicatorModel.rank(item,peers),trend=window.IndicatorModel.trend(item);
-    return {...result,trend};
+    return {...result,trend,peers};
+  }
+  /* Pasek pozycji: kreski gmin z tego województwa na skali wartości całej Polski (2.–98. percentyl), kreska mediany Polski, kropka tej gminy. */
+  function posBar(item,a){
+    const yr=p=>item.year?p.year===item.year:!p.year&&p.reference;
+    const all=[],woj=[],wk=String(selected?.k||"").slice(0,2);
+    a.peers.forEach((p,i)=>{if(!p||!yr(p)||!Number.isFinite(p.value))return;all.push(p.value);if(String(data.gminy[i]?.k||"").slice(0,2)===wk)woj.push(p.value);});
+    if(all.length<30||!woj.length||!Number.isFinite(item.value))return "";
+    const so=[...all].sort((x,y)=>x-y),q=f=>so[Math.min(so.length-1,Math.floor(f*(so.length-1)))],lo=q(.02),hi=q(.98);
+    const x=v=>hi>lo?Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100)):50,dir=a.direction||1;
+    const wr=woj.filter(v=>(v-item.value)*dir>0).length+1;
+    const ticks=woj.map(v=>`<i style="left:${x(v).toFixed(1)}%"></i>`).join("");
+    return `<div class="posbar" role="img" aria-label="Pozycja ${wr} na ${woj.length} gmin w województwie"><span class="pb-track">${ticks}<i class="pb-med" style="left:${x(q(.5)).toFixed(1)}%" title="Mediana Polski"></i><b class="pb-dot" style="left:${x(item.value).toFixed(1)}%"></b></span><span class="pb-lab"><span>mniej</span><span><b>${wr}.</b> z ${woj.length} w województwie</span><span>więcej</span></span></div>`;
   }
   function metricCard(item) {
     const a=assessment(item);
-    return `<article class="indicator-card score-${a.tone}"><header><span class="metric-caption">${window.IndicatorIcons?window.IndicatorIcons.html(item,'metric-symbol'):Icons.svg(categoryIcons[item.category]||'buildings','metric-symbol')}<span>${esc(item.label)}</span></span><span class="score-pill">${Icons.svg(a.tone==='good'?'check-circle':a.tone==='bad'?'warning-circle':'minus-circle')} ${esc(a.label)}</span></header><div class="indicator-value">${esc(model.formatValue(item,false))}<small>${esc(item.unit)}</small></div><div class="indicator-context"><span>${a.rank?`Pozycja <b>${a.rank.toLocaleString('pl-PL')}</b> / ${a.n.toLocaleString('pl-PL')}`:'Pozycja —'}</span><span>${a.trend.direction?Icons.svg(a.trend.direction==='up'?'trend-up':a.trend.direction==='down'?'trend-down':'minus'):""}${esc(a.trend.text)}</span></div><footer><span>${item.year?item.year+' · ':''}${esc(item.source)}</span>${window.IndHistory?.available(item.key)?`<button type="button" class="stat-map-link ih-btn" data-ind-hist="${esc(item.key)}" aria-expanded="false">${Icons.svg('chart-line')}W latach</button>`:''}${window.StatsMap&&Number.isFinite(item.value)?`<button type="button" class="stat-map-link" data-stat-map="${esc(item.key)}">${Icons.svg('poland')}Polska</button>${window.Dashboard?`<button type="button" class="stat-map-link" data-stat-chart="${esc(item.key)}" data-k="${esc(selected?.k||'')}">${Icons.svg('chart-bar')}Wykresy</button>`:''}`:''}</footer></article>`;
+    return `<article class="indicator-card score-${a.tone}"><header><span class="metric-caption">${window.IndicatorIcons?window.IndicatorIcons.html(item,'metric-symbol'):Icons.svg(categoryIcons[item.category]||'buildings','metric-symbol')}<span>${esc(item.label)}</span></span><span class="score-pill">${Icons.svg(a.tone==='good'?'check-circle':a.tone==='bad'?'warning-circle':'minus-circle')} ${esc(a.label)}</span></header><div class="indicator-value">${esc(model.formatValue(item,false))}<small>${esc(item.unit)}</small></div><div class="indicator-context"><span>${a.rank?`Pozycja <b>${a.rank.toLocaleString('pl-PL')}</b> / ${a.n.toLocaleString('pl-PL')}`:'Pozycja —'}</span><span>${a.trend.direction?Icons.svg(a.trend.direction==='up'?'trend-up':a.trend.direction==='down'?'trend-down':'minus'):""}${esc(a.trend.text)}</span></div>${posBar(item,a)}<footer><span>${item.year?item.year+' · ':''}${esc(item.source)}</span>${window.IndHistory?.available(item.key)?`<button type="button" class="stat-map-link ih-btn" data-ind-hist="${esc(item.key)}" aria-expanded="false">${Icons.svg('chart-line')}W latach</button>`:''}${window.StatsMap&&Number.isFinite(item.value)?`<button type="button" class="stat-map-link" data-stat-map="${esc(item.key)}">${Icons.svg('poland')}Polska</button>${window.Dashboard?`<button type="button" class="stat-map-link" data-stat-chart="${esc(item.key)}" data-k="${esc(selected?.k||'')}">${Icons.svg('chart-bar')}Wykresy</button>`:''}`:''}</footer></article>`;
   }
   function rows(items) {return `<div class="indicator-grid">${items.map(metricCard).join('')}</div>`;}
   // keep: background refresh (e.g. GUS data arriving) keeps the scroll position and the expanded Wikipedia text.
