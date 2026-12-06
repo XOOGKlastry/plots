@@ -171,7 +171,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
 
   /* ---------- karta, plansze i sterowanie ---------- */
   const INTRO = 800;
-  let ui = null, scenes = [], cur = -1, t = 0, dur = 1, steps = [], paused = false, held = false, loading = false, raf = 0, last = 0, token = 0, saved = [], ended = false, off = 0;
+  let hid = [], ui = null, scenes = [], cur = -1, t = 0, dur = 1, steps = [], paused = false, held = false, loading = false, raf = 0, last = 0, token = 0, saved = [], ended = false, off = 0;
   const ctlHtml = () => `<button type="button" data-pz="prev" aria-label="Poprzedni rozdział">${ic("caret-left")}</button><button type="button" data-pz="play" aria-label="${paused ? "Odtwarzaj" : "Wstrzymaj"}">${ic(paused ? "play" : "pause")}</button><button type="button" data-pz="next" aria-label="Następny rozdział">${ic("caret-right")}</button>`;
   function shell() {
     ui?.root.forEach(e => e.remove());
@@ -327,7 +327,10 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   const photoTitle = f => { const s = String(f || "").replace(/\.[a-z]{3,4}$/i, "").replace(/_/g, " ").trim(); return /^(dsc|img|p\d|dscn|\d)/i.test(s) || s.length < 4 ? "" : s; };
   S.zdjecia = { key: "zdjecia", label: "W obiektywie", sub: "Zdjęcia z gminy", icon: "camera", color: "#0b7285", dur: 15000, async prep() {
     const fo = await cached(`data/foto/${G.k.slice(0, 2)}.json`);
-    const list = (fo?.gminy?.[G.k] || []).filter(x => x.t && /\.jpe?g$/i.test(x.f || "") && !/fotopolska/i.test(JSON.stringify(x)) && !/\b(COA|herb|mapa?|locator|location)\b/i.test(x.f) && (x.r || 1.3) >= 1.1).slice(0, 8);
+    const list = (fo?.gminy?.[G.k] || []).filter(x => x.t && /\.jpe?g$/i.test(x.f || "") && !/fotopolska/i.test(JSON.stringify(x)) && !/\b(COA|herb|mapa?|locator|location)\b/i.test(x.f) && (x.r || 1.3) >= 1.1);
+    // na początek widoki, rynki, zabytki i przyroda; cmentarze, bramy, wnętrza i budynki urzędów na koniec
+    const weak = x => /cmentarz|cemetery|brama|nagrob|gr[oó]b|wn[eę]trz|interior|o[lł]tarz|tablic|plebani|urz[aą]d|szko[lł]|przychodni|kapliczk|krzy[zż]/i.test(x.f);
+    list.sort((a, b) => weak(a) - weak(b)); list.splice(8);
     const ims = (await Promise.all(list.map(async x => (await imgOk(x.t)) ? x : null))).filter(Boolean).slice(0, 6);
     return ims.length >= 2 ? { ims } : false;
   }, async play({ ims }) {
@@ -398,38 +401,45 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     at(800, () => drift(10000, .3, 0));
   } };
 
-  /* Usługi pokazywane po kolei, każda kategoria osobno. Sklepy: sieci spożywcze i drogerie z jednego zestawu. */
+  /* Usługi pokazywane po kolei, każda kategoria osobno; każda sieć sklepów osobno, z logo (icons/logos, znaki towarowe właścicieli, tylko do oznaczenia sieci). */
   const SV = [["szkola", "#3b5bdb", ["szkoła podstawowa", "szkoły podstawowe", "szkół podstawowych"]], ["przedszkole", "#ae3ec9", ["przedszkole", "przedszkola", "przedszkoli"]],
-    ["poz", "#e03131", ["przychodnia POZ", "przychodnie POZ", "przychodni POZ"]], ["apteka", "#2f9e44", ["apteka", "apteki", "aptek"]],
-    [["zabka", "biedronka", "lidl", "dino", "netto", "kaufland", "stokrotka", "rossmann", "hebe", "pepco", "piekarnia", "targowisko"], "#e8590c", ["sklep", "sklepy", "sklepów"], "Sklepy"],
-    ["biblioteka", "#f08c00", ["biblioteka publiczna", "biblioteki publiczne", "bibliotek publicznych"]], ["any_locker", "#495057", ["automat paczkowy", "automaty paczkowe", "automatów paczkowych"]]];
-  const SHOP = { zabka: "Żabka", biedronka: "Biedronka", lidl: "Lidl", dino: "Dino", netto: "Netto", kaufland: "Kaufland", stokrotka: "Stokrotka", rossmann: "Rossmann", hebe: "Hebe", pepco: "Pepco", piekarnia: "piekarnie i cukiernie", targowisko: "targowiska" };
+    ["poz", "#e03131", ["przychodnia POZ", "przychodnie POZ", "przychodni POZ"]], ["apteka", "#2f9e44", ["apteka", "apteki", "aptek"]]];
+  const CHAINS = [["zabka", "Żabka", "#2b8a3e"], ["biedronka", "Biedronka", "#e03131"], ["lidl", "Lidl", "#1864ab"], ["dino", "Dino", "#c92a2a"], ["netto", "Netto", "#f59f00"],
+    ["kaufland", "Kaufland", "#e03131"], ["stokrotka", "Stokrotka", "#2f9e44"], ["rossmann", "Rossmann", "#c2255c"], ["hebe", "Hebe", "#d6336c"], ["pepco", "Pepco", "#1c1c1e"]];
+  CHAINS.forEach(([id, n, c]) => SV.push([id, c, [`sklep ${n}`, `sklepy ${n}`, `sklepów ${n}`], n, true]));
+  SV.push(["piekarnia", "#b08968", ["piekarnia lub cukiernia", "piekarnie i cukiernie", "piekarni i cukierni"]], ["targowisko", "#f76707", ["targowisko", "targowiska", "targowisk"]],
+    ["biblioteka", "#f08c00", ["biblioteka publiczna", "biblioteki publiczne", "bibliotek publicznych"]], ["any_locker", "#495057", ["automat paczkowy", "automaty paczkowe", "automatów paczkowych"]]);
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   S.uslugi = { key: "uslugi", label: "Usługi", sub: "Szkoły, lekarze, apteki, sklepy, paczkomaty", icon: "storefront", color: "#3b5bdb", dur: 11000, async prep() {
     const cfg = await cached("data/surroundings.json"), M = window.SurroundingsModel; if (!cfg || !M) return false;
     const keys = tileKeys(cfg);
-    const load = async id => { const n = cfg.networks.find(v => v.id === id); if (!n) return [];
+    const res = await Promise.all(SV.map(async ([id]) => { const n = cfg.networks.find(v => v.id === id); if (!n) return [];
       const out = [];
       if (n.ptiles) { await Promise.all(keys.map(async k => { const e = n.ptiles[k]; if (!e) return; const b = await bin(`poi/${id}/t/${k}.bin`); if (b) try { out.push(...M.parsePoi(b, e[1])); } catch { /* uszkodzony kafel */ } })); }
       else { const b = await bin(`poi/${id}/all.bin`); if (b) try { out.push(...M.parsePoi(b)); } catch { /* uszkodzony plik */ } }
-      return out.filter(p => inside([p.lon, p.lat])).map(p => ({ ...p, net: id })); };
-    const res = await Promise.all(SV.map(async ([id]) => Array.isArray(id) ? (await Promise.all(id.map(load))).flat() : load(id)));
-    const total = res.reduce((a, r) => a + r.length, 0); return total ? { res, total } : false;
-  }, async play({ res, total }) {
+      return out.filter(p => inside([p.lon, p.lat])); }));
+    const logos = {}; await Promise.all(SV.map(async ([id, , , , logo], i) => { if (!logo || !res[i].length) return; const im = new Image(); im.src = `icons/logos/${id}.png`;
+      try { await im.decode(); logos[id] = im; } catch { /* bez logo zostaje kolorowy punkt */ } }));
+    const total = res.reduce((a, r) => a + r.length, 0); return total ? { res, total, logos } : false;
+  }, async play({ res, total, logos }) {
     ease(camFor(gBounds()), 900);
-    addSrc("pz-sv", { type: "geojson", data: fc(res.flatMap((r, c) => r.map(p => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { c } })))) });
-    const col = ["match", ["get", "c"], ...SV.flatMap(([, c], i) => [i, c]), "#888"];
-    addLyr({ id: "pz-sv-h", type: "circle", source: "pz-sv", filter: ["==", ["get", "c"], -1], paint: { "circle-color": col, "circle-radius": W(10, 20), "circle-blur": .8, "circle-opacity": .35 } }, "pz-mask");
-    addLyr({ id: "pz-sv", type: "circle", source: "pz-sv", filter: ["==", ["get", "c"], -1], paint: { "circle-color": col, "circle-radius": W(5, 9), "circle-stroke-color": "#fff", "circle-stroke-width": 2 } }, "pz-mask");
-    const lud = G.g.ludnosc;
+    for (const [id, im] of Object.entries(logos)) { const n = "pz-logo-" + id; if (!map.hasImage(n)) map.addImage(n, im, { pixelRatio: 3 }); }
+    addSrc("pz-sv", { type: "geojson", data: fc(res.flatMap((r, c) => r.map(p => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { c, l: logos[SV[c][0]] ? "pz-logo-" + SV[c][0] : "" } })))) });
+    const col = ["match", ["get", "c"], ...SV.flatMap(([, c], i) => [i, c]), "#888"], none = ["==", ["get", "c"], -1];
+    addLyr({ id: "pz-sv-h", type: "circle", source: "pz-sv", filter: none, paint: { "circle-color": col, "circle-radius": W(10, 20), "circle-blur": .8, "circle-opacity": .35 } }, "pz-mask");
+    addLyr({ id: "pz-sv", type: "circle", source: "pz-sv", filter: none, paint: { "circle-color": col, "circle-radius": W(5, 9), "circle-stroke-color": "#fff", "circle-stroke-width": 2 } }, "pz-mask");
+    addLyr({ id: "pz-sv-logo", type: "symbol", source: "pz-sv", filter: none, layout: { "icon-image": ["get", "l"], "icon-size": W(.7, 1.05), "icon-allow-overlap": true, "icon-ignore-placement": true } });
+    const lud = G.g.ludnosc, list = SV.map((x, i) => i).filter(i => res[i].length);
+    const chips = list.map(i => ({ c: logos[SV[i][0]] ? null : SV[i][1], html: (logos[SV[i][0]] ? `<img src="icons/logos/${SV[i][0]}.png" alt="" style="width:18px;height:18px">` : "") + esc(`${SV[i][3] || SV[i][2][1]}: ${nf(res[i].length)}`) }));
     card({ title: "Codzienne sprawy", big: total, unit: "miejsc w granicach gminy", text: "Szkoły, przedszkola, przychodnie, apteki, sklepy, biblioteki i automaty paczkowe. Po kolei, każde osobno.",
-      chips: SV.map(([, c, f], i) => ({ c, t: res[i].length ? cnt(res[i].length, ...f) : "brak: " + f[2] })), src: "rejestry szkół i bibliotek, NFZ (RPWDL), Rejestr Aptek, operatorzy automatów paczkowych, sieci handlowe i OpenStreetMap" });
-    const per = 2100, list = SV.map((x, i) => i).filter(i => res[i].length);
+      chips, src: "rejestry szkół i bibliotek, NFZ (RPWDL), Rejestr Aptek, sieci handlowe (logo: znaki towarowe właścicieli), operatorzy automatów paczkowych, OpenStreetMap" });
+    const per = list.length > 9 ? 1700 : 2100, shops = res.filter((r, i) => SV[i][4]).reduce((a, r) => a + r.length, 0);
     list.forEach((i, j) => at(500 + j * per, () => {
-      chipState(i); const f = ["==", ["get", "c"], i]; if (map.getLayer("pz-sv")) { map.setFilter("pz-sv", f); map.setFilter("pz-sv-h", f); }
-      if (ui) ui.q(".pz-t").textContent = SV[i][3] || SV[i][2][1].charAt(0).toUpperCase() + SV[i][2][1].slice(1);
+      chipState(j); const f = ["==", ["get", "c"], i], lg = !!logos[SV[i][0]];
+      if (map.getLayer("pz-sv")) { map.setFilter("pz-sv", lg ? none : f); map.setFilter("pz-sv-h", f); map.setFilter("pz-sv-logo", lg ? f : none); }
+      if (ui) ui.q(".pz-t").textContent = SV[i][4] ? SV[i][3] : cap(SV[i][2][1]);
       bigNow(res[i].length, pl(res[i].length, ...SV[i][2]));
-      let tx = lud ? `Jedna na <b>${nf(lud / res[i].length)}</b> mieszkańców.` : "";
-      if (Array.isArray(SV[i][0])) { const by = {}; res[i].forEach(p => { by[p.net] = (by[p.net] || 0) + 1; }); tx += " " + Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${SHOP[k]} ${v}`).join(", ") + ". Sieci handlowe, piekarnie i targowiska; małych sklepów lokalnych nie ma w otwartych danych."; }
+      const tx = (lud ? `Jedna na <b>${nf(lud / res[i].length)}</b> mieszkańców.` : "") + (SV[i][4] && shops ? ` Razem w gminie ${cnt(shops, "sklep sieciowy", "sklepy sieciowe", "sklepów sieciowych")}.` : "");
       if (ui) ui.q(".pz-tx").innerHTML = tx.trim();
     }));
     dur = 0; setDur(500 + list.length * per + 600);
@@ -687,11 +697,80 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     dur = 0; setDur(tEnd + 3200);
   } };
 
+  /* Enklawy i eksklawy: gmina w środku innej, inna gmina w środku tej, kawałki oderwane od reszty. */
+  S.enklawy = { key: "enklawy", label: "Enklawy i eksklawy", sub: "Nietypowe granice", icon: "map-trifold", color: "#7048e8", dur: 10000, async prep() {
+    const enk = await cached("data/granice/enklawy.geojson"), n = G.n, items = [];
+    const nbPolys = name => G.nb.find(x => x.n === name)?.polys;
+    for (const f of (enk?.features || [])) { const p = f.properties, g = f.geometry, pt = g.type === "Point" ? g.coordinates : null, polys = polysOf(g);
+      const c = pt || centroid(polys[0]?.[0] || []); if (!c.length || !near(c, .3)) continue;
+      if (p.e === "enk" && p.n === n && inside(c)) { const ps = nbPolys(p.s); items.push({ c, polys: ps, t: "Enklawa", d: `Cała gmina leży w środku gminy ${p.s} i graniczy tylko z nią.`, b: ps ? bnds(bboxOf(ps.flatMap(q => q[0]))) : null }); }
+      else if (p.e === "enk" && p.s === n && !inside(c)) { const ps = nbPolys(p.n); items.push({ c, polys: ps, t: "Enklawa w środku gminy", d: `W środku gminy leży ${(p.t || "gmina").replace(/^gm\./, "gmina")} ${p.n}${p.a ? ` (${nf(p.a, 1)} km²)` : ""}. Gmina otacza ją ze wszystkich stron.` }); }
+      else if (p.e === "eks" && p.n === n && inside(c)) items.push({ c, polys, b: bnds(bboxOf(polys.flatMap(q => q[0]))), t: "Eksklawa", d: `Kawałek gminy oderwany od reszty (${nf(p.a, 1)} km²). Żeby do niego dojechać, trzeba przejechać przez inną gminę.` });
+      else if (p.e === "dziw" && polys.length && ((p.n === n && inside(c)) || (p.s === n && !inside(c)))) items.push({ c, polys, b: bnds(bboxOf(polys.flatMap(q => q[0]))), t: inside(c) ? "Kawałek w obcej gminie" : "Obcy kawałek w gminie", d: p.o || (inside(c) ? `Część gminy w środku gminy ${p.s}.` : `Kawałek gminy ${p.n} w środku tej gminy.`) }); }
+    return items.length ? { items } : false;
+  }, async play({ items }) {
+    addSrc("pz-enk", { type: "geojson", data: fc(items.filter(i => i.polys).map((it, i) => ({ type: "Feature", properties: { i }, geometry: { type: "MultiPolygon", coordinates: it.polys } }))) });
+    addLyr({ id: "pz-enk", type: "fill", source: "pz-enk", paint: { "fill-color": "#7048e8", "fill-opacity": 0 } });
+    addLyr({ id: "pz-enk-l", type: "line", source: "pz-enk", paint: { "line-color": "#5f3dc4", "line-width": 3, "line-opacity": 0 } });
+    mask(.45); paint("pz-nb", "line-opacity", .7); paint("pz-nb-t", "text-opacity", 1);
+    const all = bboxOf([G.bbox.slice(0, 2), G.bbox.slice(2), ...items.flatMap(i => i.polys ? i.polys.flatMap(q => q[0]) : [i.c])]);
+    ease(camFor(bnds(all)), 1200);
+    card({ title: items[0].t, big: null, text: esc(items[0].d), chips: items.map(i => ({ c: "#7048e8", t: i.t })), src: "GUGiK (PRG), obliczenia własne" });
+    const per = 4200; let k = -1;
+    at(0, () => { if (calm) return; frames(now => { const q = (Math.sin(now / 380) + 1) / 2; paint("pz-enk", "fill-opacity", ["case", ["==", ["get", "i"], k], .25 + .3 * q, .12]); }); });
+    items.forEach((it, i) => at(i * per, () => {
+      k = items.filter(x => x.polys).indexOf(it); chipState(i); unpin(); paint("pz-enk-l", "line-opacity", .95); if (calm) paint("pz-enk", "fill-opacity", .4);
+      if (ui && i) { ui.q(".pz-t").textContent = it.t; ui.q(".pz-tx").innerHTML = esc(it.d); }
+      if (it.b) fly(camFor(it.b, { pitch: 25, bearing: 0, dz: -.6 }), 2200); else ease(camFor(bnds(all)), 1500);
+      const my = token; setTimeout(() => { if (my === token) pin(it.c, esc(it.t)); }, calm ? 0 : 1600);
+    }));
+    dur = 0; setDur(items.length * per + 1200);
+  } };
+
+  /* Dojazdy do pracy (NSP 2021): łuki z kropkami do gmin, do których mieszkańcy jeżdżą, potem z tych, z których przyjeżdżają. */
+  S.dojazdy = { key: "dojazdy", label: "Dojazdy do pracy", sub: "Dokąd jeżdżą i skąd przyjeżdżają", icon: "car-profile", color: "#1098ad", dur: 13000, async prep() {
+    const [D, C] = await Promise.all([cached(`data/dojazdy/${G.k.slice(0, 2)}.json`), cached("data/gminy-centra.json")]);
+    const c = D?.gminy?.[G.k], home = C?.[G.k] || G.center; if (!c || (!c.o && !c.i)) return false;
+    const nm = id => G.all.find(x => x.k === id)?.n || id;
+    const pick = arr => (arr || []).filter(x => C[x[0]]).slice(0, 8).map(([id, n]) => ({ id, n, name: nm(id), c: C[id] }));
+    return { o: c.o, i: c.i, out: pick(c.do), inn: pick(c.z), home };
+  }, async play({ o, i: inn_n, out, inn, home }) {
+    const arc = (a, b) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], cx = mx - dy * .2, cy = my + dx * .2, pts = [];
+      for (let t = 0; t <= 1.0001; t += 1 / 40) pts.push([(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * cx + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * cy + t * t * b[1]]); return pts; };
+    const lines = (arr, dir) => { const mx = arr[0]?.n || 1; return arr.map(x => ({ type: "Feature", properties: { d: dir, w: 1.5 + 8 * x.n / mx, l: `${x.name}\n${nf(x.n)}` }, geometry: { type: "LineString", coordinates: dir === "o" ? arc(home, x.c) : arc(x.c, home) } })); };
+    const L = [...lines(out, "o"), ...lines(inn, "i")];
+    addSrc("pz-dj", { type: "geojson", lineMetrics: true, data: fc(L) });
+    addSrc("pz-dj-p", { type: "geojson", data: fc(L.map(f => ({ type: "Feature", properties: f.properties, geometry: { type: "Point", coordinates: f.properties.d === "o" ? f.geometry.coordinates.at(-1) : f.geometry.coordinates[0] } }))) });
+    addSrc("pz-dj-dots", { type: "geojson", data: fc([]) });
+    const CO = { o: "#1098ad", i: "#e8590c" };
+    addLyr({ id: "pz-dj", type: "line", source: "pz-dj", filter: ["==", ["get", "d"], ""], layout: { "line-cap": "round" }, paint: { "line-color": ["match", ["get", "d"], "o", CO.o, CO.i], "line-width": ["get", "w"], "line-opacity": .55 } });
+    addLyr({ id: "pz-dj-dots", type: "circle", source: "pz-dj-dots", paint: { "circle-color": "#fff", "circle-radius": ["get", "r"], "circle-stroke-color": ["match", ["get", "d"], "o", CO.o, CO.i], "circle-stroke-width": 2 } });
+    addLyr({ id: "pz-dj-t", type: "symbol", source: "pz-dj-p", filter: ["==", ["get", "d"], ""], layout: { "text-field": ["get", "l"], "text-font": ["Noto Sans Bold"], "text-size": 11.5, "text-offset": [0, .9], "text-anchor": "top", "text-max-width": 9 },
+      paint: { "text-color": "#212529", "text-halo-color": "rgba(255,255,255,.95)", "text-halo-width": 1.6 } });
+    mask(.2); paint("pz-veil", "fill-opacity", .15);
+    const frame = arr => { const tot = arr.reduce((a, x) => a + x.n, 0); let acc = 0; const pts = [home, G.bbox.slice(0, 2), G.bbox.slice(2)]; arr.forEach((x, j) => { if (j < 1 || acc < tot * .85) pts.push(x.c); acc += x.n; }); const b = bboxOf(pts), e = .03; return [[b[0] - e, b[1] - e], [b[2] + e, b[3] + e]]; };
+    let dir = "o";
+    at(0, () => { if (calm) return; const t0 = performance.now(); let tp = 0;
+      frames(now => { if (now - tp < 40) return; tp = now; const s2 = map.getSource("pz-dj-dots"); if (!s2) return false; const pts = [];
+        L.filter(f => f.properties.d === dir).forEach((f, j) => { const cs = f.geometry.coordinates, n = Math.max(2, Math.round(f.properties.w / 1.6)), ms = 4600 - f.properties.w * 160;
+          for (let q = 0; q < n; q++) { const u = (((now - t0) / ms + q / n + j * .13) % 1), idx = u * (cs.length - 1), a = Math.floor(idx), r = idx - a, A = cs[a], B = cs[Math.min(cs.length - 1, a + 1)];
+            pts.push({ type: "Feature", properties: { d: dir, r: 1.8 + f.properties.w * .3 }, geometry: { type: "Point", coordinates: [A[0] + (B[0] - A[0]) * r, A[1] + (B[1] - A[1]) * r] } }); } });
+        s2.setData(fc(pts)); }); });
+    const show = (d, arr, title, big, unit, text) => { dir = d; const f = ["==", ["get", "d"], d]; if (map.getLayer("pz-dj")) { map.setFilter("pz-dj", f); map.setFilter("pz-dj-t", f); }
+      if (!arr.length) return; ease(camFor(frame(arr), { pitch: 0, bearing: 0 }), 1600);
+      card({ title, big, unit, text, chips: arr.slice(0, 5).map(x => ({ c: CO[d], t: `${x.name} ${nf(x.n)}` })), src: "GUS, NSP 2021: przepływy ludności związane z zatrudnieniem (bez przepływów poniżej 3 osób)" }); };
+    const lud = G.g.ludnosc, bal = inn_n - o;
+    const t1 = out.length ? 0 : -1, t2 = out.length ? 5600 : 0;
+    if (t1 === 0) at(0, () => show("o", out, "Dokąd jeżdżą do pracy", o, "osób wyjeżdża do pracy w innej gminie", `Najwięcej do: <b>${esc(out.slice(0, 3).map(x => x.name).join(", "))}</b>.${lud ? ` To ${nf(o / lud * 100, 1)}% mieszkańców.` : ""}`));
+    if (inn.length) at(t2, () => show("i", inn, "Skąd przyjeżdżają", inn_n, "osób przyjeżdża tu do pracy", (bal >= 0 ? `Gmina przyciąga pracowników: przyjeżdża o <b>${nf(bal)}</b> więcej osób, niż wyjeżdża.` : `Wyjeżdża o <b>${nf(-bal)}</b> więcej osób, niż przyjeżdża.`) + ` Najwięcej z: ${esc(inn.slice(0, 3).map(x => x.name).join(", "))}.`));
+    dur = 0; setDur((inn.length ? t2 : 0) + 6200);
+  } };
+
   S.ciekawe = { key: "ciekawe", label: "Ciekawostki", sub: "Budynki, ulice i granice", icon: "trophy", color: "#5f3dc4", dur: 12000, async prep() {
     const n = G.n, items = [];
     const bg = D.bud?.features.find(f => f.properties.k === "G" && f.properties.g === n && inside(f.geometry.coordinates));
     if (bg) { const p = bg.properties; items.push({ c: bg.geometry.coordinates, t: "Największy budynek", d: `${nf(p.v)} m², ${p.f}${p.nz ? " " + p.nz : ""}`, z: 15.5 }); }
-    const [bw, enk] = await Promise.all([cached("data/granice/bud_wysokie.geojson"), cached("data/granice/enklawy.geojson")]);
+    const bw = await cached("data/granice/bud_wysokie.geojson");
     const tall = (bw?.features || []).filter(f => f.properties.k === "W" && inside(f.geometry.coordinates)).sort((a, b) => b.properties.n - a.properties.n);
     if (tall.length) { const p = tall[0].properties; items.push({ c: tall[0].geometry.coordinates, t: "Najwyższy budynek", d: `${p.n} kondygnacji${p.nz ? ", " + p.nz : ""}${tall.length > 1 ? ` · w gminie ${cnt(tall.length, "budynek", "budynki", "budynków")} od 15 kondygnacji` : ""}`, z: 15.5, tall: tall.slice(0, 40) }); }
     const hall = (bw?.features || []).filter(f => f.properties.k === "H" && inside(f.geometry.coordinates)).sort((a, b) => b.properties.a - a.properties.a)[0];
@@ -699,13 +778,6 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     for (const f of (D.daleko?.features || [])) { const p = f.properties; if (p.g !== n) continue;
       if (p.k === "u") { const cs = linesOf(f.geometry).flat(); if (!cs.some(inside)) continue; items.push({ c: cs[cs.length >> 1], line: f, b: bnds(bboxOf(cs)), t: "Najdłuższa ulica", d: `ul. ${p.n}, ${nf(p.d / 1000, 1)} km` }); }
       if (p.k === "w" && f.geometry.type === "LineString" && inside(f.geometry.coordinates[0])) items.push({ c: f.geometry.coordinates[0], line: f, b: [f.geometry.coordinates[0], f.geometry.coordinates.at(-1)], t: "Najdalej do urzędu", d: `${p.n}, ${nf(p.d, 1)} km` }); }
-    // enklawy i eksklawy: gmina otoczona inną, otaczająca enklawę, oderwane kawałki
-    for (const f of (enk?.features || [])) { const p = f.properties, g = f.geometry, pt = g.type === "Point" ? g.coordinates : null, polys = polysOf(g);
-      const c = pt || centroid(polys[0]?.[0] || []); if (!c.length || !near(c, .3)) continue;
-      if (p.e === "enk" && p.n === n && inside(c)) items.push({ c, t: "Enklawa", d: `cała gmina leży w środku gminy ${p.s}`, z: 11 });
-      else if (p.e === "enk" && p.s === n && !inside(c)) items.push({ c, t: "Enklawa w środku", d: `w gminie leży ${p.t || "gmina"} ${p.n}`, z: 11 });
-      else if (p.e === "eks" && p.n === n && inside(c)) items.push({ c, poly: f, b: bnds(bboxOf(polys.flatMap(q => q[0]))), t: "Eksklawa", d: `kawałek gminy oderwany od reszty, ${nf(p.a, 1)} km²` });
-      else if (p.e === "dziw" && polys.length && ((p.n === n && inside(c)) || (p.s === n && !inside(c)))) items.push({ c, poly: f, b: bnds(bboxOf(polys.flatMap(q => q[0]))), t: inside(c) ? "Kawałek w obcej gminie" : "Obcy kawałek w gminie", d: inside(c) ? `część gminy w środku gminy ${p.s}` : `kawałek gminy ${p.n} w środku tej gminy` }); }
     return items.length ? { items } : false;
   }, async play({ items }) {
     const lines = items.filter(i => i.line).map(i => i.line), polys = items.filter(i => i.poly).map(i => i.poly), tallAll = items.find(i => i.tall)?.tall || [];
@@ -802,7 +874,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     at(0, () => { if (calm) return; const t0 = performance.now(); frames(now => { const q = ((now - t0) % 1600) / 1600; paint("pz-pulse", "circle-radius", 6 + q * 26); paint("pz-pulse", "circle-stroke-opacity", 1 - q); }); });
     at(2800, () => { if (ui) ui.q(".pz-ctl").innerHTML = `<button type="button" class="pz-wide" data-pz="again">${ic("clock-counter-clockwise")}Jeszcze raz</button><button type="button" class="pz-wide" data-pz="share">${ic("share-network")}Udostępnij</button>${window.Struktura ? `<button type="button" class="pz-wide" data-pz="struct">${ic("squares-four")}Struktura</button>` : ""}<button type="button" class="pz-wide" data-pz="end" style="background:var(--pz-c);color:#fff">Zakończ</button>`; });
   } };
-  const ORDER = [S.gmina, S.skrot, S.zdjecia, S.ludzie, S.uslugi, S.ceny, S.tram, S.przyroda, S.historia, S.energia, S.oze, S.ciekawe, S.inwest, S.zagrozenia, S.final];
+  const ORDER = [S.gmina, S.skrot, S.zdjecia, S.ludzie, S.dojazdy, S.uslugi, S.ceny, S.tram, S.przyroda, S.historia, S.energia, S.oze, S.ciekawe, S.enklawy, S.inwest, S.zagrozenia, S.final];
 
   /* ---------- otwieranie: wczytanie wszystkiego przed startem ---------- */
   function progress(p, label) { if (ui) plate("hourglass-medium", "#e03131", "Przygotowuję prezentację", G?.n || "Gmina", label, p); }
@@ -824,7 +896,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     if (my !== token) return;
     if (!g || !shp?.polygons?.length) { plate("warning", "#e03131", "Prezentacja", "Nie udało się wczytać granic gminy", ""); return; }
     const b = shp.bbox, reg = (window.PLOTS_GMINY.report?.region?.(g) || "").split(" · ");
-    G = { k, n: g.n, g, polys: shp.polygons, bbox: b, center: [g.lon ?? (b[0] + b[2]) / 2, g.lat ?? (b[1] + b[3]) / 2], diag: km([b[0], b[1]], [b[2], b[3]]) * 1000,
+    G = { k, n: g.n, g, all, polys: shp.polygons, bbox: b, center: [g.lon ?? (b[0] + b[2]) / 2, g.lat ?? (b[1] + b[3]) / 2], diag: km([b[0], b[1]], [b[2], b[3]]) * 1000,
       woj: reg.find(x => !x.startsWith("powiat")) || "", pow: (reg.find(x => x.startsWith("powiat")) || "").replace(/^powiat\s+/, "") };
     // miasto na prawach powiatu ma powiat nazwany od siebie (wielka litera), zwykły powiat ma nazwę przymiotnikową
     if (/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(G.pow)) { G.mnpp = true; G.pow = ""; }
@@ -838,6 +910,9 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     if (my !== token) return;
     if (!map.style?._loaded) await new Promise(r => { const f = () => { if (map.style?._loaded) { map.off("styledata", f); r(); } }; map.on("styledata", f); f(); });
     // maska świata poza gminą, jasna zasłona podkładu w gminie (pod napisami), sąsiedzi, miejscowości i granica rysowana od zera
+    // warstwy aplikacji z granicami sąsiadów, punktami i trasami chowane na czas prezentacji (prześwitywały przy jaśniejszej masce)
+    hid = map.getStyle().layers.filter(l => /^(municipal-|near-poi|poi-all|address-direction|urz-link|adr-|distance-building)/.test(l.id) && map.getLayoutProperty(l.id, "visibility") !== "none").map(l => l.id);
+    hid.forEach(id => map.setLayoutProperty(id, "visibility", "none"));
     const world = [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]], gm = { type: "MultiPolygon", coordinates: G.polys };
     const firstSym = map.getStyle().layers.find(l => l.type === "symbol")?.id;
     addSrc("pz-mask", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [world, ...G.polys.map(p => p[0])] } } }, "global");
@@ -889,6 +964,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     if (!document.body.classList.contains("pz-open")) return;
     ++token; cancelAnimationFrame(raf); steps = [];
     clear("scene"); clear("global");
+    hid.splice(0).forEach(id => map.getLayer(id) && map.setLayoutProperty(id, "visibility", "visible"));
     document.body.classList.remove("pz-open");
     const r = ui?.root; ui?.card.classList.remove("in"); ui?.intro.classList.remove("on"); ui = null; setTimeout(() => r?.forEach(e => e.remove()), 500);
     map.stop(); map.easeTo({ pitch: 0, bearing: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: calm ? 0 : 900 });
