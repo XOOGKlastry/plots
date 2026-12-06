@@ -47,15 +47,15 @@
       <button type="button" class="icbtn dash-x" data-dash-close aria-label="Wróć do mapy">${icon("x")}</button>
     </header>
     <div class="dash-body">
-      <div id="dashTitle" class="dash-title"></div>
       <div class="dash-tabs" role="tablist" aria-label="Widok"><button type="button" data-dtab="ind" aria-pressed="true">${icon("chart-bar")}<span>Wskaźnik</span></button><button type="button" data-dtab="fun" aria-pressed="false">${icon("sparkle")}<span>Ciekawostki</span></button></div>
+      <section class="dash-hero"><div id="dashTitle" class="dash-title"></div>
+        <div id="dashKpi" class="dash-kpi" aria-live="polite"></div>
+        <div class="dash-jump"><button type="button" data-jump="map">${icon("map-trifold")}<span>Pokaż na mapie</span></button><button type="button" data-jump="pl">${icon("poland")}<span>Mapa Polski</span></button></div></section>
       <div id="dashFun" class="dfun"></div>
-      <div class="dash-jump"><button type="button" data-jump="map">${icon("map-trifold")}<span>Pokaż na mapie</span></button><button type="button" data-jump="pl">${icon("poland")}<span>Ten wskaźnik na mapie Polski</span></button></div>
-      <div id="dashKpi" class="dash-kpi" aria-live="polite"></div>
       <div class="dash-grid">
         <section class="dash-card"><header><h2>Na tle sąsiadów</h2></header><div id="dashNb"></div></section>
-        <section class="dash-card"><header><h2>Gmina, powiat, województwo, Polska</h2></header><div id="dashLadder"></div></section>
-        <section class="dash-card dash-wide"><header><h2>Zmiany w czasie</h2><div class="stats-seg" id="dashTrendMode" role="group" aria-label="Co pokazać w czasie"><button type="button" data-trend="v">Wartość</button><button type="button" data-trend="r">Miejsce w Polsce</button><button type="button" data-trend="i">Indeks, pierwszy rok = 100</button></div></header><div id="dashTrendKpi" class="dash-trend-kpi"></div><div id="dashTrend"></div></section>
+        <section class="dash-card"><header><h2>Na tle powiatu, województwa i Polski</h2><small class="muted">mediana wartości gmin</small></header><div id="dashLadder"></div></section>
+        <section class="dash-card dash-wide"><header><h2>Zmiany w czasie</h2><div class="stats-seg" id="dashTrendMode" role="group" aria-label="Co pokazać w czasie"><button type="button" data-trend="v">Wartość</button><button type="button" data-trend="r">Miejsce</button><button type="button" data-trend="i" title="Pierwszy rok z danymi = 100">Indeks</button></div></header><div id="dashTrendKpi" class="dash-trend-kpi"></div><div id="dashTrend"></div></section>
         <section class="dash-card"><header><h2>Gminy podobne</h2><small class="muted">ten sam rodzaj gminy, najbliższa liczba ludności</small></header><div id="dashSim"></div></section>
       </div>
       <section class="dash-card dash-rank-card"><header><h2>Tabela gmin</h2><div class="stats-seg" id="dashScope" role="group" aria-label="Zakres tabeli"><button type="button" data-scope="polska">Polska</button><button type="button" data-scope="woj">Województwo</button><button type="button" data-scope="pow">Powiat</button></div></header>
@@ -74,11 +74,16 @@
   document.body.append(panel);
   const $ = s => panel.querySelector(s);
 
+  /* Przejście tylko panelu (przezroczystość i lekki ruch). Wcześniej View Transitions robiły zrzut całej strony z mapą WebGL
+     i rozmywały go, co na telefonach trwało i szarpało. */
   function transition(fn, dir = "in") {
-    const root = document.documentElement;
-    root.style.setProperty("--vt-x", tapX + "px"); root.style.setProperty("--vt-y", tapY + "px"); root.dataset.vt = dir;
-    if (document.startViewTransition && window.Motion?.on?.() !== false) return document.startViewTransition(fn).finished.catch(() => {}).finally(() => { delete root.dataset.vt; });
-    fn(); return Promise.resolve();
+    const anim = window.Motion?.on?.() !== false && panel.animate;
+    if (dir === "out") {
+      if (!anim || panel.hidden) { fn(); return Promise.resolve(); }
+      return panel.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(10px)" }], { duration: 140, easing: "ease-in" }).finished.catch(() => {}).then(fn);
+    }
+    fn(); if (anim) panel.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "cubic-bezier(.2,.8,.2,1)" });
+    return Promise.resolve();
   }
 
   async function go(mode) {
@@ -135,7 +140,7 @@
     if (document.activeElement !== $("#dashGmina")) $("#dashGmina").value = g ? `${g.n} (${store.powiat(g.k) || g.typ || ""})` : "";
     const I = window.IndicatorIcons?.of(def) || {};
     $("#dashTitle").innerHTML = `<small style="--cat:${I.color || "#6b7280"}">${icon(I.icon || "chart-bar")}${esc(def.category)}</small><h1>${g ? esc(g.n) : "Wybierz gminę"}</h1><p>${esc(def.label)}${def.unit ? `, ${esc(def.unit)}` : ""}${g ? ` · ${esc(g.typ || "")}, powiat ${esc(store.powiat(k))}, woj. ${esc(store.wojewodztwo(k))}` : ""}</p>`;
-    $("#dashKpi").innerHTML = g ? kpi(def, k, year) : `<p class="muted">Wpisz nazwę gminy w polu u góry albo wybierz ją na mapie, aby zobaczyć jej wartość i miejsce w rankingu.</p>`;
+    $("#dashKpi").innerHTML = g ? kpi(def, k, year, e) : `<p class="muted">Wpisz nazwę gminy w polu u góry albo wybierz ją na mapie, aby zobaczyć jej wartość i miejsce w rankingu.</p>`;
     $("#dashScope").querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.scope === scope); b.disabled = !g && b.dataset.scope !== "polska"; });
     tbl.limit = 50; renderTable();
     charts(def, k, year, e);
@@ -145,18 +150,20 @@
     syncUrl();
   }
 
-  function kpi(def, k, year) {
+  /* Karta gminy: wartość, miejsca (Polska, województwo, powiat), różnica do mediany Polski i rozkład wszystkich gmin.
+     Mediany powiatu i województwa są na wykresie obok, więc nie powtarzamy ich w kaflach. */
+  function kpi(def, k, year, e) {
     const p = store.position(def, k, year);
     if (!p) return `<p class="muted">Brak danych dla tej gminy${year ? ` w ${year} r.` : ""}.</p>`;
     const L = store.levels(def, k, year), woj = store.rankIn(def, k, k.slice(0, 2), year), pow = store.rankIn(def, k, k.slice(0, 4), year), d = def.digits;
-    const diff = ref => { if (!Number.isFinite(ref)) return ""; const x = p.value - ref; const better = def.lowerBetter ? x < 0 : x > 0; return x === 0 ? `<small>równo z medianą</small>` : `<small class="${def.descriptive ? "" : better ? "up" : "down"}">${x > 0 ? "+" : "−"}${esc(fmt(Math.abs(x), d))} od mediany</small>`; };
-    const tile = (label, value, sub = "", attr = "") => `<div class="dash-tile"><span>${label}</span><b ${attr}>${value}</b>${sub}</div>`;
-    return tile(`Wartość${p.year ? ` (${p.year})` : ""}`, `${esc(fmt(p.value, d))}<i>${esc(def.unit || "")}</i>`, "", "data-count") +
-      tile("Miejsce w Polsce", `${pl(p.rank)}.<i>z ${pl(p.n)}</i>`, `<small>${p.percentile}. percentyl</small>`) +
-      tile(`Miejsce w województwie`, woj ? `${pl(woj.rank)}.<i>z ${pl(woj.n)}</i>` : "brak", pow && pow.n > 1 ? `<small>w powiecie ${pl(pow.rank)}. z ${pl(pow.n)}</small>` : "") +
-      (L.powiat.n < 2 ? "" : tile(`Mediana powiatu`, `${esc(fmt(L.powiat.value, d))}<i>${esc(def.unit || "")}</i>`, diff(L.powiat.value))) +
-      tile(`Mediana województwa`, `${esc(fmt(L.wojewodztwo.value, d))}<i>${esc(def.unit || "")}</i>`, diff(L.wojewodztwo.value)) +
-      tile(`Mediana Polski`, `${esc(fmt(L.polska.value, d))}<i>${esc(def.unit || "")}</i>`, diff(L.polska.value));
+    const x = p.value - L.polska.value, better = def.lowerBetter ? x < 0 : x > 0;
+    const diff = Number.isFinite(x) ? (x === 0 ? "tyle co mediana Polski" : `<span class="${def.descriptive ? "" : better ? "up" : "down"}">${x > 0 ? "+" : "−"}${esc(fmt(Math.abs(x), d))}${def.unit === "%" ? " p.p." : ""}</span> od mediany Polski`) : "";
+    const rank = (r, lab) => r ? `<div><b>${pl(r.rank)}.</b><small>z ${pl(r.n)} ${lab}</small></div>` : "";
+    const sorted = [...e.values.values()].map(o => o.value).filter(Number.isFinite).sort((a, b) => a - b);
+    return `<div class="dk-val"><b data-count>${esc(fmt(p.value, d))}</b><i>${esc(def.unit || "")}</i>${p.year ? `<em>${p.year}</em>` : ""}</div>
+      <p class="dk-diff">${diff}</p>
+      <div class="dk-ranks">${rank(p, "w Polsce")}${rank(woj, "w województwie")}${pow && pow.n > 1 ? rank(pow, "w powiecie") : ""}</div>
+      <div class="dk-dist"><small>Wszystkie gminy (${pl(sorted.length)}): wyższą wartość ma ${pl(Math.max(0, Math.round((100 - p.percentile))))}% z nich</small>${window.DashCharts?.histogram(sorted, { format: v => fmt(v, d), mark: { value: p.value, label: store.gmina(k)?.n || "" }, bins: 32 }) || ""}</div>`;
   }
 
   /* Etap 2: porównania. Sąsiedzi dochodzą asynchronicznie (topologia granic), reszta liczy się od razu. */
@@ -168,12 +175,12 @@
     const L = store.levels(def, k, year), g = store.gmina(k), own = e.values.get(k).value;
     const row = kk => { const o = e.values.get(kk), x = store.gmina(kk); return o && x ? { k: kk, label: x.n, sub: kk === k ? "wybrana gmina" : store.powiat(kk) === x.n ? x.typ : "powiat " + store.powiat(kk), value: o.value, sel: kk === k } : null; };
     const order = (a, b) => def.lowerBetter ? a.value - b.value : b.value - a.value;
-    $("#dashLadder").innerHTML = C.ladder([
-      { label: g.n, sub: "gmina", value: own, sel: true },
-      ...(L.powiat.n > 1 ? [{ label: "Powiat " + L.powiat.name, sub: `mediana ${L.powiat.n} gmin`, value: L.powiat.value }] : []),
-      { label: "Woj. " + L.wojewodztwo.name, sub: `mediana ${L.wojewodztwo.n} gmin`, value: L.wojewodztwo.value },
-      { label: "Polska", sub: `mediana ${L.polska.n.toLocaleString("pl-PL")} gmin`, value: L.polska.value }
-    ], { format: f });
+    $("#dashLadder").innerHTML = C.bars([
+      { label: g.n, sub: "wybrana gmina", value: own, sel: true },
+      ...(L.powiat.n > 1 ? [{ label: "Powiat " + L.powiat.name, sub: `${L.powiat.n} gmin`, value: L.powiat.value }] : []),
+      { label: "Woj. " + L.wojewodztwo.name, sub: `${L.wojewodztwo.n} gmin`, value: L.wojewodztwo.value },
+      { label: "Polska", sub: `${L.polska.n.toLocaleString("pl-PL")} gmin`, value: L.polska.value }
+    ].filter(r => Number.isFinite(r.value)), { format: f, still: true });
     $("#dashSim").innerHTML = C.bars([k, ...store.similar(k)].map(row).filter(Boolean).sort(order), { format: f, ref: { value: L.polska.value, label: "Mediana Polski" } });
     trend(def, k);
     $("#dashNb").innerHTML = `<p class="muted small">Wczytuję granice gmin…</p>`;
@@ -251,7 +258,7 @@
         <div class="chg ${def.descriptive ? "" : good ? "up" : "down"}"><span>Zmiana</span><b>${d > 0 ? "+" : d < 0 ? "−" : ""}${esc(f(Math.abs(d)))}${def.unit === "%" ? " p.p." : ""}</b>${rel != null && def.unit !== "%" ? `<small>${rel > 0 ? "+" : "−"}${fmt(Math.abs(rel), 1)}%</small>` : ""}</div>
         <div class="chg ${dr > 0 ? "up" : dr < 0 ? "down" : ""}"><span>Miejsce w Polsce</span><b>${pl(first.r)}. → ${pl(last.r)}.</b><small>${dr > 0 ? "awans o " + pl(dr) : dr < 0 ? "spadek o " + pl(-dr) : "bez zmian"}</small></div>`;
     } else kpi.innerHTML = "";
-    const COL = { g: getComputedStyle(panel).getPropertyValue("--cat").trim() || "#0a84ff", pow: "#5e5ce6", woj: "#ff9f0a", pl: "#34c759" };
+    const COL = { g: getComputedStyle(panel).getPropertyValue("--cat").trim() || "#0a84ff", pow: "#8e8e93", woj: "#636366", pl: "#1c1c1e" }, DASH = { pow: "2 3", woj: "6 4", pl: "1 0" };
     const L0 = rows[0], name = { pow: L0?.pow?.n > 1 ? "Powiat" : null, woj: "Województwo", pl: "Polska" };
     if (trendMode === "r") {
       box.innerHTML = C.lines([{ label: g?.n || "Gmina", color: COL.g, sel: true, points: rows.map(x => ({ x: x.y, y: x.r })) }], { format: v => pl(Math.round(v)) + ".", invert: true, width: box.clientWidth }) + `<p class="ch-note">Miejsce wśród wszystkich gmin z danymi; wyżej na wykresie znaczy lepiej.</p>`;
@@ -259,9 +266,9 @@
     }
     const idx = trendMode === "i", base = {};
     const series = [["g", g?.n || "Gmina", x => x.v, true], ["pow", name.pow, x => x.pow?.value], ["woj", name.woj, x => x.woj?.value], ["pl", name.pl, x => x.pl]].filter(s => s[1])
-      .map(([id, label, get, sel]) => ({ id, label, color: COL[id], sel: !!sel, dash: !sel, points: rows.map(x => ({ x: x.y, y: get(x) })) }));
+      .map(([id, label, get, sel]) => ({ id, label, color: COL[id], sel: !!sel, dash: sel ? false : DASH[id], points: rows.map(x => ({ x: x.y, y: get(x) })) }));
     if (idx) for (const s of series) { const b = s.points.find(p => Number.isFinite(p.y) && p.y)?.y; s.points = s.points.map(p => ({ x: p.x, y: b && Number.isFinite(p.y) ? p.y / b * 100 : null })); base[s.id] = b; }
-    box.innerHTML = C.lines(series, { format: idx ? v => fmt(v, 0) : f, unit: idx ? "" : def.unit, width: box.clientWidth }) + `<p class="ch-note">Linia ciągła: ${esc(g?.n || "gmina")}. Przerywane: mediana gmin powiatu, województwa i Polski w danym roku.${idx ? " Indeks: wartość z pierwszego roku = 100." : ""}</p>`;
+    box.innerHTML = C.lines(series, { format: idx ? v => fmt(v, 0) : f, unit: idx ? "" : def.unit, width: box.clientWidth }) + `<p class="ch-note">Kolorowa linia: ${esc(g?.n || "gmina")}. Szare: mediana gmin powiatu, województwa i Polski w danym roku.${idx ? " Indeks: wartość z pierwszego roku = 100." : ""}</p>`;
   }
 
   /* Szybkie przejścia: gmina na mapie, wskaźnik na mapie Polski, struktura terenu 3D na mapie. */

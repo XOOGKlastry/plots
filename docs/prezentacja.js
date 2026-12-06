@@ -74,6 +74,11 @@
 .pz-pin{background:#1c1c1e;color:#fff;font:600 12.5px -apple-system,system-ui,sans-serif;padding:5px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;max-width:62vw;overflow:hidden;text-overflow:ellipsis;transform-origin:50% 100%;animation:pzPin .5s cubic-bezier(.2,1.4,.3,1) both;position:relative;margin-bottom:9px}
 .pz-pin:after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
 .pz-pin small{opacity:.75;font-weight:500;margin-left:4px}
+.pz-pin.ph{width:168px;padding:4px;border-radius:13px;white-space:normal;text-align:left;background:#fff;color:#1c1c1e}
+.pz-pin.ph img{display:block;width:100%;height:104px;object-fit:cover;border-radius:10px;background:#eee}
+.pz-pin.ph span{display:block;padding:5px 6px 3px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.pz-pin.ph small{display:inline;margin-left:3px;color:#a61e4d;opacity:1;font-weight:700}
+.pz-pin.ph em{display:block;font-style:normal;font-weight:500;font-size:11.5px;color:#6b7280}
 .pz-mk{display:flex;flex-direction:column;align-items:center;pointer-events:none}.pz-dot{width:14px;height:14px;border-radius:50%;background:#ff3b30;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);box-sizing:border-box;animation:pzPin .5s cubic-bezier(.2,1.4,.3,1) both}
 @keyframes pzPin{from{opacity:0;transform:translateY(8px) scale(.6)}}
 .pz-oz{pointer-events:none}.pz-oz>i{display:block;position:relative;filter:drop-shadow(0 2px 4px rgba(16,24,40,.3));transition:opacity .5s,transform .5s cubic-bezier(.2,1.3,.3,1);transform-origin:50% 100%}
@@ -582,8 +587,13 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   const ZNAME = { pru: ["Cesarstwa Niemieckiego (Prusy)", "#5c7cfa", "Cesarstwo Niemieckie"], ros: ["Imperium Rosyjskiego", "#e03131", "Imperium Rosyjskie"], aus: ["Austro-Węgier", "#f59f00", "Austro-Węgry"] };
   S.historia = { key: "historia", label: "Historia", sub: "Zabory i zabytki", icon: "scroll", color: "#a61e4d", dur: 14000, async prep() {
     const zb = D.zabory?.obszary ? D.zabory?.gminy?.[G.k] : null;
-    const zab = (D.dz?.gminy?.[G.k]?.z || []).filter(z => Array.isArray(z.c)).map(z => ({ ...z, y: yearOf(z.d) })).filter(z => z.y).sort((a, b) => a.y - b.y).slice(0, 14);
+    let zab = (D.dz?.gminy?.[G.k]?.z || []).filter(z => Array.isArray(z.c)).map(z => ({ ...z, y: yearOf(z.d) })).filter(z => z.y);
+    // przy wielu zabytkach pierwszeństwo mają te ze zdjęciem, potem kolejność lat
+    if (zab.length > 14) { const wi = zab.filter(z => z.img), wo = zab.filter(z => !z.img); zab = [...wi.slice(0, 14), ...wo.slice(0, Math.max(0, 14 - wi.length))]; }
+    zab.sort((a, b) => a.y - b.y);
     if (!zb && zab.length < 2) return false;
+    // miniatury z Wikimedia Commons; zdjęcie, które się nie wczyta, po prostu pomijamy
+    await Promise.all(zab.map(async z => { if (!z.img) return; const u = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(z.img)}?width=320`; z.th = (await imgOk(u)) ? u : null; }));
     return { zb, zab, zn: D.dz?.gminy?.[G.k]?.zn };
   }, async play({ zb, zab, zn }) {
     let tt = 0; dur = 0;
@@ -605,12 +615,16 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
       addLyr({ id: "pz-zbt", type: "circle", source: "pz-zbt", filter: ["<", ["get", "o"], 0], paint: { "circle-color": "#a61e4d", "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 5, 15, 9], "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
       const b = bboxOf(zab.map(z => z.c)), e = Math.max(.004, (b[2] - b[0]) * .15);
       const go1 = () => { ease(camFor([[b[0] - e, b[1] - e], [b[2] + e, b[3] + e]], { pitch: 40, bearing: -10 }), 1800);
-        card({ title: "Zabytki w kolejności lat", big: String(zab[0].d), unit: "", text: zn ? `W rejestrze zabytków gminy jest ${cnt(zn, "obiekt", "obiekty", "obiektów")}. Na mapie te z ustaloną datą i położeniem.` : "Zabytki z rejestru w kolejności powstania.", chips: [], src: "Narodowy Instytut Dziedzictwa (rejestr zabytków)" }); };
+        card({ title: "Zabytki w kolejności lat", big: String(zab[0].d), unit: "", text: zn ? `W rejestrze zabytków gminy jest ${cnt(zn, "obiekt", "obiekty", "obiektów")}. Na mapie te z ustaloną datą i położeniem.` : "Zabytki z rejestru w kolejności powstania.", chips: [], src: "Narodowy Instytut Dziedzictwa (rejestr zabytków)" + (zab.some(z => z.th) ? ", zdjęcia Wikimedia Commons" : "") }); };
       if (tt) at(tt + 100, go1); else go1();
-      const per = Math.max(450, Math.min(900, (14000 - tt - 2200) / zab.length));
+      const ph = zab.filter(z => z.th).length, per = Math.max(ph ? 900 : 450, Math.min(ph ? 1500 : 900, ((ph ? 19000 : 14000) - tt - 2200) / zab.length));
       zab.forEach((z, i) => at(tt + 1500 + i * per, () => {
         map.setFilter("pz-zbt", ["<=", ["get", "o"], i]); unpin();
-        pin(z.c, `${esc(short(z.n || "zabytek"))} <small>${esc(z.d)}</small>`);
+        const nm = `${esc(short(z.n || "zabytek"))} <small>${esc(z.d)}</small>`;
+        const m = pin(z.c, z.th ? `<img src="${esc(z.th)}" alt="" referrerpolicy="no-referrer"><span>${nm}${z.m ? `<em>${esc(z.m)}</em>` : ""}</span>` : nm);
+        if (z.th) { m.getElement().firstElementChild.classList.add("ph");
+          // pinezka ze zdjęciem jest szeroka: zabytek przy krawędzi ekranu przesuwamy do środka
+          const pp = map.project(z.c), W = map.getContainer().clientWidth; if (pp.x < 95 || pp.x > W - 95 || pp.y < 200) map.easeTo({ center: z.c, duration: 700 }); }
         if (ui) { const bb = ui.q(".pz-big b"); bb.dataset.n = ""; bb.textContent = String(z.d).replace(/\s*r\.$/, ""); } }));
       setDur(tt + 1500 + zab.length * per + 1800);
     } else setDur(Math.max(5500, tt + 800));

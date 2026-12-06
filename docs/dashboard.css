@@ -297,7 +297,7 @@ html[data-vt]::view-transition-group(dash){animation:none}
 .dash-tabs button[aria-pressed="true"]{background:#fff;color:#0a84ff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .dash-tabs button[data-dtab="fun"][aria-pressed="true"]{color:#bf5af2}
 .dash:not(.fun) #dashFun{display:none}
-.dash.fun .dash-body>:not(.dash-title):not(.dash-tabs):not(#dashFun){display:none}
+.dash.fun .dash-body>:not(.dash-title):not(.dash-tabs):not(.dash-hero):not(#dashFun){display:none}
 /* Kolorowe karty ciekawostek */
 .dfun-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .dfun-card{position:relative;overflow:hidden;border-radius:24px;padding:18px 20px 20px;color:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.35);animation:dfunIn .5s cubic-bezier(.2,.8,.2,1) both}
@@ -564,4 +564,73 @@ html[data-vt]::view-transition-group(dash){animation:none}
   .report .rep-tab .t-n:empty{display:none}
   .report .rep-tab td:nth-child(4){flex-basis:auto}.report .rep-tab td:nth-child(4):not(:empty)::before{content:"Pozycja "}
   .report .rep-tab td:nth-child(5){display:block}.report .rep-tab td:nth-child(5):empty{display:none}.report .rep-tab td:nth-child(5):not(:empty)::before{content:"Zmiana "}
+}
+
+/* --- Wykresy v2 (2026-12-06): spokojniejszy wygląd i szybsze działanie ---
+   Bez przejść View Transitions i rozmyć nad mapą; mapa pod panelem jest ukryta, więc przeglądarka jej nie składa przy przewijaniu.
+   Zamiast sześciu kolorowych kafli jedna karta: wartość, miejsca i rozkład wszystkich gmin. */
+body.dash-open #map{visibility:hidden}
+body.dash-open::before{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--ios-bg)}
+.dash .dash-title,.dash .dash-card,.dash .dash-tile,.dtbl tbody tr,.ch-track>i,.ch-hist rect{animation:none}
+.dtbl thead th{backdrop-filter:none;-webkit-backdrop-filter:none;background:#f9f9fb}
+.dash-body{gap:14px}
+.dash-tabs{margin:0}
+.dash-hero{background:var(--ios-card);border-radius:var(--ios-r);padding:18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 .5px var(--ios-sep);display:grid;gap:12px;border-top:4px solid var(--cat)}
+.dash-hero .dash-title{padding:0}
+.dash-hero .dash-title h1{margin:6px 0 2px;font-size:26px}
+.dash-hero .dash-title p{font-size:13.5px}
+.dash-hero .dash-kpi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 24px;align-items:end}
+.dk-val{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.dk-val b{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.03em;color:#000;font-variant-numeric:tabular-nums}
+.dk-val i{font-style:normal;font-size:16px;font-weight:600;color:#3a3a3c}
+.dk-val em{font-style:normal;font-size:12px;font-weight:700;color:#48484a;background:#f2f2f7;border-radius:6px;padding:2px 6px;margin-left:4px}
+.dk-diff{margin:0;font-size:13px;color:#3a3a3c;grid-column:1}
+.dk-diff span{font-weight:700}.dk-diff .up{color:#248a3d}.dk-diff .down{color:#c4001a}
+.dk-ranks{grid-column:1;display:flex;flex-wrap:wrap;gap:8px}
+.dk-ranks>div{display:grid;padding:8px 12px;border-radius:12px;background:#f2f2f7;min-width:92px}
+.dk-ranks b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;color:#000}
+.dk-ranks small{font-size:11.5px;color:#48484a;font-weight:600}
+.dk-dist{grid-column:2;grid-row:1/span 3;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.dk-dist>small{font-size:12px;color:#48484a;font-weight:600}
+.dk-dist .ch-hist{height:84px;margin-top:6px}
+.dk-dist .ch-hist-axis{font-size:10.5px}
+.dash-hero .dash-jump{margin:0}
+.dash-hero .dash-jump button{height:32px;background:#fff!important;color:#007aff!important;box-shadow:inset 0 0 0 1px #c7d9f7!important;font-weight:700}
+.dash-hero .dash-jump button .ic{color:#007aff!important}
+.dash-card{padding:16px 18px}
+.dash-card h2{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.ch-track{height:10px;border-radius:5px;background:#f0f0f3}
+.ch-track>i{border-radius:5px;background:#c7c7cc}
+.ch-bars li.sel .ch-track>i{background:var(--cat)}
+.ch-bars li.sel button,.ch-bars li.sel .ch-row{background:color-mix(in srgb,var(--cat) 7%,#fff)}
+.ch-bars .ch-row{width:100%;display:grid;grid-template-columns:minmax(110px,1fr) 1.4fr 74px;gap:10px;align-items:center;padding:6px 8px;border-radius:10px;font:500 13.5px var(--ios-font);color:#000}
+.ch-bars li.sel .ch-row{font-weight:700}
+.ch-legend .ch-sw{flex:none}
+.dash-trend-kpi .chg,.dash-trend-kpi .chg.up,.dash-trend-kpi .chg.down{background:#f2f2f7}
+.dash-trend-kpi .chg.down b{color:#c4001a}
+.dash-trend-kpi b{font-size:19px}
+.dash.fun .dash-hero>:not(.dash-title){display:none}
+@media (max-width:767px){
+  .dash-hero{padding:14px 14px 16px}
+  .dash-hero .dash-kpi{grid-template-columns:1fr}
+  .dk-dist{grid-column:1;grid-row:auto}
+  .dk-val b{font-size:38px}
+  .dk-ranks>div{flex:1 1 0;min-width:0;padding:7px 10px}
+  .dk-ranks b{font-size:17px}
+  .ch-bars .ch-row{grid-template-columns:minmax(90px,1fr) 1fr 64px}
+}
+.dash-hero .dash-title>small{display:none}
+@media (max-width:767px){
+  .dash-head{gap:8px;margin-bottom:12px}
+  .dash-head .dash-gmina{flex:1 1 0;min-width:0;order:1}
+  .dash-head .dash-year{order:2;flex:none;padding:0 10px}
+  .dash-head .dash-x{order:3;flex:none}
+  .dash-head .dash-ind{order:4;flex:1 1 100%}
+}
+.dash-trend-kpi{gap:8px 14px}
+.dash-trend-kpi .chg{padding:6px 12px;border-radius:12px}
+.dash-trend-kpi .chg span{font-size:11.5px}
+@media (max-width:767px){
+  .dash-trend-kpi .chg{flex:1 1 40%}
+  .dash-trend-kpi .chg b{font-size:17px}
 }

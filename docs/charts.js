@@ -14,13 +14,14 @@
   }
 
   /* rows: [{k, label, sub, value, sel}], ref: {value, label} rysowane jako pionowa linia. */
-  function bars(rows, { format, ref = null } = {}) {
+  function bars(rows, { format, ref = null, still = false } = {}) {
     if (!rows.length) return `<p class="muted small">Brak danych.</p>`;
     const s = scale([...rows.map(r => r.value), ...(ref && Number.isFinite(ref.value) ? [ref.value] : [])]);
     const refX = ref && Number.isFinite(ref.value) ? s.x(ref.value) : null;
     return `<ol class="ch-bars">${rows.map(r => {
       const a = s.x(Math.min(0, r.value)), b = s.x(Math.max(0, r.value));
-      return `<li class="${r.sel ? "sel" : ""}"><button type="button" data-dash-gmina="${esc(r.k)}"><span>${esc(r.label)}${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span><i class="ch-track">${refX != null ? `<u style="left:${refX.toFixed(1)}%"></u>` : ""}<i style="left:${a.toFixed(1)}%;width:${Math.max(0.6, b - a).toFixed(1)}%"></i></i><b>${esc(format(r.value))}</b></button></li>`;
+      const tag = still ? "div" : "button";
+      return `<li class="${r.sel ? "sel" : ""}"><${tag} ${still ? 'class="ch-row"' : `type="button" data-dash-gmina="${esc(r.k)}"`}><span>${esc(r.label)}${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span><i class="ch-track">${refX != null ? `<u style="left:${refX.toFixed(1)}%"></u>` : ""}<i style="left:${a.toFixed(1)}%;width:${Math.max(0.6, b - a).toFixed(1)}%"></i></i><b>${esc(format(r.value))}</b></${tag}></li>`;
     }).join("")}</ol>${refX != null ? `<p class="ch-note"><u></u>${esc(ref.label)}: ${esc(format(ref.value))}</p>` : ""}`;
   }
 
@@ -63,14 +64,14 @@
     const Y = y => invert ? T + (y - lo) / (hi - lo) * (H - T - B) : H - B - (y - lo) / (hi - lo) * (H - T - B);
     const ticks = [0, .25, .5, .75, 1].map(t => lo + (hi - lo) * t), step = Math.max(1, Math.ceil(xs.length / Math.max(3, Math.floor(W / 70))));
     const legend = `<div class="ch-legend">${series.filter(s => s.points.some(p => Number.isFinite(p.y))).map(s => { const last = s.points.filter(p => Number.isFinite(p.y)).at(-1);
-      return `<span class="${s.sel ? "sel" : ""}"><i style="--c:${s.color}" class="${s.dash ? "ch-dash" : ""}"></i>${esc(s.label)}<b>${esc(format(last.y))}</b></span>`; }).join("")}</div>`;
+      return `<span class="${s.sel ? "sel" : ""}"><svg class="ch-sw" width="22" height="8" aria-hidden="true"><line x1="1" x2="21" y1="4" y2="4" stroke="${s.color}" stroke-width="${s.sel ? 3 : 2}" stroke-linecap="round"${s.dash && s.dash !== "1 0" ? ` stroke-dasharray="${s.dash}"` : ""}/></svg>${esc(s.label)}<b>${esc(format(last.y))}</b></span>`; }).join("")}</div>`;
     return legend + `<svg class="ch-lines" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Zmiany w czasie">
       ${ticks.map(t => `<line x1="${L}" x2="${W - Rr}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}" class="ch-grid"/><text x="${L - 8}" y="${(Y(t) + 4).toFixed(1)}" text-anchor="end" class="ch-tick">${esc(format(t))}</text>`).join("")}
       ${xs.map((x, i) => i % step && i !== xs.length - 1 ? "" : `<text x="${X(x).toFixed(1)}" y="${H - 5}" text-anchor="middle" class="ch-tick">${x}</text>`).join("")}
       ${series.map(s => { const ps = s.points.filter(q => Number.isFinite(q.y)); if (!ps.length) return ""; const d = ps.map((q, i) => `${i ? "L" : "M"}${X(q.x).toFixed(1)} ${Y(q.y).toFixed(1)}`).join("");
         const area = s.sel && ps.length > 1 && !invert ? `<path d="${d}L${X(ps.at(-1).x).toFixed(1)} ${H - B}L${X(ps[0].x).toFixed(1)} ${H - B}Z" fill="${s.color}" opacity=".09"/>` : "";
         const end = ps.at(-1);
-        return `${area}<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.sel ? 2.6 : 1.6}" ${s.dash ? 'stroke-dasharray="4 4" opacity=".85"' : 'pathLength="1" class="ch-line"'} stroke-linecap="round" stroke-linejoin="round"/>
+        return `${area}<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.sel ? 2.6 : 1.6}" ${s.dash ? (s.dash === true || s.dash !== "1 0" ? `stroke-dasharray="${s.dash === true ? "4 4" : s.dash}"` : "") : 'pathLength="1" class="ch-line"'} stroke-linecap="round" stroke-linejoin="round"/>
           ${s.sel ? ps.map(q => `<circle cx="${X(q.x).toFixed(1)}" cy="${Y(q.y).toFixed(1)}" r="7" fill="transparent" class="ch-hit"><title>${esc(s.label)}, ${q.x}: ${esc(format(q.y))}${unit ? " " + esc(unit) : ""}</title></circle>`).join("") : ""}
           <circle cx="${X(end.x).toFixed(1)}" cy="${Y(end.y).toFixed(1)}" r="${s.sel ? 4 : 3}" fill="${s.color}" stroke="#fff" stroke-width="1.5"/>`; }).join("")}
     </svg>`;
