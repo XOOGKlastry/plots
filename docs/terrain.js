@@ -118,6 +118,8 @@
   // Plain fill for the point query: every scenario polygon under the point is returned with its attributes.
   const floodHitSLD = `<StyledLayerDescriptor version="1.0.0" xmlns="http://www.opengis.net/sld">${["NZ.Fluvial", "NZ.SeaWater"].map(n => `<NamedLayer><Name>${n}</Name><UserStyle><FeatureTypeStyle><Rule><PolygonSymbolizer><Fill/></PolygonSymbolizer></Rule></FeatureTypeStyle></UserStyle></NamedLayer>`).join("")}</StyledLayerDescriptor>`;
   const floodTiles = name => ISOK + "?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&SRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=512&HEIGHT=512&FORMAT=image/png&TRANSPARENT=TRUE&SLD_BODY=" + encodeURIComponent(floodSLD(name));
+  // Wspólne z Prezentacją gminy: te same kafle i kolory zagrożeń co w panelu warstw.
+  window.TerrainTiles = { flood: floodTiles, FLOOD, arcExport, spisColors: () => spisModes.gest };
   const merc = (lon, lat) => [6378137 * lon * Math.PI / 180, 6378137 * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
   const floodCache = new Map();
   /* Flood scenarios covering a point: { ok, rp: smallest return period (10/100/500) or 0, wal: only behind a levee, sea } */
