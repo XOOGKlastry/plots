@@ -14,7 +14,7 @@
   const qa = document.querySelector(".quick-actions");
   if (false && qa) { const b = document.createElement("button"); b.type = "button"; b.dataset.openStruktura = ""; b.innerHTML = `<span>${ic("leaf")}</span>Struktura`; qa.append(b); }
   if (!window.Struktura) { const s = document.createElement("script"); s.src = "struktura.js?v=17"; document.body.append(s); }
-  if (!window.Prezentacja) { const s = document.createElement("script"); s.src = "prezentacja.js?v=3"; document.body.append(s); }
+  if (!window.Prezentacja) { const s = document.createElement("script"); s.src = "prezentacja.js?v=4"; document.body.append(s); }
   const BUSY = /\b(stats-open|distance-mode|transit-module|layers-open)\b/;
   function sync() {
     const b = document.body, folded = app.isMobile() ? /^(peek|hidden)$/.test(b.dataset.snap || "") : b.classList.contains("collapsed");
