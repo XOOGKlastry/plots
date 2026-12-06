@@ -435,13 +435,6 @@
     "auto": 1
    },
    {
-    "ic": "crown",
-    "t": "Fryderyk Wilhelm (1802)",
-    "o": "W 1802 r. spadkobiercy Jana Klemensa Branickiego – ród Potockich sprzedał Białystok królowi pruskiemu Fryderykowi Wilhelmowu III.",
-    "src": "http://www.bialystok.pl/resource/13471/Gminny+program+opieki+nad+zabytkami+miasta+Bia%25C5%2582egostoku+na+lata+2022+-+2025+%2528do+odczytu%2529.pdf",
-    "auto": 1
-   },
-   {
     "ic": "factory",
     "t": "Fabryka Beckera",
     "o": "30 czerwca 1895 roku Becker wraz z Augustem Moesem z Choroszczy, największym miejscowym fabrykantem, zakłada pierwszą w mieście spółkę akcyjną pod nazwą Towarzystwo Białostockiej Manufaktury Eugeniusz Becker i s-ka.",
@@ -878,6 +871,13 @@
     "auto": 1
    },
    {
+    "ic": "clock-counter-clockwise",
+    "t": "Załęże: najstarszy ślad (1723)",
+    "o": "Najstarsze zachowane pieczęcie Załęża pochodzą z 1723 roku i znane są z Katastru Karolińskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Za%C5%82%C4%99%C5%BCe_(Katowice)",
+    "auto": 1
+   },
+   {
     "ic": "book-open",
     "t": "Siągarnia: legenda",
     "o": "Najstarsza murckowska legenda dotyczy położonego na tym terenie ostępu leśnego, znanego pod nazwą Siągarnia.",
@@ -1007,9 +1007,10 @@
    {
     "ic": "church",
     "t": "Kościół św. Józefa (1905)",
-    "o": "Został zbudowany w latach 1905-1909 według architektury neogotyckiej, w miejscu małego klasycystycznego kościółka z 1832 roku. Jest to największy kościół w Podgórzu.",
+    "o": "Neogotycki kościół św. Józefa zbudowano w latach 1905–1909 w miejscu małego klasycystycznego kościółka z 1832 roku. To największy kościół Podgórza.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP2563",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    },
    {
     "ic": "church",
@@ -1103,6 +1104,13 @@
     "t": "Najstarszy ślad (1473)",
     "o": "Takiego samego oﬁ cjalistę odnotowała pod 1473 r. najstarsza łódzka księga miejska.",
     "src": "https://uml.lodz.pl/files/public/dla_mieszkanca/o-miescie/Ilustrowana_Historia_Lodzi/ENcyklopedia_lodzi_nr1.pdf",
+    "auto": 1
+   },
+   {
+    "ic": "clock-counter-clockwise",
+    "t": "Olechów: najstarszy ślad (1935)",
+    "o": "Po roku 1935 rozpoczęła się parcelacja na działki budowlane najstarszej części wsi, położonej nad rzeczką Olechówką.",
+    "src": "https://pl.wikipedia.org/wiki/Kowalszczyzna_(%C5%81%C3%B3d%C5%BA)",
     "auto": 1
    },
    {
@@ -1339,9 +1347,10 @@
    {
     "ic": "shield",
     "t": "Schron J2V",
-    "o": "Jest to typowy schron piechoty wybudowany w latach 1887-1888. Ma konstrukcję ceglaną, od góry wzmocniony jest metrową warstwą żwirobetonu.",
+    "o": "Ten typowy schron piechoty powstał w latach 1887–1888. Ma ceglane mury, a od góry chroni go metrowa warstwa żwirobetonu.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP82LN",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "0663011": [
@@ -1485,17 +1494,19 @@
    },
    {
     "ic": "clock-counter-clockwise",
-    "t": "Port Miejski (1897)",
-    "o": "Został wybudowany w latach 1897 – 1901 (1872-1876). Położony jest w 255 km rzeki. Projektantami portu byli między innymi: Richard Plüddemann, Karl Klimm, L.",
+    "t": "Port Miejski",
+    "o": "Port Miejski zbudowano w latach 1897–1901 na 255. kilometrze Odry. Projektowali go m.in. Richard Plüddemann i Karl Klimm.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP5FD1",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    },
    {
     "ic": "map-pin",
     "t": "Pomnik Korfantego",
-    "o": "Znajduje się on na skrzyżowaniu ulicy Orlej z ul. Powstańców Śląskich. Autorem pomnika jest Tomasz Wenklar. Wojciech Korfanty(1873-1939) to ważna postać w historii Polski.",
+    "o": "Pomnik Wojciecha Korfantego (1873–1939) stoi na skrzyżowaniu ulic Orlej i Powstańców Śląskich. Jego autorem jest Tomasz Wenklar.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8624",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    },
    {
     "ic": "shield",
@@ -1622,9 +1633,10 @@
    {
     "ic": "clock-counter-clockwise",
     "t": "Dziewoklicz",
-    "o": "Należy do osiedla Międzyodrze-Wyspa Pucka. W 1825 roku założono na Dziewokliczu osiedle, które rada miejska Szczecina wydzierżawiła kupcowi o nazwisku Hirsch.",
+    "o": "Dziewoklicz leży w osiedlu Międzyodrze-Wyspa Pucka. W 1825 roku założono tu osadę na gruncie, który rada miejska Szczecina wydzierżawiła kupcowi Hirschowi.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9ZQM",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    },
    {
     "ic": "church",
@@ -2176,13 +2188,6 @@
     "auto": 1
    },
    {
-    "ic": "shovel",
-    "t": "Kopalnia (1864)",
-    "o": "Już w 1864 r. dobra (1961 morgów) nabył znany przemysłowiec śląski Christian Gustaw von Kramsta – właściciel kilku hut cynku oraz kopalń galmanu i węgla.",
-    "src": "https://pl.wikipedia.org/wiki/Gzich%C3%B3w",
-    "auto": 1
-   },
-   {
     "ic": "church",
     "t": "Góra św.Doroty",
     "o": "Na szczycie wzgórza usytuowany jest zabytkowy kościółek z 1635 r. pw. św. Grodzisko Według legend dotyczących początków miejscowości, na wzgórzu Dorota istniało grodzisko.",
@@ -2191,10 +2196,11 @@
    },
    {
     "ic": "shovel",
-    "t": "Grodziec",
-    "o": "Trochę historii: Kopalnię uruchomiło 7.06.1899 roku Grodzieckie Towarzystwo Kopalń Węgla i Zakładów Przemysłowych. Początkowo, do 1938 roku miała nazwę Grodziec II. W 1936 roku wykupiły ją belgijskie Zakłady Solvay.",
+    "t": "Kopalnia Grodziec (1899)",
+    "o": "Kopalnię w Grodźcu uruchomiło 7 czerwca 1899 roku Grodzieckie Towarzystwo Kopalń Węgla. Do 1938 roku nazywała się Grodziec II, a w 1936 roku kupiły ją belgijskie zakłady Solvay.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8SNF",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "2462011": [
@@ -3135,16 +3141,16 @@
     "auto": 1
    },
    {
-    "ic": "house",
-    "t": "Folwark w Pilchowicach (1411)",
-    "o": "W 1411 roku rycerz Sigismund Smos wydzierżawił folwark w Pilchowicach gminie w Zakrzowie.",
-    "src": "https://pilchowice.pl/zarys-dziejow/",
+    "ic": "drop",
+    "t": "Młyn (1312)",
+    "o": "Wykorzystanie odbudowanego młyna było prawdopodobnie znikome, gdyż jak wspominają klasztorne kroniki, lata 1312 do 1355 to lata głodowe.",
+    "src": "https://pilchowice.pl/wp-content/uploads/2019/03/05_Historia_www.pdf",
     "auto": 1
    },
    {
     "ic": "drop",
-    "t": "Młyn (1312)",
-    "o": "Wykorzystanie odbudowanego młyna było prawdopodobnie znikome, gdyż jak wspominają klasztorne kroniki, lata 1312 do 1355 to lata głodowe.",
+    "t": "Młyn (1830)",
+    "o": "W roku 1830 młyn został sprzedany Landgrafowi von Hessen Rotenburg, księciu na Raciborzu.",
     "src": "https://pilchowice.pl/wp-content/uploads/2019/03/05_Historia_www.pdf",
     "auto": 1
    },
@@ -3732,17 +3738,17 @@
     "auto": 1
    },
    {
-    "ic": "church",
-    "t": "Woszczyce: kościół (1003)",
-    "o": "Parafia, jak utrzymuje kronikarz z XVII wieku, powstała tam w 1003 roku, a pierwszym właścicielem wioski i budowniczym kościoła, którego poświęcenia miał jakoby dokonać św. Wojciech, był Peter a Woschczutzki (Piotr Woszczycki).",
-    "src": "https://www.orzesze.pl/p,101,historia",
-    "auto": 1
-   },
-   {
     "ic": "factory",
     "t": "Huta (1812)",
     "o": "W miejscu obecnej FUT \"ZREMB\" istniała od 1812 r. do 1951 r. huta cynku, a później garbarnia.",
     "src": "https://pl.wikipedia.org/wiki/Ja%C5%9Bkowice_(Orzesze)",
+    "auto": 1
+   },
+   {
+    "ic": "music-notes",
+    "t": "Organy (1880)",
+    "o": "W kościele znajdują się organy 17-głosowe wykonane w 1880 roku przez organmistrza Carla Volkmanna z Gliwic.",
+    "src": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tych_Aposto%C5%82%C3%B3w_Piotra_i_Paw%C5%82a_w_Orzeszu",
     "auto": 1
    }
   ],
@@ -4043,13 +4049,6 @@
     "o": "Dawne wsie miały własne pieczęcie: Radlin Górny – serce z dwoma kwiatami, Radlin Dolny – mężczyznę toczącego koło, Obszary – grabie, kosę i cep.",
     "kat": "historia",
     "src": "https://pl.wikipedia.org/wiki/Radlin#Historia"
-   },
-   {
-    "ic": "crown",
-    "t": "Fryderyk Wilhelm (1788)",
-    "o": "W roku 1788 rybnickie państwa stanowe odkupił król pruski Fryderyk Wilhelm II.",
-    "src": "https://miasto.radlin.pl/historia/?rev=28559&l=",
-    "auto": 1
    },
    {
     "ic": "shovel",
@@ -4652,9 +4651,24 @@
    },
    {
     "ic": "church",
-    "t": "Babice: kaplica (1896)",
-    "o": "Obok kapliczki znajduje się krzyż Boża Męka, ufundowany w 1896 r. przez Augusta Przybillę z Babic.",
+    "t": "Ciechowice: kościół (1871)",
+    "o": "W listopadzie 1871 roku kaznodzieja Paweł Kamiński pozyskał dla Kościoła starokatolickiego grupę wiernych wśród mieszkańców Zawady Książęcej, Łęgu oraz Ciechowic.",
+    "src": "https://pl.wikipedia.org/wiki/Zawada_Ksi%C4%85%C5%BC%C4%99ca",
+    "auto": 1
+   },
+   {
+    "ic": "church",
+    "t": "Babice: krzyż Boża Męka (1896)",
+    "o": "Przy kapliczce w Babicach stoi krzyż Boża Męka, ufundowany w 1896 roku przez Augusta Przybillę z Babic.",
     "src": "https://www.nedza.pl/dla-turysty/babice_zabytki",
+    "auto": 1,
+    "rw": 1
+   },
+   {
+    "ic": "stamp",
+    "t": "Pierwsza wzmianka (1493)",
+    "o": "Pierwsza niepewna wzmianka o Zawadzie Książęcej pochodzi według ks. Augustina Weltzla z 1493 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Zawada_Ksi%C4%85%C5%BC%C4%99ca",
     "auto": 1
    }
   ],
@@ -5279,6 +5293,13 @@
     "src": "https://pl.wikipedia.org/wiki/Zabrze"
    },
    {
+    "ic": "factory",
+    "t": "Kuźnica: huta (1731)",
+    "o": "W 1731 roku przy obecnej ul. Kondratowicza istniała kolonia nazywana Zabrzer Hammer (Kuźnica).",
+    "src": "https://pl.wikipedia.org/wiki/Zabrze",
+    "auto": 1
+   },
+   {
     "ic": "shovel",
     "t": "Makoszowy: kopalnia Węgla (1906)",
     "o": "Obiektem regulującym życie mieszkańców była Kopalnia Węgla Kamiennego Makoszowy, która została uruchomiona w 1906 roku pod nazwą Delbrück.",
@@ -5289,13 +5310,6 @@
     "ic": "stamp",
     "t": "Mikulczyce: pierwsza wzmianka (1311)",
     "o": "Pierwsza pewna wzmianka o Mikulczycach pochodzi dyplomu księcia bytomskiego Siemowita z 1311 roku dotyczącego testamentu kasztelana bytomskiego Jana Złotoustego.",
-    "src": "https://pl.wikipedia.org/wiki/Mikulczyce",
-    "auto": 1
-   },
-   {
-    "ic": "church",
-    "t": "Kościół w Mikulczycach (1892)",
-    "o": "Wskutek rosnącej liczby mieszkańców w 1892 roku postanowiono wybudować nowy kościół w Mikulczycach, na miejsce istniejącego drewnianego kościółka z XVI wieku.",
     "src": "https://pl.wikipedia.org/wiki/Mikulczyce",
     "auto": 1
    },
@@ -5422,13 +5436,6 @@
     "ic": "house",
     "t": "Brynek: pałac (1872)",
     "o": "W 1872 tutejszy pałac został rozbudowany o dwa boczne skrzydła. 7 kwietnia 1889 roku zmarł dr Hugo von Rosenthal, dziedzic Brynka, pozostawiając siedmioletnią córkę Barbarę.",
-    "src": "https://pl.wikipedia.org/wiki/Brynek",
-    "auto": 1
-   },
-   {
-    "ic": "flag",
-    "t": "Brynek: początki (1530)",
-    "o": "Jako miejscowość Brynek powstał na początku XVI wieku (około roku 1530) i do końca XVIII wieku był własnością rodziny Verdugo.",
     "src": "https://pl.wikipedia.org/wiki/Brynek",
     "auto": 1
    },
@@ -5574,10 +5581,11 @@
    },
    {
     "ic": "church",
-    "t": "Kościół (1570)",
-    "o": "Obok kościoła masywna wolno stojąca dzwonnica z 1570, konstrukcji słupowej.",
+    "t": "Dzwonnica w Poniszowicach (1570)",
+    "o": "Przy kościele w Poniszowicach stoi masywna, wolno stojąca dzwonnica z 1570 roku o konstrukcji słupowej.",
     "src": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_Narodzenia_%C5%9Bw._Jana_Chrzciciela_i_Matki_Boskiej_w_Poniszowicach",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    }
   ],
   "2415082": [
@@ -5754,10 +5762,10 @@
     "src": "https://pl.wikipedia.org/wiki/Czechowice-Dziedzice#Do_XIX_wieku"
    },
    {
-    "ic": "house",
-    "t": "Pałac (1765)",
-    "o": "W 1765 roku nowym właścicielem Czechowic i pałacu został hrabia Andrzej Renard.",
-    "src": "https://www.czechowice-dziedzice.pl/gmina/historia-i-zabytki",
+    "ic": "clock-counter-clockwise",
+    "t": "Zabrzeg: najstarszy ślad (1888)",
+    "o": "Niemiecki językoznawca Heinrich Adamy swoim dziele o nazwach miejscowości na Śląsku wydanym w 1888 roku we Wrocławiu jako najstarszą zanotowaną nazwę wsi podaje Zabrzeg notując jej znaczenie „Platz am Ufer”, czyli „Miejsce nad brzegiem”.",
+    "src": "https://pl.wikipedia.org/wiki/Zabrzeg",
     "auto": 1
    },
    {
@@ -5765,13 +5773,6 @@
     "t": "Dziedzice: pierwsza wzmianka (1427)",
     "o": "Miejscowość została po raz pierwszy wzmiankowana w 1427 jako [s] Dziedzicz[e].",
     "src": "https://pl.wikipedia.org/wiki/Dziedzice_(Czechowice-Dziedzice)",
-    "auto": 1
-   },
-   {
-    "ic": "flag",
-    "t": "Początki (1795)",
-    "o": "Wieś-kolonia została założona w 1795 przez właściciela Czechowic, hrabiego Andreasa Renarda, od którego wzięła swą pseudopatronimiczną nazwę.",
-    "src": "https://pl.wikipedia.org/wiki/Renardowice",
     "auto": 1
    }
   ],
@@ -6276,20 +6277,6 @@
     "o": "W swoim dziele o nazwach miejscowych na Śląsku wydanym w 1888 roku we Wrocławiu jako najstarszą nazwę miejscowości wymienia Tworków podając jej znaczenie \"Kasemacherdorf\" czyli w języku polskim \"Wieś wytwórców sera, twarogu\".",
     "src": "https://pl.wikipedia.org/wiki/Twork%C3%B3w",
     "auto": 1
-   },
-   {
-    "ic": "castle-turret",
-    "t": "Zamek (1938)",
-    "o": "W latach 1844–1938 zamek był własnością rodziny Rothschild – znanych w Europie właścicieli banków.",
-    "src": "https://pl.wikipedia.org/wiki/Cha%C5%82upki_(powiat_raciborski)",
-    "auto": 1
-   },
-   {
-    "ic": "stamp",
-    "t": "Tworków: pierwsza wzmianka (1350)",
-    "o": "Pierwsze wzmianki o miejscowości pochodzą z 1350, kiedy stała się własnością rodziny Tworkowskich.",
-    "src": "https://pl.wikipedia.org/wiki/Twork%C3%B3w",
-    "auto": 1
    }
   ],
   "2408052": [
@@ -6765,6 +6752,13 @@
     "o": "W mieście rośnie jedna z najstarszych topól białych w Polsce, datowana na lata 1800–1830.",
     "kat": "natura",
     "src": "https://pl.wikipedia.org/wiki/Żywiec#Przyroda"
+   },
+   {
+    "ic": "crown",
+    "t": "Zygmunt III Waza (1624)",
+    "o": "Wystawione w 1624 r. na sprzedaż państwo żywieckie kupiła za 600 000 złotych Konstancja Habsburżanka, żona polskiego króla Zygmunta III Wazy.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%BBywiec",
+    "auto": 1
    },
    {
     "ic": "factory",
@@ -7316,13 +7310,6 @@
     "o": "Książenice w 1288 roku wzmiankowane były już jako miejscowość używająca prawa niemieckiego.",
     "src": "https://pl.wikipedia.org/wiki/Ksi%C4%85%C5%BCenice_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
     "auto": 1
-   },
-   {
-    "ic": "stamp",
-    "t": "Czerwionka: pierwsza wzmianka (1644)",
-    "o": "W urbarzach znajdują się także wzmianki o bezprawnym używaniu ziemi w Książenicach przez mieszkańców Bełku, poddanych barona Welczka w Leszczynach oraz Charvata (w 1644 wymieniany jest jako właściciel Czerwionki) w Kamieniu.",
-    "src": "https://pl.wikipedia.org/wiki/Ksi%C4%85%C5%BCenice_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
-    "auto": 1
    }
   ],
   "2415052": [
@@ -7431,9 +7418,9 @@
     "auto": 1
    },
    {
-    "ic": "flag",
-    "t": "Podbucze: początki (1776)",
-    "o": "Podbucze zostało założone w 1776 roku przez właścicielkę Wodzisławia, Zofię Karolinę, wdowę po hrabim von Dyhrn.",
+    "ic": "church",
+    "t": "Skrbeńsko: kaplica (1896)",
+    "o": "Podpisany Strona 67 str. 66 W 1896 roku w Skrbeńsku zbudowano kaplicę.",
     "src": "https://www.godow.pl/download/Program-opieki-nad-zabytkami-2025_2028-czesc-2,1398.pdf/view",
     "auto": 1
    },
@@ -7607,9 +7594,10 @@
    {
     "ic": "castle-turret",
     "t": "Piastowskie Ciśnienie",
-    "o": "Jest to najstarsza wieża ciśnień związana z komunalnymi wodociągami. Została zbudowana w 1894 roku.",
+    "o": "Wieżę zbudowano w 1894 roku. To najstarsza gliwicka wieża ciśnień związana z miejskim wodociągiem.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP245A",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "2413041": [
@@ -8724,10 +8712,11 @@
    },
    {
     "ic": "sparkle",
-    "t": "Pierwsze takie miejsce (1567)",
-    "o": "Należał do książąt von Ratibor, którzy przebudowali, wzmiankowany już w 1567 r., browar zamkowy, do dziś funkcjonujący, najstarszy na Górnym Śląsku.",
+    "t": "Browar zamkowy (1567)",
+    "o": "Książęta raciborscy przebudowali browar zamkowy, wzmiankowany już w 1567 roku. Działa do dziś i jest najstarszym browarem na Górnym Śląsku.",
     "src": "https://www.raciborz.pl/turystyka_raciborz_zabytki/zamek_ksiazecy",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "clock-counter-clockwise",
@@ -9619,6 +9608,13 @@
     "o": "W 1790 roku poświęcono go, a rok później w 1791 r. biskup Michał Kościeszka-Kosmowski, opat w Trzemeszynie, konsekrował świątynię pw. św. Marcina.",
     "src": "https://pl.wikipedia.org/wiki/K%C5%82omnice",
     "auto": 1
+   },
+   {
+    "ic": "drop",
+    "t": "Zawada: młyn (1552)",
+    "o": "W 1552 roku nastąpiła lustracja, według której Zawada posiadała 4,5 łana ziemi (1 łan = 17 ha) i 11 kmieci, karczmę i młyn wodny na prawie wieczysto czynszowym.",
+    "src": "https://pl.wikipedia.org/wiki/Zawada_(gmina_K%C5%82omnice)",
+    "auto": 1
    }
   ],
   "2415062": [
@@ -10101,13 +10097,6 @@
     "o": "Kromołów – dzielnica Zawiercia, położona na wschód od centrum miasta, do 1977 roku oddzielna miejscowość (prawa miejskie do 1870 roku).",
     "src": "https://pl.wikipedia.org/wiki/Kromo%C5%82%C3%B3w",
     "auto": 1
-   },
-   {
-    "ic": "house",
-    "t": "Kromołów: dwór (1699)",
-    "o": "Wspomniany Stanisław w 1699 obwarował Kromołów umocnieniami obronnymi oraz fosą, a także postawił nowy, murowany dwór obronny o czterech basztach, spełniający rolę fortyfikacji.",
-    "src": "https://pl.wikipedia.org/wiki/Kromo%C5%82%C3%B3w",
-    "auto": 1
    }
   ],
   "2403122": [
@@ -10435,7 +10424,16 @@
     "t": "Plan filmu „Dwa światy”",
     "o": "Przy Kruczych Skałach i Jaskini Głębokiej w Podlesicach (gmina Kroczyce) kręcono sceny do filmu „Dwa światy” (Spellbinder).",
     "kat": "kultura",
-    "src": "https://pl.wikipedia.org/wiki/Podlesice_(województwo_śląskie)"
+    "src": "https://pl.wikipedia.org/wiki/Podlesice_(województwo_śląskie)",
+    "img": {
+     "f": "Kruk, Rezerwat Góra Zborów, gmina Kroczyce, Polsko.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Kruk%2C_Rezerwat_G%C3%B3ra_Zbor%C3%B3w%2C_gmina_Kroczyce%2C_Polsko.jpg/960px-Kruk%2C_Rezerwat_G%C3%B3ra_Zbor%C3%B3w%2C_gmina_Kroczyce%2C_Polsko.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Kruk,_Rezerwat_G%C3%B3ra_Zbor%C3%B3w,_gmina_Kroczyce,_Polsko.jpg",
+     "a": "Fry72, Karel Frydrýšek",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Skała Kruk na Górze Zborów w Podlesicach"
+    }
    },
    {
     "ic": "mountains",
@@ -11323,6 +11321,13 @@
    },
    {
     "ic": "clock-counter-clockwise",
+    "t": "Najstarszy ślad (1888)",
+    "o": "W swoim dziele o nazwach miejscowości na Śląsku wydanym w 1888 roku we Wrocławiu wymienia jako najstarszą zanotowaną nazwę miejscowości Sacharsowice podając jej znaczenie \"Dorf des Zacharias\" czyli po polsku \"Wieś Zachariasza\".",
+    "src": "https://pl.wikipedia.org/wiki/Zacharzowice",
+    "auto": 1
+   },
+   {
+    "ic": "clock-counter-clockwise",
     "t": "Najstarszy ślad",
     "o": "Najstarszy kościół filialny parafii Wielowieś powstał w średniowiecznej osadzie kuźniczej Koty.",
     "src": "https://wielowies.pl/download/attachment/1047/krotki-zarys-historii-parafii-wielowies.pdf?v=1647932711",
@@ -11480,9 +11485,10 @@
    {
     "ic": "cross",
     "t": "Krzyż na Węzłowcu",
-    "o": "Jedynie data-1862 jest możliwa do odczytania. Po bokach krzyża znajdują się rzeźby pełnoplastyczne Matki Bożej Bolesnej i św. Jana Ewangelisty.",
+    "o": "Na krzyżu udało się odczytać tylko datę 1862. Po jego bokach stoją pełnoplastyczne rzeźby Matki Bożej Bolesnej i św. Jana Ewangelisty.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP5EEB",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "2401021": [
@@ -11569,17 +11575,17 @@
     "src": "https://pl.wikipedia.org/wiki/Będzin#Nazwa"
    },
    {
-    "ic": "map-trifold",
-    "t": "Piaski: skąd ta nazwa (1867)",
-    "o": "Po 1867 roku Niemcy uruchomili na Piaskach szyb wydobywczy „Ernest” i szyb odwadniający „Michał” (nazwy od imion właścicieli), a kopalnię tę nazywano „Ernest-Michał” lub „Piaski”.",
-    "src": "https://pl.wikipedia.org/wiki/Piaski_(Czelad%C5%BA)",
-    "auto": 1
-   },
-   {
     "ic": "factory",
     "t": "Browar (1522)",
     "o": "W 1522 miasto oprócz łanów posiadało także 5 niw, 5 ogrodów, sadzawkę oraz browar.",
     "src": "https://pl.wikipedia.org/wiki/Czelad%C5%BA_(miasto)",
+    "auto": 1
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Piaski: skąd ta nazwa (1867)",
+    "o": "Po 1867 roku Niemcy uruchomili na Piaskach szyb wydobywczy „Ernest” i szyb odwadniający „Michał” (nazwy od imion właścicieli), a kopalnię tę nazywano „Ernest-Michał” lub „Piaski”.",
+    "src": "https://pl.wikipedia.org/wiki/Piaski_(Czelad%C5%BA)",
     "auto": 1
    },
    {
@@ -11686,13 +11692,6 @@
     "o": "Turystyczne przejście graniczne Wielka Racza – Veľká Rača działało od 1 lipca 1999 r. Zlikwidowano je 21 grudnia 2007 r., gdy Polska weszła do strefy Schengen.",
     "kat": "historia",
     "src": "https://pl.wikipedia.org/wiki/Przejście_graniczne_Wielka_Racza-Veľká_Rača"
-   },
-   {
-    "ic": "house",
-    "t": "Pałac (1894)",
-    "o": "W 1894 r. wieś przeszła na własność Lubomirskich, którzy rozbudowali pałac.",
-    "src": "https://pl.wikipedia.org/wiki/Rajcza",
-    "auto": 1
    },
    {
     "ic": "flag",
@@ -13051,13 +13050,6 @@
     "o": "Dziesięć lat później, 22 października 1658 r. biskup krakowski Mikołaj Oborski dekretem uznał obraz za cudowny i polecił szerzenie jego kultu.",
     "src": "https://gilowice.pl/nasza-gmina/parafie/rychwald-sanktuarium-matki-boskiej-rychwaldzkiej",
     "auto": 1
-   },
-   {
-    "ic": "castle-turret",
-    "t": "Zamek w Ślemieniu (1640)",
-    "o": "W 1640 r. za Piotra Samuela Grudzińskiego wyszła właścicielka państwa ślemieńskiego, Katarzyna Komorowska; obraz trafił do zamku w Ślemieniu.",
-    "src": "https://gilowice.pl/nasza-gmina/parafie/rychwald-sanktuarium-matki-boskiej-rychwaldzkiej",
-    "auto": 1
    }
   ],
   "2415031": [
@@ -13809,13 +13801,6 @@
     "o": "W roku 1824 utworzono na zachodnim krańcu wioski kopalnię galmanu zwaną \"Kacper\".",
     "src": "https://www.wojkowice.pl/miasto/dzieje_przemyslu",
     "auto": 1
-   },
-   {
-    "ic": "shovel",
-    "t": "Kopalnia (1825)",
-    "o": "Pod koniec 1825 roku rząd wydzierżawił kopalnię księciu Ludwikowi Anhalt Koethen Pless (z Pszczyny), rozwijającemu już wówczas kopalnictwo na terenie wsi Sielce (obecny Sielec - dzielnica Sosnowca).",
-    "src": "https://www.wojkowice.pl/miasto/dzieje_przemyslu",
-    "auto": 1
    }
   ],
   "2476011": [
@@ -13910,9 +13895,10 @@
    {
     "ic": "drop",
     "t": "Powstanie Śląskie w Świętochłowicach-Centrum",
-    "o": "Potem bronili go przed siłami niemieckimi. Źródła historyczne wskazują, że w powstaniu udział wzięło około 60 tysięcy Polaków. Poległo 1218 powstańców, a 794 zostało rannych.",
+    "o": "W powstaniu śląskim walczyło około 60 tysięcy Polaków, także w Świętochłowicach. Poległo 1218 powstańców, a 794 zostało rannych.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP90QT",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "2413031": [
@@ -14161,10 +14147,11 @@
    },
    {
     "ic": "clock-counter-clockwise",
-    "t": "Najstarszy ślad",
-    "o": "Jest ona wsią o najstarszej tradycji, od średniowiecza była siedzibą parafii, była też pośród wymienionych wsi najludniejsza.",
+    "t": "Najstarsza parafia okolicy",
+    "o": "Lipowa ma najdłuższą tradycję spośród okolicznych wsi: od średniowiecza była siedzibą parafii i miała najwięcej mieszkańców.",
     "src": "https://lipowa.pl/herb/",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "house",
@@ -14290,20 +14277,6 @@
     "t": "Boniowice: najstarszy ślad (1888)",
     "o": "Heinrich Adamy swoim dziele o nazwach miejscowości na Śląsku wydanym w 1888 roku we Wrocławiu wymienia jako najstarszą zanotowaną nazwę miejscowości Boniowice podając jej znaczenie „Dorf des Boniowski”, czyli po polsku „Wieś Boniowskiego”.",
     "src": "https://pl.wikipedia.org/wiki/Boniowice",
-    "auto": 1
-   },
-   {
-    "ic": "factory",
-    "t": "Czekanów: huta (1654)",
-    "o": "W 1654 właścicielem Czekanowa został Adam Brusiek z Bruskowskiej Kuźnicy.",
-    "src": "https://pl.wikipedia.org/wiki/Czekan%C3%B3w_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
-    "auto": 1
-   },
-   {
-    "ic": "church",
-    "t": "Kopienica: kościół (1710)",
-    "o": "Na murze kościoła widnieje pamiątkowa tablica z 1710, poświęcona właścicielowi wsi i budowniczemu świątyni, Mikołajowi Otysławowi z sąsiedniej Kopienicy.",
-    "src": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_Narodzenia_Naj%C5%9Bwi%C4%99tszej_Maryi_Panny_w_%C5%81ubiu",
     "auto": 1
    }
   ],
@@ -14521,13 +14494,6 @@
     "t": "Fryderyk Wielki (1742)",
     "o": "Tym razem o cały Śląsk starły się Prusy i Austria – zwycięski król pruski Fryderyk II Wielki na mocy traktatu zawartego w 1742 r. zagarnął niemal całą tę dzielnicę wraz z Pszczyną.",
     "src": "https://pl.wikipedia.org/wiki/Pszczyna",
-    "auto": 1
-   },
-   {
-    "ic": "flame",
-    "t": "Wielki pożar (1737)",
-    "o": "Główną siedzibą właścicieli Pszczyńskiego Księstwa Stanowego był stojący przy północno-zachodniej pierzei rynku w Pszczynie zamek, który spłonął w 1737 roku.",
-    "src": "https://pl.wikipedia.org/wiki/Ksi%C4%85%C5%BC%C4%99ca_Ba%C5%BCantarnia",
     "auto": 1
    },
    {
@@ -14812,10 +14778,11 @@
    },
    {
     "ic": "clock-counter-clockwise",
-    "t": "Najstarszy ślad (1610)",
-    "o": "Tak jest do dziś.Najstarsza część klasztoru, kościół 1610 r. - ma charakter gotycko-renesansowy.",
+    "t": "Kościół w Leśniowie (1610)",
+    "o": "Najstarszą częścią klasztoru w Leśniowie jest kościół z 1610 roku w stylu gotycko-renesansowym.",
     "src": "https://www.umigzarki.pl/kategorie/sanktuarium-mb-lesniowskiej",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "drop",
@@ -14906,13 +14873,6 @@
     "t": "Lubsza: najstarszy ślad (1274)",
     "o": "Najstarszą wzmianką o istnieniu tej świątyni jest zapis poboru świętopietrza z 1274 r., kiedy zanotowano, że Lubsza zapłaciła 3 grosze.",
     "src": "https://pl.wikipedia.org/wiki/Lubsza_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
-    "auto": 1
-   },
-   {
-    "ic": "drop",
-    "t": "Młyn (1828)",
-    "o": "W 1828 od Zoglowka odkupił dwór woźnicki młyn, który groził już zawaleniem, celem rozbiórki i powiększenia parceli.",
-    "src": "https://wozniki.pl/artykuly-i-ciekawostki-historia.html",
     "auto": 1
    },
    {
@@ -15517,10 +15477,11 @@
    },
    {
     "ic": "clock-counter-clockwise",
-    "t": "Bagno Zakrzew",
-    "o": "Na granicy Kłobucka i wsi Rybno leży Zalew Zakrzew, przez który przepływa rzeka Biała Oksza. Jezioro jest podłużnego, prostokątnego kształtu. Ma powierzchnię 9.5hektara oraz linię brzegową długości 1600 metrów.",
+    "t": "Zalew Zakrzew",
+    "o": "Na granicy Kłobucka i Rybna leży Zalew Zakrzew, przez który płynie Biała Oksza. Ma 9,5 hektara powierzchni i 1600 metrów linii brzegowej.",
     "src": "https://opencaching.pl/viewcache.php?wp=OPA510",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    },
    {
     "ic": "church",
@@ -15632,13 +15593,6 @@
     "o": "We wsi Góra Włodowska (gmina Włodowice) jest stacja kolejowa. Długosz zanotował nazwę wsi w formie „Gora”.",
     "kat": "transport",
     "src": "https://pl.wikipedia.org/wiki/Góra_Włodowska"
-   },
-   {
-    "ic": "castle-turret",
-    "t": "Gród (1490)",
-    "o": "W wykazie poradlnego z 1490 roku wieś podana jest jako własność należąca do grodu we Włodowicach.",
-    "src": "https://pl.wikipedia.org/wiki/Parkoszowice_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
-    "auto": 1
    },
    {
     "ic": "house",
@@ -15981,13 +15935,6 @@
     "t": "Początki (1465)",
     "o": "W 1465 Jan Boryński otrzymał od Kazimierza II zezwolenie na założenie karczmy i warzenie piwa w Jasienicy.",
     "src": "https://pl.wikipedia.org/wiki/Jasienica_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
-    "auto": 1
-   },
-   {
-    "ic": "castle-turret",
-    "t": "Grodziec: zamek (1664)",
-    "o": "Po opuszczeniu Grodźca Justyna po raz czwarty wyszła za mąż, a jej mąż nazywał się Jan Dahm z Friedersdorf, który po śmierci Joachima Marklowskiego w 1664 roku przejął Grodziec na własność, ale nie jest pewne, czy do zamku wróciła Justyna, bowiem zmarła początkiem 1659 roku.",
-    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Grod%C5%BAcu",
     "auto": 1
    },
    {
@@ -16566,13 +16513,6 @@
     "auto": 1
    },
    {
-    "ic": "map-trifold",
-    "t": "Lekartów: skąd ta nazwa (1445)",
-    "o": "Miejscowość została po raz pierwszy wzmiankowana w 1445, a jej dzierżawcza nazwa pochodzi od imienia Lekart.",
-    "src": "https://pl.wikipedia.org/wiki/Lekart%C3%B3w",
-    "auto": 1
-   },
-   {
     "ic": "stamp",
     "t": "Kornice: pierwsza wzmianka (1283)",
     "o": "Wieś wzmiankowana około 1300 roku, chociaż są zapiski już z 1283 roku, gdzie wspomniany jest Mieszko na Kornicy.",
@@ -16584,6 +16524,13 @@
     "t": "Kaplica (1290)",
     "o": "Około 1290 roku książę Przemysł zlecił budowę gotyckiej kaplicy, która otrzymała wezwanie św. Tomasza Becketa z Canterbury, angielskiego męczennika.",
     "src": "https://www.pietrowicewielkie.com.pl/pl/site/index/5-dla-turysty/512-informacje-turystyczne-powiatu-raciborskiego.html",
+    "auto": 1
+   },
+   {
+    "ic": "stamp",
+    "t": "Pierwsza wzmianka (1300)",
+    "o": "Pawłów znajduje się na skraju gminy Pietrowice Wielkie, wzmiankowana już około 1300 roku.",
+    "src": "https://www.pietrowicewielkie.com.pl/pl/site/index/4-nasza-gmina/393-solectwa/401-pawlow.html",
     "auto": 1
    }
   ],
@@ -16680,10 +16627,11 @@
    },
    {
     "ic": "book-open",
-    "t": "Legenda (1079)",
-    "o": "Według legendy św. Stanisław, biskup krakowski, uciekając przed królem Bolesławem II Śmiałym (który zamordował 11.04.1079 r. św. Stanisława), wypoczywał na wzgórzu, gdzie dziś stoi kościółek św. Stanisława.",
+    "t": "Legenda o św. Stanisławie",
+    "o": "Według legendy św. Stanisław, uciekając przed królem Bolesławem Śmiałym, odpoczywał na wzgórzu, na którym stoi dziś kościółek jego imienia.",
     "src": "https://www.pyskowice.pl/tablice-pamiatkowe/kosciol-sw-stanislawa.html",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    }
   ],
   "2417102": [
@@ -16871,13 +16819,6 @@
     "t": "Uchylany: pierwsza wzmianka (1722)",
     "o": "Uchylany były wzmiankowane po raz pierwszy w 1722 roku jako Uchylan względnie jako las Uchylaner Waldt.",
     "src": "https://pl.wikipedia.org/wiki/Uchylany",
-    "auto": 1
-   },
-   {
-    "ic": "castle-turret",
-    "t": "Zamek (1591)",
-    "o": "Nowy właściciel rozpoczął w 1591 r. przebudowę drewnianego zamku na murowany.",
-    "src": "https://pl.wikipedia.org/wiki/Skocz%C3%B3w",
     "auto": 1
    },
    {
@@ -17512,13 +17453,6 @@
     "src": "https://pl.wikipedia.org/wiki/Sarnów_(powiat_będziński)"
    },
    {
-    "ic": "stamp",
-    "t": "Preczów: pierwsza wzmianka (1665)",
-    "o": "Pierwsza udokumentowana wzmianka o Preczowie pochodzi z 1665 roku jako o własności szlacheckiej, która płaciła dziesięcinę z ról folwarcznych plebanowi będzińskiemu.",
-    "src": "https://pl.wikipedia.org/wiki/Precz%C3%B3w",
-    "auto": 1
-   },
-   {
     "ic": "shovel",
     "t": "Kopalnia Prywatna (1885)",
     "o": "Kopalnia Prywatna została uruchomiona w 1885 roku, nie wiadomo jak długo trwało wydobycie.",
@@ -17623,6 +17557,13 @@
     "o": "W swoim dziele o nazwach miejscowych na Śląsku wydanym w 1888 roku we Wrocławiu jako nazwę starszą od niemieckiej wymienia \"Czerwieńcice\" podając jej znaczenie \"Rotkretscham\" czyli w języku polskim \"Czerwona karczma\".",
     "src": "https://pl.wikipedia.org/wiki/Czerwi%C4%99cice",
     "auto": 1
+   },
+   {
+    "ic": "flag",
+    "t": "Sławików: początki (1822)",
+    "o": "W 1822 r. powstało tutaj samodzielne sołectwo, a wcześniej wieś była przysiółkiem Sławikowa.",
+    "src": "https://pl.wikipedia.org/wiki/Lasaki_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
+    "auto": 1
    }
   ],
   "2407032": [
@@ -17714,6 +17655,13 @@
     "o": "W swoim dziele o nazwach miejscowych na Śląsku wydanym w 1888 roku we Wrocławiu jako najstarszą nazwę wymienia Dzielna podając jej znaczenie „Abgetrenntes Stück” czyli w języku polskim „Oddzielona, rozdzielona część”.",
     "src": "https://pl.wikipedia.org/wiki/Dzielna_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
     "auto": 1
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Jeżowa: gród (1881)",
+    "o": "W Wikipedii znajdziemy informacje, iż w 1881 zagrodnik Lorenza Ochman postawił pierwszą murowaną kapliczkę, którą przekazał pod opiekę mieszkańcom Jeżowej.",
+    "src": "https://ciasna.pl/atrakcje/361/strona/1/historia-jezowej",
+    "auto": 1
    }
   ],
   "2417022": [
@@ -17797,7 +17745,16 @@
     "t": "Kolejka z Gubałówki",
     "o": "Kolej linowo-terenowa na Żar w Międzybrodziu Żywieckim (gmina Czernichów) działa od 2004 r. Lokalni piloci zaproponowali przeniesienie tu dawnej kolejki z Gubałówki; otwarto ją 30 grudnia 2003 r.",
     "kat": "transport",
-    "src": "https://pl.wikipedia.org/wiki/Międzybrodzie_Żywieckie"
+    "src": "https://pl.wikipedia.org/wiki/Międzybrodzie_Żywieckie",
+    "img": {
+     "f": "Góra Żar - kolej linowo-terenowa.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/4/44/G%C3%B3ra_%C5%BBar_-_kolej_linowo-terenowa.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:G%C3%B3ra_%C5%BBar_-_kolej_linowo-terenowa.jpg",
+     "a": "Marek Proszak",
+     "l": "Public domain",
+     "r": 1.33,
+     "c": "Kolej linowo-terenowa na Górę Żar"
+    }
    },
    {
     "ic": "map-trifold",
@@ -19602,13 +19559,6 @@
     "o": "W 1862 roku nowo powstała kolonia Antoniów posiadała obszar 258 morgów, gdzie osiadło 9 osadników.",
     "src": "https://pl.wikipedia.org/wiki/Antoni%C3%B3w_(gmina_%C5%BBarn%C3%B3w)",
     "auto": 1
-   },
-   {
-    "ic": "drop",
-    "t": "Młyn (1836)",
-    "o": "Własnością ziemian była fryszerka, założona w 1836 roku, ale także wielki młyn wodny i bogate pokłady piaskowca.",
-    "src": "https://pl.wikipedia.org/wiki/Siedl%C3%B3w",
-    "auto": 1
    }
   ],
   "1013042": [
@@ -19707,7 +19657,16 @@
     "ic": "train",
     "t": "Wojskowa kolejka z I wojny",
     "o": "Kolej wąskotorowa Rogów–Rawa–Biała powstała jako niemiecka kolej polowa w I wojnie światowej; po likwidacji w 2001 roku uratowali ją wolontariusze.",
-    "src": "https://pl.wikipedia.org/wiki/Rogów_(powiat_brzeziński)"
+    "src": "https://pl.wikipedia.org/wiki/Rogów_(powiat_brzeziński)",
+    "img": {
+     "f": "Polnische Kleinbahn.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Polnische_Kleinbahn.jpg/960px-Polnische_Kleinbahn.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Polnische_Kleinbahn.jpg",
+     "a": "Unknown photographer",
+     "l": "Public domain",
+     "r": 1.32,
+     "c": "Niemiecka kolejka polowa koło Rawy, około 1915 roku"
+    }
    },
    {
     "ic": "coins",
@@ -19830,6 +19789,13 @@
     "o": "O niepowodzeniu lokacji zadecydowała prawdopodobnie konkurencja sąsiedniego, książęcego miasta Bolesławca, założonego przez Bolesława Pobożnego przed 1266 i uprzywilejowanego przez władcę .",
     "src": "https://pl.wikipedia.org/wiki/%C5%81ubnice_(wojew%C3%B3dztwo_%C5%82%C3%B3dzkie)",
     "auto": 1
+   },
+   {
+    "ic": "church",
+    "t": "Kościół (1520)",
+    "o": "W 1520 pod patronatem króla polskiego Zygmunta I Starego erygowano kościół murowany św. Katarzyny.",
+    "src": "https://pl.wikipedia.org/wiki/W%C3%B3jcin_(powiat_wieruszowski)",
+    "auto": 1
    }
   ],
   "1002082": [
@@ -19940,13 +19906,6 @@
     "t": "Wieś hodowców bydła",
     "o": "Nazwa Skotniki nad Pilicą pochodzi od średniowiecznych mieszkańców zajmujących się głównie hodowlą bydła.",
     "src": "https://pl.wikipedia.org/wiki/Skotniki_(powiat_piotrkowski)"
-   },
-   {
-    "ic": "stamp",
-    "t": "Stanisławów: pierwsza wzmianka (1577)",
-    "o": "W 1577 roku jako właściciel był wzmiankowany Stanisław Dobrzykowski herbu Dołęga.",
-    "src": "https://pl.wikipedia.org/wiki/Skotniki_(powiat_piotrkowski)",
-    "auto": 1
    }
   ],
   "1005032": [
@@ -20287,6 +20246,13 @@
     "t": "Jedno z najstarszych w regionie",
     "o": "Zgierz uzyskał prawa miejskie przed 1288 rokiem i należy do najstarszych miast regionu.",
     "src": "https://pl.wikipedia.org/wiki/Zgierz"
+   },
+   {
+    "ic": "flame",
+    "t": "Wielki pożar (1921)",
+    "o": "W 1921 r. przeniesiono tutaj modrzewiowy kościółek szpitalny pw. św. Wawrzyńca i św. Józefa z 1643 r., który w 1987 spłonął.",
+    "src": "https://pl.wikipedia.org/wiki/Zgierz",
+    "auto": 1
    }
   ],
   "1018022": [
@@ -20317,10 +20283,11 @@
    },
    {
     "ic": "drop",
-    "t": "Młyn (1608)",
-    "o": "Było to 1608 morgów ziemi uprawnej, 669 mórg łąk, 36 mórg pastwisk i 101 mórg lasu, a także młyn wodny i wiatrak.",
+    "t": "Parcice: młyn i wiatrak",
+    "o": "Majątek Parcice obejmował 1608 morgów ziemi uprawnej, 669 mórg łąk i 101 mórg lasu, a do tego młyn wodny i wiatrak.",
     "src": "https://pl.wikipedia.org/wiki/Parcice",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "church",
@@ -20491,13 +20458,6 @@
     "t": "Wielki pożar (1582)",
     "o": "W 1582 postawiono nowy, także drewniany kościół, który spłonął w 1777 roku.",
     "src": "https://pl.wikipedia.org/wiki/Maluszyn_(wojew%C3%B3dztwo_%C5%82%C3%B3dzkie)",
-    "auto": 1
-   },
-   {
-    "ic": "house",
-    "t": "Folwark Silniczka (1552)",
-    "o": "Według dokumentów w 1552 roku, Piotr Maj herbu Starykoń był właścicielem folwarku Silniczka (Silnicy Małej).",
-    "src": "https://pl.wikipedia.org/wiki/Silniczka",
     "auto": 1
    },
    {
@@ -20815,13 +20775,6 @@
     "t": "Dąb sprzed 400 lat",
     "o": "W Kliczkowie rosną drzewa pomnikowe, a najgrubszy dąb ma 772 cm obwodu i około 400 lat.",
     "src": "https://pl.wikipedia.org/wiki/Brzeźnio_(gmina)"
-   },
-   {
-    "ic": "crown",
-    "t": "Barczew: Władysław Jagiełło (1433)",
-    "o": "Pierwszym znanym właścicielem dóbr barczewskich był Mszczuj z Barczewa, podkomorzy sieradzki, który w 1433 r. otrzymał od Władysława Jagiełły przywilej na prawo magdeburskie dla Chojnego i Barczewa.",
-    "src": "https://pl.wikipedia.org/wiki/Barczew",
-    "auto": 1
    }
   ],
   "1016032": [
@@ -20944,6 +20897,13 @@
     "ic": "book-open",
     "t": "Legenda (1250)",
     "o": "Istnieje legenda, iż miasto i parafia powstały w 1250, nie jest ona jednak poparta żadnym dokumentem.",
+    "src": "https://pl.wikipedia.org/wiki/Kutno",
+    "auto": 1
+   },
+   {
+    "ic": "stamp",
+    "t": "Pierwsza wzmianka (1301)",
+    "o": "Kościół św. Wawrzyńca – Pierwsza wzmianka o parafii pw. św. Wawrzyńca Męczennika pochodzi z 1301 i wspomina o Michale rektorze, czyli proboszczu kościoła w Kutnie.",
     "src": "https://pl.wikipedia.org/wiki/Kutno",
     "auto": 1
    }
@@ -21202,13 +21162,6 @@
     "o": "Mazew uzyskał lokację miejską w 1416 roku, zdegradowany przed 1500 rokiem, ponowne nadanie praw miejskich w 1523 roku, degradacja przed 1530 rokiem.",
     "src": "https://pl.wikipedia.org/wiki/Mazew",
     "auto": 1
-   },
-   {
-    "ic": "house",
-    "t": "Folwark w Osędowicach (1930)",
-    "o": "Z Osędowicami swoje wspomnienia łączył Jan Nowak-Jeziorański, który odwiedzał tutaj swojego (prawdopodobnie) wuja Józefa Jeziorańskiego, który w 1930 był właścicielem folwarku w Osędowicach (Książka adresowa Polski z 1930 r.).",
-    "src": "https://pl.wikipedia.org/wiki/Os%C4%99dowice",
-    "auto": 1
    }
   ],
   "1018073": [
@@ -21273,24 +21226,17 @@
     }
    },
    {
-    "ic": "flag",
-    "t": "Aleksandrów: początki (1828)",
-    "o": "Wieś założona 29 września 1828 przez Aleksandra Leszczyńskiego, właściciela dóbr Biała.",
-    "src": "https://pl.wikipedia.org/wiki/Aleksandr%C3%B3w_(powiat_rawski)",
-    "auto": 1
-   },
-   {
-    "ic": "church",
-    "t": "Babsk: kościół (1803)",
-    "o": "Budowa nowej świątyni rozpoczęła się dopiero w 1803 r., gdy spokrewniony z właścicielem Babska biskup Antoni Okęcki sfinansował budowę.",
-    "src": "https://pl.wikipedia.org/wiki/Babsk_(wojew%C3%B3dztwo_%C5%82%C3%B3dzkie)",
-    "auto": 1
-   },
-   {
     "ic": "church",
     "t": "Babsk: stary cmentarz (1889)",
     "o": "Gładkowska Młodzieńcze natchnienie Fryderyka Chopina 1810-1889 Na cmentarzu w Babsku znajdują się także inne zabytkowe XIX-wieczne nagrobki.",
     "src": "https://pl.wikipedia.org/wiki/Babsk_(wojew%C3%B3dztwo_%C5%82%C3%B3dzkie)",
+    "auto": 1
+   },
+   {
+    "ic": "flag",
+    "t": "Lesiew: początki (1837)",
+    "o": "Wieś założona 5 lipca 1837 r. przez Macieja Dąbrowskiego jako kolonia z dóbr Lesiew.",
+    "src": "https://pl.wikipedia.org/wiki/Teodozj%C3%B3w_(powiat_rawski)",
     "auto": 1
    }
   ],
@@ -21629,6 +21575,20 @@
     "t": "Dwór Ruszkowskich",
     "o": "Andrzej Ruszkowski wyjednał lokację Złoczewa w 1605 roku, sprowadził bernardynów i w latach 1614–1616 zbudował tu murowany dwór.",
     "src": "https://pl.wikipedia.org/wiki/Złoczew"
+   },
+   {
+    "ic": "shield",
+    "t": "Bitwa (1863)",
+    "o": "Ostatnia powstańcza bitwa na ziemi złoczewskiej została stoczona 22 sierpnia 1863 przez oddział generała Edmund Taczanowski na polach między Złoczewem i Kamionką.",
+    "src": "https://pl.wikipedia.org/wiki/Z%C5%82oczew",
+    "auto": 1
+   },
+   {
+    "ic": "stamp",
+    "t": "Prawa miejskie (1870)",
+    "o": "Za pomoc powstańcom Złoczew utracił prawa miejskie w 1870 i stał się miastem rządowym.",
+    "src": "https://pl.wikipedia.org/wiki/Z%C5%82oczew",
+    "auto": 1
    }
   ],
   "1003023": [
@@ -21677,6 +21637,14 @@
     "o": "Z Ostrowa 26 sierpnia 1863 r. rozpoczęła się pogoń za powstańczym oddziałem Bąkowskiego sotni kozaków rotmistrza von Grabbego, która w sąsiednich Sędziejowicach poniosła klęskę.",
     "src": "https://pl.wikipedia.org/wiki/Ostr%C3%B3w_(powiat_%C5%82aski)",
     "auto": 1
+   },
+   {
+    "ic": "flag",
+    "t": "Wronowice: początki",
+    "o": "Wronowice to stara wieś, powstała zapewne w XIV wieku. Należała do parafii w Łasku, erygowanej w 1356 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Wronowice_(wojew%C3%B3dztwo_%C5%82%C3%B3dzkie)",
+    "auto": 1,
+    "rw": 1
    }
   ],
   "1009022": [
@@ -21809,13 +21777,6 @@
     "t": "Wielki pożar (1702)",
     "o": "Prace były kontynuowane po pożarze miasta w 1702 roku i zostały zakończone dopiero w 1723 roku.",
     "src": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tej_Tr%C3%B3jcy_w_Boles%C5%82awcu",
-    "auto": 1
-   },
-   {
-    "ic": "castle-turret",
-    "t": "Zamek w Bolesławcu (1381)",
-    "o": "W 1381 roku jako burgrabia na zamku w Bolesławcu, był wymieniony węgierski właściciel zamku w Bobolicach Andrzej Schony z Barlabás herbu Amadej.",
-    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Boles%C5%82awcu",
     "auto": 1
    },
    {
@@ -21991,8 +21952,8 @@
    {
     "ic": "house",
     "t": "Zabrzeźnia: dwór (1840)",
-    "o": "Zespół dworsko-parkowy „Zabrzeźnia” – dworek wybudował w 1840 roku Wincenty Matuszewski herbu Topór.",
-    "src": "https://pl.wikipedia.org/wiki/G%C5%82owno",
+    "o": "Obszar ten, zlokalizowany wokół dworku Zabrzeźnia z 1840 roku, stanowił majątek Wincentego Matuszewskiego herbu Topór.",
+    "src": "https://pl.wikipedia.org/wiki/Zabrze%C5%BAnia-Parcela",
     "auto": 1
    }
   ],
@@ -22020,6 +21981,13 @@
     "t": "Kalinowa: pierwsza wzmianka (1370)",
     "o": "Pierwsza wzmianka o wsi pojawia się w źródłach pisanych w 1370, kiedy pojawia się Arkembold heres de Kalinowa.",
     "src": "https://pl.wikipedia.org/wiki/Kalinowa_(powiat_sieradzki)",
+    "auto": 1
+   },
+   {
+    "ic": "shovel",
+    "t": "Jasionna: archeologia",
+    "o": "Na polach wsi Łubna (między wsiami Łubna, Sudoły i Jasionna) jest cmentarzysko kurhanowe z II okresu epoki brązu (1500–1300 lat p.n.e.).",
+    "src": "https://pl.wikipedia.org/wiki/%C5%81ubna-Jakusy",
     "auto": 1
    }
   ],
@@ -22077,13 +22045,6 @@
     "t": "Cztery rezerwaty",
     "o": "Na terenie gminy są rezerwaty Kopanicha, Rokita, Ruda Chlebacz oraz część rezerwatu Rawka.",
     "src": "https://pl.wikipedia.org/wiki/Skierniewice_(gmina_wiejska)"
-   },
-   {
-    "ic": "factory",
-    "t": "Strobów: browar (1907)",
-    "o": "W Strobowie właściciel skierniewickiego browaru osiadł tuż po ślubie z Michaliną Mankielewiczówną (1907).",
-    "src": "https://pl.wikipedia.org/wiki/Strob%C3%B3w",
-    "auto": 1
    }
   ],
   "1009062": [
@@ -22343,13 +22304,6 @@
     "o": "Pierwsza pewna wzmianka o miejscowości zapisana została w 1352 \"Raczeno\", \"Raczyn\", \"Radczin\", \"Ratschin\", \"Radschino\", \"Radrzino\" .",
     "src": "https://pl.wikipedia.org/wiki/Raczyn_(wojew%C3%B3dztwo_%C5%82%C3%B3dzkie)",
     "auto": 1
-   },
-   {
-    "ic": "church",
-    "t": "Raczyn: kościół (1844)",
-    "o": "Wieś posiadała drewniany kościół parafialny ufundowany w 1844 przez lokalnych właścicieli Raczyńskich.",
-    "src": "https://pl.wikipedia.org/wiki/Raczyn_(wojew%C3%B3dztwo_%C5%82%C3%B3dzkie)",
-    "auto": 1
    }
   ],
   "1017072": [
@@ -22454,7 +22408,16 @@
     "ic": "film-slate",
     "t": "Tu kręcono „Chłopów”",
     "o": "W latach 1971–1972 w Pszczonowie nakręcono najważniejsze sceny filmu „Chłopi” Jana Rybkowskiego, z udziałem mieszkańców.",
-    "src": "https://pl.wikipedia.org/wiki/Maków_(gmina)"
+    "src": "https://pl.wikipedia.org/wiki/Maków_(gmina)",
+    "img": {
+     "f": "Kościół w Pszczonowie.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Ko%C5%9Bci%C3%B3%C5%82_w_Pszczonowie.jpg/960px-Ko%C5%9Bci%C3%B3%C5%82_w_Pszczonowie.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_w_Pszczonowie.jpg",
+     "a": "Pikador",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Kościół Wszystkich Świętych w Pszczonowie"
+    }
    },
    {
     "ic": "speaker-high",
@@ -22583,24 +22546,27 @@
    },
    {
     "ic": "clock-counter-clockwise",
-    "t": "Najstarszy ślad (1404)",
-    "o": "Jest to najstarsza do dziś zachowana świątynia w Łowiczu, wzmiankowano jej budowę w 1404 roku jako kościół parafialny dla Nowego Miasta.",
+    "t": "Kościół Świętego Ducha (1404)",
+    "o": "Kościół Świętego Ducha to najstarsza zachowana świątynia Łowicza. Jego budowę wzmiankowano w 1404 roku, był kościołem parafialnym Nowego Miasta.",
     "src": "https://pl.wikipedia.org/wiki/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tego_Ducha_w_%C5%81owiczu",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "crown",
-    "t": "Władysław Jagiełło (1398)",
-    "o": "Spory o kasztelanię łowicką trwały aż do czasu wcielenia Mazowsza do Korony. 6 czerwca 1398 roku król Władysław II Jagiełło nadał Łowiczowi przywilej solny, dzięki któremu mieszkańcy miasta mogli nabywać sól z żup Wieliczki i Bochni po niższej cenie, takiej, jaką płaciły miasta kujawskie.",
+    "t": "Przywilej solny (1398)",
+    "o": "6 czerwca 1398 roku Władysław Jagiełło dał Łowiczowi przywilej solny. Mieszczanie kupowali odtąd sól z Wieliczki i Bochni tak tanio jak miasta kujawskie.",
     "src": "https://pl.wikipedia.org/wiki/%C5%81owicz",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "house",
     "t": "Czworoboczna Baszta",
-    "o": "Legenda głosi, że biegnie tunel pomiędzy basztą, a pałacykiem, ale legendy to legendy ;-) Proszę o nie dewastowanie baszty.",
+    "o": "Według legendy z czworobocznej baszty prowadzi podziemny tunel do pobliskiego pałacyku.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP823X",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "1021022": [
@@ -22644,13 +22610,6 @@
     "src": "https://pl.wikipedia.org/wiki/Szadek"
    },
    {
-    "ic": "stamp",
-    "t": "Łobudzice: pierwsza wzmianka (1391)",
-    "o": "Pierwsza wzmianka o Lichawie, pochodząca z 1391, mówi o właścicielu Łobudzic Januszu z Lichawy, pochodzącym z Lichawy nad Grabią, który nowo założoną wieś nazwał także Lichawa.",
-    "src": "https://pl.wikipedia.org/wiki/Lichawa_(powiat_zdu%C5%84skowolski)",
-    "auto": 1
-   },
-   {
     "ic": "buildings",
     "t": "Prusinowice: budowa (1864)",
     "o": "Ukaz carski z 1864 r. zapoczątkował rozbudowę osady i odłączenie jej od Prusinowic.",
@@ -22658,10 +22617,10 @@
     "auto": 1
    },
    {
-    "ic": "house",
-    "t": "Rzepiszew: folwark Antonin (1898)",
-    "o": "Antonin jako odrębna jednostka występuje od 1898 r., gdy decyzją właściciela Rzepiszewa, Józefa Antoniego Leopolda został wydzielony folwark Antonin.",
-    "src": "https://pl.wikipedia.org/wiki/Antonin_(powiat_zdu%C5%84skowolski)",
+    "ic": "stamp",
+    "t": "Łobudzice: pierwsza wzmianka (1391)",
+    "o": "Pierwsza wzmianka o Lichawie, pochodząca z 1391, mówi o właścicielu Łobudzic Januszu z Lichawy, pochodzącym z Lichawy nad Grabią, który nowo założoną wieś nazwał także Lichawa.",
+    "src": "https://pl.wikipedia.org/wiki/Lichawa_(powiat_zdu%C5%84skowolski)",
     "auto": 1
    }
   ],
@@ -22685,23 +22644,9 @@
     "src": "https://pl.wikipedia.org/wiki/Kamieńsk"
    },
    {
-    "ic": "church",
-    "t": "Kaplica w Gorzędowie (1640)",
-    "o": "Pierwotną kaplicę w Gorzędowie ufundował właściciel wsi Remigiusz Koniecpolski, biskup chełmiński (+1640).",
-    "src": "https://pl.wikipedia.org/wiki/Gorz%C4%99d%C3%B3w",
-    "auto": 1
-   },
-   {
     "ic": "stamp",
     "t": "Pierwsza wzmianka (1291)",
     "o": "Pierwsza wzmianka o miejscowości pochodzi z 1291 r. i dotyczy wzniesienia w Kamieńsku drewnianego kościoła.",
-    "src": "https://pl.wikipedia.org/wiki/Kamie%C5%84sk",
-    "auto": 1
-   },
-   {
-    "ic": "stamp",
-    "t": "Prawa miejskie (1374)",
-    "o": "Kamieńsk był własnością wojewody sieradzkiego Przybysława z Irządz, w 1374 r. uzyskał prawa miejskie.",
     "src": "https://pl.wikipedia.org/wiki/Kamie%C5%84sk",
     "auto": 1
    }
@@ -22784,13 +22729,6 @@
     "o": "W 1432 Piotr Zajączek z Wrzącej, kasztelan rozpierski ufundował altarię przy kościele w Rudlicach.",
     "src": "https://pl.wikipedia.org/wiki/Rudlice",
     "auto": 1
-   },
-   {
-    "ic": "factory",
-    "t": "Kuźnica: huta (1465)",
-    "o": "W 1465 zapisał on również córkom 80 grzywien posagu na Rudlicach oraz Kuźnicy.",
-    "src": "https://pl.wikipedia.org/wiki/Rudlice",
-    "auto": 1
    }
   ],
   "1012092": [
@@ -22803,9 +22741,10 @@
    {
     "ic": "church",
     "t": "Krzywa Kapliczka Brodowe",
-    "o": "Jest tak krzywa, że aż prosi się o legendę typu - kiedy kapliczka skąpie się w strumyku - nastąpi koniec świata..",
+    "o": "Kapliczka w Brodowem jest tak krzywa, że aż prosi się o legendę, na przykład że gdy wpadnie do strumyka, nastąpi koniec świata.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8HRB",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "1002052": [
@@ -23251,7 +23190,16 @@
     "ic": "train",
     "t": "Kolejka do Rogowa",
     "o": "W Rawie jest jedna z największych stacji zabytkowej Kolei Wąskotorowej Rogów, Rawa, Biała.",
-    "src": "https://pl.wikipedia.org/wiki/Rawa_Mazowiecka"
+    "src": "https://pl.wikipedia.org/wiki/Rawa_Mazowiecka",
+    "img": {
+     "f": "KWRRB 2023 pociąg Rawa Mazowiecka - Biała Rawska (krajobrazy) 15.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/KWRRB_2023_poci%C4%85g_Rawa_Mazowiecka_-_Bia%C5%82a_Rawska_%28krajobrazy%29_15.jpg/960px-KWRRB_2023_poci%C4%85g_Rawa_Mazowiecka_-_Bia%C5%82a_Rawska_%28krajobrazy%29_15.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:KWRRB_2023_poci%C4%85g_Rawa_Mazowiecka_-_Bia%C5%82a_Rawska_(krajobrazy)_15.jpg",
+     "a": "Bartek z Polski",
+     "l": "CC0",
+     "r": 1.33,
+     "c": "Widok z pociągu wąskotorowego Rawa Mazowiecka–Biała Rawska"
+    }
    }
   ],
   "1007062": [
@@ -23340,13 +23288,6 @@
     "src": "https://pl.wikipedia.org/wiki/Dalików"
    },
    {
-    "ic": "crown",
-    "t": "Kazimierzów: Kazimierz Jagiellończyk (1454)",
-    "o": "W 1454 r. właściciel Woźnik – Dadżbóg uzyskał od króla Kazimierza Jagiellończyka przywilej na założenie miasta na gruntach tej wsi.",
-    "src": "https://pl.wikipedia.org/wiki/Budzynek",
-    "auto": 1
-   },
-   {
     "ic": "stamp",
     "t": "Budzynek: prawa miejskie (1454)",
     "o": "Budzynek uzyskał lokację miejską po 1454 roku, zdegradowany po 1661 roku.",
@@ -23357,6 +23298,13 @@
     "ic": "stamp",
     "t": "Budzynek: pierwsza wzmianka (1357)",
     "o": "Pierwsza wzmianka o Budzynku, wówczas zwanego Wożniki, pochodzi z 1357 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Budzynek",
+    "auto": 1
+   },
+   {
+    "ic": "crown",
+    "t": "Kazimierzów: Kazimierz Jagiellończyk (1454)",
+    "o": "W 1454 r. właściciel Woźnik – Dadżbóg uzyskał od króla Kazimierza Jagiellończyka przywilej na założenie miasta na gruntach tej wsi.",
     "src": "https://pl.wikipedia.org/wiki/Budzynek",
     "auto": 1
    },
@@ -23393,7 +23341,16 @@
     "ic": "film-strip",
     "t": "Plan filmu Chłopi",
     "o": "W latach 70. kręcono tu zdjęcia do filmu Chłopi Jana Rybkowskiego.",
-    "src": "https://pl.wikipedia.org/wiki/Lipce_Reymontowskie"
+    "src": "https://pl.wikipedia.org/wiki/Lipce_Reymontowskie",
+    "img": {
+     "f": "Lipce Reymontowskie ~23nzvemx.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Lipce_Reymontowskie_~23nzvemx.jpg/960px-Lipce_Reymontowskie_~23nzvemx.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Lipce_Reymontowskie_~23nzvemx.jpg",
+     "a": "Grzegorz W. Tężycki",
+     "l": "CC BY 4.0",
+     "r": 1.78,
+     "c": "Główna ulica Lipiec Reymontowskich"
+    }
    },
    {
     "ic": "mask-happy",
@@ -23495,13 +23452,6 @@
     "src": "https://pl.wikipedia.org/wiki/Sieradz_(gmina_wiejska)"
    },
    {
-    "ic": "crown",
-    "t": "Chojne: Władysław Jagiełło (1433)",
-    "o": "W istniejącej literaturze tematu podaje się, iż pierwszym znanym właścicielem tego majątku był w 1433 r. rycerz Mszczuj z Barczewa, podkomorzy sieradzki, który podpisał m.in. pokój z Krzyżakami w 1436 r., dostał od króla Władysława Jagiełły Chojne, lokowane na prawie magdeburskim.",
-    "src": "https://pl.wikipedia.org/wiki/Chojne",
-    "auto": 1
-   },
-   {
     "ic": "stamp",
     "t": "Pierwsza wzmianka (1276)",
     "o": "Pierwsza wzmianka pisana o wsi pochodzi z 1276 r., gdy książę sieradzki Leszek Czarny darował ją osobie prywatnej.",
@@ -23526,7 +23476,16 @@
     "ic": "waves",
     "t": "Zapora Zalewu Sulejowskiego",
     "o": "Zalew Sulejowski spiętrza zapora o długości 1200 m z wbudowanymi turbogeneratorami.",
-    "src": "https://pl.wikipedia.org/wiki/Tomaszów_Mazowiecki_(gmina_wiejska)"
+    "src": "https://pl.wikipedia.org/wiki/Tomaszów_Mazowiecki_(gmina_wiejska)",
+    "img": {
+     "f": "Water dam on the Sulejowski Reservoir. View from the eastern embankment of the Sulejowski Reservoir in Smardzewice village, Poland.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Water_dam_on_the_Sulejowski_Reservoir._View_from_the_eastern_embankment_of_the_Sulejowski_Reservoir_in_Smardzewice_village%2C_Poland.jpg/960px-Water_dam_on_the_Sulejowski_Reservoir._View_from_the_eastern_embankment_of_the_Sulejowski_Reservoir_in_Smardzewice_village%2C_Poland.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Water_dam_on_the_Sulejowski_Reservoir._View_from_the_eastern_embankment_of_the_Sulejowski_Reservoir_in_Smardzewice_village,_Poland.jpg",
+     "a": "WrS.tm.pl",
+     "l": "Public domain",
+     "r": 1.33,
+     "c": "Zapora Zalewu Sulejowskiego w Smardzewicach"
+    }
    },
    {
     "ic": "plant",
@@ -23617,13 +23576,6 @@
     "t": "Krótkie miasto Małyń",
     "o": "Małyń dostał prawa miejskie w 1549 r., ale to jedyne miasto w historii gminy szybko straciło znaczenie.",
     "src": "https://pl.wikipedia.org/wiki/Zadzim_(gmina)"
-   },
-   {
-    "ic": "stamp",
-    "t": "Kłoniszew: pierwsza wzmianka (1386)",
-    "o": "Pierwsza wzmianka o Jeżewie, który wraz z sąsiednim Kłoniszewem był własnością Porajów Jeżewskich, pochodzi z 1386 roku.",
-    "src": "https://pl.wikipedia.org/wiki/Je%C5%BCew",
-    "auto": 1
    }
   ],
   "1021011": [
@@ -23704,13 +23656,6 @@
     "ic": "stamp",
     "t": "Orzechówek: pierwsza wzmianka (1388)",
     "o": "Pierwsza wzmianka źródłowa dotycząca miejscowości pochodzi z 1388 r. i dotyczy sporu sądowego o przebieg granic pomiędzy Orzechowem a Orzechówkiem, a konkretnie obu brzegów rzeczki Orzechówki, przepływającej pomiędzy nimi.",
-    "src": "https://pl.wikipedia.org/wiki/Orzech%C3%B3w_(powiat_radomszcza%C5%84ski)",
-    "auto": 1
-   },
-   {
-    "ic": "drop",
-    "t": "Orzechówek: młyn (1411)",
-    "o": "W 1411 r. właściciel sąsiedniego Strzałkowa Leonard z Nowaków Strzałkowski, tworząc prebendę kościelną na uposażenie kanoników gnieźnieńskich herbu Poraj, włączył do niej sołectwo wsi królewskiej Orzechów wraz z młynem do tegoż sołectwa należącym.",
     "src": "https://pl.wikipedia.org/wiki/Orzech%C3%B3w_(powiat_radomszcza%C5%84ski)",
     "auto": 1
    }
@@ -24656,13 +24601,6 @@
     "t": "Łacińskie Vepres",
     "o": "Nazwa Wieprz pochodzi od łacińskiego Vepres, które obejmowało niegdyś także tereny dzisiejszego Andrychowa.",
     "src": "https://pl.wikipedia.org/wiki/Wieprz_(województwo_małopolskie)"
-   },
-   {
-    "ic": "map-trifold",
-    "t": "Skąd ta nazwa (1364)",
-    "o": "Od 1364 roku do początku XVII wieku Frydrychowice były własnością szlachecką rodu rycerskiego pochodzenia ruskiego herbu Kornicz, który około XV wieku przybrał nazwisko Frydrychowskich od nazwy miejscowości.",
-    "src": "https://wieprz.pl/p/23,miejscowosci-gminy",
-    "auto": 1
    }
   ],
   "1217011": [
@@ -24823,7 +24761,16 @@
     "ic": "waves",
     "t": "Prom przez Dunajec",
     "o": "Przez cały rok kursuje tu prom przez Dunajec do Siedliszowic.",
-    "src": "https://pl.wikipedia.org/wiki/Wietrzychowice_(gmina)"
+    "src": "https://pl.wikipedia.org/wiki/Wietrzychowice_(gmina)",
+    "img": {
+     "f": "Wietrzychowice prom 2.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Wietrzychowice_prom_2.jpg/960px-Wietrzychowice_prom_2.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Wietrzychowice_prom_2.jpg",
+     "a": "Andrzej Otrębski",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Prom przez Dunajec w Wietrzychowicach"
+    }
    },
    {
     "ic": "users",
@@ -25656,10 +25603,11 @@
    },
    {
     "ic": "church",
-    "t": "Tarnów Bazylika Katedralna",
-    "o": "1521 r.) z warsztatu Bartłomieja Berecci jest uważany za najpiękniejszą rzeźbę, przedstawiającą kobietę doby Renesansu w całej Europie. Zaś piętrowy pomnik hetmana Jana Tarnowskiego (zm.",
+    "t": "Nagrobek Barbary Tarnowskiej",
+    "o": "Nagrobek Barbary Tarnowskiej z warsztatu Bartłomieja Berecciego uchodzi za jedną z najpiękniejszych renesansowych rzeźb kobiety w Europie. W katedrze stoi też piętrowy pomnik hetmana Jana Tarnowskiego.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9QMQ",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "1207021": [
@@ -25853,13 +25801,6 @@
     "auto": 1
    },
    {
-    "ic": "waves",
-    "t": "Wielka woda (1813)",
-    "o": "Została ona przyniesiona przez powódź w 1813 roku i stoi obecnie przy drodze do starej przeprawy.",
-    "src": "https://www.zakliczyn.pl/solectwa/",
-    "auto": 1
-   },
-   {
     "ic": "stamp",
     "t": "Prawa miejskie (1385)",
     "o": "Spytek z Melsztyna wspierający Jadwigę i unię polsko – litewską w 1385 roku uzyskał od królowej zgodę na lokację swoich posiadłości na prawie magdeburskim, pośród których znajdowały się Wróblowice.",
@@ -26038,13 +25979,6 @@
     "ic": "crown",
     "t": "Zygmunt Stary (1525)",
     "o": "Wywodził się on ze szlacheckiej rodziny pochodzenia greckiego, był dworzaninem Królowej Bony, a został pasowany na rycerza przy okazji Hołdu Pruskiego w 1525 roku przez króla Zygmunta Starego.",
-    "src": "https://zielonki.pl/historia-najstarszych-miejscowosci-gminy/",
-    "auto": 1
-   },
-   {
-    "ic": "church",
-    "t": "Kościół (1325)",
-    "o": "Większa część Zielonek od średniowiecza stanowiła własność polskich królów, a miejsce, gdzie przed 1325 r. stanął drewniany kościół, należało do krakowskiej kapituły katedralnej.",
     "src": "https://zielonki.pl/historia-najstarszych-miejscowosci-gminy/",
     "auto": 1
    }
@@ -26251,9 +26185,10 @@
    {
     "ic": "church",
     "t": "Kapliczka Jezusa Frasobliwego",
-    "o": "Jest umieszczona na drewnianym słupie o wysokości około 4 m. Wykonana w 1879 r. przez p. Grabowskiego, zaś rzeźbę wykonał p. Rzeźba z czasem została skradziona. Około 1915 r. wykonano całkiem nową kapliczkę przypominającą tą wcześniejszą.",
+    "o": "Kapliczkę Jezusa Frasobliwego na 4-metrowym słupie wykonano w 1879 roku. Pierwotną rzeźbę skradziono, więc około 1915 roku zrobiono nową, podobną do dawnej.",
     "src": "https://opencaching.pl/viewcache.php?wp=OPA34Y",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "1208022": [
@@ -26302,7 +26237,16 @@
     "ic": "drop",
     "t": "Zapora budowana 30 lat",
     "o": "Budowa zapory i Jeziora Mucharskiego rozpoczęła się w 1986 roku i trwała ponad 30 lat.",
-    "src": "https://pl.wikipedia.org/wiki/Mucharz"
+    "src": "https://pl.wikipedia.org/wiki/Mucharz",
+    "img": {
+     "f": "Świnna Poręba.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/%C5%9Awinna_Por%C4%99ba.jpg/960px-%C5%9Awinna_Por%C4%99ba.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:%C5%9Awinna_Por%C4%99ba.jpg",
+     "a": "Gambitek",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Zapora Świnna Poręba na Skawie"
+    }
    },
    {
     "ic": "church",
@@ -26911,7 +26855,16 @@
     "ic": "house",
     "t": "Skansen w Szymbarku",
     "o": "W Szymbarku znajduje się skansen oraz cerkiew w przysiółku Doliny.",
-    "src": "https://pl.wikipedia.org/wiki/Szymbark_(województwo_małopolskie)"
+    "src": "https://pl.wikipedia.org/wiki/Szymbark_(województwo_małopolskie)",
+    "img": {
+     "f": "Szymbark skansen 11.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Szymbark_skansen_11.jpg/960px-Szymbark_skansen_11.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Szymbark_skansen_11.jpg",
+     "a": "Andrzej Otrębski",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Skansen wsi pogórzańskiej w Szymbarku"
+    }
    },
    {
     "ic": "church",
@@ -27153,13 +27106,6 @@
     "t": "Bitwa limanowsko-łapanowska",
     "o": "W grudniu 1914 roku w okolicy toczyła się krwawa bitwa; we wsi pozostały po niej dwa cmentarze wojenne.",
     "src": "https://pl.wikipedia.org/wiki/Żegocina"
-   },
-   {
-    "ic": "church",
-    "t": "Kościół (1569)",
-    "o": "W 1569 roku kościół został odremontowany, prawdopodobnie na koszt Zygmunta Augusta (Królówka była własnością królewską).",
-    "src": "https://zegocina.pl/kosciol-pw-sw-jakuba-w-rozdzielu",
-    "auto": 1
    }
   ],
   "1213062": [
@@ -27221,13 +27167,6 @@
     "ic": "crown",
     "t": "Fryderyk Wilhelm (1819)",
     "o": "Na jego cześć król pruski Fryderyk Wilhelm III w 1819 r. ufundował w Bolesławcu obelisk.",
-    "src": "https://www.klaj.pl/aktualnosci/dwudziesta-szosta-lekcja-historii-z-wolnymi,news-11420",
-    "auto": 1
-   },
-   {
-    "ic": "castle-turret",
-    "t": "Zamek (1800)",
-    "o": "Od 1800 roku właścicielem zamku był hrabia Hans Heinrich VI von Hochberg z Książa i Mieroszowa.",
     "src": "https://www.klaj.pl/aktualnosci/dwudziesta-szosta-lekcja-historii-z-wolnymi,news-11420",
     "auto": 1
    }
@@ -27590,13 +27529,6 @@
     "auto": 1
    },
    {
-    "ic": "crown",
-    "t": "Kazimierz Wielki (1337)",
-    "o": "Istniała już w I połowie XIV wieku, o czym świadczy dokument z 1337 roku wydany przez Kazimierza Wielkiego, potwierdzający przywileje właściciela Żukowic, otrzymane przez niego od książąt krakowskich Leszka i Władysława.",
-    "src": "https://lisiagora.pl/gmina/solectwa/solectwo-nowe-zukowice/",
-    "auto": 1
-   },
-   {
     "ic": "flag",
     "t": "Początki (1354)",
     "o": "W 1354 roku król Kazimierz nadał 40 łanów lasu książęcego nad rzeką Czarną, Mikołajowi, Pawłowi i Klemensowi, synom Witka, na założenie wsi na prawie magdeburskim.",
@@ -27714,13 +27646,6 @@
     "t": "Pierwsza wzmianka (1404)",
     "o": "Pierwsze wzmianki o tej miejscowości pochodzą z 1404 roku i jej nazwa jest zapisana jako Crostowa.",
     "src": "https://lapanow.pl/gmina-2/informacje-o-gminie/historia-solectw/chrostowa/",
-    "auto": 1
-   },
-   {
-    "ic": "drop",
-    "t": "Młyn (1629)",
-    "o": "W roku 1629 właścicielem wsi był niejaki Samuel Gołuchowski i były wtedy w Kobylcu 4,5 łana kmiecego oraz młyn.",
-    "src": "https://lapanow.pl/gmina-2/informacje-o-gminie/historia-solectw/kobylec/",
     "auto": 1
    },
    {
@@ -27978,13 +27903,6 @@
     "auto": 1
    },
    {
-    "ic": "castle-turret",
-    "t": "Zamek (1865)",
-    "o": "Sam właściciel anonimowo opublikował w 1865 r. na łamach „Tygodnika Ilustrowanego\" fikcyjną historię zamku , starając się uwiarygodnić jego istnienie i podnieść znaczenie dóbr w Młoszowej.",
-    "src": "https://www.trzebinia.pl/sport-turystyka-i-rekreacja/turystyka/zabytki/125-sport-turystyka-i-rekreacja/3515-palac-w-mloszowej-zabytki",
-    "auto": 1
-   },
-   {
     "ic": "shovel",
     "t": "Kopalnia (1806)",
     "o": "W 1806 roku kopalnię odsprzedano księciu Sasko-Cieszyńskiemu Albrechtowi, od imienia którego otrzymała nową nazwę „Albrecht”.",
@@ -28173,16 +28091,16 @@
    },
    {
     "ic": "crown",
-    "t": "August III Sas (1777)",
-    "o": "W roku 1777 Austriacy wystawili miasto na licytację, nową właścicielką została księżna Franciszka Krasińska, żona Karola, syna króla Augusta III Sasa.",
-    "src": "https://www.myslenice.pl/dla-turysty/historia-myslenic",
+    "t": "Kazimierz Wielki (1342)",
+    "o": "Herb nawiązuje do pierwotnego położenia miasta Myślenice na leśnym karczowisku i uzyskanych przez miasto uprawnień do karczunku terenów leśnych nadanych w 1342 r, przez króla Kazimierza Wielkiego.",
+    "src": "https://www.myslenice.pl/miasto/symbole-myslenic",
     "auto": 1
    },
    {
     "ic": "crown",
-    "t": "Kazimierz Wielki (1342)",
-    "o": "Herb nawiązuje do pierwotnego położenia miasta Myślenice na leśnym karczowisku i uzyskanych przez miasto uprawnień do karczunku terenów leśnych nadanych w 1342 r, przez króla Kazimierza Wielkiego.",
-    "src": "https://www.myslenice.pl/miasto/symbole-myslenic",
+    "t": "August III Sas (1777)",
+    "o": "Od chwili sprzedaży, w 1777 r. części majątku dawniej kasztelanii księżnie Franciszce z Krasińskiego, żonie Karola, syna króla Augusta III Sasa, aż do połowy XIX w. historia Polanki była podobna do historii Pcimia.",
+    "src": "https://www.myslenice.pl/miasto/solectwa-gminy",
     "auto": 1
    }
   ],
@@ -28273,7 +28191,16 @@
     "ic": "paw-print",
     "t": "Dinozaury z Krasiejowa",
     "o": "W Krasiejowie od 1993 r. trwają jedne z największych w Polsce wykopalisk paleontologicznych. Po raz pierwszy odkryto tu Silesaurus opolensis.",
-    "src": "https://pl.wikipedia.org/wiki/Krasiej%C3%B3w"
+    "src": "https://pl.wikipedia.org/wiki/Krasiej%C3%B3w",
+    "img": {
+     "f": "2016 Jura Park Krasiejów - Krasiejów opolskie Polska - panoramio.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/2016_Jura_Park_Krasiej%C3%B3w_-_Krasiej%C3%B3w_opolskie_Polska_-_panoramio.jpg/960px-2016_Jura_Park_Krasiej%C3%B3w_-_Krasiej%C3%B3w_opolskie_Polska_-_panoramio.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:2016_Jura_Park_Krasiej%C3%B3w_-_Krasiej%C3%B3w_opolskie_Polska_-_panoramio.jpg",
+     "a": "Kazimierz Mendlik",
+     "l": "CC BY-SA 3.0",
+     "r": 1.78,
+     "c": "JuraPark w Krasiejowie"
+    }
    },
    {
     "ic": "hammer",
@@ -28315,9 +28242,9 @@
     "auto": 1
    },
    {
-    "ic": "map-trifold",
-    "t": "Skąd ta nazwa (1754)",
-    "o": "Dzisiejsza nazwa Ozimka, wywodzona jest od nazwiska właściciela młyna nad Małą Panwia, na którego miejscu w 1754 r. została założona przez Fryderyka Wielkiego Królewska Huta Małapanew.",
+    "ic": "flame",
+    "t": "Wielki pożar (1795)",
+    "o": "Odbudowany po pożarze, zatrudniał w 1795 r. już 24 robotników, dla których wybudowano przy zakładzie domy mieszkalne.",
     "src": "https://www.ozimek.pl/static/img/k01/RM2021/Uchwa%C5%82y/Grudzie%C5%84/369.pdf?v=1640761071",
     "auto": 1
    }
@@ -29042,10 +28969,11 @@
    },
    {
     "ic": "clock-counter-clockwise",
-    "t": "Najstarszy ślad (1886)",
-    "o": "Obok kościoła znajdował się najstarszy cmentarz miejski, użytkowany od założenia miasta aż do 1886 roku.",
+    "t": "Najstarszy cmentarz miasta",
+    "o": "Przy kościele był najstarszy cmentarz Kluczborka, używany od założenia miasta do 1886 roku.",
     "src": "https://www.kluczbork.eu/plik,14111,szlak-miejski-po-zabytkach-kluczborka-pdf.pdf",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "sparkle",
@@ -29762,13 +29690,6 @@
     "auto": 1
    },
    {
-    "ic": "stamp",
-    "t": "Pierwsza wzmianka (1189)",
-    "o": "Wzmiankowana była w 1189 roku, kiedy książę brzesko-legnicki Bolesław III zatwierdził Joannitom z Oleśnicy Małej prawo własności do Młodoszowic.",
-    "src": "https://grodkow.pl/pl/244-gmina/4451-solectwa.html",
-    "auto": 1
-   },
-   {
     "ic": "castle-turret",
     "t": "Zamek (1778)",
     "o": "Zamek został zburzony w 1778 roku, po tym, jak padł ofiarą walk pomiędzy Prusami a Austrią.",
@@ -30419,6 +30340,13 @@
     "auto": 1
    },
    {
+    "ic": "flame",
+    "t": "Wielki pożar (1835)",
+    "o": "Dzisiejszy kształt świątynia uzyskała po kolejnym pożarze, który strawił budowlę 9 października 1835 roku.",
+    "src": "https://osiecznica.pl/download/attachment/2387/dzieje-zielonej-gminy.pdf?v=1709129721",
+    "auto": 1
+   },
+   {
     "ic": "castle-turret",
     "t": "Zamek Kliczków (1290)",
     "o": "Rys historyczny - zamek został wzniesiony około roku 1290 przez księcia Bolka I Surowego.",
@@ -30714,13 +30642,6 @@
     "src": "https://pl.wikipedia.org/wiki/Gryfów_Śląski"
    },
    {
-    "ic": "stamp",
-    "t": "Pierwsza wzmianka (1368)",
-    "o": "Pierwsza pewna wzmianka pochodzi z 1368 r., kiedy zamek przeszedł w ręce rodu Talkenbergów.",
-    "src": "https://gryfow.pl/wycieczka-po-gminie/",
-    "auto": 1
-   },
-   {
     "ic": "flame",
     "t": "Wielki pożar (1779)",
     "o": "Pierwotna kaplica drewniana spłonęła w 1779 roku, a istniejąca do dziś murowana konstrukcja została odbudowana w 1780 roku.",
@@ -30983,9 +30904,10 @@
    {
     "ic": "church",
     "t": "Kościół w Drzymałowicach (1654)",
-    "o": "Po zakończeniu wojny kościół w Drzymałowicach zwrócony został ok.1654 roku katolikom i jego dalszy los nie jest znany (najpewniej uległ zniszczeniu, być może jego pozostałością była drewniana dzwonnica.).",
+    "o": "Po wojnie trzydziestoletniej, około 1654 roku, kościół w Drzymałowicach wrócił do katolików. Jego dalsze losy nie są znane, pozostałością mogła być drewniana dzwonnica.",
     "src": "https://www.msciwojow.pl/nasz-region/historia-solectw/",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "flame",
@@ -31069,6 +30991,13 @@
     "t": "Pierwsza wzmianka (1318)",
     "o": "W późniejszych dokumentach spotykamy wzmianki o wsi występującej pod nazwami Rethcou (1318) i Retke (1453).",
     "src": "https://grebocice.com.pl/historia-gminy.html",
+    "auto": 1
+   },
+   {
+    "ic": "drop",
+    "t": "Młyn (1896)",
+    "o": "Nad większymi strumieniami budowano młyny wodne (według mapy z 1896 roku było ich kilkanaście).",
+    "src": "https://grebocice.com.pl/charakterystyka-gminy.html",
     "auto": 1
    }
   ],
@@ -31330,13 +31259,6 @@
     "t": "Pierwsze takie miejsce",
     "o": "Wykupione złoża wapieni i margli przez Górażdże Cement SA gwarantują, że między Raciborowicami a Jurkowem powstanie nowa cementownia, jako jedyna na Dolnym Śląsku.",
     "src": "https://www.wartaboleslawiecka.pl/o-gminie/przemysl",
-    "auto": 1
-   },
-   {
-    "ic": "flame",
-    "t": "Wielki pożar (1799)",
-    "o": "Za tego właściciela 7 lipca 1799 roku spłonął pałac w Wilczym Lesie podpalony przez piętnastoletniego stróża szop Glinthera ze Szczytnicy.",
-    "src": "https://www.wartaboleslawiecka.pl/solectwa/wilczy-las/historia",
     "auto": 1
    },
    {
@@ -31834,10 +31756,11 @@
    },
    {
     "ic": "crown",
-    "t": "Henryk Pobożny (1238)",
-    "o": "Obok osady i kościoła znajdował się gród obronny, który w 1238 r. był wzmiankowany jako miejsce dłuższego pobytu księcia Henryka Pobożnego, co może wskazywać, że był traktowany jako gród książęcy.",
+    "t": "Gród Henryka Pobożnego (1238)",
+    "o": "Obok osady i kościoła stał gród obronny. W 1238 roku dłużej przebywał w nim książę Henryk Pobożny, co sugeruje, że był to gród książęcy.",
     "src": "https://www.olesnica.pl/o-miescie/historia",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "house",
@@ -31879,7 +31802,16 @@
     "ic": "train",
     "t": "Podziemny wodospad i kolejka",
     "o": "W Kopalni Złota można popłynąć łodzią zalaną sztolnią, zobaczyć podziemny wodospad i przejechać podziemną kolejką.",
-    "src": "https://pl.wikipedia.org/wiki/Kopalnia_Złota_w_Złotym_Stoku"
+    "src": "https://pl.wikipedia.org/wiki/Kopalnia_Złota_w_Złotym_Stoku",
+    "img": {
+     "f": "Zloty Stok kopalnia zlota 6.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Zloty_Stok_kopalnia_zlota_6.jpg/960px-Zloty_Stok_kopalnia_zlota_6.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zloty_Stok_kopalnia_zlota_6.jpg",
+     "a": "Andrzej Otrębski",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Sztolnia Gertruda w Kopalni Złota w Złotym Stoku"
+    }
    },
    {
     "ic": "bank",
@@ -32188,9 +32120,10 @@
    {
     "ic": "bridge",
     "t": "Wiadukt Kolejowy w Bolesławcu",
-    "o": "Jest jednym z najdłuższych kamiennych wiaduktów w Europie i najdłuższym kamiennym mostem w Polsce. Most otwarto w 1846 roku i został otwarty przez króla Fryderyka Wilhema IV.",
+    "o": "Wiadukt kolejowy w Bolesławcu to najdłuższy kamienny most w Polsce i jeden z najdłuższych w Europie. Otwarto go w 1846 roku w obecności króla Fryderyka Wilhelma IV.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP40E4",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "0224033": [
@@ -32495,9 +32428,10 @@
    {
     "ic": "house",
     "t": "Duch z pałacu w Sicinach",
-    "o": "Ale nie o tym mowa… Z pałacem tym związana jest bowiem legenda. Lista osób, które widziały ubraną na biało postać nie jest wcale krótka.",
+    "o": "Z pałacem w Sicinach wiąże się legenda o białej postaci. Lista osób, które twierdzą, że ją widziały, jest długa.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9FNT",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "0223073": [
@@ -32697,9 +32631,10 @@
    {
     "ic": "church",
     "t": "Kościół Aniołów Stróżów",
-    "o": "Jest to jeden z największych kościołów w diecezji świdnickiej, zbudowany w stylu neogotyckim. Kościół ten jest długi na 60 metrów, szeroki na 30, a wysoki na 22 metry.",
+    "o": "Neogotycki kościół Aniołów Stróżów należy do największych w diecezji świdnickiej: ma 60 metrów długości, 30 szerokości i 22 wysokości.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8P6Z",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    },
    {
     "ic": "train",
@@ -32734,13 +32669,6 @@
     "t": "Szukali uranu",
     "o": "W okolicach Męcinki wydobywano rudy miedzi i żelaza, a po II wojnie szukano tu rud uranu.",
     "src": "https://pl.wikipedia.org/wiki/Męcinka_(województwo_dolnośląskie)"
-   },
-   {
-    "ic": "house",
-    "t": "Dwór (1814)",
-    "o": "W 1814 r. majątek w Kondratowie stanowił własność króla bawarskiego Ludwika i jak się zdaje, od tego czasu począwszy tutejszy dwór traci funkcję siedziby właściciela dóbr.",
-    "src": "https://www.mecinka.pl/dlamieszkanca/o-gminie/210-historia-miejscowopci.html",
-    "auto": 1
    }
   ],
   "0215042": [
@@ -32818,9 +32746,9 @@
     "auto": 1
    },
    {
-    "ic": "house",
-    "t": "Folwark (1810)",
-    "o": "Po kasacji klasztoru w 1810 r. folwark przeszedł na własność skarbu państwa pruskiego.",
+    "ic": "drop",
+    "t": "Młyn (1785)",
+    "o": "Około 1785 r., nad strumieniem przy drodze do Brzykowa, powstały dwa młyny wodne.",
     "src": "https://trzebnica.pl/1814/nowy-dwor.html",
     "auto": 1
    },
@@ -33000,13 +32928,6 @@
     "t": "Oflag VIII C",
     "o": "W latach 1940–1942 w Dobroszycach działał obóz jeniecki dla oficerów belgijskich.",
     "src": "https://pl.wikipedia.org/wiki/Dobroszyce"
-   },
-   {
-    "ic": "house",
-    "t": "Pałac (1663)",
-    "o": "W 1663 roku, jak cała miejscowość pałac przeszedł w ręce Sylwiusza Nimroda, który zmarł rok później.",
-    "src": "https://dobroszyce.pl/193/zabytki.html",
-    "auto": 1
    },
    {
     "ic": "house",
@@ -33326,13 +33247,6 @@
     "t": "Zimowy petanque",
     "o": "Od 2010 r. w Jedlinie-Zdroju rozgrywane jest jedyne w Polsce zimowe grand prix w petanque.",
     "src": "https://pl.wikipedia.org/wiki/Jedlina-Zdr%C3%B3j"
-   },
-   {
-    "ic": "house",
-    "t": "Pałac (1889)",
-    "o": "W stanach Zjednoczonych mieszka Pan Gunter Boehm, którego wuj Gustaw Boehm był właścicielem Pałacu od 1889 roku.",
-    "src": "https://jedlinazdroj.eu/honorowy-obywatel.html",
-    "auto": 1
    }
   ],
   "0206021": [
@@ -33563,7 +33477,16 @@
     "ic": "train",
     "t": "Kolejka w parku pałacowym",
     "o": "Od 2013 r. w parku dawnej rezydencji w Krośnicach kursuje wąskotorówka, w weekendy ciągnięta przez parowóz Px48.",
-    "src": "https://pl.wikipedia.org/wiki/Kro%C5%9Bnicka_Kolej_W%C4%85skotorowa"
+    "src": "https://pl.wikipedia.org/wiki/Kro%C5%9Bnicka_Kolej_W%C4%85skotorowa",
+    "img": {
+     "f": "Parowoz krosnice.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Parowoz_krosnice.jpg/960px-Parowoz_krosnice.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Parowoz_krosnice.jpg",
+     "a": "Plogeo",
+     "l": "CC BY-SA 4.0",
+     "r": 1.78,
+     "c": "Parowóz Krośnickiej Kolei Wąskotorowej"
+    }
    },
    {
     "ic": "flame",
@@ -33634,9 +33557,10 @@
    {
     "ic": "mountains",
     "t": "Karpacz: Drogocenne kamienie karkonoskich potoków",
-    "o": "Byli to słynni bracia Miseroni z Mediolanu. W roku 1580 czynne były na przedmieściu Pragi w Bubenecu młyn szlifierski i warsztaty obróbki kamieni szlachetnych. Na ich czele stał Ottavio z rodziny Miseroni.",
+    "o": "Kamienie szlachetne z karkonoskich potoków szlifowali m.in. słynni bracia Miseroni z Mediolanu, którzy od 1580 roku prowadzili młyn szlifierski pod Pragą.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP81RE",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "0205052": [
@@ -33702,13 +33626,6 @@
     "auto": 1
    },
    {
-    "ic": "castle-turret",
-    "t": "Zamek (1000)",
-    "o": "Właściciel wsi V Dyhrn z Lipki nadto jeden zamek, we wsi hoduje się 1000 owiec merynosów.",
-    "src": "https://www.dziadowakloda.pl/dla-turysty/radzowice",
-    "auto": 1
-   },
-   {
     "ic": "stamp",
     "t": "Prawa miejskie (1305)",
     "o": "Wieś była lokowana na prawie niemieckim Pierwsza wzmianka o wsi Bogusławice znalazła się dokumencie z 1305 r., gdzie wymieniono jej nazwę.",
@@ -33734,6 +33651,13 @@
     "t": "Kościół (1742)",
     "o": "Około roku 1742 kościół był nieczynny, przed rokiem 1832 sprzedano kościół na rozbiórkę, drewniana dzwonnica na cmentarzu pozostała do I wojny światowej, gdy dzwony użyte zostały na cele wojskowe.",
     "src": "https://www.dziadowakloda.pl/dla-turysty/dalborowice",
+    "auto": 1
+   },
+   {
+    "ic": "factory",
+    "t": "Browar (1830)",
+    "o": "Spis w 1830 r. wykazał, że były tu dodatkowo browar, gorzelnia, młyn-wiatrak, a od 1891 r. gorzelnia napędzana przez maszyny parowe.",
+    "src": "https://www.dziadowakloda.pl/dla-turysty/gronowice-i-klochowice",
     "auto": 1
    }
   ],
@@ -34169,16 +34093,18 @@
    {
     "ic": "flame",
     "t": "Wielki pożar (1624)",
-    "o": "W wielkim pożarze w r.1624 zostaje zniszczonych 165 domów, a także zamek, nigdy odtąd nie odbudowany i ratusz, odbudowany dopiero w w.XIX.",
+    "o": "W wielkim pożarze w 1624 roku spłonęło 165 domów, zamek i ratusz. Zamku nigdy nie odbudowano, a ratusz dopiero w XIX wieku.",
     "src": "https://www.katywroclawskie.pl/pl/page/historia-miasta",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "flame",
-    "t": "Wielki pożar (1795)",
-    "o": "W roku 1795 miasto było ubezpieczone od pożarów na sumę 28.815 talarów reńskich.",
+    "t": "Ubezpieczenie od pożaru (1795)",
+    "o": "W 1795 roku miasto było ubezpieczone od pożaru na 28 815 talarów reńskich.",
     "src": "https://www.katywroclawskie.pl/pl/page/historia-miasta",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    }
   ],
   "0209073": [
@@ -34206,13 +34132,6 @@
     "ic": "bell",
     "t": "Dzwony (1601)",
     "o": "Dzwon pochodzi z 1601 roku, natomiast zakrystia i kruchta stanowią neogotyckie przybudówki z 2 poł.",
-    "src": "https://peclaw.eu/files/file_add/download/306_gminny-program-opieki-nad-zabytkami-na-lata-2026-2029.pdf",
-    "auto": 1
-   },
-   {
-    "ic": "house",
-    "t": "Pałac (1418)",
-    "o": "XIX A/1418/376, wpis 02-04-1963 2 Białołęka Cmentarz przykościelny XVIII, 1932 A/1419/771/L; wpis 28.12.1987 3 Białołęka Pałac 2 poł.",
     "src": "https://peclaw.eu/files/file_add/download/306_gminny-program-opieki-nad-zabytkami-na-lata-2026-2029.pdf",
     "auto": 1
    }
@@ -34614,13 +34533,6 @@
     "kat": "natura"
    },
    {
-    "ic": "house",
-    "t": "Pałac (1429)",
-    "o": "Działka ewidencyjna 3/3 5/3 Obecna funkcja obiektu Pałac i Park Stan zachowania Zaniedbany Datowanie XVII 1880r W roku 1429 właścicielem Samostrzela był Grzymisław, przez historyków uznawany za protoplastę rodu Samostrzelskich.",
-    "src": "https://www.sadki.pl/files/file_add/download/58_gminny-program-opieki-nad-zabytkami-na-lata-2022-2025.pdf",
-    "auto": 1
-   },
-   {
     "ic": "music-notes",
     "t": "Organy (1765)",
     "o": "W 1765 roku zamontowano organy będące dziełem Wojciecha Olszyńskiego z Bydgoszczy.",
@@ -34853,7 +34765,16 @@
     "t": "Jedyna w Europie tężnia w piramidzie",
     "o": "W 2006 roku oddano w Grudziądzu jedyną w Europie tężnię solankową zamkniętą w piramidzie.",
     "src": "https://pl.wikipedia.org/wiki/Grudziądz",
-    "kat": "kultura"
+    "kat": "kultura",
+    "img": {
+     "f": "Solanki grudziadz2.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Solanki_grudziadz2.jpg/960px-Solanki_grudziadz2.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Solanki_grudziadz2.jpg",
+     "a": "Ciacho5",
+     "l": "CC BY-SA 3.0",
+     "r": 1.33,
+     "c": "Tężnia w piramidzie w Grudziądzu"
+    }
    },
    {
     "ic": "calendar-dots",
@@ -35164,7 +35085,16 @@
     "t": "Wiatrak koźlak w Bierzgłowie",
     "o": "W Bierzgłowie stoi wiatrak typu koźlak z końca XIX wieku, wpisany do rejestru zabytków w 2009 roku.",
     "src": "https://pl.wikipedia.org/wiki/Łubianka_(gmina)",
-    "kat": "zabytki"
+    "kat": "zabytki",
+    "img": {
+     "f": "Bierzgłowo Windmill.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Bierzg%C5%82owo_Windmill.jpg/960px-Bierzg%C5%82owo_Windmill.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Bierzg%C5%82owo_Windmill.jpg",
+     "a": "Margoz",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.33,
+     "c": "Wiatrak koźlak w Bierzgłowie"
+    }
    },
    {
     "ic": "church",
@@ -35181,13 +35111,6 @@
     "auto": 1
    },
    {
-    "ic": "map-pin",
-    "t": "Pamiątka w terenie (1466)",
-    "o": "Do roku 1466 wieś była własnością krzyżacką, gdy zakończyła się wojna 13-letnia Bierzgłowo przypadło królowi polskiemu.",
-    "src": "https://www.lubianka.pl/9941,bierzglowo",
-    "auto": 1
-   },
-   {
     "ic": "flag",
     "t": "Początki (1892)",
     "o": "W 1892 roku w Łubiance powstał dom do poboru podatku dochodowego, a kilka lat później, w 1903 roku wieś została podzielona na 58 osad kolonizacyjnych i nazwana Luben.",
@@ -35199,13 +35122,6 @@
     "t": "Skąd ta nazwa (1423)",
     "o": "Wieś znana od 1423 roku, kiedy zwana była Grose Frangenaw (prawdopodobnie nazwa wsi pochodziła od jej założyciela pochodzącego zapewne z Frankonii).",
     "src": "https://www.lubianka.pl/9943,brachnowo",
-    "auto": 1
-   },
-   {
-    "ic": "castle-turret",
-    "t": "Zamek (1411)",
-    "o": "Zamek na krótko obsadziło rycerstwo chełmińskie. 11 października 1411 roku zamek wrócił w ręce krzyżaków.",
-    "src": "https://www.lubianka.pl/9954,zamek-bierzglowski",
     "auto": 1
    }
   ],
@@ -36731,13 +36647,6 @@
     "kat": "natura"
    },
    {
-    "ic": "church",
-    "t": "Kościół w Pruszczu (1791)",
-    "o": "W latach 1761 – 1791 dobra kamienickie dzierżawił Kazimierz Wyczechowski, który sfinansował budowę dzwonnicy dla kościoła w Pruszczu oraz rozpoczął prace nad wzniesieniem nowej świątyni.",
-    "src": "https://gostycyn.pl/cms/3122/historia_solectw",
-    "auto": 1
-   },
-   {
     "ic": "crown",
     "t": "Zygmunt Stary (1526)",
     "o": "W 1526 roku jego dzieci, Maciej, Wojciech i Anna, otrzymały od króla Zygmunta Starego nowy przywilej potwierdzający posiadanie tych włości.",
@@ -36875,10 +36784,11 @@
    },
    {
     "ic": "house",
-    "t": "Pałac (1800)",
-    "o": "Obok pałacu istnieją dwie klasycystyczne parterowe oficyny wybudowane około 1800 roku.",
+    "t": "Oficyny pałacowe",
+    "o": "Przy pałacu stoją dwie klasycystyczne, parterowe oficyny z około 1800 roku.",
     "src": "https://gminarynsk.pl/167-zabytki.html",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    }
   ],
   "0407073": [
@@ -37815,9 +37725,10 @@
    {
     "ic": "factory",
     "t": "Browar (1896)",
-    "o": "Od XIX wieku działał browar produkujący w 1896 roku 7.000 wiader piwa rocznie.",
+    "o": "Browar działał tu od XIX wieku. W 1896 roku warzył 7000 wiader piwa rocznie.",
     "src": "https://www.mircze.pl/asp/pl_start.asp?typ=14&sub=5&menu=24&strona=1",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "cross",
@@ -38401,10 +38312,11 @@
    },
    {
     "ic": "church",
-    "t": "Kościół (1817)",
-    "o": "Obok kościoła klasycystyczna dzwonnica wzniesiona po r. 1817 (dzwon z r. 1896).",
+    "t": "Dzwonnica w Dzierążni",
+    "o": "Przy kościele w Dzierążni stoi klasycystyczna dzwonnica zbudowana po 1817 roku, z dzwonem z 1896 roku.",
     "src": "http://krynice.pl/parafie/parafia-dzieraznia",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    }
   ],
   "0618063": [
@@ -38641,13 +38553,6 @@
     "o": "Za rządów Firlejów Kock stał się znanym ośrodkiem reformacyjnym.",
     "src": "https://pl.wikipedia.org/wiki/Kock",
     "kat": "historia"
-   },
-   {
-    "ic": "house",
-    "t": "Pałac (1832)",
-    "o": "W 1832 r. na zlecenie ówczesnej właścicielki Kocka baronowej Aleksandry z Meissnerów d’ Austett, Henryk Marconi dokonał przebudowy pałacu.",
-    "src": "https://kock.pl/dla-turystow/zabytki/",
-    "auto": 1
    }
   ],
   "0609013": [
@@ -38704,6 +38609,13 @@
     "ic": "castle-turret",
     "t": "Zamek (1672)",
     "o": "Po tych wydarzeniach zamek zostaje odbudowany dopiero około 1672 r. przez Pawła Orzechowskiego.",
+    "src": "https://belzyce.pl/turystyka/zabytki.html",
+    "auto": 1
+   },
+   {
+    "ic": "shield",
+    "t": "Bitwa (1417)",
+    "o": "Miasto uzyskało przywilej lokacyjny 10 maja 1417 r. w Glinianach pod Lwowem staraniem braci Spytków z Tarnowa, uczestników bitwy pod Grunwaldem.",
     "src": "https://belzyce.pl/turystyka/zabytki.html",
     "auto": 1
    }
@@ -39827,9 +39739,10 @@
    {
     "ic": "shield",
     "t": "Kęsowo: schrony na południu",
-    "o": "Jedynie na południowym końcu odcinka wzdłuż potoku Wytrych wybudowano 6 schronów żelbetonowych. Obiekt nr 1 został rozsadzony po 1964 r., ruina czytelna.",
+    "o": "Na południowym krańcu odcinka, wzdłuż potoku Wytrych, zbudowano 6 żelbetowych schronów. Jeden z nich wysadzono po 1964 roku i została z niego ruina.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP1FF9",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "0403072": [
@@ -40078,13 +39991,6 @@
     "o": "Na terenie gminy są trzy rezerwaty przyrody, w tym część rezerwatu Dolina Osy i leśne Jamy z buczyną pomorską.",
     "src": "https://pl.wikipedia.org/wiki/Rogóźno_(gmina)",
     "kat": "natura"
-   },
-   {
-    "ic": "drop",
-    "t": "Młyn na Osie (1547)",
-    "o": "W 1547 Zygmunt III Waza nadał wsi pierwszy przywilej, zaś w 1677 Jan III Sobieski nadał przywilej dla dzierżawcy młyna na Osie .W okolicy Kłódki swój początek bierze Kanał Trynka .",
-    "src": "https://rogozno.ug.gov.pl/84/solectwa.html",
-    "auto": 1
    },
    {
     "ic": "bell",
@@ -40445,7 +40351,16 @@
     "t": "Kolejka wąskotorowa od 1889",
     "o": "Po tym, jak w 1887 roku Żnin został stolicą powiatu, dwa lata później wybudowano Powiatową Kolej Wąskotorową.",
     "src": "https://pl.wikipedia.org/wiki/Żnin",
-    "kat": "transport"
+    "kat": "transport",
+    "img": {
+     "f": "Wenecja - Żnińska Kolej Powiatowa.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Wenecja_-_%C5%BBni%C5%84ska_Kolej_Powiatowa.JPG/960px-Wenecja_-_%C5%BBni%C5%84ska_Kolej_Powiatowa.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Wenecja_-_%C5%BBni%C5%84ska_Kolej_Powiatowa.JPG",
+     "a": "Radosław Drożdżewski (Zwiadowca21)",
+     "l": "CC BY-SA 3.0",
+     "r": 1.33,
+     "c": "Pociąg Żnińskiej Kolei Powiatowej w Wenecji"
+    }
    },
    {
     "ic": "books",
@@ -40974,9 +40889,10 @@
    {
     "ic": "clock-counter-clockwise",
     "t": "Porytowe Wzgórze",
-    "o": "Jest to wyniesienie wydmowe ciągnące się przez około 2 km stąd w kierunku południowo zachodnim wzdłuż rzeki Branew. Wysokość tego wzniesienia to 215 m n.p.m. Na tym wzgórzu 14 czerwca 1944 roku odbyła się największa bitwa partyzancka w Polsce.",
+    "o": "Na Porytowym Wzgórzu, wydmie ciągnącej się 2 km wzdłuż Branwi, 14 czerwca 1944 roku rozegrała się największa bitwa partyzancka w Polsce.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP910C",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "0605072": [
@@ -41427,13 +41343,6 @@
     "o": "Pałac Potockich w Radzyniu, budowany w latach 1685-1709 i przebudowany w latach 1750-1759, to jedna z najpiękniejszych rezydencji rokoka w Polsce.",
     "src": "https://pl.wikipedia.org/wiki/Pałac_Potockich_w_Radzyniu_Podlaskim",
     "kat": "zabytki"
-   },
-   {
-    "ic": "house",
-    "t": "Pałac (1880)",
-    "o": "W 1880 r. spadkobiercą Stanisława został syn – Henryk Szlubowski, który rozbudował pałac, dostawiając od wschodu taras, a od wschodu przybudówkę kuchenną.",
-    "src": "https://radzynpodlaski.pl/miejscowosci-w-gminie/bialka/                   ",
-    "auto": 1
    }
   ],
   "0619072": [
@@ -41909,7 +41818,16 @@
     "t": "Plan filmowy",
     "o": "W Nieszawie kręcono m.in. Wiosnę, Panie sierżancie (1974), Wesele Smarzowskiego (2021) i serial Lipowo. Zmowa milczenia.",
     "src": "https://pl.wikipedia.org/wiki/Nieszawa",
-    "kat": "kultura"
+    "kat": "kultura",
+    "img": {
+     "f": "JRKRUK 20140522 NIESZAWA RYNEK DSC02232.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/JRKRUK_20140522_NIESZAWA_RYNEK_DSC02232.jpg/960px-JRKRUK_20140522_NIESZAWA_RYNEK_DSC02232.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:JRKRUK_20140522_NIESZAWA_RYNEK_DSC02232.jpg",
+     "a": "This image is a work by Wikipedia and Wikimedia Commons user Jarosław Kruk (Jrkr",
+     "l": "CC BY-SA 3.0",
+     "r": 1.33,
+     "c": "Rynek w Nieszawie"
+    }
    },
    {
     "ic": "castle-turret",
@@ -42029,9 +41947,10 @@
    {
     "ic": "cross",
     "t": "Cmentarz Ewangelicki",
-    "o": "Został on uporządkowany i opiekę nad nim przejęli kamieńscy gimnazjaliści. W 2005 roku cmentarz został ponownie poświęcony i odbyło się na nim nabożeństwo ekumeniczne. Najstarsze nagrobki pochodzą z 1860 roku.",
+    "o": "Opiekę nad cmentarzem ewangelickim przejęli kamieńscy uczniowie, a w 2005 roku ponownie go poświęcono podczas nabożeństwa ekumenicznego. Najstarsze nagrobki pochodzą z 1860 roku.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP1535",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    },
    {
     "ic": "castle-turret",
@@ -43081,18 +43000,12 @@
     "auto": 1
    },
    {
-    "ic": "house",
-    "t": "Pałac (1845)",
-    "o": "BGŻ (do rejestru zabytków wpisany jako pałacyk – siedziba rejonu energetycznego) Piłsudskiego 30 1845, 1901 (przeb.), 1920 (tylne skrzydło), kon.",
-    "src": "https://bip.nowasol.pl/files/file_add/download/3335_gminny-program-opieki-nad-zabytkami-gminy-nowa-sol-miasto-na-lata-2026-2029.pdf",
-    "auto": 1
-   },
-   {
     "ic": "crown",
-    "t": "Fryderyk Wielki (1743)",
-    "o": "Te walory miejscowości sprawiły, że w 1743 r. król Prus Fryderyk II nadał Nowej Soli prawa miejskie.",
+    "t": "Prawa miejskie od Fryderyka II (1743)",
+    "o": "W 1743 roku król Prus Fryderyk II nadał Nowej Soli prawa miejskie.",
     "src": "http://nowasol.pl/o-nowej-soli",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    }
   ],
   "0806013": [
@@ -44077,7 +43990,16 @@
     "t": "Muzeum kolei wąskotorowej",
     "o": "Muzeum Kolei Wąskotorowej to jedno z nielicznych w Europie miejsc ze zbiorem wąskotorowych pojazdów szynowych. Organizuje przejazdy zabytkowym taborem do Puszczy Kampinoskiej.",
     "kat": "transport",
-    "src": "https://pl.wikipedia.org/wiki/Sochaczew"
+    "src": "https://pl.wikipedia.org/wiki/Sochaczew",
+    "img": {
+     "f": "Krauss 2831 - WK15 muzeum kolei Sochaczew (1) Travelarz.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Krauss_2831_-_WK15_muzeum_kolei_Sochaczew_%281%29_Travelarz.jpg/960px-Krauss_2831_-_WK15_muzeum_kolei_Sochaczew_%281%29_Travelarz.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Krauss_2831_-_WK15_muzeum_kolei_Sochaczew_(1)_Travelarz.jpg",
+     "a": "Travelarz",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.33,
+     "c": "Parowóz w Muzeum Kolei Wąskotorowej w Sochaczewie"
+    }
    },
    {
     "ic": "train",
@@ -44664,13 +44586,6 @@
     "t": "Najstarszy ślad (1928)",
     "o": "Rejestr zabytków jest historycznie najstarszą formą ochrony zabytków utworzoną w 1928 roku.",
     "src": "https://lesznowola.pl/wp-content/uploads/2023/01/Gminny-Program-Opieki-nad-Zabytkami.pdf",
-    "auto": 1
-   },
-   {
-    "ic": "factory",
-    "t": "Fabryka (1556)",
-    "o": "Własność ta przetrwa do rozbiorów. 1556 – królewską wieś dzierżawi chorąży łęczycki Jakub Puczka, który buduje dwór i zakłada folwark.",
-    "src": "https://lesznowola.pl/historia-gminy/",
     "auto": 1
    },
    {
@@ -45873,13 +45788,6 @@
     "o": "Przed wojną Bogdaniec był zasobną wsią z 6 młynami, 2 tartakami, browarem, fabryką likierów, wytwórnią soków i palarnią kawy. Rozwój przyspieszyła Kolej Wschodnia z 1857 roku.",
     "src": "https://pl.wikipedia.org/wiki/Bogdaniec_(województwo_lubuskie)",
     "kat": "gospodarka"
-   },
-   {
-    "ic": "house",
-    "t": "Pałac (1976)",
-    "o": "KOK-I-95/76 05.11.1976r. murowany, wieża ryglowa 343 Stanowice Pałac 1/36 XVIIIw., 1870- 1871r.",
-    "src": "https://www.bogdaniec.pl/asp/pliki/aktualnosci/ewidencja_zabytkow.pdf",
-    "auto": 1
    }
   ],
   "0802022": [
@@ -47907,7 +47815,16 @@
     "t": "Konna Kolejka Marecka",
     "o": "W marcu 1897 roku odbył się pierwszy kurs konnej Kolejki Mareckiej z Targówka, która podczas Bitwy Warszawskiej 1920 dowoziła żołnierzy i odwoziła rannych.",
     "src": "https://pl.wikipedia.org/wiki/Marki",
-    "kat": "transport"
+    "kat": "transport",
+    "img": {
+     "f": "Marecka kolej wąskotorowa w Warszawie.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Marecka_kolej_w%C4%85skotorowa_w_Warszawie.jpg/960px-Marecka_kolej_w%C4%85skotorowa_w_Warszawie.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Marecka_kolej_w%C4%85skotorowa_w_Warszawie.jpg",
+     "a": "Zbyszko Siemaszko",
+     "l": "Public domain",
+     "r": 1.51,
+     "c": "Kolejka Marecka na ulicy Radzymińskiej w Warszawie"
+    }
    },
    {
     "ic": "sparkle",
@@ -48376,13 +48293,6 @@
     "ic": "clock-counter-clockwise",
     "t": "Najstarszy ślad",
     "o": "Na Pierwsze najstarsze ślady działalności ludzkiej na terenie miasta natrafiono w XIX wieku podczas prac archeologicznych.",
-    "src": "https://www.nowydwormaz.pl/55,historia-miasta",
-    "auto": 1
-   },
-   {
-    "ic": "crown",
-    "t": "Stanisław August (1794)",
-    "o": "U progu rozbiorów Nowy Dwór za sprawą króla Stanisława Augusta stał się własnością księcia Stanisława Poniatowskiego, a dokument z 1794 r. wskazuje, że od księcia Stanisława Nowy Dwór odkupił hrabia Gutakowski.",
     "src": "https://www.nowydwormaz.pl/55,historia-miasta",
     "auto": 1
    }
@@ -48963,7 +48873,16 @@
     "t": "Pałac z planu „Trędowatej”",
     "o": "Pałac w Wiązownie zainspirował opisy w powieści „Trędowata” Heleny Mniszkówny, a w latach 30. XX wieku kręcono tu sceny do filmów „Ułan księcia Józefa” i „Trędowata”.",
     "src": "https://pl.wikipedia.org/wiki/Wiązowna",
-    "kat": "kultura"
+    "kat": "kultura",
+    "img": {
+     "f": "Pałac w Wiązownie.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Pa%C5%82ac_w_Wi%C4%85zownie.jpg/960px-Pa%C5%82ac_w_Wi%C4%85zownie.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Pa%C5%82ac_w_Wi%C4%85zownie.jpg",
+     "a": "OrlinskaW",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Pałac w Wiązownie"
+    }
    },
    {
     "ic": "flame",
@@ -49172,7 +49091,16 @@
     "t": "Miasto z kolejki EKD",
     "o": "Podkowa Leśna powstała w związku z Elektryczną Koleją Dojazdową, a w 1927 roku linia połączyła ją ze śródmieściem Warszawy.",
     "src": "https://pl.wikipedia.org/wiki/Podkowa_Leśna",
-    "kat": "transport"
+    "kat": "transport",
+    "img": {
+     "f": "Podkowa Leśna Główna WKD 2019 1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Podkowa_Le%C5%9Bna_G%C5%82%C3%B3wna_WKD_2019_1.jpg/960px-Podkowa_Le%C5%9Bna_G%C5%82%C3%B3wna_WKD_2019_1.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Podkowa_Le%C5%9Bna_G%C5%82%C3%B3wna_WKD_2019_1.jpg",
+     "a": "Smiley.toerist",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Pociąg WKD na stacji Podkowa Leśna Główna"
+    }
    },
    {
     "ic": "map-trifold",
@@ -49368,9 +49296,10 @@
    {
     "ic": "cross",
     "t": "Cmentarz Garnizonowy 1914",
-    "o": "Znajduje się na nim ponad 50 mogił pojedynczych i mogiły zbiorowe. Założony przy końcu XIX wieku przez Rosjan. W latach 1914-1918 był miejscem, gdzie Niemcy grzebali żołnierzy wszelkich armii.",
+    "o": "Cmentarz założyli Rosjanie pod koniec XIX wieku. W latach 1914–1918 Niemcy chowali tu żołnierzy wszystkich armii, jest tu ponad 50 grobów pojedynczych i mogiły zbiorowe.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8G2A",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    },
    {
     "ic": "mountains",
@@ -49424,13 +49353,6 @@
     "o": "W Prażmowie zachowały się dwa dwory, w jednym z nich, dawnym dworze Ryxów z 1820 roku, mieści się dziś ośrodek zdrowia.",
     "src": "https://pl.wikipedia.org/wiki/Prażmów_(województwo_mazowieckie)",
     "kat": "zabytki"
-   },
-   {
-    "ic": "crown",
-    "t": "Stanisław August (1805)",
-    "o": "W 1805 roku właścicielem Prażmowa stał się Franciszek Ryx, bratanek kamerdynera króla Stanisława Augusta i starosty piaseczyńskiego – Franciszka Ryxa.",
-    "src": "https://www.prazmow.pl/gmina/historia",
-    "auto": 1
    }
   ],
   "1438023": [
@@ -50298,7 +50220,16 @@
     "t": "Skansen Muzeum Wsi Mazowieckiej",
     "o": "Na obrzeżach Sierpca działa Muzeum Wsi Mazowieckiej, a klasycystyczny ratusz jest siedzibą muzeum.",
     "src": "https://pl.wikipedia.org/wiki/Sierpc",
-    "kat": "kultura"
+    "kat": "kultura",
+    "img": {
+     "f": "Sierpc – Muzeum Wsi Mazowieckiej ~23sjbonq.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Sierpc_%E2%80%93_Muzeum_Wsi_Mazowieckiej_~23sjbonq.jpg/960px-Sierpc_%E2%80%93_Muzeum_Wsi_Mazowieckiej_~23sjbonq.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Sierpc_%E2%80%93_Muzeum_Wsi_Mazowieckiej_~23sjbonq.jpg",
+     "a": "Grzegorz W. Tężycki",
+     "l": "CC BY-SA 4.0",
+     "r": 1.53,
+     "c": "Kierat w Muzeum Wsi Mazowieckiej w Sierpcu"
+    }
    },
    {
     "ic": "film-slate",
@@ -51065,13 +50996,6 @@
     "o": "W Sochocinie ma siedzibę GKS Wkra Sochocin, w sezonie 2025/2026 grający w klasie B.",
     "kat": "sport",
     "src": "https://pl.wikipedia.org/wiki/Sochocin"
-   },
-   {
-    "ic": "crown",
-    "t": "Zygmunt August (1557)",
-    "o": "W 1557 roku król Polski Zygmunt August wydzierżawił klucz sochociński biskupowi płockiemu Andrzejowi Noskowskiemu, miasto pozostało królewszczyzną.",
-    "src": "https://www.sochocin.pl/wp-content/uploads/2020/05/Sochocin-rys-historyczny-po-poprawkach-5.03.2020-rok.pdf",
-    "auto": 1
    }
   ],
   "1409063": [
@@ -51397,13 +51321,6 @@
     "o": "Bazylika Wniebowzięcia NMP stoi przy rynku; w jej zakrystii jest Lustro Twardowskiego.",
     "kat": "zabytki",
     "src": "https://pl.wikipedia.org/wiki/Bazylika_Wniebowzięcia_Najświętszej_Marii_Panny_w_Węgrowie"
-   },
-   {
-    "ic": "crown",
-    "t": "Jan Kazimierz (1664)",
-    "o": "Kolejnym właścicielem Węgrowa został podskarbi wielki koronny Jan Kazimierz Krasiński, któremu w 1664 r. sprzedał miasto Bogusław Radziwiłł.",
-    "src": "https://www.wegrow.com.pl/strona-14-1441_wegrow_otrzymuje_prawa_miejskie.html",
-    "auto": 1
    },
    {
     "ic": "church",
@@ -51886,13 +51803,6 @@
     "auto": 1
    },
    {
-    "ic": "factory",
-    "t": "Browar (1790)",
-    "o": "W 1790 r. miasto posiadało dwór, kościół, plebaniĊ, browar, karczmĊ, 2 domy fabryczne, domy rzemieślnicze, 66 innych domów i chałup.",
-    "src": "https://www.jedlinsk.pl/plik,256,gm-program-opieki-nad-zabytkami-jedlinsk-2017-2020-pdf.pdf",
-    "auto": 1
-   },
-   {
     "ic": "crown",
     "t": "Zygmunt Stary (1530)",
     "o": "W 1530 roku Mikołaj Jedliński, dziedzic obszernych włości, tworzących dziś parafię Jedlińsk, uzyskał od króla Zygmunta Starego pozwolenie na założenie miasta na prawie magdeburskim.",
@@ -52328,7 +52238,16 @@
     "t": "Najdłuższy tunel kolejki wąskotorowej",
     "o": "Przy Jaworniku Polskim biegnie tunel o długości 602 m na trasie kolejki wąskotorowej Przeworsk-Dynów. Uchodzi za najdłuższy tego typu w Europie.",
     "src": "https://pl.wikipedia.org/wiki/Jawornik_Polski",
-    "kat": "transport"
+    "kat": "transport",
+    "img": {
+     "f": "MOs810 Wikigrant 10 2025 Resovia (tunel Szklary, nakł. Leon Schreier, Dynów, tabl. Jawornik Polski).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/MOs810_Wikigrant_10_2025_Resovia_%28tunel_Szklary%2C_nak%C5%82._Leon_Schreier%2C_Dyn%C3%B3w%2C_tabl._Jawornik_Polski%29.jpg/960px-MOs810_Wikigrant_10_2025_Resovia_%28tunel_Szklary%2C_nak%C5%82._Leon_Schreier%2C_Dyn%C3%B3w%2C_tabl._Jawornik_Polski%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:MOs810_Wikigrant_10_2025_Resovia_(tunel_Szklary,_nak%C5%82._Leon_Schreier,_Dyn%C3%B3w,_tabl._Jawornik_Polski).jpg",
+     "a": "MOs810",
+     "l": "CC BY 4.0",
+     "r": 1.56,
+     "c": "Budowa tunelu w Szklarach na pocztówce z 1903 roku"
+    }
    },
    {
     "ic": "map-pin",
@@ -55157,10 +55076,11 @@
    },
    {
     "ic": "map-pin",
-    "t": "Pamiątka w terenie (1495)",
-    "o": "Jest mowa o wsi książęcej, natomiast od 1495 roku Biała figuruje jako wieś Królewska.",
+    "t": "Wieś królewska (1495)",
+    "o": "Biała była najpierw wsią książęcą, a od 1495 roku figuruje w źródłach jako wieś królewska.",
     "src": "https://www.starabiala.pl/gmina-stara-biala/historia",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "crown",
@@ -56639,13 +56559,6 @@
     "o": "We wsi Wąsewo, siedzibie gminy, działa Sanktuarium Maryjne, które jest zarazem kościołem parafii Narodzenia NMP.",
     "src": "https://pl.wikipedia.org/wiki/Wąsewo_(województwo_mazowieckie)",
     "kat": "zabytki"
-   },
-   {
-    "ic": "map-trifold",
-    "t": "Skąd ta nazwa (1428)",
-    "o": "Wonsau Wąsewo to nazwa dzierżawcza od nazwiska Wąs, zapisana w 1428 roku jako Wanschowo.",
-    "src": "https://wasewo.pl/files/image/Aktualnosci/2026/zabytki.pdf",
-    "auto": 1
    }
   ],
   "1435053": [
@@ -58079,13 +57992,6 @@
     "o": "Przez Ząbki biegnie linia kolejowa nr 21 z Warszawy Wileńskiej do Wołomina Słonecznej, z ruchem podmiejskim Kolei Mazowieckich.",
     "kat": "transport",
     "src": "https://pl.wikipedia.org/wiki/Ząbki"
-   },
-   {
-    "ic": "waves",
-    "t": "Wielka woda (1635)",
-    "o": "Od roku 1580 Wola Ząbkowska zmieniła nazwę na Ząbki a właścicielami miejscowości była bogata rodzina Platerów. 55 lat później, bo w 1635 roku Ząbki nawiedziła wielka powódź spowodowana wylewami Wisły.",
-    "src": "https://www.zabki.pl/space-po-zabkach/historia",
-    "auto": 1
    }
   ],
   "1418013": [
@@ -58375,9 +58281,10 @@
    {
     "ic": "church",
     "t": "Kościół w Mrzygłodzie",
-    "o": "Jest to pierwszy odnotowany dokumentalnie kościół wybudowany w Mrzygłodzie, oraz jedna z najstarszych świątyń murowanych w regionie.",
+    "o": "To pierwszy kościół w Mrzygłodzie odnotowany w dokumentach i jedna z najstarszych murowanych świątyń w regionie.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8ZN4",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "1821033": [
@@ -58530,9 +58437,10 @@
    {
     "ic": "church",
     "t": "Wielkie Oczy: drewniany kościół parafialny",
-    "o": "Został ufundowany przez biskupa przemyskiego Wacława Hieronima Sierakowskiego. Podania głoszą, że miejscem powstania świątyni był Lubaczów, następnie kościół został zakupiony i przeniesiony z Narola.",
+    "o": "Drewniany kościół ufundował biskup przemyski Wacław Hieronim Sierakowski. Według podań świątynia stała najpierw w Lubaczowie, a potem kupiono ją i przeniesiono z Narola.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8W40",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    },
    {
     "ic": "church",
@@ -59083,7 +58991,16 @@
     "t": "Zamek na planie filmowym",
     "o": "W zamku w Łańcucie kręcono sceny do Trędowatej z 1976 roku i Hrabiny Cosel z 1968 roku, a plenery pojawiają się też w filmie Pałac.",
     "src": "https://pl.wikipedia.org/wiki/Zamek_w_Łańcucie",
-    "kat": "kultura"
+    "kat": "kultura",
+    "img": {
+     "f": "Zamek - Lancut.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Zamek_-_Lancut.jpg/960px-Zamek_-_Lancut.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zamek_-_Lancut.jpg",
+     "a": "This photo was taken by Janusz Pruchnik. Autorem zdjęcia jest Janusz Pruchnik. W",
+     "l": "CC BY-SA 4.0",
+     "r": 1.44,
+     "c": "Zamek w Łańcucie"
+    }
    },
    {
     "ic": "castle-turret",
@@ -59166,20 +59083,6 @@
     "t": "Najstarszy ślad (1964)",
     "o": "Jeszcze w 1964 r. znajdowały się tam najstarsze przykłady wiejskiego budownictwa mieszkaniowego z XIX stulecia - chaty kryte strzechą.",
     "src": "https://bipgminaprzeclaw.pl/617---620---solectwo-blonie",
-    "auto": 1
-   },
-   {
-    "ic": "castle-turret",
-    "t": "Zamek (1668)",
-    "o": "Po wojnie polsko-szwedzkiej Tarnowscy postanowili sprzedać Przecław, toteż w 1668 r. nowym właścicielem miasta i zamku został wojewoda lubelski Władysław Rey herbu Oksza.",
-    "src": "https://bipgminaprzeclaw.pl/617---629---solectwo-przeclaw",
-    "auto": 1
-   },
-   {
-    "ic": "castle-turret",
-    "t": "Zamek Kajetan (1806)",
-    "o": "W 1806 r. właściciel miasta i zamku Kajetan Rey otrzymał od dworu cesarskiego w Wiedniu tytuł hrabiego.",
-    "src": "https://bipgminaprzeclaw.pl/617---629---solectwo-przeclaw",
     "auto": 1
    }
   ],
@@ -59494,13 +59397,6 @@
     "auto": 1
    },
    {
-    "ic": "first-aid",
-    "t": "Zaraza (1835)",
-    "o": "Została wybudowana prawdopodobnie w 1835 roku jako wotum za powstrzymanie epidemii cholery, szalejącej po powstaniu listopadowym.",
-    "src": "https://www.ulanow.pl/a,143,zabytki-muzea-i-ciekawostki-historyczne",
-    "auto": 1
-   },
-   {
     "ic": "flame",
     "t": "Wielki pożar (1711)",
     "o": "W 1711 r. spłonął kościół w Bielinach, jednak w 1730 r. następuje poświęcenie nowego kościoła.",
@@ -59536,13 +59432,6 @@
     "o": "Bukowsko sprzyjało braciom polskim i było jednym ze znaczniejszych ośrodków reformacji w regionie.",
     "src": "https://pl.wikipedia.org/wiki/Bukowsko",
     "kat": "historia"
-   },
-   {
-    "ic": "flag",
-    "t": "Początki (1539)",
-    "o": "Miejscowość powstała prawdopodobnie w XIV w. i nosiła nazwę Przibissow, zmieniającej się na Przybyszow, Przybyszowka, Przybyszow, która podobnie, jak i Bełchówka, od 1539 r. była własnością Mikołaja Herburta Odnowskiego.",
-    "src": "https://bukowsko.pl/s/296/osady-historyczne",
-    "auto": 1
    },
    {
     "ic": "church",
@@ -60046,10 +59935,11 @@
    },
    {
     "ic": "crown",
-    "t": "Władysław Łokietek (1332)",
-    "o": "Była wsią królewską do 1332 roku nadaną wieczyście przez Władysława Łokietka Piotrowi Petkow.",
+    "t": "Samoklęski: nadanie Łokietka (1332)",
+    "o": "Samoklęski były wsią królewską do 1332 roku, gdy Władysław Łokietek nadał je na wieczność Piotrowi Petkow.",
     "src": "https://www.osiekjasielski.pl/solectwa/samokleski",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "crown",
@@ -60594,9 +60484,10 @@
    {
     "ic": "house",
     "t": "Pałac Ostaszewskich w Wzdowie (1863)",
-    "o": "Grota powstała w 1863 roku jako wotum za powrót synów z Powstania Styczniowego. Rzeźba na zdjęciu to Adam Ostaszewski.",
+    "o": "Grota przy pałacu Ostaszewskich we Wzdowie powstała w 1863 roku jako wotum za powrót synów z powstania styczniowego. Stoi w niej rzeźba Adama Ostaszewskiego.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8SX2",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "1813072": [
@@ -62650,6 +62541,13 @@
     "o": "W 1689 roku część pomieszczeń wyremontowano i sąd grodzki powrócił na zamek.",
     "src": "https://dzierzgon.pl/files/file_add/download/150_gminny-program-opieki-nad-zabytkami.pdf",
     "auto": 1
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek (1288)",
+    "o": "Leżąca u podnóża zamku osada została 7 kwietnia 1288 roku podniesiona do rangi miasta.",
+    "src": "https://dzierzgon.pl/historia-dzierzgonia.html",
+    "auto": 1
    }
   ],
   "2212102": [
@@ -62902,9 +62800,10 @@
    {
     "ic": "church",
     "t": "Kalwaria Wejherowska-Kaplica Płaczących Niewiast (1657)",
-    "o": "Jest to najmniejsza kapliczka należąca do fundacji Jakuba Wejhera, która powstała przed 1657 rokiem. Malowidło olejne na ścianie pochodzi z końca XlX wieku i jest nie znanego autorstwa.",
+    "o": "Kaplica Płaczących Niewiast to najmniejsza kapliczka kalwarii ufundowanej przez Jakuba Wejhera, powstała przed 1657 rokiem. Malowidło olejne na ścianie pochodzi z końca XIX wieku.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8AXR",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "2215102": [
@@ -63596,10 +63495,11 @@
    },
    {
     "ic": "church",
-    "t": "Kościół (1696)",
-    "o": "Obok kościoła stoi drewniana, dwukondygnacyjna dzwonnica, konstrukcji zrębowej, zbudowana w 1696 roku przez wspomnianego ks. Jana Jakuba Mamińskiego.",
+    "t": "Dzwonnica w Winnie Poświętnej (1696)",
+    "o": "Przy kościele w Winnie Poświętnej stoi drewniana, dwukondygnacyjna dzwonnica z 1696 roku, zbudowana przez ks. Jana Jakuba Mamińskiego.",
     "src": "https://www.ciechanowiec.pl/historia/parafie/parafia-pw-sw-doroty-panny-i-meczennicy-w-winnie-poswietnej",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "flag",
@@ -63617,10 +63517,11 @@
    },
    {
     "ic": "stamp",
-    "t": "Prawa miejskie (1875)",
-    "o": "Obok technicznie sprawnego wiatraka ulokowano chatę z Uszy Małej, wybudowaną w 1875 roku, która pełni funkcję domu młynarza.",
+    "t": "Chata młynarza w skansenie (1875)",
+    "o": "W ciechanowieckim skansenie obok sprawnego wiatraka stoi chata z Uszy Małej z 1875 roku, która służy za dom młynarza.",
     "src": "https://www.ciechanowiec.pl/historia/zabytki/skansen-mazowiecko-podlaski",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "castle-turret",
@@ -64029,10 +63930,11 @@
    },
    {
     "ic": "clock-counter-clockwise",
-    "t": "Najstarszy ślad",
-    "o": "Był on fundatorem wybudowanego w XVI wieku kościoła św. Anny który zachował się do dnia dzisiejszego i jest najstarszą drewnianą budowlą na Podlasiu.",
+    "t": "Najstarsza drewniana budowla Podlasia",
+    "o": "Kościół św. Anny, ufundowany w XVI wieku, zachował się do dziś jako najstarsza drewniana budowla na Podlasiu.",
     "src": "https://dabrowa-bial.pl/strona-3314-historia.html",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "church",
@@ -64053,9 +63955,10 @@
    {
     "ic": "map-trifold",
     "t": "Skąd ta nazwa (1715)",
-    "o": "Był to rok 1703, miasto powstało między 1709 - 1712, a obecna nazwa Janów od 1715r. pochodzi od Jana Sapiehy, który posiadał tu swpj majątek.",
+    "o": "Miasto powstało w latach 1709–1712, a od 1715 roku nosi nazwę Janów od Jana Sapiehy, który miał tu majątek.",
     "src": "https://www.janow.com.pl/pl/gmina/historia.html",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    }
   ],
   "2012052": [
@@ -65282,9 +65185,10 @@
    {
     "ic": "map-pin",
     "t": "Pomnik Adama Mickiewicza",
-    "o": "Było to pierwsze w Starogardzie skrzyżowanie z sygnalizacją świetlną. Pomnik powstał w roku 1956. Jego twórcą został rzeźbiarz Ignacy Zelek (1894 -1961), który wyrzeźbił postać wieszcza w sztucznym kamieniu.",
+    "o": "Pomnik Adama Mickiewicza powstał w 1956 roku. Wyrzeźbił go w sztucznym kamieniu Ignacy Zelek.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP5BF8",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "2213082": [
@@ -65925,13 +65829,6 @@
     "o": "W Swarzewie stoi kapliczka z 1775 roku, w której jest studzienka z uzdrawiającą wodą.",
     "src": "https://pl.wikipedia.org/wiki/Swarzewo",
     "kat": "legenda"
-   },
-   {
-    "ic": "stamp",
-    "t": "Prawa miejskie (1178)",
-    "o": "Starą metryką legitymuje się wymieniane w 1178 roku Mrzezino, we własności krzyżackiej w 1395 roku lokowane zostało na prawie polskim przez komtura gdańskiego Jana von Rumpenheima; w 1421 roku wzmiankowano młynarza.",
-    "src": "https://bip.gmina.puck.pl/pliki/gminapuck/zalaczniki/1413/gminny_program_opieki_nad_zabytkami_w_gminie_puck_na_lat.pdf",
-    "auto": 1
    },
    {
     "ic": "clock-counter-clockwise",
@@ -66852,13 +66749,6 @@
    },
    {
     "ic": "castle-turret",
-    "t": "Zamek (1525)",
-    "o": "Warownia przechodziła z rąk do rąk aż do 1525 roku, kiedy po sekularyzacji Zakonu Krzyżackeigo ponownie przeszła na własność państwową i stała się siedzibą książęcego starosty.",
-    "src": "https://wegorzewo.pl/atrakcje/991/strona/1/zamek-krzyzacki-w-wegorzewie",
-    "auto": 1
-   },
-   {
-    "ic": "castle-turret",
     "t": "Zamek (1734)",
     "o": "W latach 1734 i 1736 na zamku przebywał król Stanisław Leszczyński, skąd udał się na wygnanie do Francji.",
     "src": "https://wegorzewo.pl/atrakcje/991/strona/1/zamek-krzyzacki-w-wegorzewie",
@@ -67593,10 +67483,11 @@
    },
    {
     "ic": "flame",
-    "t": "Wielki pożar (1695)",
-    "o": "Możemy tu zwiedzić zabytkowy kościół ewangelicko - augsburski pochodzący z XIV w.przebudowany po pożarze w 1695 roku oraz kościół rzymsko - katolicki p.w. Św.",
+    "t": "Kościół z XIV wieku",
+    "o": "Kościół ewangelicki w Dźwierzutach pochodzi z XIV wieku, a po pożarze w 1695 roku został przebudowany.",
     "src": "https://gminadzwierzuty.pl/strona-126-szlaki_rowerowe.html",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    }
   ],
   "2817011": [
@@ -68436,13 +68327,6 @@
     "o": "Około 1760 r. generał wojsk litewskich Jan Michał Pac dokonał nieznacznego remontu południowej, mieszkalnej części zamku oraz założył aleję lipową wzdłuż drogi do Iwanisk.",
     "src": "http://www.iwaniska.eu/turystyka-gmina-iwaniska/ruiny-zamku-krzyztopor",
     "auto": 1
-   },
-   {
-    "ic": "castle-turret",
-    "t": "Zamek (1815)",
-    "o": "W 1815 r. zamek stał się własnością Łempickich, którzy zamieszkali w Plancie i, choć byli bardzo zamożni, nie zamierzali restaurować obiektu, traktując ruiny jako romantyczną atrakcję.",
-    "src": "http://www.iwaniska.eu/turystyka-gmina-iwaniska/ruiny-zamku-krzyztopor",
-    "auto": 1
    }
   ],
   "2605012": [
@@ -68550,9 +68434,10 @@
    {
     "ic": "map-pin",
     "t": "Włoszczówka",
-    "o": "Jest to jednocześnie najstarsza część Włoszczowy, o czym świadczy pomnik znajdujący się przy ulicy Partyzantów na wysokości Zespołu Placówek Oświatowych nr 1 im. Józefa Piłsudskiego, datowany na XIX wiek.",
+    "o": "Włoszczówka to najstarsza część Włoszczowy. Przypomina o tym XIX-wieczny pomnik przy ulicy Partyzantów.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8B5B",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    },
    {
     "ic": "church",
@@ -68684,13 +68569,6 @@
     "o": "W 1236 roku cysterski opat Gerard został pierwszym biskupem Rusi, a jego siedzibą został Opatów. Później odbywały się tu sejmiki województwa sandomierskiego.",
     "src": "https://pl.wikipedia.org/wiki/Opatów",
     "kat": "historia"
-   },
-   {
-    "ic": "crown",
-    "t": "Bolesław Krzywousty (1138)",
-    "o": "Po podziale państwa przez Bolesława Krzywoustego w 1138 roku Opatów został włączony do Dzielnicy Sandomierskiej, stając się własnością książęcą.",
-    "src": "https://umopatow.pl/strona-3338-historia_opatowa.html",
-    "auto": 1
    }
   ],
   "2604102": [
@@ -68982,9 +68860,10 @@
    {
     "ic": "cross",
     "t": "Kirkut Daleszyce",
-    "o": "Był użytkowany już w 1823 roku, pierwotnie jako epidemiczny, z czasem przekształcony w stały cmentarz żydowski. W początkach lat 30 XX wieku miał powierzchnię 3 ha , posiadał ogrodzenie z bramą.",
+    "o": "Cmentarz żydowski w Daleszycach istniał już w 1823 roku, najpierw jako epidemiczny. W latach 30. XX wieku miał 3 hektary i ogrodzenie z bramą.",
     "src": "https://opencaching.pl/viewcache.php?wp=OPA2RB",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "2602072": [
@@ -68994,13 +68873,6 @@
     "o": "W czasie II wojny światowej w Słupi działała tajna filia Uniwersytetu Jagiellońskiego, a pod koniec wojny w tamtejszym dworze ukrywał się Wincenty Witos.",
     "src": "https://pl.wikipedia.org/wiki/S%C5%82upia_(powiat_j%C4%99drzejowski)",
     "kat": "historia"
-   },
-   {
-    "ic": "flame",
-    "t": "Wielki pożar (1860)",
-    "o": "Około lat 50 – tych XIX stulecia miał miejsce pożar dworu, ale już w 1860 r. został wyremontowany i przebudowany za sprawą Leopolda Blaskiego, właściciela Raszkowa.",
-    "src": "https://www.slupia.pl/zabytki/",
-    "auto": 1
    },
    {
     "ic": "shield",
@@ -69916,9 +69788,10 @@
    {
     "ic": "church",
     "t": "Sompolno Kościół",
-    "o": "Jest to świątynia składająca się ze starszej i nowszej budowli. Starsza część to neogotycki kościół wybudowany w latach 1845-1847. Jest to świątynia jednonawowa otynkowana, wybudowana z cegły. Posiada drewniany, płaski strop.",
+    "o": "Kościół w Sompolnie łączy dwie budowle. Starsza to jednonawowy neogotycki kościół z lat 1845–1847, ceglany i otynkowany.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9G5D",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "3009043": [
@@ -70352,13 +70225,6 @@
     "o": "Jastrowie miastem zostało w 1602 r., prawa miejskie nadane przez wojewodę potwierdził rok później król polski - Zygmunt III Waza.",
     "src": "http://www.jastrowie.pl/asp/pliki/www/vadamecum_turysty.pdf",
     "auto": 1
-   },
-   {
-    "ic": "church",
-    "t": "Kościół (1617)",
-    "o": "W 1617 roku, starosta wałecki Jan Gostomski, sprawujący władze, nad dobrami królewskimi, odebrał protestantom świątynię, znajdującą się w Brzeźnicy i zwrócił ją prawowitym właścicielom – katolikom.",
-    "src": "http://www.jastrowie.pl/asp/pliki/www/vadamecum_turysty.pdf",
-    "auto": 1
    }
   ],
   "3021062": [
@@ -70730,17 +70596,19 @@
    },
    {
     "ic": "church",
-    "t": "Kościół (1777)",
-    "o": "Obok kościoła dzwonnica z 1777 r. drewniana, konstrukcji słupowej, oszalowana, kryta gontem.",
+    "t": "Dzwonnica (1777)",
+    "o": "Przy kościele stoi drewniana dzwonnica z 1777 roku, oszalowana i kryta gontem.",
     "src": "https://krzywin.pl/warto-zobaczyc/",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "stamp",
-    "t": "Pierwsza wzmianka (1685)",
-    "o": "Obok późnobarokowa kaplica pałacowa z 1794 r. p.w. M.B. Śnieżnej, wcześniej stała tu kaplica p.w. Narodzenia N. P. Marii wzmiankowana w 1685 roku.",
+    "t": "Kaplica pałacowa (1794)",
+    "o": "Przy pałacu stoi późnobarokowa kaplica z 1794 roku. Wcześniej w tym miejscu była kaplica wzmiankowana w 1685 roku.",
     "src": "https://krzywin.pl/warto-zobaczyc/",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    }
   ],
   "3062011": [
@@ -70910,10 +70778,11 @@
    },
    {
     "ic": "map-pin",
-    "t": "Powstańcy Wlkp",
-    "o": "Na miejscowym cmentarzu znajduje się pomnik poległych powstańców Wlkp. a także poległych z pierwszej wojny. Powstańcami byli: 1. Franciszek Busz *4.10.1894 +11.2.1919; 2.",
+    "t": "Pomnik powstańców wielkopolskich",
+    "o": "Na cmentarzu w Miejskiej Górce stoi pomnik poległych powstańców wielkopolskich i żołnierzy z I wojny światowej.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8WQX",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "3025053": [
@@ -71824,13 +71693,6 @@
     "ic": "house",
     "t": "Pałac w Napachaniu (1897)",
     "o": "Pałac w Napachaniu został wybudowany w 1897 r. dla Rudolfa Griebla przez berlińską firmę architektoniczną Solf i Wichards.",
-    "src": "https://rokietnica.pl/198-zabytki.html",
-    "auto": 1
-   },
-   {
-    "ic": "flame",
-    "t": "Wielki pożar (1690)",
-    "o": "W 1690 roku, nowy właściciel, Zdzichowski (na tym samym miejscu) wybudował drewnianą świątynię, która spłonęła w 1827 roku.",
     "src": "https://rokietnica.pl/198-zabytki.html",
     "auto": 1
    }
@@ -72871,7 +72733,7 @@
    {
     "ic": "map-trifold",
     "t": "Skąd ta nazwa (1393)",
-    "o": "Własność i rozwój w średniowieczu Własność i rozwój w średniowieczu Od 1393 roku wieś należała do rodu Chrzypskich, lokalnej szlachty wielkopolskiej, która przyjęła nazwisko od nazwy miejscowości.",
+    "o": "Od 1393 roku wieś należała do rodu Chrzypskich, lokalnej szlachty wielkopolskiej, która przyjęła nazwisko od nazwy miejscowości.",
     "src": "https://chrzypsko.pl/rys-historyczny-gminy-chrzypsko-wielkie.html",
     "auto": 1
    },
@@ -73488,13 +73350,6 @@
     "auto": 1
    },
    {
-    "ic": "flag",
-    "t": "Początki (1431)",
-    "o": "Craszowicze- zapisana w 1431 roku patronimiczna (odimienna) nazwa wskazuje założyciela bądź właściciela miejsca- Krasza.",
-    "src": "http://www.kraszewice.pl/asp/pl_start.asp?typ=14&menu=82&strona=1&sub=238",
-    "auto": 1
-   },
-   {
     "ic": "shield",
     "t": "Bitwa (1807)",
     "o": "R- Racławice- założone po 1807 roku przez Józefa Zajączka, generała insurekcji kościuszkowskiej 1794 r. i nazwane tak na pamiątkę zwycięskiej bitwy Polaków z Rosjanami pod małopolskimi Racławicami ( 4 kwietnia 1794 roku ).",
@@ -73910,15 +73765,15 @@
    },
    {
     "ic": "clock-counter-clockwise",
-    "t": "Najstarszy ślad (1864)",
-    "o": "Najstarszym budynkiem zespołu jest plebania, która powstała w 1864 roku.",
+    "t": "Najstarszy ślad (1859)",
+    "o": "Na cmentarzu znajdują się zabytkowe nagrobki, najstarszy z 1859 r.; łącznie zachowało się 8 nagrobków.",
     "src": "https://www.komorniki.pl/files/file_add/download/839_gminny-program-opieki-nad-zabytkamidlagminykomorniki2025-2028.pdf",
     "auto": 1
    },
    {
     "ic": "clock-counter-clockwise",
-    "t": "Najstarszy ślad (1859)",
-    "o": "Na cmentarzu znajdują się zabytkowe nagrobki, najstarszy z 1859 r.; łącznie zachowało się 8 nagrobków.",
+    "t": "Najstarszy ślad (1864)",
+    "o": "Najstarszym budynkiem zespołu jest plebania, która powstała w 1864 roku.",
     "src": "https://www.komorniki.pl/files/file_add/download/839_gminny-program-opieki-nad-zabytkamidlagminykomorniki2025-2028.pdf",
     "auto": 1
    },
@@ -74109,9 +73964,10 @@
    {
     "ic": "map-pin",
     "t": "Belweder",
-    "o": "Jeszcze w latach 40-tych XX wieku na szczycie wzgórza stała piękna wieża widokowa - Belweder, a poniżej obelisk poświęcony Augustowi Pappau (1797 - 1863).",
+    "o": "Jeszcze w latach 40. XX wieku na szczycie wzgórza stała wieża widokowa Belweder, a niżej obelisk Augusta Pappau (1797–1863).",
     "src": "https://opencaching.pl/viewcache.php?wp=OP0AD8",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "2807021": [
@@ -74815,10 +74671,11 @@
    },
    {
     "ic": "cross",
-    "t": "Stawiszyn: cmentarz ewangelicki (1795)",
-    "o": "Należy do parafii ewangelicko - augsburskiej w Kaliszu, która została założona w 1795. Na cmentarzu znajduje się sporo nagrobków także w dobrym stanie.",
+    "t": "Stawiszyn: cmentarz ewangelicki",
+    "o": "Cmentarz ewangelicki w Stawiszynie należy do parafii w Kaliszu, założonej w 1795 roku. Zachowało się na nim sporo nagrobków.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8M40",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "3017063": [
@@ -75231,9 +75088,10 @@
    {
     "ic": "factory",
     "t": "Cegielnia w Słonawach",
-    "o": "Znajduje się w niej piec kręgowy Hoffmanna (który zrewolucjonizował cegielnictwo - opatentowany w 1857 r.), umożliwiający nieprzerwaną i ciągłą produkcję.",
+    "o": "W cegielni w Słonawach zachował się piec kręgowy Hoffmanna, opatentowany w 1857 roku. Pozwalał wypalać cegłę bez przerwy i zrewolucjonizował cegielnictwo.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9J0F",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    },
    {
     "ic": "cross",
@@ -75682,10 +75540,11 @@
    },
    {
     "ic": "church",
-    "t": "Kościół (1780)",
-    "o": "Obok kościoła stoi drewniana, kwadratowa dzwonnica z 1780 r. kryta dachem namiotowym.",
+    "t": "Dzwonnica (1780)",
+    "o": "Przy kościele stoi drewniana, kwadratowa dzwonnica z 1780 roku z dachem namiotowym.",
     "src": "https://kiszkowo.pl/szlak-samochodowy-szlak-kosciolow-drewnianych-wokol-puszczy-zielonka.html",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    },
    {
     "ic": "image",
@@ -76401,10 +76260,11 @@
    },
    {
     "ic": "clock-counter-clockwise",
-    "t": "Gryf w Gryficach",
-    "o": "Był to czerwony gryf z płynącą poniżej rzeką Regą, któremu dodano w 1334 roku lilię.",
+    "t": "Herb z gryfem",
+    "o": "Herb Gryfic to czerwony gryf nad rzeką Regą. W 1334 roku dodano do niego lilię.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP4FDC",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "3207033": [
@@ -76435,13 +76295,6 @@
     "o": "Głaz Królewski służył jako znak żeglarski i przyczynił się do powstania nazwy miasta.",
     "src": "https://pl.wikipedia.org/wiki/Kamień_Pomorski",
     "kat": "legenda"
-   },
-   {
-    "ic": "house",
-    "t": "Pałac (1956)",
-    "o": "Pałac Biskupi Plac Katedralny 7 184 obręb 3 84 z 4.05.1956 aktualnie 1350 KI.V.-0/69/56 11 jw.",
-    "src": "https://bip.kamienpomorski.pl/pliki/kamienpomorski/zalaczniki/3188/rejestr-zabytkow.pdf",
-    "auto": 1
    },
    {
     "ic": "house",
@@ -76638,18 +76491,12 @@
     "auto": 1
    },
    {
-    "ic": "house",
-    "t": "Dwór (1896)",
-    "o": "Pochodzenie nazwy Osada została po raz pierwszy wymieniona jako Heinrichshof w 1896 r., co w tłumaczeniu z języka niemieckiego oznacza dwór Henryka, prawdopodobnie od imienia właściciela.",
-    "src": "https://www.gmina.kolobrzeg.pl/strona-154-kadzielno.html",
-    "auto": 1
-   },
-   {
     "ic": "church",
     "t": "Gotycki kościół z XII wieku w Budzistowie",
-    "o": "Następnie kościół podarowano klasztorowi w Mogilnie. Według źródła z 1333 r. świątynia podlegała biskupowi kamieńskiemu. W czasie reformacji została zniszczona, a odrestaurowana dopiero w 1670 roku.",
+    "o": "Kościół w Budzistowie podarowano klasztorowi w Mogilnie, a w 1333 roku podlegał biskupowi kamieńskiemu. Zniszczony w czasie reformacji, został odbudowany dopiero w 1670 roku.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP2D03",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    },
    {
     "ic": "cross",
@@ -76903,9 +76750,10 @@
    {
     "ic": "church",
     "t": "Gotycka Kapliczka",
-    "o": "Jest to część dawnego kościoła Mariackiego, który został rozebrany w 1895 roku. Kiedy istniał w pobliżu cmentarz (do ok. 1500 roku) - kapliczka pełniła rolę kostnicy. Następnie znajdował się w niej ołtarz i służyła mieszkańcom Polic zgodnie z nazwą.",
+    "o": "Gotycka kapliczka to pozostałość kościoła Mariackiego, rozebranego w 1895 roku. Gdy obok był cmentarz, do około 1500 roku służyła jako kostnica.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP3F51",
-    "auto": 2
+    "auto": 2,
+    "rw": 1
    }
   ],
   "3212042": [
@@ -77898,10 +77746,11 @@
    },
    {
     "ic": "clock-counter-clockwise",
-    "t": "Najstarszy ślad",
-    "o": "Jest to najstarszy element zabudowy wsi, zbudowano go w średniowieczu pod koniec XVw., ufundowali go ówcześni właściciele wsi rodziny von Kleistów i von Versenów.",
+    "t": "Najstarsza budowla wsi",
+    "o": "Najstarszą budowlą wsi jest kościół z końca XV wieku, ufundowany przez rodziny von Kleist i von Versen.",
     "src": "https://tychowo.pl/cms/2244/historia",
-    "auto": 1
+    "auto": 1,
+    "rw": 1
    }
   ],
   "3210013": [
@@ -78002,10 +77851,55 @@
     "auto": 2
    }
   ],
-  "1415092": [],
-  "1416082": [],
+  "1415092": [
+   {
+    "ic": "train",
+    "t": "Folwark za torami (1921)",
+    "o": "W 1921 roku Olszewo-Borki liczyło 131 mieszkańców w 23 domach. Po wschodniej stronie torów leżał folwark Olszewo.",
+    "src": "https://pl.wikipedia.org/wiki/Olszewo-Borki",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "W Prusach Wschodnich (1939)",
+    "o": "W czasie okupacji wieś włączono do powiatu Scharfenwiese, jak Niemcy nazwali Ostrołękę, w Prusach Wschodnich.",
+    "src": "https://pl.wikipedia.org/wiki/Olszewo-Borki",
+    "kat": "historia"
+   }
+  ],
+  "1416082": [
+   {
+    "ic": "church",
+    "t": "Dobra kanoników (1819)",
+    "o": "Do 1819 roku Stary Lubotyń należał do kanoników regularnych, a potem do 1864 roku był wsią rządową.",
+    "src": "https://pl.wikipedia.org/wiki/Stary_Lubotyń",
+    "kat": "historia"
+   },
+   {
+    "ic": "cross",
+    "t": "Kaplica św. Rocha",
+    "o": "Na cmentarzu stoi drewniana kaplica św. Rocha z pierwszej połowy XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Stary_Lubotyń",
+    "kat": "zabytki"
+   }
+  ],
   "1818022": [],
-  "2201082": [],
+  "2201082": [
+   {
+    "ic": "mountains",
+    "t": "Głaz Pod Zielonym Dworem",
+    "o": "2 km na północ od Studzienic, przy leśniczówce Zielony Dwór, leży głaz narzutowy o obwodzie około 15 m i wysokości 3,6 m.",
+    "src": "https://pl.wikipedia.org/wiki/Studzienice_(powiat_bytowski)",
+    "kat": "natura"
+   },
+   {
+    "ic": "house",
+    "t": "Kaszubska chałupa",
+    "o": "Jedynym zabytkiem wsi w rejestrze jest chałupa nr 28 z przełomu XVIII i XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Studzienice_(powiat_bytowski)",
+    "kat": "zabytki"
+   }
+  ],
   "2207062": [
    {
     "ic": "drop",
@@ -78059,7 +77953,29 @@
     "auto": 2
    }
   ],
-  "2607062": [],
+  "2607062": [
+   {
+    "ic": "sparkle",
+    "t": "Skąd ta nazwa",
+    "o": "Nazwa Waśniów pochodzi najpewniej od przezwiska Waśń, a to od słowa oznaczającego kłótnię i spór.",
+    "src": "https://pl.wikipedia.org/wiki/Waśniów",
+    "kat": "historia"
+   },
+   {
+    "ic": "coins",
+    "t": "Targowisko z 1145 roku",
+    "o": "Waśniów pojawia się w dokumentach już w 1145 roku jako targowisko. Książę Mieszko III Stary nadał go wtedy katedrze gnieźnieńskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Waśniów",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto z łabędziem (1351)",
+    "o": "7 stycznia 1351 roku Kazimierz Wielki nadał Waśniowowi prawa miejskie. W herbie miał białego łabędzia na czerwonym polu. Miastem był do 1869 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Waśniów",
+    "kat": "historia"
+   }
+  ],
   "2612022": [
    {
     "ic": "clock-counter-clockwise",
@@ -78069,7 +77985,29 @@
     "auto": 1
    }
   ],
-  "2608052": [],
+  "2608052": [
+   {
+    "ic": "church",
+    "t": "Msza w garażu (1987)",
+    "o": "12 lipca 1987 roku ks. Stefan Łasoń odprawił pierwszą mszę w Złotej w prywatnym garażu. Parafię erygowano w 1991 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Złota_(powiat_pińczowski)",
+    "kat": "kultura"
+   },
+   {
+    "ic": "house",
+    "t": "Spichlerz w skansenie",
+    "o": "Drewniany spichlerz z 1719 roku stał w Złotej do 1992 roku. Dziś można go oglądać w Muzeum Wsi Kieleckiej w Tokarni.",
+    "src": "https://pl.wikipedia.org/wiki/Złota_(powiat_pińczowski)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "shovel",
+    "t": "Cmentarzysko z czasów Chrobrego",
+    "o": "Archeolodzy odkryli tu cmentarzysko wczesnośredniowieczne, prawdopodobnie z lat 991–1040.",
+    "src": "https://pl.wikipedia.org/wiki/Złota_(powiat_pińczowski)",
+    "kat": "historia"
+   }
+  ],
   "2605072": [
    {
     "ic": "shovel",
@@ -78079,10 +78017,77 @@
     "auto": 2
    }
   ],
-  "2611042": [],
-  "2609052": [],
-  "2609062": [],
-  "2806042": [],
+  "2611042": [
+   {
+    "ic": "coins",
+    "t": "Wieś za wieś z dopłatą (1471)",
+    "o": "W 1471 roku Jan Skrzątka Pawłowski oddał Pawłów opatowi świętokrzyskiemu w zamian za Wojsław koło Mielca i 20 grzywien dopłaty.",
+    "src": "https://pl.wikipedia.org/wiki/Pawłów_(powiat_starachowicki)",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Kościół po pożarze (1836)",
+    "o": "Drewniany kościół w Pawłowie spłonął w 1836 roku. Obecny, murowany, pochodzi z 1867 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Pawłów_(powiat_starachowicki)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "bank",
+    "t": "Sędzia z dworu",
+    "o": "Dwór z XIX wieku do 1950 roku należał do Juńskich. Ostatni właściciel, Stanisław Juński, był w międzywojniu sędzią Sądu Najwyższego.",
+    "src": "https://pl.wikipedia.org/wiki/Pawłów_(powiat_starachowicki)",
+    "kat": "ludzie"
+   }
+  ],
+  "2609052": [
+   {
+    "ic": "church",
+    "t": "Zbór kalwiński (1541)",
+    "o": "W 1541 roku w Łoniowie działał zbór kalwiński. Na początku XVII wieku nowi właściciele, zwolennicy kontrreformacji, oddali go katolikom.",
+    "src": "https://pl.wikipedia.org/wiki/Łoniów",
+    "kat": "historia"
+   }
+  ],
+  "2609062": [
+   {
+    "ic": "crown",
+    "t": "Wiec książęcy (1256)",
+    "o": "4 lutego 1256 roku w Obrazowie zebrał się wiec małopolskich dostojników z księciem krakowskim i sandomierskim Bolesławem.",
+    "src": "https://pl.wikipedia.org/wiki/Obrazów",
+    "kat": "historia"
+   },
+   {
+    "ic": "shield",
+    "t": "Kapitulacja Sandomierza (1809)",
+    "o": "W czerwcu 1809 roku w Obrazowie stały wojska austriackie. Tu podpisano kapitulację polskiej załogi Sandomierza.",
+    "src": "https://pl.wikipedia.org/wiki/Obrazów",
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Jabłoń w herbie",
+    "o": "Po wojnie wokół Obrazowa założono sady jabłoniowe. Jabłoń jest dziś symbolem gminy.",
+    "src": "https://pl.wikipedia.org/wiki/Obrazów",
+    "kat": "gospodarka"
+   }
+  ],
+  "2806042": [
+   {
+    "ic": "sparkle",
+    "t": "Nazwa od Gizewiusza (1946)",
+    "o": "Dawne Lötzen nazwano w 1946 roku Giżyckiem na cześć Gustawa Gizewiusza, obrońcy polskości Mazur, choć urodził się w Piszu. Mieszkańcy woleli nazwę Łuczany, ale jej nie przywrócono.",
+    "src": "https://pl.wikipedia.org/wiki/Giżycko",
+    "kat": "historia"
+   },
+   {
+    "ic": "waves",
+    "t": "Stolica żeglarstwa",
+    "o": "Giżycko, położone między jeziorami Kisajno i Niegocin, nazywane jest stolicą polskiego żeglarstwa. Prawa miejskie dostało w 1612 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Giżycko",
+    "kat": "kultura"
+   }
+  ],
   "2805032": [
    {
     "ic": "castle-turret",
@@ -78101,7 +78106,29 @@
     "auto": 2
    }
   ],
-  "3031082": [],
+  "3031082": [
+   {
+    "ic": "crown",
+    "t": "Wielatowo dla wnuka króla (1370)",
+    "o": "Za początek miasta uznaje się 3 listopada 1370 roku, gdy Kazimierz Wielki zapisał Wielatowo, czyli Złotów, wnukowi Kazimierzowi Słupskiemu.",
+    "src": "https://pl.wikipedia.org/wiki/Złotów",
+    "kat": "historia"
+   },
+   {
+    "ic": "shovel",
+    "t": "Słowiańska osada z VIII wieku",
+    "o": "W latach 1974–1976 archeolodzy odkryli w Złotowie osadę wczesnych Słowian z VIII wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Złotów",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Szwedzka zemsta (1657)",
+    "o": "Właściciel Złotowa Andrzej Karol Grudziński w czasie potopu przeszedł na stronę Szwedów, a potem wrócił i walczył z nimi jako partyzant. W odwecie Szwedzi spalili w 1657 roku miasto i zamek.",
+    "src": "https://pl.wikipedia.org/wiki/Złotów",
+    "kat": "historia"
+   }
+  ],
   "3007012": [],
   "3213032": [
    {
@@ -78149,8 +78176,52 @@
     "auto": 2
    }
   ],
-  "3213062": [],
-  "3214062": [],
+  "3213062": [
+   {
+    "ic": "crown",
+    "t": "Książę Warcisław (1186)",
+    "o": "Z 1186 roku pochodzi wzmianka o Warcisławie, księciu sławieńskim. Ośrodkiem władzy był wtedy gród Stare Sławno w zakolu Wieprzy.",
+    "src": "https://pl.wikipedia.org/wiki/Sławno",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Prawo lubeckie (1317)",
+    "o": "Sławno dostało prawa miejskie w 1317 roku, na prawie lubeckim.",
+    "src": "https://pl.wikipedia.org/wiki/Sławno",
+    "kat": "historia"
+   },
+   {
+    "ic": "shield",
+    "t": "Mieszczanie burzą gród (1380)",
+    "o": "W 1380 roku mieszczanie zniszczyli Stare Sławno, dziś Sławsko, i zabili książęcego namiestnika.",
+    "src": "https://pl.wikipedia.org/wiki/Sławno",
+    "kat": "historia"
+   }
+  ],
+  "3214062": [
+   {
+    "ic": "tree",
+    "t": "Lipa Wieniec Zgody (1460)",
+    "o": "W 1460 roku burmistrzowie Stargardu i Szczecina posadzili tu lipę na znak końca sporu o handel. Na pamiątkę co 100 lat sadzi się kolejną i dziś rośnie ich cały szpaler.",
+    "src": "https://pl.wikipedia.org/wiki/Kobylanka_(województwo_zachodniopomorskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "horse",
+    "t": "Konie cystersów",
+    "o": "Według legendy cystersi z Kołbacza wypasali tu konie i stąd nazwa Kobylanka. Językoznawcy łączą ją ze słowiańską kobylą łąką.",
+    "src": "https://pl.wikipedia.org/wiki/Kobylanka_(województwo_zachodniopomorskie)",
+    "kat": "legenda"
+   },
+   {
+    "ic": "cross",
+    "t": "Lapidarium na starym cmentarzu",
+    "o": "Na dawnym cmentarzu ewangelickim urządzono lapidarium ze stelami i krzyżami z niemieckich grobów z okolicznych wsi.",
+    "src": "https://pl.wikipedia.org/wiki/Kobylanka_(województwo_zachodniopomorskie)",
+    "kat": "zabytki"
+   }
+  ],
   "3213042": [
    {
     "ic": "church",
@@ -78175,13 +78246,6 @@
     "t": "Najstarszy ślad",
     "o": "Najstarszym fragmentem zespołu jest piwnica, wykorzystywana ongiś jako areszt, datowana na XVII wiek.",
     "src": "https://laszki.pl/turystyka",
-    "auto": 1
-   },
-   {
-    "ic": "crown",
-    "t": "Jan III Sobieski (1696)",
-    "o": "W latach 1665 – 1696 właścicielem dóbr Wysockich, poprzez małżeństwo z Marią Zamoyską, wdową po Janie Sobiepanie Zamoyskim, był Jan Sobieski – późniejszy Król Polski.",
-    "src": "https://laszki.pl/43-przeglad-miejscowosci",
     "auto": 1
    }
   ],
@@ -78218,6 +78282,828 @@
     "o": "Rzeźba ma upamiętniać pobyt pianisty w Żychlinie w 1829 r. na weselu Melanii Bronikowskiej.",
     "src": "https://bip.stare-miasto.pl/files/file_add/download/1076_program-opieki-nad-zabytkami-stare-miasto-2025-2028-mj-druk.pdf",
     "auto": 1
+   }
+  ],
+  "2815042": [
+   {
+    "ic": "flame",
+    "t": "Wojna głodowa (1414)",
+    "o": "W 1414 roku, w czasie wojny głodowej, polskie wojsko spaliło w Łukcie młyn, 4 karczmy i 12 gospodarstw.",
+    "src": "https://pl.wikipedia.org/wiki/Łukta",
+    "kat": "historia"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Wieś pszczelarzy (1448)",
+    "o": "W 1448 roku w Łukcie mieszkało 12 zagrodników i aż 23 pszczelarzy, do tego piekarz i rzeźnik. Działał też tartak.",
+    "src": "https://pl.wikipedia.org/wiki/Łukta",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół wielkiego mistrza (1407)",
+    "o": "W 1407 roku wielki mistrz Ulrich von Jungingen wsparł budowę kościoła w Łukcie. Wieża pochodzi z 1700 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Łukta",
+    "kat": "zabytki"
+   }
+  ],
+  "3027042": [
+   {
+    "ic": "church",
+    "t": "Wieś arcybiskupów (1390)",
+    "o": "Kawęczyn znany jest od 1390 roku. Należał do uniejowskiego klucza dóbr arcybiskupów gnieźnieńskich.",
+    "src": "https://pl.wikipedia.org/wiki/Kawęczyn_(powiat_turecki)",
+    "kat": "historia"
+   }
+  ],
+  "3205012": [
+   {
+    "ic": "train",
+    "t": "Wąskotorówka (1898)",
+    "o": "W 1898 roku do gminy dotarła Gryficka Kolej Wąskotorowa. Rok później połączono ją z koleją kołobrzeską, a w 1900 roku poszerzono tor z 750 do 1000 mm.",
+    "src": "https://pl.wikipedia.org/wiki/Brojce_(gmina)",
+    "kat": "transport"
+   },
+   {
+    "ic": "train",
+    "t": "Koniec kolejki (1999)",
+    "o": "Sieć wąskotorówki rozpadła się w czerwcu 1999 roku, gdy na przejazdach przez szosę E28 w Wicimicach, Rymaniu i Ramlewie rozebrano tory.",
+    "src": "https://pl.wikipedia.org/wiki/Brojce_(gmina)",
+    "kat": "transport"
+   }
+  ],
+  "3212012": [
+   {
+    "ic": "book-open",
+    "t": "Rycerz Krzyżan (1235)",
+    "o": "Pierwszy zapis o Bielicach pochodzi z 1235 roku, gdy rycerz Krzyżan dostał wieś od Warcisława Świętoborzyca.",
+    "src": "https://pl.wikipedia.org/wiki/Bielice_(powiat_pyrzycki)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Proboszcz Jan Polak (1312)",
+    "o": "W 1312 roku proboszczem w Bielicach był Jan Polak (Polonus), kapelan księcia szczecińskiego Ottona I.",
+    "src": "https://pl.wikipedia.org/wiki/Bielice_(powiat_pyrzycki)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "house",
+    "t": "Chaty pyrzyckie",
+    "o": "We wsi zachowały się wąskofrontowe chaty ryglowe typu pyrzyckiego.",
+    "src": "https://pl.wikipedia.org/wiki/Bielice_(powiat_pyrzycki)",
+    "kat": "zabytki"
+   }
+  ],
+  "1016082": [
+   {
+    "ic": "book-open",
+    "t": "Tu powstała „Poganka” (1842)",
+    "o": "Narcyza Żmichowska mieszkała w Rzeczycy u siostry w latach 1842–1845. Napisała tu swoje najważniejsze dzieło, „Pogankę”, i prowadziła nielegalną szkołę dla wiejskich dzieci.",
+    "src": "https://pl.wikipedia.org/wiki/Rzeczyca_(gmina_Rzeczyca)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "church",
+    "t": "Proboszcz Kitowicz",
+    "o": "W drugiej połowie XVIII wieku proboszczem w Rzeczycy był ks. Jędrzej Kitowicz, dawny konfederat barski, kronikarz znany z pamiętników o czasach saskich.",
+    "src": "https://pl.wikipedia.org/wiki/Rzeczyca_(gmina_Rzeczyca)",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Kolberg we dworze (1852)",
+    "o": "W latach 1852 i 1853 we dworze w Rzeczycy gościł Oskar Kolberg, zbieracz pieśni i obrzędów ludowych.",
+    "src": "https://pl.wikipedia.org/wiki/Rzeczyca_(gmina_Rzeczyca)",
+    "kat": "kultura"
+   }
+  ],
+  "3212022": [
+   {
+    "ic": "church",
+    "t": "Kościół z bocianim gniazdem",
+    "o": "Kościół św. Stanisława w Kozielicach to późnogotycka kamienna świątynia z XVI wieku. Na jej wschodnim szczycie, obok ażurowej sygnaturki, mieszkają bociany.",
+    "src": "https://pl.wikipedia.org/wiki/Kozielice_(powiat_pyrzycki)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "hammer",
+    "t": "Odbudowany kościół w Łozicach (2006)",
+    "o": "Na przełomie 2006 i 2007 roku odbudowano kościół i kamienny mur cmentarza w Łozicach.",
+    "src": "https://pl.wikipedia.org/wiki/Kozielice_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Gmina Tetyń",
+    "o": "Do 1954 roku gmina nosiła nazwę Tetyń, od wsi, w której stoi dziś kościół Matki Bożej Królowej Polski.",
+    "src": "https://pl.wikipedia.org/wiki/Kozielice_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "2212063": [
+   {
+    "ic": "stamp",
+    "t": "Najmłodsze miasto przy Słupsku (2025)",
+    "o": "Kobylnica, która graniczy bezpośrednio ze Słupskiem, 1 stycznia 2025 roku dostała prawa miejskie. Starania zaczęły się w 2023 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kobylnica",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Skąd ta nazwa",
+    "o": "Nazwa znana od 1315 roku jako Koblinitz jest słowiańska. Może pochodzić od kobyły, czyli samicy dużego zwierzęcia leśnego, albo od kobyły w znaczeniu drewnianej zapory lub rogatki.",
+    "src": "https://pl.wikipedia.org/wiki/Kobylnica",
+    "kat": "historia"
+   },
+   {
+    "ic": "crown",
+    "t": "Kobylnica Królewska i Szlachecka (1734)",
+    "o": "W latach 1734–1735 Puttkamerowie sprzedali część majątku, która weszła do dóbr królewskich. Odtąd były dwie Kobylnice, Królewska i Szlachecka, połączone dopiero w 1925 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kobylnica",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Młyn, który spłonął (2004)",
+    "o": "Młyn nad rzeczką Kamieniec działał od połowy XIX wieku do około 2001 roku, z turbiną z 1913 roku. Miał zostać zajazdem, ale 18 kwietnia 2004 roku spłonął.",
+    "src": "https://pl.wikipedia.org/wiki/Kobylnica",
+    "kat": "zabytki"
+   }
+  ],
+  "3214023": [
+   {
+    "ic": "stamp",
+    "t": "Miasto Wedlów (1338)",
+    "o": "Chociwel dostał prawa miejskie w 1338 roku jako własność rodu Wedlów, a w 1375 roku zbudowano umocnienia.",
+    "src": "https://pl.wikipedia.org/wiki/Chociwel",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar i zaraza (1492)",
+    "o": "Wielki pożar w 1492 roku zapoczątkował trzy stulecia upadku miasta. W 1637 roku zaraza zabiła prawie wszystkich mieszkańców.",
+    "src": "https://pl.wikipedia.org/wiki/Chociwel",
+    "kat": "historia"
+   },
+   {
+    "ic": "train",
+    "t": "Kolej ożywiła miasto (1859)",
+    "o": "W 1859 roku przez Chociwel poprowadzono linię kolejową, która ożywiła gospodarkę. Miasto leży nad jeziorem Starzyca w kształcie półksiężyca.",
+    "src": "https://pl.wikipedia.org/wiki/Chociwel",
+    "kat": "transport"
+   }
+  ],
+  "3009082": [
+   {
+    "ic": "castle-turret",
+    "t": "Zamek w Kole leży w gminie",
+    "o": "Ruiny zamku w Kole stoją poza granicami miasta, we wsi Gozdów w gminie Kościelec.",
+    "src": "https://pl.wikipedia.org/wiki/Kościelec_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Wieś nazwana Kościołem (1362)",
+    "o": "Kamienny kościół stał w Kościelcu już w pierwszej połowie XII wieku. W dokumencie z 1362 roku wieś zapisano po prostu jako Kościół.",
+    "src": "https://pl.wikipedia.org/wiki/Kościelec_(powiat_kolski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "shield",
+    "t": "Właściciel spod reduty Ordona (1836)",
+    "o": "W 1836 roku car nadał majątek w Kościelcu generałowi Kreutzowi, który w powstaniu listopadowym dowodził oddziałem zdobywającym redutę Ordona.",
+    "src": "https://pl.wikipedia.org/wiki/Kościelec_(powiat_kolski)",
+    "kat": "historia"
+   },
+   {
+    "ic": "road-horizon",
+    "t": "Rozstaje szosy (1823)",
+    "o": "W 1823 roku otwarto szosę z Warszawy, która w Kościelcu rozwidlała się na Kalisz i Poznań.",
+    "src": "https://pl.wikipedia.org/wiki/Kościelec_(powiat_kolski)",
+    "kat": "transport"
+   }
+  ],
+  "3215052": [
+   {
+    "ic": "house",
+    "t": "Lodownia z 1711 roku",
+    "o": "W gminie przetrwały ślady rzadkich budowli gospodarczych: lodownia z 1711 roku i owczarnia z 1864 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Grzmiąca_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "bank",
+    "t": "Urząd w pałacu Glasenappów",
+    "o": "Urząd gminy mieści się w dawnym pałacu rodu von Glasenapp. Przy dworcu stoi XIX-wieczna wieża ciśnień.",
+    "src": "https://pl.wikipedia.org/wiki/Grzmiąca_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "1419102": [
+   {
+    "ic": "church",
+    "t": "Neogotycki kościół (1858)",
+    "o": "Kościół św. Floriana zbudowano w latach 1858–1859 w stylu neogotyckim. Obok stoi drewniana dzwonnica.",
+    "src": "https://pl.wikipedia.org/wiki/Radzanowo",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "house",
+    "t": "Po dworku Hołyńskich",
+    "o": "Z zespołu dworskiego Hołyńskich zostały spichlerz i park. Modrzewiowy dworek spłonął w latach 70. XX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Radzanowo",
+    "kat": "zabytki"
+   }
+  ],
+  "3214092": [
+   {
+    "ic": "church",
+    "t": "Kościół z kamienia polnego",
+    "o": "Kościół św. Józefa zbudowano w XV wieku z kamienia polnego. To późnogotycka świątynia bez wydzielonego prezbiterium, górująca nad wsią.",
+    "src": "https://pl.wikipedia.org/wiki/Stara_Dąbrowa_(województwo_zachodniopomorskie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "bank",
+    "t": "Ośmioboczne mauzoleum",
+    "o": "Na cmentarzu przy kościele stoi neogotyckie mauzoleum z drugiej połowy XIX wieku, ośmioboczne i nakryte kopułą.",
+    "src": "https://pl.wikipedia.org/wiki/Stara_Dąbrowa_(województwo_zachodniopomorskie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "house",
+    "t": "Pomarańczowy dwór",
+    "o": "Dwór z końca XVIII wieku ma pomarańczowe elewacje i dach naczółkowy. Obok zostały resztki gorzelni, a przez wieś biegła Stargardzka Kolej Wąskotorowa.",
+    "src": "https://pl.wikipedia.org/wiki/Stara_Dąbrowa_(województwo_zachodniopomorskie)",
+    "kat": "zabytki"
+   }
+  ],
+  "2209082": [
+   {
+    "ic": "stamp",
+    "t": "Lokacja krzyżacka (1330)",
+    "o": "14 lutego 1330 roku Krzyżacy lokowali wieś Aldevelt, czyli Stare Pole. Akt wystawił Luther z Brunszwiku, późniejszy wielki mistrz.",
+    "src": "https://pl.wikipedia.org/wiki/Stare_Pole_(województwo_pomorskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "drop",
+    "t": "Holendrzy od osuszania bagien",
+    "o": "W XVI wieku sprowadzono tu osadników z Niderlandów, specjalistów od osuszania bagien. W Szaleńcu został po nich cmentarz mennonicki.",
+    "src": "https://pl.wikipedia.org/wiki/Stare_Pole_(województwo_pomorskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "factory",
+    "t": "Cukrownia (1880)",
+    "o": "W 1880 roku uruchomiono w Starym Polu cukrownię z kapitałem 600 tysięcy marek. Jej zespół budynków jest dziś zabytkiem.",
+    "src": "https://pl.wikipedia.org/wiki/Stare_Pole_(województwo_pomorskie)",
+    "kat": "gospodarka"
+   },
+   {
+    "ic": "waves",
+    "t": "Wielka powódź (1888)",
+    "o": "Mimo melioracji Nogat często zalewał okolicę. Największe szkody wyrządziła powódź z 28 marca 1888 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Stare_Pole_(województwo_pomorskie)",
+    "kat": "historia"
+   }
+  ],
+  "2213052": [
+   {
+    "ic": "tree",
+    "t": "Drewniane osiedle tartaczne",
+    "o": "W międzywojniu zbudowano w Kaliskach osiedle tartaczne z 20 domów w całości z drewna.",
+    "src": "https://pl.wikipedia.org/wiki/Kaliska_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "house",
+    "t": "Chata kociewska (1885)",
+    "o": "W Piecach stoi kryta strzechą chata kociewska z 1885 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Kaliska_(gmina)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "books",
+    "t": "Izba pamięci Gulgowskiego",
+    "o": "W Iwicznie działa izba pamięci Izydora Gulgowskiego, twórcy pierwszego w Polsce skansenu we Wdzydzach Kiszewskich.",
+    "src": "https://pl.wikipedia.org/wiki/Kaliska_(gmina)",
+    "kat": "ludzie"
+   }
+  ],
+  "3025022": [
+   {
+    "ic": "church",
+    "t": "Wieś biskupów (1357)",
+    "o": "Krzykosy znane są od 1357 roku. Przez wieki były wsią należącą do biskupów poznańskich.",
+    "src": "https://pl.wikipedia.org/wiki/Krzykosy_(powiat_średzki)",
+    "kat": "historia"
+   },
+   {
+    "ic": "cross",
+    "t": "Kapliczka z baniastym hełmem (1813)",
+    "o": "Przy drodze stoi kapliczka z 1813 roku z baniastym hełmem i rzeźbą Chrystusa Frasobliwego.",
+    "src": "https://pl.wikipedia.org/wiki/Krzykosy_(powiat_średzki)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Wieś bez głównej ulicy",
+    "o": "Krzykosy to wielodrożnica: zabudowa rozkłada się chaotycznie przy kilku drogach, a gospodarstwa skupiają się wokół podwórzy.",
+    "src": "https://pl.wikipedia.org/wiki/Krzykosy_(powiat_średzki)",
+    "kat": "zabytki"
+   }
+  ],
+  "2203032": [
+   {
+    "ic": "castle-turret",
+    "t": "Drugi zamek po Malborku",
+    "o": "Zamek w Człuchowie był drugim co do wielkości zamkiem krzyżackim po Malborku, a pod względem zajmowanego terenu największym. W XIX wieku rozebrano go w większości na odbudowę miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Człuchów",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "crown",
+    "t": "Komtur Wallenrod (1377)",
+    "o": "W latach 1377–1382 komturem w Człuchowie był Konrad von Wallenrode, później wielki mistrz zakonu.",
+    "src": "https://pl.wikipedia.org/wiki/Człuchów",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "flame",
+    "t": "Ocalał zamek i dwa domy (1598)",
+    "o": "W 1598 roku pożar strawił całą zabudowę Człuchowa. Ocalały tylko zamek i dwa domy.",
+    "src": "https://pl.wikipedia.org/wiki/Człuchów",
+    "kat": "historia"
+   }
+  ],
+  "2605052": [
+   {
+    "ic": "sparkle",
+    "t": "Skąd ta nazwa",
+    "o": "Nazwa Ruda zdradza dawne wytapianie żelaza w prymitywnych dymarkach. W 1717 roku Ruda Wyszyńska była wsią z dymarką.",
+    "src": "https://pl.wikipedia.org/wiki/Ruda_Maleniecka",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Kaplica Jana Jakuba Gaya (1848)",
+    "o": "Neoromańską kaplicę św. Tadeusza przy dworze zbudowano w 1848 roku według projektu Jana Jakuba Gaya.",
+    "src": "https://pl.wikipedia.org/wiki/Ruda_Maleniecka",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "hammer",
+    "t": "Fryszerka nad stawem (1825)",
+    "o": "W 1825 roku przy stawie działały młyn z trzema kołami wodnymi, folusz, tartak i nowa fryszerka z dwoma piecami i dwoma młotami.",
+    "src": "https://pl.wikipedia.org/wiki/Ruda_Maleniecka",
+    "kat": "gospodarka"
+   }
+  ],
+  "2804022": [
+   {
+    "ic": "sparkle",
+    "t": "Bożki, Gutkowo, Godkowo (1948)",
+    "o": "Do 1945 roku wieś nazywała się Göttchendorf. Po wojnie przez chwilę nosiła nazwy Gutkowo i Bożki, a w 1948 roku dostała urzędową nazwę Godkowo.",
+    "src": "https://pl.wikipedia.org/wiki/Godkowo",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Zaginiony akt lokacyjny (1417)",
+    "o": "Akt lokacyjny wsi zaginął pewnie w czasie wojny 1409–1411, więc w 1417 roku komtur elbląski Heinrich Holt wystawił go ponownie.",
+    "src": "https://pl.wikipedia.org/wiki/Godkowo",
+    "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Zaraza (1709)",
+    "o": "W latach 1709–1711 wieś wyludniła się przez zarazę panującą w całych Prusach.",
+    "src": "https://pl.wikipedia.org/wiki/Godkowo",
+    "kat": "historia"
+   }
+  ],
+  "0617042": [
+   {
+    "ic": "book-open",
+    "t": "Ripczowice (1531)",
+    "o": "W XVI wieku wieś zapisywano jako Ripczowice. W 1531 roku dzieliło się ją między kilku właścicieli i działał w niej młyn.",
+    "src": "https://pl.wikipedia.org/wiki/Rybczewice_Drugie",
+    "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Gardzienice odeszły (1951)",
+    "o": "Do 1951 roku do gminy należały Gardzienice. 1 lipca 1951 roku włączono je do gminy Piaski.",
+    "src": "https://pl.wikipedia.org/wiki/Rybczewice_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "3009072": [
+   {
+    "ic": "stamp",
+    "t": "Miasto na wyspie (1362)",
+    "o": "18 lipca 1362 roku Koło lokowano na wyspie na Warcie. Miasto nie miało murów, tylko dwie bramy: Kaliską i Toruńską.",
+    "src": "https://pl.wikipedia.org/wiki/Koło_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "shield",
+    "t": "Narada wojenna Jagiełły (1433)",
+    "o": "W 1433 roku w Kole odbyła się narada, na której Władysław Jagiełło przeprowadził uchwałę o wojnie z Krzyżakami.",
+    "src": "https://pl.wikipedia.org/wiki/Koło_(miasto)",
+    "kat": "historia"
+   },
+   {
+    "ic": "palette",
+    "t": "Fajans od 1842 roku",
+    "o": "Pierwszą fabrykę fajansu w Kole założył w 1842 roku kupiec Józef Freudenreich. Ręcznie malowane naczynia powstają tu do dziś.",
+    "src": "https://pl.wikipedia.org/wiki/Koło_(miasto)",
+    "kat": "gospodarka"
+   }
+  ],
+  "3216042": [
+   {
+    "ic": "castle-turret",
+    "t": "Pałac z sześcioboczną wieżą (1920)",
+    "o": "W Rąbinie stoi eklektyczny pałac z 1920 roku z sześcioboczną wieżą, otoczony parkiem z połowy XIX wieku.",
+    "src": "https://pl.wikipedia.org/wiki/Rąbino",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Ruiny kościoła w Kłodzinie",
+    "o": "Wśród kościołów gminy są świątynie w Lipiu, Rzecinie i Starym Ludzicku, a w Kłodzinie zostały ruiny kościoła.",
+    "src": "https://pl.wikipedia.org/wiki/Rąbino_(gmina)",
+    "kat": "zabytki"
+   }
+  ],
+  "2007092": [
+   {
+    "ic": "heart",
+    "t": "Ucieczka za Pisę (1939)",
+    "o": "Jesienią 1939 roku rolnik Władysław Rosiński z córkami pomógł żydowskim rodzinom Ozdobów, Chmieli i Gibałków przedostać się za Pisę. Potomkowie ocalałych postawili we wsi pomnik ludności żydowskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Zbójna",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "book-open",
+    "t": "Zbóyna ruda (1827)",
+    "o": "W 1827 roku wieś zapisano jako Zbóyna ruda. Miała 22 domy i 337 mieszkańców.",
+    "src": "https://pl.wikipedia.org/wiki/Zbójna",
+    "kat": "historia"
+   }
+  ],
+  "3031062": [
+   {
+    "ic": "stamp",
+    "t": "Miasto na pół wieku (1579)",
+    "o": "W 1579 roku Tarnówka dostała prawa miejskie, a dokumenty z 1609 i 1631 roku wystawiała „Rada i Burmistrz miasta Tarnówki”. Od 1631 roku znów jest wsią.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnówka_(wieś_w_powiecie_złotowskim)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Szachulcowy kościół (1773)",
+    "o": "W Tarnówce zachował się szachulcowy kościół z 1773 roku z barokowym drewnianym ołtarzem z czasów budowy.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnówka_(wieś_w_powiecie_złotowskim)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "factory",
+    "t": "Fabryka tektury (1880)",
+    "o": "W 1880 roku zbudowano tu wytwórnię masy papierowej, a później fabrykę tektury.",
+    "src": "https://pl.wikipedia.org/wiki/Tarnówka_(wieś_w_powiecie_złotowskim)",
+    "kat": "gospodarka"
+   }
+  ],
+  "3022042": [
+   {
+    "ic": "church",
+    "t": "Kościół Alexisa Langera (1896)",
+    "o": "Neogotycki kościół św. Walentego zbudowano w latach 1896–1900 według planów wrocławskiego architekta Alexisa Langera.",
+    "src": "https://pl.wikipedia.org/wiki/Pakosław_(powiat_rawicki)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "shield",
+    "t": "Proces o zbroję (1443)",
+    "o": "W 1443 roku Maciej z Pakosława procesował się z Mikołajem z Górki o zbroję wartą 6 grzywien.",
+    "src": "https://pl.wikipedia.org/wiki/Pakosław_(powiat_rawicki)",
+    "kat": "historia"
+   },
+   {
+    "ic": "users-three",
+    "t": "Partnerka w Normandii",
+    "o": "Gmina Pakosław ma gminę siostrzaną we Francji: Moult-Chicheboville.",
+    "src": "https://pl.wikipedia.org/wiki/Pakosław_(gmina)",
+    "kat": "kultura"
+   }
+  ],
+  "3216022": [
+   {
+    "ic": "tree",
+    "t": "Skąd ta nazwa",
+    "o": "Nazwa Brzeżno pochodzi od przymiotnika brzozowy i oznacza miejsce porośnięte brzozami. Do 1993 roku wieś nazywała się Brzeźno.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeżno",
+    "kat": "historia"
+   },
+   {
+    "ic": "coins",
+    "t": "Żyto i słód z młyna (1318)",
+    "o": "Najstarsza wzmianka o wsi pochodzi z 1318 roku: szlachcic Rübben z Brzeźna zgodził się oddawać Świdwinowi rocznie 6 miarek żyta i 6 miarek słodu z młyna.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeżno",
+    "kat": "historia"
+   },
+   {
+    "ic": "flame",
+    "t": "Kościół spłonął (1812)",
+    "o": "3 października 1812 roku spłonął kościół w Brzeżnie. Nowy zbudowano dopiero w 1861 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Brzeżno",
+    "kat": "zabytki"
+   }
+  ],
+  "2013102": [
+   {
+    "ic": "mountains",
+    "t": "Skąd ta nazwa",
+    "o": "Nazwa Wysokie pochodzi od położenia osady na wysoczyźnie nad Brokiem, około 150 m n.p.m. W zaborze rosyjskim miasto nazywano Mazowieck.",
+    "src": "https://pl.wikipedia.org/wiki/Wysokie_Mazowieckie",
+    "kat": "historia"
+   },
+   {
+    "ic": "book-open",
+    "t": "Pierwsza wzmianka (1239)",
+    "o": "Osada Vysoke pojawia się w dokumencie z 1239 roku, przechowywanym dziś w Muzeum Diecezjalnym w Płocku.",
+    "src": "https://pl.wikipedia.org/wiki/Wysokie_Mazowieckie",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Prawa magdeburskie (1503)",
+    "o": "4 stycznia 1503 roku król Aleksander Jagiellończyk nadał w Wilnie Wysokiemu prawa magdeburskie.",
+    "src": "https://pl.wikipedia.org/wiki/Wysokie_Mazowieckie",
+    "kat": "historia"
+   }
+  ],
+  "1406032": [
+   {
+    "ic": "church",
+    "t": "Parafia z 1434 roku",
+    "o": "W 1434 roku Piotr Pilik Skulski, właściciel Drwalewa i Chynowa, założył parafię w Chynowie.",
+    "src": "https://pl.wikipedia.org/wiki/Chynów_(województwo_mazowieckie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "church",
+    "t": "Modrzewiowy kościół",
+    "o": "Drewniany kościół z modrzewia pochodzi z XVII wieku, a drewniana dzwonnica z 1867 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Chynów_(województwo_mazowieckie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "train",
+    "t": "Kolej do Krakowa (1934)",
+    "o": "Przez Chynów biegnie linia kolejowa Warszawa–Kraków, otwarta w latach 1933–1934.",
+    "src": "https://pl.wikipedia.org/wiki/Chynów_(województwo_mazowieckie)",
+    "kat": "transport"
+   }
+  ],
+  "3023062": [
+   {
+    "ic": "coins",
+    "t": "Mennica w Słupcy (1314)",
+    "o": "11 listopada 1314 roku Władysław Łokietek pozwolił Słupcy założyć mennicę i bić monetę.",
+    "src": "https://pl.wikipedia.org/wiki/Słupca",
+    "kat": "historia"
+   },
+   {
+    "ic": "mountains",
+    "t": "Szwedzki Kopiec",
+    "o": "Na Jeziorze Słupeckim zachowało się grodzisko kultury łużyckiej z lat 750–400 p.n.e., zwane Szwedzkim Kopcem. Od słupów, czyli wież strażniczych, mogła pochodzić nazwa miasta.",
+    "src": "https://pl.wikipedia.org/wiki/Słupca",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Mury z dwiema bramami (1375)",
+    "o": "W latach 1375–1382 Słupcę otoczono murami długości 1100 m z bramami Toruńską i Pyzderską. Rozebrano je w latach 1880–1887.",
+    "src": "https://pl.wikipedia.org/wiki/Słupca",
+    "kat": "zabytki"
+   }
+  ],
+  "3027082": [
+   {
+    "ic": "crown",
+    "t": "Najazd, który dał koronę Jadwidze (1383)",
+    "o": "W 1383 roku możni najechali Turek, dobra arcybiskupa Bodzęty, by odwieść go od poparcia Siemowita IV. Bodzęta przeszedł na stronę Andegawenów i w 1384 roku koronował Jadwigę.",
+    "src": "https://pl.wikipedia.org/wiki/Turek",
+    "kat": "historia"
+   },
+   {
+    "ic": "book-open",
+    "t": "Turcoviste (1136)",
+    "o": "Turek pojawia się po raz pierwszy w bulli gnieźnieńskiej z 1136 roku jako Turcoviste, posiadłość arcybiskupów gnieźnieńskich.",
+    "src": "https://pl.wikipedia.org/wiki/Turek",
+    "kat": "historia"
+   },
+   {
+    "ic": "lightning",
+    "t": "Elektrownia Adamów",
+    "o": "Elektrownia Adamów przy Turku dawała przez lata około 2% prądu w Polsce. Zakończyła pracę 1 stycznia 2018 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Turek",
+    "kat": "gospodarka"
+   }
+  ],
+  "2604172": [
+   {
+    "ic": "buildings",
+    "t": "Osiedle przy cementowni (1962)",
+    "o": "Osiedle w Nowinach zaczęto budować w 1962 roku dla pracowników powstającej obok cementowni. Do 2012 roku miejscowość nazywała się oficjalnie Osiedle Nowiny.",
+    "src": "https://pl.wikipedia.org/wiki/Nowiny_(powiat_kielecki)",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Nowa nazwa gminy (2021)",
+    "o": "Do końca 2020 roku gmina nazywała się Sitkówka-Nowiny. Od 1 stycznia 2021 roku nosi nazwę Nowiny.",
+    "src": "https://pl.wikipedia.org/wiki/Nowiny_(gmina)",
+    "kat": "historia"
+   }
+  ],
+  "3209033": [
+   {
+    "ic": "coins",
+    "t": "Własna moneta (1340)",
+    "o": "W 1340 roku Bobolice dostały prawa miejskie na prawie lubeckim, a z nimi prawo bicia monety i spławiania drewna do Karlina.",
+    "src": "https://pl.wikipedia.org/wiki/Bobolice",
+    "kat": "historia"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Twierdza biskupa (1339)",
+    "o": "27 lutego 1339 roku biskup kamieński Fryderyk von Eickstedt odkupił trzy czwarte miasta za 1850 grzywien srebra i chciał zrobić z Bobolic twierdzę.",
+    "src": "https://pl.wikipedia.org/wiki/Bobolice",
+    "kat": "historia"
+   },
+   {
+    "ic": "leaf",
+    "t": "Łąki Bobolickie",
+    "o": "Przy nieczynnym nasypie kolejowym rośnie chroniony pełnik europejski. Jego łąki objęto rezerwatem Łąki Bobolickie.",
+    "src": "https://pl.wikipedia.org/wiki/Bobolice",
+    "kat": "natura"
+   }
+  ],
+  "2008072": [
+   {
+    "ic": "leaf",
+    "t": "Skąd ta nazwa",
+    "o": "Nazwa Trzcianne pochodzi prawdopodobnie od trzcin, które rosły nad płynącą przez wieś rzeczką.",
+    "src": "https://pl.wikipedia.org/wiki/Trzcianne",
+    "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasteczko Trestini (1801)",
+    "o": "Trzcianne było miastem do 1801 roku. W 1909 roku Żydzi stanowili 98% mieszkańców, w jidysz miejscowość nazywano Trestini.",
+    "src": "https://pl.wikipedia.org/wiki/Trzcianne",
+    "kat": "historia"
+   }
+  ],
+  "1436042": [
+   {
+    "ic": "church",
+    "t": "Parafia z początków państwa",
+    "o": "Według kronik parafia w Tczowie istniała już w początkach państwa polskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Tczów",
+    "kat": "historia"
+   },
+   {
+    "ic": "cross",
+    "t": "Egzekucja przy szkole (1943)",
+    "o": "11 września 1943 roku Niemcy rozstrzelali przy szkole w Tczowie 31 osób. Rok później kazali odkopać i spalić ich ciała.",
+    "src": "https://pl.wikipedia.org/wiki/Tczów",
+    "kat": "historia"
+   }
+  ],
+  "2001022": [
+   {
+    "ic": "waves",
+    "t": "Śluzy Kanału Augustowskiego",
+    "o": "Przez gminę biegnie część Kanału Augustowskiego, pomnika historii, ze śluzami w Białobrzegach i Borkach.",
+    "src": "https://pl.wikipedia.org/wiki/Augustów_(gmina_wiejska)",
+    "kat": "transport"
+   },
+   {
+    "ic": "church",
+    "t": "Molenna w Gabowych Grądach (1948)",
+    "o": "W Gabowych Grądach stoi molenna staroobrzędowców z 1948 roku, wpisana do rejestru zabytków.",
+    "src": "https://pl.wikipedia.org/wiki/Augustów_(gmina_wiejska)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "shovel",
+    "t": "Obozowiska z epoki kamienia",
+    "o": "W gminie jest 214 stanowisk archeologicznych. Najcenniejsze to osady i obozowiska z epoki kamienia w Białobrzegach i Netcie.",
+    "src": "https://pl.wikipedia.org/wiki/Augustów_(gmina_wiejska)",
+    "kat": "historia"
+   }
+  ],
+  "2003052": [
+   {
+    "ic": "stamp",
+    "t": "Prawa miejskie (1440)",
+    "o": "Brańsk dostał prawa miejskie w 1440 roku i był miastem królewskim.",
+    "src": "https://pl.wikipedia.org/wiki/Brańsk",
+    "kat": "historia"
+   },
+   {
+    "ic": "bank",
+    "t": "Sejmiki ziemi bielskiej",
+    "o": "Od XVI do połowy XVIII wieku w Brańsku obradowały sejmiki ziemi bielskiej.",
+    "src": "https://pl.wikipedia.org/wiki/Brańsk",
+    "kat": "historia"
+   }
+  ],
+  "2817052": [
+   {
+    "ic": "binoculars",
+    "t": "Strażnica myśliwska (1553)",
+    "o": "Pierwsza wzmianka o Rozogach pochodzi z 1553 roku: na wzgórzu nad rzeką Rozogą stała strażnica myśliwska Rossocken.",
+    "src": "https://pl.wikipedia.org/wiki/Rozogi_(powiat_szczycieński)",
+    "kat": "historia"
+   },
+   {
+    "ic": "sun",
+    "t": "Zegar słoneczny na wieży (1719)",
+    "o": "W 1719 roku na wieży kościoła w Rozogach zamontowano zegar słoneczny.",
+    "src": "https://pl.wikipedia.org/wiki/Rozogi_(powiat_szczycieński)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasteczko Friedrichshof (1789)",
+    "o": "W 1789 roku król pruski podniósł Rozogi do rangi miasteczka i zmienił ich nazwę na Friedrichshof.",
+    "src": "https://pl.wikipedia.org/wiki/Rozogi_(powiat_szczycieński)",
+    "kat": "historia"
+   }
+  ],
+  "2613042": [
+   {
+    "ic": "waves",
+    "t": "Drewniany młyn wodny",
+    "o": "W Radkowie zachował się drewniany młyn wodny z początku XX wieku, a także zespół pałacowy z drugiej połowy XIX wieku z parkiem.",
+    "src": "https://pl.wikipedia.org/wiki/Radków_(województwo_świętokrzyskie)",
+    "kat": "zabytki"
+   }
+  ],
+  "2814082": [
+   {
+    "ic": "stamp",
+    "t": "Lokacja biskupia (1359)",
+    "o": "11 czerwca 1359 roku biskup warmiński Jan Stryprock lokował Kolno na prawie chełmińskim.",
+    "src": "https://pl.wikipedia.org/wiki/Kolno_(województwo_warmińsko-mazurskie)",
+    "kat": "historia"
+   },
+   {
+    "ic": "house",
+    "t": "Karczma od Kromera (1580)",
+    "o": "W 1580 roku biskup Marcin Kromer sprzedał w Kolnie parcelę z karczmą zrujnowaną od niepamiętnych czasów. Nowy karczmarz dostał dwa lata wolnizny na odbudowę.",
+    "src": "https://pl.wikipedia.org/wiki/Kolno_(województwo_warmińsko-mazurskie)",
+    "kat": "historia"
+   }
+  ],
+  "1403052": [
+   {
+    "ic": "house",
+    "t": "Spichlerz w herbie",
+    "o": "W zespole dworskim w Górznie stoi unikatowy XVIII-wieczny spichlerz z dwukondygnacyjnym podcieniem. Jego wizerunek trafił do herbu gminy.",
+    "src": "https://pl.wikipedia.org/wiki/Górzno_(województwo_mazowieckie)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Barokowy kościół (1787)",
+    "o": "Barokowy kościół św. Jana Chrzciciela zbudowano w 1787 roku i przebudowano w latach 1919–1920. Przy wsi jest grodzisko wczesnośredniowieczne.",
+    "src": "https://pl.wikipedia.org/wiki/Górzno_(województwo_mazowieckie)",
+    "kat": "zabytki"
+   }
+  ],
+  "1419112": [
+   {
+    "ic": "church",
+    "t": "Kościół Szpilowskiego (1791)",
+    "o": "Klasycystyczny kościół św. Marcina w Słubicach zbudowano w 1791 roku według projektu Hilarego Szpilowskiego.",
+    "src": "https://pl.wikipedia.org/wiki/Słubice_(wieś)",
+    "kat": "zabytki"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Naloty we wrześniu 1939",
+    "o": "We wrześniu 1939 roku Słubice bombardowało niemieckie lotnictwo. Na cmentarzu parafialnym są mogiły cywilów i polskich żołnierzy.",
+    "src": "https://pl.wikipedia.org/wiki/Słubice_(wieś)",
+    "kat": "historia"
    }
   ]
  }
