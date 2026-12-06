@@ -1171,7 +1171,10 @@ button.key-tile:hover{box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 26px rgba(20,3
 
 /* Prezentacja gminy: wyraźny kafelek w karcie gminy (2026-12) */
 .pz-promo{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 8px;padding:12px 14px;border:0;border-radius:16px;cursor:pointer;text-align:left;font:inherit;color:#fff;
-  background:linear-gradient(135deg,#c92a2a 0%,#e8590c 55%,#f59f00 100%);box-shadow:0 6px 18px rgba(201,42,42,.25)}
+  background:linear-gradient(135deg,#0a5fd1 0%,#087cfc 60%,#4dabf7 100%);box-shadow:0 6px 18px rgba(8,124,252,.22)}
 .pz-promo:hover{filter:brightness(1.05)}.pz-promo:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
 .pz-promo b{display:block;font-size:15.5px;line-height:1.25}.pz-promo small{display:block;font-size:12.5px;opacity:.92;margin-top:2px}
 .pz-promo-ic{flex:none;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center}.pz-promo-ic .ic{width:22px;height:22px}
+
+/* Komunikacja publiczna ukryta (wersja zarchiwizowana w tagu archiwum-komunikacja-2026-12-06); ?komunikacja=1 ją przywraca */
+body:not(.komunikacja-on) [data-open-transit]{display:none!important}

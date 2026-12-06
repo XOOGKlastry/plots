@@ -1,8 +1,10 @@
 /* Prezentacja gminy: opowieść o gminie na mapie w rozdziałach. Przed startem wczytuje wszystkie dane i kafle (pasek
    postępu), więc rozdziały nie czekają na sieć, a rozdział bez danych od razu znika z listy. Rozdziały: gmina (powiat,
-   województwo, sąsiedzi, miejscowości), w skrócie (ciekawostki i 10 lat zmian), ludzie (gęstość w równej siatce
-   sześciokątów), pokolenia (piramida i prognoza), dojazdy, struktura terenu, drogi i kolej z przystankami, inwestycje,
-   usługi, ceny mieszkań, przyroda, historia, sieć energetyczna, OZE, ciekawostki, enklawy, zagrożenia, finał.
+   województwo, sąsiedzi, miejscowości), czym się wyróżnia (wskaźniki z czołówki i końca Polski), zdjęcia, czy wiesz, że…,
+   10 lat zmian, ludzie (gęstość w równej siatce sześciokątów), pokolenia (piramida i prognoza), dojazdy, struktura terenu,
+   drogi i kolej z przystankami, inwestycje, usługi, przyroda, historia, sieć energetyczna, OZE, ciekawostki, enklawy,
+   zagrożenia, finał (po nim prezentacja sama się zamyka). Zdjęcia, ciekawostki i wskaźniki to osobne kroki: strzałka,
+   przycisk albo stuknięcie przechodzi do następnego kroku, a po ostatnim do kolejnego rozdziału.
    Herb i nazwa gminy są stale w górnym pasku, ekran telefonu nie gaśnie (Wake Lock).
    Tryb wyłączny jak Struktura: zamyka inne moduły, chowa panele, po zakończeniu przywraca włączone warstwy.
    Sterowanie jak w relacjach: stuknięcie w prawą część ekranu to dalej, w lewą to wstecz, przytrzymanie wstrzymuje.
@@ -88,14 +90,16 @@
 .pz-oz>i.hid{opacity:0;transform:scale(.3) translateY(6px)}.pz-oz>i.dim{opacity:.35;transform:scale(.8)}.pz-oz svg{display:block;overflow:visible}
 .pz-oz b{position:absolute;top:-5px;right:-7px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#1c1c1e;color:#fff;font:700 10.5px/17px -apple-system,system-ui,sans-serif;text-align:center;border:1.5px solid #fff}
 .pz-chip .pz-mini{display:inline-flex;width:18px;height:22px}.pz-chip .pz-mini svg{width:18px;height:22px}
-.pz-ph{position:fixed;z-index:57;left:12px;right:12px;top:calc(72px + env(safe-area-inset-top));border-radius:20px;overflow:hidden;background:#e9ecef;box-shadow:0 14px 40px rgba(16,24,40,.22);opacity:0;transform:scale(.96);transition:opacity .5s,transform .5s cubic-bezier(.2,1.2,.3,1)}
-.pz-ph.on{opacity:1;transform:none}.pz-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s;transform-origin:50% 50%}
-.pz-ph img.on{opacity:1;animation:pzKb 7s ease-out both}@keyframes pzKb{from{transform:scale(1.12) translate(1.5%,1%)}to{transform:scale(1)}}
+.pz-ph{position:fixed;z-index:57;left:12px;top:82px;width:200px;height:150px;border-radius:20px;overflow:hidden;background:#e9ecef;box-shadow:0 14px 40px rgba(16,24,40,.22);opacity:0;transform:scale(.96);transition:opacity .5s,transform .5s cubic-bezier(.2,1.2,.3,1),left .5s cubic-bezier(.2,.9,.3,1),top .5s cubic-bezier(.2,.9,.3,1),width .5s cubic-bezier(.2,.9,.3,1),height .5s cubic-bezier(.2,.9,.3,1)}
+.pz-ph.on{opacity:1;transform:none}.pz-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s;transform-origin:50% 50%}
+.pz-ph img.on{opacity:1;animation:pzKb 7s ease-out both}@keyframes pzKb{from{transform:scale(1.03)}to{transform:scale(1)}}
 .pz-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.62));color:#fff;font:500 11px/1.3 -apple-system,system-ui,sans-serif}
 .pz-ph figcaption b{display:block;font-size:14px;font-weight:700;margin-bottom:2px}
-@media(min-width:900px){.pz-ph{left:440px;right:40px;top:70px;bottom:40px}}
 @media(prefers-reduced-motion:reduce){.pz-ph img.on{animation:none}}
 .pz-x.pz-sh{padding:7px 10px}
+.pz-strip{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#eff3ff,#bdd7e7,#6baed6,#3182bd,#08519c);margin:12px 6px 4px}
+.pz-strip i{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#e03131;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);box-sizing:border-box}
+.pz-strip s{position:absolute;top:-4px;bottom:-4px;border-left:2px solid #1c1c1e}.pz-strip-l{display:flex;justify-content:space-between;font-size:11px;color:#8e8e93;margin:0 2px}
 .pz-top{flex-direction:column;align-items:stretch;gap:7px;padding-bottom:12px}
 .pz-r1{display:flex;align-items:center;gap:8px}
 .pz-id{flex:1;min-width:0;display:flex;align-items:center;gap:8px;pointer-events:none}
@@ -131,8 +135,11 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   const SVG = {
     wind: (c, speed) => badge(c, `<path d="M16.1 16h1.8l.8 13.5h-3.4z" fill="${c}"/><g>${blade(c)}<g transform="rotate(120 17 15.5)">${blade(c)}</g><g transform="rotate(240 17 15.5)">${blade(c)}</g>` +
       (speed ? anim(`<animateTransform attributeName="transform" type="rotate" from="0 17 15.5" to="360 17 15.5" dur="${speed}s" repeatCount="indefinite"/>`) : "") + `</g><circle cx="17" cy="15.5" r="1.9" fill="#fff" stroke="${c}" stroke-width="1.4"/>`, !speed),
-    pv: () => badge("#f08c00", `<circle cx="24.5" cy="8.8" r="3" fill="#ffd43b">${anim('<animate attributeName="r" values="2.6;3.4;2.6" dur="2.4s" repeatCount="indefinite"/>')}</circle><path d="M6.5 24.5 10 12.5h15l-3.5 12z" fill="#1c4f8c"/><path d="M8.2 18.5h15.2M15 12.5l-2.4 12M20 12.5l-2.8 12" stroke="#8fb8e8" stroke-width=".9"/>` +
-      `<path d="M10 12.5h3l-3.5 12h-3z" fill="#fff" opacity="0">${anim('<animate attributeName="opacity" values="0;0;.75;0" keyTimes="0;.55;.75;1" dur="2.4s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;12 0;15 0" keyTimes="0;.55;.85;1" dur="2.4s" repeatCount="indefinite"/>')}</path><path d="M14 24.5v3.5M19 24.5v3.5" stroke="#495057" stroke-width="1.4"/>`),
+    pv: () => badge("#f59f00", `<defs><linearGradient id="pzPvG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82e0"/><stop offset="1" stop-color="#0f3470"/></linearGradient></defs>` +
+      `<circle cx="24.3" cy="8.4" r="4.6" fill="#ffe066" opacity=".45"/><circle cx="24.3" cy="8.4" r="2.8" fill="#fab005">${anim('<animate attributeName="r" values="2.5;3.2;2.5" dur="2.4s" repeatCount="indefinite"/>')}</circle>` +
+      `<path d="M10.5 24.6v3.4M22 24.6v3.4" stroke="#495057" stroke-width="1.6" stroke-linecap="round"/><path d="M5.2 24.8 9.6 12.6h17.6l-3.3 12.2z" fill="url(#pzPvG)" stroke="#0b2a5b" stroke-width=".9" stroke-linejoin="round"/>` +
+      `<path d="M7.4 18.7h18.2M14 12.6l-3.3 12.2M18.4 12.6l-2.9 12.2M22.8 12.6l-2.6 12.2" stroke="#9cc3ff" stroke-width=".75"/>` +
+      `<path d="M9.6 12.6h3l-4.4 12.2h-3z" fill="#fff" opacity="0">${anim('<animate attributeName="opacity" values="0;0;.7;0" keyTimes="0;.55;.75;1" dur="2.4s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;13 0;16 0" keyTimes="0;.55;.85;1" dur="2.4s" repeatCount="indefinite"/>')}</path>`),
     bio: () => badge("#2f9e44", `<path d="M6 26v-5.5a6 6 0 0 1 12 0V26z" fill="#2f9e44"/><path d="M16 26v-4a5 5 0 0 1 10 0v4z" fill="#69db7c" stroke="#fff" stroke-width="1"/><path d="M5 26.2h23" stroke="#495057" stroke-width="1.6" stroke-linecap="round"/>` +
       [[12, 1.6, 0], [21, 1.3, 1.1]].map(([x, r, d]) => `<circle cx="${x}" cy="13" r="${r}" fill="#40c057" opacity="${calm ? .8 : 0}">${anim(`<animate attributeName="cy" values="14;6" dur="2.2s" begin="${d}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="2.2s" begin="${d}s" repeatCount="indefinite"/>`)}</circle>`).join("")),
     hydro: () => badge("#0c8599", `<path d="M9 8h16v10H9z" fill="#0c8599"/><path d="M18.5 9.5l-3.5 4.5h2.8l-1.6 3.5 4.3-5h-2.7l1.7-3z" fill="#fff"/><g>${anim('<animateTransform attributeName="transform" type="translate" values="0 0;-4 0;0 0" dur="1.8s" repeatCount="indefinite"/>')}<path d="M5 23q3-3 6 0t6 0 6 0 6 0 6 0" fill="none" stroke="#1c7ed6" stroke-width="2.2" stroke-linecap="round"/></g>`)
@@ -143,6 +150,9 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   /* Łączy punkty bliższe niż px pikseli przy danym zoomie (żeby ikony na siebie nie nachodziły). */
   function groupPts(pts, zoom, px = 30, w = () => 1) { const mpp = 78271.5 * Math.cos(G.center[1] * Math.PI / 180) / Math.pow(2, zoom) / 1000, lim = px * mpp, out = [];
     for (const p of pts) { const g = out.find(o => km(o.c, p.c) < lim); if (g) g.n += w(p); else out.push({ c: p.c, n: w(p) }); } return out; }
+
+  const GPZ_SVG = (px = 96) => `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 96 96"><rect x="4" y="14" width="78" height="78" rx="22" fill="#c92a2a" stroke="#fff" stroke-width="6"/><circle cx="33" cy="53" r="15" fill="none" stroke="#fff" stroke-width="6"/><circle cx="53" cy="53" r="15" fill="none" stroke="#fff" stroke-width="6"/><circle cx="74" cy="22" r="18" fill="#ffd43b" stroke="#fff" stroke-width="5"/><path d="M78 9 66 25h8l-4 13 12-17h-8z" fill="#c92a2a"/></svg>`;
+  const svgImg = svg => { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); return im.decode().then(() => im, () => null); };
 
   /* ---------- geometria ---------- */
   let G = null; // { k, n, g (wiersz gminy), polys, bbox, center, diag (m) }
@@ -210,8 +220,8 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
 
   /* ---------- karta, plansze i sterowanie ---------- */
   const INTRO = 800;
-  let hid = [], ui = null, scenes = [], cur = -1, t = 0, dur = 1, steps = [], paused = false, held = false, loading = false, raf = 0, last = 0, token = 0, saved = [], ended = false, off = 0;
-  const ctlHtml = () => `<button type="button" data-pz="prev" aria-label="Poprzedni rozdział">${ic("caret-left")}</button><button type="button" data-pz="play" aria-label="${paused ? "Odtwarzaj" : "Wstrzymaj"}">${ic(paused ? "play" : "pause")}</button><button type="button" data-pz="next" aria-label="Następny rozdział">${ic("caret-right")}</button>`;
+  let hid = [], ui = null, scenes = [], cur = -1, t = 0, dur = 1, steps = [], subs = [], endTimer = 0, paused = false, held = false, loading = false, raf = 0, last = 0, token = 0, saved = [], ended = false, off = 0;
+  const ctlHtml = () => `<button type="button" data-pz="prev" aria-label="Wstecz">${ic("caret-left")}</button><button type="button" data-pz="play" aria-label="${paused ? "Odtwarzaj" : "Wstrzymaj"}">${ic(paused ? "play" : "pause")}</button><button type="button" data-pz="next" aria-label="Dalej">${ic("caret-right")}</button>`;
   function shell() {
     ui?.root.forEach(e => e.remove());
     const top = document.createElement("div"); top.className = "pz-top"; top.innerHTML = `<div class="pz-bars"></div><div class="pz-r1"><div class="pz-id"></div><button type="button" class="pz-x pz-sh" aria-label="Udostępnij prezentację">${ic("share-network")}</button><button type="button" class="pz-x pz-end">${ic("x")}Zakończ</button></div>`;
@@ -224,14 +234,14 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     ui = { root: [top, tap, intro, card], top, tap, intro, card, bars: top.querySelector(".pz-bars"), q: s => card.querySelector(s) };
     top.querySelector(".pz-end").onclick = () => close(); top.querySelector(".pz-sh").onclick = () => share();
     card.querySelector(".pz-ctl").onclick = e => { const b = e.target.closest("[data-pz]"); if (!b) return; const a = b.dataset.pz;
-      if (a === "prev") { setPaused(false); go(cur - 1, -1); } else if (a === "next") { setPaused(false); go(cur + 1, 1); } else if (a === "play") { if (ended) restart(); else setPaused(!paused); }
+      if (a === "prev") nav(-1); else if (a === "next") nav(1); else if (a === "play") { if (ended) restart(); else setPaused(!paused); }
       else if (a === "again") restart(); else if (a === "end") close(); else if (a === "share") share(); else if (a === "struct") { close(); setTimeout(() => window.Struktura?.open?.(), 350); } };
     // stuknięcie: lewa część wstecz, reszta dalej; przytrzymanie wstrzymuje
     let down = 0, hold = 0;
     tap.addEventListener("pointerdown", e => { down = performance.now(); hold = setTimeout(() => { held = true; ui.top.classList.add("pz-paused"); }, 230); e.preventDefault(); });
     const up = e => { clearTimeout(hold); const wasHeld = held; held = false; ui.top.classList.toggle("pz-paused", paused);
       if (!down) return; down = 0; if (wasHeld) return; if (e.type === "pointercancel") return;
-      if (ended || !scenes.length) return; setPaused(false); if (e.clientX < innerWidth * .3) go(cur - 1, -1); else go(cur + 1, 1); };
+      if (ended || !scenes.length) return; nav(e.clientX < innerWidth * .3 ? -1 : 1); };
     tap.addEventListener("pointerup", up); tap.addEventListener("pointercancel", up);
     tap.addEventListener("wheel", e => e.preventDefault(), { passive: false });
   }
@@ -266,6 +276,19 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   const bigNow = (v, unit, dec = 0) => { if (!ui) return; const b = ui.q(".pz-big b"); ui.q(".pz-big small").textContent = unit || ""; if (typeof v === "number") count(b, v, dec, 700); else { b.dataset.n = ""; b.textContent = v ?? ""; } };
   const at = (ms, fn) => { steps.push({ at: Math.max(0, (calm ? Math.min(ms, 50) : ms) + off), fn }); steps.sort((a, b) => a.at - b.at); };
   const setDur = ms => { dur = Math.max(dur, (calm ? Math.max(4000, ms * .8) : ms) + off); };
+  /* Kroki wewnątrz rozdziału (kolejne zdjęcia, ciekawostki, wskaźniki): strzałki i stuknięcia przechodzą po nich jak po rozdziałach.
+     Czas kroków nie jest skracany przy „ogranicz ruch”, bo każdy krok trzeba przeczytać. */
+  const subAt = (ms, fn) => { const a = ms + off; subs.push(a); steps.push({ at: a, fn }); steps.sort((x, y) => x.at - y.at); };
+  const subDur = ms => { dur = Math.max(dur, ms + off); };
+  function seek(ms) { t = ms; while (steps.length && steps[0].at <= t) { const s = steps.shift(); try { s.fn(); } catch (e) { console.warn("Prezentacja:", e); } } barFill(); }
+  function nav(dir) { if (!scenes.length || !ui) return; setPaused(false);
+    if (dir > 0) { const n = subs.find(x => x > t + 40); if (n != null && !loading) seek(n); else go(cur + 1, 1); return; }
+    let i = -1; subs.forEach((x, j) => { if (x <= t + 40) i = j; });
+    if (i > 0 && !loading) go(cur, -1, i - 1); else go(cur - 1, -1); }
+  /* Po zakończeniu prezentacja sama się zamyka (odliczanie na przycisku), chyba że ktoś ją wstrzyma albo wybierze inną akcję. */
+  function autoEnd() { clearInterval(endTimer); let n = 6; const tick = () => { if (!ui || !ended || paused) { clearInterval(endTimer); return; }
+      const b = ui.card.querySelector("[data-pz=end]"); if (b) b.textContent = `Zakończ (${n})`; if (n-- <= 0) { clearInterval(endTimer); close(); } };
+    tick(); endTimer = setInterval(tick, 1000); }
 
   function loop(now) {
     raf = requestAnimationFrame(loop);
@@ -274,13 +297,13 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     t += dt;
     while (steps.length && steps[0].at <= t) { const s = steps.shift(); try { s.fn(); } catch (e) { console.warn("Prezentacja:", e); } }
     barFill();
-    if (t >= dur) { if (cur >= scenes.length - 1) { ended = true; barFill(); } else go(cur + 1, 1); }
+    if (t >= dur) { if (cur >= scenes.length - 1) { ended = true; barFill(); autoEnd(); } else go(cur + 1, 1); }
   }
   const SCENE_RASTERS = ["pow", "osuw", "egms", "gorn"];
-  async function go(i, dir = 1) {
+  async function go(i, dir = 1, sub = null) {
     if (i < 0) i = 0; if (i >= scenes.length) return;
-    const my = ++token; clear("scene"); steps = []; t = 0; ended = false; cur = i; barFill();
-    const s = scenes[i]; off = calm ? 0 : INTRO; dur = 0; setDur(s.dur);
+    const my = ++token; clear("scene"); steps = []; subs = []; t = 0; ended = false; clearInterval(endTimer); cur = i; barFill();
+    const s = scenes[i]; off = calm || sub != null ? 0 : INTRO; dur = 0; setDur(s.dur);
     if (s !== S.gmina) { lineFull(); mask(.86); }
     paint("pz-veil", "fill-opacity", .38); paint("pz-line-glow", "line-opacity", .22);
     const nb = s === S.gmina || s === S.skrot ? 1 : 0; paint("pz-nb", "line-opacity", .7 * nb); paint("pz-nb-t", "text-opacity", nb); paint("pz-place", "text-opacity", nb);
@@ -293,6 +316,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     try { await s.play(s.d); } catch (e) { console.warn("Prezentacja:", s.key, e); }
     if (my !== token) return;
     loading = false;
+    if (sub != null && subs[sub] != null) seek(subs[sub]);
   }
   function restart() { ended = false; setPaused(false); mask(.86); go(0, 1); }
   function mask(op) { paint("pz-mask", "fill-opacity", op); }
@@ -333,9 +357,9 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   /* Zmiany 2015–2025 (data/zmiany): mieszkańcy zawsze, do tego trzy wskaźniki, w których gmina najbardziej odstaje od innych. */
   const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + nf(Math.abs(v), Math.abs(v) < 10 ? 1 : 0);
   const fmtCh = (m, v) => m.kind === "rel" ? sgn(v) + "%" : m.kind === "pp" ? sgn(v) + " pp" : sgn(v) + (m.unit ? " " + m.unit : "");
-  S.skrot = { key: "skrot", label: "W skrócie", sub: "Czym się wyróżnia i jak się zmieniła", icon: "sparkle", color: "#7048e8", dur: 12500, async prep() {
+  S.skrot = { key: "skrot", label: "10 lat zmian", sub: "Jak się zmieniła gmina", icon: "trend-up", color: "#7048e8", dur: 12500, async prep() {
     const w = G.k.slice(0, 2), [zm, pr, fk] = await Promise.all([cached(`data/zmiany/${w}.json`), cached(`data/profil/${w}.json`), cached("data/gmina-fakty.json")]);
-    const z = zm?.g?.[G.k]?.z || {}, meta = zm?.meta || [], lud = pr?.gminy?.[G.k]?.lud, facts = (fk?.gminy?.[G.k] || []).filter(f => f.t && f.o).slice(0, 2);
+    const z = zm?.g?.[G.k]?.z || {}, meta = zm?.meta || [], lud = pr?.gminy?.[G.k]?.lud, facts = []; void fk;
     const ch = meta.filter(m => Array.isArray(z[m.key]) && z[m.key][0] != null && z[m.key][0] !== 0).map(m => ({ m, v: z[m.key][0], r: z[m.key][1], ex: Math.min(z[m.key][1], m.n - z[m.key][1]) / m.n }));
     const pop = ch.find(c => c.m.key === "ludnosc"), rest = ch.filter(c => c !== pop).sort((a, b) => a.ex - b.ex).slice(0, app.isMobile() ? 2 : 3);
     if (!facts.length && !pop && !rest.length) return false;
@@ -364,28 +388,101 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   /* Zdjęcia gminy z Wikimedia Commons: wczytane przed startem, przenikanie z lekkim najazdem, autor i licencja na zdjęciu. */
   const imgOk = u => new Promise(r => { const im = new Image(); im.referrerPolicy = "no-referrer"; const t = setTimeout(() => r(null), 8000); im.onload = () => { clearTimeout(t); r(im); }; im.onerror = () => { clearTimeout(t); r(null); }; im.src = u; });
   const photoTitle = f => { const s = String(f || "").replace(/\.[a-z]{3,4}$/i, "").replace(/_/g, " ").trim(); return /^(dsc|img|p\d|dscn|\d)/i.test(s) || s.length < 4 ? "" : s; };
+  /* Ramka zdjęcia o proporcjach zdjęcia, wpisana w wolne miejsce nad kartą (telefon) albo obok karty (komputer): całe zdjęcie widać bez przycinania. */
+  const auth = a => /machine-readable|^$/i.test(a || "") ? "autor z Wikimedia Commons" : a;
+  function photoBox(items) {
+    const fig = document.createElement("figure"); fig.className = "pz-ph"; fig.style.margin = "0";
+    fig.innerHTML = items.map(x => x ? `<img alt="" referrerpolicy="no-referrer" src="${esc(x.t)}">` : `<img alt="" hidden>`).join("") + "<figcaption></figcaption>";
+    document.body.append(fig); owned.scene.stop.push(() => { fig.classList.remove("on"); setTimeout(() => fig.remove(), 500); });
+    const imgs = [...fig.querySelectorAll("img")], cap = fig.querySelector("figcaption");
+    const place = r => { const m = app.isMobile(), L = m ? 12 : 450, R = m ? 12 : 40, T = m ? 84 : 76, B = m ? (ui?.card.offsetHeight || innerHeight * .3) + 24 : 40;
+      const aw = innerWidth - L - R, ah = Math.max(150, innerHeight - T - B); let w = aw, h = aw / r; if (h > ah) { h = ah; w = ah * r; }
+      Object.assign(fig.style, { left: L + (aw - w) / 2 + "px", top: T + (ah - h) / (m ? 2 : 3) + "px", width: Math.round(w) + "px", height: Math.round(h) + "px" }); };
+    let curI = -1; const ratio = i => items[i]?.r || (imgs[i].naturalWidth && imgs[i].naturalWidth / imgs[i].naturalHeight) || 1.5;
+    addEventListener("resize", () => curI >= 0 && items[curI] && place(ratio(curI)));
+    return { show(i, html) { curI = i; const x = items[i]; fig.classList.toggle("on", !!x); imgs.forEach((im, j) => im.classList.toggle("on", j === i)); if (!x) return;
+      place(ratio(i)); cap.innerHTML = html; } };
+  }
   S.zdjecia = { key: "zdjecia", label: "W obiektywie", sub: "Zdjęcia z gminy", icon: "camera", color: "#0b7285", dur: 15000, async prep() {
     const fo = await cached(`data/foto/${G.k.slice(0, 2)}.json`);
-    const list = (fo?.gminy?.[G.k] || []).filter(x => x.t && /\.jpe?g$/i.test(x.f || "") && !/fotopolska/i.test(JSON.stringify(x)) && !/\b(COA|herb|mapa?|locator|location)\b/i.test(x.f) && (x.r || 1.3) >= 1.1);
-    // na początek widoki, rynki, zabytki i przyroda; cmentarze, bramy, wnętrza i budynki urzędów na koniec
+    const all = (fo?.gminy?.[G.k] || []).filter(x => x.t && /\.jpe?g$/i.test(x.f || "") && !/fotopolska/i.test(JSON.stringify(x)) && !/\b(COA|herb|mapa?|locator|location)\b/i.test(x.f));
+    // pierwsze zdjęcie zawsze to samo co w karcie gminy (najlepsze w galerii), potem widoki, rynki, zabytki i przyroda; cmentarze, bramy, wnętrza i urzędy na koniec
     const weak = x => /cmentarz|cemetery|brama|nagrob|gr[oó]b|wn[eę]trz|interior|o[lł]tarz|tablic|plebani|urz[aą]d|szko[lł]|przychodni|kapliczk|krzy[zż]/i.test(x.f);
-    list.sort((a, b) => weak(a) - weak(b)); list.splice(8);
-    const ims = (await Promise.all(list.map(async x => (await imgOk(x.t)) ? x : null))).filter(Boolean).slice(0, 6);
+    const rest = all.slice(1).filter(x => (x.r || 1.3) >= .7).sort((a, b) => weak(a) - weak(b)), list = [all[0], ...rest].filter(Boolean).slice(0, 10);
+    const ims = (await Promise.all(list.map(async x => { const im = await imgOk(x.t); return im ? { ...x, r: x.r || im.naturalWidth / im.naturalHeight } : null; }))).filter(Boolean).slice(0, 8);
     return ims.length >= 2 ? { ims } : false;
   }, async play({ ims }) {
     ease(camFor(gBounds(), { pitch: 20, bearing: 0, dz: -.2 }), 1200); mask(.86);
-    const fig = document.createElement("figure"); fig.className = "pz-ph"; fig.style.margin = "0";
-    fig.innerHTML = ims.map(x => `<img alt="" referrerpolicy="no-referrer" src="${esc(x.t)}">`).join("") + "<figcaption></figcaption>";
-    document.body.append(fig); owned.scene.stop.push(() => { fig.classList.remove("on"); setTimeout(() => fig.remove(), 500); });
-    const fit = () => { if (!app.isMobile() || !ui) return; const top = 72 + 10, bottom = (ui.card.offsetHeight || innerHeight * .3) + 26; fig.style.height = Math.max(160, innerHeight - top - bottom) + "px"; };
-    card({ title: "Gmina w obiektywie", big: null, text: "Zdjęcia z gminy wykonane i udostępnione przez autorów Wikimedia Commons.", src: "Wikimedia Commons (licencje CC, autorzy podani na zdjęciach)" });
-    const per = 2400, imgs = [...fig.querySelectorAll("img")], cap = fig.querySelector("figcaption");
-    const auth = a => /machine-readable|^$/i.test(a || "") ? "autor z Wikimedia Commons" : a;
-    ims.forEach((x, i) => at(i * per, () => { fit(); fig.classList.add("on"); imgs.forEach((im, j) => im.classList.toggle("on", j === i));
-      const tt = photoTitle(x.f); cap.innerHTML = `${tt ? `<b>${esc(tt)}</b>` : ""}fot. ${esc(auth(x.a))}, ${esc(x.l || "")}`;
-      if (ui) { ui.q(".pz-n").textContent = `${cur + 1}/${scenes.length} · ${i + 1}/${ims.length}`; } }));
-    at(150, fit);
-    dur = 0; setDur(ims.length * per + 900);
+    card({ title: "Gmina w obiektywie", big: null, text: "Zdjęcia z gminy wykonane i udostępnione przez autorów Wikimedia Commons. Strzałkami albo stuknięciem przechodzisz do następnego i poprzedniego zdjęcia.", src: "Wikimedia Commons (licencje CC, autorzy podani na zdjęciach)" });
+    const box = photoBox(ims), per = 3400;
+    ims.forEach((x, i) => subAt(i * per, () => { const tt = photoTitle(x.f);
+      box.show(i, `${tt ? `<b>${esc(tt)}</b>` : ""}fot. ${esc(auth(x.a))}, ${esc(x.l || "")}`);
+      if (ui) ui.q(".pz-n").textContent = `${cur + 1}/${scenes.length} · zdjęcie ${i + 1}/${ims.length}`; }));
+    dur = 0; subDur(ims.length * per + 400);
+  } };
+
+  /* Czym gmina wyróżnia się w Polsce: wskaźniki trybu „Polska”, w których jest wśród kilku procent gmin o najwyższej albo najniższej
+     wartości (pomijane liczby bezwzględne, wybory, dane powiatowe i wskaźniki o tej samej treści). Każdy wskaźnik to osobny krok:
+     gmina i sąsiedzi w kolorach klas krajowych (po 20% gmin), wartość przy każdej gminie, pasek z miejscem gminy w Polsce. */
+  const WY_ABS = /^(szt\.|osoba|os\.|osób|ob\.|gosp\.|MWh|km|ha|m³|kg|GJ|mln zł|msc\.|miejsc|wol\.|MW|kWh|m²|zł)$/;
+  const WY_REL = /%|na \d|na mieszk|na jedn|na 1 |na km|udział|odsetek|średni|mediana|gęstość|wskaźnik|współczynnik|przeciętn|indeks|saldo|kobiety na|mieszkańcy na/i;
+  const WY_GEN = new Set(["udzia", "powie", "gminy", "gmina", "miesz", "liczb", "wsrod", "osoby", "lacze", "ogole", "ludno", "domow", "zglos"]);
+  const RAMP = ["#eff3ff", "#bdd7e7", "#6baed6", "#3182bd", "#08519c"];
+  S.wyroznia = { key: "wyroznia", label: "Czym się wyróżnia", sub: "Gdzie gmina jest w czołówce albo na końcu Polski", icon: "medal", color: "#1971c2", dur: 20000, async prep() {
+    const SM = window.StatsMap; if (!SM?.ready) return false;
+    try { await SM.ready(); } catch { return false; }
+    const out = [];
+    for (const d of SM.defs()) {
+      if (d.category === "Wybory" || /^bdl_/.test(d.key) || d.label.length > 75 || /powiat|prognoz|\(miasta\)/i.test(d.label)) continue;
+      const okAbs = d.key === "ludnosc" || d.key === "powierzchnia", txt = d.label + " " + (d.unit || "");
+      if (!okAbs && ((WY_ABS.test(d.unit || "") && !WY_REL.test(d.label)) || !(WY_REL.test(txt) || /\//.test(d.unit || "")))) continue;
+      const sr = SM.series(d), v = sr?.get(G.k)?.value; if (v == null || !isFinite(v)) continue;
+      const arr = []; for (const o of sr.values()) if (o.value != null && isFinite(o.value)) arr.push(o.value);
+      if (arr.length < 1500) continue;
+      let b = 0, e = 0; for (const x of arr) { if (x < v) b++; else if (x === v) e++; }
+      if (e > arr.length * .03) continue;
+      const pp = (b + e / 2) / arr.length; if (Math.min(pp, 1 - pp) > .07) continue;
+      if (arr.filter(x => x === 0).length > arr.length * .4) continue;
+      out.push({ d, v, p: pp, n: arr.length, rank: pp >= .5 ? arr.length - b - e + 1 : b + 1, hi: pp >= .5, arr, sr });
+    }
+    out.sort((a, b) => Math.min(a.p, 1 - a.p) - Math.min(b.p, 1 - b.p));
+    const st = t => new Set((String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l").match(/[a-z]{5,}/g) || []).map(w => w.slice(0, 5)).filter(w => !WY_GEN.has(w)));
+    const pick = [], perCat = {};
+    for (const o of out) { if (pick.length >= 6) break; if ((perCat[o.d.category] || 0) >= 2) continue;
+      const ss = st(o.d.label); if (pick.some(q => [...ss].filter(w => q.ss.has(w)).length >= 2 || (ss.size && [...ss].every(w => q.ss.has(w))))) continue;
+      o.ss = ss; perCat[o.d.category] = (perCat[o.d.category] || 0) + 1; pick.push(o); }
+    if (pick.length < 2) return false;
+    const ids = [G.k, ...G.nb.map(x => x.id)];
+    for (const o of pick) { const a = o.arr.sort((x, y) => x - y); o.br = [.2, .4, .6, .8].map(q => a[Math.floor(q * (a.length - 1))]); o.med = a[a.length >> 1];
+      o.vals = Object.fromEntries(ids.map(k => [k, o.sr.get(k)?.value])); delete o.arr; delete o.sr; delete o.ss; }
+    return { pick };
+  }, async play({ pick }) {
+    const feats = [{ id: G.k, n: G.n, polys: G.polys, c: G.center, me: 1 }, ...G.nb.map(x => ({ id: x.id, n: x.n, polys: x.polys, c: x.c, me: 0 }))];
+    addSrc("pz-wy", { type: "geojson", data: fc(feats.map(f => ({ type: "Feature", properties: { id: f.id, me: f.me }, geometry: { type: "MultiPolygon", coordinates: f.polys } }))) });
+    addSrc("pz-wy-p", { type: "geojson", data: fc(feats.filter(f => f.c?.[0] != null).map(f => ({ type: "Feature", properties: { id: f.id, me: f.me }, geometry: { type: "Point", coordinates: f.c } }))) });
+    addLyr({ id: "pz-wy", type: "fill", source: "pz-wy", paint: { "fill-color": "#e9ecef", "fill-opacity": 0, "fill-opacity-transition": { duration: 500 }, "fill-color-transition": { duration: 600 } } }, "pz-line-glow");
+    addLyr({ id: "pz-wy-l", type: "line", source: "pz-wy", paint: { "line-color": "#fff", "line-width": 1.4 } }, "pz-line-glow");
+    addLyr({ id: "pz-wy-t", type: "symbol", source: "pz-wy-p", layout: { "text-field": "", "text-font": ["Noto Sans Bold"], "text-size": ["case", ["==", ["get", "me"], 1], 15, 11.5], "text-max-width": 9, "text-padding": 2, "symbol-sort-key": ["-", 1, ["get", "me"]] },
+      paint: { "text-color": "#1c1c1e", "text-halo-color": "rgba(255,255,255,.95)", "text-halo-width": 1.8 } });
+    mask(.6); paint("pz-veil", "fill-opacity", 0);
+    const nbB = bboxOf(feats.flatMap(f => f.polys.flatMap(p => p[0])));
+    ease(camFor(bnds(nbB), { pitch: 0, bearing: 0 }), 1300);
+    const ids = feats.map(f => f.id), nm = Object.fromEntries(feats.map(f => [f.id, f.n]));
+    const dig = (o, v) => o.d.digits ?? (Math.abs(v) < 10 ? 2 : Math.abs(v) < 100 ? 1 : 0);
+    const fmt = (o, v) => v == null || !isFinite(v) ? "brak danych" : nf(v, dig(o, v));
+    const colOf = (o, v) => v == null || !isFinite(v) ? "#e9ecef" : RAMP[o.br.filter(b => v > b).length];
+    const per = 4600;
+    pick.forEach((o, i) => subAt(i * per, () => {
+      paint("pz-wy", "fill-color", ["match", ["get", "id"], ...ids.flatMap(k => [k, colOf(o, o.vals[k])]), "#e9ecef"]); paint("pz-wy", "fill-opacity", .88);
+      if (map.getLayer("pz-wy-t")) map.setLayoutProperty("pz-wy-t", "text-field", ["match", ["get", "id"], ...ids.flatMap(k => [k, `${nm[k]}\n${fmt(o, o.vals[k])}`]), ""]);
+      const pct = o.hi ? o.p * 100 : (1 - o.p) * 100, pt = nf(Math.min(99.9, pct), pct >= 95 ? 1 : 0), u = o.d.unit ? " " + o.d.unit.replace(/\.$/, "") : "";
+      card({ kicker: `Czym się wyróżnia · ${i + 1}/${pick.length}`, title: o.d.label, big: fmt(o, o.v), unit: o.d.unit || "",
+        text: `${o.hi ? "Więcej" : "Mniej"} niż w <b>${pt}%</b> gmin w Polsce${o.rank <= 50 ? `: <b>${o.rank}. miejsce ${o.hi ? "w kraju" : "od końca"}</b>` : ""}. Typowa gmina (mediana): ${esc(fmt(o, o.med) + u)}.`,
+        more: `<div class="pz-strip" role="img" aria-label="Miejsce gminy wśród ${o.n} gmin"><s style="left:50%"></s><i style="left:${(o.p * 100).toFixed(1)}%"></i></div><div class="pz-strip-l"><span>najmniej</span><span>mediana Polski</span><span>najwięcej</span></div>`,
+        chips: [{ svg: `<i class="pz-grad" style="background:linear-gradient(90deg,${RAMP.join(",")})"></i>`, t: "na mapie: od 20% gmin z najniższą do 20% z najwyższą wartością" }],
+        src: (o.d.source || "GUS, Bank Danych Lokalnych i inne źródła trybu Polska") + "; porównanie z " + nf(o.n) + " gminami" });
+      if (ui) ui.q(".pz-n").textContent = `${cur + 1}/${scenes.length}`; }));
+    dur = 0; subDur(pick.length * per + 300);
   } };
 
   /* „Czy wiesz, że…”: ciekawostki gminy (gmina-fakty.json), najpierw te z własnym zdjęciem, potem ze zdjęciem z galerii gminy. */
@@ -395,27 +492,24 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     const gal = (fo?.gminy?.[G.k] || []).filter(x => x.t && /\.jpe?g$/i.test(x.f || "") && !/fotopolska/i.test(JSON.stringify(x)) && !/\b(COA|herb|mapa?|locator|location)\b/i.test(x.f)).slice(6);
     // ręczne zdjęcia, potem z artykułu źródłowego, potem ciekawostki bez zdjęcia (dostają kolejne zdjęcie z galerii gminy)
     // zdjęcie z galerii gminy tylko wtedy, gdy jego nazwa pasuje do treści ciekawostki (co najmniej dwa wspólne rdzenie słów)
-    const stems = t => new Set(String(t || "").toLowerCase().match(/[a-ząćęłńóśźż]{5,}/g)?.map(w => w.slice(0, 5)) || []), used = new Set();
+    // porównanie bez polskich znaków (nazwy plików z Commons często ich nie mają); pomijane słowa zbyt ogólne
+    const GEN = new Set(["gmina", "gminy", "powia", "wojew", "polsk", "miast", "wiesz", "przez", "ktore", "ktora", "ktory", "jedna", "jeden", "roku.", "okolo", "wieku", "kolor", "widok", "panor", "zdjec"]);
+    const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
+    const stems = t => new Set((norm(t).match(/[a-z]{5,}/g) || []).map(w => w.slice(0, 5)).filter(w => !GEN.has(w))), used = new Set();
     const galFor = f => { const fs = stems(f.t + " " + f.o); let best = null, sc = 1; for (const x of gal) { if (used.has(x)) continue; const n = [...stems(x.f)].filter(w => fs.has(w)).length; if (n > sc) { sc = n; best = x; } } if (best) used.add(best); return best; };
     const rank = f => f.img && !f.img.w ? 0 : f.img ? 1 : 2, pick = [...facts].sort((a, b) => rank(a) - rank(b)).slice(0, 5);
     const list = pick.map(f => ({ f, ph: f.img ? { t: f.img.t, a: f.img.a, l: f.img.l, c: f.img.c } : (x => x && { t: x.t, a: x.a, l: x.l, c: photoTitle(x.f) })(galFor(f)) }));
-    await Promise.all(list.map(async x => { if (x.ph && !(await imgOk(x.ph.t))) x.ph = null; }));
+    await Promise.all(list.map(async x => { if (!x.ph) return; const im = await imgOk(x.ph.t); if (!im) x.ph = null; else x.ph.r = im.naturalWidth / im.naturalHeight; }));
     return list.length ? { list } : false;
   }, async play({ list }) {
     ease(camFor(gBounds(), { pitch: 15, bearing: 0, dz: -.2 }), 1200); mask(.86);
-    const fig = document.createElement("figure"); fig.className = "pz-ph"; fig.style.margin = "0";
-    fig.innerHTML = list.map(x => x.ph ? `<img alt="" referrerpolicy="no-referrer" src="${esc(x.ph.t)}">` : "<img alt=\"\" hidden>").join("") + "<figcaption></figcaption>";
-    document.body.append(fig); owned.scene.stop.push(() => { fig.classList.remove("on"); setTimeout(() => fig.remove(), 500); });
-    const fit = () => { if (!app.isMobile() || !ui) return; const top = 72 + 10, bottom = (ui.card.offsetHeight || innerHeight * .3) + 26; fig.style.height = Math.max(160, innerHeight - top - bottom) + "px"; };
-    const auth = a => /machine-readable|^$/i.test(a || "") ? "autor z Wikimedia Commons" : a;
-    const per = 4200, imgs = [...fig.querySelectorAll("img")], cap = fig.querySelector("figcaption");
-    list.forEach((x, i) => at(i * per, () => {
+    const box = photoBox(list.map(x => x.ph)), per = 5200;
+    list.forEach((x, i) => subAt(i * per, () => {
       card({ kicker: `Czy wiesz, że… ${i + 1}/${list.length}`, title: x.f.t, big: null, text: esc(x.f.o), src: "opracowanie własne na podstawie Wikipedii i stron gmin; zdjęcia Wikimedia Commons" });
       // ciekawostka bez pasującego zdjęcia: sama karta nad mapą gminy
-      fit(); fig.classList.toggle("on", !!x.ph); imgs.forEach((im, j) => im.classList.toggle("on", j === i));
-      if (x.ph) cap.innerHTML = `${x.ph.c ? `<b>${esc(x.ph.c)}</b>` : ""}fot. ${esc(auth(x.ph.a))}, ${esc(x.ph.l || "")}`; }));
-    at(150, fit);
-    dur = 0; setDur(list.length * per + 600);
+      box.show(i, x.ph ? `${x.ph.c ? `<b>${esc(x.ph.c)}</b>` : ""}fot. ${esc(auth(x.ph.a))}, ${esc(x.ph.l || "")}` : "");
+      if (ui) ui.q(".pz-n").textContent = `${cur + 1}/${scenes.length}`; }));
+    dur = 0; subDur(list.length * per + 400);
   } };
 
   /* Ludność w równej siatce sześciokątów: mieszkańcy obwodu rozłożeni na jego budynki mieszkalne, więc wielkość obwodu nie zniekształca obrazu. */
@@ -721,20 +815,22 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     addLyr({ id: "pz-wn-glow", type: "line", source: "pz-en", "source-layer": "wn", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ff2d2d", "line-width": W(8, 18), "line-blur": 7, "line-opacity": 0, "line-opacity-transition": { duration: 900 } } }, "pz-mask");
     addLyr({ id: "pz-wn", type: "line", source: "pz-en", "source-layer": "wn", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": kvc, "line-width": W(2.4, 5.5), "line-opacity": 0, "line-opacity-transition": { duration: 700 } } }, "pz-mask");
     addLyr({ id: "pz-wn-flow", type: "line", source: "pz-en", "source-layer": "wn", layout: { "line-cap": "butt", "line-join": "round" }, paint: { "line-color": "#ff4d4d", "line-width": W(1.4, 3), "line-opacity": 0, "line-dasharray": [0, 4, 3] } }, "pz-mask");
-    // stacja GPZ: biały krążek z napisem GPZ
-    addLyr({ id: "pz-gpz", type: "circle", source: "pz-en", "source-layer": "gpz", paint: { "circle-color": "#fff", "circle-radius": W(11, 15), "circle-stroke-color": "#c92a2a", "circle-stroke-width": 2.5, "circle-opacity": 0, "circle-stroke-opacity": 0, "circle-opacity-transition": { duration: 500 }, "circle-stroke-opacity-transition": { duration: 500 } } }, "pz-mask");
-    addLyr({ id: "pz-gpz-t", type: "symbol", source: "pz-en", "source-layer": "gpz", layout: { "text-field": "GPZ", "text-font": ["Noto Sans Bold"], "text-size": W(8.5, 11), "text-allow-overlap": true, "text-ignore-placement": true },
-      paint: { "text-color": "#c92a2a", "text-opacity": 0, "text-opacity-transition": { duration: 500 } } }, "pz-mask");
+    // stacja GPZ: czerwony kafelek z symbolem transformatora, poświata i podpis „GPZ”
+    const gim = await svgImg(GPZ_SVG()); if (gim && !map.hasImage("pz-gpz-ic")) map.addImage("pz-gpz-ic", gim, { pixelRatio: 3 });
+    addLyr({ id: "pz-gpz-g", type: "circle", source: "pz-en", "source-layer": "gpz", paint: { "circle-color": "#ff6b6b", "circle-radius": W(16, 28), "circle-blur": .85, "circle-opacity": 0, "circle-opacity-transition": { duration: 600 } } }, "pz-mask");
+    addLyr({ id: "pz-gpz", type: "symbol", source: "pz-en", "source-layer": "gpz", layout: { "icon-image": "pz-gpz-ic", "icon-size": W(.8, 1.2), "icon-allow-overlap": true, "icon-ignore-placement": true,
+      "text-field": "GPZ", "text-font": ["Noto Sans Bold"], "text-size": W(9.5, 12), "text-offset": [0, 1.55], "text-anchor": "top", "text-allow-overlap": true, "text-ignore-placement": true, "text-letter-spacing": .06 },
+      paint: { "icon-opacity": 0, "text-opacity": 0, "text-color": "#a61e1e", "text-halo-color": "#fff", "text-halo-width": 2, "icon-opacity-transition": { duration: 500 }, "text-opacity-transition": { duration: 500 } } }, "pz-mask");
     card({ title: "Sieć energetyczna", big: lenKm >= .5 ? Math.round(lenKm) : null, unit: lenKm >= .5 ? "km linii wysokiego napięcia (około)" : "",
       text: lenKm >= .5 ? `Przez gminę biegną linie ${kvl.map(v => v + " kV").join(", ")}${gpz ? `, a prąd rozdziela ${cnt(gpz, "stacja GPZ", "stacje GPZ", "stacji GPZ")} (główne punkty zasilające)` : ""}.`
         : gpz ? `W gminie ${gpz === 1 ? "jest" : "są"} ${cnt(gpz, "stacja GPZ", "stacje GPZ", "stacji GPZ")} (główne punkty zasilające).` : "Przez gminę nie biegną linie wysokiego napięcia. Na mapie widać sieć w okolicy.",
-      chips: kvl.map(v => ({ c: v >= 380 ? "#5c0a0a" : v >= 220 ? "#8f1414" : "#b51f1f", t: v + " kV" })).concat(gpz ? [{ c: "#c92a2a", ring: true, t: cnt(gpz, "stacja GPZ", "stacje GPZ", "stacji GPZ") }] : []),
+      chips: kvl.map(v => ({ c: v >= 380 ? "#5c0a0a" : v >= 220 ? "#8f1414" : "#b51f1f", t: v + " kV" })).concat(gpz ? [{ svg: GPZ_SVG(18), t: cnt(gpz, "stacja GPZ", "stacje GPZ", "stacji GPZ") }] : []),
       src: "OpenStreetMap (linie i stacje, stan 2023)" });
     at(0, () => { paint("pz-wn", "line-opacity", .95); paint("pz-wn-glow", "line-opacity", .3); });
     at(600, () => { if (calm) return; paint("pz-wn-flow", "line-opacity", 1);
       const seq = [[0, 4, 3], [.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1], [2.5, 4, .5], [3, 4, 0], [0, .5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, .5]];
       let k = -1, tPrev = 0; frames(now => { if (now - tPrev < 55) return; tPrev = now; k = (k + 1) % seq.length; paint("pz-wn-flow", "line-dasharray", seq[k]); }); });
-    at(1400, () => { paint("pz-gpz", "circle-opacity", 1); paint("pz-gpz", "circle-stroke-opacity", 1); paint("pz-gpz-t", "text-opacity", 1); });
+    at(1400, () => { paint("pz-gpz", "icon-opacity", 1); paint("pz-gpz", "text-opacity", 1); paint("pz-gpz-g", "circle-opacity", .45); });
     if (gpc.length) { gpc.forEach((c, j) => at(2600 + j * 1800, () => zoomOn(c, { dz: 2.4, max: 15, pitch: 50, bearing: j % 2 ? 20 : -20, ms: 1200 })));
       at(2600 + gpc.length * 1800, () => back(1000, 35, 10)); dur = 0; setDur(2600 + gpc.length * 1800 + 2200); }
     else at(1800, () => drift(6500, .15, 12));
@@ -1021,7 +1117,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   } };
 
   /* Drogi (BDOT10k, z API Struktury) z numerami, tory (OpenStreetMap z podkładu), stacje kolejowe i przystanki autobusowe z nazwami. */
-  const RDC = [[[0, 1, 2], "autostrady i ekspresowe", "#d62828", 5], [[3], "drogi główne", "#f08c3a", 4], [[4], "drogi zbiorcze", "#e8b10f", 3], [[5, 6], "drogi lokalne i dojazdowe", "#868e96", 1.8], [[7], "drogi wewnętrzne", "#ced4da", .9]];
+  const RDC = [[[0, 1, 2], "autostrady i ekspresowe", "#d62828", 5], [[3], "drogi główne", "#f08c3a", 4], [[4], "drogi zbiorcze", "#e8b10f", 3], [[5, 6], "drogi lokalne i dojazdowe", "#868e96", 1.8]]; // drogi wewnętrzne pomijane (prośba użytkownika)
   const jdj = u => cached(JD + u);
   S.drogi = { key: "drogi", label: "Drogi i kolej", sub: "Drogi, tory, stacje i przystanki", icon: "bus", color: "#495057", dur: 15000, async prep() {
     const [st, cfg] = await Promise.all([strukt(), cached("data/surroundings.json")]), M = window.SurroundingsModel;
@@ -1054,14 +1150,14 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     ease(camFor(gBounds(), { pitch: 25, bearing: -6 }), 1100); mask(.86);
     let tt = 0;
     if (roads) {
-      addSrc("pz-rd", { type: "geojson", lineMetrics: true, data: roads, tolerance: .5 });
+      addSrc("pz-rd", { type: "geojson", lineMetrics: true, data: { ...roads, features: roads.features.filter(f => f.properties.r !== 7) }, tolerance: .5 });
       [...RDC].reverse().forEach(([rs, , col, w], j) => { const i = RDC.length - 1 - j;
         addLyr({ id: "pz-rd" + i, type: "line", source: "pz-rd", filter: ["in", ["get", "r"], ["literal", rs]], layout: { "line-cap": "round", "line-join": "round" },
           paint: G.big ? { "line-width": W(w * .55, w * 1.6), "line-color": col, "line-opacity": 0, "line-opacity-transition": { duration: calm ? 0 : 700 } }
             : { "line-width": W(w * .55, w * 1.6), "line-gradient": ["step", ["line-progress"], col, .0001, "rgba(0,0,0,0)"] } }, "pz-mask"); });
       const kmOf = rs => rs.reduce((a, r) => a + (+rkm[r] || 0), 0), all = RDC.reduce((a, c) => a + kmOf(c[0]), 0);
       const chips = RDC.filter(c => kmOf(c[0]) >= .1).map(c => ({ c: c[2], t: `${c[1]} ${nf(kmOf(c[0]), kmOf(c[0]) < 10 ? 1 : 0)} km` }));
-      card({ title: "Drogi", big: Math.round(all), unit: "km dróg w gminie", text: refs.length ? `Przez gminę biegną: <b>${refs.map(r => esc((r.kind === "k" ? "DK " : r.kind === "w" ? "DW " : "") + r.ref)).join(", ")}</b>.` : "Drogi od najważniejszych do wewnętrznych.", chips, src: "GUGiK, BDOT10k (drogi); numery dróg i tory: © OpenStreetMap; przystanki: OpenStreetMap" });
+      card({ title: "Drogi", big: Math.round(all), unit: "km dróg w gminie", text: refs.length ? `Przez gminę biegną: <b>${refs.map(r => esc((r.kind === "k" ? "DK " : r.kind === "w" ? "DW " : "") + r.ref)).join(", ")}</b>.` : "Drogi od autostrad do lokalnych, bez dróg wewnętrznych.", chips, src: "GUGiK, BDOT10k (drogi); numery dróg i tory: © OpenStreetMap; przystanki: OpenStreetMap" });
       // w dużym mieście linie pojawiają się klasami (rysowanie po długości przy tysiącach odcinków zacina animację)
       RDC.forEach(([, , col], i) => at(200 + i * 700, () => { chipState(i); if (G.big) { paint("pz-rd" + i, "line-opacity", 1); return; } tween(1100, p => { if (p >= 1) { paint("pz-rd" + i, "line-gradient", undefined); paint("pz-rd" + i, "line-color", col); } else paint("pz-rd" + i, "line-gradient", ["step", ["line-progress"], col, Math.max(.0001, p), "rgba(0,0,0,0)"]); }); }));
       at(2400, () => refs.forEach((r, i) => setTimeout(() => { if (!ui) return; const el = document.createElement("div"); el.className = "pz-ref " + r.kind; el.textContent = (r.kind === "k" ? "" : "") + r.ref;
@@ -1077,7 +1173,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
       addLyr({ id: "pz-sta-t", type: "symbol", source: "pz-sta", layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-offset": [0, 1.1], "text-anchor": "top", "text-max-width": 9 },
         paint: { "text-color": "#1c1c1e", "text-halo-color": "#fff", "text-halo-width": 2, "text-opacity": 0, "text-opacity-transition": { duration: 600 } } });
       const nm = [...new Set(stations.map(s => s.n).filter(Boolean))], nSt = stations.filter(s => /stacja/.test(s.t)).length;
-      at(tt, () => { chipState(-1); ["pz-rd3", "pz-rd4"].forEach(id => paint(id, "line-opacity", .35));
+      at(tt, () => { chipState(-1); ["pz-rd2", "pz-rd3"].forEach(id => paint(id, "line-opacity", .35));
         paint("pz-rail-b", "line-opacity", .95); paint("pz-rail-w", "line-opacity", 1); paint("pz-sta", "circle-opacity", 1); paint("pz-sta", "circle-stroke-opacity", 1); paint("pz-sta-t", "text-opacity", 1);
         card({ title: "Kolej", big: stations.length || null, unit: stations.length ? pl(stations.length, "stacja lub przystanek kolejowy", "stacje i przystanki kolejowe", "stacji i przystanków kolejowych") : "",
           text: stations.length ? `${nSt ? `${cnt(nSt, "stacja", "stacje", "stacji")}, reszta to przystanki osobowe. ` : ""}${nm.length ? `<b>${nm.slice(0, 8).map(esc).join(", ")}</b>${nm.length > 8 ? " i inne" : ""}.` : ""}` : "Przez gminę biegną tory, ale nie ma w niej stacji ani przystanku osobowego.", chips: [{ c: "#343a40", t: "linie kolejowe" }, stations.length && { c: "#343a40", ring: true, t: "stacje i przystanki" }].filter(Boolean) }); });
@@ -1151,7 +1247,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   } };
 
   // kolejność: struktura, potem drogi i kolej, zaraz po nich inwestycje (prośba użytkownika); zagrożenia na końcu
-  const ORDER = [S.gmina, S.skrot, S.zdjecia, S.fakty, S.ludzie, S.pokolenia, S.dojazdy, S.struktura, S.drogi, S.tram, S.inwest, S.uslugi, S.ceny, S.przyroda, S.historia, S.energia, S.oze, S.ciekawe, S.enklawy, S.zagrozenia, S.final];
+  const ORDER = [S.gmina, S.wyroznia, S.zdjecia, S.fakty, S.skrot, S.ludzie, S.pokolenia, S.dojazdy, S.struktura, S.drogi, S.tram, S.inwest, S.uslugi, S.przyroda, S.historia, S.energia, S.oze, S.ciekawe, S.enklawy, S.zagrozenia, S.final];
 
   /* ---------- otwieranie: wczytanie wszystkiego przed startem ---------- */
   function progress(p, label) { if (ui) plate("hourglass-medium", "#e03131", "Przygotowuję prezentację", G?.n || "Gmina", label, p); }
@@ -1182,7 +1278,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     // duża gmina (od 50 tys. mieszkańców): lżejsze rysowanie, mniej przybliżeń; dane Struktury pobierane od razu, równolegle z kaflami
     G.big = (+g.ludnosc || 0) >= 50000; stP = null; strukt();
     const idBox = ui.top.querySelector(".pz-id"); idBox.innerHTML = (window.MunicipalityCrests?.render({ k, n: g.n }) || "") + `<b class="pz-gn">${esc(g.n)}<small>${esc(G.mnpp ? "miasto na prawach powiatu" : g.typ || "gmina")}</small></b>`;
-    G.nb = neighbours(k).map(id => ({ id, row: all.find(x => x.k === id), shp: window.MunicipalityContext.shape(id) })).filter(x => x.row && x.shp).map(x => ({ n: x.row.n, c: [x.row.lon, x.row.lat], polys: x.shp.polygons }));
+    G.nb = neighbours(k).map(id => ({ id, row: all.find(x => x.k === id), shp: window.MunicipalityContext.shape(id) })).filter(x => x.row && x.shp).map(x => ({ id: x.id, n: x.row.n, c: [x.row.lon, x.row.lat], polys: x.shp.polygons }));
     progress(.08, "Dane gminy");
     const [fun, dz, zabory, bud, daleko, pomniki, msc] = await Promise.all(["data/ciekawostki.json", `data/dziedzictwo/${k.slice(0, 2)}.json`, "data/zabory.json",
       "data/granice/bud_rekordy.geojson", "data/granice/daleko.geojson", "data/granice/pomniki_przyrody.geojson", `data/miejscowosci/${k.slice(0, 2)}.json`].map(cached));
@@ -1246,7 +1342,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") keepAwake(); });
   function close(silent) {
     if (!document.body.classList.contains("pz-open")) return;
-    try { wake?.release(); } catch { /* już zwolniona */ } wake = null; stP = null;
+    try { wake?.release(); } catch { /* już zwolniona */ } wake = null; stP = null; clearInterval(endTimer);
     ++token; cancelAnimationFrame(raf); steps = [];
     clear("scene"); clear("global");
     hid.splice(0).forEach(id => map.getLayer(id) && map.setLayoutProperty(id, "visibility", "visible"));
@@ -1262,7 +1358,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   addSw(); setTimeout(addSw, 1500);
   document.addEventListener("click", e => { if (e.target.closest("[data-open-prezentacja]")) open(); else if (e.target.closest(".mode-switch [data-mode-go]") && document.body.classList.contains("pz-open")) close(); });
   addEventListener("keydown", e => { if (!document.body.classList.contains("pz-open") || !scenes.length) return;
-    if (e.key === "Escape") close(); else if (e.key === "ArrowRight") go(cur + 1, 1); else if (e.key === "ArrowLeft") go(cur - 1, -1); else if (e.key === " ") { e.preventDefault(); if (ended) restart(); else setPaused(!paused); } });
+    if (e.key === "Escape") close(); else if (e.key === "ArrowRight") nav(1); else if (e.key === "ArrowLeft") nav(-1); else if (e.key === " ") { e.preventDefault(); if (ended) restart(); else setPaused(!paused); } });
   window.PlotsState?.on(({ changed, state }) => { if (changed.includes("tryb") && state.tryb !== "mapa") close(); });
   document.addEventListener("stats:open", () => close());
   // ?pz=1 w adresie: prezentacja startuje sama, gdy gmina z ?gmina= jest wybrana i mapa gotowa
