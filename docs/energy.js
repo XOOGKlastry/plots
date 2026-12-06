@@ -8,7 +8,7 @@
   const KV = { 400: "#7f0000", 220: "#c62828", 110: "#ef5350" };
   const SOURCES = {
     wn: "OpenStreetMap (linie elektroenergetyczne, stan 2023)", sn: "BDOT10k, GUGiK (linie średniego napięcia)", gpz: "OpenStreetMap (stacje elektroenergetyczne)",
-    turbiny: "Prezes URE, rejestr koncesji", turbiny_plan: "GDOŚ i RDOŚ, decyzje środowiskowe dla farm wiatrowych (zestawienie bazamocy.pl)",
+    turbiny: "Prezes URE, rejestr koncesji", wpoz: "GUNB, Rejestr wniosków, decyzji i zgłoszeń (dane.gov.pl)", turbiny_plan: "GDOŚ i RDOŚ, decyzje środowiskowe dla farm wiatrowych (zestawienie bazamocy.pl)",
     pv: "bazamocy.pl, GDOŚ", woda: "bazamocy.pl, GDOŚ", biogaz: "KOWR, rejestr wytwórców biogazu rolniczego", cieplownie: "bazamocy.pl",
     ladowanie: "Ewidencja Infrastruktury Paliw Alternatywnych EIPA (UDT)", magazyny: "OpenStreetMap (magazyny energii), stan 17.11.2026",
     miejsca: "plany ogólne gmin (Rejestr Urbanistyczny, zestawienie bazamocy.pl), BDOT10k (GUGiK), CRFOP (GDOŚ), Energa-Operator i PSE; obliczenia własne",
@@ -43,8 +43,13 @@
       layers: () => [{ id: "en-sn", type: "line", source: SRC, "source-layer": "sn", minzoom: 12, paint: { "line-color": "#f57c00", "line-width": ["interpolate", ["linear"], ["zoom"], 12, .8, 16, 2], "line-opacity": .85 } }],
       legend: () => legendRow([["#f57c00", "linia SN", "line"]]) + note("Źródło: BDOT10k (GUGiK). Widoczne od skali około 1:100 000."), minz: 12 },
     { id: "wiatr", label: "Elektrownie wiatrowe", desc: "Działające (URE) i planowane (decyzje środowiskowe)", kw: "wiatraki elektrownie wiatrowe turbiny farmy wiatrowe planowane gdoś rdoś",
-      layers: () => [dot("en-turb-plan", "turbiny_plan", "#90caf9", 7), dot("en-turb", "turbiny", "#1565c0", 7)],
-      legend: () => legendRow([["#1565c0", "działająca"], ["#90caf9", "planowana"]]) + note("Działające: rejestr koncesji URE. Planowane: decyzje środowiskowe GDOŚ i RDOŚ (zestawienie bazamocy.pl).") },
+      layers: () => [dot("en-turb-plan", "turbiny_plan", "#90caf9", 7), dot("en-turb", "turbiny", "#1565c0", 7),
+        { id: "en-turb-poz", type: "circle", source: "energia-wpoz", filter: ["==", ["get", "u"], 0],
+          paint: { "circle-color": "#fff", "circle-stroke-color": "#1565c0", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 1.5, 12, 3], "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 3, 10, 6, 14, 10] } },
+        { id: "en-turb-poz-lbl", type: "symbol", source: "energia-wpoz", minzoom: 9, filter: ["all", ["==", ["get", "u"], 0], ["has", "n"]],
+          layout: { "text-field": ["concat", "pozwolenie ", ["slice", ["get", "d"], 0, 4], ", ", ["to-string", ["get", "n"]], " szt."], "text-size": 11, "text-font": ["Noto Sans Regular"], "text-offset": [0, 1.2], "text-anchor": "top" },
+          paint: { "text-color": "#0d47a1", "text-halo-color": "#fff", "text-halo-width": 1.5 } }],
+      legend: () => legendRow([["#1565c0", "działająca"], ["#90caf9", "planowana"], ["#fff", "pozwolenie na budowę", "ringb"]]) + note("Działające: rejestr koncesji URE, część danych sprzed kilku lat. Pozwolenia na budowę: GUNB, rejestr RWDZ (od 2015 r., punkt w środku działek z wniosku, bez farm, przy których rejestr URE ma już turbiny), więc pokazują też nowe farmy, których brakuje w rejestrze. Planowane: decyzje środowiskowe GDOŚ i RDOŚ (zestawienie bazamocy.pl).") },
     { id: "pv", label: "Farmy fotowoltaiczne", desc: "Elektrownie słoneczne", kw: "fotowoltaika farmy pv panele słoneczne elektrownie słoneczne",
       layers: () => [dot("en-pv", "pv", "#f9a825", 7)], legend: () => legendRow([["#f9a825", "farma PV"]]) + note("Źródło: bazamocy.pl, GDOŚ.") },
     { id: "inne", label: "Biogazownie, elektrownie wodne i ciepłownie", desc: "Pozostałe źródła energii i ciepła", kw: "biogazownie biogaz elektrownie wodne hydro ciepłownie elektrociepłownie kowr",
@@ -80,7 +85,7 @@
   const LOOK = { wn: ["lightning", "#c62828"], sn: ["plug", "#f57c00"], wiatr: ["wind", "#1565c0"], pv: ["solar-panel", "#f9a825"], inne: ["factory", "#43a047"], magazyny: ["battery-charging", "#d81b60"], ladowanie: ["charging-station", "#7b1fa2"], moce: ["lightning", "#2e7d32"], wdost: ["wind", "#2e7d32"], pog: ["map-trifold", "#7e57c2"], miejsca: ["target", "#1565c0"], odb: ["factory", "#455a64"] };
   window.LayerLook = Object.assign(window.LayerLook || {}, Object.fromEntries(Object.entries(LOOK).map(([k, v]) => ["en-" + k, v])));
   function legendRow(items) {
-    return `<div class="terr-legend">${items.map(([c, l, kind]) => `<span><i style="${kind === "line" ? `background:${c};height:3px;border-radius:2px` : kind === "box" ? `background:${c};opacity:.7;border-radius:2px` : kind === "ring" ? `background:#fff;border:2px solid ${KV[220]};border-radius:50%` : `background:${c};border-radius:50%`}"></i>${esc(l)}</span>`).join("")}</div>`;
+    return `<div class="terr-legend">${items.map(([c, l, kind]) => `<span><i style="${kind === "line" ? `background:${c};height:3px;border-radius:2px` : kind === "box" ? `background:${c};opacity:.7;border-radius:2px` : kind === "ring" ? `background:#fff;border:2px solid ${KV[220]};border-radius:50%` : kind === "ringb" ? `background:#fff;border:2px solid #1565c0;border-radius:50%` : `background:${c};border-radius:50%`}"></i>${esc(l)}</span>`).join("")}</div>`;
   }
   const note = t => `<small class="terr-unit">${esc(t)}</small>`;
 
@@ -94,6 +99,7 @@
     if (!map.getSource(SRC)) { map.addSource(SRC, { type: "vector", tiles: [BASE + "/tiles/energia/{z}/{x}/{y}.pbf"], minzoom: 5, maxzoom: 14, attribution: "URE, GDOŚ, KOWR, UDT, GUGiK, © OpenStreetMap" }); app.registerOverlaySource?.(SRC); }
     if (!map.getSource(OZE)) { map.addSource(OZE, { type: "vector", tiles: [BASE + "/tiles/oze/{z}/{x}/{y}.pbf"], minzoom: 7, maxzoom: 14, attribution: "GUGiK, GDOŚ, Rejestr Urbanistyczny" }); app.registerOverlaySource?.(OZE); }
     if (!map.getSource("energia-moce")) map.addSource("energia-moce", { type: "geojson", data: "data/gpz-moce.geojson", attribution: "Energa-Operator, PSE, © OpenStreetMap" });
+    if (!map.getSource("energia-wpoz")) map.addSource("energia-wpoz", { type: "geojson", data: "data/energia/wiatr_pozwolenia.geojson", attribution: "GUNB (RWDZ)" });
     if (!map.getSource("energia-mag")) map.addSource("energia-mag", { type: "geojson", data: "data/magazyny-energii.geojson", attribution: "© OpenStreetMap" });
   }
   const added = new Set();
@@ -119,7 +125,7 @@
   if (map._loaded) init(); else map.once("load", init);
 
   /* Karta obiektu: tylko punkty (linie nie przechwytują stuknięć, żeby nie zasłaniać działek). */
-  const POINTS = ["en-moce", "en-mag", "en-turb", "en-turb-plan", "en-pv", "en-woda", "en-bio", "en-cie", "en-gpz", "en-lad", "en-odb"];
+  const POINTS = ["en-moce", "en-mag", "en-turb", "en-turb-poz", "en-turb-plan", "en-pv", "en-woda", "en-bio", "en-cie", "en-gpz", "en-lad", "en-odb"];
   const AREAS = ["oze-miejsca", "oze-pog", "oze-wiatr"];
   const cap = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : "";
   const fmt = (v, d = 1) => (+v).toLocaleString("pl-PL", { maximumFractionDigits: d });
@@ -151,6 +157,7 @@
     else if (l === "biogaz") { title = "Biogazownia rolnicza"; body = row("Wytwórca", p.n) + row("Moc elektryczna", p.mw ? `${fmt(p.mw, 3)} MW` : ""); }
     else if (l === "cieplownie") { title = p.r ? p.r.charAt(0).toUpperCase() + p.r.slice(1) : "Ciepłownia"; }
     else if (l === "ladowanie") { title = "Stacja ładowania samochodów"; body = `<p>Ogólnodostępna stacja ładowania. Moc, złącza i ceny sprawdzisz w <a href="https://eipa.udt.gov.pl/" target="_blank" rel="noopener noreferrer">EIPA</a>.</p>`; }
+    else if (f.source === "energia-wpoz") { title = "Pozwolenie na budowę elektrowni wiatrowych"; body = row("Decyzja", p.d) + row("Liczba turbin", p.n) + `<p>${esc(p.o || "")}${(p.o || "").length >= 160 ? "…" : ""}</p><p class="muted small">Punkt w środku ${p.dz} działek z wniosku, turbiny stoją na części z nich. Pozwolenie nie oznacza, że farma już działa.</p>`; }
     else if (f.source === "energia-moce") { title = p.n || "Stacja elektroenergetyczna"; body = mocCard(p); }
     else if (f.source === "energia-mag") { title = p.typ === "szczytowo-pompowy" ? "Elektrownia szczytowo-pompowa" : "Magazyn energii"; body = row("Nazwa", p.n) + row("Operator", p.op) + row("Moc", p.mw ? `${fmt(p.mw)} MW` : "") + row("Pojemność", p.mwh ? `${fmt(p.mwh)} MWh` : ""); }
     else if (l === "odb") { title = cap(p.r) || "Duży odbiorca energii"; body = row("Opis", p.i) + `<p class="muted small">Kompleks przemysłowo-gospodarczy z bazy BDOT10k, potencjalny duży odbiorca energii lub ciepła.</p>`; }
@@ -172,7 +179,7 @@
       body += `<p class="muted small">Założono turbinę o wysokości 200 m i wirniku 160 m oraz 700 m od budynków mieszkalnych (minimum, które może ustalić plan miejscowy). Lokalizację rozstrzyga plan miejscowy i decyzja środowiskowa.</p>`; }
     else if (l === "gpz") { title = "Stacja elektroenergetyczna (GPZ)"; body = row("Nazwa", (p.n || "").trim().replace(/^[„"]|[”"]$/g, "")); }
     const [lon, lat] = ll || f.geometry.coordinates;
-    app.showInfo(`<div class="phead"><h2>${esc(title)}</h2></div><div class="en-card">${body}${f.source === "energia-moce" ? "" : `<p><small class="muted">Źródło: ${esc(SOURCES[f.source === "energia-mag" ? "magazyny" : l] || "")}</small></p>`}
+    app.showInfo(`<div class="phead"><h2>${esc(title)}</h2></div><div class="en-card">${body}${f.source === "energia-moce" ? "" : `<p><small class="muted">Źródło: ${esc(SOURCES[f.source === "energia-mag" ? "magazyny" : f.source === "energia-wpoz" ? "wpoz" : l] || "")}</small></p>`}
       <p><a href="https://www.google.com/maps/search/?api=1&query=${lat.toFixed(6)},${lon.toFixed(6)}" target="_blank" rel="noopener noreferrer">Zobacz w Google Maps</a></p></div>`);
   }
   function handleClick(e) {
