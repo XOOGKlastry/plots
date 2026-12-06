@@ -11,7 +11,9 @@
   "use strict";
   const app = window.PLOTS; if (!app) return;
   const map = app.map, esc = app.esc, BASE = app.base;
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // „ogranicz ruch” z systemu albo wyłączone animacje w aplikacji (Warstwy → Animacje, ustawienia dostępności); liczone przy każdym otwarciu
+  const calmNow = () => matchMedia("(prefers-reduced-motion: reduce)").matches || (() => { try { return localStorage.getItem("plots.anim") === "0"; } catch { return false; } })();
+  let calm = calmNow();
   const ic = n => window.Icons?.svg(n) || "";
   const nf = (v, d = 0) => Number(v).toLocaleString("pl-PL", { minimumFractionDigits: d, maximumFractionDigits: d });
   const json = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -384,6 +386,36 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
       if (ui) { ui.q(".pz-n").textContent = `${cur + 1}/${scenes.length} · ${i + 1}/${ims.length}`; } }));
     at(150, fit);
     dur = 0; setDur(ims.length * per + 900);
+  } };
+
+  /* „Czy wiesz, że…”: ciekawostki gminy (gmina-fakty.json), najpierw te z własnym zdjęciem, potem ze zdjęciem z galerii gminy. */
+  S.fakty = { key: "fakty", label: "Czy wiesz, że…", sub: "Ciekawostki z historii gminy", icon: "sparkle", color: "#e8590c", dur: 15000, async prep() {
+    const [ff, fo] = await Promise.all([cached("data/gmina-fakty.json"), cached(`data/foto/${G.k.slice(0, 2)}.json`)]);
+    const facts = (ff?.gminy?.[G.k] || []).filter(f => f.t && f.o); if (!facts.length) return false;
+    const gal = (fo?.gminy?.[G.k] || []).filter(x => x.t && /\.jpe?g$/i.test(x.f || "") && !/fotopolska/i.test(JSON.stringify(x)) && !/\b(COA|herb|mapa?|locator|location)\b/i.test(x.f)).slice(6);
+    // ręczne zdjęcia, potem z artykułu źródłowego, potem ciekawostki bez zdjęcia (dostają kolejne zdjęcie z galerii gminy)
+    // zdjęcie z galerii gminy tylko wtedy, gdy jego nazwa pasuje do treści ciekawostki (co najmniej dwa wspólne rdzenie słów)
+    const stems = t => new Set(String(t || "").toLowerCase().match(/[a-ząćęłńóśźż]{5,}/g)?.map(w => w.slice(0, 5)) || []), used = new Set();
+    const galFor = f => { const fs = stems(f.t + " " + f.o); let best = null, sc = 1; for (const x of gal) { if (used.has(x)) continue; const n = [...stems(x.f)].filter(w => fs.has(w)).length; if (n > sc) { sc = n; best = x; } } if (best) used.add(best); return best; };
+    const rank = f => f.img && !f.img.w ? 0 : f.img ? 1 : 2, pick = [...facts].sort((a, b) => rank(a) - rank(b)).slice(0, 5);
+    const list = pick.map(f => ({ f, ph: f.img ? { t: f.img.t, a: f.img.a, l: f.img.l, c: f.img.c } : (x => x && { t: x.t, a: x.a, l: x.l, c: photoTitle(x.f) })(galFor(f)) }));
+    await Promise.all(list.map(async x => { if (x.ph && !(await imgOk(x.ph.t))) x.ph = null; }));
+    return list.length ? { list } : false;
+  }, async play({ list }) {
+    ease(camFor(gBounds(), { pitch: 15, bearing: 0, dz: -.2 }), 1200); mask(.86);
+    const fig = document.createElement("figure"); fig.className = "pz-ph"; fig.style.margin = "0";
+    fig.innerHTML = list.map(x => x.ph ? `<img alt="" referrerpolicy="no-referrer" src="${esc(x.ph.t)}">` : "<img alt=\"\" hidden>").join("") + "<figcaption></figcaption>";
+    document.body.append(fig); owned.scene.stop.push(() => { fig.classList.remove("on"); setTimeout(() => fig.remove(), 500); });
+    const fit = () => { if (!app.isMobile() || !ui) return; const top = 72 + 10, bottom = (ui.card.offsetHeight || innerHeight * .3) + 26; fig.style.height = Math.max(160, innerHeight - top - bottom) + "px"; };
+    const auth = a => /machine-readable|^$/i.test(a || "") ? "autor z Wikimedia Commons" : a;
+    const per = 4200, imgs = [...fig.querySelectorAll("img")], cap = fig.querySelector("figcaption");
+    list.forEach((x, i) => at(i * per, () => {
+      card({ kicker: `Czy wiesz, że… ${i + 1}/${list.length}`, title: x.f.t, big: null, text: esc(x.f.o), src: "opracowanie własne na podstawie Wikipedii i stron gmin; zdjęcia Wikimedia Commons" });
+      // ciekawostka bez pasującego zdjęcia: sama karta nad mapą gminy
+      fit(); fig.classList.toggle("on", !!x.ph); imgs.forEach((im, j) => im.classList.toggle("on", j === i));
+      if (x.ph) cap.innerHTML = `${x.ph.c ? `<b>${esc(x.ph.c)}</b>` : ""}fot. ${esc(auth(x.ph.a))}, ${esc(x.ph.l || "")}`; }));
+    at(150, fit);
+    dur = 0; setDur(list.length * per + 600);
   } };
 
   /* Ludność w równej siatce sześciokątów: mieszkańcy obwodu rozłożeni na jego budynki mieszkalne, więc wielkość obwodu nie zniekształca obrazu. */
@@ -843,7 +875,13 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     for (const f of (D.daleko?.features || [])) { const p = f.properties; if (p.g !== n) continue;
       if (p.k === "u") { const cs = linesOf(f.geometry).flat(); if (!cs.some(inside)) continue; items.push({ c: cs[cs.length >> 1], line: f, b: bnds(bboxOf(cs)), t: "Najdłuższa ulica", d: `ul. ${p.n}, ${nf(p.d / 1000, 1)} km` }); }
       if (p.k === "w" && f.geometry.type === "LineString" && inside(f.geometry.coordinates[0])) items.push({ c: f.geometry.coordinates[0], line: f, b: [f.geometry.coordinates[0], f.geometry.coordinates.at(-1)], t: "Najdalej do urzędu", d: `${p.n}, ${nf(p.d, 1)} km` }); }
-    return items.length ? { items } : false;
+    if (!items.length) return false;
+    // zdjęcie z Commons zrobione najbliżej rekordu (do 120 m), bez map i planów
+    await Promise.all(items.filter(it => it.z && !it.line).map(async it => { try {
+      const u = `https://commons.wikimedia.org/w/api.php?action=query&list=geosearch&gscoord=${it.c[1]}|${it.c[0]}&gsradius=120&gsnamespace=6&gslimit=8&format=json&origin=*`;
+      const r = await fetch(u, { signal: timeout(6000) }).then(x => x.json()), f = (r?.query?.geosearch || []).map(x => x.title.replace(/^File:/, "")).find(n => /\.jpe?g$/i.test(n) && !/\b(map|mapa|plan|herb|coa|logo|diagram)\b/i.test(n));
+      if (f) { const t = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=320`; if (await imgOk(t)) it.th = t; } } catch { /* bez zdjęcia */ } }));
+    return { items };
   }, async play({ items }) {
     const lines = items.filter(i => i.line).map(i => i.line), polys = items.filter(i => i.poly).map(i => i.poly), tallAll = items.find(i => i.tall)?.tall || [];
     if (lines.length) { addSrc("pz-rek-l", { type: "geojson", data: fc(lines) });
@@ -852,7 +890,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
       addLyr({ id: "pz-rek-p", type: "fill", source: "pz-rek-p", paint: { "fill-color": "#7048e8", "fill-opacity": 0, "fill-opacity-transition": { duration: 500 } } }); }
     if (tallAll.length) { addSrc("pz-rek-w", { type: "geojson", data: fc(tallAll) });
       addLyr({ id: "pz-rek-w", type: "circle", source: "pz-rek-w", paint: { "circle-color": "#c2255c", "circle-radius": W(4, 8), "circle-stroke-color": "#fff", "circle-stroke-width": 1.5, "circle-opacity": 0, "circle-stroke-opacity": 0 } }); }
-    card({ title: "Ciekawostki", big: null, text: "Miejsca, które wyróżniają gminę na mapie.", chips: items.map(i => ({ t: i.t })), src: "GUGiK (PRG, BDOT10k), KAPP gov.pl, obliczenia własne" });
+    card({ title: "Ciekawostki", big: null, text: "Miejsca, które wyróżniają gminę na mapie.", chips: items.map(i => ({ t: i.t })), src: "GUGiK (PRG, BDOT10k), KAPP gov.pl, obliczenia własne" + (items.some(i => i.th) ? ", zdjęcia Wikimedia Commons" : "") });
     const per = 3200;
     items.forEach((it, i) => at(i * per, () => {
       chipState(i); unpin();
@@ -860,7 +898,8 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
       if (it.tall) { paint("pz-rek-w", "circle-opacity", 1); paint("pz-rek-w", "circle-stroke-opacity", 1); }
       if (ui) { ui.q(".pz-t").textContent = it.t; ui.q(".pz-tx").innerHTML = esc(it.d); }
       if (it.b) fly(camFor(it.b, { pitch: 35, bearing: 0, dz: -.3 }), 2200); else fly({ center: it.c, zoom: it.z || 14, pitch: 50, bearing: (i % 2 ? 1 : -1) * 20 }, 2200);
-      const my = token; setTimeout(() => { if (my === token) pin(it.c, `${esc(it.t)} <small>${esc(short(it.d))}</small>`); }, calm ? 0 : 1500);
+      const my = token; setTimeout(() => { if (my !== token) return; const nm = `${esc(it.t)} <small>${esc(short(it.d))}</small>`;
+        const m = pin(it.c, it.th ? `<img src="${esc(it.th)}" alt="" referrerpolicy="no-referrer"><span>${nm}</span>` : nm); if (it.th) m.getElement().firstElementChild.classList.add("ph"); }, calm ? 0 : 1500);
     }));
     at(items.length * per, () => { chipState(-1); unpin(); if (ui) ui.q(".pz-t").textContent = "Ciekawostki"; ease(camFor(gBounds(), { pitch: 30, bearing: 0 }), 1500); });
     dur = 0; setDur(items.length * per + 1800);
@@ -1112,7 +1151,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   } };
 
   // kolejność: struktura, potem drogi i kolej, zaraz po nich inwestycje (prośba użytkownika); zagrożenia na końcu
-  const ORDER = [S.gmina, S.skrot, S.zdjecia, S.ludzie, S.pokolenia, S.dojazdy, S.struktura, S.drogi, S.tram, S.inwest, S.uslugi, S.ceny, S.przyroda, S.historia, S.energia, S.oze, S.ciekawe, S.enklawy, S.zagrozenia, S.final];
+  const ORDER = [S.gmina, S.skrot, S.zdjecia, S.fakty, S.ludzie, S.pokolenia, S.dojazdy, S.struktura, S.drogi, S.tram, S.inwest, S.uslugi, S.ceny, S.przyroda, S.historia, S.energia, S.oze, S.ciekawe, S.enklawy, S.zagrozenia, S.final];
 
   /* ---------- otwieranie: wczytanie wszystkiego przed startem ---------- */
   function progress(p, label) { if (ui) plate("hourglass-medium", "#e03131", "Przygotowuję prezentację", G?.n || "Gmina", label, p); }
@@ -1126,7 +1165,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     saved = [...document.querySelectorAll("#layerPanel .layer-entry input[type=checkbox]:checked")].map(i => i.id).filter(id => id && id !== "lyrAdr");
     document.getElementById("layersOff")?.click(); app.closeLayers?.();
     document.body.classList.add("pz-open"); window.UIHistory?.open("prezentacja", () => close(true));
-    paused = false; held = false; ended = false; scenes = []; cur = -1; const my = ++token;
+    calm = calmNow(); paused = false; held = false; ended = false; scenes = []; cur = -1; const my = ++token;
     shell(); G = null; progress(.03, "Granice i dane gminy"); keepAwake();
     const all = await window.PLOTS_GMINY.all?.(), g = all?.find(x => x.k === k);
     await window.MunicipalityContext?.ready?.().catch?.(() => {});
@@ -1218,6 +1257,9 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     saved = []; G = null; D = {}; ORDER.forEach(s => { s.d = null; }); if (!silent) window.UIHistory?.dismiss?.("prezentacja");
     try { const u = new URL(location.href); if (u.searchParams.has("pz")) { u.searchParams.delete("pz"); history.replaceState(history.state, "", u); } } catch { /* bez zmiany adresu */ }
   }
+  // wejście także z przełącznika trybów (obok Mapy, Polski i Wykresów)
+  const addSw = () => { const sw = document.querySelector(".mode-switch"); if (sw && !sw.querySelector("[data-open-prezentacja]")) sw.insertAdjacentHTML("beforeend", `<button type="button" data-open-prezentacja>${ic("play")}<span>Prezentacja</span></button>`); };
+  addSw(); setTimeout(addSw, 1500);
   document.addEventListener("click", e => { if (e.target.closest("[data-open-prezentacja]")) open(); else if (e.target.closest(".mode-switch [data-mode-go]") && document.body.classList.contains("pz-open")) close(); });
   addEventListener("keydown", e => { if (!document.body.classList.contains("pz-open") || !scenes.length) return;
     if (e.key === "Escape") close(); else if (e.key === "ArrowRight") go(cur + 1, 1); else if (e.key === "ArrowLeft") go(cur - 1, -1); else if (e.key === " ") { e.preventDefault(); if (ended) restart(); else setPaused(!paused); } });

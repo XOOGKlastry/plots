@@ -40,7 +40,9 @@
       const negBreaks = unique(quantiles(neg, 3)).filter(b => b < 0), posBreaks = unique(quantiles(pos, 3)).filter(b => b > pos[0]);
       // Exact zeros (no change) get their own neutral class between the negative and positive ones.
       breaks = [...negBreaks, 0, ...(zeros ? [pos[0]] : []), ...posBreaks];
-      const base = (options.palette && palettes[options.palette]?.diverging ? colors : (options.reverse ? palettes.kontrast.colors.slice().reverse() : palettes.kontrast.colors));
+      // tryb dla daltonistów (ustawienia dostępności): fiolet–pomarańcz (PuOr) zamiast zieleni i różu
+      const cvd = typeof window !== "undefined" && window.PLOTS_A11Y && window.PLOTS_A11Y.cvd, PUOR = ["#b35806", "#f1a340", "#fee0b6", "#f2f2f2", "#d8daeb", "#998ec3", "#542788"];
+      const base = cvd ? (options.reverse ? PUOR.slice().reverse() : PUOR) : (options.palette && palettes[options.palette]?.diverging ? colors : (options.reverse ? palettes.kontrast.colors.slice().reverse() : palettes.kontrast.colors));
       const below = negBreaks.length + 1, above = posBreaks.length + 1;
       colors = [...base.slice(3 - below, 3), ...(zeros ? [base[3]] : []), ...base.slice(4, 4 + above)];
       return { breaks, colors, diverging, min, max, count: sorted.length, zeroClass: zeros ? below : -1 };
