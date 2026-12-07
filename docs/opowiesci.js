@@ -1,7 +1,8 @@
 /* Opowieści o Polsce: podpunkt trybu „Polska”. Krótkie historie z danych gmin (wzór: Our World in Data, The Pudding) i rekordy dla zabawy.
    Rodzaje: „grupy” (kartogram wskaźnika i mediany dla grup gmin: dawne zabory, wielkość gminy, odległość od dużego miasta, gminy nadmorskie),
    „rekordy na mapie” (najdłuższe proste drogi, zamieszkane wyspy, kształty i granice gmin, odludzia) i „rekordy w liczbach” (gmina z
-   najwyższą albo najniższą wartością wskaźnika i pierwsza piątka). Wejście z panelu „Polska”, po zamknięciu powrót do niego.
+   najwyższą albo najniższą wartością wskaźnika i pierwsza piątka), podzielone na krótkie tematy (drogi, odludzia, kształty, granice, ludzie,
+   sklepy, przyroda). Wejście z bloku na górze panelu „Polska” (karty opowieści i przyciski rekordów), po zamknięciu powrót do niego.
    Kolory grup z palety Okabe-Ito (czytelne przy daltonizmie), kartogramy jednobarwne albo fioletowo-pomarańczowe.
    Sterowanie: Dalej/Wstecz, strzałki, Esc. Link: ?opowiesc=zabory&krok=3 */
 (function () {
@@ -42,14 +43,18 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .op-dots{display:flex;gap:5px;flex-wrap:wrap;max-width:120px}.op-dots i{width:7px;height:7px;border-radius:50%;background:#dee2e6}.op-dots i.on{background:var(--op-c,#1c1c1e)}
 .op-tip{position:fixed;z-index:62;pointer-events:none;background:#1c1c1e;color:#fff;font-size:12.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
 .op-card :focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
-.stats-op{margin:10px 0 6px;border-radius:14px;background:#f4f7ff;padding:2px 10px 8px}
-.stats-op summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:9px 2px;display:flex;align-items:center;gap:8px;list-style:none}.stats-op summary::-webkit-details-marker{display:none}
-.stats-op summary .ic{width:18px;height:18px;color:#087cfc}.stats-op summary small{margin-left:auto;font-weight:500;color:#636366;font-size:11.5px}
-.stats-op-l{display:grid;gap:6px}
-.stats-op-i{display:flex;gap:10px;align-items:center;border:0;background:#fff;border-radius:12px;padding:8px 10px;text-align:left;cursor:pointer;font:inherit;color:#1c1c1e;box-shadow:0 1px 3px rgba(16,24,40,.07);width:100%}
-.stats-op-i:hover{box-shadow:0 3px 10px rgba(16,24,40,.13)}.stats-op-i:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
-.stats-op-i>i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff}.stats-op-i>i .ic{width:18px;height:18px}
-.stats-op-i b{display:block;font-size:13px;line-height:1.25}.stats-op-i small{display:block;font-size:11.5px;color:#636366;line-height:1.3;margin-top:1px}
+.stats-odk{margin:2px 0 10px;padding:0 0 10px;border-bottom:1px solid #eef0f3}
+.stats-odk h3{display:flex;align-items:center;gap:7px;margin:8px 0 7px;font-size:13px;font-weight:700;color:#1c1c1e}.stats-odk h3 .ic{width:17px;height:17px;color:#087cfc}.stats-odk h3 small{font-weight:500;color:#8e8e93;font-size:11.5px}
+.stats-odk-row{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}.stats-odk-row::-webkit-scrollbar{display:none}
+.stats-odk-c{flex:none;width:172px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:0;border-radius:14px;padding:10px 11px;cursor:pointer;font:inherit;color:#1c1c1e;background:linear-gradient(160deg,color-mix(in srgb,var(--oc) 13%,#fff),#fff 70%);box-shadow:0 0 0 1px color-mix(in srgb,var(--oc) 22%,transparent)}
+.stats-odk-c:hover{box-shadow:0 0 0 1.5px var(--oc),0 4px 12px rgba(16,24,40,.1)}.stats-odk-c:focus-visible,.stats-odk-rec button:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+.stats-odk-c>i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--oc);color:#fff;margin-bottom:3px}.stats-odk-c>i .ic{width:17px;height:17px}
+.stats-odk-c b{font-size:13.5px;line-height:1.2}.stats-odk-c small{font-size:11.5px;line-height:1.3;color:#48484a;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.stats-odk-c em{font-style:normal;font-size:11px;font-weight:600;color:var(--oc);margin-top:auto;padding-top:3px}
+.stats-odk h4{margin:8px 0 5px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8e8e93}.stats-odk-rec{display:flex;flex-wrap:wrap;gap:6px}
+.stats-odk-rec button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:#f2f4f7;padding:5px 10px 5px 5px;font:600 12.5px/1.2 system-ui,-apple-system,sans-serif;color:#1c1c1e;cursor:pointer}
+.stats-odk-rec button:hover{background:color-mix(in srgb,var(--oc) 14%,#fff)}.stats-odk-rec i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--oc);color:#fff}.stats-odk-rec i .ic{width:13px;height:13px}
+.stats-odk-rec small{color:#8e8e93;font-weight:500}
 @media (max-width:760px){.op-card{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:52vh;border-radius:16px}.op-card h2{font-size:19px}.op-sc{padding:14px 16px 6px}.op-r{grid-template-columns:96px 1fr 56px;font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.op-r i u{transition:none}}`;
   document.head.append(css);
@@ -73,7 +78,7 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
   const P = f => f.properties, byR = (a, b) => P(a).r - P(b).r, road = n => String(n || "").split("|")[0];
   const gmName = k => Z.names.get(k) || k;
   const STORIES = [
-    { id: "zabory", kind: "groups", title: "Zabory widać do dziś", sub: "Granica z 1914 r. wciąż dzieli Polskę: gospodarstwa, gaz, wodociągi, rodziny i wybory.", icon: "scroll", color: "#0072B2", groups: "zab", zab: true, steps: [
+    { id: "zabory", kind: "groups", title: "Zabory wciąż widać", sub: "Granica sprzed ponad 100 lat nadal dzieli Polskę: od wielkości pól po wyniki wyborów.", icon: "scroll", color: "#0072B2", groups: "zab", zab: true, steps: [
       { title: "Trzy państwa, jedna mapa", groups: true, text: () => "Przed I wojną światową ziemie dzisiejszej Polski należały do Niemiec, Rosji i Austro-Węgier. Ziemie zachodnie i północne były w Niemczech aż do 1945 r. Czarna linia to granice z 1914 r. Zobaczmy, co z tego zostało w danych gmin." },
       { key: "psr_sr_pow", title: "Gospodarstwa: wielkie na zachodzie, małe na południu", text: m => `Przeciętne gospodarstwo rolne w dawnym zaborze austriackim ma <b>${nf(m.aus, 1)} ha</b>, w rosyjskim ${nf(m.ros, 1)} ha, a w pruskim <b>${nf(m.pru, 1)} ha</b>. W Galicji ziemię przez pokolenia dzielono między dzieci, w Prusach przechodziła na jednego dziedzica.` },
       { key: "gaz_proc", title: "Gaz w Galicji, węgiel w dawnej Rosji", text: m => `Z sieci gazowej korzysta <b>${nf(m.aus)}%</b> mieszkańców typowej gminy dawnego zaboru austriackiego i tylko <b>${nf(m.ros)}%</b> w rosyjskim. Na Podkarpaciu gaz wydobywano od XIX w., a gęsto zaludnione wsie łatwiej było podłączyć.` },
@@ -81,7 +86,7 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
       { key: "nsp_zwiazki_niesf", title: "Rodzina: śluby częściej na wschodzie i południu", text: m => `Pary bez ślubu to <b>${nf(m.zach, 1)}%</b> rodzin na ziemiach zachodnich i północnych, ale ${nf(m.aus, 1)}% w dawnym zaborze austriackim. Na zachodzie po 1945 r. osiedlali się ludzie z całej Polski, bez dawnych więzi parafialnych.` },
       { key: "pkw_sw24_0", title: "Wybory: granica sprzed stu lat", text: m => `W wyborach do sejmików 2024 r. PiS dostało w typowej gminie dawnego zaboru austriackiego <b>${nf(m.aus)}%</b> głosów, w rosyjskim ${nf(m.ros)}%, a na ziemiach zachodnich ${nf(m.zach)}%. To jeden z najbardziej znanych śladów zaborów w danych.` },
       { key: "nsp_rozwiedzeni", title: "Rozwody", text: m => `Osoby rozwiedzione to ${nf(m.zach, 1)}% dorosłych na ziemiach zachodnich i północnych i ${nf(m.aus, 1)}% w dawnej Galicji. Różnica jest prawie dwukrotna, choć gminy w obu grupach mają podobną wielkość.` }] },
-    { id: "miasta", kind: "groups", title: "Miasto i wieś w liczbach", sub: "Im większa gmina, tym więcej kanalizacji, dyplomów i rozwodów, a mniej kościołów i działek.", icon: "buildings", color: "#6a51a3", groups: "size", steps: [
+    { id: "miasta", kind: "groups", title: "Miasto czy wieś", sub: "Co zmienia się razem z wielkością gminy: kanalizacja, dyplomy, kościoły i podatki.", icon: "buildings", color: "#6a51a3", groups: "size", steps: [
       { title: "Od tysiąca do prawie 2 milionów mieszkańców", groups: true, text: () => "Najmniejsza gmina w Polsce ma około 1,3 tys. mieszkańców, Warszawa prawie 2 mln. Podzielmy gminy na sześć grup według liczby mieszkańców i porównajmy typową gminę z każdej grupy." },
       { key: "kanalizacja_proc", title: "Kanalizacja", text: m => `W typowej gminie do 5 tys. mieszkańców z kanalizacji korzysta <b>${nf(m[0])}%</b> ludzi, w miastach ponad 100 tys. <b>${nf(m[5])}%</b>. Na wsi wciąż królują szamba i przydomowe oczyszczalnie.` },
       { key: "nsp_wyzsze", title: "Wykształcenie wyższe", text: m => `Dyplom ma ${nf(m[0], 1)}% dorosłych w najmniejszych gminach i <b>${nf(m[5], 1)}%</b> w dużych miastach. Absolwenci zostają tam, gdzie studiowali i gdzie jest praca.` },
@@ -89,14 +94,14 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
       { key: "egib_mediana_m2", title: "Działki: tysiące metrów na wsi", text: m => `Typowa działka ewidencyjna ma ${nf(m[0])} m² w najmniejszych gminach i ${nf(m[5])} m² w dużych miastach. Na wsi działki to głównie pola i łąki.` },
       { key: "usl_kosciol_10k", title: "Kościoły bliżej na wsi", text: m => `Na 10 tys. mieszkańców przypada ${nf(m[0], 1)} miejsca kultu w najmniejszych gminach i ${nf(m[5], 1)} w dużych miastach. Prawie każda wieś ma swój kościół albo kaplicę.` },
       { key: "pit_na_mieszk", title: "Podatki płacone w gminie", text: m => `Udział gminy w PIT to ${nf(m[0])} zł na mieszkańca w najmniejszych gminach i <b>${nf(m[5])} zł</b> w dużych miastach. Ten sam podatek daje miastom ponad dwa razy więcej pieniędzy na mieszkańca.` }] },
-    { id: "suburbia", kind: "groups", title: "Ucieczka na przedmieścia", sub: "Duże miasta tracą mieszkańców, a gminy wokół nich rosną najszybciej w Polsce.", icon: "house-line", color: "#d94801", groups: "band", cities: true, steps: [
+    { id: "suburbia", kind: "groups", title: "Życie za miastem", sub: "Duże miasta się kurczą, a gminy wokół nich rosną najszybciej w kraju.", icon: "house-line", color: "#d94801", groups: "band", cities: true, steps: [
       { title: "34 duże miasta i ich obwarzanki", groups: true, text: () => "W Polsce są 34 miasta liczące ponad 100 tys. mieszkańców. Podzielmy pozostałe gminy według odległości od najbliższego z nich: do 15 km, 15–30 km, 30–50 km i dalej." },
       { key: "ludnosc_zmiana_1995", diverging: true, title: "Kto przybywa, kto ubywa", text: m => `Od 1995 r. typowe duże miasto straciło <b>${nf(-m[0], 1)}%</b> mieszkańców, a gmina do 15 km od niego zyskała <b>${nf(m[1], 1)}%</b>. Dalej niż 30 km od miasta ludzi ubywa jeszcze szybciej niż w samym mieście.` },
       { key: "saldo_migracji", diverging: true, title: "Przeprowadzki", text: m => `Na każdy 1000 mieszkańców typowa gmina obok dużego miasta zyskuje rocznie <b>${nf(m[1], 1)}</b> osoby z przeprowadzek, a samo miasto traci ${nf(-m[0], 1)}. Daleko od miast saldo jest ujemne.` },
       { key: "gunb_dom_10k", title: "Budowa domów", text: m => `Na 10 tys. mieszkańców składa się <b>${nf(m[1])}</b> ${pl(Math.round(m[1]), "wniosek", "wnioski", "wniosków")} o pozwolenie na budowę domu w gminach do 15 km od miasta i ${nf(m[0])} w samych miastach. Przedmieścia to dziś największy plac budowy w Polsce.` },
       { key: "nsp_wyzsze", title: "Przedmieścia z dyplomem", text: m => `Wyższe wykształcenie ma ${nf(m[1], 1)}% dorosłych w gminach tuż za miastem i ${nf(m[4], 1)}% ponad 50 km od niego. Na przedmieścia wyprowadzają się głównie dobrze wykształcone rodziny z miast.` },
       { key: "osoby_na_mieszk", title: "Pełne domy za miastem", text: m => `W mieszkaniu w dużym mieście mieszka przeciętnie ${nf(m[0], 1)} osoby, w gminie obok ${nf(m[1], 1)}. Za miasto wyprowadzają się rodziny z dziećmi, a w miastach przybywa singli i seniorów.` }] },
-    { id: "morze", kind: "groups", title: "Nad morzem", sub: "Gminy nadmorskie są wydłużone wzdłuż plaży, mają najwięcej Żabek, noclegów i wiatru.", icon: "waves", color: "#0072B2", groups: "coast", steps: [
+    { id: "morze", kind: "groups", title: "Gminy nad Bałtykiem", sub: "Wąskie pasy wzdłuż plaży z rekordową liczbą Żabek, łóżek dla turystów i wiatru.", icon: "waves", color: "#0072B2", groups: "coast", steps: [
       { title: "Gminy z brzegiem morza", groups: true, text: () => `Brzeg Bałtyku, Zatoki Gdańskiej albo Zalewu Wiślanego ma <b>${Z.coast.size}</b> gmin, od Świnoujścia po Krynicę Morską. Porównajmy je z resztą Pomorza i Zachodniego Pomorza oraz z resztą Polski.` },
       { key: "wydluzenie", title: "Wydłużone wzdłuż plaży", text: m => `Gminy nadmorskie ciągną się wzdłuż brzegu: ich najdłuższy wymiar to typowo <b>${nf(m[0], 2)}</b> średnicy koła o tej samej powierzchni, w reszcie Polski ${nf(m[2], 2)}. ${Z.elTop.slice(0, 5).every(k => Z.coast.has(k)) ? "Pięć najbardziej wydłużonych gmin w Polsce leży nad morzem" : "Wśród najbardziej wydłużonych gmin Polski są gminy nadmorskie"}: ${Z.elTop.slice(0, 5).map(k => esc(gmName(k))).join(", ")}.` },
       { key: "usl_zabka_10k", title: "Żabka co kilka kroków", text: m => `W typowej gminie nadmorskiej jest <b>${nf(m[0], 1)}</b> Żabki na 10 tys. mieszkańców, w reszcie Polski ${nf(m[2], 1)}. To ${nf(m[0] / m[2], 0)} razy więcej: sklepy liczą klientów, a latem nad morzem jest ich wielokrotnie więcej niż stałych mieszkańców.` },
@@ -167,6 +172,21 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
       { key: "pvout", dir: 1, title: "Najwięcej słońca dla fotowoltaiki" },
       { key: "nid_rejestr_100km2", dir: 1, title: "Najgęściej od zabytków", u: "zabytków rejestrowych na 100 km²" }] }
   ];
+
+  /* Rekordy podzielone na krótkie tematy (kroki z listy „rekordy” i „liczby” wybierane po tytule). Stare linki ?opowiesc=rekordy|liczby działają. */
+  const TOPICS = [
+    { id: "drogi", from: "rekordy", title: "Drogi i tory", sub: "Najdłuższe proste i miejsca najdalej od asfaltu i kolei", icon: "road-horizon", color: "#c2255c", t: ["Najdłuższa prosta droga", "Najdłuższy prosty tor", "Najdalej od asfaltu", "Najdalej od kolei"] },
+    { id: "odludzia", from: "rekordy", title: "Wyspy i odludzia", sub: "Zamieszkane wyspy, samotny dom i środek Polski najdalej od granic", icon: "park", color: "#2b8a3e", t: ["Zamieszkane wyspy na rzekach", "Największa wyspa na jeziorze", "Najbardziej samotny dom", "Biegun niedostępności Polski"] },
+    { id: "ksztalty", from: "rekordy", title: "Kształty gmin", sub: "Najbardziej wydłużona, okrągła i poszarpana gmina", icon: "map-trifold", color: "#7048e8", t: ["Najbardziej wydłużona gmina", "Najbardziej okrągła gmina", "Najbardziej poszarpana granica", "Najdłuższa granica gminy"] },
+    { id: "granice", from: "rekordy", title: "Granice i sąsiedzi", sub: "Granica krótsza niż samochód i gmina z największą liczbą sąsiadów", icon: "arrows-left-right", color: "#e8590c", t: ["Najdłuższa granica dwóch gmin", "Najkrótsza granica dwóch gmin", "Najwięcej sąsiadów", "Gminy z jednym sąsiadem"] },
+    { id: "ludzie", from: "liczby", title: "Ludzie", sub: "Najmłodsza i najstarsza gmina, najwięcej kobiet, najrzadziej zaludniona", icon: "users-three", color: "#1971c2", t: ["Najmłodsza gmina", "Najstarsza gmina", "Najwięcej kobiet", "Najwięcej mężczyzn", "Najszybciej rośnie", "Najrzadziej zaludniona"] },
+    { id: "sklepy", from: "liczby", title: "Sklepy i turyści", sub: "Gdzie najwięcej Żabek, turystów i zabytków", icon: "storefront", color: "#0b7285", t: ["Najwięcej Żabek na mieszkańca", "Najbardziej turystyczna gmina", "Najgęściej od zabytków"] },
+    { id: "natura", from: "liczby", title: "Lasy, wiatr i słońce", sub: "Najbardziej leśna gmina, najwięcej wiatraków i słońca", icon: "wind", color: "#5c940d", t: ["Najbardziej leśna", "Najwięcej wiatraków", "Najwięcej słońca dla fotowoltaiki"] }
+  ];
+  const ALIAS = { rekordy: "drogi", liczby: "ludzie" };
+  { const src = Object.fromEntries(["rekordy", "liczby"].map(id => [id, STORIES.splice(STORIES.findIndex(s => s.id === id), 1)[0]]));
+    for (const tp of TOPICS) { const base = src[tp.from], steps = tp.t.map(t => base.steps.find(x => x.title === t)).filter(Boolean);
+      STORIES.push({ id: tp.id, kind: base.kind, rec: true, title: tp.title, sub: tp.sub, icon: tp.icon, color: tp.color, steps }); } }
 
   /* ---------- dane ---------- */
   const Z = {}; let ready = null;
@@ -341,7 +361,7 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
   }
   function go(i) { if (!story) return; if (i >= story.steps.length) { close(); return; } idx = Math.max(0, i); render(); }
   async function start(id, step = 0) {
-    const st = STORIES.find(s => s.id === id); if (!st) { close(); return; }
+    const st = STORIES.find(s => s.id === (ALIAS[id] || id)); if (!st) { close(); return; }
     story = st; idx = Math.min(step, st.steps.length - 1);
     unlayers(); layers(st); if (st.kind !== "rec") map.fitBounds(POLAND, { padding: padding(), duration: calm() ? 0 : 900 });
     render();
@@ -404,14 +424,24 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
   }
   window.Opowiesci = { open, close, isOpen: () => document.body.classList.contains("op-open"), stories: () => STORIES.map(s => s.id), go: i => go(i), state: () => ({ story: story?.id, idx }) };
 
-  /* Wejście: lista opowieści i rekordów w panelu „Polska”; link ?opowiesc= */
+  /* Wejście: blok na górze panelu „Polska” (pod nagłówkiem): opowieści jako karty przewijane w bok, rekordy jako przyciski tematów; link ?opowiesc= */
   const addBtn = () => {
-    const st = document.getElementById("statsSelected"); if (!st || document.querySelector(".stats-op")) return;
-    st.insertAdjacentHTML("beforebegin", `<details class="stats-op"><summary>${ic("book-open")}Opowieści i rekordy<small>${STORIES.length}</small></summary><div class="stats-op-l">${STORIES.map(s =>
-      `<button type="button" class="stats-op-i" data-open-opowiesci="${s.id}"><i style="background:${s.color}">${ic(s.icon)}</i><span><b>${esc(s.title)}</b><small>${esc(s.sub)}</small></span></button>`).join("")}</div></details>`);
+    const pn = document.getElementById("statsPanel"), hd = pn?.querySelector(".section-head"); if (!hd || pn.querySelector(".stats-odk")) return;
+    const ops = STORIES.filter(s => !s.rec), recs = STORIES.filter(s => s.rec);
+    hd.insertAdjacentHTML("afterend", `<section class="stats-odk" aria-label="Odkrywaj Polskę">
+      <h3>${ic("book-open")}Opowieści<small>zjawiska z danych, krok po kroku</small></h3>
+      <div class="stats-odk-row">${ops.map(s => `<button type="button" class="stats-odk-c" data-open-opowiesci="${s.id}" style="--oc:${s.color}"><i>${ic(s.icon)}</i><b>${esc(s.title)}</b><small>${esc(s.sub)}</small><em>${s.steps.length} ${pl(s.steps.length, "krok", "kroki", "kroków")}</em></button>`).join("")}</div>
+      <h3>${ic("trophy")}Rekordy Polski<small>dla ciekawości</small></h3>
+      <h4>Na mapie, krok po kroku</h4>
+      <div class="stats-odk-rec">${recs.map(s => `<button type="button" data-open-opowiesci="${s.id}" style="--oc:${s.color}" title="${esc(s.sub)}"><i>${ic(s.icon)}</i>${esc(s.title)}<small>${s.steps.length}</small></button>`).join("")}</div>
+      <h4>Listy i rankingi</h4>
+      <div class="stats-odk-rec">${[["pl", "list-bullets", "Wszystkie rekordy", "#495057", "budynki, ulice, granice, odludzia, przyroda"], ["n", "map-pin", "Skąd te nazwy", "#a61e4d", "końcówki i znaczenie nazw miejscowości"], ["g", "sparkle", "Twoja gmina", "#087cfc", "rekordy wybranej gminy"]].map(([k, i, t, c, d]) =>
+        `<button type="button" data-rek-list="${k}" style="--oc:${c}" title="${esc(d)}"><i>${ic(i)}</i>${esc(t)}</button>`).join("")}</div></section>`);
   };
   addBtn(); setTimeout(addBtn, 1500);
-  document.addEventListener("click", e => { const b = e.target.closest("[data-open-opowiesci]"); if (b) { e.preventDefault(); open(b.dataset.openOpowiesci || null); }
+  document.addEventListener("click", e => { const b = e.target.closest("[data-open-opowiesci]"), rl = e.target.closest("[data-rek-list]");
+    if (rl) { e.preventDefault(); window.Dashboard?.fun?.(rl.dataset.rekList); }
+    else if (b) { e.preventDefault(); open(b.dataset.openOpowiesci || null); }
     else if (e.target.closest(".mode-switch [data-mode-go]") && document.body.classList.contains("op-open")) close(false, false); });
   const q = new URLSearchParams(location.search); if (q.has("opowiesc")) setTimeout(() => open(q.get("opowiesc") || null, Math.max(0, (+q.get("krok") || 1) - 1)), 600);
 })();

@@ -18,15 +18,16 @@
   const sw = document.createElement("nav");
   sw.className = "mode-switch"; sw.setAttribute("aria-label", "Tryb aplikacji");
   const NAMES = { mapa: "Mapa", statystyki: "Polska", dashboard: "Wykresy", ciekawostki: "Rekordy na mapie" };
-  sw.innerHTML = [["mapa", "map-trifold"], ["statystyki", "poland"], ["dashboard", "chart-bar"], ["ciekawostki", "sparkle"]].map(([m, i]) => [m, i, NAMES[m]])
+  // rekordy („ciekawostki”) są podpunktem trybu Polska: bez własnego przycisku, wejście z bloku „Rekordy Polski” w panelu Polska
+  sw.innerHTML = [["mapa", "map-trifold"], ["statystyki", "poland"], ["dashboard", "chart-bar"]].map(([m, i]) => [m, i, NAMES[m]])
     .map(([m, i, t]) => `<button type="button" data-mode-go="${m}" aria-pressed="false">${icon(i)}<span>${t}</span></button>`).join("");
   document.body.append(sw);
-  function syncSwitch() { const t = P.get("tryb"); sw.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.modeGo === t)); }
+  function syncSwitch() { const t = P.get("tryb"); sw.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.modeGo === (t === "ciekawostki" ? "statystyki" : t))); }
   document.addEventListener("click", e => { const b = e.target.closest("[data-mode-go]"); if (b) go(b.dataset.modeGo); });
   // Telefon i zwinięty panel: wejście do dashboardu obok przycisku „Polska” w module po prawej.
-  document.querySelector(".side-mods [data-open-stats]")?.insertAdjacentHTML("afterend", `<button type="button" data-mode-go="dashboard">${icon("chart-bar")}<span>${NAMES.dashboard}</span></button><button type="button" data-mode-go="ciekawostki">${icon("sparkle")}<span>${NAMES.ciekawostki}</span></button>`);
+  document.querySelector(".side-mods [data-open-stats]")?.insertAdjacentHTML("afterend", `<button type="button" data-mode-go="dashboard">${icon("chart-bar")}<span>${NAMES.dashboard}</span></button>`);
   // Karta gminy na mapie i panel Polska: przycisk prosto do wykresów gminy.
-  document.querySelector("#panel .quick-actions")?.insertAdjacentHTML("beforeend", `<button type="button" data-mode-go="dashboard"><span>${icon("chart-bar")}</span>${NAMES.dashboard}</button><button type="button" data-mode-go="ciekawostki"><span>${icon("sparkle")}</span>${NAMES.ciekawostki}</button>`);
+  document.querySelector("#panel .quick-actions")?.insertAdjacentHTML("beforeend", `<button type="button" data-mode-go="dashboard"><span>${icon("chart-bar")}</span>${NAMES.dashboard}</button>`);
   document.getElementById("statsSelected")?.insertAdjacentHTML("afterend", `<button type="button" class="stats-to-dash" data-mode-go="dashboard">${icon("chart-bar")}<span><b>Wykresy i tabela gmin</b><small>porównanie z sąsiadami, powiatem i Polską</small></span>${icon("caret-right")}</button>`);
   // Miejsce kliknięcia: od niego rozchodzi się animacja wejścia do wykresów i do niego wraca przy wyjściu.
   let tapX = innerWidth / 2, tapY = 40;
@@ -434,5 +435,5 @@
     if (pin) { const [x, y] = pin.dataset.funPin.split(",").map(Number); Promise.resolve(go("mapa")).then(() => window.PLOTS?.map?.flyTo({ center: [x, y], zoom: 14 })); }
   });
   P.on(({ changed }) => { if (active && funTab === "fun" && funSub === "g" && changed.includes("gmina")) fun(P.get("gmina")); });
-  window.Dashboard = { fun: () => go("ciekawostki"), open: () => go("dashboard"), close: () => go("mapa"), isOpen: () => active, go };
+  window.Dashboard = { fun: sub => { if (/^(pl|n|g)$/.test(sub || "")) funSub = sub; if (active && funTab === "fun") { fun(P.get("gmina")); return; } return go("ciekawostki"); }, open: () => go("dashboard"), close: () => go("mapa"), isOpen: () => active, go };
 })();
