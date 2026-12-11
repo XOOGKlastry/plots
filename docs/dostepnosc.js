@@ -64,7 +64,7 @@ body.a11y-links a,body.a11y-links .gmina-report-link{text-decoration:underline!i
       d.addEventListener("change", e => { const i = e.target.closest("[data-a11y]"); if (i) set(i.dataset.a11y, i.checked); });
     }
     const s = get(), animOff = (() => { try { return localStorage.getItem("plots.anim") === "0"; } catch { return false; } })();
-    d.querySelectorAll("[data-a11y]").forEach(i => { i.checked = i.dataset.a11y === "calm" ? animOff || !!s.calm : !!s[i.dataset.a11y]; });
+    d.querySelectorAll("[data-a11y]").forEach(i => { i.checked = i.dataset.a11y === "calm" ? animOff : !!s[i.dataset.a11y]; });
     d.showModal(); d.querySelector("input")?.focus();
   }
   function init() {

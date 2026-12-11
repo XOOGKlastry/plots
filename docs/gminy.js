@@ -130,7 +130,7 @@
     if(cat&&cat!==category&&categories.includes(cat)){category=cat;renderDetails();syncUrl(true);}
     const card=$(`#gminaDetails [data-ind="${CSS.escape(key)}"]`);if(!card)return;
     const det=card.closest("details");if(det)det.open=true;const rest=card.closest(".msec-rest");if(rest){rest.hidden=false;rest.nextElementSibling?.matches(".msec-more")&&rest.nextElementSibling.remove();}
-    requestAnimationFrame(()=>{card.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});card.classList.remove("ind-flash");void card.offsetWidth;card.classList.add("ind-flash");});
+    requestAnimationFrame(()=>{card.scrollIntoView({block:"center",behavior:!(window.Motion?.on?.() ?? true)?"auto":"smooth"});card.classList.remove("ind-flash");void card.offsetWidth;card.classList.add("ind-flash");});
   }
   function openCatGrid(){
     let g=$("#catGrid");
@@ -298,7 +298,7 @@
     const nav = secs.length > 1 ? `<nav class="gs-nav" aria-label="Działy">${secs.map(([k, l, i]) => `<button type="button" data-gs-go="${k}">${Icons.svg(i)}${esc(l)}</button>`).join("")}</nav>` : "";
     el.innerHTML = `${hero}${rightsHtml}${nav}${facts.length ? "" : `<p class="muted small">Ciekawostek o tej gminie jeszcze nie zebraliśmy.</p>`}${secs.map(s => s[3]).join("")}
       ${photos.length ? `<p class="wiki-license">Zdjęcia: Wikimedia Commons, autorzy i licencje po powiększeniu.</p>` : ""}${facts.length ? `<p class="wiki-license">Ciekawostki z Wikipedii, stron urzędów gmin i opisów skrytek Opencaching, źródło przy każdej.</p>` : ""}`;
-    const smooth = () => matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth";
+    const smooth = () => !(window.Motion?.on?.() ?? true) ? "auto" : "smooth";
     const show = x => { x?.classList.add("in"); x?.querySelectorAll(".gs-rv").forEach(y => y.classList.add("in")); return x; }; // bez pustych miejsc po skoku
     el.onclick = e => { const go = e.target.closest("[data-gs-go]"); if (go) { show(el.querySelector("#gs-" + go.dataset.gsGo))?.scrollIntoView({ behavior: smooth(), block: "start" }); return; }
       const nr = e.target.closest("[data-near]"); if (nr) { storyFocus = { k: nr.dataset.near, i: Number(nr.dataset.nearF), until: Date.now() + 5000 }; pendingTab = "o-gminie"; $("#gminaDetails").scrollTop = 0; select(nr.dataset.near, false); return; }
@@ -307,7 +307,7 @@
       const b = e.target.closest("[data-photo]"); if (b && W) W.openPhoto(photos, Number(b.dataset.photo), g.n); };
     // karty wjeżdżają przy przewijaniu
     const rv = el.querySelectorAll(".gs-rv");
-    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion:reduce)").matches) rv.forEach(x => x.classList.add("in"));
+    if (!("IntersectionObserver" in window) || !(window.Motion?.on?.() ?? true)) rv.forEach(x => x.classList.add("in"));
     else { const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { root: $("#gminaDetails"), threshold: .08 }); rv.forEach(x => io.observe(x)); }
     // W okolicy: karty bez zdjęcia ciekawostki dostają pierwsze zdjęcie z galerii sąsiedniej gminy
     el.querySelectorAll(".gs-near").forEach(b => { if (b.querySelector("img") || !W) return;
@@ -356,7 +356,7 @@
     if (category === "Przegląd") fillDyk(selected);
     if (category === "Turystyka" && window.GminaWiki) { const g = selected; window.GminaWiki.loadPhotos(g.k).then(ph => { const el = $("#gminaTourPhotos"); if (!el || selected !== g) return; el.innerHTML = window.GminaWiki.galleryHtml(ph, g.n); el.onclick = e => { const b = e.target.closest("[data-photo]"); if (b) window.GminaWiki.openPhoto(ph, Number(b.dataset.photo), g.n); }; }).catch(() => {}); }
     if (category === "Przegląd") { fillCompendium(selected, wikiOpen, keepTop); if (indQuery) { $("#indSearch").value = indQuery; runIndicatorSearch(indQuery); } }
-    $("#gminaDetails").scrollTop = keepTop;const active=$("#dataCategories [aria-current=true]");if(active&&app.isMobile())$("#dataCategories").scrollTo({left:Math.max(0,active.offsetLeft-20),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"});
+    $("#gminaDetails").scrollTop = keepTop;const active=$("#dataCategories [aria-current=true]");if(active&&app.isMobile())$("#dataCategories").scrollTo({left:Math.max(0,active.offsetLeft-20),behavior:!(window.Motion?.on?.() ?? true)?"instant":"smooth"});
   }
   const EXTRA=["Ludność","Migracje","Dojazdy","Rodziny","Finanse i firmy","Warunki życia","Energia i ciepło"];
   function changeCategory(value){if(!categories.includes(value)||value===category)return;category=value;syncUrl(true);window.Track?.("dane_gminy",{gmina:selected?.n,teryt:selected?.k,kategoria:value});renderDetails();const content=$('#gminaDetails');content.classList.remove('category-arrive');void content.offsetWidth;content.classList.add('category-arrive');}

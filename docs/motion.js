@@ -1,11 +1,14 @@
 /* Animacje interfejsu: liczby „dobiegają” do wartości, wykresy i paski rysują się przy wejściu na ekran.
    Jeden przełącznik w panelu Warstwy (Wygląd → Animacje) wyłącza wszystko i przywraca zwykły, statyczny widok.
-   Szanuje systemowe „ogranicz ruch”. Inne moduły pytają Motion.on() przed uruchomieniem własnych animacji. */
+   Domyślnie włączone; systemowe „ogranicz ruch” nie wyłącza ich samo (tylko przełącznik). Inne moduły pytają Motion.on() przed uruchomieniem własnych animacji. */
 (function () {
   "use strict";
-  const KEY = "plots.anim", reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const KEY = "plots.anim";
+  // jednorazowo (2026-12): stare zapisane „wyłączone” wraca do domyślnego „włączone”; późniejszy wybór przełącznikiem zostaje
+  try { if (localStorage.getItem(KEY + ".v") !== "2") { localStorage.removeItem(KEY); localStorage.setItem(KEY + ".v", "2"); } } catch { /* bez pamięci */ }
   const pref = () => { try { return localStorage.getItem(KEY) !== "0"; } catch { return true; } };
-  const on = () => pref() && !reduced.matches;
+  // domyślnie włączone także przy systemowym „ogranicz ruch” (życzenie użytkownika); wyłącza tylko przełącznik w aplikacji
+  const on = () => pref();
   const listeners = new Set();
   function set(v) {
     try { localStorage.setItem(KEY, v ? "1" : "0"); } catch { /* optional */ }
@@ -83,7 +86,6 @@
     if (!place()) { const before = document.getElementById("noLayers"); before ? before.before(g) : panel.append(g); const mo = new MutationObserver(() => { if (place()) mo.disconnect(); }); mo.observe(panel, { childList: true, subtree: true }); }
   }
   function init() { addSwitch(); apply(); watch(document.getElementById("gminaDetails")); }
-  reduced.addEventListener?.("change", apply);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   window.Motion = { on, set, onChange: fn => listeners.add(fn), scan, countUp };
 })();

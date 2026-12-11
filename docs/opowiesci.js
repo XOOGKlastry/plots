@@ -11,7 +11,7 @@
   const map = app.map, esc = app.esc, ic = n => window.Icons?.svg(n) || "";
   const pl = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c;
   const nf = (v, d = 0) => Number.isFinite(v) ? v.toLocaleString("pl-PL", { minimumFractionDigits: 0, maximumFractionDigits: d }) : "–";
-  const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = () => !(window.Motion?.on?.() ?? true);
   const css = document.createElement("style");
   css.textContent = `
 body.op-open #panel,body.op-open .side-mods,body.op-open #layerPanel,body.op-open #layersFab,body.op-open .fabs,body.op-open #collapse,body.op-open #search,body.op-open .mode-switch,body.op-open #statsPanel,
@@ -56,7 +56,7 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .stats-odk-rec button:hover{background:color-mix(in srgb,var(--oc) 14%,#fff)}.stats-odk-rec i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--oc);color:#fff}.stats-odk-rec i .ic{width:13px;height:13px}
 .stats-odk-rec small{color:#8e8e93;font-weight:500}
 @media (max-width:760px){.op-card{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:52vh;border-radius:16px}.op-card h2{font-size:19px}.op-sc{padding:14px 16px 6px}.op-r{grid-template-columns:96px 1fr 56px;font-size:12.5px}}
-@media (prefers-reduced-motion:reduce){.op-r i u{transition:none}}`;
+body.no-anim .op-r i u{transition:none}`;
   document.head.append(css);
 
   /* ---------- grupy gmin ---------- */

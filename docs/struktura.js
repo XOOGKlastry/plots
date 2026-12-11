@@ -6,7 +6,7 @@
   "use strict";
   const app = window.PLOTS; if (!app) return;
   const map = app.map, esc = app.esc, ns = "http://www.w3.org/2000/svg";
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = !(window.Motion?.on?.() ?? true);
   // klucz, nazwa, kolor, wysokość bryły (m, przed skalowaniem do wielkości gminy), symbol, krótka nazwa na mapę
   const C = [
     ["las", "Lasy", "#5b9a6e", 140, "tree", "Las"], ["krz", "Roślinność krzewiasta i zadrzewienia", "#94c4a3", 60, "plant", "Zadrzewienia"], ["traw", "Roślinność trawiasta", "#c6de9f", 10, "leaf", "Łąki"],

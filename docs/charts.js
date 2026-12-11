@@ -80,7 +80,7 @@
   /* Wykres 3D do obracania: przeciągnij w bok, aby obrócić, w górę i w dół, aby zmienić nachylenie.
      items [{key, label, value, color, icon}]; opts {onPick(key), onHover(item, pct)}. Zwraca {update(items)}. */
   function pie3d(svg, items, opts = {}) {
-    const NS = "http://www.w3.org/2000/svg", calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const NS = "http://www.w3.org/2000/svg", calm = !(window.Motion?.on?.() ?? true);
     const st = { rot: -Math.PI / 2 - (calm ? 0 : 1.4), tilt: .46, items, hover: null };
     const W = 360, H = 230, cx = 180, cy = 100, rx = 158;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.classList.add("pie3d");

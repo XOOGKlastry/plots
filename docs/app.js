@@ -39,7 +39,9 @@
   const map = new maplibregl.Map({
     container: "map",
     style: { version: 8, sources: {}, layers: [], glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf" },
-    center: view.center, zoom: view.zoom, maxZoom: 21, attributionControl: { compact: true }, dragRotate: false
+    center: view.center, zoom: view.zoom, maxZoom: 21, attributionControl: { compact: true }, dragRotate: false,
+    // wydajność: ekrany 3× rysowane w 2× (ostro, a o ok. 45% mniej pikseli), bez ponownego pobierania przeterminowanych kafli
+    pixelRatio: Math.min(2, window.devicePixelRatio || 1), refreshExpiredTiles: false
   });
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");

@@ -14,11 +14,12 @@
   const app = window.PLOTS; if (!app) return;
   const map = app.map, esc = app.esc, BASE = app.base;
   // „ogranicz ruch” z systemu albo wyłączone animacje w aplikacji (Warstwy → Animacje, ustawienia dostępności); liczone przy każdym otwarciu
-  const calmNow = () => matchMedia("(prefers-reduced-motion: reduce)").matches || (() => { try { return localStorage.getItem("plots.anim") === "0"; } catch { return false; } })();
+  const calmNow = () => !(window.Motion?.on?.() ?? true) || (() => { try { return localStorage.getItem("plots.anim") === "0"; } catch { return false; } })();
   let calm = calmNow();
   const ic = n => window.Icons?.svg(n) || "";
   const nf = (v, d = 0) => Number(v).toLocaleString("pl-PL", { minimumFractionDigits: d, maximumFractionDigits: d });
-  const json = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+  // limit czasu: zawieszony serwer nie blokuje startu prezentacji
+  const json = u => fetch(u, { signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(r => r.ok ? r.json() : null).catch(() => null);
   const memo = new Map(), cached = u => { if (!memo.has(u)) memo.set(u, json(u)); return memo.get(u); };
   const JD = "https://xoogklastry.github.io/jakdaleko/";
   const timeout = ms => (AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined);
@@ -29,7 +30,7 @@
   const arc = (svc, layers) => `${PIG}/${svc}/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&dpi=96&format=png32&transparent=true&layers=show:${layers}&f=image`;
   const W = (a, b) => ["interpolate", ["linear"], ["zoom"], 8, a, 14, b];
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const BLUE = "#1971c2"; // kontur gminy i akcenty prezentacji w kolorach aplikacji
+  const BLUE = "#1c7ed6"; // kontur gminy i akcenty prezentacji w kolorach aplikacji
 
   const css = document.createElement("style");
   css.textContent = `
@@ -96,7 +97,7 @@
 .pz-ph img.on{opacity:1;animation:pzKb 7s ease-out both}@keyframes pzKb{from{transform:scale(1.03)}to{transform:scale(1)}}
 .pz-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.62));color:#fff;font:500 11px/1.3 -apple-system,system-ui,sans-serif}
 .pz-ph figcaption b{display:block;font-size:14px;font-weight:700;margin-bottom:2px}
-@media(prefers-reduced-motion:reduce){.pz-ph img.on{animation:none}}
+body.no-anim .pz-ph img.on{animation:none}
 .pz-x.pz-sh{padding:7px 10px}
 .pz-hist{display:block;width:100%;height:auto;margin:10px 0 2px;overflow:visible}.pz-hist text{font:600 10px -apple-system,system-ui,sans-serif;fill:#8e8e93}.pz-hist text.me{font-size:11.5px;font-weight:800;fill:#0b3d91}
 .pz-podium{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline;margin-top:8px;font-size:12px}.pz-podium span{color:#636366;font-weight:600;flex:1 1 100%}
@@ -345,14 +346,14 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     const g = G.g, area = g.powierzchnia;
     const fit = camFor(gBounds(), { pitch: 30, bearing: -10, dz: -.15 });
     map.jumpTo({ center: G.center, zoom: Math.max(5, (fit?.zoom || 10) - 3), pitch: 0, bearing: 0 });
-    paint("pz-line", "line-gradient", ["step", ["line-progress"], BLUE, .0001, "rgba(25,113,194,0)"]);
+    paint("pz-line", "line-gradient", ["step", ["line-progress"], BLUE, .0001, "rgba(28,126,214,0)"]);
     card({ title: G.n, big: g.ludnosc || null, unit: g.ludnosc ? pl(g.ludnosc, "mieszkaniec", "mieszkańców", "mieszkańców") + (g.ludnosc_rok ? " · " + g.ludnosc_rok : "") : "",
       text: `${esc(G.mnpp ? "Miasto na prawach powiatu" : g.typ ? g.typ.charAt(0).toUpperCase() + g.typ.slice(1) : "Gmina")}${G.pow ? ` w powiecie <b>${esc(G.powMsc)}</b>` : ""}${G.woj ? `, województwo <b>${esc(G.woj)}</b>` : ""}.` +
         (G.nb.length ? ` Sąsiaduje z ${G.nb.length === 1 ? "gminą" : cnt(G.nb.length, "gminą", "gminami", "gminami")}: ${G.nb.map(x => esc(x.n)).join(", ")}.` : ""),
       chips: [area && { t: nf(area, 2) + " km²" }, area && g.ludnosc && { t: nf(g.ludnosc / area) + " os./km²" }, g.lesistosc_proc != null && { t: "lasy " + nf(g.lesistosc_proc, 1) + "%" }].filter(Boolean),
       src: "GUS (Bank Danych Lokalnych), GUGiK (PRG, urzędowe nazwy miejscowości PRNG)" });
     fly(fit, calm ? 0 : 3600); mask(.86);
-    at(-300, () => tween(2400, p => { if (p >= 1) lineFull(); else paint("pz-line", "line-gradient", ["step", ["line-progress"], BLUE, Math.max(.0001, p), "rgba(25,113,194,0)"]); }));
+    at(-300, () => tween(2400, p => { if (p >= 1) lineFull(); else paint("pz-line", "line-gradient", ["step", ["line-progress"], BLUE, Math.max(.0001, p), "rgba(28,126,214,0)"]); }));
     at(3000, () => drift(6000, .12, 10));
   } };
 
@@ -1340,7 +1341,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
       paint: { "text-color": ["match", ["get", "t"], 2, "#495057", "#212529"], "text-halo-color": "rgba(255,255,255,.95)", "text-halo-width": 1.6, "text-opacity": 0, "text-opacity-transition": { duration: 600 } } }, null, "global");
     addLyr({ id: "pz-line-glow", type: "line", source: "pz-line", layout: { "line-join": "round" }, paint: { "line-color": "#4dabf7", "line-width": 12, "line-blur": 8, "line-opacity": .22 } }, "pz-nb", "global");
     addLyr({ id: "pz-line-halo", type: "line", source: "pz-line", layout: { "line-join": "round" }, paint: { "line-color": "#fff", "line-width": 6, "line-opacity": .85 } }, "pz-nb", "global");
-    addLyr({ id: "pz-line", type: "line", source: "pz-line", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-width": 3, "line-gradient": ["step", ["line-progress"], BLUE, .0001, "rgba(25,113,194,0)"] } }, "pz-nb", "global");
+    addLyr({ id: "pz-line", type: "line", source: "pz-line", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-width": 3, "line-gradient": ["step", ["line-progress"], BLUE, .0001, "rgba(28,126,214,0)"] } }, "pz-nb", "global");
     // kafle spisu, energii, OZE i rastry zagrożeń wczytują się teraz, w widoku całej gminy
     addSrc("pz-spis", { type: "vector", tiles: [BASE + "/tiles/spis/{z}/{x}/{y}.pbf"], minzoom: 8, maxzoom: 14, attribution: "GUS, NSP 2021" }, "global");
     addSrc("pz-en", { type: "vector", tiles: [BASE + "/tiles/energia/{z}/{x}/{y}.pbf"], minzoom: 5, maxzoom: 14, attribution: "URE, GDOŚ, KOWR, © OpenStreetMap" }, "global");
@@ -1353,12 +1354,13 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
       addLyr({ id: "pz-z-" + l.id, type: "raster", source: "pz-z-" + l.id, paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: calm ? 0 : 700 }, "raster-fade-duration": 0 } }, "pz-mask", "global"); }
     for (const id of ["pz-mask", "pz-in", "pz-line", "pz-nb", "pz-nb-p", "pz-place", "pz-spis", "pz-en", "pz-oze"]) app.registerOverlaySource?.(id);
     map.jumpTo(camFor(gBounds()));
-    const srcs = ["pz-spis", "pz-en", "pz-oze", ...RAST.map(l => "pz-z-" + l.id)];
-    let done = 0; const tot = srcs.length + ORDER.length, tick = () => { done++; progress(.1 + .88 * done / tot); };
-    await Promise.all(srcs.map(s => idle(s, 9000).then(tick)));
-    if (my !== token) return;
+    // Szybszy start: dane rozdziałów pobierane równolegle z kaflami; rozdział czeka tylko na kafle, z których liczy (NEEDS).
+    // Rastry zagrożeń wczytują się w tle (rozdział Zagrożenia sam na nie czeka), więc start na nie nie czeka.
+    const srcs = ["pz-spis", "pz-en", "pz-oze", "openmaptiles"], ready = Object.fromEntries(srcs.map(s => [s, idle(s, 5000)]));
+    const NEEDS = { ludzie: ["pz-spis"], energia: ["pz-en"], oze: ["pz-en", "pz-oze"], drogi: ["openmaptiles"] };
+    let done = 0; const tot = ORDER.length, tick = () => { done++; progress(.1 + .88 * done / tot); };
     // dane rozdziałów: prep() każdego rozdziału; rozdział bez danych nie trafia na listę
-    await Promise.all(ORDER.map(async s => { let d = false; try { d = await s.prep(); } catch (e) { console.warn("Prezentacja:", s.key, e); } s.d = d; tick(); }));
+    await Promise.all(ORDER.map(async s => { let d = false; try { await Promise.all((NEEDS[s.key] || []).map(k => ready[k])); if (my !== token) return; d = await Promise.race([s.prep(), sleep(8000).then(() => (console.warn("Prezentacja: za długo", s.key), false))]); } catch (e) { console.warn("Prezentacja:", s.key, e); } s.d = d; tick(); }));
     if (my !== token) return;
     scenes = ORDER.filter(s => s.d !== false && s.d != null);
     bars(); cancelAnimationFrame(raf); last = 0; raf = requestAnimationFrame(loop);

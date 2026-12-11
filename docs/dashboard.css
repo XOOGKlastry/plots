@@ -304,7 +304,7 @@ html[data-vt]::view-transition-group(dash){animation:none}
 .dfun-card:nth-child(2){animation-delay:.06s}.dfun-card:nth-child(3){animation-delay:.12s}.dfun-card:nth-child(4){animation-delay:.18s}.dfun-card:nth-child(5){animation-delay:.24s}
 .dfun-card::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.14);pointer-events:none}
 @keyframes dfunIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.dfun-card{animation:none}}
+body.no-anim .dfun-card{animation:none}
 .dfun-peak{background:linear-gradient(135deg,#0a84ff,#30d158)}
 .dfun-bigb{background:linear-gradient(135deg,#ff9f0a,#ff375f)}
 .dfun-homes{background:linear-gradient(135deg,#bf5af2,#ff375f)}
@@ -545,7 +545,7 @@ html[data-vt]::view-transition-group(dash){animation:none}
 .gs-rv.in .gs-ic{animation:gsPop .6s cubic-bezier(.2,1.6,.3,1) calc(var(--d,0ms) + 120ms) both}
 @keyframes gsPop{from{transform:scale(.4) rotate(-20deg);opacity:0}}
 #gs-wiki .metric-section{margin:0}
-@media(prefers-reduced-motion:reduce){.gs-rv{opacity:1;transform:none;transition:none}.gs-hero img,.gs-rv.in .gs-ic{animation:none}}
+body.no-anim .gs-rv{opacity:1;transform:none;transition:none}body.no-anim .gs-hero img,body.no-anim .gs-rv.in .gs-ic{animation:none}
 @media(max-width:600px){.gs-hero{height:180px}.gs-hero-t h2{font-size:24px}}
 
 /* raport: na kafelkach przeglądu ikona nad nazwą, żeby nazwa wskaźnika mieściła się w całości */
