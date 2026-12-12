@@ -19,7 +19,7 @@
   load("dostepnosc.js?v=2", () => window.A11y); // od razu: ustawienia dostępności (duży tekst, kontrast) bez mignięcia
   // Szybszy start: większe moduły (struktura, prezentacja, opowieści) po starcie mapy, gdy przeglądarka ma wolną chwilę;
   // link z ?pz= albo ?opowiesc= wczytuje je od razu
-  const later = () => { load("struktura.js?v=18", () => window.Struktura); load("prezentacja.js?v=13", () => window.Prezentacja); load("opowiesci.js?v=4", () => window.Opowiesci); };
+  const later = () => { load("struktura.js?v=18", () => window.Struktura); load("prezentacja.js?v=14", () => window.Prezentacja); load("opowiesci.js?v=4", () => window.Opowiesci); };
   const q = new URLSearchParams(location.search);
   if (q.has("pz") || q.has("opowiesc") || q.has("struktura")) later();
   else { let done = false; const go = () => { if (!done) { done = true; later(); } };

@@ -14,11 +14,15 @@
   window.addEventListener("offline",()=>app.toast("Tryb offline: dostępne są zapisane profile gmin. Mapa wymaga internetu.",6000));
   if(!navigator.onLine)app.toast("Tryb offline: dostępne są zapisane profile gmin. Mapa wymaga internetu.",6000);
   if("serviceWorker"in navigator){
-    navigator.serviceWorker.register("sw.js").then(registration=>{
+    // Wydajność: przy pierwszej wizycie instalacja pobiera wszystkie pliki aplikacji (w tym 1,4 MB granic gmin),
+    // więc rejestracja czeka, aż strona się wczyta i przeglądarka będzie bezczynna; wtedy nie zabiera łącza mapie.
+    const swReg=()=>navigator.serviceWorker.register("sw.js").then(registration=>{
       const offerUpdate=()=>{if(!registration.waiting)return;let b=document.getElementById("updateApp");if(b)return;b=document.createElement("button");b.id="updateApp";b.textContent="Nowa wersja · odśwież aplikację";b.onclick=()=>registration.waiting.postMessage({type:"ACTIVATE_UPDATE"});document.body.append(b);};
       if(registration.waiting)offerUpdate();
       registration.addEventListener("updatefound",()=>{const worker=registration.installing;if(worker)worker.addEventListener("statechange",()=>{if(worker.state==="installed"&&navigator.serviceWorker.controller)offerUpdate();});});
     }).catch(error=>console.warn("Instalacja offline:",error.message));
+    const swLater=()=>navigator.serviceWorker.controller?swReg():setTimeout(()=>(window.requestIdleCallback||setTimeout)(swReg,{timeout:5000}),6000);
+    document.readyState==="complete"?swLater():addEventListener("load",swLater,{once:true});
     let changed=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(changed)return;changed=true;if(document.getElementById("updateApp"))location.reload();});
   }
   if(new URLSearchParams(location.search).get("view")==="gminy")app.showGmina();

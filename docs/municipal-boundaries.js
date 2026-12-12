@@ -26,10 +26,12 @@
  }
  // One controller: highlight at once (local outline), fly once with a single token, then swap in the detailed outline.
  let flight=0;
+ // granice kraju (1,4 MB) dla obrysu sąsiadów: dopiero po wczytaniu strony, żeby nie spowalniały startu
+ function nbSoon(){const go=()=>window.MunicipalityContext?.ready?.().catch(()=>{});if(document.readyState==='complete')go();else addEventListener('load',()=>setTimeout(go,800),{once:true});}
  function quick(id){const s=window.MunicipalityContext?.shape?.(id);if(!s)return null;return {type:'FeatureCollection',bbox:s.bbox,features:[{type:'Feature',properties:{kind:'gmina'},geometry:{type:'MultiPolygon',coordinates:s.polygons}}]};}
  function fly(bbox){const run=++flight,anim=window.Motion?.on(),far=map.getZoom()<8.5;app.frame(bbox,16,anim?{duration:far?1800:900}:{});if(anim)map.once('moveend',()=>{if(run===flight)flash();});else flash();}
  async function select(id,fit=false){
-  if(current!==id){current=id;revision++;data=null;}const run=revision;
+  if(current!==id){current=id;revision++;data=null;if(id)nbSoon();}const run=revision;
   if(!id){render();return false;}
   const q=data?null:quick(id);if(q){data=q;render();}
   const canFly=()=>fit&&app.currentTab()==='gmina'&&!window.StatsMap?.isOpen();
@@ -51,7 +53,8 @@
   app.registerOverlaySource('municipal-neighbours');map.addSource('municipal-neighbours',{type:'geojson',data:empty(),tolerance:.6});
   map.addLayer({id:'municipal-neighbour-fill',type:'fill',source:'municipal-neighbours',paint:{'fill-color':'#4dabf7','fill-opacity':.09}},map.getLayer('dz-fill')?'dz-fill':undefined);
   map.addLayer({id:'municipal-neighbour-line',type:'line',source:'municipal-neighbours',paint:{'line-color':'#4dabf7','line-width':2,'line-opacity':.8}});
-  window.MunicipalityContext?.ready?.().then(()=>render()).catch(()=>{});
+  // granice kraju pobierane później (municipality-context.js); sąsiedzi rysują się, gdy dojdą
+  document.addEventListener('plots:gminy-granice',()=>render());if(window.MunicipalityContext?.topology?.())render();
   map.addLayer({id:'municipal-boundary-fill',type:'fill',source:'municipal-boundaries',paint:{'fill-color':['match',['get','kind'],'miasto','#8b5cf6','#087cfc'],'fill-opacity':.06}},map.getLayer('dz-fill')?'dz-fill':undefined);
   map.addLayer({id:'municipal-boundary-line',type:'line',source:'municipal-boundaries',filter:['==',['get','kind'],'gmina'],paint:{'line-color':'#087cfc','line-width':3}});
   map.addLayer({id:'municipal-boundary-glow',type:'line',source:'municipal-boundaries',filter:['==',['get','kind'],'gmina'],paint:{'line-color':'#087cfc','line-width':16,'line-blur':10,'line-opacity':0}},'municipal-boundary-line');

@@ -1,5 +1,5 @@
-/* Prezentacja gminy: opowieść o gminie na mapie w rozdziałach. Przed startem wczytuje wszystkie dane i kafle (pasek
-   postępu), więc rozdziały nie czekają na sieć, a rozdział bez danych od razu znika z listy. Rozdziały: gmina (powiat,
+/* Prezentacja gminy: opowieść o gminie na mapie w rozdziałach. Startuje od razu (bez ekranu wczytywania): pierwszy rozdział gra,
+   a dane kolejnych liczą się w tle; rozdział bez danych znika z paska, a niegotowy czeka chwilę za swoją planszą. Rozdziały: gmina (powiat,
    województwo, sąsiedzi, miejscowości), czym się wyróżnia (wskaźniki z czołówki i końca Polski), zdjęcia, czy wiesz, że…,
    10 lat zmian, ludzie (gęstość w równej siatce sześciokątów), pokolenia (piramida i prognoza), dojazdy, struktura terenu,
    drogi i kolej z przystankami, inwestycje, usługi, przyroda, historia, sieć energetyczna, OZE, ciekawostki, enklawy,
@@ -194,8 +194,8 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   /* Animacja od 0 do 1 w czasie ms (np. rysowanie linii, pojawianie się pól). */
   function tween(ms, fn) { const t0 = performance.now(), L = calm ? 1 : ms; frames(now => { const p = Math.min(1, (now - t0) / L); fn(1 - Math.pow(1 - p, 2)); if (p >= 1) return false; }); }
   /* Czeka, aż źródło wczyta kafle w bieżącym widoku i mapa stanie (najwyżej ms). */
-  function idle(src, ms = 7000) { return new Promise(r => { const t0 = performance.now(); const f = () => { if (!document.body.classList.contains("pz-open")) return r(false);
-    if ((map.getSource(src) && map.isSourceLoaded(src) && !map.isMoving()) || performance.now() - t0 > ms) return r(true); setTimeout(f, 120); }; setTimeout(f, 200); }); }
+  function idle(src, ms = 7000, still = true) { return new Promise(r => { const t0 = performance.now(); const f = () => { if (!document.body.classList.contains("pz-open")) return r(false);
+    if ((map.getSource(src) && map.isSourceLoaded(src) && (!still || !map.isMoving())) || performance.now() - t0 > ms) return r(true); setTimeout(f, 120); }; setTimeout(f, 200); }); }
   function pad() { const card = ui?.card; if (app.isMobile()) return { top: 74, bottom: Math.min(innerHeight * .42, Math.max(card?.offsetHeight || 0, innerHeight * .37)) + 16, left: 20, right: 20 };
     return { top: 64, bottom: 50, left: 440, right: 60 }; }
   /* Kamera na obszar: środek obszaru w środku widocznej części mapy (nad kartą), zoom liczony w Mercatorze, przy pochyleniu nieco mniejszy. */
@@ -316,6 +316,12 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     if (off) plate(s.icon, s.color, `Rozdział ${i + 1} z ${scenes.length}`, s.title || s.label, s === S.gmina ? G.region : s.sub); else hideIntro();
     steps.push({ at: off, fn: hideIntro });
     loading = true;
+    // dane rozdziału liczone w tle; jeśli jeszcze nie są gotowe, czekamy za planszą rozdziału (zwykle ułamek sekundy)
+    // rozdziały liczone z kafli muszą się policzyć w widoku całej gminy, zanim kamera odjedzie (np. do mapy Polski)
+    if (s !== S.gmina && tilesP) { if (!off) card({ text: `<span class="pz-spin"></span>Wczytuję…` }, false); await tilesP; if (my !== token) return; }
+    if (s.d === undefined && prepOf) { if (!off) card({ text: `<span class="pz-spin"></span>Wczytuję…` }, false); await prepOf(s); if (my !== token) return; }
+    if (!s.d) { const j = scenes.indexOf(s); if (j >= 0) scenes.splice(j, 1); bars(); loading = false; if (!scenes.length) return close();
+      return go(Math.max(0, Math.min(dir < 0 ? j - 1 : j, scenes.length - 1)), dir); }
     try { await s.play(s.d); } catch (e) { console.warn("Prezentacja:", s.key, e); }
     if (my !== token) return;
     loading = false;
@@ -840,7 +846,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     return { lenKm, kvl: [...kvs].filter(Boolean).sort((a, b) => a - b), gpz: gp.length, gpc: gp.length <= 3 && !G.big ? gp.map(x => x.c) : [] };
   }, async play({ lenKm, kvl, gpz, gpc }) {
     ease(camFor(gBounds(), { pitch: 35, bearing: 10 }), 1300);
-    // granica gminy grafitowa, żeby nie myliła się z czerwonymi liniami
+    // granica gminy niebieska, odróżnia się od czerwonych linii
     paint("pz-line", "line-color", BLUE); paint("pz-line-glow", "line-opacity", 0);
     const kvc = ["case", [">=", ["get", "kv"], 380], "#5c0a0a", [">=", ["get", "kv"], 220], "#8f1414", "#b51f1f"];
     addLyr({ id: "pz-wn-glow", type: "line", source: "pz-en", "source-layer": "wn", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ff2d2d", "line-width": W(8, 18), "line-blur": 7, "line-opacity": 0, "line-opacity-transition": { duration: 900 } } }, "pz-mask");
@@ -1104,7 +1110,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     addLyr({ id: "pz-dot", type: "circle", source: "pz-pulse", paint: { "circle-color": BLUE, "circle-radius": 6, "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
     const g = G.g;
     const typ = G.mnpp ? "Miasto na prawach powiatu" : (g.typ || "gmina").replace(/^./, c => c.toUpperCase());
-    card({ title: G.n, big: null, text: `${esc(typ)}${G.pow ? ` w powiecie ${esc(G.powMsc)}` : ""}${g.ludnosc ? `, ${cnt(g.ludnosc, "mieszkaniec", "mieszkańców", "mieszkańców")}` : ""}${g.powierzchnia ? `, ${nf(g.powierzchnia, 1)} km²` : ""}. Czerwona kropka pokazuje ją na mapie Polski.`, chips: [], src: "" });
+    card({ title: G.n, big: null, text: `${esc(typ)}${G.pow ? ` w powiecie ${esc(G.powMsc)}` : ""}${g.ludnosc ? `, ${cnt(g.ludnosc, "mieszkaniec", "mieszkańców", "mieszkańców")}` : ""}${g.powierzchnia ? `, ${nf(g.powierzchnia, 1)} km²` : ""}. Niebieska kropka pokazuje ją na mapie Polski.`, chips: [], src: "" });
     mask(.5); fly({ ...camFor([[14.1, 49.0], [24.15, 54.85]], { pitch: 0, bearing: 0 }) }, 4000);
     at(0, () => { if (calm) return; const t0 = performance.now(); frames(now => { const q = ((now - t0) % 1600) / 1600; paint("pz-pulse", "circle-radius", 6 + q * 26); paint("pz-pulse", "circle-stroke-opacity", 1 - q); }); });
     at(2800, () => { if (ui) ui.q(".pz-ctl").innerHTML = `<button type="button" class="pz-wide" data-pz="again">${ic("clock-counter-clockwise")}Jeszcze raz</button><button type="button" class="pz-wide" data-pz="share">${ic("share-network")}Udostępnij</button>${window.Struktura ? `<button type="button" class="pz-wide" data-pz="struct">${ic("squares-four")}Struktura</button>` : ""}<button type="button" class="pz-wide" data-pz="end" style="background:var(--pz-c);color:#fff">Zakończ</button>`; });
@@ -1281,9 +1287,10 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   const ORDER = [S.gmina, S.wyroznia, S.zdjecia, S.fakty, S.skrot, S.ludzie, S.pokolenia, S.dojazdy, S.struktura, S.drogi, S.tram, S.inwest, S.uslugi, S.przyroda, S.historia, S.energia, S.oze, S.ciekawe, S.enklawy, S.zagrozenia, S.final];
 
   /* ---------- otwieranie: wczytanie wszystkiego przed startem ---------- */
-  /* Wczytywanie: sam pasek postępu, bez opisu etapów. */
-  function progress(p) { if (!ui) return; const pr = ui.intro.querySelector(".pz-prog"); pr.hidden = false; pr.firstChild.style.width = Math.round(p * 100) + "%"; pr.setAttribute("aria-valuenow", Math.round(p * 100));
-    ui.intro.classList.add("on", "pz-load"); ui.card.classList.remove("in"); }
+  /* Rozdział bez danych znika z paska (przy liczeniu w tle); bieżący zostaje na swoim miejscu. */
+  let prepOf = null, tilesP = null, sid = 0; // sid: numer otwarcia prezentacji (token zmienia się przy każdym rozdziale)
+  function prune() { if (!ui || !scenes.length) return; const curS = scenes[cur]; scenes = scenes.filter(s => s === curS || s.d !== false); cur = Math.max(0, scenes.indexOf(curS)); bars(); barFill();
+    if (curS && !subs.length) ui.q(".pz-n").textContent = `${cur + 1}/${scenes.length}`; }
   async function open() {
     const k = window.PLOTS_GMINY?.current(); if (!k) { app.toast?.("Najpierw wybierz gminę"); return; }
     if (document.body.classList.contains("pz-open")) close(true);
@@ -1294,8 +1301,8 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     saved = [...document.querySelectorAll("#layerPanel .layer-entry input[type=checkbox]:checked")].map(i => i.id).filter(id => id && id !== "lyrAdr");
     document.getElementById("layersOff")?.click(); app.closeLayers?.();
     document.body.classList.add("pz-open"); window.UIHistory?.open("prezentacja", () => close(true));
-    calm = calmNow(); paused = false; held = false; ended = false; scenes = []; cur = -1; const my = ++token;
-    shell(); G = null; progress(.03); keepAwake();
+    calm = calmNow(); paused = false; held = false; ended = false; scenes = []; cur = -1; const my = ++token, ss = ++sid;
+    shell(); G = null; keepAwake();
     const all = await window.PLOTS_GMINY.all?.(), g = all?.find(x => x.k === k);
     await window.MunicipalityContext?.ready?.().catch?.(() => {});
     const shp = window.MunicipalityContext?.shape?.(k);
@@ -1312,11 +1319,10 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     G.big = (+g.ludnosc || 0) >= 50000; stP = null; strukt();
     const idBox = ui.top.querySelector(".pz-id"); idBox.innerHTML = (window.MunicipalityCrests?.render({ k, n: g.n }) || "") + `<b class="pz-gn">${esc(g.n)}<small>${esc(G.mnpp ? "miasto na prawach powiatu" : g.typ || "gmina")}</small></b>`;
     G.nb = neighbours(k).map(id => ({ id, row: all.find(x => x.k === id), shp: window.MunicipalityContext.shape(id) })).filter(x => x.row && x.shp).map(x => ({ id: x.id, n: x.row.n, c: [x.row.lon, x.row.lat], polys: x.shp.polygons }));
-    progress(.08);
-    const [fun, dz, zabory, bud, daleko, pomniki, msc] = await Promise.all(["data/ciekawostki.json", `data/dziedzictwo/${k.slice(0, 2)}.json`, "data/zabory.json",
-      "data/granice/bud_rekordy.geojson", "data/granice/daleko.geojson", "data/granice/pomniki_przyrody.geojson", `data/miejscowosci/${k.slice(0, 2)}.json`].map(cached));
-    D = { fun, dz, zabory, bud, daleko, pomniki, msc };
-    if (my !== token) return;
+    // dane wspólne rozdziałów pobierane w tle; pierwszy rozdział na nie nie czeka
+    D = {}; const Dp = Promise.all(["data/ciekawostki.json", `data/dziedzictwo/${k.slice(0, 2)}.json`, "data/zabory.json",
+      "data/granice/bud_rekordy.geojson", "data/granice/daleko.geojson", "data/granice/pomniki_przyrody.geojson", `data/miejscowosci/${k.slice(0, 2)}.json`].map(cached))
+      .then(([fun, dz, zabory, bud, daleko, pomniki, msc]) => { if (ss === sid) D = { fun, dz, zabory, bud, daleko, pomniki, msc }; });
     if (!map.style?._loaded) await new Promise(r => { const f = () => { if (map.style?._loaded) { map.off("styledata", f); r(); } }; map.on("styledata", f); f(); });
     // maska świata poza gminą, jasna zasłona podkładu w gminie (pod napisami), sąsiedzi, miejscowości i granica rysowana od zera
     // warstwy aplikacji z granicami sąsiadów, punktami i trasami chowane na czas prezentacji (prześwitywały przy jaśniejszej masce)
@@ -1334,8 +1340,9 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     addLyr({ id: "pz-nb", type: "line", source: "pz-nb", paint: { "line-color": "#868e96", "line-width": 1.3, "line-dasharray": [3, 2], "line-opacity": 0, "line-opacity-transition": { duration: 600 } } }, null, "global");
     addLyr({ id: "pz-nb-t", type: "symbol", source: "pz-nb-p", layout: { "text-field": ["upcase", ["get", "n"]], "text-font": ["Noto Sans Bold"], "text-size": 11.5, "text-letter-spacing": .12, "text-max-width": 8 },
       paint: { "text-color": "#868e96", "text-halo-color": "rgba(255,255,255,.9)", "text-halo-width": 1.5, "text-opacity": 0, "text-opacity-transition": { duration: 600 } } }, null, "global");
-    const places = (D.msc?.m || []).filter(r => inside([r[1], r[2]]));
-    addSrc("pz-place", { type: "geojson", data: fc(places.map(r => ({ type: "Feature", geometry: { type: "Point", coordinates: [r[1], r[2]] }, properties: { n: r[0], t: r[3] } }))) }, "global");
+    addSrc("pz-place", { type: "geojson", data: fc([]) }, "global");
+    Dp.then(() => { if (ss !== sid) return; const places = (D.msc?.m || []).filter(r => inside([r[1], r[2]]));
+      map.getSource("pz-place")?.setData(fc(places.map(r => ({ type: "Feature", geometry: { type: "Point", coordinates: [r[1], r[2]] }, properties: { n: r[0], t: r[3] } })))); });
     addLyr({ id: "pz-place", type: "symbol", source: "pz-place",
       layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": ["match", ["get", "t"], 0, 14, 1, 11.5, 10.5], "text-max-width": 8, "text-padding": 2, "symbol-sort-key": ["get", "o"] },
       paint: { "text-color": ["match", ["get", "t"], 2, "#495057", "#212529"], "text-halo-color": "rgba(255,255,255,.95)", "text-halo-width": 1.6, "text-opacity": 0, "text-opacity-transition": { duration: 600 } } }, null, "global");
@@ -1354,16 +1361,24 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
       addLyr({ id: "pz-z-" + l.id, type: "raster", source: "pz-z-" + l.id, paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: calm ? 0 : 700 }, "raster-fade-duration": 0 } }, "pz-mask", "global"); }
     for (const id of ["pz-mask", "pz-in", "pz-line", "pz-nb", "pz-nb-p", "pz-place", "pz-spis", "pz-en", "pz-oze"]) app.registerOverlaySource?.(id);
     map.jumpTo(camFor(gBounds()));
-    // Szybszy start: dane rozdziałów pobierane równolegle z kaflami; rozdział czeka tylko na kafle, z których liczy (NEEDS).
-    // Rastry zagrożeń wczytują się w tle (rozdział Zagrożenia sam na nie czeka), więc start na nie nie czeka.
-    const srcs = ["pz-spis", "pz-en", "pz-oze", "openmaptiles"], ready = Object.fromEntries(srcs.map(s => [s, idle(s, 5000)]));
+    // Start bez ekranu wczytywania: pierwszy rozdział rusza od razu, dane kolejnych liczą się w tle (po 4 naraz, w kolejności rozdziałów).
+    // Rozdziały liczone z kafli (NEEDS) czekają, aż kamera dojdzie do widoku całej gminy i kafle się wczytają; rastry zagrożeń
+    // wczytują się w tle (rozdział Zagrożenia sam na nie czeka). Rozdział bez danych znika z paska.
+    const atFit = sleep(calm ? 300 : 4000);
+    const ready = Object.fromEntries(["pz-spis", "pz-en", "pz-oze", "openmaptiles"].map(s => [s, atFit.then(() => idle(s, 6000, false))]));
     const NEEDS = { ludzie: ["pz-spis"], energia: ["pz-en"], oze: ["pz-en", "pz-oze"], drogi: ["openmaptiles"] };
-    let done = 0; const tot = ORDER.length, tick = () => { done++; progress(.1 + .88 * done / tot); };
-    // dane rozdziałów: prep() każdego rozdziału; rozdział bez danych nie trafia na listę
-    await Promise.all(ORDER.map(async s => { let d = false; try { await Promise.all((NEEDS[s.key] || []).map(k => ready[k])); if (my !== token) return; d = await Promise.race([s.prep(), sleep(8000).then(() => (console.warn("Prezentacja: za długo", s.key), false))]); } catch (e) { console.warn("Prezentacja:", s.key, e); } s.d = d; tick(); }));
-    if (my !== token) return;
-    scenes = ORDER.filter(s => s.d !== false && s.d != null);
+    const prep1 = async s => { let d = false;
+      try { await Dp; await Promise.all((NEEDS[s.key] || []).map(k => ready[k])); if (ss !== sid) return; d = await Promise.race([s.prep(), sleep(8000).then(() => (console.warn("Prezentacja: za długo", s.key), false))]); }
+      catch (e) { console.warn("Prezentacja:", s.key, e); }
+      if (ss !== sid) return; s.d = d || false; if (!s.d) prune(); };
+    ORDER.forEach(s => { s.d = undefined; s.p = null; }); S.gmina.d = true;
+    prepOf = s => s.p || (s.p = prep1(s));
+    tilesP = atFit.then(() => Promise.all(Object.keys(NEEDS).map(k => S[k] && prepOf(S[k]))));
+    const queue = ORDER.filter(s => s !== S.gmina); let qi = 0;
+    const worker = async () => { while (qi < queue.length && ss === sid) await prepOf(queue[qi++]); };
+    scenes = [...ORDER];
     bars(); cancelAnimationFrame(raf); last = 0; raf = requestAnimationFrame(loop);
+    for (let w = 0; w < 4; w++) worker();
     go(0, 1);
   }
   /* Link otwierający od razu prezentację tej gminy (?gmina=TERYT&pz=1). */
@@ -1376,7 +1391,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") keepAwake(); });
   function close(silent) {
     if (!document.body.classList.contains("pz-open")) return;
-    try { wake?.release(); } catch { /* już zwolniona */ } wake = null; stP = null; clearInterval(endTimer);
+    try { wake?.release(); } catch { /* już zwolniona */ } wake = null; stP = null; clearInterval(endTimer); sid++;
     ++token; cancelAnimationFrame(raf); steps = [];
     clear("scene"); clear("global");
     hid.splice(0).forEach(id => map.getLayer(id) && map.setLayoutProperty(id, "visibility", "visible"));
@@ -1384,7 +1399,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     const r = ui?.root; ui?.card.classList.remove("in"); ui?.intro.classList.remove("on"); ui = null; setTimeout(() => r?.forEach(e => e.remove()), 500);
     map.stop(); map.easeTo({ pitch: 0, bearing: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: calm ? 0 : 900 });
     for (const id of saved) { const i = document.getElementById(id); if (i && !i.checked) { i.checked = true; i.dispatchEvent(new Event("change", { bubbles: true })); } }
-    saved = []; G = null; D = {}; ORDER.forEach(s => { s.d = null; }); if (!silent) window.UIHistory?.dismiss?.("prezentacja");
+    saved = []; G = null; D = {}; prepOf = null; tilesP = null; ORDER.forEach(s => { s.d = null; s.p = null; }); if (!silent) window.UIHistory?.dismiss?.("prezentacja");
     try { const u = new URL(location.href); if (u.searchParams.has("pz")) { u.searchParams.delete("pz"); history.replaceState(history.state, "", u); } } catch { /* bez zmiany adresu */ }
   }
   // wejście także z przełącznika trybów (obok Mapy, Polski i Wykresów)

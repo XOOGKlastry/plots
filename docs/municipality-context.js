@@ -1,7 +1,7 @@
 (function(){
  'use strict';
  const model=window.MunicipalityModel;let shapes=null,raw=null,pending=null,revision=0;
- function ready(){if(!pending)pending=fetch('data/municipalities.topojson').then(r=>{if(!r.ok)throw Error('Granice gmin niedostępne');return r.json();}).then(t=>{raw=t;return shapes=model.decode(t);}).catch(e=>{pending=null;throw e;});return pending;}
+ function ready(){if(!pending)pending=fetch('data/municipalities.topojson').then(r=>{if(!r.ok)throw Error('Granice gmin niedostępne');return r.json();}).then(t=>{raw=t;shapes=model.decode(t);document.dispatchEvent(new Event('plots:gminy-granice'));return shapes;}).catch(e=>{pending=null;throw e;});return pending;}
  async function update(detail){
   const current=++revision;
   const id=model.teryt(detail.TERYT_GMI||detail.teryt_gmi||detail.teryt||detail.gmina_teryt);
@@ -21,6 +21,11 @@
  function local(lon,lat){return shapes?model.lookup(shapes,Number(lon),Number(lat)):null;}
  function shape(id){return shapes?.find(f=>f.id===id)||null;}
  window.MunicipalityContext={ready,update,local,shape,topology:()=>raw};
- // Preload in idle time so clicks below the parcel zoom resolve instantly.
- (window.requestIdleCallback||setTimeout)(()=>ready().catch(()=>{}),{timeout:4000});
+ // Preload so clicks below the parcel zoom resolve instantly. The file is 1.4 MB: with a gmina or view in the address it is needed
+ // at once; otherwise it waits until the first touch or a few seconds after the page has loaded, so the first view paints sooner.
+ const pre=()=>{if(!pending)ready().catch(()=>{});};
+ if(/[?&](gmina|stat|tryb|pz|opowiesc|lat|lon|q)=/.test(location.search))pre();
+ else{addEventListener('pointerdown',pre,{once:true,capture:true});addEventListener('keydown',pre,{once:true,capture:true});
+  const later=()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(pre,{timeout:3000}),4000);
+  document.readyState==='complete'?later():addEventListener('load',later,{once:true});}
 })();

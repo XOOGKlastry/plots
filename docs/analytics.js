@@ -22,11 +22,13 @@
   const cf = document.createElement("script");
   cf.defer = true; cf.src = "https://static.cloudflareinsights.com/beacon.min.js";
   cf.setAttribute("data-cf-beacon", '{"token": "90e84d6a9abe42338a8dca106472892e"}');
-  document.head.appendChild(cf);
+  addEventListener("load", () => document.head.appendChild(cf), { once: true });
   if (!KEY) { window.Track = () => {}; return; }
 
+  // Wydajność: lekki rdzeń PostHog (bez nagrywania sesji, które i tak jest wyłączone) i dopiero po wczytaniu strony,
+  // żeby nie konkurował z mapą; zdarzenia z tego czasu czekają w kolejce.
   const s = document.createElement("script");
-  s.src = "https://eu-assets.i.posthog.com/static/array.full.js";
+  s.src = "https://eu-assets.i.posthog.com/static/array.js";
   s.async = true; s.crossOrigin = "anonymous";
   s.onload = () => {
     const ph = window.posthog; if (!ph?.init) { window.Track = () => {}; return; }
@@ -47,5 +49,6 @@
     queue.splice(0).forEach(([e, p]) => window.Track(e, p));
   };
   s.onerror = () => { window.Track = () => {}; };
-  document.head.appendChild(s);
+  const add = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => document.head.appendChild(s), { timeout: 3000 }), 2500);
+  document.readyState === "complete" ? add() : addEventListener("load", add, { once: true });
 })();
