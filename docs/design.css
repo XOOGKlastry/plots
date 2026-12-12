@@ -1188,4 +1188,4 @@ body:not(.komunikacja-on) [data-open-transit]{display:none!important}
 /* pierwszy widok karty bez animacji wejścia: od razu widoczny (szybszy LCP) */
 .pane.on.first{animation:none}
 /* telefon: podpis źródeł mapy zwinięty od startu (zanim mobile.js go zwinie), nie zasłania karty i nie jest największym elementem strony */
-@media (max-width:767px){body:not(.attr-folded) .maplibregl-ctrl-attrib-inner{display:none}}
+@media (max-width:767px){body:not(.attr-folded) .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-inner{display:none}}
