@@ -1185,3 +1185,5 @@ body:not(.komunikacja-on) [data-open-transit]{display:none!important}
 *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}::backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .mode-switch{background:rgba(242,242,247,.96)!important}.pz-card,.st-sheet{background:rgba(255,255,255,.98)!important}.locmap-inset{background:rgba(255,255,255,.94)!important}
 }
+/* pierwszy widok karty bez animacji wejścia: od razu widoczny (szybszy LCP) */
+.pane.on.first{animation:none}

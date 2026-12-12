@@ -36,7 +36,10 @@
     return gminy.map((g) => `<li><button type="button" data-gmina="${esc(g.k)}">${esc(g.n)}${popTag(g)}<small>${esc(g.typ || "gmina")} · ${esc(region(g))} · ${esc(g.k)}</small></button></li>`).join("");
   }
   function chooser() {
-    $("#gminaCard").innerHTML = `<div class="gmina-head"><div><h2>Poznaj gminę.</h2><div class="gmina-type">Ludność, finanse i warunki życia</div></div></div><input id="gminaSearch" class="gmina-find" type="search" placeholder="Nazwa gminy lub TERYT" aria-label="Znajdź gminę"/><ul id="gminaResults" class="gmina-results"></ul><p class="muted small" id="gminaSearchHint">${data.gminy.length.toLocaleString("pl-PL")} gmin · źródła i lata przy wskaźnikach</p>`;
+    // pierwszy raz karta wyboru jest już w index.html (widoczna od razu): zostaje, żeby nie podmieniać wyrenderowanego elementu
+    const card = $("#gminaCard"), staticCard = !card.dataset.drawn && $("#gminaSearch"); card.dataset.drawn = "1";
+    if (!staticCard) card.innerHTML = `<div class="gmina-head"><div><h2>Poznaj gminę.</h2><div class="gmina-type">Ludność, finanse i warunki życia</div></div></div><input id="gminaSearch" class="gmina-find" type="search" placeholder="Nazwa gminy lub TERYT" aria-label="Znajdź gminę"/><ul id="gminaResults" class="gmina-results"></ul><p class="muted small" id="gminaSearchHint">${data.gminy.length.toLocaleString("pl-PL")} gmin · źródła i lata przy wskaźnikach</p>`;
+    $("#gminaSearchHint").textContent = `${data.gminy.length.toLocaleString("pl-PL")} gmin · źródła i lata przy wskaźnikach`;
     const recent = recentIds().map((id) => data.gminy.find((g) => g.k === id)).filter(Boolean);
     $("#gminaResults").innerHTML = resultList(recent);
     $("#gminaSearch").addEventListener("input", (e) => {

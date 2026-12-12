@@ -159,7 +159,7 @@
     if (name === "layers" || name === "legend") { openLayers(name === "legend"); return; }
     curTab = name;
     document.querySelectorAll(".tabs button, #tabbar button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === name));
-    document.querySelectorAll(".pane").forEach((p) => { p.classList.toggle("on", p.dataset.pane === name); p.hidden = p.dataset.pane !== name; });
+    document.querySelectorAll(".pane").forEach((p) => { p.classList.toggle("on", p.dataset.pane === name); p.classList.remove("first"); p.hidden = p.dataset.pane !== name; });
     panel.querySelector(".tabbody").scrollTop = 0;
     document.dispatchEvent(new CustomEvent("plots:tab",{detail:name}));
   }
