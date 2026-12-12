@@ -147,7 +147,8 @@
   /* ---------- Panel / tabs / bottom sheet ---------- */
   const panel = $("#panel");
   const tbar = $("#tabbar");
-  let curTab = "info";
+  // HTML startuje od zakładki Gmina (widok pierwszej wizyty, od razu widoczny); przybliżony widok wraca do karty miejsca
+  let curTab = "gmina";
   function openLayers(legend) {
     window.PlaceUI?.closePalette();document.body.classList.add("layers-open");
     window.UIHistory?.open("layers",closeLayers);$("#layerPanel").hidden = false; $("#layersFab").setAttribute("aria-expanded", "true");
@@ -163,6 +164,7 @@
     document.dispatchEvent(new CustomEvent("plots:tab",{detail:name}));
   }
   document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => { tab(b.dataset.tab); if (isMobile()) snap("half"); }));
+  if (view.zoom >= MINZ) tab("info");
   $(".tabs").addEventListener("keydown", (e) => {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
     e.preventDefault(); const buttons = [...document.querySelectorAll(".tabs button")];
