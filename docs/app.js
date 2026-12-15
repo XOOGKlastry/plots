@@ -283,7 +283,7 @@
       : `<div class="chip" style="--c:#8b93a1">${IC.users}<span>Grupa rejestrowa · brak danych</span></div>`;
     const cell = (ic, k, v) => `<div class="cell">${ic}<div><small>${k}</small><b>${v}</b></div></div>`;
     return `<div class="phead"><div><h2>Działka ${esc(p.numer_dzialki || "—")}</h2><code>${esc(p.id_dzialki || "")}</code></div>${p.id_dzialki ? copyBtn(p.id_dzialki) : ""}</div>
-      <div class="parcel-register">${chips}</div><details class="place-section" open><summary>${Icons.svg('ruler')}Dane działki</summary><div class="grid4">
+      <div class="parcel-register">${chips}</div>${embedded||!currentPlace?'':navButtons({lat:currentPlace.lat,lon:currentPlace.lon,adres:"Działka "+(p.numer_dzialki||"")})}<details class="place-section" open><summary>${Icons.svg('ruler')}Dane działki</summary><div class="grid4">
         ${cell(IC.map, "Obręb", `${esc(p.obreb || "—")}${p.nazwa_obrebu ? " · " + esc(String(p.nazwa_obrebu).replace(/-\d+$/, "")) : ""}`)}
         ${cell(IC.leaf, "Użytki", esc(p.klasouzytki || "—"))}
         ${cell(IC.area, "Powierzchnia · " + area.source.toLowerCase(), esc(window.ParcelModel.format(area.m2, "m²")) + `<span class="area-secondary">${esc(window.ParcelModel.format(area.ha, "ha"))}</span>`)}
@@ -341,7 +341,7 @@
   document.addEventListener('plots:selection',()=>focusMap(false));
   let currentPlace=null;
   let selectedParcelId = null;
-  function selectParcel(p,point=null) { if(window.DistanceModule?.isOpen()){const at=point||(p.bbox?{lon:(p.bbox[0][0]+p.bbox[1][0])/2,lat:(p.bbox[0][1]+p.bbox[1][1])/2}:null);if(at)window.DistanceModule.setOrigin({...at,label:"Działka "+p.numer_dzialki});return;}selectedParcelId = p.id_dzialki; highlight(p.id_dzialki); showCard(parcelCard(p)); document.dispatchEvent(new CustomEvent("plots:parcel", { detail: p }));currentPlace=point|| (p.bbox?{lon:(p.bbox[0][0]+p.bbox[1][0])/2,lat:(p.bbox[0][1]+p.bbox[1][1])/2}:currentPlace);if(currentPlace)window.PLOTS_PLANNING?.loadInto(currentPlace,document.getElementById('placePlans')); }
+  function selectParcel(p,point=null) { if(window.DistanceModule?.isOpen()){const at=point||(p.bbox?{lon:(p.bbox[0][0]+p.bbox[1][0])/2,lat:(p.bbox[0][1]+p.bbox[1][1])/2}:null);if(at)window.DistanceModule.setOrigin({...at,label:"Działka "+p.numer_dzialki});return;}selectedParcelId = p.id_dzialki; highlight(p.id_dzialki); currentPlace=point|| (p.bbox?{lon:(p.bbox[0][0]+p.bbox[1][0])/2,lat:(p.bbox[0][1]+p.bbox[1][1])/2}:currentPlace); showCard(parcelCard(p)); document.dispatchEvent(new CustomEvent("plots:parcel", { detail: p }));if(currentPlace)window.PLOTS_PLANNING?.loadInto(currentPlace,document.getElementById('placePlans')); }
 
   /* ---------- API ---------- */
   async function api(path,options={}) {
@@ -517,7 +517,7 @@
       } else {
         addressRequest++; selectedParcelId=null; highlight(null); if(selMarker)selMarker.remove();
         currentPlace=point;mark([point.lon,point.lat]);
-        try{const d=await fetchAt(point.lon,point.lat);if(click===clickRevision)selectParcel(d,point);}catch{if(click!==clickRevision)return;showCard(`<div class="phead"><h2>Wskazane miejsce</h2></div><p class="muted small">${point.lat.toFixed(5)}, ${point.lon.toFixed(5)} · Brak działki w źródle.</p><details class="place-section" open><summary>${Icons.svg('map-trifold')}MPZP i plany ogólne</summary><div id="placePlans"></div></details><button class="place-distance-action" data-open-distance>${Icons.svg('person-simple-walk')}Moduł odległości</button>`);document.dispatchEvent(new CustomEvent('plots:point',{detail:point}));window.PLOTS_PLANNING?.loadInto(point,document.getElementById('placePlans'));}
+        try{const d=await fetchAt(point.lon,point.lat);if(click===clickRevision)selectParcel(d,point);}catch{if(click!==clickRevision)return;showCard(`<div class="phead"><h2>Wskazane miejsce</h2></div><p class="muted small">${point.lat.toFixed(5)}, ${point.lon.toFixed(5)} · Brak działki w źródle.</p>${navButtons({lat:point.lat,lon:point.lon,adres:"Wskazane miejsce"})}<details class="place-section" open><summary>${Icons.svg('map-trifold')}MPZP i plany ogólne</summary><div id="placePlans"></div></details><button class="place-distance-action" data-open-distance>${Icons.svg('person-simple-walk')}Moduł odległości</button>`);document.dispatchEvent(new CustomEvent('plots:point',{detail:point}));window.PLOTS_PLANNING?.loadInto(point,document.getElementById('placePlans'));}
       }
     });
     if (matchMedia("(hover:hover)").matches) {
