@@ -121,7 +121,9 @@ def _kill_cloudflared() -> None:
 
 
 def _read_url_from_logs(timeout: float = 90.0) -> str | None:
-    pattern = re.compile(r"https://[a-zA-Z0-9-]+\.trycloudflare\.com")
+    # api.trycloudflare.com to adres usługi Cloudflare z komunikatów o błędzie (np. "failed to request quick Tunnel"),
+    # nie adres tunelu; wypchnięty do config.js wyłączał działki i dane z serwera na stronie
+    pattern = re.compile(r"https://(?!api\.)[a-zA-Z0-9-]+\.trycloudflare\.com")
     deadline = time.time() + timeout
     while time.time() < deadline:
         for path in (LOG_ERR, LOG):
@@ -163,6 +165,22 @@ def _publish_config(url: str) -> None:
         _notify("Nowy adres tunelu wypchnięty do GitHub Pages" if r.returncode == 0 else "Nie udało się wypchnąć config.js")
     except Exception as e:  # brak gita / sieci - mapa lokalna nadal działa
         _notify(f"Push config.js: {e}")
+
+
+def _url_healthy(url: str, timeout: float) -> bool:
+    import urllib.request
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        try:
+            with urllib.request.urlopen(f"{url}/health", timeout=10) as r:
+                if r.status == 200:
+                    return True
+        except Exception:
+            pass
+        if _tunnel_proc and _tunnel_proc.poll() is not None:
+            return False
+        time.sleep(3)
+    return False
 
 
 def _tunnel_ok() -> bool:
@@ -224,6 +242,11 @@ def start_tunnel() -> str | None:
             creationflags=creation,
         )
         url = _read_url_from_logs(90.0)
+        # nowy adres trafia do config.js tylko, gdy tunel naprawdę odpowiada (DNS bywa gotowy po kilkunastu sekundach);
+        # inaczej zostaje poprzedni, a watchdog spróbuje ponownie za kilka minut
+        if url and not _url_healthy(url, 75.0):
+            _notify("Tunel nie odpowiada, adres nie został opublikowany")
+            url = None
         if url:
             _tunnel_url = url
             URL_FILE.write_text(url, encoding="utf-8")

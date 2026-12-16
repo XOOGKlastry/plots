@@ -18,14 +18,14 @@
   function load() {
     if (!loading) loading = (async () => {
       const [topology, list] = await Promise.all([
-        fetch("data/municipalities.topojson").then(r => { if (!r.ok) throw Error("Granice gmin niedostępne"); return r.json(); }),
+        window.MunicipalityContext.ready(), // gotowe kształty gmin (wspólne pobranie i dekodowanie)
         window.PLOTS_GMINY.all(),
         window.GusClient.ready().catch(() => {}),
         window.GusClient.energy().catch(() => {}),
         fetch("data/wojtowie.json").then(r => r.ok ? r.json() : null).then(d => { wl = d?.g || null; }).catch(() => {})
       ]);
       gminy = list;
-      geo = { type: "FeatureCollection", features: window.MunicipalityModel.decode(topology).map(f => ({ type: "Feature", properties: { k: f.id }, geometry: { type: "MultiPolygon", coordinates: f.polygons } })) };
+      geo = { type: "FeatureCollection", features: topology.map(f => ({ type: "Feature", properties: { k: f.id }, geometry: { type: "MultiPolygon", coordinates: f.polygons } })) };
       const names = new Map(gminy.map(g => [g.k, g]));
       geo.features.forEach(f => { const g = names.get(f.properties.k); f.properties.n = g ? g.n : f.properties.k; });
       defs = model.definitions.map(d => ({ d, n: gminy.reduce((n, g) => n + (Number.isFinite(model.metric(g, d).value) ? 1 : 0), 0) })).filter(x => x.n >= 50).map(x => x.d);

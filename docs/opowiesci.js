@@ -170,6 +170,9 @@ body.no-anim .op-r i u{transition:none}`;
       { key: "pt_las_proc", dir: 1, title: "Najbardziej leśna" },
       { key: "turbiny_100km2", dir: 1, title: "Najwięcej wiatraków", u: "turbin na 100 km²" },
       { key: "pvout", dir: 1, title: "Najwięcej słońca dla fotowoltaiki" },
+      { key: "msc_liczba", dir: 1, title: "Najwięcej miejscowości", u: "miejscowości" },
+      { key: "msc_wsie", dir: 1, title: "Najwięcej wsi", u: "wsi" },
+      { key: "msc_czesci", dir: 1, title: "Najwięcej przysiółków i części wsi", u: "nazwanych części miejscowości" },
       { key: "nid_rejestr_100km2", dir: 1, title: "Najgęściej od zabytków", u: "zabytków rejestrowych na 100 km²" }] }
   ];
 
@@ -181,6 +184,7 @@ body.no-anim .op-r i u{transition:none}`;
     { id: "granice", from: "rekordy", title: "Granice i sąsiedzi", sub: "Granica krótsza niż samochód i gmina z największą liczbą sąsiadów", icon: "arrows-left-right", color: "#e8590c", t: ["Najdłuższa granica dwóch gmin", "Najkrótsza granica dwóch gmin", "Najwięcej sąsiadów", "Gminy z jednym sąsiadem"] },
     { id: "ludzie", from: "liczby", title: "Ludzie", sub: "Najmłodsza i najstarsza gmina, najwięcej kobiet, najrzadziej zaludniona", icon: "users-three", color: "#1971c2", t: ["Najmłodsza gmina", "Najstarsza gmina", "Najwięcej kobiet", "Najwięcej mężczyzn", "Najszybciej rośnie", "Najrzadziej zaludniona"] },
     { id: "sklepy", from: "liczby", title: "Sklepy i turyści", sub: "Gdzie najwięcej Żabek, turystów i zabytków", icon: "storefront", color: "#0b7285", t: ["Najwięcej Żabek na mieszkańca", "Najbardziej turystyczna gmina", "Najgęściej od zabytków"] },
+    { id: "wsie", from: "liczby", title: "Wsie i miejscowości", sub: "Gminy z największą liczbą miejscowości, wsi i przysiółków", icon: "map-pin", color: "#c2703d", t: ["Najwięcej miejscowości", "Najwięcej wsi", "Najwięcej przysiółków i części wsi"] },
     { id: "natura", from: "liczby", title: "Lasy, wiatr i słońce", sub: "Najbardziej leśna gmina, najwięcej wiatraków i słońca", icon: "wind", color: "#5c940d", t: ["Najbardziej leśna", "Najwięcej wiatraków", "Najwięcej słońca dla fotowoltaiki"] }
   ];
   const ALIAS = { rekordy: "drogi", liczby: "ludzie" };
@@ -218,7 +222,8 @@ body.no-anim .op-r i u{transition:none}`;
   function load() {
     return ready || (ready = (async () => {
       await window.StatsMap.ready();
-      const [topo, zab, ctr] = await Promise.all(["data/municipalities.topojson", "data/zabory.json", "data/gminy-centra.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null)));
+      const [topo, zab, ctr] = await Promise.all([window.MunicipalityContext.ready().then(() => window.MunicipalityContext.topology()).catch(() => null),
+        ...["data/zabory.json", "data/gminy-centra.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null))]);
       Z.zab = zab; Z.ctr = ctr || {}; Z.defs = new Map(window.StatsMap.defs().map(d => [d.key, d]));
       Z.list = window.StatsMap.gminy(); Z.names = new Map(Z.list.map(g => [g.k, g.n])); Z.typ = new Map(Z.list.map(g => [g.k, g.typ || ""]));
       Z.pop = window.StatsMap.series(Z.defs.get("ludnosc"));

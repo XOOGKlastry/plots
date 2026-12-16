@@ -25,7 +25,7 @@
   };
   // [key pattern, group, icon] - first match wins inside a category.
   const rules = {
-    "Ludność": [[/gestosc/, "Liczba i gęstość", "users-three"], [/ludnosc/, "Liczba i gęstość", "users"], [/urodzenia/, "Ruch naturalny i migracje", "baby"], [/zgony/, "Ruch naturalny i migracje", "heartbeat"], [/przyrost/, "Ruch naturalny i migracje", "trend-up"], [/saldo|migr/, "Ruch naturalny i migracje", "arrows-left-right"], [/obciazenie|wiek/, "Struktura wieku", "wheelchair"]],
+    "Ludność": [[/^msc_/, "Miejscowości", "map-pin"], [/gestosc/, "Liczba i gęstość", "users-three"], [/ludnosc/, "Liczba i gęstość", "users"], [/urodzenia/, "Ruch naturalny i migracje", "baby"], [/zgony/, "Ruch naturalny i migracje", "heartbeat"], [/przyrost/, "Ruch naturalny i migracje", "trend-up"], [/saldo|migr/, "Ruch naturalny i migracje", "arrows-left-right"], [/obciazenie|wiek/, "Struktura wieku", "wheelchair"]],
     "Finanse i firmy": [[/pit|dochod/, "Dochody", "money"], [/firmy|regon/, "Przedsiębiorczość", "storefront"], [/bezroboc|prac/, "Rynek pracy", "briefcase"]],
     "Warunki życia": [[/kanal|wodoc/, "Woda i kanalizacja", "drop"], [/mieszk/, "Mieszkania", "house"]],
     "Energia i ciepło": [[/^gaz|_gaz/, "Gaz", "flame"], [/ciepl|kotlown|_co_/, "Ciepło", "thermometer-hot"], [/prad/, "Prąd", "lightning"], [/turbin|wiatr/, "OZE i elektromobilność", "wind"], [/ladowar/, "OZE i elektromobilność", "charging-station"], [/^ep_/, "Energooszczędność budynków", "leaf"]],

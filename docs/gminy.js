@@ -16,10 +16,12 @@
   }
   function load() {
     if (data) return Promise.resolve(data);
-    if (!loading) loading = fetch("data/gminy.json", { signal: AbortSignal.timeout(15000) }).then((r) => {
+    // wolne łącze telefonu: 30 s na próbę i druga próba po chwilowym błędzie sieci, zanim pokażemy „niedostępne”
+    const get = () => fetch("data/gminy.json", { signal: AbortSignal.timeout(30000) }).then((r) => {
       if (!r.ok) throw new Error("Nie udało się pobrać danych gmin");
       return r.json();
-    }).then((value) => {
+    });
+    if (!loading) loading = get().catch(() => new Promise((r) => setTimeout(r, 1500)).then(get)).then((value) => {
       if (value.schemaVersion !== 1 || !Array.isArray(value.gminy)) throw new Error("Nieobsługiwany format danych gmin");
       data = value;
       return data;

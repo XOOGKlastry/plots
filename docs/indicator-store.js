@@ -81,7 +81,7 @@
   /* Sąsiedzi: gminy, które mają wspólny odcinek granicy (wspólny łuk w topologii granic gmin). Liczone raz, w tle. */
   let nb = null;
   function neighbours() {
-    if (!nb) nb = fetch("data/municipalities.topojson").then(r => r.json()).then(t => {
+    if (!nb) nb = window.MunicipalityContext.ready().then(() => window.MunicipalityContext.topology()).then(t => {
       const byArc = new Map(), out = new Map();
       const walk = (a, k) => Array.isArray(a) ? a.forEach(x => walk(x, k)) : (byArc.get(a < 0 ? ~a : a) || byArc.set(a < 0 ? ~a : a, new Set()).get(a < 0 ? ~a : a)).add(k);
       const o = Object.values(t.objects)[0]; // pierwszy obiekt; kolejne to te same gminy w innym uogólnieniu

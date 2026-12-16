@@ -1,7 +1,9 @@
 (function(){
  'use strict';
  const model=window.MunicipalityModel;let shapes=null,raw=null,pending=null,revision=0;
- function ready(){if(!pending)pending=fetch('data/municipalities.topojson').then(r=>{if(!r.ok)throw Error('Granice gmin niedostępne');return r.json();}).then(t=>{raw=t;shapes=model.decode(t);document.dispatchEvent(new Event('plots:gminy-granice'));return shapes;}).catch(e=>{pending=null;throw e;});return pending;}
+ // jedno pobranie granic dla całej aplikacji (statystyki, sąsiedzi, prezentacja); przy chwilowym błędzie sieci druga próba po 1,5 s
+ const get=()=>fetch('data/municipalities.topojson').then(r=>{if(!r.ok)throw Error('Granice gmin niedostępne');return r.json();});
+ function ready(){if(!pending)pending=get().catch(()=>new Promise(r=>setTimeout(r,1500)).then(get)).then(t=>{raw=t;shapes=model.decode(t);document.dispatchEvent(new Event('plots:gminy-granice'));return shapes;}).catch(e=>{pending=null;throw e;});return pending;}
  async function update(detail){
   const current=++revision;
   const id=model.teryt(detail.TERYT_GMI||detail.teryt_gmi||detail.teryt||detail.gmina_teryt);
