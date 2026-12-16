@@ -179,7 +179,7 @@ def _url_healthy(url: str, timeout: float) -> bool:
             pass
         if _tunnel_proc and _tunnel_proc.poll() is not None:
             return False
-        time.sleep(3)
+        time.sleep(10)
     return False
 
 
@@ -202,6 +202,9 @@ def watchdog() -> None:
         try:
             if not _health():
                 start_api()
+            if _lock.locked():  # tunel właśnie startuje i czeka na DNS: to nie awaria
+                failures = 0
+                continue
             failures = 0 if _tunnel_ok() else failures + 1
             if failures >= 2:
                 failures = 0
@@ -242,9 +245,9 @@ def start_tunnel() -> str | None:
             creationflags=creation,
         )
         url = _read_url_from_logs(90.0)
-        # nowy adres trafia do config.js tylko, gdy tunel naprawdę odpowiada (DNS bywa gotowy po kilkunastu sekundach);
-        # inaczej zostaje poprzedni, a watchdog spróbuje ponownie za kilka minut
-        if url and not _url_healthy(url, 75.0):
+        # nowy adres trafia do config.js tylko, gdy tunel naprawdę odpowiada: nazwa quick tunnel pojawia się w DNS
+        # nawet po 2-3 minutach (16.12.2026: 2,5 min); inaczej zostaje poprzedni, a watchdog spróbuje ponownie
+        if url and not _url_healthy(url, 330.0):
             _notify("Tunel nie odpowiada, adres nie został opublikowany")
             url = None
         if url:
