@@ -81,6 +81,9 @@ body.no-anim .op-r i u{transition:none}`;
     { id: "zabory", kind: "groups", title: "Zabory wciąż widać", sub: "Granica sprzed ponad 100 lat nadal dzieli Polskę: od wielkości pól po wyniki wyborów.", icon: "scroll", color: "#0072B2", groups: "zab", zab: true, steps: [
       { title: "Trzy państwa, jedna mapa", groups: true, text: () => "Przed I wojną światową ziemie dzisiejszej Polski należały do Niemiec, Rosji i Austro-Węgier. Ziemie zachodnie i północne były w Niemczech aż do 1945 r. Czarna linia to granice z 1914 r. Zobaczmy, co z tego zostało w danych gmin." },
       { key: "psr_sr_pow", title: "Gospodarstwa: wielkie na zachodzie, małe na południu", text: m => `Przeciętne gospodarstwo rolne w dawnym zaborze austriackim ma <b>${nf(m.aus, 1)} ha</b>, w rosyjskim ${nf(m.ros, 1)} ha, a w pruskim <b>${nf(m.pru, 1)} ha</b>. W Galicji ziemię przez pokolenia dzielono między dzieci, w Prusach przechodziła na jednego dziedzica.` },
+      { key: "dz_wydluzenie", title: "Pola: wąskie pasy w dawnej Rosji", text: m => `Typowe pole w dawnym zaborze rosyjskim jest <b>${nf(m.ros, 1)} razy</b> dłuższe niż szerokie, w pruskim tylko <b>${nf(m.pru, 1)}</b> razy. W Królestwie Polskim chłopską ziemię latami dzielono wzdłuż między spadkobierców, aż zostały długie, wąskie pasy. W Prusach grunty scalano już w XIX w., a gospodarstwo zwykle przejmował jeden dziedzic.` },
+      { title: "Granica na polach: Słupca i Strzałkowo", look: { b: [[17.809, 52.266], [17.861, 52.29]], gm: ["3023062", "3023072"], w: "dz_szerokosc" },
+        text: g => `Czarna przerywana linia to granica z 1914 r. Na wschód od niej, w gminie <b>${esc(g("3023062").n)}</b> (dawna Rosja), typowe pole ma <b>${nf(g("3023062").w)} m</b> szerokości. Na zachodzie, w gminie <b>${esc(g("3023072").n)}</b> (dawne Prusy), <b>${nf(g("3023072").w)} m</b>. Po stu latach granicy już nie ma, ale wciąż widać ją w kształcie działek.` },
       { key: "gaz_proc", title: "Gaz w Galicji, węgiel w dawnej Rosji", text: m => `Z sieci gazowej korzysta <b>${nf(m.aus)}%</b> mieszkańców typowej gminy dawnego zaboru austriackiego i tylko <b>${nf(m.ros)}%</b> w rosyjskim. Na Podkarpaciu gaz wydobywano od XIX w., a gęsto zaludnione wsie łatwiej było podłączyć.` },
       { key: "wodociag_proc", title: "Wodociągi: pruski porządek", text: m => `Z wodociągu korzysta ${nf(m.pru, 1)}% mieszkańców typowej gminy dawnego zaboru pruskiego, ${nf(m.ros, 1)}% w rosyjskim i ${nf(m.aus, 1)}% w austriackim. Rozproszona zabudowa gór i pogórza wciąż opiera się na studniach.` },
       { key: "nsp_zwiazki_niesf", title: "Rodzina: śluby częściej na wschodzie i południu", text: m => `Pary bez ślubu to <b>${nf(m.zach, 1)}%</b> rodzin na ziemiach zachodnich i północnych, ale ${nf(m.aus, 1)}% w dawnym zaborze austriackim. Na zachodzie po 1945 r. osiedlali się ludzie z całej Polski, bez dawnych więzi parafialnych.` },
@@ -173,6 +176,8 @@ body.no-anim .op-r i u{transition:none}`;
       { key: "msc_liczba", dir: 1, title: "Najwięcej miejscowości", u: "miejscowości" },
       { key: "msc_wsie", dir: 1, title: "Najwięcej wsi", u: "wsi" },
       { key: "msc_czesci", dir: 1, title: "Najwięcej przysiółków i części wsi", u: "nazwanych części miejscowości" },
+      { key: "sol_liczba", dir: 1, title: "Najwięcej sołectw", u: "sołectw" },
+      { key: "dz_szerokosc", dir: -1, title: "Najwęższe pola", u: "m szerokości" },
       { key: "nid_rejestr_100km2", dir: 1, title: "Najgęściej od zabytków", u: "zabytków rejestrowych na 100 km²" }] }
   ];
 
@@ -184,7 +189,7 @@ body.no-anim .op-r i u{transition:none}`;
     { id: "granice", from: "rekordy", title: "Granice i sąsiedzi", sub: "Granica krótsza niż samochód i gmina z największą liczbą sąsiadów", icon: "arrows-left-right", color: "#e8590c", t: ["Najdłuższa granica dwóch gmin", "Najkrótsza granica dwóch gmin", "Najwięcej sąsiadów", "Gminy z jednym sąsiadem"] },
     { id: "ludzie", from: "liczby", title: "Ludzie", sub: "Najmłodsza i najstarsza gmina, najwięcej kobiet, najrzadziej zaludniona", icon: "users-three", color: "#1971c2", t: ["Najmłodsza gmina", "Najstarsza gmina", "Najwięcej kobiet", "Najwięcej mężczyzn", "Najszybciej rośnie", "Najrzadziej zaludniona"] },
     { id: "sklepy", from: "liczby", title: "Sklepy i turyści", sub: "Gdzie najwięcej Żabek, turystów i zabytków", icon: "storefront", color: "#0b7285", t: ["Najwięcej Żabek na mieszkańca", "Najbardziej turystyczna gmina", "Najgęściej od zabytków"] },
-    { id: "wsie", from: "liczby", title: "Wsie i miejscowości", sub: "Gminy z największą liczbą miejscowości, wsi i przysiółków", icon: "map-pin", color: "#c2703d", t: ["Najwięcej miejscowości", "Najwięcej wsi", "Najwięcej przysiółków i części wsi"] },
+    { id: "wsie", from: "liczby", title: "Wsie i miejscowości", sub: "Gminy z największą liczbą miejscowości, wsi, sołectw i najwęższymi polami", icon: "map-pin", color: "#c2703d", t: ["Najwięcej miejscowości", "Najwięcej wsi", "Najwięcej przysiółków i części wsi", "Najwięcej sołectw", "Najwęższe pola"] },
     { id: "natura", from: "liczby", title: "Lasy, wiatr i słońce", sub: "Najbardziej leśna gmina, najwięcej wiatraków i słońca", icon: "wind", color: "#5c940d", t: ["Najbardziej leśna", "Najwięcej wiatraków", "Najwięcej słońca dla fotowoltaiki"] }
   ];
   const ALIAS = { rekordy: "drogi", liczby: "ludzie" };
@@ -263,6 +268,8 @@ body.no-anim .op-r i u{transition:none}`;
     }
     if (st.zab && Z.zab?.granice) { if (!map.getSource("op-zab")) map.addSource("op-zab", { type: "geojson", data: Z.zab.granice });
       if (!map.getLayer("op-zab")) map.addLayer({ id: "op-zab", type: "line", source: "op-zab", filter: ["==", ["get", "t"], "1914"], paint: { "line-color": "#1c1c1e", "line-width": 2.2, "line-dasharray": [2.5, 1.5] } }); }
+    if (st.zab && !map.getSource("op-dz") && window.PLOTS?.base) { map.addSource("op-dz", { type: "vector", tiles: [window.PLOTS.base + "/tiles/{z}/{x}/{y}.pbf"], minzoom: window.PLOTS_CONFIG?.MIN_ZOOM || 13, maxzoom: 16 });
+      map.addLayer({ id: "op-dz", type: "line", source: "op-dz", "source-layer": "dzialki", layout: { visibility: "none" }, paint: { "line-color": "#1c1c1e", "line-width": ["interpolate", ["linear"], ["zoom"], 13, .35, 16, 1], "line-opacity": .75 } }, map.getLayer("op-zab") ? "op-zab" : undefined); }
     if (st.cities) { if (!map.getSource("op-c")) map.addSource("op-c", { type: "geojson", data: { type: "FeatureCollection", features: Z.cities.map(k => ({ type: "Feature", properties: { n: Z.names.get(k) || k }, geometry: { type: "Point", coordinates: Z.ctr[k] } })) } });
       if (!map.getLayer("op-c")) map.addLayer({ id: "op-c", type: "circle", source: "op-c", paint: { "circle-radius": 3.5, "circle-color": "#1c1c1e", "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
       if (!map.getLayer("op-ct")) map.addLayer({ id: "op-ct", type: "symbol", source: "op-c", layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 11, "text-offset": [0, .8], "text-anchor": "top", "text-padding": 3 },
@@ -277,7 +284,7 @@ body.no-anim .op-r i u{transition:none}`;
       if (!map.getLayer("op-rec-t")) map.addLayer({ id: "op-rec-t", type: "symbol", source: "op-rec", layout: { "text-field": ["get", "_l"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 10, "symbol-placement": "point" },
         paint: { "text-color": col, "text-halo-color": "#fff", "text-halo-width": 2.2 } }); }
   }
-  function unlayers() { for (const id of ["op-rec-t", "op-rec-p", "op-rec-l", "op-rec-h", "op-rec-f", "op-ct", "op-c", "op-zab", "op-sel", "op-line", "op-fill"]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-rec", "op-c", "op-zab", "op-g"]) if (map.getSource(id)) map.removeSource(id); }
+  function unlayers() { for (const id of ["op-rec-t", "op-rec-p", "op-rec-l", "op-rec-h", "op-rec-f", "op-ct", "op-c", "op-dz", "op-zab", "op-sel", "op-line", "op-fill"]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-rec", "op-c", "op-dz", "op-zab", "op-g"]) if (map.getSource(id)) map.removeSource(id); }
   const SEQ = ["#f7feae", "#b7e6a5", "#7ccba2", "#46aea0", "#089099", "#00718b", "#045275"], DIV = ["#b35806", "#f1a340", "#fee0b6", "#f2f2f2", "#d8daeb", "#998ec3", "#542788"];
   function scheme(vals, div) {
     const a = [...vals.values()].map(o => o.value).filter(Number.isFinite).sort((x, y) => x - y); if (!a.length) return null;
@@ -346,16 +353,38 @@ body.no-anim .op-r i u{transition:none}`;
       ${mi >= 0 ? `<p class="op-me">${ic("map-pin")}<span><b>${esc(gmName(me))}</b>: ${fv(arr[mi][1].value)}${esc(u)} · ${mi + 1}. miejsce z ${nf(arr.length)}</span></p>` : ""}
       <p class="op-src" style="margin:2px 0 6px">${esc(d.label || "")}</p>${legHtml(sc, d)}`, src: d.source };
   }
+  /* Zbliżenie: dwie gminy po dwóch stronach granicy z 1914 r. w kolorach zaborów, na wierzchu działki ewidencyjne. */
+  function lookStep(st, step) {
+    const G = GROUPS[st.groups], L = step.look, W = values(L.w), u = Z.defs.get(L.w);
+    map.removeFeatureState({ source: "op-g" });
+    for (const k of L.gm) { const g = G.of(k), col = G.list.find(x => x[0] === g)?.[2]; if (col) map.setFeatureState({ source: "op-g", id: k }, { c: col, sel: true }); }
+    // działki są w kaflach od przybliżenia 13: na wąskim ekranie środek granicy zamiast całego prostokąta
+    // (offset, nie padding: easeTo z padding zostawia go w mapie i kolejne fitBounds na całą Polskę się nie mieszczą)
+    if (app.isMobile()) map.easeTo({ center: [(L.b[0][0] + L.b[1][0]) / 2, (L.b[0][1] + L.b[1][1]) / 2], zoom: 13.4, offset: [0, -(padding().bottom - padding().top) / 2], duration: calm() ? 0 : 1600, essential: true });
+    else flyTo(L.b, 14.2);
+    const g = k => ({ n: gmName(k), w: W.get(k)?.value });
+    const leg = L.gm.map(k => { const gr = G.list.find(x => x[0] === G.of(k)); return gr ? `<div class="op-r"><span>${esc(gmName(k))}</span><i><u style="left:0;width:${Math.min(100, (W.get(k)?.value || 0) / 60 * 100)}%;background:${gr[2]}"></u></i><b>${nf(W.get(k)?.value)} m</b></div>` : ""; }).join("");
+    return { html: `<p class="op-t">${step.text(g)}</p><div class="op-ch"><h3>Typowa szerokość pola</h3>${leg}</div>`,
+      src: `Źródło: ${esc(u?.source || "GUGiK, EGiB")}; działki ewidencyjne na mapie: GUGiK, EGiB. Granice 1914: OpenHistoricalMap. Szerokość: prostokąt o tym samym polu i obwodzie, mediana działek od 0,2 ha.` };
+  }
+  function lookMode(on) {
+    if (map.getLayer("op-fill")) map.setPaintProperty("op-fill", "fill-opacity", on ? .22 : .92);
+    if (map.getLayer("op-line")) map.setPaintProperty("op-line", "line-opacity", on ? 0 : .7);
+    if (map.getLayer("op-dz")) map.setLayoutProperty("op-dz", "visibility", on ? "visible" : "none");
+  }
   async function render() {
     const st = story, step = st.steps[idx], my = ++rtok;
     ui.card.style.setProperty("--op-c", st.color);
     let body = "", src = "";
     if (st.kind === "rec") { setRec([]); ui.card.querySelector(".op-sc").innerHTML = head(st, step) + `<p class="op-t">Wczytuję…</p>`; const r = await recStep(st, step); if (!r || !ui || my !== rtok) return; body = r.html; src = r.src ? `Źródło: ${esc(r.src)}.` : ""; }
     else if (st.kind === "top") { const r = topStep(st, step); body = r.html; src = r.src ? `Źródło: ${esc(r.src)}.` : ""; }
+    else if (step.look) { const r = lookStep(st, step); body = r.html; src = r.src; }
     else { const G = GROUPS[st.groups], { vals, sc } = paintMap(step, st), m = vals ? medians(G, vals) : {}, d = step.key ? Z.defs.get(step.key) : null;
       body = `<p class="op-t">${step.text(m)}</p>${step.groups ? legendG(G) : chart(G, m, vals, step)}${legHtml(sc, d)}`;
       src = `${d ? `Źródło: ${esc(d.source || "GUS, BDL")}. ` : ""}${st.zab ? "Granice 1914: OpenHistoricalMap. " : ""}${step.groups ? "" : "Mediana, czyli wartość typowej gminy w grupie."}${st.zab ? " Gminy przecięte granicą z 1914 r. (poniżej 80% w jednym państwie) pominięte." : ""}`; }
     if (!ui) return;
+    lookMode(!!step.look);
+    if (!step.look && st.kind === "groups" && st.zab && map.getZoom() > 8) map.fitBounds(POLAND, { padding: padding(), duration: calm() ? 0 : 1200 });
     ui.card.querySelector(".op-sc").innerHTML = head(st, step) + body + `<p class="op-src">${src}</p>`;
     ui.card.querySelector(".op-dots").innerHTML = st.steps.map((_, i) => `<i class="${i === idx ? "on" : ""}"></i>`).join("");
     ui.card.querySelector(".op-prev").disabled = idx === 0;
