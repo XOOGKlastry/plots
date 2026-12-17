@@ -50,9 +50,15 @@ iframe{grid-column:1/-1;width:100%;height:100%;border:0;display:block;background
 <body>
 <header class="top"><a class="logo" href="./" aria-label="mapapolski.com, strona główna"><img src="logo.png" alt="mapapolski.com"></a></header>
 <nav aria-label="Zakładki"><button type="button" data-t="mapa" aria-pressed="true"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#map-trifold"/></svg>Mapa</button><button type="button" data-t="profil" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#buildings"/></svg>Profil</button><button type="button" data-t="statystyki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#poland"/></svg>Polska</button><button type="button" data-t="dashboard" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#chart-bar"/></svg>Wykresy</button><button type="button" data-t="ciekawostki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#sparkle"/></svg>Rekordy</button></nav>
-<iframe src="../" title="mapapolski.com" allow="geolocation; clipboard-write; fullscreen"></iframe>
+<iframe title="mapapolski.com" allow="geolocation; clipboard-write; fullscreen"></iframe>
 <script>
 const frame = document.querySelector("iframe"), tabs = [...document.querySelectorAll("nav button")];
+// adres strony (gmina, wskaźnik, opowieść) przechodzi do aplikacji w ramce i wraca do paska adresu
+frame.src = "../" + location.search + location.hash;
+let lastUrl = location.search + location.hash;
+function mirror(w) {
+  try { const u = w.location.search + w.location.hash; if (u !== lastUrl) { lastUrl = u; history.replaceState(null, "", location.pathname + u); } } catch { /* inna domena */ }
+}
 const doc = () => { try { return frame.contentDocument; } catch { return null; } };
 const profil = d => d.querySelector("#gminaDetails")?.closest("dialog");
 // przyciski trybów są już w zakładkach, więc portal nie pokazuje własnych
@@ -78,6 +84,7 @@ function logo(d) {
 }
 function sync() {
   const d = doc(), w = frame.contentWindow; if (!d?.head || !w.PlotsState) return;
+  mirror(w);
   if (!d.getElementById("mpStyl")) { const s = d.createElement("style"); s.id = "mpStyl"; s.textContent = CSS; d.head.append(s); }
   logo(d);
   const now = profil(d)?.open ? "profil" : w.PlotsState.get("tryb");
@@ -93,7 +100,9 @@ document.querySelector("nav").addEventListener("click", e => {
   }
   navigator.vibrate?.(8);
   if (profil(d)?.open) profil(d).close();
-  d.querySelector(`.mode-switch [data-mode-go="${t}"]`)?.click();
+  // „Rekordy” nie mają już przycisku w przełączniku aplikacji (są w trybie Polska), więc wprost przez Dashboard.go
+  const b = d.querySelector(`.mode-switch [data-mode-go="${t}"]`);
+  if (b) b.click(); else w.Dashboard?.go?.(t);
 });
 </script>
 </body>
