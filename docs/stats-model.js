@@ -133,6 +133,17 @@
     for (const x of v) out[Math.max(0, Math.min(bins - 1, Math.floor((x - lo) / step)))].count++;
     return out;
   }
-  const api = { palettes, categoryPalette, NODATA, classify, classOf, colorOf, format, legend, histogram };
+  function observation(metric, mode, unit) {
+    if (!Number.isFinite(metric.value)) return null;
+    const lag = mode === "change10" ? 10 : mode === "change" ? 1 : 0;
+    if (!lag) return { value: metric.value, year: metric.year };
+    const previous = metric.history?.find(x => x.year === metric.year - lag && Number.isFinite(x.value));
+    if (!previous) return null;
+    const delta = metric.value - previous.value;
+    if (lag === 1 || unit === "%") return { value: delta, year: metric.year };
+    return previous.value ? { value: delta / Math.abs(previous.value) * 100, year: metric.year } : null;
+  }
+  const measurementMode = mode => ["value", "change", "change10"].includes(mode) ? mode : "value";
+  const api = { palettes, categoryPalette, NODATA, classify, classOf, colorOf, format, legend, histogram, observation, measurementMode };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.StatsModel = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -12,3 +12,18 @@ test('jenks finds the natural gap',()=>{const v=[1,2,3,4,5,100,101,102,103];cons
 test('manual breaks are sorted, deduplicated and kept inside the range',()=>{const s=S.classify([0,5,10,50,100],{method:'manual',breaks:[50,10,10,500,-1],zeroClass:false});assert.deepEqual(s.breaks,[10,50]);assert.equal(s.colors.length,3);});
 test('number of classes is respected',()=>{const v=Array.from({length:300},(_,i)=>i+1);assert.equal(S.classify(v,{classes:4}).colors.length,4);assert.equal(S.classify(v,{classes:9}).colors.length,9);});
 test('manual breaks keep a separate zero class when asked',()=>{const v=[0,0,0,5,10,50,100];const s=S.classify(v,{method:'manual',breaks:[10,50]});assert.equal(s.zeroOnly,0);assert.equal(S.legend(s,v,0)[0].label,'0');assert.equal(S.legend(s,v,0)[0].count,3);});
+
+test('zmiana przypisuje obserwacji rok wybranej wartości, nie ostatni rok szeregu', () => {
+  const { observation, measurementMode } = require('../docs/stats-model.js');
+  const metric = {year:2023, value:120, history:[
+    {year:2013,value:80}, {year:2022,value:110}, {year:2023,value:120}, {year:2025,value:160}
+  ]};
+  assert.deepEqual(observation(metric, 'value', 'os.'), {year:2023,value:120});
+  assert.deepEqual(observation(metric, 'change', 'os.'), {year:2023,value:10});
+  assert.deepEqual(observation(metric, 'change10', 'os.'), {year:2023,value:50});
+  assert.deepEqual(observation({...metric,value:85}, 'change10', '%'), {year:2023,value:5});
+  assert.equal(observation({...metric,history:[{year:2013,value:0}]}, 'change10', 'os.'), null);
+  assert.equal(observation({...metric,year:2024,value:null}, 'change', 'os.'), null);
+  assert.equal(measurementMode('change10'), 'change10');
+  assert.equal(measurementMode('garbage'), 'value');
+});

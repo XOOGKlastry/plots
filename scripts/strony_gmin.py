@@ -3,6 +3,7 @@ Każda strona: tytuł i opis z danymi gminy, dane strukturalne schema.org, najwa
 ciekawostki ze zdjęciami (Wikimedia Commons), sąsiednie gminy i linki do mapy oraz prezentacji.
 Uruchamianie: python scripts/strony_gmin.py  (po zmianie gminy.json, gmina-fakty.json, wiki/*.json)"""
 import json, html, os, re, sys, glob
+from urllib.parse import urlsplit
 from collections import defaultdict
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
@@ -61,10 +62,40 @@ a{color:#1864ab;text-underline-offset:3px}nav.bc{font-size:14px;color:#636366}h1
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}.cta a{display:inline-block;padding:11px 16px;border-radius:12px;background:#1c1c1e;color:#fff;text-decoration:none;font-weight:600}.cta a.alt{background:linear-gradient(135deg,#c92a2a,#e8590c 55%,#f59f00);}
 section{background:#fff;border-radius:18px;padding:4px 20px 16px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}h2{font-size:21px;margin:16px 0 8px}
 .kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:0;padding:0}.kpi div{background:#f8f9fa;border-radius:12px;padding:10px 12px}.kpi dt{font-size:13px;color:#495057}.kpi dd{margin:0;font-size:20px;font-weight:700}.kpi small{font-size:12px;color:#636366;font-weight:400}
-.f{display:grid;grid-template-columns:150px 1fr;gap:14px;margin:14px 0;align-items:start}.f img{width:150px;height:110px;object-fit:cover;border-radius:12px;background:#e9ecef}.f h3{margin:0 0 4px;font-size:17px}.f p{margin:0}.f small{color:#636366;font-size:12px}
+.f{display:grid;grid-template-columns:150px 1fr;gap:14px;margin:14px 0;align-items:start}.f:not(:has(.f-photo)){display:block}.f img{width:150px;height:110px;object-fit:cover;border-radius:12px;background:#e9ecef}.f h3{margin:0 0 4px;font-size:17px}.f p{margin:0}.f small{color:#636366;font-size:12px}
 .nb{columns:2;padding-left:18px}.src{font-size:13px;color:#636366}footer{font-size:14px;color:#636366;margin-top:26px}
 @media(max-width:560px){h1{font-size:28px}.f{grid-template-columns:96px 1fr}.f img{width:96px;height:80px}.nb{columns:1}}
 :focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}"""
+
+
+def https_url(value):
+    try:
+        p = urlsplit(value or "")
+        return p if p.scheme == "https" and p.hostname and not (p.username or p.password) else None
+    except (ValueError, TypeError):
+        return None
+
+
+def approved_photo(fact):
+    p = fact.get("img") or {}
+    if p.get("ok") is not True or not all(isinstance(p.get(k), str) and p[k].strip() for k in ("t", "u", "a", "l", "c")):
+        return None
+    image, file = https_url(p["t"]), https_url(p["u"])
+    if (image and image.hostname in ("upload.wikimedia.org", "thumb.wikimedia.org", "commons.wikimedia.org")
+            and file and file.hostname == "commons.wikimedia.org" and file.path.startswith("/wiki/File:")):
+        return p
+    return None
+
+
+def fact_html(f):
+    ph, source = approved_photo(f), f.get("src")
+    picture = credit = ""
+    if ph:
+        picture = f'<a class="f-photo" href="{e(ph["u"])}"><img src="{e(ph["t"])}" alt="{e(ph["c"])}" loading="lazy" referrerpolicy="no-referrer" width="150" height="110" onerror="this.parentElement.remove()"></a>'
+        credit = f'<small><a href="{e(ph["u"])}">Fot. {e(ph["a"])} · {e(ph["l"])}</a></small>'
+    cite = f'<small><a href="{e(source)}">Źródło</a></small>' if https_url(source) else ""
+    return f'<article class="f">{picture}<div><h3>{e(f["t"])}</h3><p>{e(f.get("o"))}</p>{cite} {credit}</div></article>'
+
 
 
 def page(g):
@@ -77,7 +108,7 @@ def page(g):
     gest = pop / area if pop and area else None
     wk = wiki.get(k) or {}
     facts = fakty.get(k) or []
-    ph = next((f["img"] for f in facts if f.get("img")), None) or next((x for x in foto.get(k, []) if x.get("t") and not re.search(r"herb|coa|map|locat", x.get("f", ""), re.I)), None)
+    ph = next((x for x in foto.get(k, []) if x.get("t") and not re.search(r"herb|coa|map|locat", x.get("f", ""), re.I)), None)
     desc = f"{n} ({g.get('typ', 'gmina')}, {region}): {nf(pop)} mieszkańców, {nf(area, 1)} km². Mapa działek, ludność, ceny mieszkań, OZE, zabytki i ciekawostki."
     title = f"{n}: {g.get('typ', 'gmina')}, {'miasto na prawach powiatu' if mnpp else 'powiat ' + p} | dane, mapa i ciekawostki"
     kpi = [("Mieszkańcy", nf(pop), g.get("ludnosc_rok")), ("Powierzchnia", nf(area, 1) + " km²", None), ("Gęstość zaludnienia", nf(gest) + " os./km²" if gest else None, None),
@@ -90,8 +121,8 @@ def page(g):
            ("Firmy na 1000 mieszkańców", nf(u.get("firmy_na_1000"), 1) if u.get("firmy_na_1000") else None, None)]
     kpi_html = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}{f' <small>{y}</small>' if y else ''}</dd></div>" for a, b, y in kpi if b)
     intro = (wk.get("intro") or "").split("\n")[0]
-    fl = sorted(facts, key=lambda f: 0 if f.get("img") else 1)[:8]
-    f_html = "".join(f"""<article class="f">{f'<img src="{e(f["img"]["t"])}" alt="{e(f["img"].get("c") or f["t"])}" loading="lazy" referrerpolicy="no-referrer" width="150" height="110">' if f.get("img") else '<span></span>'}<div><h3>{e(f["t"])}</h3><p>{e(f.get("o"))}</p>{f'<small>Fot. {e(f["img"].get("a"))}, {e(f["img"].get("l"))}, Wikimedia Commons</small>' if f.get("img") else ''}</div></article>""" for f in fl)
+    fl = sorted(facts, key=lambda f: 0 if approved_photo(f) else 1)[:8]
+    f_html = "".join(fact_html(f) for f in fl)
     sas = sorted((by_k[x] for x in nb.get(k, ()) if x in by_k), key=lambda x: x["n"])
     nb_html = "".join(f'<li><a href="{x["k"]}.html">{e(x["n"])}</a> <small>({e(x.get("typ", ""))})</small></li>' for x in sas)
     c = centra.get(k)

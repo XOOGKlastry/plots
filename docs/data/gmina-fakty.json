@@ -22,8 +22,8 @@
    {
     "ic": "bus",
     "t": "Jeżdżą tu trolejbusy",
-    "o": "Tychy są jednym z zaledwie trzech miast w Polsce z trolejbusami, obok Gdyni i Lublina.",
-    "src": "https://pl.wikipedia.org/wiki/Trolejbusy_w_Tychach",
+    "o": "Tychy mają jedną z trzech sieci trolejbusowych w Polsce. Pozostałe działają w Lublinie i Gdyni, skąd trolejbusy dojeżdżają także do Sopotu.",
+    "src": "https://www.tlt.pl/index.php/o-firmie/historia",
     "img": {
      "f": "MOs810 WG 23 2016 (Zaglebiowskie Zakamarki) (Tychy Trolejbus) (Pilsudskiego).jpg",
      "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/MOs810_WG_23_2016_%28Zaglebiowskie_Zakamarki%29_%28Tychy_Trolejbus%29_%28Pilsudskiego%29.jpg/960px-MOs810_WG_23_2016_%28Zaglebiowskie_Zakamarki%29_%28Tychy_Trolejbus%29_%28Pilsudskiego%29.jpg",
@@ -31,23 +31,24 @@
      "a": "MOs810",
      "l": "CC BY-SA 4.0",
      "r": 1.41,
-     "c": "Trolejbus na ulicy Piłsudskiego w Tychach"
+     "c": "Trolejbus na ulicy Piłsudskiego w Tychach",
+     "ok": true
     }
    },
    {
     "ic": "speaker-high",
     "t": "Tu powstał Dżem",
-    "o": "Zespół Dżem założono w Tychach w 1973 r. Mieszkał tu jego legendarny wokalista Ryszard Riedel, urodzony w Chorzowie.",
-    "src": "https://pl.wikipedia.org/wiki/D%C5%BCem",
+    "o": "W 1973 roku w Tychach grali bracia Otrębowie, Paweł Berger i Aleksander Wojtasiak. Początkowo występowali jako Jam. Ryszard Riedel dołączył pod koniec tego samego roku.",
+    "src": "https://dzem.com.pl/historia.html",
     "img": {
-     "f": "Jam.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Jam.jpg/960px-Jam.jpg",
-     "u": "https://commons.wikimedia.org/wiki/File:Jam.jpg",
-     "a": "Sally from Norristown, PA, USA",
-     "l": "CC BY 2.0",
-     "r": 1.16,
-     "c": "Dżem",
-     "w": 1
+     "f": "Dzem_koncert.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Dzem_koncert.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Dzem_koncert.jpg",
+     "a": "AvantaR",
+     "l": "CC BY-SA 3.0",
+     "c": "Dżem na koncercie w Łaziskach Górnych, 17 września 2005 r.",
+     "r": 1.3245033112582782,
+     "ok": true
     }
    },
    {
@@ -363,7 +364,17 @@
     "t": "Tu zaczynał Ryszard Riedel",
     "o": "Wokalista Dżemu zaczynał karierę w dawnym Domu Kultury „Górnik” na osiedlu A. Jego pomnik stoi przy al. Niepodległości.",
     "kat": "kultura",
-    "src": "https://pl.wikipedia.org/wiki/Tychy#Osiedle_Anna"
+    "src": "https://pl.wikipedia.org/wiki/Tychy#Osiedle_Anna",
+    "img": {
+     "f": "Pomnik Ryszarda Riedla w Tychach..jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Pomnik_Ryszarda_Riedla_w_Tychach..jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Pomnik_Ryszarda_Riedla_w_Tychach..jpg",
+     "a": "Jacek Czyba",
+     "l": "CC BY-SA 3.0",
+     "c": "Pomnik Ryszarda Riedla w Tychach",
+     "r": 0.6666666666666666,
+     "ok": true
+    }
    },
    {
     "ic": "palette",
@@ -485,9 +496,9 @@
    },
    {
     "ic": "stamp",
-    "t": "Glinka: pierwsza wzmianka (1680)",
-    "o": "Pierwsza wzmianka o osadzie chałupniczej o nazwie Glinka pochodzi z 1710 roku, choć sama nazwa pojawiła się już w 1680 roku jako określenie pobliskiego obszaru leśnego.",
-    "src": "https://pl.wikipedia.org/wiki/Glinka_(Tychy)",
+    "t": "Glinka: najpierw nazwa lasu",
+    "o": "W 1680 r. odnotowano nazwę Glinka dla obszaru leśnego. Osada zaczęła się tam rozwijać dopiero na początku XVIII wieku.",
+    "src": "https://katowice.ap.gov.pl/images/uploads/pliki/szkice-archiwalne-15-small.pdf#page=102",
     "auto": 1
    },
    {
@@ -6958,10 +6969,14 @@
    },
    {
     "ic": "waves",
-    "t": "Najdłuższy podziemny szlak wodny",
-    "o": "14 września 2018 r. po rewitalizacji udostępniono Sztolnię Królowa Luiza – najdłuższy podziemny szlak wodny w Europie. Główna Kluczowa Sztolnia Dziedziczna, ukończona w 1869 r., ma 14 km.",
+    "t": "Węgiel płynął pod miastem",
+    "o": "Główna Kluczowa Sztolnia Dziedziczna łączyła kopalnie w Zabrzu i Chorzowie. Poza odwadnianiem służyła także do przewozu węgla łodziami z zabrzańskiej kopalni w kierunku Kanału Kłodnickiego.",
     "kat": "transport",
-    "src": "https://pl.wikipedia.org/wiki/Zabrze"
+    "src": "https://zabytek.pl/pl/obiekty/zabrze-glowna-kluczowa-sztolnia-dziedziczna",
+    "trop": {
+     "lang": "de",
+     "url": "https://de.wikipedia.org/wiki/Hauptschl%C3%BCssel-Erbstollen"
+    }
    },
    {
     "ic": "castle-turret",
@@ -28704,20 +28719,10 @@
    },
    {
     "ic": "stamp",
-    "t": "Ruda: prawa miejskie (1419)",
-    "o": "Ruda uzyskała lokację miejską przed 1264 rokiem, zdegradowana około 1419 roku.",
-    "src": "https://pl.wikipedia.org/wiki/Ruda_(powiat_wielu%C5%84ski)",
-    "auto": 1,
-    "img": {
-     "f": "Ruda Wieluńska kościół.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Ruda_Wielu%C5%84ska_ko%C5%9Bci%C3%B3%C5%82.jpg/960px-Ruda_Wielu%C5%84ska_ko%C5%9Bci%C3%B3%C5%82.jpg",
-     "u": "https://commons.wikimedia.org/wiki/File:Ruda_Wielu%C5%84ska_ko%C5%9Bci%C3%B3%C5%82.jpg",
-     "a": "Stefan.p21",
-     "l": "CC BY-SA 4.0",
-     "r": 1.48,
-     "c": "Ruda",
-     "w": 1
-    }
+    "t": "Ruda była miastem przed 1264 rokiem",
+    "o": "Lokacja miejska Rudy nastąpiła przed 1264 rokiem. Lata 1419–1420 wiążą się z przeniesieniem archidiakonatu i kolegiaty do Wielunia, a nie z nadaniem praw miejskich.",
+    "src": "https://zabytek.pl/pl/obiekty/ruda-kosciol-zwiazany-z-powolaniem-kasztelanii-rudzkiej-pozniej",
+    "auto": 1
    },
    {
     "ic": "stamp",
@@ -28964,20 +28969,10 @@
    },
    {
     "ic": "stamp",
-    "t": "Bratoszewice: prawa miejskie (1661)",
-    "o": "Bratoszewice uzyskały lokację miejską przed 1458 rokiem, zdegradowane w 1661 roku.",
-    "src": "https://pl.wikipedia.org/wiki/Bratoszewice",
-    "auto": 1,
-    "img": {
-     "f": "Dwór w Bratoszewicach.jpg",
-     "t": "https://upload.wikimedia.org/wikipedia/commons/2/26/Dw%C3%B3r_w_Bratoszewicach.jpg",
-     "u": "https://commons.wikimedia.org/wiki/File:Dw%C3%B3r_w_Bratoszewicach.jpg",
-     "a": "Krzysztof T. miw",
-     "l": "CC BY-SA 3.0",
-     "r": 1.33,
-     "c": "Bratoszewice",
-     "w": 1
-    }
+    "t": "Bratoszewice były kiedyś miastem",
+    "o": "Najstarsza znana wzmianka nazywa Bratoszewice miastem w 1458 r. Rok 1661 wiąże się z utratą praw miejskich.",
+    "src": "https://www.strykow.pl/plik%2C961%2Cmonografia-miasta-gminy-strykow-pdf.pdf#page=20",
+    "auto": 1
    }
   ],
   "1018013": [
@@ -29066,9 +29061,9 @@
    },
    {
     "ic": "flame",
-    "t": "Pożar odebrał prawa miejskie",
-    "o": "Osjaków stracił prawa miejskie w 1793 roku po pożarze, który strawił większość zabudowań. Odzyskał je w 2024 roku.",
-    "src": "https://pl.wikipedia.org/wiki/Osjaków"
+    "t": "Pożar i powrót Osjakowa na mapę miast",
+    "o": "W 1750 r. Osjaków spustoszył pożar. Miejscowość ponownie otrzymała status miasta 1 stycznia 2024 r.",
+    "src": "https://eli.gov.pl/eli/DU/2023/1472/ogl/pol"
    },
    {
     "ic": "waves",
@@ -41266,6 +41261,13 @@
   ],
   "0208103": [
    {
+    "ic": "train",
+    "kat": "transport",
+    "t": "Międzylesie na trasie do Pragi i Wiednia",
+    "o": "W 1875 r. przez Międzylesie poprowadzono kolej łączącą Wrocław z Pragą i Wiedniem. Wcześniej, w latach 1827–1833, powstała tu szosa łącząca Wrocław z Wiedniem.",
+    "src": "https://miedzylesie.pl/3788/troche-historii.html"
+   },
+   {
     "ic": "castle-turret",
     "t": "Legenda Czarnej Wieży",
     "o": "Według tradycji po spaleniu miasta ocalała tylko okopcona wieża zamkowa, zwana Czarną Wieżą, a miasto przez sto lat zarastało lasem.",
@@ -42279,9 +42281,13 @@
    },
    {
     "ic": "map-pin",
-    "t": "Chudoba, czyli bieda",
-    "o": "Czeska nazwa Lázně Chudoba miała odzwierciedlać ubogi status materialny mieszkańców.",
-    "src": "https://pl.wikipedia.org/wiki/Kudowa-Zdrój"
+    "t": "Z Lipolitova do Kudowy",
+    "o": "Przed nazwą Chudoba używano formy Lipolitov. W dokumentach zachowała się też późniejsza forma Kudoba. Nazwa Kudowa-Zdrój pojawiła się po II wojnie światowej.",
+    "src": "https://bip.kudowa.pl/files/file_add/download/604_uchwala-nr-ix_56_19-z-dnia-29.05.2019-r..pdf#page=7",
+    "trop": {
+     "lang": "cs",
+     "url": "https://cs.wikipedia.org/wiki/Kudowa-Zdr%C3%B3j#D%C4%9Bjiny_m%C4%9Bsta"
+    }
    },
    {
     "ic": "palette",
@@ -46332,6 +46338,17 @@
    }
   ],
   "0202021": [
+   {
+    "ic": "scroll",
+    "kat": "historia",
+    "t": "Prusko-austriackie rokowania na rynku",
+    "o": "W 1790 r. w ówczesnym Reichenbach odbyły się rokowania zakończone konwencją prusko-austriacką. Spotkania odbywały się w nieistniejącej już kamienicy przy dzisiejszym dzierżoniowskim rynku.",
+    "src": "https://pow.dzierzoniow.pl/www/files/2018/07/cos_wiecej_niz_gory_sowie_przewodnik.pdf#page=21",
+    "trop": {
+     "lang": "de",
+     "url": "https://de.wikipedia.org/wiki/Dzier%C5%BConi%C3%B3w"
+    }
+   },
    {
     "ic": "users",
     "t": "Na cześć pszczelarza",
@@ -54242,17 +54259,7 @@
     "t": "Dwór Sztuki",
     "o": "W styczniu 2023 roku w Siennicy Różanej otwarto galerię sztuki nowoczesnej Dwór Sztuki, a na początek pokazano w niej prace Janusza Jutrzenki Trzebiatowskiego.",
     "src": "https://pl.wikipedia.org/wiki/Siennica_Różana_(wieś)",
-    "kat": "kultura",
-    "img": {
-     "f": "Siennica Rozana kosciol.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Siennica_Rozana_kosciol.jpg/960px-Siennica_Rozana_kosciol.jpg",
-     "u": "https://commons.wikimedia.org/wiki/File:Siennica_Rozana_kosciol.jpg",
-     "a": "Wojciech Koczułap",
-     "l": "CC BY-SA 3.0 pl",
-     "r": 0.67,
-     "c": "Siennica Różana",
-     "w": 1
-    }
+    "kat": "kultura"
    },
    {
     "ic": "castle-turret",
@@ -54283,11 +54290,21 @@
     "auto": 1
    },
    {
-    "ic": "house",
-    "t": "Dwór Sztuki",
-    "o": "Na stoku opadającym ku rzece założono park. W roku 1844 hrabia Jan wybudował w pobliżu dworu pierwszy kościół murowany z kamienia i cegły. I w gruncie rzeczy jest to jedyny ślad, jaki po sobie w Siennicy zostawił.",
-    "src": "https://opencaching.pl/viewcache.php?wp=OP8T0Q",
-    "auto": 2
+    "ic": "church",
+    "t": "Kościół ufundowany przez Jana Poletyłę",
+    "o": "Murowany kościół parafialny w Siennicy Różanej powstał z fundacji hrabiego Jana Poletyły. Świątynię poświęcono w 1844 r.",
+    "src": "https://new.archidiecezjalubelska.pl/index.php/parafie-1/?id=101785",
+    "kat": "zabytki",
+    "img": {
+     "f": "Siennica Rozana kosciol.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Siennica_Rozana_kosciol.jpg/960px-Siennica_Rozana_kosciol.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Siennica_Rozana_kosciol.jpg",
+     "a": "Wojciech Koczułap",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 0.67,
+     "c": "Kościół Wniebowzięcia NMP w Siennicy Różanej",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -89519,6 +89536,13 @@
   ],
   "2008043": [
    {
+    "ic": "waves",
+    "kat": "historia",
+    "t": "Królewskie stawy pod Knyszynem",
+    "o": "Do dóbr knyszyńskich należał Staw Czechowski, zwany dziś także Jeziorem Zygmunta Augusta. Dawne sadzawki królewskie leżały również u stóp Góry Królowej Bony.",
+    "src": "https://www.knyszyn.pl/asp/pliki/Publikacje/cyganek_do_druku_.pdf#page=34"
+   },
+   {
     "ic": "sparkle",
     "t": "Tu zmarł król Zygmunt August",
     "o": "Król Zygmunt August zmarł w Knyszynie 7 lipca 1572 r. Scenę tę uwiecznił na obrazie Jan Matejko.",
@@ -89694,9 +89718,9 @@
    },
    {
     "ic": "map-trifold",
-    "t": "Skąd ta nazwa (1715)",
-    "o": "Miasto powstało w latach 1709–1712, a od 1715 roku nosi nazwę Janów od Jana Sapiehy, który miał tu majątek.",
-    "src": "https://www.janow.com.pl/pl/gmina/historia.html",
+    "t": "Janów założył Jerzy Stanisław Sapieha",
+    "o": "Założycielem Janowa był Jerzy Stanisław Sapieha, wojewoda mścisławski. Miasto powstało około 1715 r.",
+    "src": "https://www.ipsb.nina.gov.pl/a/biografia/jerzy-stanislaw-sapieha-1668-1732-wojewoda-mscislawski",
     "auto": 1,
     "rw": 1
    }
@@ -89823,6 +89847,17 @@
    }
   ],
   "2009011": [
+   {
+    "ic": "student",
+    "kat": "ludzie",
+    "t": "W Sejnach uczył się sygnatariusz niepodległości Litwy",
+    "o": "Justinas Staugaitis ukończył seminarium w Sejnach w 1890 r. W 1918 r. znalazł się wśród sygnatariuszy Aktu Niepodległości Litwy.",
+    "src": "https://www.lrs.lt/sip/portal.show?p_k=1&p_r=35532&p_t=168666",
+    "trop": {
+     "lang": "en",
+     "url": "https://en.wikipedia.org/wiki/Sejny_Priest_Seminary"
+    }
+   },
    {
     "ic": "buildings",
     "t": "Najmniejsze miasto powiatowe w Polsce",
@@ -96632,14 +96667,6 @@
     "kat": "ludzie"
    },
    {
-    "ic": "map-pin",
-    "t": "Włoszczówka",
-    "o": "Włoszczówka to najstarsza część Włoszczowy. Przypomina o tym XIX-wieczny pomnik przy ulicy Partyzantów.",
-    "src": "https://opencaching.pl/viewcache.php?wp=OP8B5B",
-    "auto": 2,
-    "rw": 1
-   },
-   {
     "ic": "church",
     "t": "Kościół wniebowzięcia NMP w Olesznie",
     "o": "W 1685 roku biskup Władysław Silnicki konsekrował kościół pod wezwaniem Wniebowzięcia Najświętszej Maryi Panny i św. Franciszka Serafickiego.",
@@ -98364,6 +98391,13 @@
     "o": "Ufundowany przez Stefana Czarnieckiego kościół powstał w latach 1640 \u0013 1659. Konsekracji fundator nie doczekał, zmarł bowiem w roku 1665.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP6B25",
     "auto": 2
+   },
+   {
+    "ic": "cross",
+    "kat": "zabytki",
+    "t": "Krzyż na Włoszczówce",
+    "o": "Na Włoszczówce, części Włoszczowy, przy ulicy Partyzantów stoi zabytkowy krzyż z 1902 roku.",
+    "src": "https://wloszczowa.pl/aktualnosci/wloszczowa-rozpoczal-sie-remont-zabytkowego-krzyza-przy-ul-partyzantow.html"
    }
   ],
   "3028043": [
@@ -108227,19 +108261,13 @@
   "3215043": [
    {
     "ic": "castle-turret",
-    "t": "Miasto zamknięte dla Polaków",
-    "o": "Garnizon zbudowany w latach 30. XX wieku zajęła w 1945 roku Armia Czerwona i do 1992 roku miasto było wyłączone spod polskiej administracji.",
-    "src": "https://pl.wikipedia.org/wiki/Borne_Sulinowo",
+    "t": "Miasto, którego nie było na mapie",
+    "o": "Garnizon stał tu od dziesięcioleci, ale Borne Sulinowo pojawiło się w polskich atlasach samochodowych dopiero w 1992 r., gdy odtajniono istnienie bazy.",
+    "src": "https://bornesulinowo.pl/kultura-sport-turystyka-zdrowie/historia/",
     "kat": "historia",
-    "img": {
-     "f": "Borne Sulinowo ratusz.jpg",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Borne_Sulinowo_ratusz.jpg/960px-Borne_Sulinowo_ratusz.jpg",
-     "u": "https://commons.wikimedia.org/wiki/File:Borne_Sulinowo_ratusz.jpg",
-     "a": "Kapitel",
-     "l": "Public domain",
-     "r": 1.27,
-     "c": "Borne Sulinowo",
-     "w": 1
+    "trop": {
+     "lang": "en",
+     "url": "https://en.wikipedia.org/wiki/Borne_Sulinowo#History"
     }
    },
    {
@@ -110083,7 +110111,22 @@
     "kat": "zabytki"
    }
   ],
-  "1818022": [],
+  "1818022": [
+   {
+    "ic": "castle-turret",
+    "kat": "historia",
+    "t": "Królewski zamek w środku puszczy",
+    "o": "W średniowieczu nad Łęgiem w Przyszowie stał królewski zamek myśliwski. To właśnie Przyszowa dotyczą najstarsze zachowane wzmianki o miejscowościach dzisiejszej gminy Bojanów.",
+    "src": "https://archiwum.bojanow.pl/o-gminie/historia/275-historyczne-zapiski-o-gminie.html"
+   },
+   {
+    "ic": "church",
+    "kat": "zabytki",
+    "t": "Krypta Komorowskich w Stanach",
+    "o": "Na cmentarzu parafialnym w Stanach stoi neogotycka kaplica z 1856 r. Komorowscy, właściciele dóbr w Bojanowie, zbudowali ją jako rodzinne miejsce pochówku z podziemną kryptą.",
+    "src": "https://stany.sandomierz.opoka.org.pl/wp-content/uploads/2024/10/8-kaplica-ekspertyza-techniczna.pdf#page=2"
+   }
+  ],
   "2201082": [
    {
     "ic": "mountains",
@@ -110389,7 +110432,22 @@
     "kat": "historia"
    }
   ],
-  "3007012": [],
+  "3007012": [
+   {
+    "ic": "coins",
+    "kat": "historia",
+    "t": "Celtyckie monety nad Prosną",
+    "o": "W Jankowie Drugim w 2007 r. znaleziono monety celtyckie ze złota i stopu złota ze srebrem oraz półprodukty. Znaleziska stały się podstawą hipotezy o miejscowej mennicy.",
+    "src": "https://www.blizanow.ug.gov.pl/index.php?id=15"
+   },
+   {
+    "ic": "coins",
+    "kat": "historia",
+    "t": "Skarb z denarami i kawałkami srebra",
+    "o": "Depozyt odkryty w 2007 r. w Jastrzębnikach zawierał 630 denarów krzyżowych. Były w nim także ozdoby, kawałki srebra oraz monety czeskie i węgierskie.",
+    "src": "https://www.blizanow.ug.gov.pl/index.php?id=15"
+   }
+  ],
   "3213032": [
    {
     "ic": "flag",
@@ -110544,7 +110602,22 @@
     "auto": 1
    }
   ],
-  "3008052": [],
+  "3008052": [
+   {
+    "ic": "scroll",
+    "kat": "historia",
+    "t": "Trębaczów pod czterema nazwami",
+    "o": "W źródłach z XIII–XV w. Trębaczów zapisywano m.in. jako Trambachevo, Trambeczow, Trembatschaw i Trembicz. Zapis Trambachevo urząd gminy wiąże z 1232 r.",
+    "src": "https://perzow.pl/43/trebaczow.html"
+   },
+   {
+    "ic": "student",
+    "kat": "historia",
+    "t": "Szkoła z gliny i drewna",
+    "o": "Pierwszą szkołę w Domasłowie zbudowano z gliny i drewna. Dopiero później miejscowość doczekała się murowanego budynku szkolnego.",
+    "src": "https://perzow.pl/42/domaslow.html"
+   }
+  ],
   "3010112": [
    {
     "ic": "map-pin",
@@ -111724,6 +111797,38 @@
     "o": "We wrześniu 1939 roku Słubice bombardowało niemieckie lotnictwo. Na cmentarzu parafialnym są mogiły cywilów i polskich żołnierzy.",
     "src": "https://pl.wikipedia.org/wiki/Słubice_(wieś)",
     "kat": "historia"
+   }
+  ],
+  "0609152": [
+   {
+    "ic": "map-trifold",
+    "kat": "historia",
+    "t": "Dwa Wysokie na jednej mapie",
+    "o": "W opisie mapy Heldensfelda z 1801 r. obok miasteczka Wysokie pojawia się wieś o tej samej nazwie, zwana również Draganami. Nazwa Dragany przetrwała do dziś.",
+    "src": "https://www.slownik.ihpan.edu.pl/search.php?id=11140"
+   },
+   {
+    "ic": "church",
+    "kat": "zabytki",
+    "t": "Kościół, który zaczął się od kaplicy",
+    "o": "W Giełczwi pierwszy drewniany kościół powstał w 1956 r. przez rozbudowę kaplicy wzniesionej rok wcześniej. Budowę obecnego murowanego kościoła ukończono w 1994 r.",
+    "src": "https://archidiecezjalubelska.pl/parafie/?id=102360"
+   }
+  ],
+  "2003082": [
+   {
+    "ic": "house",
+    "kat": "zabytki",
+    "t": "Drewniany lamus w Strabli",
+    "o": "W zespole pałacowym w Strabli zachował się drewniany lamus, czyli budynek gospodarczy do przechowywania zapasów i sprzętów. NID wskazuje go jako jeden z dwóch zachowanych zabytków tego typu w województwie podlaskim.",
+    "src": "https://zabytek.pl/pl/obiekty/strabla-zespol-dworsko-parkowy"
+   },
+   {
+    "ic": "church",
+    "kat": "zabytki",
+    "t": "Fasada od architekta Branickich",
+    "o": "Fasadę kościoła w Strabli odbudował Jan Henryk Klemm, nadworny architekt Branickich. W jej formie widać przejście od późnego baroku do wczesnego klasycyzmu.",
+    "src": "https://zabytek.pl/pl/obiekty/strabla-kosciol-par-pw-wniebowstapienia-panskiego"
    }
   ]
  }

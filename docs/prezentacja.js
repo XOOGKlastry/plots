@@ -522,29 +522,24 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     dur = 0; subDur(pick.length * per + 300);
   } };
 
-  /* „Czy wiesz, że…”: ciekawostki gminy (gmina-fakty.json), najpierw te z własnym zdjęciem, potem ze zdjęciem z galerii gminy. */
+  /* Tylko zatwierdzone zdjęcia konkretnej ciekawostki; galeria ma oddzielny rozdział. */
   S.fakty = { key: "fakty", label: "Czy wiesz, że…", sub: "Ciekawostki z historii gminy", icon: "sparkle", color: "#e8590c", dur: 15000, async prep() {
-    const [ff, fo] = await Promise.all([cached("data/gmina-fakty.json"), cached(`data/foto/${G.k.slice(0, 2)}.json`)]);
-    const facts = (ff?.gminy?.[G.k] || []).filter(f => f.t && f.o); if (!facts.length) return false;
-    const gal = (fo?.gminy?.[G.k] || []).filter(x => x.t && /\.jpe?g$/i.test(x.f || "") && !/fotopolska/i.test(JSON.stringify(x)) && !/\b(COA|herb|mapa?|locator|location)\b/i.test(x.f)).slice(6);
-    // ręczne zdjęcia, potem z artykułu źródłowego, potem ciekawostki bez zdjęcia (dostają kolejne zdjęcie z galerii gminy)
-    // zdjęcie z galerii gminy tylko wtedy, gdy jego nazwa pasuje do treści ciekawostki (co najmniej dwa wspólne rdzenie słów)
-    // porównanie bez polskich znaków (nazwy plików z Commons często ich nie mają); pomijane słowa zbyt ogólne
-    const GEN = new Set(["gmina", "gminy", "powia", "wojew", "polsk", "miast", "wiesz", "przez", "ktore", "ktora", "ktory", "jedna", "jeden", "roku.", "okolo", "wieku", "kolor", "widok", "panor", "zdjec"]);
-    const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
-    const stems = t => new Set((norm(t).match(/[a-z]{5,}/g) || []).map(w => w.slice(0, 5)).filter(w => !GEN.has(w))), used = new Set();
-    const galFor = f => { const fs = stems(f.t + " " + f.o); let best = null, sc = 1; for (const x of gal) { if (used.has(x)) continue; const n = [...stems(x.f)].filter(w => fs.has(w)).length; if (n > sc) { sc = n; best = x; } } if (best) used.add(best); return best; };
-    const rank = f => f.img && !f.img.w ? 0 : f.img ? 1 : 2, pick = [...facts].sort((a, b) => rank(a) - rank(b)).slice(0, 5);
-    const list = pick.map(f => ({ f, ph: f.img ? { t: f.img.t, a: f.img.a, l: f.img.l, c: f.img.c } : (x => x && { t: x.t, a: x.a, l: x.l, c: photoTitle(x.f) })(galFor(f)) }));
+    const ff = await cached("data/gmina-fakty.json");
+    const facts = (ff?.gminy?.[G.k] || []).filter(f => f.t && f.o);
+    const photo = f => window.FactMedia?.photo(f);
+    const list = [...facts].sort((a, b) => Number(!!photo(b)) - Number(!!photo(a))).slice(0, 5)
+      .map(f => ({ f, ph: photo(f) ? { ...photo(f) } : null }));
     await Promise.all(list.map(async x => { if (!x.ph) return; const im = await imgOk(x.ph.t); if (!im) x.ph = null; else x.ph.r = im.naturalWidth / im.naturalHeight; }));
     return list.length ? { list } : false;
   }, async play({ list }) {
     ease(camFor(gBounds(), { pitch: 15, bearing: 0, dz: -.2 }), 1200); mask(.86);
     const box = photoBox(list.map(x => x.ph)), per = 5200;
     list.forEach((x, i) => subAt(i * per, () => {
-      card({ kicker: `Czy wiesz, że… ${i + 1}/${list.length}`, title: x.f.t, big: null, text: esc(x.f.o), src: "opracowanie własne na podstawie Wikipedii i stron gmin; zdjęcia Wikimedia Commons" });
+      const source = window.FactMedia?.https(x.f.src);
+      const citation = source ? ` <a href="${esc(source.href)}" target="_blank" rel="noopener noreferrer">Źródło</a>` : "";
+      card({ kicker: `Czy wiesz, że… ${i + 1}/${list.length}`, title: x.f.t, big: null, text: esc(x.f.o) + citation, src: "" });
       // ciekawostka bez pasującego zdjęcia: sama karta nad mapą gminy
-      box.show(i, x.ph ? `${x.ph.c ? `<b>${esc(x.ph.c)}</b>` : ""}fot. ${esc(auth(x.ph.a))}, ${esc(x.ph.l || "")}` : "");
+      box.show(i, x.ph ? `${x.ph.c ? `<b>${esc(x.ph.c)}</b>` : ""}fot. <a href="${esc(x.ph.u)}" target="_blank" rel="noopener noreferrer">${esc(auth(x.ph.a))} · ${esc(x.ph.l)}</a>` : "");
       if (ui) ui.q(".pz-n").textContent = `${cur + 1}/${scenes.length}`; }));
     dur = 0; subDur(list.length * per + 400);
   } };

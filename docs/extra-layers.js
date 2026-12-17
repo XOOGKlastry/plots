@@ -553,12 +553,17 @@
         const roman = w => ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"][w] || "";
         const z = Array.isArray(p.z) ? p.z : String(p.z || "").replace(/[[\]"]/g, "").split(",").filter(Boolean);
         const wp = p.wp ? "https://pl.wikipedia.org/wiki/" + encodeURIComponent(String(p.wp).replace(/ /g, "_")) : "";
+        // it to surowy tytuł; i pozostaje obsługiwane dla starszej pamięci podręcznej.
+        const title = p.it || (() => { try { return decodeURIComponent(p.i || ""); } catch { return p.i || ""; } })();
+        const file = title ? encodeURIComponent(title.replace(/ /g, "_")) : "";
+        const credit = p.ia && p.il ? `Fot. ${p.ia} · ${p.il}` : "Zdjęcie i licencja";
+        const nid = /^https:\/\/zabytek\.pl\/pl\/obiekty\/[a-z0-9-]+$/.test(p.nid || "") ? link(p.nid, "NID") : "";
         return { title: p.n || "Zamek", src: z.join(", "),
-          body: (p.i ? `<img class="zm-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(p.i)}?width=480" alt="" loading="lazy" style="width:100%;max-height:190px;object-fit:cover;border-radius:10px;margin:2px 0 6px" onerror="this.remove()">` : "") +
-            `<p class="gs-st"><i style="background:${ST[0]};${p.s === "n" ? "box-shadow:inset 0 0 0 1.5px #868e96" : ""}"></i>${ST[1]}${p.w ? `, początki w ${roman(+p.w)} w.` : ""}</p>` +
+          body: (file ? `<figure style="margin:2px 0 6px"><img class="zm-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=480" alt="${esc(p.n || "Zamek")}" loading="lazy" style="width:100%;max-height:190px;object-fit:cover;border-radius:10px" onerror="this.remove()"><figcaption>${link("https://commons.wikimedia.org/wiki/File:" + file, credit)}</figcaption></figure>` : "") +
+            `<p class="gs-st"><i style="background:${ST[0]};${p.s === "n" ? "box-shadow:inset 0 0 0 1.5px #868e96" : ""}"></i>${ST[1]}${p.date ? `, ${esc(p.date)}` : p.w ? `, początki w ${roman(+p.w)} w.` : ""}</p>` +
             `<p>${esc(p.m || "")}${p.gn && p.gn !== p.m ? ` · gmina ${esc(p.gn)}` : ""}</p>` +
             (/k/.test(p.k || "") ? `<p class="small">Zamek krzyżacki</p>` : "") + (/o/.test(p.k || "") ? `<p class="small">Szlak Orlich Gniazd</p>` : "") +
-            `<p>${[wp && link(wp, "Wikipedia"), p.q && link("https://www.wikidata.org/wiki/" + p.q, "Wikidata"), p.o && link("https://www.openstreetmap.org/" + p.o, "OpenStreetMap")].filter(Boolean).join(" · ")}</p>` }; } },
+            `<p>${[nid, wp && link(wp, "Wikipedia"), p.q && link("https://www.wikidata.org/wiki/" + p.q, "Wikidata"), p.o && link("https://www.openstreetmap.org/" + p.o, "OpenStreetMap")].filter(Boolean).join(" · ")}</p>` }; } },
     { id: "zabory", box: "heritageLayers", label: "Zabory", desc: "Ziemie dzisiejszej Polski w 1914 r.: zabór rosyjski, pruski i austriacki, granica z lat 1922–1939", kw: "zabory zabór rosyjski pruski austriacki galicja królestwo polskie kongresówka rozbiory 1914 granica 1939 ii rp prusy austro-węgry",
       icon: ["zabory", "#1c7ed6"], url: "data/zabory.json", fillClick: true, showGmina: true, attr: "Granice: OpenHistoricalMap (CC0)",
       toGeo: d => ({ type: "FeatureCollection", features: [...(d.obszary?.features || []), ...(d.granice?.features || []),

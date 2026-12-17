@@ -54,18 +54,11 @@
     const values = new Map(), years = new Set();
     if (def.cat) { for (const k in wl || {}) values.set(k, { value: CATS.findIndex(c => c[0] === wl[k][0]), year: 2024, w: wl[k] }); return { values, years: [2024] }; }
     for (const g of gminy) {
-      const m = model.metric(state.year && mode === "value" ? { ...g, _selectedYear: state.year } : g, def);
+      const m = model.metric(state.year ? { ...g, _selectedYear: state.year } : g, def);
       (m.history || []).forEach(h => years.add(h.year));
       if (m.year) years.add(m.year);
-      let v = m.value;
-      if (mode === "change" || mode === "change10") {
-        // r/r: plain difference; 10 years: percentage points for shares, otherwise relative change in %.
-        const lag = mode === "change10" ? 10 : 1;
-        const base = state.year ? model.metric({ ...g, _selectedYear: state.year }, def) : m;
-        const prev = base.history?.find(h => h.year === base.year - lag && Number.isFinite(h.value));
-        v = Number.isFinite(base.value) && prev ? (lag === 1 || def.unit === "%" ? base.value - prev.value : prev.value ? (base.value - prev.value) / Math.abs(prev.value) * 100 : null) : null;
-      }
-      if (Number.isFinite(v)) values.set(g.k, { value: v, year: m.year });
+      const measured = S.observation(m, mode, def.unit);
+      if (measured && Number.isFinite(measured.value)) values.set(g.k, measured);
     }
     return { values, years: [...years].sort((a, b) => b - a) };
   }
@@ -275,8 +268,8 @@
   function syncUrl() {
     try {
       const url = new URL(location.href);
-      if (active && state.key) { url.searchParams.delete("tryb"); url.searchParams.set("stat", state.key); state.year ? url.searchParams.set("rok", state.year) : url.searchParams.delete("rok"); }
-      else { url.searchParams.delete("stat"); url.searchParams.delete("rok"); }
+      if (active && state.key) { url.searchParams.delete("tryb"); url.searchParams.set("stat", state.key); state.year ? url.searchParams.set("rok", state.year) : url.searchParams.delete("rok"); state.mode !== "value" ? url.searchParams.set("miara", state.mode) : url.searchParams.delete("miara"); }
+      else { url.searchParams.delete("stat"); url.searchParams.delete("rok"); url.searchParams.delete("miara"); }
       history.replaceState(history.state, "", url);
     } catch { /* URL is a convenience only. */ }
   }
@@ -295,7 +288,8 @@
     if (key) { state.key = key; state.palette = null; }
     hl = options.hl || null;
     if (!state.key) state.key = (defs.find(d => d.key === "gaz_proc") || defs[0]).key;
-    if (options.year) state.year = options.year;
+    if ("year" in options) state.year = options.year || null;
+    if ("mode" in options) state.mode = S.measurementMode(options.mode);
     const wasActive = active; active = true; setVisible(true); window.PlotsState?.set({ tryb: "statystyki" }, "statystyki");
     selectedId = window.PLOTS_GMINY.current();
     update();
@@ -399,7 +393,7 @@
   });
 
   const params = new URLSearchParams(location.search);
-  if (params.get("stat") && params.get("tryb") !== "dash") { const go = () => open(params.get("stat"), { year: Number(params.get("rok")) || null }); if (map._loaded) go(); else map.once("load", go); }
+  if (params.get("stat") && params.get("tryb") !== "dash") { const go = () => open(params.get("stat"), { year: Number(params.get("rok")) || null, mode: params.get("miara") }); if (map._loaded) go(); else map.once("load", go); }
   // Wskaźnik, rok lub miara zmienione w innym trybie (Dashboard): Statystyki pokazują to samo po powrocie albo od razu, gdy są otwarte.
   window.PlotsState?.on(({ changed, source, state: s }) => {
     if (source === "statystyki" || !changed.some(c => c === "wskaznik" || c === "rok" || c === "miara")) return;

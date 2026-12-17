@@ -14,6 +14,7 @@ albo zamek obronny / ruinę w OSM. Same części zespołów (łącznik, galeria,
 
 Wyjście: docs/data/zamki.geojson, wskaźnik zamki_liczba w wskazniki-inne.json, sekcja „Zamki” w rekordy-polski.json.
 Uruchomienie: py -3 scripts/zamki_buduj.py [katalog]
+Tryb offline (przegląd istniejącego snapshotu): python scripts/zamki_buduj.py --from-snapshot
 """
 import csv
 import json
@@ -30,6 +31,55 @@ DATA = Path(__file__).resolve().parent.parent / "docs" / "data"
 R_KM = 0.35
 ROM = {"I": 1, "V": 5, "X": 10, "L": 50}
 nie_zamek = re.compile(r"^\s*(ruiny\s+|pozostałości\s+)?(pałac|dw[óo]r|dworu|pałacu|fort|gród|grodu|zespół pałac|zespół dworsk|twierdz|bunkier|schron|willa|kasztel|dom )", re.I)
+
+
+LUBSKO_PRIMARY = "Q30143243"
+LUBSKO_ALIAS = "Q19401685"
+FOREIGN = {"Q2652794"}  # Medininkai, Litwa; nie część zestawu „Zamki w Polsce”.
+DATING = {"Q9386688": (13, "budowa prawdopodobnie na przełomie XIII i XIV w.",
+                       "https://zabytek.pl/pl/obiekty/g-252937")}
+CREDITS = {
+    "Plock_Castle.JPG": ("Ruben Castelnuovo", "CC BY-SA 2.5"),
+    "Zamek_Olsztyn_(2).jpg": ("Monika Towiańska", "CC BY-SA 4.0"),
+    "Lubsko_zamek_02.jpg": ("Skarabeusz", "CC BY-SA 3.0"),
+}
+
+
+def reviewed_features(features, *, legacy=False):
+    """Jawne korekty redakcyjne; nie rozszerzaj progu scalania innych zamków."""
+    primary = next((f for f in features if f["properties"].get("q") == LUBSKO_PRIMARY), None)
+    if primary:
+        rows = [f for f in features if f["properties"].get("q") in (LUBSKO_PRIMARY, LUBSKO_ALIAS)]
+        p = primary["properties"]
+        p.update(qa=[LUBSKO_ALIAS], nid="https://zabytek.pl/pl/obiekty/lubsko-zamek",
+                 z=sorted({z for f in rows for z in f["properties"]["z"]}))
+    out = []
+    for f in features:
+        p = f["properties"]
+        q = p.get("q")
+        if q in FOREIGN or (primary and q == LUBSKO_ALIAS):
+            continue
+        if legacy and "i" in p:
+            # Pole i pochodzi ze starego formatu; nowe it jest tytułem, nie fragmentem URL.
+            p.setdefault("it", unquote(p.pop("i")))
+        if p.get("it"):
+            credit = CREDITS.get(p["it"].replace(" ", "_"))
+            if credit:
+                p["ia"], p["il"] = credit
+        if q in DATING:
+            p["w"], p["date"], p["nid"] = DATING[q]
+        out.append(f)
+    return out
+
+
+def write_outputs(features):
+    features.sort(key=lambda f: f["properties"]["n"])
+    (DATA / "zamki.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": features},
+                                      ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print("zamki.geojson:", len(features), "| bez dopasowanej gminy:",
+          sum(1 for f in features if not f["properties"]["g"]))
+    wskaznik_i_rekordy(features)
+
 
 
 def km(a, b):
@@ -101,7 +151,7 @@ def main():
         if "plwiki" in b:
             o.wp = o.wp or unquote(b["plwiki"]["value"].rsplit("/wiki/", 1)[1])
         if "image" in b:
-            o.img = o.img or b["image"]["value"].rsplit("/", 1)[1]
+            o.img = o.img or unquote(b["image"]["value"].rsplit("/", 1)[1])
         st = b.get("stateLabel", {}).get("value", "")
         if "ruina" in st:
             o.state = "r"
@@ -253,7 +303,7 @@ def main():
            f"\\copy p from '{tmp.as_posix()}' csv\n"
            "\\copy (select p.i, g.jpt_kod_je from p join administracja.gminypolskie g on st_intersects(g.geom, st_transform(st_setsrid(st_point(p.lon, p.lat), 4326), 2180))) to stdout csv\n")
     psql = r"C:\Program Files\PostgreSQL\18\bin\psql.exe"
-    res = subprocess.run([psql, "-U", "postgres", "-d", "gisss", "-q"], input=sql.encode("utf-8"), capture_output=True)
+    res = subprocess.run([psql, "-U", "postgres", "-d", "gisss", "-q"], input=sql.encode("utf-8"), capture_output=True, check=True)
     tg = {int(a): b for a, b in (l.split(",") for l in res.stdout.decode().split() if "," in l)}
     for i, o in enumerate(out):
         o.teryt = tg.get(i) or o.teryt
@@ -301,7 +351,7 @@ def main():
         if o.wiek:
             props["w"] = o.wiek
         if o.img:
-            props["i"] = o.img
+            props["it"] = o.img
         if o.wp:
             props["wp"] = o.wp
         if o.qid:
@@ -314,12 +364,8 @@ def main():
             props["k"] = "".join(sorted(o.kat))
         props["z"] = sorted(o.src)
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(p[0], 5), round(p[1], 5)]}, "properties": props})
-    feats.sort(key=lambda f: f["properties"]["n"])
-    (DATA / "zamki.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print("zamki.geojson:", len(feats), "| stan:", Counter(f["properties"]["s"] for f in feats), "| źródła:",
-          Counter(len(f["properties"]["z"]) for f in feats), "| bez gminy:", sum(1 for f in feats if not f["properties"]["g"]))
-    print("wieki:", sorted(Counter(f["properties"].get("w") for f in feats).items(), key=lambda x: x[0] or 0))
-    wskaznik_i_rekordy(feats)
+    feats = reviewed_features(feats)
+    write_outputs(feats)
     return feats
 
 
@@ -370,7 +416,7 @@ def wskaznik_i_rekordy(feats):
     orle = [f for f in ist if "o" in f["properties"].get("k", "")]
     pewne = sorted([f for f in ist if len(f["properties"]["z"]) >= 5], key=lambda f: f["properties"]["n"])
     lists = [
-        {"title": "Najstarsze zamki", "rows": [[f["properties"]["n"], f'{ROMAN[f["properties"]["w"]]} w.', opis(f), pt(f)] for f in stare[:10]]},
+        {"title": "Najstarsze zamki", "rows": [[f["properties"]["n"], f["properties"].get("date") or f'{ROMAN[f["properties"]["w"]]} w.', opis(f), pt(f)] for f in stare[:10]]},
         {"title": "Gminy z największą liczbą zamków", "rows": [[name[k], f'{n[k]} {odm(n[k], "zamek", "zamki", "zamków")}',
             f'w tym {r.get(k, 0)} {odm(r.get(k, 0), "ruina", "ruiny", "ruin")}', centra.get(k)] for k in top_g[:10]]},
         {"title": f"Zamki krzyżackie ({len(krzyz)})", "rows": [[f["properties"]["n"], stan[f["properties"]["s"]], opis(f), pt(f)]
@@ -392,4 +438,8 @@ def wskaznik_i_rekordy(feats):
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--from-snapshot"]:
+        snapshot = json.loads((DATA / "zamki.geojson").read_text(encoding="utf-8"))
+        write_outputs(reviewed_features(snapshot["features"], legacy=True))
+    else:
+        main()
