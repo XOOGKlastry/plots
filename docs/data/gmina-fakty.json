@@ -3620,6 +3620,110 @@
     "o": "W roku 1652 pojawia się po raz pierwszy wzmianka o villae Lance – nieistniejącym już dworku należącym do Rzuchowa.",
     "src": "https://bip-v1-files.idcom-jst.pl/sites/46932/bip_jednostki_pomocnicze/1229/plan_odnowy_miejscowoci_³añce.pdf",
     "auto": 1
+   },
+   {
+    "ic": "flag",
+    "t": "Herb z dębem i lipą",
+    "o": "Herb i flagę gminy Kornowac ustanowiono uchwałą Rady Gminy z 11 listopada 2000 r. Dwudzielna tarcza z połówkami dębu i lipy nawiązuje do pieczęci gminy opisanej przez M. Gumowskiego w 1939 r.",
+    "kat": "historia",
+    "src": "https://www.kornowac.pl/nasza-gmina/herb.html",
+    "zr": "www"
+   },
+   {
+    "ic": "buildings",
+    "t": "Gmina od 1973 r.",
+    "o": "Gminę Kornowac utworzono 1 stycznia 1973 r. z 7 sołectw. W 1976 r. Brzezie przyłączono do Raciborza, od 1977 r. gminę połączono z Lyskami, a od 1 stycznia 1993 r. znów działa samodzielnie z 5 sołectwami.",
+    "kat": "historia",
+    "src": "https://www.kornowac.pl/nasza-gmina/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "horse",
+    "t": "Kobyla od książęcej stadniny",
+    "o": "Według podania nazwa Kobyli pochodzi od książęcej stadniny, która pasła konie na tutejszych łąkach. Wieś wzmiankowano w 1272 r. jako Cobela w wykazie kasztelanii raciborskiej, a w 1612 r. Racibórz miał wyłączne prawo wyszynku piwa w tutejszej karczmie.",
+    "kat": "historia",
+    "src": "https://www.kornowac.pl/nasza-gmina/solectwa/kobyla.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół w Kobyli",
+    "o": "Budowę kościoła pw. Niepokalanego Serca NMP w Kobyli rozpoczęto w 1935 r., a poświęcono go w 1940 r. Na cmentarzu przy ul. Kościelnej stoi pomnik poległych w powstaniach śląskich i w obozach koncentracyjnych.",
+    "kat": "zabytki",
+    "src": "https://www.kornowac.pl/nasza-gmina/solectwa/kobyla.html",
+    "zr": "www"
+   },
+   {
+    "ic": "ruler",
+    "t": "Łańce od łanu",
+    "o": "Nazwa Łańc pochodzi od łanu, miary ziemi nadawanej osadnikowi. Wieś wzmiankowano w 1454 i 1479 r. jako Lanczuow, a pod koniec XVII w. jej właścicielem był Jan Fryderyk Kotuliński, fundator na rzecz franciszkanów.",
+    "kat": "historia",
+    "src": "https://www.kornowac.pl/nasza-gmina/solectwa/lance.html",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "Dawna szkoła urzędem",
+    "o": "Budynek przy ul. Raciborskiej 48 w Kornowacu wzniesiono w 1902 r. jako szkołę, która działała do 1970 r. Potem mieściły się w nim świetlica i przedszkole, a w 1993 r. urządzono w nim Urząd Gminy Kornowac.",
+    "kat": "zabytki",
+    "src": "https://www.kornowac.pl/turystyka/zabytki/budynek-urzedu-gminy-w-kornowacu.html",
+    "zr": "www"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Skarb rzymskich monet",
+    "o": "Na przełomie 1903 i 1904 r. w Pogrzebieniu odkryto skarb rzymskich monet miedzianych z IV w. Przez pobliską Bramę Morawską w czasach rzymskich biegł szlak bursztynowy.",
+    "kat": "historia",
+    "src": "https://www.kornowac.pl/turystyka/zabytki/palac-w-pogrzebieniu.html",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Zwęglony dąb z głębokości 18 m",
+    "o": "W latach 30. XX w. podczas kopania studni na dziedzińcu pałacu w Pogrzebieniu na głębokości 18 m natrafiono na zwęglony dąb, który przekazano do muzeum w Krakowie. W okolicy rośnie też ściśle chroniony skrzyp olbrzymi, relikt lasu karbońskiego, na dziesięciu stanowiskach.",
+    "kat": "natura",
+    "src": "https://www.kornowac.pl/turystyka/zabytki/palac-w-pogrzebieniu.html",
+    "zr": "www"
+   },
+   {
+    "ic": "binoculars",
+    "t": "Wieża na wzgórzu 290,7 m",
+    "o": "W 2019 r. na pogrzebieńskim wzgórzu (290,7 m n.p.m.) przy drodze do Lubomi oddano wieżę widokową na szlaku wież i platform Euroregionu Silesia. Przy dobrej pogodzie widać z niej Jesioniki, Bramę Morawską i Beskid Śląsko-Morawski z Łysą Górą.",
+    "kat": "natura",
+    "src": "https://www.kornowac.pl/turystyka/zabytki/palac-w-pogrzebieniu.html",
+    "zr": "www"
+   },
+   {
+    "ic": "scroll",
+    "t": "Legenda o sześciu lipach",
+    "o": "Według legendy spisanej w 1924 r. przez Georga Hyckla sześć sióstr, które mimo piątku tańczyły na wzgórzu nad doliną Odry, zostało zamienionych w sześć lip. Drzewa do dziś spoglądają ze wzniesień Pogrzebienia.",
+    "kat": "legenda",
+    "src": "https://www.kornowac.pl/turystyka/zabytki/palac-w-pogrzebieniu.html",
+    "zr": "www"
+   },
+   {
+    "ic": "book-open",
+    "t": "Granit Eichendorffa",
+    "o": "26 listopada 1907 r. przy lesie Widok w Pogrzebieniu odsłonięto ważący 21–23 tony głaz z czerwonego granitu z napisem poświęconym Josephowi von Eichendorffowi. W 1945 r. kamień wysadzono, w 2006 r. postawiono replikę postumentu, a w 2020 r. naprzeciw pałacu urządzono skwer z tablicą na fragmencie głazu.",
+    "kat": "ludzie",
+    "src": "https://www.kornowac.pl/turystyka/zabytki/palac-w-pogrzebieniu.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Hlond i salezjańskie seminarium",
+    "o": "W marcu 1930 r. umowę kupna pałacu w Pogrzebieniu podpisał w imieniu salezjanów ks. August Hlond, kardynał i prymas Polski. Do 1940 r. działało tu salezjańskie małe seminarium, a kaplicę poświęcono w 1931 r. z udziałem prymasa.",
+    "kat": "historia",
+    "src": "https://www.kornowac.pl/turystyka/zabytki/palac-w-pogrzebieniu.html",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac – dom dziecka",
+    "o": "Pałac w Rzuchowie zbudował w latach 80. XIX w. Heinrich Himmel. Po wojnie odnowiło go Ministerstwo Zdrowia i do połowy lat 90. XX w. mieścił się w nim Państwowy Dom Dziecka.",
+    "kat": "zabytki",
+    "src": "https://www.kornowac.pl/turystyka/zabytki/palac-w-rzuchowie.html",
+    "zr": "www"
    }
   ],
   "2403011": [
@@ -3744,6 +3848,22 @@
     "o": "W 1783 Cieszyn został siedzibą obwodu cieszyńskiego, jednego z ośmiu na jakie podzielono nowo powstałe gubernium morawsko-śląskie.",
     "src": "https://pl.wikipedia.org/wiki/Cieszyn",
     "auto": 1
+   },
+   {
+    "ic": "crown",
+    "t": "Honorowi obywatele od 1849 r.",
+    "o": "Pierwszym honorowym obywatelem Cieszyna został w 1849 r. Hermann Pokorny. W XX w. tytuł otrzymali m.in. wojewoda śląski Michał Grażyński (1937) i gen. Władysław Bortnowski (1938), a później prof. Richard Pipes (1994) i Janina Marcinkowa (2020).",
+    "kat": "ludzie",
+    "src": "https://www.cieszyn.pl/urzad-miejski/pages/jak-zalatwic-sprawe/wydzial-kultury-i-promocji-miasta/laureaci-nagrod/1770,honorowi-obywatele-miasta-cieszyna",
+    "zr": "www"
+   },
+   {
+    "ic": "stamp",
+    "t": "Laur Srebrnej Cieszynianki",
+    "o": "Laur Srebrnej Cieszynianki to wyróżnienie przyznawane przez Cieszyn od 1997 r., gdy otrzymał je Maciej Krzanowski. W 2026 r. laureatem został Leszek Pindur.",
+    "kat": "kultura",
+    "src": "https://www.cieszyn.pl/urzad-miejski/pages/jak-zalatwic-sprawe/wydzial-kultury-i-promocji-miasta/laureaci-nagrod/1155,laur-srebrnej-cieszynianki",
+    "zr": "www"
    }
   ],
   "2464011": [
@@ -3954,6 +4074,86 @@
     "o": "Cmentarz żydowski w Częstochowie założony został w 1799 roku (inne źródła podają rok 1780). Znajduje się on na prawym brzegu Warty, ma powierzchnię 8,5 hektara.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP10A4",
     "auto": 2
+   },
+   {
+    "ic": "train",
+    "t": "Peron o długości 565 m",
+    "o": "Drugi peron dworca Częstochowa Osobowa ma 565 m długości i jest uważany za najdłuższy peron w Polsce.",
+    "kat": "transport",
+    "src": "https://www.czestochowa.pl/ciekawe-miejsca-i-zabytki?p=823",
+    "zr": "www"
+   },
+   {
+    "ic": "music-notes",
+    "t": "Komeda przy Alei 31",
+    "o": "W kamienicy przy Alei Najświętszej Maryi Panny 31 w 1939 r. mieszkał Krzysztof „Komeda” Trzciński, który trafił tu z rodziną po wysiedleniu z Poznańskiego. Według anegdoty jego pseudonim wziął się z napisu „komęda” na drzwiach dziecięcego „sztabu”, w którym starł się ogonek od „ę”.",
+    "kat": "ludzie",
+    "src": "https://www.czestochowa.pl/ciekawe-miejsca-i-zabytki?p=4341",
+    "zr": "www"
+   },
+   {
+    "ic": "bank",
+    "t": "Niedoszły skok „Szpicbródki”",
+    "o": "Kamienicę przy Alei NMP 34 zbudowano w latach 1903–1904 dla Rosyjskiego Banku Państwa, a od 1927 r. mieścił się w niej Bank Polski. W 1929 r. słynny kasiarz „Szpicbródka” przygotowywał tam włamanie przez ścianę z sąsiedniej kamienicy, ale policja zatrzymała go tuż przed akcją.",
+    "kat": "historia",
+    "src": "https://www.czestochowa.pl/ciekawe-miejsca-i-zabytki?p=4340",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Kryjówka na Starym Rynku",
+    "o": "22 września 1942 r., podczas likwidacji getta, Hersz Frajman ukrył w piwnicy budynku przy Starym Rynku 24 w Częstochowie 27 członków swojej rodziny. Po 23 dniach przeprowadził ich do małego getta, a Holokaust przeżyły 23 z tych osób.",
+    "kat": "historia",
+    "src": "https://www.czestochowa.pl/ciekawe-miejsca-i-zabytki?p=13419",
+    "zr": "www"
+   },
+   {
+    "ic": "clock",
+    "t": "Zegar słoneczny z 1929 r.",
+    "o": "Horyzontalny zegar słoneczny w Parku Staszica wykonano w 1929 r. staraniem ks. Bonawentury Mettlera, który w 1928 r. doprowadził do otwarcia obserwatorium astronomicznego w parkach podjasnogórskich.",
+    "kat": "zabytki",
+    "src": "https://www.czestochowa.pl/ciekawe-miejsca-i-zabytki?p=828",
+    "zr": "www"
+   },
+   {
+    "ic": "shield-check",
+    "t": "Schron z 1939 r.",
+    "o": "Przy ul. Łódzkiej zachował się żelbetowy schron obserwacyjny z 1939 r., element pozycji „Częstochowa” przygotowanej dla 7 Dywizji Piechoty. W mieście przetrwało łącznie 12 polskich schronów żelbetowych z 1939 r.",
+    "kat": "historia",
+    "src": "https://www.czestochowa.pl/ciekawe-miejsca-i-zabytki?p=830",
+    "zr": "www"
+   },
+   {
+    "ic": "train",
+    "t": "Tendrzak na 150-lecie kolei",
+    "o": "Zabytkową lokomotywę TKt 48 ustawiono przy dworcu Częstochowa Osobowa 17 listopada 1996 r., w 150. rocznicę uruchomienia Kolei Warszawsko-Wiedeńskiej. To 151. egzemplarz tego modelu z 1948 r.",
+    "kat": "transport",
+    "src": "https://www.czestochowa.pl/ciekawe-miejsca-i-zabytki?p=827",
+    "zr": "www"
+   },
+   {
+    "ic": "image",
+    "t": "Florencka majolika na kurii",
+    "o": "Na fasadzie budynku Kurii Arcybiskupiej przy Alei NMP 54 znajduje się majolika z przełomu XV i XVI w., wykonana we Florencji, przypisywana Andrei della Robbii. Przywiózł ją z Rzymu biskup Teodor Kubina.",
+    "kat": "zabytki",
+    "src": "https://www.czestochowa.pl/ciekawe-miejsca-i-zabytki?p=4328",
+    "zr": "www"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Brązowy „pępek miasta”",
+    "o": "Geometryczny środek Częstochowy wyznaczono w 2003 r. z inicjatywy częstochowskiej „Gazety Wyborczej” i oznaczono odlewem z brązu przy skrzyżowaniu ulic Sobieskiego, Orzechowskiego i Alei Wolności.",
+    "kat": "kultura",
+    "src": "https://www.czestochowa.pl/ciekawe-miejsca-i-zabytki?p=820",
+    "zr": "www"
+   },
+   {
+    "ic": "tram",
+    "t": "Zabytkowy tramwaj 4N",
+    "o": "Zabytkowy tramwaj typu 4N nr 202 zbudowano w chorzowskim „Konstalu” w 1958 r. i odrestaurowano w 2006 r. Zachował ponad 80% oryginalnych elementów i dawne barwy częstochowskiej komunikacji.",
+    "kat": "transport",
+    "src": "https://www.czestochowa.pl/ciekawe-miejsca-i-zabytki?p=826",
+    "zr": "www"
    }
   ],
   "2403092": [
@@ -4595,6 +4795,70 @@
     "o": "Legenda głosi, że to 500-letnie drzewo zasadził sam Jan III Sobieski prowadząc swoje wojska na odsiecz Wiednia.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP12BA",
     "auto": 2
+   },
+   {
+    "ic": "stamp",
+    "t": "Wieś na 80 łanach",
+    "o": "Pilchowice lokowano na prawie niemieckim najpewniej po 1281 r., a ok. 1295 r. mieszkańcy korzystali jeszcze z lat wolnizny. Wieś liczyła 80 łanów i należała do największych na Śląsku.",
+    "kat": "historia",
+    "src": "https://pilchowice.pl/zarys-dziejow/",
+    "zr": "www"
+   },
+   {
+    "ic": "clock-counter-clockwise",
+    "t": "Bilchergrund 1936–1945",
+    "o": "W 1936 r. nazistowskie władze nadały Pilchowicom zgermanizowaną nazwę Bilchergrund, która obowiązywała do końca II wojny światowej. W 1941 r. mieszkały tu 2264 osoby.",
+    "kat": "historia",
+    "src": "https://pilchowice.pl/zarys-dziejow/",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Koń i włócznia w herbie",
+    "o": "Na herbie Pilchowic widnieje czarny koń przygotowany do skoku i złota włócznia na srebrnym tle. Motywy te łączy się z targami końskimi oraz z ludową opowieścią o hrabim von Wengerskim, który lancą obronił się przed żmijami.",
+    "kat": "kultura",
+    "src": "https://pilchowice.pl/historia-herbu/",
+    "zr": "www"
+   },
+   {
+    "ic": "hospital",
+    "t": "Klasztor bonifratrów i szpital",
+    "o": "Klasztor bonifratrów w Pilchowicach powstał w latach 1812–1814, a w 1859 r. rozbudowano go o boczne skrzydła. Dziś mieści się w nim szpital.",
+    "kat": "zabytki",
+    "src": "https://pilchowice.pl/pilchowice/",
+    "zr": "www"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Nietoperze w powojennych bunkrach",
+    "o": "W Pilchowicach i Nieborowicach zachowały się powojenne bunkry, w których dziś zimują skupiska nietoperzy.",
+    "kat": "natura",
+    "src": "https://pilchowice.pl/zabytki/",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Grodzisko w Żernicy",
+    "o": "W Żernicy zachowało się średniowieczne grodzisko z XII–XIV w. o średnicy 40 i 55 m, z kościołem na majdanie. Wznosi się 7 m ponad otaczający teren.",
+    "kat": "historia",
+    "src": "https://pilchowice.pl/zernica/",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół opata",
+    "o": "Drewniany kościół św. Michała Archanioła w Żernicy zbudowano w latach 1648–1661 z fundacji opata Andrzeja Emanuela. Wewnątrz zachowały się ślady barokowej polichromii i barokowe wyposażenie.",
+    "kat": "zabytki",
+    "src": "https://pilchowice.pl/zernica/",
+    "zr": "www"
+   },
+   {
+    "ic": "flame",
+    "t": "Ofiary wybuchu w „Lignozie”",
+    "o": "Na cmentarzu parafialnym w Wilczy stoi pomnik na zbiorowym grobie ofiar wypadku w fabryce „Lignoza” z 1921 r.",
+    "kat": "historia",
+    "src": "https://pilchowice.pl/miejsca-pamieci/",
+    "zr": "www"
    }
   ],
   "2409023": [
@@ -5154,6 +5418,22 @@
     "o": "Prawa miejskie Krzanowic potwierdziła w 1279 r. królowa Kunegunda, wdowa po Przemyśle Otokarze II.",
     "src": "https://pl.wikipedia.org/wiki/Krzanowice",
     "auto": 1
+   },
+   {
+    "ic": "bicycle",
+    "t": "Szlakiem rodu Lichnowskich",
+    "o": "Gmina Krzanowice razem z czeską gminą Chuchelná wyznaczyła rowerowy szlak tematyczny „Z historią na rowerze – szlakiem rodu Lichnowskych”. Projekt zatwierdzono 20 grudnia 2016 r., a obie gminy łączy dziedzictwo rodu Lichnowskich i dawna przynależność do diecezji ołomunieckiej.",
+    "kat": "kultura",
+    "src": "https://www.krzanowice.pl/asp/z-historia-na-rowerze-szlakiem-rodu-lichnowskych-na-kole-za-pozn-n-m-historie---stezkou-rodu-lichnovsk,557",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "Izba Regionalna",
+    "o": "W Krzanowicach działa Izba Regionalna, w której gromadzone są lokalne archiwalia. W 2026 r. zaplanowano jej otwarcie na 18 kwietnia oraz wydarzenia takie jak Noc Muzeów i gra terenowa „Na tropie tradycji”.",
+    "kat": "kultura",
+    "src": "https://www.krzanowice.pl/asp/zabytki-i-ciekawe-miejsca-do-zwiedzania,496,archiwum,1",
+    "zr": "www"
    }
   ],
   "2407052": [
@@ -6757,6 +7037,70 @@
     "o": "Pierwsza niepewna wzmianka o Zawadzie Książęcej pochodzi według ks. Augustina Weltzla z 1493 roku.",
     "src": "https://pl.wikipedia.org/wiki/Zawada_Ksi%C4%85%C5%BC%C4%99ca",
     "auto": 1
+   },
+   {
+    "ic": "users-three",
+    "t": "Plebiscyt 1921 r. w gminie",
+    "o": "W plebiscycie 20 marca 1921 r. na terenie gminy Nędza 1379 osób głosowało za Polską, a 1648 za Niemcami. Po III powstaniu śląskim teren gminy znalazł się przy granicy, ale po stronie niemieckiej.",
+    "kat": "historia",
+    "src": "https://www.nedza.pl/dla-turysty/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Powitanie wojsk Sobieskiego",
+    "o": "W 1683 r. mieszkańcy Nędzy i okolicznych wsi żywiołowo witali wojska Jana III Sobieskiego maszerujące pod Wiedeń, co gminna strona przedstawia jako wyraz polskich uczuć.",
+    "kat": "historia",
+    "src": "https://www.nedza.pl/dla-turysty/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "cross",
+    "t": "Mogiła ofiar marszu śmierci",
+    "o": "W styczniu 1945 r. przez Górki Śląskie prowadziła jedna z dróg ewakuacji więźniów Auschwitz w stronę Kędzierzyna. Zmarłych pochowano na cmentarzu przy ul. Ofiar Oświęcimskich, gdzie stoi pomnik z granitową płytą.",
+    "kat": "historia",
+    "src": "https://www.nedza.pl/dla-turysty/gorki_slaskie_zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Spalony kościółek z Ostroga",
+    "o": "Na cmentarzu w Łęgu, założonym ok. 1870 r., do 1992 r. stał zabytkowy drewniany kościółek przeniesiony z raciborskiego Ostroga. Spłonął doszczętnie i zostały po nim tylko fundamenty.",
+    "kat": "zabytki",
+    "src": "https://www.nedza.pl/dla-turysty/leg_zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z grobową kaplicą",
+    "o": "Kościół Matki Boskiej Różańcowej w Nędzy powstał w 1908 r. jako filialny parafii w Markowicach, a w 1929 r. rozbudowano go w stylu neobarokowym. W wieżę wbudowano kaplicę grobową ks. Alojzego Reifa, budowniczego świątyni.",
+    "kat": "zabytki",
+    "src": "https://www.nedza.pl/dla-turysty/nedza_zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "Drewniana chałupa z 1890 r.",
+    "o": "Jedynym zachowanym w Nędzy przykładem drewnianego budownictwa mieszkalnego jest chałupa przy ul. Mickiewicza 55 z ok. 1890 r., zbudowana w konstrukcji sumikowo-łątkowej.",
+    "kat": "zabytki",
+    "src": "https://www.nedza.pl/dla-turysty/nedza_zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "Domy celne przy granicy",
+    "o": "Po 1921 r. teren gminy leżał przy granicy polsko-niemieckiej, o czym przypominają tzw. domy celne. W Nędzy przy ul. Mickiewicza 24 powstały ok. 1925 r., a w Górkach Śląskich dwa domy celne zbudowano w latach 1920–1925.",
+    "kat": "historia",
+    "src": "https://www.nedza.pl/dla-turysty/nedza_zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Karczma „Nędza”",
+    "o": "Według śląskiej gadki książę raciborski, zgubiwszy się podczas polowania, spędził noc w chacie biednego smolarza. Na pamiątkę kazał postawić tam karczmę nazwaną „Nędza”, wokół której wyrosła wieś.",
+    "kat": "legenda",
+    "src": "https://www.nedza.pl/dla-turysty/Legenda_o_nedzy",
+    "zr": "www"
    }
   ],
   "2407011": [
@@ -7488,6 +7832,54 @@
     "o": "Konin (gmina Rędziny) wzmiankowano w 1220 r. jako Kunyno. 20 lipca 2007 r. trąba powietrzna zniszczyła tu kilkadziesiąt domów i budynków gospodarskich.",
     "kat": "historia",
     "src": "https://pl.wikipedia.org/wiki/Konin_(województwo_śląskie)"
+   },
+   {
+    "ic": "drop",
+    "t": "Cudowne źródło leczące oczy",
+    "o": "Murowaną kaplicę Matki Bożej Nieustającej Pomocy w Rędzinach z końca XIX w. zbudowano na miejscu cudownego źródła, które miało leczyć choroby oczu. Do tej legendy nawiązuje złota czasza z bijącymi strugami wody w herbie gminy.",
+    "kat": "legenda",
+    "src": "https://redziny.pl/urzad-gminy/o-gminie/",
+    "zr": "www"
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Lotnisko zbudowane przez Luftwaffe",
+    "o": "Lotnisko w Kościelcu (gmina Rędziny) wybudowało w 1940 r. niemieckie dowództwo Luftwaffe i odbywały się tam szkolenia szybowcowe. Od 1950 r. należy do Aeroklubu Częstochowskiego, a w 1983 r. przez jeden letni sezon istniało tu połączenie PLL LOT.",
+    "kat": "transport",
+    "src": "https://redziny.pl/lotnisko-rudniki/",
+    "zr": "www"
+   },
+   {
+    "ic": "mountains",
+    "t": "Jaskinia Szeptunów w Lipówce",
+    "o": "Na południowej ścianie wyrobiska kamieniołomu Lipówka w Rudnikach (gmina Rędziny) znajduje się krasowa Jaskinia Szeptunów o długości 218 m, odkryta w 1990 r. i wyłączona z ruchu turystycznego. Kamieniołom ma 41 ha, a w 2013 r. powstała tu ścieżka edukacyjna z dwudziestoma tablicami.",
+    "kat": "natura",
+    "src": "https://redziny.pl/dla-turystow/kamieniolom-lipowka/",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "Suszarnia lnu w Koninie",
+    "o": "W Koninie (gmina Rędziny) zachowały się pozostałości zespołu dworskiego, w tym murowana suszarnia lnu z drugiej połowy XIX w., park i murowana szkoła z 1892 r.",
+    "kat": "zabytki",
+    "src": "https://redziny.pl/urzad-gminy/o-gminie/",
+    "zr": "www"
+   },
+   {
+    "ic": "book-open",
+    "t": "Pierwsza honorowa obywatelka",
+    "o": "Pierwszą w historii Honorową Obywatelką Gminy Rędziny była Aleksandra Polanowska-Libner – pedagog, działaczka społeczna i autorka książek dla dzieci i młodzieży.",
+    "kat": "ludzie",
+    "src": "https://redziny.pl/zegnamy-aleksandre-polanowska-libner-pierwsza-honorowa-obywatelke-gminy-redziny/",
+    "zr": "www"
+   },
+   {
+    "ic": "scroll",
+    "t": "Rędziny w 1581 r.",
+    "o": "W 1581 r. Rędziny były wsią szlachecką z dziesięcioma i pół łana kmiecego oraz dziesięcioma komornikami. W 1784 r. część wsi należała do Jana Kantego Marchockiego, chorążego smoleńskiego.",
+    "kat": "historia",
+    "src": "https://redziny.pl/urzad-gminy/o-gminie/",
+    "zr": "www"
    }
   ],
   "2478011": [
@@ -7670,6 +8062,86 @@
     "o": "Kościół ufundowany przez rodzinę Ballestremów, której krypta grobowa znajduje się pod posadzką świątyni. Jana Chrzciciela jest najstarszym obiektem sakralnym w Zabrzu.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8AGX",
     "auto": 2
+   },
+   {
+    "ic": "waves",
+    "t": "Najdłuższy podziemny spływ łodziami",
+    "o": "W kompleksie Sztolnia Królowa Luiza na turystów czeka ponad 5 km podziemnych tras. Trasą wodną płynie się łodzią 40 m pod ulicami Zabrza – to najdłuższy w Polsce podziemny spływ łodziami, za który miasto otrzymało nagrodę „Europa Nostra”.",
+    "kat": "zabytki",
+    "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/o-zabrzu/",
+    "zr": "www"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Jedyny w Polsce wydział inżynierii biomedycznej",
+    "o": "Politechnika Śląska ma w Zabrzu dwa wydziały, w tym pierwszy i jak dotąd jedyny w Polsce Wydział Inżynierii Biomedycznej. Na mającym tu siedzibę Wydziale Nauk Medycznych Śląskiego Uniwersytetu Medycznego kształci się ponad 2000 specjalistów.",
+    "kat": "kultura",
+    "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/o-zabrzu/",
+    "zr": "www"
+   },
+   {
+    "ic": "plant",
+    "t": "Najstarszy ogród botaniczny Górnego Śląska",
+    "o": "Miejski Ogród Botaniczny w Zabrzu założono w czerwcu 1938 r. i jest najstarszy na Górnym Śląsku. Na 6,4 ha rośnie m.in. ponad 500 taksonów drzew i krzewów, a symbolem ogrodu jest paproć wodna marsylia czterolistna.",
+    "kat": "natura",
+    "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/zabytki-i-atrakcje-turystyczne/miejski-ogrod-botaniczny/",
+    "zr": "www"
+   },
+   {
+    "ic": "buildings",
+    "t": "Zabrzański drapacz chmur",
+    "o": "Przedwojenny narożny budynek z lat 1924–1928, nazywany zabrzańskim drapaczem chmur, nawiązuje do amerykańskiej szkoły chicagowskiej. Na dachu działał „ogród amerykański” z miejscem dla 300 osób, a sala balowa mieściła 500 osób.",
+    "kat": "zabytki",
+    "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/zabytki-i-atrakcje-turystyczne/architektura/zabrzanska-moderna/",
+    "zr": "www"
+   },
+   {
+    "ic": "music-notes",
+    "t": "Pierwszy koncert w Domu Muzyki i Tańca",
+    "o": "Dom Muzyki i Tańca zbudowano w latach 1954–1959 według projektu Zygmunta Majerskiego i Juliana Duchowicza; ma salę na blisko 2000 miejsc. Jako pierwszy wystąpił tu 4 grudnia 1959 r. Zespół Pieśni i Tańca „Śląsk”.",
+    "kat": "kultura",
+    "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/zabytki-i-atrakcje-turystyczne/architektura/zabrzanska-moderna/",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół Böhma z ołtarzem z węgla",
+    "o": "Kościół zbudowany w 1931 r. według projektu Dominikusa Böhma uchodzi za najwybitniejsze dzieło modernistycznej architektury sakralnej w Zabrzu i Europie Wschodniej. Ma największy w mieście witraż rozetowy o przekroju prawie 6 m, a w krypcie ołtarz wykonany z jednej bryły węgla przez miejscowych górników.",
+    "kat": "zabytki",
+    "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/zabytki-i-atrakcje-turystyczne/zabytki-sakralne/",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół w kształcie namiotu",
+    "o": "Jeden z dwóch zachowanych w Zabrzu drewnianych kościołów wzniesiono w 1929 r. według projektu Karla Kuttentodta. To rzadki przykład drewnianego ekspresjonizmu: świątynia ma plan zbliżony do elipsy, cztery wieże i wystrój art déco.",
+    "kat": "zabytki",
+    "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/zabytki-i-atrakcje-turystyczne/zabytki-sakralne/",
+    "zr": "www"
+   },
+   {
+    "ic": "synagogue",
+    "t": "Synagoga spalona w „noc kryształową”",
+    "o": "Zabrzańska synagoga, zbudowana w 1872 r., została spalona w „noc kryształową” z 9 na 10 listopada 1938 r. W 1998 r. w tym miejscu odsłonięto pomnik upamiętniający unicestwioną gminę żydowską Zabrza.",
+    "kat": "historia",
+    "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/zabytki-i-atrakcje-turystyczne/pomniki-tablice-miejsca-pamieci/",
+    "zr": "www"
+   },
+   {
+    "ic": "drop",
+    "t": "Wieża ciśnień bez odpowiednika w Polsce",
+    "o": "Wieżę ciśnień przy ul. Zamoyskiego wzniesiono w 1909 r. według projektu Augusta Kinda i Friedricha Loose; według miasta nie ma ona odpowiednika w Polsce. Ma 46 m wysokości, a jej konstrukcję tworzy osiem filarów na ośmioboku foremnym i filar centralny.",
+    "kat": "zabytki",
+    "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/zabytki-i-atrakcje-turystyczne/zabytki-techniki/",
+    "zr": "www"
+   },
+   {
+    "ic": "flame",
+    "t": "72 ofiary pożaru w Makoszowach",
+    "o": "31 sierpnia 2008 r. odsłonięto pomnik w 50. rocznicę pożaru w kopalni Makoszowy. Zginęło w nim 72 górników, a 87 zostało poważnie zatrutych gazem.",
+    "kat": "historia",
+    "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/zabytki-i-atrakcje-turystyczne/pomniki-tablice-miejsca-pamieci/",
+    "zr": "www"
    }
   ],
   "2413082": [
@@ -7836,6 +8308,46 @@
     "o": "Major Wojska Polskiego Wilhelm Pałka Powstaniec Śląski urodzony w 1896 roku, zmarł w 1945 .",
     "src": "https://opencaching.pl/viewcache.php?wp=OP91UH",
     "auto": 2
+   },
+   {
+    "ic": "factory",
+    "t": "Kuźnia w Hanusku z 1417 r.",
+    "o": "Kuźnia w Hanusku jest wzmiankowana w 1417 r., a w XVI w. działały kuźnie w Kotach, Tworogu i Brynku. W XIV w. na tym terenie istniały tylko trzy wsie rolnicze: Połomia, Wojska i Świniowice.",
+    "kat": "gospodarka",
+    "src": "https://www.tworog.pl/nasza-gmina/historia/",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Mikołeska i robotnicy leśni",
+    "o": "Pierwsza wzmianka o Mikolesce jako osadzie śródleśnej pochodzi z 1738 r. i wspomina, że w 1690 r. sprowadzono tu robotników leśnych.",
+    "kat": "historia",
+    "src": "https://www.tworog.pl/nasza-gmina/historia/",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "Nowa Wieś Tworoska z 1754 r.",
+    "o": "Nowa Wieś Tworoska jest wzmiankowana najpóźniej ze wszystkich miejscowości gminy, dopiero w 1754 r.",
+    "kat": "historia",
+    "src": "https://www.tworog.pl/nasza-gmina/historia/",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Partnerstwo w dniu akcesji do UE",
+    "o": "1 maja 2004 r., w dniu wejścia Polski do Unii Europejskiej, podpisano akt nawiązania kontaktów partnerskich między bawarską gminą Kumhausen a Tworogiem.",
+    "kat": "kultura",
+    "src": "https://www.tworog.pl/gminy-partnerskie/tworog-kumhausen/",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Herb zatwierdzony w 2013 r.",
+    "o": "27 maja 2013 r. Rada Gminy Tworóg uchwaliła herb i flagę gminy, po korektach zaleconych przez Komisję Heraldyczną. Wcześniej znak ten był używany tylko jako logo.",
+    "kat": "kultura",
+    "src": "https://www.tworog.pl/herb-gminy-zatwierdzony/",
+    "zr": "www"
    }
   ],
   "2405052": [
@@ -8922,6 +9434,78 @@
     "o": "W swoim dziele o nazwach miejscowych na Śląsku wydanym w 1888 roku we Wrocławiu jako najstarszą nazwę miejscowości wymienia Tworków podając jej znaczenie \"Kasemacherdorf\" czyli w języku polskim \"Wieś wytwórców sera, twarogu\".",
     "src": "https://pl.wikipedia.org/wiki/Twork%C3%B3w",
     "auto": 1
+   },
+   {
+    "ic": "shovel",
+    "t": "Narzędzia sprzed ponad 180 tys. lat",
+    "o": "W okolicach Bieńkowic, Bolesławia, Krzyżanowic i Tworkowa odkryto narzędzia kamienne datowane na 240 000–180 000 lat p.n.e. W rejonie Owsiszcz znaleziono pięściak kultury aszelskiej.",
+    "kat": "historia",
+    "src": "https://www.krzyzanowice.pl/historia/",
+    "zr": "www"
+   },
+   {
+    "ic": "scroll",
+    "t": "Cmentarzysko urn odkryte w 1936 r.",
+    "o": "Podczas wykopalisk w 1936 r. odkryto w Krzyżanowicach cmentarzysko urn kultury łużyckiej z lat 1300–500 p.n.e. Do jej upadku przyczyniły się najazdy Scytów w V w. p.n.e. i Celtów około 300 r. p.n.e.",
+    "kat": "historia",
+    "src": "https://www.krzyzanowice.pl/historia/",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "„Zmowa tworkowska” z 1811 r.",
+    "o": "W pierwszej połowie XIX w. w Tworkowie (gmina Krzyżanowice) dochodziło do rozruchów antyfeudalnych o charakterze buntów chłopskich. Największe nasilenie przypadło na rok 1811, nazywany „zmową tworkowską”.",
+    "kat": "historia",
+    "src": "https://www.krzyzanowice.pl/historia/",
+    "zr": "www"
+   },
+   {
+    "ic": "flag",
+    "t": "Plebiscyt 1921 i polska szkoła w Zabełkowie",
+    "o": "Po plebiscycie z 20 marca 1921 r. wszystkie dzisiejsze wsie gminy Krzyżanowice przyznano Niemcom. Na podstawie konwencji genewskiej w latach 1923–1924 działała w Zabełkowie polska szkoła mniejszościowa, w której odbywały się kursy języka polskiego.",
+    "kat": "historia",
+    "src": "https://www.krzyzanowice.pl/historia/",
+    "zr": "www"
+   },
+   {
+    "ic": "hammer",
+    "t": "Najstarsza polska kuźnia z 1702 r.",
+    "o": "Gmina Krzyżanowice szczyci się zachowanymi zabytkami techniki, wśród nich najstarszą polską kuźnią z 1702 r. i równie wiekowym młynem.",
+    "kat": "gospodarka",
+    "src": "https://www.krzyzanowice.pl/informacje-o-gminie/",
+    "zr": "www"
+   },
+   {
+    "ic": "bread",
+    "t": "Młyn w Tworkowie od 1703 r.",
+    "o": "Młyn przy ul. Młyńskiej w Tworkowie (gmina Krzyżanowice) powstał w 1703 r. jako drewniany budynek z kołem wodnym; w 1914 r. zastąpiono go murowanym z napędem turbinowym. To jeden z nielicznych młynów w Polsce, które do dziś mielą mąkę tradycyjnymi metodami, z wydajnością 3 ton na dobę.",
+    "kat": "gospodarka",
+    "src": "https://www.krzyzanowice.pl/zabytkowy-mlyn/",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac z 1700 r. i brama Lichnowskich",
+    "o": "Pałac w Krzyżanowicach zbudował w 1700 r. hrabia Jan Bernard Praschma, a 22 listopada 1775 r. przeszedł on na własność rodu Lichnowskich, który około 1856 r. przebudował go w stylu neogotyckim. Bramę pałacu wzniósł w 1856 r. książę Karol von Lichnowski; jej wrota ręcznie wykuł miejscowy kowal.",
+    "kat": "zabytki",
+    "src": "https://www.krzyzanowice.pl/zabytki-krzyzanowice/",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Barokowy kościół w Tworkowie",
+    "o": "Kościół św. Piotra i Pawła w Tworkowie (gmina Krzyżanowice) zbudował w latach 1691–1694 Jan Zeller z Opawy, po spaleniu poprzedniej świątyni w 1676 r. Późnobarokową polichromię iluzjonistyczną z 1749 r. w znacznej części zatynkowano podczas odbudowy w 1948 r.",
+    "kat": "zabytki",
+    "src": "https://www.krzyzanowice.pl/zabytki-tworkow/",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościółek św. Urbana z 1779 r.",
+    "o": "Późnobarokowy kościółek św. Urbana, około 2 km na zachód od Tworkowa (gmina Krzyżanowice), wzniesiono w 1779 r. w miejscu kapliczki uszkodzonej w 1687 r., a w 1869 r. dobudowano wieżyczkę. Obok chowano najpierw tworkowskich protestantów, a podczas epidemii cholery jej ofiary.",
+    "kat": "zabytki",
+    "src": "https://www.krzyzanowice.pl/zabytki-tworkow/",
+    "zr": "www"
    }
   ],
   "2408052": [
@@ -9133,6 +9717,38 @@
     "o": "Krupski Młyn z osiedlem Ziętek leży wśród lasów, w pobliżu DK11 i przy magistrali węglowej Gliwice – Lubliniec.",
     "kat": "transport",
     "src": "https://pl.wikipedia.org/wiki/Krupski_Młyn#Położenie"
+   },
+   {
+    "ic": "factory",
+    "t": "Kuźnica w Potępie 1687",
+    "o": "Pisana historia gminy Krupski Młyn sięga 1687 r., gdy kroniki odnotowały kuźnicę żelaza w Potępie. W 1955 r. Krupski Młyn stał się osiedlem, w 1972 r. osobną gminą, a po latach 1977–1991 w gminie Tworóg znów jest samodzielny od 25 maja 1991 r.",
+    "kat": "historia",
+    "src": "https://krupskimlyn.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "Biała i Zielona kolonia",
+    "o": "Krupski Młyn był początkowo osiedlem pracowników fabryki materiałów wybuchowych. Do najstarszych zabudowań należą dawny gasthaus, wille przy dawnej ulicy Inżynierskiej oraz domy Białej i Zielonej kolonii, nazwanych od koloru domów.",
+    "kat": "historia",
+    "src": "https://krupskimlyn.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "bridge",
+    "t": "Wiszący most nad Małą Panwią",
+    "o": "W Krupskim Młynie zachował się most wiszący z ok. 1930 r. o rozpiętości 25 m, łączący brzegi Małej Panwi. Dziś jest zabytkiem, ale nadal służy mieszkańcom.",
+    "kat": "zabytki",
+    "src": "https://krupskimlyn.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "package",
+    "t": "Od Lignozy do Nitroergu",
+    "o": "Fabryka powstała w 1871 r. pod szyldem Fabryki Materiałów Wybuchowych Lignoza i produkowała m.in. czarny proch, dynamit i amunicję. W latach 60. XX w. rozwinęła produkcję tworzyw sztucznych, a w 1994 r. firmę „Nitron-Erg” przekształcono w spółkę, później Nitroerg.",
+    "kat": "gospodarka",
+    "src": "https://krupskimlyn.pl/historia",
+    "zr": "www"
    }
   ],
   "2404082": [
@@ -9261,6 +9877,38 @@
     "o": "Kijów uchodzi za najstarszą słowiańską osadę gminy Kruszyna. W Liber beneficiorum Jana Łaskiego z 1511 r. występuje prawdopodobnie jako „Chudzyń”.",
     "kat": "historia",
     "src": "https://pl.wikipedia.org/wiki/Kijów_(województwo_śląskie)"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar z 1920 r.",
+    "o": "21 maja 1920 r. piorun zapalił stodołę w Kruszynie, a wiatr szybko przeniósł ogień na sąsiednie zagrody. Pożar strawił doszczętnie szkołę ludową, dwór jednak ocalał; pomocą pogorzelcom kierowała ks. Natalia Lubomirska.",
+    "kat": "historia",
+    "src": "https://www.kruszyna.pl/kartka-z-historii-kruszyny/",
+    "zr": "www"
+   },
+   {
+    "ic": "music-notes",
+    "t": "Orkiestra dęta od 100 lat",
+    "o": "7 listopada 2026 r. w Szkole Podstawowej w Kruszynie odbył się koncert z okazji 100-lecia Orkiestry Dętej Kruszyna.",
+    "kat": "kultura",
+    "src": "https://www.kruszyna.pl/100-lecie-orkiestry-detej-kruszyna/",
+    "zr": "www"
+   },
+   {
+    "ic": "music-notes",
+    "t": "Najlepsi w Warnie",
+    "o": "Orkiestra Dęta Kruszyna zdobyła pierwsze miejsce na międzynarodowym festiwalu „Balkan Folk Fest 2024” w bułgarskiej Warnie, gdzie rywalizowało kilkadziesiąt orkiestr z różnych krajów Europy.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/kruszynagmina",
+    "zr": "fb"
+   },
+   {
+    "ic": "fire-truck",
+    "t": "Sto lat OSP Widzów",
+    "o": "6 czerwca 2026 r. Ochotnicza Straż Pożarna w Widzowie (gmina Kruszyna) obchodziła jubileusz 100-lecia działalności, połączony z Powiatowym Dniem Strażaka.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/kruszynagmina",
+    "zr": "fb"
    }
   ],
   "2417042": [
@@ -9856,6 +10504,54 @@
     "o": "Na skraju rynku rośnie pamiątkowe drzewo ( lipa mająca ponad 200 lat ) posadzone na pamiątkę tragedii wielkiego pożaru w 1779 r. kiedy całe miasto zostało spalone.",
     "src": "https://www.bierun.pl/miasto/moravsky-beroun-czechy",
     "auto": 1
+   },
+   {
+    "ic": "bread",
+    "t": "Browar od Turzonów",
+    "o": "W 1525 r. Turzonowie podarowali Bieruniowi browar. Wcześniej, w 1517 r., miasto stało się częścią Wolnego Pszczyńskiego Państwa Stanowego.",
+    "kat": "gospodarka",
+    "src": "https://www.bierun.pl/turystyka/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "synagogue",
+    "t": "Bożnica od 1812 r.",
+    "o": "Od połowy XVIII w. w Bieruniu istniała żydowska gmina wyznaniowa, która od 1812 r. miała własną bożnicę. Do dziś zachował się cmentarz żydowski.",
+    "kat": "historia",
+    "src": "https://www.bierun.pl/turystyka/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "train",
+    "t": "Kolej przez Nowy Bieruń",
+    "o": "W 1853 r. przez Nowy Bieruń poprowadzono linię kolejową łączącą pruski Śląsk z austriackim, co przyciągnęło m.in. kolejarzy. Dla odróżnienia starszą część miasta zaczęto wtedy nazywać Starym Bieruniem.",
+    "kat": "transport",
+    "src": "https://www.bierun.pl/turystyka/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "flame",
+    "t": "Fabryka dynamitu z 1871 r.",
+    "o": "Na przełomie XIX i XX w. w Bieruniu powstała fabryka zapałek, zwana Siarkownią, a w 1871 r. Fabryka Dynamitu.",
+    "kat": "gospodarka",
+    "src": "https://www.bierun.pl/turystyka/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Grobel Kopańska",
+    "o": "Grobel Kopańska w południowej części Bierunia Nowego powstała w XVII w., by chronić pola przed wodami Stawu Kopańskiego. Dziś rośnie tu wiele rzadkich roślin, m.in. kalina koralowa i konwalia majowa, a gniazdują chronione ptaki, w tym brodziec samotny.",
+    "kat": "natura",
+    "src": "https://www.bierun.pl/turystyka/zabytkowe-groble",
+    "zr": "www"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Siedziba starostwa od 1998 r.",
+    "o": "W 1998 r. powstał powiat ziemski obejmujący Bieruń i sąsiednie gminy, a siedzibę jego starostwa ulokowano właśnie w Bieruniu.",
+    "kat": "historia",
+    "src": "https://www.bierun.pl/turystyka/historia",
+    "zr": "www"
    }
   ],
   "2411053": [
@@ -10099,6 +10795,70 @@
      "c": "Kostkowice",
      "w": 1
     }
+   },
+   {
+    "ic": "drop",
+    "t": "Solanki ponad 500 m pod ziemią",
+    "o": "Naturalnym bogactwem Dębowca są zalegające na głębokości ponad 500 m złoża solankowe, uznawane za unikatowe w skali światowej. Korzysta z nich tężnia solankowa.",
+    "kat": "natura",
+    "src": "https://debowiec.cieszyn.pl",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Gaz ziemny i solanki",
+    "o": "W XX w. na terenie gminy Dębowiec odkryto i zaczęto eksploatować gaz ziemny oraz uzdrowiskowe solanki, które rozsławiły gminę wśród turystów i kuracjuszy.",
+    "kat": "gospodarka",
+    "src": "https://debowiec.cieszyn.pl/strona/gmina-debowiec",
+    "zr": "www"
+   },
+   {
+    "ic": "binoculars",
+    "t": "Widoki na Łysą Górę",
+    "o": "Z wielu miejsc gminy Dębowiec roztaczają się panoramy na pasma Czantorii, Równicy i Klimczoka, a także na grzbiety Beskidu Śląsko-Morawskiego w Czechach z najwyższym szczytem Łysą Górą.",
+    "kat": "natura",
+    "src": "https://debowiec.cieszyn.pl/strona/gmina-debowiec",
+    "zr": "www"
+   },
+   {
+    "ic": "clock-counter-clockwise",
+    "t": "500-lecie Gumien",
+    "o": "1 lipca 2023 r. w Gumnach (gmina Dębowiec) świętowano jubileusz 500-lecia miejscowości. Z tej okazji ukazała się książka „Szkice do monografii Gumien. Jubileusz 500-lecia”.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/profile.php?id=100086643940566",
+    "zr": "fb"
+   },
+   {
+    "ic": "cross",
+    "t": "Pierwsza mogiła marszu śmierci",
+    "o": "W lasku na Dolcach w Dębowcu spoczywa 19 bezimiennych więźniów marszu śmierci ze stycznia 1945 r., zmarłych z wycieńczenia lub zastrzelonych przez eskortę SS na drodze z Goleszowa do Wodzisławia Śląskiego. To pierwsza mogiła na trasie tego marszu.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/profile.php?id=100086643940566",
+    "zr": "fb"
+   },
+   {
+    "ic": "leaf",
+    "t": "Pomnikowa iglicznia",
+    "o": "Wśród pomników przyrody gminy Dębowiec jest iglicznia trójcierniowa w Iskrzyczynie, a w Kostkowicach chronionych jest m.in. 9 dębów szypułkowych.",
+    "kat": "natura",
+    "src": "https://debowiec.cieszyn.pl/strona/pomniki-przyrody",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Ścieżka z 8 przystankami",
+    "o": "W Kostkowicach (gmina Dębowiec), wzdłuż szlaku rowerowego i trasy nordic walking, utworzono ścieżkę edukacyjno-przyrodniczą z 8 przystankami. Tablice z elementami gier przybliżają ryby, ptaki, ssaki, gady, płazy i rośliny lokalnego środowiska wodnego.",
+    "kat": "natura",
+    "src": "https://debowiec.cieszyn.pl/aktualnosci/sciezka-edukacyjno-przyrodnicza-w-kostkowicach",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Partnerstwo z Bukovcem",
+    "o": "Gmina Dębowiec współpracuje z czeską gminą Bukovec. W 2025 r. wspólnie zorganizowały pierwsze otwarcie sezonu motocyklowego, a w 2026 r. odbyła się jego druga edycja.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/profile.php?id=100086643940566",
+    "zr": "fb"
    }
   ],
   "2412013": [
@@ -10471,6 +11231,70 @@
     "o": "W 1874 roku sprowadzono do Gołkowic wieżę z rozebranego gotyckiego kościółka w Pruchnej.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9ET8",
     "auto": 2
+   },
+   {
+    "ic": "film-strip",
+    "t": "Franciszek Pieczka z Godowa",
+    "o": "Wybitny aktor Franciszek Pieczka urodził się 18 stycznia 1928 r. w Godowie, gdzie się wychował i kształcił. W 2008 r. otrzymał tytuł Honorowego Obywatela Gminy Godów.",
+    "kat": "ludzie",
+    "src": "https://www.godow.pl/dla-turysty/zelazny-szlak-rowerowy-informacje",
+    "zr": "www"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Marian Dziędziel z Gołkowic",
+    "o": "Aktor Marian Dziędziel urodził się 5 sierpnia 1947 r. w Gołkowicach (gmina Godów) i jest Honorowym Obywatelem gminy. Studia w krakowskiej PWST ukończył w 1969 r. i na stałe związał się z Teatrem Słowackiego.",
+    "kat": "ludzie",
+    "src": "https://www.godow.pl/dla-turysty/zelazny-szlak-rowerowy-informacje",
+    "zr": "www"
+   },
+   {
+    "ic": "bicycle",
+    "t": "Żelazny Szlak Rowerowy",
+    "o": "Żelazny Szlak Rowerowy łączy pięć gmin po obu stronach granicy: Godów, Jastrzębie-Zdrój, Zebrzydowice, Petrovice u Karviné i Karvinę, a jego duża część biegnie po dawnych torowiskach. Tworzą go dwie pętle: główna o długości 53,2 km i alternatywna o długości 42,8 km.",
+    "kat": "transport",
+    "src": "https://www.godow.pl/dla-turysty/atrakcje-na-szlaku",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Cztery gminy partnerskie",
+    "o": "Gmina Godów ma cztery gminy partnerskie: Petrovice u Karviné (umowa z 1995 r.), Dolną Lutynię (2003 r.), Stare Miasto (2009 r.) i Pasym (2025 r.). W 2013 r. podpisała też list intencyjny o współpracy z ukraińską gminą Petropavlivska Borshchahivka.",
+    "kat": "kultura",
+    "src": "https://www.godow.pl/o-gminie/gminy-partnerskie",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kapliczka św. Jana Nepomucena z 1850 r.",
+    "o": "Do najcenniejszych zabytków gminy Godów, wpisanych do rejestru wojewódzkiego konserwatora, należy przydrożna kapliczka św. Jana Nepomucena w Skrzyszowie z 1850 r.",
+    "kat": "zabytki",
+    "src": "https://www.godow.pl/dla-turysty/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "cross",
+    "t": "Krzyż pokutny w Łaziskach",
+    "o": "W ogrodzenie kościoła w Łaziskach (gmina Godów) wmurowany jest kamienny krzyż pokutny z okresu XIV–XVI w. Wśród cennych zabytków gminy są też szkoła w stylu belwederskim w Łaziskach z 1927 r. i kościół ewangelicko-augsburski w Gołkowicach z 1910 r.",
+    "kat": "zabytki",
+    "src": "https://www.godow.pl/dla-turysty/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Gródek stożkowy w Gołkowicach",
+    "o": "Do rejestru zabytków wpisano stanowiska archeologiczne w Gołkowicach (gmina Godów): średniowieczny gródek typu stożkowego i fundamenty średniowiecznego zamku. Leżą na polach w południowo-wschodniej części wsi i są trudne do rozpoznania w terenie.",
+    "kat": "historia",
+    "src": "https://www.godow.pl/dla-turysty/zelazny-szlak-rowerowy-informacje",
+    "zr": "www"
+   },
+   {
+    "ic": "stamp",
+    "t": "Orzeł i dwie rzeki w herbie",
+    "o": "Herb i flagę gminy Godów ustanowiono uchwałą Rady Gminy z 15 czerwca 2000 r. W błękitnym polu widnieje złoty późnogotycki orzeł górnośląski, a pod nim dwa srebrne faliste pasy nawiązujące do dwóch rzek granicznych.",
+    "kat": "historia",
+    "src": "https://www.godow.pl/o-gminie/herb-i-flaga-logo",
+    "zr": "www"
    }
   ],
   "2466011": [
@@ -10689,6 +11513,38 @@
     "src": "https://opencaching.pl/viewcache.php?wp=OP245A",
     "auto": 2,
     "rw": 1
+   },
+   {
+    "ic": "users",
+    "t": "Tancerz Gerard Wilk",
+    "o": "Tancerz Gerard Wilk, gwiazda Teatru Wielkiego, który tańczył w zespole Maurice’a Béjarta, zaczynał swoją artystyczną drogę w Gliwicach. We wrześniu 2026 r. Centrum Kultury Victoria poświęciło mu cykl „Wilk w ruchu”.",
+    "kat": "ludzie",
+    "src": "https://gliwice.eu/aktualnosci/dzieje-sie/tancerz-ktory-zachwycal-publicznosc-gliwice-przypomna-historie-gerarda-wilka",
+    "zr": "www"
+   },
+   {
+    "ic": "lightning",
+    "t": "Neony na Zwycięstwa",
+    "o": "W latach 60., 70. i 80. neony współtworzyły obraz Gliwic, zwłaszcza przy ul. Zwycięstwa. Projekt „Neony Gliwic” w 2026 r. przypomniał to dziedzictwo, a na Biennale Gliwice 2027 zapowiedziano odsłonięcie odtworzonej ściany neonowej.",
+    "kat": "kultura",
+    "src": "https://gliwice.eu/aktualnosci/dzieje-sie/neony-gliwic-jak-swiatlo-opowiada-historie-miasta-i-inspiruje-do-tworzenia",
+    "zr": "www"
+   },
+   {
+    "ic": "music-notes",
+    "t": "32. Festiwal Organowy",
+    "o": "W 2026 r. w Gliwicach odbył się XXXII Międzynarodowy Festiwal Organowy im. Wojciecha Różaka. Finałowy koncert zagrał 31 października w kościele pw. Chrystusa Króla Władysław Szymański.",
+    "kat": "kultura",
+    "src": "https://gliwice.eu/aktualnosci/dzieje-sie/final-xxxii-miedzynarodowego-festiwalu-organowego-w-gliwicach-zagra",
+    "zr": "www"
+   },
+   {
+    "ic": "books",
+    "t": "Śląski Tydzień biblioteki",
+    "o": "W listopadzie 2026 r. Miejska Biblioteka Publiczna w Gliwicach zorganizowała jubileuszową, 10. edycję Śląskiego Tygodnia – cyklu spotkań o języku, historii i kulturze Śląska.",
+    "kat": "kultura",
+    "src": "https://gliwice.eu/aktualnosci/dzieje-sie/slaski-tydzien-po-raz-dziesiaty-przed-nami-spotkania-z-kultura-i-historia",
+    "zr": "www"
    }
   ],
   "2413041": [
@@ -11240,6 +12096,62 @@
     "o": "Wokół schroniska znajduje się park tematyczny „Ogród Bajek” z postaciami z legend i podań z regionu Beskidu Śląskiego. Z chaty rozpościera się przepiękny widok.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8HB9",
     "auto": 2
+   },
+   {
+    "ic": "cross",
+    "t": "Krzyż pokutny z 1696 r.",
+    "o": "Krzyż pokutny w przysiółku Barujec na stoku Łazka (713 m n.p.m.) postawiono w 1696 r. jako pokutę za morderstwo i jest prawdopodobnie najstarszym zabytkiem gminy Brenna. Z inskrypcji da się odczytać tylko słowa „zabity / 1696”.",
+    "kat": "zabytki",
+    "src": "https://www.facebook.com/brenna.gmina",
+    "zr": "fb"
+   },
+   {
+    "ic": "mountains",
+    "t": "Sto lat schroniska na Błatniej",
+    "o": "W dniach 22–24 maja 2026 r. obchodzono jubileusz 100-lecia schroniska na Błatniej, które od stu lat jest symbolem górskiej tradycji okolicy.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/brenna.gmina",
+    "zr": "fb"
+   },
+   {
+    "ic": "book-open",
+    "t": "Skrzat Kacperek",
+    "o": "Bohater baśni Zofii Kossak, skrzat górecki Kacperek, pojawił się w książce wydanej w 1926 r. przez Krakowską Spółkę Wydawniczą. Pierwsze wydanie ilustrował Karol Kossak, kuzyn pisarki.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/brenna.gmina",
+    "zr": "fb"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Amfiteatr im. Elżbiety Bauer",
+    "o": "Amfiteatr w Brennej nosi imię Elżbiety Bauer, nauczycielki i animatorki kultury, która przez wiele lat działała na rzecz zachowania dziedzictwa regionalnego Brennej. Na budynku znajduje się poświęcony jej mural.",
+    "kat": "ludzie",
+    "src": "https://www.facebook.com/brenna.gmina",
+    "zr": "fb"
+   },
+   {
+    "ic": "tree",
+    "t": "Szlak Wspomnień",
+    "o": "Czerwono-biały Szlak Wspomnień (ok. 5 km, ok. 2 h 10 min) prowadzi z Brennej Bukowej przez Krzyż Zakochanych do Brennej Lachów. Po drodze mija aleję daglezji i pomnik partyzantów oraz opowiada o Wołochach i dawnym pasterstwie na polanach Bukowego Gronia.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/brenna.gmina",
+    "zr": "fb"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Biały Krzyż – początek Beskidzkiej 5",
+    "o": "Na Białym Krzyżu narodziła się współpraca Beskidzka 5, łącząca gminę Brenna, gminę Istebna oraz miasta Szczyrk, Ustroń i Wisłę.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/brenna.gmina",
+    "zr": "fb"
+   },
+   {
+    "ic": "house",
+    "t": "Chlebowa Chata",
+    "o": "W Chlebowej Chacie w Górkach Małych (gmina Brenna) można zobaczyć, jak wyglądało życie na dawnej wsi: bez prądu i współczesnych udogodnień, z ciężką pracą od świtu do zmierzchu.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/brenna.gmina",
+    "zr": "fb"
    }
   ],
   "2414031": [
@@ -13251,6 +14163,86 @@
      "c": "Bierna",
      "w": 1
     }
+   },
+   {
+    "ic": "coins",
+    "t": "Wykup Żywiecczyzny w 1457 r.",
+    "o": "W 1179 r. Kazimierz Sprawiedliwy oddał księciu raciborskiemu m.in. Żywiecczyznę, która na kilka wieków trafiła pod panowanie książąt śląskich. W 1457 r. Kazimierz Jagiellończyk wykupił ziemie oświęcimską, zatorską i żywiecką za 22 000 grzywien.",
+    "kat": "historia",
+    "src": "https://www.lodygowice.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Wałasi i owce",
+    "o": "W XV i XVI w. w Beskidach osiedlali się Wałasi, którzy dali początek gospodarce pasterskiej. Spis z 1705 r. wykazał w Państwie Łodygowickim średnio ok. 50 owiec i kóz na chłopa.",
+    "kat": "historia",
+    "src": "https://www.lodygowice.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Proboszcz zdobywa Czorsztyn",
+    "o": "Proboszcz łodygowicki Stanisław Kaszkowic, zwany Kędziołką, z 70 „wybrańcami” z Łodygowic zdobył zamek w Czorsztynie i ujął Kostkę Napierskiego. W 1655 r. wybrańcy z Państwa Łodygowickiego pod wodzą Jana Torysińskiego wypędzili Szwedów z Oświęcimia.",
+    "kat": "historia",
+    "src": "https://www.lodygowice.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Schronienie księżnej cieszyńskiej",
+    "o": "Stanisław Warszycki dokończył budowę zamku w Łodygowicach i otoczył go murem, fosami i wałami. Gdy w 1645 r. Szwedzi zajęli Cieszyn, schroniła się tu władczyni Śląska Cieszyńskiego, księżna Elżbieta Lukrecja.",
+    "kat": "historia",
+    "src": "https://www.lodygowice.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Modrzewiowy kościół i 130 stopni",
+    "o": "Drewniany kościół św. Szymona i Judy Tadeusza zbudowano z bali modrzewiowych; ma 40 m długości. W 1644 r. dobudowano do niego wieżę, a do świątyni prowadzą 130-stopniowe schody z 1845 r.",
+    "kat": "zabytki",
+    "src": "https://www.lodygowice.pl/zabytkowy-drewniany-kosciol",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Magurzanie od 1984 r.",
+    "o": "Zespół Regionalny „Magurzanie” powstał w 1984 r. Dał ok. 550 koncertów tanecznych i ok. 720 koncertów kapeli, grupy śpiewaczej i kolędników w Polsce oraz m.in. na Słowacji, w Czechach, Turcji, we Włoszech i w Chorwacji.",
+    "kat": "kultura",
+    "src": "https://www.lodygowice.pl/kultura",
+    "zr": "www"
+   },
+   {
+    "ic": "music-notes",
+    "t": "Fundacja Braci Golec",
+    "o": "Fundację Braci Golec założyli w 2003 r. Łukasz i Paweł Golcowie, liderzy zespołu Golec uOrkiestra. W gminie działa też Młodzieżowa Orkiestra Dęta „MOD”, powstała w 2000 r.",
+    "kat": "kultura",
+    "src": "https://www.lodygowice.pl/kultura",
+    "zr": "www"
+   },
+   {
+    "ic": "flag",
+    "t": "Gminy partnerskie",
+    "o": "Gmina Łodygowice ma partnerów w Polsce, Czechach i na Słowacji: gminę Gogolin, czeski Mikroregion Žermanické a Těrlické přehrady zrzeszający 11 gmin oraz słowackie Kysucké Nové Mesto.",
+    "kat": "ludzie",
+    "src": "https://www.lodygowice.pl/gminy-partnerskie",
+    "zr": "www"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Diabli Kamień",
+    "o": "Przy czerwonym szlaku z Łodygowic stoi Diabli Kamień (588 m) o wysokości ok. 6 m. Według legendy diabły rzuciły go w kościół w Łodygowicach, ale chybiły i trafiły w pobliską górę.",
+    "kat": "legenda",
+    "src": "https://www.lodygowice.pl/szlaki-turystyczne",
+    "zr": "www"
+   },
+   {
+    "ic": "waves",
+    "t": "Zarzecze z lat 60.",
+    "o": "Zarzecze, jedno z czterech sołectw gminy, powstało w latach 60. XX w. nad brzegiem Jeziora Żywieckiego, po zalaniu niecki i zbudowaniu zapory na Sole. W herbie gminy symbolizuje je żaglówka.",
+    "kat": "historia",
+    "src": "https://www.lodygowice.pl/herb",
+    "zr": "www"
    }
   ],
   "2417072": [
@@ -13733,6 +14725,62 @@
     "o": "Kapliczka szafkowa zgodnie z podaniem miejscowej ludności należy do dosyć starych.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9HHL",
     "auto": 2
+   },
+   {
+    "ic": "map-pin",
+    "t": "Największa gmina powiatu wodzisławskiego",
+    "o": "Gmina Gorzyce ma 64,47 km² i jest największą terytorialnie gminą powiatu wodzisławskiego. Tworzy ją 12 sołectw, a leży na styku Doliny Górnej Odry, Płaskowyżu Rybnickiego i Wysoczyzny Ostrawskiej.",
+    "kat": "natura",
+    "src": "https://www.gorzyce.pl/o-gminie/gmina-gorzyce",
+    "zr": "www"
+   },
+   {
+    "ic": "binoculars",
+    "t": "Prawie 160 taksonów ptaków",
+    "o": "Na terenie gminy Gorzyce stwierdzono prawie 160 taksonów ptaków oraz około 1000 taksonów roślin naczyniowych i ponad 100 gatunków mchów. Do najcenniejszych obszarów należą Buczyna Bełsznicka, doliny Olzy i Leśnicy oraz Polder Buków.",
+    "kat": "natura",
+    "src": "https://www.gorzyce.pl/o-gminie/gmina-gorzyce",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Nepomucen na wzgórzu Kamieniec",
+    "o": "Barokową figurę św. Jana Nepomucena na wzgórzu Kamieniec w Bluszczowie (gmina Gorzyce) ufundowali w latach 1730–1740 hrabiowie Larischowie. Uchodzi za jedno z najpiękniejszych dzieł śląskiego rzeźbiarza Johanna Österreicha i ma około 5 m wysokości.",
+    "kat": "zabytki",
+    "src": "https://www.gorzyce.pl/o-gminie/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Klasycystyczna kaplica w Olzie",
+    "o": "Kaplicę Świętej Rodziny w Olzie (gmina Gorzyce) wzniesiono w 1801 r. w stylu klasycystycznym. Do rejestru zabytków wpisano ją 30 kwietnia 1999 r.",
+    "kat": "zabytki",
+    "src": "https://www.gorzyce.pl/o-gminie/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "13 familoków na Kolonii Fryderyk",
+    "o": "Osiedle familoków na Kolonii Fryderyk w Gorzycach tworzy 13 wolno stojących budynków i uchodzi za perłę architektury w gminie wiejskiej. Do rejestru zabytków wpisano je 31 grudnia 2009 r.",
+    "kat": "zabytki",
+    "src": "https://www.gorzyce.pl/o-gminie/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Pięcioro honorowych obywateli",
+    "o": "Rada Gminy Gorzyce przyznała dotąd pięć honorowych obywatelstw. Pierwsze otrzymał w 2010 r. pianista prof. Wiesław Szlachta, a w 2014 r. śpiewak i tancerz Zespołu Pieśni i Tańca „Śląsk” Marian Chrobok.",
+    "kat": "ludzie",
+    "src": "https://www.gorzyce.pl/o-gminie/honorowy-obywatel-gminy-gorzyce",
+    "zr": "www"
+   },
+   {
+    "ic": "scroll",
+    "t": "Wsie z wykazu dziesięcin",
+    "o": "Bełsznica, Bluszczów, Odra, Olza i Kamień (gmina Gorzyce) są wymienione w połowie XIII w. w wykazie miejscowości płacących dziesięcinę kolegiacie w Opolu. Sama gmina Gorzyce w obecnym kształcie powstała w 1972 r.",
+    "kat": "historia",
+    "src": "https://www.gorzyce.pl/o-gminie/historia",
+    "zr": "www"
    }
   ],
   "2402022": [
@@ -14151,6 +15199,38 @@
     "o": "Na wschód od kościoła w Pstrążnej (gmina Lyski) stoi kamienny krzyż „Boża Męka” z 1884 r., ufundowany przez Jana i Barbarę Świerczków.",
     "kat": "zabytki",
     "src": "https://pl.wikipedia.org/wiki/Pstrążna"
+   },
+   {
+    "ic": "tree",
+    "t": "Dąb sprzed około 500 lat",
+    "o": "Na cmentarzu obok kościoła św. Mikołaja w Pstrążnej (gmina Lyski) rośnie dąb szypułkowy mający około 500 lat, o obwodzie 572 cm i wysokości 27 m. Za zabytek uznano go orzeczeniem z 26 kwietnia 1934 r., gdy miał 450 cm obwodu.",
+    "kat": "natura",
+    "src": "https://lyski.pl/p,95,pomniki-przyrody",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Dąb Eliasz z kamieniem w pniu",
+    "o": "Dąb szypułkowy „Eliasz” w lesie w Żytnej (gmina Lyski) ustanowiono pomnikiem przyrody w 2017 r. Na wysokości 3,5 m w jego pień wrośnięty jest kamień wielkości pięści, przez co drzewo kojarzy się z jednookim Cyklopem.",
+    "kat": "natura",
+    "src": "https://lyski.pl/p,95,pomniki-przyrody",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Partnerstwo z Darkovicami",
+    "o": "Umowę o współpracy gminy Lyski z czeską gminą Darkovice zawarto 30 listopada 2008 r. w Darkovicach. Darkovice leżą około 30 km od Lysek, a znajdują się tam czechosłowackie fortyfikacje z okresu międzywojennego.",
+    "kat": "kultura",
+    "src": "https://lyski.pl/p,2,gmina-partnerska",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "Dwór w Lyskach i park w Dzimierzu",
+    "o": "W rejestrze zabytków gminy Lyski figurują XIX-wieczny murowany dwór w Lyskach oraz park podworski z pałacem w Dzimierzu z końca XIX w. Park w Dzimierzu dzieli się na ogród przy dworku i park angielski.",
+    "kat": "zabytki",
+    "src": "https://lyski.pl/p,84,zabytki",
+    "zr": "www"
    }
   ],
   "2416021": [
@@ -14524,6 +15604,78 @@
      "c": "Marklowice Górne",
      "w": 1
     }
+   },
+   {
+    "ic": "house",
+    "t": "„Harenda” rozebrana w 2003 r.",
+    "o": "Naprzeciwko restauracji „Hotelowa” w Zebrzydowicach stała dawniej tzw. „Harenda”, w XIX w. pańska gospoda, a później mieszkanie robotników pańskich. Po wojnie zachowała się jako zabytek, aż do rozbiórki w 2003 r.",
+    "kat": "zabytki",
+    "src": "https://www.facebook.com/profile.php?id=100094868436512",
+    "zr": "fb"
+   },
+   {
+    "ic": "factory",
+    "t": "Kopalnia „Morcinek”",
+    "o": "Kopalnia węgla kamiennego koksującego „Morcinek” w Kaczycach (gmina Zebrzydowice) należała w latach 1993–1998 do Jastrzębskiej Spółki Węglowej. Zlikwidowano ją w latach 1998–2002.",
+    "kat": "gospodarka",
+    "src": "https://www.facebook.com/profile.php?id=100094868436512",
+    "zr": "fb"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Szkoła z lat 1907–1908",
+    "o": "23 marca 1907 r. staraniem mieszkańców z wójtem Rudolfem Kolaczkiem rozpoczęto budowę nowej szkoły w centrum Zebrzydowic, obok tzw. „Halfarówki”. Ukończono ją w 1908 r.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/profile.php?id=100094868436512",
+    "zr": "fb"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Szkoła Wydziałowa z 1934 r.",
+    "o": "W 1934 r. oddano do użytku nową szkołę w Zebrzydowicach przy obecnej ul. Kochanowskiego. Przed II wojną światową działała w niej tzw. Szkoła Wydziałowa.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/profile.php?id=100094868436512",
+    "zr": "fb"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół w Marklowicach Górnych",
+    "o": "Zezwolenie na budowę kościoła w Marklowicach Górnych (gmina Zebrzydowice) zatwierdzono 13 maja 1983 r. Budowę ukończono w 1988 r., a 16 listopada 1988 r. świątynię pw. św. Jozafata Kuncewicza poświęcił bp Damian Zimoń.",
+    "kat": "zabytki",
+    "src": "https://www.facebook.com/profile.php?id=100094868436512",
+    "zr": "fb"
+   },
+   {
+    "ic": "train",
+    "t": "Przystanek Kolei Północnej",
+    "o": "W 1855 r. uruchomiono pierwszy w Zebrzydowicach przystanek kolejowy na odcinku Bogumin–Dziedzice austriackiej Kolei Północnej, z pamiętnym wiaduktem. Przez lata tutejszy dworzec był największą stacją na południu Polski.",
+    "kat": "transport",
+    "src": "https://www.facebook.com/profile.php?id=100094868436512",
+    "zr": "fb"
+   },
+   {
+    "ic": "waves",
+    "t": "Powódź w latach 30.",
+    "o": "W latach 30. XX w. Zebrzydowice nawiedziła powódź, która zniszczyła domy i podwórza w pobliżu rzeki Piotrówki, a także pola i ogrody, m.in. przy zamku od strony Młyńszczoka.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/profile.php?id=100094868436512",
+    "zr": "fb"
+   },
+   {
+    "ic": "storefront",
+    "t": "Zajazd „Hotelowa” z 1971 r.",
+    "o": "W 1971 r. w Zebrzydowicach oddano do użytku zajazd gastronomiczno-hotelarski „Hotelowa”, którego głównym inwestorem była Gminna Spółdzielnia. Miał salę restauracyjną, kawiarnię, taras ze stolikami i hotel na piętrze.",
+    "kat": "gospodarka",
+    "src": "https://www.facebook.com/profile.php?id=100094868436512",
+    "zr": "fb"
+   },
+   {
+    "ic": "drop",
+    "t": "Napoje „Kończanka”",
+    "o": "W 1986 r. w Kończycach Małych (gmina Zebrzydowice) powstała firma „Kończanka”, która produkowała napoje, początkowo wody kolorowe i gazowane w szklanych butelkach. W 1995 r. otworzyła zajazd przy trasie Jastrzębie–Cieszyn.",
+    "kat": "gospodarka",
+    "src": "https://www.facebook.com/profile.php?id=100094868436512",
+    "zr": "fb"
    }
   ],
   "2408021": [
@@ -15068,6 +16220,62 @@
     "o": "Zamek w Udorzu (gmina Żarnowiec) zaczęto wznosić na przełomie XIV i XV w., zapewne z inicjatywy wielkorządcy krakowskiego Iwona z Obiechowa.",
     "kat": "zabytki",
     "src": "https://pl.wikipedia.org/wiki/Udórz"
+   },
+   {
+    "ic": "plant",
+    "t": "Nazwa od żarnowca",
+    "o": "Nazwa Żarnowca wywodzi się od krzewu żarnowca, który gęsto porastał okolicę. Pierwsza wzmianka o miejscowości pochodzi z 1098 r. i znajduje się w kronice Galla Anonima.",
+    "kat": "historia",
+    "src": "https://www.zarnowiec.pl/kategorie/o_gminie",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Jagiełło odnawia prawa miejskie",
+    "o": "W latach trzydziestych XIV w. Kazimierz Wielki nadał Żarnowcowi prawa miejskie i uczynił go murowanym i obronnym. W 1396 r. prawa miejskie odnowił Władysław Jagiełło.",
+    "kat": "historia",
+    "src": "https://www.zarnowiec.pl/kategorie/o_gminie",
+    "zr": "www"
+   },
+   {
+    "ic": "hammer",
+    "t": "Ponad 90 rzemieślników",
+    "o": "W 1581 r. w Żarnowcu zarejestrowano ponad 90 rzemieślników i 20 przekupniów. Już w XIII w. miejscowość miała karczmy i stację celną na trakcie z Krakowa do Wielkopolski.",
+    "kat": "gospodarka",
+    "src": "https://www.zarnowiec.pl/kategorie/o_gminie",
+    "zr": "www"
+   },
+   {
+    "ic": "flame",
+    "t": "Szwedzi palą miasto",
+    "o": "W 1655 r. wojska szwedzkie złupiły i spaliły Żarnowiec. Mimo ulg podatkowych nadawanych przez królów miasto potem powoli podupadało.",
+    "kat": "historia",
+    "src": "https://www.zarnowiec.pl/kategorie/o_gminie",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Król pruski w Woli Libertowskiej",
+    "o": "W 1794 r. w okolicy obozowały wojska pruskie, a przez kilka dni przed bitwą pod Szczekocinami we wsi Wola Libertowska mieszkał król Prus Fryderyk Wilhelm II.",
+    "kat": "historia",
+    "src": "https://www.zarnowiec.pl/kategorie/o_gminie",
+    "zr": "www"
+   },
+   {
+    "ic": "users",
+    "t": "Śmierć posła USA",
+    "o": "W Żarnowcu zmarł w przejeździe Joel Barlow, poseł Stanów Zjednoczonych, który wracał z audiencji u Napoleona pod Moskwą.",
+    "kat": "ludzie",
+    "src": "https://www.zarnowiec.pl/kategorie/o_gminie",
+    "zr": "www"
+   },
+   {
+    "ic": "synagogue",
+    "t": "60% mieszkańców stanowili Żydzi",
+    "o": "W 1864 r. blisko 60% mieszkańców Żarnowca stanowili Żydzi. W czasie okupacji hitlerowskiej zginęło 283 mieszkańców gminy pochodzenia polskiego i około 1000 pochodzenia żydowskiego.",
+    "kat": "historia",
+    "src": "https://www.zarnowiec.pl/kategorie/o_gminie",
+    "zr": "www"
    }
   ],
   "2405011": [
@@ -15480,6 +16688,86 @@
     "o": "Kolejne zabudowania klasztoru dostawiono w 1441 roku. Kościół na przestrzeni lat wielokrotnie był niszczony - zwłaszcza przez zaborców.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8KB0",
     "auto": 2
+   },
+   {
+    "ic": "scroll",
+    "t": "Nazwa od imienia Msta",
+    "o": "Nazwa Mstowa pochodzi prawdopodobnie od imienia Msta, być może dowódcy słowiańskiego plemienia zamieszkującego te okolice przed powstaniem państwa polskiego.",
+    "kat": "historia",
+    "src": "https://www.mstow.pl/art/1,historia",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół Pięciu Braci",
+    "o": "Według Jana Długosza Piotr Włast, zmarły w 1144 r., ufundował w Mstowie kościół pod wezwaniem Pięciu Braci, co wskazuje, że miejscowość istniała już wcześniej.",
+    "kat": "historia",
+    "src": "https://www.mstow.pl/art/1,historia",
+    "zr": "www"
+   },
+   {
+    "ic": "coins",
+    "t": "Komora celna na moście",
+    "o": "Na przełomie XI i XII w. przez Mstów poprowadzono szlak handlowy z Krakowa przez Lelów do Poznania. Komora celna na moście na Warcie zasilała kasę klasztoru, a już w pierwszej połowie XII w. odbywały się tu regularne targi.",
+    "kat": "gospodarka",
+    "src": "https://www.mstow.pl/art/1,historia",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Wizyta Władysława Łokietka",
+    "o": "W 1327 r. u kanoników regularnych w mstowskim klasztorze gościł król Władysław Łokietek. Zakonnicy oddali mu wtedy Włodowice, otrzymując w zamian Morsk, Komorniki i Skarżyce.",
+    "kat": "historia",
+    "src": "https://www.mstow.pl/art/1,historia",
+    "zr": "www"
+   },
+   {
+    "ic": "stamp",
+    "t": "Herb z kluczami",
+    "o": "Najstarsze zachowane wyobrażenie herbu Mstowa pochodzi z pieczęci z 1564 r. o średnicy 31 mm: na tarczy widnieje ręka trzymająca dwa skrzyżowane klucze, a nad nią infuła i pastorał.",
+    "kat": "historia",
+    "src": "https://www.mstow.pl/art/3,herb-gminy",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Sześć tygodni obozu królewskiego",
+    "o": "Kazimierz Jagiellończyk gościł w Mstowie w 1450 i 1474 r. Przed wyprawą na Węgry przez sześć tygodni obozował kolejno w Mstowie, Częstochowie, Kłobucku i Dankowie, a przy tej okazji ustanowił dodatkowy jarmark w dniu św. Judy i Tadeusza.",
+    "kat": "historia",
+    "src": "https://www.mstow.pl/art/1,historia",
+    "zr": "www"
+   },
+   {
+    "ic": "synagogue",
+    "t": "Barokowa synagoga",
+    "o": "W 1697 r. zbudowano w Mstowie barokową synagogę z przyległą biblioteką. Na początku XIX w. miejscowi Żydzi utworzyli własną gminę wyznaniową, a w XIX w. stanowili około jednej trzeciej mieszkańców.",
+    "kat": "zabytki",
+    "src": "https://www.mstow.pl/art/1,historia",
+    "zr": "www"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Miasto podzielone rozbiorem",
+    "o": "Drugi rozbiór Polski podzielił Mstów między dwa zabory: prawobrzeżna część z Rynkiem i Ratuszem znalazła się pod władzą rosyjską, a lewobrzeżna z klasztorem – pod pruską.",
+    "kat": "historia",
+    "src": "https://www.mstow.pl/art/1,historia",
+    "zr": "www"
+   },
+   {
+    "ic": "storefront",
+    "t": "Ponad 100 warsztatów",
+    "o": "W 1819 r. w Mstowie działało ponad 100 warsztatów rzemieślniczych, a z rzemiosła utrzymywało się przeszło 80% mieszkańców.",
+    "kat": "gospodarka",
+    "src": "https://www.mstow.pl/art/1,historia",
+    "zr": "www"
+   },
+   {
+    "ic": "flag",
+    "t": "Odmowa przywrócenia praw miejskich",
+    "o": "W 1993 r. Mstów obchodził 800-lecie istnienia, a Rada Gminy wystąpiła wtedy o przywrócenie praw miejskich. Wniosek został jednak odrzucony.",
+    "kat": "historia",
+    "src": "https://www.mstow.pl/art/1,historia",
+    "zr": "www"
    }
   ],
   "2479011": [
@@ -15575,6 +16863,14 @@
     "o": "Piłkarski MKS Żory założono w 1922 r. jako Pogoń Żory. Nosił później nazwy Kolejarz i GKS Żory.",
     "kat": "sport",
     "src": "https://pl.wikipedia.org/wiki/Żory#Sport"
+   },
+   {
+    "ic": "buildings",
+    "t": "Siedziba MOK z lat 50.",
+    "o": "Budynek przy ul. Dolne Przedmieście 1 w Żorach, siedzibę Miejskiego Ośrodka Kultury, wzniesiono w latach 1954–1956 w stylu uproszczonego neorenesansu.",
+    "kat": "zabytki",
+    "src": "https://www.zory.pl/strefa-turysty-1/budynek-przy-ul-dolne-przedmiescie-1-siedziba-miejskiego-osrodka-kultury-w-zorach?no_cache=1&type=1",
+    "zr": "www"
    }
   ],
   "2401073": [
@@ -17343,6 +18639,70 @@
      "c": "Władysławów",
      "w": 1
     }
+   },
+   {
+    "ic": "crown",
+    "t": "Dobra królewskie od 1391 r.",
+    "o": "Po wojnach Władysława Jagiełły z Władysławem Opolczykiem ziemie gminy Miedźno od 1391 r. weszły w skład dóbr królewskich jako część starostwa krzepickiego. Jagiełło uchodzi za założyciela Miedźna.",
+    "kat": "historia",
+    "src": "https://www.miedzno.pl/historia-gminy-miedzno",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Starostwo jasnogórskie",
+    "o": "W 1658 r. uchwałą sejmu królewskie wsie Miedźno, Ostrowy, Łobodno i Kocin włączono do starostwa kłobuckiego, przekazanego klasztorowi jasnogórskiemu. Samo Miedźno oddano za zasługi wojenne wojewodzie Miączyńskiemu.",
+    "kat": "historia",
+    "src": "https://www.miedzno.pl/historia-gminy-miedzno",
+    "zr": "www"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Gmina z ukazu cara",
+    "o": "Gminę Miedźno utworzono w ramach przywróconego powiatu częstochowskiego na mocy ukazu carskiego z 31 grudnia 1866 r. W 1952 r. ją zlikwidowano, a przywrócono w 1973 r.",
+    "kat": "historia",
+    "src": "https://www.miedzno.pl/historia-gminy-miedzno",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Herb ze św. Katarzyną",
+    "o": "Herb gminy Miedźno przedstawia św. Katarzynę Aleksandryjską, patronkę Miedźna, a związek z Jagiellonami podkreśla krzyż dynastyczny. Rada Gminy uchwaliła go 26 października 2006 r.",
+    "kat": "kultura",
+    "src": "https://www.miedzno.pl/historia-gminy-miedzno",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Dzwon z 1597 r.",
+    "o": "Kościół św. Katarzyny w Miedźnie zbudowano w latach 1872–1877 w miejscu spalonej drewnianej świątyni. Wśród jego zabytków są monstrancja z 1620 r. i dzwon z 1597 r., przekazany później do kościoła w Borowej.",
+    "kat": "zabytki",
+    "src": "https://www.miedzno.pl/turystyka-i-rekreacja",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół zakonników z 1708 r.",
+    "o": "Kościół w Mokrej zbudowali w 1708 r. zakonnicy. Od 1829 r. odbywały się przy nim odpusty ku czci Trójcy Przenajświętszej oraz św. Szymona i Judy Tadeusza.",
+    "kat": "zabytki",
+    "src": "https://www.miedzno.pl/turystyka-i-rekreacja",
+    "zr": "www"
+   },
+   {
+    "ic": "cross",
+    "t": "Cmentarzyk choleryczny z 1867 r.",
+    "o": "Przy drodze z Miedźna do Ostrów znajduje się cmentarzyk choleryczny z 1867 r. W centrum Ostrów stoi kapliczka z 1850 r. i dawny lazaret prowadzony przez siostry zakonne.",
+    "kat": "zabytki",
+    "src": "https://www.miedzno.pl/turystyka-i-rekreacja",
+    "zr": "www"
+   },
+   {
+    "ic": "users",
+    "t": "Honorowi obywatele gminy",
+    "o": "Honorowe obywatelstwo gminy Miedźno otrzymali m.in. Andrzej Wilczkowski, autor książki „Anatomia boju” o bitwie pod Mokrą (2008), prezydent Lech Kaczyński (2010) oraz płk Zbigniew Zieliński, żołnierz AK (2022).",
+    "kat": "ludzie",
+    "src": "https://www.miedzno.pl/honorowi-obywatele-gminy-miedzno",
+    "zr": "www"
    }
   ],
   "2406062": [
@@ -21069,6 +22429,70 @@
     "o": "W czasie pożaru miasta w 1798 roku kościół ocalał, przez pewnien czas, do czasu odbudowy kościoła p.w. św. Katarzyny, pełnił rolę świątyni parafialnej.",
     "src": "https://wozniki.pl/kosciol-cmentarny-pw-sw-walentego-w-woznikach.html",
     "auto": 1
+   },
+   {
+    "ic": "scroll",
+    "t": "Prawa miejskie w XIII i XV w.",
+    "o": "Około 1270 r. Woźniki otrzymały pierwsze prawa miejskie (targowe), dlatego należą do najstarszych miast górnośląskich. Pełnię praw miejskich nadał im w 1454 r. książę strzelecko-niemodliński Bernard.",
+    "kat": "historia",
+    "src": "https://wozniki.pl/100-historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Car Aleksander w Woźnikach",
+    "o": "Po wojnach śląskich Woźniki przejściowo utraciły prawa miejskie, ale były ważną stacją celną na granicy prusko-rosyjskiej. W 1815 r. przez miasto przejeżdżał w drodze na Kongres Wiedeński car Rosji Aleksander.",
+    "kat": "historia",
+    "src": "https://wozniki.pl/100-historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "shovel",
+    "t": "Cmentarzysko łużyckie w Piasku",
+    "o": "Podczas budowy szkoły podstawowej w Piasku (gmina Woźniki) w 1928 r. natrafiono na cmentarzysko kultury łużyckiej. W 2000 r. badania w pasie projektowanej autostrady A1 ujawniły w Ligocie Woźnickiej ślady osadnictwa z czasów Imperium Rzymskiego.",
+    "kat": "historia",
+    "src": "https://wozniki.pl/100-historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "hospital",
+    "t": "Średniowieczny szpital w Woźnikach",
+    "o": "Od średniowiecza w Woźnikach istniał szpital utrzymywany w równych częściach przez samorząd miejski, parafię i pana na Woźnikach, pełniący też funkcję ośrodka pomocy ubogim. Spłonął w pożarze miasta w 1798 r., a później opiekę przejął dom pomocy pw. św. Filomeny.",
+    "kat": "historia",
+    "src": "https://wozniki.pl/290-artykuly-i-ciekawostki-historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Kuźnice nad Małą Panwią",
+    "o": "Walenty Roździeński w „Officina ferraria” z XVII w. wymienił kilka kuźnic w pobliżu Woźnik, którym sprzyjały lasy, ruda żelaza i energia wodna. W 1822 r. działały tu m.in. zakłady Zielona i Miotek rodu Henckel von Donnersmarck oraz Kalety, Kuczów i Kamienica rodu von Köckritz, które upadły w latach 50. XIX w.",
+    "kat": "gospodarka",
+    "src": "https://wozniki.pl/artykuly-i-ciekawostki-historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "lightning",
+    "t": "Telegraf, telefony i elektryczność",
+    "o": "W sierpniu 1876 r. do Woźnik i Koszęcina doprowadzono łączność telegraficzną, a w 1902 r. w mieście zainstalowano pierwsze telefony. Oświetlenie elektryczne pojawiło się w Woźnikach w 1926 r.",
+    "kat": "historia",
+    "src": "https://wozniki.pl/artykuly-i-ciekawostki-historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Honorowi obywatele: Jerzy i Ludgarda Buzek oraz ks. Lichota",
+    "o": "Honorowymi obywatelami gminy Woźniki są m.in. były premier i przewodniczący Parlamentu Europejskiego Jerzy Buzek oraz Ludgarda Buzek. Należy do nich także ks. Teodor Lichota (1910–2003), proboszcz parafii św. Katarzyny od 1958 r., wielokrotnie szykanowany przez władze komunistyczne.",
+    "kat": "ludzie",
+    "src": "https://wozniki.pl/honorowi-obywatele.html",
+    "zr": "www"
+   },
+   {
+    "ic": "flag",
+    "t": "Partnerzy z Czech i Słowacji",
+    "o": "Gmina Woźniki współpracuje z miastem Kravaře w Czechach oraz z gminą Lisková na Słowacji. Porozumienia obejmują m.in. wymianę kulturalną, turystykę i oświatę.",
+    "kat": "kultura",
+    "src": "https://wozniki.pl/wspolpraca-z-zagranica.html",
+    "zr": "www"
    }
   ],
   "2409011": [
@@ -21156,6 +22580,70 @@
     "o": "Komunikację miejską w Myszkowie uruchomiono w 1984 r.",
     "kat": "transport",
     "src": "https://pl.wikipedia.org/wiki/Myszków#Historia"
+   },
+   {
+    "ic": "church",
+    "t": "Mrzygłód miastem od XV w.",
+    "o": "Najwcześniejsze wzmianki z lat 1373–1374 dotyczą nowo ufundowanego kościoła w Mrzygłodzie, a w 1412 r. odnotowano mrzygłodzkiego wójta, co poświadcza istnienie miasta. Mrzygłód utracił prawa miejskie w 1870 r. w wyniku carskich represji po powstaniu styczniowym.",
+    "kat": "historia",
+    "src": "https://www.miastomyszkow.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "waves",
+    "t": "Przewłoka między Wisłą a Odrą",
+    "o": "Gdy Warta i Czarna Przemsza były spławne, w rejonie Mrzygłodu łodzie przeciągano lądem między dorzeczami Wisły i Odry. Dawało to zatrudnienie wielu mieszkańcom.",
+    "kat": "transport",
+    "src": "https://www.miastomyszkow.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Wielki piec na Michałowie",
+    "o": "W 1837 r. dzierżawca Korulski wystawił na folwarku Michałów wielki piec na węgiel drzewny, dający rocznie ok. 12 tys. cetnarów surowca. Po pożarze w 1878 r. fabryka odrodziła się w Mijaczowie, a w miejscu pieca przy ul. Wiśniowej stoi dziś pomnik z tablicą.",
+    "kat": "gospodarka",
+    "src": "https://www.miastomyszkow.pl/kategorie/ciekawostki-o-miescie",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Pierwszy wielki piec w 1782 r.",
+    "o": "Według kalendarium miasta pierwszy w okolicy wielki piec hutniczy wybudowano w 1782 r., a w 1838 r. hutę zmodernizowano i uruchomiono w niej odlewnię.",
+    "kat": "gospodarka",
+    "src": "https://www.miastomyszkow.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "shovel",
+    "t": "Kopalnie węgla brunatnego",
+    "o": "W drugiej połowie XIX w. w okolicach Myszkowa działały kopalnie węgla brunatnego „Mrzygłód”, „Hanna”, „Nierada”, „Adolf” i „Adela”, których już nie ma.",
+    "kat": "gospodarka",
+    "src": "https://www.miastomyszkow.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Powiat myszkowski",
+    "o": "1 stycznia 1956 r. rozporządzeniem Rady Ministrów utworzono powiat myszkowski, który istniał do reformy administracyjnej w 1975 r. Myszków znów został siedzibą powiatu w 1999 r.",
+    "kat": "historia",
+    "src": "https://www.miastomyszkow.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Pięć miast partnerskich",
+    "o": "Myszków podpisał umowy partnerskie z Kopřivnicą w Czechach (1997), Los Alcázares w Hiszpanii (1999), Zwönitz w Niemczech (2001), Námestovem na Słowacji (2002) i Békés na Węgrzech (2014).",
+    "kat": "kultura",
+    "src": "https://www.miastomyszkow.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "leaf",
+    "t": "Pełnik i storczyki",
+    "o": "Na podmokłych łąkach Myszkowa rośnie objęty ochroną pełnik europejski, a w dolinie Warty koło Nowej Wsi Żareckiej zachował się niemal naturalny układ przyrodniczy ze storczykami.",
+    "kat": "natura",
+    "src": "https://www.miastomyszkow.pl/kategorie/przyroda",
+    "zr": "www"
    }
   ],
   "2403052": [
@@ -21883,6 +23371,86 @@
     "o": "Czas jej powstania datuje się na okres napoleoński. Kapliczka poświęcona jest św. Legenda głosi, że zbudował ją mieszkaniec pobliskiej osady i ojciec chorej córki Anny.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8F93",
     "auto": 2
+   },
+   {
+    "ic": "stamp",
+    "t": "Od hełmu do kapelusza",
+    "o": "Najstarsza zachowana pieczęć Kłobucka przedstawia żelazny hełm – kłobuczek, od którego według podania zapisanego przez Długosza pochodzi nazwa miasta. W XVII w. na nowej pieczęci hełm zastąpił filcowy kapelusz.",
+    "kat": "historia",
+    "src": "https://gminaklobuck.pl/1",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Długosz proboszczem w Kłobucku",
+    "o": "W latach 1434–1448 proboszczem parafii w Kłobucku był kronikarz Jan Długosz, któremu parafię przekazał w 1434 r. stryj, ks. Bartłomiej Długosz. Parafia należała do największych w średniowiecznej Polsce i miała ok. 800 km².",
+    "kat": "ludzie",
+    "src": "https://gminaklobuck.pl/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Dary Długosza w skarbcu",
+    "o": "W skarbcu kościoła św. Marcina i św. Małgorzaty przechowywane są podarowane przez Jana Długosza ornat, kielich z herbem Wieniawa, relikwie, kroniki i obraz Matki Boskiej Kłobuckiej. W świątyni zachowało się pięć gotyckich portali ostrołukowych.",
+    "kat": "zabytki",
+    "src": "https://gminaklobuck.pl/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "fire-truck",
+    "t": "Pożary 1469 i 1689",
+    "o": "W XV w. Kłobuck kilkakrotnie nękały najazdy, a w 1469 r. pożar zniszczył całe miasto. Po potopie szwedzkim miasto podupadło i w 1689 r. znów całkowicie spłonęło.",
+    "kat": "historia",
+    "src": "https://gminaklobuck.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Drutownia Mikołaja Wolskiego",
+    "o": "Na przełomie XVI i XVII w. starosta krzepicki Mikołaj Wolski wzniósł pod Kłobuckiem drutownię o 10 warsztatach i zmodernizował cztery kuźnice. W okolicznych zakładach odlewano działa, moździerze i kule.",
+    "kat": "gospodarka",
+    "src": "https://gminaklobuck.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamczysko w Grodzisku",
+    "o": "Rezerwat „Zamczysko” w Grodzisku utworzono w 1971 r. na 1,35 ha. Obejmuje wzgórze z wałami obronnymi, fosą i ruinami średniowiecznego grodu, porośnięte starodrzewem dębowym liczącym 180–200 lat.",
+    "kat": "natura",
+    "src": "https://gminaklobuck.pl/sciezki-rowerowe-i-turystyczne",
+    "zr": "www"
+   },
+   {
+    "ic": "bell",
+    "t": "Dzwonnica w Białej Górnej",
+    "o": "W Białej Górnej stoi drewniana dzwonnica z XVIII w. o konstrukcji słupowej. Tworzyła kiedyś całość z drewnianym kościołem, który spłonął w 1962 r.",
+    "kat": "zabytki",
+    "src": "https://gminaklobuck.pl/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Papiernia paulinów w Kopcu",
+    "o": "Najstarszym obiektem zespołu dworskiego w Kopcu jest murowany budynek dawnej papierni paulińskiej z 1793 r., dziesięć lat później przerobiony na młyn wodny. Od 1938 r. zespół należy do salezjanów, którym zapisali go Helena i Władysław Babiccy.",
+    "kat": "zabytki",
+    "src": "https://gminaklobuck.pl/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "Dwór w Kamyku",
+    "o": "Murowany dwór w Kamyku zbudowali w 1840 r. Kołaczkowscy. Ma toskański portyk kolumnowy, a na elewacji ogrodowej widnieje data budowy.",
+    "kat": "zabytki",
+    "src": "https://gminaklobuck.pl/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac dla ministra Haugwitza",
+    "o": "Neogotycki pałac w Zagórzu wzniesiono w latach 1795–1800 dla pruskiego ministra Christiana von Haugwitza. Wśród późniejszych właścicieli był książę Aleksander Michajłowicz Romanow, a w dwudziestoleciu międzywojennym działała tu Szkoła Leśników.",
+    "kat": "zabytki",
+    "src": "https://gminaklobuck.pl/zabytki",
+    "zr": "www"
    }
   ],
   "2416093": [
@@ -24098,6 +25666,78 @@
     "o": "W latach 1411–22 arcybiskup Mikołaj Trąba nadał kościołowi w Moskarzewie dziesięcinę m.in. z Grabowej.",
     "src": "https://pl.wikipedia.org/wiki/Grabowa_(powiat_cz%C4%99stochowski)",
     "auto": 1
+   },
+   {
+    "ic": "scroll",
+    "t": "Dar Bolesława Pobożnego",
+    "o": "W styczniu 1262 r. książę Bolesław Pobożny nadał klaryskom w Zawichoście wsie Mykanów, Rybną i Pławno, a w 1264 r. darowiznę zatwierdził papież Urban IV. Później osady te weszły w skład dóbr klarysek z klasztoru św. Andrzeja w Krakowie.",
+    "kat": "historia",
+    "src": "https://mykanow.pl/miejscowosci/",
+    "zr": "www"
+   },
+   {
+    "ic": "users",
+    "t": "Matka Jana Długosza z Borowna",
+    "o": "Z Borowna (gmina Mykanów) pochodziła Beata, córka starosty bolesławieckiego Marcina, matka kronikarza Jana Długosza. Zmarła w 1429 r. i została pochowana z mężem w Wieluniu.",
+    "kat": "ludzie",
+    "src": "https://mykanow.pl/miejscowosci/",
+    "zr": "www"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Granica Małopolski i Wielkopolski",
+    "o": "Przez teren dzisiejszej gminy Mykanów biegła historyczna granica Małopolski i Wielkopolski. Wieś Rybna leżała częściowo w ziemi wieluńskiej (Wielkopolska), a częściowo w ziemi krakowskiej (Małopolska).",
+    "kat": "historia",
+    "src": "https://mykanow.pl/historia/",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Modrzewiowy kościół z 1725 r.",
+    "o": "Drewniany kościół w Mykanowie, wspominany już w XV w. przez Jana Długosza, zastąpiono w 1725 r. nową świątynią z modrzewia, wzniesioną w dużej mierze ze środków częstochowskiego malarza Szymona Przypkowicza. Rozebrano ją w 1835 r.",
+    "kat": "zabytki",
+    "src": "https://mykanow.pl/miejscowosci/",
+    "zr": "www"
+   },
+   {
+    "ic": "music-notes",
+    "t": "Reszkowie w Borownie",
+    "o": "Prochy światowej sławy śpiewaka operowego Edwarda Reszkego spoczywają na cmentarzu w Borownie (gmina Mykanów). W 1988 r. tamtejszej szkole podstawowej nadano jego imię.",
+    "kat": "ludzie",
+    "src": "https://mykanow.pl/koncert-z-okazji-100-rocznicy-smierci-edwarda-reszke/",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Kuźnica z trzema kołami",
+    "o": "W Kuźnicy Kiedrzyńskiej (gmina Mykanów) w 1563 r. do produkcji żelaza używano trzech kół wodnych, a w kuźnicy pracowało 7 robotników. Dziesięć lat później kuźnicy już nie było, a na jej miejscu stał folwark.",
+    "kat": "gospodarka",
+    "src": "https://mykanow.pl/miejscowosci/",
+    "zr": "www"
+   },
+   {
+    "ic": "shovel",
+    "t": "Osada kultury łużyckiej",
+    "o": "W 1964 r. w Cykarzewie (gmina Mykanów), na terasie prawego brzegu Kocinki, odkryto pozostałości osady kultury łużyckiej. Wykopaliska odsłoniły relikty trzech prostokątnych budynków słupowych o wymiarach 4,5 × 3 m.",
+    "kat": "historia",
+    "src": "https://mykanow.pl/historia/",
+    "zr": "www"
+   },
+   {
+    "ic": "music-notes",
+    "t": "Kapela Rybnianie",
+    "o": "Kapela Ludowa „Rybnianie” z Rybnej (gmina Mykanów) od 50 lat pielęgnuje muzykę ludową. W listopadzie 2025 r. obchodziła 50-lecie działalności i została wtedy odznaczona Złotą Odznaką Honorową za Zasługi dla Województwa Śląskiego.",
+    "kat": "kultura",
+    "src": "https://mykanow.pl/jubileusz-50-lecia-dzialalnosci-kapeli-ludowej-rybnianie/",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Najludniejsza gmina powiatu",
+    "o": "Mykanów jest najludniejszą z 16 gmin powiatu częstochowskiego. W obecnym, rozległym kształcie gmina powstała w 1973 r. z połączenia gromad Mykanów, Cykarzew Stary, Borowno i Lubojna.",
+    "kat": "historia",
+    "src": "https://mykanow.pl/historia/",
+    "zr": "www"
    }
   ],
   "2402032": [
@@ -24695,6 +26335,86 @@
     "o": "Pierwszą nowoczesną hutę wybudowano w latach 1821-22. Na jej potrzeby zmieniono koryto rzeki Rudy (woda napędzała młoty), przesuwając je bardziej na południe.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP80Z8",
     "auto": 2
+   },
+   {
+    "ic": "church",
+    "t": "Norbertanki w zamku",
+    "o": "W latach 1223–1228 średniowieczny zamek książęcy w Rybniku był siedzibą sióstr norbertanek, które prowadziły szkołę dla panien szlachetnie urodzonych. W 1842 r. zamek stał się siedzibą Sądu Grodzkiego, a dziś mieści się w nim Sąd Rejonowy.",
+    "kat": "historia",
+    "src": "https://www.rybnik.eu/miasto/o-miescie/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Bitwa z husytami 1433 r.",
+    "o": "13 maja 1433 r. na wzgórzu w Rybniku stoczono zwycięską bitwę ze zwolennikami husytyzmu, w której wsławił się właściciel miasta, książę Mikołaj V. Później upamiętniono ją murowaną kapliczką z obrazem św. Urbana.",
+    "kat": "historia",
+    "src": "https://www.rybnik.eu/miasto/o-miescie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Stolica księstwa rybnickiego",
+    "o": "Za rządów księcia Wacława Rybnik był w latach 1446–1478 stolicą udzielnego księstwa rybnickiego i liczył wtedy około 300 mieszkańców.",
+    "kat": "historia",
+    "src": "https://www.rybnik.eu/miasto/o-miescie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "storefront",
+    "t": "Ośmiodniowy jarmark od 1538 r.",
+    "o": "Dokumentem z 17 czerwca 1538 r., wystawionym we Wrocławiu, Ferdynand I Habsburg zezwolił rybniczanom na coroczny ośmiodniowy jarmark od święta Jana Chrzciciela oraz na targi w każdą środę.",
+    "kat": "gospodarka",
+    "src": "https://www.rybnik.eu/miasto/o-miescie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "flag",
+    "t": "Powrót do Polski po 595 latach",
+    "o": "3 lipca 1922 r. przed rybnickim ratuszem podpisano dokumenty przekazania miasta i powiatu władzom polskim, a 4 lipca oficjalnie powitano Wojsko Polskie. Według miejskiej strony Rybnik wrócił do Polski po 595 latach.",
+    "kat": "historia",
+    "src": "https://www.rybnik.eu/miasto/o-miescie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół przeniesiony z Gierałtowic",
+    "o": "Drewniany kościół św. Katarzyny Aleksandryjskiej i Matki Boskiej Różańcowej w Wielopolu powstał ok. 1543 r. w Gierałtowicach z fundacji Stanisława Dąbrówki. Do Wielopola przeniesiono go w latach 1975–1976.",
+    "kat": "zabytki",
+    "src": "https://www.rybnik.eu/miasto/o-miescie/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół cieśli z 1717 r.",
+    "o": "Drewniany kościół św. Wawrzyńca zbudował w 1717 r. cieśla Jakub Sedlaczek z Gliwic. W 1975 r. przeniesiono go z Boguszowic do Ligockiej Kuźni.",
+    "kat": "zabytki",
+    "src": "https://www.rybnik.eu/miasto/o-miescie/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Chrzest ks. Blachnickiego",
+    "o": "Kościół Matki Bożej Bolesnej, zwany Starym, zbudowano w latach 1798–1801 według projektu Franciszka Ilgnera. W tej świątyni ochrzczono ks. Franciszka Blachnickiego.",
+    "kat": "ludzie",
+    "src": "https://www.rybnik.eu/miasto/o-miescie/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "Pocysterski dwór w Stodołach",
+    "o": "Późnobarokowy dwór w Stodołach zbudowano w 1736 r. i przebudowano w 1774 r. Pierwotnie należał do dóbr cystersów z Rud.",
+    "kat": "zabytki",
+    "src": "https://www.rybnik.eu/miasto/o-miescie/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Partnerstwo z Dorsten",
+    "o": "Po 1945 r. wielu rybnickich Niemców osiadło w Dorsten w Westfalii. W 1994 r. Rybnik podpisał z tym miastem dokument o partnerstwie i przyjaźni.",
+    "kat": "historia",
+    "src": "https://www.rybnik.eu/miasto/o-miescie/historia",
+    "zr": "www"
    }
   ],
   "2401062": [
@@ -24986,6 +26706,54 @@
     "o": "W 1822 r. powstało tutaj samodzielne sołectwo, a wcześniej wieś była przysiółkiem Sławikowa.",
     "src": "https://pl.wikipedia.org/wiki/Lasaki_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
     "auto": 1
+   },
+   {
+    "ic": "cross",
+    "t": "Krzyż pokutny z ugodą z 1582 r.",
+    "o": "Piaskowcowy krzyż w Grzegorzowicach jest jednym z około 30 takich obiektów w województwie śląskim. Zachowała się związana z nim ugoda kompozycyjna z 1582 r.: 11 sierpnia tego roku sąd w Sławikowie nakazał Adamowi Piskali m.in. postawić w ciągu roku kamienny krzyż na miejscu nieumyślnego zabójstwa.",
+    "kat": "zabytki",
+    "src": "https://gmina-rudnik.pl/2024/05/06/krzyz-pokutny-z-grzegorzowic/",
+    "zr": "www"
+   },
+   {
+    "ic": "bridge",
+    "t": "Drewniany most na Odrze z 1885 r.",
+    "o": "W latach 1884–1885 zbudowano drewniany most przez Odrę między Grzegorzowicami a Ciechowicami, długi na 173 m i szeroki na prawie 8,5 m. 14 maja 1921 r. podpalili go powstańcy podczas III powstania śląskiego, a w 1924 r. zastąpił go most betonowy, wysadzony częściowo w czasie II wojny światowej.",
+    "kat": "transport",
+    "src": "https://gmina-rudnik.pl/2018/05/23/jedni-buduja-mury-a-drudzy-buduja-mosty/",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "800 lat parafii w Sławikowie",
+    "o": "18 czerwca 2023 r. parafia w Sławikowie obchodziła jubileusz 800-lecia. W zabytkowym kościółku św. Jerzego w Sławikowie proboszcz od lat prowadzi prace konserwatorskie.",
+    "kat": "historia",
+    "src": "https://gmina-rudnik.pl/2023/06/12/zaproszenie-na-jubileusz-800-lecia-parafii-slawikow/",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Strzybnik rodu Eickstedtów",
+    "o": "W Strzybniku zachowały się park, kuźnia i kaplica grobowa von Eickstedtów z końca XIX w. Ostatni właściciel z tego rodu, Fritz von Bischoffshausen-Eickstedt, opuścił pałac w 1944 r., a po likwidacji PGR rezydencja popadła w ruinę.",
+    "kat": "zabytki",
+    "src": "https://gmina-rudnik.pl/2019/02/21/wizyta-inspektorow-wojewodzkiego-urzedu-ochrony-zabytkow-w-katowicach/",
+    "zr": "www"
+   },
+   {
+    "ic": "palette",
+    "t": "Jeździec z psami Heynen-Dumonta",
+    "o": "W maju 2025 r. w Urzędzie Gminy Rudnik zaprezentowano odrestaurowaną zabytkową rzeźbę niemieckiego artysty Karla Heynen-Dumonta przedstawiającą jeźdźca z psami. Konserwacji podjął się dr Wojciech Zieliński z Zespołu Szkół Budowlano-Ceramicznych w Gliwicach.",
+    "kat": "kultura",
+    "src": "https://gmina-rudnik.pl/2025/05/15/prezentacja-odrestaurowanej-zabytkowej-rzezby-wykonanej-przez-karla-heynen-dumonta-przedstawiajaca-jezdzca-z-psami/",
+    "zr": "www"
+   },
+   {
+    "ic": "waves",
+    "t": "Zabytkowy młyn na Wygonie",
+    "o": "W Brzeźnicy stoi zabytkowy młyn wodny na tzw. brzeźnickim Wygonie, przy którym Łubowickie Towarzystwo Eichendorffa co roku organizuje śląską biesiadę. W 2018 r. obchodzono XI rocznicę poświęcenia młyna.",
+    "kat": "zabytki",
+    "src": "https://gmina-rudnik.pl/2018/05/24/biesiada-przy-starym-mlynie/",
+    "zr": "www"
    }
   ],
   "2407032": [
@@ -25154,6 +26922,94 @@
     "o": "W Wikipedii znajdziemy informacje, iż w 1881 zagrodnik Lorenza Ochman postawił pierwszą murowaną kapliczkę, którą przekazał pod opiekę mieszkańcom Jeżowej.",
     "src": "https://ciasna.pl/atrakcje/361/strona/1/historia-jezowej",
     "auto": 1
+   },
+   {
+    "ic": "waves",
+    "t": "Legenda o bartniku i stawie",
+    "o": "Według legendy bartnik, uciekając przed pszczołami, wskoczył do bajora i znalazł za pazuchą karasie. Wykopał więc staw, a ryby sprzedawał mieszczanom Lublińca; później obok jego zagrody założono wieś Ciasną.",
+    "kat": "legenda",
+    "src": "https://ciasna.pl/atrakcje/356/strona/1/historia-ciasnej",
+    "zr": "www"
+   },
+   {
+    "ic": "drop",
+    "t": "Karpie z 13 stawów",
+    "o": "W 1725 r. komisarze podatkowi opisali majątek Ciasna. Największy dochód dawała hodowla karpi w 13 stawach, a we wsi działały młyn, pracujący zwykle tylko zimą, i karczma.",
+    "kat": "gospodarka",
+    "src": "https://ciasna.pl/atrakcje/356/strona/1/historia-ciasnej",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Kuźnica na Plaszczoku",
+    "o": "Kuźnicę Plaszczochowską zapisano w 1715 r. jako „Ferricudina Plaszczoch”. W 1845 r. tutejsza kuźnica z dwoma piecami fryszerskimi i 13 hutnikami wyprodukowała 70 ton żelaza.",
+    "kat": "gospodarka",
+    "src": "https://ciasna.pl/atrakcje/356/strona/1/historia-ciasnej",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac von Klitzingów w Ciasnej",
+    "o": "Rodzina von Klitzing wzniosła w Ciasnej w latach 1904–1908 neoklasyczny pałac; kartusz herbowy nosi datę 1913 r. Od 1982 r. działał w nim Dom Dziecka, a w 2022 r. właścicielem została gmina Ciasna.",
+    "kat": "zabytki",
+    "src": "https://ciasna.pl/atrakcje/356/strona/1/historia-ciasnej",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Wielki Sieraków dla Mikołaja Polaka",
+    "o": "W latach 1441–1443 książę Bernard Niemodliński przekazał „Wielki Sieraków” małopolskiemu rycerzowi Mikołajowi z Hełmu, zwanemu Polakiem. Był on protoplastą rodu Różyców, który władał okolicą do drugiej połowy XVIII w.",
+    "kat": "historia",
+    "src": "https://ciasna.pl/atrakcje/357/strona/1/historia-sierakowa-slaskiego",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Neobarokowy pałac z 1905 r.",
+    "o": "Hans Kacper von Klitzing zbudował w Sierakowie Śląskim w 1905 r. murowany neobarokowy pałac. W 2014 r. zespół pałacowo-parkowy kupiła gmina Ciasna, a w latach 2022–2023 wyremontowała dach.",
+    "kat": "zabytki",
+    "src": "https://ciasna.pl/atrakcje/357/strona/1/historia-sierakowa-slaskiego",
+    "zr": "www"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Jan Respondek z Jeżowej",
+    "o": "W Jeżowej urodził się w 1817 r. Jan Babtysta Respondek, wykładowca seminarium duchownego w Poznaniu i poseł do parlamentu pruskiego.",
+    "kat": "ludzie",
+    "src": "https://ciasna.pl/atrakcje/361/strona/1/historia-jezowej",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół budowany mimo zakazu",
+    "o": "Mieszkańcy Jeżowej zaczęli budowę własnego kościoła w 1951 r., ale w 1952 r. władze jej zakazały. Pozwolenie uzyskano w 1958 r., kościół św. Jadwigi konsekrowano w 1960 r., a wieżę, na którą kiedyś nie pozwolono, dobudowano w 2008 r.",
+    "kat": "zabytki",
+    "src": "https://ciasna.pl/atrakcje/361/strona/1/historia-jezowej",
+    "zr": "www"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Diabelski Kamień",
+    "o": "Niedaleko Sierakowa, przy granicy województw, leży Diabelski Kamień w kształcie fotela. Według legendy rzucił go diabeł aż z Góry Świętej Anny, rozwścieczony wieścią o budowie kościoła św. Piotra i Pawła.",
+    "kat": "legenda",
+    "src": "https://ciasna.pl/atrakcje/362/strona/1/diabelski-kamien---pomnik-przyrody",
+    "zr": "www"
+   },
+   {
+    "ic": "cooking-pot",
+    "t": "Fajanse z Glinicy",
+    "o": "W 1771 r. w Glinicy ruszyła manufaktura fajansu założona przez hrabinę Annę Barbarę von Gaschin, pierwsza na Śląsku. Słynęła z waz z plastycznymi bukietami kwiatów, a produkcję zakończono ok. 1870 r.; część wyrobów zdobiły napisy w gwarze śląskiej.",
+    "kat": "gospodarka",
+    "src": "https://ciasna.pl/atrakcje/410/strona/1/glinica-najstarsza-miejscowosc-gminy-ciasna-mit-czy-prawda",
+    "zr": "www"
+   },
+   {
+    "ic": "scroll",
+    "t": "Glinica w rejestrze dziesięcin",
+    "o": "Pierwsza udokumentowana wzmianka o Glinicy pochodzi z rejestru dziesięcin z lat 1295–1305: „Item in Glinicza decima…”. Datę 1189 r. autorzy strony uznają za dotyczącą innej Glinicy, bliżej Barda.",
+    "kat": "historia",
+    "src": "https://ciasna.pl/atrakcje/410/strona/1/glinica-najstarsza-miejscowosc-gminy-ciasna-mit-czy-prawda",
+    "zr": "www"
    }
   ],
   "2417022": [
@@ -27605,6 +29461,70 @@
     "o": "W 1589 w Brańsku zrobił on swoim synom zapis ze swoich dóbr, na które składały się wieś i zamek Bobolice, Zdów, Ogorzelnik, Tomiszowice, Stary Folwark zwany Lgota, Niegowa oraz Niegówka, pustka, należąca do kościoła w Niegowie.",
     "src": "https://pl.wikipedia.org/wiki/Bobolice_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
     "auto": 1
+   },
+   {
+    "ic": "map-pin",
+    "t": "Niegówka i Sokolniki",
+    "o": "Najmniejszą miejscowością gminy Niegowa jest Niegówka (ok. 105,5 ha), a największą Sokolniki (ok. 1007 ha). Gmina ma 20 sołectw na obszarze 88 km².",
+    "kat": "natura",
+    "src": "https://www.niegowa.pl/ciekawostki/45",
+    "zr": "www"
+   },
+   {
+    "ic": "mountains",
+    "t": "Jaskinia Wierna – najdłuższa na Jurze",
+    "o": "Jaskinia Wierna ma 1027 m długości i jest największą jaskinią Jury Krakowsko-Częstochowskiej. Najgłębsza w gminie Piętrowa Szczelina na Mirowskiej Górze sąsiaduje z Jaskinią Kamiennego Gradu tak blisko, że między nimi możliwy jest kontakt głosowy.",
+    "kat": "natura",
+    "src": "https://www.niegowa.pl/kategorie/turystyka",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Sobieski pod namiotem",
+    "o": "W 1587 r. zamek w Bobolicach zdobył pretendent do tronu Maksymilian Habsburg, a w 1657 r. zamek zrujnowali Szwedzi. W 1683 r. Jan III Sobieski w drodze pod Wiedeń wolał nocować tu pod namiotem niż w zniszczonym zamku.",
+    "kat": "historia",
+    "src": "https://www.niegowa.pl/kategorie/zabytki_bobolic",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Strażnica na skale w Łutowcu",
+    "o": "Po XIV-wiecznej strażnicy królewskiej w Łutowcu został mur z wapienia o długości ok. 4,5 m na samotnym ostańcu wysokim na blisko 20 m. Do wnętrza dostawano się po linach i drabinach.",
+    "kat": "zabytki",
+    "src": "https://www.niegowa.pl/kategorie/zabytki_lutowca",
+    "zr": "www"
+   },
+   {
+    "ic": "scroll",
+    "t": "Murgrabia Sasin 1405",
+    "o": "Pierwsza wzmianka o zamku w Mirowie pochodzi z 1405 r., gdy jego naczelnikiem (murgrabią) był Sasin. W 1422 r. zamek kupił Piotr z Bnina i dostawił trzypiętrową wieżę.",
+    "kat": "historia",
+    "src": "https://www.niegowa.pl/kategorie/zabytki_mirowa",
+    "zr": "www"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Neandertalczycy z Jaskini Stajnia",
+    "o": "W Jaskini Stajnia koło zamku w Mirowie znaleziono zęby trzonowe trzech neandertalczyków; pierwszego odkryto w 2007 r., a dwa kolejne w następnym roku badań. To pierwsze szczątki neandertalczyka odkryte w Polsce.",
+    "kat": "historia",
+    "src": "https://www.niegowa.pl/kategorie/zabytki_mirowa",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Drzwi z baszty zamku Mirów",
+    "o": "W kościele św. Mikołaja w Niegowie na chór prowadzą kute, XVI-wieczne żelazne drzwi, które były kiedyś wejściem do baszty zamku w Mirowie. W głównym ołtarzu znajduje się gotycki obraz Matki Bożej z Dzieciątkiem z połowy XVI w.",
+    "kat": "zabytki",
+    "src": "https://www.niegowa.pl/kategorie/zabytki_niegowy",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniana rotunda",
+    "o": "Badania z 1936 r. wykazały, że pierwszy kościół w Niegowie był drewnianą rotundą otoczoną kamiennym ogrodzeniem z trzema wieżyczkami. Przy wykopaliskach odkryto ok. 20 szkieletów, a pierwszą informację o murowanym kościele św. Mikołaja zapisano w 1440 r.",
+    "kat": "historia",
+    "src": "https://www.niegowa.pl/kategorie/zabytki_niegowy",
+    "zr": "www"
    }
   ],
   "2404072": [
