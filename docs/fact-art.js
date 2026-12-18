@@ -100,7 +100,7 @@
   // ikona jednoznaczna wygrywa z treścią (kościół zostaje kościołem), ogólna ustępuje
   const WEAK = new Set(["users-three", "users", "map-pin", "stamp", "flag", "clock-counter-clockwise", "clock", "calendar-dots", "sparkle", "star", "shield", "map-trifold", "poland", "book-open", "storefront", "house", "buildings", "bank", "palette", "drop", "waves", "factory", "shovel", "bread", "scroll", "crown"]);
   // te słowa w tytule wygrywają nawet z jednoznaczną ikoną
-  const FIRST = [[/ławeczk|pomnik(?!ow)|rzeźb|popiersie/, "statue"], [/synagog|kirkut|żydows/, "synagogue"], [/cmentarz|mogi[łl]/, "cross"], [/plebiscyt|referendum/, "scroll"]];
+  const FIRST = [[/ławeczk|pomnik(?!ow)|rzeźb|popiersie/, "statue"], [/synagog|kirkut|żydows/, "synagogue"], [/cmentarz|mogi[łl]/, "cross"], [/plebiscyt|referendum/, "scroll"], [/kopalni|sztoln/, "mine"]];
   // rysunki, które można odbić w poziomie bez szkody dla treści
   const FLIP = new Set(["church", "castle", "factory", "tree", "people", "train", "water", "fish", "house", "mountain", "bird", "horse", "animal", "mine", "hammer", "bike", "town", "cross", "plane", "bridge", "car", "fireman", "statue", "tower", "wind", "vest", "bread", "palette", "plant"]);
   function scene(f, icon) {

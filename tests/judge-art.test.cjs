@@ -13,5 +13,6 @@ test('każda ikona ciekawostki ma ilustrację, a treść decyduje przy ikonach o
   for(const [ic,s] of Object.entries(Art.icons)){assert.ok(Art.scenes.includes(s),ic);assert.match(Art.html({t:'Test'},ic),/<svg viewBox/);}
   assert.equal(Art.scene({t:'Najstarszy dokument'},'church'),'church');
   assert.equal(Art.scene({t:'Legenda o diable'},'sparkle'),'magic');
+  assert.equal(Art.scene({t:'Kopalnia Guido'},'castle-turret'),'mine');
   assert.equal(Art.scene({t:'Bez ikony'},undefined),'spark');
 });
