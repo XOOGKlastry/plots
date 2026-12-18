@@ -4943,6 +4943,70 @@
     "o": "W Cisownicy (gmina Goleszów) działają zespół śpiewaczy „Beskurcyje” i kabaret „Rufijoki”.",
     "kat": "kultura",
     "src": "https://pl.wikipedia.org/wiki/Cisownica"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół wzmiankowany w 1293 r.",
+    "o": "Pierwsza wzmianka o goleszowskim kościele pochodzi z 1293 r. Był on początkowo drewniany, a murowaną świątynię z XV w. rozebrano w 1921 r.; niektóre jej fragmenty trafiły do muzeum w Cieszynie.",
+    "kat": "zabytki",
+    "src": "https://goleszow.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół bez wieży",
+    "o": "Pierwszy kościół ewangelicki w Goleszowie zbudowano w 1785 r. Był drewniany, kryty gontem i nie miał wieży ani dzwonów, bo zabraniały tego przepisy monarchii habsburskiej dotyczące świątyń protestanckich.",
+    "kat": "zabytki",
+    "src": "https://goleszow.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Plan filmowy w kościele",
+    "o": "W ewangelickim kościele w Goleszowie i na sąsiedniej plebanii z końca XVIII w. kręcono zdjęcia do filmu „Samotność we dwoje”.",
+    "kat": "kultura",
+    "src": "https://goleszow.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Epitafium rycerza Czeli",
+    "o": "W kościele w Lesznej Górnej (gmina Goleszów), wzniesionym w 1731 r. na miejscu starszej drewnianej świątyni, za ołtarzem głównym znajduje się renesansowe, XVI-wieczne epitafium rycerza Jana Czeli.",
+    "kat": "zabytki",
+    "src": "https://goleszow.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Wapno i cement wodoodporny",
+    "o": "Goleszów był wsią rolniczą, ale od dawna wypalano tu wapno, a pod koniec XIX w. powstała fabryka cementu, której wyroby, zwłaszcza cement wodoodporny, znane były w świecie.",
+    "kat": "gospodarka",
+    "src": "https://goleszow.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "stamp",
+    "t": "Średniowieczne wsie gminy",
+    "o": "Po Goleszowie i Puńcowie, wzmiankowanych w 1223 r., najstarsze zapisy z 1305 r. dotyczą Cisownicy, Dzięgielowa, Kozakowic i Lesznej. Kisielów pojawia się w 1434 r., Godziszów w 1445 r., a najpóźniej, w 1523 r., Bażanowice.",
+    "kat": "historia",
+    "src": "https://goleszow.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Leśny kościół na „Spowiedzisku”",
+    "o": "Na „Spowiedzisku” u podnóża Małej Czantorii, przy drodze z Lesznej Górnej do Nydku, w czasach prześladowań zbierali się ewangelicy. Od 1993 r. w ostatnią niedzielę czerwca odbywają się tam nabożeństwa, a w 1998 r. postawiono dwa kamienie pełniące rolę ołtarza i ambony.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/GminaGoleszow",
+    "zr": "fb"
+   },
+   {
+    "ic": "flag",
+    "t": "Pomnik na Małej Czantorii",
+    "o": "Pomnik na Małej Czantorii upamiętnia sześciu członków grupy partyzanckiej „Ustroń”, zamordowanych przez Niemców 30 listopada 1943 r., gdy zniszczono ich ziemiankę.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/GminaGoleszow",
+    "zr": "fb"
    }
   ],
   "2411033": [
@@ -11414,6 +11478,22 @@
     "o": "Około 1850 roku na życzenie Leonarda Wilskiego w Wilkowicach został wybudowany neoklasycystyczny dwór.",
     "src": "https://pl.wikipedia.org/wiki/Wilkowice_(powiat_bielski)",
     "auto": 1
+   },
+   {
+    "ic": "heart",
+    "t": "Ślub Daszyńskiego w Wilkowicach",
+    "o": "11 kwietnia 1935 r. Ignacy Daszyński i Cecylia Kempner wzięli ślub w kościele św. Michała Archanioła w Wilkowicach. W rocznicę tego wydarzenia w kwietniu 2026 r. odsłonięto w Wilkowicach tablicę pamiątkową.",
+    "kat": "ludzie",
+    "src": "https://www.facebook.com/gminawilkowice",
+    "zr": "fb"
+   },
+   {
+    "ic": "house",
+    "t": "Ostatnie lata w Bystrej",
+    "o": "Ostatnie pięć lat życia Ignacy Daszyński spędził w Bystrej (gmina Wilkowice), gdzie leczył się i rehabilitował w Domu Zdrowia, dzisiejszym Centrum Pulmonologii i Torakochirurgii. Zmarł w Bystrej 31 października 1936 r.",
+    "kat": "ludzie",
+    "src": "https://www.facebook.com/gminawilkowice",
+    "zr": "fb"
    }
   ],
   "2406082": [
@@ -12184,6 +12264,14 @@
     "o": "Położony na malowniczym wzniesieniu w centrum wsi, stanowi cenny element regionalnego Szlaku Architektury Drewnianej. Główny korpus świątyni wzniesiono w 1731 roku w stylu barokowym.",
     "src": "https://opencaching.pl/viewcache.php?wp=OPA7A5",
     "auto": 2
+   },
+   {
+    "ic": "users-three",
+    "t": "Najstarsze KGW w powiecie",
+    "o": "Koło Gospodyń Wiejskich w Pogwizdowie (gmina Hażlach), najstarsze KGW w powiecie cieszyńskim, obchodziło w czerwcu 2025 r. 80-lecie. Należy do niego ponad 100 osób.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/UrzadGminyHazlach",
+    "zr": "fb"
    }
   ],
   "2411011": [
@@ -14224,6 +14312,70 @@
      "c": "Kromołów",
      "w": 1
     }
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto od 1 lipca 1915 r.",
+    "o": "Zawiercie otrzymało prawa miejskie 1 lipca 1915 r. Wcześniej, w czasie I wojny światowej, ponad 30-tysięczna osada fabryczna miała okazały dworzec i liczne fabryki, ale nie miała praw miejskich.",
+    "kat": "historia",
+    "src": "https://www.zawiercie.eu/kategorie/historia-i-polozenie",
+    "zr": "www"
+   },
+   {
+    "ic": "train",
+    "t": "Dworzec z 1914 r.",
+    "o": "Po pierwszym pociągu z 1847 r. ruch dwutorowy na linii z Koluszek do Ząbkowic uruchomiono w 1881 r. Stację i dworzec II klasy otwarto w 1890 r., a obecny dworzec w Zawierciu oddano do użytku w kwietniu 1914 r.",
+    "kat": "transport",
+    "src": "https://www.zawiercie.eu/kategorie/historia-i-polozenie",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Przędzalnia z 1833 r.",
+    "o": "Kolej skłoniła berlińskich przemysłowców Ginsbergów do kupna przędzalni bawełny działającej w Zawierciu od 1833 r. W 1875 r. Carl Brauss uruchomił tu fabrykę sztucznej wełny.",
+    "kat": "gospodarka",
+    "src": "https://www.zawiercie.eu/kategorie/historia-i-polozenie",
+    "zr": "www"
+   },
+   {
+    "ic": "buildings",
+    "t": "Osiedle budowane 30 lat",
+    "o": "Robotnicze osiedle TAZ w Zawierciu budowano w latach 1880–1910 w czterech etapach. W ostatnim powstały Resursa Obywatelska, Dom Ludowy, Łaźnia Miejska, szkoła TAZ i ratusz.",
+    "kat": "zabytki",
+    "src": "https://www.zawiercie.eu/kategorie/zabytkowe-osiedle-taz",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "„Pałacyk” dyrektora TAZ",
+    "o": "W 1901 r. na osiedlu TAZ oddano do użytku willę dyrektora generalnego Towarzystwa Akcyjnego Zawiercie, zwaną „Pałacykiem”.",
+    "kat": "zabytki",
+    "src": "https://www.zawiercie.eu/kategorie/zabytkowe-osiedle-taz",
+    "zr": "www"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Szkoła z kinematografem",
+    "o": "Szkołę TAZ w Zawierciu oddano młodzieży w 1907 r. Miała 22 sale lekcyjne, centralne ogrzewanie, oświetlenie elektryczne, kanalizację, wodociąg, telefon, dzwonek elektryczny i kinematograf.",
+    "kat": "zabytki",
+    "src": "https://www.zawiercie.eu/kategorie/zabytkowe-osiedle-taz",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Zbór z 1899 r. i kościół z 1903 r.",
+    "o": "W sąsiedztwie osiedla TAZ w Zawierciu stanęły zbór ewangelicko-augsburski z 1899 r., w którym dziś mieści się Dom Rzemiosła, oraz neogotycki kościół św. Piotra i Pawła z 1903 r.",
+    "kat": "zabytki",
+    "src": "https://www.zawiercie.eu/kategorie/zabytkowe-osiedle-taz",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Powiat zawierciański w 1927 r.",
+    "o": "Utworzenie powiatu zawierciańskiego w 1927 r. ożywiło życie kulturalne miasta, m.in. dzięki chórowi Towarzystwa Śpiewaczego „Lira”.",
+    "kat": "historia",
+    "src": "https://www.zawiercie.eu/kategorie/historia-i-polozenie",
+    "zr": "www"
    }
   ],
   "2403122": [
@@ -22031,6 +22183,54 @@
      "c": "Zawisna",
      "w": 1
     }
+   },
+   {
+    "ic": "users",
+    "t": "Tkacze z Gór Orlickich",
+    "o": "W 1818 r. Kamienicę Polską wraz z folwarkiem Klepaczka sprzedano kolonistom przybyłym głównie z północnych Czech i ze Śląska, wśród których przeważali tkacze z Gór Orlickich.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/profile.php?id=61595651398199",
+    "zr": "fb"
+   },
+   {
+    "ic": "trend-up",
+    "t": "Z 590 do 1553 mieszkańców",
+    "o": "W 1827 r. w Kamienicy Polskiej mieszkało 590 osób, a dwadzieścia lat później już 1553.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/profile.php?id=61595651398199",
+    "zr": "fb"
+   },
+   {
+    "ic": "storefront",
+    "t": "Ponad 160 mistrzów tkackich",
+    "o": "W 1830 r. cech w Kamienicy Polskiej zrzeszał ponad 160 mistrzów tkackich, a w 1844 r. działało tu około 316 warsztatów produkujących głównie płótna i tkaniny.",
+    "kat": "gospodarka",
+    "src": "https://www.facebook.com/profile.php?id=61595651398199",
+    "zr": "fb"
+   },
+   {
+    "ic": "book-open",
+    "t": "Czeski i niemiecki w szkole",
+    "o": "Dokumentację cechu tkackiego w Kamienicy Polskiej przez dziesięciolecia prowadzono po niemiecku, a w szkole uczono także po czesku i niemiecku. W miejscowej mowie pojawiły się słowa pochodzenia czeskiego i niemieckiego.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/profile.php?id=61595651398199",
+    "zr": "fb"
+   },
+   {
+    "ic": "shovel",
+    "t": "Kopalnia rządowa i kopalnia Zissa",
+    "o": "W 1836 r. w Kamienicy Polskiej działała rządowa kopalnia rud żelaza, w której pracowali sztygar i około 30 górników. W latach 70. XIX w. kolejną kopalnię uruchomił przedsiębiorca Napoleon Ziss z Praszki.",
+    "kat": "gospodarka",
+    "src": "https://www.facebook.com/profile.php?id=61595651398199",
+    "zr": "fb"
+   },
+   {
+    "ic": "bank",
+    "t": "Maszyny tkackie w muzeum",
+    "o": "Muzeum Regionalne w Kamienicy Polskiej przechowuje maszyny i przybory włókiennicze z połowy XIX w. oraz ponad 150 eksponatów i około 100 zdjęć związanych z pracownikami kopalń rud żelaza.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/profile.php?id=61595651398199",
+    "zr": "fb"
    }
   ],
   "2465011": [
@@ -23053,6 +23253,46 @@
     "o": "W 1779 r. rozpoczęła w Łaziskach Dolnych pracę kopalnia „Szczęście Henryka” (Heinrichsglück), zapoczątkowując wydobycie węgla kamiennego na terenie dzisiejszego miasta.",
     "src": "https://pl.wikipedia.org/wiki/%C5%81aziska_Dolne",
     "auto": 1
+   },
+   {
+    "ic": "shield",
+    "t": "Herb po huraganie",
+    "o": "Herb Łazisk Górnych przedstawia czarną, trójkonarową, odciętą gałąź z siedmioma złotymi liśćmi lipy na błękitnym polu. Nawiązuje do huraganu, który nawiedził okolicę w 1738 r.",
+    "kat": "historia",
+    "src": "https://www.laziska.pl/miasto/historia-miasta/symbole-miasta",
+    "zr": "www"
+   },
+   {
+    "ic": "stamp",
+    "t": "Pięć naczyń szklanych na pieczęci",
+    "o": "Na początku XIX w. na pieczęci gminy Łaziska Górne pojawiło się nowe godło: pięć naczyń szklanych, zapewne na pamiątkę działającej tu huty szkła. Tej pieczęci używano do połowy XIX w.",
+    "kat": "historia",
+    "src": "https://www.laziska.pl/miasto/historia-miasta/symbole-miasta",
+    "zr": "www"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Hejnał z wieży ratusza",
+    "o": "Hejnał Łazisk Górnych, oparty na ludowej melodii z okolic Rybnika, wykonano po raz pierwszy 29 maja 1987 r. podczas obchodów 700-lecia miejscowości. Od 2004 r. znów rozbrzmiewa codziennie w południe z wieży ratusza.",
+    "kat": "kultura",
+    "src": "https://www.laziska.pl/miasto/historia-miasta/symbole-miasta",
+    "zr": "www"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Wilimowski w łaziskim klubie",
+    "o": "W barwach łaziskiego klubu piłkarskiego występował Ernest Wilimowski, legendarny piłkarz Ruchu Chorzów i reprezentacji Polski.",
+    "kat": "sport",
+    "src": "https://www.laziska.pl/miasto/kultura-i-sport/dzieje-laziskiego-sportu",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Huta szkła książąt pszczyńskich",
+    "o": "Huta szkła działała w Łaziskach od końca XVII w. i należała do książąt pszczyńskich. Przez wiele dziesięcioleci dzierżawiła ją rodzina Mendeckich, na zmianę z Rygulskimi, a jej obsługa była częścią pańszczyzny miejscowych chłopów.",
+    "kat": "gospodarka",
+    "src": "https://www.laziska.pl/miasto/historia-miasta/symbole-miasta",
+    "zr": "www"
    }
   ],
   "2411072": [
@@ -23186,6 +23426,62 @@
     "o": "Pawłów znajduje się na skraju gminy Pietrowice Wielkie, wzmiankowana już około 1300 roku.",
     "src": "https://www.pietrowicewielkie.com.pl/pl/site/index/4-nasza-gmina/393-solectwa/401-pawlow.html",
     "auto": 1
+   },
+   {
+    "ic": "shield",
+    "t": "Koniczynka trzech kultur",
+    "o": "Obecny herb gminy Pietrowice Wielkie, złota trzylistna koniczynka na niebieskiej tarczy, uchwalono jednogłośnie 10 listopada 1999 r. Każdy listek w kształcie serca symbolizuje jedną z trzech kultur: polską, niemiecką i morawską.",
+    "kat": "historia",
+    "src": "https://www.pietrowicewielkie.com.pl/pl/site/index/4-nasza-gmina/486-herb-gminy.html",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Pierwszy herb z proporczyka OSP",
+    "o": "Pierwszy herb gminy Pietrowice Wielkie Rada Gminy uchwaliła we wrześniu 1990 r., wzorując go na proporczyku OSP wydanym na 100-lecie straży. Przedstawiał pług z kłosami, błękitną wstęgę rzeki Cyny i nożyce, symbol dawnego krawiectwa.",
+    "kat": "historia",
+    "src": "https://www.pietrowicewielkie.com.pl/pl/site/index/4-nasza-gmina/486-herb-gminy.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z gotyckimi przęsłami",
+    "o": "Kościół w Pietrowicach Wielkich zbudowano w XVI w., a rozbudowano w 1822 i 1935 r. Z pierwotnej gotyckiej świątyni zachowały się od zachodu trzy przęsła, a wieżę wzniesiono w 1822 r.",
+    "kat": "zabytki",
+    "src": "https://www.pietrowicewielkie.com.pl/pl/site/index/5-dla-turysty/48-zabytki/202-koscioly-i-kapliczki.html",
+    "zr": "www"
+   },
+   {
+    "ic": "drop",
+    "t": "Źródełko przy Świętym Krzyżu",
+    "o": "W 1899 r. przy pątniczym kościółku św. Krzyża w Pietrowicach Wielkich wzniesiono neogotycką kapliczkę ze źródlanym ujęciem wody. Miejscowi wierzą, że ta woda w połączeniu z modlitwą działa jak lekarstwo.",
+    "kat": "legenda",
+    "src": "https://www.pietrowicewielkie.com.pl/pl/site/index/5-dla-turysty/48-zabytki/501-kosciolek-pw--sw--krzyza.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościółek na dnie jaru",
+    "o": "Drewniany kościółek św. Krzyża stoi na skraju Pietrowic Wielkich, przy drodze do Gródczanek, na dnie jaru. Wzniesiono go w 1667 r., a do obecnych kształtów poszerzono w połowie XVIII w. Słynie z barokowego malowidła ukrzyżowania z początku XVIII w.",
+    "kat": "zabytki",
+    "src": "https://www.pietrowicewielkie.com.pl/pl/site/index/5-dla-turysty/48-zabytki/501-kosciolek-pw--sw--krzyza.html",
+    "zr": "www"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Hrabina ze złotymi palcami",
+    "o": "Według podania zła hrabina z pałacu w Krowiarkach wolała utrzymywać dwieście psów niż pruskich żołnierzy. Po śmierci miała ukazywać się nocą na białym koniu, a poznawano ją po złotych protezach dwóch odstrzelonych palców.",
+    "kat": "legenda",
+    "src": "https://www.pietrowicewielkie.com.pl/pl/site/index/5-dla-turysty/48-zabytki/500-palac-w-krowiarkach.html",
+    "zr": "www"
+   },
+   {
+    "ic": "shovel",
+    "t": "Dwadzieścia stanowisk archeologicznych",
+    "o": "Przed II wojną światową w Pietrowicach Wielkich znano 20 stanowisk archeologicznych, do których odkrycia przyczynił się dr Breitkopf. Znaleziono tam m.in. wiele kamiennych siekier i glinianych naczyń.",
+    "kat": "historia",
+    "src": "https://www.pietrowicewielkie.com.pl/pl/site/index/4-nasza-gmina/34-historia.html",
+    "zr": "www"
    }
   ],
   "2405021": [
@@ -25015,6 +25311,54 @@
     "o": "W Czernichowie urodził się Stefan Górnisiewicz, podpułkownik piechoty Wojska Polskiego i kawaler Orderu Virtuti Militari.",
     "kat": "ludzie",
     "src": "https://pl.wikipedia.org/wiki/Czernichów_(województwo_śląskie)#Urodzeni_w_Czernichowie"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zbójnicki zamek Wołek",
+    "o": "Na górze Bukowiec koło Wołka stał drewniany zamek Wołek na kamiennych fundamentach, otoczony murem, wałem i fosą z wodą. Z niego i z innych zamków ród Skrzyńskich dokonywał łupieżczych napadów, aż z rozkazu Kazimierza Jagiellończyka zamek zdobyto i zburzono.",
+    "kat": "historia",
+    "src": "https://www.czernichow.com.pl/historia-gminy/",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Dar dla Komorowskiego",
+    "o": "Kazimierz Jagiellończyk wykupił Księstwo Oświęcimskie w 1457 r., a Żywiecczyznę w 1465 r. W 1467 r. przekazał Żywiecczyznę w darze Piotrowi Komorowskiemu herbu Korczak.",
+    "kat": "historia",
+    "src": "https://www.czernichow.com.pl/historia-gminy/",
+    "zr": "www"
+   },
+   {
+    "ic": "scroll",
+    "t": "Kolejni właściciele Żywiecczyzny",
+    "o": "Czernichów, Tresna i Międzybrodzie Żywieckie należały kolejno do Komorowskich (1467–1624), królewskiej rodziny Wazów (1624–1676), Wielopolskich (1676–1838) i Habsburgów (1838–1945).",
+    "kat": "historia",
+    "src": "https://www.czernichow.com.pl/historia-gminy/",
+    "zr": "www"
+   },
+   {
+    "ic": "lightning",
+    "t": "Elektrownia w środku góry",
+    "o": "Elektrownię szczytowo-pompową Porąbka-Żar, której turbiny mieszczą się w wydrążonym wnętrzu Góry Żar, oddano do eksploatacji 31 grudnia 1979 r. Do środka prowadzi sztolnia zaczynająca się u podnóża zachodniego stoku.",
+    "kat": "gospodarka",
+    "src": "https://www.czernichow.com.pl/atrakcje/art-pge-energia-odnawialna-sa-oddzial-zew-porabkazar-w-miedzybrodziu-bialskim,36",
+    "zr": "www"
+   },
+   {
+    "ic": "train",
+    "t": "115 osób w wagoniku",
+    "o": "Żółte wagoniki kolei linowo-terenowej na Żar, wcześniej jeżdżące na zakopiańską Gubałówkę, mieszczą jednorazowo do 115 osób i mogą wywieźć na górę 1100 osób na godzinę.",
+    "kat": "transport",
+    "src": "https://www.czernichow.com.pl/atrakcje/art-kolej-linowoterenowa-na-gorze-zar,69",
+    "zr": "www"
+   },
+   {
+    "ic": "binoculars",
+    "t": "Tatry i szyby kopalń z Żaru",
+    "o": "Przy bardzo dobrej widoczności z Góry Żar (761 m n.p.m.) widać na południowym wschodzie zarysy Tatr, a na północy szyby śląskich kopalń węgla.",
+    "kat": "natura",
+    "src": "https://www.czernichow.com.pl/atrakcje/art-gora-zar,35",
+    "zr": "www"
    }
   ],
   "2417132": [
@@ -25271,6 +25615,30 @@
     "o": "Sama wieś Strumień wzmiankowana została po raz pierwszy w 1407 jako Swarczenwassir.",
     "src": "https://pl.wikipedia.org/wiki/Strumie%C5%84_(miasto)",
     "auto": 1
+   },
+   {
+    "ic": "fire-truck",
+    "t": "150 lat OSP Strumień",
+    "o": "Ochotnicza Straż Pożarna w Strumieniu działa od 1876 r.; w 2026 r. obchodziła 150-lecie.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/gminastrumien",
+    "zr": "fb"
+   },
+   {
+    "ic": "users-three",
+    "t": "100 lat Macierzy w Strumieniu",
+    "o": "Koło Macierzy Ziemi Cieszyńskiej w Strumieniu działa od 1926 r. W październiku 2026 r. świętowało 100-lecie pod hasłem „100-lecie Macierzy Ziemi Cieszyńskiej w Strumieniu 1926-2026”.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/gminastrumien",
+    "zr": "fb"
+   },
+   {
+    "ic": "book-open",
+    "t": "Biblioteka w Drogomyślu od 1954 r.",
+    "o": "Biblioteka w Drogomyślu (gmina Strumień) działa nieprzerwanie od 1954 r.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/gminastrumien",
+    "zr": "fb"
    }
   ],
   "2415041": [
@@ -25680,6 +26048,70 @@
     "o": "Zamek ten został zbudowany na miejscu grodu z XIVw., później został zniszczony orzez Szwedów. Opuszczony w 1810, popadł w ruinę. Zniszczenia dopełnili hitlerowcy w latach 1940-1941.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP0493",
     "auto": 2
+   },
+   {
+    "ic": "stamp",
+    "t": "Świętopietrze z 1346 r.",
+    "o": "Pierwsze historyczne zapiski o Ogrodzieńcu pochodzą z 1346 r. i mówią, że pleban tutejszego kościoła płacił rocznie 2 skojce świętopietrza. Parafia należała wtedy do dekanatu lelowskiego.",
+    "kat": "historia",
+    "src": "https://www.ogrodzieniec.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "coins",
+    "t": "Sprzedaż za 8000 florenów",
+    "o": "Zadłużony Baltazar Włodko sprzedał w 1470 r. zamek i miasto Ogrodzieniec bogatym mieszczanom krakowskim Abramowi i Piotrowi Salomonowiczom za 8000 florenów węgierskich w złocie.",
+    "kat": "historia",
+    "src": "https://www.ogrodzieniec.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Rezydencja na wzór Wawelu",
+    "o": "W 1523 r. Ogrodzieniec kupił Jan Boner, jeden z najbogatszych ludzi w Polsce, bankier króla Zygmunta. Przebudowa zamku trwała do 1545 r. i zamieniła skromną warownię Włodków w reprezentacyjną rezydencję zdobioną na wzór Wawelu.",
+    "kat": "zabytki",
+    "src": "https://www.ogrodzieniec.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Wygnanie za zniewagę króla",
+    "o": "W 1366 r. dziedzic Ogrodzieńca Włodko musiał za zniewagę króla Kazimierza Wielkiego opuścić Polskę i udać się na pokutną wyprawę do Ziemi Świętej. Pod jego nieobecność dobrami zarządzał syn Piotr, który wzniósł na skałach murowaną warownię.",
+    "kat": "historia",
+    "src": "https://www.ogrodzieniec.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "flame",
+    "t": "Szwedzi pod Ogrodzieńcem",
+    "o": "Późną jesienią 1655 r. Szwedzi zajęli i spalili Ogrodzieniec, a zamek bombardowali z przysiółka Draksa. Pod koniec roku zamek odbił dziedzic Dankowa Warszycki, lecz zniszczeń zamek już nigdy nie odbudował. W 1702 r. Szwedzi ponownie spalili miasto.",
+    "kat": "historia",
+    "src": "https://www.ogrodzieniec.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "stamp",
+    "t": "Pieczęć z 1718 r.",
+    "o": "Do 1940 r. zachowała się pieczęć Ogrodzieńca z herbem z 1718 r. o średnicy około 2,5 cm z napisem określającym ją jako pieczęć miasta Ogrodzieniec.",
+    "kat": "historia",
+    "src": "https://www.ogrodzieniec.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Prawa miejskie odzyskane w 1973 r.",
+    "o": "Ogrodzieniec odzyskał prawa miejskie 1 stycznia 1973 r., po tym jak utracił je w 1864 r. za czasów carskich.",
+    "kat": "historia",
+    "src": "https://www.ogrodzieniec.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół Przemienienia Pańskiego",
+    "o": "W Ogrodzieńcu stoi kościół pw. Przemienienia Pańskiego z 1787 r.",
+    "kat": "zabytki",
+    "src": "https://www.ogrodzieniec.pl/kategorie/atrakcje_turystyczne",
+    "zr": "www"
    }
   ],
   "2405063": [
@@ -27340,6 +27772,46 @@
     "o": "Na początku Wąsosza, od strony Wygody, przed rokiem 1863 osiedlił się pierwszy młynarz - Karol Jończyk.",
     "src": "https://www.konopiska.pl/download?hash=cef850e83f433478d3119235c99d42234a2bcffd",
     "auto": 1
+   },
+   {
+    "ic": "church",
+    "t": "Od modrzewiowego do neogotyckiego",
+    "o": "Pierwszy, modrzewiowy kościół w Konopiskach zbudowano staraniem prowincjała paulinów o. Walentego Kowalskiego w 1615 r. i konsekrowano w 1623 r., a parafię erygowano w 1763 r. Na jego miejscu stanął obecny murowany kościół neogotycki, konsekrowany 4 czerwca 1914 r.",
+    "kat": "zabytki",
+    "src": "https://www.konopiska.pl/strefa-relaksu/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "„Tobruki” z 1944 r.",
+    "o": "Jesienią 1944 r. Niemcy budowali przez gminę Konopiska linię umocnień z okopami i betonowymi bunkrami, której nigdy nie wykorzystali. W lesie na zachód od Konopisk zachowało się kilka schronów strzeleckich typu Ringstand 58c, zwanych „Tobrukami”.",
+    "kat": "historia",
+    "src": "https://www.konopiska.pl/strefa-relaksu/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół zarejestrowany jako bukaciarnia",
+    "o": "Budynek kościoła w Rększowicach (gmina Konopiska) zarejestrowano dla zmylenia władz jako bukaciarnię, czyli pomieszczenie do hodowli cieląt. Pierwszą mszę odprawiono tam w grudniu 1979 r.",
+    "kat": "historia",
+    "src": "https://www.konopiska.pl/strefa-relaksu/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kapliczka za powrót z wojny",
+    "o": "Kapliczkę w Walaszczkach (gmina Konopiska) zbudowali na początku XX w. dwaj mieszkańcy powołani do armii rosyjskiej na wojnę z Japonią, w podzięce za szczęśliwy powrót. Umieścili w niej obrazek z Jasnej Góry.",
+    "kat": "zabytki",
+    "src": "https://www.konopiska.pl/strefa-relaksu/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kapliczka św. Jana Chrzciciela",
+    "o": "Najstarszym zabytkiem gminy Konopiska jest murowana kapliczka św. Jana Chrzciciela w centrum Konopisk, zbudowana w 1782 r. Wewnątrz są dwie barokowe figury aniołów z pierwszej połowy XVII w.",
+    "kat": "zabytki",
+    "src": "https://www.konopiska.pl/strefa-relaksu/zabytki",
+    "zr": "www"
    }
   ],
   "2402072": [
@@ -27475,6 +27947,38 @@
     "o": "Niedaleko od amfiteatru znajduje się stara leśniczówka z 1884 roku zaprojektowana przez słynnego bialskiego architekta Emanuela Rosta. Był to jeden z najpiękniejszych budynków Bielska-Białej.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP2474",
     "auto": 2
+   },
+   {
+    "ic": "fire-truck",
+    "t": "135 lat OSP Kozy",
+    "o": "OSP Kozy, najstarsze stowarzyszenie w gminie, obchodziło w 2025 r. jubileusz 135-lecia, czyli działa od około 1890 r.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/UrzadGminyKozy",
+    "zr": "fb"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "700-lecie Kóz w 2025 r.",
+    "o": "W 2025 r. Kozy świętowały jubileusz 700-lecia miejscowości, połączony z Dniami Kóz i Świętem Powiatu Bielskiego.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/UrzadGminyKozy",
+    "zr": "fb"
+   },
+   {
+    "ic": "mountains",
+    "t": "Najpiękniejsze warstwy lgockie",
+    "o": "W nieczynnym kamieniołomie piaskowca w Kozach znajduje się najpiękniejsze w całych Karpatach odsłonięcie warstw lgockich fliszu karpackiego, a odsłonięte skały mają około 100 mln lat.",
+    "kat": "natura",
+    "src": "https://kozy.pl/atrakcje-kamieniolomu.html",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "„Dom pod zegarem”",
+    "o": "Zabytkowy „Dom pod zegarem” przy ul. Szkolnej w Kozach, którego powstanie datuje się na XVIII w., był dworskim budynkiem administracyjnym, gdzie mieszkali zarządca i karbowi. Należał do dawnego zaplecza gospodarczego Pałacu Czeczów.",
+    "kat": "zabytki",
+    "src": "https://kozy.pl/poprawa-wizerunku-zabytkowego-budynku-w-centrum-koz.html",
+    "zr": "www"
    }
   ],
   "1016053": [
