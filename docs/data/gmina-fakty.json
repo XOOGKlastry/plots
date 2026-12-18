@@ -19670,17 +19670,146 @@
    },
    {
     "ic": "house",
-    "t": "Słotwina: folwark (1715)",
-    "o": "W 1715 r. folwark ten został poszerzony o Pietrzykowice, Słotwinę, Ostre, Starą Leśną i Nową Leśną.",
+    "t": "Klucz lipowski liczył 91 gospodarstw",
+    "o": "W 1715 r. folwark w Lipowej powiększono o Pietrzykowice, Słotwinę, Ostre, Starą Leśną i Nową Leśną. Klucz lipowski liczył wówczas 91 gospodarstw, czyli około 400 mieszkańców.",
+    "kat": "historia",
     "src": "https://lipowa.pl/historia/",
-    "auto": 1
+    "zr": "www"
    },
    {
-    "ic": "first-aid",
-    "t": "Zaraza (1655)",
+    "ic": "house",
+    "t": "Folwark w Leśnej z 1655 roku",
     "o": "W roku 1655 cześnik krakowski i zarazem starosta żywiecki Marcin Piegłowski zbudował folwark na gruncie chłopa Urbana Pawlusa.",
     "src": "https://pl.wikipedia.org/wiki/Le%C5%9Bna_(powiat_%C5%BCywiecki)",
-    "auto": 1
+    "kat": "historia"
+   },
+   {
+    "ic": "tree",
+    "t": "Pięć liści dla pięciu sołectw",
+    "o": "Pięć liści złotej lipy w herbie symbolizuje pięć sołectw tworzących gminę obok samej Lipowej. Drzewo zastąpiło płonące serce z dawnych pieczęci Lipowej, a towarzyszące mu dwa gołębie zachowano.",
+    "kat": "historia",
+    "src": "https://lipowa.pl/herb/",
+    "zr": "www"
+   },
+   {
+    "ic": "stamp",
+    "t": "Kometa i zamek na wiejskich pieczęciach",
+    "o": "Na pieczęci Słotwiny znanej z lat 1839–1884 widniał zagadkowy znak interpretowany przez historyka Włodzimierza Budkę jako kometa. Pieczęć Ostrego przedstawiała natomiast ruiny zamku na wysokim wzgórzu.",
+    "kat": "historia",
+    "src": "https://lipowa.pl/herb/",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Za obronę Żywca bez pańszczyzny",
+    "o": "Mikołaj Jasek z Lipowej, pełniący funkcję wojewody wałaskiego, zasłużył się w obronie Żywca przed Szwedami. Król Jan Kazimierz nagrodził go zwolnieniem z pańszczyzny.",
+    "kat": "ludzie",
+    "src": "https://lipowa.pl/historia/",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Pięćdziesięcioosobowa kompania Klimczaka",
+    "o": "Pochodzący z Lipowej zbójnicki herszt Mateusz Klimczak dowodził kompanią liczącą 50 osób, która napadała m.in. na Kęty i dwór w Palczowicach. Został stracony w czerwcu 1697 r. na krakowskich Krzemionkach.",
+    "kat": "historia",
+    "src": "https://lipowa.pl/historia/",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Ruda dla huty w Węgierskiej Górce",
+    "o": "W XIX wieku w rejonie Lipowej, Słotwiny i góry Palenicy eksploatowano skały zawierające żelazo. Rudę z Lipowej przewożono przez Ostre i Radziechowy do huty w Węgierskiej Górce.",
+    "kat": "gospodarka",
+    "src": "https://lipowa.pl/historia/",
+    "zr": "www"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Sery szwajcarskie z Lipowej i Słotwiny",
+    "o": "W XIX wieku Lipowa i Słotwina, obok Dankowic, były ośrodkami prowadzonej na dużą skalę produkcji sera szwajcarskiego.",
+    "kat": "gospodarka",
+    "src": "https://lipowa.pl/historia/",
+    "zr": "www"
+   },
+   {
+    "ic": "palette",
+    "t": "Tryptyk starszy od murowanej świątyni",
+    "o": "W kościele św. Bartłomieja w Lipowej zachował się Tryptyk Świętej Rodziny z około 1540 r., pochodzący z wcześniejszego drewnianego kościoła. Umieszczono go nad wejściem do zakrystii.",
+    "kat": "zabytki",
+    "src": "https://lipowa.pl/zabytki/",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Ołtarz z Lipowej trafił do Słotwiny",
+    "o": "Kaplica Matki Bożej Anielskiej w Słotwinie powstała w 1900 r. z wykorzystaniem cegieł pozostałych po dawnym kościele św. Bartłomieja w Lipowej. Do kaplicy przeniesiono również ołtarz ze starej lipowskiej świątyni.",
+    "kat": "zabytki",
+    "src": "https://lipowa.pl/zabytki/",
+    "zr": "www"
+   },
+   {
+    "ic": "bell",
+    "t": "Dzwonek przetrwał pod ziemią",
+    "o": "Dzwonek w Siennej zakupiono w 1915 r. dla upamiętnienia poległych w I wojnie światowej, a pierwszą drewnianą dzwonnicę zbudowano w 1926 r. Podczas II wojny światowej mieszkańcy zakopali dzwonek, chroniąc go przed niemiecką konfiskatą.",
+    "kat": "zabytki",
+    "src": "https://lipowa.pl/odnowiona-dzwonnica-w-siennej-2/",
+    "zr": "www"
+   },
+   {
+    "ic": "palette",
+    "t": "Tutaj zaczął się Szlak Beskidzkich Murali",
+    "o": "Pierwszy mural szlaku powstał w 2019 r. w Lipowej: Maciej „Kamer” Szymonowicz namalował górala oglądającego przez lupę śliwkę żniwkę. W gminie do szlaku należą też „Makatka” w Siennej z 2020 r. i „Lipka” w Twardorzeczce.",
+    "kat": "kultura",
+    "src": "https://lipowa.pl/szlak-beskidzkich-murali-2/",
+    "zr": "www"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Nowy rok z Dziadami Leśnymi",
+    "o": "W Leśnej 1 stycznia odbywa się widowisko kolędnicze Noworoczne Dziady Leśne. Podtrzymuje ono regionalną tradycję noworocznych przebierańców.",
+    "kat": "kultura",
+    "src": "https://lipowa.pl/lesna/",
+    "zr": "www"
+   },
+   {
+    "ic": "music-notes",
+    "t": "Grand Prix dla Lipowian",
+    "o": "Regionalny Zespół Pieśni i Tańca „Lipowianie” zdobył Grand Prix w kategorii zespołów podczas 41. Ogólnopolskiego Konkursu Tradycyjnego Tańca Ludowego. Konkurs odbył się 11–12 października 2025 r. w Rzeszowie.",
+    "kat": "kultura",
+    "src": "https://lipowa.pl/sukces-lipowian-na-ogolnopolskim-konkursie-tradycyjnego-tanca-ludowego/",
+    "zr": "www"
+   },
+   {
+    "ic": "bicycle",
+    "t": "152 metry pumptracku w Twardorzeczce",
+    "o": "Przy Centrum Aktywności Społecznej w Twardorzeczce znajduje się pumptrack o długości 152 m, oddany do użytku w 2022 r. Towarzyszy mu mniejszy, 40-metrowy tor dla dzieci.",
+    "kat": "sport",
+    "src": "https://lipowa.pl/twardorzeczka/",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Partnerstwo z Iwkową od 2015 roku",
+    "o": "8 sierpnia 2015 r. Lipowa podpisała umowę partnerską z małopolską gminą Iwkowa w powiecie brzeskim. Porozumienie obejmuje m.in. kulturę, oświatę, sport, turystykę i ochronę środowiska.",
+    "kat": "kultura",
+    "src": "https://lipowa.pl/gminy-partnerskie-w-polsce/",
+    "zr": "www"
+   },
+   {
+    "ic": "fire-truck",
+    "t": "Strażacy z Siennej od 1921 roku",
+    "o": "Ochotnicza Straż Pożarna w Siennej powstała w 1921 r. Jej 105-lecie obchodzono 25 lipca 2026 r. na placu 400-lecia Wsi Sienna.",
+    "kat": "historia",
+    "src": "https://lipowa.pl/105-lat-ochotniczej-strazy-pozarnej-w-siennej/",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "218 relikwii w Leśnej",
+    "o": "Kościół św. Michała Archanioła w Leśnej mieści 218 relikwii świętych i błogosławionych.",
+    "kat": "zabytki",
+    "src": "https://lipowa.pl/lesna/",
+    "zr": "www"
    }
   ],
   "2413092": [
