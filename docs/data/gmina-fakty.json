@@ -4350,6 +4350,78 @@
     "o": "Fabryka papieru i celulozy w Kaletach Fabryka celulozy powstała w 1884 roku. By zwiększyć jej rentowność postanowiono produkowany surowiec przetwarzać na miejscu.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8G8R",
     "auto": 2
+   },
+   {
+    "ic": "factory",
+    "t": "Kuźnica w Jędrysku",
+    "o": "W 1505 r. rozpalono palenisko w kuźnicy jędryskowskiej. Okolica Jędryska, Kuczowa, Drutarni i Zielonej była wtedy małym centrum hutnictwa opartego na węglu drzewnym.",
+    "kat": "gospodarka",
+    "src": "https://kalety.pl/Historia-27-3.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Polichromia z 1693 r.",
+    "o": "W drugiej połowie XVII w. w Bruśku wzniesiono kościół św. Jana Chrzciciela. Jego wnętrze pokrywała szablonowa polichromia sygnowana przez Wawrzyńca Grochowskiego w 1693 r.",
+    "kat": "zabytki",
+    "src": "https://kalety.pl/Historia-27-3.html",
+    "zr": "www"
+   },
+   {
+    "ic": "stamp",
+    "t": "Pierwsza nazwa Kalyta",
+    "o": "W 1783 r. w źródłach po raz pierwszy pojawia się nazwa Kalyta, czyli dzisiejsze Kalety. Była to najzasobniejsza kolonia gminy Kuczów, z wysokim piecem dającym rocznie 9450 cetnarów surówki żelaza.",
+    "kat": "historia",
+    "src": "https://kalety.pl/Historia-27-3.html",
+    "zr": "www"
+   },
+   {
+    "ic": "flame",
+    "t": "Pierwszy koks na Górnym Śląsku",
+    "o": "Według historii miasta czeski kuźnik Jan Koulhaas w 1789 r. jako pierwszy na Górnym Śląsku skoksował węgiel, co zmieniło technologię wytopu żelaza.",
+    "kat": "gospodarka",
+    "src": "https://kalety.pl/Historia-27-3.html",
+    "zr": "www"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Szkoła w Drutarni",
+    "o": "W 1895 r. w Drutarni otwarto jednoklasową katolicką szkołę ludową, w której uczono po polsku. Pierwszy nauczyciel, Teodor Radlik z Tworoga, miał w pierwszym roku 75 uczniów.",
+    "kat": "historia",
+    "src": "https://kalety.pl/Historia-27-3.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Parafia w Jędrysku",
+    "o": "28 stycznia 1896 r. arcybiskup wrocławski Kopp utworzył parafię w Jędrysku, a 28 listopada odprawiono tam pierwsze nabożeństwo. Kościół wyświęcono w 1900 r.; Jędrysek liczył wtedy 540 mieszkańców.",
+    "kat": "historia",
+    "src": "https://kalety.pl/Historia-27-3.html",
+    "zr": "www"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Sześcioklasowa szkoła",
+    "o": "W 1903 r. w Kaletach zbudowano sześcioklasową szkołę powszechną. Wcześniej tutejsze dzieci uczyły się w szkole parafialnej w Lubszy.",
+    "kat": "historia",
+    "src": "https://kalety.pl/Historia-27-3.html",
+    "zr": "www"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Trzy gminy przyłączone",
+    "o": "W 1933 r. do Kalet przyłączono gminy Jędrysek, Truszczyca i Drutarnia.",
+    "kat": "historia",
+    "src": "https://kalety.pl/Historia-27-3.html",
+    "zr": "www"
+   },
+   {
+    "ic": "waves",
+    "t": "Powódź 1997 r.",
+    "o": "W lipcu 1997 r. między Kaletami a Kuczowem wały Małej Panwi przerwały się na długości 10 km. Według ekspertów miasto uratował górny staw w Zielonej z lat 70.; woda zalała cztery budynki i trzysta piwnic.",
+    "kat": "natura",
+    "src": "https://kalety.pl/Historia-27-3.html",
+    "zr": "www"
    }
   ],
   "2405042": [
@@ -4664,6 +4736,86 @@
     "o": "Przy kościele ulokowana jest plebania z 1802 roku. Kościół jest budowlą jednonawową, z prezbiterium o 12 m długości, 9 m szerokości i 8,90 m wysokości.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8DD2",
     "auto": 2
+   },
+   {
+    "ic": "scroll",
+    "t": "Cynków w 1372 r.",
+    "o": "Pierwsza wiadomość o Cynkowie pochodzi z dokumentu kupna-sprzedaży sołectwa z 1372 r. W 1409 r. dziedzic Koziegłów Krystyn I sprzedał tamtejszemu sołtysowi Bartłomiejowi półtora łana ziemi za 10 grzywien.",
+    "kat": "historia",
+    "src": "https://www.kozieglowy.pl/kategorie/historia-gminy-kozieglowy",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół samotnie przy drodze",
+    "o": "Drewniany kościół św. Wawrzyńca w Cynkowie wzniósł w 1631 r. cieśla Walenty Ruraj. Świątynia stoi samotnie, około 600 m od wsi, przy drodze do Wojsławic, i figuruje w spisie zabytków klasy zerowej.",
+    "kat": "zabytki",
+    "src": "https://www.kozieglowy.pl/kategorie/historia-gminy-kozieglowy",
+    "zr": "www"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Rozbójnicy z Gniazdowa",
+    "o": "Legenda głosi, że Gniazdów był siedzibą rozbójników, których w 1170 r. przepędził Kazimierz Sprawiedliwy, burząc ich ziemne warownie.",
+    "kat": "legenda",
+    "src": "https://www.kozieglowy.pl/kategorie/historia-gminy-kozieglowy",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół św. Barbary",
+    "o": "Kościół św. Barbary w Koziegłowach ufundowali wraz z przytułkiem dla ubogich Stanisław i Barbara Kawieccy. Prebenda miała erekcję z 1670 r., a około 1863 r. szpital zamieniono na przytułek dla kalek i starców.",
+    "kat": "zabytki",
+    "src": "https://www.kozieglowy.pl/kategorie/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Świątynia w Koziegłówkach",
+    "o": "Kościół św. Antoniego w Koziegłówkach zbudowano w latach 1903–1908 w stylu włoskiego renesansu. Co roku 13 czerwca przybywają tu pielgrzymi do obrazu św. Antoniego.",
+    "kat": "zabytki",
+    "src": "https://www.kozieglowy.pl/kategorie/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kaplica w Pińczycach",
+    "o": "W 1784 r. Jan Kazimierz i Kassylda Bontoni wznieśli w Pińczycach murowaną kaplicę dworską. W 1904 r. biskup kielecki Tomasz Kukliński przemianował ją na kościół parafialny św. Michała Archanioła.",
+    "kat": "zabytki",
+    "src": "https://www.kozieglowy.pl/kategorie/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Przywilej Stanisława Augusta",
+    "o": "27 kwietnia 1792 r. król Stanisław August Poniatowski wydał przywilej potwierdzający prawa nadane Koziegłowom wcześniej przez biskupów krakowskich.",
+    "kat": "historia",
+    "src": "https://www.kozieglowy.pl/kategorie/historia-kozieglow",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Gwardia pod Dąbrowskim",
+    "o": "Przed wyprawą Napoleona na Moskwę Koziegłowy wystawiły własnym kosztem oddział gwardii narodowej, który w kampanii 1812 r. walczył pod dowództwem gen. Jana Henryka Dąbrowskiego.",
+    "kat": "historia",
+    "src": "https://www.kozieglowy.pl/kategorie/historia-kozieglow",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Dar dla marszałka Lannesa",
+    "o": "W 1807 r., po traktacie w Tylży, dawne księstwo siewierskie z Koziegłowami Napoleon oddał jako nagrodę marszałkowi Jeanowi Lannesowi. Później dobra koziegłowskie przeszły na rosyjskiego generała Nikitę Pankratiewa.",
+    "kat": "historia",
+    "src": "https://www.kozieglowy.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Mariawici w Gniazdowie",
+    "o": "Od 1906 r. w Gniazdowie działa Starokatolicki Kościół Mariawitów, który od 1912 r. ma tu parafię z własną świątynią i cmentarzem.",
+    "kat": "historia",
+    "src": "https://www.kozieglowy.pl/kategorie/historia-gminy-kozieglowy",
+    "zr": "www"
    }
   ],
   "2403072": [
@@ -5444,6 +5596,70 @@
     "o": "Złoty okres Lelowa zakończył się gwałtownie w 1546 roku, kiedy to miasto zostało zniszczone na skutek pożaru.",
     "src": "https://pl.wikipedia.org/wiki/Lel%C3%B3w",
     "auto": 1
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Powiat lelowski",
+    "o": "Od 1392 r. istniał powiat lelowski w województwie krakowskim o powierzchni 3180 km². Na początku XVII w. było w nim 13 miast, a w tym kształcie przetrwał do 1792 r.",
+    "kat": "historia",
+    "src": "https://www.lelow.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Rektor Akademii Krakowskiej",
+    "o": "Daniel Sygoniusz (1563–1638), syn lelowskiego mieszczanina i proboszcz Lelowa oraz Staromieścia, był wieloletnim rektorem Akademii Krakowskiej.",
+    "kat": "ludzie",
+    "src": "https://www.lelow.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "flag",
+    "t": "Biało-czerwone barwy",
+    "o": "Walenty Zwierkowski (1788–1859), wójt Białej Wielkiej, był współtwórcą ustawy sejmowej z 1831 r., która wprowadziła biało-czerwone barwy narodowe.",
+    "kat": "ludzie",
+    "src": "https://www.lelow.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Diorama żydowska",
+    "o": "W 2015 r. w Izbie Tradycji Ziemi Lelowskiej przy bibliotece stanęła diorama Romana Woźniaka, druga w Polsce diorama o tematyce żydowskiej, pokazująca święta i zwyczaje żydowskie.",
+    "kat": "kultura",
+    "src": "https://www.lelow.pl/artykuly/45",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Konsekracja w Starym Lelowie",
+    "o": "W 1267 r. w Starym Lelowie, dzisiejszym Staromieściu, konsekrowano Pawła z Przemankowa na biskupa krakowskiego.",
+    "kat": "historia",
+    "src": "https://www.lelow.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar 1638 r.",
+    "o": "XVII wiek przyniósł Lelowowi regres; najgroźniejszy pożar strawił miasto w 1638 r., a najazd szwedzki z lat 1655–1660 przyniósł kolejne zniszczenia.",
+    "kat": "historia",
+    "src": "https://www.lelow.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "users",
+    "t": "1500 mieszkańców",
+    "o": "W XV w. Lelów liczył około 1500 mieszkańców, a według pogłównego z 1520 r. należał do miast średnich, razem m.in. z Tarnowem, Gnieznem i Radomiem.",
+    "kat": "historia",
+    "src": "https://www.lelow.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "scroll",
+    "t": "Pierwszy wójt Wisław",
+    "o": "Przy lokacji na prawie magdeburskim w latach 1340/41 pierwszym wójtem Lelowa został Wisław, a Kazimierz Wielki odrestaurował zamek i otoczył go murami.",
+    "kat": "historia",
+    "src": "https://www.lelow.pl/kategorie/historia",
+    "zr": "www"
    }
   ],
   "2403031": [
@@ -6577,6 +6793,86 @@
     "o": "W 1612 r. polską nazwę miasta wymienił Walenty Roździeński w poemacie o śląskim hutnictwie „Officina ferraria”.",
     "kat": "historia",
     "src": "https://pl.wikipedia.org/wiki/Lubliniec#Toponimia"
+   },
+   {
+    "ic": "buildings",
+    "t": "Wieża ciśnień",
+    "o": "Wieżę ciśnień przy ul. Kochcickiej wzniesiono w latach 1936–1937. Ma blisko 38 m wysokości, jest wpisana do rejestru zabytków i nadal stabilizuje ciśnienie w sieci wodociągowej.",
+    "kat": "zabytki",
+    "src": "https://lubliniec.eu/atrakcje-turystyczne",
+    "zr": "www"
+   },
+   {
+    "ic": "book-open",
+    "t": "Poeta Czesław Lubiński",
+    "o": "W Lublińcu stoi rodzinny dom ks. Konstantego Damrota (1841–1895), uznawanego za najwybitniejszego XIX-wiecznego poetę górnośląskiego piszącego po polsku. Podpisywał się pseudonimem Czesław Lubiński.",
+    "kat": "ludzie",
+    "src": "https://lubliniec.eu/atrakcje-turystyczne",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "Dom dziadka Edyty Stein",
+    "o": "Kamienicę przy ul. Edyty Stein 2 wzniósł w 1857 r. Salomon Courant, dziadek św. Edyty Stein. Po renowacji w 2009 r. otwarto w niej Muzeum Pro Memoria Edith Stein.",
+    "kat": "zabytki",
+    "src": "https://lubliniec.eu/atrakcje-turystyczne",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościółek św. Anny przesunięty",
+    "o": "Drewniany kościół św. Anny wzniesiono w 1653 r. z fundacji Andrzeja Cellarego. W 1998 r. rozebrano go z powodu groźby zawalenia i odtworzono na nowych fundamentach, przesuwając o kilkanaście metrów.",
+    "kat": "zabytki",
+    "src": "https://lubliniec.eu/atrakcje-turystyczne",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Sanktuarium Edyty Stein",
+    "o": "Kościół św. Teresy Benedykty od Krzyża w dzielnicy Steblów, poświęcony w 1991 r., był pierwszym na świecie kościołem pod wezwaniem tej świętej. W 2021 r. otrzymał tytuł sanktuarium diecezjalnego.",
+    "kat": "zabytki",
+    "src": "https://lubliniec.eu/atrakcje-turystyczne",
+    "zr": "www"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Bieliki nad Posmykiem",
+    "o": "Staw Posmyk w dzielnicy Kokotek ma ponad 100 ha i jest największym akwenem powiatu lublinieckiego. To jedyny na Górnym Śląsku rewir gniazdowania i żerowania bielików.",
+    "kat": "natura",
+    "src": "https://lubliniec.eu/atrakcje-turystyczne",
+    "zr": "www"
+   },
+   {
+    "ic": "bread",
+    "t": "Przywilej warzenia piwa",
+    "o": "Lubliniec miał przywilej wyłącznego warzenia piwa dla okolicznej ludności w promieniu jednej mili, czyli około 7 km. W 1500 r. książę Jan Opolski nakazał sprzedawać w okolicznych karczmach tylko piwo z Lublińca.",
+    "kat": "gospodarka",
+    "src": "https://lubliniec.eu/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Zakład dla sierot",
+    "o": "Franciszek Grotowski zapisał w 1812 r. swój majątek na zakład wychowawczy dla sierot bez różnicy stanu i wyznania. Budowę rozpoczęto w 1843 r., a zakład otwarto jesienią 1848 r.",
+    "kat": "historia",
+    "src": "https://lubliniec.eu/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "flag",
+    "t": "Miasta partnerskie",
+    "o": "Od 1999 r. Lubliniec ma umowę partnerską z węgierskim Kiskunmajsa. W 2007 r. dołączyły Łowicz, Reda i czeskie Kravaře, a w 2008 r. hiszpański Teruel.",
+    "kat": "kultura",
+    "src": "https://lubliniec.eu/miasta-partnerskie",
+    "zr": "www"
+   },
+   {
+    "ic": "synagogue",
+    "t": "Cmentarz żydowski",
+    "o": "Początki cmentarza żydowskiego w Lublińcu sięgają 1832 r.; zajmuje on około 4500 m². Spoczywają tu dziadkowie św. Edyty Stein, Adelajda i Salomon Courantowie, oraz jej bracia Ernest i Richard.",
+    "kat": "zabytki",
+    "src": "https://lubliniec.eu/atrakcje-turystyczne",
+    "zr": "www"
    }
   ],
   "2412052": [
@@ -10496,6 +10792,86 @@
     "o": "W 1676 roku w Tarnowskich Górach wybuchła zaraza, która ustąpiła po procesji błagalnej do Piekar.",
     "src": "https://pl.wikipedia.org/wiki/Tarnowskie_G%C3%B3ry",
     "auto": 1
+   },
+   {
+    "ic": "crown",
+    "t": "Sobieski w drodze pod Wiedeń",
+    "o": "20 sierpnia 1683 r. do Tarnowskich Gór przybył z Piekar król Jan III Sobieski z żoną i synami. Został w mieście dwa dni, a polska armia rozłożyła się obozem pod miastem.",
+    "kat": "historia",
+    "src": "https://tarnowskiegory.pl/2018/08/historia-miasta/",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "August II i 1500 szlachciców",
+    "o": "14 lipca 1697 r. do Tarnowskich Gór przybył w drodze do Polski nowo wybrany król August II, witany przez 1500 polskich szlachciców. 25 lipca król pojechał do Piekar, gdzie przyjął katolicyzm.",
+    "kat": "historia",
+    "src": "https://tarnowskiegory.pl/2018/08/historia-miasta/",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Królowa Eleonora",
+    "o": "W lutym 1670 r. w Tarnowskich Górach przez kilka dni gościła królowa Eleonora, żona Michała Korybuta Wiśniowieckiego, z matką, cesarzową Eleonorą Gonzagą. Zatrzymały się w domu mistrza górniczego Krzysztofa Krakera.",
+    "kat": "historia",
+    "src": "https://tarnowskiegory.pl/2018/08/historia-miasta/",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Historyczny herb",
+    "o": "Herb nadany 25 lipca 1562 r. łączy złote skrzydło z herbu Piasta Jana II Dobrego, pół czarnego orła Hohenzollernów i młotki gwarków. Rada Miejska przywróciła ten historyczny herb w 2002 r.",
+    "kat": "historia",
+    "src": "https://tarnowskiegory.pl/2018/08/historia-miasta/",
+    "zr": "www"
+   },
+   {
+    "ic": "train",
+    "t": "Kolejka wąskotorowa",
+    "o": "Przez Tarnowskie Góry biegnie kolejka wąskotorowa, którą strona miasta nazywa najstarszą czynną w Europie, liczącą blisko 150 lat. Latem można nią przejechać od Siemianowic do Miasteczka Śląskiego.",
+    "kat": "transport",
+    "src": "https://tarnowskiegory.pl/2018/08/trasy-turystyczne/",
+    "zr": "www"
+   },
+   {
+    "ic": "waves",
+    "t": "Zalew Chechło-Nakło",
+    "o": "Dawne wyrobisko żwiru zamieniono w 1973 r. na bezodpływowy Zalew Chechło-Nakło o powierzchni 66 ha i pojemności 1,5 mln m³. Wodę uzupełniają cztery podziemne źródła.",
+    "kat": "natura",
+    "src": "https://tarnowskiegory.pl/2018/08/trasy-turystyczne/",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Rezerwat Segiet",
+    "o": "Rezerwat leśny Segiet utworzono w 1953 r. dla ochrony 24,65 ha lasu bukowego, który wyrósł na dawnych wyrobiskach górniczych. Rosną w nim buki mające nawet do 350 lat.",
+    "kat": "natura",
+    "src": "https://tarnowskiegory.pl/2018/08/trasy-turystyczne/",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Kasztan sprzed wieków",
+    "o": "Przy kościele św. Mikołaja w Reptach rośnie kasztan jadalny, uznany za jedyny taki okaz w całej południowej Polsce i pomnik przyrody od 1960 r. Jego obwód wynosi 752 cm, a wiek ocenia się na około 450 lat.",
+    "kat": "natura",
+    "src": "https://tarnowskiegory.pl/2018/08/trasy-turystyczne/",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Park na warpiach",
+    "o": "Park Miejski o powierzchni 21,5 ha założono w 1903 r. na warpiach, czyli pozostałościach po kopalniach rud. Rośnie w nim około 50 gatunków drzew.",
+    "kat": "natura",
+    "src": "https://tarnowskiegory.pl/2018/08/trasy-turystyczne/",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Pielgrzymka do Piekar",
+    "o": "Na pamiątkę ustąpienia zarazy z 1676 r. tarnogórzanie zobowiązali się co roku, w niedzielę po 2 lipca, pielgrzymować do sanktuarium w Piekarach. Tradycja ta trwa do dziś.",
+    "kat": "kultura",
+    "src": "https://tarnowskiegory.pl/2018/08/historia-miasta/",
+    "zr": "www"
    }
   ],
   "2406072": [
@@ -11406,6 +11782,78 @@
     "o": "Wroku 1365 Kazimierz Wielki, król Polski pozwala klasztorowi św. Andrzeja (Klatysek) w Krakowie, założyć przy karcznie klasztornej zwanej Clastor koło wsi Rokitno, przy drodze z Żarnowca do Lelowa, miasto na prawie niemieckim.",
     "src": "https://szczekociny.pl/historia.html",
     "auto": 1
+   },
+   {
+    "ic": "shield",
+    "t": "Miecz w herbie",
+    "o": "W herbie Szczekocin widnieje pionowy miecz na czerwonym polu. Symbolizuje on prawo miecza (ius gladii), czyli sądownictwo sięgające kary śmierci.",
+    "kat": "historia",
+    "src": "https://szczekociny.pl/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Król w pałacu",
+    "o": "W 1787 r. gościem pałacu Dembińskich w Szczekocinach był król Stanisław August Poniatowski.",
+    "kat": "historia",
+    "src": "https://szczekociny.pl/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "stamp",
+    "t": "Prawa miejskie 1870 i 1923",
+    "o": "Szczekociny utraciły prawa miejskie w 1870 r. i odzyskały je w 1923 r. W dwudziestoleciu międzywojennym miasto osiągnęło największą liczbę ludności w dziejach – 6240 mieszkańców.",
+    "kat": "historia",
+    "src": "https://szczekociny.pl/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół św. Bartłomieja",
+    "o": "Kościół parafialny św. Bartłomieja w Szczekocinach powstał około 1620 r., a w 1780 r. gruntownie przebudowano go w stylu wczesnoklasycystycznym.",
+    "kat": "zabytki",
+    "src": "https://szczekociny.pl/zabytki.html",
+    "zr": "www"
+   },
+   {
+    "ic": "flag",
+    "t": "Szlak Kosynierów",
+    "o": "Pieszo-rowerowy Szlak Kosynierów okolic Szczekocin, ze Szczekocin przez Wywłę do Moskorzewa, ma 18 km i jest oznaczony na żółto. Wyznaczają go kopce-mogiły uczestników bitwy z 1794 r.",
+    "kat": "historia",
+    "src": "https://szczekociny.pl/walory-przyrodniczo-turystyczne.html",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Ścieżka w Gąszczach",
+    "o": "W 2005 r. w lesie Gąszcze uruchomiono pieszo-rowerową ścieżkę edukacyjno-przyrodniczą o długości 4,5 km z 11 przystankami.",
+    "kat": "natura",
+    "src": "https://szczekociny.pl/walory-przyrodniczo-turystyczne.html",
+    "zr": "www"
+   },
+   {
+    "ic": "waves",
+    "t": "Spływ Szczekociny–Przyłęk",
+    "o": "Spływ kajakowy Pilicą na trasie Szczekociny–Przyłęk ma 15 km i trwa około 4 godzin.",
+    "kat": "natura",
+    "src": "https://szczekociny.pl/walory-przyrodniczo-turystyczne.html",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Bataliony Chłopskie",
+    "o": "4 sierpnia 1940 r. w Chałupkach utworzono Bataliony Chłopskie; w tworzeniu tej podziemnej armii brał udział późniejszy generał Franciszek Kamiński.",
+    "kat": "historia",
+    "src": "https://szczekociny.pl/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "flag",
+    "t": "Pomnik Kościuszki",
+    "o": "Pomnik Tadeusza Kościuszki na placu jego imienia ufundowali mieszkańcy Szczekocin w 1917 r. Zniszczony podczas okupacji, wrócił na cokół w 1945 r.",
+    "kat": "zabytki",
+    "src": "https://szczekociny.pl/zabytki.html",
+    "zr": "www"
    }
   ],
   "2404033": [
@@ -17384,6 +17832,70 @@
     "o": "Od 28 lutego 1998 r. honorowym obywatelem Pszowa jest Jan Paweł II.",
     "kat": "ludzie",
     "src": "https://pl.wikipedia.org/wiki/Pszów#Honorowi_obywatele_oraz_zasłużeni_dla_rozwoju_miasta"
+   },
+   {
+    "ic": "stamp",
+    "t": "Prawa miejskie dwa razy",
+    "o": "Pszów otrzymał prawa miejskie w 1954 r. W 1975 r. włączono go do Wodzisławia Śląskiego, a w 1995 r. ponownie stał się samodzielnym miastem.",
+    "kat": "historia",
+    "src": "https://www.pszow.pl/strona-26-historia_pszowa.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Pierwszy kościółek",
+    "o": "W 1293 r. w Pszowie wybudowano pierwszy drewniany kościółek pod wezwaniem Świętego Krzyża. Około 1350 r. powstał murowany kościół Wszystkich Świętych.",
+    "kat": "historia",
+    "src": "https://www.pszow.pl/strona-26-historia_pszowa.html",
+    "zr": "www"
+   },
+   {
+    "ic": "image",
+    "t": "Kopia z Jasnej Góry",
+    "o": "W 1722 r. do Pszowa sprowadzono kopię obrazu Matki Boskiej Częstochowskiej. W latach 1743–1746 zbudowano późnobarokowy kościół Narodzenia Matki Boskiej, a ruch pielgrzymkowy się rozwinął.",
+    "kat": "historia",
+    "src": "https://www.pszow.pl/strona-26-historia_pszowa.html",
+    "zr": "www"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar 1856 r.",
+    "o": "W 1856 r. wielki pożar strawił w Pszowie 21 domów i 22 stodoły.",
+    "kat": "historia",
+    "src": "https://www.pszow.pl/strona-26-historia_pszowa.html",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Herb z XVIII w.",
+    "o": "Na błękitnej tarczy herbu Pszowa widnieją złoty krzyż z podporami i kościół z trzema wieżyczkami. Wizerunek pojawia się na pieczęciach od XVIII w., gdy Pszów był jeszcze wsią.",
+    "kat": "historia",
+    "src": "https://www.pszow.pl/strona-4215-herb.html",
+    "zr": "www"
+   },
+   {
+    "ic": "flag",
+    "t": "Partnerstwo z Melč",
+    "o": "24 kwietnia 2010 r. Pszów podpisał umowę partnerską z czeską gminą Melč. Współpracę zapoczątkowały ochotnicze straże pożarne obu miejscowości.",
+    "kat": "kultura",
+    "src": "https://www.pszow.pl/strona-4219-miasta_partnerskie.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Pierwsze wieże kościoła",
+    "o": "Budowę pierwszej wieży pszowskiego kościoła rozpoczęto w 1847 r., a drugą ukończono w 1850 r.",
+    "kat": "zabytki",
+    "src": "https://www.pszow.pl/strona-26-historia_pszowa.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Szkoła w 1692 r.",
+    "o": "Pierwsza wzmianka potwierdzająca istnienie szkoły w Pszowie pochodzi z 1692 r., a najstarsza wiadomość o karczmie – z 1696 r.",
+    "kat": "historia",
+    "src": "https://www.pszow.pl/strona-26-historia_pszowa.html",
+    "zr": "www"
    }
   ],
   "2410042": [
@@ -17534,6 +18046,70 @@
     "o": "Nazwa Pniówka (gmina Pawłowice) według H. Adamy’ego (1888) znaczy „miejsce wśród pni”. W latach 1977–1992 wieś należała do Jastrzębia-Zdroju.",
     "kat": "legenda",
     "src": "https://pl.wikipedia.org/wiki/Pniówek_(województwo_śląskie)"
+   },
+   {
+    "ic": "scroll",
+    "t": "Pięćdziesiąt łanów Wojana",
+    "o": "Książę Władysław I opolski nadał Wojanowi z Pawłowic 50 łanów frankońskich, czyli około 1200 ha. Osadnicy przez 16 lat byli zwolnieni z ciężarów wobec księcia – okres ten nazywano wolnizną.",
+    "kat": "historia",
+    "src": "https://www.pawlowice.pl/mieszkaniec/gmina/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z 1596 r.",
+    "o": "Pierwszy murowany, gotycki kościół w Pawłowicach ukończono w 1596 r. Zaprojektował go mistrz Bernard z Ostrawy, a budowę sfinansowali głównie Stanisław Pawłowski, biskup ołomuniecki, i Walenty Pawłowski.",
+    "kat": "zabytki",
+    "src": "https://www.pawlowice.pl/czas-wolny/turystyka/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Ród Pawłowskich",
+    "o": "Ród Pawłowskich herbu Leliwa władał Pawłowicami od 1480 r. do drugiej połowy XVII w. Zawdzięcza mu się herb oraz XVI-wieczny kościół.",
+    "kat": "ludzie",
+    "src": "https://www.pawlowice.pl/mieszkaniec/gmina/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałac Gusnarów",
+    "o": "Od początku XVIII do połowy XIX w. Pawłowice należały do niemieckiego rodu Gusnarów, który wybudował tu pałac. Pałac został całkowicie zniszczony podczas II wojny światowej; zachowały się ruiny z piwnicami i park z XVIII w.",
+    "kat": "zabytki",
+    "src": "https://www.pawlowice.pl/mieszkaniec/gmina/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "music-notes",
+    "t": "Organy Karola Miarki",
+    "o": "W drewnianym kościele św. Katarzyny w Pielgrzymowicach, na Szlaku Architektury Drewnianej, stoją organy, na których niegdyś grywał Karol Miarka.",
+    "kat": "kultura",
+    "src": "https://www.pawlowice.pl/czas-wolny/turystyka/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół w Golasowicach",
+    "o": "W Golasowicach stoi zabytkowy, klasycystyczny kościół ewangelicko-augsburski z połowy XVIII w.",
+    "kat": "zabytki",
+    "src": "https://www.pawlowice.pl/czas-wolny/turystyka/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół w Krzyżowicach",
+    "o": "Murowany, późnobarokowy kościół św. Michała Archanioła w Krzyżowicach zbudowano w latach 1793–1799. Obok stoi barokowa plebania z 1788 r.",
+    "kat": "zabytki",
+    "src": "https://www.pawlowice.pl/czas-wolny/turystyka/zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Gmina od 1973 r.",
+    "o": "Gmina Pawłowice powstała 1 stycznia 1973 r. z połączenia trzech gromad: Pawłowice, Golasowice i Warszowice. Samorząd gminny reaktywowano w 1990 r.",
+    "kat": "historia",
+    "src": "https://www.pawlowice.pl/mieszkaniec/gmina/historia",
+    "zr": "www"
    }
   ],
   "2417032": [
@@ -19649,6 +20225,78 @@
     "o": "Krakusowi przypisuje się wiele wielkich czynów na czele z pokonaniem smoka, w zależności od wersji legendy - samodzielnie, bądź z pomocą szewca Skuby. W podaniach przedstawiony jest jako człowiek mądry i sprawiedliwy, a przy tym długowieczny.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP52C5",
     "auto": 2
+   },
+   {
+    "ic": "music-notes",
+    "t": "Wieczory u Telemanna",
+    "o": "Od 1979 r. w Sali Lustrzanej zamku organizowane są koncerty muzyki barokowej Wieczory u Telemanna. W sierpniu 2000 r. muzeum otrzymało nagrodę im. Telemanna miasta Magdeburga.",
+    "kat": "kultura",
+    "src": "https://www.pszczyna.pl/dla-turystow/atrakcje-turystyczne/muzeum-zamkowe",
+    "zr": "www"
+   },
+   {
+    "ic": "bank",
+    "t": "Muzeum od 1946 r.",
+    "o": "Muzeum Zamkowe w Pszczynie otwarto 9 maja 1946 r. jako muzeum wnętrz od renesansu po koniec XIX w. Co roku odwiedza je ponad 100 tys. osób.",
+    "kat": "kultura",
+    "src": "https://www.pszczyna.pl/dla-turystow/atrakcje-turystyczne/muzeum-zamkowe",
+    "zr": "www"
+   },
+   {
+    "ic": "stamp",
+    "t": "Dyplom Europa Nostra",
+    "o": "W 1995 r. Muzeum Zamkowe w Pszczynie otrzymało dyplom honorowy organizacji Europa Nostra za pieczołowite odtworzenie wnętrz zamku.",
+    "kat": "kultura",
+    "src": "https://www.pszczyna.pl/dla-turystow/atrakcje-turystyczne/muzeum-zamkowe",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Przebudowa Destailleura",
+    "o": "Ostatnią przebudowę zamku, w stylu neobarokowym, przeprowadził w latach 1871–1876 francuski architekt Hipolit Aleksander Destailleur. W tym kształcie zamek przetrwał do dziś.",
+    "kat": "zabytki",
+    "src": "https://www.pszczyna.pl/dla-turystow/atrakcje-turystyczne/muzeum-zamkowe",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Honorowy obywatel Bolko",
+    "o": "17 maja 2000 r. tytuł Honorowego Obywatela Pszczyny otrzymał książę Bolko von Hochberg, potomek rodziny związanej z ziemią pszczyńską.",
+    "kat": "ludzie",
+    "src": "https://www.pszczyna.pl/honorowy-obywatel-pszczyny",
+    "zr": "www"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Część Śląska od 1178 r.",
+    "o": "Ziemia pszczyńska należała dawniej do Małopolski i stała się częścią Śląska w 1178 r., gdy przeszła pod władzę księcia opolsko-raciborskiego.",
+    "kat": "historia",
+    "src": "https://www.pszczyna.pl/dla-turystow/historia-miasta-i-regionu",
+    "zr": "www"
+   },
+   {
+    "ic": "flag",
+    "t": "Partnerstwo z Wałbrzychem",
+    "o": "23 maja 2014 r., podczas Daisy Days, Pszczyna podpisała umowę partnerską z Wałbrzychem. Współpracę oparto na historii rodziny von Hochberg, dawnych właścicieli obu miejsc.",
+    "kat": "kultura",
+    "src": "https://www.pszczyna.pl/dla-turystow/miasta-partnerskie",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "August II w Pszczynie",
+    "o": "W 1702 r. w Pszczynie gościł elektor saski i król polski August II Mocny, zaproszony przez ówczesnego pana miasta z rodu Promnitzów.",
+    "kat": "historia",
+    "src": "https://www.pszczyna.pl/dla-turystow/historia-miasta-i-regionu",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Budownictwo wieńcowe",
+    "o": "Drewniane kościoły i zagrody ziemi pszczyńskiej budowano w technice wieńcowej. Konstrukcje ryglowe, typowe dla Dolnego Śląska, były tu zupełnie nieznane.",
+    "kat": "zabytki",
+    "src": "https://www.pszczyna.pl/dla-turystow/atrakcje-turystyczne/zabytki-budownictwa-drewnianego",
+    "zr": "www"
    }
   ],
   "2417152": [
@@ -22811,6 +23459,78 @@
     "o": "Napis na pomniku w języku polskim i hebrajskim brzmi: \"W tym miejscu w latach 1853–1939 stała synagoga żydowska zburzona przez hitlerowców\".",
     "src": "https://opencaching.pl/viewcache.php?wp=OP7DD4",
     "auto": 2
+   },
+   {
+    "ic": "flame",
+    "t": "Dwa pożary w 43 lata",
+    "o": "W XVIII w. Skoczów spłonął dwukrotnie w ciągu 43 lat. W pożarze w 1756 r. spłonęło 105 budynków, ratusz, kościół i zamek, a w tym samym roku rozpoczęła się okupacja pruska.",
+    "kat": "historia",
+    "src": "https://www.skoczow.pl/strona-1935-szlak_skoczowskich_zabytkow.html",
+    "zr": "www"
+   },
+   {
+    "ic": "bank",
+    "t": "Ratusz z 1797 r.",
+    "o": "Późnobarokowy ratusz w Skoczowie zbudowano w 1797 r., a jego wieżę w 1801 r. W 1935 r. dobudowano drugie piętro.",
+    "kat": "zabytki",
+    "src": "https://www.skoczow.pl/strona-1935-szlak_skoczowskich_zabytkow.html",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Zamek Piastów rozebrany",
+    "o": "Zamek w Skoczowie był średniowiecznym grodem książąt cieszyńskich, a od 1573 r. siedzibą rodu Logauów. W latach 1913–1918 mieściło się w nim Muzeum Beskidzkie Karola Prausa, a w 1938 r. zamek rozebrano.",
+    "kat": "zabytki",
+    "src": "https://www.skoczow.pl/strona-1935-szlak_skoczowskich_zabytkow.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Najstarszy zabytek Skoczowa",
+    "o": "Kościół Znalezienia Krzyża Świętego, dawna kaplica przy szpitalu miejskim, jest najstarszym zabytkiem Skoczowa. Po raz pierwszy wspomina go dokument księcia Kazimierza z 1484 r.",
+    "kat": "zabytki",
+    "src": "https://www.skoczow.pl/strona-1935-szlak_skoczowskich_zabytkow.html",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Pomnik Naszym Bohaterom",
+    "o": "20 lipca 1924 r., w piątą rocznicę bitwy pod Skoczowem, Towarzystwo Sokół odsłoniło pomnik Naszym Bohaterom według projektu Jana Raszki. Zniszczony w czasie okupacji, powrócił jako kopia 11 listopada 2015 r.",
+    "kat": "historia",
+    "src": "https://www.skoczow.pl/strona-1935-szlak_skoczowskich_zabytkow.html",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Fabryka koców Heilpernów",
+    "o": "Od 1895 r. stara fabryka sukiennicza należała do Heilpernów, którzy nazwali ją Pierwszą Śląską Fabryką Koców, Derek i Guń. Po II wojnie światowej działały tu zakłady PLEDAN.",
+    "kat": "gospodarka",
+    "src": "https://www.skoczow.pl/strona-1935-szlak_skoczowskich_zabytkow.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z 1762 r.",
+    "o": "Kościół śś. Piotra i Pawła zbudowano w 1762 r. na miejscu świątyni spalonej w 1756 r. i konsekrowano w 1767 r. Wieżę dobudowano w 1862 r.",
+    "kat": "zabytki",
+    "src": "https://www.skoczow.pl/strona-1935-szlak_skoczowskich_zabytkow.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół ewangelicki",
+    "o": "Neogotycki kościół ewangelicko-augsburski Świętej Trójcy w Skoczowie zbudowano w latach 1863–1865.",
+    "kat": "zabytki",
+    "src": "https://www.skoczow.pl/strona-1935-szlak_skoczowskich_zabytkow.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kaplica w domu Sarkandra",
+    "o": "W kamiennej, kolebkowo sklepionej piwnicy domu przy Rynku 2, uznawanego za miejsce urodzenia św. Jana Sarkandra, od 1890 r. działa kaplica, a od 1994 r. Muzeum Parafialne.",
+    "kat": "zabytki",
+    "src": "https://www.skoczow.pl/strona-1935-szlak_skoczowskich_zabytkow.html",
+    "zr": "www"
    }
   ],
   "2404112": [
