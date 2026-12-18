@@ -5585,6 +5585,70 @@
      "c": "Tokarnia",
      "w": 1
     }
+   },
+   {
+    "ic": "crown",
+    "t": "Prezydent Mościcki honorowym obywatelem",
+    "o": "Prezydent RP Ignacy Mościcki często przyjeżdżał do Wisły: zimą na narty, latem na widoki i polowania. Honorowym obywatelem Wisły został 31 stycznia 1931 r.",
+    "kat": "ludzie",
+    "src": "https://www.wisla.pl/mieszkaniec/honorowi-obywatele",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dar ludu śląskiego dla prezydenta",
+    "o": "Zamek Prezydenta RP na Zadnim Groniu zbudowano w latach 1929–1930 w miejscu spalonego drewnianego zameczku myśliwskiego Habsburgów. Był darem ludu śląskiego dla prezydenta Ignacego Mościckiego i jego następców.",
+    "kat": "zabytki",
+    "src": "https://www.wisla.pl/turysta/attractions/culturetype/420",
+    "zr": "www"
+   },
+   {
+    "ic": "drop",
+    "t": "Zapora w Wiśle Czarnem",
+    "o": "W dolinie Wisła Czarne, poniżej miejsca połączenia Czarnej i Białej Wisełki, w latach 1967–1973 zbudowano zaporę. Zbiornik Czerniański ma ok. 40 ha i mieści maksymalnie 5,06 mln m³ wody pitnej, a przy tym chroni przed powodzią.",
+    "kat": "natura",
+    "src": "https://www.wisla.pl/turysta/ogolne-informacje",
+    "zr": "www"
+   },
+   {
+    "ic": "bridge",
+    "t": "Wiadukt nad Łabajowem",
+    "o": "Most kolejowy nad potokiem Łabajów w Wiśle powstał w latach 1931–1933 na linii nr 191 Goleszów–Wisła Głębce. To jeden z nielicznych tak dużych wiaduktów w tej części Beskidów.",
+    "kat": "transport",
+    "src": "https://www.wisla.pl/turysta/attractions/culturetype/420",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Leśne kościoły na Bukowej",
+    "o": "W czasach kontrreformacji ewangelicy w górach wokół Wisły zbierali się na nabożeństwa w tzw. leśnych kościołach, w Wiśle na Bukowej. Po Patencie tolerancyjnym z 1781 r. wznieśli szkołę i dom modlitwy, z którego powstał kościół apostołów Piotra i Pawła.",
+    "kat": "historia",
+    "src": "https://www.wisla.pl/turysta/wielowyznaniowosc-wisly_1",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Kilkanaście wyznań w małym mieście",
+    "o": "Mieszkańcy Wisły należą do kilkunastu kościołów i związków wyznaniowych, głównie protestanckich. Takie zróżnicowanie w miejscowości do 15 tys. mieszkańców spotyka się zwykle tylko w większych miastach.",
+    "kat": "kultura",
+    "src": "https://www.wisla.pl/turysta/wielowyznaniowosc-wisly_1",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Trzy czwarte miasta to lasy",
+    "o": "Wisła ma 110,9 km², z czego lasy zajmują aż 74,4%, użytki rolne 18,9%, a tereny zabudowane tylko 2,6%. Najniżej położony punkt miasta leży na 392 m n.p.m. na Obłaźcu.",
+    "kat": "natura",
+    "src": "https://www.wisla.pl/turysta/polozenie",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "Zameczek z polany Przysłop",
+    "o": "Drewniany zameczek w stylu alpejskim zbudowano w 1897 r. na polanie Przysłop pod Baranią Górą jako pałacyk myśliwski arcyksięcia Fryderyka Habsburga. Budynek otaczała na piętrze galeria z czterech stron.",
+    "kat": "zabytki",
+    "src": "https://www.wisla.pl/turysta/attractions/culturetype/420",
+    "zr": "www"
    }
   ],
   "2415021": [
@@ -8613,6 +8677,22 @@
     "o": "1–2 września 1939 r. w Gostyni (gmina Wyry) Wehrmacht rozstrzelał 14 miejscowych Polaków.",
     "kat": "historia",
     "src": "https://pl.wikipedia.org/wiki/Gostyń_(województwo_śląskie)"
+   },
+   {
+    "ic": "stamp",
+    "t": "Herb z dwóch liści",
+    "o": "Herb gminy Wyry przedstawia czarną gałąź z dwoma złotymi liśćmi, które symbolizują Wyry i Gostyń. Spośród 35 prac konkursowych wybrano projekt Krzysztofa Mieczągłowskiego, a Rada Gminy przyjęła herb 26 listopada 1997 r.",
+    "kat": "historia",
+    "src": "https://wyry.pl/dla-mieszkancow/kultura/ciekawostki-o-gminie/6-ciekawostki-z-gminy-wyry-herb/",
+    "zr": "www"
+   },
+   {
+    "ic": "music-notes",
+    "t": "Sto lat chóru „Zorza”",
+    "o": "Chór „Zorza” z gminy Wyry obchodził 100-lecie jubileuszowym koncertem, który transmitowano 2 października.",
+    "kat": "kultura",
+    "src": "https://wyry.pl/dla-mieszkancow/kalendarz-imprez/imprezy-kulturalne/koncert-jubileuszowy-choru-zorza-godz-1800/",
+    "zr": "www"
    }
   ],
   "2413052": [
@@ -9821,6 +9901,46 @@
     "o": "Książenice w 1288 roku wzmiankowane były już jako miejscowość używająca prawa niemieckiego.",
     "src": "https://pl.wikipedia.org/wiki/Ksi%C4%85%C5%BCenice_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
     "auto": 1
+   },
+   {
+    "ic": "scroll",
+    "t": "Wzmianki z 1305 r.",
+    "o": "Najstarsze pewne wzmianki o Szczejkowicach, Książenicach, Leszczynach i Bełku pochodzą z księgi uposażeń biskupstwa wrocławskiego z 1305 r. (Liber fundationis episcopatus Vratislaviensis).",
+    "kat": "historia",
+    "src": "https://www.czerwionka-leszczyny.pl/miasto-turystyka-sport/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Najstarsza parafia w Bełku",
+    "o": "Za najstarszą parafię na terenie gminy uchodzi Bełk, wymieniany w spisach świętopietrza z lat 1290 i 1305. Około 30 lat młodsza jest parafia w Dębieńsku, a Leszczyny pojawiają się po raz pierwszy w 1447 r.",
+    "kat": "historia",
+    "src": "https://www.czerwionka-leszczyny.pl/miasto-turystyka-sport/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Gichta w lasach palowickich",
+    "o": "W lasach palowickich stoją ruiny huty Waleska z nieistniejącego przysiółka Łanuch koło Palowic. Kuźnica działała tu już w połowie XVIII w., a zachowana ceglana wieża z 1830 r., zwana Gichtą, ma 15 m wysokości.",
+    "kat": "zabytki",
+    "src": "https://www.czerwionka-leszczyny.pl/miasto-turystyka-sport/inne-zabytki",
+    "zr": "www"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Gmina Bełk przyłączona w 1977 r.",
+    "o": "W 1977 r. do połączonych Leszczyn i Czerwionki przyłączono gminę Bełk z sołectwami Bełk, Palowice, Szczejkowice, Stanowice i Przegędza, a także Książenice i dzielnicę Dębieńsko.",
+    "kat": "historia",
+    "src": "https://www.czerwionka-leszczyny.pl/miasto-turystyka-sport/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Powstańcy w pułku żorskim",
+    "o": "Mieszkańcy tych ziem brali udział we wszystkich trzech powstaniach śląskich, a w trzecim weszli w skład 13. pułku piechoty Wojsk Powstańczych, zwanego pułkiem żorskim. W 1922 r. obszar dzisiejszego miasta znalazł się w Polsce.",
+    "kat": "historia",
+    "src": "https://www.czerwionka-leszczyny.pl/miasto-turystyka-sport/historia",
+    "zr": "www"
    }
   ],
   "2415052": [
@@ -18574,6 +18694,70 @@
     "src": "https://opencaching.pl/viewcache.php?wp=OP90QT",
     "auto": 2,
     "rw": 1
+   },
+   {
+    "ic": "bank",
+    "t": "Muzeum Powstań Śląskich od 2014 r.",
+    "o": "Muzeum Powstań Śląskich w Świętochłowicach otwarto w 2014 r. Na ponad 1000 m² mieści się multimedialna, interaktywna ekspozycja, a część eksponatów zastąpiono replikami, które można dotykać.",
+    "kat": "kultura",
+    "src": "https://swietochlowice.pl/kultura-sport-turystyka/centrum-informacji-turystycznej/warto-zobaczyc/",
+    "zr": "www"
+   },
+   {
+    "ic": "users",
+    "t": "Muzeum ze zbiorów Wallisów (1925)",
+    "o": "Muzeum Powiatowe w Świętochłowicach założono 12 marca 1925 r. dzięki etnograficznym zbiorom Łukasza i Stanisława Wallisa, a jego kierownikiem został Stanisław Wallis. W 2012 r. placówkę przekształcono w Muzeum Powstań Śląskich.",
+    "kat": "historia",
+    "src": "https://swietochlowice.pl/kultura-sport-turystyka/kultura/muzeum-powstan-slaskich/",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Dwie wieże kopalni „Polska”",
+    "o": "Na terenie dawnej kopalni „Polska” w dzielnicy Zgoda stoją dwie zabytkowe wieże wyciągowe: kozłowa z lat 1889–1891 i basztowa z 1908 r. U ich podnóża urządzono labirynt z pięcioma strefami, a z wieży basztowej można wejść na taras widokowy.",
+    "kat": "zabytki",
+    "src": "https://swietochlowice.pl/kultura-sport-turystyka/centrum-informacji-turystycznej/warto-zobaczyc/",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Walcownia cynku w Lipinach",
+    "o": "Huta cynku „Silesia” w Lipinach powstała w latach 1858–1859. Jej walcownię przez wiele lat uważano za największą w Europie, a zachowany kompleks jest najlepiej zachowanym w Polsce zakładem związanym z przetwórstwem cynku.",
+    "kat": "gospodarka",
+    "src": "https://swietochlowice.pl/kultura-sport-turystyka/centrum-informacji-turystycznej/gminna-ewidencja-zabytkow-w-swietochlowicach/",
+    "zr": "www"
+   },
+   {
+    "ic": "barbell",
+    "t": "Pierwsza polska medalistka w szermierce",
+    "o": "Florecistka Barbara Wysoczańska ze Świętochłowic zdobyła brązowy medal indywidualnie na igrzyskach w Moskwie w 1980 r. i została pierwszą polską medalistką olimpijską w szermierce kobiet. Honorowe obywatelstwo miasta otrzymała w 2022 r.",
+    "kat": "sport",
+    "src": "https://swietochlowice.pl/miasto/znani-mieszkancy/honorowi-obywatele/",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Schrony Obszaru Warownego „Śląsk”",
+    "o": "W gminnej ewidencji zabytków Świętochłowic jest kilka schronów bojowych Obszaru Warownego „Śląsk”, m.in. przy ul. Lotniczej i Ostatniej (I linia obrony) oraz przy ul. Sikorskiego i Górniczej (II linia obrony). Schron przy ul. Sikorskiego zasypano przy kanalizowaniu Rawy.",
+    "kat": "historia",
+    "src": "https://swietochlowice.pl/kultura-sport-turystyka/centrum-informacji-turystycznej/gminna-ewidencja-zabytkow-w-swietochlowicach/",
+    "zr": "www"
+   },
+   {
+    "ic": "waves",
+    "t": "Staw Ajska pod hałdami",
+    "o": "W Dolinie Lipinki w Świętochłowicach największym zbiornikiem jest Staw Ajska, położony u stóp czerwono-brunatnych hałd. Spotykają się tu spacerowicze, wędkarze i amatorzy pikników.",
+    "kat": "natura",
+    "src": "https://swietochlowice.pl/kultura-sport-turystyka/centrum-informacji-turystycznej/warto-zobaczyc/",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół św. Augustyna w Lipinach",
+    "o": "Neogotycki kościół św. Augustyna w Lipinach wzniesiono w 1872 r. i rozbudowano w 1887 r. Jego organy i zespół witraży są osobno wpisane do rejestru zabytków.",
+    "kat": "zabytki",
+    "src": "https://swietochlowice.pl/kultura-sport-turystyka/centrum-informacji-turystycznej/gminna-ewidencja-zabytkow-w-swietochlowicach/",
+    "zr": "www"
    }
   ],
   "2413031": [
@@ -20911,6 +21095,30 @@
     "o": "W XVIII w. pałac należał do rodziny Męcińskich, którzy zmienili wystrój wnętrz, nadając im wygląd klasycystyczny. 12 marca 1734 roku nocował tu król August III Sas.",
     "src": "https://pl.wikipedia.org/wiki/W%C5%82odowice",
     "auto": 1
+   },
+   {
+    "ic": "stamp",
+    "t": "Prawa miejskie zabrane za powstanie",
+    "o": "Włodowice straciły prawa miejskie w 1870 r. za udział mieszkańców w powstaniu styczniowym. Przywrócono je w 2023 r.",
+    "kat": "historia",
+    "src": "https://www.wlodowice.pl/ciekawostki/szlak-orlich-gniazd",
+    "zr": "www"
+   },
+   {
+    "ic": "mountains",
+    "t": "Kukuczka na Skałach Rzędkowickich",
+    "o": "Podczas spotkania z mieszkańcami w Rzędkowicach w listopadzie 2026 r. himalaista Krzysztof Wielicki przypomniał, że Jerzy Kukuczka wspinał się na Skałach Rzędkowickich.",
+    "kat": "sport",
+    "src": "https://www.wlodowice.pl/",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Prawie 3000 ha lasów",
+    "o": "Miasto i Gmina Włodowice ma 7629 ha powierzchni, z czego 2950 ha zajmują lasy.",
+    "kat": "natura",
+    "src": "https://www.wlodowice.pl/ciekawostki/szlak-orlich-gniazd",
+    "zr": "www"
    }
   ],
   "2404042": [
@@ -21885,6 +22093,78 @@
     "o": "Nieopodal wzgórza z ruinami znajduje się parafialny kościół pw. św. Jana Chrzciciela zbudowany w latach 1722 - 26 z fundacji Jerzego Lubomirskiego.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP68FD",
     "auto": 2
+   },
+   {
+    "ic": "house",
+    "t": "Spichlerz przeniesiony z Borowna",
+    "o": "Modrzewiowy spichlerz z 1783 r. przeniesiono z Borowna i w 2007 r. ustawiono u podnóża ruin zamku w Olsztynie. W 2008 r. jego właściciele dostali nagrodę Generalnego Konserwatora Zabytków „Zabytek Zadbany”.",
+    "kat": "zabytki",
+    "src": "https://www.olsztyn-jurajski.pl/zabytkowy-spichlerz/",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Drewniany gród pod zamkiem",
+    "o": "Badania archeologiczne wykazały, że na wzgórzu zamkowym w Olsztynie w XI w. stał drewniany gród obronny, który spłonął w połowie XII w. Pierwsza wzmianka o murowanym zamku pochodzi z 1349 r.",
+    "kat": "historia",
+    "src": "https://www.olsztyn-jurajski.pl/zamek-w-olsztynie/",
+    "zr": "www"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Tunel aż na Jasną Górę?",
+    "o": "Według przekazów pod zamkiem w Olsztynie jest rozległy system jaskiń i korytarzy wykutych w skale. Mówi się też o podziemnym tunelu łączącym zamek z klasztorem jasnogórskim, który miał biec pod Wartą.",
+    "kat": "legenda",
+    "src": "https://www.olsztyn-jurajski.pl/zamek-w-olsztynie/",
+    "zr": "www"
+   },
+   {
+    "ic": "hammer",
+    "t": "Kuźnica w jaskini pod zamkiem",
+    "o": "Podczas badań w jaskini pod zamkiem w Olsztynie natrafiono na ślady kuźnicy z piecem do wytopu metalu, prawdopodobnie z pierwszej połowy XV w. Pod piecem znaleziono ofiarę zakładzinową, czyli szczątki szczeniaka.",
+    "kat": "historia",
+    "src": "https://www.olsztyn-jurajski.pl/jaskinie-pod-zamkiem-w-olsztynie/",
+    "zr": "www"
+   },
+   {
+    "ic": "drop",
+    "t": "Studnia w skale pod basztą",
+    "o": "Pod Basztą Studzienną zamku w Olsztynie jest wykuta w skale cylindryczna studnia o średnicy około 3 m, która zaopatrywała w wodę załogę zamku. Jej całkowitą głębokość szacuje się nawet na 80 m.",
+    "kat": "zabytki",
+    "src": "https://www.olsztyn-jurajski.pl/zamek-olsztyn-odzyskuje-swietnosc/",
+    "zr": "www"
+   },
+   {
+    "ic": "mountains",
+    "t": "Ścieżka geologiczna w Kielnikach",
+    "o": "Ścieżkę geologiczną „Kamieniołom Kielniki” otwarto 29 sierpnia 2008 r. Ma 5,3 km, a w nieczynnym kamieniołomie można zobaczyć skamieniałości gąbek i amonitów z czasów ciepłego, płytkiego morza.",
+    "kat": "natura",
+    "src": "https://www.olsztyn-jurajski.pl/sciezka-geologiczna-kamieniolom-kielniki/",
+    "zr": "www"
+   },
+   {
+    "ic": "palette",
+    "t": "Siedmiometrowy Anioł Stróż",
+    "o": "Rzeźbiarz Jan Wewiór, twórca ruchomej szopki olsztyńskiej, wyrzeźbił też siedmiometrowego „Olsztyńskiego Anioła Stróża”, który stoi przy wjeździe do Olsztyna i jest symbolem miejscowości. W 2024 r. dostał nagrodę marszałka w konkursie „Piękna wieś województwa śląskiego”.",
+    "kat": "kultura",
+    "src": "https://www.olsztyn-jurajski.pl/tworca-olsztynskiej-szopki-z-nagroda-marszalka-wojewodztwa-slaskiego/",
+    "zr": "www"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Szlak Orlich Gniazd od 1927 r.",
+    "o": "Pomysł szlaku przez najwyższe wzniesienia Jury zgłosił w 1927 r. Stanisław Leszczyński, a wytyczono go w 1930 r. Po latach zaniedbania nowy szlak zaprojektował w 1948 r. Kazimierz Sosnowski i wyznaczono go dwa lata później. Dziś czerwony szlak ma ok. 160 km.",
+    "kat": "natura",
+    "src": "https://www.olsztyn-jurajski.pl/szlak-orlich-gniazd/",
+    "zr": "www"
+   },
+   {
+    "ic": "flag",
+    "t": "Kara za pomoc powstańcom",
+    "o": "Olsztyn stracił prawa miejskie ukazem cara w 1870 r. za wsparcie, jakiego mieszkańcy udzielili powstańcom styczniowym. Odzyskał je 1 stycznia 2022 r.",
+    "kat": "historia",
+    "src": "https://www.olsztyn-jurajski.pl/olsztyn-miastem/",
+    "zr": "www"
    }
   ],
   "2408011": [
