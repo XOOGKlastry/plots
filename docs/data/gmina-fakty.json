@@ -543,7 +543,17 @@
     "o": "Osadnictwo w Cielmicach sięga prawdopodobnie końca XII w., a w Paprocanach, Wilkowyjach i Urbanowicach pierwszej połowy XIII w.",
     "kat": "historia",
     "src": "https://umtychy.pl/artykul/9739/historia-miasta-tychy",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Cielmice-kosciol.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Cielmice-kosciol.jpg/960px-Cielmice-kosciol.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Cielmice-kosciol.jpg",
+     "a": "Pufacz",
+     "l": "CC BY-SA 4.0",
+     "r": 0.75,
+     "c": "Kościół w Cielmicach",
+     "ok": true
+    }
    },
    {
     "ic": "stamp",
@@ -559,7 +569,17 @@
     "o": "Jan Wieczorek kierował gminą w latach 1923–1939 i od lat 20. zabiegał o prawa miejskie. Urzędował w magistracie z 1906 r., w którym dziś działa Muzeum Miejskie.",
     "kat": "historia",
     "src": "https://umtychy.pl/artykul/9739/historia-miasta-tychy",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Muzeum Miejskie w Tychach - Stary Magistrat, pl. Wolności 1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Muzeum_Miejskie_w_Tychach_-_Stary_Magistrat%2C_pl._Wolno%C5%9Bci_1.jpg/960px-Muzeum_Miejskie_w_Tychach_-_Stary_Magistrat%2C_pl._Wolno%C5%9Bci_1.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Muzeum_Miejskie_w_Tychach_-_Stary_Magistrat,_pl._Wolno%C5%9Bci_1.jpg",
+     "a": "MuzeumTychy",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Stary Magistrat w Tychach",
+     "ok": true
+    }
    },
    {
     "ic": "factory",
@@ -567,7 +587,17 @@
     "o": "Fabryka w Czułowie działa od 1887 r. W 1929 r. jako jedyna w kraju produkowała ligninę dla całej Polski, a dziś nosi nazwę Otor Silésia.",
     "kat": "gospodarka",
     "src": "https://umtychy.pl/100001-tychy-fabryka-celulozy-i-papieru",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Tychy Czulow paper mill.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Tychy_Czulow_paper_mill.jpg/960px-Tychy_Czulow_paper_mill.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Tychy_Czulow_paper_mill.jpg",
+     "a": "Adrian Tync",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Papiernia w Czułowie",
+     "ok": true
+    }
    },
    {
     "ic": "waves",
@@ -575,7 +605,17 @@
     "o": "Jezioro Paprocańskie spiętrzono, żeby woda poruszała blisko pięciometrowe drewniane koło dymarki Huty Paprockiej. W budynkach huty działa dziś restauracja.",
     "kat": "historia",
     "src": "https://umtychy.pl/100031-tychy-huta-paprocka",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Zespół zabudowy Huty Paprockiej budynek mieszkalno-administracyjny, budynek produkcyjny.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Zesp%C3%B3%C5%82_zabudowy_Huty_Paprockiej_budynek_mieszkalno-administracyjny%2C_budynek_produkcyjny.jpg/960px-Zesp%C3%B3%C5%82_zabudowy_Huty_Paprockiej_budynek_mieszkalno-administracyjny%2C_budynek_produkcyjny.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zesp%C3%B3%C5%82_zabudowy_Huty_Paprockiej_budynek_mieszkalno-administracyjny,_budynek_produkcyjny.jpg",
+     "a": "PytlosP",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.51,
+     "c": "Dawna Huta Paprocka",
+     "ok": true
+    }
    },
    {
     "ic": "bread",
@@ -583,7 +623,17 @@
     "o": "Młyn przy ul. Starokościelnej z 1910 r. był pierwszym parowym młynem w Tychach. Na ankrach wciąż widać nazwę budowniczych „Andre&Felldner”.",
     "kat": "zabytki",
     "src": "https://umtychy.pl/100021-tychy-mlyn-zbozowy",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Tychy-Stary Młyn - panoramio.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Tychy-Stary_M%C5%82yn_-_panoramio.jpg/960px-Tychy-Stary_M%C5%82yn_-_panoramio.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Tychy-Stary_M%C5%82yn_-_panoramio.jpg",
+     "a": "Piotr Frydecki",
+     "l": "CC BY-SA 3.0",
+     "r": 1.6,
+     "c": "Stary Młyn w Tychach",
+     "ok": true
+    }
    },
    {
     "ic": "stamp",
@@ -599,7 +649,17 @@
     "o": "Pomnik Walki i Pracy odsłonięto 5 maja 1975 r. przy około 40 tys. widzów i chórze 1000 uczniów. W latach 90. tyszanie przezwali go „Żyrafą”.",
     "kat": "historia",
     "src": "https://www.facebook.com/TychyDobreMiejsce",
-    "zr": "fb"
+    "zr": "fb",
+    "img": {
+     "f": "Tychy - Pomnik Walki i Pracy 01.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Tychy_-_Pomnik_Walki_i_Pracy_01.JPG/960px-Tychy_-_Pomnik_Walki_i_Pracy_01.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Tychy_-_Pomnik_Walki_i_Pracy_01.JPG",
+     "a": "Lestat (Jan Mehlich)",
+     "l": "CC BY-SA 3.0",
+     "r": 0.67,
+     "c": "Pomnik Walki i Pracy w Tychach",
+     "ok": true
+    }
    },
    {
     "ic": "storefront",
@@ -639,7 +699,17 @@
     "o": "Napis „Teatr Mały” z trzema maskami na elewacji teatru odtworzono na podstawie archiwalnych fotografii i śladów dawnych mocowań.",
     "kat": "kultura",
     "src": "https://www.facebook.com/TychyDobreMiejsce",
-    "zr": "fb"
+    "zr": "fb",
+    "img": {
+     "f": "Teatr Mały w Tychach - panoramio (cropped).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Teatr_Ma%C5%82y_w_Tychach_-_panoramio_%28cropped%29.jpg/960px-Teatr_Ma%C5%82y_w_Tychach_-_panoramio_%28cropped%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Teatr_Ma%C5%82y_w_Tychach_-_panoramio_(cropped).jpg",
+     "a": "Piotr Frydecki",
+     "l": "CC BY-SA 3.0",
+     "r": 1.94,
+     "c": "Teatr Mały w Tychach",
+     "ok": true
+    }
    },
    {
     "ic": "drop",
@@ -3627,7 +3697,17 @@
     "o": "Herb i flagę gminy Kornowac ustanowiono uchwałą Rady Gminy z 11 listopada 2000 r. Dwudzielna tarcza z połówkami dębu i lipy nawiązuje do pieczęci gminy opisanej przez M. Gumowskiego w 1939 r.",
     "kat": "historia",
     "src": "https://www.kornowac.pl/nasza-gmina/herb.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "POL gmina Kornowac COA.svg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/POL_gmina_Kornowac_COA.svg/960px-POL_gmina_Kornowac_COA.svg.png",
+     "u": "https://commons.wikimedia.org/wiki/File:POL_gmina_Kornowac_COA.svg",
+     "a": "MesserWoland",
+     "l": "Public domain",
+     "r": 0.93,
+     "c": "Herb gminy Kornowac",
+     "ok": true
+    }
    },
    {
     "ic": "buildings",
@@ -3651,7 +3731,17 @@
     "o": "Budowę kościoła pw. Niepokalanego Serca NMP w Kobyli rozpoczęto w 1935 r., a poświęcono go w 1940 r. Na cmentarzu przy ul. Kościelnej stoi pomnik poległych w powstaniach śląskich i w obozach koncentracyjnych.",
     "kat": "zabytki",
     "src": "https://www.kornowac.pl/nasza-gmina/solectwa/kobyla.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Kobyla, kościół (1).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Kobyla%2C_ko%C5%9Bci%C3%B3%C5%82_%281%29.jpg/960px-Kobyla%2C_ko%C5%9Bci%C3%B3%C5%82_%281%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Kobyla,_ko%C5%9Bci%C3%B3%C5%82_(1).jpg",
+     "a": "Olos88",
+     "l": "CC0",
+     "r": 1.33,
+     "c": "Kościół w Kobyli",
+     "ok": true
+    }
    },
    {
     "ic": "ruler",
@@ -3667,7 +3757,17 @@
     "o": "Budynek przy ul. Raciborskiej 48 w Kornowacu wzniesiono w 1902 r. jako szkołę, która działała do 1970 r. Potem mieściły się w nim świetlica i przedszkole, a w 1993 r. urządzono w nim Urząd Gminy Kornowac.",
     "kat": "zabytki",
     "src": "https://www.kornowac.pl/turystyka/zabytki/budynek-urzedu-gminy-w-kornowacu.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Urząd Gminy Kornowac (2).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Urz%C4%85d_Gminy_Kornowac_%282%29.jpg/960px-Urz%C4%85d_Gminy_Kornowac_%282%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Urz%C4%85d_Gminy_Kornowac_(2).jpg",
+     "a": "Olos88",
+     "l": "CC0",
+     "r": 1.33,
+     "c": "Urząd Gminy Kornowac",
+     "ok": true
+    }
    },
    {
     "ic": "sparkle",
@@ -3691,7 +3791,17 @@
     "o": "W 2019 r. na pogrzebieńskim wzgórzu (290,7 m n.p.m.) przy drodze do Lubomi oddano wieżę widokową na szlaku wież i platform Euroregionu Silesia. Przy dobrej pogodzie widać z niej Jesioniki, Bramę Morawską i Beskid Śląsko-Morawski z Łysą Górą.",
     "kat": "natura",
     "src": "https://www.kornowac.pl/turystyka/zabytki/palac-w-pogrzebieniu.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Wieża widokova w Pogrzebieniu.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Wie%C5%BCa_widokova_w_Pogrzebieniu.jpg/960px-Wie%C5%BCa_widokova_w_Pogrzebieniu.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Wie%C5%BCa_widokova_w_Pogrzebieniu.jpg",
+     "a": "Fry72 , Karel FRYDRÝŠEK",
+     "l": "CC BY-SA 4.0",
+     "r": 0.75,
+     "c": "Wieża widokowa w Pogrzebieniu",
+     "ok": true
+    }
    },
    {
     "ic": "scroll",
@@ -3723,7 +3833,17 @@
     "o": "Pałac w Rzuchowie zbudował w latach 80. XIX w. Heinrich Himmel. Po wojnie odnowiło go Ministerstwo Zdrowia i do połowy lat 90. XX w. mieścił się w nim Państwowy Dom Dziecka.",
     "kat": "zabytki",
     "src": "https://www.kornowac.pl/turystyka/zabytki/palac-w-rzuchowie.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Pałac w Rzuchowie (2).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Pa%C5%82ac_w_Rzuchowie_%282%29.jpg/960px-Pa%C5%82ac_w_Rzuchowie_%282%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Pa%C5%82ac_w_Rzuchowie_(2).jpg",
+     "a": "Olos88",
+     "l": "CC0",
+     "r": 1.33,
+     "c": "Pałac w Rzuchowie",
+     "ok": true
+    }
    }
   ],
   "2403011": [
@@ -4081,7 +4201,17 @@
     "o": "Drugi peron dworca Częstochowa Osobowa ma 565 m długości i jest uważany za najdłuższy peron w Polsce.",
     "kat": "transport",
     "src": "https://www.czestochowa.pl/ciekawe-miejsca-i-zabytki?p=823",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Częstochowa Osobowa - dworzec kolejowy (8).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Cz%C4%99stochowa_Osobowa_-_dworzec_kolejowy_%288%29.jpg/960px-Cz%C4%99stochowa_Osobowa_-_dworzec_kolejowy_%288%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Cz%C4%99stochowa_Osobowa_-_dworzec_kolejowy_(8).jpg",
+     "a": "Dariusz Sieczkowski",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Dworzec Częstochowa Osobowa",
+     "ok": true
+    }
    },
    {
     "ic": "music-notes",
@@ -4097,7 +4227,17 @@
     "o": "Kamienicę przy Alei NMP 34 zbudowano w latach 1903–1904 dla Rosyjskiego Banku Państwa, a od 1927 r. mieścił się w niej Bank Polski. W 1929 r. słynny kasiarz „Szpicbródka” przygotowywał tam włamanie przez ścianę z sąsiedniej kamienicy, ale policja zatrzymała go tuż przed akcją.",
     "kat": "historia",
     "src": "https://www.czestochowa.pl/ciekawe-miejsca-i-zabytki?p=4340",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Rosyjski Bank Państwa XIX XX Częstochowa Aleja NMP 34 ------- 7.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Rosyjski_Bank_Pa%C5%84stwa_XIX_XX_Cz%C4%99stochowa_Aleja_NMP_34_-------_7.JPG/960px-Rosyjski_Bank_Pa%C5%84stwa_XIX_XX_Cz%C4%99stochowa_Aleja_NMP_34_-------_7.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Rosyjski_Bank_Pa%C5%84stwa_XIX_XX_Cz%C4%99stochowa_Aleja_NMP_34_-------_7.JPG",
+     "a": "Wojciech Domagała",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.33,
+     "c": "Kamienica przy Alei NMP 34 w Częstochowie",
+     "ok": true
+    }
    },
    {
     "ic": "shield",
@@ -4137,7 +4277,17 @@
     "o": "Na fasadzie budynku Kurii Arcybiskupiej przy Alei NMP 54 znajduje się majolika z przełomu XV i XVI w., wykonana we Florencji, przypisywana Andrei della Robbii. Przywiózł ją z Rzymu biskup Teodor Kubina.",
     "kat": "zabytki",
     "src": "https://www.czestochowa.pl/ciekawe-miejsca-i-zabytki?p=4328",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Częstochowa budynek Aleja NMP 54 28.04.2012 p2.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Cz%C4%99stochowa_budynek_Aleja_NMP_54_28.04.2012_p2.jpg/960px-Cz%C4%99stochowa_budynek_Aleja_NMP_54_28.04.2012_p2.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Cz%C4%99stochowa_budynek_Aleja_NMP_54_28.04.2012_p2.jpg",
+     "a": "photo taken by Przykuta, Pleple2000 and Kpjas as a part of Częstochowa 29-04-201",
+     "l": "CC BY-SA 3.0",
+     "r": 1.45,
+     "c": "Kuria przy Alei NMP 54 w Częstochowie",
+     "ok": true
+    }
    },
    {
     "ic": "map-pin",
@@ -4826,7 +4976,17 @@
     "o": "Klasztor bonifratrów w Pilchowicach powstał w latach 1812–1814, a w 1859 r. rozbudowano go o boczne skrzydła. Dziś mieści się w nim szpital.",
     "kat": "zabytki",
     "src": "https://pilchowice.pl/pilchowice/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Pilchowice, Szpital Chorób Płuc.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Pilchowice%2C_Szpital_Chor%C3%B3b_P%C5%82uc.jpg/960px-Pilchowice%2C_Szpital_Chor%C3%B3b_P%C5%82uc.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Pilchowice,_Szpital_Chor%C3%B3b_P%C5%82uc.jpg",
+     "a": "Kamil Czaiński",
+     "l": "CC BY-SA 4.0",
+     "r": 1.83,
+     "c": "Dawny klasztor bonifratrów w Pilchowicach",
+     "ok": true
+    }
    },
    {
     "ic": "paw-print",
@@ -4850,7 +5010,17 @@
     "o": "Drewniany kościół św. Michała Archanioła w Żernicy zbudowano w latach 1648–1661 z fundacji opata Andrzeja Emanuela. Wewnątrz zachowały się ślady barokowej polichromii i barokowe wyposażenie.",
     "kat": "zabytki",
     "src": "https://pilchowice.pl/zernica/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "SM Żernica Kościół św Michała Archanioła 2017 (1) full.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/SM_%C5%BBernica_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw_Micha%C5%82a_Archanio%C5%82a_2017_%281%29_full.jpg/960px-SM_%C5%BBernica_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw_Micha%C5%82a_Archanio%C5%82a_2017_%281%29_full.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:SM_%C5%BBernica_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw_Micha%C5%82a_Archanio%C5%82a_2017_(1)_full.jpg",
+     "a": "Sławomir Milejski",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Kościół św. Michała Archanioła w Żernicy",
+     "ok": true
+    }
    },
    {
     "ic": "flame",
@@ -5015,7 +5185,17 @@
     "o": "Drewniany kościół św. Wawrzyńca w Cynkowie wzniósł w 1631 r. cieśla Walenty Ruraj. Świątynia stoi samotnie, około 600 m od wsi, przy drodze do Wojsławic, i figuruje w spisie zabytków klasy zerowej.",
     "kat": "zabytki",
     "src": "https://www.kozieglowy.pl/kategorie/historia-gminy-kozieglowy",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "SM Cynków Kościół Wawrzyńca 2018 (2).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/SM_Cynk%C3%B3w_Ko%C5%9Bci%C3%B3%C5%82_Wawrzy%C5%84ca_2018_%282%29.jpg/960px-SM_Cynk%C3%B3w_Ko%C5%9Bci%C3%B3%C5%82_Wawrzy%C5%84ca_2018_%282%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:SM_Cynk%C3%B3w_Ko%C5%9Bci%C3%B3%C5%82_Wawrzy%C5%84ca_2018_(2).jpg",
+     "a": "Sławomir Milejski",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Kościół św. Wawrzyńca w Cynkowie",
+     "ok": true
+    }
    },
    {
     "ic": "mask-happy",
@@ -5031,7 +5211,17 @@
     "o": "Kościół św. Barbary w Koziegłowach ufundowali wraz z przytułkiem dla ubogich Stanisław i Barbara Kawieccy. Prebenda miała erekcję z 1670 r., a około 1863 r. szpital zamieniono na przytułek dla kalek i starców.",
     "kat": "zabytki",
     "src": "https://www.kozieglowy.pl/kategorie/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Koziegłowy kościół św. Barbary p.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Kozieg%C5%82owy_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Barbary_p.jpg/960px-Kozieg%C5%82owy_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Barbary_p.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Kozieg%C5%82owy_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Barbary_p.jpg",
+     "a": "Przykuta",
+     "l": "CC BY-SA 4.0",
+     "r": 1.35,
+     "c": "Kościół św. Barbary w Koziegłowach",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -5039,7 +5229,17 @@
     "o": "Kościół św. Antoniego w Koziegłówkach zbudowano w latach 1903–1908 w stylu włoskiego renesansu. Co roku 13 czerwca przybywają tu pielgrzymi do obrazu św. Antoniego.",
     "kat": "zabytki",
     "src": "https://www.kozieglowy.pl/kategorie/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Kościół Św. Antoniego w Koziegłówkach.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Aw._Antoniego_w_Kozieg%C5%82%C3%B3wkach.jpg/960px-Ko%C5%9Bci%C3%B3%C5%82_%C5%9Aw._Antoniego_w_Kozieg%C5%82%C3%B3wkach.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Aw._Antoniego_w_Kozieg%C5%82%C3%B3wkach.jpg",
+     "a": "Anna Piernikarczyk",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.56,
+     "c": "Kościół św. Antoniego w Koziegłówkach",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -5047,7 +5247,17 @@
     "o": "W 1784 r. Jan Kazimierz i Kassylda Bontoni wznieśli w Pińczycach murowaną kaplicę dworską. W 1904 r. biskup kielecki Tomasz Kukliński przemianował ją na kościół parafialny św. Michała Archanioła.",
     "kat": "zabytki",
     "src": "https://www.kozieglowy.pl/kategorie/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Pińczyce Kościół Stary.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Pi%C5%84czyce_Ko%C5%9Bci%C3%B3%C5%82_Stary.jpg/960px-Pi%C5%84czyce_Ko%C5%9Bci%C3%B3%C5%82_Stary.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Pi%C5%84czyce_Ko%C5%9Bci%C3%B3%C5%82_Stary.jpg",
+     "a": "Michaelus",
+     "l": "CC BY 3.0",
+     "r": 0.75,
+     "c": "Stary kościół w Pińczycach",
+     "ok": true
+    }
    },
    {
     "ic": "crown",
@@ -5079,7 +5289,17 @@
     "o": "Od 1906 r. w Gniazdowie działa Starokatolicki Kościół Mariawitów, który od 1912 r. ma tu parafię z własną świątynią i cmentarzem.",
     "kat": "historia",
     "src": "https://www.kozieglowy.pl/kategorie/historia-gminy-kozieglowy",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Gniazdów kościół mariawitów p.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Gniazd%C3%B3w_ko%C5%9Bci%C3%B3%C5%82_mariawit%C3%B3w_p.jpg/960px-Gniazd%C3%B3w_ko%C5%9Bci%C3%B3%C5%82_mariawit%C3%B3w_p.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Gniazd%C3%B3w_ko%C5%9Bci%C3%B3%C5%82_mariawit%C3%B3w_p.jpg",
+     "a": "Przykuta",
+     "l": "CC BY-SA 4.0",
+     "r": 0.56,
+     "c": "Kościół mariawitów w Gniazdowie",
+     "ok": true
+    }
    }
   ],
   "2403072": [
@@ -5222,7 +5442,17 @@
     "o": "Pierwszy kościół ewangelicki w Goleszowie zbudowano w 1785 r. Był drewniany, kryty gontem i nie miał wieży ani dzwonów, bo zabraniały tego przepisy monarchii habsburskiej dotyczące świątyń protestanckich.",
     "kat": "zabytki",
     "src": "https://goleszow.pl/historia",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "POL Goleszów Kościół EA 2.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/POL_Golesz%C3%B3w_Ko%C5%9Bci%C3%B3%C5%82_EA_2.jpg/960px-POL_Golesz%C3%B3w_Ko%C5%9Bci%C3%B3%C5%82_EA_2.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:POL_Golesz%C3%B3w_Ko%C5%9Bci%C3%B3%C5%82_EA_2.jpg",
+     "a": "D T G",
+     "l": "CC BY 3.0",
+     "r": 1.67,
+     "c": "Kościół ewangelicki w Goleszowie",
+     "ok": true
+    }
    },
    {
     "ic": "film-strip",
@@ -5238,7 +5468,17 @@
     "o": "W kościele w Lesznej Górnej (gmina Goleszów), wzniesionym w 1731 r. na miejscu starszej drewnianej świątyni, za ołtarzem głównym znajduje się renesansowe, XVI-wieczne epitafium rycerza Jana Czeli.",
     "kat": "zabytki",
     "src": "https://goleszow.pl/historia",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "POL Leszna Górna Kościół św. Marcina 1.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/POL_Leszna_G%C3%B3rna_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Marcina_1.JPG/960px-POL_Leszna_G%C3%B3rna_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Marcina_1.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:POL_Leszna_G%C3%B3rna_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Marcina_1.JPG",
+     "a": "D T G",
+     "l": "CC BY 3.0",
+     "r": 1.15,
+     "c": "Kościół św. Marcina w Lesznej Górnej",
+     "ok": true
+    }
    },
    {
     "ic": "tree",
@@ -5246,7 +5486,17 @@
     "o": "Goleszów był wsią rolniczą, ale od dawna wypalano tu wapno, a pod koniec XIX w. powstała fabryka cementu, której wyroby, zwłaszcza cement wodoodporny, znane były w świecie.",
     "kat": "gospodarka",
     "src": "https://goleszow.pl/historia",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "POL Goleszów Ruiny cementowni 1.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/POL_Golesz%C3%B3w_Ruiny_cementowni_1.JPG/960px-POL_Golesz%C3%B3w_Ruiny_cementowni_1.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:POL_Golesz%C3%B3w_Ruiny_cementowni_1.JPG",
+     "a": "D T G",
+     "l": "CC BY 3.0",
+     "r": 1.33,
+     "c": "Ruiny cementowni w Goleszowie",
+     "ok": true
+    }
    },
    {
     "ic": "stamp",
@@ -5979,7 +6229,17 @@
     "o": "W 1267 r. w Starym Lelowie, dzisiejszym Staromieściu, konsekrowano Pawła z Przemankowa na biskupa krakowskiego.",
     "kat": "historia",
     "src": "https://www.lelow.pl/kategorie/historia",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Staromieście.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Staromie%C5%9Bcie.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Staromie%C5%9Bcie.jpg",
+     "a": "Unknown authorUnknown author",
+     "l": "CC0",
+     "r": 1.28,
+     "c": "Kościół w Staromieściu",
+     "ok": true
+    }
    },
    {
     "ic": "flame",
@@ -6160,7 +6420,17 @@
     "o": "Zamek Prezydenta RP na Zadnim Groniu zbudowano w latach 1929–1930 w miejscu spalonego drewnianego zameczku myśliwskiego Habsburgów. Był darem ludu śląskiego dla prezydenta Ignacego Mościckiego i jego następców.",
     "kat": "zabytki",
     "src": "https://www.wisla.pl/turysta/attractions/culturetype/420",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Zamek Prezydenta Rzeczypospolitej Polskiej w Wiśle.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Zamek_Prezydenta_Rzeczypospolitej_Polskiej_w_Wi%C5%9Ble.jpg/960px-Zamek_Prezydenta_Rzeczypospolitej_Polskiej_w_Wi%C5%9Ble.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zamek_Prezydenta_Rzeczypospolitej_Polskiej_w_Wi%C5%9Ble.jpg",
+     "a": "Daniel Jagosz",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Zamek Prezydenta RP w Wiśle",
+     "ok": true
+    }
    },
    {
     "ic": "drop",
@@ -6176,7 +6446,17 @@
     "o": "Most kolejowy nad potokiem Łabajów w Wiśle powstał w latach 1931–1933 na linii nr 191 Goleszów–Wisła Głębce. To jeden z nielicznych tak dużych wiaduktów w tej części Beskidów.",
     "kat": "transport",
     "src": "https://www.wisla.pl/turysta/attractions/culturetype/420",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Wiadukt kolejowy w Wiśle Głębcach.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Wiadukt_kolejowy_w_Wi%C5%9Ble_G%C5%82%C4%99bcach.jpg/960px-Wiadukt_kolejowy_w_Wi%C5%9Ble_G%C5%82%C4%99bcach.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Wiadukt_kolejowy_w_Wi%C5%9Ble_G%C5%82%C4%99bcach.jpg",
+     "a": "SQ9NIT",
+     "l": "CC BY-SA 3.0",
+     "r": 3.23,
+     "c": "Wiadukt kolejowy w Wiśle Głębcach",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -6192,7 +6472,17 @@
     "o": "Mieszkańcy Wisły należą do kilkunastu kościołów i związków wyznaniowych, głównie protestanckich. Takie zróżnicowanie w miejscowości do 15 tys. mieszkańców spotyka się zwykle tylko w większych miastach.",
     "kat": "kultura",
     "src": "https://www.wisla.pl/turysta/wielowyznaniowosc-wisly_1",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Kościół ewangelicko-augsburski apostołów Piotra i Pawła w Wiśle 4.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Ko%C5%9Bci%C3%B3%C5%82_ewangelicko-augsburski_aposto%C5%82%C3%B3w_Piotra_i_Paw%C5%82a_w_Wi%C5%9Ble_4.JPG/960px-Ko%C5%9Bci%C3%B3%C5%82_ewangelicko-augsburski_aposto%C5%82%C3%B3w_Piotra_i_Paw%C5%82a_w_Wi%C5%9Ble_4.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_ewangelicko-augsburski_aposto%C5%82%C3%B3w_Piotra_i_Paw%C5%82a_w_Wi%C5%9Ble_4.JPG",
+     "a": "Hons084",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 0.67,
+     "c": "Kościół ewangelicki w Wiśle",
+     "ok": true
+    }
    },
    {
     "ic": "tree",
@@ -6208,7 +6498,17 @@
     "o": "Drewniany zameczek w stylu alpejskim zbudowano w 1897 r. na polanie Przysłop pod Baranią Górą jako pałacyk myśliwski arcyksięcia Fryderyka Habsburga. Budynek otaczała na piętrze galeria z czterech stron.",
     "kat": "zabytki",
     "src": "https://www.wisla.pl/turysta/attractions/culturetype/420",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Pałacyk Myśliwski Habsburgów w Wiśle 1.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Pa%C5%82acyk_My%C5%9Bliwski_Habsburg%C3%B3w_w_Wi%C5%9Ble_1.JPG/960px-Pa%C5%82acyk_My%C5%9Bliwski_Habsburg%C3%B3w_w_Wi%C5%9Ble_1.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Pa%C5%82acyk_My%C5%9Bliwski_Habsburg%C3%B3w_w_Wi%C5%9Ble_1.JPG",
+     "a": "Hons084",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.33,
+     "c": "Pałacyk myśliwski Habsburgów w Wiśle",
+     "ok": true
+    }
    }
   ],
   "2415021": [
@@ -7052,7 +7352,17 @@
     "o": "W 1683 r. mieszkańcy Nędzy i okolicznych wsi żywiołowo witali wojska Jana III Sobieskiego maszerujące pod Wiedeń, co gminna strona przedstawia jako wyraz polskich uczuć.",
     "kat": "historia",
     "src": "https://www.nedza.pl/dla-turysty/historia",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Dąb Sobieskiego 7.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/D%C4%85b_Sobieskiego_7.JPG/960px-D%C4%85b_Sobieskiego_7.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:D%C4%85b_Sobieskiego_7.JPG",
+     "a": "Olos88",
+     "l": "Public domain",
+     "r": 0.75,
+     "c": "Dąb Sobieskiego w Łężczoku",
+     "ok": true
+    }
    },
    {
     "ic": "cross",
@@ -7076,7 +7386,17 @@
     "o": "Kościół Matki Boskiej Różańcowej w Nędzy powstał w 1908 r. jako filialny parafii w Markowicach, a w 1929 r. rozbudowano go w stylu neobarokowym. W wieżę wbudowano kaplicę grobową ks. Alojzego Reifa, budowniczego świątyni.",
     "kat": "zabytki",
     "src": "https://www.nedza.pl/dla-turysty/nedza_zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Nedza-kosciol.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Nedza-kosciol.jpg/960px-Nedza-kosciol.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Nedza-kosciol.jpg",
+     "a": "No machine-readable author provided. KubaP assumed (based on copyright claims).",
+     "l": "CC BY-SA 3.0",
+     "r": 0.75,
+     "c": "Kościół w Nędzy",
+     "ok": true
+    }
    },
    {
     "ic": "house",
@@ -7224,7 +7544,17 @@
     "o": "Kamienicę przy ul. Edyty Stein 2 wzniósł w 1857 r. Salomon Courant, dziadek św. Edyty Stein. Po renowacji w 2009 r. otwarto w niej Muzeum Pro Memoria Edith Stein.",
     "kat": "zabytki",
     "src": "https://lubliniec.eu/atrakcje-turystyczne",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Dom Courantów w Lublińcu.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Dom_Courant%C3%B3w_w_Lubli%C5%84cu.jpg/960px-Dom_Courant%C3%B3w_w_Lubli%C5%84cu.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Dom_Courant%C3%B3w_w_Lubli%C5%84cu.jpg",
+     "a": "Konrad Kurzacz Pimke",
+     "l": "CC BY-SA 3.0",
+     "r": 1.33,
+     "c": "Dom Courantów w Lublińcu",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -7232,7 +7562,17 @@
     "o": "Drewniany kościół św. Anny wzniesiono w 1653 r. z fundacji Andrzeja Cellarego. W 1998 r. rozebrano go z powodu groźby zawalenia i odtworzono na nowych fundamentach, przesuwając o kilkanaście metrów.",
     "kat": "zabytki",
     "src": "https://lubliniec.eu/atrakcje-turystyczne",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Kościół św. Anny w Lublińcu1.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Anny_w_Lubli%C5%84cu1.JPG/960px-Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Anny_w_Lubli%C5%84cu1.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Anny_w_Lubli%C5%84cu1.JPG",
+     "a": "Konrad Kurzacz Pimke",
+     "l": "CC BY-SA 3.0",
+     "r": 1.5,
+     "c": "Kościół św. Anny w Lublińcu",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -7240,7 +7580,17 @@
     "o": "Kościół św. Teresy Benedykty od Krzyża w dzielnicy Steblów, poświęcony w 1991 r., był pierwszym na świecie kościołem pod wezwaniem tej świętej. W 2021 r. otrzymał tytuł sanktuarium diecezjalnego.",
     "kat": "zabytki",
     "src": "https://lubliniec.eu/atrakcje-turystyczne",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Kościół św. Edyty Stein w Lublińcu.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Edyty_Stein_w_Lubli%C5%84cu.JPG/960px-Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Edyty_Stein_w_Lubli%C5%84cu.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Edyty_Stein_w_Lubli%C5%84cu.JPG",
+     "a": "Konrad Kurzacz Pimke",
+     "l": "CC BY-SA 3.0",
+     "r": 1.5,
+     "c": "Kościół św. Edyty Stein w Lublińcu",
+     "ok": true
+    }
    },
    {
     "ic": "paw-print",
@@ -7264,7 +7614,17 @@
     "o": "Franciszek Grotowski zapisał w 1812 r. swój majątek na zakład wychowawczy dla sierot bez różnicy stanu i wyznania. Budowę rozpoczęto w 1843 r., a zakład otwarto jesienią 1848 r.",
     "kat": "historia",
     "src": "https://lubliniec.eu/historia",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Gmach dawnego zakładu Franciszka Grotowskiego w Lublińcu.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Gmach_dawnego_zak%C5%82adu_Franciszka_Grotowskiego_w_Lubli%C5%84cu.jpg/960px-Gmach_dawnego_zak%C5%82adu_Franciszka_Grotowskiego_w_Lubli%C5%84cu.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Gmach_dawnego_zak%C5%82adu_Franciszka_Grotowskiego_w_Lubli%C5%84cu.jpg",
+     "a": "Konrad Kurzacz Pimke",
+     "l": "CC BY-SA 3.0",
+     "r": 1.5,
+     "c": "Dawny zakład Grotowskiego w Lublińcu",
+     "ok": true
+    }
    },
    {
     "ic": "flag",
@@ -7280,7 +7640,17 @@
     "o": "Początki cmentarza żydowskiego w Lublińcu sięgają 1832 r.; zajmuje on około 4500 m². Spoczywają tu dziadkowie św. Edyty Stein, Adelajda i Salomon Courantowie, oraz jej bracia Ernest i Richard.",
     "kat": "zabytki",
     "src": "https://lubliniec.eu/atrakcje-turystyczne",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Pozostałości po cmentarzu żydowskim w Lublińcu.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Pozosta%C5%82o%C5%9Bci_po_cmentarzu_%C5%BCydowskim_w_Lubli%C5%84cu.jpg/960px-Pozosta%C5%82o%C5%9Bci_po_cmentarzu_%C5%BCydowskim_w_Lubli%C5%84cu.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Pozosta%C5%82o%C5%9Bci_po_cmentarzu_%C5%BCydowskim_w_Lubli%C5%84cu.jpg",
+     "a": "Konrad Kurzacz Pimke",
+     "l": "CC BY-SA 3.0",
+     "r": 1.5,
+     "c": "Cmentarz żydowski w Lublińcu",
+     "ok": true
+    }
    }
   ],
   "2412052": [
@@ -8069,7 +8439,17 @@
     "o": "W kompleksie Sztolnia Królowa Luiza na turystów czeka ponad 5 km podziemnych tras. Trasą wodną płynie się łodzią 40 m pod ulicami Zabrza – to najdłuższy w Polsce podziemny spływ łodziami, za który miasto otrzymało nagrodę „Europa Nostra”.",
     "kat": "zabytki",
     "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/o-zabrzu/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Zabrze Sztolnia Królowa Luiza 2018.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Zabrze_Sztolnia_Kr%C3%B3lowa_Luiza_2018.jpg/960px-Zabrze_Sztolnia_Kr%C3%B3lowa_Luiza_2018.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zabrze_Sztolnia_Kr%C3%B3lowa_Luiza_2018.jpg",
+     "a": "Adrian Tync",
+     "l": "CC BY-SA 4.0",
+     "r": 1.75,
+     "c": "Sztolnia Królowa Luiza w Zabrzu",
+     "ok": true
+    }
    },
    {
     "ic": "graduation-cap",
@@ -8085,7 +8465,17 @@
     "o": "Miejski Ogród Botaniczny w Zabrzu założono w czerwcu 1938 r. i jest najstarszy na Górnym Śląsku. Na 6,4 ha rośnie m.in. ponad 500 taksonów drzew i krzewów, a symbolem ogrodu jest paproć wodna marsylia czterolistna.",
     "kat": "natura",
     "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/zabytki-i-atrakcje-turystyczne/miejski-ogrod-botaniczny/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Zabrze - Ogród botaniczny 04.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Zabrze_-_Ogr%C3%B3d_botaniczny_04.JPG/960px-Zabrze_-_Ogr%C3%B3d_botaniczny_04.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Zabrze_-_Ogr%C3%B3d_botaniczny_04.JPG",
+     "a": "Lestat (Jan Mehlich)",
+     "l": "CC BY-SA 3.0",
+     "r": 1.5,
+     "c": "Miejski Ogród Botaniczny w Zabrzu",
+     "ok": true
+    }
    },
    {
     "ic": "buildings",
@@ -8101,7 +8491,17 @@
     "o": "Dom Muzyki i Tańca zbudowano w latach 1954–1959 według projektu Zygmunta Majerskiego i Juliana Duchowicza; ma salę na blisko 2000 miejsc. Jako pierwszy wystąpił tu 4 grudnia 1959 r. Zespół Pieśni i Tańca „Śląsk”.",
     "kat": "kultura",
     "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/zabytki-i-atrakcje-turystyczne/architektura/zabrzanska-moderna/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Dom Muzyki i Tańca 2 (Nemo5576).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Dom_Muzyki_i_Ta%C5%84ca_2_%28Nemo5576%29.jpg/960px-Dom_Muzyki_i_Ta%C5%84ca_2_%28Nemo5576%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Dom_Muzyki_i_Ta%C5%84ca_2_(Nemo5576).jpg",
+     "a": "Nemo5576",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Dom Muzyki i Tańca w Zabrzu",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -8109,7 +8509,17 @@
     "o": "Kościół zbudowany w 1931 r. według projektu Dominikusa Böhma uchodzi za najwybitniejsze dzieło modernistycznej architektury sakralnej w Zabrzu i Europie Wschodniej. Ma największy w mieście witraż rozetowy o przekroju prawie 6 m, a w krypcie ołtarz wykonany z jednej bryły węgla przez miejscowych górników.",
     "kat": "zabytki",
     "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/zabytki-i-atrakcje-turystyczne/zabytki-sakralne/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Zabrze kosciol sw Jozefa 7.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Zabrze_kosciol_sw_Jozefa_7.jpg/960px-Zabrze_kosciol_sw_Jozefa_7.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zabrze_kosciol_sw_Jozefa_7.jpg",
+     "a": "Andrzej Otrębski",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Kościół św. Józefa w Zabrzu",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -8117,7 +8527,17 @@
     "o": "Jeden z dwóch zachowanych w Zabrzu drewnianych kościołów wzniesiono w 1929 r. według projektu Karla Kuttentodta. To rzadki przykład drewnianego ekspresjonizmu: świątynia ma plan zbliżony do elipsy, cztery wieże i wystrój art déco.",
     "kat": "zabytki",
     "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/zabytki-i-atrakcje-turystyczne/zabytki-sakralne/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Zabrze - kosciol sw. Jadwigi 2.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/1/13/Zabrze_-_kosciol_sw._Jadwigi_2.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zabrze_-_kosciol_sw._Jadwigi_2.jpg",
+     "a": "wikipedysta:Frankee, 2005.",
+     "l": "CC BY-SA 2.5",
+     "r": 1.5,
+     "c": "Kościół św. Jadwigi w Zabrzu",
+     "ok": true
+    }
    },
    {
     "ic": "synagogue",
@@ -8125,7 +8545,17 @@
     "o": "Zabrzańska synagoga, zbudowana w 1872 r., została spalona w „noc kryształową” z 9 na 10 listopada 1938 r. W 1998 r. w tym miejscu odsłonięto pomnik upamiętniający unicestwioną gminę żydowską Zabrza.",
     "kat": "historia",
     "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/zabytki-i-atrakcje-turystyczne/pomniki-tablice-miejsca-pamieci/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Tablica upamiętniająca Dużą Synagogę w Zabrzu 3.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Tablica_upami%C4%99tniaj%C4%85ca_Du%C5%BC%C4%85_Synagog%C4%99_w_Zabrzu_3.jpg/960px-Tablica_upami%C4%99tniaj%C4%85ca_Du%C5%BC%C4%85_Synagog%C4%99_w_Zabrzu_3.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Tablica_upami%C4%99tniaj%C4%85ca_Du%C5%BC%C4%85_Synagog%C4%99_w_Zabrzu_3.jpg",
+     "a": "Nemo5576",
+     "l": "CC BY-SA 3.0",
+     "r": 1.35,
+     "c": "Tablica w miejscu synagogi w Zabrzu",
+     "ok": true
+    }
    },
    {
     "ic": "drop",
@@ -8133,7 +8563,17 @@
     "o": "Wieżę ciśnień przy ul. Zamoyskiego wzniesiono w 1909 r. według projektu Augusta Kinda i Friedricha Loose; według miasta nie ma ona odpowiednika w Polsce. Ma 46 m wysokości, a jej konstrukcję tworzy osiem filarów na ośmioboku foremnym i filar centralny.",
     "kat": "zabytki",
     "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/zabytki-i-atrakcje-turystyczne/zabytki-techniki/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Zabrze Zamoyskiego wieża ciśnień 02.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Zabrze_Zamoyskiego_wie%C5%BCa_ci%C5%9Bnie%C5%84_02.jpg/960px-Zabrze_Zamoyskiego_wie%C5%BCa_ci%C5%9Bnie%C5%84_02.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zabrze_Zamoyskiego_wie%C5%BCa_ci%C5%9Bnie%C5%84_02.jpg",
+     "a": "Gabriel Wilk",
+     "l": "CC BY-SA 4.0",
+     "r": 0.75,
+     "c": "Wieża ciśnień w Zabrzu",
+     "ok": true
+    }
    },
    {
     "ic": "flame",
@@ -8141,7 +8581,17 @@
     "o": "31 sierpnia 2008 r. odsłonięto pomnik w 50. rocznicę pożaru w kopalni Makoszowy. Zginęło w nim 72 górników, a 87 zostało poważnie zatrutych gazem.",
     "kat": "historia",
     "src": "https://miastozabrze.pl/czas-wolny/atrakcje-turystyczne/zabytki-i-atrakcje-turystyczne/pomniki-tablice-miejsca-pamieci/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Zabrze Makoszowy miners monument.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Zabrze_Makoszowy_miners_monument.jpg/960px-Zabrze_Makoszowy_miners_monument.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zabrze_Makoszowy_miners_monument.jpg",
+     "a": "Adrian Tync",
+     "l": "CC BY 3.0",
+     "r": 0.71,
+     "c": "Pomnik ofiar pożaru w kopalni Makoszowy",
+     "ok": true
+    }
    }
   ],
   "2413082": [
@@ -8939,7 +9389,17 @@
     "o": "W sierpniu 2025 r. Rogoźnik świętował 800-lecie. Na jubileusz przyjechała delegacja z Rogoźnika na Podhalu, wsi o tej samej nazwie.",
     "kat": "historia",
     "src": "https://www.facebook.com/GminaBobrowniki",
-    "zr": "fb"
+    "zr": "fb",
+    "img": {
+     "f": "Kościół w Rogoźniku.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Ko%C5%9Bci%C3%B3%C5%82_w_Rogo%C5%BAniku.JPG/960px-Ko%C5%9Bci%C3%B3%C5%82_w_Rogo%C5%BAniku.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_w_Rogo%C5%BAniku.JPG",
+     "a": "Wojkowiczanin",
+     "l": "CC BY-SA 3.0",
+     "r": 1.33,
+     "c": "Kościół w Rogoźniku",
+     "ok": true
+    }
    }
   ],
   "2405073": [
@@ -9481,7 +9941,17 @@
     "o": "Młyn przy ul. Młyńskiej w Tworkowie (gmina Krzyżanowice) powstał w 1703 r. jako drewniany budynek z kołem wodnym; w 1914 r. zastąpiono go murowanym z napędem turbinowym. To jeden z nielicznych młynów w Polsce, które do dziś mielą mąkę tradycyjnymi metodami, z wydajnością 3 ton na dobę.",
     "kat": "gospodarka",
     "src": "https://www.krzyzanowice.pl/zabytkowy-mlyn/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Zabytkowy mlyn w Tworkowie, Tworków, gmina Krzyżanowice 03.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Zabytkowy_mlyn_w_Tworkowie%2C_Twork%C3%B3w%2C_gmina_Krzy%C5%BCanowice_03.jpg/960px-Zabytkowy_mlyn_w_Tworkowie%2C_Twork%C3%B3w%2C_gmina_Krzy%C5%BCanowice_03.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zabytkowy_mlyn_w_Tworkowie,_Twork%C3%B3w,_gmina_Krzy%C5%BCanowice_03.jpg",
+     "a": "Fry72, Karel Frydrýšek",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Młyn w Tworkowie",
+     "ok": true
+    }
    },
    {
     "ic": "castle-turret",
@@ -9489,7 +9959,17 @@
     "o": "Pałac w Krzyżanowicach zbudował w 1700 r. hrabia Jan Bernard Praschma, a 22 listopada 1775 r. przeszedł on na własność rodu Lichnowskich, który około 1856 r. przebudował go w stylu neogotyckim. Bramę pałacu wzniósł w 1856 r. książę Karol von Lichnowski; jej wrota ręcznie wykuł miejscowy kowal.",
     "kat": "zabytki",
     "src": "https://www.krzyzanowice.pl/zabytki-krzyzanowice/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Schloss Kreuzenort.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Schloss_Kreuzenort.JPG/960px-Schloss_Kreuzenort.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Schloss_Kreuzenort.JPG",
+     "a": "Pudelek (Marcin Szala)",
+     "l": "CC BY-SA 3.0",
+     "r": 1.22,
+     "c": "Pałac w Krzyżanowicach",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -9497,7 +9977,17 @@
     "o": "Kościół św. Piotra i Pawła w Tworkowie (gmina Krzyżanowice) zbudował w latach 1691–1694 Jan Zeller z Opawy, po spaleniu poprzedniej świątyni w 1676 r. Późnobarokową polichromię iluzjonistyczną z 1749 r. w znacznej części zatynkowano podczas odbudowy w 1948 r.",
     "kat": "zabytki",
     "src": "https://www.krzyzanowice.pl/zabytki-tworkow/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "2016 Powiat raciborski, Tworków, Kościół Świętych Piotra i Pawła 01.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/2016_Powiat_raciborski%2C_Twork%C3%B3w%2C_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tych_Piotra_i_Paw%C5%82a_01.jpg/960px-2016_Powiat_raciborski%2C_Twork%C3%B3w%2C_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tych_Piotra_i_Paw%C5%82a_01.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:2016_Powiat_raciborski,_Twork%C3%B3w,_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tych_Piotra_i_Paw%C5%82a_01.jpg",
+     "a": "Marcin Konsek",
+     "l": "CC BY-SA 4.0",
+     "r": 1.44,
+     "c": "Kościół śś. Piotra i Pawła w Tworkowie",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -9505,7 +9995,17 @@
     "o": "Późnobarokowy kościółek św. Urbana, około 2 km na zachód od Tworkowa (gmina Krzyżanowice), wzniesiono w 1779 r. w miejscu kapliczki uszkodzonej w 1687 r., a w 1869 r. dobudowano wieżyczkę. Obok chowano najpierw tworkowskich protestantów, a podczas epidemii cholery jej ofiary.",
     "kat": "zabytki",
     "src": "https://www.krzyzanowice.pl/zabytki-tworkow/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "2016 Powiat raciborski, Tworków, Kaplica św. Urbana 01.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/2016_Powiat_raciborski%2C_Twork%C3%B3w%2C_Kaplica_%C5%9Bw._Urbana_01.jpg/960px-2016_Powiat_raciborski%2C_Twork%C3%B3w%2C_Kaplica_%C5%9Bw._Urbana_01.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:2016_Powiat_raciborski,_Twork%C3%B3w,_Kaplica_%C5%9Bw._Urbana_01.jpg",
+     "a": "Marcin Konsek",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Kościółek św. Urbana koło Tworkowa",
+     "ok": true
+    }
    }
   ],
   "2408052": [
@@ -11044,7 +11544,17 @@
     "o": "W lasach palowickich stoją ruiny huty Waleska z nieistniejącego przysiółka Łanuch koło Palowic. Kuźnica działała tu już w połowie XVIII w., a zachowana ceglana wieża z 1830 r., zwana Gichtą, ma 15 m wysokości.",
     "kat": "zabytki",
     "src": "https://www.czerwionka-leszczyny.pl/miasto-turystyka-sport/inne-zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Palowice wieża gichtowa huty Waleska 2026.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Palowice_wie%C5%BCa_gichtowa_huty_Waleska_2026.jpg/960px-Palowice_wie%C5%BCa_gichtowa_huty_Waleska_2026.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Palowice_wie%C5%BCa_gichtowa_huty_Waleska_2026.jpg",
+     "a": "Adrian Tync",
+     "l": "CC BY-SA 4.0",
+     "r": 0.8,
+     "c": "Wieża gichtowa huty Waleska",
+     "ok": true
+    }
    },
    {
     "ic": "map-pin",
@@ -11270,7 +11780,17 @@
     "o": "Do najcenniejszych zabytków gminy Godów, wpisanych do rejestru wojewódzkiego konserwatora, należy przydrożna kapliczka św. Jana Nepomucena w Skrzyszowie z 1850 r.",
     "kat": "zabytki",
     "src": "https://www.godow.pl/dla-turysty/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Kapliczka przydrożna w Skrzyszowie.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kapliczka_przydro%C5%BCna_w_Skrzyszowie.jpg/960px-Kapliczka_przydro%C5%BCna_w_Skrzyszowie.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Kapliczka_przydro%C5%BCna_w_Skrzyszowie.jpg",
+     "a": "Aleksander Bartel",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 0.67,
+     "c": "Kapliczka w Skrzyszowie",
+     "ok": true
+    }
    },
    {
     "ic": "cross",
@@ -11528,7 +12048,17 @@
     "o": "W latach 60., 70. i 80. neony współtworzyły obraz Gliwic, zwłaszcza przy ul. Zwycięstwa. Projekt „Neony Gliwic” w 2026 r. przypomniał to dziedzictwo, a na Biennale Gliwice 2027 zapowiedziano odsłonięcie odtworzonej ściany neonowej.",
     "kat": "kultura",
     "src": "https://gliwice.eu/aktualnosci/dzieje-sie/neony-gliwic-jak-swiatlo-opowiada-historie-miasta-i-inspiruje-do-tworzenia",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Gliwice Zwyciestwa 2024.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Gliwice_Zwyciestwa_2024.jpg/960px-Gliwice_Zwyciestwa_2024.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Gliwice_Zwyciestwa_2024.jpg",
+     "a": "Gower",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Ulica Zwycięstwa w Gliwicach",
+     "ok": true
+    }
    },
    {
     "ic": "music-notes",
@@ -11751,7 +12281,17 @@
     "o": "Przez Tarnowskie Góry biegnie kolejka wąskotorowa, którą strona miasta nazywa najstarszą czynną w Europie, liczącą blisko 150 lat. Latem można nią przejechać od Siemianowic do Miasteczka Śląskiego.",
     "kat": "transport",
     "src": "https://tarnowskiegory.pl/2018/08/trasy-turystyczne/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Tarnowskie Góry Wąskotorowe.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Tarnowskie_G%C3%B3ry_W%C4%85skotorowe.jpg/960px-Tarnowskie_G%C3%B3ry_W%C4%85skotorowe.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Tarnowskie_G%C3%B3ry_W%C4%85skotorowe.jpg",
+     "a": "Gabriel Wilk",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Stacja wąskotorowa w Tarnowskich Górach",
+     "ok": true
+    }
    },
    {
     "ic": "waves",
@@ -11767,7 +12307,17 @@
     "o": "Rezerwat leśny Segiet utworzono w 1953 r. dla ochrony 24,65 ha lasu bukowego, który wyrósł na dawnych wyrobiskach górniczych. Rosną w nim buki mające nawet do 350 lat.",
     "kat": "natura",
     "src": "https://tarnowskiegory.pl/2018/08/trasy-turystyczne/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Segiet rezerwat.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Segiet_rezerwat.jpg/960px-Segiet_rezerwat.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Segiet_rezerwat.jpg",
+     "a": "Illegal123",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Rezerwat Segiet",
+     "ok": true
+    }
    },
    {
     "ic": "tree",
@@ -11775,7 +12325,17 @@
     "o": "Przy kościele św. Mikołaja w Reptach rośnie kasztan jadalny, uznany za jedyny taki okaz w całej południowej Polsce i pomnik przyrody od 1960 r. Jego obwód wynosi 752 cm, a wiek ocenia się na około 450 lat.",
     "kat": "natura",
     "src": "https://tarnowskiegory.pl/2018/08/trasy-turystyczne/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Tarnowskie Gory St. Nicholas church 2023.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Tarnowskie_Gory_St._Nicholas_church_2023.jpg/960px-Tarnowskie_Gory_St._Nicholas_church_2023.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Tarnowskie_Gory_St._Nicholas_church_2023.jpg",
+     "a": "Adrian Tync",
+     "l": "CC BY-SA 4.0",
+     "r": 0.64,
+     "c": "Kościół św. Mikołaja w Reptach",
+     "ok": true
+    }
    },
    {
     "ic": "tree",
@@ -11783,7 +12343,17 @@
     "o": "Park Miejski o powierzchni 21,5 ha założono w 1903 r. na warpiach, czyli pozostałościach po kopalniach rud. Rośnie w nim około 50 gatunków drzew.",
     "kat": "natura",
     "src": "https://tarnowskiegory.pl/2018/08/trasy-turystyczne/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Tarnowskie Góry Park Miejski Altana Grzybek.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Tarnowskie_G%C3%B3ry_Park_Miejski_Altana_Grzybek.jpg/960px-Tarnowskie_G%C3%B3ry_Park_Miejski_Altana_Grzybek.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Tarnowskie_G%C3%B3ry_Park_Miejski_Altana_Grzybek.jpg",
+     "a": "Gabriel Wilk",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Park Miejski w Tarnowskich Górach",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -12119,7 +12689,17 @@
     "o": "Bohater baśni Zofii Kossak, skrzat górecki Kacperek, pojawił się w książce wydanej w 1926 r. przez Krakowską Spółkę Wydawniczą. Pierwsze wydanie ilustrował Karol Kossak, kuzyn pisarki.",
     "kat": "kultura",
     "src": "https://www.facebook.com/brenna.gmina",
-    "zr": "fb"
+    "zr": "fb",
+    "img": {
+     "f": "POL Górki Wielkie Dwór Kossaków - Park 2.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/POL_G%C3%B3rki_Wielkie_Dw%C3%B3r_Kossak%C3%B3w_-_Park_2.JPG/960px-POL_G%C3%B3rki_Wielkie_Dw%C3%B3r_Kossak%C3%B3w_-_Park_2.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:POL_G%C3%B3rki_Wielkie_Dw%C3%B3r_Kossak%C3%B3w_-_Park_2.JPG",
+     "a": "D T G",
+     "l": "CC BY 3.0",
+     "r": 1.33,
+     "c": "Park przy dworze Kossaków w Górkach Wielkich",
+     "ok": true
+    }
    },
    {
     "ic": "mask-happy",
@@ -12397,7 +12977,17 @@
     "o": "11 kwietnia 1935 r. Ignacy Daszyński i Cecylia Kempner wzięli ślub w kościele św. Michała Archanioła w Wilkowicach. W rocznicę tego wydarzenia w kwietniu 2026 r. odsłonięto w Wilkowicach tablicę pamiątkową.",
     "kat": "ludzie",
     "src": "https://www.facebook.com/gminawilkowice",
-    "zr": "fb"
+    "zr": "fb",
+    "img": {
+     "f": "POL Wilkowice Kościół św. Michała Archanioła 3.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/POL_Wilkowice_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Micha%C5%82a_Archanio%C5%82a_3.JPG/960px-POL_Wilkowice_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Micha%C5%82a_Archanio%C5%82a_3.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:POL_Wilkowice_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Micha%C5%82a_Archanio%C5%82a_3.JPG",
+     "a": "D T G",
+     "l": "CC BY-SA 3.0",
+     "r": 0.75,
+     "c": "Kościół św. Michała Archanioła w Wilkowicach",
+     "ok": true
+    }
    },
    {
     "ic": "house",
@@ -12789,7 +13379,17 @@
     "o": "W 1787 r. gościem pałacu Dembińskich w Szczekocinach był król Stanisław August Poniatowski.",
     "kat": "historia",
     "src": "https://szczekociny.pl/historia.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Szczekociny pałac Dębińskich 12.08.08 p.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Szczekociny_pa%C5%82ac_D%C4%99bi%C5%84skich_12.08.08_p.jpg/960px-Szczekociny_pa%C5%82ac_D%C4%99bi%C5%84skich_12.08.08_p.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Szczekociny_pa%C5%82ac_D%C4%99bi%C5%84skich_12.08.08_p.jpg",
+     "a": "Przykuta",
+     "l": "CC BY-SA 3.0",
+     "r": 1.5,
+     "c": "Pałac Dembińskich w Szczekocinach",
+     "ok": true
+    }
    },
    {
     "ic": "stamp",
@@ -12805,7 +13405,17 @@
     "o": "Kościół parafialny św. Bartłomieja w Szczekocinach powstał około 1620 r., a w 1780 r. gruntownie przebudowano go w stylu wczesnoklasycystycznym.",
     "kat": "zabytki",
     "src": "https://szczekociny.pl/zabytki.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Szczekociny kosciol.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Szczekociny_kosciol.jpg/960px-Szczekociny_kosciol.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Szczekociny_kosciol.jpg",
+     "a": "Michaelus",
+     "l": "CC BY 3.0",
+     "r": 0.75,
+     "c": "Kościół św. Bartłomieja w Szczekocinach",
+     "ok": true
+    }
    },
    {
     "ic": "flag",
@@ -14202,7 +14812,17 @@
     "o": "Drewniany kościół św. Szymona i Judy Tadeusza zbudowano z bali modrzewiowych; ma 40 m długości. W 1644 r. dobudowano do niego wieżę, a do świątyni prowadzą 130-stopniowe schody z 1845 r.",
     "kat": "zabytki",
     "src": "https://www.lodygowice.pl/zabytkowy-drewniany-kosciol",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Kościół w Łodygowicach.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Ko%C5%9Bci%C3%B3%C5%82_w_%C5%81odygowicach.jpg/960px-Ko%C5%9Bci%C3%B3%C5%82_w_%C5%81odygowicach.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_w_%C5%81odygowicach.jpg",
+     "a": "Michał Gąsior",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Kościół św. Szymona i Judy Tadeusza w Łodygowicach",
+     "ok": true
+    }
    },
    {
     "ic": "users-three",
@@ -14242,7 +14862,17 @@
     "o": "Zarzecze, jedno z czterech sołectw gminy, powstało w latach 60. XX w. nad brzegiem Jeziora Żywieckiego, po zalaniu niecki i zbudowaniu zapory na Sole. W herbie gminy symbolizuje je żaglówka.",
     "kat": "historia",
     "src": "https://www.lodygowice.pl/herb",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Zarzecze - koło Żywca.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Zarzecze_-_ko%C5%82o_%C5%BBywca.JPG/960px-Zarzecze_-_ko%C5%82o_%C5%BBywca.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Zarzecze_-_ko%C5%82o_%C5%BBywca.JPG",
+     "a": "Kokorik",
+     "l": "CC BY 3.0",
+     "r": 1.33,
+     "c": "Zarzecze",
+     "ok": true
+    }
    }
   ],
   "2417072": [
@@ -14756,7 +15386,17 @@
     "o": "Kaplicę Świętej Rodziny w Olzie (gmina Gorzyce) wzniesiono w 1801 r. w stylu klasycystycznym. Do rejestru zabytków wpisano ją 30 kwietnia 1999 r.",
     "kat": "zabytki",
     "src": "https://www.gorzyce.pl/o-gminie/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "2014 Powiat wodzisławski, Olza, Kaplica Świętej Rodziny 01.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/2014_Powiat_wodzis%C5%82awski%2C_Olza%2C_Kaplica_%C5%9Awi%C4%99tej_Rodziny_01.jpg/960px-2014_Powiat_wodzis%C5%82awski%2C_Olza%2C_Kaplica_%C5%9Awi%C4%99tej_Rodziny_01.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:2014_Powiat_wodzis%C5%82awski,_Olza,_Kaplica_%C5%9Awi%C4%99tej_Rodziny_01.jpg",
+     "a": "Marcin Konsek",
+     "l": "CC BY-SA 4.0",
+     "r": 0.67,
+     "c": "Kaplica Świętej Rodziny w Olzie",
+     "ok": true
+    }
    },
    {
     "ic": "house",
@@ -14764,7 +15404,17 @@
     "o": "Osiedle familoków na Kolonii Fryderyk w Gorzycach tworzy 13 wolno stojących budynków i uchodzi za perłę architektury w gminie wiejskiej. Do rejestru zabytków wpisano je 31 grudnia 2009 r.",
     "kat": "zabytki",
     "src": "https://www.gorzyce.pl/o-gminie/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Kolonia FRYDERYK Gorzyczki - ogólne - GORZYCE.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Kolonia_FRYDERYK_Gorzyczki_-_og%C3%B3lne_-_GORZYCE.jpg/960px-Kolonia_FRYDERYK_Gorzyczki_-_og%C3%B3lne_-_GORZYCE.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Kolonia_FRYDERYK_Gorzyczki_-_og%C3%B3lne_-_GORZYCE.jpg",
+     "a": "A31maj",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.5,
+     "c": "Kolonia Fryderyk",
+     "ok": true
+    }
    },
    {
     "ic": "users-three",
@@ -15206,7 +15856,17 @@
     "o": "Na cmentarzu obok kościoła św. Mikołaja w Pstrążnej (gmina Lyski) rośnie dąb szypułkowy mający około 500 lat, o obwodzie 572 cm i wysokości 27 m. Za zabytek uznano go orzeczeniem z 26 kwietnia 1934 r., gdy miał 450 cm obwodu.",
     "kat": "natura",
     "src": "https://lyski.pl/p,95,pomniki-przyrody",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Pstrążna kosciol 3.2.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Pstr%C4%85%C5%BCna_kosciol_3.2.JPG/960px-Pstr%C4%85%C5%BCna_kosciol_3.2.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Pstr%C4%85%C5%BCna_kosciol_3.2.JPG",
+     "a": "James561",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Kościół św. Mikołaja w Pstrążnej",
+     "ok": true
+    }
    },
    {
     "ic": "tree",
@@ -15230,7 +15890,17 @@
     "o": "W rejestrze zabytków gminy Lyski figurują XIX-wieczny murowany dwór w Lyskach oraz park podworski z pałacem w Dzimierzu z końca XIX w. Park w Dzimierzu dzieli się na ogród przy dworku i park angielski.",
     "kat": "zabytki",
     "src": "https://lyski.pl/p,84,zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Dwór w Lyskach a1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Dw%C3%B3r_w_Lyskach_a1.jpg/960px-Dw%C3%B3r_w_Lyskach_a1.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Dw%C3%B3r_w_Lyskach_a1.jpg",
+     "a": "Aleksander Bartel",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.5,
+     "c": "Dwór w Lyskach",
+     "ok": true
+    }
    }
   ],
   "2416021": [
@@ -15407,7 +16077,17 @@
     "o": "Po pierwszym pociągu z 1847 r. ruch dwutorowy na linii z Koluszek do Ząbkowic uruchomiono w 1881 r. Stację i dworzec II klasy otwarto w 1890 r., a obecny dworzec w Zawierciu oddano do użytku w kwietniu 1914 r.",
     "kat": "transport",
     "src": "https://www.zawiercie.eu/kategorie/historia-i-polozenie",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Dworzec Zawiercie.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Dworzec_Zawiercie.jpg/960px-Dworzec_Zawiercie.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Dworzec_Zawiercie.jpg",
+     "a": "Martin Hlauka (Pescan) 17:08, 10 July 2007 (UTC)",
+     "l": "Attribution",
+     "r": 1.33,
+     "c": "Dworzec w Zawierciu",
+     "ok": true
+    }
    },
    {
     "ic": "factory",
@@ -15423,7 +16103,17 @@
     "o": "Robotnicze osiedle TAZ w Zawierciu budowano w latach 1880–1910 w czterech etapach. W ostatnim powstały Resursa Obywatelska, Dom Ludowy, Łaźnia Miejska, szkoła TAZ i ratusz.",
     "kat": "zabytki",
     "src": "https://www.zawiercie.eu/kategorie/zabytkowe-osiedle-taz",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Zawiercie osiedle TAZ aerial 2026.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Zawiercie_osiedle_TAZ_aerial_2026.jpg/960px-Zawiercie_osiedle_TAZ_aerial_2026.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zawiercie_osiedle_TAZ_aerial_2026.jpg",
+     "a": "Adrian Tync",
+     "l": "CC BY-SA 4.0",
+     "r": 1.0,
+     "c": "Osiedle TAZ w Zawierciu",
+     "ok": true
+    }
    },
    {
     "ic": "house",
@@ -15431,7 +16121,17 @@
     "o": "W 1901 r. na osiedlu TAZ oddano do użytku willę dyrektora generalnego Towarzystwa Akcyjnego Zawiercie, zwaną „Pałacykiem”.",
     "kat": "zabytki",
     "src": "https://www.zawiercie.eu/kategorie/zabytkowe-osiedle-taz",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Szymański Palace in Zawiercie (1).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Szyma%C5%84ski_Palace_in_Zawiercie_%281%29.jpg/960px-Szyma%C5%84ski_Palace_in_Zawiercie_%281%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Szyma%C5%84ski_Palace_in_Zawiercie_(1).jpg",
+     "a": "Michał Bulsa",
+     "l": "CC BY-SA 4.0",
+     "r": 0.75,
+     "c": "Willa dyrektora TAZ w Zawierciu",
+     "ok": true
+    }
    },
    {
     "ic": "graduation-cap",
@@ -15439,7 +16139,17 @@
     "o": "Szkołę TAZ w Zawierciu oddano młodzieży w 1907 r. Miała 22 sale lekcyjne, centralne ogrzewanie, oświetlenie elektryczne, kanalizację, wodociąg, telefon, dzwonek elektryczny i kinematograf.",
     "kat": "zabytki",
     "src": "https://www.zawiercie.eu/kategorie/zabytkowe-osiedle-taz",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Szkoła widok str. poł wsch.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Szko%C5%82a_widok_str._po%C5%82_wsch.JPG/960px-Szko%C5%82a_widok_str._po%C5%82_wsch.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Szko%C5%82a_widok_str._po%C5%82_wsch.JPG",
+     "a": "Pbphoto",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.5,
+     "c": "Dawna szkoła TAZ w Zawierciu",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -15447,7 +16157,17 @@
     "o": "W sąsiedztwie osiedla TAZ w Zawierciu stanęły zbór ewangelicko-augsburski z 1899 r., w którym dziś mieści się Dom Rzemiosła, oraz neogotycki kościół św. Piotra i Pawła z 1903 r.",
     "kat": "zabytki",
     "src": "https://www.zawiercie.eu/kategorie/zabytkowe-osiedle-taz",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Zawiercie Piłsudskiego 24 2026.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Zawiercie_Pi%C5%82sudskiego_24_2026.jpg/960px-Zawiercie_Pi%C5%82sudskiego_24_2026.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zawiercie_Pi%C5%82sudskiego_24_2026.jpg",
+     "a": "Adrian Tync",
+     "l": "CC BY-SA 4.0",
+     "r": 1.51,
+     "c": "Kościół poewangelicki w Zawierciu",
+     "ok": true
+    }
    },
    {
     "ic": "users-three",
@@ -15619,7 +16339,17 @@
     "o": "Kopalnia węgla kamiennego koksującego „Morcinek” w Kaczycach (gmina Zebrzydowice) należała w latach 1993–1998 do Jastrzębskiej Spółki Węglowej. Zlikwidowano ją w latach 1998–2002.",
     "kat": "gospodarka",
     "src": "https://www.facebook.com/profile.php?id=100094868436512",
-    "zr": "fb"
+    "zr": "fb",
+    "img": {
+     "f": "Kwkmorcinek1.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/5/58/Kwkmorcinek1.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Kwkmorcinek1.jpg",
+     "a": "Maciej Dembiniok",
+     "l": "CC BY-SA 3.0",
+     "r": 1.34,
+     "c": "Kopalnia „Morcinek” w Kaczycach",
+     "ok": true
+    }
    },
    {
     "ic": "graduation-cap",
@@ -15651,7 +16381,17 @@
     "o": "W 1855 r. uruchomiono pierwszy w Zebrzydowicach przystanek kolejowy na odcinku Bogumin–Dziedzice austriackiej Kolei Północnej, z pamiętnym wiaduktem. Przez lata tutejszy dworzec był największą stacją na południu Polski.",
     "kat": "transport",
     "src": "https://www.facebook.com/profile.php?id=100094868436512",
-    "zr": "fb"
+    "zr": "fb",
+    "img": {
+     "f": "POL Zebrzydowice Stacja.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/POL_Zebrzydowice_Stacja.JPG/960px-POL_Zebrzydowice_Stacja.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:POL_Zebrzydowice_Stacja.JPG",
+     "a": "D T G",
+     "l": "CC BY 3.0",
+     "r": 1.33,
+     "c": "Stacja w Zebrzydowicach",
+     "ok": true
+    }
    },
    {
     "ic": "waves",
@@ -16695,7 +17435,17 @@
     "o": "Nazwa Mstowa pochodzi prawdopodobnie od imienia Msta, być może dowódcy słowiańskiego plemienia zamieszkującego te okolice przed powstaniem państwa polskiego.",
     "kat": "historia",
     "src": "https://www.mstow.pl/art/1,historia",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Mstów rynek.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Mst%C3%B3w_rynek.JPG/960px-Mst%C3%B3w_rynek.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Mst%C3%B3w_rynek.JPG",
+     "a": "Mat-matys",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.33,
+     "c": "Rynek w Mstowie",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -16703,7 +17453,17 @@
     "o": "Według Jana Długosza Piotr Włast, zmarły w 1144 r., ufundował w Mstowie kościół pod wezwaniem Pięciu Braci, co wskazuje, że miejscowość istniała już wcześniej.",
     "kat": "historia",
     "src": "https://www.mstow.pl/art/1,historia",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Mstów kościół i plebania 01.08.09 p.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Mst%C3%B3w_ko%C5%9Bci%C3%B3%C5%82_i_plebania_01.08.09_p.jpg/960px-Mst%C3%B3w_ko%C5%9Bci%C3%B3%C5%82_i_plebania_01.08.09_p.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Mst%C3%B3w_ko%C5%9Bci%C3%B3%C5%82_i_plebania_01.08.09_p.jpg",
+     "a": "Przykuta",
+     "l": "CC BY-SA 4.0",
+     "r": 1.45,
+     "c": "Kościół i klasztor w Mstowie",
+     "ok": true
+    }
    },
    {
     "ic": "coins",
@@ -16719,7 +17479,17 @@
     "o": "W 1327 r. u kanoników regularnych w mstowskim klasztorze gościł król Władysław Łokietek. Zakonnicy oddali mu wtedy Włodowice, otrzymując w zamian Morsk, Komorniki i Skarżyce.",
     "kat": "historia",
     "src": "https://www.mstow.pl/art/1,historia",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Wancerzów klasztor warowny 70.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Wancerz%C3%B3w_klasztor_warowny_70.JPG/960px-Wancerz%C3%B3w_klasztor_warowny_70.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Wancerz%C3%B3w_klasztor_warowny_70.JPG",
+     "a": "Beemwej",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.51,
+     "c": "Warowny klasztor w Mstowie",
+     "ok": true
+    }
    },
    {
     "ic": "stamp",
@@ -16870,7 +17640,17 @@
     "o": "Budynek przy ul. Dolne Przedmieście 1 w Żorach, siedzibę Miejskiego Ośrodka Kultury, wzniesiono w latach 1954–1956 w stylu uproszczonego neorenesansu.",
     "kat": "zabytki",
     "src": "https://www.zory.pl/strefa-turysty-1/budynek-przy-ul-dolne-przedmiescie-1-siedziba-miejskiego-osrodka-kultury-w-zorach?no_cache=1&type=1",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Miejski Ośrodek Kultury w Żorach 1.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Miejski_O%C5%9Brodek_Kultury_w_%C5%BBorach_1.JPG/960px-Miejski_O%C5%9Brodek_Kultury_w_%C5%BBorach_1.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Miejski_O%C5%9Brodek_Kultury_w_%C5%BBorach_1.JPG",
+     "a": "Hons084",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.47,
+     "c": "Miejski Ośrodek Kultury w Żorach",
+     "ok": true
+    }
    }
   ],
   "2401073": [
@@ -16980,7 +17760,17 @@
     "o": "Rynek w Siewierzu wytyczono przy lokacji miasta. Od 1523 do 1870 r. na jego środku stał ratusz, siedziba władz miejskich.",
     "kat": "historia",
     "src": "https://www.siewierz.pl/miasto/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Siewierz market square (1).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Siewierz_market_square_%281%29.jpg/960px-Siewierz_market_square_%281%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Siewierz_market_square_(1).jpg",
+     "a": "MOs810",
+     "l": "CC BY-SA 4.0",
+     "r": 1.52,
+     "c": "Rynek w Siewierzu",
+     "ok": true
+    }
    },
    {
     "ic": "hospital",
@@ -16996,7 +17786,17 @@
     "o": "Kościół św. Barbary i Walentego powstał w 1618 r. na południe od rynku, w miejscu drewnianej świątyni z XVI w. Zbudowali go za własne pieniądze mieszczanie, a służył jako kościół szpitalny.",
     "kat": "zabytki",
     "src": "https://www.siewierz.pl/turystyka/atrakcje-gminy-siewierz",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Siewierz kościół św. Barbary i Walentego 11.11.08.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Siewierz_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Barbary_i_Walentego_11.11.08.jpg/960px-Siewierz_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Barbary_i_Walentego_11.11.08.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Siewierz_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Barbary_i_Walentego_11.11.08.jpg",
+     "a": "Przykuta (talk)",
+     "l": "CC BY-SA 4.0",
+     "r": 1.2,
+     "c": "Kościół św. Barbary i Walentego w Siewierzu",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -17004,7 +17804,17 @@
     "o": "Kościół św. Marcina i Doroty w Wojkowicach Kościelnych (gmina Siewierz) ma romańską metrykę: pierwotna świątynia powstała w latach 1200–1229.",
     "kat": "zabytki",
     "src": "https://www.siewierz.pl/turystyka/atrakcje-gminy-siewierz",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Wojkowice Koscielne church.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Wojkowice_Koscielne_church.jpg/960px-Wojkowice_Koscielne_church.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Wojkowice_Koscielne_church.jpg",
+     "a": "Adrian Tync",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Kościół w Wojkowicach Kościelnych",
+     "ok": true
+    }
    },
    {
     "ic": "users",
@@ -17020,7 +17830,17 @@
     "o": "Izba Tradycji i Kultury Dawnej działa od 2005 r. w XVIII-wiecznym dworku na dawnym trakcie Księstwa Siewierskiego. Ma blisko 2 tysiące eksponatów oraz makiety zamku i ratusza.",
     "kat": "kultura",
     "src": "https://www.siewierz.pl/turystyka/izba-tradycji-i-kultury-dawnej",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Siewierz Kosciuszki 5 2017.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Siewierz_Kosciuszki_5_2017.jpg/960px-Siewierz_Kosciuszki_5_2017.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Siewierz_Kosciuszki_5_2017.jpg",
+     "a": "Adrian Tync",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Izba Tradycji i Kultury Dawnej w Siewierzu",
+     "ok": true
+    }
    }
   ],
   "2461011": [
@@ -18678,7 +19498,17 @@
     "o": "Kościół św. Katarzyny w Miedźnie zbudowano w latach 1872–1877 w miejscu spalonej drewnianej świątyni. Wśród jego zabytków są monstrancja z 1620 r. i dzwon z 1597 r., przekazany później do kościoła w Borowej.",
     "kat": "zabytki",
     "src": "https://www.miedzno.pl/turystyka-i-rekreacja",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Miedźno kościół św. Katarzyny 30.04.11 p.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Mied%C5%BAno_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Katarzyny_30.04.11_p.jpg/960px-Mied%C5%BAno_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Katarzyny_30.04.11_p.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Mied%C5%BAno_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Katarzyny_30.04.11_p.jpg",
+     "a": "Przykuta",
+     "l": "CC BY 3.0",
+     "r": 0.66,
+     "c": "Kościół św. Katarzyny w Miedźnie",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -19367,7 +20197,17 @@
     "o": "W 1722 r. do Pszowa sprowadzono kopię obrazu Matki Boskiej Częstochowskiej. W latach 1743–1746 zbudowano późnobarokowy kościół Narodzenia Matki Boskiej, a ruch pielgrzymkowy się rozwinął.",
     "kat": "historia",
     "src": "https://www.pszow.pl/strona-26-historia_pszowa.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Bazylika Narodziena NMP w Pszowie.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Bazylika_Narodziena_NMP_w_Pszowie.jpg/960px-Bazylika_Narodziena_NMP_w_Pszowie.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Bazylika_Narodziena_NMP_w_Pszowie.jpg",
+     "a": "Aleksander Bartel",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 0.67,
+     "c": "Bazylika w Pszowie",
+     "ok": true
+    }
    },
    {
     "ic": "flame",
@@ -19573,7 +20413,17 @@
     "o": "Pierwszy murowany, gotycki kościół w Pawłowicach ukończono w 1596 r. Zaprojektował go mistrz Bernard z Ostrawy, a budowę sfinansowali głównie Stanisław Pawłowski, biskup ołomuniecki, i Walenty Pawłowski.",
     "kat": "zabytki",
     "src": "https://www.pawlowice.pl/czas-wolny/turystyka/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "2012 Powiat pszczyński, Pawłowice, Kościół św. Jana Chrzciciela (07).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/2012_Powiat_pszczy%C5%84ski%2C_Paw%C5%82owice%2C_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Jana_Chrzciciela_%2807%29.jpg/960px-2012_Powiat_pszczy%C5%84ski%2C_Paw%C5%82owice%2C_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Jana_Chrzciciela_%2807%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:2012_Powiat_pszczy%C5%84ski,_Paw%C5%82owice,_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Jana_Chrzciciela_(07).jpg",
+     "a": "Marcin Konsek",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 0.53,
+     "c": "Kościół św. Jana Chrzciciela w Pawłowicach",
+     "ok": true
+    }
    },
    {
     "ic": "crown",
@@ -19597,7 +20447,17 @@
     "o": "W drewnianym kościele św. Katarzyny w Pielgrzymowicach, na Szlaku Architektury Drewnianej, stoją organy, na których niegdyś grywał Karol Miarka.",
     "kat": "kultura",
     "src": "https://www.pawlowice.pl/czas-wolny/turystyka/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "2012 Powiat pszczyński, Pielgrzymowice, Kościół św. Katarzyny (01).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/2012_Powiat_pszczy%C5%84ski%2C_Pielgrzymowice%2C_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Katarzyny_%2801%29.jpg/960px-2012_Powiat_pszczy%C5%84ski%2C_Pielgrzymowice%2C_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Katarzyny_%2801%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:2012_Powiat_pszczy%C5%84ski,_Pielgrzymowice,_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Katarzyny_(01).jpg",
+     "a": "Marcin Konsek",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 0.65,
+     "c": "Kościół św. Katarzyny w Pielgrzymowicach",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -19605,7 +20465,17 @@
     "o": "W Golasowicach stoi zabytkowy, klasycystyczny kościół ewangelicko-augsburski z połowy XVIII w.",
     "kat": "zabytki",
     "src": "https://www.pawlowice.pl/czas-wolny/turystyka/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Kościół ewangelicko-augsburski w Golasowicach 4.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Ko%C5%9Bci%C3%B3%C5%82_ewangelicko-augsburski_w_Golasowicach_4.JPG/960px-Ko%C5%9Bci%C3%B3%C5%82_ewangelicko-augsburski_w_Golasowicach_4.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_ewangelicko-augsburski_w_Golasowicach_4.JPG",
+     "a": "Hons084",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.49,
+     "c": "Kościół ewangelicki w Golasowicach",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -19613,7 +20483,17 @@
     "o": "Murowany, późnobarokowy kościół św. Michała Archanioła w Krzyżowicach zbudowano w latach 1793–1799. Obok stoi barokowa plebania z 1788 r.",
     "kat": "zabytki",
     "src": "https://www.pawlowice.pl/czas-wolny/turystyka/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Kościół św. Michała Archanioła w Krzyżowicach 5.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Micha%C5%82a_Archanio%C5%82a_w_Krzy%C5%BCowicach_5.JPG/960px-Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Micha%C5%82a_Archanio%C5%82a_w_Krzy%C5%BCowicach_5.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Micha%C5%82a_Archanio%C5%82a_w_Krzy%C5%BCowicach_5.JPG",
+     "a": "Hons084",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 0.64,
+     "c": "Kościół w Krzyżowicach",
+     "ok": true
+    }
    },
    {
     "ic": "calendar-dots",
@@ -20789,7 +21669,17 @@
     "o": "Muzeum Powstań Śląskich w Świętochłowicach otwarto w 2014 r. Na ponad 1000 m² mieści się multimedialna, interaktywna ekspozycja, a część eksponatów zastąpiono replikami, które można dotykać.",
     "kat": "kultura",
     "src": "https://swietochlowice.pl/kultura-sport-turystyka/centrum-informacji-turystycznej/warto-zobaczyc/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Muzeum Powstań Śląskich SW.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Muzeum_Powsta%C5%84_%C5%9Al%C4%85skich_SW.jpg/960px-Muzeum_Powsta%C5%84_%C5%9Al%C4%85skich_SW.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Muzeum_Powsta%C5%84_%C5%9Al%C4%85skich_SW.jpg",
+     "a": "WhiskeySix",
+     "l": "CC BY-SA 4.0",
+     "r": 1.31,
+     "c": "Muzeum Powstań Śląskich w Świętochłowicach",
+     "ok": true
+    }
    },
    {
     "ic": "users",
@@ -20805,7 +21695,17 @@
     "o": "Na terenie dawnej kopalni „Polska” w dzielnicy Zgoda stoją dwie zabytkowe wieże wyciągowe: kozłowa z lat 1889–1891 i basztowa z 1908 r. U ich podnóża urządzono labirynt z pięcioma strefami, a z wieży basztowej można wejść na taras widokowy.",
     "kat": "zabytki",
     "src": "https://swietochlowice.pl/kultura-sport-turystyka/centrum-informacji-turystycznej/warto-zobaczyc/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Świętochłowice KWK Polska wieże 3.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/%C5%9Awi%C4%99toch%C5%82owice_KWK_Polska_wie%C5%BCe_3.JPG/960px-%C5%9Awi%C4%99toch%C5%82owice_KWK_Polska_wie%C5%BCe_3.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:%C5%9Awi%C4%99toch%C5%82owice_KWK_Polska_wie%C5%BCe_3.JPG",
+     "a": "Marek Mróz",
+     "l": "CC BY-SA 4.0",
+     "r": 1.49,
+     "c": "Wieże kopalni „Polska”",
+     "ok": true
+    }
    },
    {
     "ic": "factory",
@@ -20813,7 +21713,17 @@
     "o": "Huta cynku „Silesia” w Lipinach powstała w latach 1858–1859. Jej walcownię przez wiele lat uważano za największą w Europie, a zachowany kompleks jest najlepiej zachowanym w Polsce zakładem związanym z przetwórstwem cynku.",
     "kat": "gospodarka",
     "src": "https://swietochlowice.pl/kultura-sport-turystyka/centrum-informacji-turystycznej/gminna-ewidencja-zabytkow-w-swietochlowicach/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Lipiny Silesia Zinc Rolling Mill Factory, Walcownia Silesia Świętochłowice.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Lipiny_Silesia_Zinc_Rolling_Mill_Factory%2C_Walcownia_Silesia_%C5%9Awi%C4%99toch%C5%82owice.jpg/960px-Lipiny_Silesia_Zinc_Rolling_Mill_Factory%2C_Walcownia_Silesia_%C5%9Awi%C4%99toch%C5%82owice.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Lipiny_Silesia_Zinc_Rolling_Mill_Factory,_Walcownia_Silesia_%C5%9Awi%C4%99toch%C5%82owice.jpg",
+     "a": "Unknown authorUnknown author",
+     "l": "Public domain",
+     "r": 1.56,
+     "c": "Walcownia cynku w Lipinach",
+     "ok": true
+    }
    },
    {
     "ic": "barbell",
@@ -20829,7 +21739,17 @@
     "o": "W gminnej ewidencji zabytków Świętochłowic jest kilka schronów bojowych Obszaru Warownego „Śląsk”, m.in. przy ul. Lotniczej i Ostatniej (I linia obrony) oraz przy ul. Sikorskiego i Górniczej (II linia obrony). Schron przy ul. Sikorskiego zasypano przy kanalizowaniu Rawy.",
     "kat": "historia",
     "src": "https://swietochlowice.pl/kultura-sport-turystyka/centrum-informacji-turystycznej/gminna-ewidencja-zabytkow-w-swietochlowicach/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Swietochlowice schron OWS 14 1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Swietochlowice_schron_OWS_14_1.jpg/960px-Swietochlowice_schron_OWS_14_1.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Swietochlowice_schron_OWS_14_1.jpg",
+     "a": "Andrzej Otrębski",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Schron bojowy nr 14 w Świętochłowicach",
+     "ok": true
+    }
    },
    {
     "ic": "waves",
@@ -20837,7 +21757,17 @@
     "o": "W Dolinie Lipinki w Świętochłowicach największym zbiornikiem jest Staw Ajska, położony u stóp czerwono-brunatnych hałd. Spotykają się tu spacerowicze, wędkarze i amatorzy pikników.",
     "kat": "natura",
     "src": "https://swietochlowice.pl/kultura-sport-turystyka/centrum-informacji-turystycznej/warto-zobaczyc/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Świętochłowice - Staw Ajska 02.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/%C5%9Awi%C4%99toch%C5%82owice_-_Staw_Ajska_02.JPG/960px-%C5%9Awi%C4%99toch%C5%82owice_-_Staw_Ajska_02.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:%C5%9Awi%C4%99toch%C5%82owice_-_Staw_Ajska_02.JPG",
+     "a": "Lestat (Jan Mehlich)",
+     "l": "CC BY-SA 3.0",
+     "r": 1.5,
+     "c": "Staw Ajska w Świętochłowicach",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -20845,7 +21775,17 @@
     "o": "Neogotycki kościół św. Augustyna w Lipinach wzniesiono w 1872 r. i rozbudowano w 1887 r. Jego organy i zespół witraży są osobno wpisane do rejestru zabytków.",
     "kat": "zabytki",
     "src": "https://swietochlowice.pl/kultura-sport-turystyka/centrum-informacji-turystycznej/gminna-ewidencja-zabytkow-w-swietochlowicach/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "LipinyAugustyn.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/LipinyAugustyn.jpg/960px-LipinyAugustyn.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:LipinyAugustyn.jpg",
+     "a": "James562 at Polish Wikipedia",
+     "l": "Public domain",
+     "r": 0.67,
+     "c": "Kościół św. Augustyna w Lipinach",
+     "ok": true
+    }
    }
   ],
   "2413031": [
@@ -21249,7 +22189,17 @@
     "o": "W kościele św. Bartłomieja w Lipowej zachował się Tryptyk Świętej Rodziny z około 1540 r., pochodzący z wcześniejszego drewnianego kościoła. Umieszczono go nad wejściem do zakrystii.",
     "kat": "zabytki",
     "src": "https://lipowa.pl/zabytki/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "POL Lipowa Kościół św. Bartłomieja 2.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/POL_Lipowa_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Bart%C5%82omieja_2.JPG/960px-POL_Lipowa_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Bart%C5%82omieja_2.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:POL_Lipowa_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Bart%C5%82omieja_2.JPG",
+     "a": "D T G",
+     "l": "CC BY-SA 3.0",
+     "r": 0.75,
+     "c": "Kościół św. Bartłomieja w Lipowej",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -21257,7 +22207,17 @@
     "o": "Kaplica Matki Bożej Anielskiej w Słotwinie powstała w 1900 r. z wykorzystaniem cegieł pozostałych po dawnym kościele św. Bartłomieja w Lipowej. Do kaplicy przeniesiono również ołtarz ze starej lipowskiej świątyni.",
     "kat": "zabytki",
     "src": "https://lipowa.pl/zabytki/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "POL Słotwina Kościół.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/POL_S%C5%82otwina_Ko%C5%9Bci%C3%B3%C5%82.jpg/960px-POL_S%C5%82otwina_Ko%C5%9Bci%C3%B3%C5%82.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:POL_S%C5%82otwina_Ko%C5%9Bci%C3%B3%C5%82.jpg",
+     "a": "D T G",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Kaplica w Słotwinie",
+     "ok": true
+    }
    },
    {
     "ic": "bell",
@@ -21265,7 +22225,17 @@
     "o": "Dzwonek w Siennej zakupiono w 1915 r. dla upamiętnienia poległych w I wojnie światowej, a pierwszą drewnianą dzwonnicę zbudowano w 1926 r. Podczas II wojny światowej mieszkańcy zakopali dzwonek, chroniąc go przed niemiecką konfiskatą.",
     "kat": "zabytki",
     "src": "https://lipowa.pl/odnowiona-dzwonnica-w-siennej-2/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "POL Sienna Dzwonnica 1926, 2.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/POL_Sienna_Dzwonnica_1926%2C_2.jpg/960px-POL_Sienna_Dzwonnica_1926%2C_2.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:POL_Sienna_Dzwonnica_1926,_2.jpg",
+     "a": "D T G",
+     "l": "CC BY-SA 4.0",
+     "r": 0.75,
+     "c": "Dzwonnica w Siennej",
+     "ok": true
+    }
    },
    {
     "ic": "palette",
@@ -21321,7 +22291,17 @@
     "o": "Kościół św. Michała Archanioła w Leśnej mieści 218 relikwii świętych i błogosławionych.",
     "kat": "zabytki",
     "src": "https://lipowa.pl/lesna/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "POL Leśna Kościół pw. św. Michała Archanioła.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/POL_Le%C5%9Bna_Ko%C5%9Bci%C3%B3%C5%82_pw._%C5%9Bw._Micha%C5%82a_Archanio%C5%82a.jpg/960px-POL_Le%C5%9Bna_Ko%C5%9Bci%C3%B3%C5%82_pw._%C5%9Bw._Micha%C5%82a_Archanio%C5%82a.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:POL_Le%C5%9Bna_Ko%C5%9Bci%C3%B3%C5%82_pw._%C5%9Bw._Micha%C5%82a_Archanio%C5%82a.jpg",
+     "a": "D T G",
+     "l": "CC BY-SA 4.0",
+     "r": 0.75,
+     "c": "Kościół św. Michała Archanioła w Leśnej",
+     "ok": true
+    }
    }
   ],
   "2413092": [
@@ -21881,7 +22861,17 @@
     "o": "Muzeum Zamkowe w Pszczynie otwarto 9 maja 1946 r. jako muzeum wnętrz od renesansu po koniec XIX w. Co roku odwiedza je ponad 100 tys. osób.",
     "kat": "kultura",
     "src": "https://www.pszczyna.pl/dla-turystow/atrakcje-turystyczne/muzeum-zamkowe",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Pałac w Pszczynie 38.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Pa%C5%82ac_w_Pszczynie_38.JPG/960px-Pa%C5%82ac_w_Pszczynie_38.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Pa%C5%82ac_w_Pszczynie_38.JPG",
+     "a": "Hons084",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.31,
+     "c": "Zamek w Pszczynie",
+     "ok": true
+    }
    },
    {
     "ic": "stamp",
@@ -21897,7 +22887,17 @@
     "o": "Ostatnią przebudowę zamku, w stylu neobarokowym, przeprowadził w latach 1871–1876 francuski architekt Hipolit Aleksander Destailleur. W tym kształcie zamek przetrwał do dziś.",
     "kat": "zabytki",
     "src": "https://www.pszczyna.pl/dla-turystow/atrakcje-turystyczne/muzeum-zamkowe",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Zamek w Pszczynie od strony parku.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Zamek_w_Pszczynie_od_strony_parku.jpg/960px-Zamek_w_Pszczynie_od_strony_parku.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zamek_w_Pszczynie_od_strony_parku.jpg",
+     "a": "Bieniecki Piotr",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Zamek w Pszczynie od strony parku",
+     "ok": true
+    }
    },
    {
     "ic": "crown",
@@ -21937,7 +22937,17 @@
     "o": "Drewniane kościoły i zagrody ziemi pszczyńskiej budowano w technice wieńcowej. Konstrukcje ryglowe, typowe dla Dolnego Śląska, były tu zupełnie nieznane.",
     "kat": "zabytki",
     "src": "https://www.pszczyna.pl/dla-turystow/atrakcje-turystyczne/zabytki-budownictwa-drewnianego",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Zagroda Wsi Pszczyńskiej 6gdr.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Zagroda_Wsi_Pszczy%C5%84skiej_6gdr.JPG/960px-Zagroda_Wsi_Pszczy%C5%84skiej_6gdr.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Zagroda_Wsi_Pszczy%C5%84skiej_6gdr.JPG",
+     "a": "Tomasz2706",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.33,
+     "c": "Zagroda Wsi Pszczyńskiej",
+     "ok": true
+    }
    }
   ],
   "2417152": [
@@ -22587,7 +23597,17 @@
     "o": "Najwcześniejsze wzmianki z lat 1373–1374 dotyczą nowo ufundowanego kościoła w Mrzygłodzie, a w 1412 r. odnotowano mrzygłodzkiego wójta, co poświadcza istnienie miasta. Mrzygłód utracił prawa miejskie w 1870 r. w wyniku carskich represji po powstaniu styczniowym.",
     "kat": "historia",
     "src": "https://www.miastomyszkow.pl/kategorie/historia",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Myszków Mrzygłód, Rynek - pierzeja wschodnia i remiza strażacka.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Myszk%C3%B3w_Mrzyg%C5%82%C3%B3d%2C_Rynek_-_pierzeja_wschodnia_i_remiza_stra%C5%BCacka.jpg/960px-Myszk%C3%B3w_Mrzyg%C5%82%C3%B3d%2C_Rynek_-_pierzeja_wschodnia_i_remiza_stra%C5%BCacka.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Myszk%C3%B3w_Mrzyg%C5%82%C3%B3d,_Rynek_-_pierzeja_wschodnia_i_remiza_stra%C5%BCacka.jpg",
+     "a": "Kamil Czaiński",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Rynek w Mrzygłodzie",
+     "ok": true
+    }
    },
    {
     "ic": "waves",
@@ -23386,7 +24406,17 @@
     "o": "W latach 1434–1448 proboszczem parafii w Kłobucku był kronikarz Jan Długosz, któremu parafię przekazał w 1434 r. stryj, ks. Bartłomiej Długosz. Parafia należała do największych w średniowiecznej Polsce i miała ok. 800 km².",
     "kat": "ludzie",
     "src": "https://gminaklobuck.pl/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Pomnik Jana Długosza w Kłobucku.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Pomnik_Jana_D%C5%82ugosza_w_K%C5%82obucku.jpg/960px-Pomnik_Jana_D%C5%82ugosza_w_K%C5%82obucku.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Pomnik_Jana_D%C5%82ugosza_w_K%C5%82obucku.jpg",
+     "a": "Krzysztof Wiśniewski",
+     "l": "CC BY-SA 4.0",
+     "r": 0.75,
+     "c": "Pomnik Jana Długosza w Kłobucku",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -23394,7 +24424,17 @@
     "o": "W skarbcu kościoła św. Marcina i św. Małgorzaty przechowywane są podarowane przez Jana Długosza ornat, kielich z herbem Wieniawa, relikwie, kroniki i obraz Matki Boskiej Kłobuckiej. W świątyni zachowało się pięć gotyckich portali ostrołukowych.",
     "kat": "zabytki",
     "src": "https://gminaklobuck.pl/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "St Marcin and Małgorzata Church in Kłobuck2.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/St_Marcin_and_Ma%C5%82gorzata_Church_in_K%C5%82obuck2.jpg/960px-St_Marcin_and_Ma%C5%82gorzata_Church_in_K%C5%82obuck2.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:St_Marcin_and_Ma%C5%82gorzata_Church_in_K%C5%82obuck2.jpg",
+     "a": "Frees",
+     "l": "CC0",
+     "r": 1.39,
+     "c": "Kościół św. Marcina i Małgorzaty w Kłobucku",
+     "ok": true
+    }
    },
    {
     "ic": "fire-truck",
@@ -23426,7 +24466,17 @@
     "o": "W Białej Górnej stoi drewniana dzwonnica z XVIII w. o konstrukcji słupowej. Tworzyła kiedyś całość z drewnianym kościołem, który spłonął w 1962 r.",
     "kat": "zabytki",
     "src": "https://gminaklobuck.pl/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Biała Górna dzwonnica przy kościele św. Stanisława 30.04.11 p.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Bia%C5%82a_G%C3%B3rna_dzwonnica_przy_ko%C5%9Bciele_%C5%9Bw._Stanis%C5%82awa_30.04.11_p.jpg/960px-Bia%C5%82a_G%C3%B3rna_dzwonnica_przy_ko%C5%9Bciele_%C5%9Bw._Stanis%C5%82awa_30.04.11_p.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Bia%C5%82a_G%C3%B3rna_dzwonnica_przy_ko%C5%9Bciele_%C5%9Bw._Stanis%C5%82awa_30.04.11_p.jpg",
+     "a": "Przykuta",
+     "l": "CC BY 3.0",
+     "r": 0.72,
+     "c": "Dzwonnica w Białej Górnej",
+     "ok": true
+    }
    },
    {
     "ic": "factory",
@@ -23442,7 +24492,17 @@
     "o": "Murowany dwór w Kamyku zbudowali w 1840 r. Kołaczkowscy. Ma toskański portyk kolumnowy, a na elewacji ogrodowej widnieje data budowy.",
     "kat": "zabytki",
     "src": "https://gminaklobuck.pl/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Kamyk Zajazd Dworek 30.04.11 p.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Kamyk_Zajazd_Dworek_30.04.11_p.jpg/960px-Kamyk_Zajazd_Dworek_30.04.11_p.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Kamyk_Zajazd_Dworek_30.04.11_p.jpg",
+     "a": "Przykuta",
+     "l": "CC BY 3.0",
+     "r": 1.83,
+     "c": "Dwór w Kamyku",
+     "ok": true
+    }
    },
    {
     "ic": "castle-turret",
@@ -23450,7 +24510,17 @@
     "o": "Neogotycki pałac w Zagórzu wzniesiono w latach 1795–1800 dla pruskiego ministra Christiana von Haugwitza. Wśród późniejszych właścicieli był książę Aleksander Michajłowicz Romanow, a w dwudziestoleciu międzywojennym działała tu Szkoła Leśników.",
     "kat": "zabytki",
     "src": "https://gminaklobuck.pl/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Palac w Klobucku-ZagorzuFront.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Palac_w_Klobucku-ZagorzuFront.jpg/960px-Palac_w_Klobucku-ZagorzuFront.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Palac_w_Klobucku-ZagorzuFront.jpg",
+     "a": "Frees",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Pałac w Zagórzu",
+     "ok": true
+    }
    }
   ],
   "2416093": [
@@ -23607,7 +24677,17 @@
     "o": "Podczas spotkania z mieszkańcami w Rzędkowicach w listopadzie 2026 r. himalaista Krzysztof Wielicki przypomniał, że Jerzy Kukuczka wspinał się na Skałach Rzędkowickich.",
     "kat": "sport",
     "src": "https://www.wlodowice.pl/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Wysoka, Rzędkowickie skały, Rzędkowice, Polsko 01.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Wysoka%2C_Rz%C4%99dkowickie_ska%C5%82y%2C_Rz%C4%99dkowice%2C_Polsko_01.jpg/960px-Wysoka%2C_Rz%C4%99dkowickie_ska%C5%82y%2C_Rz%C4%99dkowice%2C_Polsko_01.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Wysoka,_Rz%C4%99dkowickie_ska%C5%82y,_Rz%C4%99dkowice,_Polsko_01.jpg",
+     "a": "Fry72, Karel Frydrýšek",
+     "l": "CC BY-SA 4.0",
+     "r": 0.75,
+     "c": "Skały Rzędkowickie",
+     "ok": true
+    }
    },
    {
     "ic": "tree",
@@ -24645,7 +25725,17 @@
     "o": "Modrzewiowy spichlerz z 1783 r. przeniesiono z Borowna i w 2007 r. ustawiono u podnóża ruin zamku w Olsztynie. W 2008 r. jego właściciele dostali nagrodę Generalnego Konserwatora Zabytków „Zabytek Zadbany”.",
     "kat": "zabytki",
     "src": "https://www.olsztyn-jurajski.pl/zabytkowy-spichlerz/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Olsztyn spichrz 01.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Olsztyn_spichrz_01.JPG/960px-Olsztyn_spichrz_01.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Olsztyn_spichrz_01.JPG",
+     "a": "Polar123",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.33,
+     "c": "Spichlerz w Olsztynie",
+     "ok": true
+    }
    },
    {
     "ic": "castle-turret",
@@ -24653,7 +25743,17 @@
     "o": "Badania archeologiczne wykazały, że na wzgórzu zamkowym w Olsztynie w XI w. stał drewniany gród obronny, który spłonął w połowie XII w. Pierwsza wzmianka o murowanym zamku pochodzi z 1349 r.",
     "kat": "historia",
     "src": "https://www.olsztyn-jurajski.pl/zamek-w-olsztynie/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Castle in Olsztyn.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Castle_in_Olsztyn.JPG/960px-Castle_in_Olsztyn.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Castle_in_Olsztyn.JPG",
+     "a": "Pudelek (Marcin Szala)",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Zamek w Olsztynie",
+     "ok": true
+    }
    },
    {
     "ic": "sparkle",
@@ -24661,7 +25761,17 @@
     "o": "Według przekazów pod zamkiem w Olsztynie jest rozległy system jaskiń i korytarzy wykutych w skale. Mówi się też o podziemnym tunelu łączącym zamek z klasztorem jasnogórskim, który miał biec pod Wartą.",
     "kat": "legenda",
     "src": "https://www.olsztyn-jurajski.pl/zamek-w-olsztynie/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Góra Zamkowa w Olsztynie DK90.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/G%C3%B3ra_Zamkowa_w_Olsztynie_DK90.jpg/960px-G%C3%B3ra_Zamkowa_w_Olsztynie_DK90.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:G%C3%B3ra_Zamkowa_w_Olsztynie_DK90.jpg",
+     "a": "Jerzy Opioła",
+     "l": "CC BY-SA 4.0",
+     "r": 2.4,
+     "c": "Góra Zamkowa w Olsztynie",
+     "ok": true
+    }
    },
    {
     "ic": "hammer",
@@ -24677,7 +25787,17 @@
     "o": "Pod Basztą Studzienną zamku w Olsztynie jest wykuta w skale cylindryczna studnia o średnicy około 3 m, która zaopatrywała w wodę załogę zamku. Jej całkowitą głębokość szacuje się nawet na 80 m.",
     "kat": "zabytki",
     "src": "https://www.olsztyn-jurajski.pl/zamek-olsztyn-odzyskuje-swietnosc/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Olsztyn widok w strone zamku.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Olsztyn_widok_w_strone_zamku.jpg/960px-Olsztyn_widok_w_strone_zamku.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Olsztyn_widok_w_strone_zamku.jpg",
+     "a": "Andrzej Otrębski",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Widok na zamek w Olsztynie",
+     "ok": true
+    }
    },
    {
     "ic": "mountains",
@@ -24685,7 +25805,17 @@
     "o": "Ścieżkę geologiczną „Kamieniołom Kielniki” otwarto 29 sierpnia 2008 r. Ma 5,3 km, a w nieczynnym kamieniołomie można zobaczyć skamieniałości gąbek i amonitów z czasów ciepłego, płytkiego morza.",
     "kat": "natura",
     "src": "https://www.olsztyn-jurajski.pl/sciezka-geologiczna-kamieniolom-kielniki/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Olsztyn Kielniki quarry 2021.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Olsztyn_Kielniki_quarry_2021.jpg/960px-Olsztyn_Kielniki_quarry_2021.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Olsztyn_Kielniki_quarry_2021.jpg",
+     "a": "Adrian Tync",
+     "l": "CC BY-SA 4.0",
+     "r": 2.28,
+     "c": "Kamieniołom Kielniki",
+     "ok": true
+    }
    },
    {
     "ic": "palette",
@@ -24844,7 +25974,17 @@
     "o": "Hejnał Łazisk Górnych, oparty na ludowej melodii z okolic Rybnika, wykonano po raz pierwszy 29 maja 1987 r. podczas obchodów 700-lecia miejscowości. Od 2004 r. znów rozbrzmiewa codziennie w południe z wieży ratusza.",
     "kat": "kultura",
     "src": "https://www.laziska.pl/miasto/historia-miasta/symbole-miasta",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "OL - rathaus.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/OL_-_rathaus.JPG/960px-OL_-_rathaus.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:OL_-_rathaus.JPG",
+     "a": "Pudelek (Marcin Szala)",
+     "l": "CC BY-SA 4.0",
+     "r": 1.33,
+     "c": "Ratusz w Łaziskach Górnych",
+     "ok": true
+    }
    },
    {
     "ic": "soccer-ball",
@@ -25017,7 +26157,17 @@
     "o": "Kościół w Pietrowicach Wielkich zbudowano w XVI w., a rozbudowano w 1822 i 1935 r. Z pierwotnej gotyckiej świątyni zachowały się od zachodu trzy przęsła, a wieżę wzniesiono w 1822 r.",
     "kat": "zabytki",
     "src": "https://www.pietrowicewielkie.com.pl/pl/site/index/5-dla-turysty/48-zabytki/202-koscioly-i-kapliczki.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Pietrowice Wielkie (kościół).JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Pietrowice_Wielkie_%28ko%C5%9Bci%C3%B3%C5%82%29.JPG/960px-Pietrowice_Wielkie_%28ko%C5%9Bci%C3%B3%C5%82%29.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Pietrowice_Wielkie_(ko%C5%9Bci%C3%B3%C5%82).JPG",
+     "a": "Olos88",
+     "l": "CC0",
+     "r": 0.75,
+     "c": "Kościół w Pietrowicach Wielkich",
+     "ok": true
+    }
    },
    {
     "ic": "drop",
@@ -25025,7 +26175,17 @@
     "o": "W 1899 r. przy pątniczym kościółku św. Krzyża w Pietrowicach Wielkich wzniesiono neogotycką kapliczkę ze źródlanym ujęciem wody. Miejscowi wierzą, że ta woda w połączeniu z modlitwą działa jak lekarstwo.",
     "kat": "legenda",
     "src": "https://www.pietrowicewielkie.com.pl/pl/site/index/5-dla-turysty/48-zabytki/501-kosciolek-pw--sw--krzyza.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Kościółek pw. św. Krzyża w Pietrowicach Wielkich.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Ko%C5%9Bci%C3%B3%C5%82ek_pw._%C5%9Bw._Krzy%C5%BCa_w_Pietrowicach_Wielkich.jpg/960px-Ko%C5%9Bci%C3%B3%C5%82ek_pw._%C5%9Bw._Krzy%C5%BCa_w_Pietrowicach_Wielkich.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82ek_pw._%C5%9Bw._Krzy%C5%BCa_w_Pietrowicach_Wielkich.jpg",
+     "a": "PietrowiceWielkie2025",
+     "l": "CC0",
+     "r": 1.5,
+     "c": "Kościółek św. Krzyża w Pietrowicach Wielkich",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -25033,7 +26193,17 @@
     "o": "Drewniany kościółek św. Krzyża stoi na skraju Pietrowic Wielkich, przy drodze do Gródczanek, na dnie jaru. Wzniesiono go w 1667 r., a do obecnych kształtów poszerzono w połowie XVIII w. Słynie z barokowego malowidła ukrzyżowania z początku XVIII w.",
     "kat": "zabytki",
     "src": "https://www.pietrowicewielkie.com.pl/pl/site/index/5-dla-turysty/48-zabytki/501-kosciolek-pw--sw--krzyza.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Pietrowice Wielkie, Kościół Świętego Krzyża w Pietrowicach Wielkich f.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Pietrowice_Wielkie%2C_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tego_Krzy%C5%BCa_w_Pietrowicach_Wielkich_f.jpg/960px-Pietrowice_Wielkie%2C_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tego_Krzy%C5%BCa_w_Pietrowicach_Wielkich_f.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Pietrowice_Wielkie,_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tego_Krzy%C5%BCa_w_Pietrowicach_Wielkich_f.jpg",
+     "a": "Jacek Daczyński",
+     "l": "CC BY-SA 4.0",
+     "r": 0.67,
+     "c": "Kościółek św. Krzyża w Pietrowicach Wielkich",
+     "ok": true
+    }
    },
    {
     "ic": "sparkle",
@@ -25041,7 +26211,17 @@
     "o": "Według podania zła hrabina z pałacu w Krowiarkach wolała utrzymywać dwieście psów niż pruskich żołnierzy. Po śmierci miała ukazywać się nocą na białym koniu, a poznawano ją po złotych protezach dwóch odstrzelonych palców.",
     "kat": "legenda",
     "src": "https://www.pietrowicewielkie.com.pl/pl/site/index/5-dla-turysty/48-zabytki/500-palac-w-krowiarkach.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Pałac w krowiarkach widok.jpg",
+     "t": "https://upload.wikimedia.org/wikipedia/commons/2/28/Pa%C5%82ac_w_krowiarkach_widok.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Pa%C5%82ac_w_krowiarkach_widok.jpg",
+     "a": "ToAr",
+     "l": "CC BY-SA 3.0",
+     "r": 1.73,
+     "c": "Pałac w Krowiarkach",
+     "ok": true
+    }
    },
    {
     "ic": "shovel",
@@ -25467,7 +26647,17 @@
     "o": "Późnobarokowy ratusz w Skoczowie zbudowano w 1797 r., a jego wieżę w 1801 r. W 1935 r. dobudowano drugie piętro.",
     "kat": "zabytki",
     "src": "https://www.skoczow.pl/strona-1935-szlak_skoczowskich_zabytkow.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Ratusz w Skoczowie 2.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Ratusz_w_Skoczowie_2.JPG/960px-Ratusz_w_Skoczowie_2.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Ratusz_w_Skoczowie_2.JPG",
+     "a": "Hons084",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 0.63,
+     "c": "Ratusz w Skoczowie",
+     "ok": true
+    }
    },
    {
     "ic": "castle-turret",
@@ -25475,7 +26665,17 @@
     "o": "Zamek w Skoczowie był średniowiecznym grodem książąt cieszyńskich, a od 1573 r. siedzibą rodu Logauów. W latach 1913–1918 mieściło się w nim Muzeum Beskidzkie Karola Prausa, a w 1938 r. zamek rozebrano.",
     "kat": "zabytki",
     "src": "https://www.skoczow.pl/strona-1935-szlak_skoczowskich_zabytkow.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Karol Praus Jr. Zamek Skoczowski, akwarela 1926.png",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Karol_Praus_Jr._Zamek_Skoczowski%2C_akwarela_1926.png/960px-Karol_Praus_Jr._Zamek_Skoczowski%2C_akwarela_1926.png",
+     "u": "https://commons.wikimedia.org/wiki/File:Karol_Praus_Jr._Zamek_Skoczowski,_akwarela_1926.png",
+     "a": "Karol Praus Junior (1891-1941)",
+     "l": "Public domain",
+     "r": 1.64,
+     "c": "Dawny zamek w Skoczowie, rysunek Karola Prausa",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -25483,7 +26683,17 @@
     "o": "Kościół Znalezienia Krzyża Świętego, dawna kaplica przy szpitalu miejskim, jest najstarszym zabytkiem Skoczowa. Po raz pierwszy wspomina go dokument księcia Kazimierza z 1484 r.",
     "kat": "zabytki",
     "src": "https://www.skoczow.pl/strona-1935-szlak_skoczowskich_zabytkow.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "POL Kościół Znalezienia Krzyża Świętego - Szpitalik.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/POL_Ko%C5%9Bci%C3%B3%C5%82_Znalezienia_Krzy%C5%BCa_%C5%9Awi%C4%99tego_-_Szpitalik.JPG/960px-POL_Ko%C5%9Bci%C3%B3%C5%82_Znalezienia_Krzy%C5%BCa_%C5%9Awi%C4%99tego_-_Szpitalik.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:POL_Ko%C5%9Bci%C3%B3%C5%82_Znalezienia_Krzy%C5%BCa_%C5%9Awi%C4%99tego_-_Szpitalik.JPG",
+     "a": "D T G",
+     "l": "CC BY 3.0",
+     "r": 1.33,
+     "c": "Kościół Znalezienia Krzyża Świętego w Skoczowie",
+     "ok": true
+    }
    },
    {
     "ic": "shield",
@@ -25507,7 +26717,17 @@
     "o": "Kościół śś. Piotra i Pawła zbudowano w 1762 r. na miejscu świątyni spalonej w 1756 r. i konsekrowano w 1767 r. Wieżę dobudowano w 1862 r.",
     "kat": "zabytki",
     "src": "https://www.skoczow.pl/strona-1935-szlak_skoczowskich_zabytkow.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Kościół Świętych Apostołów Piotra i Pawła w Skoczowie 4.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tych_Aposto%C5%82%C3%B3w_Piotra_i_Paw%C5%82a_w_Skoczowie_4.JPG/960px-Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tych_Aposto%C5%82%C3%B3w_Piotra_i_Paw%C5%82a_w_Skoczowie_4.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tych_Aposto%C5%82%C3%B3w_Piotra_i_Paw%C5%82a_w_Skoczowie_4.JPG",
+     "a": "Hons084",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 0.64,
+     "c": "Kościół śś. Piotra i Pawła w Skoczowie",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -25515,7 +26735,17 @@
     "o": "Neogotycki kościół ewangelicko-augsburski Świętej Trójcy w Skoczowie zbudowano w latach 1863–1865.",
     "kat": "zabytki",
     "src": "https://www.skoczow.pl/strona-1935-szlak_skoczowskich_zabytkow.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "POL Skoczów Kościół EA Świętej Trójcy 2.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/POL_Skocz%C3%B3w_Ko%C5%9Bci%C3%B3%C5%82_EA_%C5%9Awi%C4%99tej_Tr%C3%B3jcy_2.jpg/960px-POL_Skocz%C3%B3w_Ko%C5%9Bci%C3%B3%C5%82_EA_%C5%9Awi%C4%99tej_Tr%C3%B3jcy_2.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:POL_Skocz%C3%B3w_Ko%C5%9Bci%C3%B3%C5%82_EA_%C5%9Awi%C4%99tej_Tr%C3%B3jcy_2.jpg",
+     "a": "D T G",
+     "l": "CC BY 3.0",
+     "r": 1.11,
+     "c": "Kościół ewangelicki w Skoczowie",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -25523,7 +26753,17 @@
     "o": "W kamiennej, kolebkowo sklepionej piwnicy domu przy Rynku 2, uznawanego za miejsce urodzenia św. Jana Sarkandra, od 1890 r. działa kaplica, a od 1994 r. Muzeum Parafialne.",
     "kat": "zabytki",
     "src": "https://www.skoczow.pl/strona-1935-szlak_skoczowskich_zabytkow.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Muzeum Jana Sarkandra w Skoczowie.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Muzeum_Jana_Sarkandra_w_Skoczowie.JPG/960px-Muzeum_Jana_Sarkandra_w_Skoczowie.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Muzeum_Jana_Sarkandra_w_Skoczowie.JPG",
+     "a": "Hons084",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 0.67,
+     "c": "Muzeum św. Jana Sarkandra w Skoczowie",
+     "ok": true
+    }
    }
   ],
   "2404112": [
@@ -25697,7 +26937,17 @@
     "o": "Drewniany kościół w Mykanowie, wspominany już w XV w. przez Jana Długosza, zastąpiono w 1725 r. nową świątynią z modrzewia, wzniesioną w dużej mierze ze środków częstochowskiego malarza Szymona Przypkowicza. Rozebrano ją w 1835 r.",
     "kat": "zabytki",
     "src": "https://mykanow.pl/miejscowosci/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "AMykanow church.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/AMykanow_church.jpg/960px-AMykanow_church.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:AMykanow_church.jpg",
+     "a": "Marek Silarski",
+     "l": "CC BY-SA 2.5",
+     "r": 1.33,
+     "c": "Kościół św. Leonarda w Mykanowie",
+     "ok": true
+    }
    },
    {
     "ic": "music-notes",
@@ -26342,7 +27592,17 @@
     "o": "W latach 1223–1228 średniowieczny zamek książęcy w Rybniku był siedzibą sióstr norbertanek, które prowadziły szkołę dla panien szlachetnie urodzonych. W 1842 r. zamek stał się siedzibą Sądu Grodzkiego, a dziś mieści się w nim Sąd Rejonowy.",
     "kat": "historia",
     "src": "https://www.rybnik.eu/miasto/o-miescie/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "2021 Rybnik, Dawny zamek - obecnie Sąd Rejonowy 13.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/2021_Rybnik%2C_Dawny_zamek_-_obecnie_S%C4%85d_Rejonowy_13.jpg/960px-2021_Rybnik%2C_Dawny_zamek_-_obecnie_S%C4%85d_Rejonowy_13.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:2021_Rybnik,_Dawny_zamek_-_obecnie_S%C4%85d_Rejonowy_13.jpg",
+     "a": "Marcin Konsek",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Dawny zamek w Rybniku",
+     "ok": true
+    }
    },
    {
     "ic": "shield",
@@ -26374,7 +27634,17 @@
     "o": "3 lipca 1922 r. przed rybnickim ratuszem podpisano dokumenty przekazania miasta i powiatu władzom polskim, a 4 lipca oficjalnie powitano Wojsko Polskie. Według miejskiej strony Rybnik wrócił do Polski po 595 latach.",
     "kat": "historia",
     "src": "https://www.rybnik.eu/miasto/o-miescie/historia",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Dawny ratusz w Rybniku 1.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Dawny_ratusz_w_Rybniku_1.JPG/960px-Dawny_ratusz_w_Rybniku_1.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Dawny_ratusz_w_Rybniku_1.JPG",
+     "a": "Hons084",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 0.63,
+     "c": "Dawny ratusz w Rybniku",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -26382,7 +27652,17 @@
     "o": "Drewniany kościół św. Katarzyny Aleksandryjskiej i Matki Boskiej Różańcowej w Wielopolu powstał ok. 1543 r. w Gierałtowicach z fundacji Stanisława Dąbrówki. Do Wielopola przeniesiono go w latach 1975–1976.",
     "kat": "zabytki",
     "src": "https://www.rybnik.eu/miasto/o-miescie/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Kościół św. Katarzyny i Matki Bożej Różańcowej w Rybniku-Wielopolu 4.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Katarzyny_i_Matki_Bo%C5%BCej_R%C3%B3%C5%BCa%C5%84cowej_w_Rybniku-Wielopolu_4.JPG/960px-Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Katarzyny_i_Matki_Bo%C5%BCej_R%C3%B3%C5%BCa%C5%84cowej_w_Rybniku-Wielopolu_4.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Katarzyny_i_Matki_Bo%C5%BCej_R%C3%B3%C5%BCa%C5%84cowej_w_Rybniku-Wielopolu_4.JPG",
+     "a": "Hons084",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.5,
+     "c": "Kościół w Rybniku-Wielopolu",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -26390,7 +27670,17 @@
     "o": "Drewniany kościół św. Wawrzyńca zbudował w 1717 r. cieśla Jakub Sedlaczek z Gliwic. W 1975 r. przeniesiono go z Boguszowic do Ligockiej Kuźni.",
     "kat": "zabytki",
     "src": "https://www.rybnik.eu/miasto/o-miescie/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Kościół św. Wawrzyńca w Rybniku p.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Wawrzy%C5%84ca_w_Rybniku_p.jpg/960px-Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Wawrzy%C5%84ca_w_Rybniku_p.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Wawrzy%C5%84ca_w_Rybniku_p.jpg",
+     "a": "Przykuta (talk)",
+     "l": "CC BY-SA 4.0",
+     "r": 1.32,
+     "c": "Kościół św. Wawrzyńca w Rybniku",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -26398,7 +27688,17 @@
     "o": "Kościół Matki Bożej Bolesnej, zwany Starym, zbudowano w latach 1798–1801 według projektu Franciszka Ilgnera. W tej świątyni ochrzczono ks. Franciszka Blachnickiego.",
     "kat": "ludzie",
     "src": "https://www.rybnik.eu/miasto/o-miescie/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Rybnik - Kościół pw. Matki Boskiej Bolesnej.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Rybnik_-_Ko%C5%9Bci%C3%B3%C5%82_pw._Matki_Boskiej_Bolesnej.JPG/960px-Rybnik_-_Ko%C5%9Bci%C3%B3%C5%82_pw._Matki_Boskiej_Bolesnej.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Rybnik_-_Ko%C5%9Bci%C3%B3%C5%82_pw._Matki_Boskiej_Bolesnej.JPG",
+     "a": "Lestat (Jan Mehlich)",
+     "l": "CC BY-SA 3.0",
+     "r": 0.75,
+     "c": "Kościół Matki Bożej Bolesnej w Rybniku",
+     "ok": true
+    }
    },
    {
     "ic": "house",
@@ -26406,7 +27706,17 @@
     "o": "Późnobarokowy dwór w Stodołach zbudowano w 1736 r. i przebudowano w 1774 r. Pierwotnie należał do dóbr cystersów z Rud.",
     "kat": "zabytki",
     "src": "https://www.rybnik.eu/miasto/o-miescie/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Rybnik Stodoły - dwór pocysterski (Bel Mon Resort).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Rybnik_Stodo%C5%82y_-_dw%C3%B3r_pocysterski_%28Bel_Mon_Resort%29.jpg/960px-Rybnik_Stodo%C5%82y_-_dw%C3%B3r_pocysterski_%28Bel_Mon_Resort%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Rybnik_Stodo%C5%82y_-_dw%C3%B3r_pocysterski_(Bel_Mon_Resort).jpg",
+     "a": "Kamil Czaiński",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Dwór w Stodołach",
+     "ok": true
+    }
    },
    {
     "ic": "users-three",
@@ -26721,7 +28031,17 @@
     "o": "W latach 1884–1885 zbudowano drewniany most przez Odrę między Grzegorzowicami a Ciechowicami, długi na 173 m i szeroki na prawie 8,5 m. 14 maja 1921 r. podpalili go powstańcy podczas III powstania śląskiego, a w 1924 r. zastąpił go most betonowy, wysadzony częściowo w czasie II wojny światowej.",
     "kat": "transport",
     "src": "https://gmina-rudnik.pl/2018/05/23/jedni-buduja-mury-a-drudzy-buduja-mosty/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Grzegorzowice (Gregorsdorf) - old bridge.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Grzegorzowice_%28Gregorsdorf%29_-_old_bridge.JPG/960px-Grzegorzowice_%28Gregorsdorf%29_-_old_bridge.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Grzegorzowice_(Gregorsdorf)_-_old_bridge.JPG",
+     "a": "Pudelek (Marcin Szala)",
+     "l": "CC BY-SA 3.0",
+     "r": 1.33,
+     "c": "Filar dawnego mostu w Grzegorzowicach",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -26729,7 +28049,17 @@
     "o": "18 czerwca 2023 r. parafia w Sławikowie obchodziła jubileusz 800-lecia. W zabytkowym kościółku św. Jerzego w Sławikowie proboszcz od lat prowadzi prace konserwatorskie.",
     "kat": "historia",
     "src": "https://gmina-rudnik.pl/2023/06/12/zaproszenie-na-jubileusz-800-lecia-parafii-slawikow/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Sławików, pohled ke kostelu.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/S%C5%82awik%C3%B3w%2C_pohled_ke_kostelu.jpg/960px-S%C5%82awik%C3%B3w%2C_pohled_ke_kostelu.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:S%C5%82awik%C3%B3w,_pohled_ke_kostelu.jpg",
+     "a": "I would appreciate being notified if you use my work outside Wikimedia. More of ",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Kościół św. Jerzego w Sławikowie",
+     "ok": true
+    }
    },
    {
     "ic": "castle-turret",
@@ -26737,7 +28067,17 @@
     "o": "W Strzybniku zachowały się park, kuźnia i kaplica grobowa von Eickstedtów z końca XIX w. Ostatni właściciel z tego rodu, Fritz von Bischoffshausen-Eickstedt, opuścił pałac w 1944 r., a po likwidacji PGR rezydencja popadła w ruinę.",
     "kat": "zabytki",
     "src": "https://gmina-rudnik.pl/2019/02/21/wizyta-inspektorow-wojewodzkiego-urzedu-ochrony-zabytkow-w-katowicach/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Strzybnik kuźnia i spichlerz w tle.JPG",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Strzybnik_ku%C5%BAnia_i_spichlerz_w_tle.JPG/960px-Strzybnik_ku%C5%BAnia_i_spichlerz_w_tle.JPG",
+     "u": "https://commons.wikimedia.org/wiki/File:Strzybnik_ku%C5%BAnia_i_spichlerz_w_tle.JPG",
+     "a": "Mariusz Dmowski",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.5,
+     "c": "Kuźnia w Strzybniku",
+     "ok": true
+    }
    },
    {
     "ic": "palette",
@@ -26753,7 +28093,17 @@
     "o": "W Brzeźnicy stoi zabytkowy młyn wodny na tzw. brzeźnickim Wygonie, przy którym Łubowickie Towarzystwo Eichendorffa co roku organizuje śląską biesiadę. W 2018 r. obchodzono XI rocznicę poświęcenia młyna.",
     "kat": "zabytki",
     "src": "https://gmina-rudnik.pl/2018/05/24/biesiada-przy-starym-mlynie/",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "POL Brzeźnica Młyn 02.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/POL_Brze%C5%BAnica_M%C5%82yn_02.jpg/960px-POL_Brze%C5%BAnica_M%C5%82yn_02.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:POL_Brze%C5%BAnica_M%C5%82yn_02.jpg",
+     "a": "Klaudiusz Tobiasz",
+     "l": "CC BY-SA 3.0",
+     "r": 1.33,
+     "c": "Młyn w Brzeźnicy",
+     "ok": true
+    }
    }
   ],
   "2407032": [
@@ -26953,7 +28303,17 @@
     "o": "Rodzina von Klitzing wzniosła w Ciasnej w latach 1904–1908 neoklasyczny pałac; kartusz herbowy nosi datę 1913 r. Od 1982 r. działał w nim Dom Dziecka, a w 2022 r. właścicielem została gmina Ciasna.",
     "kat": "zabytki",
     "src": "https://ciasna.pl/atrakcje/356/strona/1/historia-ciasnej",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Dom dziecka w Ciasnej1.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Dom_dziecka_w_Ciasnej1.jpg/960px-Dom_dziecka_w_Ciasnej1.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Dom_dziecka_w_Ciasnej1.jpg",
+     "a": "Konrad Kurzacz Pimke",
+     "l": "CC BY-SA 3.0",
+     "r": 1.5,
+     "c": "Pałac w Ciasnej",
+     "ok": true
+    }
    },
    {
     "ic": "crown",
@@ -26969,7 +28329,17 @@
     "o": "Hans Kacper von Klitzing zbudował w Sierakowie Śląskim w 1905 r. murowany neobarokowy pałac. W 2014 r. zespół pałacowo-parkowy kupiła gmina Ciasna, a w latach 2022–2023 wyremontowała dach.",
     "kat": "zabytki",
     "src": "https://ciasna.pl/atrakcje/357/strona/1/historia-sierakowa-slaskiego",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Pałac w Sierakowie Śląskim3.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Pa%C5%82ac_w_Sierakowie_%C5%9Al%C4%85skim3.jpg/960px-Pa%C5%82ac_w_Sierakowie_%C5%9Al%C4%85skim3.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Pa%C5%82ac_w_Sierakowie_%C5%9Al%C4%85skim3.jpg",
+     "a": "Konrad Kurzacz Pimke",
+     "l": "CC BY-SA 3.0",
+     "r": 0.67,
+     "c": "Pałac w Sierakowie Śląskim",
+     "ok": true
+    }
    },
    {
     "ic": "graduation-cap",
@@ -27919,7 +29289,17 @@
     "o": "Zadłużony Baltazar Włodko sprzedał w 1470 r. zamek i miasto Ogrodzieniec bogatym mieszczanom krakowskim Abramowi i Piotrowi Salomonowiczom za 8000 florenów węgierskich w złocie.",
     "kat": "historia",
     "src": "https://www.ogrodzieniec.pl/kategorie/historia",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Ogrodzieniec-Zamek-Tamerlan.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Ogrodzieniec-Zamek-Tamerlan.jpg/960px-Ogrodzieniec-Zamek-Tamerlan.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Ogrodzieniec-Zamek-Tamerlan.jpg",
+     "a": "Tamerlan",
+     "l": "CC BY-SA 3.0",
+     "r": 1.32,
+     "c": "Zamek Ogrodzieniec",
+     "ok": true
+    }
    },
    {
     "ic": "castle-turret",
@@ -27927,7 +29307,17 @@
     "o": "W 1523 r. Ogrodzieniec kupił Jan Boner, jeden z najbogatszych ludzi w Polsce, bankier króla Zygmunta. Przebudowa zamku trwała do 1545 r. i zamieniła skromną warownię Włodków w reprezentacyjną rezydencję zdobioną na wzór Wawelu.",
     "kat": "zabytki",
     "src": "https://www.ogrodzieniec.pl/kategorie/historia",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Ogrodzieniec zamek 2.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Ogrodzieniec_zamek_2.jpg/960px-Ogrodzieniec_zamek_2.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Ogrodzieniec_zamek_2.jpg",
+     "a": "Łukasz Śmigasiewicz",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.85,
+     "c": "Zamek Ogrodzieniec",
+     "ok": true
+    }
    },
    {
     "ic": "crown",
@@ -27943,7 +29333,17 @@
     "o": "Późną jesienią 1655 r. Szwedzi zajęli i spalili Ogrodzieniec, a zamek bombardowali z przysiółka Draksa. Pod koniec roku zamek odbił dziedzic Dankowa Warszycki, lecz zniszczeń zamek już nigdy nie odbudował. W 1702 r. Szwedzi ponownie spalili miasto.",
     "kat": "historia",
     "src": "https://www.ogrodzieniec.pl/kategorie/historia",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Zamek Bonerów z XV w., obecnie w ruinie.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Zamek_Boner%C3%B3w_z_XV_w.%2C_obecnie_w_ruinie.jpg/960px-Zamek_Boner%C3%B3w_z_XV_w.%2C_obecnie_w_ruinie.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zamek_Boner%C3%B3w_z_XV_w.,_obecnie_w_ruinie.jpg",
+     "a": "Kniaziunio",
+     "l": "CC BY-SA 3.0 pl",
+     "r": 1.78,
+     "c": "Ruiny zamku Ogrodzieniec",
+     "ok": true
+    }
    },
    {
     "ic": "stamp",
@@ -27967,7 +29367,17 @@
     "o": "W Ogrodzieńcu stoi kościół pw. Przemienienia Pańskiego z 1787 r.",
     "kat": "zabytki",
     "src": "https://www.ogrodzieniec.pl/kategorie/atrakcje_turystyczne",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Kościół Przemienienia Pańskiego w Ogrodzieńcu3.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Ko%C5%9Bci%C3%B3%C5%82_Przemienienia_Pa%C5%84skiego_w_Ogrodzie%C5%84cu3.jpg/960px-Ko%C5%9Bci%C3%B3%C5%82_Przemienienia_Pa%C5%84skiego_w_Ogrodzie%C5%84cu3.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_Przemienienia_Pa%C5%84skiego_w_Ogrodzie%C5%84cu3.jpg",
+     "a": "Konrad Kurzacz Pimke",
+     "l": "CC BY-SA 3.0",
+     "r": 0.75,
+     "c": "Kościół Przemienienia Pańskiego w Ogrodzieńcu",
+     "ok": true
+    }
    }
   ],
   "2405063": [
@@ -28941,7 +30351,17 @@
     "o": "Muzeum Fauny i Flory Morskiej i Śródlądowej w Jaworzu powstało w 1969 r. przy szkole z okazów, które przywiózł z rejsów urodzony tu w 1928 r. bosman Erwin Pasterny. Są w nim m.in. rekin młot i akwaria o pojemności 10 tys. litrów.",
     "kat": "kultura",
     "src": "https://www.jaworze.pl/o-gminie-jaworze/informacje-o-gminie/atrakcje-turystyczne",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Muzeum morskie Jaworze.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Muzeum_morskie_Jaworze.jpg/960px-Muzeum_morskie_Jaworze.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Muzeum_morskie_Jaworze.jpg",
+     "a": "Bieniecki Piotr",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Muzeum Fauny i Flory Morskiej w Jaworzu",
+     "ok": true
+    }
    },
    {
     "ic": "drop",
@@ -29484,7 +30904,17 @@
     "o": "W 1587 r. zamek w Bobolicach zdobył pretendent do tronu Maksymilian Habsburg, a w 1657 r. zamek zrujnowali Szwedzi. W 1683 r. Jan III Sobieski w drodze pod Wiedeń wolał nocować tu pod namiotem niż w zniszczonym zamku.",
     "kat": "historia",
     "src": "https://www.niegowa.pl/kategorie/zabytki_bobolic",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Zamek Bobolice - widok od zachodu.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Zamek_Bobolice_-_widok_od_zachodu.jpg/960px-Zamek_Bobolice_-_widok_od_zachodu.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Zamek_Bobolice_-_widok_od_zachodu.jpg",
+     "a": "Hotelzamekbobolice",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "Zamek Bobolice",
+     "ok": true
+    }
    },
    {
     "ic": "castle-turret",
@@ -29492,7 +30922,17 @@
     "o": "Po XIV-wiecznej strażnicy królewskiej w Łutowcu został mur z wapienia o długości ok. 4,5 m na samotnym ostańcu wysokim na blisko 20 m. Do wnętrza dostawano się po linach i drabinach.",
     "kat": "zabytki",
     "src": "https://www.niegowa.pl/kategorie/zabytki_lutowca",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Lutowiec2(js).jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Lutowiec2%28js%29.jpg/960px-Lutowiec2%28js%29.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Lutowiec2(js).jpg",
+     "a": "Jerzy Strzelecki",
+     "l": "CC BY 3.0",
+     "r": 1.55,
+     "c": "Strażnica w Łutowcu",
+     "ok": true
+    }
    },
    {
     "ic": "scroll",
@@ -29500,7 +30940,17 @@
     "o": "Pierwsza wzmianka o zamku w Mirowie pochodzi z 1405 r., gdy jego naczelnikiem (murgrabią) był Sasin. W 1422 r. zamek kupił Piotr z Bnina i dostawił trzypiętrową wieżę.",
     "kat": "historia",
     "src": "https://www.niegowa.pl/kategorie/zabytki_mirowa",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Mirów zamek 29.05.2010 p4.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Mir%C3%B3w_zamek_29.05.2010_p4.jpg/960px-Mir%C3%B3w_zamek_29.05.2010_p4.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Mir%C3%B3w_zamek_29.05.2010_p4.jpg",
+     "a": "Przykuta",
+     "l": "CC BY-SA 3.0",
+     "r": 0.82,
+     "c": "Zamek w Mirowie",
+     "ok": true
+    }
    },
    {
     "ic": "sparkle",
@@ -29516,7 +30966,17 @@
     "o": "W kościele św. Mikołaja w Niegowie na chór prowadzą kute, XVI-wieczne żelazne drzwi, które były kiedyś wejściem do baszty zamku w Mirowie. W głównym ołtarzu znajduje się gotycki obraz Matki Bożej z Dzieciątkiem z połowy XVI w.",
     "kat": "zabytki",
     "src": "https://www.niegowa.pl/kategorie/zabytki_niegowy",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "PL Niegowa St Nicholas' Church Front.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/PL_Niegowa_St_Nicholas%27_Church_Front.jpg/960px-PL_Niegowa_St_Nicholas%27_Church_Front.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:PL_Niegowa_St_Nicholas%27_Church_Front.jpg",
+     "a": "Ben4Wiki",
+     "l": "CC BY-SA 3.0",
+     "r": 0.75,
+     "c": "Kościół św. Mikołaja w Niegowie",
+     "ok": true
+    }
    },
    {
     "ic": "church",
@@ -29699,7 +31159,17 @@
     "o": "Pierwszy, modrzewiowy kościół w Konopiskach zbudowano staraniem prowincjała paulinów o. Walentego Kowalskiego w 1615 r. i konsekrowano w 1623 r., a parafię erygowano w 1763 r. Na jego miejscu stanął obecny murowany kościół neogotycki, konsekrowany 4 czerwca 1914 r.",
     "kat": "zabytki",
     "src": "https://www.konopiska.pl/strefa-relaksu/zabytki",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Konopiska kościół św. Walentego 24.03.2012 p3.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Konopiska_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Walentego_24.03.2012_p3.jpg/960px-Konopiska_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Walentego_24.03.2012_p3.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Konopiska_ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Walentego_24.03.2012_p3.jpg",
+     "a": "Przykuta",
+     "l": "CC BY-SA 3.0",
+     "r": 1.24,
+     "c": "Kościół św. Walentego w Konopiskach",
+     "ok": true
+    }
    },
    {
     "ic": "shield",
@@ -29890,7 +31360,17 @@
     "o": "W nieczynnym kamieniołomie piaskowca w Kozach znajduje się najpiękniejsze w całych Karpatach odsłonięcie warstw lgockich fliszu karpackiego, a odsłonięte skały mają około 100 mln lat.",
     "kat": "natura",
     "src": "https://kozy.pl/atrakcje-kamieniolomu.html",
-    "zr": "www"
+    "zr": "www",
+    "img": {
+     "f": "Sztuczny zbiornik w kamieniołomie w Kozach (02.01.2022) 04.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Sztuczny_zbiornik_w_kamienio%C5%82omie_w_Kozach_%2802.01.2022%29_04.jpg/960px-Sztuczny_zbiornik_w_kamienio%C5%82omie_w_Kozach_%2802.01.2022%29_04.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Sztuczny_zbiornik_w_kamienio%C5%82omie_w_Kozach_(02.01.2022)_04.jpg",
+     "a": "Tabrus",
+     "l": "CC BY-SA 4.0",
+     "r": 1.78,
+     "c": "Kamieniołom w Kozach",
+     "ok": true
+    }
    },
    {
     "ic": "house",

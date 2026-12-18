@@ -100,6 +100,10 @@
 body.no-anim .pz-ph img.on{animation:none}
 .pz-x.pz-sh{padding:7px 10px}
 .pz-hist{display:block;width:100%;height:auto;margin:10px 0 2px;overflow:visible}.pz-hist text{font:600 10px -apple-system,system-ui,sans-serif;fill:#8e8e93}.pz-hist text.me{font-size:11.5px;font-weight:800;fill:#0b3d91}
+.pz-cm{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pz-cm section{min-width:0;border-radius:14px;padding:9px 11px;background:#fff4e9}.pz-cm .in{background:#e7f3ff}
+.pz-cm h3{margin:0;font-size:12.5px;font-weight:700;color:#b04700}.pz-cm .in h3{color:#1864ab}.pz-cm p{margin:1px 0 5px;font-size:12.5px;color:#48484a}.pz-cm p b{font-size:20px;color:#1c1c1e}
+.pz-cm ul{list-style:none;margin:0;padding:0;font-size:12.5px}.pz-cm li{display:flex;justify-content:space-between;gap:6px;padding:2px 0}.pz-cm li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pz-verd{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 11px;font-weight:700;font-size:13px;margin:0 0 8px}.pz-verd.good{background:#d8f5e1;color:#166534}.pz-verd.bad{background:#ffe3e0;color:#b42318}.pz-verd.neutral{background:#eceef2;color:#48484a}
 .pz-podium{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline;margin-top:8px;font-size:12px}.pz-podium span{color:#636366;font-weight:600;flex:1 1 100%}
 .pz-podium b{background:#f2f2f7;border-radius:999px;padding:3px 9px;font-weight:600;white-space:nowrap}.pz-podium b small{color:#636366;font-weight:500}.pz-podium b.me{background:#d0ebff;color:#0b3d91}
 .pz-intro.pz-load{background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0))}.pz-intro.pz-load .pz-ii,.pz-intro.pz-load small,.pz-intro.pz-load h2,.pz-intro.pz-load p{display:none}.pz-intro.pz-load .pz-prog{width:min(260px,62vw);height:6px;margin:0 auto}
@@ -502,6 +506,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
         `<line x1="${xm}" x2="${xm}" y1="-6" y2="${H}" stroke="#0b3d91" stroke-width="2.4"/><circle cx="${xm}" cy="-8" r="4.5" fill="#1971c2" stroke="#fff" stroke-width="2"/>` +
         `<text x="${Math.max(4, Math.min(W - 4, xm))}" y="-15" text-anchor="${xm < 60 ? "start" : xm > W - 60 ? "end" : "middle"}" class="me">${lab}</text>` +
         `<text x="0" y="${H + 13}">${h.cutL ? "≤ " : ""}${esc(fmt(o, h.lo))}</text><text x="${(h.med * W).toFixed(1)}" y="${H + 13}" text-anchor="middle">mediana</text><text x="${W}" y="${H + 13}" text-anchor="end">${h.cutR ? "≥ " : ""}${esc(fmt(o, h.hi))}</text></svg>`; };
+    const verd = o => { const j = window.IndicatorModel.judge(o.d, o.hi ? "hi" : "lo"); return `<p class="pz-verd ${j.tone}">${j.mark} ${j.word} <span style="font-weight:500">${j.why}</span></p>`; };
     const per = 6200, zoomAt = 2700;
     pick.forEach((o, i) => {
       subAt(i * per, () => {
@@ -510,7 +515,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
         const pct = o.hi ? o.p * 100 : (1 - o.p) * 100, pt = nf(Math.min(99.9, pct), pct >= 95 ? 1 : 0), u = o.d.unit ? " " + o.d.unit.replace(/\.$/, "") : "";
         card({ kicker: `Czym się wyróżnia · ${i + 1}/${pick.length}`, title: o.d.label, big: fmt(o, o.v), unit: o.d.unit || "",
           text: `${o.hi ? "Więcej" : "Mniej"} niż w <b>${pt}%</b> gmin w Polsce${o.rank <= 50 ? `: <b>${o.rank}. miejsce ${o.hi ? "w kraju" : "od końca"}</b>` : ""}. Typowa gmina (mediana): ${esc(fmt(o, o.med) + u)}.`,
-          more: hist(o) + `<div class="pz-podium"><span>${o.hi ? "Najwięcej" : "Najmniej"} w Polsce:</span>${o.top.map((x, j) => `<b${x.k === G.k ? ' class="me"' : ""}>${j + 1}. ${esc(short(x.n, 22))} <small>${esc(fmt(o, x.v))}</small></b>`).join("")}</div>`,
+          more: verd(o) + hist(o) + `<div class="pz-podium"><span>${o.hi ? "Najwięcej" : "Najmniej"} w Polsce:</span>${o.top.map((x, j) => `<b${x.k === G.k ? ' class="me"' : ""}>${j + 1}. ${esc(short(x.n, 22))} <small>${esc(fmt(o, x.v))}</small></b>`).join("")}</div>`,
           chips: [], src: (o.d.source || "GUS, Bank Danych Lokalnych i inne źródła trybu Polska") + "; porównanie z " + nf(o.n) + " gminami" });
         if (ui) ui.q(".pz-n").textContent = `${cur + 1}/${scenes.length}`; });
       // po chwili zbliżenie: gmina i sąsiedzi z wartościami
@@ -952,43 +957,37 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     dur = 0; setDur(items.length * per + 1200);
   } };
 
-  /* Dojazdy do pracy (NSP 2021): łuki z kropkami do gmin, do których mieszkańcy jeżdżą, potem z tych, z których przyjeżdżają. */
-  S.dojazdy = { key: "dojazdy", label: "Dojazdy do pracy", sub: "Dokąd jeżdżą i skąd przyjeżdżają", icon: "car-profile", color: "#1098ad", dur: 13000, async prep() {
+  /* Dojazdy do pracy (NSP 2021): wyjazdy i przyjazdy jednocześnie, w dwóch kolorach; kropki na osobnym płótnie (flow-dots.js). */
+  S.dojazdy = { key: "dojazdy", label: "Dojazdy do pracy", sub: "Kto wyjeżdża i kto przyjeżdża", icon: "car-profile", color: "#1098ad", dur: 11000, async prep() {
     const [D, C] = await Promise.all([cached(`data/dojazdy/${G.k.slice(0, 2)}.json`), cached("data/gminy-centra.json")]);
     const c = D?.gminy?.[G.k], home = C?.[G.k] || G.center; if (!c || (!c.o && !c.i)) return false;
     const nm = id => G.all.find(x => x.k === id)?.n || id;
     const pick = arr => (arr || []).filter(x => C[x[0]]).slice(0, 8).map(([id, n]) => ({ id, n, name: nm(id), c: C[id] }));
     return { o: c.o, i: c.i, out: pick(c.do), inn: pick(c.z), home };
   }, async play({ o, i: inn_n, out, inn, home }) {
-    const arc = (a, b) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], cx = mx - dy * .2, cy = my + dx * .2, pts = [];
-      for (let t = 0; t <= 1.0001; t += 1 / 40) pts.push([(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * cx + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * cy + t * t * b[1]]); return pts; };
-    const lines = (arr, dir) => { const mx = arr[0]?.n || 1; return arr.map(x => ({ type: "Feature", properties: { d: dir, w: 1.5 + 8 * x.n / mx, l: `${x.name}\n${nf(x.n)}` }, geometry: { type: "LineString", coordinates: dir === "o" ? arc(home, x.c) : arc(x.c, home) } })); };
-    const L = [...lines(out, "o"), ...lines(inn, "i")];
-    addSrc("pz-dj", { type: "geojson", lineMetrics: true, data: fc(L) });
-    addSrc("pz-dj-p", { type: "geojson", data: fc(L.map(f => ({ type: "Feature", properties: f.properties, geometry: { type: "Point", coordinates: f.properties.d === "o" ? f.geometry.coordinates.at(-1) : f.geometry.coordinates[0] } }))) });
-    addSrc("pz-dj-dots", { type: "geojson", data: fc([]) });
-    const CO = { o: "#1098ad", i: "#e8590c" };
-    addLyr({ id: "pz-dj", type: "line", source: "pz-dj", filter: ["==", ["get", "d"], ""], layout: { "line-cap": "round" }, paint: { "line-color": ["match", ["get", "d"], "o", CO.o, CO.i], "line-width": ["get", "w"], "line-opacity": .55 } });
-    addLyr({ id: "pz-dj-dots", type: "circle", source: "pz-dj-dots", paint: { "circle-color": "#fff", "circle-radius": ["get", "r"], "circle-stroke-color": ["match", ["get", "d"], "o", CO.o, CO.i], "circle-stroke-width": 2 } });
-    addLyr({ id: "pz-dj-t", type: "symbol", source: "pz-dj-p", filter: ["==", ["get", "d"], ""], layout: { "text-field": ["get", "l"], "text-font": ["Noto Sans Bold"], "text-size": 11.5, "text-offset": [0, .9], "text-anchor": "top", "text-max-width": 9 },
-      paint: { "text-color": "#212529", "text-halo-color": "rgba(255,255,255,.95)", "text-halo-width": 1.6 } });
+    const F = window.FlowDots, CO = { o: F.OUT, i: F.IN }, mx = Math.max(out[0]?.n || 1, inn[0]?.n || 1), pl = new Map();
+    const L = [...out.map(x => ["o", x]), ...inn.map(x => ["i", x])].map(([d, x]) => { const q = pl.get(x.id) || { name: x.name, c: x.c, s: 0 }; q[d] = x.n; q.s += x.n; pl.set(x.id, q);
+      return { d, w: 1.6 + 8 * x.n / mx, col: d === "o" ? "#c24e00" : "#1864ab", c: d === "o" ? F.arc(home, x.c) : F.arc(x.c, home) }; });
+    addSrc("pz-dj", { type: "geojson", data: fc(L.map(x => ({ type: "Feature", properties: { d: x.d, w: x.w }, geometry: { type: "LineString", coordinates: x.c } }))) });
+    addSrc("pz-dj-p", { type: "geojson", data: fc([...pl.values()].map(q => ({ type: "Feature", properties: { n: q.name, s: q.s, ...(q.o ? { o: nf(q.o) } : {}), ...(q.i ? { i: nf(q.i) } : {}) }, geometry: { type: "Point", coordinates: q.c } }))) });
+    for (const d of ["o", "i"]) addLyr({ id: "pz-dj-" + d, type: "line", source: "pz-dj", filter: ["==", ["get", "d"], d], layout: { "line-cap": "round" }, paint: { "line-color": CO[d], "line-width": ["get", "w"], "line-opacity": 0, "line-opacity-transition": { duration: 700 } } });
+    addLyr({ id: "pz-dj-c", type: "circle", source: "pz-dj-p", paint: { "circle-radius": 4, "circle-color": "#fff", "circle-stroke-color": "#1c1c1e", "circle-stroke-width": 1.5 } });
+    addLyr({ id: "pz-dj-t", type: "symbol", source: "pz-dj-p", layout: { "text-field": ["format", ["get", "n"], {}, "\n", {}, ["coalesce", ["get", "o"], ""], { "text-color": "#c24e00" }, ["case", ["all", ["has", "o"], ["has", "i"]], "  ", ""], {}, ["coalesce", ["get", "i"], ""], { "text-color": F.IN }],
+      "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, .8], "text-anchor": "top", "text-max-width": 12, "symbol-sort-key": ["-", 0, ["get", "s"]] },
+      paint: { "text-color": "#212529", "text-halo-color": "rgba(255,255,255,.95)", "text-halo-width": 1.8 } });
     mask(.2); paint("pz-veil", "fill-opacity", .15);
-    const frame = arr => { const tot = arr.reduce((a, x) => a + x.n, 0); let acc = 0; const pts = [home, G.bbox.slice(0, 2), G.bbox.slice(2)]; arr.forEach((x, j) => { if (j < 1 || acc < tot * .85) pts.push(x.c); acc += x.n; }); const b = bboxOf(pts), e = .03; return [[b[0] - e, b[1] - e], [b[2] + e, b[3] + e]]; };
-    let dir = "o";
-    at(0, () => { if (calm) return; const t0 = performance.now(); let tp = 0;
-      frames(now => { if (now - tp < 40) return; tp = now; const s2 = map.getSource("pz-dj-dots"); if (!s2) return false; const pts = [];
-        L.filter(f => f.properties.d === dir).forEach((f, j) => { const cs = f.geometry.coordinates, n = Math.max(2, Math.round(f.properties.w / 1.6)), ms = 4600 - f.properties.w * 160;
-          for (let q = 0; q < n; q++) { const u = (((now - t0) / ms + q / n + j * .13) % 1), idx = u * (cs.length - 1), a = Math.floor(idx), r = idx - a, A = cs[a], B = cs[Math.min(cs.length - 1, a + 1)];
-            pts.push({ type: "Feature", properties: { d: dir, r: 1.8 + f.properties.w * .3 }, geometry: { type: "Point", coordinates: [A[0] + (B[0] - A[0]) * r, A[1] + (B[1] - A[1]) * r] } }); } });
-        s2.setData(fc(pts)); }); });
-    const show = (d, arr, title, big, unit, text) => { dir = d; const f = ["==", ["get", "d"], d]; if (map.getLayer("pz-dj")) { map.setFilter("pz-dj", f); map.setFilter("pz-dj-t", f); }
-      if (!arr.length) return; ease(camFor(frame(arr), { pitch: 0, bearing: 0 }), 1600);
-      card({ title, big, unit, text, chips: arr.slice(0, 5).map(x => ({ c: CO[d], t: `${x.name} ${nf(x.n)}` })), src: "GUS, NSP 2021: przepływy ludności związane z zatrudnieniem (bez przepływów poniżej 3 osób)" }); };
-    const lud = G.g.ludnosc, bal = inn_n - o;
-    const t1 = out.length ? 0 : -1, t2 = out.length ? 5600 : 0;
-    if (t1 === 0) at(0, () => show("o", out, "Dokąd jeżdżą do pracy", o, "osób wyjeżdża do pracy w innej gminie", `Najwięcej do: <b>${esc(out.slice(0, 3).map(x => x.name).join(", "))}</b>.${lud ? ` To ${nf(o / lud * 100, 1)}% mieszkańców.` : ""}`));
-    if (inn.length) at(t2, () => show("i", inn, "Skąd przyjeżdżają", inn_n, "osób przyjeżdża tu do pracy", (bal >= 0 ? `Gmina przyciąga pracowników: przyjeżdża o <b>${nf(bal)}</b> więcej osób, niż wyjeżdża.` : `Wyjeżdża o <b>${nf(-bal)}</b> więcej osób, niż przyjeżdża.`) + ` Najwięcej z: ${esc(inn.slice(0, 3).map(x => x.name).join(", "))}.`));
-    dur = 0; setDur((inn.length ? t2 : 0) + 6200);
+    const pts = [home, G.bbox.slice(0, 2), G.bbox.slice(2)];
+    for (const arr of [out, inn]) { const tot = arr.reduce((a, x) => a + x.n, 0); let acc = 0; arr.forEach((x, j) => { if (j < 1 || acc < tot * .85) pts.push(x.c); acc += x.n; }); }
+    const b = bboxOf(pts), e = .03, lud = G.g.ludnosc, bal = inn_n - o;
+    const col = (d, t, n, sub, arr) => `<section class="${d}"><h3>${t}</h3><p><b>${nf(n)}</b> ${sub}</p><ul>${arr.slice(0, app.isMobile() ? 3 : 5).map(x => `<li><span>${esc(x.name)}</span><b>${nf(x.n)}</b></li>`).join("")}</ul></section>`;
+    card({ title: "Dojazdy do pracy", big: null, unit: "",
+      text: bal >= 0 ? `Przyjeżdża o <b>${nf(bal)}</b> więcej osób, niż wyjeżdża. Gmina przyciąga pracowników.` : `Wyjeżdża o <b>${nf(-bal)}</b> więcej osób, niż przyjeżdża.${lud ? ` Poza gminą pracuje ${nf(o / lud * 100, 1)}% mieszkańców.` : ""}`,
+      more: `<div class="pz-cm">${col("out", "Wyjeżdżają do", o, "osób", out)}${col("in", "Przyjeżdżają z", inn_n, "osób", inn)}</div>`,
+      chips: [], src: "GUS, NSP 2021: przepływy ludności związane z zatrudnieniem (bez przepływów poniżej 3 osób)" });
+    ease(camFor([[b[0] - e, b[1] - e], [b[2] + e, b[3] + e]], { pitch: 0, bearing: 0 }), 1600);
+    at(0, () => paint("pz-dj-o", "line-opacity", .62)); at(900, () => paint("pz-dj-i", "line-opacity", .62));
+    at(300, () => { if (!calm) owned.scene.stop.push(F.start(map, L)); });
+    dur = 0; setDur(11000);
   } };
 
   S.ciekawe = { key: "ciekawe", label: "Ciekawostki", sub: "Budynki, ulice i granice", icon: "trophy", color: "#5f3dc4", dur: 12000, async prep() {
@@ -1293,7 +1292,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     window.StatsMap?.isOpen?.() && window.StatsMap.close();
     if (window.Dashboard?.isOpen?.()) await window.Dashboard.close();
     window.DistanceModule?.isOpen?.() && window.DistanceModule.close();
-    saved = [...document.querySelectorAll("#layerPanel .layer-entry input[type=checkbox]:checked")].map(i => i.id).filter(id => id && id !== "lyrAdr");
+    saved = [...document.querySelectorAll("#layerPanel .layer-entry input[type=checkbox]:checked")].map(i => i.id).filter(id => id && id !== "lyrAdr" && id !== "lyrAnim");
     document.getElementById("layersOff")?.click(); app.closeLayers?.();
     document.body.classList.add("pz-open"); window.UIHistory?.open("prezentacja", () => close(true));
     calm = calmNow(); paused = false; held = false; ended = false; scenes = []; cur = -1; const my = ++token, ss = ++sid;

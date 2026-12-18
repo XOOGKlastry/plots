@@ -205,74 +205,56 @@
   async function commute(g, lud) {
     const D = await json(`data/dojazdy/${g.k.slice(0, 2)}.json`), c = D?.gminy?.[g.k];
     if (!c) return "";
-    const list = async (arr, total) => {
-      const top = arr.slice(0, 8), mx = top[0]?.[1] || 1, nm = await Promise.all(top.map(x => nameOf(x[0])));
-      return `<ul class="ext-flow">${top.map((x, i) => `<li><span class="ext-fn">${esc(nm[i])}</span><span class="ext-fb"><i style="width:${(x[1] / mx * 100).toFixed(1)}%"></i></span><b>${fmt(x[1])}</b><small>${fmt(x[1] / total * 100, 0)}%</small></li>`).join("")}</ul>`;
+    const list = async (arr, total, mx) => {
+      const top = (arr || []).slice(0, 6), nm = await Promise.all(top.map(x => nameOf(x[0])));
+      return top.length ? `<ul class="ext-flow">${top.map((x, i) => `<li><span class="ext-fn">${esc(nm[i])}</span><b>${fmt(x[1])}</b><small>${fmt(x[1] / total * 100, 0)}%</small><span class="ext-fb"><i style="width:${(x[1] / mx * 100).toFixed(1)}%"></i></span></li>`).join("")}</ul>` : `<p class="muted small">Brak przepływów od 3 osób.</p>`;
     };
-    const [lo, li] = await Promise.all([list(c.do, c.o), list(c.z, c.i)]);
-    const bal = c.i - c.o;
+    const mx = Math.max(c.do?.[0]?.[1] || 1, c.z?.[0]?.[1] || 1);
+    const [lo, li] = await Promise.all([list(c.do, c.o, mx), list(c.z, c.i, mx)]);
+    const bal = c.i - c.o, tot = c.i + c.o || 1;
     return section("car-profile", "Dojazdy do pracy (Spis 2021)", `<div class="ext-card ext-commute" data-k="${g.k}">
-      <p><span class="terr-chip"><b>${fmt(c.o)}</b> wyjeżdża do pracy</span><span class="terr-chip"><b>${fmt(c.i)}</b> przyjeżdża</span></p>
-      <p class="ext-bal">${bal >= 0 ? `Gmina przyciąga pracowników: przyjeżdża o <b>${fmt(bal)}</b> więcej osób, niż wyjeżdża.` : `Gmina „oddaje” pracowników: wyjeżdża o <b>${fmt(-bal)}</b> więcej osób, niż przyjeżdża.`}${lud ? ` Wyjeżdżający to ${fmt(c.o / lud * 100, 1)}% mieszkańców.` : ""}</p>
-      ${seg("data-cdir", [["do", "Dokąd jeżdżą"], ["z", "Skąd przyjeżdżają"]], "do")}
-      <div data-cl="do">${lo}</div><div data-cl="z" hidden>${li}</div>
-      <button type="button" class="place-distance-action ext-map-btn" data-cmap>${Icons.svg("map-trifold")}Pokaż na mapie</button></div>`,
+      <div class="cm-bar" aria-hidden="true"><i class="out" style="flex:${c.o / tot}"></i><i class="in" style="flex:${c.i / tot}"></i></div>
+      <div class="cm-two"><section class="cm-out"><h3>${Icons.svg("arrow-right")}Wyjeżdżają</h3><p class="cm-n"><b>${fmt(c.o)}</b> osób do pracy w innej gminie${lud ? ` <small>${fmt(c.o / lud * 100, 1)}% mieszkańców</small>` : ""}</p>${lo}</section>
+      <section class="cm-in"><h3>${Icons.svg("arrow-right")}Przyjeżdżają</h3><p class="cm-n"><b>${fmt(c.i)}</b> osób do pracy tutaj${lud ? ` <small>${fmt(c.i / lud * 100, 1)} na 100 mieszkańców</small>` : ""}</p>${li}</section></div>
+      <p class="ext-bal">${bal >= 0 ? `Gmina przyciąga pracowników: przyjeżdża o <b>${fmt(bal)}</b> więcej osób, niż wyjeżdża.` : `Gmina „oddaje” pracowników: wyjeżdża o <b>${fmt(-bal)}</b> więcej osób, niż przyjeżdża.`}</p>
+      <button type="button" class="place-distance-action ext-map-btn" data-cmap>${Icons.svg("map-trifold")}Pokaż oba kierunki na mapie</button></div>`,
       "Pracownicy najemni dojeżdżający do pracy w innej gminie. GUS, NSP 2021: macierz przepływów ludności związanych z zatrudnieniem (bez przepływów poniżej 3 osób).");
   }
   function bindCommute(root) {
     root.querySelectorAll(".ext-commute").forEach(el => {
       if (el.dataset.bound) return; el.dataset.bound = 1;
-      let dir = "do";
-      el.addEventListener("click", e => {
-        const b = e.target.closest("[data-cdir]");
-        if (b) { dir = b.dataset.cdir; el.querySelectorAll("[data-cdir]").forEach(x => x.setAttribute("aria-pressed", x === b)); el.querySelectorAll("[data-cl]").forEach(x => { x.hidden = x.dataset.cl !== dir; }); return; }
-        if (e.target.closest("[data-cmap]")) showFlows(el.dataset.k, dir);
-      });
+      el.addEventListener("click", e => { if (e.target.closest("[data-cmap]")) showFlows(el.dataset.k, "both"); });
     });
   }
   /* Commuting arcs on the map. One "Cofnij" button (and the phone Back) returns to the gmina card and the previous view;
      choosing another gmina removes them; a basemap switch keeps them (sources are re-added after the style change). */
-  let dotRaf = 0, dotLines = null, flow = null;
-  const FLOW_LAYERS = ["ext-flow-dots", "ext-flow-lbl", "ext-flow-pts", "ext-flows"], FLOW_SOURCES = ["ext-flows", "ext-flow-pts", "ext-flow-dots"];
-  const emptyFC = () => ({ type: "FeatureCollection", features: [] });
-  function stopDots() { cancelAnimationFrame(dotRaf); dotRaf = 0; }
-  function runDots(map) {
-    stopDots(); if (!dotLines) return;
-    const t0 = performance.now(); let last = 0;
-    const tick = now => {
-      const src = map.getSource("ext-flow-dots"); if (!src || !dotLines) return;
-      dotRaf = requestAnimationFrame(tick);
-      if (now - last < 33) return; last = now;
-      const feats = [];
-      for (const L of dotLines) {
-        const ph = ((now - t0) / L.ms) % 1;
-        for (let j = 0; j < L.n; j++) {
-          const t = (ph + j / L.n) % 1, x = t * (L.c.length - 1), i = Math.min(L.c.length - 2, Math.floor(x)), f = x - i, a = L.c[i], b = L.c[i + 1];
-          feats.push({ type: "Feature", properties: { r: L.r, o: Math.min(1, t * 6, (1 - t) * 6) }, geometry: { type: "Point", coordinates: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f] } });
-        }
-      }
-      src.setData({ type: "FeatureCollection", features: feats });
-    };
-    dotRaf = requestAnimationFrame(tick);
-  }
+  let dotStop = null, flow = null;
+  const FLOW_LAYERS = ["ext-flow-lbl", "ext-flow-pts", "ext-flows"], FLOW_SOURCES = ["ext-flows", "ext-flow-pts"];
+  const FLOW_MODES = [["both", "Razem"], ["do", "Wyjazdy"], ["z", "Przyjazdy"]];
+  const shown = d => flow && (flow.dir === "both" || flow.dir === d);
+  function stopDots() { dotStop?.(); dotStop = null; }
+  /* Liczby w etykiecie w kolorach kierunków: pomarańczowe wyjazdy, niebieskie przyjazdy. */
+  const flowLabel = () => { const F = window.FlowDots, part = (k, col) => [["coalesce", ["get", k], ""], { "text-color": col }];
+    return ["format", ["get", "name"], {}, "\n", {}, ...(shown("do") ? part("lo", "#c24e00") : []), ...(shown("do") && shown("z") ? [["case", ["all", ["has", "lo"], ["has", "li"]], "  ", ""], {}] : []), ...(shown("z") ? part("li", F.IN) : [])]; };
+  const ptFilter = () => ["any", ["has", "home"], ...(shown("do") ? [["has", "lo"]] : []), ...(shown("z") ? [["has", "li"]] : [])];
   function drawFlows() {
-    const app = window.PLOTS, map = app?.map; if (!flow || !map) return;
-    const col = flow.dir === "do" ? "#ff6b00" : "#0a84ff", dcol = flow.dir === "do" ? "#c24e00" : "#005bc4";
+    const app = window.PLOTS, map = app?.map, F = window.FlowDots; if (!flow || !map || !F) return;
+    const lf = ["in", ["get", "d"], ["literal", flow.dir === "both" ? ["do", "z"] : [flow.dir]]];
     if (!map.getSource("ext-flows")) {
-      map.addSource("ext-flows", { type: "geojson", data: flow.data }); map.addSource("ext-flow-pts", { type: "geojson", data: flow.pdata }); map.addSource("ext-flow-dots", { type: "geojson", data: emptyFC() });
-      map.addLayer({ id: "ext-flows", type: "line", source: "ext-flows", layout: { "line-cap": "round" }, paint: { "line-color": col, "line-width": ["get", "w"], "line-opacity": .75 } });
-      map.addLayer({ id: "ext-flow-pts", type: "circle", source: "ext-flow-pts", paint: { "circle-radius": ["get", "r"], "circle-color": ["case", ["has", "home"], "#1c1c1e", "#fff"], "circle-stroke-color": "#1c1c1e", "circle-stroke-width": 1.5 } });
-      map.addLayer({ id: "ext-flow-dots", type: "circle", source: "ext-flow-dots", paint: { "circle-radius": ["get", "r"], "circle-color": "#fff", "circle-opacity": ["get", "o"], "circle-stroke-width": 1.4, "circle-stroke-color": dcol, "circle-stroke-opacity": ["get", "o"] } }, "ext-flow-pts");
-      if (map.getStyle().glyphs) map.addLayer({ id: "ext-flow-lbl", type: "symbol", source: "ext-flow-pts", layout: { "text-field": ["get", "label"], "text-size": 11.5, "text-font": ["Noto Sans Regular"], "text-offset": [0, 1.3], "text-anchor": "top", "text-max-width": 12 }, paint: { "text-color": "#1c1c1e", "text-halo-color": "#fff", "text-halo-width": 1.6 } });
+      map.addSource("ext-flows", { type: "geojson", data: flow.data }); map.addSource("ext-flow-pts", { type: "geojson", data: flow.pdata });
+      map.addLayer({ id: "ext-flows", type: "line", source: "ext-flows", filter: lf, layout: { "line-cap": "round" }, paint: { "line-color": ["match", ["get", "d"], "do", F.OUT, F.IN], "line-width": ["get", "w"], "line-opacity": .62 } });
+      map.addLayer({ id: "ext-flow-pts", type: "circle", source: "ext-flow-pts", filter: ptFilter(), paint: { "circle-radius": ["get", "r"], "circle-color": ["case", ["has", "home"], "#1c1c1e", "#fff"], "circle-stroke-color": "#1c1c1e", "circle-stroke-width": 1.5 } });
+      if (map.getStyle().glyphs) map.addLayer({ id: "ext-flow-lbl", type: "symbol", source: "ext-flow-pts", filter: ptFilter(), layout: { "text-field": flowLabel(), "text-size": 12, "text-font": ["Noto Sans Bold"], "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 14, "symbol-sort-key": ["-", 0, ["get", "s"]] }, paint: { "text-color": "#1c1c1e", "text-halo-color": "#fff", "text-halo-width": 1.8 } });
     } else {
-      map.getSource("ext-flows").setData(flow.data); map.getSource("ext-flow-pts").setData(flow.pdata); map.getSource("ext-flow-dots").setData(emptyFC());
-      map.setPaintProperty("ext-flows", "line-color", col); map.setPaintProperty("ext-flow-dots", "circle-stroke-color", dcol);
+      map.getSource("ext-flows").setData(flow.data); map.getSource("ext-flow-pts").setData(flow.pdata);
+      map.setFilter("ext-flows", lf); map.setFilter("ext-flow-pts", ptFilter());
+      if (map.getLayer("ext-flow-lbl")) { map.setFilter("ext-flow-lbl", ptFilter()); map.setLayoutProperty("ext-flow-lbl", "text-field", flowLabel()); }
     }
-    if (window.Motion?.on()) runDots(map); else stopDots();
+    stopDots(); if (window.Motion?.on()) dotStop = F.start(map, flow.lines.filter(x => shown(x.d)));
   }
   function clearFlows(back) {
     const app = window.PLOTS, map = app?.map, f = flow;
-    stopDots(); dotLines = null; flow = null;
+    stopDots(); flow = null;
     if (map) { FLOW_LAYERS.forEach(id => map.getLayer(id) && map.removeLayer(id)); FLOW_SOURCES.forEach(id => map.getSource(id) && map.removeSource(id)); }
     const chip = document.getElementById("extFlowChip"); if (chip) chip.hidden = true;
     if (!f) return;
@@ -299,28 +281,28 @@
     const app = window.PLOTS; if (!app) return;
     const [D, C] = await Promise.all([json(`data/dojazdy/${k.slice(0, 2)}.json`), json("data/gminy-centra.json")]);
     const c = D?.gminy?.[k]; if (!c || !C?.[k]) return;
-    const arr = c[dir].slice(0, 25).filter(x => C[x[0]]), mx = arr[0]?.[1] || 1, home = C[k];
-    const nm = await Promise.all(arr.map(x => nameOf(x[0]))), hn = await nameOf(k);
-    const arc = (a, b) => { const mx_ = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], cx = mx_ - dy * .18, cy = my + dx * .18, pts = [];
-      for (let t = 0; t <= 1.0001; t += 1 / 24) pts.push([(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * cx + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * cy + t * t * b[1]]); return pts; };
-    const feats = arr.map((x, i) => ({ type: "Feature", properties: { n: x[1], w: 1.2 + 9 * x[1] / mx, label: `${nm[i]} ${fmt(x[1])}` },
-      geometry: { type: "LineString", coordinates: dir === "do" ? arc(home, C[x[0]]) : arc(C[x[0]], home) } }));
-    const pts = arr.map((x, i) => ({ type: "Feature", properties: { label: `${nm[i]}\n${fmt(x[1])}`, r: 3 + 7 * Math.sqrt(x[1] / mx) }, geometry: { type: "Point", coordinates: C[x[0]] } }));
-    pts.push({ type: "Feature", properties: { label: hn, r: 8, home: 1 }, geometry: { type: "Point", coordinates: home } });
+    const F = window.FlowDots; if (!F) return;
+    const O = (c.do || []).slice(0, 20).filter(x => C[x[0]]), Z = (c.z || []).slice(0, 20).filter(x => C[x[0]]), home = C[k], mx = Math.max(O[0]?.[1] || 1, Z[0]?.[1] || 1);
+    const hn = await nameOf(k), at = new Map();
+    const lines = [...O.map(x => ["do", x]), ...Z.map(x => ["z", x])].map(([d, x]) => { const p = at.get(x[0]) || { s: 0 }; p[d] = x[1]; p.s += x[1]; at.set(x[0], p);
+      return { d, w: 1.4 + 9 * x[1] / mx, col: d === "do" ? "#c24e00" : "#1864ab", c: d === "do" ? F.arc(home, C[x[0]]) : F.arc(C[x[0]], home) }; });
+    const feats = lines.map(x => ({ type: "Feature", properties: { d: x.d, w: x.w }, geometry: { type: "LineString", coordinates: x.c } }));
+    const ids = [...at.keys()], nm = await Promise.all(ids.map(nameOf)), ms = Math.max(1, ...[...at.values()].map(p => p.s));
+    const pts = ids.map((id, i) => { const p = at.get(id); return { type: "Feature", properties: { name: nm[i], s: p.s, r: 3 + 6 * Math.sqrt(p.s / ms), ...(p.do ? { lo: fmt(p.do) } : {}), ...(p.z ? { li: fmt(p.z) } : {}) }, geometry: { type: "Point", coordinates: C[id] } }; });
+    pts.push({ type: "Feature", properties: { name: hn, r: 8, s: 1e9, home: 1 }, geometry: { type: "Point", coordinates: home } });
     const map = app.map, wasOpen = !!flow; hookRestyle(map);
-    flow = { k, dir, data: { type: "FeatureCollection", features: feats }, pdata: { type: "FeatureCollection", features: pts }, view: wasOpen ? flow.view : { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() } };
-    // Flowing dots: more and bigger dots on the stronger flows, one trip in about 3-5 s.
-    dotLines = feats.map(f => ({ c: f.geometry.coordinates, n: Math.max(2, Math.round(1 + f.properties.w / 1.6)), r: 2.2 + f.properties.w * .35, ms: 5200 - f.properties.w * 180 }));
+    flow = { k, dir, lines, data: { type: "FeatureCollection", features: feats }, pdata: { type: "FeatureCollection", features: pts }, view: wasOpen ? flow.view : { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() } };
     drawFlows();
     // Frame the places that take 85% of these commuters (at least the first), so one far city does not zoom out to the whole country.
-    const b = new maplibregl.LngLatBounds(home, home), totN = arr.reduce((t, x) => t + x[1], 0); let acc = 0;
-    arr.forEach((x, i) => { if (i < 1 || acc < totN * .85) b.extend(C[x[0]]); acc += x[1]; });
+    const b = new maplibregl.LngLatBounds(home, home);
+    for (const arr of [O, Z]) { const totN = arr.reduce((t, x) => t + x[1], 0); let acc = 0; arr.forEach((x, i) => { if (i < 1 || acc < totN * .85) b.extend(C[x[0]]); acc += x[1]; }); }
     document.querySelectorAll("dialog[open]").forEach(d => d.close());
     if (app.isMobile()) app.snap("peek");
     map.fitBounds(b, { padding: app.isMobile() ? { top: 120, bottom: 200, left: 40, right: 40 } : 80, maxZoom: 10, duration: 600 });
     let chip = document.getElementById("extFlowChip");
     if (!chip) { chip = document.createElement("div"); chip.id = "extFlowChip"; chip.className = "ext-chip"; document.body.appendChild(chip); }
-    chip.innerHTML = `<button type="button" class="ext-back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Cofnij</button>`;
+    chip.innerHTML = `<button type="button" class="ext-back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Cofnij</button><div class="cm-modes" role="group" aria-label="Kierunek dojazdów">${FLOW_MODES.map(([m, t]) => `<button type="button" data-flow="${m}" aria-pressed="${m === flow.dir}">${m === "both" ? "" : `<i class="${m === "do" ? "out" : "in"}"></i>`}${t}</button>`).join("")}</div>`;
+    chip.querySelector(".cm-modes").onclick = e => { const m = e.target.closest("[data-flow]"); if (!m || !flow) return; flow.dir = m.dataset.flow; chip.querySelectorAll("[data-flow]").forEach(x => x.setAttribute("aria-pressed", x === m)); drawFlows(); };
     chip.hidden = false;
     chip.querySelector(".ext-back").onclick = () => clearFlows(true);
     if (!wasOpen) setTimeout(() => window.UIHistory?.open("flows", () => clearFlows(true)), 0);

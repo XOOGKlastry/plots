@@ -34,7 +34,7 @@
   // One tap turns every overlay off (parcels, addresses, plans, terrain, services); names on imagery stay.
   const off=document.createElement('button');off.type='button';off.id='layersOff';off.className='layers-off';
   document.querySelector('#basemaps').after(off);
-  const onBoxes=()=>[...panel.querySelectorAll('.layer-entry input[type=checkbox]:checked')].filter(i=>i.id!=='lyrParcelColors'&&i.id!=='lyrAdr');
+  const onBoxes=()=>[...panel.querySelectorAll('.layer-entry input[type=checkbox]:checked')].filter(i=>i.id!=='lyrParcelColors'&&i.id!=='lyrAdr'&&i.id!=='lyrAnim');
   function syncOff(){const n=onBoxes().length;off.disabled=!n;off.innerHTML=`${Icons.svg('stack')}${n?`Wyłącz warstwy <b>${n}</b>`:'Warstwy wyłączone'}`;}
   off.onclick=()=>{const c=document.getElementById('lyrParcelColors');if(c?.checked){c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}));}onBoxes().forEach(i=>{i.checked=false;i.dispatchEvent(new Event('change',{bubbles:true}));});syncOff();};
   panel.addEventListener('change',()=>setTimeout(syncOff));syncOff();

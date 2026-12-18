@@ -4,8 +4,8 @@
 (function () {
   "use strict";
   const KEY = "plots.anim";
-  // jednorazowo (2026-12): stare zapisane „wyłączone” wraca do domyślnego „włączone”; późniejszy wybór przełącznikiem zostaje
-  try { if (localStorage.getItem(KEY + ".v") !== "2") { localStorage.removeItem(KEY); localStorage.setItem(KEY + ".v", "2"); } } catch { /* bez pamięci */ }
+  // jednorazowo (18.12.2026): „Wyłącz warstwy” i start prezentacji wyłączały animacje po cichu i na stałe, więc wracają do „włączone”; późniejszy wybór przełącznikiem zostaje
+  try { if (localStorage.getItem(KEY + ".v") !== "3") { localStorage.removeItem(KEY); localStorage.setItem(KEY + ".v", "3"); } } catch { /* bez pamięci */ }
   const pref = () => { try { return localStorage.getItem(KEY) !== "0"; } catch { return true; } };
   // domyślnie włączone także przy systemowym „ogranicz ruch” (życzenie użytkownika); wyłącza tylko przełącznik w aplikacji
   const on = () => pref();

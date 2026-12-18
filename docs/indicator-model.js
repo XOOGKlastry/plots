@@ -19,6 +19,18 @@
     const unit=item.unit==='%'?'p.p.':item.unit;
     return {direction:delta>0?'up':delta<0?'down':'flat',text:`${sign}${delta.toLocaleString('pl-PL',{maximumFractionDigits:item.digits})} ${unit} r/r`,tone:'neutral',delta,year:previous.year};
   }
-  const api={rank,trend,descriptive:[...descriptive],lower:[...lower]};
+  /* Czy skrajna wartość jest dla mieszkańców dobra, czy zła. Najpierw lista wyjątków (wskaźniki opisowe w trybie „Polska”, ale z jasnym kierunkiem),
+     potem znacznik lowerBetter, na końcu opisowe = ani dobrze, ani źle. Zwraca {tone, word, mark, why}. */
+  const JUDGE_UP=/^(prognoza_2040|prognoza_zmiana|przedprod_proc|dojazdy_saldo_1000|dojazdy_przyj_proc|migr_zameld_wewn_1000|migr_saldo_zagr_1000|drogi_utw_proc|drogi_gmin_utw_proc|drogi_pow_utw_proc|drogi_asfalt_proc|ochrona_proc|natura2000_proc|parki_proc|lasy_100lat|ceeb_pompa_proc|ladowarki_10tys|nowe_bud_10k|mieszkania_oddane_indyw_1000|mieszkania_oddane_dewel_1000|turysci_1000|pvout|pvout_p90|ghi|dochod_na_mieszk|wyd_oswiata_os|wyd_kultura_os|wyd_sport_os|wyd_bezpieczenstwo_os|malzenstwa_1000|pkw_\w+_frek|bdl_1726370|bdl_60188|bdl_60189|bdl_60191|wydatki_kultura_1m|wydatki_sport_1m|wydatki_oswiata_1m|wydatki_transport_1m|wyd_transport_os|noclegi_1000|noclegi_miejsca_1000|park_narodowy_proc|park_krajobrazowy_proc|rezerwaty_proc|ochr_rez_proc|ochr_pk_proc)$/;
+  const JUDGE_DOWN=/^(nsp_podst|drogi_gruntowe_proc|kolej_sr_km|kolej_max_km|przejazdy_nb|imgw_upal|odpady_kg|domy_500m_turbin|bud_zniszczone|bdl_73918|bdl_60190)$/;
+  // Grup ludzi nie oceniamy, kwot zamówień też nie
+  const JUDGE_NONE=/^(nsp_niepelnospr_proc|udzial_65|udzial_80|poprod_proc|mediana_wieku|zamowienia_zl_os)$/;
+  function judge(def,dir){
+    const key=def.key||'',down=JUDGE_DOWN.test(key)||def.lowerBetter||lower.has(key),up=JUDGE_UP.test(key);
+    if(JUDGE_NONE.test(key)||!down&&!up&&(def.descriptive||descriptive.has(key)||def.category==='Wybory'))return {tone:'neutral',word:'Ani dobrze, ani źle',mark:'●',why:'cecha gminy, nie ocena'};
+    const good=down?dir==='lo':dir==='hi';
+    return {tone:good?'good':'bad',word:good?'Dobrze':'Źle',mark:good?'✓':'✕',why:down?'im mniej, tym lepiej':'im więcej, tym lepiej'};
+  }
+  const api={rank,trend,judge,descriptive:[...descriptive],lower:[...lower]};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.IndicatorModel=api;
 })(typeof window!=='undefined'?window:globalThis);

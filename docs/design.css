@@ -1189,3 +1189,107 @@ body:not(.komunikacja-on) [data-open-transit]{display:none!important}
 .pane.on.first{animation:none}
 /* telefon: podpis źródeł mapy zwinięty od startu (zanim mobile.js go zwinie), nie zasłania karty i nie jest największym elementem strony */
 @media (max-width:767px){body:not(.attr-folded) .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-inner{display:none}}
+/* Ilustracje ciekawostek bez zdjęcia (fact-art.js): scenki SVG, ruch tylko na widocznych i bez body.no-anim */
+.fact-art{flex:none;display:block;width:76px;height:76px;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,hsl(var(--ah) 72% 89%),hsl(calc(var(--ah) + 18) 62% 76%));box-shadow:inset 0 0 0 .5px rgba(0,0,0,.07)}
+.fact-art svg{display:block;width:100%;height:100%}
+.fact-art g[class]{transform-box:fill-box;transform-origin:center}
+.gs-fact .fact-art{margin:0}
+.gs-fact.gs-art>div{flex:1;min-width:0}
+.dyk .fact-art{width:100%;height:100%;min-height:180px;border-radius:0;box-shadow:none;display:grid;place-items:center}.dyk .fact-art svg{width:min(190px,72%);height:auto}
+.dyk.dyk-noimg{grid-template-columns:minmax(0,32%) 1fr}
+.gs-near-ph .fact-art{position:absolute;inset:0;width:100%;height:100%;border-radius:0;box-shadow:none;display:grid;place-items:center}.gs-near-ph .fact-art svg{width:auto;height:100%}
+.gs-near{--ah:200}
+@media(max-width:600px){.dyk.dyk-noimg{grid-template-columns:1fr}.dyk .fact-art{min-height:0;height:132px}.dyk .fact-art svg{width:auto;height:100%}.fact-art{width:68px;height:68px}}
+.fact-art .fa-swing{transform-origin:50% 0;animation:faSwing 2.4s ease-in-out infinite alternate}
+.fact-art .fa-tilt{transform-origin:50% 100%;animation:faTilt 3.4s ease-in-out infinite alternate}
+.fact-art .fa-bob{animation:faBob 2.6s ease-in-out infinite alternate}
+.fact-art .fa-hop{animation:faHop 2.2s cubic-bezier(.3,0,.4,1) infinite}
+.fact-art .fa-flag{transform-origin:0 50%;animation:faFlag 1.5s ease-in-out infinite alternate}
+.fact-art .fa-flick{transform-origin:50% 100%;animation:faFlick .7s ease-in-out infinite alternate}
+.fact-art .fa-rise{animation:faRise 3.3s linear infinite}
+.fact-art .fa-drift{animation:faDrift 7s ease-in-out infinite alternate}
+.fact-art .fa-blink{animation:faBlink 2.6s ease-in-out infinite}
+.fact-art .fa-spin,.fact-art .fa-turn{animation:faSpin var(--s,6s) linear infinite}
+.fact-art .fa-turn{transform-origin:50% 100%}
+.fact-art .fa-wave{animation:faWave 3.6s linear infinite}
+.fact-art .fa-back{animation:faDrift 3s ease-in-out infinite alternate}
+.fact-art .fa-swim{animation:faSwim 4.4s ease-in-out infinite alternate}
+.fact-art .fa-ride{animation:faRide .5s ease-in-out infinite alternate}
+.fact-art .fa-road{animation:faRoad 1.2s linear infinite}
+.fact-art .fa-gallop{animation:faGallop 1.1s ease-in-out infinite alternate}
+.fact-art .fa-flap{transform-origin:20% 100%;animation:faFlap .8s ease-in-out infinite alternate}
+.fact-art .fa-page{transform-origin:0 50%;animation:faPage 4.2s ease-in-out infinite}
+.fact-art .fa-pulse{animation:faPulse 1.5s ease-in-out infinite alternate}
+.fact-art .fa-fall{animation:faFall 4.4s linear infinite}
+.fact-art .fa-hit{transform-origin:100% 0;animation:faHit 1.3s cubic-bezier(.6,0,.3,1) infinite}
+.fact-art .fa-spark{animation:faSpark 1.3s linear infinite}
+.fact-art .fa-clash{animation:faClash 1.7s ease-in-out infinite}.fact-art .fa-clash2{animation:faClash2 1.7s ease-in-out infinite}
+.fact-art .fa-sheen{animation:faSheen 3.8s ease-in-out infinite}
+.fact-art .fa-bounce{transform-origin:50% 100%;animation:faBounce 1s cubic-bezier(.3,0,.6,1) infinite alternate}
+.fact-art .fa-clap{transform-origin:0 100%;animation:faClap 2.4s ease-in-out infinite}
+.fact-art .fa-flip{animation:faFlip 2.8s ease-in-out infinite}
+.fact-art .fa-fly{animation:faFly 3.4s ease-in-out infinite alternate}
+.fact-art .fa-cross{animation:faCross 6s linear infinite}
+.fact-art .fa-flash{animation:faFlash 2.6s linear infinite}
+.fact-art .fa-meetl{animation:faMeetL 2.4s ease-in-out infinite alternate}.fact-art .fa-meetr{animation:faMeetR 2.4s ease-in-out infinite alternate}
+.fact-art .fa-pin{transform-origin:50% 100%;animation:faPin 2.2s cubic-bezier(.3,0,.5,1) infinite}
+.fact-art .fa-jet{transform-origin:50% 100%;animation:faJet 1.1s ease-in-out infinite alternate}
+.fact-art .fa-look{transform-origin:0 50%;animation:faLook 4s ease-in-out infinite alternate}
+.fact-art .fa-grow{transform-origin:50% 100%;animation:faGrow 2.6s ease-in-out infinite alternate}
+.fact-art g[class]{animation-delay:calc(var(--t,0s) + var(--ad,0s));animation-play-state:paused}.fact-art.run g[class]{animation-play-state:running}
+body.no-anim .fact-art g[class]{animation:none}
+@keyframes faSwing{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+@keyframes faTilt{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+@keyframes faBob{from{transform:translateY(1.5px)}to{transform:translateY(-2.5px)}}
+@keyframes faHop{0%,55%,100%{transform:none}25%{transform:translateY(-4px)}}
+@keyframes faFlag{from{transform:skewY(-7deg) scaleX(1)}to{transform:skewY(7deg) scaleX(.9)}}
+@keyframes faFlick{from{transform:scale(1,.92) skewX(-2deg)}to{transform:scale(.94,1.07) skewX(3deg)}}
+@keyframes faRise{0%{transform:translateY(3px) scale(.5);opacity:0}25%{opacity:.95}100%{transform:translate(5px,-17px) scale(1.7);opacity:0}}
+@keyframes faDrift{from{transform:translateX(-4px)}to{transform:translateX(6px)}}
+@keyframes faBlink{0%,100%{opacity:1;transform:none}50%{opacity:.25;transform:scale(.85)}}
+@keyframes faSpin{to{transform:rotate(360deg)}}
+@keyframes faWave{to{transform:translateX(18px)}}
+@keyframes faSwim{from{transform:translateX(5px) rotate(-3deg)}to{transform:translateX(-5px) rotate(3deg)}}
+@keyframes faRide{from{transform:translateY(0)}to{transform:translateY(-1.2px)}}
+@keyframes faRoad{to{transform:translateX(20px)}}
+@keyframes faGallop{from{transform:rotate(-4deg) translateY(1px)}to{transform:rotate(4deg) translateY(-3px)}}
+@keyframes faFlap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
+@keyframes faPage{0%,35%{transform:scaleX(1);opacity:1}75%{transform:scaleX(-1);opacity:1}76%,100%{transform:scaleX(-1);opacity:0}}
+@keyframes faPulse{from{transform:scale(.95)}to{transform:scale(1.08)}}
+@keyframes faFall{0%{transform:translateY(-8px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(-6px,24px) rotate(200deg);opacity:0}}
+@keyframes faHit{0%,25%{transform:rotate(22deg)}50%,62%{transform:rotate(-6deg)}100%{transform:rotate(22deg)}}
+@keyframes faSpark{0%,48%{opacity:0;transform:scale(.4)}56%{opacity:1;transform:scale(1)}85%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes faClash{0%,60%,100%{transform:rotate(-7deg) translateX(-3px)}30%{transform:rotate(3deg)}}
+@keyframes faClash2{0%,60%,100%{transform:rotate(7deg) translateX(3px)}30%{transform:rotate(-3deg)}}
+@keyframes faSheen{0%,30%{transform:translateX(-16px)}75%,100%{transform:translateX(64px)}}
+@keyframes faBounce{from{transform:translateY(0) scale(1.06,.94)}to{transform:translateY(-22px)}}
+@keyframes faClap{0%,60%,100%{transform:rotate(0)}30%{transform:rotate(-17deg)}}
+@keyframes faFlip{0%,30%{transform:scaleX(1)}50%{transform:scaleX(.08) translateY(-3px)}70%,100%{transform:scaleX(1)}}
+@keyframes faFly{from{transform:translate(-3px,3px) rotate(-2deg)}to{transform:translate(4px,-4px) rotate(-7deg)}}
+@keyframes faCross{from{transform:translateX(-50px)}to{transform:translateX(52px)}}
+@keyframes faFlash{0%,44%,52%,100%{opacity:1;transform:none}48%{opacity:.3}50%{opacity:1;transform:scale(1.1)}}
+@keyframes faMeetL{from{transform:translateX(-5px)}to{transform:translateX(2px)}}
+@keyframes faMeetR{from{transform:translateX(5px)}to{transform:translateX(-2px)}}
+@keyframes faPin{0%,50%,100%{transform:none}25%{transform:translateY(-6px)}}
+@keyframes faJet{from{transform:scaleY(.82);opacity:.6}to{transform:scaleY(1.06);opacity:1}}
+@keyframes faLook{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes faGrow{from{transform:scaleY(.78)}to{transform:scaleY(1)}}
+/* Czym się wyróżnia: jasna ocena */
+.so-h{display:flex;align-items:center;gap:7px;margin:14px 0 8px;font:700 15px/1.2 var(--ui,system-ui);color:#48484a}.so-h small{font:600 12px/1 var(--ui,system-ui);background:#f2f2f7;color:#6e6e73;border-radius:999px;padding:3px 7px}.so-h-good{color:#166534}.so-h-bad{color:#b42318}
+.so-list li.so-good{box-shadow:inset 4px 0 0 #34a853,0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(20,30,50,.05)}.so-list li.so-bad{box-shadow:inset 4px 0 0 #e5484d,0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(20,30,50,.05)}
+.so-verd{align-self:flex-start;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:750;background:#eceef2;color:#48484a}.so-good .so-verd{background:#d8f5e1;color:#166534}.so-bad .so-verd{background:#ffe3e0;color:#b42318}.so-bad .so-ic{background:#ffe9e7;color:#b42318}
+.so-place{font-size:12.5px;color:#3a3a3c}.so-place small,.so-why{font-size:11.5px;color:#6e6e73}.so-list .so-val{font-size:15px}
+/* Dojazdy: wyjazdy i przyjazdy obok siebie */
+.cm-bar{display:flex;gap:3px;height:10px;margin:2px 0 12px}.cm-bar i{border-radius:5px;min-width:4px}.cm-bar .out,.cm-modes .out{background:#f76707}.cm-bar .in,.cm-modes .in{background:#1c7ed6}
+.cm-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}.cm-two section{min-width:0;border-radius:14px;padding:11px 12px;background:#fff4e9}.cm-two .cm-in{background:#e7f3ff}
+.cm-two h3{display:flex;align-items:center;gap:6px;margin:0;font:700 14px/1.2 var(--ui,system-ui);color:#b04700}.cm-two .cm-in h3{color:#1864ab}.cm-two h3 .ic{width:16px;height:16px}
+.cm-n{margin:4px 0 6px!important;font-size:12.5px!important;color:#48484a}.cm-n b{font-size:21px;color:#1c1c1e}.cm-n small{display:block;font-size:11.5px;color:#6e6e73}
+.ext-commute .ext-flow li{grid-template-columns:minmax(0,1fr) auto 2.6em;gap:2px 8px}.ext-commute .ext-flow .ext-fb{grid-column:1/-1;height:6px;background:#ffffffb0}.cm-out .ext-fb i{background:#f76707}.cm-in .ext-fb i{background:#1c7ed6}
+.cm-modes{display:flex;gap:2px;background:#f2f2f7;border-radius:999px;padding:3px}.cm-modes button{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:999px;background:none;min-height:34px;padding:0 12px;font:600 13px/1 var(--ui,system-ui);color:#3a3a3c;cursor:pointer;box-shadow:none}.cm-modes button[aria-pressed=true]{background:#fff;color:#1c1c1e;box-shadow:0 1px 3px rgba(0,0,0,.16)}.cm-modes i{width:10px;height:10px;border-radius:50%}
+.cm-in h3 .ic{transform:scaleX(-1)}
+.ext-commute .ext-bal{margin:12px 0 10px}.ext-commute .ext-map-btn{justify-content:center}
+.ext-chip .cm-modes{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18);border-radius:14px}.ext-chip .cm-modes button{width:auto;height:auto;min-height:34px;border-radius:11px;background:none;display:inline-flex;font-size:13px;white-space:nowrap}.ext-chip .cm-modes button[aria-pressed=true]{background:#e8f0fe;box-shadow:none;color:#0b57c2}
+@media(max-width:600px){.ext-chip:has(.cm-modes){max-width:calc(100vw - 24px);left:12px;gap:6px}.ext-chip .cm-modes button{padding:0 9px}.ext-chip .ext-back{padding:10px 12px 10px 8px}}
+.fact-art svg.flip{transform:scaleX(-1)}
+@media(max-width:600px){#gminaDetails .dh-acts{flex-wrap:wrap;max-width:100%;min-width:0}}
+@media(max-width:600px){.ext-chip:has(.cm-modes) .ext-back{font-size:0;gap:0;padding:11px 12px}}

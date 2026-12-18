@@ -70,7 +70,7 @@
     return out.sort((a, b) => a.pct - b.pct).slice(0, limit);
   }
   /* "Czym się wyróżnia": rank of the gmina in its powiat, voivodeship and the country, at either end of the scale.
-     Returns [{def, v, dir:"hi"|"lo", tone:"good"|"bad"|"", scopes:[{s,rank,n}], score}]. */
+     Returns [{def, v, dir:"hi"|"lo", tone:"good"|"bad"|"neutral", judge, scopes:[{s,rank,n}], score}]. */
   function standouts(model, gminy, g, limit = 8) {
     const out = [];
     for (const def of model.definitions) {
@@ -92,7 +92,7 @@
         if (!best || score < best.score) best = { def, v, dir, scopes, score };
       }
       if (!best) continue;
-      best.tone = def.descriptive ? "" : (best.dir === "hi") !== !!def.lowerBetter ? "good" : "bad";
+      best.judge = window.IndicatorModel.judge(def, best.dir); best.tone = best.judge.tone;
       out.push(best);
     }
     out.sort((a, b) => a.score - b.score);
