@@ -528,6 +528,158 @@
     "o": "Kapliczka, która według legendy została postawiona w miejscu pierwszego drewnianego kościoła w Tychach — stąd też nazwa ulicy, na której się znajduje — Starokościelna.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9EF1",
     "auto": 2
+   },
+   {
+    "ic": "sparkle",
+    "t": "Miecz starszy niż miasto",
+    "o": "W 1930 r. przy dzisiejszej ul. Damrota na osiedlu A wykopano żelazny miecz z XIV w. o długości 110,5 cm. Jest o ponad sto lat starszy od pierwszej wzmianki o Tychach.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/TychyDobreMiejsce",
+    "zr": "fb"
+   },
+   {
+    "ic": "clock-counter-clockwise",
+    "t": "Cielmice starsze od Tychów",
+    "o": "Osadnictwo w Cielmicach sięga prawdopodobnie końca XII w., a w Paprocanach, Wilkowyjach i Urbanowicach pierwszej połowy XIII w.",
+    "kat": "historia",
+    "src": "https://umtychy.pl/artykul/9739/historia-miasta-tychy",
+    "zr": "www"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto na raty",
+    "o": "Od 1934 r. Tychy miały tylko częściowe prawa miejskie, głównie finansowe, i dalej były gminą wiejską. Pełny ustrój miejski dostały 1 stycznia 1951 r.",
+    "kat": "historia",
+    "src": "https://umtychy.pl/artykul/9739/historia-miasta-tychy",
+    "zr": "www"
+   },
+   {
+    "ic": "bank",
+    "t": "Naczelnik, który chciał miasta",
+    "o": "Jan Wieczorek kierował gminą w latach 1923–1939 i od lat 20. zabiegał o prawa miejskie. Urzędował w magistracie z 1906 r., w którym dziś działa Muzeum Miejskie.",
+    "kat": "historia",
+    "src": "https://umtychy.pl/artykul/9739/historia-miasta-tychy",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Papiernia jedyna w Polsce",
+    "o": "Fabryka w Czułowie działa od 1887 r. W 1929 r. jako jedyna w kraju produkowała ligninę dla całej Polski, a dziś nosi nazwę Otor Silésia.",
+    "kat": "gospodarka",
+    "src": "https://umtychy.pl/100001-tychy-fabryka-celulozy-i-papieru",
+    "zr": "www"
+   },
+   {
+    "ic": "waves",
+    "t": "Jezioro do napędzania huty",
+    "o": "Jezioro Paprocańskie spiętrzono, żeby woda poruszała blisko pięciometrowe drewniane koło dymarki Huty Paprockiej. W budynkach huty działa dziś restauracja.",
+    "kat": "historia",
+    "src": "https://umtychy.pl/100031-tychy-huta-paprocka",
+    "zr": "www"
+   },
+   {
+    "ic": "bread",
+    "t": "Pierwszy parowy młyn",
+    "o": "Młyn przy ul. Starokościelnej z 1910 r. był pierwszym parowym młynem w Tychach. Na ankrach wciąż widać nazwę budowniczych „Andre&Felldner”.",
+    "kat": "zabytki",
+    "src": "https://umtychy.pl/100021-tychy-mlyn-zbozowy",
+    "zr": "www"
+   },
+   {
+    "ic": "stamp",
+    "t": "Poczta od browaru",
+    "o": "Pierwsza skrzynka pocztowa stanęła w Tychach w 1864 r. Budynek poczty przy ul. Kościuszki z 1899 r. postawiono z inicjatywy Browaru Książęcego, dziś jest w nim hotel.",
+    "kat": "zabytki",
+    "src": "https://umtychy.pl/100011-tychy-stara-poczta",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "„Żyrafa” na 40 tysięcy osób",
+    "o": "Pomnik Walki i Pracy odsłonięto 5 maja 1975 r. przy około 40 tys. widzów i chórze 1000 uczniów. W latach 90. tyszanie przezwali go „Żyrafą”.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/TychyDobreMiejsce",
+    "zr": "fb"
+   },
+   {
+    "ic": "storefront",
+    "t": "Merino z baranem",
+    "o": "Pawilon na osiedlu H tyszanie nazywają „Merino” od sklepu z tkaninami i wełną z lat 80., który miał na elewacji neon z baranem.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/TychyDobreMiejsce",
+    "zr": "fb"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "„Słoneczna” i „Staropolska”",
+    "o": "Restauracja przy al. Bielskiej słynęła z dancingów, a bilety na sylwestra rozchodziły się w kilka dni. W latach 70. nazywała się „Staropolska”, potem wróciła do starej nazwy.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/TychyDobreMiejsce",
+    "zr": "fb"
+   },
+   {
+    "ic": "palette",
+    "t": "Hokeista z 1975 r.",
+    "o": "Rzeźbę „Hokeista” naprzeciw Stadionu Zimowego przy ul. Wyszyńskiego wykonał w 1975 r. Józef Sękowski.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/TychyDobreMiejsce",
+    "zr": "fb"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Gitary dla publiczności",
+    "o": "Na pierwszej Śląskiej Jesieni Gitarowej w 1986 r. w Teatrze Małym rozlosowano gitary wśród widzów.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/TychyDobreMiejsce",
+    "zr": "fb"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Neon odtworzony ze zdjęć",
+    "o": "Napis „Teatr Mały” z trzema maskami na elewacji teatru odtworzono na podstawie archiwalnych fotografii i śladów dawnych mocowań.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/TychyDobreMiejsce",
+    "zr": "fb"
+   },
+   {
+    "ic": "drop",
+    "t": "Wydry w miejscu stawu",
+    "o": "Fontanna z trzema wydrami na tyskim rynku, dzieło Wojciecha Klasy, przypomina staw, który kiedyś był w tym miejscu.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/TychyDobreMiejsce",
+    "zr": "fb"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Cztery miasta partnerskie",
+    "o": "Tychy współpracują z włoskim Cassino, szwedzkim Huddinge, berlińską dzielnicą Marzahn-Hellersdorf i od 2020 r. z Oberhausen.",
+    "kat": "ludzie",
+    "src": "https://umtychy.pl/artykul/108/miasta-partnerskie",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Hokeista honorowym obywatelem",
+    "o": "Honorowymi obywatelami Tychów są m.in. Mariusz Czerkawski za grę w NHL i Marek Moś, szef orkiestry AUKSO. W 2026 r. tytuł dostało 6 osób, m.in. gen. Roman Polko.",
+    "kat": "ludzie",
+    "src": "https://umtychy.pl/artykul/102/honorowi-obywatele",
+    "zr": "www"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Złota Gmina na 5!",
+    "o": "W badaniu koła naukowego SGH Tychy znalazły się wśród 17 z 707 samorządów z najwyższą oceną komunikacji z mieszkańcami.",
+    "kat": "ludzie",
+    "src": "https://www.facebook.com/TychyDobreMiejsce",
+    "zr": "fb"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Kino, pasaż i biuro",
+    "o": "Dawne kino „Andromeda” przebudowano na Pasaż Kultury, pierwszy w województwie śląskim projekt z unijnej inicjatywy JESSICA. W 2026 r. powstaje tam Biuro Informacji o Mieście.",
+    "kat": "kultura",
+    "src": "https://umtychy.pl/artykul/1604/pierwsza-inwestycja-w-ramach-inicjatywy-jessica-na-slasku",
+    "zr": "www"
    }
   ],
   "2061011": [
