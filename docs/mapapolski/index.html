@@ -9,7 +9,9 @@
 <title>mapapolski.com</title>
 <script src="przejscie.js?v=1"></script>
 <link rel="icon" href="ikona.png" type="image/png">
-<link rel="apple-touch-icon" href="ikona.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikona-192.png">
+<meta name="apple-mobile-web-app-title" content="mapapolski">
 <link rel="stylesheet" href="../micro.css">
 <style>
 :root{--blue:#087CFC;--sel:#E9F2FF;--bg:#F1F1F5;--ink:#202126;--muted:#5f636c;--ui:system-ui,"Segoe UI",Inter,sans-serif;color-scheme:light}
@@ -62,13 +64,36 @@ iframe{grid-column:1/-1;width:100%;height:100%;border:0;display:block;background
 }
 /* węższy komputer i tablet: krótki napis, żeby zakładki się mieściły */
 @media(min-width:768px) and (max-width:1080px){nav .gra{margin-right:12px;padding-right:14px}nav .gra .dl{display:none}nav .gra .kr{display:inline}nav button{padding:12px 11px;font-size:15px}.top{padding-right:14px}}
+/* zaproszenie do instalacji: leży nad mapą, więc niczego nie przesuwa */
+#inst{position:fixed;right:20px;bottom:44px;z-index:20;display:flex;align-items:center;gap:12px;max-width:min(400px,calc(100vw - 24px));padding:12px 12px 12px 14px;border-radius:18px;background:#fff;box-shadow:0 10px 36px rgba(20,30,60,.24);font-size:14px;line-height:1.35}
+#inst[hidden]{display:none}
+#inst img{width:44px;height:44px;flex:none}#inst p{margin:0;flex:1;min-width:0;color:var(--muted)}#inst b{display:block;color:var(--ink);font-size:15px}
+#inst button{flex:none;border:0;border-radius:999px;font:700 14px/1 var(--ui);min-height:44px;cursor:pointer}
+#instOk{background:var(--blue);color:#fff;padding:0 16px}#instNie{width:40px;background:var(--bg);color:var(--ink)}
+@media(max-width:767px){#inst{left:12px;right:12px;max-width:none;bottom:calc(72px + env(safe-area-inset-bottom))}}
+html:not(.bez-ruchu) #inst{animation:inst .35s cubic-bezier(.2,1.1,.4,1)}@keyframes inst{from{opacity:0;transform:translateY(16px)}}
 </style>
 </head>
 <body>
 <header class="top"><a class="logo" href="./" aria-label="mapapolski.com, strona główna"><img src="logo.png" alt="mapapolski.com"></a></header>
 <nav aria-label="Zakładki"><button type="button" data-t="mapa" aria-pressed="true"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#map-trifold"/></svg>Mapa</button><button type="button" data-t="profil" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#buildings"/></svg>Profil</button><button type="button" data-t="statystyki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#poland"/></svg>Polska</button><button type="button" data-t="dashboard" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#chart-bar"/></svg>Wykresy</button><button type="button" data-t="ciekawostki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#sparkle"/></svg>Rekordy</button><a class="gra" href="../../Miasta-pl/" data-przejscie="#7DB36B" aria-label="Zagraj w PolskoZnawcę, grę o geografii Polski"><img src="kulka.svg" alt="" width="34" height="34"><span class="dl">Zagraj w PolskoZnawcę</span><span class="kr">Gra</span></a></nav>
 <iframe title="mapapolski.com" allow="geolocation; clipboard-write; fullscreen"></iframe>
+<div id="inst" role="region" aria-label="Instalacja aplikacji" hidden><img src="ikona-192.png" alt="" width="44" height="44"><p><b>Zainstaluj mapapolski</b>Ikona na ekranie</p><button type="button" id="instOk">Zainstaluj</button><button type="button" id="instNie" aria-label="Zamknij">✕</button></div>
 <script>
+// Instalacja: przeglądarka zgłasza ją tylko głównemu oknu, a przycisk „Zainstaluj” jest też w ramce (Warstwy), dlatego stan trzyma portal
+const MPInstaluj = (() => {
+  let czeka = null; const $ = id => document.getElementById(id), pamiec = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
+  const jest = matchMedia("(display-mode:standalone)").matches || navigator.standalone === true, zamknij = () => { $("inst").hidden = true; };
+  const pokaz = () => { if (czeka && !jest && pamiec("mp.instaluj") !== "0") $("inst").hidden = false; };
+  // systemowe okno instalacji; false = trzeba pokazać instrukcję
+  const zainstaluj = async () => { zamknij(); if (!czeka) return false; const e = czeka; czeka = null; await e.prompt(); await e.userChoice; return true; };
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); czeka = e; setTimeout(pokaz, 12000); });
+  addEventListener("appinstalled", () => { czeka = null; zamknij(); });
+  $("instOk").addEventListener("click", zainstaluj);
+  $("instNie").addEventListener("click", () => { pamiec("mp.instaluj", "0"); zamknij(); });
+  return { zainstaluj, jest };
+})();
+window.MPInstaluj = MPInstaluj;
 const frame = document.querySelector("iframe"), tabs = [...document.querySelectorAll("nav button")];
 // adres strony (gmina, wskaźnik, opowieść) przechodzi do aplikacji w ramce i wraca do paska adresu
 frame.src = "../" + location.search + location.hash;
