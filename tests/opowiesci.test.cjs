@@ -10,4 +10,9 @@ test('granice mają poprawne wielokąty działek po obu stronach i linię granic
     for(const s of 'prg')assert.ok(f.some(x=>x.properties.s===s),i+s);
     for(const x of f)if(x.geometry.type==='Polygon')assert.equal(typeof x.geometry.coordinates[0][0][0],'number',i);}
 });
+test('miejsca na granicy mają obszary państw i linię granicy',()=>{
+  const m=[...B.matchAll(/miejsce\("(\w+)"/g)].map(x=>x[1]);assert.equal(m.length,3);
+  for(const i of m){const s=JSON.parse(czytaj(`data/opowiesci/miejsce_${i}.json`)).features.map(x=>x.properties.s);for(const k of i==='trojkat'?'prag':'prg')assert.ok(s.includes(k),i+k);}
+});
+test('Słupca jest tylko w opowieści o granicy',()=>{assert.doesNotMatch(A,/slupca/i);});
 test('zakładka Opowieści',()=>{assert.match(czytaj('dashboard.js'),/"opowiesci", "book-open"/);assert.match(czytaj('mapapolski/index.html'),/data-t="opowiesci"/);});

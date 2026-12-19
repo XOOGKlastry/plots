@@ -3,7 +3,7 @@
 const http = require("http"), fs = require("fs"), path = require("path"), os = require("os"), { spawn } = require("child_process");
 const DOCS = path.join(__dirname, "..", "docs"), OUT = path.join(DOCS, "img", "opowiesci");
 const CHROME = process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const KROK = { granica: 2, zabory: 1, lokacje: 1, nazwy: 2, kolej: 1, nazwiska: 2, praca: 2, przyszlosc: 1, miasta: 4, suburbia: 1, morze: 4 };
+const KROK = { granica: 2, zabory: 1, lokacje: 1, nazwy: 2, kolej: 1, nazwiska: 2, praca: 2, przyszlosc: 1, miasta: 4, suburbia: 1, morze: 4, zamki: 1, palace: 1, bunkry: 1, ulice: 3, pogoda: 5 };
 const T = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".geojson": "application/json", ".topojson": "application/json" };
 const srv = http.createServer((q, r) => { const p = decodeURIComponent(q.url.split("?")[0]).replace(/^\/plots\//, ""), f = path.join(DOCS, p || "index.html"); if (!f.startsWith(DOCS)) { r.writeHead(404); return r.end(); } fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { "content-type": T[path.extname(f)] || "application/octet-stream" }); r.end(b || ""); }); });
 srv.listen(0, "127.0.0.1", async () => {

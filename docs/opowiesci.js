@@ -22,6 +22,7 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .op-k .ic{width:18px;height:18px}.op-k span{flex:1}
 .op-back{border:0;background:#f1f3f5;border-radius:999px;height:34px;padding:0 12px 0 8px;display:flex;align-items:center;gap:4px;cursor:pointer;color:#1c1c1e;font:600 13px system-ui,sans-serif;text-transform:none;letter-spacing:0}.op-back .ic{width:16px;height:16px}
 .op-card h2{margin:8px 0 6px;font-size:23px;line-height:1.2;letter-spacing:-.015em}
+.op-foto{margin:2px 0 12px}.op-foto img{display:block;width:100%;height:170px;object-fit:cover;border-radius:12px;background:#eceef2}.op-foto figcaption{margin-top:4px;font-size:11.5px;color:#6b7280}.op-foto a{color:inherit}
 .op-t{margin:0 0 14px;color:#343a40}.op-t b{color:#1c1c1e}
 .op-ch{margin:4px 0 12px}.op-ch h3{margin:0 0 8px;font-size:13px;color:#636366;font-weight:600}
 .op-r{display:grid;grid-template-columns:118px 1fr 62px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
@@ -66,7 +67,7 @@ body.no-anim :is(.op-k2,.op-k3){transition:none}body:not(.no-anim) .op-menu:not(
   .op-g{grid-template-columns:1fr;gap:10px}.op-k2{flex-direction:row;align-items:stretch}.op-k2>img{width:116px;flex:none;aspect-ratio:auto;height:auto;min-height:116px;align-self:stretch}.op-k2>span{padding:11px 13px}.op-k2 b{font-size:16px}.op-k2 small{font-size:13px}
   .op-k2.duza{flex-direction:column}.op-k2.duza>img{width:100%;aspect-ratio:16/9;min-height:0}.op-g3{grid-template-columns:1fr 1fr}.op-k3{flex-direction:column;align-items:flex-start}
   body.op-menu-on:not(.dash-open) .mode-switch{display:flex}}
-@media (max-width:760px){.op-card{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:52vh;border-radius:16px}.op-card h2{font-size:19px}.op-sc{padding:14px 16px 6px}.op-r{grid-template-columns:96px 1fr 56px;font-size:12.5px}}
+@media (max-width:760px){.op-card{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:52vh;border-radius:16px}.op-card h2{font-size:19px}.op-sc{padding:14px 16px 6px}.op-foto img{height:120px}.op-r{grid-template-columns:96px 1fr 56px;font-size:12.5px}}
 body.no-anim .op-r i u{transition:none}`;
   document.head.append(css);
 
@@ -89,10 +90,9 @@ body.no-anim .op-r i u{transition:none}`;
   const P = f => f.properties, byR = (a, b) => P(a).r - P(b).r, road = n => String(n || "").split("|")[0];
   const gmName = k => Z.names.get(k) || k;
   const STORIES = [
-    { id: "zabory", kind: "groups", title: "Zabory wciąż widać", sub: "Granica sprzed ponad 100 lat nadal dzieli Polskę: od wielkości pól po wyniki wyborów.", icon: "scroll", color: "#0072B2", groups: "zab", zab: true, steps: [
+    { id: "zabory", kind: "groups", title: "Zabory wciąż widać", sub: "Granica sprzed ponad 100 lat nadal dzieli Polskę: od wodociągów po wyniki wyborów.", icon: "scroll", color: "#0072B2", groups: "zab", zab: true, steps: [
       { title: "Trzy państwa, jedna mapa", groups: true, text: () => "Przed I wojną światową ziemie dzisiejszej Polski należały do Niemiec, Rosji i Austro-Węgier. Ziemie zachodnie i północne były w Niemczech aż do 1945 r. Czarna linia to granice z 1914 r. Zobaczmy, co z tego zostało w danych gmin." },
       { key: "psr_sr_pow", title: "Gospodarstwa: wielkie na zachodzie, małe na południu", text: m => `Przeciętne gospodarstwo rolne w dawnym zaborze austriackim ma <b>${nf(m.aus, 1)} ha</b>, w rosyjskim ${nf(m.ros, 1)} ha, a w pruskim <b>${nf(m.pru, 1)} ha</b>. W Galicji ziemię przez pokolenia dzielono między dzieci, w Prusach przechodziła na jednego dziedzica.` },
-      { slupca: true },
       { key: "gaz_proc", title: "Gaz w Galicji, węgiel w dawnej Rosji", text: m => `Z sieci gazowej korzysta <b>${nf(m.aus)}%</b> mieszkańców typowej gminy dawnego zaboru austriackiego i tylko <b>${nf(m.ros)}%</b> w rosyjskim. Na Podkarpaciu gaz wydobywano od XIX w., a gęsto zaludnione wsie łatwiej było podłączyć.` },
       { key: "wodociag_proc", title: "Wodociągi: pruski porządek", text: m => `Z wodociągu korzysta ${nf(m.pru, 1)}% mieszkańców typowej gminy dawnego zaboru pruskiego, ${nf(m.ros, 1)}% w rosyjskim i ${nf(m.aus, 1)}% w austriackim. Rozproszona zabudowa gór i pogórza wciąż opiera się na studniach.` },
       { key: "nsp_zwiazki_niesf", title: "Rodzina: śluby częściej na wschodzie i południu", text: m => `Pary bez ślubu to <b>${nf(m.zach, 1)}%</b> rodzin na ziemiach zachodnich i północnych, ale ${nf(m.aus, 1)}% w dawnym zaborze austriackim. Na zachodzie po 1945 r. osiedlali się ludzie z całej Polski, bez dawnych więzi parafialnych.` },
@@ -206,9 +206,9 @@ body.no-anim .op-r i u{transition:none}`;
   const Z = {}, gj = new Map(), geojson = u => { if (!gj.has(u)) gj.set(u, fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)); return gj.get(u); };
   const values = key => Z.custom?.[key] || (Z.defs.get(key) ? window.StatsMap.series(Z.defs.get(key)) : new Map());
   const NOWE = window.OPOWIESCI_NOWE?.({ Z, esc, nf, values, gmName, json: geojson, OI });
-  { const st = STORIES[0].steps, i = st.findIndex(x => x.slupca); NOWE ? st.splice(i, 1, NOWE.SLUPCA) : st.splice(i, 1); if (NOWE) STORIES.unshift(...NOWE.nowe); }
+  if (NOWE) STORIES.unshift(...NOWE.nowe);
   const GRUPY = [["historia", "Ślady historii", "co z przeszłości widać na mapie do dziś"], ["ludzie", "Ludzie i miejsca", "jak mieszkamy, pracujemy i dokąd jedziemy"]];
-  const KOLEJ = ["granica", "zabory", "lokacje", "nazwy", "kolej", "nazwiska", "praca", "przyszlosc", "miasta", "suburbia", "morze"];
+  const KOLEJ = ["zamki", "granica", "palace", "bunkry", "zabory", "lokacje", "nazwy", "kolej", "ulice", "nazwiska", "pogoda", "praca", "przyszlosc", "miasta", "suburbia", "morze"];
   STORIES.sort((a, b) => (KOLEJ.indexOf(a.id) + 1 || 99) - (KOLEJ.indexOf(b.id) + 1 || 99));
   const grupa = s => s.grupa || (s.id === "zabory" ? "historia" : "ludzie");
   const ALIAS = { rekordy: "drogi", liczby: "ludzie" };
