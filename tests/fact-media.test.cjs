@@ -33,7 +33,7 @@ test('statyczne strony: zdjęcie Dżemu z autorem i źródłem, zdjęcie kościo
 });
 
 test('750 krajowych punktów, Lubsko ma 1 zamek, Mirów i Bobolice osobno, tytuły Commons nie są ścieżkami URL', () => {
-  const {features} = data('zamki.geojson');
+  const all = data('zamki.geojson').features, features = all.filter(f=>!f.properties.t);
   assert.equal(features.length, 750);
   const lubsko=features.filter(f=>f.properties.g==='0811063');
   assert.equal(lubsko.length, 1);
@@ -45,6 +45,14 @@ test('750 krajowych punktów, Lubsko ma 1 zamek, Mirów i Bobolice osobno, tytu�
   assert.equal(encodeURIComponent(features.find(f=>f.properties.it==='Zamek Olsztyn (2).jpg').properties.it), 'Zamek%20Olsztyn%20(2).jpg');
   const ind = data('wskazniki-inne.json');
   assert.equal(ind.variables.find(v=>v.key==='zamki_liczba').values[0][ind.units.indexOf('0811063')],1);
+});
+
+test('Pałace i dwory są na mapie tylko ze zdjęciem, autorem i licencją, bez powtórzeń', () => {
+  const p = data('zamki.geojson').features.filter(f=>f.properties.t).map(f=>f.properties);
+  assert.ok(p.length>2000);
+  for (const x of p) { assert.match(x.t,/^[pd]$/); assert.ok(x.it&&x.ia&&x.il&&x.g&&x.gn&&x.n,x.n); assert.doesNotMatch(x.n,/^Q\d+$|dec\./); }
+  assert.equal(new Set(p.map(x=>x.it)).size,p.length);
+  assert.ok(data('zamki.geojson').features.findIndex(f=>!f.properties.t)>=p.length,'zamki rysują się na wierzchu');
 });
 
 test('pilotaż nie importuje zdjęć ani danych liczbowych i zachowuje trop obok źródła', () => {

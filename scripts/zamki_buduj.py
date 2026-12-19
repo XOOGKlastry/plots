@@ -73,8 +73,14 @@ def reviewed_features(features, *, legacy=False):
 
 
 def write_outputs(features):
+    """Pałace i dwory (pole t) dopisuje rezydencje_buduj.py: tu zostają takie, jakie były, a zamki idą na wierzch."""
+    features = [f for f in features if not f["properties"].get("t")]
+    try:
+        inne = [f for f in json.loads((DATA / "zamki.geojson").read_text(encoding="utf-8"))["features"] if f["properties"].get("t")]
+    except FileNotFoundError:
+        inne = []
     features.sort(key=lambda f: f["properties"]["n"])
-    (DATA / "zamki.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": features},
+    (DATA / "zamki.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": inne + features},
                                       ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("zamki.geojson:", len(features), "| bez dopasowanej gminy:",
           sum(1 for f in features if not f["properties"]["g"]))
@@ -424,7 +430,7 @@ def wskaznik_i_rekordy(feats):
         {"title": f"Szlak Orlich Gniazd ({len(orle)})", "rows": [[f["properties"]["n"], stan[f["properties"]["s"]], opis(f), pt(f)]
             for f in sorted(orle, key=lambda f: -pt(f)[1])[:10]]},
     ]
-    sec = {"id": "zamki", "title": "Zamki", "icon": "castle-turret", "color": ["#7b2d26", "#7b2d26"], "lists": lists}
+    sec = {"id": "zamki", "title": "Zamki, pałace i rezydencje", "icon": "castle-turret", "color": ["#7b2d26", "#7b2d26"], "lists": lists}
     p = DATA / "rekordy-polski.json"
     rek = json.loads(p.read_text(encoding="utf-8"))
     secs = [s for s in rek["sections"] if s["id"] != "zamki"]

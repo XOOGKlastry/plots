@@ -540,16 +540,17 @@
         body: `<p class="gs-st"><i style="background:${p.k === "un" ? "#1c7ed6" : "#c08b00"}"></i>${p.k === "un" ? "Światowe dziedzictwo UNESCO" : "Pomnik historii"}${p.d ? ", wpis " + esc(p.d) : ""}</p>` +
           (p.o ? `<p>${esc(p.o)}</p>` : "") + (p.r ? `<p>${esc(p.r)}</p>` : "") + (p.m ? `<p class="small">${esc(p.m)}</p>` : "") +
           (p.u ? `<p>${link(p.u, "Opis w zabytek.pl")}</p>` : "") }) },
-    { id: "zamki", box: "heritageLayers", label: "Zamki", desc: "Zamki i ruiny zamków w Polsce, także te, po których zostało tylko miejsce", kw: "zamek zamki ruiny zamku ruina warownia zamek krzyżacki orle gniazda średniowiecze twierdza baszta wieża rycerska",
+    { id: "zamki", box: "heritageLayers", label: "Zamki, pałace i rezydencje", desc: "Zamki, ruiny, pałace i dwory w całej Polsce, ze zdjęciami", kw: "pałac pałace dwór dwory dworek rezydencja rezydencje magnacka szlachecki zamek zamki ruiny zamku ruina warownia zamek krzyżacki orle gniazda średniowiecze twierdza baszta wieża rycerska",
       icon: ["castle-turret", "#7b2d26"], url: "data/zamki.geojson",
       layers: s => [
-        { id: "x-zamki", type: "circle", source: s, paint: { "circle-color": ["match", ["get", "s"], "z", "#7b2d26", "r", "#c47f2c", "p", "#b39b72", "#ffffff"], "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["match", ["get", "s"], "n", 2.2, 3.2], 10, 6, 14, 9],
-          "circle-stroke-color": ["match", ["get", "s"], "n", "#868e96", "#ffffff"], "circle-stroke-width": ["match", ["get", "s"], "n", 1.5, 1.2] } },
-        { id: "x-zamki-lbl", type: "symbol", source: s, minzoom: 9, filter: ["!=", ["get", "s"], "n"], layout: { "text-field": ["get", "n"], "text-size": 11, "text-font": ["Noto Sans Regular"], "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 12, "text-padding": 4 },
-          paint: { "text-color": "#5a1f1a", "text-halo-color": "#fff", "text-halo-width": 1.6 }, noClick: true }],
-      legend: () => legendRow([["#7b2d26", "zamek zachowany lub odbudowany"], ["#c47f2c", "ruina"], ["#b39b72", "relikty, fundamenty"], ["#ffffff", "nieistniejący, znane miejsce"]]) +
-        note("Lista połączona z czterech źródeł: rejestr i ewidencja zabytków NID, Wikidata, artykuły z kategorii „Zamki w Polsce” w Wikipedii i OpenStreetMap. Ten sam zamek z kilku źródeł jest jednym punktem. Pałace i dwory nazywane w OSM zamkami są pominięte, chyba że potwierdza je inne źródło. Wiek budowy z datowania NID lub Wikidata."),
-      card: p => { const ST = { z: ["#7b2d26", "zamek zachowany lub odbudowany"], r: ["#c47f2c", "ruina"], p: ["#b39b72", "relikty, fundamenty"], n: ["#adb5bd", "nieistniejący, znane miejsce"] }[p.s] || ["#7b2d26", "zamek"];
+        { id: "x-zamki", type: "circle", source: s, paint: { "circle-color": ["case", ["all", ["has", "t"], ["==", ["get", "s"], "z"]], ["match", ["get", "t"], "d", "#2f7d5b", "#4f5bd5"], ["match", ["get", "s"], "z", "#7b2d26", "r", "#c47f2c", "p", "#b39b72", "#ffffff"]], "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["case", ["has", "t"], 1.7, ["==", ["get", "s"], "n"], 2.2, 3.2], 10, ["case", ["has", "t"], 5, 6], 14, 9],
+          "circle-stroke-color": ["match", ["get", "s"], "n", "#868e96", "#ffffff"], "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, ["case", ["==", ["get", "s"], "n"], 1.5, ["has", "t"], .5, 1.2], 10, ["match", ["get", "s"], "n", 1.5, 1.2]] } },
+        { id: "x-zamki-lbl", type: "symbol", source: s, minzoom: 9, filter: ["!=", ["get", "s"], "n"], layout: { "text-field": ["get", "n"], "text-size": 11, "text-font": ["Noto Sans Regular"], "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 12, "text-padding": 4, "symbol-sort-key": ["case", ["has", "t"], 1, 0] },
+          paint: { "text-color": ["match", ["coalesce", ["get", "t"], "z"], "p", "#2f378f", "d", "#1d5a40", "#5a1f1a"], "text-halo-color": "#fff", "text-halo-width": 1.6 }, noClick: true }],
+      legend: () => legendRow([["#7b2d26", "zamek"], ["#4f5bd5", "pałac"], ["#2f7d5b", "dwór"], ["#c47f2c", "ruina zamku, pałacu lub dworu"], ["#b39b72", "relikty, fundamenty"], ["#ffffff", "nie istnieje, znane miejsce"]]) +
+        note("Lista połączona z czterech źródeł: rejestr i ewidencja zabytków NID, Wikidata, artykuły z kategorii „Zamki w Polsce” w Wikipedii i OpenStreetMap. Ten sam zamek z kilku źródeł jest jednym punktem. Pałace i dwory: Wikidata i rejestr zabytków NID, tylko te, które mają zdjęcie na wolnej licencji. Wiek budowy z datowania NID lub Wikidata. Zdjęcia: Wikimedia Commons, autor i licencja pod zdjęciem."),
+      card: p => { const CO = { p: ["pałac", "#4f5bd5"], d: ["dwór", "#2f7d5b"] }[p.t];
+        const ST = { z: CO ? [CO[1], CO[0]] : ["#7b2d26", "zamek zachowany lub odbudowany"], r: ["#c47f2c", CO ? "ruina, " + CO[0] : "ruina"], p: ["#b39b72", "relikty, fundamenty"], n: ["#adb5bd", CO ? CO[0] + ", nie istnieje" : "nieistniejący, znane miejsce"] }[p.s] || ["#7b2d26", "zamek"];
         const roman = w => ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"][w] || "";
         const z = Array.isArray(p.z) ? p.z : String(p.z || "").replace(/[[\]"]/g, "").split(",").filter(Boolean);
         const wp = p.wp ? "https://pl.wikipedia.org/wiki/" + encodeURIComponent(String(p.wp).replace(/ /g, "_")) : "";
@@ -558,8 +559,9 @@
         const file = title ? encodeURIComponent(title.replace(/ /g, "_")) : "";
         const credit = p.ia && p.il ? `Fot. ${p.ia} · ${p.il}` : "Zdjęcie i licencja";
         const nid = /^https:\/\/zabytek\.pl\/pl\/obiekty\/[a-z0-9-]+$/.test(p.nid || "") ? link(p.nid, "NID") : "";
-        return { title: p.n || "Zamek", src: z.join(", "),
-          body: (file ? `<figure style="margin:2px 0 6px"><img class="zm-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=480" alt="${esc(p.n || "Zamek")}" loading="lazy" style="width:100%;max-height:190px;object-fit:cover;border-radius:10px" onerror="this.remove()"><figcaption>${link("https://commons.wikimedia.org/wiki/File:" + file, credit)}</figcaption></figure>` : "") +
+        return { title: p.n || "Zamek", src: [...z, file && "Wikimedia Commons"].filter(Boolean).join(", "),
+          body: (file ? `<figure style="margin:2px 0 6px"><img class="zm-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=480" alt="${esc(p.n || "Zamek")}" loading="lazy" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:10px;background:#eceef2" onerror="this.remove()"><figcaption>${link("https://commons.wikimedia.org/wiki/File:" + file, credit)}</figcaption></figure>`
+            : `<p class="small">Brak zdjęcia na wolnej licencji. ${link("https://commons.wikimedia.org/wiki/Special:UploadWizard", "Dodaj swoje w Wikimedia Commons")}</p>`) +
             `<p class="gs-st"><i style="background:${ST[0]};${p.s === "n" ? "box-shadow:inset 0 0 0 1.5px #868e96" : ""}"></i>${ST[1]}${p.date ? `, ${esc(p.date)}` : p.w ? `, początki w ${roman(+p.w)} w.` : ""}</p>` +
             `<p>${esc(p.m || "")}${p.gn && p.gn !== p.m ? ` · gmina ${esc(p.gn)}` : ""}</p>` +
             (/k/.test(p.k || "") ? `<p class="small">Zamek krzyżacki</p>` : "") + (/o/.test(p.k || "") ? `<p class="small">Szlak Orlich Gniazd</p>` : "") +
