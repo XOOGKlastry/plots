@@ -14,7 +14,7 @@
     if (dlg) return;
     dlg = document.createElement("dialog");
     dlg.className = "rep-dialog"; dlg.setAttribute("aria-label", "Raport gminy");
-    dlg.innerHTML = `<header class="rep-bar"><button type="button" class="rep-close" data-rep-close aria-label="Zamknij raport">${svg("x")}</button><div class="rep-state"><b id="repKind">Raport gminy</b><span id="repProg">Przygotowuję…</span><i><s id="repBar"></s></i></div><button type="button" class="rep-print" data-rep-print disabled>${svg("file-text")}Zapisz PDF</button></header><div class="rep-scroll"><article class="report" id="repDoc"></article></div>`;
+    dlg.innerHTML = `<header class="rep-bar"><button type="button" class="rep-close" data-rep-close aria-label="Zamknij raport">${svg("x")}</button><div class="rep-state"><b id="repKind">Raport gminy</b><span id="repProg">Przygotowuję…</span><i><s id="repBar"></s></i></div><button type="button" class="rep-print" data-rep-print disabled>${svg("file-text")}<span class="rp-n">Zapisz PDF</span></button></header><div class="rep-scroll"><article class="report" id="repDoc"></article></div>`;
     document.body.append(dlg);
     root = document.createElement("div"); root.id = "repPrint"; root.className = "report"; document.body.append(root);
     doc = dlg.querySelector("#repDoc"); bar = dlg.querySelector("#repBar"); printBtn = dlg.querySelector("[data-rep-print]");
@@ -25,7 +25,9 @@
     dlg.addEventListener("close", () => { run++; window.UIHistory?.dismiss("raport"); });
     addEventListener("afterprint", () => { document.body.classList.remove("rep-printing"); if (title) { document.title = title; title = ""; } root.replaceChildren(); });
   }
-  function progress(text, part) { dlg.querySelector("#repProg").textContent = text; bar.style.width = `${Math.round(part * 100)}%`; }
+  function progress(text, part) { dlg.querySelector("#repProg").textContent = text; bar.style.width = `${Math.round(part * 100)}%`;
+    // przycisk „Zapisz PDF” jest paskiem postępu, a na końcu wraca do zwykłej postaci
+    printBtn.style.setProperty("--p", part); printBtn.querySelector(".rp-n").textContent = part >= 1 ? "Zapisz PDF" : `${Math.round(part * 100)} %`; }
 
   /* Wait until the tab stops changing (async fills: GUS, Wikipedia, charts) and no "Wczytuję…" placeholder is left. */
   async function settle(el, max = 7000) {

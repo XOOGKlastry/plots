@@ -1,0 +1,86 @@
+/* Mikroruch interfejsu (micro.js). body.no-anim wyłącza wszystko (reguła w design.css). */
+
+/* 1. pigułka zakładek */
+.mi-glide{isolation:isolate}
+.mi-snap{transition:none!important}
+.mi-land{background-color:transparent!important;box-shadow:none!important;border-color:transparent!important}
+.mi-pill{position:absolute!important;inset:0;z-index:-1;display:block!important;pointer-events:none;width:auto!important;height:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;animation:none!important;transform:none!important}
+.mi-pill.sh{filter:drop-shadow(0 1px 3px rgba(0,0,0,.16))}
+.mi-pill>b{position:absolute;left:0;top:0;display:block;padding:0;margin:0;transform-origin:0 0;will-change:transform}
+
+/* 2. przełącznik: dwie nałożone gałki, przednia szybsza od tylnej; w drodze tworzą kapsułę, na końcu koło */
+.sw>span:not(.lk-ic)::before{content:"";position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:var(--solid);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.stats-switch span::before{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003}
+.ios-sw i::before{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.sw>span:not(.lk-ic)::before,.stats-switch span::before,.ios-sw i::before{transition:transform .24s cubic-bezier(.3,.75,.3,1)}
+.sw>span:not(.lk-ic)::after,.stats-switch span::after,.ios-sw i::after{box-shadow:none;transition:transform .36s cubic-bezier(.5,.05,.2,1)}
+/* naciśnięcie: gałka wychyla się w stronę, w którą pojedzie */
+.sw:active input:not(:checked):not(:disabled)+span::before,.stats-switch:active input:not(:checked)+span::before{transform:translateX(4px)}
+.ios-sw input:active:not(:checked)+i::before{transform:translateX(5px)}
+.sw input:checked+span::before,.stats-switch input:checked+span::before{transform:translateX(15px)}
+.ios-sw input:checked+i::before{transform:translateX(20px)}
+.sw:active input:checked:not(:disabled)+span::before,.stats-switch:active input:checked+span::before{transform:translateX(11px)}
+.ios-sw input:active:checked+i::before{transform:translateX(15px)}
+/* okno Dostępność: te same przełączniki zamiast kwadratowych pól */
+#a11yDialog input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;width:40px;height:24px;margin:2px 0 0;border-radius:12px;background:#868e96;cursor:pointer;transition:background .2s}
+#a11yDialog input[type=checkbox]:checked{background:#1c7ed6}
+#a11yDialog input[type=checkbox]::before,#a11yDialog input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .24s cubic-bezier(.3,.75,.3,1)}
+#a11yDialog input[type=checkbox]::after{transition:transform .36s cubic-bezier(.5,.05,.2,1)}
+#a11yDialog input[type=checkbox]:checked::before,#a11yDialog input[type=checkbox]:checked::after{transform:translateX(16px)}
+
+/* 4. szkielet */
+.sk{position:relative;overflow:hidden;display:grid;gap:10px;margin:8px 0!important;padding:2px 0;border-radius:12px;min-height:112px;opacity:0;animation:skShow .2s .09s forwards}
+body.no-anim .sk{opacity:1}
+.sk.still{opacity:1;animation:none}
+.sk-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sk>i{display:block;height:13px;border-radius:7px;background:rgba(118,118,128,.16)}.sk>i.big{height:44px;border-radius:12px}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-100%);animation:skShine 1.25s linear infinite}
+.sk.still::after{display:none}
+@keyframes skShow{to{opacity:1}}
+@keyframes skShine{to{transform:translateX(100%)}}
+.sk-out{position:absolute;left:0;right:0;z-index:4;overflow:hidden;pointer-events:none;contain:strict}
+.sk-w,.sk-n{position:absolute;inset:0;overflow:hidden;will-change:transform}
+.sk-b{position:absolute;top:0;bottom:0;left:0;width:120px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9) 50%,transparent);will-change:transform}
+
+/* 5. panel rośnie z przycisku i wraca do niego (przeglądarki bez @starting-style pokazują go od razu) */
+#layerPanel,#statsPanel,#urzPanel{transition:opacity .18s linear,scale .36s cubic-bezier(.2,1.08,.3,1),display .18s allow-discrete}
+#layerPanel[hidden],#statsPanel[hidden],#urzPanel[hidden]{opacity:0;scale:.72;pointer-events:none}
+#distancePanel{animation:none;transition:opacity .18s linear,scale .36s cubic-bezier(.2,1.08,.3,1)}
+@starting-style{
+  #layerPanel:not([hidden]),#statsPanel:not([hidden]),#urzPanel:not([hidden]),#distancePanel:not([hidden]){opacity:0;scale:.6}
+}
+#gminaDialog,#a11yDialog,.install-dialog,.rep-dialog{transition:opacity .2s linear,scale .36s cubic-bezier(.2,.9,.25,1),overlay .2s allow-discrete,display .2s allow-discrete}
+:is(#gminaDialog,#a11yDialog,.install-dialog,.rep-dialog):not([open]){opacity:0;scale:.9}
+@starting-style{
+  :is(#gminaDialog,#a11yDialog,.install-dialog,.rep-dialog)[open]{opacity:0;scale:.8}
+}
+/* dymki mapy rosną od czubka */
+.maplibregl-popup:not(.stats-popup) .maplibregl-popup-content{animation:miPop .28s cubic-bezier(.2,1.2,.3,1)}
+.maplibregl-popup-anchor-bottom .maplibregl-popup-content{transform-origin:50% 100%}.maplibregl-popup-anchor-top .maplibregl-popup-content{transform-origin:50% 0}
+.maplibregl-popup-anchor-left .maplibregl-popup-content{transform-origin:0 50%}.maplibregl-popup-anchor-right .maplibregl-popup-content{transform-origin:100% 50%}
+.maplibregl-popup-anchor-bottom-left .maplibregl-popup-content{transform-origin:0 100%}.maplibregl-popup-anchor-bottom-right .maplibregl-popup-content{transform-origin:100% 100%}
+.maplibregl-popup-anchor-top-left .maplibregl-popup-content{transform-origin:0 0}.maplibregl-popup-anchor-top-right .maplibregl-popup-content{transform-origin:100% 0}
+@keyframes miPop{from{opacity:0;scale:.5}}
+
+/* 6. wyszukiwarka: przy schowanym panelu zostaje sama lupa, klik rozwija pole */
+@media(min-width:768px){
+  #search{transition:width .42s cubic-bezier(.3,1,.3,1),left .42s cubic-bezier(.3,1,.3,1),border-radius .3s}
+  #q{transition:opacity .22s}
+  body.collapsed:not(.distance-mode) #search:not(:focus-within):not(:has(#sugg:not([hidden]))){width:46px;left:calc(20px + var(--sl));border-radius:23px;padding:0 0 0 14px;gap:0;cursor:pointer;overflow:hidden}
+  body.collapsed:not(.distance-mode) #search:not(:focus-within):not(:has(#sugg:not([hidden]))) #q{opacity:0;pointer-events:none}
+}
+
+/* 7. przechył od prędkości */
+.stats-popup .maplibregl-popup-content{rotate:var(--tilt,0deg)}
+.op-tip{transform-origin:0 0}
+.mi-bub{position:fixed;left:0;top:0;z-index:2000;width:0;height:0;pointer-events:none}
+.mi-bub>b{position:absolute;bottom:0;left:0;translate:-50% 0;transform-origin:50% calc(100% + 8px);padding:7px 11px;border-radius:12px;background:#1c1c1e;color:#fff;font:650 14px/1.1 var(--ui,system-ui);font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.2);opacity:0;scale:.3;transition:opacity .14s,scale .26s cubic-bezier(.2,1.5,.4,1)}
+.mi-bub>b::after{content:"";position:absolute;left:50%;top:100%;margin:-1px 0 0 -6px;border:6px solid transparent;border-top-color:#1c1c1e;border-bottom:0}
+.mi-bub.on>b{opacity:1;scale:1}
+
+/* 8. przycisk staje się paskiem postępu i wraca */
+.rep-print{position:relative;overflow:hidden;isolation:isolate;justify-content:center;min-width:132px;transition:background .25s,color .25s}
+.rep-print::before{content:"";position:absolute;inset:0;z-index:-1;background:#0a84ff;transform:scaleX(var(--p,1));transform-origin:0 50%;transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+.rep-print:disabled{background:#dbe4f0;color:#1c1c1e}.rep-print:disabled::before{background:#a5d0ff}
+.rep-print .rp-n{font-variant-numeric:tabular-nums}
+@media(min-width:600px){.rep-state i{display:none}}

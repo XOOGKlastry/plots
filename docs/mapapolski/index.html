@@ -9,6 +9,7 @@
 <title>mapapolski.com</title>
 <link rel="icon" href="ikona.png" type="image/png">
 <link rel="apple-touch-icon" href="ikona.png">
+<link rel="stylesheet" href="../micro.css">
 <style>
 :root{--blue:#087CFC;--sel:#E9F2FF;--bg:#F1F1F5;--ink:#202126;--muted:#5f636c;--ui:system-ui,"Segoe UI",Inter,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
@@ -93,6 +94,7 @@ function sync() {
 setInterval(sync, 200); frame.addEventListener("load", sync);
 document.querySelector("nav").addEventListener("click", e => {
   const t = e.target.closest("button")?.dataset.t, d = doc(), w = frame.contentWindow; if (!t || !d) return;
+  const fr = frame.getBoundingClientRect(); w.Micro?.from?.(e.clientX - fr.left, e.clientY - fr.top); // panel rośnie z klikniętej zakładki
   if (t === "profil") {
     if (profil(d)?.open) return;
     if (w.PLOTS_GMINY?.current()) return w.PLOTS_GMINY.openDetails();
@@ -105,5 +107,6 @@ document.querySelector("nav").addEventListener("click", e => {
   if (b) b.click(); else w.Dashboard?.go?.(t);
 });
 </script>
+<script src="../micro.js"></script>
 </body>
 </html>
