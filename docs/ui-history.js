@@ -11,14 +11,19 @@
     try{if(replace&&top&&token()===top.id){entries.pop();history.replaceState(state,'');}else history.pushState(state,'');entries.push(entry);}catch(error){console.warn('Historia widoku:',error.message);}
   }
   function dismiss(key){
-    if(popping)return;const top=entries.at(-1);if(!top||top.key!==key||top.closed)return;
-    top.closed=true;
-    if(token()===top.id){pending=true;history.back();}
+    if(popping)return;
+    if(pending){queued.push(()=>dismiss(key));return;}
+    const entry=entries.findLast(e=>e.key===key&&!e.closed);if(!entry)return;
+    entry.closed=true;
+    // Wpis pod innym panelem zostaje zamknięty i jest pomijany przy najbliższym cofnięciu.
+    if(entry===entries.at(-1)&&token()===entry.id){pending=true;history.back();}
   }
   window.addEventListener('popstate',()=>{
     popping=true;const target=token();
     while(entries.length&&entries.at(-1).id!==target){const entry=entries.pop();if(!entry.closed)entry.close();}
-    popping=false;pending=false;const tasks=queued;queued=[];tasks.forEach(task=>task());
+    popping=false;
+    if(entries.at(-1)?.closed&&entries.at(-1).id===target){pending=true;history.back();return;}
+    pending=false;const tasks=queued;queued=[];tasks.forEach(task=>task());
   });
   window.UIHistory={open,dismiss,current:()=>entries.at(-1)?.key||null};
 })();

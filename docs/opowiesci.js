@@ -1,10 +1,10 @@
-/* Opowieści o Polsce: podpunkt trybu „Polska”. Krótkie historie z danych gmin (wzór: Our World in Data, The Pudding) i rekordy dla zabawy.
-   Rodzaje: „grupy” (kartogram wskaźnika i mediany dla grup gmin: dawne zabory, wielkość gminy, odległość od dużego miasta, gminy nadmorskie),
-   „rekordy na mapie” (najdłuższe proste drogi, zamieszkane wyspy, kształty i granice gmin, odludzia) i „rekordy w liczbach” (gmina z
-   najwyższą albo najniższą wartością wskaźnika i pierwsza piątka), podzielone na krótkie tematy (drogi, odludzia, kształty, granice, ludzie,
-   sklepy, przyroda). Wejście z bloku na górze panelu „Polska” (karty opowieści i przyciski rekordów), po zamknięciu powrót do niego.
-   Kolory grup z palety Okabe-Ito (czytelne przy daltonizmie), kartogramy jednobarwne albo fioletowo-pomarańczowe.
-   Sterowanie: Dalej/Wstecz, strzałki, Esc. Link: ?opowiesc=zabory&krok=3 */
+/* Opowieści o Polsce: osobna zakładka z galerią. Krótkie historie z danych (wzór: Our World in Data, The Pudding) i rekordy dla zabawy.
+   Rodzaje: „groups” (kartogram wskaźnika i mediany dla grup gmin: dawne zabory, wielkość gminy, odległość od dużego miasta, gminy nadmorskie),
+   „wiz” (gotowe zbiory z opowiesci-nowe.js: pola przy dawnej granicy, miasta, kolej, nazwy, nazwiska, dojazdy, prognoza), „rec” (rekordy na mapie)
+   i „top” (gmina z najwyższą albo najniższą wartością i pierwsza piątka), podzielone na krótkie tematy.
+   Wejście z zakładki „Opowieści” (data-mode-go="opowiesci"), po zamknięciu opowieści powrót do galerii.
+   Kolory grup z palety Okabe-Ito (czytelne przy daltonizmie). Sterowanie: Dalej/Wstecz, strzałki, Esc.
+   Linki: ?tryb=opowiesci (galeria), ?opowiesc=zabory&krok=3 */
 (function () {
   "use strict";
   const app = window.PLOTS; if (!app) return;
@@ -43,18 +43,29 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .op-dots{display:flex;gap:5px;flex-wrap:wrap;max-width:120px}.op-dots i{width:7px;height:7px;border-radius:50%;background:#dee2e6}.op-dots i.on{background:var(--op-c,#1c1c1e)}
 .op-tip{position:fixed;z-index:62;pointer-events:none;background:#1c1c1e;color:#fff;font-size:12.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
 .op-card :focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
-.stats-odk{margin:2px 0 10px;padding:0 0 10px;border-bottom:1px solid #eef0f3}
-.stats-odk h3{display:flex;align-items:center;gap:7px;margin:8px 0 7px;font-size:13px;font-weight:700;color:#1c1c1e}.stats-odk h3 .ic{width:17px;height:17px;color:#087cfc}.stats-odk h3 small{font-weight:500;color:#8e8e93;font-size:11.5px}
-.stats-odk-row{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}.stats-odk-row::-webkit-scrollbar{display:none}
-.stats-odk-c{flex:none;width:172px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:0;border-radius:14px;padding:10px 11px;cursor:pointer;font:inherit;color:#1c1c1e;background:linear-gradient(160deg,color-mix(in srgb,var(--oc) 13%,#fff),#fff 70%);box-shadow:0 0 0 1px color-mix(in srgb,var(--oc) 22%,transparent)}
-.stats-odk-c:hover{box-shadow:0 0 0 1.5px var(--oc),0 4px 12px rgba(16,24,40,.1)}.stats-odk-c:focus-visible,.stats-odk-rec button:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
-.stats-odk-c>i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--oc);color:#fff;margin-bottom:3px}.stats-odk-c>i .ic{width:17px;height:17px}
-.stats-odk-c b{font-size:13.5px;line-height:1.2}.stats-odk-c small{font-size:11.5px;line-height:1.3;color:#48484a;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.stats-odk-c em{font-style:normal;font-size:11px;font-weight:600;color:var(--oc);margin-top:auto;padding-top:3px}
-.stats-odk h4{margin:8px 0 5px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8e8e93}.stats-odk-rec{display:flex;flex-wrap:wrap;gap:6px}
-.stats-odk-rec button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:#f2f4f7;padding:5px 10px 5px 5px;font:600 12.5px/1.2 system-ui,-apple-system,sans-serif;color:#1c1c1e;cursor:pointer}
-.stats-odk-rec button:hover{background:color-mix(in srgb,var(--oc) 14%,#fff)}.stats-odk-rec i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--oc);color:#fff}.stats-odk-rec i .ic{width:13px;height:13px}
-.stats-odk-rec small{color:#8e8e93;font-weight:500}
+.op-seg{display:flex;gap:3px;margin:0 0 12px;padding:3px;border-radius:12px;background:#f1f3f5}.op-seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 6px;min-height:38px;font:600 13.5px/1.1 system-ui,sans-serif;color:#495057;cursor:pointer}
+.op-seg button[aria-pressed=true]{background:#fff;color:#1c1c1e;box-shadow:0 1px 5px rgba(0,0,0,.14)}
+.op-lg{display:flex;flex-wrap:wrap;gap:5px 14px;margin:0 0 10px;padding:0;list-style:none;font-size:12.5px;line-height:1.3;color:#48484a}.op-lg li{display:flex;align-items:center;gap:6px}.op-lg i{width:12px;height:12px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.op-pod{margin:-6px 0 10px}
+/* galeria */
+.op-menu{position:fixed;inset:0;z-index:7;overflow:auto;background:#f6f6f9;font:15px/1.45 var(--ui,system-ui,-apple-system,"Segoe UI",sans-serif);color:#1c1c1e;padding:76px max(28px,calc((100vw - 1240px)/2)) 60px;scrollbar-gutter:stable}
+.op-menu[hidden]{display:none}body.op-menu-on :is(.side-mods,#layersFab,.fabs,.ext-chip,.urz-pin,.urz-panel,.bm-toggle,.distance-fab){visibility:hidden}
+.op-menu h1{margin:0;font-size:32px;line-height:1.15;letter-spacing:-.02em}.op-menu h1+p{margin:6px 0 22px;color:#5f636c}
+.op-menu h2{margin:34px 0 12px;font-size:20px;letter-spacing:-.01em}.op-menu h2 small{margin-left:8px;font-size:13.5px;font-weight:500;color:#6b7078;letter-spacing:0}
+.op-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:18px}
+.op-k2{display:flex;flex-direction:column;text-align:left;padding:0;border:0;border-radius:18px;overflow:hidden;background:#fff;color:inherit;font:inherit;cursor:pointer;box-shadow:0 1px 3px rgba(20,30,60,.08),0 6px 20px rgba(20,30,60,.05);transition:transform .22s cubic-bezier(.3,1.4,.5,1),box-shadow .22s}
+.op-k2:hover{transform:translateY(-3px);box-shadow:0 2px 6px rgba(20,30,60,.1),0 14px 34px rgba(20,30,60,.13)}.op-k2:active{transform:scale(.98)}.op-menu :focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+.op-k2>img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:color-mix(in srgb,var(--oc) 12%,#fff)}
+.op-k2>span{display:flex;flex-direction:column;gap:4px;padding:13px 15px 14px;flex:1}.op-k2 b{font-size:17px;line-height:1.25;letter-spacing:-.01em}.op-k2 small{font-size:13.5px;line-height:1.4;color:#55595f}
+.op-k2 em{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:6px;font-style:normal;font-size:12.5px;font-weight:600;color:color-mix(in srgb,var(--oc) 82%,#000)}.op-k2 em u{flex:1;height:4px;border-radius:2px;background:#eceef2;overflow:hidden;text-decoration:none}.op-k2 em u i{display:block;height:100%;background:var(--oc)}
+.op-g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.op-k3{display:flex;align-items:center;gap:11px;text-align:left;border:0;border-radius:14px;background:#fff;padding:11px 12px;font:inherit;color:inherit;cursor:pointer;box-shadow:0 1px 3px rgba(20,30,60,.08)}.op-k3:hover{box-shadow:0 0 0 1.5px var(--oc)}
+.op-k3>i{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--oc) 14%,#fff);color:var(--oc)}.op-k3>i .ic{width:21px;height:21px}.op-k3 b{display:block;font-size:14.5px;line-height:1.2}.op-k3 small{display:block;margin-top:2px;font-size:12.5px;line-height:1.3;color:#5f636c}
+body.no-anim :is(.op-k2,.op-k3){transition:none}body:not(.no-anim) .op-menu:not([hidden]) .op-k2{animation:op-in .4s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(var(--i,0)*35ms)}@keyframes op-in{from{opacity:0;transform:translateY(12px)}}
+@media (max-width:760px){.op-menu{padding:calc(18px + env(safe-area-inset-top)) 14px 90px}.op-menu h1{font-size:27px}.op-menu h1+p{margin-bottom:14px}.op-menu h2{margin:26px 0 10px;font-size:18px}.op-menu h2 small{display:block;margin:2px 0 0}
+  .op-g{grid-template-columns:1fr;gap:10px}.op-k2{flex-direction:row;align-items:stretch}.op-k2>img{width:116px;flex:none;aspect-ratio:auto;height:auto;min-height:116px;align-self:stretch}.op-k2>span{padding:11px 13px}.op-k2 b{font-size:16px}.op-k2 small{font-size:13px}
+  .op-k2.duza{flex-direction:column}.op-k2.duza>img{width:100%;aspect-ratio:16/9;min-height:0}.op-g3{grid-template-columns:1fr 1fr}.op-k3{flex-direction:column;align-items:flex-start}
+  body.op-menu-on:not(.dash-open) .mode-switch{display:flex}}
 @media (max-width:760px){.op-card{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:52vh;border-radius:16px}.op-card h2{font-size:19px}.op-sc{padding:14px 16px 6px}.op-r{grid-template-columns:96px 1fr 56px;font-size:12.5px}}
 body.no-anim .op-r i u{transition:none}`;
   document.head.append(css);
@@ -81,9 +92,7 @@ body.no-anim .op-r i u{transition:none}`;
     { id: "zabory", kind: "groups", title: "Zabory wciąż widać", sub: "Granica sprzed ponad 100 lat nadal dzieli Polskę: od wielkości pól po wyniki wyborów.", icon: "scroll", color: "#0072B2", groups: "zab", zab: true, steps: [
       { title: "Trzy państwa, jedna mapa", groups: true, text: () => "Przed I wojną światową ziemie dzisiejszej Polski należały do Niemiec, Rosji i Austro-Węgier. Ziemie zachodnie i północne były w Niemczech aż do 1945 r. Czarna linia to granice z 1914 r. Zobaczmy, co z tego zostało w danych gmin." },
       { key: "psr_sr_pow", title: "Gospodarstwa: wielkie na zachodzie, małe na południu", text: m => `Przeciętne gospodarstwo rolne w dawnym zaborze austriackim ma <b>${nf(m.aus, 1)} ha</b>, w rosyjskim ${nf(m.ros, 1)} ha, a w pruskim <b>${nf(m.pru, 1)} ha</b>. W Galicji ziemię przez pokolenia dzielono między dzieci, w Prusach przechodziła na jednego dziedzica.` },
-      { key: "dz_wydluzenie", title: "Pola: wąskie pasy w dawnej Rosji", text: m => `Typowe pole w dawnym zaborze rosyjskim jest <b>${nf(m.ros, 1)} razy</b> dłuższe niż szerokie, w pruskim tylko <b>${nf(m.pru, 1)}</b> razy. W Królestwie Polskim chłopską ziemię latami dzielono wzdłuż między spadkobierców, aż zostały długie, wąskie pasy. W Prusach grunty scalano już w XIX w., a gospodarstwo zwykle przejmował jeden dziedzic.` },
-      { title: "Granica na polach: Słupca i Strzałkowo", look: { b: [[17.809, 52.266], [17.861, 52.29]], gm: ["3023062", "3023072"], w: "dz_szerokosc" },
-        text: g => `Czarna przerywana linia to granica z 1914 r. Na wschód od niej, w gminie <b>${esc(g("3023062").n)}</b> (dawna Rosja), typowe pole ma <b>${nf(g("3023062").w)} m</b> szerokości. Na zachodzie, w gminie <b>${esc(g("3023072").n)}</b> (dawne Prusy), <b>${nf(g("3023072").w)} m</b>. Po stu latach granicy już nie ma, ale wciąż widać ją w kształcie działek.` },
+      { slupca: true },
       { key: "gaz_proc", title: "Gaz w Galicji, węgiel w dawnej Rosji", text: m => `Z sieci gazowej korzysta <b>${nf(m.aus)}%</b> mieszkańców typowej gminy dawnego zaboru austriackiego i tylko <b>${nf(m.ros)}%</b> w rosyjskim. Na Podkarpaciu gaz wydobywano od XIX w., a gęsto zaludnione wsie łatwiej było podłączyć.` },
       { key: "wodociag_proc", title: "Wodociągi: pruski porządek", text: m => `Z wodociągu korzysta ${nf(m.pru, 1)}% mieszkańców typowej gminy dawnego zaboru pruskiego, ${nf(m.ros, 1)}% w rosyjskim i ${nf(m.aus, 1)}% w austriackim. Rozproszona zabudowa gór i pogórza wciąż opiera się na studniach.` },
       { key: "nsp_zwiazki_niesf", title: "Rodzina: śluby częściej na wschodzie i południu", text: m => `Pary bez ślubu to <b>${nf(m.zach, 1)}%</b> rodzin na ziemiach zachodnich i północnych, ale ${nf(m.aus, 1)}% w dawnym zaborze austriackim. Na zachodzie po 1945 r. osiedlali się ludzie z całej Polski, bez dawnych więzi parafialnych.` },
@@ -193,13 +202,22 @@ body.no-anim .op-r i u{transition:none}`;
     { id: "wsie", from: "liczby", title: "Wsie i miejscowości", sub: "Gminy z największą liczbą miejscowości, wsi, sołectw i najwęższymi polami", icon: "map-pin", color: "#c2703d", t: ["Najwięcej miejscowości", "Najwięcej wsi", "Najwięcej przysiółków i części wsi", "Najwięcej sołectw", "Najwęższe pola"] },
     { id: "natura", from: "liczby", title: "Lasy, wiatr i słońce", sub: "Najbardziej leśna gmina, najwięcej wiatraków i słońca", icon: "wind", color: "#5c940d", t: ["Najbardziej leśna", "Najwięcej wiatraków", "Najwięcej słońca dla fotowoltaiki"] }
   ];
+  /* Opowieści z gotowych zbiorów (opowiesci-nowe.js) stoją przed rekordami. */
+  const Z = {}, gj = new Map(), geojson = u => { if (!gj.has(u)) gj.set(u, fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)); return gj.get(u); };
+  const values = key => Z.custom?.[key] || (Z.defs.get(key) ? window.StatsMap.series(Z.defs.get(key)) : new Map());
+  const NOWE = window.OPOWIESCI_NOWE?.({ Z, esc, nf, values, gmName, json: geojson, OI });
+  { const st = STORIES[0].steps, i = st.findIndex(x => x.slupca); NOWE ? st.splice(i, 1, NOWE.SLUPCA) : st.splice(i, 1); if (NOWE) STORIES.unshift(...NOWE.nowe); }
+  const GRUPY = [["historia", "Ślady historii", "co z przeszłości widać na mapie do dziś"], ["ludzie", "Ludzie i miejsca", "jak mieszkamy, pracujemy i dokąd jedziemy"]];
+  const KOLEJ = ["granica", "zabory", "lokacje", "nazwy", "kolej", "nazwiska", "praca", "przyszlosc", "miasta", "suburbia", "morze"];
+  STORIES.sort((a, b) => (KOLEJ.indexOf(a.id) + 1 || 99) - (KOLEJ.indexOf(b.id) + 1 || 99));
+  const grupa = s => s.grupa || (s.id === "zabory" ? "historia" : "ludzie");
   const ALIAS = { rekordy: "drogi", liczby: "ludzie" };
   { const src = Object.fromEntries(["rekordy", "liczby"].map(id => [id, STORIES.splice(STORIES.findIndex(s => s.id === id), 1)[0]]));
     for (const tp of TOPICS) { const base = src[tp.from], steps = tp.t.map(t => base.steps.find(x => x.title === t)).filter(Boolean);
       STORIES.push({ id: tp.id, kind: base.kind, rec: true, title: tp.title, sub: tp.sub, icon: tp.icon, color: tp.color, steps }); } }
 
   /* ---------- dane ---------- */
-  const Z = {}; let ready = null;
+  let ready = null;
   const km = (a, b) => { const r = Math.PI / 180; return 6371 * Math.hypot((b[0] - a[0]) * r * Math.cos((a[1] + b[1]) / 2 * r), (b[1] - a[1]) * r); };
   function hull(P0) { const p = P0.sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = [];
     for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
@@ -241,10 +259,8 @@ body.no-anim .op-r i u{transition:none}`;
       shapes();
     })().catch(e => { ready = null; throw e; }));
   }
-  const values = key => Z.custom?.[key] || (Z.defs.get(key) ? window.StatsMap.series(Z.defs.get(key)) : new Map());
   const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   function medians(G, vals) { const by = {}; for (const [k, o] of vals) { const g = G.of(k); if (g == null || !Number.isFinite(o.value)) continue; (by[g] = by[g] || []).push(o.value); } const m = {}; for (const [id] of G.list) m[id] = median(by[id] || []); return m; }
-  const gj = new Map(), geojson = u => { if (!gj.has(u)) gj.set(u, fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)); return gj.get(u); };
   /* Gmina po nazwie z rekordów („Lubartów (miasto)”, „Gródek (gm. wiejska)”), przy kilku o tej samej nazwie najbliższa punktowi. */
   function gmFind(label, pt) {
     const m = String(label || "").match(/^(.*?)\s*\(([^)]*)\)$/), n = (m ? m[1] : label || "").trim(), hint = m ? m[2] : "";
@@ -259,6 +275,8 @@ body.no-anim .op-r i u{transition:none}`;
   const POLAND = [[14.1, 49.0], [24.15, 54.85]];
   let hidden = [], tip = null;
   const padding = () => app.isMobile() ? { top: 20, bottom: Math.round(innerHeight * .52) + 10, left: 10, right: 10 } : { top: 30, bottom: 30, left: 440, right: 30 };
+  const liniaZaborow = () => { if (!Z.zab?.granice) return; if (!map.getSource("op-zab")) map.addSource("op-zab", { type: "geojson", data: Z.zab.granice });
+    if (!map.getLayer("op-zab")) map.addLayer({ id: "op-zab", type: "line", source: "op-zab", filter: ["==", ["get", "t"], "1914"], paint: { "line-color": "#1c1c1e", "line-width": 2.2, "line-dasharray": [2.5, 1.5] } }); };
   function layers(st) {
     const before = map.getStyle().layers.find(l => l.type === "symbol")?.id;
     if (st.kind !== "rec") {
@@ -267,10 +285,7 @@ body.no-anim .op-r i u{transition:none}`;
       if (!map.getLayer("op-line")) map.addLayer({ id: "op-line", type: "line", source: "op-g", paint: { "line-color": "#fff", "line-width": ["interpolate", ["linear"], ["zoom"], 5, .15, 9, 1], "line-opacity": .7 } }, before);
       if (!map.getLayer("op-sel")) map.addLayer({ id: "op-sel", type: "line", source: "op-g", paint: { "line-color": "#1c1c1e", "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 2.5, 0] } }, before);
     }
-    if (st.zab && Z.zab?.granice) { if (!map.getSource("op-zab")) map.addSource("op-zab", { type: "geojson", data: Z.zab.granice });
-      if (!map.getLayer("op-zab")) map.addLayer({ id: "op-zab", type: "line", source: "op-zab", filter: ["==", ["get", "t"], "1914"], paint: { "line-color": "#1c1c1e", "line-width": 2.2, "line-dasharray": [2.5, 1.5] } }); }
-    if (st.zab && !map.getSource("op-dz") && window.PLOTS?.base) { map.addSource("op-dz", { type: "vector", tiles: [window.PLOTS.base + "/tiles/{z}/{x}/{y}.pbf"], minzoom: window.PLOTS_CONFIG?.MIN_ZOOM || 13, maxzoom: 16 });
-      map.addLayer({ id: "op-dz", type: "line", source: "op-dz", "source-layer": "dzialki", layout: { visibility: "none" }, paint: { "line-color": "#1c1c1e", "line-width": ["interpolate", ["linear"], ["zoom"], 13, .35, 16, 1], "line-opacity": .75 } }, map.getLayer("op-zab") ? "op-zab" : undefined); }
+    if (st.zab) liniaZaborow();
     if (st.cities) { if (!map.getSource("op-c")) map.addSource("op-c", { type: "geojson", data: { type: "FeatureCollection", features: Z.cities.map(k => ({ type: "Feature", properties: { n: Z.names.get(k) || k }, geometry: { type: "Point", coordinates: Z.ctr[k] } })) } });
       if (!map.getLayer("op-c")) map.addLayer({ id: "op-c", type: "circle", source: "op-c", paint: { "circle-radius": 3.5, "circle-color": "#1c1c1e", "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
       if (!map.getLayer("op-ct")) map.addLayer({ id: "op-ct", type: "symbol", source: "op-c", layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 11, "text-offset": [0, .8], "text-anchor": "top", "text-padding": 3 },
@@ -285,7 +300,24 @@ body.no-anim .op-r i u{transition:none}`;
       if (!map.getLayer("op-rec-t")) map.addLayer({ id: "op-rec-t", type: "symbol", source: "op-rec", layout: { "text-field": ["get", "_l"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 10, "symbol-placement": "point" },
         paint: { "text-color": col, "text-halo-color": "#fff", "text-halo-width": 2.2 } }); }
   }
-  function unlayers() { for (const id of ["op-rec-t", "op-rec-p", "op-rec-l", "op-rec-h", "op-rec-f", "op-ct", "op-c", "op-dz", "op-zab", "op-sel", "op-line", "op-fill"]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-rec", "op-c", "op-dz", "op-zab", "op-g"]) if (map.getSource(id)) map.removeSource(id); }
+  function unlayers() { dzialki(true); for (const id of ["op-rec-t", "op-rec-p", "op-rec-l", "op-rec-h", "op-rec-f", "op-ct", "op-c", "op-zab", "op-sel", "op-line", "op-fill", ...WIZ]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-rec", "op-c", "op-zab", "op-g", "op-v", "op-orto", "op-zf"]) if (map.getSource(id)) map.removeSource(id); }
+  /* Kroki z opowiesci-nowe.js: wielokąty, linie, kropki i podpisy z kolorem w danych, pod nimi opcjonalnie ortofotomapa albo obszary państw z 1914 r. */
+  const WIZ = ["op-v-t", "op-v-p", "op-v-l", "op-v-h", "op-v-o", "op-v-f", "op-zf", "op-orto"], PUSTY = { type: "FeatureCollection", features: [] };
+  const ORTO = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=EPSG:3857&TILEMATRIX=EPSG:3857:{z}&TILEROW={y}&TILECOL={x}";
+  function wizLayers() {
+    if (map.getSource("op-v")) return;
+    map.addSource("op-v", { type: "geojson", data: PUSTY }); map.addSource("op-orto", { type: "raster", tiles: [ORTO], tileSize: 256, maxzoom: 19, attribution: "© GUGiK" });
+    const symbol = map.getStyle().layers.find(l => l.type === "symbol")?.id, g = t => ["in", ["geometry-type"], ["literal", [t, "Multi" + t]]], z = (a, b) => ["interpolate", ["linear"], ["zoom"], 5, ["*", a, ["get", "r"]], 9, ["*", b, ["get", "r"]]];
+    map.addLayer({ id: "op-orto", type: "raster", source: "op-orto", layout: { visibility: "none" }, paint: { "raster-fade-duration": 200 } });
+    if (Z.zab?.obszary) { map.addSource("op-zf", { type: "geojson", data: Z.zab.obszary }); map.addLayer({ id: "op-zf", type: "fill", source: "op-zf", layout: { visibility: "none" }, paint: { "fill-color": ["match", ["get", "z"], "pru", "#7fb6dc", "ros", "#f0a35e", "aus", "#6fbd85", "#ced4da"], "fill-opacity": .42 } }, symbol); }
+    map.addLayer({ id: "op-v-f", type: "fill", source: "op-v", filter: g("Polygon"), paint: { "fill-color": ["get", "c"], "fill-opacity": ["coalesce", ["get", "o"], .9] } });
+    map.addLayer({ id: "op-v-o", type: "line", source: "op-v", filter: g("Polygon"), paint: { "line-color": "#fff", "line-width": ["interpolate", ["linear"], ["zoom"], 13, .3, 14, .6, 15.5, 1.4], "line-opacity": .95 } });
+    map.addLayer({ id: "op-v-h", type: "line", source: "op-v", filter: ["all", g("LineString"), ["has", "h"]], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#fff", "line-width": 9 } });
+    map.addLayer({ id: "op-v-l", type: "line", source: "op-v", filter: g("LineString"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": ["coalesce", ["get", "w"], 1.5], "line-opacity": ["coalesce", ["get", "o"], .95] } });
+    map.addLayer({ id: "op-v-p", type: "circle", source: "op-v", filter: ["all", g("Point"), [">", ["get", "r"], 0]], paint: { "circle-color": ["get", "c"], "circle-opacity": ["coalesce", ["get", "o"], 1], "circle-radius": z(app.isMobile() ? .72 : 1, 1.9), "circle-stroke-color": "#fff", "circle-stroke-width": ["case", [">", ["get", "r"], 3], 1, 0] } });
+    map.addLayer({ id: "op-v-t", type: "symbol", source: "op-v", filter: ["all", g("Point"), ["has", "l"]], layout: { "text-field": ["get", "l"], "text-font": ["Noto Sans Bold"], "text-size": ["case", ["has", "big"], 17, 12], "text-max-width": 8, "text-variable-anchor": ["top", "bottom", "left", "right", "center"], "text-radial-offset": ["case", [">", ["get", "r"], 0], .8, 0], "text-padding": 3, "text-allow-overlap": ["step", ["zoom"], false, 11, true] },
+      paint: { "text-color": ["get", "c"], "text-halo-color": "#fff", "text-halo-width": 2.4 } });
+  }
   const SEQ = ["#f7feae", "#b7e6a5", "#7ccba2", "#46aea0", "#089099", "#00718b", "#045275"], DIV = ["#b35806", "#f1a340", "#fee0b6", "#f2f2f2", "#d8daeb", "#998ec3", "#542788"];
   function scheme(vals, div) {
     const a = [...vals.values()].map(o => o.value).filter(Number.isFinite).sort((x, y) => x - y); if (!a.length) return null;
@@ -308,7 +340,7 @@ body.no-anim .op-r i u{transition:none}`;
   const flyTo = (b, z) => map.fitBounds(b, { padding: padding(), maxZoom: z, duration: calm() ? 0 : 1600, essential: true });
 
   /* ---------- karta ---------- */
-  let ui = null, story = null, idx = 0, rtok = 0;
+  let ui = null, story = null, idx = 0, rtok = 0, wariant = null, wizTip = null;
   function chart(G, m, vals, step) {
     const ids = G.list.filter(([id]) => Number.isFinite(m[id]));
     if (!ids.length) return "";
@@ -320,7 +352,7 @@ body.no-anim .op-r i u{transition:none}`;
       ${me && Number.isFinite(mv) ? `<p class="op-me">${ic("map-pin")}<span><b>${esc(Z.names.get(me) || me)}</b>: ${nf(mv, dig)}${u ? " " + esc(u) : ""}${mg != null ? ` · grupa „${esc(G.list.find(x => x[0] === mg)?.[1] || "")}”` : ""}</span></p>` : ""}</div>`;
   }
   function legendG(G) { return `<div class="op-ch">${G.list.map(([id, lab, col]) => { const n = [...Z.pop.keys()].filter(k => G.of(k) === id).length; return `<div class="op-r"><span>${esc(lab)}</span><i><u style="left:0;width:100%;background:${col}"></u></i><b>${nf(n)}</b></div>`; }).join("")}<p class="op-src" style="margin-top:4px">Liczba gmin w grupie.</p></div>`; }
-  const head = (st, step) => `<div class="op-k">${ic(st.icon)}<span>${esc(st.title)} · ${idx + 1}/${st.steps.length}</span><button type="button" class="op-back" data-op-close aria-label="Wróć do mapy Polski">${ic("caret-left")}Polska</button></div><h2 tabindex="-1">${esc(step.title)}</h2>`;
+  const head = (st, step) => `<div class="op-k">${ic(st.icon)}<span>${esc(st.title)} · ${idx + 1}/${st.steps.length}</span><button type="button" class="op-back" data-op-close aria-label="Wróć do listy opowieści">${ic("caret-left")}Opowieści</button></div><h2 tabindex="-1">${esc(step.title)}</h2>`;
   const legHtml = (sc, d) => sc ? `<div class="op-leg" aria-hidden="true">${sc.cols.map(c => `<i style="background:${c}"></i>`).join("")}</div><div class="op-legt"><span>${sc.lab[0]}</span><span>${esc(d?.label || "")}</span><span>${sc.lab[2]}</span></div>` : "";
   /* Rekord na mapie: obiekty z pliku (albo gminy), przelot na pierwszy z nich, opis z danych. */
   async function recStep(st, step) {
@@ -354,51 +386,55 @@ body.no-anim .op-r i u{transition:none}`;
       ${mi >= 0 ? `<p class="op-me">${ic("map-pin")}<span><b>${esc(gmName(me))}</b>: ${fv(arr[mi][1].value)}${esc(u)} · ${mi + 1}. miejsce z ${nf(arr.length)}</span></p>` : ""}
       <p class="op-src" style="margin:2px 0 6px">${esc(d.label || "")}</p>${legHtml(sc, d)}`, src: d.source };
   }
-  /* Zbliżenie: dwie gminy po dwóch stronach granicy z 1914 r. w kolorach zaborów, na wierzchu działki ewidencyjne. */
-  function lookStep(st, step) {
-    const G = GROUPS[st.groups], L = step.look, W = values(L.w), u = Z.defs.get(L.w);
-    map.removeFeatureState({ source: "op-g" });
-    for (const k of L.gm) { const g = G.of(k), col = G.list.find(x => x[0] === g)?.[2]; if (col) map.setFeatureState({ source: "op-g", id: k }, { c: col, sel: true }); }
-    // działki są w kaflach od przybliżenia 13: na wąskim ekranie środek granicy zamiast całego prostokąta
-    // (offset, nie padding: easeTo z padding zostawia go w mapie i kolejne fitBounds na całą Polskę się nie mieszczą)
-    if (app.isMobile()) map.easeTo({ center: [(L.b[0][0] + L.b[1][0]) / 2, (L.b[0][1] + L.b[1][1]) / 2], zoom: 13.4, offset: [0, -(padding().bottom - padding().top) / 2], duration: calm() ? 0 : 1600, essential: true });
-    else flyTo(L.b, 14.2);
-    const g = k => ({ n: gmName(k), w: W.get(k)?.value });
-    const leg = L.gm.map(k => { const gr = G.list.find(x => x[0] === G.of(k)); return gr ? `<div class="op-r"><span>${esc(gmName(k))}</span><i><u style="left:0;width:${Math.min(100, (W.get(k)?.value || 0) / 60 * 100)}%;background:${gr[2]}"></u></i><b>${nf(W.get(k)?.value)} m</b></div>` : ""; }).join("");
-    return { html: `<p class="op-t">${step.text(g)}</p><div class="op-ch"><h3>Typowa szerokość pola</h3>${leg}</div>`,
-      src: `Źródło: ${esc(u?.source || "GUGiK, EGiB")}; działki ewidencyjne na mapie: GUGiK, EGiB. Granice 1914: OpenHistoricalMap. Szerokość: prostokąt o tym samym polu i obwodzie, mediana działek od 0,2 ha.` };
+  const vis = (id, on) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+  const legenda = l => l?.length ? `<ul class="op-lg">${l.map(([c, t]) => `<li><i style="background:${c}"></i>${esc(t)}</li>`).join("")}</ul>` : "";
+  /* Krok z gotowego zbioru: kolory gmin, obiekty, podkład i widok; ponowne rysowanie z innym wariantem (rok, zdjęcie lotnicze) zostawia mapę w miejscu. */
+  async function wizStep(st, step, my) {
+    const d = await step.draw(wariant ?? step.v0); if (!ui || my !== rtok) return null;
+    wizLayers(); dzialki(false); wizTip = d.tip || null;
+    map.getSource("op-v").setData({ type: "FeatureCollection", features: d.feats || [] });
+    if (map.getSource("op-g")) { map.removeFeatureState({ source: "op-g" }); if (d.fill) for (const f of Z.geo.features) { const c = d.fill(f.properties.k); if (c) map.setFeatureState({ source: "op-g", id: f.properties.k }, { c }); }
+      const me = window.PLOTS_GMINY?.current?.(); if (d.fill && me) map.setFeatureState({ source: "op-g", id: me }, { sel: true }); }
+    if (d.zab || d.zabFill) liniaZaborow();
+    vis("op-fill", !!d.fill); vis("op-line", !!d.fill); vis("op-sel", !!d.fill); vis("op-orto", !!d.orto); vis("op-zf", !!d.zabFill); vis("op-zab", !!(d.zab || d.zabFill));
+    if (wariant == null) { if (d.view) flyTo(d.view, 16); else map.fitBounds(POLAND, { padding: padding(), duration: calm() ? 0 : 1200, essential: true }); }
+    return { html: d.html + legenda(d.leg), src: d.src ? `Źródło: ${esc(d.src)}.` : "" };
   }
-  function lookMode(on) {
-    if (map.getLayer("op-fill")) map.setPaintProperty("op-fill", "fill-opacity", on ? .22 : .92);
-    if (map.getLayer("op-line")) map.setPaintProperty("op-line", "line-opacity", on ? 0 : .7);
-    if (map.getLayer("op-dz")) map.setLayoutProperty("op-dz", "visibility", on ? "visible" : "none");
-  }
+  /* Czarne granice działek z podkładu zasłaniałyby rysunek. */
+  const dzialki = on => { for (const id of ["dz-fill", "dz-line", "dz-sel"]) { if (!map.getLayer(id)) continue; if (on) { if (id in dzV) vis(id, dzV[id]); } else { if (!(id in dzV)) dzV[id] = map.getLayoutProperty(id, "visibility") !== "none"; vis(id, false); } } if (on) dzV = {}; };
+  let dzV = {};
+  function wizOff() { wizTip = null; dzialki(true); for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-zf"]) if (map.getSource(id)) map.removeSource(id); for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
   async function render() {
     const st = story, step = st.steps[idx], my = ++rtok;
     ui.card.style.setProperty("--op-c", st.color);
     let body = "", src = "";
+    if (!step.draw) wizOff();
     if (st.kind === "rec") { setRec([]); ui.card.querySelector(".op-sc").innerHTML = head(st, step) + `<p class="op-t">Wczytuję…</p>`; const r = await recStep(st, step); if (!r || !ui || my !== rtok) return; body = r.html; src = r.src ? `Źródło: ${esc(r.src)}.` : ""; }
     else if (st.kind === "top") { const r = topStep(st, step); body = r.html; src = r.src ? `Źródło: ${esc(r.src)}.` : ""; }
-    else if (step.look) { const r = lookStep(st, step); body = r.html; src = r.src; }
+    else if (step.draw) { const r = await wizStep(st, step, my).catch(() => ({ html: "<p class=\"op-t\">Nie udało się wczytać danych. Sprawdź połączenie i spróbuj ponownie.</p>", src: "" })); if (!r || !ui || my !== rtok) return; body = r.html; src = r.src; }
     else { const G = GROUPS[st.groups], { vals, sc } = paintMap(step, st), m = vals ? medians(G, vals) : {}, d = step.key ? Z.defs.get(step.key) : null;
       body = `<p class="op-t">${step.text(m)}</p>${step.groups ? legendG(G) : chart(G, m, vals, step)}${legHtml(sc, d)}`;
       src = `${d ? `Źródło: ${esc(d.source || "GUS, BDL")}. ` : ""}${st.zab ? "Granice 1914: OpenHistoricalMap. " : ""}${step.groups ? "" : "Mediana, czyli wartość typowej gminy w grupie."}${st.zab ? " Gminy przecięte granicą z 1914 r. (poniżej 80% w jednym państwie) pominięte." : ""}`; }
     if (!ui) return;
-    lookMode(!!step.look);
-    if (!step.look && st.kind === "groups" && st.zab && map.getZoom() > 8) map.fitBounds(POLAND, { padding: padding(), duration: calm() ? 0 : 1200 });
+    if (!step.draw && st.kind === "groups" && st.zab && map.getZoom() > 8) map.fitBounds(POLAND, { padding: padding(), duration: calm() ? 0 : 1200 });
     ui.card.querySelector(".op-sc").innerHTML = head(st, step) + body + `<p class="op-src">${src}</p>`;
     ui.card.querySelector(".op-dots").innerHTML = st.steps.map((_, i) => `<i class="${i === idx ? "on" : ""}"></i>`).join("");
     ui.card.querySelector(".op-prev").disabled = idx === 0;
-    ui.card.querySelector(".op-next").innerHTML = idx === st.steps.length - 1 ? `Wróć do Polski${ic("caret-right")}` : `Dalej${ic("caret-right")}`;
-    ui.card.querySelector(".op-sc").scrollTop = 0; ui.card.querySelector("h2")?.focus({ preventScroll: true });
+    ui.card.querySelector(".op-next").innerHTML = idx === st.steps.length - 1 ? `${nastepna(st) ? "Następna" : "Zakończ"}${ic("caret-right")}` : `Dalej${ic("caret-right")}`;
+    if (wariant == null) { ui.card.querySelector(".op-sc").scrollTop = 0; ui.card.querySelector("h2")?.focus({ preventScroll: true }); }
+    postep(st.id, idx + 1);
     try { const u = new URL(location.href); u.searchParams.set("opowiesc", st.id); u.searchParams.set("krok", idx + 1); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ }
     window.Track?.("opowiesc", { id: st.id, krok: idx + 1 });
   }
-  function go(i) { if (!story) return; if (i >= story.steps.length) { close(); return; } idx = Math.max(0, i); render(); }
+  /* Po ostatnim kroku następna opowieść z tej samej półki (opowieści albo rekordy). */
+  const nastepna = st => { const p = STORIES.filter(s => !!s.rec === !!st.rec); return p[p.indexOf(st) + 1] || null; };
+  const PKEY = "plots.op", postepy = () => { try { return JSON.parse(localStorage.getItem(PKEY) || "{}"); } catch { return {}; } };
+  function postep(id, n) { try { const p = postepy(); if ((p[id] || 0) < n) { p[id] = n; localStorage.setItem(PKEY, JSON.stringify(p)); } } catch { /* bez pamięci postępu */ } }
+  function go(i) { if (!story) return; if (i >= story.steps.length) { const n = nastepna(story); n ? start(n.id) : close(); return; } idx = Math.max(0, i); wariant = null; render(); }
   async function start(id, step = 0) {
     const st = STORIES.find(s => s.id === (ALIAS[id] || id)); if (!st) { close(); return; }
-    story = st; idx = Math.min(step, st.steps.length - 1);
-    unlayers(); layers(st); if (st.kind !== "rec") map.fitBounds(POLAND, { padding: padding(), duration: calm() ? 0 : 900 });
+    story = st; idx = Math.min(step, st.steps.length - 1); wariant = null;
+    unlayers(); layers(st); if (st.kind !== "rec" && !st.steps[idx].draw) map.fitBounds(POLAND, { padding: padding(), duration: calm() ? 0 : 900 });
     render();
   }
   function shell() {
@@ -406,7 +442,7 @@ body.no-anim .op-r i u{transition:none}`;
     card.innerHTML = `<div class="op-sc"><p class="op-t">Wczytuję dane gmin…</p></div><nav class="op-nav" aria-label="Kroki opowieści"><button type="button" class="op-prev">${ic("caret-left")}Wstecz</button><div class="op-dots" aria-hidden="true"></div><button type="button" class="op-next">Dalej${ic("caret-right")}</button></nav>`;
     document.body.append(card);
     ui = { card };
-    card.onclick = e => { if (e.target.closest(".op-next")) go(idx + 1); else if (e.target.closest(".op-prev")) go(idx - 1); else if (e.target.closest("[data-op-close]")) close(); };
+    card.onclick = e => { const v = e.target.closest("[data-op-v]"); if (v) { if (v.getAttribute("aria-pressed") !== "true") { wariant = v.dataset.opV; render(); } } else if (e.target.closest(".op-next")) go(idx + 1); else if (e.target.closest(".op-prev")) go(idx - 1); else if (e.target.closest("[data-op-close]")) close(); };
     // swipe na telefonie: w lewo dalej, w prawo wstecz
     let sx = null; card.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
     card.addEventListener("touchend", e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 60) go(idx + (dx < 0 ? 1 : -1)); }, { passive: true });
@@ -421,22 +457,27 @@ body.no-anim .op-r i u{transition:none}`;
   let rs = 0;
   function restyle() { if (!story || rs) return; rs = setTimeout(() => { rs = 0; if (story && map.style?._loaded && !map.getLayer(story.kind === "rec" ? "op-rec-l" : "op-fill")) { layers(story); render(); } }, 120); }
   function onMove(e) {
-    if (!story || app.isMobile() || !map.getLayer("op-fill")) { if (tip) tip.hidden = true; return; } const f = map.queryRenderedFeatures(e.point, { layers: ["op-fill"] })[0];
-    if (!f) { if (tip) tip.hidden = true; return; }
-    const k = f.properties.k, step = story.steps[idx], G = GROUPS[story.groups];
-    const v = step.key ? values(step.key).get(k)?.value : null, g = G?.of(k), lab = G?.list.find(x => x[0] === g)?.[1];
+    const chowaj = () => { if (tip) tip.hidden = true; }; if (!story || (app.isMobile() && e.type !== "click")) return chowaj();
+    const step = story.steps[idx], q = (l, r = 0) => { const x = l.filter(i => map.getLayer(i)); return x.length ? map.queryRenderedFeatures(r ? [[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]] : e.point, { layers: x }) : []; };
+    let h = step.draw ? q(["op-v-p", "op-v-l"], app.isMobile() ? 12 : 4).find(f => f.properties.t)?.properties.t || "" : "";
+    if (!h) { const k = q(["op-fill"])[0]?.properties.k;
+      if (k && step.draw) h = wizTip?.(k) || "";
+      else if (k) { const G = GROUPS[story.groups], v = step.key ? values(step.key).get(k)?.value : null, g = G?.of(k), lab = G?.list.find(x => x[0] === g)?.[1];
+        h = `<b>${esc(Z.names.get(k) || k)}</b>${Number.isFinite(v) ? ` · ${nf(v, 2)} ${esc(Z.defs.get(step.key)?.unit || "")}` : ""}${lab ? `<br><small>${esc(lab)}</small>` : ""}`; } }
+    if (!h) return chowaj();
     if (!tip) { tip = document.createElement("div"); tip.className = "op-tip"; document.body.append(tip); }
-    tip.hidden = false; tip.innerHTML = `<b>${esc(Z.names.get(k) || k)}</b>${Number.isFinite(v) ? ` · ${nf(v, 2)} ${esc(Z.defs.get(step.key)?.unit || "")}` : ""}${lab ? `<br><small>${esc(lab)}</small>` : ""}`;
-    tip.style.left = (e.originalEvent.clientX + 14) + "px"; tip.style.top = (e.originalEvent.clientY + 12) + "px";
+    tip.hidden = false; tip.innerHTML = h; const { clientX: x, clientY: y } = e.originalEvent, b = tip.getBoundingClientRect();
+    tip.style.left = Math.max(6, Math.min(x + 14, innerWidth - b.width - 6)) + "px"; tip.style.top = (y + 12 + b.height > innerHeight ? y - b.height - 10 : y + 12) + "px";
   }
   async function open(id, step) {
-    if (!id) { window.StatsMap?.open?.(); return; }
+    if (!id) return menu();
     if (document.body.classList.contains("op-open")) { start(id, step); return; }
     window.Prezentacja?.isOpen?.() && window.Prezentacja.close(true);
     window.Struktura?.isOpen?.() && window.Struktura.close(true);
     window.StatsMap?.isOpen?.() && window.StatsMap.close();
     if (window.Dashboard?.isOpen?.()) await window.Dashboard.close();
     window.DistanceModule?.isOpen?.() && window.DistanceModule.close();
+    schowajMenu(); window.PlotsState?.set({ tryb: "opowiesci" }, "opowiesci");
     document.body.classList.add("op-open"); window.UIHistory?.open("opowiesci", () => close(true));
     shell();
     try { await load(); } catch { app.toast?.("Dane gmin są chwilowo niedostępne"); close(); return; }
@@ -444,39 +485,56 @@ body.no-anim .op-r i u{transition:none}`;
     if (!map.style?._loaded) await new Promise(r => { const f = () => { if (map.style?._loaded) { map.off("styledata", f); r(); } }; map.on("styledata", f); f(); });
     hidden = map.getStyle().layers.filter(l => /^(municipal-|near-poi|poi-all|urz-link|adr-|stats-)/.test(l.id) && map.getLayoutProperty(l.id, "visibility") !== "none").map(l => l.id);
     hidden.forEach(l => map.setLayoutProperty(l, "visibility", "none"));
-    addEventListener("keydown", onKey); map.on("mousemove", onMove); map.on("styledata", restyle);
+    addEventListener("keydown", onKey); map.on("mousemove", onMove); map.on("click", onMove); map.on("styledata", restyle);
     start(id, step || 0);
   }
-  /* Zamknięcie wraca do trybu „Polska” (opowieści są jego podpunktem); przełącznik trybów zamyka bez powrotu. */
+  /* Zamknięcie wraca do galerii; przełącznik trybów (leave) zamyka bez powrotu. */
   function close(silent, back = true) {
     if (!document.body.classList.contains("op-open")) return;
-    document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); map.off("mousemove", onMove); map.off("styledata", restyle); tip?.remove(); tip = null; ++rtok;
+    document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); map.off("mousemove", onMove); map.off("click", onMove); map.off("styledata", restyle); tip?.remove(); tip = null; ++rtok;
     unlayers(); hidden.splice(0).forEach(l => map.getLayer(l) && map.setLayoutProperty(l, "visibility", "visible"));
     ui?.card.remove(); ui = null; story = null;
     if (!silent) window.UIHistory?.dismiss?.("opowiesci");
     try { const u = new URL(location.href); u.searchParams.delete("opowiesc"); u.searchParams.delete("krok"); history.replaceState(history.state, "", u); } catch { /* bez zmiany adresu */ }
-    if (back) setTimeout(() => window.StatsMap?.open?.(), 60);
+    if (back) menu();
   }
-  window.Opowiesci = { open, close, isOpen: () => document.body.classList.contains("op-open"), stories: () => STORIES.map(s => s.id), go: i => go(i), state: () => ({ story: story?.id, idx }) };
 
-  /* Wejście: blok na górze panelu „Polska” (pod nagłówkiem): opowieści jako karty przewijane w bok, rekordy jako przyciski tematów; link ?opowiesc= */
-  const addBtn = () => {
-    const pn = document.getElementById("statsPanel"), hd = pn?.querySelector(".section-head"); if (!hd || pn.querySelector(".stats-odk")) return;
-    const ops = STORIES.filter(s => !s.rec), recs = STORIES.filter(s => s.rec);
-    hd.insertAdjacentHTML("afterend", `<section class="stats-odk" aria-label="Odkrywaj Polskę">
-      <h3>${ic("book-open")}Opowieści<small>zjawiska z danych, krok po kroku</small></h3>
-      <div class="stats-odk-row">${ops.map(s => `<button type="button" class="stats-odk-c" data-open-opowiesci="${s.id}" style="--oc:${s.color}"><i>${ic(s.icon)}</i><b>${esc(s.title)}</b><small>${esc(s.sub)}</small><em>${s.steps.length} ${pl(s.steps.length, "krok", "kroki", "kroków")}</em></button>`).join("")}</div>
-      <h3>${ic("trophy")}Rekordy Polski<small>dla ciekawości</small></h3>
-      <h4>Na mapie, krok po kroku</h4>
-      <div class="stats-odk-rec">${recs.map(s => `<button type="button" data-open-opowiesci="${s.id}" style="--oc:${s.color}" title="${esc(s.sub)}"><i>${ic(s.icon)}</i>${esc(s.title)}<small>${s.steps.length}</small></button>`).join("")}</div>
-      <h4>Listy i rankingi</h4>
-      <div class="stats-odk-rec">${[["pl", "list-bullets", "Wszystkie rekordy", "#495057", "budynki, ulice, granice, odludzia, przyroda"], ["n", "map-pin", "Skąd te nazwy", "#a61e4d", "końcówki i znaczenie nazw miejscowości"], ["g", "sparkle", "Twoja gmina", "#087cfc", "rekordy wybranej gminy"]].map(([k, i, t, c, d]) =>
-        `<button type="button" data-rek-list="${k}" style="--oc:${c}" title="${esc(d)}"><i>${ic(i)}</i>${esc(t)}</button>`).join("")}</div></section>`);
-  };
-  addBtn(); setTimeout(addBtn, 1500);
+  /* ---------- galeria ---------- */
+  let box = null, zwin = 0;
+  const kafel = (s, i, pos) => { const n = s.steps.length, p = Math.min(pos[s.id] || 0, n);
+    return `<button type="button" class="op-k2${i ? "" : " duza"}" data-open-opowiesci="${s.id}" style="--oc:${s.color};--i:${i}"><img src="img/opowiesci/${s.id}.webp?v=1" alt="" width="640" height="400" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"><span><b>${esc(s.title)}</b><small>${esc(s.sub)}</small><em>${p >= n ? `${ic("check-circle")}Przeczytane` : p ? `${p} z ${n}<u><i style="width:${p / n * 100}%"></i></u>` : `${n} ${pl(n, "krok", "kroki", "kroków")}`}</em></span></button>`; };
+  const maly = (attr, icon, t, sub, c) => `<button type="button" class="op-k3" ${attr} style="--oc:${c}"><i>${ic(icon)}</i><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></button>`;
+  function menuHtml() { const pos = postepy(), ops = STORIES.filter(s => !s.rec); let i = 0;
+    return `<h1 tabindex="-1">Opowieści</h1><p>Krótkie historie o Polsce opowiedziane mapami. Każda to kilka kroków i minuta czytania.</p>
+      ${GRUPY.map(([g, t, d]) => `<h2>${t}<small>${d}</small></h2><div class="op-g">${ops.filter(s => grupa(s) === g).map(s => kafel(s, i++, pos)).join("")}</div>`).join("")}
+      <h2>Rekordy Polski<small>pokazane na mapie, krok po kroku</small></h2><div class="op-g3">${STORIES.filter(s => s.rec).map(s => maly(`data-open-opowiesci="${s.id}"`, s.icon, s.title, s.sub, s.color)).join("")}</div>
+      <h2>Listy i rankingi</h2><div class="op-g3">${[["pl", "list-bullets", "Wszystkie rekordy", "#495057", "budynki, ulice, granice, odludzia, przyroda"], ["n", "map-pin", "Skąd te nazwy", "#a61e4d", "znaczenie nazw miejscowości"], ["g", "sparkle", "Twoja gmina", "#087cfc", "rekordy wybranej gminy"]].map(([k, ik, t, c, d]) => maly(`data-rek-list="${k}"`, ik, t, d, c)).join("")}</div>`; }
+  const schowajMenu = () => { if (!box || box.hidden) return; zwin = box.scrollTop; box.hidden = true; document.body.classList.remove("op-menu-on"); };
+  const adres = () => { if (!box || box.hidden) return; try { const u = new URL(location.href); u.searchParams.set("tryb", "opowiesci"); for (const p of ["opowiesc", "krok", "stat", "rok", "miara"]) u.searchParams.delete(p); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ } };
+  addEventListener("popstate", () => setTimeout(adres, 0)); // zamykany panel cofa historię i podmienia adres
+  function menu() {
+    if (document.body.classList.contains("op-open")) { close(); return; }
+    window.Prezentacja?.isOpen?.() && window.Prezentacja.close(true); window.Struktura?.isOpen?.() && window.Struktura.close(true);
+    window.StatsMap?.isOpen?.() && window.StatsMap.close(); window.DistanceModule?.isOpen?.() && window.DistanceModule.close(); app.closeLayers?.();
+    if (!box) { box = document.createElement("section"); box.className = "op-menu"; box.hidden = true; box.setAttribute("aria-label", "Opowieści"); document.body.append(box); }
+    if (box.hidden) { box.innerHTML = menuHtml(); box.hidden = false; box.scrollTop = zwin; document.body.classList.add("op-menu-on"); box.querySelector("h1").focus({ preventScroll: true }); }
+    window.PlotsState?.set({ tryb: "opowiesci" }, "opowiesci");
+    window.UIHistory?.open("opmenu", () => leave(true));
+    adres();
+    window.Track?.("opowiesci");
+  }
+  /* Wyjście z zakładki (inny tryb albo przycisk wstecz w przeglądarce). */
+  function leave(back) {
+    if (document.body.classList.contains("op-open")) close(back, false);
+    if (!box || box.hidden) { if (window.PlotsState?.get("tryb") === "opowiesci") window.PlotsState.set({ tryb: "mapa" }, "opowiesci"); return; }
+    schowajMenu(); zwin = 0; if (!back) window.UIHistory?.dismiss?.("opmenu");
+    window.PlotsState?.set({ tryb: "mapa" }, "opowiesci");
+    try { const u = new URL(location.href); u.searchParams.delete("tryb"); history.replaceState(history.state, "", u); } catch { /* bez zmiany adresu */ }
+  }
+  window.Opowiesci = { open, menu, leave, close, isOpen: () => document.body.classList.contains("op-open"), stories: () => STORIES.map(s => s.id), go: i => go(i), state: () => ({ story: story?.id, idx }) };
   document.addEventListener("click", e => { const b = e.target.closest("[data-open-opowiesci]"), rl = e.target.closest("[data-rek-list]");
     if (rl) { e.preventDefault(); window.Dashboard?.fun?.(rl.dataset.rekList); }
-    else if (b) { e.preventDefault(); open(b.dataset.openOpowiesci || null); }
-    else if (e.target.closest(".mode-switch [data-mode-go]") && document.body.classList.contains("op-open")) close(false, false); });
+    else if (b) { e.preventDefault(); open(b.dataset.openOpowiesci || null); } });
+  if (new URLSearchParams(location.search).get("tryb") === "opowiesci" && !new URLSearchParams(location.search).has("opowiesc")) menu();
   const q = new URLSearchParams(location.search); if (q.has("opowiesc")) setTimeout(() => open(q.get("opowiesc") || null, Math.max(0, (+q.get("krok") || 1) - 1)), 600);
 })();

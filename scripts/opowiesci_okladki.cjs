@@ -1,0 +1,32 @@
+// Okładki opowieści do galerii: docs/img/opowiesci/<id>.webp (640x400), zrzut samej mapy z wybranego kroku.
+// Uruchomienie: node scripts/opowiesci_okladki.cjs [id ...]   (potrzebny Chrome; kafle mapy z sieci)
+const http = require("http"), fs = require("fs"), path = require("path"), os = require("os"), { spawn } = require("child_process");
+const DOCS = path.join(__dirname, "..", "docs"), OUT = path.join(DOCS, "img", "opowiesci");
+const CHROME = process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const KROK = { granica: 2, zabory: 1, lokacje: 1, nazwy: 2, kolej: 1, nazwiska: 2, praca: 2, przyszlosc: 1, miasta: 4, suburbia: 1, morze: 4 };
+const T = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".geojson": "application/json", ".topojson": "application/json" };
+const srv = http.createServer((q, r) => { const p = decodeURIComponent(q.url.split("?")[0]).replace(/^\/plots\//, ""), f = path.join(DOCS, p || "index.html"); if (!f.startsWith(DOCS)) { r.writeHead(404); return r.end(); } fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { "content-type": T[path.extname(f)] || "application/octet-stream" }); r.end(b || ""); }); });
+srv.listen(0, "127.0.0.1", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "okl-")), c = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + dir, "--no-first-run", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+  const port = await new Promise(r => { let b = ""; c.stderr.on("data", d => { b += d; const m = b.match(/ws:\/\/127\.0\.0\.1:(\d+)/); if (m) r(m[1]); }); });
+  fs.mkdirSync(OUT, { recursive: true });
+  const jedna = async id => {
+    const t = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json(), s = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => s.onopen = r);
+    let k = 0; const o = {}; s.onmessage = e => { const m = JSON.parse(e.data); if (m.id) o[m.id](m.result || m.error); };
+    const z = (m, p = {}) => new Promise(r => { o[++k] = r; s.send(JSON.stringify({ id: k, method: m, params: p })); }), js = async q => { const r = await z("Runtime.evaluate", { expression: q, awaitPromise: true, returnByValue: true }); return r.exceptionDetails ? "BŁĄD " + r.exceptionDetails.exception?.description : r.result?.value; };
+    await z("Page.enable"); await z("Page.bringToFront"); await z("Emulation.setDeviceMetricsOverride", { width: 960, height: 600, deviceScaleFactor: 1, mobile: false });
+    await z("Page.navigate", { url: `http://localhost:${srv.address().port}/plots/?opowiesc=${id}&krok=${KROK[id]}` });
+    const wy = await js(`(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), cicho = async () => { for (let i = 0; i < 120 && !(PLOTS.map.loaded() && !PLOTS.map.isMoving()); i++) await w(150); };
+      for (let i = 0; i < 160 && !document.querySelector(".op-card .op-t"); i++) await w(200);
+      if (!document.querySelector(".op-card .op-t")) return "BRAK KARTY";
+      await w(1500); await cicho(); const m = PLOTS.map, st = document.createElement("style"); st.textContent = "body>*:not(:has(.maplibregl-map)):not(.maplibregl-map),.maplibregl-control-container{visibility:hidden!important}"; document.head.append(st);
+      const el = m.getContainer(); el.style.cssText += ";position:fixed!important;inset:0!important;visibility:visible!important"; m.resize();
+      for (const l of m.getStyle().layers) if (l.type === "symbol") m.setLayoutProperty(l.id, "visibility", "none");
+      ${id === "granica" ? 'm.jumpTo({ center: [17.8465, 52.2862], zoom: 14.1 });' : id === "morze" ? 'm.fitBounds([[14.1, 53.2], [19.9, 54.95]], { padding: 10, duration: 0 });' : 'm.fitBounds([[14.1, 49], [24.15, 54.85]], { padding: 14, duration: 0 });'}
+      await w(900); await cicho(); await w(400); return "ok"; })()`);
+    const q = await z("Page.captureScreenshot", { format: "webp", quality: 74, clip: { x: 0, y: 0, width: 960, height: 600, scale: 2 / 3 } });
+    fs.writeFileSync(path.join(OUT, id + ".webp"), Buffer.from(q.data, "base64")); console.log(id, wy, Math.round(q.data.length * .75 / 1024) + " kB"); s.close();
+  };
+  try { const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(KROK), bez = p => Promise.race([p, new Promise((_, e) => setTimeout(() => e(new Error("przekroczony czas")), 90000))]); for (const id of ids) await bez(jedna(id)).catch(e => { console.log(id, "BŁĄD", e.message); process.exitCode = 1; }); }
+  finally { c.kill(); srv.close(); process.exit(); }
+});

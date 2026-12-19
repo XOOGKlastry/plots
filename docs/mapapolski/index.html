@@ -76,7 +76,7 @@ html:not(.bez-ruchu) #inst{animation:inst .35s cubic-bezier(.2,1.1,.4,1)}@keyfra
 </head>
 <body>
 <header class="top"><a class="logo" href="./" aria-label="mapapolski.com, strona główna"><img src="logo.png" alt="mapapolski.com"></a></header>
-<nav aria-label="Zakładki"><button type="button" data-t="mapa" aria-pressed="true"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#map-trifold"/></svg>Mapa</button><button type="button" data-t="profil" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#buildings"/></svg>Profil</button><button type="button" data-t="statystyki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#poland"/></svg>Polska</button><button type="button" data-t="dashboard" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#chart-bar"/></svg>Wykresy</button><button type="button" data-t="ciekawostki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#sparkle"/></svg>Rekordy</button><a class="gra" href="../../Miasta-pl/" data-przejscie="#7DB36B" aria-label="Zagraj w PolskoZnawcę, grę o geografii Polski"><img src="kulka.svg" alt="" width="34" height="34"><span class="dl">Zagraj w PolskoZnawcę</span><span class="kr">Gra</span></a></nav>
+<nav aria-label="Zakładki"><button type="button" data-t="mapa" aria-pressed="true"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#map-trifold"/></svg>Mapa</button><button type="button" data-t="profil" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#buildings"/></svg>Profil</button><button type="button" data-t="statystyki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#poland"/></svg>Polska</button><button type="button" data-t="dashboard" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#chart-bar"/></svg>Wykresy</button><button type="button" data-t="opowiesci" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#book-open"/></svg>Opowieści</button><a class="gra" href="../../Miasta-pl/" data-przejscie="#7DB36B" aria-label="Zagraj w PolskoZnawcę, grę o geografii Polski"><img src="kulka.svg" alt="" width="34" height="34"><span class="dl">Zagraj w PolskoZnawcę</span><span class="kr">Gra</span></a></nav>
 <iframe title="mapapolski.com" allow="geolocation; clipboard-write; fullscreen"></iframe>
 <div id="inst" role="region" aria-label="Instalacja aplikacji" hidden><img src="ikona-192.png" alt="" width="44" height="44"><p><b>Zainstaluj mapapolski</b>Ikona na ekranie</p><button type="button" id="instOk">Zainstaluj</button><button type="button" id="instNie" aria-label="Zamknij">✕</button></div>
 <script>
@@ -141,7 +141,7 @@ function sync() {
     Przejscie.do(a.href, { x: fr.left + (klaw ? r.left + r.width / 2 : e.clientX), y: fr.top + (klaw ? r.top + r.height / 2 : e.clientY), kolor: "#7DB36B", ruch: ruch() });
   }); }
   const now = profil(d)?.open ? "profil" : w.PlotsState.get("tryb");
-  tabs.forEach(b => b.setAttribute("aria-pressed", b.dataset.t === now));
+  tabs.forEach(b => b.setAttribute("aria-pressed", b.dataset.t === (now === "ciekawostki" ? "opowiesci" : now))); // listy rekordów otwierają się z galerii Opowieści
 }
 setInterval(sync, 200); frame.addEventListener("load", sync);
 document.querySelector("nav").addEventListener("click", e => {
@@ -154,7 +154,6 @@ document.querySelector("nav").addEventListener("click", e => {
   }
   navigator.vibrate?.(8);
   if (profil(d)?.open) profil(d).close();
-  // „Rekordy” nie mają już przycisku w przełączniku aplikacji (są w trybie Polska), więc wprost przez Dashboard.go
   const b = d.querySelector(`.mode-switch [data-mode-go="${t}"]`);
   if (b) b.click(); else w.Dashboard?.go?.(t);
 });

@@ -17,18 +17,18 @@
   /* Struktura gminy: przycisk w szybkich akcjach panelu i moduł ładowany osobno */
   const qa = document.querySelector(".quick-actions");
   if (false && qa) { const b = document.createElement("button"); b.type = "button"; b.dataset.openStruktura = ""; b.innerHTML = `<span>${ic("leaf")}</span>Struktura`; qa.append(b); }
-  const load = (src, has) => { if (!has()) { const s = document.createElement("script"); s.src = src; document.body.append(s); } };
+  const load = (src, has) => { if (!has()) { const s = document.createElement("script"); s.src = src; s.async = false; document.body.append(s); } };
   load("dostepnosc.js?v=2", () => window.A11y); // od razu: ustawienia dostępności (duży tekst, kontrast) bez mignięcia
   // Szybszy start: większe moduły (struktura, prezentacja, opowieści) po starcie mapy, gdy przeglądarka ma wolną chwilę;
   // link z ?pz= albo ?opowiesc= wczytuje je od razu
-  const later = () => { load("struktura.js?v=18", () => window.Struktura); load("prezentacja.js?v=18", () => window.Prezentacja); load("opowiesci.js?v=7", () => window.Opowiesci); };
+  const later = () => { load("struktura.js?v=18", () => window.Struktura); load("prezentacja.js?v=18", () => window.Prezentacja); load("opowiesci-nowe.js?v=1", () => window.OPOWIESCI_NOWE); load("opowiesci.js?v=8", () => window.Opowiesci); };
   const q = new URLSearchParams(location.search);
-  if (q.has("pz") || q.has("opowiesc") || q.has("struktura")) later();
+  if (q.has("pz") || q.has("opowiesc") || q.get("tryb") === "opowiesci" || q.has("struktura")) later();
   else { let done = false; const go = () => { if (!done) { done = true; later(); } };
     const idle = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 300));
     if (app.map?.loaded?.()) idle(); else { app.map?.once?.("load", idle); setTimeout(go, 3500); }
     // klik w przycisk modułu przed jego wczytaniem: wczytaj od razu i powtórz klik
-    document.addEventListener("click", e => { const b = e.target.closest("[data-open-prezentacja],[data-open-struktura],[data-open-opowiesci],[data-rek-list]"); if (!b || done) return;
+    document.addEventListener("click", e => { const b = e.target.closest("[data-open-prezentacja],[data-open-struktura],[data-open-opowiesci],[data-rek-list],[data-mode-go=opowiesci]"); if (!b || done) return;
       e.preventDefault(); e.stopPropagation(); go(); const t0 = Date.now(), retry = () => { if (window.Prezentacja && window.Struktura && window.Opowiesci) b.click(); else if (Date.now() - t0 < 8000) setTimeout(retry, 100); }; retry(); }, true); }
   const BUSY = /\b(stats-open|distance-mode|transit-module|layers-open)\b/;
   function sync() {

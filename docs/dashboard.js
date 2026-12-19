@@ -17,15 +17,16 @@
   /* --- przełącznik trybów --- */
   const sw = document.createElement("nav");
   sw.className = "mode-switch"; sw.setAttribute("aria-label", "Tryb aplikacji");
-  const NAMES = { mapa: "Mapa", statystyki: "Polska", dashboard: "Wykresy", ciekawostki: "Rekordy na mapie" };
-  // rekordy („ciekawostki”) są podpunktem trybu Polska: bez własnego przycisku, wejście z bloku „Rekordy Polski” w panelu Polska
-  sw.innerHTML = [["mapa", "map-trifold"], ["statystyki", "poland"], ["dashboard", "chart-bar"]].map(([m, i]) => [m, i, NAMES[m]])
+  const NAMES = { mapa: "Mapa", statystyki: "Polska", dashboard: "Wykresy", ciekawostki: "Rekordy na mapie", opowiesci: "Opowieści" };
+  // rekordy („ciekawostki”) nie mają własnego przycisku: wejście z galerii w zakładce Opowieści
+  sw.innerHTML = [["mapa", "map-trifold"], ["statystyki", "poland"], ["dashboard", "chart-bar"], ["opowiesci", "book-open"]].map(([m, i]) => [m, i, NAMES[m]])
     .map(([m, i, t]) => `<button type="button" data-mode-go="${m}" aria-pressed="false">${icon(i)}<span>${t}</span></button>`).join("");
   document.body.append(sw);
-  function syncSwitch() { const t = P.get("tryb"); sw.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.modeGo === (t === "ciekawostki" ? "statystyki" : t))); }
+  function syncSwitch() { const t = P.get("tryb"); sw.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.modeGo === (t === "ciekawostki" ? "opowiesci" : t))); }
+  P.on(({ changed }) => { if (changed.includes("tryb")) syncSwitch(); });
   document.addEventListener("click", e => { const b = e.target.closest("[data-mode-go]"); if (b) go(b.dataset.modeGo); });
   // Telefon i zwinięty panel: wejście do dashboardu obok przycisku „Polska” w module po prawej.
-  document.querySelector(".side-mods [data-open-stats]")?.insertAdjacentHTML("afterend", `<button type="button" data-mode-go="dashboard">${icon("chart-bar")}<span>${NAMES.dashboard}</span></button>`);
+  document.querySelector(".side-mods [data-open-stats]")?.insertAdjacentHTML("afterend", `<button type="button" data-mode-go="dashboard">${icon("chart-bar")}<span>${NAMES.dashboard}</span></button><button type="button" data-mode-go="opowiesci">${icon("book-open")}<span>${NAMES.opowiesci}</span></button>`);
   // Karta gminy na mapie i panel Polska: przycisk prosto do wykresów gminy.
   document.querySelector("#panel .quick-actions")?.insertAdjacentHTML("beforeend", `<button type="button" data-mode-go="dashboard"><span>${icon("chart-bar")}</span>${NAMES.dashboard}</button>`);
   document.getElementById("statsSelected")?.insertAdjacentHTML("afterend", `<button type="button" class="stats-to-dash" data-mode-go="dashboard">${icon("chart-bar")}<span><b>Wykresy i tabela gmin</b><small>porównanie z sąsiadami, powiatem i Polską</small></span>${icon("caret-right")}</button>`);
@@ -34,7 +35,7 @@
   addEventListener("pointerdown", e => { tapX = e.clientX; tapY = e.clientY; }, true);
   addEventListener("keydown", e => {
     if (e.target.closest?.("input,select,textarea,[contenteditable]") || e.ctrlKey || e.metaKey || e.altKey) return;
-    const m = { 1: "mapa", 2: "statystyki", 3: "dashboard" }[e.key]; if (m) go(m);
+    const m = { 1: "mapa", 2: "statystyki", 3: "dashboard", 4: "opowiesci" }[e.key]; if (m) go(m);
     else if (e.key === "Escape" && active) { if (!$("#dashPick").hidden) openPick(false); else go("mapa"); }
   });
 
@@ -89,8 +90,10 @@
 
   async function go(mode) {
     if (busy) await busy;
-    const from = P.get("tryb"); if (mode === from && (!VIEWS[mode] || active)) return;
+    const from = P.get("tryb"); if (mode === from && mode !== "opowiesci" && (!VIEWS[mode] || active)) return;
     busy = (async () => {
+      if (mode === "opowiesci") { if (active) await transition(() => hide(), "out"); window.Opowiesci?.menu(); return; }
+      if (from === "opowiesci") window.Opowiesci?.leave();
       if (VIEWS[mode]) return open(VIEWS[mode]);
       if (active) await transition(() => hide(), "out");
       if (mode === "statystyki") window.StatsMap?.open(P.get("wskaznik") || undefined, { year: P.get("rok") });
