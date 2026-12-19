@@ -79,7 +79,7 @@
   }
   function assessment(item) {
     const definition=model.definitions.find(d=>d.key===item.key);
-    const peers=data.gminy.map(g=>model.metric({...g,_selectedYear:item.year},definition));
+    const peers=model.peers(data.gminy,definition,item.year);
     const result=window.IndicatorModel.rank(item,peers),trend=window.IndicatorModel.trend(item);
     return {...result,trend,peers};
   }
@@ -92,7 +92,7 @@
     a.peers.forEach((p,i)=>{const g=data.gminy[i];if(p&&yr(p)&&Number.isFinite(p.value)&&g&&(scope==="pl"||String(g.k).slice(0,2)===wk))list.push([p.value,g.k,g.n]);});
     const dir=a.direction||1;list.sort((p,r)=>(r[0]-p[0])*dir);
     const fv=v=>model.formatValue({...item,value:v},false)+(item.unit?" "+item.unit:""),n=list.length;
-    return st[scope]={n,dir,key:item.key,pts:list.map(([v,k,nm],r)=>({x:n>1?r/(n-1)*100:50,k,n:nm,v:fv(v),r:r+1}))};
+    return st[scope]={n,dir,key:item.key,pts:list.map(([v,k,nm],r)=>({x:n>1?r/(n-1)*100:50,k,n:nm,get v(){return fv(v);},r:r+1}))};
   }
   function pbInner(id,scope){
     const d=pbData(id,scope);if(!d||d.n<3)return "";
@@ -314,6 +314,11 @@
       el.querySelectorAll(".gs-sec[id]").forEach(s => spy.observe(s));
     }
   }
+  /* Lista działów przewija się bez drugiego paska; wygaszony brzeg pokazuje, że jest jej więcej. */
+  function catFade(){const n=$("#dataCategories");n.classList.toggle("more-up",n.scrollTop>4);n.classList.toggle("more-down",n.scrollHeight-n.scrollTop-n.clientHeight>4);}
+  function showActiveCat(){const nav=$("#dataCategories"),a=nav.querySelector("[aria-current=true]");if(a&&!app.isMobile()&&nav.clientHeight){const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top+26||r.bottom>n.bottom-34)nav.scrollTop+=r.top-n.top-nav.clientHeight/2;}catFade();}
+  $("#dataCategories").addEventListener("scroll",catFade,{passive:true});
+  window.addEventListener("resize",()=>{if(dialog.open)catFade();},{passive:true});
   function renderDetails(opts = {}) {
     if (!selected) return;
     const box = $("#gminaDetails"), keepTop = opts.keep ? box.scrollTop : 0, wikiOpen = opts.keep && !!box.querySelector(".wiki-card.open");
@@ -344,7 +349,7 @@
     if (category === "Przegląd") fillDyk(selected);
     if (category === "Turystyka" && window.GminaWiki) { const g = selected; window.GminaWiki.loadPhotos(g.k).then(ph => { const el = $("#gminaTourPhotos"); if (!el || selected !== g) return; el.innerHTML = window.GminaWiki.galleryHtml(ph, g.n); el.onclick = e => { const b = e.target.closest("[data-photo]"); if (b) window.GminaWiki.openPhoto(ph, Number(b.dataset.photo), g.n); }; }).catch(() => {}); }
     if (category === "Przegląd") { fillCompendium(selected, wikiOpen, keepTop); if (indQuery) { $("#indSearch").value = indQuery; runIndicatorSearch(indQuery); } }
-    $("#gminaDetails").scrollTop = keepTop;const active=$("#dataCategories [aria-current=true]");if(active&&app.isMobile())$("#dataCategories").scrollTo({left:Math.max(0,active.offsetLeft-20),behavior:!(window.Motion?.on?.() ?? true)?"instant":"smooth"});
+    $("#gminaDetails").scrollTop = keepTop;const active=$("#dataCategories [aria-current=true]");showActiveCat();if(active&&app.isMobile())$("#dataCategories").scrollTo({left:Math.max(0,active.offsetLeft-20),behavior:!(window.Motion?.on?.() ?? true)?"instant":"smooth"});
   }
   const EXTRA=["Ludność","Migracje","Dojazdy","Rodziny","Finanse i firmy","Warunki życia","Energia i ciepło"];
   function changeCategory(value){if(!categories.includes(value)||value===category)return;category=value;syncUrl(true);window.Track?.("dane_gminy",{gmina:selected?.n,teryt:selected?.k,kategoria:value});renderDetails();const content=$('#gminaDetails');content.classList.remove('category-arrive');void content.offsetWidth;content.classList.add('category-arrive');}
@@ -532,7 +537,7 @@
   }
   window.PLOTS_GMINY = {
     select,
-    openDetails(replace=false,cat=null){if(!selected)return;if(cat&&categories.includes(cat))category=cat;window.Track?.("dane_gminy",{gmina:selected.n,teryt:selected.k,kategoria:category});renderDetails();syncUrl(true);if(dialog.open)return;dialog.showModal();window.UIHistory?.open("gmina-details",()=>dialog.close(),replace);},
+    openDetails(replace=false,cat=null){if(!selected)return;if(cat&&categories.includes(cat))category=cat;window.Track?.("dane_gminy",{gmina:selected.n,teryt:selected.k,kategoria:category});renderDetails();syncUrl(true);if(dialog.open)return;dialog.showModal();showActiveCat();window.UIHistory?.open("gmina-details",()=>dialog.close(),replace);},
     async setContext(id,message='') {
       const context=++contextRevision;await load();if(context!==contextRevision)return;const g=id?data.gminy.find(item=>item.k===id):null;
       const changed=selected?.k!==g?.k;selected=g||null;selectedYear=null;

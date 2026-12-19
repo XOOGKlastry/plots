@@ -51,14 +51,14 @@
       return { g, rank };
     }).filter(Boolean).sort((a, b) => a.rank - b.rank || a.g.n.localeCompare(b.g.n, "pl") || a.g.k.localeCompare(b.g.k)).slice(0, limit).map((item) => item.g);
   }
-  function metric(gmina, definition) {
+  function metric(gmina, definition, selectedYear = gmina._selectedYear) {
     // Live API data wins only when it is newer or has a longer series than the bundled national file.
     const own = gmina._gus?.[definition.key], ext = external && external(gmina.k, definition);
     const newer = (a, b) => (a.year || 0) > (b.year || 0) || ((a.year || 0) === (b.year || 0) && (a.history?.length || 0) > (b.history?.length || 0));
     const direct = own && ext ? (newer(own, ext) ? own : ext) : own || ext;
     if (direct) {
-      const observation = gmina._selectedYear ? direct.history?.find(v => v.year === gmina._selectedYear) : direct;
-      return { ...definition, value: observation && Number.isFinite(observation.value) ? observation.value : null, year: observation?.year || gmina._selectedYear || null, source: direct.source, sourceUrl: direct.sourceUrl, variableId: direct.variableId, history: direct.history || [] };
+      const observation = selectedYear ? direct.history?.find(v => v.year === selectedYear) : direct;
+      return { ...definition, value: observation && Number.isFinite(observation.value) ? observation.value : null, year: observation?.year || selectedYear || null, source: direct.source, sourceUrl: direct.sourceUrl, variableId: direct.variableId, history: direct.history || [] };
     }
     const extra = gmina.uzupelnienia || {};
     const hasExtra = !definition.base && Number.isFinite(extra[definition.key]);
@@ -66,10 +66,33 @@
     let value = typeof raw === "number" && Number.isFinite(raw) ? raw : null;
     const rawYear = hasExtra ? extra.lata?.[definition.key] : gmina[definition.key + "_rok"];
     const year = Number.isInteger(rawYear) && rawYear >= 1900 ? rawYear : null;
-    if (gmina._selectedYear && year !== gmina._selectedYear) value = null;
+    if (selectedYear && year !== selectedYear) value = null;
     return { ...definition, value, year, source: hasExtra || year ? "GUS BDL" : "GUS BDL, zestaw referencyjny (rok nieznany)", reference: !year && value !== null, sourceKey: hasExtra ? definition.key : null };
   }
+  /* Wartości tego samego wskaźnika we wszystkich gminach, potrzebne do rankingu. Liczone raz na wskaźnik i rok,
+     bez kopiowania całej historii każdej gminy; pamięć czyści się, gdy dojdą nowe dane. */
+  const peerCache = new Map();
+  function peer(gmina, definition, year) {
+    const fast = external?.peer && !gmina._gus?.[definition.key] ? external.peer(gmina.k, definition, year) : undefined;
+    return fast === undefined ? metric(gmina, definition, year) : fast;
+  }
+  function peers(gminy, definition, year) {
+    year = year || null;
+    const key = definition.key + "|" + (year || "");
+    let entry = peerCache.get(key);
+    if (!entry || entry.gminy !== gminy) peerCache.set(key, entry = { gminy, list: gminy.map(g => peer(g, definition, year)) });
+    // dane pobrane na żywo dla oglądanych gmin mogły się zmienić od ostatniego razu
+    else gminy.forEach((g, i) => { if (g._gus) entry.list[i] = peer(g, definition, year); });
+    return entry.list;
+  }
+  function touch() { peerCache.clear(); }
+  /* Długie liczenie w kawałkach: co kilka milisekund oddaje czas przeglądarce, żeby animacje nie stawały. */
+  function breather(ms = 8) {
+    let t = performance.now();
+    return () => performance.now() - t < ms ? null : new Promise(r => setTimeout(r, 0)).then(() => { t = performance.now(); });
+  }
   function addDefinitions(items) {
+    touch();
     for (const item of items) {
       const definition = { key:item.key, label:item.label, unit:item.unit, category:item.category, digits:item.digits };
       for (const flag of ["descriptive","lowerBetter","level","source","group","icon"]) if (item[flag] !== undefined) definition[flag] = item[flag];
@@ -87,8 +110,8 @@
     return value + (withUnit && item.unit ? " " + item.unit : "");
   }
   let external = null;
-  function setExternal(fn) { external = typeof fn === "function" ? fn : null; }
-  const api = { recategorize, definitions, normalize, parcelTeryt, search, metric, metrics, formatValue, addDefinitions, setExternal };
+  function setExternal(fn) { external = typeof fn === "function" ? fn : null; touch(); }
+  const api = { recategorize, definitions, normalize, parcelTeryt, search, metric, metrics, peers, touch, breather, formatValue, addDefinitions, setExternal };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.GminyModel = api;
 })(typeof window !== "undefined" ? window : globalThis);

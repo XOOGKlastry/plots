@@ -42,7 +42,7 @@
   function history(key){
     const e=byKey.get(key);if(!e)return Promise.resolve(false);if(!needsHistory(key))return Promise.resolve(true);
     if(!histLoads.has(key))histLoads.set(key,fetch(`data/hist/${e.v.hist}/${encodeURIComponent(key)}.json`,{signal:AbortSignal.timeout(30000)}).then(r=>{if(!r.ok)throw Error("Brak historii "+key);return r.json();}).then(h=>{
-      if(h.units!==e.index.size||!Array.isArray(h.years))throw Error("Niezgodny plik historii "+key);e.v.years=h.years;e.v.values=h.values;return true;
+      if(h.units!==e.index.size||!Array.isArray(h.years))throw Error("Niezgodny plik historii "+key);e.v.years=h.years;e.v.values=h.values;root.GminyModel.touch();return true;
     }).catch(err=>{histLoads.delete(key);console.warn(err.message);return false;}));
     return histLoads.get(key);
   }
@@ -55,12 +55,20 @@
       const docs=[doc,other].filter(Boolean);byKey.clear();
       for(const d of docs){const index=new Map(d.units.map((k,i)=>[k,i]));for(const v of d.variables)byKey.set(v.key,{v,index});}
       root.GminyModel.addDefinitions(docs.flatMap(d=>d.variables).map(v=>({...v,label:v.label})));
-      root.GminyModel.setExternal((k,definition)=>{
+      const external=(k,definition)=>{
         const e=byKey.get(definition.key);if(!e)return null;const v=e.v,i=e.index.get(k);if(i===undefined)return null;
         const history=v.years.map((year,j)=>({year,value:v.values[j][i]})).filter(o=>typeof o.value==="number"&&Number.isFinite(o.value));
         if(!history.length)return null;
         return {...history[0],history,source:v.source||(v.level===5?"GUS BDL · dane powiatu":"GUS BDL"),variableId:v.id,sourceUrl:v.sourceUrl||(v.id?`https://bdl.stat.gov.pl/api/v1/variables/${v.id}`:undefined)};
-      });
+      };
+      // Sama wartość do rankingu (bez historii): undefined = brak danych w pliku, value null = brak danych za wybrany rok.
+      external.peer=(k,definition,year)=>{
+        const e=byKey.get(definition.key);if(!e)return undefined;const i=e.index.get(k);if(i===undefined)return undefined;
+        const v=e.v;let any=false;
+        for(let j=0;j<v.years.length;j++){const x=v.values[j][i];if(typeof x!=="number"||!Number.isFinite(x))continue;if(!year||v.years[j]===year)return{value:x,year:v.years[j]};any=true;}
+        return any?{value:null,year}:undefined;
+      };
+      root.GminyModel.setExternal(external);
       energyData={built:doc.built,retrievedAt:doc.retrievedAt,count:doc.variables.length};return energyData;
     }).catch(e=>{pendingEnergy=null;throw e;});
     return pendingEnergy;

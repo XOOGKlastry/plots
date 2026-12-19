@@ -28,7 +28,9 @@
       geo = { type: "FeatureCollection", features: topology.map(f => ({ type: "Feature", properties: { k: f.id }, geometry: { type: "MultiPolygon", coordinates: f.polygons } })) };
       const names = new Map(gminy.map(g => [g.k, g]));
       geo.features.forEach(f => { const g = names.get(f.properties.k); f.properties.n = g ? g.n : f.properties.k; });
-      defs = model.definitions.map(d => ({ d, n: gminy.reduce((n, g) => n + (Number.isFinite(model.metric(g, d).value) ? 1 : 0), 0) })).filter(x => x.n >= 50).map(x => x.d);
+      const pause = model.breather(), found = [];
+      for (const d of [...model.definitions]) { let n = 0; for (const p of model.peers(gminy, d, null)) if (Number.isFinite(p.value)) n++; if (n >= 50) found.push(d); const w = pause(); if (w) await w; }
+      defs = found;
       if (wl) defs.push(WL);
     })().catch(e => { loading = null; throw e; });
     return loading;
@@ -365,7 +367,7 @@
     else if (b.dataset.method) { state.method = b.dataset.method; update(); }
     else if (b.dataset.palette) { state.palette = b.dataset.palette === "auto" ? null : b.dataset.palette; update(); }
     else if (b.hasAttribute("data-pick-cat")) { pickCat = b.dataset.pickCat; pickerList($("#statsSearch").value); }
-    else if (b.dataset.pickSec) { pickSection(b.dataset.pickSec); $("#statsSearch").value = ""; pickerList(""); $("#statsPicker").scrollTop = 0; }
+    else if (b.dataset.pickSec) { pickSection(b.dataset.pickSec); $("#statsSearch").value = ""; pickerList(""); const p = $("#statsPicker"), d = p.getBoundingClientRect().top - panel.getBoundingClientRect().top; if (d < 0) panel.scrollTop += d; }
     else if (b.dataset.statsGmina) { const id = b.dataset.statsGmina, f = geo.features.find(x => x.properties.k === id); choose(id); if (f) { const pts = f.geometry.coordinates.flat(2); const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: app.isMobile() ? { top: 90, bottom: 250, left: 30, right: 30 } : 80, maxZoom: 10, duration: 800 }); if (app.isMobile()) sheet(false); } }
   });
   let swipeY = null, swiped = 0;

@@ -437,7 +437,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   /* Czym gmina wyróżnia się w Polsce: wskaźniki trybu „Polska”, w których jest wśród kilku procent gmin o najwyższej albo najniższej
      wartości (pomijane liczby bezwzględne, wybory, dane powiatowe i wskaźniki o tej samej treści). Każdy wskaźnik to osobny krok:
      najpierw cała Polska w pięciu klasach (5% najniższych, poniżej przeciętnej, przeciętnie, powyżej, 5% najwyższych) z pinezką gminy,
-     potem zbliżenie na gminę i sąsiadów z wartościami. Na karcie histogram wszystkich gmin z miejscem gminy i pierwsza trójka w Polsce. */
+     cały czas w widoku całej Polski. Na karcie histogram wszystkich gmin z miejscem gminy i pierwsza trójka w Polsce. */
   const WY_ABS = /^(szt\.|osoba|os\.|osób|ob\.|gosp\.|MWh|km|ha|m³|kg|GJ|mln zł|msc\.|miejsc|wol\.|MW|kWh|m²|zł)$/;
   const WY_REL = /%|na \d|na mieszk|na jedn|na 1 |na km|udział|odsetek|średni|mediana|gęstość|wskaźnik|współczynnik|przeciętn|indeks|saldo|kobiety na|mieszkańcy na/i;
   const WY_GEN = new Set(["udzia", "powie", "gminy", "gmina", "miesz", "liczb", "wsrod", "osoby", "lacze", "ogole", "ludno", "domow", "zglos"]);
@@ -447,13 +447,14 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   S.wyroznia = { key: "wyroznia", label: "Czym się wyróżnia", sub: "Gdzie gmina jest w czołówce albo na końcu Polski", icon: "medal", color: "#1971c2", dur: 20000, async prep() {
     const SM = window.StatsMap; if (!SM?.ready) return false;
     try { await SM.ready(); } catch { return false; }
-    const out = [];
+    const out = [], M = window.GminyModel, gm = SM.gminy(), gi = gm.findIndex(g => g.k === G.k), pause = M.breather(), my = sid;
     for (const d of SM.defs()) {
+      const w = pause(); if (w) { await w; if (my !== sid) return false; }
       if (d.category === "Wybory" || /^bdl_/.test(d.key) || d.label.length > 75 || /powiat|prognoz|\(miasta\)/i.test(d.label)) continue;
       const okAbs = d.key === "ludnosc" || d.key === "powierzchnia", txt = d.label + " " + (d.unit || "");
       if (!okAbs && ((WY_ABS.test(d.unit || "") && !WY_REL.test(d.label)) || !(WY_REL.test(txt) || /\//.test(d.unit || "")))) continue;
-      const sr = SM.series(d), v = sr?.get(G.k)?.value; if (v == null || !isFinite(v)) continue;
-      const arr = []; for (const o of sr.values()) if (o.value != null && isFinite(o.value)) arr.push(o.value);
+      if (d.cat) continue; const sr = M.peers(gm, d, null), v = sr[gi]?.value; if (v == null || !isFinite(v)) continue;
+      const arr = []; for (const o of sr) if (o.value != null && isFinite(o.value)) arr.push(o.value);
       if (arr.length < 1500) continue;
       let b = 0, e = 0; for (const x of arr) { if (x < v) b++; else if (x === v) e++; }
       if (e > arr.length * .03) continue;
@@ -470,6 +471,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     if (pick.length < 2) return false;
     const ids = [G.k, ...G.nb.map(x => x.id)], name = new Map((G.all || []).map(x => [x.k, x.n]));
     for (const o of pick) {
+      o.sr = new Map(gm.map((g, i) => [g.k, o.sr[i]]));
       const a = o.arr.sort((x, y) => x - y), N = a.length, qv = q => a[Math.min(N - 1, Math.floor(q * (N - 1)))];
       o.br = WY_Q.map(qv); o.med = qv(.5);
       const cls = v => { let i = 0; while (i < o.br.length && v > o.br[i]) i++; return i; };
@@ -484,19 +486,14 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     return { pick };
   }, async play({ pick }) {
     const shapes = await window.MunicipalityContext.ready();
-    addSrc("pz-wy", { type: "geojson", data: fc(shapes.map(f => ({ type: "Feature", properties: { id: f.id, me: f.id === G.k ? 1 : 0, ...Object.fromEntries(pick.map((o, i) => ["c" + i, o.cl[f.id] ?? -1])) }, geometry: { type: "MultiPolygon", coordinates: f.polygons } }))) });
-    const feats = [{ id: G.k, n: G.n, c: G.center, me: 1 }, ...G.nb.map(x => ({ id: x.id, n: x.n, c: x.c, me: 0 }))];
-    addSrc("pz-wy-p", { type: "geojson", data: fc(feats.filter(f => f.c?.[0] != null).map(f => ({ type: "Feature", properties: { id: f.id, me: f.me }, geometry: { type: "Point", coordinates: f.c } }))) });
+    addSrc("pz-wy", { type: "geojson", maxzoom: 7, data: fc(shapes.map(f => ({ type: "Feature", properties: { id: f.id, me: f.id === G.k ? 1 : 0, ...Object.fromEntries(pick.map((o, i) => ["c" + i, o.cl[f.id] ?? -1])) }, geometry: { type: "MultiPolygon", coordinates: f.polygons } }))) });
     const fillOf = i => ["match", ["get", "c" + i], 0, WY_C[0], 1, WY_C[1], 2, WY_C[2], 3, WY_C[3], 4, WY_C[4], WY_NA];
-    addLyr({ id: "pz-wy", type: "fill", source: "pz-wy", paint: { "fill-color": fillOf(0), "fill-opacity": 0, "fill-opacity-transition": { duration: 500 } } }, "pz-line-glow");
-    addLyr({ id: "pz-wy-l", type: "line", source: "pz-wy", paint: { "line-color": "#fff", "line-width": ["interpolate", ["linear"], ["zoom"], 5, .15, 8, .6, 11, 1.4], "line-opacity": .8 } }, "pz-line-glow");
-    addLyr({ id: "pz-wy-t", type: "symbol", source: "pz-wy-p", layout: { "text-field": "", "text-font": ["Noto Sans Bold"], "text-size": ["case", ["==", ["get", "me"], 1], 15, 11.5], "text-max-width": 9, "text-padding": 2, "symbol-sort-key": ["-", 1, ["get", "me"]] },
-      paint: { "text-color": "#1c1c1e", "text-halo-color": "rgba(255,255,255,.95)", "text-halo-width": 1.8, "text-opacity": 0, "text-opacity-transition": { duration: 400 } } });
+    // każdy wskaźnik ma swoją warstwę: przejście to samo przenikanie, bez przeliczania kolorów 2,5 tys. gmin w trakcie pokazu
+    pick.forEach((_, i) => addLyr({ id: "pz-wy" + i, type: "fill", source: "pz-wy", paint: { "fill-color": fillOf(i), "fill-opacity": 0, "fill-opacity-transition": { duration: 600 } } }, "pz-line-glow"));
+    addLyr({ id: "pz-wy-l", type: "line", source: "pz-wy", paint: { "line-color": "#fff", "line-width": ["interpolate", ["linear"], ["zoom"], 5, .15, 8, .6], "line-opacity": .8 } }, "pz-line-glow");
     mask(.55); paint("pz-veil", "fill-opacity", 0);
-    const nbB = bboxOf([G.bbox.slice(0, 2), G.bbox.slice(2), ...G.nb.flatMap(f => f.polys.flatMap(p => p[0]))]);
-    const camPl = () => camFor(bnds(POLSKA), { pitch: 0, bearing: 0 }), camNb = () => camFor(bnds(nbB), { pitch: 0, bearing: 0 });
-    ease(camPl(), 1300);
-    const ids = feats.map(f => f.id), nm = Object.fromEntries(feats.map(f => [f.id, f.n]));
+    // przez cały rozdział widać całą Polskę, bez zbliżeń na okolicę
+    ease(camFor(bnds(POLSKA), { pitch: 0, bearing: 0 }), 1300);
     const dig = (o, v) => o.d.digits ?? (Math.abs(v) < 10 ? 2 : Math.abs(v) < 100 ? 1 : 0);
     const fmt = (o, v) => v == null || !isFinite(v) ? "brak danych" : nf(v, dig(o, v));
     const hist = o => { const h = o.hist, W = 300, H = 46, bw = W / h.c.length, mx = Math.max(...h.c) || 1, xm = (h.me + .5) * bw, lab = esc(short(G.n, 22));
@@ -507,22 +504,16 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
         `<text x="${Math.max(4, Math.min(W - 4, xm))}" y="-15" text-anchor="${xm < 60 ? "start" : xm > W - 60 ? "end" : "middle"}" class="me">${lab}</text>` +
         `<text x="0" y="${H + 13}">${h.cutL ? "≤ " : ""}${esc(fmt(o, h.lo))}</text><text x="${(h.med * W).toFixed(1)}" y="${H + 13}" text-anchor="middle">mediana</text><text x="${W}" y="${H + 13}" text-anchor="end">${h.cutR ? "≥ " : ""}${esc(fmt(o, h.hi))}</text></svg>`; };
     const verd = o => { const j = window.IndicatorModel.judge(o.d, o.hi ? "hi" : "lo"); return `<p class="pz-verd ${j.tone}">${j.mark} ${j.word} <span style="font-weight:500">${j.why}</span></p>`; };
-    const per = 6200, zoomAt = 2700;
+    const per = 6200;
     pick.forEach((o, i) => {
       subAt(i * per, () => {
-        paint("pz-wy", "fill-color", fillOf(i)); paint("pz-wy", "fill-opacity", .9); paint("pz-wy-t", "text-opacity", 0);
-        ease(camPl(), i ? 1100 : 1300); unpin(); pin(G.center, `${esc(short(G.n, 24))}<small>${esc(fmt(o, o.v))}</small>`);
+        pick.forEach((_, j) => paint("pz-wy" + j, "fill-opacity", j === i ? .9 : 0)); unpin(); pin(G.center, `${esc(short(G.n, 24))}<small>${esc(fmt(o, o.v))}</small>`);
         const pct = o.hi ? o.p * 100 : (1 - o.p) * 100, pt = nf(Math.min(99.9, pct), pct >= 95 ? 1 : 0), u = o.d.unit ? " " + o.d.unit.replace(/\.$/, "") : "";
         card({ kicker: `Czym się wyróżnia · ${i + 1}/${pick.length}`, title: o.d.label, big: fmt(o, o.v), unit: o.d.unit || "",
           text: `${o.hi ? "Więcej" : "Mniej"} niż w <b>${pt}%</b> gmin w Polsce${o.rank <= 50 ? `: <b>${o.rank}. miejsce ${o.hi ? "w kraju" : "od końca"}</b>` : ""}. Typowa gmina (mediana): ${esc(fmt(o, o.med) + u)}.`,
           more: verd(o) + hist(o) + `<div class="pz-podium"><span>${o.hi ? "Najwięcej" : "Najmniej"} w Polsce:</span>${o.top.map((x, j) => `<b${x.k === G.k ? ' class="me"' : ""}>${j + 1}. ${esc(short(x.n, 22))} <small>${esc(fmt(o, x.v))}</small></b>`).join("")}</div>`,
           chips: [], src: (o.d.source || "GUS, Bank Danych Lokalnych i inne źródła trybu Polska") + "; porównanie z " + nf(o.n) + " gminami" });
         if (ui) ui.q(".pz-n").textContent = `${cur + 1}/${scenes.length}`; });
-      // po chwili zbliżenie: gmina i sąsiedzi z wartościami
-      steps.push({ at: i * per + zoomAt + off, fn: () => { unpin(); ease(camNb(), calm ? 0 : 1600);
-        if (map.getLayer("pz-wy-t")) map.setLayoutProperty("pz-wy-t", "text-field", ["match", ["get", "id"], ...ids.flatMap(k => [k, `${nm[k]}\n${fmt(o, o.vals[k])}`]), ""]);
-        paint("pz-wy-t", "text-opacity", 1); } });
-      steps.sort((a, b) => a.at - b.at);
     });
     dur = 0; subDur(pick.length * per + 300);
   } };
@@ -810,9 +801,9 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
       card({ title: "Historia", big: "1914", unit: "", text: `W 1914 r. ${pct >= 99 ? "cały teren gminy" : nf(pct) + "% terenu gminy"} leżał w granicach <b>${nm[0]}</b>. ${ii ? "Po I wojnie światowej znalazł się w odrodzonej Polsce." : "W dwudziestoleciu międzywojennym był poza granicami Polski."}`,
         chips: Object.values(ZNAME).map(([, c, t]) => ({ c, t })), src: "OpenHistoricalMap (granice 1914)" });
       ui.card.querySelectorAll(".pz-chip").forEach((c, i) => c.classList.toggle("on", Object.keys(ZNAME)[i] === z));
-      mask(.35); const c = camFor(gBounds()); fly({ center: G.center, zoom: Math.max(5.2, (c?.zoom || 10) - 3.4), pitch: 0, bearing: 0 }, 2400);
+      mask(.35); ease(camFor(bnds(POLSKA), { pitch: 0, bearing: 0 }), 1800); pin(G.center, esc(short(G.n, 24)));
       at(-200, () => { paint("pz-zab", "fill-opacity", .28); paint("pz-zab-g", "line-opacity", .9); });
-      at(4000, () => { paint("pz-zab", "fill-opacity", 0); paint("pz-zab-g", "line-opacity", 0); mask(.86); });
+      at(4000, () => { unpin(); paint("pz-zab", "fill-opacity", 0); paint("pz-zab-g", "line-opacity", 0); mask(.86); });
       tt = 4200;
     }
     if (zab.length >= 2) {
