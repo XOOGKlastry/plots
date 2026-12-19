@@ -7,6 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <title>mapapolski.com</title>
+<script src="przejscie.js?v=1"></script>
 <link rel="icon" href="ikona.png" type="image/png">
 <link rel="apple-touch-icon" href="ikona.png">
 <link rel="stylesheet" href="../micro.css">
@@ -25,6 +26,15 @@ nav svg{width:20px;height:20px;flex:none;fill:currentColor}
 nav button:hover{background:var(--bg)}
 nav button[aria-pressed=true]{background:var(--sel);color:#0066d6}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* wejście do gry PolskoZnawca: kulka z oczami przy prawej krawędzi paska */
+nav .gra{margin-left:auto;margin-right:max(16px,env(safe-area-inset-right));display:flex;align-items:center;gap:9px;padding:6px 18px 6px 8px;border-radius:999px;background:#E6F3DF;color:#24481A;font:700 15px/1 var(--ui);text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .2s,transform .18s cubic-bezier(.3,1.6,.5,1)}
+nav .gra:hover{background:#D5EBCB}nav .gra:active{transform:scale(.95)}
+nav .gra img{width:34px;height:34px;flex:none;transform-origin:50% 90%}
+nav .gra .kr{display:none}
+html:not(.bez-ruchu) nav .gra img{animation:gra-hop 7s cubic-bezier(.45,0,.55,1) infinite}
+html:not(.bez-ruchu) nav .gra:hover img{animation:gra-toczy .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes gra-hop{0%,84%,100%{transform:none}88%{transform:scale(1.08,.9)}92%{transform:translateY(-6px) rotate(-8deg)}96%{transform:scale(1.05,.94)}}
+@keyframes gra-toczy{from{transform:rotate(-360deg)}}
 iframe{grid-column:1/-1;width:100%;height:100%;border:0;display:block;background:var(--bg)}
 /* telefon: bez osobnego paska u góry, mapa od samej krawędzi; małe logo siedzi w polu wyszukiwania (wstawiane do portalu) */
 @media(max-width:767px){
@@ -39,18 +49,24 @@ iframe{grid-column:1/-1;width:100%;height:100%;border:0;display:block;background
   nav button[aria-pressed=true],nav button:hover{background:none}
   nav button[aria-pressed=true] svg{background:var(--sel);box-shadow:0 0 0 4px var(--sel),-10px 0 0 4px var(--sel),10px 0 0 4px var(--sel);border-radius:9px}
   nav svg{width:22px;height:22px}
+  nav .gra{flex:1;min-width:0;min-height:52px;margin:0;flex-direction:column;justify-content:center;gap:2px;padding:4px 0;font-size:12px;font-weight:600;background:none;color:var(--muted);border-radius:10px}
+  nav .gra:hover{background:none}nav .gra img{width:26px;height:26px}
+  nav .gra .dl{display:none}nav .gra .kr{display:inline}
 }
 /* telefon poziomo: wszystko w jednym niskim pasku */
 @media(max-height:480px){
   body{grid-template:auto minmax(0,1fr)/auto minmax(0,1fr)}
   .top{display:flex;padding:4px 12px 4px max(12px,env(safe-area-inset-left))}.logo{--h:36px}
   nav{order:0;border:0;padding:0}nav button{flex:none;flex-direction:row;min-height:40px;padding:4px 10px;font-size:13px}nav svg{width:18px;height:18px}
+  nav .gra{flex:none;margin-left:auto;flex-direction:row;min-height:40px;padding:4px 12px 4px 6px;gap:6px}nav .gra img{width:24px;height:24px}
 }
+/* węższy komputer i tablet: krótki napis, żeby zakładki się mieściły */
+@media(min-width:768px) and (max-width:1080px){nav .gra{margin-right:12px;padding-right:14px}nav .gra .dl{display:none}nav .gra .kr{display:inline}nav button{padding:12px 11px;font-size:15px}.top{padding-right:14px}}
 </style>
 </head>
 <body>
 <header class="top"><a class="logo" href="./" aria-label="mapapolski.com, strona główna"><img src="logo.png" alt="mapapolski.com"></a></header>
-<nav aria-label="Zakładki"><button type="button" data-t="mapa" aria-pressed="true"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#map-trifold"/></svg>Mapa</button><button type="button" data-t="profil" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#buildings"/></svg>Profil</button><button type="button" data-t="statystyki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#poland"/></svg>Polska</button><button type="button" data-t="dashboard" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#chart-bar"/></svg>Wykresy</button><button type="button" data-t="ciekawostki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#sparkle"/></svg>Rekordy</button></nav>
+<nav aria-label="Zakładki"><button type="button" data-t="mapa" aria-pressed="true"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#map-trifold"/></svg>Mapa</button><button type="button" data-t="profil" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#buildings"/></svg>Profil</button><button type="button" data-t="statystyki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#poland"/></svg>Polska</button><button type="button" data-t="dashboard" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#chart-bar"/></svg>Wykresy</button><button type="button" data-t="ciekawostki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#sparkle"/></svg>Rekordy</button><a class="gra" href="../../Miasta-pl/" data-przejscie="#7DB36B" aria-label="Zagraj w PolskoZnawcę, grę o geografii Polski"><img src="kulka.svg" alt="" width="34" height="34"><span class="dl">Zagraj w PolskoZnawcę</span><span class="kr">Gra</span></a></nav>
 <iframe title="mapapolski.com" allow="geolocation; clipboard-write; fullscreen"></iframe>
 <script>
 const frame = document.querySelector("iframe"), tabs = [...document.querySelectorAll("nav button")];
@@ -60,6 +76,9 @@ let lastUrl = location.search + location.hash;
 function mirror(w) {
   try { const u = w.location.search + w.location.hash; if (u !== lastUrl) { lastUrl = u; history.replaceState(null, "", location.pathname + u); } } catch { /* inna domena */ }
 }
+// animacje przejścia do gry słuchają tego samego przełącznika co aplikacja (Warstwy → Animacje), nie ustawień systemu
+const ruch = () => { try { return localStorage.getItem("plots.anim") !== "0"; } catch { return true; } };
+Przejscie.ruch = ruch;
 const doc = () => { try { return frame.contentDocument; } catch { return null; } };
 const profil = d => d.querySelector("#gminaDetails")?.closest("dialog");
 // przyciski trybów są już w zakładkach, więc portal nie pokazuje własnych
@@ -88,6 +107,13 @@ function sync() {
   mirror(w);
   if (!d.getElementById("mpStyl")) { const s = d.createElement("style"); s.id = "mpStyl"; s.textContent = CSS; d.head.append(s); }
   logo(d);
+  document.documentElement.classList.toggle("bez-ruchu", !ruch());
+  // odnośniki do gry leżą w ramce, a przejście zasłania całe okno
+  if (!d.mpGra) { d.mpGra = true; d.addEventListener("click", e => {
+    const a = e.target.closest?.("a[data-gra]"); if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); const fr = frame.getBoundingClientRect(), r = a.getBoundingClientRect(), klaw = !e.clientX && !e.clientY;
+    Przejscie.do(a.href, { x: fr.left + (klaw ? r.left + r.width / 2 : e.clientX), y: fr.top + (klaw ? r.top + r.height / 2 : e.clientY), kolor: "#7DB36B", ruch: ruch() });
+  }); }
   const now = profil(d)?.open ? "profil" : w.PlotsState.get("tryb");
   tabs.forEach(b => b.setAttribute("aria-pressed", b.dataset.t === now));
 }
