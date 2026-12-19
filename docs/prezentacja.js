@@ -715,7 +715,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     OchK: "Najłagodniejsza ochrona krajobrazu: ogranicza głównie wielkie inwestycje i niszczenie zadrzewień.", "N2k OSO": "Europejska sieć Natura 2000 chroniąca miejsca lęgowe i żerowiska ptaków.",
     "N2k SOO": "Europejska sieć Natura 2000 chroniąca rzadkie siedliska, rośliny i zwierzęta.", Rez: "Ścisła ochrona najcenniejszych fragmentów przyrody: lasów, torfowisk, stepów lub skał.",
     ZPK: "Chroniony fragment krajobrazu, np. dolina, park dworski albo jezioro z otoczeniem.", UE: "Mała chroniona enklawa przyrody: oczko wodne, bagno, łąka lub zadrzewienie." };
-  S.przyroda = { key: "przyroda", label: "Przyroda", sub: "Lasy, wysokości i obszary chronione", icon: "tree", color: "#2f9e44", dur: 15000, async prep() {
+  S.przyroda = { key: "przyroda", label: "Przyroda", sub: "Lasy i obszary chronione", icon: "tree", color: "#2f9e44", dur: 15000, async prep() {
     const o = D.fun?.g?.[G.k] || {}, g = G.g;
     const pom = (D.pomniki?.features || []).filter(f => String(f.properties.i || "").startsWith(G.k));
     const och = await cached(`data/przyroda/${G.k.slice(0, 2)}.json`);
@@ -734,7 +734,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     const types = Object.keys(OCH).filter(t => chr.some(f => f.properties.t === t)).map(t => { const fs = chr.filter(f => f.properties.t === t);
       return { t, n: fs.length, pct: pct(share[t] || 0), names: [...new Set(fs.map(f => f.properties.n).filter(Boolean))] }; });
     chr.forEach(f => { delete f.bb; });
-    const hasH = Number.isFinite(o.hmax) && o.cmax && o.cmin;
+    const hasH = Number.isFinite(o.hmax) && o.cmax && o.cmin && o.hmax - o.hmin > 150; // w płaskiej gminie najwyższy i najniższy punkt nic nie mówią
     if (!hasH && g.lesistosc_proc == null && !pom.length && !chr.length) return false;
     return { o, pom, chr, types, all: pct(any), hasH };
   }, async play({ o, pom, chr, types, all, hasH }) {
@@ -753,7 +753,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     card({ title: "Przyroda", big: g.lesistosc_proc ?? null, dec: 1, unit: g.lesistosc_proc != null ? "% powierzchni to lasy" : "",
       text: hasH ? `Różnica wysokości w gminie to <b>${nf(o.hmax - o.hmin)} m</b>. Lecimy od najniższego do najwyższego punktu.` : "Lasy w gminie zaznaczone na zielono.",
       chips: [hasH && { t: `najwyżej ${nf(o.hmax, 1)} m n.p.m.`, c: "#8c6d31" }, hasH && { t: `najniżej ${nf(o.hmin, 1)} m`, c: "#5aa9c9" }, pomT, o.ls && { t: `w lasach państwowych najwięcej: ${SP[o.ls] || o.ls}` }].filter(Boolean),
-      src: "GUS (lesistość), GUGiK (NMT), Bank Danych o Lasach, GDOŚ (pomniki przyrody), OpenStreetMap (lasy na mapie)" });
+      src: `GUS (lesistość), ${hasH ? "GUGiK (NMT), " : ""}Bank Danych o Lasach, GDOŚ (pomniki przyrody), OpenStreetMap (lasy na mapie)` });
     ease(camFor(gBounds(), { pitch: 30, bearing: 0 }), 1300);
     at(-200, () => paint("pz-las", "fill-opacity", .5));
     if (hasH) {

@@ -33,7 +33,7 @@ ZLE = re.compile(r"\b(herb|coat of arms|mapa|map|plan|rzut|tablica|plaque|wn[ęe
                  r"cmentarz\w*|studnia|nagrob\w*|kaplic\w*|chapel|portret\w*|portrait|dworzec|dworc\w*|station|bahnhof|logo|szkic|schemat|"
                  r"park\b(?! i pa)|aleja|drzew\w*|d[ąa]b|lipa|staw|stajni\w*|spichlerz\w*|oficyn\w*|brama|gate|folwark\w*|gorzelni\w*|"
                  r"stodo[łl]\w*|rz[ąa]dc[óo]wk\w*|czworak\w*|obora|detal\w*|detail|rze[źz]b\w*|sculpture|fontann\w*|fountain|most|bridge|hotel room|"
-                 r"pa[łl]ac(?:yk)? kultury|pa[łl]ac [śs]lub[óo]w|lodow\w*|event|koncert\w*|rekonstrukc\w*|map of)\b", re.I)
+                 r"klatk\w*|schod\w*|portal\w*|sala|komnat\w*|ballsaal|salon|balkon\w*|gospodarcz\w*|annex|clerk|fragment|park island|g[óo]ra zamkowa|sufit|strop|kominek|pa[łl]ac(?:yk)? kultury|pa[łl]ac [śs]lub[óo]w|lodow\w*|event|koncert\w*|rekonstrukc\w*|map of)\b", re.I)
 WZ = {"z": re.compile(r"\bzam(ek|ku|czysk\w*)\b|castle|\bruin|burg\b|schlo[sß]|wie[żz]a|baszt|warowni", re.I),
       "p": re.compile(r"pa[łl]ac|palace|schlo[sß]|rezyden|residenc|\bzam(ek|ku)\b|\bdw[óo]r\b", re.I),
       "d": re.compile(r"\bdw[óo]r\b|\bdworu\b|\bdwork\w*|dworek|manor|herrenhaus|gutshaus|pa[łl]ac", re.I)}
@@ -96,19 +96,32 @@ def main():
     doc = json.loads((DATA / "zamki.geojson").read_text(encoding="utf-8"))
     zamki = [f for f in doc["features"] if not f["properties"].get("t")]
 
+    odrzucone = set(czytaj("odrzucone.json", []))  # obejrzane i odrzucone ręcznie: wnętrza, tablice, mapy, inne budynki
+    odrzucone |= {t for t, a in aut.items() if a and a["it"] in odrzucone}  # pliki, które w Commons zmieniły nazwę
+    foto = {k: v for k, v in foto.items() if v.get("it") not in odrzucone}
+    po_nazwie = {k: t for k, t in czytaj("po_nazwie.json", {}).items() if t.replace("_", " ") not in odrzucone}
+    for f in zamki:
+        p = f["properties"]
+        if (p.get("it") or "").replace("_", " ") in odrzucone:
+            for x in ("it", "ia", "il"):
+                p.pop(x, None)
+        if "#" in p["n"]:  # nazwa z odnośnika do części artykułu
+            p["n"], p["wp"] = f'Pałac w miejscowości {p["m"]}', p["wp"].split("#")[0]
     fs = Siatka()
     for t, (x, y, w) in pliki.items():
-        if x is not None and w >= 640 and PLIK.search(t) and not ZLE.search(t):
+        if t not in odrzucone and x is not None and w >= 640 and PLIK.search(t) and not ZLE.search(t):
             fs.dodaj((x, y), (t, w))
     uzyte = {f["properties"]["it"].replace("_", " ") for f in zamki if f["properties"].get("it")} | {v["it"] for v in foto.values() if v.get("it")}
 
     def z_miejsca(xy, typ, r):
         """Zdjęcie zrobione najbliżej obiektu, z nazwą budowli w tytule; jedno zdjęcie tylko dla jednego obiektu."""
-        c = [(round(d / .05), 0 if re.search(r"front|elewacja|widok|fasad", t, re.I) else 1, -min(w, 4000), t)
+        # z serii ujęć jednego autora pierwsze (najniższy numer) zwykle pokazuje cały budynek
+        nr = lambda t: int((re.findall(r"(\d{1,3})(?=\W*\.\w+$)", t) or ["0"])[-1])
+        c = [(round(d / .05), 0 if re.search(r"front|elewacja|widok|fasad", t, re.I) else 1, min(nr(t), 50), -min(w, 4000), t)
              for d, (t, w) in fs.blisko(xy, r) if WZ[typ].search(t) and t not in uzyte]
         if not c:
             return None
-        t = min(c)[3]
+        t = min(c)[4]
         uzyte.add(t)
         return t
 
@@ -128,7 +141,9 @@ def main():
         k = p.get("q") or p.get("o") or p["n"] + "|" + p["m"]
         t = p.get("it") or (foto.get(k) or {}).get("it")
         if not t:
-            t = z_miejsca(f["geometry"]["coordinates"], "z", .3 if p["s"] != "n" else .15)
+            xy = f["geometry"]["coordinates"]
+            # w tym samym miejscu zdjęcie bywa podpisane „pałac” albo „dwór”; na końcu zdjęcia znalezione po nazwie i przejrzane ręcznie
+            t = z_miejsca(xy, "z", .3 if p["s"] != "n" else .15) or z_miejsca(xy, "p", .06) or z_miejsca(xy, "d", .06) or po_nazwie.get(k)
             nowe += bool(t)
         if t and not (p.get("ia") and p.get("il")):
             opis(p, t.replace("_", " "))
@@ -153,7 +168,7 @@ def main():
         kand.append({"xy": tuple(xy), "q": q, "wp": (x.get("wp") or "").replace(" ", "_"), "n": n, "it": (foto.get(q) or {}).get("it"),
                      "st": x.get("state", "").rsplit("/", 1)[-1], "kl": x["kl"], "rok": x.get("inception", "")})
     for r in nr:
-        if r["r"] == "rejestr":
+        if not re.search(r"dworzec|dworc", r["nazwa"], re.I):
             kand.append({"xy": (float(r["lon"]), float(r["lat"])), "q": "", "wp": "", "n": "", "it": None, "st": "", "kl": ["dwór" if "dwór" in r["funkcja"] else "pałac"], "rok": "", "nid": r})
     zesp = lambda o: bool(re.match(r"zespół", o["n"] or (o.get("nid") or {}).get("nazwa", ""), re.I))
     # najpierw obiekty z artykułem, potem ze zdjęciem, na końcu całe zespoły: pałac ma pierwszeństwo przed wpisem o zespole
@@ -190,7 +205,7 @@ def main():
     tg = gminy([o["xy"] for o in out])
     prng = Siatka()
     for r in csv.reader(open(NOWE / "granice" / "prng.csv", encoding="utf-8")):
-        if len(r) > 7 and r[1] in ("miasto", "wieś", "osada", "kolonia", "część wsi", "część miasta", "przysiółek"):
+        if len(r) > 7 and r[1] in ("miasto", "wieś", "osada", "kolonia", "część miasta"):
             prng.dodaj((float(r[6]), float(r[7])), (r[0], r[1]))
     gm = {g["k"]: g["n"] for g in json.loads((DATA / "gminy.json").read_text(encoding="utf-8"))["gminy"]}
 
@@ -206,7 +221,9 @@ def main():
         n, r, msc = o["n"], o["nr"], miejscowosc(o["xy"])
         if not n or re.fullmatch(r"(zespół )?(pałac(owy)?|dw[óo]r(ski)?|dworek)([ -]?parkowy)?", n, re.I) or re.match(r"Q\d+$", n) or re.search(r";|,\s*(ok\.|\d|[XVI]+\b|k\.|pocz|pol|po[łl]\.)|\(dec\.|\(d\.", n):
             m = re.match(r"(.+?)\s+\(dec\.[^)]*\)\s+(w\s.+)$", n or "")
-            n = f"{m[1]} {m[2]}" if m else f'{"Dwór" if o["t"] == "d" else "Pałac"} w miejscowości {msc}'
+            n = f"{m[1]} {m[2]}" if m else f'{"Dwór" if o["t"] == "d" else "Pałac"} w miejscowości {gm.get(tg[i], msc) if tg[i].endswith("1") else msc}'
+        if "<s>" in n:
+            continue  # określenie skreślone w ewidencji, czyli obiekt nie jest pałacem ani dworem
         n = re.sub(r"^Zespół pałacow\w*([ -]+(parkow|folwarczn|ogrodow)\w*)*(?=[ ,]|$)", "Pałac", n)
         n = re.sub(r"^Zespół dworsk\w*([ -]+(parkow|folwarczn|ogrodow)\w*)*(?=[ ,]|$)", "Dwór", n)
         n = (n[:1].upper() + n[1:]).strip(" ,")
