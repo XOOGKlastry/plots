@@ -1178,6 +1178,8 @@ button.key-tile:hover{box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 26px rgba(20,3
 
 /* Komunikacja publiczna ukryta (wersja zarchiwizowana w tagu archiwum-komunikacja-2026-12-06); ?komunikacja=1 ją przywraca */
 body:not(.komunikacja-on) [data-open-transit]{display:none!important}
+/* Moduł Odległości ukryty (stan sprzed ukrycia: tag archiwum-odleglosci-2026-12-19); ?odleglosci=1 go przywraca */
+body:not(.odleglosci-on) :is([data-open-distance],[data-distance-from],[data-enable-category],[data-distance-note]){display:none!important}
 
 /* Wydajność na telefonie: rozmycie tła (backdrop-filter) przeliczane w każdej klatce ruchu mapy spowalnia przesuwanie i animacje.
    Panele są i tak prawie nieprzezroczyste, więc na telefonie zastępuje je pełniejsze tło. */

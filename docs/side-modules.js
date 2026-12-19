@@ -12,6 +12,8 @@
   document.body.append(box);
   // moduł Komunikacja ukryty; zostaje dostępny pod adresem z ?komunikacja=1 (archiwum: tag archiwum-komunikacja-2026-12-06)
   if (new URLSearchParams(location.search).has("komunikacja")) document.body.classList.add("komunikacja-on");
+  // moduł Odległości ukryty tak samo: wraca pod adresem z ?odleglosci=1 (archiwum: tag archiwum-odleglosci-2026-12-19)
+  if (new URLSearchParams(location.search).has("odleglosci")) document.body.classList.add("odleglosci-on");
   /* Struktura gminy: przycisk w szybkich akcjach panelu i moduł ładowany osobno */
   const qa = document.querySelector(".quick-actions");
   if (false && qa) { const b = document.createElement("button"); b.type = "button"; b.dataset.openStruktura = ""; b.innerHTML = `<span>${ic("leaf")}</span>Struktura`; qa.append(b); }

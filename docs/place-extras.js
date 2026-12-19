@@ -62,7 +62,7 @@
     box.innerHTML = `<div class="ios-card near-card">${res.map(({ r, best }, i) => best
       ? `<button type="button" class="ios-row near-row" data-near="${i}"><span class="ios-ic"><img class="ios-badge" src="${esc(window.PoiIcons?.url?.(best.network.id) || "")}" alt=""></span><span class="ios-tx"><b>${esc(r.label)}</b><small>${esc(best.name && best.name !== best.network.label ? best.name : best.network.label)}</small></span><span class="near-d"><b>${fmt(best.d)}</b><small>${walk(best.d)}</small></span>${svg("caret-right").replace('class="ic ph-icon ', 'class="ic ph-icon ios-chev ')}</button>`
       : `<div class="ios-row near-row near-none"><span class="ios-ic"></span><span class="ios-tx"><b>${esc(r.label)}</b><small>Brak w promieniu ok. 25 km</small></span></div>`).join("")}</div>
-      <p class="source-note muted near-hint">Odległość w linii prostej, czas pieszo szacunkowy. Stuknij wiersz, aby zobaczyć obiekt na mapie. Dokładne czasy dojścia i dojazdu policzy moduł odległości.</p><p class="source-note muted">Źródła: ${esc(src.join("; "))}.</p>`;
+      <p class="source-note muted near-hint">Odległość w linii prostej, czas pieszo szacunkowy. Stuknij wiersz, aby zobaczyć obiekt na mapie.<span data-distance-note> Dokładne czasy dojścia i dojazdu policzy moduł odległości.</span></p><p class="source-note muted">Źródła: ${esc(src.join("; "))}.</p>`;
   }
 
   function attach(place, sec) {
