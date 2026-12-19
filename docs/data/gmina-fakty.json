@@ -5805,6 +5805,78 @@
     "o": "W swoim dziele o nazwach miejscowych na Śląsku wydanym w 1888 roku we Wrocławiu jako najstarszą nazwę miejscowości wymienia Sklarnia podając jej znaczenie \"Glashutte\" czyli w języku polskim \"Huta szkła\".",
     "src": "https://pl.wikipedia.org/wiki/Szklarnia_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
     "auto": 1
+   },
+   {
+    "ic": "bell",
+    "t": "Najstarszy dzwon ziemi lublinieckiej",
+    "o": "Wieża kościoła w Lubecku dźwiga dzwon z 1447 r. – najstarszy w ziemi lublinieckiej.",
+    "kat": "zabytki",
+    "src": "https://kochanowice.pl/cms/12387/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Sanktuarium w Lubecku",
+    "o": "Kościół w Lubecku, wzmiankowany w 1342 r., to jedno z głównych sanktuariów maryjnych Górnego Śląska; obraz Matki Boskiej Lubeckiej ofiarowano mu w 1716 lub 1720 r.",
+    "kat": "zabytki",
+    "src": "https://kochanowice.pl/cms/12387/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "scroll",
+    "t": "Nagrobek Jana Kochcickiego",
+    "o": "W kościele w Lubecku zachowała się renesansowa płyta nagrobna Jana Kochcickiego (zm. 1549), z jednego z najpotężniejszych rodów Górnego Śląska.",
+    "kat": "zabytki",
+    "src": "https://kochanowice.pl/cms/12387/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "plant",
+    "t": "Różaneczniki hrabiego Ballestrema",
+    "o": "W latach 1904–1906 hrabia Ballestrem założył w lesie między Lubockiem a Pawełkami stanowisko różanecznika katawbijskiego – dziś atrakcję 7-kilometrowej ścieżki „Na Brzozę”.",
+    "kat": "natura",
+    "src": "https://kochanowice.pl/cms/12385/turystyka",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Dęby sprzed 300 lat",
+    "o": "W parku pałacowym w Kochcicach rosną dęby liczące ok. 300 lat; w samym pałacu działa Wojewódzki Ośrodek Rehabilitacji.",
+    "kat": "natura",
+    "src": "https://kochanowice.pl/cms/12387/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Rycerz Marbot",
+    "o": "W 1358 r. książę Albert opolski podarował Kochanowice rycerzowi Marbotowi; później wieś należała do Wierbskich, Kochcickich i von Aulocków.",
+    "kat": "historia",
+    "src": "https://kochanowice.pl/cms/12387/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "cross",
+    "t": "Obóz 1942–1944",
+    "o": "W latach 1942–1944 w Kochanowicach znajdował się obóz dla Żydów.",
+    "kat": "historia",
+    "src": "https://kochanowice.pl/cms/12387/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół w Pawełkach",
+    "o": "W Pawełkach stoi drewniany kościół Matki Boskiej Fatimskiej z 1928 r.",
+    "kat": "zabytki",
+    "src": "https://kochanowice.pl/cms/12385/turystyka",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Jawor w herbie Jawornicy",
+    "o": "Nazwa Jawornicy pochodzi od jaworów porastających nieckę, a jej herb z pieczęci z XVIII w. przedstawia drzewo jaworowe i po trzy kwiatki z każdej strony.",
+    "kat": "legenda",
+    "src": "https://kochanowice.pl/cms/12387/historia",
+    "zr": "www"
    }
   ],
   "2415092": [
@@ -5942,6 +6014,70 @@
     "o": "Przedmiotem operacji jest wykonanie konserwacji kamiennego krzyża kapliczkowego, zlokalizowanego przy kościele pw. Św Jerzego w Mszanie, powstałego w 1884 r, który stanowi cenne historyczno-kulturowe dziedzictwo Gminy Mszana.",
     "src": "https://mszana.ug.gov.pl/files/file_add/download/2354_konserwacja-kamiennego-krzyza-kapliczkowego.pdf",
     "auto": 1
+   },
+   {
+    "ic": "users-three",
+    "t": "Partner z Budišova",
+    "o": "Umowę partnerską z czeskim Budišovem nad Budišovkou gmina Mszana podpisała 4 czerwca 2013 r.; obejmuje kulturę, sport, turystykę, oświatę i współpracę OSP.",
+    "kat": "kultura",
+    "src": "https://mszana.ug.gov.pl/gminy-partnerskie.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Fryčovice z kościołem z XIV w.",
+    "o": "Partnerskie morawskie Fryčovice leżą ok. 8 km na zachód od Frydka-Mistka nad rzeką Ondřejnicą, a ich największą atrakcją jest zabytkowy kościół z XIV wieku.",
+    "kat": "kultura",
+    "src": "https://mszana.ug.gov.pl/gminy-partnerskie.html",
+    "zr": "www"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Stara szkoła w Połomi (1878)",
+    "o": "Pierwsza murowana szkoła w Połomi powstała w 1878 r.; w 1890 r. była trzyklasowa i uczyła 290 dzieci. Po remoncie w latach 2010–2011 mieści m.in. ośrodek zdrowia, a w sali konferencyjnej zachowano oryginalny mur pruski.",
+    "kat": "zabytki",
+    "src": "https://mszana.ug.gov.pl/zabytki.html",
+    "zr": "www"
+   },
+   {
+    "ic": "scroll",
+    "t": "Plebania z tablicą z 1811 r.",
+    "o": "Zabytkowa plebania w Połomi jest wpisana do rejestru zabytków pod nr 741/66, a na jej frontowej ścianie znajduje się piaskowcowa tablica z inskrypcją z 1811 roku.",
+    "kat": "zabytki",
+    "src": "https://mszana.ug.gov.pl/zabytki.html",
+    "zr": "www"
+   },
+   {
+    "ic": "cross",
+    "t": "Cmentarz z XIV wieku",
+    "o": "Cmentarz w Połomi pochodzi z I połowy XIV wieku; przy wejściu stoi zespół figuralny z krzyżem Męki Pańskiej z 1853 r. i figurą świętego z 1876 r.",
+    "kat": "zabytki",
+    "src": "https://mszana.ug.gov.pl/zabytki.html",
+    "zr": "www"
+   },
+   {
+    "ic": "bell",
+    "t": "Trzy dzwony: 1500 kg",
+    "o": "Po zniszczeniach II wojny światowej bp Herbert Bednorz poświęcił dla kościoła w Mszanie trzy nowe dzwony – Maria, Józef i Rafał – o łącznej wadze 1500 kg.",
+    "kat": "zabytki",
+    "src": "https://mszana.ug.gov.pl/zabytki.html",
+    "zr": "www"
+   },
+   {
+    "ic": "flame",
+    "t": "Pożar archiwum w 1649 r.",
+    "o": "Dzieje Mszany trudno odtworzyć, bo w 1649 r. spłonęła plebania wraz z aktami parafii, a w 1945 r. zaginęły rękopisy z archiwum parafialnego.",
+    "kat": "historia",
+    "src": "https://mszana.ug.gov.pl/polozenie-i-historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "31 km² w Bramie Morawskiej",
+    "o": "Gmina zajmuje 31,32 km² w dolinie Szotkówki, w rejonie Bramy Morawskiej, i jest najdalej na wschód wysuniętą gminą powiatu wodzisławskiego.",
+    "kat": "natura",
+    "src": "https://mszana.ug.gov.pl/polozenie-i-historia.html",
+    "zr": "www"
    }
   ],
   "2408031": [
@@ -6069,6 +6205,62 @@
      "c": "Kościół Świętych Apostołów Piotra i Pawła w Orzeszu",
      "w": 1
     }
+   },
+   {
+    "ic": "church",
+    "t": "Parafia z 1003 r.?",
+    "o": "Według XVII-wiecznego kronikarza parafia w Woszczycach, najstarszej dzielnicy Orzesza, powstała w 1003 r., a pierwszy kościół miał poświęcić św. Wojciech.",
+    "kat": "legenda",
+    "src": "https://www.orzesze.pl/p,101,historia",
+    "zr": "www"
+   },
+   {
+    "ic": "scroll",
+    "t": "Wieś za wieś",
+    "o": "Przed 1252 r. Woszczyce należały do cystersów z Rud Raciborskich, którzy w 1283 r. oddali je Stefanowi Zbronowiczowi w zamian za Żernicę.",
+    "kat": "historia",
+    "src": "https://www.orzesze.pl/p,101,historia",
+    "zr": "www"
+   },
+   {
+    "ic": "flame",
+    "t": "Starta przez wojnę 30-letnią",
+    "o": "Podczas wojny trzydziestoletniej (1618–1648) Woszczyce zostały zupełnie zniszczone i na pewien czas przestały istnieć.",
+    "kat": "historia",
+    "src": "https://www.orzesze.pl/p,101,historia",
+    "zr": "www"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Pięć wieków w księstwie pszczyńskim",
+    "o": "Do XIII w. ziemie orzeskie należały do ziemi krakowskiej, w XV w. weszły do księstwa raciborskiego, a potem przez pięć stuleci leżały w księstwie pszczyńskim.",
+    "kat": "historia",
+    "src": "https://www.orzesze.pl/p,101,historia",
+    "zr": "www"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Szkoła od 1690 r.",
+    "o": "Szkoła parafialna w Woszczycach pojawia się w źródłach w 1690 r.; murowaną szkołę z kamienia i cegły zbudowano w 1843 r.",
+    "kat": "historia",
+    "src": "https://www.orzesze.pl/p,101,historia",
+    "zr": "www"
+   },
+   {
+    "ic": "drop",
+    "t": "Wieża wodna z 1930 r.",
+    "o": "Przy ul. Dworcowej stoi zabytkowa wieża wodna z 1930 r., jeden z najbardziej charakterystycznych obiektów Orzesza.",
+    "kat": "zabytki",
+    "src": "https://www.orzesze.pl/art,2628,umowa-na-remont-zabytkowej-wiezy-wodnej-zostala-podpisana",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Pałacyk, dwór i dworzec",
+    "o": "Poza pałacem w Zawiści zabytkami są XIX-wieczny pałacyk w Woszczycach, zespół dworsko-parkowy w Gardawicach i budynek dworca w Jaśkowicach.",
+    "kat": "zabytki",
+    "src": "https://www.orzesze.pl/p,102,zabytki",
+    "zr": "www"
    }
   ],
   "2404092": [
@@ -9083,6 +9275,22 @@
     "o": "W drugiej turze wyborów prezydenckich w 2020 r., z powodu pandemii COVID-19, PKW zarządziła w gminie Marklowice głosowanie wyłącznie korespondencyjne.",
     "kat": "historia",
     "src": "https://pl.wikipedia.org/wiki/Marklowice_(gmina)#Inne_informacje"
+   },
+   {
+    "ic": "factory",
+    "t": "Pole Marklowickie",
+    "o": "Złoże Pola Marklowickiego eksploatują dwie kopalnie – Marcel i Jankowice – a w Marklowicach działa szyb gazowy kopalni Marcel z siedzibą w Radlinie.",
+    "kat": "gospodarka",
+    "src": "https://marklowice.pl/o-gminie.html",
+    "zr": "www"
+   },
+   {
+    "ic": "mountains",
+    "t": "Na wzgórzach Płaskowyżu Rybnickiego",
+    "o": "Gmina o powierzchni 13,76 km² leży na licznych wzniesieniach Płaskowyżu Rybnickiego, ok. 20 km od granicy z Czechami, w całości w zlewisku Odry.",
+    "kat": "natura",
+    "src": "https://marklowice.pl/o-gminie.html",
+    "zr": "www"
    }
   ],
   "2402043": [
@@ -9515,6 +9723,14 @@
     "o": "1000 osób, a w kopalni piachu ponad 2000. W obozie zginęło ok. 3,3 tys. osób, kolejny tys. zmarło z wycieńczenia, wkrótce po jego opuszczeniu.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8JHU",
     "auto": 2
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Jarmark Adwentowy",
+    "o": "W Toszku co roku odbywa się Toszecki Jarmark Adwentowy – w 2026 r. była to XVI edycja.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/toszek",
+    "zr": "fb"
    }
   ],
   "2413062": [
@@ -9770,6 +9986,78 @@
      "c": "Soblówka",
      "w": 1
     }
+   },
+   {
+    "ic": "factory",
+    "t": "Leśna huta szkła w Złatnej",
+    "o": "W latach 1815–1875 w Złatnej działała huta szkła założona przez Andrzeja Wielopolskiego; hutnicy z Czech i Moraw robili szkło okienne, karafki i świeczniki.",
+    "kat": "gospodarka",
+    "src": "https://www.ujsoly.com.pl/nasza-gmina/zabytki/zabytki.html",
+    "zr": "www"
+   },
+   {
+    "ic": "cross",
+    "t": "Świątek hutników z 1833 r.",
+    "o": "Przy dawnej hucie stoi kamienny krzyż z 1833 r. z niemieckim napisem upamiętniającym hutników Göttlicherów i Jerzego Frenzela.",
+    "kat": "zabytki",
+    "src": "https://www.ujsoly.com.pl/post/inne-atrakcje,925.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół poświęcony przez Sapiehę",
+    "o": "Kamień węgielny pod kościół w Ujsołach poświęcił w 1922 r. biskup Adam Sapieha; pierwszą pasterkę odprawiono w 1927 r., a konsekracja nastąpiła 30 czerwca 1963 r.",
+    "kat": "zabytki",
+    "src": "https://www.ujsoly.com.pl/nasza-gmina/zabytki/zabytki.html",
+    "zr": "www"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Pierwszy szlak z 1925 r.",
+    "o": "W 1925 r. wytyczono tu pierwszy szlak turystyczny – zielony z Ujsół przez Muńcuł do Rycerki Dolnej; w latach 30. powstały schroniska na Rysiance i Lipowskiej.",
+    "kat": "natura",
+    "src": "https://www.ujsoly.com.pl/nasza-gmina/historia/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "flag",
+    "t": "Pierwsza gmina pod patronatem PTTK",
+    "o": "W 1978 r. Ujsoły jako pierwsza gmina w Polsce zostały objęte patronatem PTTK; rok później odbyły się pierwsze „Wawrzyńcowe Hudy”.",
+    "kat": "kultura",
+    "src": "https://www.ujsoly.com.pl/urzad-gminy/historia-urzedu/historia-urzedu.html",
+    "zr": "www"
+   },
+   {
+    "ic": "waves",
+    "t": "Wielka powódź 1958",
+    "o": "Powódź z 1958 r. zniszczyła w Ujsołach m.in. budynek rady gromadzkiej i urządzenia tartaku, stając się punktem zwrotnym w dziejach wsi.",
+    "kat": "natura",
+    "src": "https://www.ujsoly.com.pl/nasza-gmina/historia/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "road-horizon",
+    "t": "Przejście w Glince",
+    "o": "Budowę drogi do granicy rozpoczęto w 1997 r., a polsko-słowackie przejście graniczne w Glince otwarto w 2001 r.",
+    "kat": "transport",
+    "src": "https://www.ujsoly.com.pl/urzad-gminy/historia-urzedu/historia-urzedu.html",
+    "zr": "www"
+   },
+   {
+    "ic": "users",
+    "t": "11 tysięcy mieszkańców",
+    "o": "Według protokołów rady gminnej na przełomie XIX i XX w. Ujsoły liczyły aż 11 tysięcy mieszkańców.",
+    "kat": "historia",
+    "src": "https://www.ujsoly.com.pl/urzad-gminy/historia-urzedu/historia-urzedu.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Msza na szczycie Oszusa",
+    "o": "W ostatnią sobotę sierpnia na górze Oszus, gdzie Szlak Pasterski łączy się z trasą słowacką, odprawiana jest wspólna polsko-słowacka msza.",
+    "kat": "kultura",
+    "src": "https://www.ujsoly.com.pl/post/inne-atrakcje,925.html",
+    "zr": "www"
    }
   ],
   "2411042": [
@@ -10591,6 +10879,38 @@
     "o": "Jak głosi stara pewelska legenda pod tą kapliczką Władysław Łokietek wraz ze swoją żoną Jadwigą Bolesławówną oddawali się kontemplowaniu poezji Leśmiana...",
     "src": "https://opencaching.pl/viewcache.php?wp=OPA960",
     "auto": 2
+   },
+   {
+    "ic": "shield",
+    "t": "Schrony Szyling, Kustroń, Boruta",
+    "o": "W Przyborowie i Krzyżowej zachowały się bojowe schrony z II wojny światowej broniące dolin Koszarawy i Krzyżówki; ukończono tylko 5 obiektów, z czego trzy w Krzyżowej noszą nazwy Szyling, Kustroń i Boruta.",
+    "kat": "historia",
+    "src": "https://www.jelesnia.pl/atrakcje-atrakce",
+    "zr": "www"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Stacja kosmiczna 1:1",
+    "o": "Lokalna astroturystyka oferuje m.in. Stację Kosmiczną YSS – model wnętrza modułu Międzynarodowej Stacji Kosmicznej ISS w skali 1:1, gdzie odbywają się seanse pokładowe.",
+    "kat": "kultura",
+    "src": "https://www.jelesnia.pl/atrakcje-atrakce",
+    "zr": "www"
+   },
+   {
+    "ic": "waves",
+    "t": "Kocioł pod wodospadem",
+    "o": "Koryto potoku Sopotnia poniżej wodospadu jest wcięte na 12–15 m, próg ma 15 m długości, a spadająca woda wybiła pod nim kocioł głęboki na 5 m.",
+    "kat": "natura",
+    "src": "https://www.jelesnia.pl/atrakcje-atrakce",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "Wesela i pielgrzymi w karczmie",
+    "o": "W karczmie przy szlaku z Żywca na Słowację odbywały się wesela, chrzciny i zabawy, a zatrzymywały się w niej piesze pielgrzymki ze Słowacji do Kalwarii Zebrzydowskiej i Częstochowy.",
+    "kat": "zabytki",
+    "src": "https://www.jelesnia.pl/zabytki-pamatky",
+    "zr": "www"
    }
   ],
   "2417011": [
@@ -10792,6 +11112,54 @@
     "o": "Przez gminę biegnie linia kolejowa nr 61 Kielce – Fosowskie (177 km) ze stacjami Staropole Częstochowskie i Julianka.",
     "kat": "transport",
     "src": "https://pl.wikipedia.org/wiki/Przyrów_(gmina)"
+   },
+   {
+    "ic": "tree",
+    "t": "Rezerwat z 1953 r.",
+    "o": "Rezerwat Wielki Las utworzono 19 marca 1953 r. – to jeden z najstarszych rezerwatów w województwie śląskim; w 2024 r. powiększono go do ponad 63 ha.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/profile.php?id=61595120861868",
+    "zr": "fb"
+   },
+   {
+    "ic": "church",
+    "t": "Od bernardynów do dominikanek",
+    "o": "W Świętej Annie w 1609 r. ufundowano kościół i klasztor bernardynów; po kasacie przez carat w 1869 r. przybyły tu siostry dominikanki.",
+    "kat": "zabytki",
+    "src": "https://www.facebook.com/profile.php?id=61595120861868",
+    "zr": "fb"
+   },
+   {
+    "ic": "scroll",
+    "t": "Wiercica z 1279 r.",
+    "o": "Najstarszy znany zapis historyczny z terenu gminy dotyczy wsi Wiercica i pochodzi z 1279 r.",
+    "kat": "historia",
+    "src": "https://www.przyrow.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Granica Małopolski i Wielkopolski",
+    "o": "Wzdłuż strumienia Kanał Lodowy biegła dawna granica województw krakowskiego i sieradzkiego, czyli Małopolski i Wielkopolski.",
+    "kat": "historia",
+    "src": "https://www.przyrow.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z początku XVI w.",
+    "o": "Kościół św. Mikołaja w Przyrowie, z początku XVI w., to najstarszy zabytek gminy; stoi w miejscu drewnianej świątyni z XIII w.",
+    "kat": "zabytki",
+    "src": "https://www.przyrow.pl/",
+    "zr": "www"
+   },
+   {
+    "ic": "park",
+    "t": "Park Krajobrazowy Stawki",
+    "o": "W zachodniej części gminy leży Park Krajobrazowy „Stawki” (ok. 1800 ha) z lasami olchowymi, łęgowymi, grądami i borami.",
+    "kat": "natura",
+    "src": "https://www.przyrow.pl/",
+    "zr": "www"
    }
   ],
   "2414011": [
@@ -13113,6 +13481,38 @@
     "o": "Podłęże Szlacheckie (gmina Przystajń) od XIX w. do początku lat 30. XX w. należało do Krasuskich herbu Nowina. W 1827 r. miało 16 domów i 243 mieszkańców.",
     "kat": "historia",
     "src": "https://pl.wikipedia.org/wiki/Podłęże_Szlacheckie"
+   },
+   {
+    "ic": "hammer",
+    "t": "Kuźnica z 1374 r.",
+    "o": "W 1374 r. książę Władysław Opolczyk nadał Janowi Pasternakowi prawo do kuźnicy nad Kostrzewską Wodą, a ok. 1400 r. powstała druga huta w Kuźnicy Starej.",
+    "kat": "gospodarka",
+    "src": "https://gminaprzystajn.pl/55/historia-gminy-przystajn.html",
+    "zr": "www"
+   },
+   {
+    "ic": "users",
+    "t": "3174 mieszkańców w 1867 r.",
+    "o": "W 1867 r. gmina Przystajń miała 59,2 km² i 3174 mieszkańców.",
+    "kat": "historia",
+    "src": "https://gminaprzystajn.pl/54/historia-gminy-przystajn-artykul-z-klobuckpl.html",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Spółdzielnie ks. Stawickiego",
+    "o": "Na początku XX w. z inicjatywy ks. Leopolda Stawickiego powstały m.in. Kółko Rolnicze, kasa pożyczkowa, stowarzyszenie spożywców i straż ogniowa.",
+    "kat": "ludzie",
+    "src": "https://gminaprzystajn.pl/54/historia-gminy-przystajn-artykul-z-klobuckpl.html",
+    "zr": "www"
+   },
+   {
+    "ic": "student",
+    "t": "Nauczyciel „Warszyc”",
+    "o": "Stanisław Sojczyński „Warszyc”, twórca Konspiracyjnego Wojska Polskiego, w latach 1934–1939 uczył w szkole w Borze Zajacińskim.",
+    "kat": "ludzie",
+    "src": "https://gminaprzystajn.pl/54/historia-gminy-przystajn-artykul-z-klobuckpl.html",
+    "zr": "www"
    }
   ],
   "2410012": [
@@ -13613,6 +14013,38 @@
     "o": "W gminie Janów działa Park Miniatur Zamków Jurajskich „Jurajski Gród”.",
     "kat": "kultura",
     "src": "https://pl.wikipedia.org/wiki/Janów_(gmina_w_województwie_śląskim)#Turystyka"
+   },
+   {
+    "ic": "flag",
+    "t": "Bitwa janowska 1863",
+    "o": "6 lipca 1863 r. oddział kpt. Zygmunta Chmieleńskiego pokonał Rosjan w bitwie, która z Ponika przeniosła się do Janowa.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/janowczestochowski",
+    "zr": "fb"
+   },
+   {
+    "ic": "shield",
+    "t": "7. DP pod Janowem",
+    "o": "W Złotym Potoku spoczywają żołnierze 7. Dywizji Piechoty polegli w bitwie pod Janowem 3–4 września 1939 r.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/janowczestochowski",
+    "zr": "fb"
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Święto Pstrąga",
+    "o": "Złoty Potok organizuje Święto Pstrąga – w 2026 r. odbyła się już 28. edycja.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/janowczestochowski",
+    "zr": "fb"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Modelarze od 1988 r.",
+    "o": "Już w maju 1988 r. Złoty Potok gościł ogólnokrajowe mistrzostwa modeli pływających.",
+    "kat": "sport",
+    "src": "https://www.facebook.com/janowczestochowski",
+    "zr": "fb"
    }
   ],
   "2403082": [
@@ -14083,6 +14515,30 @@
     "o": "Do 31 grudnia 2016 r. wieś nazywała się Nowe Bojszowy, a od 2017 r. Bojszowy Nowe. W latach 1954–1972 była siedzibą gromady.",
     "kat": "historia",
     "src": "https://pl.wikipedia.org/wiki/Bojszowy_Nowe"
+   },
+   {
+    "ic": "scroll",
+    "t": "Rekonstrukcja dokumentu z 1368 r.",
+    "o": "Najstarszy dokument o Bojszowach z archiwum pszczyńskiego zrekonstruowano w 2025 r.; można go oglądać w Gminnej Bibliotece Publicznej w Bojszowach.",
+    "kat": "historia",
+    "src": "https://bojszowy.pl/pl/236/0/informacje-o-gminie.html",
+    "zr": "www"
+   },
+   {
+    "ic": "horse",
+    "t": "Kusznik na dobrym koniu",
+    "o": "W akcie z 1368 r. książę Jan opawsko-raciborski zastrzegł, że nowi właściciele Bojszów mają w razie potrzeby wystawiać mu jednego kusznika na dobrym koniu.",
+    "kat": "historia",
+    "src": "https://bojszowy.pl/pl/236/0/informacje-o-gminie.html",
+    "zr": "www"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Westerny Józefa Kłyka",
+    "o": "Honorowy obywatel gminy, pochodzący z Bojszów reżyser Józef Kłyk, nakręcił filmową trylogię o Ślązakach, którzy za chlebem wyjechali do Teksasu.",
+    "kat": "ludzie",
+    "src": "https://bojszowy.pl/pl/381/0/honorowi-obywatele-gminy.html",
+    "zr": "www"
    }
   ],
   "2404022": [
@@ -14562,6 +15018,38 @@
      "c": "Kościół św. Katarzyny Dziewicy i Męczennicy w Pawonkowie",
      "w": 1
     }
+   },
+   {
+    "ic": "flame",
+    "t": "Spalony przez husytów",
+    "o": "Pawonków wzmiankowano w 1305 r., a w 1430 r. został ograbiony i spalony podczas najazdu husytów.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/gminapawonkow",
+    "zr": "fb"
+   },
+   {
+    "ic": "church",
+    "t": "Na mszę z przepustką",
+    "o": "Kościół św. Katarzyny w Pawonkowie zbudowano w latach 1806–1809; po podziale Górnego Śląska część parafian potrzebowała przepustek, by dojść na nabożeństwo.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/gminapawonkow",
+    "zr": "fb"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Szkoła na 200 uczniów",
+    "o": "Ok. 1650 r. w pawonkowskiej szkole parafialnej uczyło dwóch nauczycieli ok. 200 uczniów; do 1873 r. lekcje szły po polsku i niemiecku.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/gminapawonkow",
+    "zr": "fb"
+   },
+   {
+    "ic": "book-open",
+    "t": "Legenda o Pawonku",
+    "o": "Według ludowego podania nazwa wsi pochodzi od odważnego Pawonka, który miał żyć w okolicznych lasach.",
+    "kat": "legenda",
+    "src": "https://www.facebook.com/gminapawonkow",
+    "zr": "fb"
    }
   ],
   "2412032": [
@@ -15198,6 +15686,38 @@
     "o": "W 1552 roku nastąpiła lustracja, według której Zawada posiadała 4,5 łana ziemi (1 łan = 17 ha) i 11 kmieci, karczmę i młyn wodny na prawie wieczysto czynszowym.",
     "src": "https://pl.wikipedia.org/wiki/Zawada_(gmina_K%C5%82omnice)",
     "auto": 1
+   },
+   {
+    "ic": "clock-counter-clockwise",
+    "t": "Bomby 2 września 1939",
+    "o": "Już drugiego dnia II wojny światowej, 2 września 1939 r., niemieckie lotnictwo zbombardowało Kłomnice; ofiary upamiętnia się co roku na cmentarzu parafialnym.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/GminaKlomnice",
+    "zr": "fb"
+   },
+   {
+    "ic": "flag",
+    "t": "Weterani Powstania Styczniowego",
+    "o": "Na kłomnickim cmentarzu są groby powstańców poległych w 1863 r. oraz mogiła weteranów Franciszka Chrzanowskiego i Bronisława Szwejcera.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/GminaKlomnice",
+    "zr": "fb"
+   },
+   {
+    "ic": "soccer-ball",
+    "t": "Klub z inicjatywy „Wici”",
+    "o": "Klub piłkarski w Kłomnicach założono wiosną 1947 r. z inicjatywy Organizacji Młodzieżowej „Wici”; dziś działa jako GLKS Pogoń 1947 Kłomnice.",
+    "kat": "sport",
+    "src": "https://www.klomnice.pl/serwisy-tematyczne/sport/artykuly-sportowe/939-historia-klubu-glks-klomnice",
+    "zr": "www"
+   },
+   {
+    "ic": "leaf",
+    "t": "Wojewódzkie Święto Miodu",
+    "o": "Kłomnice gościły IV Wojewódzkie Święto Miodu – imprezę poświęconą pszczelarstwu i lokalnej tradycji.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/GminaKlomnice",
+    "zr": "fb"
    }
   ],
   "2415062": [
@@ -16662,6 +17182,86 @@
     "o": "W latach 1977–1982 gminę Miedźna włączono do gminy Brzeszcze. Ta nowa gmina przecięła historyczną granicę Śląska i Małopolski i nie przetrwała: od 1.10.1982 Miedźna jest znów samodzielna.",
     "kat": "historia",
     "src": "https://pl.wikipedia.org/wiki/Miedźna_(gmina)#Historia"
+   },
+   {
+    "ic": "music-notes",
+    "t": "„Jak Cie widzóm, tak Cie piszóm”",
+    "o": "Gmina organizuje Festiwal Folklorystyczny pod tym hasłem, połączony z Paradą Ludowego Stroju Śląskiego oraz festiwalem dzieci i młodzieży.",
+    "kat": "kultura",
+    "src": "https://www.miedzna.pl/ogolne-informacje-o-gminie/",
+    "zr": "www"
+   },
+   {
+    "ic": "tree",
+    "t": "Kawał Puszczy Pszczyńskiej",
+    "o": "Na terenie gminy leży prawie 900 ha dawnych Lasów Książęcych Puszczy Pszczyńskiej, a wiek tutejszego starodrzewu szacuje się na 150–500 lat.",
+    "kat": "natura",
+    "src": "https://www.miedzna.pl/ogolne-informacje-o-gminie/",
+    "zr": "www"
+   },
+   {
+    "ic": "park",
+    "t": "150 drzew pomnikowych",
+    "o": "Park wiejski w Górze ma zróżnicowany drzewostan, w którym rośnie około 150 drzew o wymiarach pomnikowych.",
+    "kat": "natura",
+    "src": "https://www.miedzna.pl/ogolne-informacje-o-gminie/",
+    "zr": "www"
+   },
+   {
+    "ic": "bicycle",
+    "t": "Na trasie do Wiednia",
+    "o": "Przez gminę biegną trzy szlaki rowerowe, w tym międzynarodowa trasa Greenways Kraków – Morawy – Wiedeń i Wiślana Trasa Rowerowa.",
+    "kat": "transport",
+    "src": "https://www.miedzna.pl/ogolne-informacje-o-gminie/",
+    "zr": "www"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Liceum na wsi",
+    "o": "Liceum Ogólnokształcące im. prof. Zbigniewa Religi w Gilowicach działa od września 1994 r. i jest jedną z 3 szkół średnich w Polsce położonych na wsi.",
+    "kat": "kultura",
+    "src": "https://www.miedzna.pl/solectwa-w-gminie/",
+    "zr": "www"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Od gila?",
+    "o": "Według ludowej etymologii, popularyzowanej przez przedwojennego kierownika szkoły w Górze Erwina Haffmanna, nazwa Gilowic pochodzi od ptaka gila.",
+    "kat": "legenda",
+    "src": "https://www.miedzna.pl/solectwa-w-gminie/",
+    "zr": "www"
+   },
+   {
+    "ic": "mountains",
+    "t": "Góra bez góry",
+    "o": "W Górze próżno szukać góry – na równinach nazywano tak każde wzniesienie, a część mieszkańców wiąże nazwę z niewielkim pagórkiem pod parafialnym kościółkiem.",
+    "kat": "legenda",
+    "src": "https://www.miedzna.pl/solectwa-w-gminie/",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół św. Barbary",
+    "o": "Drewniany kościół w Górze pochodzi prawdopodobnie z końca XV w. (fundacja Brodeckich); w latach 1598–1638 odprawiano w nim nabożeństwa protestanckie.",
+    "kat": "zabytki",
+    "src": "https://www.miedzna.pl/2021/05/04/kosciol-sw-barbary-w-gorze/",
+    "zr": "www"
+   },
+   {
+    "ic": "users",
+    "t": "Otylia Czerny",
+    "o": "Honorowa Obywatelka Gminy Miedźna (zm. 2016 w wieku 95 lat) od 1947 r. kierowała śląskim oddziałem Towarzystwa Kultury Teatralnej i krzewiła teatr ludowy.",
+    "kat": "ludzie",
+    "src": "https://www.miedzna.pl/2016/10/12/zmarla-pani-otylia-czerny-honorowa-obywatelka-gminy-miedzna/",
+    "zr": "www"
+   },
+   {
+    "ic": "flag",
+    "t": "Partner Zbaraż",
+    "o": "Miastem partnerskim gminy Miedźna jest ukraiński Zbaraż, któremu w 2022 r. mieszkańcy przekazywali dary po wybuchu wojny.",
+    "kat": "kultura",
+    "src": "https://www.miedzna.pl/2022/02/28/analizujemy-potrzeby-naszego-miasta-partnerskiego/",
+    "zr": "www"
    }
   ],
   "2416042": [
@@ -18140,6 +18740,54 @@
     "o": "W 1936 roku ze względu na polskie pochodzenie nazistowska administracja III Rzeszy zmieniła zgermanizowaną nazwę na nową, całkowicie niemiecką – Schönrode Pierwsze wzmianki o wsi pochodzą z 1299 roku.",
     "src": "https://pl.wikipedia.org/wiki/Sieroty",
     "auto": 1
+   },
+   {
+    "ic": "shovel",
+    "t": "Cmentarzysko halsztackie w Świbiu",
+    "o": "Na cmentarzysku z okresu halsztackiego w Świbiu odkryto wiele znalezisk świadczących o wysokiej stopie życiowej ówczesnej społeczności kultury łużyckiej.",
+    "kat": "historia",
+    "src": "https://wielowies.pl/64/historia-gminy.html",
+    "zr": "www"
+   },
+   {
+    "ic": "coins",
+    "t": "Szlak bursztynowy",
+    "o": "Liczne przedmioty z Imperium Rzymskiego znalezione na terenie gminy wskazują, że mógł tędy biec szlak bursztynowy lub jego odnoga.",
+    "kat": "historia",
+    "src": "https://wielowies.pl/64/historia-gminy.html",
+    "zr": "www"
+   },
+   {
+    "ic": "users",
+    "t": "Korzenie Edyty Stein",
+    "o": "W Wielowsi osiedlił się pradziadek św. Edyty Stein; tu założył rodzinę jej dziadek Samuel i stąd pochodził jej ojciec Siegfried.",
+    "kat": "ludzie",
+    "src": "https://wielowies.pl/64/historia-gminy.html",
+    "zr": "www"
+   },
+   {
+    "ic": "users",
+    "t": "Bracia Gratzowie w Ameryce",
+    "o": "Pochodzący z Wielowsi Barnard i Michael Gratzowie zrobili karierę biznesową na Nowej Ziemi w czasach narodzin Stanów Zjednoczonych.",
+    "kat": "ludzie",
+    "src": "https://wielowies.pl/64/historia-gminy.html",
+    "zr": "www"
+   },
+   {
+    "ic": "book-open",
+    "t": "Kronika Langendorf",
+    "o": "Szkolną i gminną kronikę parafii Wielowieś z lat 1868–1941 (Langendorf) wydano z przekładem w 2023 r.; prezentacja odbyła się 5 listopada 2023 r.",
+    "kat": "kultura",
+    "src": "https://wielowies.pl/64/historia-gminy.html",
+    "zr": "www"
+   },
+   {
+    "ic": "palette",
+    "t": "Gotycki obraz z XV w.",
+    "o": "Centralnym obrazem dawnego tryptyku w wielowiejskim kościele było „Zaśnięcie Najświętszej Maryi Panny” z początku XV w. – arcydzieło malarstwa gotyckiego.",
+    "kat": "zabytki",
+    "src": "https://wielowies.pl/64/historia-gminy.html",
+    "zr": "www"
    }
   ],
   "2463011": [
@@ -18627,6 +19275,62 @@
     "o": "Pośrodku polskiej strony znajduje się wzniesienie – Śrubity Groń (1032 m). Polska część hali przylega do rezerwatu Śrubita i brak na niej szałasów. Natomiast w dolnych partiach słowackiej części hali było kilka szałasów.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP91T4",
     "auto": 2
+   },
+   {
+    "ic": "music-notes",
+    "t": "Szymanowski w pałacu",
+    "o": "Za księcia Władysława Lubomirskiego (1894–1914) pałac w Rajczy gościł twórców Młodej Polski, m.in. Karola Szymanowskiego i Grzegorza Fitelberga.",
+    "kat": "kultura",
+    "src": "https://rajcza.pl/zespol-palacowo-parkowy/",
+    "zr": "www"
+   },
+   {
+    "ic": "music-notes",
+    "t": "Koncerty Paderewskiego i Rubinsteina",
+    "o": "Arcyksiążę Stefan Karol Habsburg, który kupił pałac w 1914 r., organizował w nim koncerty takich sław jak Paderewski, Różycki czy Rubinstein.",
+    "kat": "kultura",
+    "src": "https://rajcza.pl/zespol-palacowo-parkowy/",
+    "zr": "www"
+   },
+   {
+    "ic": "hospital",
+    "t": "Szpital dla gruźlików",
+    "o": "W 1918 r. pałac z parkiem przekazano na szpital wojskowy Czerwonego Krzyża dla chorych na gruźlicę, a w 1954 r. powstało tu Państwowe Sanatorium Przeciwgruźlicze.",
+    "kat": "historia",
+    "src": "https://rajcza.pl/zespol-palacowo-parkowy/",
+    "zr": "www"
+   },
+   {
+    "ic": "shield-check",
+    "t": "Zabytek od 1988 r.",
+    "o": "Zespół pałacowo-parkowy w Rajczy wpisano do rejestru zabytków w 1988 r.; podczas II wojny mieścił się w nim sztab Wehrmachtu.",
+    "kat": "zabytki",
+    "src": "https://rajcza.pl/zespol-palacowo-parkowy/",
+    "zr": "www"
+   },
+   {
+    "ic": "bell",
+    "t": "Dzwonnica na burze",
+    "o": "Drewniana dzwonnica w Soli z 1837 r. służyła dawniej do „rozpędzania” chmur burzowych i ostrzegania przed klęskami żywiołowymi.",
+    "kat": "zabytki",
+    "src": "https://rajcza.pl/zabytkowa-dzwonnica-w-soli/",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Parafia z 1844 r.",
+    "o": "Parafię w Rajczy erygowano w 1844 r., a cmentarz parafialny założono w połowie XIX w. między kościołem a Sołą.",
+    "kat": "historia",
+    "src": "https://rajcza.pl/turystyka/",
+    "zr": "www"
+   },
+   {
+    "ic": "binoculars",
+    "t": "Wieże na Wielkiej Raczy i Rachowcu",
+    "o": "Gmina Rajcza ma wieże widokowe na Wielkiej Raczy i Rachowcu, które w polsko-słowackim projekcie mają dostać lunety i kamery 360 stopni.",
+    "kat": "natura",
+    "src": "https://rajcza.pl/horyzonty-bez-granic-w-poszukiwaniu-kultury-i-wrazen/",
+    "zr": "www"
    }
   ],
   "2402093": [
@@ -19007,6 +19711,78 @@
     "o": "W 1370 Ludwik Węgierski król Polski i Węgier nadał Krzepice oraz inne pograniczne grody jako lenno swemu siostrzeńcowi Władysławowi Opolczykowi.",
     "src": "https://pl.wikipedia.org/wiki/Krzepice",
     "auto": 1
+   },
+   {
+    "ic": "scroll",
+    "t": "Przywilej dla Częstochowy",
+    "o": "24 sierpnia 1356 r. Kazimierz Wielki wystawił w Krzepicach przywilej lokacyjny na prawie niemieckim m.in. dla wsi Częstochowa – to najstarsza wzmianka o Krzepicach.",
+    "kat": "historia",
+    "src": "https://krzepice.pl/67/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "storefront",
+    "t": "Czwartkowe targi od wieków",
+    "o": "Targi czwartkowe potwierdził w 1450 r. Kazimierz Jagiellończyk jako „dawno istniejące”; handlowano na Rynku Wielkim, Małym i Solnym, a dziś targ odbywa się przy ul. Targowej.",
+    "kat": "gospodarka",
+    "src": "https://krzepice.pl/67/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "flame",
+    "t": "Miasto pożarów",
+    "o": "Krzepice, zabudowane niemal wyłącznie drewnem, płonęły w latach 1450, 1527, 1656, 1867, 1881, 1903, 1904 i 1906.",
+    "kat": "historia",
+    "src": "https://krzepice.pl/67/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "park",
+    "t": "Rynek zamieniony w park",
+    "o": "Średniowieczny Rynek Wielki, od którego odchodzi 6 ulic, w latach 50. XX w. przekształcono w park, niszcząc jego zabytkowy charakter.",
+    "kat": "zabytki",
+    "src": "https://krzepice.pl/67/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "waves",
+    "t": "Powódź 1997",
+    "o": "W nocy z 8 na 9 lipca 1997 r. wezbrana Liswarta zerwała betonowy most za zamkiem i zalała okolicę.",
+    "kat": "natura",
+    "src": "https://krzepice.pl/67/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "bank",
+    "t": "Kasa Stefczyka z 1912 r.",
+    "o": "Od 1912 r. w Krzepicach działała „Kasa Spółdzielcza Stefczyka”, a od 1928 r. Bank Ludowy; w 1909 r. pracowały tu m.in. młyn wodny, tartak parowy, niciarnia i fabryka wody sodowej.",
+    "kat": "gospodarka",
+    "src": "https://krzepice.pl/67/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Władysław Opolczyk na zamku",
+    "o": "W 1378 r. na krzepickim zamku rezydował wielkorządca kraju książę Władysław Opolczyk, a później często zatrzymywał się tu Władysław Jagiełło.",
+    "kat": "historia",
+    "src": "https://krzepice.pl/67/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "cross",
+    "t": "Wrzesień 1939",
+    "o": "1 września 1939 r. o 5 rano wojska niemieckie wkroczyły do Krzepic; w pierwszych dniach wojny zginęło 120 osób.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/gminakrzepicetv",
+    "zr": "fb"
+   },
+   {
+    "ic": "books",
+    "t": "Izba Muzealna Kazimierza Wielkiego",
+    "o": "Podczas Krzepickich Dni Jakubowych otwarto Izbę Muzealną imienia Kazimierza Wielkiego, założyciela miasta.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/gminakrzepicetv",
+    "zr": "fb"
    }
   ],
   "2407042": [
@@ -19211,6 +19987,38 @@
      "c": "Łysiec",
      "w": 1
     }
+   },
+   {
+    "ic": "house",
+    "t": "127 mieszkańców w 1790 r.",
+    "o": "W 1790 r. Starcza miała 127 mieszkańców i 24 domy; na przełomie XIX i XX w. – już 575 osób w 82 budynkach.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/profile.php?id=61595102233939",
+    "zr": "fb"
+   },
+   {
+    "ic": "book-open",
+    "t": "Nazwa od pnia",
+    "o": "Nazwę Starczy wywodzi się od dawnego słowa „starczek” – niewielki pień drzewa; w dokumentach występowała też jako Starczań czy Storca.",
+    "kat": "legenda",
+    "src": "https://www.facebook.com/profile.php?id=61595102233939",
+    "zr": "fb"
+   },
+   {
+    "ic": "church",
+    "t": "Wieś dwóch kościołów",
+    "o": "W Starczy stoją dwa kościoły różnych wyznań: mariawicki z lat 1907–1908 i rzymskokatolicki z lat 1928–1934.",
+    "kat": "zabytki",
+    "src": "https://www.facebook.com/profile.php?id=61595102233939",
+    "zr": "fb"
+   },
+   {
+    "ic": "hammer",
+    "t": "Początek w kuźnicy z 1563 r.",
+    "o": "Początki Starczy wiążą się z kuźnicą żelaza Własna założoną w 1563 r.; do 1793 r. wieś należała do dóbr królewskich.",
+    "kat": "gospodarka",
+    "src": "https://www.facebook.com/profile.php?id=61595102233939",
+    "zr": "fb"
    }
   ],
   "2470011": [
@@ -20613,6 +21421,46 @@
     "o": "Dziesięć lat później, 22 października 1658 r. biskup krakowski Mikołaj Oborski dekretem uznał obraz za cudowny i polecił szerzenie jego kultu.",
     "src": "https://gilowice.pl/nasza-gmina/parafie/rychwald-sanktuarium-matki-boskiej-rychwaldzkiej",
     "auto": 1
+   },
+   {
+    "ic": "users",
+    "t": "Stanisław Sitarz (1387)",
+    "o": "Pierwszym znanym z nazwiska mieszkańcem Gilowic był Stanisław Sitarz, który w 1387 r. przeniósł się do podkrakowskiego Kazimierza i wpisał do rejestru jego obywateli.",
+    "kat": "ludzie",
+    "src": "https://gilowice.pl/nasza-gmina/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół sprzed 1509 r.",
+    "o": "Dawna gilowicka świątynia powstała w latach 1508–1509; z jej rozbiórki zbudowano kaplicę Serca Pana Jezusa w Rychwałdzie, co potwierdziły badania.",
+    "kat": "zabytki",
+    "src": "https://gilowice.pl/nasza-gmina/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Chrzcielnica z herbem Korczak",
+    "o": "Gilowice kupił ród Komorowskich herbu Korczak – ich herb widnieje na gilowickiej chrzcielnicy datowanej na 1467 r.",
+    "kat": "zabytki",
+    "src": "https://gilowice.pl/nasza-gmina/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "coins",
+    "t": "Podatek od bydła (1537)",
+    "o": "Z 1537 r. zachował się rejestr podatku rogowego, pobieranego w Gilowicach od posiadanego bydła.",
+    "kat": "historia",
+    "src": "https://gilowice.pl/nasza-gmina/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Trzy korony w herbie",
+    "o": "Herb gminy łączy znaki dawnych gromad: trzy złote korony z pieczęci Gilowic (być może nawiązujące do herbu Galicji) oraz krzyż i drzewo z pieczęci Rychwałdu.",
+    "kat": "kultura",
+    "src": "https://gilowice.pl/nasza-gmina/herb-gminy",
+    "zr": "www"
    }
   ],
   "2415031": [
@@ -21078,6 +21926,54 @@
     "o": "W Ornontowicach działa klub sportowy Gwarek Ornontowice.",
     "kat": "sport",
     "src": "https://pl.wikipedia.org/wiki/Ornontowice_(gmina)#Sport"
+   },
+   {
+    "ic": "cross",
+    "t": "Patron z Watykanu",
+    "o": "29 września 2012 r. abp Wiktor Skworc ogłosił św. Michała Archanioła patronem Ornontowic, po zatwierdzeniu wyboru przez watykańską Kongregację ds. Kultu Bożego; parafia pod tym wezwaniem istnieje tu od niemal 800 lat.",
+    "kat": "historia",
+    "src": "https://ornontowice.pl/2017/09/5-rocznica-ustanowienia-sw-michala-archaniola-patronem-miejscowosci-i-gminy-ornontowice/",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Orzeł i archanioł w herbie",
+    "o": "Herb przyjęty 25 maja 2011 r. łączy na błękitnym polu pół złotego orła górnośląskiego i białą postać św. Michała Archanioła z mieczem i wagą.",
+    "kat": "historia",
+    "src": "https://ornontowice.pl/gmina/symbole/herb-i-flaga-gminy/",
+    "zr": "www"
+   },
+   {
+    "ic": "leaf",
+    "t": "Zielone 15 km²",
+    "o": "Gmina zajmuje ok. 15 km² i ma ok. 6 tys. mieszkańców, a większość jej powierzchni stanowią tereny zielone.",
+    "kat": "natura",
+    "src": "https://ornontowice.pl/gmina/informacje-o-gminie/",
+    "zr": "www"
+   },
+   {
+    "ic": "bicycle",
+    "t": "Niebieska pętla rowerowa",
+    "o": "Przez Ornontowice biegnie sieć prawie 250 km tras rowerowych powiatu mikołowskiego; w samej gminie rowerzyści mają pięć punktów postojowych z altanami.",
+    "kat": "sport",
+    "src": "https://ornontowice.pl/gmina/informacje-o-gminie/",
+    "zr": "www"
+   },
+   {
+    "ic": "music-notes",
+    "t": "Śląski Tabor",
+    "o": "W lipcu 2018 r. (18–22 lipca) ARTeria CKiP gościła Śląski Tabor – warsztaty muzyki, tańca i rękodzieła z tradycji Górnego Śląska, m.in. nauka tańca gołombek.",
+    "kat": "kultura",
+    "src": "https://ornontowice.pl/2018/06/slaski-tabor-w-ornontowicach/",
+    "zr": "www"
+   },
+   {
+    "ic": "music-notes",
+    "t": "Gala moniuszkowska w amfiteatrze",
+    "o": "8 czerwca 2019 r. Amfiteatr Parkowy w Ornontowicach gościł koncert galowy Trojoka Śląskiego z wręczeniem Międzynarodowych Nagród Prezydenta Katowic im. Stanisława Moniuszki.",
+    "kat": "kultura",
+    "src": "https://ornontowice.pl/2019/05/trojok-slaski-8-czerwca/",
+    "zr": "www"
    }
   ],
   "2416011": [
@@ -21950,6 +22846,46 @@
     "o": "W 1973 r. w Waleńczowie (gmina Opatów) powstała Zasadnicza Szkoła Rolnicza z połączenia szkół w Złochowicach i Opatowie.",
     "kat": "kultura",
     "src": "https://pl.wikipedia.org/wiki/Waleńczów"
+   },
+   {
+    "ic": "coins",
+    "t": "Skarb złochowicki",
+    "o": "W 1938 r. w Złochowicach znaleziono wczesnośredniowieczne gliniane naczynie wypełnione srebrnymi kosztownościami, głównie monetami.",
+    "kat": "historia",
+    "src": "https://opatow.gmina.pl/z-kart-historii.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Osada opata",
+    "o": "Nazwa Opatów powstała na przełomie XII i XIII w. i najpewniej oznaczała osadę należącą do opata, czyli własność klasztorną.",
+    "kat": "historia",
+    "src": "https://opatow.gmina.pl/z-kart-historii.html",
+    "zr": "www"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Zwierzyniec trzy razy",
+    "o": "Wieś Zwierzyniec miała być pierwotnie rezerwatem zwierząt zamku w Krzepicach; w XX w. powstały z niej trzy osobne Zwierzyńce: Pierwszy, Drugi i Trzeci.",
+    "kat": "historia",
+    "src": "https://opatow.gmina.pl/z-kart-historii.html",
+    "zr": "www"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Waleczny i Zoch",
+    "o": "Waleńczów, znany od 1. połowy XIII w., wziął nazwę prawdopodobnie od władcy zwanego „Waleczny”, a późniejsze Złochowice – od słowiańskiego imienia Zoch.",
+    "kat": "legenda",
+    "src": "https://opatow.gmina.pl/z-kart-historii.html",
+    "zr": "www"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Iwanowice podzielone dopiero w XX w.",
+    "o": "Jeszcze w XVI–XVIII w. Iwanowice traktowano jako jedną, dużą wieś starostwa krzepickiego; podział na Małe i Duże nastąpił dopiero w XX w.",
+    "kat": "historia",
+    "src": "https://opatow.gmina.pl/z-kart-historii.html",
+    "zr": "www"
    }
   ],
   "2417062": [
@@ -22666,6 +23602,14 @@
     "o": "W dokumencie wystawionym 27 grudnia 1383 r. w Oleśnie przez Władysława Opolczyka istnieje wzmianka, że wsie Wręczyca, Grodzisko i Szarlejka należały do zamku krzepickiego i stanowiły jego uposażenie.",
     "src": "https://pl.wikipedia.org/wiki/Grodzisko_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
     "auto": 1
+   },
+   {
+    "ic": "church",
+    "t": "Kościół w Truskolasach",
+    "o": "Drewniany kościół św. Mikołaja w Truskolasach wzniesiono w latach 1736–1737; ma sześć późnobarokowych ołtarzy i obraz Matki Bożej Truskolaskiej, a leży na Szlaku Architektury Drewnianej.",
+    "kat": "zabytki",
+    "src": "https://www.facebook.com/profile.php?id=61594479415325",
+    "zr": "fb"
    }
   ],
   "2410053": [
@@ -23138,6 +24082,46 @@
     "o": "Pierwszym proboszczem, powstałej po 1789 roku parafii w Cięcinie został ks. Marceli Stupecki.",
     "src": "https://pl.wikipedia.org/wiki/Ci%C4%99cina",
     "auto": 1
+   },
+   {
+    "ic": "train",
+    "t": "Kolej z 1885 r.",
+    "o": "W 1885 r. uruchomiono kolej Zwardoń–Żywiec, a przy hucie w Węgierskiej Górce powstała stacja ułatwiająca dowóz rudy i węgla.",
+    "kat": "transport",
+    "src": "https://wegierska-gorka.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Szkoła odlewnicza",
+    "o": "W 1962 r. powstała tu zawodowa szkoła odlewnicza kształcąca kadry dla Odlewni Żeliwa, a później technikum odlewnicze.",
+    "kat": "gospodarka",
+    "src": "https://wegierska-gorka.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "buildings",
+    "t": "Osiedle przy odlewni",
+    "o": "Węgierska Górka stała się osobną gromadą dopiero w 1954 r. z osiedla przy Odlewni Żeliwa i części Cięciny; w 1973 r. została siedzibą gminy czterech wsi.",
+    "kat": "historia",
+    "src": "https://wegierska-gorka.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Partnerzy z Węgier",
+    "o": "W sierpniu 1999 r. gmina podpisała umowę o współpracy z węgierskimi miastami Pákozd i Lengyeltóti; współpracuje też m.in. ze Starą Pazovą, Grazem i Diedenbergen.",
+    "kat": "kultura",
+    "src": "https://wegierska-gorka.pl/miasta-partnerskie",
+    "zr": "www"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Szlak Schronów Bojowych",
+    "o": "Po schronach z 1939 r. prowadzi Szlak Schronów Bojowych; co roku we wrześniu przy schronie „Wędrowiec” odbywa się rekonstrukcja walk.",
+    "kat": "historia",
+    "src": "https://wegierska-gorka.pl/item/8156-weekend-z-historia-rekonstrukcja-walk-z-wrzesnia-1939-roku",
+    "zr": "www"
    }
   ],
   "2409053": [
@@ -23318,6 +24302,30 @@
     "o": "Jednakże już w 1487 roku Kobylańscy scedowali swoje prawa do tych dóbr za karczmę z młynem wraz z 4 łanami w Jawiszowicach oraz 3000 grzywien, na rzecz swojego szwagra Piotra Myszkowskiego herbu Jastrzębiec.",
     "src": "https://pl.wikipedia.org/wiki/Jaworznik_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
     "auto": 1
+   },
+   {
+    "ic": "hammer",
+    "t": "Cztery kopalnie rudy",
+    "o": "Na Szlaku Tradycji w Żarkach stanęła figurka górnika na rudzie żelaza z tablicą o czterech kopalniach Żarki I–IV w okolicach Ostrowa, Przybynowa i Wysokiej Lelowskiej.",
+    "kat": "gospodarka",
+    "src": "https://www.umigzarki.pl/aktualnosci/11090",
+    "zr": "www"
+   },
+   {
+    "ic": "synagogue",
+    "t": "Szlak Kultury Żydowskiej",
+    "o": "Szlak Kultury Żydowskiej w Żarkach wytyczono dzięki wojewódzkiemu konkursowi z 2005 r.; oznaczono go tablicami w siedmiu miejscach, po polsku i angielsku.",
+    "kat": "kultura",
+    "src": "https://www.umigzarki.pl/kategorie/szlak-kultury-zydowskiej-w-zarkach",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Oznakowane sanktuaria",
+    "o": "W 2006 r. miejski ośrodek kultury oznaczył w ramach wojewódzkiego konkursu krajoznawczego sanktuaria, kościoły i kościółki gminy Żarki jako atrakcje turystyczne.",
+    "kat": "kultura",
+    "src": "https://www.umigzarki.pl/kategorie/sanktuaria-koscioly-kosciolki-oznaczenie",
+    "zr": "www"
    }
   ],
   "2407083": [
@@ -23973,6 +24981,30 @@
     "o": "Huta Stara A została zakupiona przez osadników z Moraw w 1819 od księcia Bleszyńskiego Jana Trepki.",
     "src": "https://pl.wikipedia.org/wiki/Huta_Stara_A",
     "auto": 1
+   },
+   {
+    "ic": "cross",
+    "t": "Zbrodnia na plebanii 1950",
+    "o": "W nocy z 2 na 3 kwietnia 1950 r. na plebanii w Poczesnej uduszono proboszcza ks. Boguchwała Tuorę i czworo jego współpracowników.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/strona.poczesna",
+    "zr": "fb"
+   },
+   {
+    "ic": "users",
+    "t": "Proboszcz z górniczej rodziny",
+    "o": "Ks. Boguchwał Tuora urodził się 4 stycznia 1902 r. w Częstochowie w rodzinie górniczej – jego ojciec pracował w kopalni „Kazimierz”.",
+    "kat": "ludzie",
+    "src": "https://www.facebook.com/strona.poczesna",
+    "zr": "fb"
+   },
+   {
+    "ic": "music-notes",
+    "t": "Barbórka z orkiestrą od 1919",
+    "o": "Górnicy z kopalń „Bargły” maszerowali na barbórkową mszę do kościoła w Poczesnej, od 1919 r. w asyście orkiestry górniczej; świetlicę-barak ufundowali sami górnicy.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/strona.poczesna",
+    "zr": "fb"
    }
   ],
   "2401052": [
@@ -24244,6 +25276,62 @@
     "o": "W gminnej ewidencji zabytków gminy Świerklaniec ujęte są także wybrane obiekty małej architektury sakralnej, m.in. krzyż przydrożny z 1877 roku u zbiegu ulic Szkolnej i Lompy oraz kapliczka przydrożna z 1895 roku.",
     "src": "https://pl.wikipedia.org/wiki/Orzech_(wie%C5%9B)",
     "auto": 1
+   },
+   {
+    "ic": "house",
+    "t": "Kolonia Nowe Chechło",
+    "o": "Nowe Chechło założyli w 1776 r. Donnersmarckowie; nazwa pochodzi od staropolskich „chechłów”, czyli mokradeł.",
+    "kat": "historia",
+    "src": "https://swierklaniec.pl/solectwa.html",
+    "zr": "www"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Połączenie gmin 1929",
+    "o": "Mimo oporu mieszkańców i wieloletnich sporów sądowych 1 kwietnia 1929 r. połączono gminy Chechło Nowe, Stare Chechło i Świerklaniec.",
+    "kat": "historia",
+    "src": "https://swierklaniec.pl/solectwa.html",
+    "zr": "www"
+   },
+   {
+    "ic": "horse",
+    "t": "Konie wyścigowe z Nakła",
+    "o": "W drugiej połowie XIX w. Nakło Śląskie słynęło z hodowli koni wyścigowych pełnej krwi oraz pokazów i wyścigów konnych.",
+    "kat": "sport",
+    "src": "https://swierklaniec.pl/solectwa.html",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Neogotycki pałac Hugona",
+    "o": "Hrabia Hugo I Henckel von Donnersmarck, właściciel Nakła od 1845 r., w 1856 r. rozpoczął budowę neogotyckiego pałacu.",
+    "kat": "zabytki",
+    "src": "https://swierklaniec.pl/solectwa.html",
+    "zr": "www"
+   },
+   {
+    "ic": "ruler",
+    "t": "Osada na palach",
+    "o": "Nakło Śląskie wzmiankowano w 1372 r. jako drewniany gród otoczony fosą; nazwa oznacza osadę na palach, co sugeruje podmokły teren.",
+    "kat": "historia",
+    "src": "https://swierklaniec.pl/solectwa.html",
+    "zr": "www"
+   },
+   {
+    "ic": "hammer",
+    "t": "Ruda w Orzechu",
+    "o": "Księgi górnicze z lat 1541–1914 notują w Orzechu wydobycie rudy, płuczkę, odwadniarkę konną, topialnię i hutę.",
+    "kat": "gospodarka",
+    "src": "https://swierklaniec.pl/solectwa.html",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Donnersmarckowie 1629–1945",
+    "o": "Świerklaniec przekazano rodzinie Henckel von Donnersmarck w 1629 r. i pozostał w jej rękach aż do 1945 r.",
+    "kat": "historia",
+    "src": "https://swierklaniec.pl/solectwa.html",
+    "zr": "www"
    }
   ],
   "2406013": [
@@ -26340,6 +27428,86 @@
     "src": "https://www.pyskowice.pl/tablice-pamiatkowe/kosciol-sw-stanislawa.html",
     "auto": 1,
     "rw": 1
+   },
+   {
+    "ic": "crown",
+    "t": "Miasto w hołdzie 1327 r.",
+    "o": "W 1327 r. książę kozielski Władysław złożył hołd lenny Janowi Luksemburskiemu, wymieniając Pyskowice obok Koźla i Bytomia jako miasta swojego księstwa.",
+    "kat": "historia",
+    "src": "https://www.pyskowice.pl/prezentacja-gminy/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "buildings",
+    "t": "97 drewnianych domów",
+    "o": "Urbarz z 1532 r. notuje 34 domy w rynku i 63 przy uliczkach – drewniane, kryte słomą; miasto otaczał wał i fosa z wodą z Dramy, z bramami toszecką i tarnogórską.",
+    "kat": "historia",
+    "src": "https://www.pyskowice.pl/prezentacja-gminy/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "hammer",
+    "t": "Cechy i 500 mieszkańców",
+    "o": "Na początku XV w. działały tu cechy szewców, krawców, piekarzy, rzeźników i stolarzy, a miasto liczyło ok. 500 mieszkańców.",
+    "kat": "gospodarka",
+    "src": "https://www.pyskowice.pl/prezentacja-gminy/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Szwedzi w 1642 r.",
+    "o": "W latach 20. XVII w. Pyskowice plądrowały walczące wojska, a w 1642 r. miasto zdobyli Szwedzi.",
+    "kat": "historia",
+    "src": "https://www.pyskowice.pl/prezentacja-gminy/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Dwa piece na węgiel drzewny",
+    "o": "Na przełomie XVIII i XIX w. powstał tu przemysł metalurgiczny oparty na węglu drzewnym z dwoma piecami do wytopu surówki.",
+    "kat": "gospodarka",
+    "src": "https://www.pyskowice.pl/prezentacja-gminy/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "train",
+    "t": "Kolej Opole – Gliwice",
+    "o": "W 1879 r. przez Pyskowice poprowadzono linię kolejową z Opola do Gliwic, a w 1898 r. zbudowano stację rozrządową i osiedle kolejarzy.",
+    "kat": "transport",
+    "src": "https://www.pyskowice.pl/prezentacja-gminy/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "storefront",
+    "t": "Polkon i Inco",
+    "o": "W latach 60. XX w. otwarto filię Bytomskich Zakładów Odzieżowych „Polkon”, by dać pracę kobietom, a także Zakłady Aparatury Pomiarowej „Inco”.",
+    "kat": "gospodarka",
+    "src": "https://www.pyskowice.pl/prezentacja-gminy/historia.html",
+    "zr": "www"
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Dwie wieże w herbie",
+    "o": "Herb Pyskowic to dwie srebrne, boniowane wieże z krenelażem za srebrnym murem na czerwonym polu; zasady jego używania ustalono uchwałą z 25 czerwca 2008 r.",
+    "kat": "historia",
+    "src": "https://www.pyskowice.pl/prezentacja-gminy/herb.html",
+    "zr": "www"
+   },
+   {
+    "ic": "park",
+    "t": "149 ha zieleni",
+    "o": "Parki i lasy zajmują w Pyskowicach aż 149 ha, a krajobraz tworzą jezioro Dzierżno Małe i szeroka dolina Dramy.",
+    "kat": "natura",
+    "src": "https://www.pyskowice.pl/dla-turystow-czas-wolny/",
+    "zr": "www"
+   },
+   {
+    "ic": "buildings",
+    "t": "Neoromańskie liceum",
+    "o": "Liceum ogólnokształcące mieści się w neoromańskim budynku z 2. połowy XIX w.; zabytkiem techniki jest też ponadstuletni dworzec kolejowy.",
+    "kat": "zabytki",
+    "src": "https://www.pyskowice.pl/dla-turystow-czas-wolny/",
+    "zr": "www"
    }
   ],
   "2417102": [
@@ -26488,6 +27656,38 @@
     "o": "Z Bystrej (gmina Radziechowy-Wieprz) w Żywieckim Parku Krajobrazowym ruszają szlaki m.in. na Rysiankę, Słowiankę i Romankę.",
     "kat": "natura",
     "src": "https://pl.wikipedia.org/wiki/Bystra_(powiat_żywiecki)"
+   },
+   {
+    "ic": "church",
+    "t": "Drewniany kościół w Juszczynie",
+    "o": "W Juszczynie, wsi ciągnącej się wzdłuż potoku Juszczynka, stoi drewniany kościół z 1927 r.; stąd żółty szlak prowadzi m.in. na Romankę i Rysiankę.",
+    "kat": "zabytki",
+    "src": "https://www.radziechowy-wieprz.pl/strona/solectwa,151",
+    "zr": "www"
+   },
+   {
+    "ic": "mountains",
+    "t": "Z Radziechów na Baranią Górę",
+    "o": "Radziechowy, jedna z najstarszych wsi Żywiecczyzny z zabytkowym kościołem św. Marcina, są początkiem szlaku na Magurkę Radziechowską i dalej na Baranią Górę lub Skrzyczne.",
+    "kat": "natura",
+    "src": "https://www.radziechowy-wieprz.pl/strona/solectwa,151",
+    "zr": "www"
+   },
+   {
+    "ic": "waves",
+    "t": "Wędkowanie w Sole",
+    "o": "Wieprz leży wzdłuż prawego brzegu Soły, w której nurcie górskiej rzeki można wędkować.",
+    "kat": "natura",
+    "src": "https://www.radziechowy-wieprz.pl/strona/solectwa,151",
+    "zr": "www"
+   },
+   {
+    "ic": "map-pin",
+    "t": "U stóp Kiczory i Magury",
+    "o": "Brzuśnik leży u stóp Kiczory i Magury, a jego teren przecinają szlaki rowerowe z dobrymi widokami.",
+    "kat": "natura",
+    "src": "https://www.radziechowy-wieprz.pl/strona/solectwa,151",
+    "zr": "www"
    }
   ],
   "2403103": [
@@ -27351,6 +28551,46 @@
     "o": "W Bodziejowicach (gmina Irządze) urodził się w 1912 r. Józef Sygiet ps. Jan, działacz ludowy i dowódca oddziału partyzanckiego Batalionów Chłopskich.",
     "kat": "ludzie",
     "src": "https://pl.wikipedia.org/wiki/Józef_Sygiet"
+   },
+   {
+    "ic": "church",
+    "t": "Dekanat 25 parafii",
+    "o": "Irządze były dawniej siedzibą dekanatu obejmującego 25 parafii, m.in. Secemin, Potok, Kromołów i Mstów.",
+    "kat": "historia",
+    "src": "https://www.irzadze.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Świętopełkowie herbu Lis",
+    "o": "W XIV–XV w. ziemię irządzką zamieszkiwała szlachta z rodu Świętopełków herbu Lis, wspierająca Władysława Łokietka; z Irządz wywodził się wojewoda sieradzki Przybkon, uczestnik chrystianizacji Litwy za Jagiełły.",
+    "kat": "ludzie",
+    "src": "https://www.irzadze.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "scroll",
+    "t": "Spór o pole Poświętne (1400)",
+    "o": "5 maja 1400 r. na wiecu w Krakowie toczył się spór podkomorzego sieradzkiego Stefana z wdową po wojewodzie Przybkonie z Irządz o pole zwane Poświętne.",
+    "kat": "historia",
+    "src": "https://www.irzadze.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "drop",
+    "t": "Sadzawka dla plebana (1515)",
+    "o": "W 1515 r. Mikołaj Wierzbięta, dziedzic Wilkowa, zapisał plebanowi z Irządz brzeg rzeki Krztyni na sadzawkę.",
+    "kat": "historia",
+    "src": "https://www.irzadze.pl/kategorie/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "house",
+    "t": "Dwór w Zawadzie Pilickiej",
+    "o": "Zabytkowy zespół parkowo-dworski w Zawadzie Pilickiej ma dwór z XVIII wieku, w którym do 1995 r. mieściła się szkoła.",
+    "kat": "zabytki",
+    "src": "https://www.irzadze.pl/kategorie/zabytki",
+    "zr": "www"
    }
   ],
   "2473011": [
@@ -29928,6 +31168,38 @@
     "o": "Po upadłości Karola Henryka II Sobka w 1784, pałac znów przejęła korona cesarska i wystawiła na licytację.",
     "src": "https://pl.wikipedia.org/wiki/Pa%C5%82ac_w_Kosz%C4%99cinie",
     "auto": 1
+   },
+   {
+    "ic": "fork-knife",
+    "t": "Festiwal Śląskie Smaki",
+    "o": "W zespole pałacowo-parkowym w Koszęcinie odbywa się festiwal „Śląskie Smaki” z koncertem Zespołu „Śląsk” – 14 czerwca 2026 r. była to jego XX edycja.",
+    "kat": "kultura",
+    "src": "https://koszecin.pl/kalendarz-wydarzen/xx-slaskie-smaki.html",
+    "zr": "www"
+   },
+   {
+    "ic": "users-three",
+    "t": "Skat w Rusinowicach",
+    "o": "W Rusinowicach działa Klub Sportowy Skat, a gmina gości turnieje tej śląskiej gry karcianej, m.in. Grand Prix Opolskiego Związku Skata.",
+    "kat": "kultura",
+    "src": "https://koszecin.pl/kalendarz-wydarzen/turniej-skata.html",
+    "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Patroni Jan i Paweł",
+    "o": "Patronami Koszęcina są święci Jan i Paweł; 26 czerwca parafia idzie w procesji z kościoła NSPJ do kapliczki na Słupiskach.",
+    "kat": "kultura",
+    "src": "https://koszecin.pl/kalendarz-wydarzen/spotkanie-z-okazji-swieta-patronow-koszecina-swietych-jana-i-pawla.html",
+    "zr": "www"
+   },
+   {
+    "ic": "music-notes",
+    "t": "Jubileusz w Strzebiniu",
+    "o": "W 2026 r. Dom Kultury w Strzebiniu obchodził 50-lecie, a tamtejsza Orkiestra Dęta 20-lecie działalności.",
+    "kat": "kultura",
+    "src": "https://koszecin.pl/kalendarz-wydarzen/festyn-jubileuszowy-.html",
+    "zr": "www"
    }
   ],
   "2412022": [
@@ -30559,6 +31831,70 @@
     "o": "Pierwsza wzmianka o parafii św. Stanisława w Dankowie pochodzi z 1419, ale uważa się, że powstała ona już w XIII wieku.",
     "src": "https://pl.wikipedia.org/wiki/Dank%C3%B3w_(wojew%C3%B3dztwo_%C5%9Bl%C4%85skie)",
     "auto": 1
+   },
+   {
+    "ic": "calendar-dots",
+    "t": "Gmina od 6 grudnia 1972",
+    "o": "Obecną gminę Lipie utworzono uchwałą WRN w Katowicach z 6 grudnia 1972 r., łącząc miejscowości trzech dawnych gromad.",
+    "kat": "historia",
+    "src": "https://lipie.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "clock-counter-clockwise",
+    "t": "Ślady sprzed 10 tys. lat",
+    "o": "Najstarsze ślady człowieka w gminie liczą ok. 10 tys. lat, osady neolityczne ok. 5 tys. lat, a po epoce brązu i okresie II–V w. n.e. pozostały badane przez archeologów cmentarzyska.",
+    "kat": "historia",
+    "src": "https://lipie.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "coins",
+    "t": "Hinczka z Przemykowa",
+    "o": "W 1389 r. Lipie, Parzymiechy i Rębielice nabył Hinczka z Przemykowa, późniejszy podskarbi królewski, zaczątek klucza majątkowego obejmującego większość dzisiejszej gminy.",
+    "kat": "ludzie",
+    "src": "https://lipie.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "crown",
+    "t": "Jan Kazimierz w Dankowie",
+    "o": "W Dankowie dłużej przebywali król Jan Kazimierz i królowa Ludwika Maria.",
+    "kat": "historia",
+    "src": "https://lipie.pl/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Zimowisko 10 gatunków nietoperzy",
+    "o": "Jaskinia Szachownica z korytarzami o długości ponad 1000 m jest drugim w Polsce pod względem liczebności zimowiskiem nietoperzy, reprezentowanych przez 10 gatunków.",
+    "kat": "natura",
+    "src": "https://lipie.pl/ochrona-przyrody",
+    "zr": "www"
+   },
+   {
+    "ic": "waves",
+    "t": "Liswarta – 93 km",
+    "o": "Liswarta, wyznaczająca południową granicę gminy, płynie naturalnym, krętym korytem na długości 93 km od źródeł w gminie Woźniki.",
+    "kat": "natura",
+    "src": "https://lipie.pl/walory-przyrodnicze-0",
+    "zr": "www"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Rzeka na granicy dzielnic",
+    "o": "Od XI w. do rozbiorów Liswarta oddzielała ziemię wieluńską od krakowskiej, a do XIX w. także archidiecezję gnieźnieńską od biskupstwa krakowskiego.",
+    "kat": "historia",
+    "src": "https://lipie.pl/herb",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Habdank w herbie",
+    "o": "Żadna miejscowość gminy nie miała herbu, więc herb Lipia nawiązuje do Awdańca (Habdanka) Warszyckich, władających tymi ziemiami od schyłku XVI w. do lat 30. XVIII w.",
+    "kat": "kultura",
+    "src": "https://lipie.pl/herb",
+    "zr": "www"
    }
   ],
   "2410062": [
