@@ -11,7 +11,7 @@ window.OPOWIESCI_NOWE = function (ctx) {
   const p = t => `<p class="op-t">${t}</p>`, around = ([x, y], kx, ky) => [[x - kx / 68, y - ky / 111], [x + kx / 68, y + ky / 111]];
   const W = "pl.wikipedia.org", K = () => D("kolejne"), fo = async (k, n) => { const f = (await K())?.foto?.[k]; return f ? foto({ properties: { it: f[0], ia: f[1], il: f[2], n } }) : ""; };
   /* Krok ze zdjęciem i kilkoma punktami: f zdjęcie z kolejne.json, n podpis, x punkty [współrzędne, podpis, kolor, promień], at + km kadr (mapa: kadr mapy), orto: przełącznik zdjęcia lotniczego. */
-  const krok = (title, o) => ({ title, ...(o.orto ? { v0: "orto" } : {}), async draw(v) { const on = !!o.orto && v === "orto", k = on ? o.km : o.mapa || o.km * 4;
+  const krok = (title, o) => ({ title, k: o, ...(o.orto ? { v0: "orto" } : {}), async draw(v) { const on = !!o.orto && v === "orto", k = on ? o.km : o.mapa || o.km * 4;
     return { feats: (o.x || []).map(([c, l, q = "#c2255c", r = 7]) => pt(c, { c: q, r: on ? 0 : r, l, ...(on ? { big: 1 } : {}) })), orto: on, view: o.at ? around(o.at, k, k * .8) : o.view,
       html: (o.f ? await fo(o.f, o.n) : "") + p(o.t) + (o.orto ? seg([["orto", "Z lotu ptaka"], ["mapa", "Mapa"]], v) : ""), src: (o.s || W) + (o.orto ? "; GUGiK, ortofotomapa" : "") }; } });
 
@@ -105,10 +105,10 @@ window.OPOWIESCI_NOWE = function (ctx) {
   const ZSRC = "Narodowy Instytut Dziedzictwa, Wikidata, © OpenStreetMap, opracowanie własne", SZ = { z: ["#2b8a3e", "zachowane albo odbudowane"], r: ["#e8590c", "ruiny"], n: ["#868e96", "już nie istnieją albo zostały ślady"] };
   const zamki = async t => ((await json("data/zamki.geojson"))?.features || []).filter(f => (f.properties.t || "z") === t);
   const stan = q => SZ[q.s === "p" ? "n" : q.s] || SZ.z, RZ = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"];
-  const zpt = (f, c, r, l) => { const q = f.properties; return pt(f.geometry.coordinates, { c, r, ...(l ? { l } : {}), t: `<b>${esc(q.n)}</b><br>${[q.m && esc(q.m), stan(q)[1].replace("zachowane albo odbudowane", "zachowany"), q.w && RZ[+q.w] + " w."].filter(Boolean).map(x => x.replace(/^ruiny$/, "ruina").replace(/^już nie.*/, "nie istnieje")).join(" · ")}` }); };
+  const zpt = (f, c, r, l) => { const q = f.properties; return pt(f.geometry.coordinates, { c, r, ...(l ? { l } : {}), n: q.n, ...(q.it ? { it: q.it, ia: q.ia || "", il: q.il || "" } : {}), t: `<b>${esc(q.n)}</b><br>${[q.m && esc(q.m), stan(q)[1].replace("zachowane albo odbudowane", "zachowany"), q.w && RZ[+q.w] + " w."].filter(Boolean).map(x => x.replace(/^ruiny$/, "ruina").replace(/^już nie.*/, "nie istnieje")).join(" · ")}` }); };
   const szukaj = (a, n) => a.find(f => f.properties.n === n);
   const foto = f => { const q = f?.properties; if (!q?.it) return ""; const u = encodeURIComponent(q.it.replace(/ /g, "_"));
-    return `<figure class="op-foto"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${u}?width=640" alt="${esc(q.n)}" onload="if(this.naturalHeight>this.naturalWidth)this.style.objectFit='contain'" onerror="this.parentNode.remove()"><figcaption>${esc(q.n)}. <a href="https://commons.wikimedia.org/wiki/File:${u}" target="_blank" rel="noopener">${/Matejko|Kossak/.test(q.ia) ? "Mal." : "Fot."} ${esc(q.ia || "")}, ${esc(q.il || "")}</a></figcaption></figure>`; };
+    return `<figure class="op-foto"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${u}?width=640" alt="${esc(q.n)}" tabindex="0" role="button" onload="if(this.naturalHeight>this.naturalWidth)this.style.objectFit='contain'" onerror="this.parentNode.remove()"><figcaption>${esc(q.n)}. <a href="https://commons.wikimedia.org/wiki/File:${u}" target="_blank" rel="noopener">${/Matejko|Kossak/.test(q.ia) ? "Mal." : "Fot."} ${esc(q.ia || "")}, ${esc(q.il || "")}</a></figcaption></figure>`; };
   const zleg = Object.values(SZ);
   const okolo = (a, m = .12) => { const x = a.map(f => f.geometry.coordinates[0]), y = a.map(f => f.geometry.coordinates[1]); return [[Math.min(...x) - m, Math.min(...y) - m * .6], [Math.max(...x) + m, Math.max(...y) + m * .6]]; };
   const opZamki = [

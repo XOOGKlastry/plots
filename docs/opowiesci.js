@@ -15,14 +15,14 @@
   const css = document.createElement("style");
   css.textContent = `
 body.op-open #panel,body.op-open .side-mods,body.op-open #layerPanel,body.op-open #layersFab,body.op-open .fabs,body.op-open #collapse,body.op-open #search,body.op-open .mode-switch,body.op-open #statsPanel,
-body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-panel,body.op-open .ext-chip,body.op-open .bm-toggle,body.op-open .distance-fab,body.op-open .maplibregl-marker,body.op-open .maplibregl-popup{display:none!important}
+body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-panel,body.op-open .ext-chip,body.op-open .bm-toggle,body.op-open .distance-fab,body.op-open .maplibregl-marker,body.op-open .maplibregl-popup:not(.op-pop){display:none!important}
 .op-card{position:fixed;z-index:60;left:16px;top:16px;bottom:16px;width:400px;display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.16);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c1c1e}
 .op-sc{flex:1;overflow:auto;padding:18px 20px 8px}
 .op-k{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--op-c,#495057);text-transform:uppercase}
 .op-k .ic{width:18px;height:18px}.op-k span{flex:1}
 .op-back{border:0;background:#f1f3f5;border-radius:999px;height:34px;padding:0 12px 0 8px;display:flex;align-items:center;gap:4px;cursor:pointer;color:#1c1c1e;font:600 13px system-ui,sans-serif;text-transform:none;letter-spacing:0}.op-back .ic{width:16px;height:16px}
 .op-card h2{margin:8px 0 6px;font-size:23px;line-height:1.2;letter-spacing:-.015em}
-.op-fk{font-style:normal;font-size:10.5px;line-height:1.3;color:#6b7280}.op-foto{margin:2px 0 12px}.op-foto img{display:block;width:100%;height:170px;object-fit:cover;border-radius:12px;background:#eceef2}.op-foto figcaption{margin-top:4px;font-size:11.5px;color:#6b7280}.op-foto a{color:inherit}
+.op-fk{font-style:normal;font-size:10.5px;line-height:1.3;color:#6b7280}.op-foto{margin:2px 0 12px}.op-foto img{cursor:zoom-in;display:block;width:100%;height:170px;object-fit:cover;border-radius:12px;background:#eceef2}.op-foto figcaption{margin-top:4px;font-size:11.5px;color:#6b7280}.op-foto a{color:inherit}
 .op-t{margin:0 0 14px;color:#343a40}.op-t b{color:#1c1c1e}
 .op-ch{margin:4px 0 12px}.op-ch h3{margin:0 0 8px;font-size:13px;color:#636366;font-weight:600}
 .op-r{display:grid;grid-template-columns:118px 1fr 62px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
@@ -55,7 +55,7 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .op-menu h2{margin:34px 0 12px;font-size:20px;letter-spacing:-.01em}.op-menu h2 small{margin-left:8px;font-size:13.5px;font-weight:500;color:#6b7078;letter-spacing:0}
 .op-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:18px}
 .op-k2{display:flex;flex-direction:column;text-align:left;padding:0;border:0;border-radius:18px;overflow:hidden;background:#fff;color:inherit;font:inherit;cursor:pointer;box-shadow:0 1px 3px rgba(20,30,60,.08),0 6px 20px rgba(20,30,60,.05);transition:transform .22s cubic-bezier(.3,1.4,.5,1),box-shadow .22s}
-.op-k2:hover{transform:translateY(-3px);box-shadow:0 2px 6px rgba(20,30,60,.1),0 14px 34px rgba(20,30,60,.13)}.op-k2:active{transform:scale(.98)}.op-menu :focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+.op-k2:hover{transform:translateY(-3px);box-shadow:0 2px 6px rgba(20,30,60,.1),0 14px 34px rgba(20,30,60,.13)}.op-k2:active{transform:scale(.98)}.op-menu :focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}:is(.op-menu,.op-card) :is(h1,h2,h3):focus{outline:none!important}
 .op-k2>img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:color-mix(in srgb,var(--oc) 12%,#fff)}
 .op-k2>span{display:flex;flex-direction:column;gap:4px;padding:13px 15px 14px;flex:1}.op-k2 b{font-size:17px;line-height:1.25;letter-spacing:-.01em}.op-k2 small{font-size:13.5px;line-height:1.4;color:#55595f}
 .op-k2 em{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:6px;font-style:normal;font-size:12.5px;font-weight:600;color:color-mix(in srgb,var(--oc) 82%,#000)}.op-k2 em u{flex:1;height:4px;border-radius:2px;background:#eceef2;overflow:hidden;text-decoration:none}.op-k2 em u i{display:block;height:100%;background:var(--oc)}
@@ -302,7 +302,7 @@ body.no-anim .op-r i u{transition:none}`;
   }
   function unlayers() { for (const id of ["op-rec-t", "op-rec-p", "op-rec-l", "op-rec-h", "op-rec-f", "op-ct", "op-c", "op-zab", "op-sel", "op-line", "op-fill", ...WIZ]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-rec", "op-c", "op-zab", "op-g", "op-v", "op-orto", "op-zf"]) if (map.getSource(id)) map.removeSource(id); }
   /* Kroki z opowiesci-nowe.js: wielokąty, linie, kropki i podpisy z kolorem w danych, pod nimi opcjonalnie ortofotomapa albo obszary państw z 1914 r. */
-  const WIZ = ["op-v-t", "op-v-p", "op-v-l", "op-v-h", "op-v-o", "op-v-f", "op-zf", "op-orto"], PUSTY = { type: "FeatureCollection", features: [] };
+  const WIZ = ["op-v-t", "op-v-p", "op-v-a", "op-v-l", "op-v-h", "op-v-o", "op-v-f", "op-zf", "op-orto"], PUSTY = { type: "FeatureCollection", features: [] };
   const ORTO = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=EPSG:3857&TILEMATRIX=EPSG:3857:{z}&TILEROW={y}&TILECOL={x}";
   function wizLayers() {
     if (map.getSource("op-v")) return;
@@ -314,6 +314,7 @@ body.no-anim .op-r i u{transition:none}`;
     map.addLayer({ id: "op-v-o", type: "line", source: "op-v", filter: g("Polygon"), paint: { "line-color": "#fff", "line-width": ["interpolate", ["linear"], ["zoom"], 13, .3, 14, .6, 15.5, 1.4], "line-opacity": .95 } });
     map.addLayer({ id: "op-v-h", type: "line", source: "op-v", filter: ["all", g("LineString"), ["has", "h"]], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#fff", "line-width": 9 } });
     map.addLayer({ id: "op-v-l", type: "line", source: "op-v", filter: g("LineString"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": ["coalesce", ["get", "w"], 1.5], "line-opacity": ["coalesce", ["get", "o"], .95] } });
+    map.addLayer({ id: "op-v-a", type: "circle", source: "op-v", filter: ["all", g("Point"), [">", ["get", "r"], 0], ["has", "l"]], paint: { "circle-color": ["get", "c"], "circle-opacity": 0, "circle-radius": 7 } }); // kręgi: punktu można dotknąć
     map.addLayer({ id: "op-v-p", type: "circle", source: "op-v", filter: ["all", g("Point"), [">", ["get", "r"], 0]], paint: { "circle-color": ["get", "c"], "circle-opacity": ["coalesce", ["get", "o"], 1], "circle-radius": z(app.isMobile() ? .72 : 1, 1.9), "circle-stroke-color": "#fff", "circle-stroke-width": ["case", [">", ["get", "r"], 3], 1, 0] } });
     map.addLayer({ id: "op-v-t", type: "symbol", source: "op-v", filter: ["all", g("Point"), ["has", "l"]], layout: { "text-field": ["get", "l"], "text-font": ["Noto Sans Bold"], "text-size": ["case", ["has", "big"], 17, 12], "text-max-width": 8, "text-variable-anchor": ["top", "bottom", "left", "right", "center"], "text-radial-offset": ["case", [">", ["get", "r"], 0], .8, 0], "text-padding": 3, "text-allow-overlap": ["step", ["zoom"], false, 11, true] },
       paint: { "text-color": ["get", "c"], "text-halo-color": "#fff", "text-halo-width": 2.4 } });
@@ -336,11 +337,13 @@ body.no-anim .op-r i u{transition:none}`;
     const me = window.PLOTS_GMINY?.current?.(); if (me && story.kind === "groups") map.setFeatureState({ source: "op-g", id: me }, { sel: true });
     return { vals, sc };
   }
-  const setRec = fs => map.getSource("op-rec")?.setData({ type: "FeatureCollection", features: fs });
+  const setRec = fs => (obiekty = fs, map.getSource("op-rec"))?.setData({ type: "FeatureCollection", features: fs });
   const flyTo = (b, z) => map.fitBounds(b, { padding: padding(), maxZoom: z, duration: calm() ? 0 : 1600, essential: true });
 
   /* ---------- karta ---------- */
-  let ui = null, story = null, idx = 0, rtok = 0, wariant = null, wizTip = null;
+  let ui = null, story = null, idx = 0, rtok = 0, wariant = null, wizTip = null, obiekty = null;
+  /* Dymki ze zdjęciami, „Zobacz na mapie” i „Wróć do opowieści” (opowiesci-punkty.js). */
+  const punkty = window.OPOWIESCI_PUNKTY({ app, map, esc, ic, calm, padding, gmName, wszystkie: () => STORIES, stan: () => ({ story, idx }), idz: i => go(i), otworz: (id, i) => open(id, i), wyjdz: () => leave(), foto: async () => (await geojson("data/opowiesci/kolejne.json"))?.foto });
   function chart(G, m, vals, step) {
     const ids = G.list.filter(([id]) => Number.isFinite(m[id]));
     if (!ids.length) return "";
@@ -391,7 +394,7 @@ body.no-anim .op-r i u{transition:none}`;
   /* Krok z gotowego zbioru: kolory gmin, obiekty, podkład i widok; ponowne rysowanie z innym wariantem (rok, zdjęcie lotnicze) zostawia mapę w miejscu. */
   async function wizStep(st, step, my) {
     const d = await step.draw(wariant ?? step.v0); if (!ui || my !== rtok) return null;
-    wizLayers(); wizTip = d.tip || null;
+    wizLayers(); wizTip = d.tip || null; obiekty = d.feats || [];
     map.getSource("op-v").setData({ type: "FeatureCollection", features: d.feats || [] });
     if (map.getSource("op-g")) { map.removeFeatureState({ source: "op-g" }); if (d.fill) for (const f of Z.geo.features) { const c = d.fill(f.properties.k); if (c) map.setFeatureState({ source: "op-g", id: f.properties.k }, { c }); }
       const me = window.PLOTS_GMINY?.current?.(); if (d.fill && me) map.setFeatureState({ source: "op-g", id: me }, { sel: true }); }
@@ -403,7 +406,7 @@ body.no-anim .op-r i u{transition:none}`;
   /* Czarne granice działek z podkładu zasłaniałyby rysunek. */
   function wizOff() { wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-zf"]) if (map.getSource(id)) map.removeSource(id); for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
   async function render() {
-    const st = story, step = st.steps[idx], my = ++rtok;
+    const st = story, step = st.steps[idx], my = ++rtok; punkty.zamknij(); obiekty = null;
     ui.card.style.setProperty("--op-c", st.color);
     let body = "", src = "";
     if (!step.draw) wizOff();
@@ -414,12 +417,13 @@ body.no-anim .op-r i u{transition:none}`;
       body = `<p class="op-t">${step.text(m)}</p>${step.groups ? legendG(G) : chart(G, m, vals, step)}${legHtml(sc, d)}`;
       src = `${d ? `Źródło: ${esc(d.source || "GUS, BDL")}. ` : ""}${st.zab ? "Granice 1914: OpenHistoricalMap. " : ""}${step.groups ? "" : "Mediana, czyli wartość typowej gminy w grupie."}${st.zab ? " Gminy przecięte granicą z 1914 r. (poniżej 80% w jednym państwie) pominięte." : ""}`; }
     if (!ui) return;
+    { const rzad = punkty.akcje(obiekty); if (rzad) body = /<p class="op-t">/.test(body) ? body.replace(/<p class="op-t">[\s\S]*?<\/p>/, m => app.isMobile() ? rzad + m : m + rzad) : body + rzad; }
     if (!step.draw && st.kind === "groups" && st.zab && map.getZoom() > 8) map.fitBounds(POLAND, { padding: padding(), duration: calm() ? 0 : 1200 });
     ui.card.querySelector(".op-sc").innerHTML = head(st, step) + body + `<p class="op-src">${src}</p>`;
     ui.card.querySelector(".op-dots").innerHTML = st.steps.map((_, i) => `<i class="${i === idx ? "on" : ""}"></i>`).join("");
     ui.card.querySelector(".op-prev").disabled = idx === 0;
     ui.card.querySelector(".op-next").innerHTML = idx === st.steps.length - 1 ? `${nastepna(st) ? "Następna" : "Zakończ"}${ic("caret-right")}` : `Dalej${ic("caret-right")}`;
-    if (wariant == null) { ui.card.querySelector(".op-sc").scrollTop = 0; ui.card.querySelector("h2")?.focus({ preventScroll: true }); }
+    if (wariant == null) { punkty.kregi(); ui.card.querySelector(".op-sc").scrollTop = 0; ui.card.querySelector("h2")?.focus({ preventScroll: true }); }
     postep(st.id, idx + 1);
     try { const u = new URL(location.href); u.searchParams.set("opowiesc", st.id); u.searchParams.set("krok", idx + 1); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ }
     window.Track?.("opowiesc", { id: st.id, krok: idx + 1 });
@@ -440,14 +444,16 @@ body.no-anim .op-r i u{transition:none}`;
     card.innerHTML = `<div class="op-sc"><p class="op-t">Wczytuję dane gmin…</p></div><nav class="op-nav" aria-label="Kroki opowieści"><button type="button" class="op-prev">${ic("caret-left")}Wstecz</button><div class="op-dots" aria-hidden="true"></div><button type="button" class="op-next">Dalej${ic("caret-right")}</button></nav>`;
     document.body.append(card);
     ui = { card };
-    card.onclick = e => { const v = e.target.closest("[data-op-v]"); if (v) { if (v.getAttribute("aria-pressed") !== "true") { wariant = v.dataset.opV; render(); } } else if (e.target.closest(".op-next")) go(idx + 1); else if (e.target.closest(".op-prev")) go(idx - 1); else if (e.target.closest("[data-op-close]")) close(); };
+    card.onclick = e => { if (punkty.wKarcie(e)) return; const v = e.target.closest("[data-op-v]"); if (v) { if (v.getAttribute("aria-pressed") !== "true") { wariant = v.dataset.opV; render(); } } else if (e.target.closest(".op-next")) go(idx + 1); else if (e.target.closest(".op-prev")) go(idx - 1); else if (e.target.closest("[data-op-close]")) close(); };
     // swipe na telefonie: w lewo dalej, w prawo wstecz
-    let sx = null; card.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+    let sx = null; card.addEventListener("touchstart", e => { sx = e.target.closest(".op-mj") ? null : e.touches[0].clientX; }, { passive: true }); // rząd miejsc przewija się w bok
     card.addEventListener("touchend", e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 60) go(idx + (dx < 0 ? 1 : -1)); }, { passive: true });
   }
   function onKey(e) {
-    if (!ui || e.target.closest?.("input,select,textarea")) return;
+    if (!ui || e.target.closest?.("input,select,textarea") || document.querySelector("dialog[open]")) return;
+    if (e.key === "Escape" && punkty.otwarty()) { e.preventDefault(); punkty.zamknij(); return; }
     if (e.key === "Escape") { e.preventDefault(); close(); }
+    else if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".op-foto img")) { e.preventDefault(); e.target.click(); }
     else if (story && (e.key === "ArrowRight" || e.key === "PageDown")) { e.preventDefault(); go(idx + 1); }
     else if (story && (e.key === "ArrowLeft" || e.key === "PageUp")) { e.preventDefault(); go(idx - 1); }
   }
@@ -462,13 +468,16 @@ body.no-anim .op-r i u{transition:none}`;
       if (k && step.draw) h = wizTip?.(k) || "";
       else if (k) { const G = GROUPS[story.groups], v = step.key ? values(step.key).get(k)?.value : null, g = G?.of(k), lab = G?.list.find(x => x[0] === g)?.[1];
         h = `<b>${esc(Z.names.get(k) || k)}</b>${Number.isFinite(v) ? ` · ${nf(v, 2)} ${esc(Z.defs.get(step.key)?.unit || "")}` : ""}${lab ? `<br><small>${esc(lab)}</small>` : ""}`; } }
+    if (e.type !== "click") map.getCanvas().style.cursor = punkty.trafiony(e.point, 7) ? "pointer" : "";
     if (!h) return chowaj();
     if (!tip) { tip = document.createElement("div"); tip.className = "op-tip"; document.body.append(tip); }
     tip.hidden = false; tip.innerHTML = h; const { clientX: x, clientY: y } = e.originalEvent, b = tip.getBoundingClientRect();
     tip.style.left = Math.max(6, Math.min(x + 14, innerWidth - b.width - 6)) + "px"; tip.style.top = (y + 12 + b.height > innerHeight ? y - b.height - 10 : y + 12) + "px";
   }
+  function onClick(e) { if (punkty.klik(e)) { if (tip) tip.hidden = true; } else onMove(e); }
   async function open(id, step) {
     if (!id) return menu();
+    punkty.bezPasa();
     if (document.body.classList.contains("op-open")) { start(id, step); return; }
     window.Prezentacja?.isOpen?.() && window.Prezentacja.close(true);
     window.Struktura?.isOpen?.() && window.Struktura.close(true);
@@ -484,13 +493,13 @@ body.no-anim .op-r i u{transition:none}`;
     if (app.basemap() !== "map") { podklad = podklad || app.basemap(); await app.setBasemap("map", false); if (!ui) return; }
     if (!map.style?._loaded) await new Promise(r => { const f = () => { if (map.style?._loaded) { map.off("styledata", f); r(); } }; map.on("styledata", f); f(); });
     window.SoloMode?.refresh();
-    addEventListener("keydown", onKey); map.on("mousemove", onMove); map.on("click", onMove); map.on("styledata", restyle);
+    addEventListener("keydown", onKey); map.on("mousemove", onMove); map.on("click", onClick); map.on("styledata", restyle);
     start(id, step || 0);
   }
   /* Zamknięcie wraca do galerii; przełącznik trybów (leave) zamyka bez powrotu. */
   function close(silent, back = true) {
     if (!document.body.classList.contains("op-open")) return;
-    document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); map.off("mousemove", onMove); map.off("click", onMove); map.off("styledata", restyle); tip?.remove(); tip = null; ++rtok;
+    document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); map.off("mousemove", onMove); map.off("click", onClick); map.off("styledata", restyle); punkty.zamknij(); map.getCanvas().style.cursor = ""; tip?.remove(); tip = null; ++rtok;
     unlayers();
     ui?.card.remove(); ui = null; story = null;
     if (!silent) window.UIHistory?.dismiss?.("opowiesci");
@@ -509,10 +518,14 @@ body.no-anim .op-r i u{transition:none}`;
       <h2>Rekordy Polski<small>pokazane na mapie, krok po kroku</small></h2><div class="op-g3">${STORIES.filter(s => s.rec).map(s => maly(`data-open-opowiesci="${s.id}"`, s.icon, s.title, s.sub, s.color)).join("")}</div>
       <h2>Listy i rankingi</h2><div class="op-g3">${[["pl", "list-bullets", "Wszystkie rekordy", "#495057", "budynki, ulice, granice, odludzia, przyroda"], ["n", "map-pin", "Skąd te nazwy", "#a61e4d", "znaczenie nazw miejscowości"], ["g", "sparkle", "Twoja gmina", "#087cfc", "rekordy wybranej gminy"]].map(([k, ik, t, c, d]) => maly(`data-rek-list="${k}"`, ik, t, d, c)).join("")}</div>`; }
   const schowajMenu = () => { if (!box || box.hidden) return; zwin = box.scrollTop; box.hidden = true; document.body.classList.remove("op-menu-on"); };
-  const adres = () => { if (!box || box.hidden) return; try { const u = new URL(location.href); u.searchParams.set("tryb", "opowiesci"); for (const p of ["opowiesc", "krok", "stat", "rok", "miara"]) u.searchParams.delete(p); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ } };
+  const adres = () => { if (story && ui) { try { const u = new URL(location.href); u.searchParams.set("opowiesc", story.id); u.searchParams.set("krok", idx + 1); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ } return; }
+    if (!box || box.hidden) { // po wyjściu na mapę cofnięta historia nie może zostawić w adresie galerii
+      if (box && !document.body.classList.contains("op-open") && window.PlotsState?.get("tryb") === "mapa") try { const u = new URL(location.href); if (u.searchParams.get("tryb") === "opowiesci") { for (const p of ["tryb", "opowiesc", "krok"]) u.searchParams.delete(p); history.replaceState(history.state, "", u); } } catch { /* adres to tylko wygoda */ }
+      return; } try { const u = new URL(location.href); u.searchParams.set("tryb", "opowiesci"); for (const p of ["opowiesc", "krok", "stat", "rok", "miara"]) u.searchParams.delete(p); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ } };
   addEventListener("popstate", () => setTimeout(adres, 0)); // zamykany panel cofa historię i podmienia adres
   function menu() {
     if (document.body.classList.contains("op-open")) { close(); return; }
+    punkty.bezPasa();
     window.Prezentacja?.isOpen?.() && window.Prezentacja.close(true); window.Struktura?.isOpen?.() && window.Struktura.close(true);
     window.StatsMap?.isOpen?.() && window.StatsMap.close(); window.DistanceModule?.isOpen?.() && window.DistanceModule.close(); app.closeLayers?.();
     if (!box) { box = document.createElement("section"); box.className = "op-menu"; box.hidden = true; box.setAttribute("aria-label", "Opowieści"); document.body.append(box); }

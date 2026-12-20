@@ -39,7 +39,7 @@
   off.onclick=()=>{const c=document.getElementById('lyrParcelColors');if(c?.checked){c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}));}onBoxes().forEach(i=>{i.checked=false;i.dispatchEvent(new Event('change',{bubbles:true}));});syncOff();};
   panel.addEventListener('change',()=>setTimeout(syncOff));syncOff();
   const range=document.querySelector('#cadastralLayers .range');if(range)settings.append(range);
-  for(const el of [...panel.children])if(el.id==='legendDetails'||el.id==='installApp'||el.matches('p.source-note'))settings.append(el);
+  for(const el of [...panel.children])if(el.id==='legendDetails'||el.id==='installApp'||el.id==='jakToDziala'||el.matches('p.source-note'))settings.append(el);
   group(settings,'Wygląd i informacje','sliders-horizontal');
   panel.querySelectorAll('.layer-section .layer-group>h3').forEach(h=>h.hidden=true);
   const source=document.getElementById('networkSource');if(source){const details=document.createElement('details');details.className='layer-source';details.innerHTML='<summary>Źródło danych</summary>';source.before(details);details.append(source);}

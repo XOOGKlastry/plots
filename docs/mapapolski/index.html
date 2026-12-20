@@ -8,6 +8,15 @@
 <meta name="theme-color" content="#ffffff">
 <title>mapapolski.com</title>
 <script src="przejscie.js?v=1"></script>
+<script>
+// Wstęp: tylko przy pierwszym wejściu na stronę główną (odnośnik do gminy albo opowieści otwiera się od razu); ?wstep=1 pokazuje go ponownie
+(() => { try {
+  const u = new URL(location.href), znow = u.searchParams.has("wstep"); u.searchParams.delete("wstep"); u.searchParams.delete("app");
+  if (znow) history.replaceState(null, "", u);
+  if (localStorage.getItem("plots.anim") === "0") document.documentElement.classList.add("bez-ruchu");
+  if (znow || (!u.search && !u.hash && !localStorage.getItem("mp.wstep"))) document.documentElement.classList.add("ze-wstepem");
+} catch { /* bez pamięci przeglądarki nie ma wstępu */ } })();
+</script>
 <link rel="icon" href="ikona.png" type="image/png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="ikona-192.png">
@@ -64,6 +73,10 @@ iframe{grid-column:1/-1;width:100%;height:100%;border:0;display:block;background
 }
 /* węższy komputer i tablet: krótki napis, żeby zakładki się mieściły */
 @media(min-width:768px) and (max-width:1080px){nav .gra{margin-right:12px;padding-right:14px}nav .gra .dl{display:none}nav .gra .kr{display:inline}nav button{padding:12px 11px;font-size:15px}.top{padding-right:14px}}
+/* zanim wczyta się wstęp: biała zasłona zamiast migającej mapy */
+html.ze-wstepem body::before{content:"";position:fixed;inset:0;z-index:49;background:#fff}
+nav .jak{margin-left:auto;width:40px;height:40px;padding:0;justify-content:center;border-radius:50%;background:var(--bg);color:var(--muted);font-size:17px;font-weight:700}nav .jak:hover{background:var(--sel);color:#0066d6}nav .jak+.gra{margin-left:8px}
+@media(max-width:767px),(max-height:480px){nav .jak{display:none}}
 /* zaproszenie do instalacji: leży nad mapą, więc niczego nie przesuwa */
 #inst{position:fixed;right:20px;bottom:44px;z-index:20;display:flex;align-items:center;gap:12px;max-width:min(400px,calc(100vw - 24px));padding:12px 12px 12px 14px;border-radius:18px;background:#fff;box-shadow:0 10px 36px rgba(20,30,60,.24);font-size:14px;line-height:1.35}
 #inst[hidden]{display:none}
@@ -76,7 +89,7 @@ html:not(.bez-ruchu) #inst{animation:inst .35s cubic-bezier(.2,1.1,.4,1)}@keyfra
 </head>
 <body>
 <header class="top"><a class="logo" href="./" aria-label="mapapolski.com, strona główna"><img src="logo.png" alt="mapapolski.com"></a></header>
-<nav aria-label="Zakładki"><button type="button" data-t="mapa" aria-pressed="true"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#map-trifold"/></svg>Mapa</button><button type="button" data-t="profil" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#buildings"/></svg>Profil</button><button type="button" data-t="statystyki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#poland"/></svg>Polska</button><button type="button" data-t="dashboard" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#chart-bar"/></svg>Wykresy</button><button type="button" data-t="opowiesci" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#book-open"/></svg>Opowieści</button><a class="gra" href="../../Miasta-pl/" data-przejscie="#7DB36B" aria-label="Zagraj w PolskoZnawcę, grę o geografii Polski"><img src="kulka.svg" alt="" width="34" height="34"><span class="dl">Zagraj w PolskoZnawcę</span><span class="kr">Gra</span></a></nav>
+<nav aria-label="Zakładki"><button type="button" data-t="mapa" aria-pressed="true"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#map-trifold"/></svg>Mapa</button><button type="button" data-t="profil" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#buildings"/></svg>Profil</button><button type="button" data-t="statystyki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#poland"/></svg>Polska</button><button type="button" data-t="dashboard" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#chart-bar"/></svg>Wykresy</button><button type="button" data-t="opowiesci" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#book-open"/></svg>Opowieści</button><button type="button" class="jak" aria-label="Jak to działa" title="Jak to działa">?</button><a class="gra" href="../../Miasta-pl/" data-przejscie="#7DB36B" aria-label="Zagraj w PolskoZnawcę, grę o geografii Polski"><img src="kulka.svg" alt="" width="34" height="34"><span class="dl">Zagraj w PolskoZnawcę</span><span class="kr">Gra</span></a></nav>
 <iframe title="mapapolski.com" allow="geolocation; clipboard-write; fullscreen"></iframe>
 <div id="inst" role="region" aria-label="Instalacja aplikacji" hidden><img src="ikona-192.png" alt="" width="44" height="44"><p><b>Zainstaluj mapapolski</b>Ikona na ekranie</p><button type="button" id="instOk">Zainstaluj</button><button type="button" id="instNie" aria-label="Zamknij">✕</button></div>
 <script>
@@ -84,17 +97,19 @@ html:not(.bez-ruchu) #inst{animation:inst .35s cubic-bezier(.2,1.1,.4,1)}@keyfra
 const MPInstaluj = (() => {
   let czeka = null; const $ = id => document.getElementById(id), pamiec = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
   const jest = matchMedia("(display-mode:standalone)").matches || navigator.standalone === true, zamknij = () => { $("inst").hidden = true; };
-  const pokaz = () => { if (czeka && !jest && pamiec("mp.instaluj") !== "0") $("inst").hidden = false; };
+  let poWstepie = 0;
+  const pokaz = () => { if (czeka && !jest && pamiec("mp.instaluj") !== "0" && !window.MPWstep?.otwarty() && Date.now() - poWstepie > 19000) $("inst").hidden = false; };
   // systemowe okno instalacji; false = trzeba pokazać instrukcję
   const zainstaluj = async () => { zamknij(); if (!czeka) return false; const e = czeka; czeka = null; await e.prompt(); await e.userChoice; return true; };
   addEventListener("beforeinstallprompt", e => { e.preventDefault(); czeka = e; setTimeout(pokaz, 12000); });
+  addEventListener("mp:wstep-koniec", () => { poWstepie = Date.now(); setTimeout(pokaz, 20000); }); // najpierw wstęp, potem zaproszenie
   addEventListener("appinstalled", () => { czeka = null; zamknij(); });
   $("instOk").addEventListener("click", zainstaluj);
   $("instNie").addEventListener("click", () => { pamiec("mp.instaluj", "0"); zamknij(); });
   return { zainstaluj, jest };
 })();
 window.MPInstaluj = MPInstaluj;
-const frame = document.querySelector("iframe"), tabs = [...document.querySelectorAll("nav button")];
+const frame = document.querySelector("iframe"), tabs = [...document.querySelectorAll("nav button[data-t]")];
 // adres strony (gmina, wskaźnik, opowieść) przechodzi do aplikacji w ramce i wraca do paska adresu
 frame.src = "../" + location.search + location.hash;
 let lastUrl = location.search + location.hash;
@@ -143,6 +158,7 @@ function sync() {
   const now = profil(d)?.open ? "profil" : w.PlotsState.get("tryb");
   tabs.forEach(b => b.setAttribute("aria-pressed", b.dataset.t === (now === "ciekawostki" ? "opowiesci" : now))); // listy rekordów otwierają się z galerii Opowieści
 }
+document.querySelector("nav .jak").addEventListener("click", () => window.MPWstep?.pokaz());
 setInterval(sync, 200); frame.addEventListener("load", sync);
 document.querySelector("nav").addEventListener("click", e => {
   const t = e.target.closest("button")?.dataset.t, d = doc(), w = frame.contentWindow; if (!t || !d) return;
@@ -159,5 +175,6 @@ document.querySelector("nav").addEventListener("click", e => {
 });
 </script>
 <script src="../micro.js"></script>
+<script src="wstep.js?v=1" onerror="document.documentElement.classList.remove('ze-wstepem')"></script>
 </body>
 </html>

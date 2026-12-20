@@ -4,6 +4,9 @@
   // w portalu mapapolski aplikacja jest w ramce, a instalację obsługuje okno nadrzędne
   let host=null;try{host=window.parent!==window?window.parent.MPInstaluj:null;}catch{/* inna domena */}
   const ua=navigator.userAgent,android=/android/i.test(ua),inApp=/FBAN|FBAV|FB_IAB|Instagram|Messenger|TikTok|musical_ly|Snapchat|LinkedInApp|GSA\//i.test(ua)||(android&&/; wv\)/.test(ua));
+  // „Jak to działa” obok instalacji: na telefonie to jedyna droga, żeby zobaczyć wstęp portalu jeszcze raz
+  let wstep=null;try{wstep=window.parent!==window?window.parent.document.querySelector("nav .jak"):null;}catch{/* inna domena */}
+  if(wstep){const b=document.createElement("button");b.type="button";b.id="jakToDziala";b.className=button.className;b.textContent="Jak to działa";b.onclick=()=>{app.closeLayers();wstep.click();};button.after(b);}
   const standalone=()=>matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
   if(standalone()||host?.jest)button.hidden=true;
   window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();prompt=event;button.hidden=false;});

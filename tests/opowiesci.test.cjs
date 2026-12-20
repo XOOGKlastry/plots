@@ -27,3 +27,15 @@ test('pliki danych z nowych opowieści istnieją',()=>{
 test('w opowieściach znikają pozostałe warstwy mapy',()=>{
   const s=czytaj('solo-mode.js');for(const k of ['op-open','op-menu-on'])assert.ok(s.includes(`"${k}"`),k);assert.match(A,/SoloMode\?\.refresh\(\)/);assert.match(A,/setBasemap\("map"/);
 });
+
+test('punkty opowieści: zdjęcia, przejście na mapę i powrót',()=>{
+  const m=czytaj('side-modules.js'),p=czytaj('opowiesci-punkty.js');
+  assert.ok(m.indexOf('opowiesci-punkty.js')>0&&m.indexOf('opowiesci-punkty.js')<m.indexOf('"opowiesci.js')||/opowiesci-punkty\.js[\s\S]*opowiesci\.js/.test(m));
+  assert.match(p,/Zobacz na mapie/);assert.match(p,/Wróć do opowieści/);assert.match(czytaj('app.js'),/contains\("op-open"\)/);
+});
+test('wstęp portalu: raz, z pominięciem i bez przeszkadzania odnośnikom do gmin',()=>{
+  const h=czytaj('mapapolski/index.html'),w=czytaj('mapapolski/wstep.js'),sw=czytaj('sw.js'),v=h.match(/wstep\.js\?v=\d+/)[0];
+  assert.ok(sw.includes('mapapolski/'+v));assert.match(h,/!u\.search && !u\.hash && !localStorage/);assert.match(w,/Pomiń/);
+  assert.equal(JSON.parse(czytaj('mapapolski/kropki.json')).length,2479);
+  for(const n of [1,2,3,4])assert.ok(czytaj('mapapolski/wstep/'+n+'.webp').length>1000);
+});
