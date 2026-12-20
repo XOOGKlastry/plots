@@ -257,11 +257,8 @@
     const t = $("#toast"); t.textContent = msg; t.classList.add("on");
     clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), ms || 2600);
   }
-  const status = $("#status");
   function updStatus() {
     const z = map.getZoom();
-    status.textContent = z < MINZ ? "Przybliż mapę, aby zobaczyć działki · EGiB / PRG" : "Działki: EGiB · adresy: PRG";
-    $("#dzZoomHint").textContent = z < MINZ ? "Przybliż mapę, aby zobaczyć granice" : "Widoczne w tym przybliżeniu";
     $("#adrZoomHint").textContent = z < ADR_MINZ ? "Widoczne przy większym przybliżeniu" : "Widoczne w tym przybliżeniu";
   }
 

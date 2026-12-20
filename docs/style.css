@@ -43,7 +43,6 @@ body.collapsed #panel{transform:translateX(calc(-100% - 24px));opacity:0;pointer
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 h4{margin:6px 0 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700}
 h4:not(:first-child){margin-top:20px}
-#status{padding:8px 16px;font-size:11px;border-top:1px solid var(--line);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #collapse{position:fixed;z-index:5;top:calc(16px + var(--st));left:calc(var(--pw) + 28px + var(--sl));transition:left .35s var(--ease),transform .35s var(--ease)}
 body.collapsed #collapse{transform:rotate(180deg)}
 
@@ -136,7 +135,7 @@ details summary{cursor:pointer;color:var(--mut);font-weight:600;padding:6px 0}
   #search{left:calc(12px + var(--sl));right:calc(72px + var(--sr));width:auto;top:calc(10px + var(--st));border-radius:18px;height:54px}
   #locate{position:fixed;top:calc(10px + var(--st));right:calc(12px + var(--sr));width:54px;height:54px;border-radius:18px}
   .fabs{position:static}
-  #collapse,.tabs,#status{display:none}
+  #collapse,.tabs{display:none}
   .mob{display:grid}
   #layersFab{position:fixed;z-index:3;right:calc(12px + var(--sr));top:calc(38% - 64px)}
   .maplibregl-ctrl-top-right{top:38%;right:calc(2px + var(--sr))}

@@ -48,7 +48,8 @@
     for (const cb of boxes()) {
       const host = cb.closest("label")?.querySelector("div"); if (!host) continue;
       let el = host.querySelector(".lst");
-      const s = cb.checked ? state(cb) : "";
+      let s = cb.checked ? state(cb) : "";
+      if (s === "zoom" && cb.id === "lyrDz") s = ""; // działki są włączone od startu, więc podpowiedź o przybliżaniu tylko by przeszkadzała
       if (!s) { if (el) el.remove(); continue; }
       if (!el) { el = document.createElement("em"); el.className = "lst"; host.append(el); }
       if (el.dataset.s !== s) { el.dataset.s = s; el.className = "lst lst-" + s; el.textContent = TXT[s]; }
