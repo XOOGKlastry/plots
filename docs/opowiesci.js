@@ -16,14 +16,14 @@
   css.textContent = `
 body.op-open #panel,body.op-open .side-mods,body.op-open #layerPanel,body.op-open #layersFab,body.op-open .fabs,body.op-open #collapse,body.op-open #search,body.op-open .mode-switch,body.op-open #statsPanel,
 body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-panel,body.op-open .ext-chip,body.op-open .bm-toggle,body.op-open .distance-fab,body.op-open .maplibregl-marker,body.op-open .maplibregl-popup:not(.op-pop){display:none!important}
-.op-card{position:fixed;z-index:60;left:16px;top:16px;bottom:16px;width:400px;display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.16);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c1c1e}
+.op-card{position:fixed;z-index:60;left:16px;top:16px;bottom:16px;width:460px;display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.16);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c1c1e}
 .op-sc{flex:1;overflow:auto;padding:18px 20px 8px}
 .op-k{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--op-c,#495057);text-transform:uppercase}
 .op-k .ic{width:18px;height:18px}.op-k span{flex:1}
 .op-back{border:0;background:#f1f3f5;border-radius:999px;height:34px;padding:0 12px 0 8px;display:flex;align-items:center;gap:4px;cursor:pointer;color:#1c1c1e;font:600 13px system-ui,sans-serif;text-transform:none;letter-spacing:0}.op-back .ic{width:16px;height:16px}
 .op-card h2{margin:8px 0 6px;font-size:23px;line-height:1.2;letter-spacing:-.015em}
-.op-fk{font-style:normal;font-size:10.5px;line-height:1.3;color:#6b7280}.op-foto{margin:2px 0 12px}.op-foto img{cursor:zoom-in;display:block;width:100%;height:170px;object-fit:cover;border-radius:12px;background:#eceef2}.op-foto figcaption{margin-top:4px;font-size:11.5px;color:#6b7280}.op-foto a{color:inherit}
-.op-t{margin:0 0 14px;color:#343a40}.op-t b{color:#1c1c1e}
+.op-fk{font-style:normal;font-size:10.5px;line-height:1.3;color:#6b7280}.op-foto{margin:2px 0 12px}.op-foto img{cursor:zoom-in;display:block;width:100%;height:210px;object-fit:cover;border-radius:12px;background:#eceef2}.op-foto figcaption{margin-top:4px;font-size:11.5px;color:#6b7280}.op-foto a{color:inherit}
+.op-t{margin:0 0 14px;color:#343a40;font-size:16px;line-height:1.55}.op-t b{color:#1c1c1e}
 .op-ch{margin:4px 0 12px}.op-ch h3{margin:0 0 8px;font-size:13px;color:#636366;font-weight:600}
 .op-r{display:grid;grid-template-columns:118px 1fr 62px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
 .op-r span{line-height:1.2}.op-r i{position:relative;display:block;height:16px;background:#f1f3f5;border-radius:4px}
@@ -67,7 +67,7 @@ body.no-anim :is(.op-k2,.op-k3){transition:none}body:not(.no-anim) .op-menu:not(
   .op-g{grid-template-columns:1fr;gap:10px}.op-k2{flex-direction:row;align-items:stretch}.op-k2>img{width:116px;flex:none;aspect-ratio:auto;height:auto;min-height:116px;align-self:stretch}.op-k2>span{padding:11px 13px}.op-k2 b{font-size:16px}.op-k2 small{font-size:13px}
   .op-k2.duza{flex-direction:column}.op-k2.duza>img{width:100%;aspect-ratio:16/9;min-height:0}.op-g3{grid-template-columns:1fr 1fr}.op-k3{flex-direction:column;align-items:flex-start}
   body.op-menu-on:not(.dash-open) .mode-switch{display:flex}}
-@media (max-width:760px){.op-card{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:52vh;border-radius:16px}.op-card h2{font-size:19px}.op-sc{padding:14px 16px 6px}.op-foto img{height:120px}.op-r{grid-template-columns:96px 1fr 56px;font-size:12.5px}}
+@media (max-width:760px){.op-card{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:min(66dvh,calc(100dvh - 120px));border-radius:16px}.op-card h2{font-size:20px}.op-sc{padding:14px 16px 6px}.op-t{font-size:15.5px;line-height:1.5}.op-foto{float:right;width:44%;margin:4px 0 6px 12px}.op-foto img{height:auto;aspect-ratio:1}.op-foto figcaption{font-size:10.5px;line-height:1.3}.op-sc::after{content:"";display:block;clear:both}.op-r{grid-template-columns:96px 1fr 56px;font-size:12.5px}}
 body.no-anim .op-r i u{transition:none}`;
   document.head.append(css);
 
@@ -274,7 +274,7 @@ body.no-anim .op-r i u{transition:none}`;
   /* ---------- mapa ---------- */
   const POLAND = [[14.1, 49.0], [24.15, 54.85]];
   let podklad = null, tip = null;
-  const padding = () => app.isMobile() ? { top: 20, bottom: Math.round(innerHeight * .52) + 10, left: 10, right: 10 } : { top: 30, bottom: 30, left: 440, right: 30 };
+  const padding = () => app.isMobile() ? { top: 20, bottom: Math.min(Math.round(innerHeight * .66), document.querySelector(".op-card")?.offsetHeight || Math.round(innerHeight * .6)) + 18, left: 10, right: 10 } : { top: 30, bottom: 30, left: 500, right: 30 };
   const liniaZaborow = () => { if (!Z.zab?.granice) return; if (!map.getSource("op-zab")) map.addSource("op-zab", { type: "geojson", data: Z.zab.granice });
     if (!map.getLayer("op-zab")) map.addLayer({ id: "op-zab", type: "line", source: "op-zab", filter: ["==", ["get", "t"], "1914"], paint: { "line-color": "#1c1c1e", "line-width": 2.2, "line-dasharray": [2.5, 1.5] } }); };
   function layers(st) {

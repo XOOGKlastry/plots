@@ -1298,3 +1298,19 @@ body.no-anim .fact-art g[class]{animation:none}
 /* Lista działów w oknie gminy: jeden pasek przewijania (treść), lista z wygaszonym brzegiem */
 @media(min-width:768px){#dataCategories{--fu:0px;--fd:0px;-webkit-mask:linear-gradient(transparent,#000 var(--fu),#000 calc(100% - var(--fd)),transparent);mask:linear-gradient(transparent,#000 var(--fu),#000 calc(100% - var(--fd)),transparent)}#dataCategories.more-up{--fu:26px}#dataCategories.more-down{--fd:34px}}
 #dataCategories::-webkit-scrollbar{display:none}
+
+/* karta gminy: herb z kulką PolskoZnawcy (dymek podpowiada, że to karta gminy w grze), dodatki w jednym rzędzie */
+.gmina-herb{position:relative;flex:none;align-self:flex-start}
+.gmina-gra{position:absolute;right:-10px;bottom:-14px;width:38px;height:38px;border-radius:50%;display:block;filter:drop-shadow(0 3px 5px rgba(20,30,60,.22));transition:transform .2s cubic-bezier(.3,1.6,.5,1);animation:ggSkok .7s .5s cubic-bezier(.3,1.5,.5,1) both}
+.gmina-gra img{display:block;width:100%;height:100%}
+.gmina-gra:hover,.gmina-gra:focus-visible{transform:scale(1.12) rotate(-8deg)}.gmina-gra:active{transform:scale(.92)}
+.gmina-gra:focus-visible{outline:3px solid #306078;outline-offset:2px}
+.gg-dymek{position:absolute;right:-2px;top:calc(100% + 7px);z-index:2;white-space:nowrap;background:#254B5D;color:#fff;font:600 11.5px/1 var(--ui,system-ui,sans-serif);padding:6px 9px;border-radius:9px;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;animation:ggDymek 3.4s 1s both}
+.gg-dymek::before{content:"";position:absolute;right:14px;top:-5px;border:5px solid transparent;border-top:0;border-bottom-color:#254B5D}
+.gmina-gra:hover .gg-dymek,.gmina-gra:focus-visible .gg-dymek{opacity:1;transform:none;animation:none}
+@keyframes ggSkok{from{opacity:0;transform:scale(.2) rotate(-90deg)}}
+@keyframes ggDymek{0%,100%{opacity:0;transform:translateY(-4px)}12%,82%{opacity:1;transform:none}}
+.gmina-more{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.gmina-more .gmina-report-link{margin-top:0;font-size:13px}
+.gmina-head .gmina-type{line-height:1.35}
+body.no-anim :is(.gmina-gra,.gg-dymek){animation:none}body.no-anim .gg-dymek{opacity:0}
+@media(prefers-reduced-motion:reduce){:is(.gmina-gra,.gg-dymek){animation:none}.gg-dymek{opacity:0}}
