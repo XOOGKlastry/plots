@@ -206,7 +206,7 @@ body.no-anim .op-r i u{transition:none}`;
   const Z = {}, gj = new Map(), geojson = u => { if (!gj.has(u)) gj.set(u, fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)); return gj.get(u); };
   const values = key => Z.custom?.[key] || (Z.defs.get(key) ? window.StatsMap.series(Z.defs.get(key)) : new Map());
   const NOWE = window.OPOWIESCI_NOWE?.({ Z, esc, nf, values, gmName, json: geojson, OI });
-  if (NOWE) STORIES.unshift(...NOWE.nowe, ...[window.OPOWIESCI_KOLEJNE, window.OPOWIESCI_TRZECIE].flatMap(f => f?.({ Z, esc, nf, values, gmName, json: geojson }, NOWE.H) || []));
+  if (NOWE) STORIES.unshift(...NOWE.nowe, ...[window.OPOWIESCI_KOLEJNE, window.OPOWIESCI_TRZECIE, window.OPOWIESCI_CZWARTE].flatMap(f => f?.({ Z, esc, nf, values, gmName, json: geojson }, NOWE.H) || []));
   const GRUPY = [["historia", "Ślady historii", "co z przeszłości widać na mapie do dziś"], ["ludzie", "Ludzie i miejsca", "jak mieszkamy, pracujemy i dokąd jedziemy"], ["przyroda", "Przyroda i krajobraz", "rzeki, drzewa, skały i morze"]];
   const KOLEJ = ["zamki", "legendy", "skarby", "granica", "panstwa", "zanikle", "podziemia", "bitwy", "technika", "palace", "kopce", "ruiny", "bunkry", "miedzywojnie", "sasiedzi", "unesco", "zabory", "lokacje", "tramwaje", "kolej", "nazwy", "stolice", "kino", "jedzenie", "slawni", "wsie", "wiara", "budynki", "swiat", "uzdrowiska", "krance", "ulice", "zakupy", "nazwiska", "prad", "ruch", "praca", "przyszlosc", "miasta", "suburbia", "zwierzeta", "kosmos", "gory", "jeziora", "zywioly", "deszcz", "drzewa", "dzika", "latarnie", "parki", "morze", "pogoda"];
   STORIES.sort((a, b) => (KOLEJ.indexOf(a.id) + 1 || 99) - (KOLEJ.indexOf(b.id) + 1 || 99));
