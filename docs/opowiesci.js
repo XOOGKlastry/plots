@@ -22,7 +22,7 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .op-k .ic{width:18px;height:18px}.op-k span{flex:1}
 .op-back{border:0;background:#f1f3f5;border-radius:999px;height:34px;padding:0 12px 0 8px;display:flex;align-items:center;gap:4px;cursor:pointer;color:#1c1c1e;font:600 13px system-ui,sans-serif;text-transform:none;letter-spacing:0}.op-back .ic{width:16px;height:16px}
 .op-card h2{margin:8px 0 6px;font-size:23px;line-height:1.2;letter-spacing:-.015em}
-.op-foto{margin:2px 0 12px}.op-foto img{display:block;width:100%;height:170px;object-fit:cover;border-radius:12px;background:#eceef2}.op-foto figcaption{margin-top:4px;font-size:11.5px;color:#6b7280}.op-foto a{color:inherit}
+.op-fk{font-style:normal;font-size:10.5px;line-height:1.3;color:#6b7280}.op-foto{margin:2px 0 12px}.op-foto img{display:block;width:100%;height:170px;object-fit:cover;border-radius:12px;background:#eceef2}.op-foto figcaption{margin-top:4px;font-size:11.5px;color:#6b7280}.op-foto a{color:inherit}
 .op-t{margin:0 0 14px;color:#343a40}.op-t b{color:#1c1c1e}
 .op-ch{margin:4px 0 12px}.op-ch h3{margin:0 0 8px;font-size:13px;color:#636366;font-weight:600}
 .op-r{display:grid;grid-template-columns:118px 1fr 62px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
@@ -206,11 +206,11 @@ body.no-anim .op-r i u{transition:none}`;
   const Z = {}, gj = new Map(), geojson = u => { if (!gj.has(u)) gj.set(u, fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)); return gj.get(u); };
   const values = key => Z.custom?.[key] || (Z.defs.get(key) ? window.StatsMap.series(Z.defs.get(key)) : new Map());
   const NOWE = window.OPOWIESCI_NOWE?.({ Z, esc, nf, values, gmName, json: geojson, OI });
-  if (NOWE) STORIES.unshift(...NOWE.nowe);
-  const GRUPY = [["historia", "Ślady historii", "co z przeszłości widać na mapie do dziś"], ["ludzie", "Ludzie i miejsca", "jak mieszkamy, pracujemy i dokąd jedziemy"]];
-  const KOLEJ = ["zamki", "granica", "palace", "bunkry", "zabory", "lokacje", "nazwy", "kolej", "ulice", "nazwiska", "pogoda", "praca", "przyszlosc", "miasta", "suburbia", "morze"];
+  if (NOWE) STORIES.unshift(...NOWE.nowe, ...(window.OPOWIESCI_KOLEJNE?.({ Z, esc, nf, values, gmName, json: geojson }, NOWE.H) || []));
+  const GRUPY = [["historia", "Ślady historii", "co z przeszłości widać na mapie do dziś"], ["ludzie", "Ludzie i miejsca", "jak mieszkamy, pracujemy i dokąd jedziemy"], ["przyroda", "Przyroda i krajobraz", "rzeki, drzewa, skały i morze"]];
+  const KOLEJ = ["zamki", "granica", "zanikle", "bitwy", "palace", "kopce", "bunkry", "sasiedzi", "unesco", "zabory", "lokacje", "tramwaje", "kolej", "nazwy", "stolice", "slawni", "budynki", "swiat", "krance", "ulice", "zakupy", "nazwiska", "prad", "ruch", "praca", "przyszlosc", "miasta", "suburbia", "deszcz", "drzewa", "dzika", "latarnie", "parki", "morze", "pogoda"];
   STORIES.sort((a, b) => (KOLEJ.indexOf(a.id) + 1 || 99) - (KOLEJ.indexOf(b.id) + 1 || 99));
-  const grupa = s => s.grupa || (s.id === "zabory" ? "historia" : "ludzie");
+  const grupa = s => s.grupa || (s.id === "zabory" ? "historia" : s.id === "morze" || s.id === "pogoda" ? "przyroda" : "ludzie");
   const ALIAS = { rekordy: "drogi", liczby: "ludzie" };
   { const src = Object.fromEntries(["rekordy", "liczby"].map(id => [id, STORIES.splice(STORIES.findIndex(s => s.id === id), 1)[0]]));
     for (const tp of TOPICS) { const base = src[tp.from], steps = tp.t.map(t => base.steps.find(x => x.title === t)).filter(Boolean);
@@ -502,7 +502,7 @@ body.no-anim .op-r i u{transition:none}`;
   /* ---------- galeria ---------- */
   let box = null, zwin = 0;
   const kafel = (s, i, pos) => { const n = s.steps.length, p = Math.min(pos[s.id] || 0, n);
-    return `<button type="button" class="op-k2${i ? "" : " duza"}" data-open-opowiesci="${s.id}" style="--oc:${s.color};--i:${i}"><img src="img/opowiesci/${s.id}.webp?v=1" alt="" width="640" height="400" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"><span><b>${esc(s.title)}</b><small>${esc(s.sub)}</small><em>${p >= n ? `${ic("check-circle")}Przeczytane` : p ? `${p} z ${n}<u><i style="width:${p / n * 100}%"></i></u>` : `${n} ${pl(n, "krok", "kroki", "kroków")}`}</em></span></button>`; };
+    return `<button type="button" class="op-k2${i ? "" : " duza"}" data-open-opowiesci="${s.id}" style="--oc:${s.color};--i:${i}"><img src="${s.okl ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.okl[0].replace(/ /g, "_"))}?width=640" onerror="this.onerror=null;this.src='img/opowiesci/${s.id}.webp?v=1'` : `img/opowiesci/${s.id}.webp?v=1`}" alt="" width="640" height="400" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"><span><b>${esc(s.title)}</b><small>${esc(s.sub)}</small><em>${p >= n ? `${ic("check-circle")}Przeczytane` : p ? `${p} z ${n}<u><i style="width:${p / n * 100}%"></i></u>` : `${n} ${pl(n, "krok", "kroki", "kroków")}`}</em>${s.okl ? `<i class="op-fk">${esc(s.okl[1])}</i>` : ""}</span></button>`; };
   const maly = (attr, icon, t, sub, c) => `<button type="button" class="op-k3" ${attr} style="--oc:${c}"><i>${ic(icon)}</i><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></button>`;
   function menuHtml() { const pos = postepy(), ops = STORIES.filter(s => !s.rec); let i = 0;
     return `<h1 tabindex="-1">Opowieści</h1><p>Krótkie historie o Polsce opowiedziane mapami. Każda to kilka kroków i minuta czytania.</p>

@@ -3,7 +3,7 @@
 const http = require("http"), fs = require("fs"), path = require("path"), os = require("os"), { spawn } = require("child_process");
 const DOCS = path.join(__dirname, "..", "docs"), OUT = path.join(DOCS, "img", "opowiesci");
 const CHROME = process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const KROK = { granica: 2, zabory: 1, lokacje: 1, nazwy: 2, kolej: 1, nazwiska: 2, praca: 2, przyszlosc: 1, miasta: 4, suburbia: 1, morze: 4, zamki: 1, palace: 1, bunkry: 1, ulice: 3, pogoda: 5 };
+const KROK = { granica: 2, zabory: 1, lokacje: 1, nazwy: 2, kolej: 1, nazwiska: 2, praca: 2, przyszlosc: 1, miasta: 4, suburbia: 1, morze: 4, zamki: 1, palace: 1, bunkry: 1, ulice: 3, pogoda: 5, deszcz: 1, drzewa: 1, dzika: 2, parki: 1, latarnie: 1, bitwy: 1, zanikle: 6, kopce: 4, unesco: 1, sasiedzi: 3, stolice: 1, tramwaje: 3, slawni: 1, swiat: 1, budynki: 1, zakupy: 1, krance: 5, ruch: 1, prad: 1 };
 const T = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".geojson": "application/json", ".topojson": "application/json" };
 const srv = http.createServer((q, r) => { const p = decodeURIComponent(q.url.split("?")[0]).replace(/^\/plots\//, ""), f = path.join(DOCS, p || "index.html"); if (!f.startsWith(DOCS)) { r.writeHead(404); return r.end(); } fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { "content-type": T[path.extname(f)] || "application/octet-stream" }); r.end(b || ""); }); });
 srv.listen(0, "127.0.0.1", async () => {
@@ -22,7 +22,7 @@ srv.listen(0, "127.0.0.1", async () => {
       await w(1500); await cicho(); const m = PLOTS.map, st = document.createElement("style"); st.textContent = "body>*:not(:has(.maplibregl-map)):not(.maplibregl-map),.maplibregl-control-container{visibility:hidden!important}"; document.head.append(st);
       const el = m.getContainer(); el.style.cssText += ";position:fixed!important;inset:0!important;visibility:visible!important"; m.resize();
       for (const l of m.getStyle().layers) if (l.type === "symbol") m.setLayoutProperty(l.id, "visibility", "none");
-      ${id === "granica" ? 'm.jumpTo({ center: [17.8465, 52.2862], zoom: 14.1 });' : id === "morze" ? 'm.fitBounds([[14.1, 53.2], [19.9, 54.95]], { padding: 10, duration: 0 });' : 'm.fitBounds([[14.1, 49], [24.15, 54.85]], { padding: 14, duration: 0 });'}
+      ${id === "granica" ? 'm.jumpTo({ center: [17.8465, 52.2862], zoom: 14.1 });' : id === "morze" || id === "latarnie" ? 'm.fitBounds([[14.1, 53.2], [19.9, 54.95]], { padding: 10, duration: 0 });' : 'm.fitBounds([[14.1, 49], [24.15, 54.85]], { padding: 14, duration: 0 });'}
       await w(900); await cicho(); await w(400); return "ok"; })()`);
     const q = await z("Page.captureScreenshot", { format: "webp", quality: 74, clip: { x: 0, y: 0, width: 960, height: 600, scale: 2 / 3 } });
     fs.writeFileSync(path.join(OUT, id + ".webp"), Buffer.from(q.data, "base64")); console.log(id, wy, Math.round(q.data.length * .75 / 1024) + " kB"); s.close();

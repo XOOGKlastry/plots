@@ -1,9 +1,9 @@
 // Opowieści: każda ma okładkę, pliki danych z niej istnieją, a zakładka jest w aplikacji i w mapapolski.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const D=path.join(__dirname,'../docs'),czytaj=f=>fs.readFileSync(path.join(D,f),'utf8'),A=czytaj('opowiesci.js'),B=czytaj('opowiesci-nowe.js');
+const D=path.join(__dirname,'../docs'),czytaj=f=>fs.readFileSync(path.join(D,f),'utf8'),A=czytaj('opowiesci.js'),B=czytaj('opowiesci-nowe.js'),C=czytaj('opowiesci-kolejne.js');
 test('okładka dla każdej opowieści',()=>{
-  const ids=[...B.matchAll(/id: "(\w+)", kind: "wiz"/g),...A.matchAll(/id: "(\w+)", kind: "groups"/g)].map(m=>m[1]);
-  assert.ok(ids.length>=11,ids.join());for(const i of ids)assert.ok(fs.existsSync(path.join(D,'img/opowiesci',i+'.webp')),i);
+  const ids=[...B.matchAll(/id: "(\w+)", kind: "wiz"/g),...C.matchAll(/S\("(\w+)", "(?:historia|ludzie|przyroda)"/g),...A.matchAll(/id: "(\w+)", kind: "groups"/g)].map(m=>m[1]);
+  assert.ok(ids.length>=33,ids.join());for(const i of ids)assert.ok(fs.existsSync(path.join(D,'img/opowiesci',i+'.webp')),i);
 });
 test('granice mają poprawne wielokąty działek po obu stronach i linię granicy',()=>{
   for(const i of [...B.matchAll(/pola\("(\w+)"/g)].map(m=>m[1])){const f=JSON.parse(czytaj(`data/opowiesci/granica_${i}.json`)).features;
@@ -11,8 +11,16 @@ test('granice mają poprawne wielokąty działek po obu stronach i linię granic
     for(const x of f)if(x.geometry.type==='Polygon')assert.equal(typeof x.geometry.coordinates[0][0][0],'number',i);}
 });
 test('miejsca na granicy mają obszary państw i linię granicy',()=>{
-  const m=[...B.matchAll(/miejsce\("(\w+)"/g)].map(x=>x[1]);assert.equal(m.length,3);
-  for(const i of m){const s=JSON.parse(czytaj(`data/opowiesci/miejsce_${i}.json`)).features.map(x=>x.properties.s);for(const k of i==='trojkat'?'prag':'prg')assert.ok(s.includes(k),i+k);}
+  const m=[...B.matchAll(/miejsce\("(\w+)"/g)].map(x=>x[1]);assert.equal(m.length,4);
+  for(const i of m){const s=JSON.parse(czytaj(`data/opowiesci/miejsce_${i}.json`)).features.map(x=>x.properties.s);for(const k of i==='trojkat'?'prag':i==='michalowice'?'arg':'prg')assert.ok(s.includes(k),i+k);}
 });
 test('Słupca jest tylko w opowieści o granicy',()=>{assert.doesNotMatch(A,/slupca/i);});
 test('zakładka Opowieści',()=>{assert.match(czytaj('dashboard.js'),/"opowiesci", "book-open"/);assert.match(czytaj('mapapolski/index.html'),/data-t="opowiesci"/);});
+test('zdjęcia w opowieściach: każdy klucz jest w kolejne.json i ma autora oraz licencję',()=>{
+  const F=JSON.parse(czytaj('data/opowiesci/kolejne.json')).foto,k=[...(B+C).matchAll(/(?:fo\(|[{ ]f: )"(\w+)"/g)].map(m=>m[1]);
+  assert.ok(k.length>60,k.length);for(const i of k){assert.ok(F[i],i);assert.ok(F[i][0]&&F[i][2],i);}
+});
+test('pliki danych z nowych opowieści istnieją',()=>{
+  for(const m of C.matchAll(/gj\("([\w/.-]+)"/g))assert.ok(fs.existsSync(path.join(D,'data',m[1])),m[1]);
+  for(const m of C.matchAll(/D\("(\w+)"\)/g))assert.ok(fs.existsSync(path.join(D,'data/opowiesci',m[1]+'.json')),m[1]);
+});
