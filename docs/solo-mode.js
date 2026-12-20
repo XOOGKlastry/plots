@@ -1,10 +1,14 @@
-/* Tryby niezależne: Polska (wskaźniki), Wykresy, Struktura, Odległości i Komunikacja pokazują na mapie tylko własne warstwy.
+/* Tryby niezależne: Opowieści, Polska (wskaźniki), Wykresy, Struktura, Odległości i Komunikacja pokazują na mapie tylko własne warstwy.
    Po wejściu w tryb wszystkie inne warstwy tematyczne są ukrywane, a po wyjściu wracają te, które były włączone. */
 (function () {
   "use strict";
   const DIST = ["distance-buildings", "address-directions", "adresy", "municipal-boundaries", "near-poi", "near-poi-lines", "poi-all", "poi-all-lines"];
   // kolejność ma znaczenie: pierwszy pasujący tryb decyduje o dozwolonych warstwach
+  // trzecie pole to wspólna nazwa: przejście z galerii opowieści do opowieści nie włącza warstw na chwilę
+  const OP = s => s === "base" || s.startsWith("op-");
   const MODES = [
+    ["op-open", OP, "op"],
+    ["op-menu-on", OP, "op"],
     ["struct-open", s => s.startsWith("st-")],
     ["dash-open", () => false],
     ["stats-open", s => s === "stats-gminy" || s.startsWith("zabory-")],
@@ -21,8 +25,9 @@
       for (const id of hidden) if (m.getLayer(id)) m.setLayoutProperty(id, "visibility", "visible");
       hidden.clear(); cur = null; return;
     }
-    if (cur && cur !== md[0]) { for (const id of hidden) if (m.getLayer(id)) m.setLayoutProperty(id, "visibility", "visible"); hidden.clear(); }
-    cur = md[0];
+    const nazwa = md[2] || md[0];
+    if (cur && cur !== nazwa) { for (const id of hidden) if (m.getLayer(id)) m.setLayoutProperty(id, "visibility", "visible"); hidden.clear(); }
+    cur = nazwa;
     for (const l of m.getStyle().layers) {
       if (!l.source || l.source === "openmaptiles" || md[1](l.source)) continue;
       if ((l.layout?.visibility ?? "visible") === "none") continue;

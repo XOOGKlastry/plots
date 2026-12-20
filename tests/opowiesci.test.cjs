@@ -24,3 +24,6 @@ test('pliki danych z nowych opowieści istnieją',()=>{
   for(const m of C.matchAll(/gj\("([\w/.-]+)"/g))assert.ok(fs.existsSync(path.join(D,'data',m[1])),m[1]);
   for(const m of C.matchAll(/D\("(\w+)"\)/g))assert.ok(fs.existsSync(path.join(D,'data/opowiesci',m[1]+'.json')),m[1]);
 });
+test('w opowieściach znikają pozostałe warstwy mapy',()=>{
+  const s=czytaj('solo-mode.js');for(const k of ['op-open','op-menu-on'])assert.ok(s.includes(`"${k}"`),k);assert.match(A,/SoloMode\?\.refresh\(\)/);assert.match(A,/setBasemap\("map"/);
+});

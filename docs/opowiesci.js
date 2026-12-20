@@ -15,7 +15,7 @@
   const css = document.createElement("style");
   css.textContent = `
 body.op-open #panel,body.op-open .side-mods,body.op-open #layerPanel,body.op-open #layersFab,body.op-open .fabs,body.op-open #collapse,body.op-open #search,body.op-open .mode-switch,body.op-open #statsPanel,
-body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-panel,body.op-open .ext-chip,body.op-open .bm-toggle,body.op-open .distance-fab{display:none!important}
+body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-panel,body.op-open .ext-chip,body.op-open .bm-toggle,body.op-open .distance-fab,body.op-open .maplibregl-marker,body.op-open .maplibregl-popup{display:none!important}
 .op-card{position:fixed;z-index:60;left:16px;top:16px;bottom:16px;width:400px;display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.16);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c1c1e}
 .op-sc{flex:1;overflow:auto;padding:18px 20px 8px}
 .op-k{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--op-c,#495057);text-transform:uppercase}
@@ -273,7 +273,7 @@ body.no-anim .op-r i u{transition:none}`;
 
   /* ---------- mapa ---------- */
   const POLAND = [[14.1, 49.0], [24.15, 54.85]];
-  let hidden = [], tip = null;
+  let podklad = null, tip = null;
   const padding = () => app.isMobile() ? { top: 20, bottom: Math.round(innerHeight * .52) + 10, left: 10, right: 10 } : { top: 30, bottom: 30, left: 440, right: 30 };
   const liniaZaborow = () => { if (!Z.zab?.granice) return; if (!map.getSource("op-zab")) map.addSource("op-zab", { type: "geojson", data: Z.zab.granice });
     if (!map.getLayer("op-zab")) map.addLayer({ id: "op-zab", type: "line", source: "op-zab", filter: ["==", ["get", "t"], "1914"], paint: { "line-color": "#1c1c1e", "line-width": 2.2, "line-dasharray": [2.5, 1.5] } }); };
@@ -300,7 +300,7 @@ body.no-anim .op-r i u{transition:none}`;
       if (!map.getLayer("op-rec-t")) map.addLayer({ id: "op-rec-t", type: "symbol", source: "op-rec", layout: { "text-field": ["get", "_l"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 10, "symbol-placement": "point" },
         paint: { "text-color": col, "text-halo-color": "#fff", "text-halo-width": 2.2 } }); }
   }
-  function unlayers() { dzialki(true); for (const id of ["op-rec-t", "op-rec-p", "op-rec-l", "op-rec-h", "op-rec-f", "op-ct", "op-c", "op-zab", "op-sel", "op-line", "op-fill", ...WIZ]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-rec", "op-c", "op-zab", "op-g", "op-v", "op-orto", "op-zf"]) if (map.getSource(id)) map.removeSource(id); }
+  function unlayers() { for (const id of ["op-rec-t", "op-rec-p", "op-rec-l", "op-rec-h", "op-rec-f", "op-ct", "op-c", "op-zab", "op-sel", "op-line", "op-fill", ...WIZ]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-rec", "op-c", "op-zab", "op-g", "op-v", "op-orto", "op-zf"]) if (map.getSource(id)) map.removeSource(id); }
   /* Kroki z opowiesci-nowe.js: wielokąty, linie, kropki i podpisy z kolorem w danych, pod nimi opcjonalnie ortofotomapa albo obszary państw z 1914 r. */
   const WIZ = ["op-v-t", "op-v-p", "op-v-l", "op-v-h", "op-v-o", "op-v-f", "op-zf", "op-orto"], PUSTY = { type: "FeatureCollection", features: [] };
   const ORTO = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=EPSG:3857&TILEMATRIX=EPSG:3857:{z}&TILEROW={y}&TILECOL={x}";
@@ -391,7 +391,7 @@ body.no-anim .op-r i u{transition:none}`;
   /* Krok z gotowego zbioru: kolory gmin, obiekty, podkład i widok; ponowne rysowanie z innym wariantem (rok, zdjęcie lotnicze) zostawia mapę w miejscu. */
   async function wizStep(st, step, my) {
     const d = await step.draw(wariant ?? step.v0); if (!ui || my !== rtok) return null;
-    wizLayers(); dzialki(false); wizTip = d.tip || null;
+    wizLayers(); wizTip = d.tip || null;
     map.getSource("op-v").setData({ type: "FeatureCollection", features: d.feats || [] });
     if (map.getSource("op-g")) { map.removeFeatureState({ source: "op-g" }); if (d.fill) for (const f of Z.geo.features) { const c = d.fill(f.properties.k); if (c) map.setFeatureState({ source: "op-g", id: f.properties.k }, { c }); }
       const me = window.PLOTS_GMINY?.current?.(); if (d.fill && me) map.setFeatureState({ source: "op-g", id: me }, { sel: true }); }
@@ -401,9 +401,7 @@ body.no-anim .op-r i u{transition:none}`;
     return { html: d.html + legenda(d.leg), src: d.src ? `Źródło: ${esc(d.src)}.` : "" };
   }
   /* Czarne granice działek z podkładu zasłaniałyby rysunek. */
-  const dzialki = on => { for (const id of ["dz-fill", "dz-line", "dz-sel"]) { if (!map.getLayer(id)) continue; if (on) { if (id in dzV) vis(id, dzV[id]); } else { if (!(id in dzV)) dzV[id] = map.getLayoutProperty(id, "visibility") !== "none"; vis(id, false); } } if (on) dzV = {}; };
-  let dzV = {};
-  function wizOff() { wizTip = null; dzialki(true); for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-zf"]) if (map.getSource(id)) map.removeSource(id); for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
+  function wizOff() { wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-zf"]) if (map.getSource(id)) map.removeSource(id); for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
   async function render() {
     const st = story, step = st.steps[idx], my = ++rtok;
     ui.card.style.setProperty("--op-c", st.color);
@@ -482,9 +480,10 @@ body.no-anim .op-r i u{transition:none}`;
     shell();
     try { await load(); } catch { app.toast?.("Dane gmin są chwilowo niedostępne"); close(); return; }
     if (!ui) return;
+    /* Obce warstwy (działki, przyroda, sieci, punkty usług…) chowa solo-mode.js; opowieść zawsze stoi na zwykłej mapie, nie na zdjęciu satelitarnym. */
+    if (app.basemap() !== "map") { podklad = podklad || app.basemap(); await app.setBasemap("map", false); if (!ui) return; }
     if (!map.style?._loaded) await new Promise(r => { const f = () => { if (map.style?._loaded) { map.off("styledata", f); r(); } }; map.on("styledata", f); f(); });
-    hidden = map.getStyle().layers.filter(l => /^(municipal-|near-poi|poi-all|urz-link|adr-|stats-)/.test(l.id) && map.getLayoutProperty(l.id, "visibility") !== "none").map(l => l.id);
-    hidden.forEach(l => map.setLayoutProperty(l, "visibility", "none"));
+    window.SoloMode?.refresh();
     addEventListener("keydown", onKey); map.on("mousemove", onMove); map.on("click", onMove); map.on("styledata", restyle);
     start(id, step || 0);
   }
@@ -492,7 +491,7 @@ body.no-anim .op-r i u{transition:none}`;
   function close(silent, back = true) {
     if (!document.body.classList.contains("op-open")) return;
     document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); map.off("mousemove", onMove); map.off("click", onMove); map.off("styledata", restyle); tip?.remove(); tip = null; ++rtok;
-    unlayers(); hidden.splice(0).forEach(l => map.getLayer(l) && map.setLayoutProperty(l, "visibility", "visible"));
+    unlayers();
     ui?.card.remove(); ui = null; story = null;
     if (!silent) window.UIHistory?.dismiss?.("opowiesci");
     try { const u = new URL(location.href); u.searchParams.delete("opowiesc"); u.searchParams.delete("krok"); history.replaceState(history.state, "", u); } catch { /* bez zmiany adresu */ }
@@ -526,6 +525,7 @@ body.no-anim .op-r i u{transition:none}`;
   /* Wyjście z zakładki (inny tryb albo przycisk wstecz w przeglądarce). */
   function leave(back) {
     if (document.body.classList.contains("op-open")) close(back, false);
+    if (podklad) { app.setBasemap(podklad, false); podklad = null; } // po wyjściu wraca podkład wybrany przez użytkownika
     if (!box || box.hidden) { if (window.PlotsState?.get("tryb") === "opowiesci") window.PlotsState.set({ tryb: "mapa" }, "opowiesci"); return; }
     schowajMenu(); zwin = 0; if (!back) window.UIHistory?.dismiss?.("opmenu");
     window.PlotsState?.set({ tryb: "mapa" }, "opowiesci");
