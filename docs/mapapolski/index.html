@@ -28,7 +28,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:var(--ui);color:var(--ink);background:#fff;height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template:auto minmax(0,1fr)/auto minmax(0,1fr)}
-/* logotyp 320x48 (wariant 02 z paczki „nadruk”); sam symbol to znak.svg */
+/* logotyp 320x48 (wariant 02 z paczki „nadruk”); znak zawsze występuje z napisem mapapolski.com */
 .top{display:flex;align-items:center;padding:8px 28px 8px max(20px,env(safe-area-inset-left))}
 .logo{--h:42px;flex:none;display:block;border-radius:8px}
 .logo img{display:block;height:var(--h);width:auto}
@@ -131,9 +131,10 @@ body:not(.odleglosci-on):not(.komunikacja-on) :is(.side-mods,.quick-actions){dis
 #search{background:rgba(255,255,255,.74)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 28px rgba(20,30,60,.16)!important;border-radius:18px!important;padding-left:6px!important;transition:background .25s,box-shadow .25s}
 #search:focus-within{background:#fff!important;box-shadow:0 0 0 3px rgba(48,96,120,.3),0 10px 30px rgba(20,30,60,.2)!important}
 #search>svg.ic{display:none}
-#mpLogo{display:block;flex:none;align-self:center;width:42px;height:36px;margin:0 4px 0 2px;padding:0;border:0;background:none;cursor:pointer;transition:width .28s ease,margin .28s,opacity .2s,transform .18s cubic-bezier(.3,1.6,.5,1)}
+#mpLogo{display:block;flex:none;align-self:center;width:120px;height:36px;margin:0 2px 0 0;padding:0;border:0;background:none;cursor:pointer;transition:width .28s ease,margin .28s,opacity .2s,transform .18s cubic-bezier(.3,1.6,.5,1)}
 #mpLogo:active{transform:scale(.9)}
-#mpLogo img{display:block;width:100%;height:100%}
+#mpLogo img{display:block;width:120px;height:18px;max-width:none}
+@media(max-width:374px){#mpLogo,#mpLogo img{width:100px}#mpLogo img{height:15px}}
 #search:focus-within #mpLogo{width:0;margin:0;opacity:0;pointer-events:none}
 }
 @media(prefers-reduced-motion:reduce){#search,#mpLogo{transition:none!important}}`;
@@ -141,7 +142,7 @@ body:not(.odleglosci-on):not(.komunikacja-on) :is(.side-mods,.quick-actions){dis
 function logo(d) {
   const f = d.getElementById("search"); if (!f || d.getElementById("mpLogo")) return;
   const b = d.createElement("button"); b.type = "button"; b.id = "mpLogo"; b.setAttribute("aria-label", "mapapolski.com, wróć na stronę główną");
-  const i = d.createElement("img"); i.src = new URL("znak.svg", location.href).href; i.alt = ""; b.append(i);
+  const i = d.createElement("img"); i.src = new URL("logo.svg", location.href).href; i.alt = ""; b.append(i);
   b.addEventListener("click", () => { navigator.vibrate?.(8); frame.contentWindow.location.reload(); });
   f.prepend(b);
 }

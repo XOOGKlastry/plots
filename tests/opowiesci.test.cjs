@@ -45,7 +45,8 @@ test('przyciski miejsc są na końcu karty, pod tekstem opowieści',()=>{
 });
 test('nowy znak: logotyp, symbol i ikony istnieją, starego logo nikt nie woła',()=>{
   const h=czytaj('mapapolski/index.html'),m=JSON.parse(czytaj('manifest.webmanifest'));
-  for(const f of ['logo.svg','znak.svg','ikona.svg'])assert.match(czytaj('mapapolski/'+f),/^<svg /);
+  for(const f of ['logo.svg','ikona.svg'])assert.match(czytaj('mapapolski/'+f),/^<svg /);
   for(const t of [h,czytaj('mapapolski/wstep.js'),czytaj('sw.js')])assert.doesNotMatch(t,/logo\.png/);
+  for(const f of ['mapapolski/logo.svg','mapapolski/ikona.svg','icons/icon.svg'])assert.match(czytaj(f),/fill="#254B5D"/,f+' bez napisu mapapolski.com');
   for(const i of m.icons)assert.ok(fs.existsSync(path.join(D,i.src)),i.src);
 });
