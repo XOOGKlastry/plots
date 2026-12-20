@@ -7,7 +7,7 @@
   "start_url":"./mapapolski/?app=1",
   "scope":"./",
   "display":"standalone",
-  "background_color":"#ffffff",
+  "background_color":"#F7F6EE",
   "theme_color":"#ffffff",
   "categories":["education","navigation","travel"],
   "icons":[

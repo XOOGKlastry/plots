@@ -31,7 +31,7 @@
     return `<div class="ext-line${low ? " mm-low" : ""}" data-line='${esc(JSON.stringify({ v: vals, x0, r: ref, u: opts.unit || "" }))}'><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       ${opts.zero && lo < 0 ? `<line x1="0" x2="100" y1="${Y(0)}" y2="${Y(0)}" stroke="#c7c7cc" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="3 3"/>` : ""}
       ${ref.length ? `<path d="${path(ref)}" fill="none" stroke="#8e8e93" stroke-width="1.5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>` : ""}
-      <path d="${path(vals)}" fill="none" stroke="${opts.color || "#0a84ff"}" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+      <path d="${path(vals)}" fill="none" stroke="${opts.color || "#306078"}" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
       ${mm(pts, X, Y, opts.unit || "", x0)}<span class="ext-dot" hidden></span><span class="ext-tip" hidden></span><div class="ext-years"><span>${x0}</span><span>${x0 + vals.length - 1}</span></div></div>`;
   }
   /* Labels of the series minimum and maximum (with year), on top of the line, with a white halo. */
@@ -136,7 +136,7 @@
     return section("users", "Piramida wieku w czasie", `<div class="pyramid tl" data-k="${esc(g.k)}">
       <div class="tl-ctl"><button type="button" class="tl-play" aria-label="Odtwórz">${Icons.svg("play")}</button>
         <input type="range" class="tl-range" min="0" max="${frames.length - 1}" value="${now}" aria-label="Rok"><span class="tl-ylab">${L.y}</span></div>
-      <div class="tl-spark"><svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="${pts(0, now)}" fill="none" stroke="#0a84ff" stroke-width="2" vector-effect="non-scaling-stroke"/>${frames.length - 1 > now ? `<path d="${pts(now, frames.length - 1)}" fill="none" stroke="#0a84ff" stroke-width="2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>` : ""}<line class="tl-mark" x1="${X(now)}" x2="${X(now)}" y1="0" y2="30" stroke="#1c1c1e" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
+      <div class="tl-spark"><svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="${pts(0, now)}" fill="none" stroke="#306078" stroke-width="2" vector-effect="non-scaling-stroke"/>${frames.length - 1 > now ? `<path d="${pts(now, frames.length - 1)}" fill="none" stroke="#306078" stroke-width="2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>` : ""}<line class="tl-mark" x1="${X(now)}" x2="${X(now)}" y1="0" y2="30" stroke="#1c1c1e" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
         <div class="ext-years"><span>${frames[0].y}</span><span>${L.y}</span><span>${frames[frames.length - 1].y}</span></div></div>
       <div class="pyr-head"><span class="pyr-m">Mężczyźni</span><span class="pyr-k">Kobiety</span></div>
       <div class="tl-bars"><span class="tl-big" aria-hidden="true"></span>${rows}</div>
@@ -365,8 +365,8 @@
     const zm = sumN(m.zm), zw = sumN(m.zwies), wm = sumN(m.wm), ww = sumN(m.wwies), zz = sumN(m.zz), wz = sumN(m.wz);
     let html = `<div class="ext-card">`;
     if (s.some(Number.isFinite)) html += `<p class="pop-summary"><strong>${pp(s[last])}</strong> <span>osób na 1000 mieszkańców w ${y0 + last} r. (saldo migracji, na plusie = więcej osób się melduje, niż wymeldowuje)</span></p>${line(s, y0, { zero: true, ref: PL?.migr?.s1000 || [], unit: "‰" })}<p class="ext-legend"><span class="ext-sw"></span>gmina<span class="ext-sw dashed"></span>Polska</p>`;
-    if (zm + zw + wm + ww) html += `<div class="ext-mig"><div><b>Skąd przybywają</b><small>ostatnie 5 lat</small>${stackBar([{ n: "z miast", v: zm, c: "#0a84ff" }, { n: "ze wsi", v: zw, c: "#34c759" }, { n: "z zagranicy", v: zz, c: "#af52de" }], zm + zw + zz)}</div>
-      <div><b>Dokąd wyjeżdżają</b><small>ostatnie 5 lat</small>${stackBar([{ n: "do miast", v: wm, c: "#0a84ff" }, { n: "na wieś", v: ww, c: "#34c759" }, { n: "za granicę", v: wz, c: "#af52de" }], wm + ww + wz)}</div></div>`;
+    if (zm + zw + wm + ww) html += `<div class="ext-mig"><div><b>Skąd przybywają</b><small>ostatnie 5 lat</small>${stackBar([{ n: "z miast", v: zm, c: "#306078" }, { n: "ze wsi", v: zw, c: "#34c759" }, { n: "z zagranicy", v: zz, c: "#af52de" }], zm + zw + zz)}</div>
+      <div><b>Dokąd wyjeżdżają</b><small>ostatnie 5 lat</small>${stackBar([{ n: "do miast", v: wm, c: "#306078" }, { n: "na wieś", v: ww, c: "#34c759" }, { n: "za granicę", v: wz, c: "#af52de" }], wm + ww + wz)}</div></div>`;
     html += migYears(m);
     const z = N.zam;
     if (z && z[0]) {

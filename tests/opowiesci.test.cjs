@@ -39,3 +39,13 @@ test('wstęp portalu: raz, z pominięciem i bez przeszkadzania odnośnikom do gm
   assert.equal(JSON.parse(czytaj('mapapolski/kropki.json')).length,2479);
   for(const n of [1,2,3,4])assert.ok(czytaj('mapapolski/wstep/'+n+'.webp').length>1000);
 });
+
+test('przyciski miejsc są na końcu karty, pod tekstem opowieści',()=>{
+  assert.ok(A.indexOf('class="op-sc"')<A.indexOf('class="op-mjs"')&&A.indexOf('class="op-mjs"')<A.indexOf('<nav class="op-nav"'));
+});
+test('nowy znak: logotyp, symbol i ikony istnieją, starego logo nikt nie woła',()=>{
+  const h=czytaj('mapapolski/index.html'),m=JSON.parse(czytaj('manifest.webmanifest'));
+  for(const f of ['logo.svg','znak.svg','ikona.svg'])assert.match(czytaj('mapapolski/'+f),/^<svg /);
+  for(const t of [h,czytaj('mapapolski/wstep.js'),czytaj('sw.js')])assert.doesNotMatch(t,/logo\.png/);
+  for(const i of m.icons)assert.ok(fs.existsSync(path.join(D,i.src)),i.src);
+});

@@ -262,7 +262,7 @@
         <div class="chg ${def.descriptive ? "" : good ? "up" : "down"}"><span>Zmiana</span><b>${d > 0 ? "+" : d < 0 ? "−" : ""}${esc(f(Math.abs(d)))}${def.unit === "%" ? " p.p." : ""}</b>${rel != null && def.unit !== "%" ? `<small>${rel > 0 ? "+" : "−"}${fmt(Math.abs(rel), 1)}%</small>` : ""}</div>
         <div class="chg ${dr > 0 ? "up" : dr < 0 ? "down" : ""}"><span>Miejsce w Polsce</span><b>${pl(first.r)}. → ${pl(last.r)}.</b><small>${dr > 0 ? "awans o " + pl(dr) : dr < 0 ? "spadek o " + pl(-dr) : "bez zmian"}</small></div>`;
     } else kpi.innerHTML = "";
-    const COL = { g: getComputedStyle(panel).getPropertyValue("--cat").trim() || "#0a84ff", pow: "#8e8e93", woj: "#636366", pl: "#1c1c1e" }, DASH = { pow: "2 3", woj: "6 4", pl: "1 0" };
+    const COL = { g: getComputedStyle(panel).getPropertyValue("--cat").trim() || "#306078", pow: "#8e8e93", woj: "#636366", pl: "#1c1c1e" }, DASH = { pow: "2 3", woj: "6 4", pl: "1 0" };
     const L0 = rows[0], name = { pow: L0?.pow?.n > 1 ? "Powiat" : null, woj: "Województwo", pl: "Polska" };
     if (trendMode === "r") {
       box.innerHTML = C.lines([{ label: g?.n || "Gmina", color: COL.g, sel: true, points: rows.map(x => ({ x: x.y, y: x.r })) }], { format: v => pl(Math.round(v)) + ".", invert: true, width: box.clientWidth }) + `<p class="ch-note">Miejsce wśród wszystkich gmin z danymi; wyżej na wykresie znaczy lepiej.</p>`;

@@ -417,7 +417,7 @@ body.no-anim .op-r i u{transition:none}`;
       body = `<p class="op-t">${step.text(m)}</p>${step.groups ? legendG(G) : chart(G, m, vals, step)}${legHtml(sc, d)}`;
       src = `${d ? `Źródło: ${esc(d.source || "GUS, BDL")}. ` : ""}${st.zab ? "Granice 1914: OpenHistoricalMap. " : ""}${step.groups ? "" : "Mediana, czyli wartość typowej gminy w grupie."}${st.zab ? " Gminy przecięte granicą z 1914 r. (poniżej 80% w jednym państwie) pominięte." : ""}`; }
     if (!ui) return;
-    { const rzad = punkty.akcje(obiekty); if (rzad) body = /<p class="op-t">/.test(body) ? body.replace(/<p class="op-t">[\s\S]*?<\/p>/, m => app.isMobile() ? rzad + m : m + rzad) : body + rzad; }
+    { const rzad = punkty.akcje(obiekty); ui.card.querySelector(".op-mjs").innerHTML = rzad || ""; }
     if (!step.draw && st.kind === "groups" && st.zab && map.getZoom() > 8) map.fitBounds(POLAND, { padding: padding(), duration: calm() ? 0 : 1200 });
     ui.card.querySelector(".op-sc").innerHTML = head(st, step) + body + `<p class="op-src">${src}</p>`;
     ui.card.querySelector(".op-dots").innerHTML = st.steps.map((_, i) => `<i class="${i === idx ? "on" : ""}"></i>`).join("");
@@ -441,7 +441,7 @@ body.no-anim .op-r i u{transition:none}`;
   }
   function shell() {
     const card = document.createElement("section"); card.className = "op-card"; card.setAttribute("aria-label", "Opowieść"); card.setAttribute("aria-live", "polite");
-    card.innerHTML = `<div class="op-sc"><p class="op-t">Wczytuję dane gmin…</p></div><nav class="op-nav" aria-label="Kroki opowieści"><button type="button" class="op-prev">${ic("caret-left")}Wstecz</button><div class="op-dots" aria-hidden="true"></div><button type="button" class="op-next">Dalej${ic("caret-right")}</button></nav>`;
+    card.innerHTML = `<div class="op-sc"><p class="op-t">Wczytuję dane gmin…</p></div><div class="op-mjs"></div><nav class="op-nav" aria-label="Kroki opowieści"><button type="button" class="op-prev">${ic("caret-left")}Wstecz</button><div class="op-dots" aria-hidden="true"></div><button type="button" class="op-next">Dalej${ic("caret-right")}</button></nav>`;
     document.body.append(card);
     ui = { card };
     card.onclick = e => { if (punkty.wKarcie(e)) return; const v = e.target.closest("[data-op-v]"); if (v) { if (v.getAttribute("aria-pressed") !== "true") { wariant = v.dataset.opV; render(); } } else if (e.target.closest(".op-next")) go(idx + 1); else if (e.target.closest(".op-prev")) go(idx - 1); else if (e.target.closest("[data-op-close]")) close(); };

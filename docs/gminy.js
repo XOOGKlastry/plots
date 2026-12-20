@@ -142,7 +142,7 @@
     if(!g){g=document.createElement("div");g.id="catGrid";g.className="cat-grid";g.hidden=true;dialog.append(g);
       g.addEventListener("click",e=>{const b=e.target.closest("[data-cat-go]");if(b){g.hidden=true;changeCategory(b.dataset.catGo);$("#gminaDetails").scrollTop=0;}else if(e.target===g||e.target.closest("[data-cat-close]"))g.hidden=true;});
       g.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();g.hidden=true;}});}
-    const col=c=>window.IndicatorIcons?.categories?.[c]?.color||({"O gminie":"#e0a100","Porównanie":"#5c6ac4","Źródła":"#8e8e93"})[c]||"#0a84ff";
+    const col=c=>window.IndicatorIcons?.categories?.[c]?.color||({"O gminie":"#e0a100","Porównanie":"#5c6ac4","Źródła":"#8e8e93"})[c]||"#306078";
     g.innerHTML=`<div class="cat-sheet" role="dialog" aria-label="Wszystkie działy"><header><b>Wszystkie działy</b><button type="button" class="icbtn" data-cat-close aria-label="Zamknij">${Icons.svg("x")}</button></header><div class="cat-tiles">${categories.map(c=>`<button type="button" data-cat-go="${esc(c)}" aria-current="${c===category}" style="--c:${col(c)}"><span>${Icons.svg(categoryIcons[c]||"buildings")}</span>${esc(c)}</button>`).join("")}</div></div>`;
     g.hidden=false;g.querySelector('[aria-current="true"]')?.focus();
   }
@@ -398,7 +398,7 @@
     bezrobocie_proc:`<circle cx="9.2" cy="4.6" r="2.4" fill="currentColor" stroke="none"/><path d="M9.2 8.8 8.6 14.6M8.6 14.6l-2.8 5.8M8.6 14.6l3 2.2.8 3.6M9 10.4l3 -1.4M6.2 12.2 18.4 4.6"/><circle cx="19" cy="7.4" r="2.9" fill="currentColor" fill-opacity=".25"/>`,
     saldo_migracji:`<g transform="translate(-4 0)">${MAN}</g><path d="M14 8h7M18.6 5.6 21 8l-2.4 2.4M21 15.5h-7M16.4 13.1 14 15.5l2.4 2.4"/>`
   };
-  const KEY_TILES=[["ludnosc","Mieszkańcy","#0a84ff","#e6f1ff"],["powierzchnia","Powierzchnia","#28a060","#e4f5ea"],["gestosc_ludnosci","Gęstość zaludnienia","#8e5bd6","#f1eafb"],["dochod_na_mieszk","Dochody budżetu na mieszkańca","#c08400","#fff3d4"],["bezrobocie_proc","Bezrobocie","#e1601a","#fdeee4"],["saldo_migracji","Saldo migracji","#0f97b0","#e1f4f7"]];
+  const KEY_TILES=[["ludnosc","Mieszkańcy","#306078","#e7eff2"],["powierzchnia","Powierzchnia","#28a060","#e4f5ea"],["gestosc_ludnosci","Gęstość zaludnienia","#8e5bd6","#f1eafb"],["dochod_na_mieszk","Dochody budżetu na mieszkańca","#c08400","#fff3d4"],["bezrobocie_proc","Bezrobocie","#e1601a","#fdeee4"],["saldo_migracji","Saldo migracji","#0f97b0","#e1f4f7"]];
   /* Mały wykres z ostatnich lat (GUS BDL), gdy seria jest wczytana. */
   function spark(key,k){
     const s=window.GusClient?.series?.(key);if(!s)return"";const i=s.index.get(k);if(i===undefined)return"";

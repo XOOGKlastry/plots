@@ -29,8 +29,8 @@
     return section("chart-line", "Liczba mieszkańców w czasie", `<div class="pop-chart" data-pop='${esc(JSON.stringify(pts))}'>
       <div class="pop-summary"><strong>${ch >= 0 ? "+" : ""}${fmt(ch)}</strong> <span>(${ch >= 0 ? "+" : ""}${fmt(chp, 1)}%) od ${first[0]} r.</span>${peak[0] !== last[0] ? `<span class="pop-peak">najwięcej w ${peak[0]} r.: ${fmt(peak[1])}</span>` : ""}</div>
       <div class="pop-plot"><div class="pop-axis"><span>${fmt(max)}</span><span>${fmt(min)}</span></div>
-      <div class="pop-area"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="popg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a84ff" stop-opacity=".28"/><stop offset="1" stop-color="#0a84ff" stop-opacity="0"/></linearGradient></defs>
-        <path d="${line}L100,100L0,100Z" fill="url(#popg)"/><path d="${line}" fill="none" stroke="#0a84ff" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+      <div class="pop-area"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="popg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#306078" stop-opacity=".28"/><stop offset="1" stop-color="#306078" stop-opacity="0"/></linearGradient></defs>
+        <path d="${line}L100,100L0,100Z" fill="url(#popg)"/><path d="${line}" fill="none" stroke="#306078" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
         <span class="pop-dot" hidden></span><span class="pop-tip" hidden></span></div></div>
       <div class="pop-years"><span>${first[0]}</span><span>${last[0]}</span></div></div>`, "GUS, Bank Danych Lokalnych, stan na 31 grudnia.");
   }

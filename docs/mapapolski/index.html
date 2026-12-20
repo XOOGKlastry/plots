@@ -17,25 +17,26 @@
   if (znow || (!u.search && !u.hash && !localStorage.getItem("mp.wstep"))) document.documentElement.classList.add("ze-wstepem");
 } catch { /* bez pamięci przeglądarki nie ma wstępu */ } })();
 </script>
-<link rel="icon" href="ikona.png" type="image/png">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="alternate icon" href="ikona.png" type="image/png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="ikona-192.png">
 <meta name="apple-mobile-web-app-title" content="mapapolski">
 <link rel="stylesheet" href="../micro.css">
 <style>
-:root{--blue:#087CFC;--sel:#E9F2FF;--bg:#F1F1F5;--ink:#202126;--muted:#5f636c;--ui:system-ui,"Segoe UI",Inter,sans-serif;color-scheme:light}
+:root{--blue:#306078;--ciemny:#254B5D;--sel:#E7EFF2;--bg:#F3F3EE;--ink:#202126;--muted:#5f636c;--ui:system-ui,"Segoe UI",Inter,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:var(--ui);color:var(--ink);background:#fff;height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template:auto minmax(0,1fr)/auto minmax(0,1fr)}
-/* oryginalny PNG 669x297: tabliczka zajmuje x 6..661, y 6..290; widać samą tabliczkę bez tła planszy */
+/* logotyp 320x48 (wariant 02 z paczki „nadruk”); sam symbol to znak.svg */
 .top{display:flex;align-items:center;padding:8px 28px 8px max(20px,env(safe-area-inset-left))}
-.logo{--h:56px;flex:none;display:block;width:calc(var(--h)*656/285);height:var(--h);overflow:hidden;border-radius:calc(var(--h)*.15);position:relative}
-.logo img{position:absolute;width:calc(var(--h)*669/285);height:calc(var(--h)*297/285);left:calc(var(--h)*-6/285);top:calc(var(--h)*-6/285);max-width:none}
+.logo{--h:42px;flex:none;display:block;border-radius:8px}
+.logo img{display:block;height:var(--h);width:auto}
 nav{display:flex;align-items:center;gap:4px}
 nav button{border:0;background:none;font:600 15.5px/1 var(--ui);color:var(--ink);display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 nav svg{width:20px;height:20px;flex:none;fill:currentColor}
 nav button:hover{background:var(--bg)}
-nav button[aria-pressed=true]{background:var(--sel);color:#0066d6}
+nav button[aria-pressed=true]{background:var(--sel);color:var(--ciemny)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 /* wejście do gry PolskoZnawca: kulka z oczami przy prawej krawędzi paska */
 nav .gra{margin-left:auto;margin-right:max(16px,env(safe-area-inset-right));display:flex;align-items:center;gap:9px;padding:6px 18px 6px 8px;border-radius:999px;background:#E6F3DF;color:#24481A;font:700 15px/1 var(--ui);text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .2s,transform .18s cubic-bezier(.3,1.6,.5,1)}
@@ -67,15 +68,16 @@ iframe{grid-column:1/-1;width:100%;height:100%;border:0;display:block;background
 /* telefon poziomo: wszystko w jednym niskim pasku */
 @media(max-height:480px){
   body{grid-template:auto minmax(0,1fr)/auto minmax(0,1fr)}
-  .top{display:flex;padding:4px 12px 4px max(12px,env(safe-area-inset-left))}.logo{--h:36px}
+  .top{display:flex;padding:4px 12px 4px max(12px,env(safe-area-inset-left))}.logo{--h:28px}
   nav{order:0;border:0;padding:0}nav button{flex:none;flex-direction:row;min-height:40px;padding:4px 10px;font-size:13px}nav svg{width:18px;height:18px}
   nav .gra{flex:none;margin-left:auto;flex-direction:row;min-height:40px;padding:4px 12px 4px 6px;gap:6px}nav .gra img{width:24px;height:24px}
 }
 /* węższy komputer i tablet: krótki napis, żeby zakładki się mieściły */
-@media(min-width:768px) and (max-width:1080px){nav .gra{margin-right:12px;padding-right:14px}nav .gra .dl{display:none}nav .gra .kr{display:inline}nav button{padding:12px 11px;font-size:15px}.top{padding-right:14px}}
+@media(min-width:768px) and (max-width:1080px){nav .gra{margin-right:12px;padding-right:14px}nav .gra .dl{display:none}nav .gra .kr{display:inline}nav button{padding:12px 9px;font-size:14.5px;gap:6px}.top{padding:8px 10px 8px 14px}.logo{--h:30px}}
+@media(min-width:768px) and (max-width:930px){nav button svg{display:none}.logo{--h:25px}}
 /* zanim wczyta się wstęp: biała zasłona zamiast migającej mapy */
-html.ze-wstepem body::before{content:"";position:fixed;inset:0;z-index:49;background:#fff}
-nav .jak{margin-left:auto;width:40px;height:40px;padding:0;justify-content:center;border-radius:50%;background:var(--bg);color:var(--muted);font-size:17px;font-weight:700}nav .jak:hover{background:var(--sel);color:#0066d6}nav .jak+.gra{margin-left:8px}
+html.ze-wstepem body::before{content:"";position:fixed;inset:0;z-index:49;background:#FBFAF5}
+nav .jak{margin-left:auto;width:40px;height:40px;padding:0;justify-content:center;border-radius:50%;background:var(--bg);color:var(--muted);font-size:17px;font-weight:700}nav .jak:hover{background:var(--sel);color:var(--ciemny)}nav .jak+.gra{margin-left:8px}
 @media(max-width:767px),(max-height:480px){nav .jak{display:none}}
 /* zaproszenie do instalacji: leży nad mapą, więc niczego nie przesuwa */
 #inst{position:fixed;right:20px;bottom:44px;z-index:20;display:flex;align-items:center;gap:12px;max-width:min(400px,calc(100vw - 24px));padding:12px 12px 12px 14px;border-radius:18px;background:#fff;box-shadow:0 10px 36px rgba(20,30,60,.24);font-size:14px;line-height:1.35}
@@ -88,7 +90,7 @@ html:not(.bez-ruchu) #inst{animation:inst .35s cubic-bezier(.2,1.1,.4,1)}@keyfra
 </style>
 </head>
 <body>
-<header class="top"><a class="logo" href="./" aria-label="mapapolski.com, strona główna"><img src="logo.png" alt="mapapolski.com"></a></header>
+<header class="top"><a class="logo" href="./" aria-label="mapapolski.com, strona główna"><img src="logo.svg" alt="mapapolski.com" width="320" height="48"></a></header>
 <nav aria-label="Zakładki"><button type="button" data-t="mapa" aria-pressed="true"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#map-trifold"/></svg>Mapa</button><button type="button" data-t="profil" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#buildings"/></svg>Profil</button><button type="button" data-t="statystyki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#poland"/></svg>Polska</button><button type="button" data-t="dashboard" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#chart-bar"/></svg>Wykresy</button><button type="button" data-t="opowiesci" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#book-open"/></svg>Opowieści</button><button type="button" class="jak" aria-label="Jak to działa" title="Jak to działa">?</button><a class="gra" href="../../Miasta-pl/" data-przejscie="#7DB36B" aria-label="Zagraj w PolskoZnawcę, grę o geografii Polski"><img src="kulka.svg" alt="" width="34" height="34"><span class="dl">Zagraj w PolskoZnawcę</span><span class="kr">Gra</span></a></nav>
 <iframe title="mapapolski.com" allow="geolocation; clipboard-write; fullscreen"></iframe>
 <div id="inst" role="region" aria-label="Instalacja aplikacji" hidden><img src="ikona-192.png" alt="" width="44" height="44"><p><b>Zainstaluj mapapolski</b>Ikona na ekranie</p><button type="button" id="instOk">Zainstaluj</button><button type="button" id="instNie" aria-label="Zamknij">✕</button></div>
@@ -127,11 +129,11 @@ body:not(.odleglosci-on):not(.komunikacja-on) :is(.side-mods,.quick-actions){dis
 #mpLogo{display:none}
 @media(max-width:767px){
 #search{background:rgba(255,255,255,.74)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 28px rgba(20,30,60,.16)!important;border-radius:18px!important;padding-left:6px!important;transition:background .25s,box-shadow .25s}
-#search:focus-within{background:#fff!important;box-shadow:0 0 0 3px rgba(8,124,252,.28),0 10px 30px rgba(20,30,60,.2)!important}
+#search:focus-within{background:#fff!important;box-shadow:0 0 0 3px rgba(48,96,120,.3),0 10px 30px rgba(20,30,60,.2)!important}
 #search>svg.ic{display:none}
-#mpLogo{display:block;flex:none;align-self:center;width:78px;height:34px;overflow:hidden;position:relative;border-radius:8px;margin-right:6px;padding:0;border:0;background:none;cursor:pointer;transition:width .28s ease,margin .28s,opacity .2s,transform .18s cubic-bezier(.3,1.6,.5,1)}
+#mpLogo{display:block;flex:none;align-self:center;width:42px;height:36px;margin:0 4px 0 2px;padding:0;border:0;background:none;cursor:pointer;transition:width .28s ease,margin .28s,opacity .2s,transform .18s cubic-bezier(.3,1.6,.5,1)}
 #mpLogo:active{transform:scale(.9)}
-#mpLogo img{position:absolute;left:-.72px;top:-.72px;width:79.8px;height:35.4px;max-width:none}
+#mpLogo img{display:block;width:100%;height:100%}
 #search:focus-within #mpLogo{width:0;margin:0;opacity:0;pointer-events:none}
 }
 @media(prefers-reduced-motion:reduce){#search,#mpLogo{transition:none!important}}`;
@@ -139,7 +141,7 @@ body:not(.odleglosci-on):not(.komunikacja-on) :is(.side-mods,.quick-actions){dis
 function logo(d) {
   const f = d.getElementById("search"); if (!f || d.getElementById("mpLogo")) return;
   const b = d.createElement("button"); b.type = "button"; b.id = "mpLogo"; b.setAttribute("aria-label", "mapapolski.com, wróć na stronę główną");
-  const i = d.createElement("img"); i.src = new URL("logo.png", location.href).href; i.alt = ""; b.append(i);
+  const i = d.createElement("img"); i.src = new URL("znak.svg", location.href).href; i.alt = ""; b.append(i);
   b.addEventListener("click", () => { navigator.vibrate?.(8); frame.contentWindow.location.reload(); });
   f.prepend(b);
 }
@@ -175,6 +177,6 @@ document.querySelector("nav").addEventListener("click", e => {
 });
 </script>
 <script src="../micro.js"></script>
-<script src="wstep.js?v=1" onerror="document.documentElement.classList.remove('ze-wstepem')"></script>
+<script src="wstep.js?v=2" onerror="document.documentElement.classList.remove('ze-wstepem')"></script>
 </body>
 </html>

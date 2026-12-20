@@ -139,7 +139,7 @@
   function canvas(el, w, h) { const r = Math.min(2, window.devicePixelRatio || 1); el.width = Math.round(w * r); el.height = Math.round(h * r); el.style.aspectRatio = `${w}/${h}`; const ctx = el.getContext("2d"); ctx.scale(r, r); return ctx; }
   function palette(el) {
     const cs = getComputedStyle(el), v = (n, d) => cs.getPropertyValue(n).trim() || d;
-    return { acc: v("--acc", "#087cfc"), land: v("--minimap-land", "#dfe3ea"), near: v("--minimap-near", "#c9d0db"), edge: v("--minimap-edge", "#ffffff"),
+    return { acc: v("--acc", "#306078"), land: v("--minimap-land", "#dfe3ea"), near: v("--minimap-near", "#c9d0db"), edge: v("--minimap-edge", "#ffffff"),
       border: v("--minimap-border", "#5b6474"), text: v("--minimap-text", "#2b3240"), halo: v("--minimap-halo", "rgba(255,255,255,.9)"), sea: v("--minimap-bg", "#f3f5f8") };
   }
   // Label point: area-weighted centroid of the largest outer ring (good enough for compact gmina shapes).
@@ -158,7 +158,7 @@
   }
   // Apple Maps-like look: warm land, soft admin lines, translucent blue area with a glow, callout label, frosted inset.
   const MAP = { land: "#efede7", near: "#faf9f6", edge: "rgba(150,146,160,.28)", powiat: "#bfb3cf", woj: "#a68fc8", text: "#8a8a90", ink: "#1c1c1e",
-    halo: "rgba(255,255,255,.95)", blue: "#0a84ff", blueFill: "rgba(10,132,255,.16)", pl: "#e2e2e7", plEdge: "#c9c9cf" };
+    halo: "rgba(255,255,255,.95)", blue: "#306078", blueFill: "rgba(48,96,120,.16)", pl: "#e2e2e7", plEdge: "#c9c9cf" };
   const FONT = `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif`;
   function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   function callout(ctx, text, x, y) {
@@ -188,12 +188,12 @@
     const draw = hover => {
       const ctx = mctx; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = MAP.land; ctx.fillRect(0, 0, W, H); ctx.lineJoin = "round"; ctx.lineCap = "round";
-      for (const x of inView) { trace(ctx, x, pr); ctx.fillStyle = x.id === hover ? "#e8f1ff" : near.has(x.id) ? MAP.near : MAP.land; ctx.fill(); ctx.strokeStyle = MAP.edge; ctx.lineWidth = .8; ctx.stroke(); }
+      for (const x of inView) { trace(ctx, x, pr); ctx.fillStyle = x.id === hover ? "#e7eff2" : near.has(x.id) ? MAP.near : MAP.land; ctx.fill(); ctx.strokeStyle = MAP.edge; ctx.lineWidth = .8; ctx.stroke(); }
       ctx.strokeStyle = MAP.powiat; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]); strokeArcs(ctx, t, t.kinds.powiat, pr); ctx.setLineDash([]);
       ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 5; strokeArcs(ctx, t, [...t.kinds.woj, ...t.kinds.outline], pr);
       ctx.strokeStyle = MAP.woj; ctx.lineWidth = 2; ctx.setLineDash([7, 3, 1.5, 3]); strokeArcs(ctx, t, [...t.kinds.woj, ...t.kinds.outline], pr); ctx.setLineDash([]);
-      const hx = hover && inView.find(x => x.id === hover); if (hx) { trace(ctx, hx, pr); ctx.strokeStyle = "rgba(10,132,255,.55)"; ctx.lineWidth = 1.6; ctx.stroke(); }
-      ctx.save(); ctx.shadowColor = "rgba(10,132,255,.45)"; ctx.shadowBlur = 14; trace(ctx, f, pr); ctx.fillStyle = MAP.blueFill; ctx.fill(); ctx.restore();
+      const hx = hover && inView.find(x => x.id === hover); if (hx) { trace(ctx, hx, pr); ctx.strokeStyle = "rgba(48,96,120,.55)"; ctx.lineWidth = 1.6; ctx.stroke(); }
+      ctx.save(); ctx.shadowColor = "rgba(48,96,120,.45)"; ctx.shadowBlur = 14; trace(ctx, f, pr); ctx.fillStyle = MAP.blueFill; ctx.fill(); ctx.restore();
       trace(ctx, f, pr); ctx.strokeStyle = "#fff"; ctx.lineWidth = 5; ctx.stroke(); ctx.strokeStyle = MAP.blue; ctx.lineWidth = 2.6; ctx.stroke();
       ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = 3.5; ctx.strokeStyle = MAP.halo;
       for (const x of inView) if (near.has(x.id) && x !== f) {
@@ -225,7 +225,7 @@
     ctx.strokeStyle = "#fff"; ctx.lineWidth = 1; strokeArcs(ctx, t, t.kinds.woj, pl);
     ctx.strokeStyle = MAP.plEdge; ctx.lineWidth = 1; strokeArcs(ctx, t, t.kinds.outline, pl);
     const [cx, cy] = pl(labelPoint(f));
-    ctx.fillStyle = "rgba(10,132,255,.2)"; ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(48,96,120,.2)"; ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.fill();
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,.25)"; ctx.shadowBlur = 4; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     ctx.fillStyle = MAP.blue; ctx.beginPath(); ctx.arc(cx, cy, 4.2, 0, Math.PI * 2); ctx.fill();
   }
