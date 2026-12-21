@@ -22,7 +22,7 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .op-k .ic{width:18px;height:18px}.op-k span{flex:1}
 .op-back{border:0;background:#f1f3f5;border-radius:999px;height:34px;padding:0 12px 0 8px;display:flex;align-items:center;gap:4px;cursor:pointer;color:#1c1c1e;font:600 13px system-ui,sans-serif;text-transform:none;letter-spacing:0}.op-back .ic{width:16px;height:16px}
 .op-card h2{margin:8px 0 6px;font-size:23px;line-height:1.2;letter-spacing:-.015em}
-.op-fk{font-style:normal;font-size:10.5px;line-height:1.3;color:#6b7280}.op-foto{margin:2px 0 12px}.op-foto img{cursor:zoom-in;display:block;width:100%;height:210px;object-fit:cover;border-radius:12px;background:#eceef2}.op-foto figcaption{margin-top:4px;font-size:11.5px;color:#6b7280}.op-foto a{color:inherit}
+.op-fk{font-style:normal;font-size:10.5px;line-height:1.3;color:#6b7280}.op-foto{margin:2px 0 12px}.op-foto img{cursor:zoom-in;display:block;width:100%;height:210px;object-fit:cover;border-radius:12px;background:#eceef2}.op-foto figcaption{margin-top:4px;font-size:11.5px;color:#6b7280}.op-card .op-foto.op-f2{float:none;width:auto;margin:10px 0 4px}.op-card .op-foto.op-f2 img{height:auto;max-height:240px;aspect-ratio:auto;object-fit:contain;background:#f4f1ea}.op-foto a{color:inherit}
 .op-t{margin:0 0 14px;color:#343a40;font-size:16px;line-height:1.55}.op-t b{color:#1c1c1e}
 .op-ch{margin:4px 0 12px}.op-ch h3{margin:0 0 8px;font-size:13px;color:#636366;font-weight:600}
 .op-r{display:grid;grid-template-columns:118px 1fr 62px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
@@ -194,7 +194,7 @@ body.no-anim .op-r i u{transition:none}`;
   /* Rekordy podzielone na krótkie tematy (kroki z listy „rekordy” i „liczby” wybierane po tytule). Stare linki ?opowiesc=rekordy|liczby działają. */
   const TOPICS = [
     { id: "drogi", from: "rekordy", title: "Drogi i tory", sub: "Najdłuższe proste i miejsca najdalej od asfaltu i kolei", icon: "road-horizon", color: "#c2255c", t: ["Najdłuższa prosta droga", "Najdłuższy prosty tor", "Najdalej od asfaltu", "Najdalej od kolei"] },
-    { id: "odludzia", from: "rekordy", title: "Wyspy i odludzia", sub: "Zamieszkane wyspy, samotny dom i środek Polski najdalej od granic", icon: "park", color: "#2b8a3e", t: ["Zamieszkane wyspy na rzekach", "Największa wyspa na jeziorze", "Najbardziej samotny dom", "Biegun niedostępności Polski"] },
+    { id: "odludzia", from: "rekordy", title: "Wyspy i odludzia", sub: "Zamieszkane wyspy, samotny dom i miejsce najdalej od granic", icon: "park", color: "#2b8a3e", t: ["Zamieszkane wyspy na rzekach", "Największa wyspa na jeziorze", "Najbardziej samotny dom", "Biegun niedostępności Polski"] },
     { id: "ksztalty", from: "rekordy", title: "Kształty gmin", sub: "Najbardziej wydłużona, okrągła i poszarpana gmina", icon: "map-trifold", color: "#7048e8", t: ["Najbardziej wydłużona gmina", "Najbardziej okrągła gmina", "Najbardziej poszarpana granica", "Najdłuższa granica gminy"] },
     { id: "granice", from: "rekordy", title: "Granice i sąsiedzi", sub: "Granica krótsza niż samochód i gmina z największą liczbą sąsiadów", icon: "arrows-left-right", color: "#e8590c", t: ["Najdłuższa granica dwóch gmin", "Najkrótsza granica dwóch gmin", "Najwięcej sąsiadów", "Gminy z jednym sąsiadem"] },
     { id: "ludzie", from: "liczby", title: "Ludzie", sub: "Najmłodsza i najstarsza gmina, najwięcej kobiet, najrzadziej zaludniona", icon: "users-three", color: "#1971c2", t: ["Najmłodsza gmina", "Najstarsza gmina", "Najwięcej kobiet", "Najwięcej mężczyzn", "Najszybciej rośnie", "Najrzadziej zaludniona"] },
@@ -300,10 +300,22 @@ body.no-anim .op-r i u{transition:none}`;
       if (!map.getLayer("op-rec-t")) map.addLayer({ id: "op-rec-t", type: "symbol", source: "op-rec", layout: { "text-field": ["get", "_l"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 10, "symbol-placement": "point" },
         paint: { "text-color": col, "text-halo-color": "#fff", "text-halo-width": 2.2 } }); }
   }
-  function unlayers() { for (const id of ["op-rec-t", "op-rec-p", "op-rec-l", "op-rec-h", "op-rec-f", "op-ct", "op-c", "op-zab", "op-sel", "op-line", "op-fill", ...WIZ]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-rec", "op-c", "op-zab", "op-g", "op-v", "op-orto", "op-zf"]) if (map.getSource(id)) map.removeSource(id); }
+  function unlayers() { for (const id of ["op-rec-t", "op-rec-p", "op-rec-l", "op-rec-h", "op-rec-f", "op-ct", "op-c", "op-zab", "op-sel", "op-line", "op-fill", ...WIZ]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-rec", "op-c", "op-zab", "op-g", "op-v", "op-orto", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); }
   /* Kroki z opowiesci-nowe.js: wielokąty, linie, kropki i podpisy z kolorem w danych, pod nimi opcjonalnie ortofotomapa albo obszary państw z 1914 r. */
-  const WIZ = ["op-v-t", "op-v-p", "op-v-a", "op-v-l", "op-v-h", "op-v-o", "op-v-f", "op-zf", "op-orto"], PUSTY = { type: "FeatureCollection", features: [] };
+  const WIZ = ["op-v-t", "op-v-p", "op-v-a", "op-v-l", "op-v-h", "op-v-o", "op-v-f", "op-zf", "op-stara", "op-orto"], PUSTY = { type: "FeatureCollection", features: [] };
   const ORTO = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=EPSG:3857&TILEMATRIX=EPSG:3857:{z}&TILEROW={y}&TILECOL={x}";
+  /* stara mapa w kroku opowieści (d.stara = klucz wydania z data/stare/p, pliki PMTiles w R2) */
+  let staraK = "";
+  function stara(key, bb) {
+    const u = ((window.PLOTS_CONFIG || {}).STARE_URL || "").replace(/\/$/, "");
+    if (!key || !u || !window.pmtiles) { vis("op-stara", false); return false; }
+    if (staraK !== key) {
+      if (map.getLayer("op-stara")) map.removeLayer("op-stara"); if (map.getSource("op-stara")) map.removeSource("op-stara");
+      try { maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile); } catch (e) {}
+      map.addSource("op-stara", { type: "raster", tiles: [`pmtiles://${u}/p/${key}.pmtiles/{z}/{x}/{y}`], tileSize: 256, maxzoom: 14, ...(bb ? { bounds: bb } : {}), attribution: "Archiwum Map Zachodniej Polski" });
+      map.addLayer({ id: "op-stara", type: "raster", source: "op-stara", paint: { "raster-fade-duration": 200 } }, map.getLayer("op-orto") ? WIZ.find(i => i !== "op-stara" && i !== "op-orto" && i !== "op-zf" && map.getLayer(i)) : undefined); staraK = key; }
+    vis("op-stara", true); return true;
+  }
   function wizLayers() {
     if (map.getSource("op-v")) return;
     map.addSource("op-v", { type: "geojson", data: PUSTY }); map.addSource("op-orto", { type: "raster", tiles: [ORTO], tileSize: 256, maxzoom: 19, attribution: "© GUGiK" });
@@ -399,12 +411,12 @@ body.no-anim .op-r i u{transition:none}`;
     if (map.getSource("op-g")) { map.removeFeatureState({ source: "op-g" }); if (d.fill) for (const f of Z.geo.features) { const c = d.fill(f.properties.k); if (c) map.setFeatureState({ source: "op-g", id: f.properties.k }, { c }); }
       const me = window.PLOTS_GMINY?.current?.(); if (d.fill && me) map.setFeatureState({ source: "op-g", id: me }, { sel: true }); }
     if (d.zab || d.zabFill) liniaZaborow();
-    vis("op-fill", !!d.fill); vis("op-line", !!d.fill); vis("op-sel", !!d.fill); vis("op-orto", !!d.orto); vis("op-zf", !!d.zabFill); vis("op-zab", !!(d.zab || d.zabFill));
+    vis("op-fill", !!d.fill); vis("op-line", !!d.fill); vis("op-sel", !!d.fill); vis("op-orto", !!d.orto); stara(d.stara, d.staraBB); vis("op-zf", !!d.zabFill); vis("op-zab", !!(d.zab || d.zabFill));
     if (wariant == null) { if (d.view) flyTo(d.view, 16); else map.fitBounds(POLAND, { padding: padding(), duration: calm() ? 0 : 1200, essential: true }); }
     return { html: d.html + legenda(d.leg), src: d.src ? `Źródło: ${esc(d.src)}.` : "" };
   }
   /* Czarne granice działek z podkładu zasłaniałyby rysunek. */
-  function wizOff() { wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-zf"]) if (map.getSource(id)) map.removeSource(id); for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
+  function wizOff() { wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); staraK = ""; for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
   async function render() {
     const st = story, step = st.steps[idx], my = ++rtok; punkty.zamknij(); obiekty = null;
     ui.card.style.setProperty("--op-c", st.color);
