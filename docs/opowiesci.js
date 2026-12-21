@@ -53,6 +53,7 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .op-menu[hidden]{display:none}body.op-menu-on :is(.side-mods,#layersFab,.fabs,.ext-chip,.urz-pin,.urz-panel,.bm-toggle,.distance-fab){visibility:hidden}
 .op-menu h1{margin:0;font-size:32px;line-height:1.15;letter-spacing:-.02em}.op-menu h1+p{margin:6px 0 22px;color:#5f636c}
 .op-menu h2{margin:34px 0 12px;font-size:20px;letter-spacing:-.01em}.op-menu h2 small{margin-left:8px;font-size:13.5px;font-weight:500;color:#6b7078;letter-spacing:0}
+.op-dz{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:4px}.op-dz::-webkit-scrollbar{display:none}.op-dz button{flex:none;min-height:40px;padding:8px 15px;border:0;border-radius:999px;background:#eef2f4;color:#254B5D;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer;transition:background .15s}.op-dz button:hover{background:#dfe7eb}.op-dz button:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}.op-menu h2{scroll-margin-top:14px}
 .op-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:18px}
 .op-k2{display:flex;flex-direction:column;text-align:left;padding:0;border:0;border-radius:18px;overflow:hidden;background:#fff;color:inherit;font:inherit;cursor:pointer;box-shadow:0 1px 3px rgba(20,30,60,.08),0 6px 20px rgba(20,30,60,.05);transition:transform .22s cubic-bezier(.3,1.4,.5,1),box-shadow .22s}
 .op-k2:hover{transform:translateY(-3px);box-shadow:0 2px 6px rgba(20,30,60,.1),0 14px 34px rgba(20,30,60,.13)}.op-k2:active{transform:scale(.98)}.op-menu :focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}:is(.op-menu,.op-card) :is(h1,h2,h3):focus{outline:none!important}
@@ -206,11 +207,13 @@ body.no-anim .op-r i u{transition:none}`;
   const Z = {}, gj = new Map(), geojson = u => { if (!gj.has(u)) gj.set(u, fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)); return gj.get(u); };
   const values = key => Z.custom?.[key] || (Z.defs.get(key) ? window.StatsMap.series(Z.defs.get(key)) : new Map());
   const NOWE = window.OPOWIESCI_NOWE?.({ Z, esc, nf, values, gmName, json: geojson, OI });
-  if (NOWE) STORIES.unshift(...NOWE.nowe, ...[window.OPOWIESCI_KOLEJNE, window.OPOWIESCI_TRZECIE, window.OPOWIESCI_CZWARTE].flatMap(f => f?.({ Z, esc, nf, values, gmName, json: geojson }, NOWE.H) || []));
-  const GRUPY = [["historia", "Ślady historii", "co z przeszłości widać na mapie do dziś"], ["ludzie", "Ludzie i miejsca", "jak mieszkamy, pracujemy i dokąd jedziemy"], ["przyroda", "Przyroda i krajobraz", "rzeki, drzewa, skały i morze"]];
-  const KOLEJ = ["zamki", "legendy", "skarby", "granica", "panstwa", "zanikle", "podziemia", "bitwy", "technika", "palace", "kopce", "ruiny", "bunkry", "miedzywojnie", "sasiedzi", "unesco", "zabory", "lokacje", "tramwaje", "kolej", "nazwy", "stolice", "kino", "jedzenie", "slawni", "wsie", "wiara", "budynki", "swiat", "uzdrowiska", "krance", "ulice", "zakupy", "nazwiska", "prad", "ruch", "praca", "przyszlosc", "miasta", "suburbia", "zwierzeta", "kosmos", "gory", "jeziora", "zywioly", "deszcz", "drzewa", "dzika", "latarnie", "parki", "morze", "pogoda"];
+  if (NOWE) STORIES.unshift(...NOWE.nowe, ...[window.OPOWIESCI_KOLEJNE, window.OPOWIESCI_TRZECIE, window.OPOWIESCI_CZWARTE, window.OPOWIESCI_PIATE].flatMap(f => f?.({ Z, esc, nf, values, gmName, json: geojson }, NOWE.H) || []));
+  const GRUPY = [["historia", "Ślady historii", "co z przeszłości widać na mapie do dziś"], ["sport", "Sport i wielkie imprezy", "stadiony, tory, lodowiska i festiwale"], ["praca", "Praca i przemysł", "kopalnie, fabryki, pola i prąd"], ["droga", "W drodze", "granice, samoloty, pociągi i noclegi"], ["ludzie", "Ludzie i miejsca", "jak mieszkamy, mówimy i co jemy"], ["przyroda", "Przyroda i krajobraz", "rzeki, drzewa, skały i morze"]];
+  /* Opowieści przeniesione do nowych grup; reszta zostaje w grupie z definicji. */
+  const GR = { technika: "praca", prad: "praca", praca: "praca", zakupy: "praca", przyszlosc: "ludzie", ruch: "droga", kolej: "droga", tramwaje: "droga", tablice: "droga", krance: "droga", ulice: "droga", uzdrowiska: "droga" };
+  const KOLEJ = ["pilka", "imprezy", "kopalnie", "fabryki", "lotnictwo", "hotele", "przejscia", "jezyki", "zuzel", "hokej", "rolnictwo", "zamki", "legendy", "skarby", "granica", "panstwa", "zanikle", "podziemia", "bitwy", "technika", "palace", "kopce", "ruiny", "bunkry", "miedzywojnie", "sasiedzi", "unesco", "zabory", "lokacje", "tramwaje", "kolej", "nazwy", "stolice", "kino", "jedzenie", "slawni", "wsie", "wiara", "budynki", "swiat", "uzdrowiska", "krance", "ulice", "zakupy", "nazwiska", "prad", "ruch", "praca", "przyszlosc", "miasta", "suburbia", "zwierzeta", "kosmos", "gory", "jeziora", "zywioly", "deszcz", "drzewa", "dzika", "latarnie", "parki", "morze", "pogoda"];
   STORIES.sort((a, b) => (KOLEJ.indexOf(a.id) + 1 || 99) - (KOLEJ.indexOf(b.id) + 1 || 99));
-  const grupa = s => s.grupa || (s.id === "zabory" ? "historia" : s.id === "morze" || s.id === "pogoda" ? "przyroda" : "ludzie");
+  const grupa = s => GR[s.id] || s.grupa || (s.id === "zabory" ? "historia" : s.id === "morze" || s.id === "pogoda" ? "przyroda" : "ludzie");
   const ALIAS = { rekordy: "drogi", liczby: "ludzie" };
   { const src = Object.fromEntries(["rekordy", "liczby"].map(id => [id, STORIES.splice(STORIES.findIndex(s => s.id === id), 1)[0]]));
     for (const tp of TOPICS) { const base = src[tp.from], steps = tp.t.map(t => base.steps.find(x => x.title === t)).filter(Boolean);
@@ -534,7 +537,8 @@ body.no-anim .op-r i u{transition:none}`;
   const maly = (attr, icon, t, sub, c) => `<button type="button" class="op-k3" ${attr} style="--oc:${c}"><i>${ic(icon)}</i><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></button>`;
   function menuHtml() { const pos = postepy(), ops = STORIES.filter(s => !s.rec); let i = 0;
     return `<h1 tabindex="-1">Opowieści</h1><p>Krótkie historie o Polsce opowiedziane mapami. Każda to kilka kroków i minuta czytania.</p>
-      ${GRUPY.map(([g, t, d]) => `<h2>${t}<small>${d}</small></h2><div class="op-g">${ops.filter(s => grupa(s) === g).map(s => kafel(s, i++, pos)).join("")}</div>`).join("")}
+      <nav class="op-dz" aria-label="Działy opowieści">${GRUPY.map(([g, t]) => `<button type="button" data-op-dz="${g}">${t}</button>`).join("")}</nav>
+      ${GRUPY.map(([g, t, d]) => `<h2 id="op-dz-${g}">${t}<small>${d}</small></h2><div class="op-g">${ops.filter(s => grupa(s) === g).map(s => kafel(s, i++, pos)).join("")}</div>`).join("")}
       <h2>Rekordy Polski<small>pokazane na mapie, krok po kroku</small></h2><div class="op-g3">${STORIES.filter(s => s.rec).map(s => maly(`data-open-opowiesci="${s.id}"`, s.icon, s.title, s.sub, s.color)).join("")}</div>
       <h2>Listy i rankingi</h2><div class="op-g3">${[["pl", "list-bullets", "Wszystkie rekordy", "#495057", "budynki, ulice, granice, odludzia, przyroda"], ["n", "map-pin", "Skąd te nazwy", "#a61e4d", "znaczenie nazw miejscowości"], ["g", "sparkle", "Twoja gmina", "#087cfc", "rekordy wybranej gminy"]].map(([k, ik, t, c, d]) => maly(`data-rek-list="${k}"`, ik, t, d, c)).join("")}</div>`; }
   const schowajMenu = () => { if (!box || box.hidden) return; zwin = box.scrollTop; box.hidden = true; document.body.classList.remove("op-menu-on"); };
@@ -565,6 +569,7 @@ body.no-anim .op-r i u{transition:none}`;
     try { const u = new URL(location.href); u.searchParams.delete("tryb"); history.replaceState(history.state, "", u); } catch { /* bez zmiany adresu */ }
   }
   window.Opowiesci = { open, menu, leave, close, isOpen: () => document.body.classList.contains("op-open"), stories: () => STORIES.map(s => s.id), go: i => go(i), state: () => ({ story: story?.id, idx }) };
+  document.addEventListener("click", e => { const d = e.target.closest("[data-op-dz]"); if (d) document.getElementById("op-dz-" + d.dataset.opDz)?.scrollIntoView({ behavior: document.body.classList.contains("no-anim") ? "auto" : "smooth" }); });
   document.addEventListener("click", e => { const b = e.target.closest("[data-open-opowiesci]"), rl = e.target.closest("[data-rek-list]");
     if (rl) { e.preventDefault(); window.Dashboard?.fun?.(rl.dataset.rekList); }
     else if (b) { e.preventDefault(); open(b.dataset.openOpowiesci || null); } });

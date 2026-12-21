@@ -1145,7 +1145,8 @@
   const klLegend = () => { const m = KLM.find(x => x[0] === klCur), q = klQuant(klCur) || [0, 1, 2, 3], c = klCols(klCur), d = x => fmt(x, m[3]); return legendRow([[c[0], `poniżej ${d(q[0])}`], ...q.map((v, i) => [c[i + 1], i < 3 ? `${d(v)} do ${d(q[i + 1])}` : `od ${d(v)}`])]); };
   window.KlMetric = k => { klCur = k; const m = window.PLOTS?.map; if (m?.getLayer("x-klimat")) { m.setPaintProperty("x-klimat", "circle-color", KlPaint(k)); m.setFilter("x-klimat", ["has", k]); } const e = document.getElementById("klLeg"); if (e) e.innerHTML = klLegend(); };
   window.BudMetric = k => { budCur = k; const m = window.PLOTS?.map; if (m?.getLayer("x-bud-gmin")) m.setPaintProperty("x-bud-gmin", "fill-color", BudPaint(k)); const e = document.getElementById("budLeg"); if (e) e.innerHTML = budLegend(); };
-  const TITLES = { transportLayers: "Drogi i kolej", limitLayers: "Lotnictwo, wojsko, przesył", heritageLayers: "Zabytki", curioLayers: "Rekordy i ciekawostki", urbexLayers: "Opuszczone miejsca", youtubeLayers: "Z YouTube" };
+  const TITLES = { transportLayers: "Drogi i kolej", limitLayers: "Lotnictwo, wojsko, przesył", heritageLayers: "Zabytki", sportLayers: "Sport, imprezy i noclegi", workLayers: "Fabryki, kopalnie, rolnictwo", curioLayers: "Rekordy i ciekawostki", urbexLayers: "Opuszczone miejsca", youtubeLayers: "Z YouTube" };
+  LAYERS.push(...(window.MIEJSCA?.warstwy({ legendRow, note, link, esc }) || []));
   window.ExtraLayers = { LAYERS, legendRow, note, row, link, fmt };
 
   /* ---------- engine ---------- */
