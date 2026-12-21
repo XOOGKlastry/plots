@@ -16,6 +16,8 @@ const stories = sandbox.window.OPOWIESCI_CZWARTE(
   { krok: (title, o) => ({ title, o }), pt: (c, p) => ({ coordinates: c, ...p }), p: t => t, fo: async () => '', list: () => '' }
 );
 const steps = stories.find(s => s.id === 'tablice').steps;
+// kroki po tytule, bo między nimi dochodzą nowe
+const krok = t => steps.find(s => s.title === t);
 
 test('all seven official additional regional letters appear on the map and in tooltips', async () => {
   const d = await steps[0].draw();
@@ -29,7 +31,7 @@ test('all seven official additional regional letters appear on the map and in to
 });
 
 test('exception map identifies Będzin and Czeladź, not Tychy; labels stay short', async () => {
-  const d = await steps[2].draw();
+  const d = await krok('Wyjątki od reguły').draw();
   for (const k of ['2401011','2401021']) {
     assert.equal(d.fill(k), '#f08c00');
     assert.match(d.tip(k), /SE \/ SBE \/ SBN/);
@@ -41,14 +43,14 @@ test('exception map identifies Będzin and Czeladź, not Tychy; labels stay shor
 });
 
 test('series examples distinguish Poznań planned PX and Płock official WP/AP', async () => {
-  const d = await steps[3].draw();
+  const d = await krok('Jedno miasto, kilka serii').draw();
   assert.match(d.html, /zapowiedziało PX po wyczerpaniu PY/);
   assert.match(d.html, /Płocka przewidziano WP oraz AP/);
   assert.ok(d.feats.some(f => f.l.includes('Poznań')));
 });
 
 test('story keeps historical 49-voivodeship data, with re-registration caveat', async () => {
-  const d = await steps[4].draw();
+  const d = await krok('Czarne blachy').draw();
   assert.ok(d.feats.length >= 49);
   assert.match(d.html, /przerejestrowaniu pojazdu trzeba je wymienić/);
 });
