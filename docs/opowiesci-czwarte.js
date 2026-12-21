@@ -28,46 +28,52 @@ window.OPOWIESCI_CZWARTE = function (ctx, H) {
     B("Osiedla od A do Z", { f: "z_tychy", n: "Tychy", x: [[18.9869, 50.1236, "Tychy"]], at: [18.99, 50.124], km: 2.2, mapa: 9, orto: 1, stara: ["rwig_1933", "Mapa z 1933 r.", [18.5, 49.91667, 19.33333, 50.5]], t: "Po wojnie Tychy miały odciążyć zatłoczone miasta Śląska. Od 1951 r. budowano tu nowe miasto dla górników i hutników. Osiedla dostawały litery zamiast nazw: A, B, C i dalej. Z małego miasteczka wyrosło miasto, w którym mieszka ponad sto tysięcy ludzi." })];
 
   const C = k("#e8590c");
+  // Zgorzelec: https://zgorzelec.eu/aktualnosci/otwieramy-most-staromiejski/
+  // Gubin: https://guben-gubin.eu/pl/guben-gubin-odkryj/kataster-kulturalny/gubin/zabytki/dgi7
   const opMiedza = [
     C("Jedno miasto, dwa państwa", { f: "z_cieszyn", n: "Ratusz w Czeskim Cieszynie", x: [[18.6339, 49.7486, "Cieszyn"], [18.6244, 49.7458, "Czeski Cieszyn"]], at: [18.629, 49.7475], mapa: 1.6, t: "W 1920 r. o podziale Śląska Cieszyńskiego zdecydowały mocarstwa. Granicę poprowadzono rzeką Olzą, przez środek Cieszyna. Stare miasto zostało po polskiej stronie, a dworzec po czeskiej. Tak powstał Czeski Cieszyn." }),
-    C("Przedmieście, które stało się miastem", { f: "z_zgorzelec", n: "Centrum Zgorzelca", x: [[15.0067, 51.1497, "Zgorzelec"], [14.987, 51.152, "Görlitz (Niemcy)"]], at: [14.998, 51.152], mapa: 1.8, t: "Do 1945 r. Zgorzelec był wschodnią częścią niemieckiego Görlitz. Granica na Nysie Łużyckiej przecięła miasto na pół. Dziś oba brzegi łączy kładka dla pieszych, a miasta mówią o sobie wspólnie: Europa-Miasto." }),
+    C("Przedmieście, które stało się miastem", { f: "z_zgorzelec", n: "Centrum Zgorzelca", x: [[15.0067, 51.1497, "Zgorzelec"], [14.987, 51.152, "Görlitz (Niemcy)"]], at: [14.998, 51.152], mapa: 1.8, t: "Do 1945 r. Zgorzelec był wschodnią częścią niemieckiego Görlitz. Granica na Nysie Łużyckiej przecięła miasto na pół. Jedną z przepraw jest pieszo-rowerowy Most Staromiejski, oddany ponownie do użytku w październiku 2004 r. Zgorzelec i Görlitz współpracują jako Europa-Miasto." }),
     C("Za mostem jest Frankfurt", { f: "z_slubice", n: "Słubice", x: [[14.5672, 52.3536, "Słubice"], [14.55, 52.342, "Frankfurt nad Odrą (Niemcy)"]], view: v(14.56, 52.35, .03), t: "Słubice to dawne przedmieście Frankfurtu nad Odrą. Po wojnie zostały po polskiej stronie rzeki. Polska i niemiecka uczelnia prowadzą tu razem Collegium Polonicum, a studenci codziennie chodzą przez most z jednego kraju do drugiego." }),
-    C("Stare miasto po drugiej stronie", { f: "z_gubin", n: "Ratusz w Gubinie", x: [[14.7269, 51.955, "Gubin"], [14.715, 51.95, "Guben (Niemcy)"]], at: [14.722, 51.953], mapa: 1.6, f2: ["z_guben1772", "Gubin na rycinie z 1772 r."], t: "Niemieckie Guben straciło po wojnie swoje centrum. Ratusz i ruiny wielkiego kościoła farnego leżą w polskim Gubinie. Fara czeka na odbudowę, przy której pracują razem Polacy i Niemcy." }),
+    C("Stare miasto po drugiej stronie", { f: "z_gubin", n: "Ratusz w Gubinie", x: [[14.7269, 51.955, "Gubin"], [14.715, 51.95, "Guben (Niemcy)"]], at: [14.722, 51.953], mapa: 1.6, f2: ["z_guben1772", "Gubin na rycinie z 1772 r."], t: "Niemieckie Guben straciło po wojnie swoje centrum. Ratusz i ruiny wielkiego kościoła farnego leżą w polskim Gubinie. Nawa fary pozostaje ruiną, ale część wieży udostępniono zwiedzającym. Od 2005 r. nad odbudową pracują polska fundacja i niemieckie stowarzyszenie." }),
     C("Starówka, której nie ma", { f: "z_kostrzyn", n: "Kostrzyn nad Odrą z lotu ptaka", x: [[14.6356, 52.5789, "Stare Miasto"], [14.6497, 52.5872, "Kostrzyn nad Odrą"]], at: [14.6375, 52.58], km: .65, mapa: 2.5, orto: 1, f2: ["z_kostrzyn1728", "Plan twierdzy Kostrzyn z 1728 r. Miasto stało wewnątrz murów"], t: "W 1945 r. Kostrzyn był twierdzą, a po bitwie zostały z niego gruzy. Starego miasta nie odbudowano. Spod trawy wystają bruk ulic, schody i piwnice kamienic, dlatego mówi się o nim Pompeje Północy." })];
 
 
   /* ---------- tablice rejestracyjne ---------- */
   const { Z, esc, gmName } = ctx, { pt, p, fo, list } = H, gj = async u => (await ctx.json("data/" + u))?.features || [];
-  const TSRC = "Wikipedia: Tablice rejestracyjne w Polsce; rozporządzenie Ministra Infrastruktury z 8 listopada 2024 r. (Dz.U. 2024 poz. 1709)";
+  // Wyróżniki: https://api.sejm.gov.pl/eli/acts/DU/2024/1709/text.html (zał. 13)
+  // Zmiany: https://www.dziennikustaw.gov.pl/D2025000093901.pdf i https://www.dziennikustaw.gov.pl/D2026000089101.pdf
+  // Poznań: komunikat miasta z 14.07.2026, „Poznań zyska nowe oznaczenie tablic rejestracyjnych”.
+  // Czarne tablice: https://samorzad.gov.pl/web/powiat-swiebodzinski/nowe-zasady-wymiany-tablic-rejestracyjnych
+  const TSRC = "Rozporządzenie Ministra Infrastruktury, załącznik nr 13 (Dz.U. 2024 poz. 1709, z późn. zm.: Dz.U. 2025 poz. 939, Dz.U. 2026 poz. 891)";
   const KW = ["#a5d8ff", "#ffd8a8", "#b2f2bb", "#d0bfff", "#ffc9c9"];
-  const WOJ = { "02": ["D", 0, [16.4, 51.1]], "04": ["C", 1, [18.5, 53.05]], "06": ["L", 0, [22.9, 51.2]], "08": ["F", 1, [15.3, 52.2]], "10": ["E", 2, [19.4, 51.6]], "12": ["K", 1, [20.3, 49.85]], "14": ["W", 3, [21.1, 52.5]], "16": ["O", 4, [17.9, 50.65]],
-    "18": ["R", 2, [22.2, 49.95]], "20": ["B", 1, [22.9, 53.4]], "22": ["G", 2, [17.9, 54.2]], "24": ["S", 3, [19.0, 50.4]], "26": ["T", 4, [20.75, 50.75]], "28": ["N", 0, [20.8, 53.85]], "30": ["P", 3, [17.3, 52.3]], "32": ["Z", 0, [15.4, 53.5]] };
+  const WOJ = { "02": ["D/V", 0, [16.4, 51.1]], "04": ["C", 1, [18.5, 53.05]], "06": ["L", 0, [22.9, 51.2]], "08": ["F", 1, [15.3, 52.2]], "10": ["E", 2, [19.4, 51.6]], "12": ["K/J", 1, [20.3, 49.85]], "14": ["W/A", 3, [21.1, 52.5]], "16": ["O", 4, [17.9, 50.65]],
+    "18": ["R/Y", 2, [22.2, 49.95]], "20": ["B", 1, [22.9, 53.4]], "22": ["G/X", 2, [17.9, 54.2]], "24": ["S/I", 3, [19.0, 50.4]], "26": ["T", 4, [20.75, 50.75]], "28": ["N", 0, [20.8, 53.85]], "30": ["P/M", 3, [17.3, 52.3]], "32": ["Z", 0, [15.4, 53.5]] };
   const sr = l => { const a = Object.keys(Z.ctr).filter(g => l.some(x => g.startsWith(x))).map(g => Z.ctr[g]); return a.length ? [a.reduce((s, c) => s + c[0], 0) / a.length, a.reduce((s, c) => s + c[1], 0) / a.length] : null; };
-  const WYJ2 = [["OB", "1601", "powiat brzeski"], ["OK", "1603", "powiat kędzierzyńsko-kozielski"], ["PP", "3019", "powiat pilski"], ["PZ", "3021", "powiat poznański"], ["WG", "1403", "powiat garwoliński"], ["WL", "1408", "powiat legionowski"], ["WM", "1412", "powiat miński"], ["WZ", "1432", "powiat warszawski zachodni"]];
+  const WYJ2 = [["OB", "1601", "powiat brzeski"], ["OK", "1603", "powiat kędzierzyńsko-kozielski"], ["PP", "3019", "powiat pilski"], ["PZ / POZ", "3021", "powiat poznański"], ["WG", "1403", "powiat garwoliński"], ["WL", "1408", "powiat legionowski"], ["WM", "1412", "powiat miński"], ["WZ", "1432", "powiat warszawski zachodni"], ["WV / WWL", "1434", "powiat wołomiński"], ["SE / SBE / SBN", "2401", "powiat będziński"]];
   const WYJ3 = [["GSP", "2264", "Sopot"], ["SJZ", "2467", "Jastrzębie-Zdrój"], ["SPI", "2471", "Piekary Śląskie"], ["SZO", "2479", "Żory"], ["ZSW", "3263", "Świnoujście"]];
   const opTablice = [
-    { title: "Pierwsza litera to województwo", async draw() {
-      return { fill: g => KW[WOJ[g.slice(0, 2)]?.[1]], tip: g => `<b>${esc(gmName(g))}</b><br>litera ${WOJ[g.slice(0, 2)]?.[0] || ""}`, feats: Object.values(WOJ).map(([l, , c]) => pt(c, { r: 0, c: "#1c1c1e", l, big: 1 })),
-        html: await fo("z_tablica", "Tablica z województwa śląskiego") + p("Pierwsza litera na tablicy mówi, z którego województwa jest auto. Zwykle to początek nazwy województwa albo jego stolicy: W to Warszawa, K Kraków, P Poznań, G Gdańsk, S Śląsk. Gdy litera była już zajęta, wzięto inną. Łódzkie ma E, lubuskie F, świętokrzyskie T, kujawsko-pomorskie C. Olsztyn nie mógł dostać O, bo miało je Opole, więc warmińsko-mazurskie ma N. Mówi się, że od angielskiego north, czyli północ."), src: TSRC }; } },
-    { title: "Dwie litery to miasto, trzy to powiat", async draw() {
+    { title: "Litera wskazuje województwo", async draw() {
+      return { fill: g => KW[WOJ[g.slice(0, 2)]?.[1]], tip: g => `<b>${esc(gmName(g))}</b><br>wyróżnik województwa: ${WOJ[g.slice(0, 2)]?.[0] || ""}`, feats: Object.values(WOJ).map(([l, , c]) => pt(c, { r: 0, c: "#1c1c1e", l, big: 1 })),
+        html: await fo("z_tablica", "Tablica z województwa śląskiego") + p("Na typowych tablicach pierwsza litera wskazuje województwo, które przydzieliło numer. Na Śląsku obok S przewidziano I, a na Mazowszu obok W także A. Dodatkowe litery na zwykłych tablicach wykorzystuje się po wyczerpaniu odpowiednich kombinacji z pierwszą literą. Nie oznacza to obecnego miejsca zamieszkania właściciela auta."), src: TSRC }; } },
+    { title: "Zwykle dwie albo trzy litery", async draw() {
       const m = g => +g.slice(2, 4) >= 61;
       return { fill: g => m(g) ? "#c2255c" : "#dee2e6", tip: g => `<b>${esc(gmName(g))}</b><br>${m(g) ? "miasto na prawach powiatu: zwykle 2 litery" : "powiat: zwykle 3 litery"}`,
-        html: p("Po literze województwa idzie wyróżnik powiatu. Miasta na prawach powiatu mają razem dwie litery, a powiaty trzy. KR to Kraków, a KRA powiat krakowski dookoła niego. DW to Wrocław, DWR powiat wrocławski. Warszawa ma osobne litery dla dzielnic: WI to Śródmieście, WE Mokotów."), leg: [["#c2255c", "miasto na prawach powiatu (2 litery)"], ["#dee2e6", "powiat (3 litery)"]], src: TSRC }; } },
+        html: p("Po literze województwa idzie wyróżnik powiatu. Miasta na prawach powiatu mają zwykle dwie litery, a powiaty trzy. KR to Kraków, a KRA powiat krakowski dookoła niego. DW to Wrocław, DWR powiat wrocławski. Warszawa ma osobne litery dla dzielnic: WI to Śródmieście, WE Mokotów."), leg: [["#c2255c", "miasto na prawach powiatu (zwykle 2 litery)"], ["#dee2e6", "powiat (zwykle 3 litery)"]], src: TSRC }; } },
     { title: "Wyjątki od reguły", async draw() {
       const z = new Map(WYJ2.map(x => [x[1], x])), c = new Map(WYJ3.map(x => [x[1], x]));
       return { fill: g => z.has(g.slice(0, 4)) ? "#f08c00" : c.has(g.slice(0, 4)) ? "#7048e8" : "#f1f3f5", tip: g => { const x = z.get(g.slice(0, 4)) || c.get(g.slice(0, 4)); return `<b>${esc(gmName(g))}</b>` + (x ? `<br>${esc(x[2])}: ${x[0]}` : ""); },
-        feats: WYJ2.concat(WYJ3).map(([k, t]) => sr([t]) && pt(sr([t]), { r: 0, c: "#1c1c1e", l: k })).filter(Boolean),
-        html: p("Nie wszystko pasuje do reguły. Osiem powiatów ma tylko dwie litery, jak miasta: legionowski WL, miński WM, poznański PZ czy pilski PP. W drugą stronę jest pięć miast z trzema literami: Sopot GSP, Świnoujście ZSW, Żory SZO, Piekary Śląskie SPI i Jastrzębie-Zdrój SJZ."), leg: [["#f08c00", "powiat z dwiema literami"], ["#7048e8", "miasto z trzema literami"]], src: TSRC }; } },
-    { title: "Jedno miasto, dwie tablice", async draw() {
-      const M = [["2472011", "Ruda Śląska: SL i SRS"], ["1261011", "Kraków: KR i KK"], ["3064011", "Poznań: PO i PY"], ["0264011", "Wrocław: DW i DX"], ["1061011", "Łódź: EL i ED"], ["3062011", "Konin: PN, dawniej PKO"]];
+        feats: WYJ2.concat(WYJ3).map(([k, t]) => sr([t]) && pt(sr([t]), { r: 0, c: "#1c1c1e", l: k.split(" / ")[0] })).filter(Boolean),
+        html: p("Niektórym powiatom przydzielono wyróżniki dwuliterowe: na przykład legionowski WL, pilski PP czy będziński SE (obok SBE i SBN). Z kolei Sopot GSP, Świnoujście ZSW, Żory SZO, Piekary Śląskie SPI i Jastrzębie-Zdrój SJZ mają trzy litery. Mapa pokazuje przykłady z pierwszą literą województwa."), leg: [["#f08c00", "powiat z wyróżnikiem dwuliterowym"], ["#7048e8", "wybrane miasta z trzema literami"]], src: TSRC }; } },
+    { title: "Jedno miasto, kilka serii", async draw() {
+      const M = [["2472011", "Ruda Śląska: SL i SRS"], ["1261011", "Kraków: KR i KK"], ["3064011", "Poznań: PO, PY → PX"], ["0264011", "Wrocław: DW i DX"], ["1061011", "Łódź: EL i ED"], ["3062011", "Konin: PN i PKO"]];
       return { feats: M.filter(m => Z.ctr[m[0]]).map(([g, l]) => pt(Z.ctr[g], { c: "#c2255c", r: 8, l })), view: [[14.6, 49.6], [21.2, 53]],
-        html: p("Ruda Śląska do 2001 r. miała SRS. Potem dostała SL, ale SRS wciąż jest w użyciu, na przyczepy, motorowery i auta zabytkowe. W dużych miastach zaczęło brakować numerów. Kraków dostał drugie litery KK, Poznań PY, a Wrocław DX. Konin miał kiedyś PKO, a od 2001 r. ma PN."), src: TSRC }; } },
+        html: p("Przepisy przewidują dla Rudy Śląskiej SL i SRS, a dla Konina PN i PKO. W dużych miastach rosnąca liczba pojazdów wymusiła kolejne serie numerów. W Poznaniu po PO zaczęto wydawać PY; miasto zapowiedziało PX po wyczerpaniu PY. Dla Płocka przewidziano WP oraz AP z dodatkową literą województwa."), src: TSRC + "; Miasto Poznań, 14.07.2026" }; } },
     { title: "Czarne blachy", async draw() {
       const a = await gj("granice/woj49.geojson"), W = ["#e7f5ff", "#fff4e6", "#ebfbee", "#f3f0ff", "#fff5f5"];
       return { feats: a.map(f => f.properties.k === "g" ? { ...f, properties: { c: "#495057", w: 1.2 } } : { ...f, properties: { c: W[f.properties.i] || W[0], o: .95 } })
           .concat(a.filter(f => f.properties.t).map(f => pt(f.properties.c, { r: 0, c: "#1c1c1e", l: f.properties.t.split(" ").slice(0, 2).join(" "), t: `<b>województwo ${esc(f.properties.n)}</b><br>${esc(f.properties.t)}` }))),
-        html: await fo("z_czarna", "Czarna tablica z lat 1976–2000") + p("Od 1976 do 2000 r. tablice były czarne z białymi literami. Pierwsze dwie litery oznaczały jedno z 49 województw. Małe województwo miało dwie albo trzy takie pary, elbląskie EL i EG. Katowickie miało sześć, a warszawskie dziesięć. Czarne tablice wciąż są ważne i nadal można je spotkać na drogach."),
-        src: "Wikipedia: Historyczne tablice rejestracyjne w Polsce (wyróżniki z 31 grudnia 1998 r.); granice województw z lat 1975–1998 odtworzone z granic gmin (GUGiK, PRG)" }; } }];
+        html: await fo("z_czarna", "Czarna tablica z lat 1976–2000") + p("Od 1976 do 2000 r. tablice były czarne z białymi literami. Pierwsze dwie litery oznaczały jedno z 49 województw. Małe województwo miało dwie albo trzy takie pary, elbląskie EL i EG. Katowickie miało sześć, a warszawskie dziesięć. Czarne tablice wciąż można spotkać na drogach, ale przy przerejestrowaniu pojazdu trzeba je wymienić."),
+        src: "Wikipedia: Historyczne tablice rejestracyjne w Polsce (wyróżniki z 31 grudnia 1998 r.); granice województw z lat 1975–1998 odtworzone z granic gmin (GUGiK, PRG); Powiat Świebodziński, zasady wymiany tablic od 10.06.2026" }; } }];
 
   /* Okładki: [plik z Commons, podpis]. */
   const OKL = { wyspy: ["Wolinski Park Narod Miedzyzdroje beax.jpg", "Fot. Beax, CC BY-SA 2.5 pl"], plan: ["Zamojski ratusz 2026.jpg", "Fot. Szymon Staniec, CC BY 4.0"], miedza: ["Słubice, Polen 001b.jpg", "Fot. Wolkenkratzer, CC BY-SA 4.0"], tablice: ["Polish license plate 1976-2000.jpg", "Fot. Tb808, CC BY-SA 3.0"] };
@@ -76,6 +82,6 @@ window.OPOWIESCI_CZWARTE = function (ctx, H) {
     S("wyspy", "przyroda", "Wyspy, o których nie wiesz", "Wyspa na dwa kraje, wyspa między dwoma ujściami Wisły i katedra na wyspie.", "waves", "#1098ad", opWyspy),
     S("plan", "historia", "Miasta zbudowane od zera", "Miasto idealne, miasto w lesie i osiedla nazwane literami.", "buildings", "#364fc7", opPlan),
     S("miedza", "historia", "Miasta przecięte granicą", "Pół miasta w Czechach, przedmieście Frankfurtu i starówka, której nie ma.", "arrows-left-right", "#e8590c", opMiedza),
-    S("tablice", "ludzie", "Skąd te litery na tablicach", "Dlaczego Olsztyn ma N, kto ma dwie tablice i czym były czarne blachy.", "car", "#c2255c", opTablice)
+    S("tablice", "ludzie", "Skąd te litery na tablicach", "Litery województw, wyjątki od reguły i dawne czarne blachy.", "car", "#c2255c", opTablice)
   ];
 };
