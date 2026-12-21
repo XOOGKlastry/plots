@@ -12079,6 +12079,14 @@
    },
    {
     "ic": "mask-happy",
+    "t": "Jukace zawracają w połowie mostu",
+    "o": "W Nowy Rok Jukace z Zabłocia biegną na most nad Sołą od strony ul. Dworcowej. W połowie przeprawy zawracają do Zabłocia.",
+    "kat": "kultura",
+    "src": "https://zywiec.pl/item/6973-nowy-rok-z-jukacami-z-zablocia",
+    "zr": "www"
+   },
+   {
+    "ic": "mask-happy",
     "t": "Tydzień Kultury Beskidzkiej",
     "o": "Na przełomie lipca i sierpnia Żywiec współgospodarzy Tydzień Kultury Beskidzkiej – największy i najstarszy polski festiwal folklorystyczny.",
     "kat": "kultura",
@@ -25960,17 +25968,7 @@
     "o": "W kościele św. Bartłomieja w Lipowej zachował się Tryptyk Świętej Rodziny z około 1540 r., pochodzący z wcześniejszego drewnianego kościoła. Umieszczono go nad wejściem do zakrystii.",
     "kat": "zabytki",
     "src": "https://lipowa.pl/zabytki/",
-    "zr": "www",
-    "img": {
-     "f": "POL Lipowa Kościół św. Bartłomieja 2.JPG",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/POL_Lipowa_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Bart%C5%82omieja_2.JPG/960px-POL_Lipowa_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Bart%C5%82omieja_2.JPG",
-     "u": "https://commons.wikimedia.org/wiki/File:POL_Lipowa_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Bart%C5%82omieja_2.JPG",
-     "a": "D T G",
-     "l": "CC BY-SA 3.0",
-     "r": 0.75,
-     "c": "Kościół św. Bartłomieja w Lipowej",
-     "ok": true
-    }
+    "zr": "www"
    },
    {
     "ic": "church",
@@ -26019,10 +26017,20 @@
    {
     "ic": "mask-happy",
     "t": "Nowy rok z Dziadami Leśnymi",
-    "o": "W Leśnej 1 stycznia odbywa się widowisko kolędnicze Noworoczne Dziady Leśne. Podtrzymuje ono regionalną tradycję noworocznych przebierańców.",
+    "o": "W Nowy Rok w Leśnej odbywa się barwne widowisko z przebierańcami. Kolędowanie dziadów noworocznych na Żywiecczyźnie wpisano w 2016 r. na Krajową listę niematerialnego dziedzictwa kulturowego.",
     "kat": "kultura",
-    "src": "https://lipowa.pl/lesna/",
-    "zr": "www"
+    "src": "https://niematerialne.nid.pl/krajowa-lista-niematerialnego-dziedzictwa-kulturowego/",
+    "zr": "www",
+    "img": {
+     "f": "Dziady noworoczne-Leśna-2025-0025-RIKiWK-MCD.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Dziady_noworoczne-Le%C5%9Bna-2025-0025-RIKiWK-MCD.jpg/960px-Dziady_noworoczne-Le%C5%9Bna-2025-0025-RIKiWK-MCD.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Dziady_noworoczne-Le%C5%9Bna-2025-0025-RIKiWK-MCD.jpg",
+     "a": "Robert Garstka / Regionalny Instytut Kultury w Katowicach",
+     "l": "CC BY 4.0",
+     "r": 1.5,
+     "c": "Dziady noworoczne w Leśnej, 1 stycznia 2025 r.",
+     "ok": true
+    }
    },
    {
     "ic": "music-notes",
