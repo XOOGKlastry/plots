@@ -9,7 +9,8 @@ window.OPOWIESCI_PIATE = function (ctx, H) {
   const zd = q => q.it ? { it: q.it, ia: q.ia, il: q.il, n: q.n } : { n: q.n }; // reszta pól warstwy (l lata, s stadion) znaczy w opowieściach co innego
   /* Krok na danych warstwy. z: miejsca z podpisem ("nazwa z warstwy" albo "nazwa|podpis"), w: rodzaje pokazane małymi punktami (true = wszystkie),
      x: własne punkty [lon, lat, podpis], na: środek kadru (nazwa z warstwy albo współrzędne). Reszta jak w krok(). */
-  const seria = (id, kol) => (title, o) => { const baza = krok(title, o); return { ...baza, async draw(wariant) {
+  const ZR = { rowery: "Wikipedia; stacje: © OpenStreetMap", sceny: "Wikipedia; położenie: © OpenStreetMap", rynki: "Wikipedia; rejestr ulic TERYT (GUS), PRG (GUGiK)" };
+  const seria = (id, kol) => (title, o) => { if (ZR[id] && !o.s) o.s = ZR[id]; const baza = krok(title, o); return { ...baza, async draw(wariant) {
     const F = await dane(id), po = new Map(F.map(f => [f.properties.n, f])), lab = [], tlo = [], rodz = new Set();
     for (const s of o.z || []) { const [n, l] = s.split("|"), f = po.get(n); if (!f) { console.warn("opowieść: brak", id, n); continue; }
       const q = f.properties; rodz.add(q.k); lab.push(pt(f.geometry.coordinates, { ...zd(q), c: K[id][q.k]?.[0] || kol, r: 8, l: l || n, t: `<b>${esc(n)}</b>${q.s ? "<br>" + esc(q.s) : ""}${q.o ? "<br>" + esc(q.o) : ""}` })); }
@@ -25,6 +26,8 @@ window.OPOWIESCI_PIATE = function (ctx, H) {
     if (!on && (o.w || rodz.size > 1) && o.leg !== 0) r.leg = [...Object.entries(K[id])].filter(([k]) => rodz.has(k) || rodz.has(+k)).map(([, x]) => x);
     if (o.dod) Object.assign(r, await o.dod(r));
     return r; } }; };
+
+  H.seria = seria; // używane też w opowiesci-szoste.js
 
   /* ---------- piłka nożna ---------- */
   const P = seria("pilka", "#c92a2a");
@@ -58,7 +61,8 @@ window.OPOWIESCI_PIATE = function (ctx, H) {
     L("Cud w Spodku", { f: "m_spodek", n: "Spodek w Katowicach", z: ["Spodek"], na: "Spodek", km: .4, mapa: 5, orto: 1, t: "8 kwietnia 1976 r. w Katowicach Polska grała ze Związkiem Radzieckim, który wygrywał prawie wszystko. Skończyło się 6:4 dla Polski, a trzy bramki strzelił Wiesław Jobczyk. To jedna z największych niespodzianek w historii hokeja." }),
     L("Szarotki z Nowego Targu", { f: "m_podhale", n: "Hala lodowa w Nowym Targu", z: ["Podhale Nowy Targ"], na: "Podhale Nowy Targ", km: .4, mapa: 6, orto: 1, t: "Podhale to klub z długimi zimami w herbie, a w nim szarotka. W latach 60. i 70. górale zdobywali tytuł za tytułem. Tutaj dzieci dostawały łyżwy wcześniej niż rower." }),
     L("Śląsk i Zagłębie na łyżwach", { f: "m_sosnowiec", n: "Lodowisko w Sosnowcu", z: ["GKS Tychy|Tychy", "GKS Katowice|Katowice", "Polonia Bytom|Bytom", "JKH GKS Jastrzębie|Jastrzębie-Zdrój", "Zagłębie Sosnowiec|Sosnowiec"], view: [[18.2, 49.85], [19.5, 50.5]], leg: 0, t: "Połowa ligi mieści się w kilku sąsiednich miastach. Kopalnie i huty budowały tu lodowiska dla załóg i ich dzieci. Kopalnie zamykano, a hokej został." }),
-    L("Lód dla szybkich", { f: "m_tomaszow", n: "Arena Lodowa w Tomaszowie Mazowieckim", w: true, z: ["Arena Lodowa Tomaszów Mazowiecki|Tomaszów Mazowiecki"], r: 5, t: "Arena Lodowa w Tomaszowie Mazowieckim to pierwszy w Polsce kryty tor do łyżwiarstwa szybkiego. Trenują tu olimpijczycy, a po nich na lód może wejść każdy." })];
+    L("Lód dla szybkich", { f: "m_tomaszow", n: "Arena Lodowa w Tomaszowie Mazowieckim", z: ["Arena Lodowa Tomaszów Mazowiecki|Tomaszów Mazowiecki"], na: "Arena Lodowa Tomaszów Mazowiecki", km: .4, mapa: 5, orto: 1, t: "Arena Lodowa w Tomaszowie Mazowieckim to pierwszy w Polsce kryty tor do łyżwiarstwa szybkiego. Trenują tu olimpijczycy, a po nich na lód może wejść każdy." }),
+    L("Lodowisko w twojej okolicy", { f: "n_ty_lod", n: "Stadion Zimowy w Tychach", w: true, r: 4, s: "Wikipedia, Wikidata, © OpenStreetMap; GUGiK, BDOT10k", t: "Kropek jest ponad dwieście. Oprócz wielkich hal są tu lodowiska przy szkołach, na rynkach i na Orlikach. Wiele z nich pojawia się w grudniu i znika w marcu. Nawet korty tenisowe potrafią zmienić się zimą w taflę." })];
 
   /* ---------- lotnictwo ---------- */
   const A = seria("lotnictwo", "#1971c2");

@@ -1,9 +1,9 @@
 // Opowieści: każda ma okładkę, pliki danych z niej istnieją, a zakładka jest w aplikacji i w mapapolski.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const D=path.join(__dirname,'../docs'),czytaj=f=>fs.readFileSync(path.join(D,f),'utf8'),A=czytaj('opowiesci.js'),B=czytaj('opowiesci-nowe.js'),C=czytaj('opowiesci-kolejne.js')+czytaj('opowiesci-trzecie.js')+czytaj('opowiesci-czwarte.js')+czytaj('opowiesci-piate.js');
+const D=path.join(__dirname,'../docs'),czytaj=f=>fs.readFileSync(path.join(D,f),'utf8'),A=czytaj('opowiesci.js'),B=czytaj('opowiesci-nowe.js'),C=czytaj('opowiesci-kolejne.js')+czytaj('opowiesci-trzecie.js')+czytaj('opowiesci-czwarte.js')+czytaj('opowiesci-piate.js')+czytaj('opowiesci-szoste.js');
 test('okładka dla każdej opowieści',()=>{
-  const ids=[...B.matchAll(/id: "(\w+)", kind: "wiz"/g),...C.matchAll(/S\("(\w+)", "(?:historia|sport|praca|droga|ludzie|przyroda)"/g),...A.matchAll(/id: "(\w+)", kind: "groups"/g)].map(m=>m[1]);
-  assert.ok(ids.length>=67,ids.join());for(const i of ids)assert.ok(fs.existsSync(path.join(D,'img/opowiesci',i+'.webp')),i);
+  const ids=[...B.matchAll(/id: "(\w+)", kind: "wiz"/g),...C.matchAll(/S\("(\w+)", "(?:historia|miasta|kultura|sport|praca|droga|ludzie|przyroda)"/g),...A.matchAll(/id: "(\w+)", kind: "groups"/g)].map(m=>m[1]);
+  assert.ok(ids.length>=78,ids.join());for(const i of ids)assert.ok(fs.existsSync(path.join(D,'img/opowiesci',i+'.webp')),i);
 });
 test('granice mają poprawne wielokąty działek po obu stronach i linię granicy',()=>{
   for(const i of [...B.matchAll(/pola\("(\w+)"/g)].map(m=>m[1])){const f=JSON.parse(czytaj(`data/opowiesci/granica_${i}.json`)).features;
