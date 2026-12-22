@@ -1124,7 +1124,6 @@ details.msec>.indicator-grid+.indicator-grid{margin-top:12px}
 .msec-more{display:block;margin:12px auto 12px;border:0;border-radius:999px;background:#fff;color:#306078;font:600 14px/1 var(--ui,system-ui);padding:11px 18px;cursor:pointer;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
 .indicator-card.ind-flash{animation:indflash 1.6s ease}
 @keyframes indflash{0%,40%{box-shadow:0 0 0 3px #306078,0 8px 30px rgba(48,96,120,.25)}100%{box-shadow:0 0 0 0 transparent}}
-#dataCategories .cat-all{color:#306078;font-weight:600}
 .cat-grid{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.28);display:flex;align-items:flex-end;justify-content:center;animation:catfade .2s ease}
 .cat-grid[hidden]{display:none}
 @keyframes catfade{from{opacity:0}}
@@ -1166,8 +1165,9 @@ button.key-tile:hover{box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 26px rgba(20,3
 .gs-hasph>div{flex:1;min-width:0}
 .gs-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
 .gs-share{flex:none;border:0;background:transparent;color:#8e8e93;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;cursor:pointer}.gs-share:hover{background:rgba(0,0,0,.05);color:#306078}.gs-share .ic{width:17px;height:17px}
-#dataCategories .cat-all{position:sticky;left:0;z-index:2;background:#fff;box-shadow:8px 0 10px -6px rgba(0,0,0,.12)}
-@media(min-width:768px){#dataCategories .cat-all{display:none}}
+.ds-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cat-all{display:flex;align-items:center;gap:7px;border:0;border-radius:999px;background:#306078;color:#fff;font-size:13px;font-weight:600;min-height:40px;padding:8px 15px 8px 12px;cursor:pointer}.cat-all .ic{width:18px;height:18px}
+@media(min-width:768px){.cat-all{display:none}}
 
 /* Prezentacja gminy: wyraźny kafelek w karcie gminy (2026-12) */
 .pz-promo{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 8px;padding:12px 14px;border:0;border-radius:16px;cursor:pointer;text-align:left;font:inherit;color:#fff;
@@ -1314,3 +1314,5 @@ body.no-anim .fact-art g[class]{animation:none}
 .gmina-head .gmina-type{line-height:1.35}
 body.no-anim :is(.gmina-gra,.gg-dymek){animation:none}body.no-anim .gg-dymek{opacity:0}
 @media(prefers-reduced-motion:reduce){:is(.gmina-gra,.gg-dymek){animation:none}.gg-dymek{opacity:0}}
+/* telefon: profil zajmuje cały ekran, więc mapa pod nim nie jest rysowana (spowalniała otwieranie) */
+@media(max-width:767px){#gminaDialog::backdrop{background:var(--bg);backdrop-filter:none}body:has(#gminaDialog[open]) canvas.maplibregl-canvas{display:none}}

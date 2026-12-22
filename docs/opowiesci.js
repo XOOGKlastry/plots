@@ -40,7 +40,9 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .op-nav{display:flex;align-items:center;gap:10px;padding:10px 14px 14px;border-top:1px solid #f1f3f5}
 .op-nav button{border:0;border-radius:12px;padding:10px 14px;font:600 14px system-ui,sans-serif;cursor:pointer;display:flex;gap:6px;align-items:center}
 .op-nav .op-prev{background:#f1f3f5;color:#1c1c1e}.op-nav .op-next{background:var(--op-c,#1c1c1e);color:#fff;margin-left:auto}
-.op-nav button:disabled{opacity:.35;cursor:default}.op-nav .ic{width:16px;height:16px}.op-uch,.op-nav .op-mapa{display:none}
+.op-nav button:disabled{opacity:.35;cursor:default}.op-nav .ic{width:16px;height:16px}.op-uch,.op-nav .op-mapa,.op-palec{display:none}
+.op-wyj{position:fixed;z-index:46;top:calc(12px + env(safe-area-inset-top));right:12px;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 17px 0 13px;border:0;border-radius:999px;background:#fff;color:#1c1c1e;box-shadow:0 4px 16px rgba(16,24,40,.2);font:600 14px system-ui,sans-serif;cursor:pointer}.op-wyj .ic{width:17px;height:17px}.op-wyj:hover{background:#f1f3f5}
+.op-wie{position:relative;z-index:2;flex:none;height:0}.op-wie button{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);display:flex;align-items:center;gap:5px;min-height:34px;padding:0 13px 0 15px;border:0;border-radius:999px;background:#fff;color:color-mix(in srgb,var(--op-c,#1c1c1e) 80%,#000);box-shadow:0 2px 12px rgba(16,24,40,.24);font:600 12.5px system-ui,sans-serif;white-space:nowrap;pointer-events:none;transition:opacity .2s}.op-wie button .ic{width:15px;height:15px;transform:rotate(90deg);animation:op-kiwa 1.7s ease-in-out infinite}.op-wie.nie button{opacity:0;pointer-events:none;visibility:hidden}@keyframes op-kiwa{50%{transform:translateY(3px) rotate(90deg)}}
 .op-dots{display:flex;gap:5px;flex-wrap:wrap;max-width:120px}.op-dots i{width:7px;height:7px;border-radius:50%;background:#dee2e6}.op-dots i.on{background:var(--op-c,#1c1c1e)}
 .op-tip{position:fixed;z-index:62;pointer-events:none;background:#1c1c1e;color:#fff;font-size:12.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
 .op-card :focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
@@ -75,8 +77,12 @@ body.no-anim :is(.op-k2,.op-k3){transition:none}body:not(.no-anim) .op-menu:not(
   .op-nav .op-next{flex:1;min-width:0;min-height:44px;margin:0;padding:6px 14px;gap:0 10px;display:grid;grid-template-columns:1fr auto;text-align:left;background:color-mix(in srgb,var(--op-c,#1c1c1e) 11%,#fff);color:#1c1c1e}
   .op-nd{grid-column:1;font-size:11px;line-height:1.2;font-weight:600;color:color-mix(in srgb,var(--op-c,#1c1c1e) 80%,#000)}.op-nt{display:block;grid-column:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;line-height:1.25}
   .op-next .ic{grid-area:1/2/3/3;align-self:center;transform:rotate(90deg);color:color-mix(in srgb,var(--op-c,#1c1c1e) 80%,#000)}
-  .op-ucz .op-next .ic{animation:op-ucz 1.5s ease-in-out 4}@keyframes op-ucz{50%{transform:translateY(5px) rotate(90deg)}}body.no-anim .op-ucz .op-next .ic{animation:none}}
-@media (prefers-reduced-motion:reduce){.op-ucz .op-next .ic{animation:none}}
+  .op-next .ic{animation:op-kiwa 1.7s ease-in-out infinite}
+  .op-ucz .op-palec{display:grid;place-items:center;align-content:center;gap:8px;position:absolute;z-index:3;inset:36px 0 62px;background:rgba(255,255,255,.94);color:#1c1c1e;text-align:center;font:600 15.5px/1.35 system-ui,sans-serif;animation:op-pal 5.6s ease both;pointer-events:none}.op-palec i{position:relative;display:block;width:60px;height:104px}.op-palec i::before{content:"";position:absolute;left:50%;top:6px;width:4px;height:84px;margin-left:-13px;border-radius:2px;background:linear-gradient(var(--op-c,#1c1c1e),transparent);opacity:.45}.op-palec svg{position:absolute;left:6px;top:50px;width:50px;height:50px;color:color-mix(in srgb,var(--op-c,#1c1c1e) 80%,#000);animation:op-reka 1.6s cubic-bezier(.4,0,.2,1) 3 both}.op-palec small{font-weight:400;font-size:13px;color:#5c636a}
+  .op-ucz .op-sc{animation:op-podskok 1.6s cubic-bezier(.4,0,.2,1) 3}}
+@keyframes op-pal{0%{opacity:0}7%,90%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes op-reka{0%{transform:translateY(6px);opacity:0}18%{transform:none;opacity:1}70%{transform:translateY(-46px);opacity:1}100%{transform:translateY(-52px);opacity:0}}@keyframes op-podskok{18%{transform:none}70%{transform:translateY(-26px)}100%{transform:none}}
+body.no-anim :is(.op-next .ic,.op-wie .ic,.op-palec svg,.op-sc){animation:none}
+@media (prefers-reduced-motion:reduce){:is(.op-next .ic,.op-wie button .ic,.op-ucz .op-palec svg,.op-ucz .op-sc){animation:none}}
 body.no-anim .op-r i u{transition:none}`;
   document.head.append(css);
 
@@ -289,7 +295,7 @@ body.no-anim .op-r i u{transition:none}`;
   const kartaH = () => { const c = ui?.card, w = c?.dataset.w; return w === "mini" ? c.offsetHeight : Math.round(innerHeight * .5); };
   let widok = null;
   function rozmiar(w) { if (!ui) return; ui.card.dataset.w = w; const b = ui.card.querySelector(".op-mapa"), u = ui.card.querySelector(".op-uch"), m = w === "mini";
-    b.innerHTML = ic(m ? "book-open" : "map-trifold") + (m ? "Tekst" : "Mapa"); b.setAttribute("aria-label", m ? "Pokaż tekst" : "Pokaż całą mapę"); u.setAttribute("aria-label", w === "duza" ? "Zmniejsz tekst" : "Powiększ tekst");
+    b.innerHTML = ic(m ? "book-open" : "caret-down") + (m ? "Tekst" : "Zwiń"); b.setAttribute("aria-label", m ? "Pokaż tekst" : "Zwiń tekst i pokaż całą mapę"); setTimeout(wiecej, 320); u.setAttribute("aria-label", w === "duza" ? "Zmniejsz tekst" : "Powiększ tekst");
     if (w !== "duza" && widok) flyTo(widok[0], widok[1]); }
   const padding = () => app.isMobile() ? { top: 20, bottom: kartaH() + 26, left: 10, right: 10 } : { top: 30, bottom: 30, left: 500, right: 30 };
   const liniaZaborow = () => { if (!Z.zab?.granice) return; if (!map.getSource("op-zab")) map.addSource("op-zab", { type: "geojson", data: Z.zab.granice });
@@ -454,7 +460,7 @@ body.no-anim .op-r i u{transition:none}`;
     ui.card.querySelector(".op-prev").disabled = idx === 0;
     { const kon = idx === st.steps.length - 1, n = kon ? nastepna(st) : null; // na telefonie przycisk mówi, co będzie dalej
       ui.card.querySelector(".op-next").innerHTML = `<span class="op-nd">${kon ? (n ? "Następna" : "Zakończ") : "Dalej"}</span><span class="op-nt">${esc(kon ? (n ? n.title : "Wróć do opowieści") : st.steps[idx + 1].title)}</span>${ic("caret-right")}`; }
-    wjedz();
+    wjedz(); requestAnimationFrame(wiecej); setTimeout(wiecej, 700); // zdjęcie potrafi wydłużyć treść
     if (wariant == null) { punkty.kregi(); ui.card.querySelector(".op-sc").scrollTop = 0; ui.card.querySelector("h2")?.focus({ preventScroll: true }); }
     postep(st.id, idx + 1);
     try { const u = new URL(location.href); u.searchParams.set("opowiesc", st.id); u.searchParams.set("krok", idx + 1); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ }
@@ -478,7 +484,7 @@ body.no-anim .op-r i u{transition:none}`;
   function przewin(d, os = "Y") {
     if (!ui || !story || (d < 0 && !idx)) return;
     const sc = ui.card.querySelector(".op-sc"), cel = idx + d;
-    try { localStorage.setItem("plots.op.gest", "1"); } catch { /* podpowiedź pokaże się znowu */ } ui.card.classList.remove("op-ucz");
+    try { localStorage.setItem("plots.op.palec", "1"); } catch { /* podpowiedź pokaże się znowu */ } ui.card.classList.remove("op-ucz");
     if (bezRuchu()) { sc.style.transform = sc.style.opacity = ""; go(cel); return; }
     wjazd = d; ui.card.dataset.os = os; sc.style.transition = "transform .16s ease-in,opacity .16s"; sc.style.transform = `translate${os}(${-d * 45}%)`; sc.style.opacity = "0";
     const st = story; setTimeout(() => { if (ui && story === st) go(cel); setTimeout(wjedz, 1200); }, 150); // gdy dane idą długo, karta i tak wraca
@@ -488,8 +494,12 @@ body.no-anim .op-r i u{transition:none}`;
     const os = ui.card.dataset.os || "Y", d = wjazd; wjazd = 0; sc.style.transition = "none"; sc.style.transform = sc.style.opacity = "";
     sc.animate?.([{ transform: `translate${os}(${d * 38}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 280, easing: "cubic-bezier(.2,.9,.3,1)" });
   }
+  /* „Czytaj dalej” nad dolnym brzegiem tekstu: widać je tylko wtedy, gdy niżej jest jeszcze coś do przeczytania. */
+  function wiecej() { const s = ui?.card.querySelector(".op-sc"); if (s) ui.card.querySelector(".op-wie").classList.toggle("nie", !story || ui.card.dataset.w === "mini" || s.scrollHeight - s.scrollTop - s.clientHeight < 28); }
+  const PALEC = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 12.5V5.2a1.6 1.6 0 0 1 3.2 0v5.3m0-.6a1.5 1.5 0 0 1 3 0v1m0-.4a1.5 1.5 0 0 1 3 .1v.9m0-.2a1.3 1.3 0 0 1 2.6.2v3.3c0 3.7-2.4 6.2-6 6.2-2.9 0-4.4-1.2-5.7-3.3L5.3 14.8c-1-1.7 1-3 2.2-1.7L9 14.7"/></svg>`;
   function gesty(card) {
     const sc = card.querySelector(".op-sc"); let g = null;
+    card.addEventListener("touchstart", () => { if (story) card.classList.remove("op-ucz"); }, { passive: true }); // podpowiedź znika przy pierwszym dotknięciu
     const puszcza = () => { sc.style.transition = "transform .22s cubic-bezier(.2,.9,.3,1),opacity .22s"; sc.style.transform = sc.style.opacity = ""; };
     card.addEventListener("touchstart", e => {
       g = null; if (e.touches.length > 1 || wjazd || !story || !app.isMobile() || e.target.closest(".op-mj,.op-mjs,.op-uch")) return;
@@ -505,13 +515,18 @@ body.no-anim .op-r i u{transition:none}`;
     const koniec = e => { if (!g?.os) { g = null; return; } const { d, t, os } = g; g = null; const szybko = Math.abs(d) > 24 && Date.now() - t < 260;
       if (e.type === "touchend" && (Math.abs(d) > 56 || szybko) && !(d > 0 && !idx)) przewin(d < 0 ? 1 : -1, os); else puszcza(); };
     card.addEventListener("touchend", koniec, { passive: true }); card.addEventListener("touchcancel", koniec, { passive: true });
-    try { if (!localStorage.getItem("plots.op.gest")) card.classList.add("op-ucz"); } catch { /* bez podpowiedzi */ }
+    try { if (!localStorage.getItem("plots.op.palec")) card.classList.add("op-ucz"); } catch { /* bez podpowiedzi */ }
   }
   function shell() {
     const card = document.createElement("section"); card.className = "op-card"; card.setAttribute("aria-label", "Opowieść"); card.setAttribute("aria-live", "polite");
-    card.dataset.w = "pol"; card.innerHTML = `<button type="button" class="op-uch" aria-label="Powiększ tekst"></button><div class="op-pas" aria-hidden="true"></div><div class="op-sc"><p class="op-t">Wczytuję dane gmin…</p></div><div class="op-mjs"></div><nav class="op-nav" aria-label="Kroki opowieści"><button type="button" class="op-prev" aria-label="Wstecz">${ic("caret-left")}Wstecz</button><div class="op-dots" aria-hidden="true"></div><button type="button" class="op-mapa" aria-label="Pokaż całą mapę">${ic("map-trifold")}Mapa</button><button type="button" class="op-next">Dalej${ic("caret-right")}</button></nav>`;
-    document.body.append(card);
-    ui = { card };
+    card.dataset.w = "pol"; card.innerHTML = `<button type="button" class="op-uch" aria-label="Powiększ tekst"></button><div class="op-pas" aria-hidden="true"></div><div class="op-sc"><p class="op-t">Wczytuję dane gmin…</p></div><div class="op-wie nie" aria-hidden="true"><button type="button" tabindex="-1">Czytaj dalej${ic("caret-right")}</button></div><div class="op-palec" aria-hidden="true"><i>${PALEC}</i><span>Przesuń palcem w górę<br><small>a zobaczysz, co jest dalej</small></span></div><div class="op-mjs"></div><nav class="op-nav" aria-label="Kroki opowieści"><button type="button" class="op-prev" aria-label="Wstecz">${ic("caret-left")}Wstecz</button><div class="op-dots" aria-hidden="true"></div><button type="button" class="op-mapa" aria-label="Zwiń tekst i pokaż całą mapę">${ic("caret-down")}Zwiń</button><button type="button" class="op-next">Dalej${ic("caret-right")}</button></nav>`;
+    const wyj = document.createElement("button"); wyj.type = "button"; wyj.className = "op-wyj"; wyj.setAttribute("aria-label", "Zamknij opowieść i wróć do mapy"); wyj.innerHTML = `${ic("x")}Do mapy`; wyj.onclick = () => leave();
+    document.body.append(card, wyj);
+    ui = { card, wyj };
+    card.querySelector(".op-sc").addEventListener("scroll", wiecej, { passive: true }); addEventListener("resize", wiecej, { passive: true });
+    // pastylka przepuszcza dotyk (da się na niej zacząć przewijanie), a stuknięcie w nią przewija tekst
+    card.addEventListener("click", e => { const w = card.querySelector(".op-wie"), b = w.firstChild.getBoundingClientRect(); if (w.classList.contains("nie") || !e.clientX || e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) return;
+      e.stopPropagation(); e.preventDefault(); const s = card.querySelector(".op-sc"); s.scrollBy({ top: s.clientHeight * .75, behavior: bezRuchu() ? "auto" : "smooth" }); }, true);
     card.onclick = e => { if (punkty.wKarcie(e)) return; const v = e.target.closest("[data-op-v]"); if (v) { if (v.getAttribute("aria-pressed") !== "true") { wariant = v.dataset.opV; render(); } } else if (e.target.closest(".op-mapa")) rozmiar(card.dataset.w === "mini" ? "pol" : "mini"); else if (e.target.closest(".op-uch")) rozmiar(card.dataset.w === "duza" ? "pol" : card.dataset.w === "mini" ? "pol" : "duza"); else if (e.target.closest(".op-next")) app.isMobile() ? przewin(1) : go(idx + 1); else if (e.target.closest(".op-prev")) app.isMobile() ? przewin(-1) : go(idx - 1); else if (e.target.closest("[data-op-close]")) close(); };
     { const u = card.querySelector(".op-uch"); let y0 = null; u.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; }, { passive: true });
       u.addEventListener("touchend", e => { if (y0 == null) return; const d = e.changedTouches[0].clientY - y0; y0 = null; if (Math.abs(d) < 24) return; e.preventDefault(); const S = ["mini", "pol", "duza"], i = S.indexOf(card.dataset.w); rozmiar(S[Math.max(0, Math.min(2, i + (d < 0 ? 1 : -1)))]); }); }
@@ -569,7 +584,7 @@ body.no-anim .op-r i u{transition:none}`;
     if (!document.body.classList.contains("op-open")) return;
     document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); map.off("mousemove", onMove); map.off("click", onClick); map.off("styledata", restyle); punkty.zamknij(); map.getCanvas().style.cursor = ""; tip?.remove(); tip = null; ++rtok;
     unlayers();
-    ui?.card.remove(); ui = null; story = null;
+    ui?.card.remove(); ui?.wyj.remove(); removeEventListener("resize", wiecej); ui = null; story = null;
     if (!silent) window.UIHistory?.dismiss?.("opowiesci");
     try { const u = new URL(location.href); u.searchParams.delete("opowiesc"); u.searchParams.delete("krok"); history.replaceState(history.state, "", u); } catch { /* bez zmiany adresu */ }
     if (back) menu();
@@ -589,7 +604,7 @@ body.no-anim .op-r i u{transition:none}`;
   const schowajMenu = () => { if (!box || box.hidden) return; zwin = box.scrollTop; box.hidden = true; document.body.classList.remove("op-menu-on"); };
   const adres = () => { if (story && ui) { try { const u = new URL(location.href); u.searchParams.set("opowiesc", story.id); u.searchParams.set("krok", idx + 1); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ } return; }
     if (!box || box.hidden) { // po wyjściu na mapę cofnięta historia nie może zostawić w adresie galerii
-      if (box && !document.body.classList.contains("op-open") && window.PlotsState?.get("tryb") === "mapa") try { const u = new URL(location.href); if (u.searchParams.get("tryb") === "opowiesci") { for (const p of ["tryb", "opowiesc", "krok"]) u.searchParams.delete(p); history.replaceState(history.state, "", u); } } catch { /* adres to tylko wygoda */ }
+      if (!document.body.classList.contains("op-open") && window.PlotsState?.get("tryb") === "mapa") try { const u = new URL(location.href); if (u.searchParams.get("tryb") === "opowiesci" || u.searchParams.has("opowiesc")) { for (const p of ["tryb", "opowiesc", "krok"]) u.searchParams.delete(p); history.replaceState(history.state, "", u); } } catch { /* adres to tylko wygoda */ }
       return; } try { const u = new URL(location.href); u.searchParams.set("tryb", "opowiesci"); for (const p of ["opowiesc", "krok", "stat", "rok", "miara"]) u.searchParams.delete(p); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ } };
   addEventListener("popstate", () => setTimeout(adres, 0)); // zamykany panel cofa historię i podmienia adres
   function menu() {

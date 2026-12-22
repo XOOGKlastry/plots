@@ -111,7 +111,7 @@
   }
   let external = null;
   function setExternal(fn) { external = typeof fn === "function" ? fn : null; touch(); }
-  const api = { recategorize, definitions, normalize, parcelTeryt, search, metric, metrics, peers, touch, breather, formatValue, addDefinitions, setExternal };
+  const api = { recategorize, definitions, normalize, parcelTeryt, search, metric, metrics, peer, peers, touch, breather, formatValue, addDefinitions, setExternal };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.GminyModel = api;
 })(typeof window !== "undefined" ? window : globalThis);

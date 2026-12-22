@@ -66,6 +66,14 @@
 .pz-bars{flex:1;display:flex;gap:3px}.pz-bars span{flex:1;height:4px;border-radius:2px;background:rgba(60,60,67,.18);overflow:hidden}.pz-bars i{display:block;height:100%;width:0;border-radius:2px}
 .pz-x{pointer-events:auto;border:0;border-radius:999px;background:rgba(255,255,255,.95);color:#1c1c1e;font:600 13px -apple-system,system-ui,sans-serif;padding:7px 12px;cursor:pointer;box-shadow:0 4px 16px rgba(16,24,40,.16);display:flex;gap:5px;align-items:center}.pz-x .ic{width:14px;height:14px}
 .pz-tap{position:fixed;z-index:58;inset:0;touch-action:none;-webkit-tap-highlight-color:transparent}
+.pz-dal{position:fixed;z-index:58;top:36%;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.93);color:#306078;box-shadow:0 4px 16px rgba(16,24,40,.22);pointer-events:none;opacity:0;transition:opacity .3s}.pz-dal .ic{width:22px;height:22px}.pz-dal.on{opacity:1}.pz-dal.p{right:12px}.pz-dal.l{left:12px}.pz-dal.l.on{opacity:.72}
+.pz-dal.p::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #306078;animation:pzPuls 1.9s ease-out infinite}.pz-dal.p .ic{animation:pzKiw 1.9s ease-in-out infinite}@keyframes pzPuls{0%{transform:scale(1);opacity:.7}75%,100%{transform:scale(1.65);opacity:0}}@keyframes pzKiw{50%{transform:translateX(3px)}}
+@media(min-width:900px){.pz-dal{top:50%;width:54px;height:54px}.pz-dal.p{right:22px}.pz-dal.l{left:430px}}
+.pz-wst{position:fixed;z-index:63;inset:0;display:grid;grid-template:1fr auto/3fr 7fr;background:rgba(18,33,42,.6);color:#fff;font-family:var(--ui,-apple-system,system-ui,sans-serif);cursor:pointer;-webkit-tap-highlight-color:transparent;animation:pzWst .3s both}@keyframes pzWst{from{opacity:0}}
+.pz-top.pz-w{z-index:64;background:none}.pz-top.pz-w :is(.pz-id,.pz-bars){visibility:hidden}
+.pz-wst>div{display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:76px 8px 8px;font-size:15px;line-height:1.3}.pz-wst>div+div{border-left:2px dashed rgba(255,255,255,.45)}.pz-wst b{display:block;font-size:20px}.pz-wst i{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#306078}.pz-wst i .ic{width:30px;height:30px}.pz-wst i::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #fff;animation:pzPuls 1.9s ease-out infinite}.pz-wst div:first-child i::after{animation-delay:.95s}
+.pz-wst footer{grid-column:1/3;padding:14px 20px calc(24px + env(safe-area-inset-bottom));text-align:center;font-size:14.5px;line-height:1.4}.pz-wst footer button{display:block;margin:14px auto 0;min-height:50px;padding:0 32px;border:0;border-radius:999px;background:#fff;color:#1f4456;font:700 16.5px var(--ui,system-ui,sans-serif);cursor:pointer}
+body.no-anim :is(.pz-dal,.pz-dal .ic,.pz-wst,.pz-wst i,.pz-dal.p)::after,body.no-anim :is(.pz-dal .ic,.pz-wst){animation:none}@media(prefers-reduced-motion:reduce){.pz-dal.p::after,.pz-dal .ic,.pz-wst,.pz-wst i::after{animation:none!important}}
 .pz-paused .pz-bars i{filter:grayscale(1) opacity(.6)}
 .pz-intro{position:fixed;z-index:59;inset:0;display:grid;place-items:center;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.92),rgba(255,255,255,.55) 70%,rgba(255,255,255,0));opacity:0;transition:opacity .3s}
 .pz-intro.on{opacity:1}
@@ -237,8 +245,9 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     const card = document.createElement("section"); card.className = "pz-card"; card.setAttribute("aria-label", "Prezentacja gminy"); card.setAttribute("aria-live", "polite");
     card.innerHTML = `<div class="pz-k"><i class="pz-ic"></i><span class="pz-kl"></span><span class="pz-n"></span></div><h2 class="pz-t"></h2><div class="pz-big"><b></b><small></small></div><p class="pz-tx"></p><div class="pz-more"></div><div class="pz-chips"></div>
       <div class="pz-foot"><p class="pz-src"></p><div class="pz-ctl">${ctlHtml()}</div></div>`;
-    document.body.append(tap, intro, card, top);
-    ui = { root: [top, tap, intro, card], top, tap, intro, card, bars: top.querySelector(".pz-bars"), q: s => card.querySelector(s) };
+    const strz = ["l", "p"].map(k => { const e = document.createElement("div"); e.className = "pz-dal " + k; e.setAttribute("aria-hidden", "true"); e.innerHTML = ic(k === "l" ? "caret-left" : "caret-right"); return e; });
+    document.body.append(...strz, tap, intro, card, top);
+    ui = { root: [top, tap, intro, card, ...strz], strz, top, tap, intro, card, bars: top.querySelector(".pz-bars"), q: s => card.querySelector(s) };
     top.querySelector(".pz-end").onclick = () => close(); top.querySelector(".pz-sh").onclick = () => share();
     card.querySelector(".pz-ctl").onclick = e => { const b = e.target.closest("[data-pz]"); if (!b) return; const a = b.dataset.pz;
       if (a === "prev") nav(-1); else if (a === "next") nav(1); else if (a === "play") { if (ended) restart(); else setPaused(!paused); }
@@ -251,6 +260,18 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
       if (ended || !scenes.length) return; nav(e.clientX < innerWidth * .3 ? -1 : 1); };
     tap.addEventListener("pointerup", up); tap.addEventListener("pointercancel", up);
     tap.addEventListener("wheel", e => e.preventDefault(), { passive: false });
+  }
+  /* Pulsująca strzałka z prawej (dalej) i spokojna z lewej (wstecz): pokazują, gdzie stuknąć. */
+  function strzalki(on = true) { if (!ui) return; ui.strz[0].classList.toggle("on", on && cur > 0); ui.strz[1].classList.toggle("on", on); }
+  /* Krótkie wprowadzenie przed prezentacją, przy pierwszych trzech uruchomieniach. Dane wczytują się w tym czasie w tle. */
+  function wstep() {
+    let ile = 0; try { ile = +localStorage.getItem("plots.pz.wstep") || 0; } catch { /* bez pamięci */ }
+    if (ile >= 3) return Promise.resolve();
+    return new Promise(r => { const mob = app.isMobile(), e = document.createElement("div"); e.className = "pz-wst"; e.setAttribute("role", "dialog"); e.setAttribute("aria-label", "Jak oglądać prezentację"); const co = mob ? "Stuknij" : "Kliknij";
+      e.innerHTML = `<div><i>${ic("caret-left")}</i><span><b>Wstecz</b>${co} z lewej</span></div><div><i>${ic("caret-right")}</i><span><b>Dalej</b>${co} z prawej</span></div><footer>Prezentacja leci sama. Przytrzymaj ${mob ? "palec" : "przycisk myszy"}, żeby ją zatrzymać.${mob ? "" : " Działają też strzałki na klawiaturze."}<button type="button">Zaczynamy</button></footer>`;
+      const klaw = z => { if (!e.isConnected) { removeEventListener("keydown", klaw, true); return; } if (z.key === "Escape") { z.stopPropagation(); removeEventListener("keydown", klaw, true); close(); } else if (["Enter", " ", "ArrowRight"].includes(z.key)) { z.preventDefault(); z.stopPropagation(); start(); } };
+      const start = () => { removeEventListener("keydown", klaw, true); e.remove(); try { localStorage.setItem("plots.pz.wstep", ile + 1); } catch { /* bez pamięci */ } r(); };
+      e.onclick = start; addEventListener("keydown", klaw, true); ui.root.push(e); document.body.append(e); ui.top.classList.add("pz-w"); e.querySelector("button").focus({ preventScroll: true }); });
   }
   function setPaused(v) { paused = v; ui.top.classList.toggle("pz-paused", v); const b = ui.q("[data-pz=play]"); if (b) { b.innerHTML = ic(v ? "play" : "pause"); b.setAttribute("aria-label", v ? "Odtwarzaj" : "Wstrzymaj"); } }
   function bars() { ui.bars.innerHTML = scenes.map(s => `<span><i style="background:${s.color}"></i></span>`).join(""); }
@@ -304,12 +325,12 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     t += dt;
     while (steps.length && steps[0].at <= t) { const s = steps.shift(); try { s.fn(); } catch (e) { console.warn("Prezentacja:", e); } }
     barFill();
-    if (t >= dur) { if (cur >= scenes.length - 1) { ended = true; barFill(); autoEnd(); } else go(cur + 1, 1); }
+    if (t >= dur) { if (cur >= scenes.length - 1) { ended = true; barFill(); strzalki(false); autoEnd(); } else go(cur + 1, 1); }
   }
   const SCENE_RASTERS = ["pow", "osuw", "egms", "gorn"];
   async function go(i, dir = 1, sub = null) {
     if (i < 0) i = 0; if (i >= scenes.length) return;
-    const my = ++token; clear("scene"); steps = []; subs = []; t = 0; ended = false; clearInterval(endTimer); cur = i; barFill();
+    const my = ++token; clear("scene"); steps = []; subs = []; t = 0; ended = false; clearInterval(endTimer); cur = i; barFill(); strzalki();
     const s = scenes[i]; off = calm || sub != null ? 0 : INTRO; dur = 0; setDur(s.dur);
     if (s !== S.gmina) { lineFull(); mask(.86); }
     paint("pz-veil", "fill-opacity", .38); paint("pz-line-glow", "line-opacity", .22);
@@ -1346,6 +1367,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
       addLyr({ id: "pz-z-" + l.id, type: "raster", source: "pz-z-" + l.id, paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: calm ? 0 : 700 }, "raster-fade-duration": 0 } }, "pz-mask", "global"); }
     for (const id of ["pz-mask", "pz-in", "pz-line", "pz-nb", "pz-nb-p", "pz-place", "pz-spis", "pz-en", "pz-oze"]) app.registerOverlaySource?.(id);
     map.jumpTo(camFor(gBounds()));
+    await wstep(); if (ss !== sid || !ui) return; ui.top.classList.remove("pz-w");
     // Start bez ekranu wczytywania: pierwszy rozdział rusza od razu, dane kolejnych liczą się w tle (po 4 naraz, w kolejności rozdziałów).
     // Rozdziały liczone z kafli (NEEDS) czekają, aż kamera dojdzie do widoku całej gminy i kafle się wczytają; rastry zagrożeń
     // wczytują się w tle (rozdział Zagrożenia sam na nie czeka). Rozdział bez danych znika z paska.
@@ -1381,7 +1403,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     clear("scene"); clear("global");
     hid.splice(0).forEach(id => map.getLayer(id) && map.setLayoutProperty(id, "visibility", "visible"));
     document.body.classList.remove("pz-open");
-    const r = ui?.root; ui?.card.classList.remove("in"); ui?.intro.classList.remove("on"); ui = null; setTimeout(() => r?.forEach(e => e.remove()), 500);
+    const r = ui?.root; ui?.card.classList.remove("in"); ui?.intro.classList.remove("on"); r?.filter(e => e.matches(".pz-wst,.pz-dal")).forEach(e => e.remove()); ui = null; setTimeout(() => r?.forEach(e => e.remove()), 500);
     map.stop(); map.easeTo({ pitch: 0, bearing: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: calm ? 0 : 900 });
     for (const id of saved) { const i = document.getElementById(id); if (i && !i.checked) { i.checked = true; i.dispatchEvent(new Event("change", { bubbles: true })); } }
     saved = []; G = null; D = {}; prepOf = null; tilesP = null; ORDER.forEach(s => { s.d = null; s.p = null; }); if (!silent) window.UIHistory?.dismiss?.("prezentacja");

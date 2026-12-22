@@ -50,7 +50,7 @@
   /* National highlights: indicators where the gmina is in the top 3% (best direction), from cached sorted values. */
   const dist = new Map();
   function distribution(model, gminy, def) {
-    if (!dist.has(def.key)) dist.set(def.key, gminy.map(g => model.metric(g, def).value).filter(Number.isFinite).sort((a, b) => a - b));
+    if (!dist.has(def.key)) dist.set(def.key, Float64Array.from(gminy.map(g => (model.peer || model.metric)(g, def).value).filter(Number.isFinite)).sort());
     return dist.get(def.key);
   }
   const relative = /_10k|_100km2|proc|_na_|na_1000|_os$|gestosc|udzial|_m2_os/;
@@ -71,9 +71,10 @@
   }
   /* "Czym się wyróżnia": rank of the gmina in its powiat, voivodeship and the country, at either end of the scale.
      Returns [{def, v, dir:"hi"|"lo", tone:"good"|"bad"|"neutral", judge, scopes:[{s,rank,n}], score}]. */
-  function standouts(model, gminy, g, limit = 8) {
-    const out = [];
-    for (const def of model.definitions) {
+  async function standouts(model, gminy, g, limit = 8) {
+    const out = [], oddech = model.breather?.(6) || (() => null); // liczone po trochu, żeby ekran nie stawał
+    for (const def of [...model.definitions]) {
+      const p = oddech(); if (p) await p;
       if (!relative.test(def.key) && !/%|‰|\bna\b|\//i.test(def.unit || "") && !/\bna (1|10|100|1000|10 ?tys|mieszk|osob|km|ha|uczni|dziec)|średni|przeciętn/i.test(def.label)) continue;
       const v = model.metric(g, def).value;
       if (!Number.isFinite(v) || (/^usl_/.test(def.key) && !/^usl_grp_/.test(def.key))) continue; // single shop brands are trivia

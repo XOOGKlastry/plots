@@ -60,3 +60,9 @@ test('lodowiska: Tychy, Murcki i nowe rodzaje',()=>{
   assert.equal(k('Lodowisko w Murckach'),'z');assert.match(F.find(f=>f.properties.n==='Lodowisko w Murckach').properties.o,/Pełnowymiarowe lodowisko zewnętrzne/);
   const w=czytaj('warstwy-miejsca.js').match(/hokej: \{[^\n]*/)[0];for(const r of new Set(F.map(f=>f.properties.k)))assert.ok(new RegExp(`[ {]${r}: \\[`).test(w),r);
 });
+test('podpowiedzi: palec, „Czytaj dalej”, wyjście do mapy, wstęp prezentacji, Działy w górnym rzędzie',()=>{
+  assert.match(A,/class="op-palec"/);assert.match(A,/class="op-wie nie"/);assert.match(A,/wyj\.onclick = \(\) => leave\(\)/);
+  const P=czytaj('prezentacja.js');assert.match(P,/await wstep\(\); if \(ss !== sid \|\| !ui\) return;/);assert.match(P,/pzPuls/);
+  assert.match(czytaj('index.html'),/<div class="ds-top">.*?id="closeGmina".*?id="catAll"/);
+  assert.match(czytaj('gmina-wiki.js'),/async function standouts/);
+});
