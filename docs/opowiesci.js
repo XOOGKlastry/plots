@@ -644,7 +644,7 @@ body.no-anim .op-r i u{transition:none}`;
     const odslon = () => { zas.classList.add("wraca"); zas.style.opacity = "0"; };
     const puszcza = () => { sc.style.transition = "transform .22s cubic-bezier(.2,.9,.3,1),opacity .22s"; sc.style.transform = sc.style.opacity = ""; };
     card.addEventListener("touchstart", e => {
-      g = null; if (e.touches.length > 1 || wjazd || !story || !app.isMobile() || e.target.closest(".op-mj,.op-mjs,.op-uch,.op-sy,.op-sg")) return;
+      g = null; if (e.touches.length > 1 || wjazd || !story || !app.isMobile() || e.target.closest(".op-mj,.op-mjs,.op-uch")) return;
       const t = e.touches[0]; g = { x: t.clientX, y: t.clientY, t: Date.now(), os: "", d: 0, gora: sc.scrollTop <= 1, dol: sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2 };
     }, { passive: true });
     card.addEventListener("touchmove", e => {
@@ -706,7 +706,7 @@ body.no-anim .op-r i u{transition:none}`;
   function onClick(e) {
     { const f = map.queryRenderedFeatures([[e.point.x - 8, e.point.y - 8], [e.point.x + 8, e.point.y + 8]], { layers: ["op-v-l", "op-v-f"].filter(i => map.getLayer(i)) }).find(f => f.properties.wv); // obiekt, który da się wybrać (granica z sąsiadem, rodzaj gleby)
       if (f && ui?.card.querySelector(`.op-wy [data-op-v="${f.properties.wv}"]`)) { if (tip) tip.hidden = true; if (wariant !== f.properties.wv) { wariant = f.properties.wv; render(); } return; } }
-    if (punkty.klik(e)) { if (tip) tip.hidden = true; } else onMove(e); }
+    if (punkty.klik(e)) { if (tip) tip.hidden = true; } else { onMove(e); if (!tip || tip.hidden) sym?.klik(); } }
   async function open(id, step) {
     if (!id) return menu();
     punkty.bezPasa();
