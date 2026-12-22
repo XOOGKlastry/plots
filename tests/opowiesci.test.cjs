@@ -76,3 +76,6 @@ test('etykiety: własny krój Barlow, pliki glifów na miejscu, podkład bez zmi
   for(const k of ['Medium','SemiBold'])for(const z of ['0-255','256-511','8192-8447'])assert.ok(existsSync(`${D}czcionki/Barlow Semi Condensed ${k}/${z}.pbf`));
   assert.match(czytaj('styles/map-light.json'),/Noto Sans/);
 });
+test('telefon: tekst na całą szerokość, karta dopasowana do treści, powrót do listy nad mapą',()=>{
+  assert.match(A,/function dopasuj\(/);assert.match(A,/--op-h/);assert.match(A,/op-wyj op-lista/);assert.match(A,/op-zf>\.op-gl\{display:contents\}/);
+});
