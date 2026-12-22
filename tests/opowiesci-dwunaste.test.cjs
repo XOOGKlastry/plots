@@ -36,3 +36,18 @@ test("symulacje znikają przy zmianie kroku i po wyjściu z opowieści", () => {
   const s = fs.readFileSync(path.join(docs, "opowiesci.js"), "utf8"), cialo = n => { const i = s.indexOf(n); assert.ok(i > 0, n); return s.slice(i, i + 700); };
   for (const n of ["function close(", "function wizOff("]) assert.match(cialo(n), /sym\?\.stop\(\)/, n);
 });
+test("Brzeźnica: przeniesienie miasta w 1287, datowane dane historyczne i koronacja w Białogrodzie Królewskim", () => {
+  const B = L.find(s => s.id === "brzeznica").steps;
+  const osada = B.find(k => k.title === "Dwie Brzeźnice").k;
+  assert.match(osada.t, /W 1287 r\. przeniesiono tam ośrodek miejski/);
+  const miasto = B.find(k => k.title === "Miasto, które płonęło").k.sym;
+  for (const [rok, domy, ludnosc] of [[1827,152,1393],[1859,228,1282],[1880,178,1512]]) {
+    const q = miasto.lata.find(q => q[0] === rok);
+    assert.equal(q[1],domy); assert.ok(q[2].includes(String(rok))); assert.ok(q[2].includes(String(ludnosc)));
+  }
+  assert.match(miasto.u,/proporcjonalna/);
+  const punkty = B.find(k => k.title === "Długosz pakuje się w drogę").k.sym.trasy[0].pkt;
+  const koronacja = punkty.find(p => p[2] === "Białogród Królewski");
+  assert.equal(koronacja[0],18.4107); assert.equal(koronacja[1],47.1917);
+  assert.match(koronacja[3],/16 lipca 1440/);
+});
