@@ -406,7 +406,13 @@ body.no-anim .op-r i u{transition:none}`;
     return { vals, sc };
   }
   const setRec = fs => (obiekty = fs, map.getSource("op-rec"))?.setData({ type: "FeatureCollection", features: fs });
-  const flyTo = (b, z) => { widok = [b, z]; map.fitBounds(b, { padding: padding(), maxZoom: z, duration: calm() ? 0 : 1600, essential: true }); };
+  /* Krok ze `skos` ogląda się z ukosa. Każdy inny lot i wyjście z opowieści prostują mapę, bo użytkownik sam jej nie wyprostuje. */
+  const flyTo = (b, z) => { const p = story?.steps[idx]?.k?.skos || 0, d = { duration: calm() ? 0 : 1600, essential: true }, w = padding(); widok = [b, z];
+    if (!p) { map.fitBounds(b, { padding: w, maxZoom: z, pitch: 0, bearing: 0, ...d }); return; }
+    /* fitBounds nie liczy pochylenia: z ukosa teren jest niższy, więc mieści się większe przybliżenie, a środek stawiamy sami w wolnej części ekranu */
+    const me = a => Math.asinh(Math.tan(a * Math.PI / 180)) / 6.28319, k = map.getContainer(), sz = k.clientWidth - (w.left || 0) - (w.right || 0), wy = k.clientHeight - (w.top || 0) - (w.bottom || 0), zo = Math.min(z, Math.log2(sz / 512 / ((b[1][0] - b[0][0]) / 360)), Math.log2(wy / 512 / ((me(b[1][1]) - me(b[0][1])) * .78)));
+    map.easeTo({ center: [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2], zoom: zo, pitch: p, bearing: -14, offset: [((w.left || 0) - (w.right || 0)) / 2, ((w.top || 0) - (w.bottom || 0)) / 2], ...d }); };
+  const prosto = () => { if (!map.getPitch()) return; map.once("moveend", () => { if (!story && map.getPitch()) map.jumpTo({ pitch: 0, bearing: 0 }); }); map.easeTo({ pitch: 0, bearing: 0, duration: calm() ? 0 : 500 }); };
 
   /* ---------- karta ---------- */
   let ui = null, story = null, idx = 0, rtok = 0, wariant = null, wizTip = null, obiekty = null;
@@ -727,7 +733,7 @@ body.no-anim .op-r i u{transition:none}`;
     if (!document.body.classList.contains("op-open")) return;
     document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); map.off("mousemove", onMove); map.off("click", onClick); map.off("styledata", restyle); punkty.zamknij(); map.getCanvas().style.cursor = ""; tip?.remove(); tip = null; ++rtok; sym?.stop();
     unlayers();
-    ui?.card.remove(); ui?.wyj.remove(); ui?.lista.remove(); ui?.pk.remove(); removeEventListener("resize", wiecej); removeEventListener("resize", dopasujSam); ui = null; story = null;
+    ui?.card.remove(); ui?.wyj.remove(); ui?.lista.remove(); ui?.pk.remove(); removeEventListener("resize", wiecej); removeEventListener("resize", dopasujSam); ui = null; story = null; prosto();
     if (!silent) window.UIHistory?.dismiss?.("opowiesci");
     try { const u = new URL(location.href); u.searchParams.delete("opowiesc"); u.searchParams.delete("krok"); history.replaceState(history.state, "", u); } catch { /* bez zmiany adresu */ }
     if (back) menu();
@@ -736,7 +742,7 @@ body.no-anim .op-r i u{transition:none}`;
   /* ---------- galeria ---------- */
   let box = null, zwin = 0;
   const kafel = (s, i, pos) => { const n = s.steps.length, p = Math.min(pos[s.id] || 0, n);
-    return `<button type="button" class="op-k2${i ? "" : " duza"}" data-open-opowiesci="${s.id}" style="--oc:${s.color};--i:${i}"><img src="${s.okl ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.okl[0].replace(/ /g, "_"))}?width=640" onerror="this.onerror=null;this.src='img/opowiesci/${s.id}.webp?v=1'` : `img/opowiesci/${s.id}.webp?v=1`}" alt="" width="640" height="400" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"><span>${s.szczeg ? SZCZ : ""}<b>${esc(s.title)}</b><small>${esc(s.sub)}</small><em>${p >= n ? `${ic("check-circle")}Przeczytane` : p ? `${p} z ${n}<u><i style="width:${p / n * 100}%"></i></u>` : `${n} ${pl(n, "krok", "kroki", "kroków")}`}</em>${s.okl ? `<i class="op-fk">${esc(s.okl[1])}</i>` : ""}</span></button>`; };
+    return `<button type="button" class="op-k2${i ? "" : " duza"}" data-open-opowiesci="${s.id}" style="--oc:${s.color};--i:${i}"><img src="${s.okl?.[0] ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.okl[0].replace(/ /g, "_"))}?width=640" onerror="this.onerror=null;this.src='img/opowiesci/${s.id}.webp?v=1'` : `img/opowiesci/${s.id}.webp?v=1`}" alt="" width="640" height="400" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"><span>${s.szczeg ? SZCZ : ""}<b>${esc(s.title)}</b><small>${esc(s.sub)}</small><em>${p >= n ? `${ic("check-circle")}Przeczytane` : p ? `${p} z ${n}<u><i style="width:${p / n * 100}%"></i></u>` : `${n} ${pl(n, "krok", "kroki", "kroków")}`}</em>${s.okl ? `<i class="op-fk">${esc(s.okl[1])}</i>` : ""}</span></button>`; };
   const maly = (attr, icon, t, sub, c) => `<button type="button" class="op-k3" ${attr} style="--oc:${c}"><i>${ic(icon)}</i><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></button>`;
   function menuHtml() { const pos = postepy(), ops = STORIES.filter(s => !s.rec); let i = 0;
     return `<h1 tabindex="-1">Opowieści</h1><p>Krótkie historie o Polsce opowiedziane mapami. Każda to kilka kroków i minuta czytania.</p>
