@@ -31,6 +31,7 @@ ICON_PNG = ROOT / "assets" / "grid.png"
 LOG = DZIALKI / "cloudflare.out"
 LOG_ERR = DZIALKI / "cloudflare.out.err"
 URL_FILE = DZIALKI / "tunnel_url.txt"
+API_LOG = DZIALKI / "public_api.log"  # komunikaty serwera danych, żeby po awarii było widać przyczynę
 PORT = int(os.environ.get("PLOTS_PORT", "5001"))
 PAGES = "https://xoogklastry.github.io/plots/"
 LOCAL = f"http://127.0.0.1:{PORT}/"
@@ -87,12 +88,20 @@ def start_api() -> None:
     env.setdefault("PLOTS_DSN", "postgresql://postgres@localhost/gisss")
     env["PLOTS_PORT"] = str(PORT)
     creation = _no_window()
+    try:
+        if API_LOG.exists() and API_LOG.stat().st_size > 5_000_000:
+            API_LOG.replace(API_LOG.with_suffix(".log.1"))
+        log = open(API_LOG, "a", encoding="utf-8", errors="replace")
+        log.write(f"\n=== start {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
+        log.flush()
+    except OSError:
+        log = subprocess.DEVNULL
     _api_proc = subprocess.Popen(
         [_py(), str(API_SCRIPT)],
         cwd=str(ROOT),
         env=env,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+        stdout=log,
+        stderr=log,
         creationflags=creation,
     )
     for _ in range(30):
@@ -184,7 +193,7 @@ def _url_healthy(url: str, timeout: float) -> bool:
 
 
 def _tunnel_ok() -> bool:
-    if not _tunnel_url or not _tunnel_proc or _tunnel_proc.poll() is not None:
+    if not _tunnel_url or (_tunnel_proc and _tunnel_proc.poll() is not None):
         return False
     try:
         import urllib.request
@@ -381,8 +390,23 @@ def _on_exit(icon, item):
     icon.stop()
 
 
+def adopt_tunnel() -> str | None:
+    """Tunel z poprzedniego uruchomienia, jeśli nadal działa: adres strony się nie zmienia i nie ma przerwy."""
+    global _tunnel_url
+    try:
+        url = URL_FILE.read_text(encoding="utf-8").strip()
+    except OSError:
+        return None
+    if url and url in CONFIG_JS.read_text(encoding="utf-8") and _url_healthy(url, 15.0):
+        _tunnel_url = url
+        return url
+    return None
+
+
 def bootstrap():
     start_api()
+    if adopt_tunnel():
+        return
     url = start_tunnel()
     if url:
         _notify(f"Gotowe: {url}")
