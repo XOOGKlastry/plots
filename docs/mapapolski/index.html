@@ -138,12 +138,18 @@ body:not(.odleglosci-on):not(.komunikacja-on) :is(.side-mods,.quick-actions){dis
 #search:focus-within #mpLogo{width:0;margin:0;opacity:0;pointer-events:none}
 }
 @media(prefers-reduced-motion:reduce){#search,#mpLogo{transition:none!important}}`;
+// logo: cała Polska od nowa, bez gminy, wskaźnika i opowieści zapamiętanych w adresie i pamięci przeglądarki
+function odNowa() {
+  const w = frame.contentWindow; try { w.PLOTS?.store.set("gmina", null); w.PLOTS?.store.set("view", { center: [19.2, 52.1], zoom: 6 }); } catch { /* bez pamięci też działa */ }
+  w.location.replace(new URL("../", location.href).href);
+}
+document.querySelector(".logo").addEventListener("click", e => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); odNowa(); });
 // logo w polu wyszukiwania; stuknięcie wraca do widoku całej Polski
 function logo(d) {
   const f = d.getElementById("search"); if (!f || d.getElementById("mpLogo")) return;
   const b = d.createElement("button"); b.type = "button"; b.id = "mpLogo"; b.setAttribute("aria-label", "mapapolski.com, wróć na stronę główną");
   const i = d.createElement("img"); i.src = new URL("logo.svg", location.href).href; i.alt = ""; b.append(i);
-  b.addEventListener("click", () => { navigator.vibrate?.(8); frame.contentWindow.location.reload(); });
+  b.addEventListener("click", () => { navigator.vibrate?.(8); odNowa(); });
   f.prepend(b);
 }
 function sync() {
