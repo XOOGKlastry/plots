@@ -84,12 +84,12 @@ body.struct-open .urz-pin,body.struct-open .urz-panel,body.struct-open .urz-view
     L.push({ id: "st-b", type: "line", source: "st-b", paint: { "line-color": "#ff3b30", "line-width": 2.5, "line-opacity": 0, "line-opacity-transition": { duration: 600 } } });
     // numery dróg: A1, A2… (autostrady), 1–2 cyfry (krajowe), 3 cyfry (wojewódzkie); tylko w granicach gminy, rzadko
     L.push({ id: "st-ref", type: "symbol", source: "st-refl",
-      layout: { "symbol-placement": "point", "text-allow-overlap": true, "icon-allow-overlap": true, "text-field": ["get", "ref"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-rotation-alignment": "viewport",
+      layout: { "symbol-placement": "point", "text-allow-overlap": true, "icon-allow-overlap": true, "text-field": ["get", "ref"], "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": 13, "text-rotation-alignment": "viewport",
         "icon-image": ["get", "sh"], "icon-text-fit": "both", "icon-text-fit-padding": [2, 6, 2, 6], "icon-rotation-alignment": "viewport", "symbol-sort-key": ["get", "o"], "text-padding": 4 },
       paint: { "text-color": ["get", "tc"], "text-opacity": 0, "icon-opacity": 0, "text-opacity-transition": { duration: 500 }, "icon-opacity-transition": { duration: 500 } } });
     // podpisy klas na mapie: nazwa i udział przy największych płatach
     L.push({ id: "st-lab", type: "symbol", source: "st-lab", layout: { "text-field": ["format", ["get", "n"], { "font-scale": 1 }, "\n", {}, ["get", "p"], { "font-scale": .82 }],
-      "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 9, 12, 14, 16], "text-padding": 6, "symbol-sort-key": ["get", "o"], "text-max-width": 11 },
+      "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": ["interpolate", ["linear"], ["zoom"], 9, 12, 14, 16], "text-padding": 6, "symbol-sort-key": ["get", "o"], "text-max-width": 11 },
       paint: { "text-color": ["get", "d"], "text-halo-color": "rgba(255,255,255,.95)", "text-halo-width": 2.2, "text-opacity": 0, "text-opacity-transition": { duration: 600 } } });
     return L;
   }

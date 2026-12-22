@@ -687,7 +687,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     const before = mode === "near" ? undefined : "pz-mask";
     addLyr({ id: "pz-rcn", type: "fill", source: "pz-rcn", paint: { "fill-color": step, "fill-opacity": 0 } }, before);
     addLyr({ id: "pz-rcn-l", type: "line", source: "pz-rcn", paint: { "line-color": "#fff", "line-width": 1.5, "line-opacity": 0 } }, before);
-    addLyr({ id: "pz-rcn-t", type: "symbol", source: "pz-rcn", layout: { "text-field": ["get", "l"], "text-size": ["interpolate", ["linear"], ["zoom"], 8, 10, 13, 14], "text-font": ["Noto Sans Bold"] },
+    addLyr({ id: "pz-rcn-t", type: "symbol", source: "pz-rcn", layout: { "text-field": ["get", "l"], "text-size": ["interpolate", ["linear"], ["zoom"], 8, 10, 13, 14], "text-font": ["Barlow Semi Condensed SemiBold"] },
       paint: { "text-color": "#3b0d0c", "text-halo-color": "rgba(255,255,255,.85)", "text-halo-width": 1.4, "text-opacity": 0 } }, before);
     if (mode === "near") { mask(.55); const b = bboxOf(cells.flatMap(c => [[c.x, c.y], [c.x + c.dx, c.y + c.dy]])); ease(camFor([[Math.min(b[0], G.bbox[0]), Math.min(b[1], G.bbox[1])], [Math.max(b[2], G.bbox[2]), Math.max(b[3], G.bbox[3])]]), 1200); }
     else ease(camFor(gBounds()), 900);
@@ -868,7 +868,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     const gim = await svgImg(GPZ_SVG()); if (gim && !map.hasImage("pz-gpz-ic")) map.addImage("pz-gpz-ic", gim, { pixelRatio: 3 });
     addLyr({ id: "pz-gpz-g", type: "circle", source: "pz-en", "source-layer": "gpz", paint: { "circle-color": "#ff6b6b", "circle-radius": W(16, 28), "circle-blur": .85, "circle-opacity": 0, "circle-opacity-transition": { duration: 600 } } }, "pz-mask");
     addLyr({ id: "pz-gpz", type: "symbol", source: "pz-en", "source-layer": "gpz", layout: { "icon-image": "pz-gpz-ic", "icon-size": W(.8, 1.2), "icon-allow-overlap": true, "icon-ignore-placement": true,
-      "text-field": "GPZ", "text-font": ["Noto Sans Bold"], "text-size": W(9.5, 12), "text-offset": [0, 1.55], "text-anchor": "top", "text-allow-overlap": true, "text-ignore-placement": true, "text-letter-spacing": .06 },
+      "text-field": "GPZ", "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": W(9.5, 12), "text-offset": [0, 1.55], "text-anchor": "top", "text-allow-overlap": true, "text-ignore-placement": true, "text-letter-spacing": .06 },
       paint: { "icon-opacity": 0, "text-opacity": 0, "text-color": "#a61e1e", "text-halo-color": "#fff", "text-halo-width": 2, "icon-opacity-transition": { duration: 500 }, "text-opacity-transition": { duration: 500 } } }, "pz-mask");
     card({ title: "Sieć energetyczna", big: lenKm >= .5 ? Math.round(lenKm) : null, unit: lenKm >= .5 ? "km linii wysokiego napięcia (około)" : "",
       text: lenKm >= .5 ? `Przez gminę biegną linie ${kvl.map(v => v + " kV").join(", ")}${gpz ? `, a prąd rozdziela ${cnt(gpz, "stacja GPZ", "stacje GPZ", "stacji GPZ")} (główne punkty zasilające)` : ""}.`
@@ -985,7 +985,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     for (const d of ["o", "i"]) addLyr({ id: "pz-dj-" + d, type: "line", source: "pz-dj", filter: ["==", ["get", "d"], d], layout: { "line-cap": "round" }, paint: { "line-color": CO[d], "line-width": ["get", "w"], "line-opacity": 0, "line-opacity-transition": { duration: 700 } } });
     addLyr({ id: "pz-dj-c", type: "circle", source: "pz-dj-p", paint: { "circle-radius": 4, "circle-color": "#fff", "circle-stroke-color": "#1c1c1e", "circle-stroke-width": 1.5 } });
     addLyr({ id: "pz-dj-t", type: "symbol", source: "pz-dj-p", layout: { "text-field": ["format", ["get", "n"], {}, "\n", {}, ["coalesce", ["get", "o"], ""], { "text-color": "#c24e00" }, ["case", ["all", ["has", "o"], ["has", "i"]], "  ", ""], {}, ["coalesce", ["get", "i"], ""], { "text-color": F.IN }],
-      "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, .8], "text-anchor": "top", "text-max-width": 12, "symbol-sort-key": ["-", 0, ["get", "s"]] },
+      "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": 12, "text-offset": [0, .8], "text-anchor": "top", "text-max-width": 12, "symbol-sort-key": ["-", 0, ["get", "s"]] },
       paint: { "text-color": "#212529", "text-halo-color": "rgba(255,255,255,.95)", "text-halo-width": 1.8 } });
     mask(.2); paint("pz-veil", "fill-opacity", .15);
     const pts = [home, G.bbox.slice(0, 2), G.bbox.slice(2)];
@@ -1213,7 +1213,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
       addLyr({ id: "pz-rail-w", type: "line", source: "pz-rail", paint: { "line-color": "#fff", "line-width": W(1.2, 2.6), "line-dasharray": [2, 2], "line-opacity": 0, "line-opacity-transition": { duration: 700 } } }, "pz-mask");
       addSrc("pz-sta", { type: "geojson", data: fc(stations.map(s => ({ type: "Feature", geometry: { type: "Point", coordinates: s.c }, properties: { n: s.n, big: /stacja/.test(s.t) ? 1 : 0 } }))) });
       addLyr({ id: "pz-sta", type: "circle", source: "pz-sta", paint: { "circle-color": "#fff", "circle-stroke-color": "#343a40", "circle-stroke-width": 3, "circle-radius": ["case", ["==", ["get", "big"], 1], 7, 5.5], "circle-opacity": 0, "circle-stroke-opacity": 0 } });
-      addLyr({ id: "pz-sta-t", type: "symbol", source: "pz-sta", layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-offset": [0, 1.1], "text-anchor": "top", "text-max-width": 9 },
+      addLyr({ id: "pz-sta-t", type: "symbol", source: "pz-sta", layout: { "text-field": ["get", "n"], "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": 13, "text-offset": [0, 1.1], "text-anchor": "top", "text-max-width": 9 },
         paint: { "text-color": "#1c1c1e", "text-halo-color": "#fff", "text-halo-width": 2, "text-opacity": 0, "text-opacity-transition": { duration: 600 } } });
       const nm = [...new Set(stations.map(s => s.n).filter(Boolean))], nSt = stations.filter(s => /stacja/.test(s.t)).length;
       at(tt, () => { chipState(-1); ["pz-rd2", "pz-rd3"].forEach(id => paint(id, "line-opacity", .35));
@@ -1233,7 +1233,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
       const many = G.big || stops.length > 400;
       addLyr({ id: "pz-bus", type: "circle", source: "pz-bus", paint: { "circle-color": "#1971c2", "circle-stroke-color": "#fff", "circle-stroke-width": many ? .8 : 1.5, "circle-radius": many ? W(1.8, 4) : W(3, 6), "circle-opacity": 0, "circle-stroke-opacity": 0,
         "circle-opacity-transition": { duration: calm ? 0 : 450 }, "circle-stroke-opacity-transition": { duration: calm ? 0 : 450 } } });
-      if (!many) addLyr({ id: "pz-bus-t", type: "symbol", source: "pz-bus", filter: ["!=", ["get", "n"], ""], layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Regular"], "text-size": 11.5, "text-offset": [0, .9], "text-anchor": "top", "text-max-width": 8, "text-padding": 4 },
+      if (!many) addLyr({ id: "pz-bus-t", type: "symbol", source: "pz-bus", filter: ["!=", ["get", "n"], ""], layout: { "text-field": ["get", "n"], "text-font": ["Barlow Semi Condensed Medium"], "text-size": 11.5, "text-offset": [0, .9], "text-anchor": "top", "text-max-width": 8, "text-padding": 4 },
         paint: { "text-color": "#1864ab", "text-halo-color": "#fff", "text-halo-width": 1.6, "text-opacity": 0, "text-opacity-transition": { duration: 600 } } });
       const names = seenN.size;
       at(tt, () => { paint("pz-sta-t", "text-opacity", 0);
@@ -1344,13 +1344,13 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     addLyr({ id: "pz-veil", type: "fill", source: "pz-in", paint: { "fill-color": "#ffffff", "fill-opacity": .38, "fill-opacity-transition": { duration: 600 } } }, firstSym, "global");
     addLyr({ id: "pz-mask", type: "fill", source: "pz-mask", paint: { "fill-color": "#eceef2", "fill-opacity": 0, "fill-opacity-transition": { duration: calm ? 0 : 900 } } }, null, "global");
     addLyr({ id: "pz-nb", type: "line", source: "pz-nb", paint: { "line-color": "#868e96", "line-width": 1.3, "line-dasharray": [3, 2], "line-opacity": 0, "line-opacity-transition": { duration: 600 } } }, null, "global");
-    addLyr({ id: "pz-nb-t", type: "symbol", source: "pz-nb-p", layout: { "text-field": ["upcase", ["get", "n"]], "text-font": ["Noto Sans Bold"], "text-size": 11.5, "text-letter-spacing": .12, "text-max-width": 8 },
+    addLyr({ id: "pz-nb-t", type: "symbol", source: "pz-nb-p", layout: { "text-field": ["upcase", ["get", "n"]], "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": 11.5, "text-letter-spacing": .12, "text-max-width": 8 },
       paint: { "text-color": "#868e96", "text-halo-color": "rgba(255,255,255,.9)", "text-halo-width": 1.5, "text-opacity": 0, "text-opacity-transition": { duration: 600 } } }, null, "global");
     addSrc("pz-place", { type: "geojson", data: fc([]) }, "global");
     Dp.then(() => { if (ss !== sid) return; const places = (D.msc?.m || []).filter(r => inside([r[1], r[2]]));
       map.getSource("pz-place")?.setData(fc(places.map(r => ({ type: "Feature", geometry: { type: "Point", coordinates: [r[1], r[2]] }, properties: { n: r[0], t: r[3] } })))); });
     addLyr({ id: "pz-place", type: "symbol", source: "pz-place",
-      layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": ["match", ["get", "t"], 0, 14, 1, 11.5, 10.5], "text-max-width": 8, "text-padding": 2, "symbol-sort-key": ["get", "o"] },
+      layout: { "text-field": ["get", "n"], "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": ["match", ["get", "t"], 0, 14, 1, 11.5, 10.5], "text-max-width": 8, "text-padding": 2, "symbol-sort-key": ["get", "o"] },
       paint: { "text-color": ["match", ["get", "t"], 2, "#495057", "#212529"], "text-halo-color": "rgba(255,255,255,.95)", "text-halo-width": 1.6, "text-opacity": 0, "text-opacity-transition": { duration: 600 } } }, null, "global");
     addLyr({ id: "pz-line-glow", type: "line", source: "pz-line", layout: { "line-join": "round" }, paint: { "line-color": "#4dabf7", "line-width": 12, "line-blur": 8, "line-opacity": .22 } }, "pz-nb", "global");
     addLyr({ id: "pz-line-halo", type: "line", source: "pz-line", layout: { "line-join": "round" }, paint: { "line-color": "#fff", "line-width": 6, "line-opacity": .85 } }, "pz-nb", "global");

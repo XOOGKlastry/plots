@@ -154,16 +154,17 @@
     return best || [(f.bbox[0] + f.bbox[2]) / 2, (f.bbox[1] + f.bbox[3]) / 2];
   }
   function label(ctx, text, x, y, col, bold, size) {
-    ctx.font = `${bold ? 700 : 500} ${size}px system-ui, -apple-system, "Segoe UI", sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = `${bold ? 700 : 500} ${size * 1.08}px "Barlow Semi Condensed", system-ui, -apple-system, "Segoe UI", sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.lineWidth = 3; ctx.strokeStyle = col.halo; ctx.lineJoin = "round"; ctx.strokeText(text, x, y); ctx.fillStyle = col.text; ctx.fillText(text, x, y);
   }
   // Apple Maps-like look: warm land, soft admin lines, translucent blue area with a glow, callout label, frosted inset.
   const MAP = { land: "#efede7", near: "#faf9f6", edge: "rgba(150,146,160,.28)", powiat: "#bfb3cf", woj: "#a68fc8", text: "#8a8a90", ink: "#1c1c1e",
     halo: "rgba(255,255,255,.95)", blue: "#306078", blueFill: "rgba(48,96,120,.16)", pl: "#e2e2e7", plEdge: "#c9c9cf" };
-  const FONT = `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif`;
+  for (const w of [500, 700]) document.fonts?.load(`${w} 14px "Barlow Semi Condensed"`, "ąćż").catch(() => {}); // płótno nie czeka na czcionkę, więc musi być wczytana wcześniej
+  const FONT = `"Barlow Semi Condensed", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif`;
   function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   function callout(ctx, text, x, y) {
-    ctx.font = `700 13px ${FONT}`; const w = ctx.measureText(text).width + 22, h = 26;
+    ctx.font = `700 14px ${FONT}`; const w = ctx.measureText(text).width + 22, h = 26;
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,.18)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 2;
     roundRect(ctx, x - w / 2, y - h / 2, w, h, h / 2); ctx.fillStyle = "#fff"; ctx.fill(); ctx.restore();
     ctx.fillStyle = MAP.blue; ctx.beginPath(); ctx.arc(x - w / 2 + 11, y, 3.5, 0, Math.PI * 2); ctx.fill();
@@ -198,7 +199,7 @@
       trace(ctx, f, pr); ctx.strokeStyle = "#fff"; ctx.lineWidth = 5; ctx.stroke(); ctx.strokeStyle = MAP.blue; ctx.lineWidth = 2.6; ctx.stroke();
       ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = 3.5; ctx.strokeStyle = MAP.halo;
       for (const x of inView) if (near.has(x.id) && x !== f) {
-        ctx.font = `${x.id === hover ? 700 : 600} 10.5px ${FONT}`; ctx.fillStyle = x.id === hover ? MAP.blue : MAP.text;
+        ctx.font = `${x.id === hover ? 700 : 600} 11.5px ${FONT}`; ctx.fillStyle = x.id === hover ? MAP.blue : MAP.text;
         const [lx, ly] = pr(labelPoint(x)), txt = names[x.id] || "", hw = ctx.measureText(txt).width / 2;
         if (lx + hw > W - IW - 18 && ly < IH + 26) continue;
         if (lx - hw < 4 || lx + hw > W - 4 || ly < 10 || ly > H - 34) continue;
@@ -206,7 +207,7 @@
       }
       const [fx, fy] = pr(labelPoint(f)); callout(ctx, names[k] || "", Math.max(70, Math.min(W - 70, fx)), fy);
       const kmPx = pr.kmPerPx, target = W / 5 * kmPx, step = [1, 2, 5, 10, 20, 50].find(s => s >= target / 1.5) || 50, len = step / kmPx;
-      ctx.font = `600 10.5px ${FONT}`; const lab = `${step} km`, lw = ctx.measureText(lab).width, bw = len + lw + 26, by = H - 30;
+      ctx.font = `600 11.5px ${FONT}`; const lab = `${step} km`, lw = ctx.measureText(lab).width, bw = len + lw + 26, by = H - 30;
       ctx.save(); ctx.shadowColor = "rgba(0,0,0,.1)"; ctx.shadowBlur = 6; roundRect(ctx, 10, by, bw, 20, 10); ctx.fillStyle = "rgba(255,255,255,.88)"; ctx.fill(); ctx.restore();
       ctx.fillStyle = MAP.ink; roundRect(ctx, 20, by + 8.5, len, 3, 1.5); ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillRect(20 + len / 2, by + 9.3, len / 2 - 1, 1.4);
       ctx.fillStyle = MAP.ink; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(lab, 26 + len, by + 10.5);

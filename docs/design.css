@@ -1318,3 +1318,7 @@ body.no-anim :is(.gmina-gra,.gg-dymek){animation:none}body.no-anim .gg-dymek{opa
 @media(max-width:767px){#gminaDialog::backdrop{background:var(--bg);backdrop-filter:none}body:has(#gminaDialog[open]) canvas.maplibregl-canvas{display:none}}
 /* telefon: karta gminy zwarta, żeby bez przewijania widać było „Pokrycie terenu” i „Raport PDF” */
 @media(max-width:767px){body.municipality-scale #panel .tabs{display:none}#gminaCard .gmina-back{margin-bottom:8px;min-height:28px}#gminaCard .gmina-stats{margin:10px 0;padding:9px 0}#gminaCard .pz-promo{margin:8px 0;padding:9px 13px}#gminaCard .pz-promo small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gminaCard .pz-promo>span:last-child{min-width:0}body.municipality-scale #panel .tabbody{padding-top:0}body.municipality-scale #tab-gmina-body,body.municipality-scale #gminaCard{padding-top:2px}}
+/* krój naszych etykiet na mapie: Barlow Semi Condensed (OFL, czcionki/OFL.txt) */
+@font-face{font-family:"Barlow Semi Condensed";font-weight:400 500;font-display:swap;src:url(czcionki/barlow-medium.woff) format("woff")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600 800;font-display:swap;src:url(czcionki/barlow-semibold.woff) format("woff")}
+body :is(.pz-pin,.op-tip,.urz-pin-b,.pz-ref,.analysis-origin-marker span){font-family:"Barlow Semi Condensed",var(--ui),sans-serif}body .pz-pin{font-size:14.5px}body :is(.op-tip,.urz-pin-b){font-size:14px}

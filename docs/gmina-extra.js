@@ -244,7 +244,7 @@
       map.addSource("ext-flows", { type: "geojson", data: flow.data }); map.addSource("ext-flow-pts", { type: "geojson", data: flow.pdata });
       map.addLayer({ id: "ext-flows", type: "line", source: "ext-flows", filter: lf, layout: { "line-cap": "round" }, paint: { "line-color": ["match", ["get", "d"], "do", F.OUT, F.IN], "line-width": ["get", "w"], "line-opacity": .62 } });
       map.addLayer({ id: "ext-flow-pts", type: "circle", source: "ext-flow-pts", filter: ptFilter(), paint: { "circle-radius": ["get", "r"], "circle-color": ["case", ["has", "home"], "#1c1c1e", "#fff"], "circle-stroke-color": "#1c1c1e", "circle-stroke-width": 1.5 } });
-      if (map.getStyle().glyphs) map.addLayer({ id: "ext-flow-lbl", type: "symbol", source: "ext-flow-pts", filter: ptFilter(), layout: { "text-field": flowLabel(), "text-size": 12, "text-font": ["Noto Sans Bold"], "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 14, "symbol-sort-key": ["-", 0, ["get", "s"]] }, paint: { "text-color": "#1c1c1e", "text-halo-color": "#fff", "text-halo-width": 1.8 } });
+      if (map.getStyle().glyphs) map.addLayer({ id: "ext-flow-lbl", type: "symbol", source: "ext-flow-pts", filter: ptFilter(), layout: { "text-field": flowLabel(), "text-size": 12, "text-font": ["Barlow Semi Condensed SemiBold"], "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 14, "symbol-sort-key": ["-", 0, ["get", "s"]] }, paint: { "text-color": "#1c1c1e", "text-halo-color": "#fff", "text-halo-width": 1.8 } });
     } else {
       map.getSource("ext-flows").setData(flow.data); map.getSource("ext-flow-pts").setData(flow.pdata);
       map.setFilter("ext-flows", lf); map.setFilter("ext-flow-pts", ptFilter());

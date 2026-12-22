@@ -45,7 +45,7 @@
       add() { map.addSource("terr-spis", { type: "vector", tiles: [BASE + "/tiles/spis/{z}/{x}/{y}.pbf"], minzoom: 8, maxzoom: 14, attribution: "GUS, NSP 2021" });
         map.addLayer({ id: "terr-spis", type: "fill", source: "terr-spis", "source-layer": "spis", paint: { "fill-color": stepExpr(spisMode), "fill-opacity": .62, "fill-outline-color": "rgba(80,60,40,.25)" } }, firstSymbol());
         map.addLayer({ id: "terr-spis-lbl", type: "symbol", source: "terr-spis", "source-layer": "spis_pkt", minzoom: 13.5,
-          layout: { "text-field": ["to-string", ["get", "lud"]], "text-size": 11, "text-font": ["Noto Sans Regular"], "symbol-placement": "point", "text-allow-overlap": false },
+          layout: { "text-field": ["to-string", ["get", "lud"]], "text-size": 11, "text-font": ["Barlow Semi Condensed Medium"], "symbol-placement": "point", "text-allow-overlap": false },
           paint: { "text-color": "#3a2a1a", "text-halo-color": "rgba(255,255,255,.9)", "text-halo-width": 1.4 } });
         if (!map.getSource("terr-spis-sel")) map.addSource("terr-spis-sel", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
         map.addLayer({ id: "terr-spis-sel", type: "line", source: "terr-spis-sel", paint: { "line-color": "#1c1c1e", "line-width": 2.4 } }); },
@@ -90,7 +90,7 @@
         map.addLayer({ id: "terr-ruch", type: "line", source: "terr-ruch", layout: { "line-cap": "round" },
           paint: { "line-color": ["step", ["get", "s"], "#ffd54f", 10000, "#ffa726", 20000, "#f4511e", 40000, "#c62828", 70000, "#6a1b9a"],
             "line-width": ["interpolate", ["linear"], ["zoom"], 5, ["step", ["get", "s"], 1, 20000, 2, 40000, 3], 12, ["step", ["get", "s"], 3, 20000, 5, 40000, 8]] } });
-        map.addLayer({ id: "terr-ruch-lbl", type: "symbol", source: "terr-ruch", minzoom: 10, layout: { "symbol-placement": "line", "text-field": ["concat", ["number-format", ["get", "s"], { locale: "pl-PL" }], " poj./dobę"], "text-size": 11, "text-font": ["Noto Sans Regular"] }, paint: { "text-color": "#4a2c00", "text-halo-color": "#fff", "text-halo-width": 1.5 } }); },
+        map.addLayer({ id: "terr-ruch-lbl", type: "symbol", source: "terr-ruch", minzoom: 10, layout: { "symbol-placement": "line", "text-field": ["concat", ["number-format", ["get", "s"], { locale: "pl-PL" }], " poj./dobę"], "text-size": 11, "text-font": ["Barlow Semi Condensed Medium"] }, paint: { "text-color": "#4a2c00", "text-halo-color": "#fff", "text-halo-width": 1.5 } }); },
       ids: ["terr-ruch", "terr-ruch-lbl"], legend: () => legendRow(["#ffd54f", "#ffa726", "#f4511e", "#c62828", "#6a1b9a"], ["< 10 tys.", "10–20 tys.", "20–40 tys.", "40–70 tys.", "> 70 tys."]) + `<small class="terr-unit">Średni dobowy ruch roczny (SDRR) 2025</small>` }
   ];
   /* One look for every layer: the same icon and colour in the layer list and in the place card. */

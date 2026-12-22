@@ -108,7 +108,7 @@
       const pos = { ros: [21.2, 52.0], pru: [16.9, 52.9], aus: [21.0, 49.9] };
       map.addSource("zabory-labels", { type: "geojson", data: { type: "FeatureCollection", features: Object.entries(pos).map(([z, c]) => ({ type: "Feature", properties: { t: "Zabór " + NAME[z] }, geometry: { type: "Point", coordinates: c } })) } });
     }
-    const font = map.getStyle().layers.find(l => l.type === "symbol" && l.layout?.["text-font"])?.layout["text-font"] || ["Noto Sans Regular"];
+    const font = ["Barlow Semi Condensed Medium"];
     if (!map.getLayer("zabory-case")) map.addLayer({ id: "zabory-case", type: "line", source: "zabory-lines", filter: ["==", ["get", "t"], "1914"], paint: { "line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 4.5, 9, 8], "line-opacity": 0.9 } });
     if (!map.getLayer("zabory-1939")) map.addLayer({ id: "zabory-1939", type: "line", source: "zabory-lines", filter: ["==", ["get", "t"], "1939"], paint: { "line-color": "#111318", "line-opacity": 0.75, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1.3, 9, 2.2], "line-dasharray": [2, 1.6] } });
     if (!map.getLayer("zabory-line")) map.addLayer({ id: "zabory-line", type: "line", source: "zabory-lines", filter: ["==", ["get", "t"], "1914"], paint: { "line-color": "#111318", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 2.2, 9, 4] } });

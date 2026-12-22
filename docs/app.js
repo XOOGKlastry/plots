@@ -36,8 +36,12 @@
   }
   // Slow WMS servers (Geoportal, PIG-PIB) must not hold up the basemap and other raster layers in MapLibre's image queue (default 16).
   try { maplibregl.setMaxParallelImageRequests(32); } catch (e) {}
+  /* Nasze etykiety (nie podkład) mają własny krój: Barlow Semi Condensed z katalogu czcionki/ (robi je mapgen/nowe/czcionka/glify.py).
+     Zakresy znaków, których tam nie ma, dalej idą z Noto Sans na serwerze podkładu. */
+  const krojEtykiet = (url) => { const m = /\/(Barlow(?:%20| )Semi(?:%20| )Condensed(?:%20| )(Medium|SemiBold))\/(\d+-\d+)\.pbf/.exec(url); if (!m) return undefined;
+    return { url: /^(0-255|256-511|8192-8447)$/.test(m[3]) ? new URL(`czcionki/${m[1].replace(/ /g, "%20")}/${m[3]}.pbf`, document.baseURI).href : `https://tiles.openfreemap.org/fonts/Noto%20Sans%20${m[2] === "Medium" ? "Regular" : "Bold"}/${m[3]}.pbf` }; };
   const map = new maplibregl.Map({
-    container: "map",
+    container: "map", transformRequest: krojEtykiet,
     style: { version: 8, sources: {}, layers: [], glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf" },
     center: view.center, zoom: view.zoom, maxZoom: 21, attributionControl: { compact: true }, dragRotate: false,
     // wydajność: ekrany 3× rysowane w 2× (ostro, a o ok. 45% mniej pikseli), bez ponownego pobierania przeterminowanych kafli
@@ -476,7 +480,7 @@
     map.addLayer({ id: "adr-pt", type: "circle", source: "adresy", "source-layer": "adresy", minzoom: ADR_MINZ, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 16, 5, 19, 7], "circle-color": "#087cfc", "circle-stroke-color": "#fff", "circle-stroke-width": 3 } });
     map.addLayer({id:"adr-hit",type:"circle",source:"adresy","source-layer":"adresy",minzoom:ADR_MINZ,paint:{"circle-radius":18,"circle-opacity":.001}});
     map.addLayer({ id: "adr-lbl", type: "symbol", source: "adresy", "source-layer": "adresy", minzoom: 17,
-      layout: { "text-field": ["coalesce", ["get", "numer"], ""], "text-font": ["Noto Sans Regular"], "text-size": ["interpolate", ["linear"], ["zoom"], 17, 12, 19, 15], "text-offset": [0, -1.1], "text-anchor": "bottom" },
+      layout: { "text-field": ["coalesce", ["get", "numer"], ""], "text-font": ["Barlow Semi Condensed Medium"], "text-size": ["interpolate", ["linear"], ["zoom"], 17, 12, 19, 15], "text-offset": [0, -1.1], "text-anchor": "bottom" },
       paint: { "text-color": "#16497b", "text-halo-color": "#fff", "text-halo-width": 2.5 } });
     setBasemap(bmId, false);
 

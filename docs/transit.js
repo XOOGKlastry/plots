@@ -167,7 +167,7 @@
     else {
       map.addSource(STA, { type: "geojson", data: lastStations });
       map.addLayer({ id: STA, type: "circle", source: STA, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 3, 12, 5.5], "circle-color": "#fff", "circle-stroke-color": "#1c1c1e", "circle-stroke-width": 2 } });
-      if (map.getStyle().glyphs) map.addLayer({ id: STA + "-lbl", type: "symbol", source: STA, layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Regular"], "text-size": 11, "text-offset": [0, .9], "text-anchor": "top", "text-max-width": 9, "symbol-sort-key": ["get", "m"] }, paint: { "text-color": "#1c1c1e", "text-halo-color": "#fff", "text-halo-width": 1.8 } });
+      if (map.getStyle().glyphs) map.addLayer({ id: STA + "-lbl", type: "symbol", source: STA, layout: { "text-field": ["get", "label"], "text-font": ["Barlow Semi Condensed Medium"], "text-size": 11, "text-offset": [0, .9], "text-anchor": "top", "text-max-width": 9, "symbol-sort-key": ["get", "m"] }, paint: { "text-color": "#1c1c1e", "text-halo-color": "#fff", "text-halo-width": 1.8 } });
     }
     for (const id of [STA, STA + "-lbl"]) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "visible");
   }

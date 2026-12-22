@@ -25,7 +25,7 @@
     app.registerOverlaySource?.("near-link");
     map.addSource("near-link", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
     map.addLayer({ id: "near-link-line", type: "line", source: "near-link", filter: ["==", ["geometry-type"], "LineString"], paint: { "line-color": "#0a84ff", "line-width": 3, "line-dasharray": [1.5, 1.5] } });
-    map.addLayer({ id: "near-link-pt", type: "symbol", source: "near-link", filter: ["==", ["geometry-type"], "Point"], layout: { "icon-image": ["concat", "poi-", ["get", "network"]], "icon-size": 1.1, "icon-allow-overlap": true, "text-field": ["get", "d"], "text-size": 13, "text-offset": [0, 1.6], "text-allow-overlap": true, "text-font": ["Noto Sans Bold"] }, paint: { "text-color": "#0a4fa8", "text-halo-color": "#fff", "text-halo-width": 2 } });
+    map.addLayer({ id: "near-link-pt", type: "symbol", source: "near-link", filter: ["==", ["geometry-type"], "Point"], layout: { "icon-image": ["concat", "poi-", ["get", "network"]], "icon-size": 1.1, "icon-allow-overlap": true, "text-field": ["get", "d"], "text-size": 13, "text-offset": [0, 1.6], "text-allow-overlap": true, "text-font": ["Barlow Semi Condensed SemiBold"] }, paint: { "text-color": "#0a4fa8", "text-halo-color": "#fff", "text-halo-width": 2 } });
     return map.getSource("near-link");
   }
   window.PlaceNear = { clear: () => clearLink() };
