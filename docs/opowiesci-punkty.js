@@ -90,7 +90,7 @@ body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@ke
   }
 
   /* ---------- punkty pod palcem ---------- */
-  const WARSTWY = ["op-v-p", "op-v-t", "op-rec-p", "op-c", "op-ct"];
+  const WARSTWY = ["op-v-p", "op-v-i", "op-v-t", "op-rec-p", "op-c", "op-ct"];
   function trafiony(pkt, r) {
     const l = WARSTWY.filter(i => map.getLayer(i)); if (!l.length) return null;
     const f = map.queryRenderedFeatures([[pkt.x - r, pkt.y - r], [pkt.x + r, pkt.y + r]], { layers: l }).filter(x => x.geometry.type === "Point" && (x.properties.l || x.properties._l || x.properties.n || x.properties.t)); if (!f.length) return null;

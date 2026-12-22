@@ -23,7 +23,16 @@
     if (id.startsWith("en-") && en) return en.filter(x => ids.includes(x));
     return ids.filter(x => x === id || x.startsWith(id + "-"));
   }
-  map.on("error", e => { if (e.sourceId) errAt[e.sourceId] = Date.now(); });
+  /* Warstwy z naszego serwera: po awarii sprawdzamy co 20 s, czy wrócił, i wtedy wczytujemy je jeszcze raz (mapa sama nie ponawia pustych kafli). */
+  const padly = new Set(); let czuwa = 0;
+  const nasze = id => { const t = map.getSource(id)?.tiles?.[0] || "", b = window.PLOTS?.base; return !!b && t.startsWith(b); };
+  async function wrocil() {
+    czuwa = 0; let ok = false; try { ok = (await fetch(window.PLOTS.base + "/health", { cache: "no-store" })).ok; } catch (e) {}
+    if (ok) { for (const id of padly) { const s = map.getSource(id); delete errAt[id]; delete slowSince[id]; if (s?.setTiles) s.setTiles(s.tiles); } padly.clear(); }
+    else if (padly.size) czuwa = setTimeout(wrocil, 20000);
+  }
+  map.on("error", e => { if (!e.sourceId) return; errAt[e.sourceId] = Date.now(); const k = e.error?.status;
+    if ((!k || k >= 500) && nasze(e.sourceId)) { padly.add(e.sourceId); czuwa = czuwa || setTimeout(wrocil, 20000); } });
   map.on("sourcedata", e => { if (e.sourceId && e.isSourceLoaded) delete slowSince[e.sourceId]; });
   function state(cb) {
     const ids = (learnt[cb.id] || guess(cb.id)).filter(id => map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== "none");
@@ -32,6 +41,7 @@
     if (!live.length) return "zoom";
     const srcs = [...new Set(live.map(id => map.getLayer(id).source))].filter(s => map.getSource(s));
     const now = Date.now();
+    if (srcs.some(s => padly.has(s))) return "own";
     let loading = false, failed = false;
     for (const s of srcs) {
       if (errAt[s] && now - errAt[s] < 20000) { failed = true; continue; }
@@ -43,7 +53,7 @@
     }
     return failed ? "fail" : loading ? "load" : "ok";
   }
-  const TXT = { ok: "Włączona, widać ją na mapie", zoom: "Włączona. Przybliż mapę, aby ją zobaczyć", load: "Wczytuję dane…", fail: "Serwer z danymi nie odpowiada, część mapy może być pusta" };
+  const TXT = { ok: "Włączona, widać ją na mapie", zoom: "Włączona. Przybliż mapę, aby ją zobaczyć", load: "Wczytuję dane…", fail: "Serwer z danymi nie odpowiada, część mapy może być pusta", own: "Nasz serwer z danymi chwilowo nie działa. Warstwa wróci sama, gdy tylko ruszy" };
   function render() {
     for (const cb of boxes()) {
       const host = cb.closest("label")?.querySelector("div"); if (!host) continue;
@@ -54,7 +64,7 @@
       if (!el) { el = document.createElement("em"); el.className = "lst"; host.append(el); }
       if (el.dataset.s !== s) { el.dataset.s = s; el.className = "lst lst-" + s; el.textContent = TXT[s]; }
     }
-    const busy = boxes().some(cb => cb.checked && cb.closest("label")?.querySelector(".lst-load, .lst-fail"));
+    const busy = boxes().some(cb => cb.checked && cb.closest("label")?.querySelector(".lst-load, .lst-fail, .lst-own"));
     document.documentElement.classList.toggle("layers-busy", busy);
   }
   setInterval(() => { if (!document.hidden) render(); }, 1000);
