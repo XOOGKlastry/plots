@@ -725,7 +725,7 @@ body.no-anim .op-r i u{transition:none}`;
   /* Zamknięcie wraca do galerii; przełącznik trybów (leave) zamyka bez powrotu. */
   function close(silent, back = true) {
     if (!document.body.classList.contains("op-open")) return;
-    document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); map.off("mousemove", onMove); map.off("click", onClick); map.off("styledata", restyle); punkty.zamknij(); map.getCanvas().style.cursor = ""; tip?.remove(); tip = null; ++rtok;
+    document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); map.off("mousemove", onMove); map.off("click", onClick); map.off("styledata", restyle); punkty.zamknij(); map.getCanvas().style.cursor = ""; tip?.remove(); tip = null; ++rtok; sym?.stop();
     unlayers();
     ui?.card.remove(); ui?.wyj.remove(); ui?.lista.remove(); ui?.pk.remove(); removeEventListener("resize", wiecej); removeEventListener("resize", dopasujSam); ui = null; story = null;
     if (!silent) window.UIHistory?.dismiss?.("opowiesci");

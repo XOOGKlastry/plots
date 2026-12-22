@@ -24,3 +24,7 @@ test("symulacje: każdy rodzaj istnieje, startuje bez błędu i po sobie sprząt
     if (l.some(q => ["szlak", "miasto", "osada", "powodz", "drzewka"].includes(q.typ))) { const F = zr.get("op-s").d.features; assert.ok(F.length, k.title); for (const f of F) for (const c of [f.geometry.coordinates].flat(f.geometry.type === "Point" ? 0 : 1)) assert.ok(c.every(Number.isFinite), k.title); } }
   assert.equal(Object.keys(S).length, sym.typy.length, "każdy rodzaj symulacji jest użyty"); sym.stop(); assert.equal(zr.size, 0); assert.equal(wr.size, 0);
 });
+test("symulacje znikają przy zmianie kroku i po wyjściu z opowieści", () => {
+  const s = fs.readFileSync(path.join(docs, "opowiesci.js"), "utf8"), cialo = n => { const i = s.indexOf(n); assert.ok(i > 0, n); return s.slice(i, i + 700); };
+  for (const n of ["function close(", "function wizOff("]) assert.match(cialo(n), /sym\?\.stop\(\)/, n);
+});
