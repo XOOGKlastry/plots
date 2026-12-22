@@ -180,7 +180,7 @@
     else if (l === "gpz") { title = "Stacja elektroenergetyczna (GPZ)"; body = row("Nazwa", (p.n || "").trim().replace(/^[„"]|[”"]$/g, "")); }
     const [lon, lat] = ll || f.geometry.coordinates;
     app.showInfo(`<div class="phead"><h2>${esc(title)}</h2></div><div class="en-card">${body}${f.source === "energia-moce" ? "" : `<p><small class="muted">Źródło: ${esc(SOURCES[f.source === "energia-mag" ? "magazyny" : f.source === "energia-wpoz" ? "wpoz" : l] || "")}</small></p>`}
-      <p><a href="https://www.google.com/maps/search/?api=1&query=${lat.toFixed(6)},${lon.toFixed(6)}" target="_blank" rel="noopener noreferrer">Zobacz w Google Maps</a></p></div>`);
+      ${app.navButtons({ lat, lon, adres: title })}</div>`);
   }
   function handleClick(e) {
     const vis = id => map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== "none";

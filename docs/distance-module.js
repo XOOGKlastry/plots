@@ -169,7 +169,7 @@
  panel.addEventListener('touchcancel',()=>{drag=null;panel.classList.remove('sheet-dragging');setSnap(panel.dataset.snap||'half');});
  panel.addEventListener('click',e=>{if(ignoreClick){e.preventDefault();e.stopImmediatePropagation();}},{capture:true});
  map.on('moveend',queue);window.addEventListener('resize',()=>setSnap(panel.dataset.snap||'half'));
- window.DistanceModule={open,close,isOpen:()=>opened,isTransit:()=>transit,height,setOrigin,getTransport:()=>transport,showResults(){const c=document.getElementById('dvCarousel');if(c)c.scrollLeft=0;sync();},arrows:()=>requestAnimationFrame(updArrows),getOrigin:()=>origin?{...origin}:null,sync,showService(p){const el=document.getElementById('distanceSelection');el.hidden=false;el.innerHTML=`${app.esc(p.name||'Obiekt usługowy')} · <a href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}" target="_blank" rel="noopener noreferrer">Google Maps</a>`;},handleClick(e){
+ window.DistanceModule={open,close,isOpen:()=>opened,isTransit:()=>transit,height,setOrigin,getTransport:()=>transport,showResults(){const c=document.getElementById('dvCarousel');if(c)c.scrollLeft=0;sync();},arrows:()=>requestAnimationFrame(updArrows),getOrigin:()=>origin?{...origin}:null,sync,showService(p){const el=document.getElementById('distanceSelection');el.hidden=false;el.innerHTML=`${app.esc(p.name||'Obiekt usługowy')} ${app.navButtons({lat:p.lat,lon:p.lon,adres:p.name||'Obiekt usługowy'})}`;},handleClick(e){
   if(!opened)return false;
   const address=app.addressAt?.(e);if(address){setOrigin({...address,label:address.label});setPicking(false);return true;}
   if(picking){setOrigin({lon:e.lngLat.lng,lat:e.lngLat.lat});setPicking(false);app.toast('Nowy punkt analizy ustawiony');return true;}

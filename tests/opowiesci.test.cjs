@@ -1,9 +1,9 @@
 // Opowieści: każda ma okładkę, pliki danych z niej istnieją, a zakładka jest w aplikacji i w mapapolski.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const D=path.join(__dirname,'../docs'),czytaj=f=>fs.readFileSync(path.join(D,f),'utf8'),A=czytaj('opowiesci.js'),B=czytaj('opowiesci-nowe.js'),C=czytaj('opowiesci-kolejne.js')+czytaj('opowiesci-trzecie.js')+czytaj('opowiesci-czwarte.js')+czytaj('opowiesci-piate.js')+czytaj('opowiesci-szoste.js')+czytaj('opowiesci-siodme.js')+czytaj('opowiesci-osme.js');
+const D=path.join(__dirname,'../docs'),czytaj=f=>fs.readFileSync(path.join(D,f),'utf8'),A=czytaj('opowiesci.js'),B=czytaj('opowiesci-nowe.js'),C=czytaj('opowiesci-kolejne.js')+czytaj('opowiesci-trzecie.js')+czytaj('opowiesci-czwarte.js')+czytaj('opowiesci-piate.js')+czytaj('opowiesci-szoste.js')+czytaj('opowiesci-siodme.js')+czytaj('opowiesci-osme.js')+czytaj('opowiesci-dziewiate.js');
 test('okładka dla każdej opowieści',()=>{
   const ids=[...B.matchAll(/id: "(\w+)", kind: "wiz"/g),...C.matchAll(/S\("(\w+)", "(?:historia|miasta|kultura|sport|praca|droga|ludzie|przyroda)"/g),...A.matchAll(/id: "(\w+)", kind: "groups"/g)].map(m=>m[1]);
-  assert.ok(ids.length>=88,ids.join());for(const i of ids)assert.ok(fs.existsSync(path.join(D,'img/opowiesci',i+'.webp')),i);
+  assert.ok(ids.length>=92,ids.join());for(const i of ids)assert.ok(fs.existsSync(path.join(D,'img/opowiesci',i+'.webp')),i);
 });
 test('granice mają poprawne wielokąty działek po obu stronach i linię granicy',()=>{
   for(const i of [...B.matchAll(/pola\("(\w+)"/g)].map(m=>m[1])){const f=JSON.parse(czytaj(`data/opowiesci/granica_${i}.json`)).features;
@@ -81,4 +81,14 @@ test('przeciąganie: szara zasłona bez napisów, strzałka pokazuje kierunek',(
 });
 test('telefon: tekst na całą szerokość, karta dopasowana do treści, powrót do listy nad mapą',()=>{
   assert.match(A,/function dopasuj\(/);assert.match(A,/--op-h/);assert.match(A,/op-wyj op-lista/);assert.match(A,/op-zf>\.op-gl\{display:contents\}/);
+});
+test('klasy na <body> nie zderzają się z klasami części karty (znikała cała strona)',()=>{
+  const P=czytaj('opowiesci-punkty.js'),body=[...(A+P).matchAll(/document\.body\.classList\.(?:add|toggle)\("([\w-]+)"/g)].map(m=>m[1]),czesci=new Set([...(A+P).matchAll(/class="([^"$]+)"/g)].flatMap(m=>m[1].split(' ')));
+  assert.ok(body.includes('op-powrot-on'));for(const k of body)assert.ok(!czesci.has(k),k);
+});
+test('dymek z wartością gminy znika po zmianie kroku',()=>{assert.match(A,/punkty\.zamknij\(\); obiekty = null; if \(tip\) tip\.hidden = true;/);});
+test('przyciski map: wspólne dla działki i punktów, brak przy położeniu przybliżonym',()=>{
+  const E=czytaj('extra-layers.js');assert.match(E,/c\.blisko \? "" : app\.navButtons/);for(const f of ['energy.js','service-places.js','distance-module.js'])assert.match(czytaj(f),/app\.navButtons\(/,f);
+  const F=JSON.parse(czytaj('data/granice/klimat_stacje.geojson')).features,m=F.find(f=>f.properties.n==='Katowice-Muchowiec');
+  assert.ok(Math.hypot(m.geometry.coordinates[0]-19.03,m.geometry.coordinates[1]-50.24)<.02&&!m.properties.pr);assert.ok(F.filter(f=>f.properties.s===1).every(f=>!f.properties.pr));
 });

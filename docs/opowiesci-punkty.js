@@ -27,7 +27,7 @@ window.OPOWIESCI_PUNKTY = function (ctx) {
 body:is(.op-open,.op-menu-on,.stats-open,.dash-open,.struct-open,.distance-mode,.transit-module,.layers-open) .op-powrot{display:none}
 body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@keyframes op-pw{from{opacity:0;transform:translate(-50%,14px)}}
 @media (max-width:1100px) and (min-width:768px){.op-powrot{left:calc(50% + 180px)}}
-@media (max-width:767px){.op-powrot{left:14px;right:72px;bottom:auto;top:calc(130px + env(safe-area-inset-top));transform:none;max-width:none;justify-content:space-between}body.op-pas .ext-chip{top:calc(env(safe-area-inset-top) + 190px)}@keyframes op-pw{from{opacity:0;transform:translateY(-12px)}}
+@media (max-width:767px){.op-powrot{left:14px;right:72px;bottom:auto;top:calc(130px + env(safe-area-inset-top));transform:none;max-width:none;justify-content:space-between}body.op-powrot-on .ext-chip{top:calc(env(safe-area-inset-top) + 190px)}@keyframes op-pw{from{opacity:0;transform:translateY(-12px)}}
   .op-mj{flex-wrap:nowrap;overflow-x:auto;padding:10px 16px 2px;scrollbar-width:none}.op-mj::-webkit-scrollbar{display:none}.op-mj button{flex:none}
   .op-pop .maplibregl-popup-content{width:250px}.op-pb .op-au{height:14px;margin:4px 0 4px;white-space:nowrap;text-overflow:ellipsis}.op-pb>b{font-size:15px}}`;
   document.head.append(css);
@@ -123,13 +123,13 @@ body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@ke
 
   /* ---------- na mapę i z powrotem ---------- */
   let pas = null;
-  function bezPasa(historia = true) { if (!pas) return; pas.remove(); pas = null; document.body.classList.remove("op-pas"); if (historia) window.UIHistory?.dismiss?.("oppowrot"); }
+  function bezPasa(historia = true) { if (!pas) return; pas.remove(); pas = null; document.body.classList.remove("op-powrot-on"); if (historia) window.UIHistory?.dismiss?.("oppowrot"); }
   async function naMape(m) {
     if (!m) return; const { story, idx } = stan(); if (!story) return; const w = { id: story.id, i: idx, t: story.title, c: story.color };
     zamknij(); wyjdz(); bezPasa();
     pas = document.createElement("div"); pas.className = "op-powrot"; pas.style.setProperty("--op-c", w.c);
     pas.innerHTML = `<button type="button" class="op-wr"><i>${ic("caret-left")}</i><span>Wróć do opowieści<small>${esc(w.t)}</small></span></button><button type="button" class="op-xx" aria-label="Zostań na mapie">×</button>`;
-    document.body.append(pas); document.body.classList.add("op-pas");
+    document.body.append(pas); document.body.classList.add("op-powrot-on");
     pas.querySelector(".op-wr").onclick = () => { bezPasa(); otworz(w.id, w.i); }; pas.querySelector(".op-xx").onclick = () => bezPasa();
     window.UIHistory?.open("oppowrot", () => { if (!pas) return; bezPasa(false); setTimeout(() => otworz(w.id, w.i), 0); }); // wstecz w telefonie też wraca do opowieści
     if (app.isMobile()) app.snap("peek");
