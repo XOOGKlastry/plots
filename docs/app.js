@@ -192,7 +192,11 @@
   function sheetH() { return panel.getBoundingClientRect().height; }
   function snapY() {
     const h = sheetH(), vh = window.innerHeight;
-    const peek = 170, half = Math.min(h, Math.max(320, Math.min(480, vh * 0.62)));
+    let half = Math.max(320, Math.min(480, vh * 0.62));
+    // karta gminy: w połowie wysokości mają być od razu widoczne wszystkie przyciski, aż do „Pokrycie terenu” i „Raport PDF”
+    const more = panel.querySelector(".gmina-more");
+    if (more?.offsetParent && isMobile()) { const need = more.getBoundingClientRect().bottom - panel.getBoundingClientRect().top + panel.querySelector(".tabbody").scrollTop + 14 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sb")) || 0); half = Math.max(320, Math.min(need, vh - 130)); }
+    half = Math.min(h, half); const peek = 170;
     return { hidden: h + 20, peek: h - peek, half: h - half, full: 0 };
   }
   function visibleSheet() { if (!isMobile()) return 0; const y = snapY()[panel.dataset.snap] || 0; return Math.max(0, sheetH() - y); }
@@ -208,6 +212,8 @@
     else document.querySelectorAll("#tabbar button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === curTab));
   }
   window.addEventListener("resize", () => snap(panel.dataset.snap || "hidden"));
+  // treść karty dochodzi po chwili (herb, dopiski), więc wysokość „w połowie” liczona jest wtedy jeszcze raz
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (isMobile() && panel.dataset.snap === "half" && !panel.classList.contains("drag")) snap("half"); }); [$("#gminaCard"), panel.querySelector(".tabs")].forEach((e) => e && ro.observe(e)); }
   snap("peek");
   $("#collapse").onclick = () => {
     if (isMobile()) { snap(panel.dataset.snap === "hidden" ? "half" : "hidden"); return; }

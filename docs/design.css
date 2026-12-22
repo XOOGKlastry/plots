@@ -1316,3 +1316,5 @@ body.no-anim :is(.gmina-gra,.gg-dymek){animation:none}body.no-anim .gg-dymek{opa
 @media(prefers-reduced-motion:reduce){:is(.gmina-gra,.gg-dymek){animation:none}.gg-dymek{opacity:0}}
 /* telefon: profil zajmuje cały ekran, więc mapa pod nim nie jest rysowana (spowalniała otwieranie) */
 @media(max-width:767px){#gminaDialog::backdrop{background:var(--bg);backdrop-filter:none}body:has(#gminaDialog[open]) canvas.maplibregl-canvas{display:none}}
+/* telefon: karta gminy zwarta, żeby bez przewijania widać było „Pokrycie terenu” i „Raport PDF” */
+@media(max-width:767px){body.municipality-scale #panel .tabs{display:none}#gminaCard .gmina-back{margin-bottom:8px;min-height:28px}#gminaCard .gmina-stats{margin:10px 0;padding:9px 0}#gminaCard .pz-promo{margin:8px 0;padding:9px 13px}#gminaCard .pz-promo small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gminaCard .pz-promo>span:last-child{min-width:0}body.municipality-scale #panel .tabbody{padding-top:0}body.municipality-scale #tab-gmina-body,body.municipality-scale #gminaCard{padding-top:2px}}

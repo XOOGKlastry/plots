@@ -66,3 +66,7 @@ test('podpowiedzi: palec, „Czytaj dalej”, wyjście do mapy, wstęp prezentac
   assert.match(czytaj('index.html'),/<div class="ds-top">.*?id="closeGmina".*?id="catAll"/);
   assert.match(czytaj('gmina-wiki.js'),/async function standouts/);
 });
+test('telefon: dzióbek na dole opowieści i karta gminy z widocznymi przyciskami',()=>{
+  assert.match(A,/class="op-dziob"/);assert.match(A,/closest\("\.op-next,\.op-dziob"\)/);
+  assert.match(czytaj('app.js'),/querySelector\("\.gmina-more"\)/);
+});
