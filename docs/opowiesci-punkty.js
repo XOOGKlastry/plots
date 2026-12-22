@@ -64,13 +64,14 @@ body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@ke
   async function pokaz(m) {
     zamknij(); const my = nr, { story } = stan(), opis = czysty(m.t).replace(m.l, "").replace(/^[\s·]+/, "");
     const box = document.createElement("div"); box.style.setProperty("--op-c", story?.color || "#1c1c1e");
-    box.innerHTML = `<div class="op-ph"><button type="button" class="op-zd" aria-label="Powiększ zdjęcie"><img alt=""></button></div><div class="op-pb"><b>${esc(m.l || czysty(m.t) || "To miejsce")}</b>${opis && m.l ? `<p>${esc(opis)}</p>` : ""}<div class="op-au">Szukam zdjęć…</div><div class="op-li"></div><button type="button" class="op-g1" data-op-tam>${ic("map-trifold")}Zobacz na mapie</button></div>`;
+    box.innerHTML = `${m.q?.bz ? "" : `<div class="op-ph"><button type="button" class="op-zd" aria-label="Powiększ zdjęcie"><img alt=""></button></div>`}<div class="op-pb"><b>${esc(m.l || czysty(m.t) || "To miejsce")}</b>${opis && m.l ? `<p>${esc(opis)}</p>` : ""}${m.q?.bz ? "" : `<div class="op-au">Szukam zdjęć…</div>`}<div class="op-li"></div><button type="button" class="op-g1" data-op-tam>${ic("map-trifold")}Zobacz na mapie</button></div>`;
     const p = pop = new maplibregl.Popup({ className: "op-pop", anchor: "bottom", offset: 13, maxWidth: "none", closeOnClick: false, focusAfterOpen: false }).setLngLat(m.c).setDOMContent(box).addTo(map);
     p.on("close", () => { if (pop === p) { pop = null; nr++; } });
     p.getElement().querySelector(".maplibregl-popup-close-button")?.setAttribute("aria-label", "Zamknij");
     dosun();
     box.querySelector("[data-op-tam]").onclick = () => naMape(m);
     window.Track?.("opowiesc-punkt", { id: story?.id });
+    if (m.q?.bz) return; // punkt bez zdjęć (krasnal): sama nazwa, bo przypadkowe zdjęcia z gminy wprowadzałyby w błąd
     const z = await zdjecia(m).catch(() => ({ lista: [], inne: [] })); if (my !== nr || pop !== p) return;
     const li = box.querySelector(".op-li"), odn = (x, t) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `${ic("book-open")}<span>${t}</span>`; b.onclick = () => { zamknij(); x.s === stan().story ? idz(x.i) : otworz(x.s.id, x.i); }; li.append(b); };
     if (z.tu) odn(z.tu, `Czytaj: ${esc(z.tu.st.title)}`); else for (const x of z.inne || []) odn(x, `Tu też: ${esc(x.st.title)}`);

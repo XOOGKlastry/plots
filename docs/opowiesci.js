@@ -17,7 +17,7 @@
 body.op-open #panel,body.op-open .side-mods,body.op-open #layerPanel,body.op-open #layersFab,body.op-open .fabs,body.op-open #collapse,body.op-open #search,body.op-open .mode-switch,body.op-open #statsPanel,
 body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-panel,body.op-open .ext-chip,body.op-open .bm-toggle,body.op-open .distance-fab,body.op-open .maplibregl-marker,body.op-open .maplibregl-popup:not(.op-pop){display:none!important}
 .op-card{position:fixed;z-index:60;left:16px;top:16px;bottom:16px;width:460px;display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.16);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c1c1e}
-.op-sc{flex:1;overflow:auto;padding:18px 20px 8px}
+.op-sc{flex:1;overflow:auto;padding:18px 20px 8px;scrollbar-width:thin;scrollbar-color:#cfd4da transparent}@media (max-width:760px){.op-sc{scrollbar-width:none}}
 .op-k{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--op-c,#495057);text-transform:uppercase}
 .op-k .ic{width:18px;height:18px}.op-k span{flex:1}
 .op-back{border:0;background:#f1f3f5;border-radius:999px;height:34px;padding:0 12px 0 8px;display:flex;align-items:center;gap:4px;cursor:pointer;color:#1c1c1e;font:600 13px system-ui,sans-serif;text-transform:none;letter-spacing:0}.op-back .ic{width:16px;height:16px}
@@ -46,6 +46,12 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .op-dots{display:flex;gap:clamp(2px,.4vw,5px);flex:0 1 128px;min-width:0;justify-content:center}.op-dots i{flex:0 1 7px;min-width:3px;aspect-ratio:1;border-radius:50%;background:#dee2e6}.op-dots i.on{background:var(--op-c,#1c1c1e)}
 .op-tip{position:fixed;z-index:62;pointer-events:none;background:#1c1c1e;color:#fff;font-size:12.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
 .op-card :focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+.op-wyc{position:relative;display:block;width:100%;height:150px;margin:2px 0 12px;padding:0;border:0;border-radius:12px;overflow:hidden;background:#efe6d6;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(60,45,20,.18);text-align:left}
+.op-wyc img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.op-wyc b,.op-wyc i{position:absolute;bottom:8px;display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font:600 12.5px/1.2 system-ui,sans-serif}.op-wyc b{top:8px;bottom:auto;left:8px;background:rgba(28,28,30,.8);color:#fff}
+.op-wyc i{right:8px;background:#fff;color:#1c1c1e;box-shadow:0 1px 6px rgba(0,0,0,.25)}.op-wyc .ic{width:15px;height:15px}.op-wyc[aria-pressed=true] i{background:var(--op-c,#1c1c1e);color:#fff}
+.op-wyc:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}body.no-anim .op-wyc img{transition:none}
+@media (hover:hover){body:not(.no-anim) .op-wyc:hover img{transform:scale(1.05)}}@media (prefers-reduced-motion:reduce){.op-wyc img{transition:none}}
 .op-seg{display:flex;gap:3px;margin:0 0 12px;padding:3px;border-radius:12px;background:#f1f3f5}.op-seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 6px;min-height:38px;font:600 13.5px/1.1 system-ui,sans-serif;color:#495057;cursor:pointer}
 .op-seg button[aria-pressed=true]{background:#fff;color:#1c1c1e;box-shadow:0 1px 5px rgba(0,0,0,.14)}
 .op-lg{display:flex;flex-wrap:wrap;gap:5px 14px;margin:0 0 10px;padding:0;list-style:none;font-size:12.5px;line-height:1.3;color:#48484a}.op-lg li{display:flex;align-items:center;gap:6px}.op-lg i{width:12px;height:12px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
@@ -93,7 +99,7 @@ body.no-anim :is(.op-k2,.op-k3){transition:none}body:not(.no-anim) .op-menu:not(
   .op-t{margin-bottom:11px;font-size:15px;line-height:1.5;color:#2b3036;text-wrap:pretty}
   .op-sc.op-zf>:is(.op-k,h2){grid-column:1}.op-sc.op-zf>.op-k{grid-row:1}.op-sc.op-zf>h2{grid-row:2;align-self:start}
   .op-sc.op-zf>.op-gl{display:contents}.op-sc.op-zf>.op-gl img{grid-column:2;grid-row:1/3;width:108px;height:84px!important;aspect-ratio:auto!important;margin:1px 0 10px 14px;border-radius:12px;align-self:start}
-  .op-sc.op-zf>.op-gl figcaption{grid-column:1/-1;order:1;margin:0 0 4px;font-size:11px}.op-sc>.op-f2{order:2}.op-card .op-foto.op-f2 img{min-height:150px}.op-sc>.op-src{order:3;margin-top:2px;font-size:11px}
+  .op-sc.op-zf>.op-gl figcaption{grid-column:1/-1;order:1;margin:0 0 4px;font-size:11px}.op-sc>.op-f2{order:2}.op-card .op-foto.op-f2 img{min-height:150px}.op-wyc{height:118px}.op-sc>.op-src{order:3;margin-top:2px;font-size:11px}
   .op-seg{margin-bottom:9px}.op-seg button{min-height:36px;padding:7px 6px;font-size:13px}
   .op-card .op-k span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   .op-wie.ma{height:26px}.op-wie button{bottom:0;min-height:26px;padding:0 10px;background:none;box-shadow:none}.op-card[data-w="mini"] .op-wie{height:0}
@@ -348,14 +354,17 @@ body.no-anim .op-r i u{transition:none}`;
   const ORTO = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=EPSG:3857&TILEMATRIX=EPSG:3857:{z}&TILEROW={y}&TILECOL={x}";
   /* stara mapa w kroku opowieści (d.stara = klucz wydania z data/stare/p, pliki PMTiles w R2) */
   let staraK = "";
+  const WMS = "SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Raster&STYLES=&SRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=512&HEIGHT=512";
+  /* klucz: wydanie z data/stare/p albo „topo” (mapa topograficzna z końca XX w.) albo „orto:rok” (dawne zdjęcie lotnicze) */
+  const staraUrl = (key, u) => key === "topo" ? `https://mapy.geoportal.gov.pl/wss/service/img/guest/TOPO/MapServer/WMSServer?${WMS}&FORMAT=image/png` : key.startsWith("orto:") ? `https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolutionTime?${WMS}&FORMAT=image/jpeg&TIME=${key.slice(5)}-01-01/${key.slice(5)}-12-31` : `pmtiles://${u}/p/${key}.pmtiles/{z}/{x}/{y}`;
   function stara(key, bb) {
-    const u = ((window.PLOTS_CONFIG || {}).STARE_URL || "").replace(/\/$/, "");
-    if (!key || !u || !window.pmtiles) { vis("op-stara", false); return false; }
+    const u = ((window.PLOTS_CONFIG || {}).STARE_URL || "").replace(/\/$/, ""), wms = key === "topo" || String(key).startsWith("orto:");
+    if (!key || (!wms && (!u || !window.pmtiles))) { vis("op-stara", false); return false; }
     if (staraK !== key) {
       if (map.getLayer("op-stara")) map.removeLayer("op-stara"); if (map.getSource("op-stara")) map.removeSource("op-stara");
       try { maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile); } catch (e) {}
-      map.addSource("op-stara", { type: "raster", tiles: [`pmtiles://${u}/p/${key}.pmtiles/{z}/{x}/{y}`], tileSize: 256, maxzoom: 14, ...(bb ? { bounds: bb } : {}), attribution: "Archiwum Map Zachodniej Polski" });
-      map.addLayer({ id: "op-stara", type: "raster", source: "op-stara", paint: { "raster-fade-duration": 200 } }, map.getLayer("op-orto") ? WIZ.find(i => i !== "op-stara" && i !== "op-orto" && i !== "op-zf" && map.getLayer(i)) : undefined); staraK = key; }
+      map.addSource("op-stara", { type: "raster", tiles: [staraUrl(key, u)], tileSize: wms ? 512 : 256, ...(wms ? { minzoom: 11, maxzoom: 17 } : { maxzoom: 14 }), ...(bb ? { bounds: bb } : {}), attribution: wms ? "© GUGiK" : "Archiwum Map Zachodniej Polski" });
+      map.addLayer({ id: "op-stara", type: "raster", source: "op-stara", paint: { "raster-fade-duration": 200 } }, map.getLayer("op-v-f") ? "op-v-f" : undefined); staraK = key; }
     vis("op-stara", true); return true;
   }
   function wizLayers() {
@@ -395,7 +404,7 @@ body.no-anim .op-r i u{transition:none}`;
   const flyTo = (b, z) => { widok = [b, z]; map.fitBounds(b, { padding: padding(), maxZoom: z, duration: calm() ? 0 : 1600, essential: true }); };
 
   /* ---------- karta ---------- */
-  let ui = null, story = null, idx = 0, rtok = 0, wariant = null, wizTip = null, obiekty = null;
+  let ui = null, story = null, idx = 0, rtok = 0, wariant = null, wizTip = null, wizD = null, obiekty = null;
   /* Dymki ze zdjęciami, „Zobacz na mapie” i „Wróć do opowieści” (opowiesci-punkty.js). */
   const punkty = window.OPOWIESCI_PUNKTY({ app, map, esc, ic, calm, padding, gmName, wszystkie: () => STORIES, stan: () => ({ story, idx }), idz: i => go(i), otworz: (id, i) => open(id, i), wyjdz: () => leave(), foto: async () => (await geojson("data/opowiesci/kolejne.json"))?.foto });
   function chart(G, m, vals, step) {
@@ -444,11 +453,23 @@ body.no-anim .op-r i u{transition:none}`;
       <p class="op-src" style="margin:2px 0 6px">${esc(d.label || "")}</p>${legHtml(sc, d)}`, src: d.source };
   }
   const vis = (id, on) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+  /* Wycinek dawnej mapy albo starego zdjęcia lotniczego pod tekstem kroku; dotknięcie kładzie tę mapę na prawdziwej mapie, drugie ją zdejmuje.
+     data/opowiesci/wycinki.json: „opowieść|tytuł kroku” → [obrazek, klucz dla stara(), rok, środek, szerokość kadru w km] */
+  const wycinek = async (st, step) => (await geojson("data/opowiesci/wycinki.json"))?.[st.id + "|" + step.title] || null;
+  const wycPodpis = w => w[1] === "topo" ? "Dawna mapa topograficzna" : w[1].startsWith("orto:") ? `Zdjęcie lotnicze z ${w[2]} r.` : w[2] ? `Mapa z ${w[2]} r.` : "Stara mapa";
+  const wycHtml = (w, t) => `<button type="button" class="op-wyc" data-op-wyc aria-pressed="false" aria-label="${esc(wycPodpis(w))}: pokaż na mapie"><img src="img/wycinki/${w[0]}.webp" width="640" height="400" alt="${esc(wycPodpis(w) + ", " + t)}" loading="lazy"><b>${esc(wycPodpis(w))}</b><i>${ic("map-trifold")}<span>Pokaż na mapie</span></i></button>`;
+  async function wycPokaz(b) {
+    const st = story, i = idx, w = await wycinek(st, st.steps[i]); if (!w || story !== st || idx !== i || !b.isConnected) return;
+    const on = b.getAttribute("aria-pressed") !== "true"; punkty.zamknij();
+    b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "Wróć do dzisiejszej mapy" : "Pokaż na mapie"; b.setAttribute("aria-label", on ? "Wróć do dzisiejszej mapy" : wycPodpis(w) + ": pokaż na mapie");
+    if (on) { const [x, y] = w[3], k = w[4] / 2; vis("op-orto", false); stara(w[1]); flyTo([[x - k / 68, y - k * .6 / 111], [x + k / 68, y + k * .6 / 111]], 16); }
+    else { vis("op-orto", !!wizD?.orto); stara(wizD?.stara, wizD?.staraBB); if (wizD?.view) flyTo(wizD.view, 16); else flyTo(POLAND, 9); }
+  }
   const legenda = l => l?.length ? `<ul class="op-lg">${l.map(([c, t]) => `<li><i style="background:${c}"></i>${esc(t)}</li>`).join("")}</ul>` : "";
   /* Krok z gotowego zbioru: kolory gmin, obiekty, podkład i widok; ponowne rysowanie z innym wariantem (rok, zdjęcie lotnicze) zostawia mapę w miejscu. */
   async function wizStep(st, step, my) {
     const d = await step.draw(wariant ?? step.v0); if (!ui || my !== rtok) return null;
-    wizLayers(); wizTip = d.tip || null; obiekty = d.feats || [];
+    wizLayers(); wizD = d; wizTip = d.tip || null; obiekty = d.feats || [];
     map.getSource("op-v").setData({ type: "FeatureCollection", features: d.feats || [] });
     if (map.getSource("op-g")) { map.removeFeatureState({ source: "op-g" }); if (d.fill) for (const f of Z.geo.features) { const c = d.fill(f.properties.k); if (c) map.setFeatureState({ source: "op-g", id: f.properties.k }, { c }); }
       const me = window.PLOTS_GMINY?.current?.(); if (d.fill && me) map.setFeatureState({ source: "op-g", id: me }, { sel: true }); }
@@ -471,6 +492,7 @@ body.no-anim .op-r i u{transition:none}`;
       body = `<p class="op-t">${step.text(m)}</p>${step.groups ? legendG(G) : chart(G, m, vals, step)}${legHtml(sc, d)}`;
       src = `${d ? `Źródło: ${esc(d.source || "GUS, BDL")}. ` : ""}${st.zab ? "Granice 1914: OpenHistoricalMap. " : ""}${step.groups ? "" : "Mediana, czyli wartość typowej gminy w grupie."}${st.zab ? " Gminy przecięte granicą z 1914 r. (poniżej 80% w jednym państwie) pominięte." : ""}`; }
     if (!ui) return;
+    if (step.draw && st.kind !== "rec") { const w = await wycinek(st, step).catch(() => null); if (!ui || my !== rtok) return; if (w) { body += wycHtml(w, step.title); src = `${src} Wycinek: ${/^(topo|orto)/.test(w[1]) ? "GUGiK" : "Archiwum Map Zachodniej Polski"}.`.trim(); } }
     { const rzad = punkty.akcje(obiekty); ui.card.querySelector(".op-mjs").innerHTML = rzad || ""; }
     if (!step.draw && st.kind === "groups" && st.zab && map.getZoom() > 8) flyTo(POLAND, 9);
     ui.card.querySelector(".op-sc").innerHTML = head(st, step) + body + `<p class="op-src">${src}</p>`;
@@ -569,7 +591,7 @@ body.no-anim .op-r i u{transition:none}`;
     // pastylka przepuszcza dotyk (da się na niej zacząć przewijanie), a stuknięcie w nią przewija tekst
     card.addEventListener("click", e => { const w = card.querySelector(".op-wie"), b = w.firstChild.getBoundingClientRect(); if (w.classList.contains("nie") || !e.clientX || e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) return;
       e.stopPropagation(); e.preventDefault(); const s = card.querySelector(".op-sc"); s.scrollBy({ top: s.clientHeight * .75, behavior: bezRuchu() ? "auto" : "smooth" }); }, true);
-    card.onclick = e => { if (punkty.wKarcie(e)) return; const v = e.target.closest("[data-op-v]"); if (v) { if (v.getAttribute("aria-pressed") !== "true") { wariant = v.dataset.opV; render(); } } else if (e.target.closest(".op-mapa")) rozmiar(card.dataset.w === "mini" ? "pol" : "mini"); else if (e.target.closest(".op-uch")) rozmiar(card.dataset.w === "duza" ? "pol" : card.dataset.w === "mini" ? "pol" : "duza"); else if (e.target.closest(".op-next,.op-dziob")) app.isMobile() ? przewin(1) : go(idx + 1); else if (e.target.closest(".op-prev")) app.isMobile() ? przewin(-1) : go(idx - 1); else if (e.target.closest("[data-op-close]")) close(); };
+    card.onclick = e => { if (punkty.wKarcie(e)) return; const wy = e.target.closest("[data-op-wyc]"); if (wy) { wycPokaz(wy); return; } const v = e.target.closest("[data-op-v]"); if (v) { if (v.getAttribute("aria-pressed") !== "true") { wariant = v.dataset.opV; render(); } } else if (e.target.closest(".op-mapa")) rozmiar(card.dataset.w === "mini" ? "pol" : "mini"); else if (e.target.closest(".op-uch")) rozmiar(card.dataset.w === "duza" ? "pol" : card.dataset.w === "mini" ? "pol" : "duza"); else if (e.target.closest(".op-next,.op-dziob")) app.isMobile() ? przewin(1) : go(idx + 1); else if (e.target.closest(".op-prev")) app.isMobile() ? przewin(-1) : go(idx - 1); else if (e.target.closest("[data-op-close]")) close(); };
     { const u = card.querySelector(".op-uch"); let y0 = null; u.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; }, { passive: true });
       u.addEventListener("touchend", e => { if (y0 == null) return; const d = e.changedTouches[0].clientY - y0; y0 = null; if (Math.abs(d) < 24) return; e.preventDefault(); const S = ["mini", "pol", "duza"], i = S.indexOf(card.dataset.w); rozmiar(S[Math.max(0, Math.min(2, i + (d < 0 ? 1 : -1)))]); }); }
     gesty(card);

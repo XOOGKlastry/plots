@@ -92,3 +92,13 @@ test('przyciski map: wspólne dla działki i punktów, brak przy położeniu prz
   const F=JSON.parse(czytaj('data/granice/klimat_stacje.geojson')).features,m=F.find(f=>f.properties.n==='Katowice-Muchowiec');
   assert.ok(Math.hypot(m.geometry.coordinates[0]-19.03,m.geometry.coordinates[1]-50.24)<.02&&!m.properties.pr);assert.ok(F.filter(f=>f.properties.s===1).every(f=>!f.properties.pr));
 });
+test('wycinki dawnych map: każdy ma obrazek, krok w opowieściach i znane źródło',()=>{
+  const fs=require('node:fs'),path=require('node:path'),d=path.join(__dirname,'..','docs'),W=JSON.parse(czytaj('data/opowiesci/wycinki.json')),T=fs.readdirSync(d).filter(f=>/^opowiesci.*\.js$/.test(f)).map(czytaj).join('\n'),wydania=JSON.parse(czytaj('data/stare/p/index.json'));
+  assert.ok(Object.keys(W).length>90);
+  for(const [k,[plik,zrodlo,,at,km]] of Object.entries(W)){assert.ok(fs.existsSync(path.join(d,'img/wycinki',plik+'.webp')),plik);assert.ok(T.includes(JSON.stringify(k.split('|')[1])),k);assert.ok(zrodlo==='topo'||/^orto:\d{4}$/.test(zrodlo)||wydania[zrodlo],zrodlo);assert.ok(at[0]>14&&at[0]<24.2&&at[1]>49&&at[1]<55&&km>0,k);}
+  assert.match(A,/data-op-wyc/);
+});
+test('krasnale na mapie: położenie z OpenStreetMap, bez zdjęć i odnośników, wiewiórki z Orzesza',()=>{
+  const F=JSON.parse(czytaj('data/opowiesci/krasnale.json')).features;assert.ok(F.length>700);for(const f of F)assert.ok(Object.keys(f.properties).every(k=>['n','r','a'].includes(k)));
+  const O=czytaj('opowiesci-osme.js');assert.match(O,/położenie krasnali: © OpenStreetMap/);assert.match(O,/Wiewiórki z Orzesza/);
+});

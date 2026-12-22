@@ -3,7 +3,7 @@
    Zdjęcia: data/opowiesci/kolejne.json (klucze s8_), okładki: img/opowiesci/<id>.webp. */
 window.OPOWIESCI_OSME = function (ctx, H) {
   "use strict";
-  const { seria } = H;
+  const { json, esc } = ctx, { seria } = H;
   const v = (lon, lat, d = .18) => [[lon - d * 1.6, lat - d], [lon + d * 1.6, lat + d]];
   const trasa = (c, ...p) => r => ({ feats: [{ type: "Feature", properties: { c, w: 3, o: .75 }, geometry: { type: "LineString", coordinates: p } }, ...r.feats] });
 
@@ -53,8 +53,11 @@ window.OPOWIESCI_OSME = function (ctx, H) {
 
   /* ---------- pomniki ---------- */
   const M = seria("rodowod", "#0b7285");
+  const krasnale = async r => { const d = await json("data/opowiesci/krasnale.json");
+    return { feats: [...(d?.features || []).filter(f => f.properties.n !== "Papa Krasnal").map(f => { const q = f.properties; return { ...f, properties: { c: "#e8590c", r: 3.2, o: .95, bz: 1, n: q.n || "Krasnal", t: [q.r && `na ulicy od ${q.r} r.`, q.a && `autor: ${q.a}`].filter(Boolean).map(esc).join("<br>") } }; }), ...r.feats] }; };
   const opPomniki = [
-    M("Tysiąc krasnali", { f: "s8_krasnal", n: "Papa Krasnal we Wrocławiu", f2: ["s8_krasnal2", "Krasnal z murów z lat 80."], x: [[17.0320, 51.1100, "Rynek"]], na: [17.032, 51.11], km: .6, mapa: 5, orto: 1, t: "Zaczęło się od żartu z władzy. W 1982 r. milicja zamalowywała hasła na murach, a na plamach pojawiały się krasnale. W 2005 r. rzeźbiarz ustawił na ulicach pięć pierwszych figurek. We wrześniu 2025 r. Wrocław miał już tysięcznego krasnala." }),
+    M("Tysiąc krasnali", { f: "s8_krasnal", n: "Papa Krasnal we Wrocławiu", f2: ["s8_krasnal2", "Krasnal z murów z lat 80."], x: [[17.03251, 51.10754, "Papa Krasnal"]], na: [17.0315, 51.1095], mapa: 1.3, s: "pl.wikipedia.org; położenie krasnali: © OpenStreetMap", dod: krasnale, t: "Zaczęło się od żartu z władzy. W 1982 r. milicja zamalowywała hasła na murach, a na plamach pojawiały się krasnale. W 2005 r. rzeźbiarz ustawił na ulicach pięć pierwszych figurek. We wrześniu 2025 r. Wrocław miał już tysięcznego krasnala. <b>Każda kropka na mapie to krasnal.</b> Dotknij jej, a zobaczysz, jak ma na imię." }),
+    M("Wiewiórki z Orzesza", { x: [[18.77842, 50.14656, "Wiewiórka z herbem"], [18.77475, 50.14324, "OKejko"]], na: [18.7766, 50.1449], mapa: .9, s: "orzesze.pl, bs.net.pl", t: "Skoro miasto nazywa się Orzesze, to kto ma w nim mieszkać? W lipcu 2026 r. przed Urzędem Miejskim stanęła pierwsza orzeska wiewiórka i trzyma w łapkach herb miasta. W grudniu dołączył do niej OKejko: ma krawat, kartę i świnkę skarbonkę, bo pilnuje banku przy Rynku. Pomysł podpowiedziały wrocławskie krasnale i katowickie beboki. Kolejne wiewiórki mają utworzyć szlak przez miasto." }),
     M("Ludzie wchodzą pod ziemię", { f: "s8_przejscie", n: "Pomnik Anonimowego Przechodnia we Wrocławiu", x: [[...[17.0292, 51.1014], "Przejście"]], na: [17.0292, 51.1014], km: .25, mapa: 4, orto: 1, t: "Po jednej stronie ulicy ludzie z brązu zapadają się w chodnik, a po drugiej spod niego wychodzą. Pomnik odsłonięto po cichu, w nocy, w rocznicę stanu wojennego. Gipsowe pierwowzory z 1977 r. przez 28 lat czekały w muzeum." }),
     M("Pies, który czekał", { f: "s8_dzok", n: "Pomnik psa Dżoka", x: [[...[19.9347, 50.0514], "Dżok"]], na: [19.9347, 50.0514], km: .4, mapa: 4, orto: 1, t: "W 1990 r. przy krakowskim rondzie zmarł człowiek, a jego pies Dżok został na miejscu. Czekał około roku, karmiony przez przechodniów, zanim dał się przygarnąć. Pomnik stanął nad Wisłą w 2001 r. Odsłonił go inny pies, owczarek Kety." }),
     M("Smok na gaz", { f: "s8_smok", n: "Smok Wawelski", x: [[...[19.9336, 50.0530], "smok"]], na: [19.9336, 50.0530], km: .3, mapa: 4, orto: 1, t: "Smok pod Wawelem miał stać częściowo w Wiśle. Zrezygnowano, bo osadzałyby się na nim śmieci z rzeki. Od 1973 r. naprawdę zieje ogniem, bo ma w środku instalację gazową. Zrobił go ten sam rzeźbiarz co psa Dżoka: Bronisław Chromy." }),
