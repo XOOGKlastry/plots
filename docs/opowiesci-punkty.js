@@ -18,7 +18,7 @@ window.OPOWIESCI_PUNKTY = function (ctx) {
 .op-pb{padding:10px 12px 12px}.op-pb>b{display:block;font-size:16px;line-height:1.2}.op-pb>p{margin:3px 0 0;font-size:13px;color:#495057}
 .op-pb .op-au{height:28px;margin:6px 0 8px;overflow:hidden;font-size:10.5px;line-height:14px;color:#6b7280}.op-pb .op-au a{color:inherit}
 .op-pb button{display:flex;align-items:center;gap:7px;width:100%;min-height:40px;margin-top:6px;padding:7px 10px;border:0;border-radius:11px;background:#f1f3f5;color:#1c1c1e;font:600 13px/1.25 system-ui,sans-serif;text-align:left;cursor:pointer}.op-pb button .ic{width:17px;height:17px;flex:none}
-.op-pb button.op-g1{background:var(--op-c,#1c1c1e);color:#fff}.op-pop :focus-visible,.op-mj :focus-visible,.op-powrot :focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+.op-dwa{display:flex;gap:6px}.op-pb button.op-g1{background:var(--op-c,#1c1c1e);color:#fff}.op-pop :focus-visible,.op-mj :focus-visible,.op-powrot :focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
 .op-mj{display:flex;flex-wrap:wrap;gap:7px;max-height:200px;overflow:auto;padding:12px 20px 4px;border-top:1px solid #eceef1}.op-mj button{display:flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px 6px 9px;border:0;border-radius:999px;background:#f1f3f5;color:#1c1c1e;font:600 13px/1.1 system-ui,sans-serif;cursor:pointer;transition:background .15s}
 .op-mj button:hover{background:#e6e9ed}.op-mj button .ic{width:16px;height:16px;flex:none;color:var(--op-c)}.op-mj .op-namape{background:color-mix(in srgb,var(--op-c) 13%,#fff)}.op-mj .op-namape:hover{background:color-mix(in srgb,var(--op-c) 22%,#fff)}
 .op-powrot{position:fixed;z-index:6;left:calc(50% + 150px);bottom:84px;transform:translateX(-50%);display:flex;align-items:stretch;max-width:min(400px,calc(100vw - 440px));border-radius:999px;background:#fff;box-shadow:0 8px 30px rgba(20,30,60,.26);overflow:hidden;font:600 14.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -63,12 +63,13 @@ body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@ke
     if (dx || dy) map.panBy([dx, dy], { duration: calm() ? 0 : 420 }); }
   async function pokaz(m) {
     zamknij(); const my = nr, { story } = stan(), opis = czysty(m.t).replace(m.l, "").replace(/^[\s·]+/, "");
-    const box = document.createElement("div"); box.style.setProperty("--op-c", story?.color || "#1c1c1e");
-    box.innerHTML = `${m.q?.bz ? "" : `<div class="op-ph"><button type="button" class="op-zd" aria-label="Powiększ zdjęcie"><img alt=""></button></div>`}<div class="op-pb"><b>${esc(m.l || czysty(m.t) || "To miejsce")}</b>${opis && m.l ? `<p>${esc(opis)}</p>` : ""}${m.q?.bz ? "" : `<div class="op-au">Szukam zdjęć…</div>`}<div class="op-li"></div><button type="button" class="op-g1" data-op-tam>${ic("map-trifold")}Zobacz na mapie</button></div>`;
+    const bl = ctx.blisko?.(m), box = document.createElement("div"); box.style.setProperty("--op-c", story?.color || "#1c1c1e");
+    box.innerHTML = `${m.q?.bz ? "" : `<div class="op-ph"><button type="button" class="op-zd" aria-label="Powiększ zdjęcie"><img alt=""></button></div>`}<div class="op-pb"><b>${esc(m.l || czysty(m.t) || "To miejsce")}</b>${opis && m.l ? `<p>${esc(opis)}</p>` : ""}${m.q?.bz ? "" : `<div class="op-au">Szukam zdjęć…</div>`}<div class="op-li"></div><div class="op-dwa">${bl ? `<button type="button" class="op-g1" data-op-zbliz>${ic("magnifying-glass")}Z bliska</button>` : ""}<button type="button" class="${bl ? "" : "op-g1"}" data-op-tam>${ic("map-trifold")}${bl ? "Na mapie" : "Zobacz na mapie"}</button></div></div>`;
     const p = pop = new maplibregl.Popup({ className: "op-pop", anchor: "bottom", offset: 13, maxWidth: "none", closeOnClick: false, focusAfterOpen: false }).setLngLat(m.c).setDOMContent(box).addTo(map);
     p.on("close", () => { if (pop === p) { pop = null; nr++; } });
     p.getElement().querySelector(".maplibregl-popup-close-button")?.setAttribute("aria-label", "Zamknij");
     dosun();
+    if (bl) box.querySelector("[data-op-zbliz]").onclick = () => ctx.zbliz(bl);
     box.querySelector("[data-op-tam]").onclick = () => naMape(m);
     window.Track?.("opowiesc-punkt", { id: story?.id });
     if (m.q?.bz) return; // punkt bez zdjęć (krasnal): sama nazwa, bo przypadkowe zdjęcia z gminy wprowadzałyby w błąd

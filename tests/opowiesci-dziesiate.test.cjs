@@ -5,14 +5,15 @@ const json = n => JSON.parse(fs.readFileSync(path.join(docs, "data", "opowiesci"
 const pt = (x, p) => ({ type: "Feature", properties: p, geometry: { type: "Point", coordinates: x } });
 const seria = () => (title, o) => ({ title, seria: o, draw: async () => { const r = { feats: (o.x || []).map(([a, b, l]) => pt([a, b], { l })) }; return o.dod ? { ...r, ...await o.dod(r) } : r; } });
 const slask = fs.readFileSync(path.join(docs, "opowiesci-slask.js"), "utf8");
-const w = {}; vm.runInNewContext(src + "\n" + slask, { window: w, Promise, Math, Object, console });
-const P = [{ esc: String, nf: x => String(x) }, { D: async n => json(n), pt, p: t => `<p>${t}</p>`, seria, fo: async k => `<figure class="op-foto">${k}</figure>`, W: "pl.wikipedia.org" }], L = [...w.OPOWIESCI_DZIESIATE(...P), ...w.OPOWIESCI_SLASK(...P)];
-test("serie dziesiąta i śląska: czternaście opowieści z okładkami i krótkimi tytułami", () => {
-  assert.equal(L.length, 14);
+const slask2 = fs.readFileSync(path.join(docs, "opowiesci-slask2.js"), "utf8");
+const w = {}; vm.runInNewContext(src + "\n" + slask + "\n" + slask2, { window: w, Promise, Math, Object, console });
+const P = [{ esc: String, nf: x => String(x) }, { D: async n => json(n), pt, p: t => `<p>${t}</p>`, seria, fo: async k => `<figure class="op-foto">${k}</figure>`, W: "pl.wikipedia.org" }], L = [...w.OPOWIESCI_DZIESIATE(...P), ...w.OPOWIESCI_SLASK(...P), ...w.OPOWIESCI_SLASK2(...P)];
+test("serie dziesiąta i śląska: dwadzieścia opowieści z okładkami i krótkimi tytułami", () => {
+  assert.equal(L.length, 20);
   for (const s of L) { assert.ok(fs.existsSync(path.join(docs, "img", "opowiesci", s.id + ".webp")), s.id); assert.ok(s.title.length <= 23, s.title); assert.ok(!/—/.test(s.sub)); }
 });
 test("serie dziesiąta i śląska: punkty mają współrzędne z okolic Polski, zdjęcia są w spisie", async () => {
-  const foto = json("kolejne").foto, brak = [...new Set((src + slask).match(/"(?:s10|sl)_\w+"/g).map(x => x.slice(1, -1)))].filter(k => !foto[k]); assert.deepEqual(brak, []);
+  const foto = json("kolejne").foto, brak = [...new Set((src + slask + slask2).match(/"(?:s10|sl|sm)_\w+"/g).map(x => x.slice(1, -1)))].filter(k => !foto[k]); assert.deepEqual(brak, []);
   for (const s of L) for (const k of s.steps) { const d = await k.draw(k.v0); assert.ok(d.feats.length, `${s.id}: ${k.title}`);
     for (const f of d.feats) if (f.geometry.type === "Point") { const [x, y] = f.geometry.coordinates; assert.ok(x > 13 && x < 26 && y > 48 && y < 56, `${s.id}: ${k.title} ${JSON.stringify(f).slice(0, 150)}`); } }
 });
