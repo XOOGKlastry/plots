@@ -86,6 +86,7 @@ nav .jak{margin-left:auto;width:40px;height:40px;padding:0;justify-content:cente
 #inst button{flex:none;border:0;border-radius:999px;font:700 14px/1 var(--ui);min-height:44px;cursor:pointer}
 #instOk{background:var(--blue);color:#fff;padding:0 16px}#instNie{width:40px;background:var(--bg);color:var(--ink)}
 @media(max-width:767px){#inst{left:12px;right:12px;max-width:none;bottom:calc(72px + env(safe-area-inset-bottom))}}
+#inst.czeka{display:none}/* w opowieści zasłaniałoby „Dalej” */
 html:not(.bez-ruchu) #inst{animation:inst .35s cubic-bezier(.2,1.1,.4,1)}@keyframes inst{from{opacity:0;transform:translateY(16px)}}
 </style>
 </head>
@@ -116,7 +117,7 @@ const frame = document.querySelector("iframe"), tabs = [...document.querySelecto
 frame.src = "../" + location.search + location.hash;
 let lastUrl = location.search + location.hash;
 function mirror(w) {
-  try { const u = w.location.search + w.location.hash; if (u !== lastUrl) { lastUrl = u; history.replaceState(null, "", location.pathname + u); } } catch { /* inna domena */ }
+  try { document.getElementById("inst").classList.toggle("czeka", w.document.body.classList.contains("op-open")); const u = w.location.search + w.location.hash; if (u !== lastUrl) { lastUrl = u; history.replaceState(null, "", location.pathname + u); } } catch { /* inna domena */ }
 }
 // animacje przejścia do gry słuchają tego samego przełącznika co aplikacja (Warstwy → Animacje), nie ustawień systemu
 const ruch = () => { try { return localStorage.getItem("plots.anim") !== "0"; } catch { return true; } };
