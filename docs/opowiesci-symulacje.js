@@ -1,16 +1,16 @@
 /* Symulacje w opowieściach szczegółowych. Krok ma w opisie `sym`: jedną symulację albo listę.
    Na mapie: szlak (wędrówka z przystankami), miasto (bryły domów przybywają i płoną), osada (przenosiny), powodz, plan (dawny plan nałożony na teren), mapy (dawne mapy przenikają się w czasie), wiatraki (rosną i się kręcą).
-   W karcie: bryla (makieta 3D z opowiesci-bryly.js), bruzdy, quiz. Obrazy mają grać same: klikania w części i układanek nie dodajemy. Rysuje własne warstwy op-s-*, sprząta je stop(). Wszystko gra w pętli, kliknięcie zatrzymuje. Bez animacji pokazuje od razu stan końcowy. */
+   W karcie: kadry (makieta wykonana według zdjęć, etap po etapie), bruzdy, quiz. Obrazy mają grać same: klikania w części i układanek nie dodajemy. Rysuje własne warstwy op-s-*, sprząta je stop(). Wszystko gra w pętli, kliknięcie zatrzymuje. Bez animacji pokazuje od razu stan końcowy. */
 window.OPOWIESCI_SYM = function (ctx) {
   "use strict"; const { map, ic, esc, json, bezRuchu, po } = ctx;
   const WAR = ["op-s-f", "op-s-l", "op-s-p", "op-s-t", "op-s-i"], FC = f => ({ type: "FeatureCollection", features: f });
   const P = (c, p) => ({ type: "Feature", properties: p, geometry: { type: "Point", coordinates: c } }), L = (c, p) => ({ type: "Feature", properties: p, geometry: { type: "LineString", coordinates: c } });
-  let raf = 0, zegar = 0, sledzi = false, nr = 0, bryla = null, klik = null, dod = []; const pamiec = new Map();
+  let raf = 0, zegar = 0, sledzi = false, nr = 0, klik = null, dod = []; const pamiec = new Map();
   const css = `.op-sym{margin:4px 0 12px;user-select:none;-webkit-user-select:none}.op-sc.op-zf>.op-sym{grid-column:1/-1}.op-sy{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:2px 0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}.op-sy output{flex:1;font:600 15px/1.35 system-ui,sans-serif;color:#1c1c1e;min-height:2.7em;cursor:pointer;transition:opacity .3s}.op-sy output b{color:var(--op-c);font-weight:750}.op-sy:focus-visible{outline:2px solid var(--op-c);outline-offset:3px;border-radius:6px}
-.op-sy-z{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--op-c);color:#fff;opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s}.op-sy-z .ic{width:15px;height:15px}.op-stoi .op-sy-z{opacity:1;transform:none}.op-maB3{position:relative}.op-maB3 .op-b3{cursor:pointer;transition:opacity .3s}.op-maB3 .op-sy-z{position:absolute;right:10px;top:10px;width:38px;height:38px;pointer-events:none}.op-maB3 .op-sy-z .ic{width:18px;height:18px}.op-znika .op-b3,.op-znika output{opacity:0}
+.op-sy-z{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--op-c);color:#fff;opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s}.op-sy-z .ic{width:15px;height:15px}.op-stoi .op-sy-z{opacity:1;transform:none}.op-maB3{position:relative}.op-maB3 .op-b3{cursor:pointer}.op-maB3 .op-sy-z{position:absolute;right:10px;top:10px;width:38px;height:38px;pointer-events:none}.op-maB3 .op-sy-z .ic{width:18px;height:18px}.op-znika output{opacity:0}
 .op-sy-u{margin:5px 2px 0;font-size:11.5px;line-height:1.35;color:#6b7280}.op-sg{border-radius:14px;overflow:hidden;background:#eef3f0}.op-sg svg{display:block;width:100%;height:auto}
 .op-so{margin:8px 0 0;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--op-c) 8%,#fff);font-size:14px;line-height:1.4;min-height:38px}.op-so b{color:var(--op-c)}.op-sb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.op-sb button{border:1.5px solid color-mix(in srgb,var(--op-c) 35%,#fff);background:#fff;border-radius:999px;padding:7px 13px;min-height:40px;font:600 13.5px/1.1 system-ui,sans-serif;color:#1c1c1e;cursor:pointer;transition:background .18s,color .18s,transform .18s}.op-sb button:active{transform:scale(.95)}.op-sb button[aria-pressed=true]{background:var(--op-c);border-color:var(--op-c);color:#fff}
-.op-b3{display:block;width:100%;height:clamp(190px,27vh,250px);border-radius:14px;background:linear-gradient(#cfe0ea,#f3efe4);margin-bottom:8px}@media(max-width:760px){.op-b3{height:clamp(160px,23vh,215px)}}
+.op-b3{position:relative;width:100%;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#cbe1f9;margin-bottom:8px}.op-b3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}.op-b3 img.op-kt{opacity:1}
 .op-szcz{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#e8a33d;color:#2b1a00;font:700 11px/1.5 system-ui,sans-serif;letter-spacing:.01em;text-transform:none;white-space:nowrap}.op-k2>span>.op-szcz{align-self:flex-start}`;
   { const s = document.createElement("style"); s.textContent = css; document.head.append(s); }
 
@@ -121,8 +121,11 @@ window.OPOWIESCI_SYM = function (ctx) {
     },
 
     /* ---------- symulacje w karcie ---------- */
-    /* makieta 3D; model: chata, kosciol, zamek, woz albo stacja, opis: [[chwila 0..1, tekst], …] */
-    bryla(host, s, klucz) { const B = window.OPOWIESCI_BRYLY; if (B) bryla = B.pokaz(host, s.model, bezRuchu(), s.alt || "Makieta trójwymiarowa"); odtwarzacz(host, { zwloka: 900, ...s }, klucz, s.czas || 20000, t => bryla?.rysuj(t), t => `<span>${[...s.opis].reverse().find(q => t >= q[0])[1]}</span>`, on => bryla?.stoj(on)); },
+    /* makieta: obrazy tego samego miejsca przenikają się po kolei. kadry: [[plik w img/brzeznica, opis], …] */
+    kadry(host, s, klucz) {
+      const n = s.kadry.length; host.insertAdjacentHTML("beforeend", `<div class="op-b3" role="img" aria-label="${esc(s.alt)}">${s.kadry.map(([u]) => `<img src="img/brzeznica/${u}.webp?v=1" alt="" width="900" height="600" decoding="async">`).join("")}</div>`); const I = [...host.querySelectorAll(".op-b3 img")]; let b = -1;
+      odtwarzacz(host, { zwloka: 900, postoj: 3200, ...s }, klucz, s.czas || (n - 1) * 3400, t => { const k = Math.min(n - 1, Math.floor(t * (n - 1) + .001)); if (k === b) return; b = k; I.forEach((x, i) => x.classList.toggle("op-kt", i <= k)); }, t => `<span>${s.kadry[Math.min(n - 1, Math.floor(t * (n - 1) + .001))][1]}</span>`);
+    },
     bruzdy(host, s, klucz) {
       host.innerHTML = `<div class="op-sg">${RYS.bruzdy}</div>`; const g = host.querySelector("[data-plug]"), br = [...host.querySelectorAll("[data-br]")], dl = 300;
       odtwarzacz(host, { ...s, zwloka: 900 }, klucz, s.czas || 9000, t => { const k = Math.min(2.999, t * 3), n = Math.floor(k), f = k - n; br.forEach((b, i) => b.setAttribute("stroke-dashoffset", i < n ? 0 : i > n ? dl : dl * (1 - f))); const y = 92 + n * 17; g.setAttribute("transform", `translate(${20 + f * 280} ${y}) `); }, t => `<span>${s.opis[Math.min(2, Math.floor(t * 3))]}</span>`);
@@ -136,7 +139,7 @@ window.OPOWIESCI_SYM = function (ctx) {
     bruzdy: `<svg viewBox="0 0 340 150"><rect width="340" height="150" fill="#cfe3ea"/><path d="M0 58q90-18 180-4t160-6v102H0z" fill="#a9c07c"/><path d="M0 82h340v68H0z" fill="#86a55c"/><path d="M0 82h340" stroke="#f1f3e4" stroke-width="3" stroke-dasharray="8 6"/><g transform="translate(236 26)"><path d="M0 24L34 0l34 24z" fill="#8a6a3c"/><path d="M6 24h56v24H6z" fill="#6d4a2a"/><path d="M26 30h16v18H26z" fill="#3a2612"/></g>${[0, 1, 2].map(i => `<path data-br="${i}" d="M20 ${98 + i * 17}h300" stroke="#5a3a20" stroke-width="13" stroke-dasharray="300" stroke-dashoffset="300"/>`).join("")}<g data-plug transform="translate(20 92)">${kon(14, -26, .85)}<path d="M-14 4l26-8" stroke="#4a3019" stroke-width="3"/>${czlek(-20, -2, "#7a5c46")}</g></svg>`
   };
   function stop() {
-    nr++; clearTimeout(zegar); cancelAnimationFrame(raf); raf = 0; bryla?.stop(); bryla = klik = null; for (const id of [...WAR, "op-s-plan", ...dod]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-s", "op-s-plan", ...dod]) if (map.getSource(id)) map.removeSource(id); dod = [];
+    nr++; clearTimeout(zegar); cancelAnimationFrame(raf); raf = 0; klik = null; for (const id of [...WAR, "op-s-plan", ...dod]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-s", "op-s-plan", ...dod]) if (map.getSource(id)) map.removeSource(id); dod = [];
     if (sledzi) { sledzi = false; map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); } // margines ze śledzenia popsułby następny kadr
   }
   function start(st, step, hosty) {

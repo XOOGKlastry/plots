@@ -5,7 +5,6 @@ const w = {}, pt = (x, p) => ({ type: "Feature", properties: p, geometry: { type
 vm.runInNewContext(src, { window: w, Promise, Math, Object, console });
 const seria = () => (title, o) => ({ title, k: o, draw: async () => { const r = { feats: (o.x || []).map(([a, b, l]) => pt([a, b], { l })), html: `<p class="op-t">${o.t}</p>` }; return { ...r, ...await o.dod(r) }; } });
 const L = w.OPOWIESCI_DWUNASTE({ esc: String }, { seria, W: "pl.wikipedia.org" });
-const bw = {}; vm.runInNewContext(fs.readFileSync(path.join(docs, "opowiesci-bryly.js"), "utf8"), { window: bw, Math, Float32Array }); const bryly = bw.OPOWIESCI_BRYLY;
 const el = () => { const e = { style: { setProperty() {} }, dataset: {}, classList: { toggle() {}, remove() {}, add() {}, remove() {} }, setAttribute() {}, addEventListener() {}, querySelector: () => el(), querySelectorAll: () => [], insertAdjacentHTML() {}, matches: () => true, append() {}, isConnected: true, children: [] }; Object.defineProperty(e, "lastElementChild", { get: () => el() }); return e; };
 test("seria dwunasta: sześć opowieści, dwie szczegółowe, okładki i krótkie tytuły", () => {
   assert.equal(L.length, 6); assert.deepEqual(L.filter(s => s.szczeg).map(s => s.id), ["brzeznica", "dubidze"]); assert.ok(L[0].steps.length >= 18); assert.ok(L[1].steps.length >= 12);
@@ -19,15 +18,15 @@ test("seria dwunasta: punkty leżą w Polsce, zdjęcia są w spisie albo w katal
 test("symulacje: każdy rodzaj istnieje, startuje bez błędu i po sobie sprząta", async () => {
   const S = {}, zr = new Map(), wr = new Map(), okno = {}, ram = [];
   const map = { once() {}, jumpTo() {}, setPadding() {}, getSource: id => zr.get(id), addSource: (id, s) => zr.set(id, { ...s, setData(d) { this.d = d; } }), setFeatureState(q, v) { assert.ok(zr.has(q.source)); for (const w of Object.values(v)) if (typeof w === "number") assert.ok(Number.isFinite(w)); }, removeSource: id => zr.delete(id), getLayer: id => wr.get(id), addLayer: l => wr.set(l.id, l), removeLayer: id => wr.delete(id), hasImage: () => true, setPaintProperty() {}, getZoom: () => 13 };
-  vm.runInNewContext(fs.readFileSync(path.join(docs, "opowiesci-symulacje.js"), "utf8"), { window: Object.assign(okno, { OPOWIESCI_BRYLY: { pokaz: (h, m) => { assert.ok(bryly.MODELE[m], m); return { rysuj() {}, stoj() {}, stop() {} }; }, wiatraki: (id, p) => { assert.ok(p.length === 8); return { wzrost() {}, stoj() {}, warstwa: { id, type: "custom" } }; } } }), document: { createElement: el, head: el(), body: el() }, requestAnimationFrame: f => ram.push(f), cancelAnimationFrame() {}, setTimeout: () => 0, clearTimeout() {}, Math, Map, Set, innerWidth: 1200, innerHeight: 800, Object, Array, Promise, performance });
+  vm.runInNewContext(fs.readFileSync(path.join(docs, "opowiesci-symulacje.js"), "utf8"), { window: Object.assign(okno, { OPOWIESCI_BRYLY: { wiatraki: (id, p) => { assert.ok(p.length === 8); return { wzrost() {}, stoj() {}, warstwa: { id, type: "custom" } }; } } }), document: { createElement: el, head: el(), body: el() }, requestAnimationFrame: f => ram.push(f), cancelAnimationFrame() {}, setTimeout: () => 0, clearTimeout() {}, Math, Map, Set, innerWidth: 1200, innerHeight: 800, Object, Array, Promise, performance });
   const sym = okno.OPOWIESCI_SYM({ map, ic: () => "", esc: String, json: async u => JSON.parse(fs.readFileSync(path.join(docs, u), "utf8")), bezRuchu: () => true });
   for (const s of L) for (const k of s.steps) { const l = [].concat(k.k.sym || []); for (const q of l) { assert.ok(sym.typy.includes(q.typ), q.typ); S[q.typ] = 1; } sym.start(s, k, l.map(el)); await new Promise(r => setImmediate(r)); 
     if (l.some(q => ["szlak", "osada", "powodz", "drzewka"].includes(q.typ))) { const F = zr.get("op-s").d.features; assert.ok(F.length, k.title); for (const f of F) for (const c of [f.geometry.coordinates].flat(f.geometry.type === "Point" ? 0 : 1)) assert.ok(c.every(Number.isFinite), k.title); } }
   assert.equal(Object.keys(S).length, sym.typy.length, "każdy rodzaj symulacji jest użyty"); sym.stop(); assert.equal(zr.size, 0); assert.equal(wr.size, 0);
 });
-test("makiety 3D: każda jest użyta, a w każdej chwili ma skończone współrzędne i coś do pokazania", () => {
-  const uzyte = new Set(L.flatMap(s => s.steps).flatMap(k => [].concat(k.k.sym || [])).map(q => q.model).filter(Boolean)); assert.deepEqual([...uzyte].sort(), [...bryly.typy].sort());
-  for (const t of bryly.typy) { const m = bryly.MODELE[t](); for (const p of m.cz) assert.ok(p.v.length % 36 === 0 && p.v.every(Number.isFinite), t); for (let i = 0; i <= 40; i++) { const S = m.cz.map(p => bryly.stan(p, i / 40, m.R)).filter(Boolean); assert.ok(S.length, t); assert.ok(S.flat().filter(v => v !== undefined).every(Number.isFinite), t); } }
+test("makiety: każdy etap ma obraz i opis, a pod spodem jest wzór i autor", () => {
+  const K = L.flatMap(s => s.steps).flatMap(k => [].concat(k.k.sym || [])).filter(q => q.typ === "kadry"); assert.ok(K.length >= 4);
+  for (const q of K) { assert.ok(q.kadry.length >= 3); assert.match(q.u, /ChatGPT według zdję/); for (const [u, o] of q.kadry) { assert.ok(fs.existsSync(path.join(docs, "img", "brzeznica", u + ".webp")), u); assert.ok(o.length < 90, o); } }
 });
 test("animacje: bez suwaków, w pętli, kliknięcie zatrzymuje i puszcza dalej", () => {
   const okno = {}, ram = [], kl = {}; let czas = 0; const kla = new Set(), out = { innerHTML: "" };
