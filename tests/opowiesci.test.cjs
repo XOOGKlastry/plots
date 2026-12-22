@@ -50,3 +50,13 @@ test('nowy znak: logotyp, symbol i ikony istnieją, starego logo nikt nie woła'
   for(const f of ['mapapolski/logo.svg','mapapolski/ikona.svg','icons/icon.svg'])assert.match(czytaj(f),/fill="#254B5D"/,f+' bez napisu mapapolski.com');
   for(const i of m.icons)assert.ok(fs.existsSync(path.join(D,i.src)),i.src);
 });
+test('telefon: opowieść przewija się palcem, przyciski zostają',()=>{
+  assert.match(A,/function gesty\(card\)/);assert.match(A,/passive: false/);assert.match(A,/scrollHeight - 2/);assert.match(A,/prefers-reduced-motion/);
+  assert.match(A,/class="op-prev" aria-label="Wstecz"/);assert.match(A,/class="op-pas"/);
+});
+test('lodowiska: Tychy, Murcki i nowe rodzaje',()=>{
+  const F=JSON.parse(czytaj('data/miejsca/hokej.geojson')).features,k=n=>F.find(f=>f.properties.n===n)?.properties.k;
+  for(const n of ['Lodowisko pod Żyrafą','Lodowisko w Paprocanach','Lodowisko przy ul. Brzozowej'])assert.equal(k(n),'o',n);
+  assert.equal(k('Lodowisko w Murckach'),'z');assert.match(F.find(f=>f.properties.n==='Lodowisko w Murckach').properties.o,/Pełnowymiarowe lodowisko zewnętrzne/);
+  const w=czytaj('warstwy-miejsca.js').match(/hokej: \{[^\n]*/)[0];for(const r of new Set(F.map(f=>f.properties.k)))assert.ok(new RegExp(`[ {]${r}: \\[`).test(w),r);
+});
