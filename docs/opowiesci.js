@@ -246,12 +246,12 @@ body.no-anim .op-r i u{transition:none}`;
   const Z = {}, gj = new Map(), geojson = u => { if (!gj.has(u)) gj.set(u, fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)); return gj.get(u); };
   const values = key => (key === "wydluzenie" || key === "obwod" ? Z.custom[key] : null) || (Z.defs.get(key) ? window.StatsMap.series(Z.defs.get(key)) : new Map());
   const NOWE = window.OPOWIESCI_NOWE?.({ Z, esc, nf, values, gmName, json: geojson, OI });
-  if (NOWE) STORIES.unshift(...NOWE.nowe, ...[window.OPOWIESCI_KOLEJNE, window.OPOWIESCI_TRZECIE, window.OPOWIESCI_CZWARTE, window.OPOWIESCI_PIATE, window.OPOWIESCI_SZOSTE, window.OPOWIESCI_SIODME, window.OPOWIESCI_OSME, window.OPOWIESCI_DZIEWIATE, window.OPOWIESCI_DZIESIATE, window.OPOWIESCI_SLASK, window.OPOWIESCI_SLASK2, window.OPOWIESCI_JEDENASTE].flatMap(f => f?.({ Z, esc, nf, values, gmName, json: geojson }, NOWE.H) || []));
+  if (NOWE) STORIES.unshift(...NOWE.nowe, ...[window.OPOWIESCI_KOLEJNE, window.OPOWIESCI_TRZECIE, window.OPOWIESCI_CZWARTE, window.OPOWIESCI_PIATE, window.OPOWIESCI_SZOSTE, window.OPOWIESCI_SIODME, window.OPOWIESCI_OSME, window.OPOWIESCI_DZIEWIATE, window.OPOWIESCI_DZIESIATE, window.OPOWIESCI_SLASK, window.OPOWIESCI_SLASK2, window.OPOWIESCI_JEDENASTE, window.OPOWIESCI_DWUNASTE].flatMap(f => f?.({ Z, esc, nf, values, gmName, json: geojson }, NOWE.H) || []));
   for (const [id, d] of Object.entries(NOWE?.H.dodatki || {})) { const s = STORIES.find(x => x.id === id); if (s) s.steps = [...(d.p || []), ...s.steps, ...(d.k || [])]; } // kroki dołożone w nowszych plikach
   const GRUPY = [["miasta", "Miasta i wsie", "skąd się wzięły, jak rosły i jak wyglądają z góry"], ["historia", "Ślady historii", "co z przeszłości widać na mapie do dziś"], ["kultura", "Kultura i nauka", "teatry, muzea i filmy"], ["sport", "Sport i wielkie imprezy", "stadiony, tory, lodowiska i festiwale"], ["praca", "Praca i przemysł", "kopalnie, fabryki, pola i prąd"], ["droga", "W drodze", "granice, samoloty, pociągi i noclegi"], ["ludzie", "Ludzie i miejsca", "jak mieszkamy, mówimy i co jemy"], ["przyroda", "Przyroda i krajobraz", "rzeki, drzewa, skały i morze"]];
   /* Opowieści przeniesione do nowych grup; reszta zostaje w grupie z definicji. */
   const GR = { sceny: "kultura", muzea: "kultura", kino: "kultura", lokacje: "miasta", plan: "miasta", stolice: "miasta", wsie: "miasta", miasta: "miasta", suburbia: "miasta", miedza: "miasta", technika: "praca", prad: "praca", praca: "praca", zakupy: "praca", przyszlosc: "ludzie", ruch: "droga", kolej: "droga", tramwaje: "droga", tablice: "droga", krance: "droga", ulice: "droga", uzdrowiska: "droga" };
-  const KOLEJ = ["pajeczno", "slksiestwa", "slmapy", "slgrudzien", "slsejm", "slpiramidy", "slstroje", "slbrak", "slpowstania", "slcar", "slwojny", "slschron", "slradio", "slgranice", "slwoda", "slfabryki", "sldawne", "slzwyczaje", "slpalace", "znikaja", "graniczymy", "pojezierza", "gatunki", "lodowiec", "puszcze", "gleby", "lasy", "swieta", "kobiety", "skradzione", "mosty", "ucieczki", "pomniki", "statki", "zwyczaje", "wynalazki", "wisla", "zoo", "wieze", "reczne", "tychy", "gzm", "rynki", "hanza", "prawo", "ksztalty", "zfabryki", "zkolei", "sceny", "muzea", "rowery", "pilka", "imprezy", "kopalnie", "fabryki", "lotnictwo", "hotele", "przejscia", "jezyki", "zuzel", "hokej", "lod", "rolnictwo", "zamki", "legendy", "skarby", "granica", "panstwa", "zanikle", "podziemia", "bitwy", "technika", "palace", "kopce", "ruiny", "bunkry", "miedzywojnie", "sasiedzi", "unesco", "zabory", "lokacje", "tramwaje", "kolej", "nazwy", "stolice", "kino", "jedzenie", "slawni", "wsie", "wiara", "budynki", "swiat", "uzdrowiska", "krance", "ulice", "zakupy", "nazwiska", "prad", "ruch", "praca", "przyszlosc", "miasta", "suburbia", "zwierzeta", "kosmos", "gory", "jeziora", "zywioly", "deszcz", "drzewa", "dzika", "latarnie", "parki", "morze", "pogoda"];
+  const KOLEJ = ["brzeznica", "slazot", "slgrypa", "slkino", "sldietel", "pajeczno", "slksiestwa", "slmapy", "slgrudzien", "slsejm", "slpiramidy", "slstroje", "slbrak", "slpowstania", "slcar", "slwojny", "slschron", "slradio", "slgranice", "slwoda", "slfabryki", "sldawne", "slzwyczaje", "slpalace", "znikaja", "graniczymy", "pojezierza", "gatunki", "lodowiec", "puszcze", "gleby", "lasy", "swieta", "kobiety", "skradzione", "mosty", "ucieczki", "pomniki", "statki", "zwyczaje", "wynalazki", "wisla", "zoo", "wieze", "reczne", "tychy", "gzm", "rynki", "hanza", "prawo", "ksztalty", "zfabryki", "zkolei", "sceny", "muzea", "rowery", "pilka", "imprezy", "kopalnie", "fabryki", "lotnictwo", "hotele", "przejscia", "jezyki", "zuzel", "hokej", "lod", "rolnictwo", "zamki", "legendy", "skarby", "granica", "panstwa", "zanikle", "podziemia", "bitwy", "technika", "palace", "kopce", "ruiny", "bunkry", "miedzywojnie", "sasiedzi", "unesco", "zabory", "lokacje", "tramwaje", "kolej", "nazwy", "stolice", "kino", "jedzenie", "slawni", "wsie", "wiara", "budynki", "swiat", "uzdrowiska", "krance", "ulice", "zakupy", "nazwiska", "prad", "ruch", "praca", "przyszlosc", "miasta", "suburbia", "zwierzeta", "kosmos", "gory", "jeziora", "zywioly", "deszcz", "drzewa", "dzika", "latarnie", "parki", "morze", "pogoda"];
   STORIES.sort((a, b) => (KOLEJ.indexOf(a.id) + 1 || 99) - (KOLEJ.indexOf(b.id) + 1 || 99));
   const grupa = s => GR[s.id] || s.grupa || (s.id === "zabory" ? "historia" : s.id === "morze" || s.id === "pogoda" ? "przyroda" : "ludzie");
   const ALIAS = { rekordy: "drogi", liczby: "ludzie" };
@@ -423,7 +423,8 @@ body.no-anim .op-r i u{transition:none}`;
       ${me && Number.isFinite(mv) ? `<p class="op-me">${ic("map-pin")}<span><b>${esc(Z.names.get(me) || me)}</b>: ${nf(mv, dig)}${u ? " " + esc(u) : ""}${mg != null ? ` · grupa „${esc(G.list.find(x => x[0] === mg)?.[1] || "")}”` : ""}</span></p>` : ""}</div>`;
   }
   function legendG(G) { return `<div class="op-ch">${G.list.map(([id, lab, col]) => { const n = [...Z.pop.keys()].filter(k => G.of(k) === id).length; return `<div class="op-r"><span>${esc(lab)}</span><i><u style="left:0;width:100%;background:${col}"></u></i><b>${nf(n)}</b></div>`; }).join("")}<p class="op-src" style="margin-top:4px">Liczba gmin w grupie.</p></div>`; }
-  const head = (st, step) => `<div class="op-k">${ic(st.icon)}<span>${esc(st.title)} · ${idx + 1}/${st.steps.length}</span><button type="button" class="op-back" data-op-close aria-label="Wróć do listy opowieści">${ic("caret-left")}Opowieści</button></div><h2 tabindex="-1">${esc(step.title)}</h2>`;
+  const SZCZ = `<i class="op-szcz">Szczegółowa</i>`; // długa opowieść z symulacjami
+  const head = (st, step) => `<div class="op-k">${ic(st.icon)}<span>${esc(st.title)} · ${idx + 1}/${st.steps.length}</span>${st.szczeg && !idx ? SZCZ : ""}<button type="button" class="op-back" data-op-close aria-label="Wróć do listy opowieści">${ic("caret-left")}Opowieści</button></div><h2 tabindex="-1">${esc(step.title)}</h2>`;
   const legHtml = (sc, d) => sc ? `<div class="op-leg" aria-hidden="true">${sc.cols.map(c => `<i style="background:${c}"></i>`).join("")}</div><div class="op-legt"><span>${sc.lab[0]}</span><span>${esc(d?.label || "")}</span><span>${sc.lab[2]}</span></div>` : "";
   /* Rekord na mapie: obiekty z pliku (albo gminy), przelot na pierwszy z nich, opis z danych. */
   async function recStep(st, step) {
@@ -457,6 +458,8 @@ body.no-anim .op-r i u{transition:none}`;
       ${mi >= 0 ? `<p class="op-me">${ic("map-pin")}<span><b>${esc(gmName(me))}</b>: ${fv(arr[mi][1].value)}${esc(u)} · ${mi + 1}. miejsce z ${nf(arr.length)}</span></p>` : ""}
       <p class="op-src" style="margin:2px 0 6px">${esc(d.label || "")}</p>${legHtml(sc, d)}`, src: d.source };
   }
+  /* Symulacje opowieści szczegółowych (opowiesci-symulacje.js): własne warstwy, sprzątane przed każdym krokiem. */
+  const sym = window.OPOWIESCI_SYM?.({ map, ic, esc, json: u => geojson(u), bezRuchu: () => bezRuchu(), po: () => { dopasuj(); wiecej(); } });
   const vis = (id, on) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
   /* Podkład kroku o jednym miejscu: dzisiejsza mapa, zdjęcie z lotu ptaka i dawne mapy tej okolicy. Gdzie mamy starą mapę, wczytuje się od razu.
      data/opowiesci/stare_zasieg.json: wydanie → wiersz kafli z13 → [od, do, rok]; wycinki.json: dodatkowo dawne zdjęcia lotnicze
@@ -549,9 +552,9 @@ body.no-anim .op-r i u{transition:none}`;
       const h = await Promise.resolve(step.draw(step.v0)).then(d => d.html).catch(() => ""); for (const m of h.matchAll(/<img[^>]*?src="([^"]+)"/g)) { const im = new Image(); im.decoding = "async"; im.src = m[1].replace(/&amp;/g, "&"); } }, 350);
   }
   /* Czarne granice działek z podkładu zasłaniałyby rysunek. */
-  function wizOff() { wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); staraK = ""; for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
+  function wizOff() { sym?.stop(); wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); staraK = ""; for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
   async function render() {
-    const st = story, step = st.steps[idx], my = ++rtok; punkty.zamknij(); obiekty = null; if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
+    const st = story, step = st.steps[idx], my = ++rtok; sym?.stop(); punkty.zamknij(); obiekty = null; if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
     ui.card.style.setProperty("--op-c", st.color);
     let body = "", src = "";
     if (!step.draw) { wizOff(); pasekPodkladow(null); }
@@ -565,6 +568,7 @@ body.no-anim .op-r i u{transition:none}`;
     { const rzad = punkty.akcje(obiekty); ui.card.querySelector(".op-mjs").innerHTML = rzad || ""; }
     if (!step.draw && st.kind === "groups" && st.zab && map.getZoom() > 8) flyTo(POLAND, 9);
     ui.card.querySelector(".op-sc").innerHTML = head(st, step) + body + `<p class="op-src">${src}</p>`;
+    sym?.start(st, step, ui.card.querySelectorAll(".op-sym"));
     ui.card.querySelector(".op-dots").innerHTML = st.steps.map((_, i) => `<i class="${i === idx ? "on" : ""}"></i>`).join("");
     ui.card.querySelector(".op-pas").innerHTML = st.steps.map((_, i) => `<i class="${i <= idx ? "on" : ""}"></i>`).join("");
     ui.card.querySelector(".op-prev").disabled = idx === 0;
@@ -634,7 +638,7 @@ body.no-anim .op-r i u{transition:none}`;
     const odslon = () => { zas.classList.add("wraca"); zas.style.opacity = "0"; };
     const puszcza = () => { sc.style.transition = "transform .22s cubic-bezier(.2,.9,.3,1),opacity .22s"; sc.style.transform = sc.style.opacity = ""; };
     card.addEventListener("touchstart", e => {
-      g = null; if (e.touches.length > 1 || wjazd || !story || !app.isMobile() || e.target.closest(".op-mj,.op-mjs,.op-uch")) return;
+      g = null; if (e.touches.length > 1 || wjazd || !story || !app.isMobile() || e.target.closest(".op-mj,.op-mjs,.op-uch,.op-sy,.op-sg")) return;
       const t = e.touches[0]; g = { x: t.clientX, y: t.clientY, t: Date.now(), os: "", d: 0, gora: sc.scrollTop <= 1, dol: sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2 };
     }, { passive: true });
     card.addEventListener("touchmove", e => {
@@ -732,7 +736,7 @@ body.no-anim .op-r i u{transition:none}`;
   /* ---------- galeria ---------- */
   let box = null, zwin = 0;
   const kafel = (s, i, pos) => { const n = s.steps.length, p = Math.min(pos[s.id] || 0, n);
-    return `<button type="button" class="op-k2${i ? "" : " duza"}" data-open-opowiesci="${s.id}" style="--oc:${s.color};--i:${i}"><img src="${s.okl ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.okl[0].replace(/ /g, "_"))}?width=640" onerror="this.onerror=null;this.src='img/opowiesci/${s.id}.webp?v=1'` : `img/opowiesci/${s.id}.webp?v=1`}" alt="" width="640" height="400" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"><span><b>${esc(s.title)}</b><small>${esc(s.sub)}</small><em>${p >= n ? `${ic("check-circle")}Przeczytane` : p ? `${p} z ${n}<u><i style="width:${p / n * 100}%"></i></u>` : `${n} ${pl(n, "krok", "kroki", "kroków")}`}</em>${s.okl ? `<i class="op-fk">${esc(s.okl[1])}</i>` : ""}</span></button>`; };
+    return `<button type="button" class="op-k2${i ? "" : " duza"}" data-open-opowiesci="${s.id}" style="--oc:${s.color};--i:${i}"><img src="${s.okl ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.okl[0].replace(/ /g, "_"))}?width=640" onerror="this.onerror=null;this.src='img/opowiesci/${s.id}.webp?v=1'` : `img/opowiesci/${s.id}.webp?v=1`}" alt="" width="640" height="400" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"><span>${s.szczeg ? SZCZ : ""}<b>${esc(s.title)}</b><small>${esc(s.sub)}</small><em>${p >= n ? `${ic("check-circle")}Przeczytane` : p ? `${p} z ${n}<u><i style="width:${p / n * 100}%"></i></u>` : `${n} ${pl(n, "krok", "kroki", "kroków")}`}</em>${s.okl ? `<i class="op-fk">${esc(s.okl[1])}</i>` : ""}</span></button>`; };
   const maly = (attr, icon, t, sub, c) => `<button type="button" class="op-k3" ${attr} style="--oc:${c}"><i>${ic(icon)}</i><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></button>`;
   function menuHtml() { const pos = postepy(), ops = STORIES.filter(s => !s.rec); let i = 0;
     return `<h1 tabindex="-1">Opowieści</h1><p>Krótkie historie o Polsce opowiedziane mapami. Każda to kilka kroków i minuta czytania.</p>
