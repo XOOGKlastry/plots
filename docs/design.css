@@ -728,12 +728,18 @@ body.urz-open #layersFab,body.urz-open .bm-toggle,body.urz-open #layerPanel,body
 .nz-one{columns:2;column-gap:18px}.nz-one li{break-inside:avoid}
 
 /* ===== Wskaźniki gminy: przejście do następnej kategorii na końcu listy ===== */
-.next-cat{--pull:0;position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%;margin:26px 0 10px;padding:16px 18px;border:0;border-radius:18px;background:#e7eff2;color:var(--fg,#1c1c1e);text-align:left;cursor:pointer;font:inherit}
-.next-cat small{flex-basis:100%;font-size:12px;color:var(--mut,#6e6e73)}
-.next-cat b{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;letter-spacing:-.3px;flex:1;min-width:0}
-.next-cat b svg,.next-cat>svg{width:20px;height:20px;color:#306078;flex:none}
-.next-cat>svg{transform:translateX(calc(var(--pull)*8px))}
-.next-cat .nc-bar{position:absolute;left:0;bottom:0;height:4px;width:calc(var(--pull)*100%);background:#306078;border-radius:0 4px 4px 0}
+.dz-nav{display:flex;gap:10px;margin:26px 0 10px}
+.dz-nav button{--pull:0;position:relative;overflow:hidden;min-width:0;min-height:76px;padding:14px 18px;border:0;border-radius:18px;background:#fff;color:var(--fg,#1c1c1e);text-align:left;cursor:pointer;font:inherit;box-shadow:0 1px 3px rgba(20,30,60,.08)}
+.dz-nav .dz-prev{flex:1}.dz-nav .next-cat{flex:2;background:#e7eff2;box-shadow:none}
+.dz-nav small{display:block;margin-bottom:4px;font-size:12px;color:#55606a}
+.dz-nav b{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;letter-spacing:-.2px}
+.dz-nav b svg{width:20px;height:20px;color:#306078;flex:none}
+.dz-nav .nc-bar{position:absolute;left:0;bottom:0;height:4px;width:calc(var(--pull)*100%);background:#306078;border-radius:0 4px 4px 0}
+.dz-tel,.dz-zas{display:none}#catAll small{margin-left:2px;font-size:12px;font-weight:500;opacity:.85}#gminaDetails:focus{outline:none}
+@media(max-width:767px){.dz-nav{flex-direction:column-reverse}.dz-nav button{flex:none!important;width:100%}.dz-nav .next-cat{min-height:96px;text-align:center}.dz-nav .next-cat b{justify-content:center;font-size:19px}.dz-nav .dz-prev{min-height:0;padding:11px 18px;background:none;box-shadow:none;text-align:center}.dz-nav .dz-prev small{display:inline;margin:0 6px 0 0}.dz-nav .dz-prev b{display:inline-flex;font-size:14px;gap:5px;vertical-align:middle}.dz-tel{display:inline}.dz-komp{display:none}
+ .data-shell{overflow:hidden}.data-sidebar{position:relative;z-index:4}
+ .dz-zas{display:grid;place-items:center;position:absolute;left:0;right:0;z-index:3;background:#495057;opacity:0;pointer-events:none}.dz-zas.wraca{transition:opacity .2s}
+ .dz-zas i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;border:3px solid rgba(255,255,255,.75);color:#fff;transform:rotate(var(--r,0deg)) scale(var(--s,.7));transition:background .16s,border-color .16s}.dz-zas svg{width:30px;height:30px}.dz-zas.go i{background:#306078;border-color:#fff}}
 
 /* ===== Włodarz: znaczek partii, staż; moje kontakty ===== */
 .urz-wl-av{position:relative;flex:none}

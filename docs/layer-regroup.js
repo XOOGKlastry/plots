@@ -21,6 +21,7 @@
     ["Fabryki, kopalnie, rolnictwo", "factory", "", ["x-fabryki", "x-kopalnie", "x-rolnictwo"]],
     ["Miasta i wsie", "buildings", "", ["x-rodowod", "x-rynki"]],
     ["Historia", "castle-turret", "hist-section", ["x-jezyki", "x-stare-mapy", "x-zabory", "x-zabytki", "x-zamki", "x-archeo", "x-grodziska", "x-pomniki"], "nid_rejestr_100km2"],
+    ["Dla zabawy", "sparkle", "", ["x-figurki", "x-smieszne"]],
     ["Przygoda", "warning", "adv-section", ["x-urbex", "x-bunkry", "x-zanikle", "x-odludzia"]]
   ];
   /* Warstwy, które można łączyć z innymi. Pozostałe włączają się pojedynczo: nowa wyłącza poprzednią. */

@@ -5,7 +5,7 @@
   "use strict";
   const app = window.PLOTS, esc = app.esc, svg = n => window.Icons.svg(n);
   const SKIP = ["Przegląd", "Wybory", "Źródła"]; // drawn separately: Przegląd opens the report, Wybory has every election, Źródła closes it
-  const STRIP = ".data-heading,.data-tools,.gus-status,.score-method,.next-cat,.ind-search,.ind-results,.el-tabs,.urz-wl-acts,.urz-wl-links,.urz-map,.urz-actions,.sp-all,.urz-thumbs,.cmp-tools,.cmp-pick,[data-refresh-gus],.cmp-add,.cmp-sugg,.cmp-x,[data-cmp-del],input,select,.urz-cnt,.stat-map-link,[data-wiki-more],.ext-seg,.pyr-modes,.stats-seg,.tl-play,.mg-play,.ext-map-btn,.ext-back,.pyr-jump,.pyr-hint,.photo-nav,.photo-close,.tl-big";
+  const STRIP = ".data-heading,.data-tools,.gus-status,.score-method,.dz-nav,.ind-search,.ind-results,.el-tabs,.urz-wl-acts,.urz-wl-links,.urz-map,.urz-actions,.sp-all,.urz-thumbs,.cmp-tools,.cmp-pick,[data-refresh-gus],.cmp-add,.cmp-sugg,.cmp-x,[data-cmp-del],input,select,.urz-cnt,.stat-map-link,[data-wiki-more],.ext-seg,.pyr-modes,.stats-seg,.tl-play,.mg-play,.ext-map-btn,.ext-back,.pyr-jump,.pyr-hint,.photo-nav,.photo-close,.tl-big";
   const wait = ms => new Promise(r => setTimeout(r, ms));
   let kind = "gmina", placeTitle = "";
   let uid = 0, dlg = null, doc = null, bar = null, printBtn = null, root = null, run = 0, title = "";

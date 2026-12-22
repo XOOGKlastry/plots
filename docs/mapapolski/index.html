@@ -117,7 +117,7 @@ const frame = document.querySelector("iframe"), tabs = [...document.querySelecto
 frame.src = "../" + location.search + location.hash;
 let lastUrl = location.search + location.hash;
 function mirror(w) {
-  try { document.getElementById("inst").classList.toggle("czeka", w.document.body.classList.contains("op-open")); const u = w.location.search + w.location.hash; if (u !== lastUrl) { lastUrl = u; history.replaceState(null, "", location.pathname + u); } } catch { /* inna domena */ }
+  try { document.getElementById("inst").classList.toggle("czeka", w.document.body.classList.contains("op-open") || !!w.document.querySelector("#gminaDialog[open]")); const u = w.location.search + w.location.hash; if (u !== lastUrl) { lastUrl = u; history.replaceState(null, "", location.pathname + u); } } catch { /* inna domena */ }
 }
 // animacje przejścia do gry słuchają tego samego przełącznika co aplikacja (Warstwy → Animacje), nie ustawień systemu
 const ruch = () => { try { return localStorage.getItem("plots.anim") !== "0"; } catch { return true; } };

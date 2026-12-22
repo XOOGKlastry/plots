@@ -324,6 +324,7 @@
     const box = $("#gminaDetails"), keepTop = opts.keep ? box.scrollTop : 0, wikiOpen = opts.keep && !!box.querySelector(".wiki-card.open");
     selected._selectedYear = selectedYear;
     $("#dataCategories").innerHTML = categories.map((c) => `<button type="button" data-category="${esc(c)}" aria-current="${c === category}">${Icons.svg(categoryIcons[c])}<span>${esc(c)}</span></button>`).join("");
+    $("#catAll small")?.remove();$("#catAll").insertAdjacentHTML("beforeend",`<small>${categories.indexOf(category)+1} z ${categories.length}</small>`);
     const m = model.metrics(selected);
     let body;
     if (category === "Przegląd") {
@@ -352,30 +353,48 @@
     $("#gminaDetails").scrollTop = keepTop;const active=$("#dataCategories [aria-current=true]");showActiveCat();if(active&&app.isMobile())$("#dataCategories").scrollTo({left:Math.max(0,active.offsetLeft-20),behavior:!(window.Motion?.on?.() ?? true)?"instant":"smooth"});
   }
   const EXTRA=["Ludność","Migracje","Dojazdy","Rodziny","Finanse i firmy","Warunki życia","Energia i ciepło"];
-  function changeCategory(value){if(!categories.includes(value)||value===category)return;category=value;syncUrl(true);window.Track?.("dane_gminy",{gmina:selected?.n,teryt:selected?.k,kategoria:value});renderDetails();const content=$('#gminaDetails');content.classList.remove('category-arrive');void content.offsetWidth;content.classList.add('category-arrive');}
-  /* End of a category: a card with the next one. Scrolling on past the bottom moves there, like turning a page. */
-  function nextCard(){const n=categories[categories.indexOf(category)+1];return n?`<button type="button" class="next-cat" data-next-cat="${esc(n)}"><span class="nc-bar"></span><small>Przewiń dalej lub dotknij</small><b>${Icons.svg(categoryIcons[n]||"arrow-right")}${esc(n)}</b>${Icons.svg("arrow-right")}</button>`:"";}
-  function goNext(){const n=categories[categories.indexOf(category)+1];if(n){changeCategory(n);$("#gminaDetails").scrollTop=0;}}
-  let pull=0,pullTimer=0,pullLock=0;
+  function changeCategory(value,cicho){if(!categories.includes(value)||value===category)return;category=value;syncUrl(true);window.Track?.("dane_gminy",{gmina:selected?.n,teryt:selected?.k,kategoria:value});renderDetails();if(cicho)return;const content=$('#gminaDetails');content.classList.remove('category-arrive');void content.offsetWidth;content.classList.add('category-arrive');}
+  /* Sąsiednie działy: na końcu działu karta następnego i przycisk poprzedniego. Na telefonie przechodzi się palcem jak w opowieściach:
+     od dolnego brzegu w górę następny dział, od górnego w dół poprzedni, w bok też działa. Na komputerze działa kółko i przyciski. */
+  const sasiad=d=>categories[categories.indexOf(category)+d];
+  function nextCard(){const n=sasiad(1),p=sasiad(-1),b=(c,k,t)=>`<button type="button" class="${k}" data-dzial="${esc(c)}"><span class="nc-bar"></span><small>${t}</small><b>${Icons.svg(categoryIcons[c]||"arrow-right")}${esc(c)}</b></button>`;
+    return `<nav class="dz-nav" aria-label="Sąsiednie działy">${p?b(p,"dz-prev","Poprzedni dział"):""}${n?b(n,"next-cat",'<span class="dz-tel">Przesuń palcem w górę</span><span class="dz-komp">Następny dział</span>'):b(categories[0],"next-cat dz-koniec","To już wszystko. Wróć na początek")}</nav>`;}
+  const box=$("#gminaDetails"),zas=document.createElement("div"),PROG=56;let wDrodze=0;
+  zas.className="dz-zas";zas.setAttribute("aria-hidden","true");zas.innerHTML=`<i>${Icons.svg("caret-down")}</i>`;box.after(zas);
+  const bezRuchu=()=>!(window.Motion?.on?.()??true)||matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function przejdz(d,os="Y"){const n=sasiad(d);if(!n||wDrodze)return;
+    if(bezRuchu()){box.style.transform=box.style.opacity="";changeCategory(n);return;}
+    wDrodze=1;box.style.transition="transform .16s ease-in,opacity .16s";box.style.transform=`translate${os}(${-d*30}%)`;box.style.opacity="0";
+    setTimeout(()=>{changeCategory(n,true);box.style.transition="none";box.style.transform=box.style.opacity="";wDrodze=0;
+      box.animate?.([{transform:`translate${os}(${d*24}%)`,opacity:0},{transform:"none",opacity:1}],{duration:280,easing:"cubic-bezier(.2,.9,.3,1)"});},160);}
   const atBottom=el=>el.scrollHeight-el.scrollTop-el.clientHeight<3;
-  function setPull(v){pull=Math.max(0,v);const b=$("#gminaDetails .next-cat");if(b)b.style.setProperty("--pull",Math.min(1,pull/240).toFixed(3));}
-  function addPull(d){
-    if(Date.now()<pullLock)return;const el=$("#gminaDetails");if(!$(".next-cat")||!atBottom(el)){setPull(0);return;}
-    setPull(pull+d);clearTimeout(pullTimer);pullTimer=setTimeout(()=>setPull(0),450);
-    if(pull>=240){setPull(0);pullLock=Date.now()+700;goNext();}
-  }
-  $("#gminaDetails").addEventListener("wheel",e=>{if(e.deltaY>0)addPull(Math.min(80,e.deltaY));else setPull(0);},{passive:true});
-  let pullTouch=null;
-  $("#gminaDetails").addEventListener("touchstart",e=>{const el=$("#gminaDetails");pullTouch=e.touches.length===1?{y:e.touches[0].clientY,bottom:atBottom(el)}:null;},{passive:true});
-  $("#gminaDetails").addEventListener("touchmove",e=>{if(!pullTouch)return;const el=$("#gminaDetails");if(!pullTouch.bottom){if(atBottom(el))pullTouch={y:e.touches[0].clientY,bottom:true};return;}const dy=pullTouch.y-e.touches[0].clientY;setPull(dy>0?dy*1.6:0);},{passive:true});
-  $("#gminaDetails").addEventListener("touchend",()=>{if(pullTouch&&pull>=240){pullLock=Date.now()+700;goNext();}pullTouch=null;setPull(0);},{passive:true});
-  $("#gminaDetails").addEventListener("click",e=>{if(e.target.closest("[data-next-cat]"))goNext();});
-  let swipe=null;
-  const content=$('#gminaDetails');
-  content.addEventListener('touchstart',e=>{if(!app.isMobile()||e.touches.length!==1||e.target.closest('input,select,textarea,button,a,summary')){swipe=null;return;}const t=e.touches[0];swipe=t.clientX>24&&t.clientX<innerWidth-24?{x:t.clientX,y:t.clientY,at:Date.now(),horizontal:false}:null;},{passive:true});
-  content.addEventListener('touchmove',e=>{if(!swipe)return;if(e.touches.length!==1){swipe=null;return;}const t=e.touches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;if(!swipe.horizontal&&Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){swipe=null;return;}if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.5){swipe.horizontal=true;if(e.cancelable)e.preventDefault();}},{passive:false});
-  content.addEventListener('touchend',e=>{if(!swipe)return;const start=swipe;swipe=null;const t=e.changedTouches[0];if(!t)return;const dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5||Date.now()-start.at>1000)return;const next=categories[categories.indexOf(category)+(dx<0?1:-1)];if(next)changeCategory(next);},{passive:true});
-  content.addEventListener('touchcancel',()=>swipe=null,{passive:true});
+  box.addEventListener("click",e=>{const b=e.target.closest("[data-dzial]");if(!b)return;const d=categories.indexOf(b.dataset.dzial)-categories.indexOf(category);if(Math.abs(d)===1&&app.isMobile())przejdz(d);else changeCategory(b.dataset.dzial);});
+  let pull=0,pullTimer=0,pullLock=0;
+  function setPull(v){pull=Math.max(0,v);box.querySelector(".next-cat")?.style.setProperty("--pull",Math.min(1,pull/240).toFixed(3));}
+  box.addEventListener("wheel",e=>{
+    if(e.deltaY<=0||Date.now()<pullLock||!sasiad(1)||!atBottom(box)){if(pull)setPull(0);return;}
+    setPull(pull+Math.min(80,e.deltaY));clearTimeout(pullTimer);pullTimer=setTimeout(()=>setPull(0),450);
+    if(pull>=240){setPull(0);pullLock=Date.now()+700;przejdz(1);}
+  },{passive:true});
+  let gest=null;
+  // w bok przewija się też część tabel i pasków w treści: tam gest w bok nie zmienia działu
+  const wBok=el=>{for(;el&&el!==box;el=el.parentElement){if(el.matches("input,select,textarea,button,a,summary,.pb-track,.pop-area"))return false;if(el.scrollWidth>el.clientWidth+4&&/auto|scroll/.test(getComputedStyle(el).overflowX))return false;}return true;};
+  const zaslona=(d,os)=>{const t=Math.min(1,Math.abs(d)/PROG),go=Math.abs(d)>PROG;zas.classList.remove("wraca");zas.classList.toggle("go",go);zas.style.opacity=d?(go?.82:t*.62).toFixed(2):"0";zas.style.setProperty("--s",(go?1:.7+t*.2).toFixed(2));zas.style.setProperty("--r",(os==="X"?(d<0?-90:90):d<0?0:180)+"deg");};
+  const odslon=()=>{zas.classList.add("wraca");zas.style.opacity="0";};
+  box.addEventListener("touchstart",e=>{gest=null;if(!app.isMobile()||e.touches.length!==1||wDrodze||e.target.closest("input,select,textarea,.pb-track,.pop-area"))return;
+    const t=e.touches[0];gest={x:t.clientX,y:t.clientY,t:Date.now(),os:"",d:0,gora:box.scrollTop<=1,dol:atBottom(box),bok:t.clientX>24&&t.clientX<innerWidth-24&&wBok(e.target)};},{passive:true});
+  box.addEventListener("touchmove",e=>{if(!gest)return;if(e.touches.length!==1){gest=null;odslon();box.style.transform="";return;}
+    const t=e.touches[0],dx=t.clientX-gest.x,dy=t.clientY-gest.y;
+    if(!gest.os){if(Math.hypot(dx,dy)<9)return;const X=Math.abs(dx)>Math.abs(dy)*1.3;
+      if(X?!gest.bok:!(dy<0?gest.dol:gest.gora)){gest=null;return;}
+      gest.os=X?"X":"Y";zas.style.top=box.offsetTop+"px";zas.style.height=box.offsetHeight+"px";}
+    if(e.cancelable)e.preventDefault();
+    gest.d=gest.os==="X"?dx:dy;const jest=sasiad(gest.d<0?1:-1);
+    box.style.transition="none";box.style.transform=`translate${gest.os}(${gest.d*(jest?.6:.18)}px)`;zaslona(jest?gest.d:0,gest.os);},{passive:false});
+  const koniecGestu=e=>{odslon();if(!gest?.os){gest=null;return;}const {d,t,os}=gest,kier=d<0?1:-1;gest=null;
+    if(e.type==="touchend"&&sasiad(kier)&&(Math.abs(d)>PROG||(Math.abs(d)>24&&Date.now()-t<260)))przejdz(kier,os);
+    else{box.style.transition="transform .22s cubic-bezier(.2,.9,.3,1)";box.style.transform="";}};
+  box.addEventListener("touchend",koniecGestu,{passive:true});box.addEventListener("touchcancel",koniecGestu,{passive:true});
   $('#dataCategories').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const next=categories[categories.indexOf(category)+(e.key==='ArrowRight'?1:-1)];if(next){changeCategory(next);$('#dataCategories [aria-current=true]').focus();}});
   // Compendium: Wikipedia section and national highlights, filled after the overview renders.
   /* „Czym się wyróżnia”: porównanie z całym krajem liczone raz na gminę i po trochu, najlepiej zanim ktoś otworzy profil. */
