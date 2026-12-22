@@ -48,7 +48,7 @@
     for (const [label, ic, cls, ids, stat] of GROUPS) {
       const sec = section(label, ic, cls), box = sec.querySelector(".layer-group");
       for (const id of ids) {
-        if (id === "poiAll") { const pl = document.getElementById("poiLayers"); if (pl) { pl.querySelector("h3")?.remove(); box.append(...pl.children); } continue; }
+        if (id === "poiAll") { const pl = document.getElementById("poiLayers"); if (pl) { pl.querySelector("h3")?.remove(); box.append(pl); /* cały element: na nim wiszą zdarzenia przełączników */ } continue; }
         const e = document.getElementById(id)?.closest(".layer-entry"); if (!e) continue;
         const next = e.nextElementSibling, extra = next && !next.classList.contains("layer-entry") && !next.matches("h3,p.source-note,.layer-entry") ? next : null;
         box.append(e); if (extra) box.append(extra);
