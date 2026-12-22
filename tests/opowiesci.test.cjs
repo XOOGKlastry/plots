@@ -1,9 +1,9 @@
 // Opowieści: każda ma okładkę, pliki danych z niej istnieją, a zakładka jest w aplikacji i w mapapolski.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const D=path.join(__dirname,'../docs'),czytaj=f=>fs.readFileSync(path.join(D,f),'utf8'),A=czytaj('opowiesci.js'),B=czytaj('opowiesci-nowe.js'),C=czytaj('opowiesci-kolejne.js')+czytaj('opowiesci-trzecie.js')+czytaj('opowiesci-czwarte.js')+czytaj('opowiesci-piate.js')+czytaj('opowiesci-szoste.js')+czytaj('opowiesci-siodme.js');
+const D=path.join(__dirname,'../docs'),czytaj=f=>fs.readFileSync(path.join(D,f),'utf8'),A=czytaj('opowiesci.js'),B=czytaj('opowiesci-nowe.js'),C=czytaj('opowiesci-kolejne.js')+czytaj('opowiesci-trzecie.js')+czytaj('opowiesci-czwarte.js')+czytaj('opowiesci-piate.js')+czytaj('opowiesci-szoste.js')+czytaj('opowiesci-siodme.js')+czytaj('opowiesci-osme.js');
 test('okładka dla każdej opowieści',()=>{
   const ids=[...B.matchAll(/id: "(\w+)", kind: "wiz"/g),...C.matchAll(/S\("(\w+)", "(?:historia|miasta|kultura|sport|praca|droga|ludzie|przyroda)"/g),...A.matchAll(/id: "(\w+)", kind: "groups"/g)].map(m=>m[1]);
-  assert.ok(ids.length>=84,ids.join());for(const i of ids)assert.ok(fs.existsSync(path.join(D,'img/opowiesci',i+'.webp')),i);
+  assert.ok(ids.length>=88,ids.join());for(const i of ids)assert.ok(fs.existsSync(path.join(D,'img/opowiesci',i+'.webp')),i);
 });
 test('granice mają poprawne wielokąty działek po obu stronach i linię granicy',()=>{
   for(const i of [...B.matchAll(/pola\("(\w+)"/g)].map(m=>m[1])){const f=JSON.parse(czytaj(`data/opowiesci/granica_${i}.json`)).features;
@@ -75,6 +75,9 @@ test('etykiety: własny krój Barlow, pliki glifów na miejscu, podkład bez zmi
   for(const f of readdirSync(D).filter(f=>f.endsWith('.js')))assert.doesNotMatch(czytaj(f),/"text-font": \["Noto/,f);
   for(const k of ['Medium','SemiBold'])for(const z of ['0-255','256-511','8192-8447'])assert.ok(existsSync(`${D}czcionki/Barlow Semi Condensed ${k}/${z}.pbf`));
   assert.match(czytaj('styles/map-light.json'),/Noto Sans/);
+});
+test('przeciąganie: szara zasłona bez napisów, strzałka pokazuje kierunek',()=>{
+  assert.match(A,/<div class="op-zas" aria-hidden="true"><i>\$\{ic\("caret-down"\)\}<\/i><\/div>/);assert.match(A,/zaslona\(g\.d > 0 && !idx \? 0 : g\.d, g\.os\)/);assert.match(A,/Math\.abs\(d\) > PROG \|\| szybko/);assert.match(A,/const koniec = e => \{ odslon\(\)/);
 });
 test('telefon: tekst na całą szerokość, karta dopasowana do treści, powrót do listy nad mapą',()=>{
   assert.match(A,/function dopasuj\(/);assert.match(A,/--op-h/);assert.match(A,/op-wyj op-lista/);assert.match(A,/op-zf>\.op-gl\{display:contents\}/);

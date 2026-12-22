@@ -48,10 +48,6 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .op-card :focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
 .op-seg{display:flex;gap:3px;margin:0 0 12px;padding:3px;border-radius:12px;background:#f1f3f5}.op-seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 6px;min-height:38px;font:600 13.5px/1.1 system-ui,sans-serif;color:#495057;cursor:pointer}
 .op-seg button[aria-pressed=true]{background:#fff;color:#1c1c1e;box-shadow:0 1px 5px rgba(0,0,0,.14)}
-.op-herby{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;margin:2px 0 12px;padding:12px 8px 8px;border-radius:12px;background:#f4f1ea}
-.op-herby figure{margin:0;text-align:center}
-.op-herby img{height:64px;max-width:100%;object-fit:contain}
-.op-herby figcaption{margin-top:3px;font-size:11.5px;line-height:1.2;color:#4b5563}
 .op-lg{display:flex;flex-wrap:wrap;gap:5px 14px;margin:0 0 10px;padding:0;list-style:none;font-size:12.5px;line-height:1.3;color:#48484a}.op-lg li{display:flex;align-items:center;gap:6px}.op-lg i{width:12px;height:12px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .op-pod{margin:-6px 0 10px}
 /* galeria */
@@ -75,7 +71,7 @@ body.no-anim :is(.op-k2,.op-k3){transition:none}body:not(.no-anim) .op-menu:not(
   .op-k2.duza{flex-direction:column}.op-k2.duza>img{width:100%;aspect-ratio:16/9;min-height:0}.op-g3{grid-template-columns:1fr 1fr}.op-k3{flex-direction:column;align-items:flex-start}
   body.op-menu-on:not(.dash-open) .mode-switch{display:flex}}
 @media (max-width:760px){.op-card{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:46dvh;max-height:none;border-radius:16px;transition:height .28s cubic-bezier(.2,.9,.3,1)}.op-card[data-w="duza"]{height:min(80dvh,calc(100dvh - 96px))}.op-card[data-w="mini"]{height:auto}.op-card[data-w="mini"] :is(.op-mjs,.op-sc>:not(.op-k):not(h2)){display:none}.op-card[data-w="mini"] .op-sc{flex:none;padding-bottom:10px}body.no-anim .op-card{transition:none}.op-uch{display:flex;flex:none;align-items:center;justify-content:center;width:100%;height:24px;padding:0;border:0;background:none;cursor:pointer;touch-action:none}.op-uch::before{content:"";width:44px;height:5px;border-radius:3px;background:#ced4da}.op-uch+.op-sc{padding-top:2px}.op-nav{padding:7px 12px 10px;gap:8px}.op-nav .op-mapa{display:flex;background:#f1f3f5;color:#1c1c1e;padding:10px 11px}.op-nav .op-prev{font-size:0;gap:0;padding:12px}.op-dots{max-width:88px}.op-card h2{font-size:20px}.op-sc{padding:14px 16px 6px}.op-t{font-size:15.5px;line-height:1.5}.op-foto{float:right;width:34%;margin:4px 0 6px 12px}.op-foto img{height:auto;aspect-ratio:1}.op-foto figcaption{font-size:10.5px;line-height:1.3}.op-sc::after{content:"";display:block;clear:both}.op-r{grid-template-columns:96px 1fr 56px;font-size:12.5px}}
-.op-pas,.op-nt,.op-wyj.op-lista{display:none}.op-card .op-foto.op-szer{float:none;width:auto;margin:2px 0 12px}
+.op-pas,.op-nt,.op-zas,.op-wyj.op-lista{display:none}.op-card .op-foto.op-szer{float:none;width:auto;margin:2px 0 12px}
 @media (max-width:760px){.op-card{overflow:hidden}.op-card[data-w="pol"]{height:50dvh}.op-sc{overscroll-behavior:contain;padding-bottom:20px;mask-image:linear-gradient(#000 calc(100% - 20px),transparent)}.op-uch,.op-pas,.op-mjs{position:relative;z-index:1;background:#fff}.op-pas{display:flex;flex:none;gap:3px;padding:0 16px 8px}.op-pas i{flex:1;height:3px;border-radius:2px;background:#e3e7ea;transition:background .25s}.op-pas i.on{background:var(--op-c,#1c1c1e)}
   .op-nav{border-top:0;padding-top:5px;position:relative;background:#fff}.op-nav .op-dots,.op-nav .op-prev:disabled{display:none}.op-nav .op-prev{order:-2;min-width:44px;min-height:44px;justify-content:center}.op-nav .op-prev .ic{transform:rotate(90deg)}.op-nav .op-mapa{order:-1;min-height:44px}
   .op-nav .op-next{flex:1;min-width:0;min-height:44px;margin:0;padding:6px 14px;gap:0 10px;display:grid;grid-template-columns:1fr auto;text-align:left;background:color-mix(in srgb,var(--op-c,#1c1c1e) 11%,#fff);color:#1c1c1e}
@@ -87,6 +83,10 @@ body.no-anim :is(.op-k2,.op-k3){transition:none}body:not(.no-anim) .op-menu:not(
   .op-ucz .op-sc{animation:op-podskok 1.6s cubic-bezier(.4,0,.2,1) 3}}
 /* telefon: tekst na całą szerokość, małe zdjęcie obok tytułu, karta tak wysoka, jak treść (dopasuj) */
 @media (max-width:760px){.op-card[data-w="pol"]{height:var(--op-h,50dvh)}.op-wyj.op-lista{display:flex;right:auto;left:12px;padding:0 17px 0 11px}.op-card .op-back{display:none}
+  /* przeciąganie: szara zasłona gęstnieje, strzałka zapełnia się kolorem, gdy puszczenie zmieni krok */
+  .op-zas{display:grid;place-items:center;position:absolute;z-index:2;inset:0;background:#495057;opacity:0;pointer-events:none}.op-zas.wraca{transition:opacity .2s}
+  .op-zas i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;border:3px solid rgba(255,255,255,.75);color:#fff;transform:rotate(var(--r,0deg)) scale(var(--s,.7));transition:background .16s,border-color .16s}.op-zas .ic{width:30px;height:30px}
+  .op-zas.go i{background:var(--op-c,#1c1c1e);border-color:#fff}
   .op-uch{height:20px}.op-pas{padding-bottom:9px}.op-uch+.op-pas+.op-sc{padding:0 18px 22px;mask-image:linear-gradient(#000 calc(100% - 12px),transparent)}.op-sc:has(+.op-wie.ma){mask-image:linear-gradient(#000 calc(100% - 30px),transparent)!important}
   .op-sc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start}.op-sc::after{display:none}.op-sc>*{grid-column:1/-1;min-width:0}
   .op-card .op-k{font-size:11px;gap:6px;min-height:22px;align-self:end}.op-card .op-k .ic{width:15px;height:15px}.op-card h2{margin:2px 0 9px;font-size:20px;line-height:1.18;text-wrap:balance}
@@ -94,8 +94,8 @@ body.no-anim :is(.op-k2,.op-k3){transition:none}body:not(.no-anim) .op-menu:not(
   .op-sc.op-zf>:is(.op-k,h2){grid-column:1}.op-sc.op-zf>.op-k{grid-row:1}.op-sc.op-zf>h2{grid-row:2;align-self:start}
   .op-sc.op-zf>.op-gl{display:contents}.op-sc.op-zf>.op-gl img{grid-column:2;grid-row:1/3;width:108px;height:84px!important;aspect-ratio:auto!important;margin:1px 0 10px 14px;border-radius:12px;align-self:start}
   .op-sc.op-zf>.op-gl figcaption{grid-column:1/-1;order:1;margin:0 0 4px;font-size:11px}.op-sc>.op-f2{order:2}.op-card .op-foto.op-f2 img{min-height:150px}.op-sc>.op-src{order:3;margin-top:2px;font-size:11px}
-  .op-herby{padding:9px 6px 7px;margin-bottom:10px}.op-herby img{height:50px}.op-seg{margin-bottom:9px}.op-seg button{min-height:36px;padding:7px 6px;font-size:13px}
-  .op-sc.op-zf>.op-herby:has(>figure:only-child){display:none}.op-card .op-k span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .op-seg{margin-bottom:9px}.op-seg button{min-height:36px;padding:7px 6px;font-size:13px}
+  .op-card .op-k span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   .op-wie.ma{height:26px}.op-wie button{bottom:0;min-height:26px;padding:0 10px;background:none;box-shadow:none}.op-card[data-w="mini"] .op-wie{height:0}
   .op-mj{padding:4px 18px 3px}.op-nav{padding-top:4px}.op-dziob{height:24px;padding-bottom:3px}.op-dziob svg{width:40px;height:14px}}
 @keyframes op-pal{0%{opacity:0}7%,90%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes op-reka{0%{transform:translateY(6px);opacity:0}18%{transform:none;opacity:1}70%{transform:translateY(-46px);opacity:1}100%{transform:translateY(-52px);opacity:0}}@keyframes op-podskok{18%{transform:none}70%{transform:translateY(-26px)}100%{transform:none}}
@@ -239,11 +239,11 @@ body.no-anim .op-r i u{transition:none}`;
   const Z = {}, gj = new Map(), geojson = u => { if (!gj.has(u)) gj.set(u, fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)); return gj.get(u); };
   const values = key => Z.custom?.[key] || (Z.defs.get(key) ? window.StatsMap.series(Z.defs.get(key)) : new Map());
   const NOWE = window.OPOWIESCI_NOWE?.({ Z, esc, nf, values, gmName, json: geojson, OI });
-  if (NOWE) STORIES.unshift(...NOWE.nowe, ...[window.OPOWIESCI_KOLEJNE, window.OPOWIESCI_TRZECIE, window.OPOWIESCI_CZWARTE, window.OPOWIESCI_PIATE, window.OPOWIESCI_SZOSTE, window.OPOWIESCI_SIODME].flatMap(f => f?.({ Z, esc, nf, values, gmName, json: geojson }, NOWE.H) || []));
+  if (NOWE) STORIES.unshift(...NOWE.nowe, ...[window.OPOWIESCI_KOLEJNE, window.OPOWIESCI_TRZECIE, window.OPOWIESCI_CZWARTE, window.OPOWIESCI_PIATE, window.OPOWIESCI_SZOSTE, window.OPOWIESCI_SIODME, window.OPOWIESCI_OSME].flatMap(f => f?.({ Z, esc, nf, values, gmName, json: geojson }, NOWE.H) || []));
   const GRUPY = [["miasta", "Miasta i wsie", "skąd się wzięły, jak rosły i jak wyglądają z góry"], ["historia", "Ślady historii", "co z przeszłości widać na mapie do dziś"], ["kultura", "Kultura i nauka", "teatry, muzea i filmy"], ["sport", "Sport i wielkie imprezy", "stadiony, tory, lodowiska i festiwale"], ["praca", "Praca i przemysł", "kopalnie, fabryki, pola i prąd"], ["droga", "W drodze", "granice, samoloty, pociągi i noclegi"], ["ludzie", "Ludzie i miejsca", "jak mieszkamy, mówimy i co jemy"], ["przyroda", "Przyroda i krajobraz", "rzeki, drzewa, skały i morze"]];
   /* Opowieści przeniesione do nowych grup; reszta zostaje w grupie z definicji. */
   const GR = { sceny: "kultura", muzea: "kultura", kino: "kultura", lokacje: "miasta", plan: "miasta", stolice: "miasta", wsie: "miasta", miasta: "miasta", suburbia: "miasta", miedza: "miasta", technika: "praca", prad: "praca", praca: "praca", zakupy: "praca", przyszlosc: "ludzie", ruch: "droga", kolej: "droga", tramwaje: "droga", tablice: "droga", krance: "droga", ulice: "droga", uzdrowiska: "droga" };
-  const KOLEJ = ["wisla", "herby", "zoo", "wieze", "reczne", "tychy", "gzm", "rynki", "hanza", "prawo", "ksztalty", "zfabryki", "zkolei", "sceny", "muzea", "rowery", "pilka", "imprezy", "kopalnie", "fabryki", "lotnictwo", "hotele", "przejscia", "jezyki", "zuzel", "hokej", "lod", "rolnictwo", "zamki", "legendy", "skarby", "granica", "panstwa", "zanikle", "podziemia", "bitwy", "technika", "palace", "kopce", "ruiny", "bunkry", "miedzywojnie", "sasiedzi", "unesco", "zabory", "lokacje", "tramwaje", "kolej", "nazwy", "stolice", "kino", "jedzenie", "slawni", "wsie", "wiara", "budynki", "swiat", "uzdrowiska", "krance", "ulice", "zakupy", "nazwiska", "prad", "ruch", "praca", "przyszlosc", "miasta", "suburbia", "zwierzeta", "kosmos", "gory", "jeziora", "zywioly", "deszcz", "drzewa", "dzika", "latarnie", "parki", "morze", "pogoda"];
+  const KOLEJ = ["ucieczki", "pomniki", "statki", "zwyczaje", "wynalazki", "wisla", "zoo", "wieze", "reczne", "tychy", "gzm", "rynki", "hanza", "prawo", "ksztalty", "zfabryki", "zkolei", "sceny", "muzea", "rowery", "pilka", "imprezy", "kopalnie", "fabryki", "lotnictwo", "hotele", "przejscia", "jezyki", "zuzel", "hokej", "lod", "rolnictwo", "zamki", "legendy", "skarby", "granica", "panstwa", "zanikle", "podziemia", "bitwy", "technika", "palace", "kopce", "ruiny", "bunkry", "miedzywojnie", "sasiedzi", "unesco", "zabory", "lokacje", "tramwaje", "kolej", "nazwy", "stolice", "kino", "jedzenie", "slawni", "wsie", "wiara", "budynki", "swiat", "uzdrowiska", "krance", "ulice", "zakupy", "nazwiska", "prad", "ruch", "praca", "przyszlosc", "miasta", "suburbia", "zwierzeta", "kosmos", "gory", "jeziora", "zywioly", "deszcz", "drzewa", "dzika", "latarnie", "parki", "morze", "pogoda"];
   STORIES.sort((a, b) => (KOLEJ.indexOf(a.id) + 1 || 99) - (KOLEJ.indexOf(b.id) + 1 || 99));
   const grupa = s => GR[s.id] || s.grupa || (s.id === "zabory" ? "historia" : s.id === "morze" || s.id === "pogoda" ? "przyroda" : "ludzie");
   const ALIAS = { rekordy: "drogi", liczby: "ludzie" };
@@ -343,7 +343,7 @@ body.no-anim .op-r i u{transition:none}`;
   }
   function unlayers() { for (const id of ["op-rec-t", "op-rec-p", "op-rec-l", "op-rec-h", "op-rec-f", "op-ct", "op-c", "op-zab", "op-sel", "op-line", "op-fill", ...WIZ]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-rec", "op-c", "op-zab", "op-g", "op-v", "op-orto", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); }
   /* Kroki z opowiesci-nowe.js: wielokąty, linie, kropki i podpisy z kolorem w danych, pod nimi opcjonalnie ortofotomapa albo obszary państw z 1914 r. */
-  const WIZ = ["op-v-t", "op-v-i", "op-v-p", "op-v-a", "op-v-l", "op-v-h", "op-v-o", "op-v-f", "op-zf", "op-stara", "op-orto"], PUSTY = { type: "FeatureCollection", features: [] };
+  const WIZ = ["op-v-t", "op-v-p", "op-v-a", "op-v-l", "op-v-h", "op-v-o", "op-v-f", "op-zf", "op-stara", "op-orto"], PUSTY = { type: "FeatureCollection", features: [] };
   const ORTO = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=EPSG:3857&TILEMATRIX=EPSG:3857:{z}&TILEROW={y}&TILECOL={x}";
   /* stara mapa w kroku opowieści (d.stara = klucz wydania z data/stare/p, pliki PMTiles w R2) */
   let staraK = "";
@@ -369,9 +369,7 @@ body.no-anim .op-r i u{transition:none}`;
     map.addLayer({ id: "op-v-l", type: "line", source: "op-v", filter: g("LineString"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": ["coalesce", ["get", "w"], 1.5], "line-opacity": ["coalesce", ["get", "o"], .95] } });
     map.addLayer({ id: "op-v-a", type: "circle", source: "op-v", filter: ["all", g("Point"), [">", ["get", "r"], 0], ["has", "l"]], paint: { "circle-color": ["get", "c"], "circle-opacity": 0, "circle-radius": 7 } }); // kręgi: punktu można dotknąć
     map.addLayer({ id: "op-v-p", type: "circle", source: "op-v", filter: ["all", g("Point"), [">", ["get", "r"], 0]], paint: { "circle-color": ["get", "c"], "circle-opacity": ["coalesce", ["get", "o"], 1], "circle-radius": z(app.isMobile() ? .72 : 1, 1.9), "circle-stroke-color": "#fff", "circle-stroke-width": ["case", [">", ["get", "r"], 3], 1, 0] } });
-    // herby miast zamiast kropek (pole ic, obrazki z img/herby)
-    map.addLayer({ id: "op-v-i", type: "symbol", source: "op-v", filter: ["all", g("Point"), ["has", "ic"]], layout: { "icon-image": ["concat", "herb-", ["get", "ic"]], "icon-size": ["interpolate", ["linear"], ["zoom"], 5, app.isMobile() ? .75 : .9, 9, 1.5], "icon-allow-overlap": true, "icon-ignore-placement": true } });
-    map.addLayer({ id: "op-v-t", type: "symbol", source: "op-v", filter: ["all", g("Point"), ["has", "l"]], layout: { "text-field": ["get", "l"], "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": ["case", ["has", "big"], 17, 12], "text-max-width": 8, "text-variable-anchor": ["top", "bottom", "left", "right", "center"], "text-radial-offset": ["interpolate", ["linear"], ["zoom"], 5, ["case", ["has", "ic"], 2.1, [">", ["get", "r"], 0], .8, 0], 9, ["case", ["has", "ic"], 3.3, [">", ["get", "r"], 0], ["max", .8, ["/", ["+", ["*", 1.9, ["get", "r"]], 3], 12]], 0]], "text-padding": 3, "text-allow-overlap": ["step", ["zoom"], false, 11, true] },
+    map.addLayer({ id: "op-v-t", type: "symbol", source: "op-v", filter: ["all", g("Point"), ["has", "l"]], layout: { "text-field": ["get", "l"], "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": ["case", ["has", "big"], 17, 12], "text-max-width": 8, "text-variable-anchor": ["top", "bottom", "left", "right", "center"], "text-radial-offset": ["interpolate", ["linear"], ["zoom"], 5, ["case", [">", ["get", "r"], 0], .8, 0], 9, ["case", [">", ["get", "r"], 0], ["max", .8, ["/", ["+", ["*", 1.9, ["get", "r"]], 3], 12]], 0]], "text-padding": 3, "text-allow-overlap": ["step", ["zoom"], false, 11, true] },
       paint: { "text-color": ["get", "c"], "text-halo-color": "#fff", "text-halo-width": 2.4 } });
   }
   const SEQ = ["#f7feae", "#b7e6a5", "#7ccba2", "#46aea0", "#089099", "#00718b", "#045275"], DIV = ["#b35806", "#f1a340", "#fee0b6", "#f2f2f2", "#d8daeb", "#998ec3", "#542788"];
@@ -446,10 +444,9 @@ body.no-anim .op-r i u{transition:none}`;
   }
   const vis = (id, on) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
   const legenda = l => l?.length ? `<ul class="op-lg">${l.map(([c, t]) => `<li><i style="background:${c}"></i>${esc(t)}</li>`).join("")}</ul>` : "";
-  const herby = async fs => { await Promise.all([...new Set((fs || []).map(f => f.properties.ic).filter(Boolean))].filter(i => !map.hasImage("herb-" + i)).map(i => new Promise(ok => { const m = new Image(); m.onload = () => { if (!map.hasImage("herb-" + i)) map.addImage("herb-" + i, m, { pixelRatio: 4 }); ok(); }; m.onerror = ok; m.src = `img/herby/${i}.webp`; }))); };
   /* Krok z gotowego zbioru: kolory gmin, obiekty, podkład i widok; ponowne rysowanie z innym wariantem (rok, zdjęcie lotnicze) zostawia mapę w miejscu. */
   async function wizStep(st, step, my) {
-    const d = await step.draw(wariant ?? step.v0); await herby(d.feats); if (!ui || my !== rtok) return null;
+    const d = await step.draw(wariant ?? step.v0); if (!ui || my !== rtok) return null;
     wizLayers(); wizTip = d.tip || null; obiekty = d.feats || [];
     map.getSource("op-v").setData({ type: "FeatureCollection", features: d.feats || [] });
     if (map.getSource("op-g")) { map.removeFeatureState({ source: "op-g" }); if (d.fill) for (const f of Z.geo.features) { const c = d.fill(f.properties.k); if (c) map.setFeatureState({ source: "op-g", id: f.properties.k }, { c }); }
@@ -534,9 +531,14 @@ body.no-anim .op-r i u{transition:none}`;
   const dolTresci = s => { const e = [...s.children].filter(x => !x.matches(".op-src,.op-gl")).sort((a, b) => b.offsetTop - a.offsetTop)[0]; return e ? e.getBoundingClientRect().bottom - s.getBoundingClientRect().bottom : 0; };
   const dopasujSam = () => dopasuj();
   const PALEC = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 12.5V5.2a1.6 1.6 0 0 1 3.2 0v5.3m0-.6a1.5 1.5 0 0 1 3 0v1m0-.4a1.5 1.5 0 0 1 3 .1v.9m0-.2a1.3 1.3 0 0 1 2.6.2v3.3c0 3.7-2.4 6.2-6 6.2-2.9 0-4.4-1.2-5.7-3.3L5.3 14.8c-1-1.7 1-3 2.2-1.7L9 14.7"/></svg>`;
+  const PROG = 56; // tyle trzeba przeciągnąć, żeby zmienić krok
   function gesty(card) {
     const sc = card.querySelector(".op-sc"); let g = null;
     card.addEventListener("touchstart", () => { if (story) card.classList.remove("op-ucz"); }, { passive: true }); // podpowiedź znika przy pierwszym dotknięciu
+    const zas = card.querySelector(".op-zas");
+    const zaslona = (d, os) => { const t = Math.min(1, Math.abs(d) / PROG), go = Math.abs(d) > PROG; zas.classList.remove("wraca"); zas.classList.toggle("go", go);
+      zas.style.opacity = d ? (go ? .82 : t * .62).toFixed(2) : "0"; zas.style.setProperty("--s", (go ? 1 : .7 + t * .2).toFixed(2)); zas.style.setProperty("--r", (os === "X" ? (d < 0 ? -90 : 90) : d < 0 ? 0 : 180) + "deg"); };
+    const odslon = () => { zas.classList.add("wraca"); zas.style.opacity = "0"; };
     const puszcza = () => { sc.style.transition = "transform .22s cubic-bezier(.2,.9,.3,1),opacity .22s"; sc.style.transform = sc.style.opacity = ""; };
     card.addEventListener("touchstart", e => {
       g = null; if (e.touches.length > 1 || wjazd || !story || !app.isMobile() || e.target.closest(".op-mj,.op-mjs,.op-uch")) return;
@@ -547,16 +549,16 @@ body.no-anim .op-r i u{transition:none}`;
       if (!g.os) { if (Math.hypot(dx, dy) < 8) return; g.os = Math.abs(dx) > Math.abs(dy) ? "X" : "Y"; if (g.os === "Y" && !(dy < 0 ? g.dol : g.gora)) { g = null; return; } }
       if (e.cancelable) e.preventDefault();
       g.d = g.os === "X" ? dx : dy; const opor = g.d > 0 && !idx ? .18 : .6; // przed pierwszym krokiem nic nie ma
-      sc.style.transition = "none"; sc.style.transform = `translate${g.os}(${g.d * opor}px)`; sc.style.opacity = String(Math.max(.35, 1 - Math.abs(g.d) * opor / 260));
+      sc.style.transition = "none"; sc.style.transform = `translate${g.os}(${g.d * opor}px)`; zaslona(g.d > 0 && !idx ? 0 : g.d, g.os);
     }, { passive: false });
-    const koniec = e => { if (!g?.os) { g = null; return; } const { d, t, os } = g; g = null; const szybko = Math.abs(d) > 24 && Date.now() - t < 260;
-      if (e.type === "touchend" && (Math.abs(d) > 56 || szybko) && !(d > 0 && !idx)) przewin(d < 0 ? 1 : -1, os); else puszcza(); };
+    const koniec = e => { odslon(); if (!g?.os) { g = null; return; } const { d, t, os } = g; g = null; const szybko = Math.abs(d) > 24 && Date.now() - t < 260;
+      if (e.type === "touchend" && (Math.abs(d) > PROG || szybko) && !(d > 0 && !idx)) przewin(d < 0 ? 1 : -1, os); else puszcza(); };
     card.addEventListener("touchend", koniec, { passive: true }); card.addEventListener("touchcancel", koniec, { passive: true });
     try { if (!localStorage.getItem("plots.op.palec")) card.classList.add("op-ucz"); } catch { /* bez podpowiedzi */ }
   }
   function shell() {
     const card = document.createElement("section"); card.className = "op-card"; card.setAttribute("aria-label", "Opowieść"); card.setAttribute("aria-live", "polite");
-    card.dataset.w = "pol"; card.innerHTML = `<button type="button" class="op-uch" aria-label="Powiększ tekst"></button><div class="op-pas" aria-hidden="true"></div><div class="op-sc"><p class="op-t">Wczytuję dane gmin…</p></div><div class="op-wie nie" aria-hidden="true"><button type="button" tabindex="-1">Czytaj dalej${ic("caret-right")}</button></div><div class="op-palec" aria-hidden="true"><i>${PALEC}</i><span>Przesuń palcem w górę<br><small>a zobaczysz, co jest dalej</small></span></div><div class="op-mjs"></div><nav class="op-nav" aria-label="Kroki opowieści"><button type="button" class="op-prev" aria-label="Wstecz">${ic("caret-left")}Wstecz</button><div class="op-dots" aria-hidden="true"></div><button type="button" class="op-mapa" aria-label="Zwiń tekst i pokaż całą mapę">${ic("caret-down")}Zwiń</button><button type="button" class="op-next">Dalej${ic("caret-right")}</button></nav><button type="button" class="op-dziob" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 46 17"><path d="M4 4l19 9 19-9" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+    card.dataset.w = "pol"; card.innerHTML = `<button type="button" class="op-uch" aria-label="Powiększ tekst"></button><div class="op-pas" aria-hidden="true"></div><div class="op-sc"><p class="op-t">Wczytuję dane gmin…</p></div><div class="op-zas" aria-hidden="true"><i>${ic("caret-down")}</i></div><div class="op-wie nie" aria-hidden="true"><button type="button" tabindex="-1">Czytaj dalej${ic("caret-right")}</button></div><div class="op-palec" aria-hidden="true"><i>${PALEC}</i><span>Przesuń palcem w górę<br><small>a zobaczysz, co jest dalej</small></span></div><div class="op-mjs"></div><nav class="op-nav" aria-label="Kroki opowieści"><button type="button" class="op-prev" aria-label="Wstecz">${ic("caret-left")}Wstecz</button><div class="op-dots" aria-hidden="true"></div><button type="button" class="op-mapa" aria-label="Zwiń tekst i pokaż całą mapę">${ic("caret-down")}Zwiń</button><button type="button" class="op-next">Dalej${ic("caret-right")}</button></nav><button type="button" class="op-dziob" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 46 17"><path d="M4 4l19 9 19-9" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
     const wyj = document.createElement("button"); wyj.type = "button"; wyj.className = "op-wyj"; wyj.setAttribute("aria-label", "Zamknij opowieść i wróć do mapy"); wyj.innerHTML = `${ic("x")}Do mapy`; wyj.onclick = () => leave();
     const lista = document.createElement("button"); lista.type = "button"; lista.className = "op-wyj op-lista"; lista.setAttribute("aria-label", "Wróć do listy opowieści"); lista.innerHTML = `${ic("caret-left")}Opowieści`; lista.onclick = () => close();
     document.body.append(card, lista, wyj);
