@@ -21,3 +21,39 @@ test('warstwy są w panelu i w pamięci podręcznej',()=>{
   const h=czytaj('index.html');assert.ok(h.indexOf('warstwy-miejsca.js')<h.indexOf('src="extra-layers.js"'));assert.match(czytaj('sw.js'),/warstwy-miejsca\.js/);
   const g=JSON.parse(czytaj('data/miejsca/rolnictwo.json'));assert.ok(Object.keys(g.g).length>2400);for(const z of g.z)assert.ok(K.rolnictwo[z[3]],z[2]);
 });
+test('2026/27: dziewięć aktywnych klubów, Arena Sanok pozostaje lodowiskiem',()=>{
+  const F=dane.hokej, active=F.filter(f=>f.properties.k==='1');
+  assert.equal(active.length,9);
+  const arena=F.find(f=>f.properties.n==='Arena Sanok');
+  assert.equal(arena.properties.k,'s');
+  assert.match(arena.properties.o,/utracił licencję/);
+  const jkh=active.find(f=>f.properties.n==='JKH GKS Jastrzębie');
+  assert.match(jkh.properties.s,/nieczynny/);
+  assert.match(jkh.properties.o,/Karwinie/);
+  assert.deepEqual(jkh.geometry.coordinates,[18.57714,49.94636]);
+  assert.equal(jkh.properties.it,'Lodowisko jastor.JPG');
+  const H={krok:(title,o)=>({title,async draw(){return {feats:[],html:o.t}}}),pt:(coordinates,properties)=>({geometry:{coordinates},properties})};
+  vm.runInNewContext(czytaj('opowiesci-piate.js'),{window:w,console});
+  const story=w.OPOWIESCI_PIATE({json:async f=>JSON.parse(czytaj(f)),esc:String},H).find(s=>s.id==='hokej');
+  return story.steps[0].draw().then(r=>{
+    assert.equal(r.feats.length,9);
+    assert.ok(r.feats.every(f=>!f.properties.t.includes('Sanok')));
+    assert.ok(r.feats.some(f=>f.properties.t.includes('Karwinie')));
+    assert.match(r.html,/zostało dziewięć/);
+  });
+});
+test('Toropol ma jeden punkt przy Barlickiego, Toyota Park i trzy tyskie tafle pozostają osobne',()=>{
+  const F=dane.hokej, tor=F.filter(f=>/Toropol/.test(f.properties.n));
+  assert.equal(tor.length,1);
+  assert.deepEqual(tor[0].geometry.coordinates,[17.91716,50.66583]);
+  assert.equal(tor[0].properties.it,'Toropol Opole.jpg');
+  assert.equal(tor[0].properties.ia,'Adaś17');
+  assert.equal(tor[0].properties.il,'CC BY-SA 3.0');
+  assert.ok(F.some(f=>f.properties.n==='Lodowisko w Toyota Park'));
+  assert.equal(F.filter(f=>f.properties.k==='o' && /Tychy/.test(f.properties.o)).length,3);
+  const layers=w.MIEJSCA.warstwy({legendRow:()=>'',note:String,link:(url,label)=>url+' '+label,esc:String});
+  const card=layers.find(l=>l.id==='hokej').card;
+  assert.match(card(tor[0].properties).body,/mosir\.opole\.pl/);
+  assert.match(card(F.find(f=>f.properties.n==='JKH GKS Jastrzębie').properties).body,/jkh\.pl\/\/terminarz/);
+  assert.match(card(F.find(f=>f.properties.n==='Lodowisko pod Żyrafą').properties).body,/mosir\.tychy\.pl\/193/);
+});

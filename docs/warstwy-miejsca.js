@@ -5,7 +5,7 @@ window.MIEJSCA = (() => {
   const K = {
     pilka: { 1: ["#c92a2a", "Ekstraklasa"], 2: ["#e8590c", "I liga"], 3: ["#f08c00", "II liga"], s: ["#74b816", "inny stadion"], x: ["#adb5bd", "nie istnieje"] },
     zuzel: { 1: ["#c92a2a", "Ekstraliga w sezonie 2027"], 2: ["#1971c2", "inny tor"], m: ["#f08c00", "miniżużel"], x: ["#adb5bd", "dawny tor"] },
-    hokej: { 1: ["#1971c2", "klub z ekstraligi 2026/27"], z: ["#c2255c", "pod gołym niebem, pełny hokejowy wymiar"], t: ["#7048e8", "tor do jazdy szybkiej"], a: ["#2b8a3e", "lodowe alejki"], o: ["#0ca678", "pod gołym niebem, sezonowe"], p: ["#f08c00", "plastik zamiast lodu"], s: ["#66b2e8", "inne lodowisko"], x: ["#adb5bd", "nie istnieje"] },
+    hokej: { 1: ["#1971c2", "aktywny klub ekstraligi 2026/27 (siedziba klubu)"], z: ["#c2255c", "pod gołym niebem, pełny hokejowy wymiar"], t: ["#7048e8", "tor do jazdy szybkiej"], a: ["#2b8a3e", "lodowe alejki"], o: ["#0ca678", "pod gołym niebem, sezonowe"], p: ["#f08c00", "plastik zamiast lodu"], s: ["#66b2e8", "inne lodowisko"], x: ["#adb5bd", "nie istnieje"] },
     imprezy: { r: ["#c2255c", "muzyka"], k: ["#7048e8", "kultura, film, sztuka"], n: ["#e67700", "nietypowe"] },
     hotele: { 5: ["#b08900", "hotel pięciogwiazdkowy"], n: ["#2b8a3e", "nietypowy nocleg"], m2: ["#a61e4d", "dwie gwiazdki Michelin"], m1: ["#e03131", "gwiazdka Michelin"], mh: ["#1971c2", "restauracja z historią"], mx: ["#adb5bd", "zamknięta"] },
     fabryki: { a: ["#1971c2", "samochody i baterie"], k: ["#0c8599", "pociągi i silniki"], c: ["#7048e8", "chemia, paliwa, opony"], s: ["#e8590c", "jedzenie i napoje"], d: ["#5c940d", "drewno, meble, papier"], g: ["#c2255c", "porcelana i szkło"], z: ["#495057", "zbrojeniówka"], e: ["#f08c00", "prąd i sprzęt domowy"], h: ["#a98467", "dawna fabryka"] },
@@ -31,8 +31,20 @@ window.MIEJSCA = (() => {
     const leg = (id, t) => () => legendRow(Object.values(K[id]).map(v => [v[0], v[1]])) + note(t);
     const zdj = p => { if (!p.it) return ""; const f = encodeURIComponent(String(p.it).replace(/ /g, "_"));
       return `<figure style="margin:2px 0 6px"><img class="zm-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/${f}?width=480" alt="${esc(p.n)}" loading="lazy" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:10px;background:#eceef2" onerror="this.closest('figure').remove()"><figcaption>${link("https://commons.wikimedia.org/wiki/File:" + f, `Fot. ${p.ia} · ${p.il}`)}</figcaption></figure>`; };
+    // Oficjalne informacje do sprawdzenia przed wizytą; nie utrwalamy godzin ślizgawek w danych.
+    const lodLink = {
+      "JKH GKS Jastrzębie": ["https://jkh.pl//terminarz", "Terminarz i miejsce meczu JKH"],
+      "Arena Sanok": ["https://polskihokej.eu/artykul/sts-sanok-sokol-stracil-licencje-klubowa-i-nie-zagra-juz-w-tym-sezonie-tauron-hokej-ligi", "Komunikat PZHL"],
+      "Toropol": ["https://mosir.opole.pl/obiekty/sztuczne-lodowisko-toropol/", "Plan ślizgawek MOSiR"],
+      "Lodowisko w Toyota Park": ["https://mosir.opole.pl/obiekty/lodowisko-sezonowe/", "Aktualne informacje MOSiR"],
+      "Lodowisko w Murckach": ["https://www.mosir.katowice.pl/lodowisko-murcki", "Godziny otwarcia MOSiR"],
+      "Lodowisko pod Żyrafą": ["https://mosir.tychy.pl/193", "Godziny otwarcia MOSiR"],
+      "Lodowisko w Paprocanach": ["https://mosir.tychy.pl/193", "Godziny otwarcia MOSiR"],
+      "Lodowisko przy ul. Brzozowej": ["https://mosir.tychy.pl/193", "Godziny otwarcia MOSiR"]
+    };
     const karta = (id, zr) => p => { const k = K[id][p.k] || ["#868e96", ""], w = p.w === 1 || p.w === "1" ? p.n : p.w;
       return { title: p.n, src: zr + (p.it ? "; zdjęcie: Wikimedia Commons" : ""), body: zdj(p) + `<p class="gs-st"><i style="background:${k[0]}"></i>${esc([k[1], TY[p.ty], p.l].filter(Boolean).join(", "))}</p>` + (p.s ? `<p>${esc(p.s)}</p>` : "") + (p.o ? `<p>${esc(p.o)}</p>` : "") +
+        (id === "hokej" && Object.hasOwn(lodLink, p.n) ? `<p>${link(...lodLink[p.n])}</p>` : "") +
         (w ? `<p>${link("https://pl.wikipedia.org/wiki/" + encodeURIComponent(String(w).replace(/ /g, "_")), "Więcej w Wikipedii")}</p>` : "") }; };
     const W = (id, box, label, desc, kw, icon, zr, uw, o) => ({ id, box, label, desc, kw, icon, url: `data/miejsca/${id}.geojson`, showGmina: true, layers: punkty(id), legend: leg(id, uw), card: karta(id, zr), ...o });
     const WK = "Wikipedia, Wikidata (CC0)";
@@ -43,7 +55,7 @@ window.MIEJSCA = (() => {
     return [
       W("pilka", "sportLayers", "Kluby i stadiony piłkarskie", "Ekstraklasa, I i II liga oraz setki mniejszych stadionów", "piłka nożna futbol stadion stadiony klub kluby ekstraklasa liga mecz boisko lech legia", ["soccer-ball", "#c92a2a"], WK, "Kluby z sezonu 2026/2027. Pozostałe stadiony: Wikipedia i Wikidata, pojemność podana tam, gdzie jest znana."),
       W("zuzel", "sportLayers", "Tory żużlowe", "Kluby, tory i miejsca, gdzie kiedyś się ścigano", "żużel speedway tor tory falubaz stal unia ekstraliga motocykle", ["motorcycle", "#1971c2"], WK, "Kolor czerwony: kluby, które pojadą w Ekstralidze w 2027 r. Źródło: Wikipedia."),
-      W("hokej", "sportLayers", "Hokej i lodowiska", "Kluby hokejowej ekstraligi i ponad 200 lodowisk: hale, tory, alejki i tafle pod gołym niebem", "hokej lodowisko lodowiska lód łyżwy hala lodowa krążek łyżwiarstwo panczeny tor lodowy alejka", ["snowflake", "#1971c2"], WK + ", © OpenStreetMap, BDOT10k (GUGiK)", "Kluby z sezonu 2026/2027. Część lodowisk działa tylko zimą, a niektóre nie co roku. Zanim pojedziesz, sprawdź godziny."),
+      W("hokej", "sportLayers", "Hokej i lodowiska", "Kluby hokejowej ekstraligi i ponad 200 lodowisk: hale, tory, alejki i tafle pod gołym niebem", "hokej lodowisko lodowiska lód łyżwy hala lodowa krążek łyżwiarstwo panczeny tor lodowy alejka", ["snowflake", "#1971c2"], WK + ", © OpenStreetMap, BDOT10k (GUGiK); PZHL, kluby i operatorzy lodowisk", "Dziewięć aktywnych klubów w sezonie 2026/27 (stan na 22.12.2026). JKH gra tymczasowo w Karwinie. Część lodowisk działa tylko zimą. Zanim pojedziesz, sprawdź aktualne godziny."),
       W("imprezy", "sportLayers", "Festiwale i wielkie imprezy", "Od Open'era po bitwę o krowę", "festiwal festiwale impreza koncert koncerty woodstock pol'and'rock open'er off tauron jarocin bitwa o krowę inscenizacja jarmark", ["ticket", "#c2255c"], "Wikipedia, strony organizatorów", "Punkt pokazuje miejsce ostatnich edycji. Przed wyjazdem sprawdź datę u organizatora."),
       W("hotele", "sportLayers", "Niezwykłe hotele i restauracje", "Pięć gwiazdek, noc w zamku lub kopalni i gwiazdki Michelin", "hotel hotele nocleg pięć gwiazdek luksus zamek pałac restauracja restauracje michelin gwiazdka jedzenie", ["star", "#b08900"], "Wikipedia; Przewodnik Michelin Polska 2026", "Hotele: wybór znanych miejsc, a nie pełna lista. Gwiazdki: Przewodnik Michelin z maja 2026 r."),
       W("fabryki", "workLayers", "Wielkie i ważne fabryki", "Samochody, czekolada, porcelana i legendy PRL", "fabryka fabryki zakład przemysł samochody produkcja fso fsm wedel lego stocznia maluch prl", ["factory", "#1971c2"], WK, "Wybór największych i najbardziej znanych zakładów, dzisiejszych i dawnych."),
