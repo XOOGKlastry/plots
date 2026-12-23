@@ -1,7 +1,7 @@
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
 const docs = path.join(__dirname, "..", "docs"), read = n => fs.readFileSync(path.join(docs, n), "utf8");
-const miny = ["neutral","curious","happy","wow","thinking","sad","blink","focus","delight","laugh","wink","skeptical","fear","angry","touched","embarrassed","impatient","sleepy","relieved","proud","look-left","look-right","look-up","look-down"];
-test("Strażnik czasu: jeden SVG, 24 miny, daty i zakresy bez HTML, czyszczenie", () => {
+const miny = ["neutral","curious","happy","wow","thinking","sad","blink","focus","delight","laugh","wink","skeptical","fear","angry","touched","embarrassed","impatient","sleepy","relieved","proud","look-left","look-right","look-up","look-down","ciekawy-ukos","badacz","zachwyt-spokojny","slucha","zaduma","nostalgia","eureka","zadowolony","rozbawiony","usmiech-dumny","determinacja","odleglosc","zmeczony","wiatr","spokoj","wspolczucie","czeka","patrzy-na-mape","look-up-left","look-up-right","look-down-left","look-down-right"];
+test("Strażnik czasu: jeden SVG, 46 min, daty i zakresy bez HTML, czyszczenie", () => {
   const boxy = [], styles = [], label = { setAttribute(k,v) { this[k] = v; } }, eyes = {}, window = {};
   const mk = tag => ({ tag, hidden: false, dataset: {}, setAttribute(k,v) { this[k] = v; }, querySelector(q) { return q === ".year" ? label : eyes; }, remove() { this.removed = true; }, getBoundingClientRect() { return { left:12, top:64, width:132, height:107 }; } });
   const doc = { createElement: mk, getElementById: () => styles[0], body:{append: b => boxy.push(b)}, head:{append: b => styles.push(b)} };
@@ -10,8 +10,11 @@ test("Strażnik czasu: jeden SVG, 24 miny, daty i zakresy bez HTML, czyszczenie"
   z.pokaz({rok:1944,mina:"sad"}); assert.equal(boxy.length,1); assert.equal(styles.length,1); assert.equal(label.textContent,"1944"); assert.equal(boxy[0].dataset.mina,"sad");
   const paths = new Set();
   for (const mina of miny) { z.pokaz({rok:1944,mina,konflikt:["wow","fear"].includes(mina)}); assert.equal(boxy[0].dataset.mina,mina); paths.add(eyes.innerHTML); }
-  assert.equal(paths.size,24); assert.equal(boxy.length,1);
+  assert.equal(paths.size,46); assert.equal(boxy.length,1);
   z.pokaz({rok:1440,punkt:[400,110]}); assert.equal(boxy[0].dataset.mina,"look-right");
+  for (const [punkt,mina] of [[[22,40],"look-up-left"],[[138,40],"look-up-right"],[[22,158],"look-down-left"],[[138,158],"look-down-right"],[[78,20],"look-up"],[[78,180],"look-down"]]) {
+    z.pokaz({rok:1440,punkt}); assert.equal(boxy[0].dataset.mina,mina);
+  }
   z.ruch(true); assert.equal(boxy[0].dataset.ruch,"1"); z.ruch(false); assert.equal(boxy[0].dataset.ruch,"0");
   z.pokaz({rok:"1265–1287",mina:"proud"}); assert.equal(label.textContent,"1265–1287"); assert.equal(label["font-size"],"17");
   z.pokaz({rok:"<img>",mina:"__proto__"}); assert.equal(boxy[0].hidden,true);
