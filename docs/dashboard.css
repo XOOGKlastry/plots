@@ -570,7 +570,7 @@ body.no-anim .gs-rv{opacity:1;transform:none;transition:none}body.no-anim .gs-he
    Bez przejść View Transitions i rozmyć nad mapą; mapa pod panelem jest ukryta, więc przeglądarka jej nie składa przy przewijaniu.
    Zamiast sześciu kolorowych kafli jedna karta: wartość, miejsca i rozkład wszystkich gmin. */
 body.dash-open #map{visibility:hidden}
-body.dash-open::before{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--ios-bg)}
+body.dash-open::before{backdrop-filter:none;-webkit-backdrop-filter:none;background:#f2f2f7}
 .dash .dash-title,.dash .dash-card,.dash .dash-tile,.dtbl tbody tr,.ch-track>i,.ch-hist rect{animation:none}
 .dtbl thead th{backdrop-filter:none;-webkit-backdrop-filter:none;background:#f9f9fb}
 .dash-body{gap:14px}

@@ -556,7 +556,7 @@
       if (rev !== contextRevision) return;
       const params = new URLSearchParams(location.search), qk = params.get("q"), initial = params.get("gmina") || (/^\d{7}$/.test(qk || "") ? qk : null) || app.store.get("gmina", null);
       if (pendingParcel) { const id = pendingParcel; pendingParcel = null; selected = data.gminy.find((g) => g.k === id) || null; drawCard(); }
-      else if (initial && data.gminy.some((g) => g.k === initial)) { selected = data.gminy.find((g) => g.k === initial); drawCard(); if (params.has("gmina")) app.showGmina(); }
+      else if (initial && data.gminy.some((g) => g.k === initial)) { selected = data.gminy.find((g) => g.k === initial); drawCard(); if (params.has("gmina")) { app.showGmina(); /* link do gminy pokazuje ją na mapie, chyba że adres ma własny widok */ if (!["lon", "tryb", "opowiesc", "stat"].some(x => params.has(x))) Promise.resolve(window.MunicipalBoundaries?.select(initial, true)).then(ok => { if (!ok && rev === contextRevision && Number.isFinite(selected?.lon)) app.framePoint(selected.lon, selected.lat, 11); }).catch(() => {}); } }
       else chooser();
       if(selected){await window.GusClient.seed(selected).catch(()=>{});drawCard();loadGus(selected,false).catch(()=>{});}
     } catch (error) { failure(error); }
