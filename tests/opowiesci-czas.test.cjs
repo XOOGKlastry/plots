@@ -9,15 +9,19 @@ test("Strażnik czasu: jeden SVG, 24 miny, daty i zakresy bez HTML, czyszczenie"
   const z = window.OPOWIESCI_CZAS({ project: p => ({ x: p[0], y: p[1] }) });
   z.pokaz({rok:1944,mina:"sad"}); assert.equal(boxy.length,1); assert.equal(styles.length,1); assert.equal(label.textContent,"1944"); assert.equal(boxy[0].dataset.mina,"sad");
   const paths = new Set();
-  for (const mina of miny) { z.pokaz({rok:1944,mina}); assert.equal(boxy[0].dataset.mina,mina); paths.add(eyes.innerHTML); }
+  for (const mina of miny) { z.pokaz({rok:1944,mina,konflikt:["wow","fear"].includes(mina)}); assert.equal(boxy[0].dataset.mina,mina); paths.add(eyes.innerHTML); }
   assert.equal(paths.size,24); assert.equal(boxy.length,1);
   z.pokaz({rok:1440,punkt:[400,110]}); assert.equal(boxy[0].dataset.mina,"look-right");
   z.ruch(true); assert.equal(boxy[0].dataset.ruch,"1"); z.ruch(false); assert.equal(boxy[0].dataset.ruch,"0");
-  z.pokaz({rok:"1265–1287",mina:"proud"}); assert.equal(label.textContent,"1265–1287"); assert.equal(label["font-size"],"15");
+  z.pokaz({rok:"1265–1287",mina:"proud"}); assert.equal(label.textContent,"1265–1287"); assert.equal(label["font-size"],"17");
   z.pokaz({rok:"<img>",mina:"__proto__"}); assert.equal(boxy[0].hidden,true);
   z.pokaz({rok:"Dziś",mina:"__proto__"}); assert.equal(boxy[0].hidden,false); assert.equal(boxy[0].dataset.mina,"neutral");
+  z.pokaz({rok:1840,mina:"wow"});assert.equal(boxy[0].dataset.mina,"curious","przyroda nie wywołuje szerokich oczu");
+  z.pokaz({rok:1840,mina:"fear",konflikt:false});assert.equal(boxy[0].dataset.mina,"sad");
+  z.pokaz({rok:1939,mina:"fear",konflikt:true});assert.equal(boxy[0].dataset.mina,"fear");
+  z.pokaz({rok:"Schemat",mina:"focus"});assert.equal(label.textContent,"Schemat");
   z.stop(); assert.equal(boxy[0].removed,true); z.pokaz({rok:1944}); assert.equal(boxy.length,2); assert.equal(styles.length,1);
-  assert.match(styles[0].textContent,/pointer-events:none/); assert.match(styles[0].textContent,/prefers-reduced-motion/); assert.match(styles[0].textContent,/no-anim/);
+  assert.match(styles[0].textContent,/pointer-events:none/);assert.match(styles[0].textContent,/width:112px/);assert.match(styles[0].textContent,/width:100px/);assert.match(styles[0].textContent,/width:82px/); assert.match(styles[0].textContent,/prefers-reduced-motion/); assert.match(styles[0].textContent,/no-anim/);
 });
 const w = {}, seria = () => (title,k)=>({title,k});
 vm.runInNewContext(read("opowiesci-dwunaste.js"), {window:w});
@@ -45,7 +49,7 @@ test("historyczne mapy: dokładne lata źródeł, podpis, pauza, pętla i sprzą
   for(const x of f.ticks)assert.ok(x.caption.includes(String(x.d.rok)),x.caption);
   f.advance(1600);assert.equal(f.clock().active.rok,1914);
   f.sym.stop();assert.equal(f.clock().active,null);
-  f.sym.start({...D,szczeg:0},k,[f.host]);assert.equal(f.clock().active,null,"tylko szczegółowe");
+  f.sym.start({...D,szczeg:0},k,[f.host]);assert.equal(f.clock().active.rok,1914,"także w zwykłych opowieściach");
 });
 test("rozwój miasta: ten sam rok co podpis, smutek przy pożarze; wyłączenie ruchu zatrzymuje na końcu",async()=>{
   const k=step("Miasto, które płonęło"), f=fixture();f.sym.start(D,k,[f.host]);await new Promise(r=>setImmediate(r));assert.equal(f.clock().active.rok,1286);
@@ -71,14 +75,15 @@ test("jawne daty odpowiadają datowanym zdjęciom, mapom i przystankom",()=>{
   const loader=read("side-modules.js");assert.ok(loader.indexOf("opowiesci-czas.js?v=")<loader.indexOf("opowiesci-symulacje.js?v="));
 });
 
-test("Pożary to osobne sceny: 4,8 s jednego roku, rozbłysk, płomienie, dym, kolor i zniszczenia rzeczywistych modeli",async()=>{
+test("Pożary to osobne sceny: 4,8 s, efekty, strach tylko w roku konfliktu",async()=>{
   const k=step("Miasto, które płonęło"), f=fixture();f.sym.start(D,k,[f.host]);await new Promise(r=>setImmediate(r));
   f.advance(65000);
   for (const rok of k.k.sym.pozary) {
     const scena=f.ticks.filter(x=>x.d.rok===rok);
     // Odstęp fixture 40 ms, minimum 4,6 s; rok nie przesuwa się w trakcie efektu.
     assert.ok(scena.length>=115,`Za krótki pożar ${rok}: ${scena.length}`);
-    assert.ok(scena.filter(x=>x.d.mina==="fear").length>=25,rok);
+    if (rok === 1939) { assert.ok(scena.filter(x=>x.d.mina==="fear"&&x.d.konflikt===true).length>=25,rok); }
+    else { assert.ok(scena.filter(x=>x.d.mina==="focus").length>=25,rok);assert.ok(scena.every(x=>x.d.mina!=="fear"&&x.d.mina!=="wow"&&!x.d.konflikt),rok); }
     assert.ok(scena.filter(x=>x.d.mina==="sad").length>=80,rok);
     assert.ok(scena.some(x=>x.effects.flash===1),rok);
     assert.ok(scena.some(x=>x.effects.fire>0 && x.colored>0),rok);
@@ -100,4 +105,23 @@ test("Pauza działa podczas pożaru; po ponownym uruchomieniu scena nie przeskak
   f.sym.klik();const n=f.ticks.length;f.advance(5000);assert.equal(f.ticks.length,n);assert.equal(f.clock().active.rok,1508);
   f.sym.klik();f.advance(250);assert.equal(f.clock().active.rok,1508);
   f.sym.stop();
+});
+
+test("Jawne daty obejmują ponad 150 kroków, a groźna mina tylko jawne walki",()=>{
+  const window={};vm.runInNewContext(read("opowiesci-czas.js"),{window});
+  const lookup=window.OPOWIESCI_CZAS_KROK, seen=new Set(), conflicts=new Set();
+  for(const name of fs.readdirSync(docs).filter(f=>/^opowiesci-.*\.js$/.test(f)&&f!=="opowiesci-czas.js")){
+    for(const l of read(name).split("\n")){
+      const m=l.match(/\b[A-Z][A-Za-z0-9]*\("([^"]+)",\s*\{/), t=l.match(/\bt: "([^"]+)"/);
+      if(!m||!t)continue;
+      const d=lookup({}, {title:m[1],k:{t:t[1]}});
+      if(!d)continue;
+      seen.add(m[1]);if(d.rok!=="Dziś"&&!/^[IVX]+ w\.$/.test(d.rok))assert.ok(String(d.rok).split("–").every(rok=>t[1].match(new RegExp("(^|\\D)"+rok+"(?!\\d)"))),m[1]);
+      if(d.mina==="fear"||d.mina==="wow"){assert.equal(d.konflikt,true,m[1]);assert.match(t[1],/obleg|bitw|walcz|powstań|rozgrom|pobili/i,m[1]);conflicts.add(m[1]);}
+      else assert.equal(d.konflikt,false,m[1]);
+      assert.equal(lookup({}, {title:m[1],k:{t:"Opis bez daty"}}),undefined,m[1]);
+    }
+  }
+  assert.ok(seen.size>=165,seen.size);assert.equal(conflicts.size,6);
+  assert.equal(lookup({}, {title:"Rzeka, która wybrała sobie wyjście",k:{t:"Zimą 1840 r. powstała Wisła Śmiała."}}).mina,"curious");
 });

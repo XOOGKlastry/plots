@@ -1,4 +1,4 @@
-/* Strażnik czasu (01A): SVG Polandballa, 24 miny/kierunki. Jedno źródło czasu: odtwarzacz symulacji.
+/* Strażnik czasu (01A): SVG Polandballa, 24 miny/kierunki. Źródło czasu: odtwarzacz symulacji albo jawna data opisu.
    Żadnego losowania emocji ani osobnego zegara. Metadane historii wybierają minę; spojrzenie może śledzić punkt. */
 (function () {
   "use strict";
@@ -30,17 +30,207 @@
   "look-down": "<ellipse cx=\"66.5\" cy=\"46.6\" rx=\"9.3\" ry=\"12.6\" fill=\"#fff\" stroke=\"#2B1D0E\" stroke-width=\"2.9\"/><ellipse cx=\"66.9\" cy=\"50.300000000000004\" rx=\"4.7\" ry=\"6.9\" fill=\"#1D140A\"/><circle cx=\"65.30000000000001\" cy=\"47.50000000000001\" r=\"1.8\" fill=\"#fff\"/><ellipse cx=\"95\" cy=\"42.7\" rx=\"9.3\" ry=\"12.6\" fill=\"#fff\" stroke=\"#2B1D0E\" stroke-width=\"2.9\"/><ellipse cx=\"95.4\" cy=\"46.400000000000006\" rx=\"4.7\" ry=\"6.9\" fill=\"#1D140A\"/><circle cx=\"93.80000000000001\" cy=\"43.60000000000001\" r=\"1.8\" fill=\"#fff\"/>"
 };
   const styl = `
-.op-czas{position:fixed;z-index:45;left:calc(var(--op-w,460px) + 32px);top:calc(12px + env(safe-area-inset-top,0px));width:148px;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(43,29,14,.18));user-select:none;line-height:0}
+.op-czas{position:fixed;z-index:45;left:calc(var(--op-w,460px) + 32px);top:calc(12px + env(safe-area-inset-top,0px));width:112px;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(43,29,14,.18));user-select:none;line-height:0}
 .op-czas svg{display:block;width:100%;height:auto;overflow:visible}
 .op-czas[hidden],body:not(.op-open) .op-czas{display:none!important}
 .op-czas[data-ruch="1"][data-mrug="1"] .eyes{transform-box:fill-box;transform-origin:center;animation:op-czas-mrug 6s ease infinite}
 @keyframes op-czas-mrug{0%,91%,95%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
-@media(max-width:760px){.op-czas{left:max(12px,env(safe-area-inset-left,0px));top:calc(64px + env(safe-area-inset-top,0px));width:132px}body:has(.op-card[data-w="duza"]) .op-czas{display:none!important}}
-@media(max-width:760px) and (max-height:440px){.op-czas{width:102px}}
+@media(max-width:760px){.op-czas{left:max(12px,env(safe-area-inset-left,0px));top:calc(64px + env(safe-area-inset-top,0px));width:100px}body:has(.op-card[data-w="duza"]) .op-czas{left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));width:82px}}
+@media(max-width:360px){body:has(.op-card[data-w="duza"]) .op-czas{width:68px}}
+@media(max-width:760px) and (max-height:440px){.op-czas{width:80px}}
 body.no-anim .op-czas .eyes{animation:none!important}
 @media(prefers-reduced-motion:reduce){.op-czas .eyes{animation:none!important}}
 `;
-  const znanyRok = r => Number.isInteger(r) && r >= 1 && r <= 9999 ? String(r) : typeof r === "string" && /^(Dziś|[0-9]{1,4}–[0-9]{1,4}|[0-9]{1,4} \/ dziś)$/.test(r) ? r : "";
+  /* Jawne daty redakcyjne z opisów kroków. Nie wyciągamy przypadkowych cyfr ze zdjęć, statystyk ani legend. */
+  const DATY = new Map([
+    ["Miasto, które narysowano",[1580,"focus"]],
+    ["Miasto w lesie",[1925,"curious"]],
+    ["Miasto dla huty",[1949,"focus"]],
+    ["Osiedla od A do Z",[1951,"proud"]],
+    ["Jedno miasto, dwa państwa",[1920,"thinking"]],
+    ["Przedmieście, które stało się miastem",[1945,"thinking"]],
+    ["Starówka, której nie ma",[1945,"sad"]],
+    ["Jezioro w kranie",[1956,"curious"]],
+    ["Kaskada z jednym stopniem",[1970,"thinking"]],
+    ["Rzeka, która wybrała sobie wyjście",[1840,"curious"]],
+    ["Ujście wykopane łopatami",[1895,"focus"]],
+    ["Lew w wozie cyrkowym",[1865,"curious"]],
+    ["Afryka pod wodą",[2014,"curious"]],
+    ["Prezent dla kręglarza",[1871,"happy"]],
+    ["Zoo założone w szkole",[1918,"happy"]],
+    ["Bez krat i fosy",[1996,"curious"]],
+    ["Woda w zoo",[1997,"sad"]],
+    ["Dzwon, na który czekał król",[1521,"proud"]],
+    ["Rodzina, która odlewa dzwony",[1808,"focus"]],
+    ["Dzwonnica, która się przewraca",[1598,"thinking"]],
+    ["Garnek w kropki",[1844,"proud"]],
+    ["Kwiaty z Włocławka",[1873,"curious"]],
+    ["Muzyka drewnianych klocków",[1899,"focus"]],
+    ["Pawilon z wikliny",[2005,"proud"]],
+    ["Król, który uciekł z pracy",[1574,"thinking"]],
+    ["Władca w chłopskiej sukmanie",[1734,"fear",true]],
+    ["Światło z ropy",[1853,"focus"]],
+    ["Tlen w szklance",[1883,"curious"]],
+    ["Wózek z fabryki samolotów",[1971,"thinking"]],
+    ["Niedziela Palmowa: pucheroki",[1780,"curious"]],
+    ["Palma wyższa niż blok",[1958,"happy"]],
+    ["Boże Ciało: dywan przez całą wieś",[2021,"proud"]],
+    ["Kocioł czarownic",[1973,"proud"]],
+    ["Stadion z gruzów Warszawy",[1955,"focus"]],
+    ["Cztery miasta na EURO",[2012,"happy"]],
+    ["Wieś, która grała z najlepszymi",[2015,"proud"]],
+    ["Pierwszy mistrz świata",[1973,"proud"]],
+    ["Pierwszy sztuczny lód",[1930,"curious"]],
+    ["Mistrzostwa pod gołym niebem",[1931,"curious"]],
+    ["Cud w Spodku",[1976,"happy"]],
+    ["Poczta z nieba",[1918,"focus"]],
+    ["Szybowce i góry",[1929,"curious"]],
+    ["Tu powstają samoloty",[1920,"focus"]],
+    ["Fabryki z lasu",[1936,"focus"]],
+    ["Marzenie na czterech kołach",[1973,"happy"]],
+    ["Słodka mapa",[1851,"curious"]],
+    ["Miedź spod Lubina",[1957,"focus"]],
+    ["Noc, w której podniesiono szlabany",[2007,"relieved"]],
+    ["Hotel pianisty i premiera",[1901,"curious"]],
+    ["Grand Hotel przy molo",[1927,"curious"]],
+    ["Woodstock, który wędruje",[1995,"happy"]],
+    ["Lotnisko pełne muzyki",[2002,"happy"]],
+    ["Miasto narysowane na nowo",[1950,"focus"]],
+    ["Najpierw było piwo",[1629,"curious"]],
+    ["Dwoje architektów, jedno miasto",[1951,"focus"]],
+    ["Autobus na szelkach",[1982,"curious"]],
+    ["Maluch z Tychów",[1975,"proud"]],
+    ["Miasto z 41 kawałków",[2018,"thinking"]],
+    ["Jeden rower na czterdzieści gmin",[2024,"happy"]],
+    ["Najpierw spróbował Kraków",[2008,"focus"]],
+    ["Wrocław jeździ cały rok",[2011,"happy"]],
+    ["Veturilo znaczy pojazd",[2012,"curious"]],
+    ["Opera w lesie",[1909,"curious"]],
+    ["Góra lodowa w Szczecinie",[2014,"proud"]],
+    ["Chopin w uzdrowisku",[1826,"curious"]],
+    ["Dotknij i sprawdź",[2010,"curious"]],
+    ["Gwiazdy nad Śląskiem",[1955,"curious"]],
+    ["Złotoryja była pierwsza",[1211,"curious"]],
+    ["Kraków zaczyna od nowa",[1257,"focus"]],
+    ["Córki też dziedziczą",[1233,"thinking"]],
+    ["Straszydło na spacerze",[2021,"happy"]],
+    ["Pomocnicy boga wina",[2010,"happy"]],
+    ["Radia z mosiądzu",[2018,"curious"]],
+    ["Cukier z buraka",[1801,"thinking"]],
+    ["Wafel dla Islandii",[1955,"curious"]],
+    ["Kawa bez kawy",[1818,"curious"]],
+    ["Ostatnia taka krowa",[1627,"sad"]],
+    ["Kot sławniejszy od zamku",[2023,"happy"]],
+    ["Zegar, który wie wszystko",[1464,"focus"]],
+    ["Zawsze o 11.15",["1939–1974","touched"]],
+    ["Królewskie polowania",[1918,"thinking"]],
+    ["Ślązacy w Bieszczadach",[1963,"happy"]],
+    ["Kopuła nad Katowicami",["1900–1939","neutral"]],
+    ["Pomnik za straganami",[1990,"touched"]],
+    ["Sierpniowy ogień",[2026,"sad"]],
+    ["Dwie wieże w Bytomiu",[1938,"sad"]],
+    ["Szachownica pod ziemią",[2023,"thinking"]],
+    ["Forteca nad Odrą",[1866,"focus"]],
+    ["Zamek wodny",[1909,"curious"]],
+    ["Spacer pod wodą",[1934,"curious"]],
+    ["Kielich bez wody",[1996,"happy"]],
+    ["Książę sprzedaje Oświęcim",[1454,"thinking"]],
+    ["Gmach jak twierdza",[1929,"curious"]],
+    ["Piramidy w Beskidach",[1967,"curious"]],
+    ["Mapa do góry nogami",[1561,"thinking"]],
+    ["Tajna mapa króla",[1746,"focus"]],
+    ["Tama z dębami",[1736,"curious"]],
+    ["Góra, która ruszyła",[1967,"thinking"]],
+    ["Czekolada między hutami",[1922,"happy"]],
+    ["Statkiem z Gliwic",[1939,"curious"]],
+    ["Największy kapelusz",[2006,"happy"]],
+    ["Bitwa o świętą górę",[1921,"fear",true]],
+    ["Król, który uciekł z bitwy",[1741,"fear",true]],
+    ["Grudzień pod Lutynią",[1757,"fear",true]],
+    ["Klęska pod Kunowicami",[1759,"fear",true]],
+    ["Pożar w dniu otwarcia",[1895,"sad"]],
+    ["Telewizor z Bytkowa",[1957,"curious"]],
+    ["Kolęda jak polonez",[1792,"curious"]],
+    ["Królowie na ulicach",[2009,"happy"]],
+    ["Most bez nitów",[1929,"focus"]],
+    ["Kamienne łuki dla pociągu",[1846,"proud"]],
+    ["Jadwiga, król Polski",[1384,"curious"]],
+    ["Pierwszy supersam",[1962,"curious"]],
+    ["Pociąg do pracy",[1927,"focus"]],
+    ["Obwarzanek starszy niż Ameryka",[1394,"curious"]],
+    ["Pierniki z Torunia",[1380,"curious"]],
+    ["Pierwsi na świecie w obronie kozicy",[1868,"proud"]],
+    ["Pierwsza kopalnia ropy na świecie",[1854,"focus"]],
+    ["Miejscowość, która zaczęła się zapadać",[1977,"sad"]],
+    ["Pierwszy na świecie bez nitów",[1929,"focus"]],
+    ["Ucho na gwiazdy",[1992,"curious"]],
+    ["Dwóch Polaków w kosmosie",[2025,"proud"]],
+    ["Szmaragd w miejscu kopalni",[1925,"thinking"]],
+    ["Miasto z rybackiej wioski",[1926,"proud"]],
+    ["Węgiel jedzie nad morze",[1933,"focus"]],
+    ["Stalowa wola narodu",[1937,"focus"]],
+    ["Luxtorpedą do Zakopanego",[1936,"curious"]],
+    ["Na szczyt w 227 dni",[1936,"focus"]],
+    ["Wyższy niż w Rio",[2010,"curious"]],
+    ["Powódź tysiąclecia",[1997,"sad"]],
+    ["Zbiornik, który czekał na falę",[2024,"relieved"]],
+    ["Największy pożar lasu",[1992,"sad"]],
+    ["Noc, w której położył się las",[2017,"sad"]],
+    ["Gorące źródło na równinie",[2008,"curious"]],
+    ["Pół kilometra w morze",[1827,"curious"]],
+    ["Miasteczko aniołów",[1869,"sad"]],
+    ["Elektrownia jak katedra",[1920,"focus"]],
+    ["Miasto, którego nie było na mapie",[1992,"thinking"]],
+    ["Zamek na 55 koni",[1565,"curious"]],
+    ["Spakuj wóz na wojnę",[1521,"focus"]],
+    ["Rynek ma cztery rogi",[1565,"curious"]],
+    ["Radio za worek kaszy",[1959,"happy"]],
+    ["Profesor od ziemi",[1852,"curious"]],
+    ["Tajemnica pałacowych płytek",[1910,"focus"]],
+    ["Kamień z kosmosu",[2018,"curious"]],
+    ["Fortepian i patyki",[1927,"curious"]],
+    ["Wieś z kłopotliwą nazwą",[1382,"thinking"]],
+    ["Gęsi w butach ze smoły",[1914,"curious"]],
+    ["Dwanaście lat ciszy",[2012,"sad"]],
+    ["Przystanek zabrał nazwę",[2024,"thinking"]],
+    ["Strzelce i szarża",[1863,"fear",true]],
+    ["Gabinet Iluzji",[1899,"curious"]],
+    ["Ukłon z ekranu",[1903,"happy"]],
+    ["Najstarsze w Królestwie",[1909,"proud"]],
+    ["Dworzec, hotel i pustka",[1879,"focus"]],
+    ["Pociąg dla uczniów",[1894,"happy"]],
+    ["Osiemnaście głosów",[1902,"thinking"]]
+  ]);
+  /* Opisy bez konkretnego roku mogą mieć jawny kontekst teraźniejszy lub udokumentowane stulecie. */
+  const KONTEKST = new Map([
+    ["Kraj pełen wysp",["Dziś","Świnoujście leży na","curious"]],
+    ["Największa polska wyspa",["Dziś","jest największą wyspą w Polsce","curious"]],
+    ["Wyspa na dwa kraje",["Dziś","Większość Uznamu należy do Niemiec","thinking"]],
+    ["Dwa potoki pod Baranią Górą",["Dziś","zaczyna się od dwóch górskich potoków","curious"]],
+    ["Miasto na siedmiu wzgórzach",["Dziś","Sandomierz stoi wysoko nad rzeką","curious"]],
+    ["Dziki brzeg w środku stolicy",["Dziś","Lewy brzeg Wisły w Warszawie","curious"]],
+    ["Tu kończy się Wisła",["Dziś","Rzeka przynosi piasek","thinking"]],
+    ["Gdzie je zobaczyć",["Dziś","W Jankowicach jest rezerwat Żubrowisko","happy"]],
+    ["Królowa wiatru",["Dziś","Na Śnieżce silny wiatr wieje","curious"]],
+    ["Zegar z jednym palcem",["XV w.","Pochodzi z XV wieku","thinking"]],
+    ["Klasztor na skale",["XI w.","Benedyktyni przyszli tu w XI w.","curious"]]
+  ]);
+  const znanyRok = r => Number.isInteger(r) && r >= 1 && r <= 9999 ? String(r) : typeof r === "string" && /^(Dziś|Schemat|[IVX]{1,6} w\.|[0-9]{1,4}–[0-9]{1,4}|[0-9]{1,4} \/ dziś)$/.test(r) ? r : "";
+  /* Oczy szeroko otwarte i przestraszone są zastrzeżone dla jawnie oznaczonego konfliktu zbrojnego.
+     Brak oznaczenia nigdy nie jest zgodą na taką minę (także w przyszłych symulacjach). */
+  function minaCzasu(d) {
+    if (d?.konflikt !== true) { if (d?.mina === "fear") return "sad"; if (d?.mina === "wow") return "curious"; }
+    return d?.mina;
+  }
+  window.OPOWIESCI_CZAS_KROK = (st, step) => {
+    const q = DATY.get(step?.title), tekst = step?.k?.t, k = KONTEKST.get(step?.title);
+    if (typeof tekst !== "string") return;
+    if (!q && k && tekst.includes(k[1])) return { rok: k[0], mina: k[2], konflikt: false };
+    // Jeżeli redaktor zmienił datę lub usunął ją z opisu, nie pokazuj starej.
+    if (!q || !String(q[0]).split("–").every(rok => new RegExp("(^|\\D)" + rok + "(?!\\d)").test(tekst))) return;
+    const d = { rok: q[0], mina: q[1], konflikt: q[2] === true };
+    return { ...d, mina: minaCzasu(d) };
+  };
   window.OPOWIESCI_CZAS = function (map) {
     let box, etykieta, oczy, ostatniaMina = "", ostatniRok = "", gra = false;
     function utworz() {
@@ -64,14 +254,14 @@ body.no-anim .op-czas .eyes{animation:none!important}
       if (!rok) { if (box) box.hidden = true; return; }
       if (!box) utworz();
       box.hidden = false; box.dataset.ruch = gra ? "1" : "0";
-      const m = d?.punkt && (!d.mina || d.mina === "curious") ? spojrzenie(d.punkt) : d?.mina;
+      const m0 = minaCzasu(d), m = d?.punkt && (!m0 || m0 === "curious") ? spojrzenie(d.punkt) : m0;
       const mina = Object.hasOwn(OCZY, m) ? m : "neutral";
       if (mina !== ostatniaMina) {
         oczy.innerHTML = OCZY[mina]; ostatniaMina = mina;
         box.dataset.mina = mina; box.dataset.mrug = /^(neutral|curious|look-)/.test(mina) ? "1" : "0";
       }
       if (rok !== ostatniRok) {
-        etykieta.textContent = rok; etykieta.setAttribute("font-size", rok.length > 7 ? "15" : rok.length > 4 ? "19" : "23.5");
+        etykieta.textContent = rok; etykieta.setAttribute("font-size", rok.length > 7 ? "17" : rok.length > 4 ? "21" : "26");
         box.setAttribute("aria-label", rok === "Dziś" ? "Czas opowieści: dziś" : "Czas opowieści: " + rok); ostatniRok = rok;
       }
     }

@@ -10,7 +10,8 @@ function fixture(reduced=false) {
   const css=()=>({add(){},remove(){},toggle(){}});
   const host={isConnected:true,classList:css(),insertAdjacentHTML(_,s){markup.push(s);if(s.includes("data-odnoga"))odnogi=[0,1].map(i=>({setAttribute(k,v){attrs["odnoga"+i]=v}}));if(s.includes("data-etap"))groups=[...s.matchAll(/data-etap="(\d+)"/g)].map(m=>({dataset:{etap:m[1]},classList:{toggle(_,v){this.active=v}}}));},
     querySelector:q=>q===".op-sy"?b:q==="[data-wyspa]"&&odnogi.length?wyspa:q==="[data-prad]"&&markup.some(x=>x.includes("data-prad"))?{setAttribute(k,v){attrs[k]=v}}:null,querySelectorAll:q=>q==="[data-odnoga]"?odnogi:groups};
-  const W={OPOWIESCI_CZAS:()=>({pokaz(d){history.push({d,text:output.innerHTML,features:sources.get("op-s")?.data?.features||[],groups:groups.map(g=>g.classList.active)})},ruch(x){playing=x},stop(){playing=false}})};
+  const meta={};vm.runInNewContext(read("opowiesci-czas.js"),{window:meta});
+  const W={OPOWIESCI_CZAS_KROK:meta.OPOWIESCI_CZAS_KROK,OPOWIESCI_CZAS:()=>({pokaz(d){history.push({d,text:output.innerHTML,features:sources.get("op-s")?.data?.features||[],groups:groups.map(g=>g.classList.active)})},ruch(x){playing=x},stop(){playing=false}})};
   const map={getSource:k=>sources.get(k),getLayer:k=>layers.get(k),addLayer:l=>layers.set(l.id,l),addSource:(k,o)=>sources.set(k,{...o,setData(d){this.data=d}}),removeLayer:k=>layers.delete(k),removeSource:k=>sources.delete(k),hasImage:()=>true};
   vm.runInNewContext(read("opowiesci-symulacje.js"),{window:W,document:{createElement:()=>({}),head:{append(){}}},requestAnimationFrame:f=>(frames.set(++id,f),id),cancelAnimationFrame:i=>frames.delete(i),setTimeout:f=>{f();return 1},clearTimeout(){}});
   const sym=W.OPOWIESCI_SYM({map,ic:()=>"<svg/>",esc:String,bezRuchu:()=>reduced});
@@ -40,7 +41,7 @@ test("Liczebność żubrów to dwa stany: 74 i 3, z osobnymi latami i minimum 3 
 test("Zegar Warszawy: 12:00 i 12:24 jako przykład, rok 1915 i oddzielny postój przy decyzji",()=>{
   const k=step("zegary","Warszawa miała swój czas"),f=fixture();f.sym.start(story("zegary"),k,[f.host]);f.advance(10500);
   assert.match(f.markup[0],/>12:00<\/text>/);assert.match(f.markup[0],/>12:24<\/text>/);assert.match(f.markup[0],/rotate\(144 273 56\)/);
-  assert.ok(f.history.filter(x=>x.d.mina==="wow"&&x.d.rok===1915).length>=90);
+  assert.ok(f.history.filter(x=>x.d.mina==="focus"&&x.d.rok===1915).length>=90);
   assert.match(f.output.innerHTML,/5 sierpnia 1915/);assert.match(k.k.sym.u,/Przykładowe godziny/);
   f.sym.stop();
 });
@@ -48,7 +49,7 @@ test("Wieża ciśnień: powolny przepływ, bez fikcyjnej daty, bez ruchu pełen 
   const k=step("wiezewody","Woda, która chce w dół"),f=fixture(true);f.sym.start(story("wiezewody"),k,[f.host]);
   assert.match(f.markup[0],/zbiornik/);assert.match(f.markup[0],/kran/);
   assert.match(f.markup[0],/Schemat zasady działania/);assert.equal(f.attrs["stroke-dashoffset"],"0");
-  assert.deepEqual(f.groups().map(x=>x.classList.active),[true,true,true]);assert.equal(f.history.length,0);assert.equal(f.pending(),0);assert.equal(f.sources.size,0,"schemat w karcie nie dodaje warstw MapLibre");assert.match(f.output.innerHTML,/kranu położonego niżej/);
+  assert.deepEqual(f.groups().map(x=>x.classList.active),[true,true,true]);assert.equal(f.history.at(-1).d.rok,"Schemat");assert.equal(f.pending(),0);assert.equal(f.sources.size,0,"schemat w karcie nie dodaje warstw MapLibre");assert.match(f.output.innerHTML,/kranu położonego niżej/);
   f.sym.stop();
 });
 test("Zmniejszony ruch: kierunki i podpis końcowy są dostępne od razu; wersje loadera aktualne",()=>{
@@ -59,7 +60,14 @@ test("Zmniejszony ruch: kierunki i podpis końcowy są dostępne od razu; wersje
 
 test("Sobieszewo: najpierw jedno nowe ujście, dopiero 1895 druga odnoga i wyspa",()=>{
   const k=step("wyspy","Jak półwysep stał się wyspą"),f=fixture();f.sym.start(story("wyspy"),k,[f.host]);f.advance(4300);
-  assert.equal(f.wyspa.textContent,"Półwysep");assert.equal(f.attrs.odnoga0,"0");assert.equal(f.attrs.odnoga1,"1");assert.ok(f.history.every(x=>x.d.rok===1840));
+  assert.equal(f.wyspa.textContent,"Półwysep");assert.equal(f.attrs.odnoga0,"0");assert.equal(f.attrs.odnoga1,"1");assert.ok(f.history.every(x=>x.d.rok===1840&&x.d.mina==="curious"&&!x.d.konflikt));
   f.advance(5300);assert.equal(f.wyspa.textContent,"Wyspa Sobieszewska");assert.equal(f.attrs.odnoga1,"0");assert.match(f.output.innerHTML,/31 marca 1895/);assert.match(k.k.sym.u,/nie dokładny przebieg/);
+  f.sym.stop();
+});
+
+test("Strażnik w zwykłym kroku: konkretna data, nie udaje ruchu i nie dodaje warstw",()=>{
+  const k=step("wiezewody","Kielich bez wody"),f=fixture();f.sym.start(story("wiezewody"),k,[]);
+  assert.equal(f.history.at(-1).d.rok,1996);assert.equal(f.history.at(-1).d.mina,"happy");assert.equal(f.pending(),0);assert.equal(f.sources.size,0);
+  const n=f.history.length;f.sym.start(story("wiezewody"),{title:"Nieznany krok",k:{t:"Wieża stoi od dawna."}},[]);assert.equal(f.history.length,n);
   f.sym.stop();
 });

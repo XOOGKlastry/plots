@@ -84,9 +84,9 @@ window.OPOWIESCI_SYM = function (ctx) {
     return { czas: ms, stan };
   }
   /* ---------- odtwarzacz: animacja gra w pętli, kliknięcie obrazu, podpisu albo mapy zatrzymuje ją i puszcza dalej ---------- */
-  const metaCzas = (q) => q && (Array.isArray(q) ? { rok: q[0], mina: q[1] } : { rok: q });
-  const etapCzas = (s, t) => { const q = [...(s.datyEtapow || [])].reverse().find(x => t >= x[0]); return q && { rok: q[1], mina: q[2] }; };
-  const maCzas = q => q.typ === "miasto" || q.typ === "przeplyw" || q.sceny?.some(e => e[1]) || [q.datyEtapow, q.datyMap, q.datyKadrow, q.datyPrzystankow].some(Array.isArray);
+  const metaCzas = (q) => q && (Array.isArray(q) ? { rok: q[0], mina: q[1], konflikt: q[2] === true } : { rok: q });
+  const etapCzas = (s, t) => { const q = [...(s.datyEtapow || [])].reverse().find(x => t >= x[0]); return q && { rok: q[1], mina: q[2], konflikt: q[3] === true }; };
+  const maCzas = q => q.typ === "miasto" || q.typ === "przeplyw" || q.typ === "schemat" || [q.datyEtapow, q.datyMap, q.datyKadrow, q.datyPrzystankow].some(Array.isArray);
   function odtwarzacz(host, s, klucz, czas, rysuj, opis, stoj, daneCzasu) {
     const myNr = nr, czasTu = s.straznik ? straznik : null;
     const aktualny = () => myNr === nr && host.isConnected;
@@ -175,7 +175,7 @@ window.OPOWIESCI_SYM = function (ctx) {
     };
     odtwarzacz(host, { spokojna: true, postoj: 3800, ...s }, klucz, plan.czas, obraz,
       t => `<span>${esc(s.sceny[plan.stan(t).i][3])}</span>`, undefined,
-      t => { const q = s.sceny[plan.stan(t).i]; return q[1] ? { rok: q[1], mina: q[2] } : undefined; });
+      t => { const q = s.sceny[plan.stan(t).i]; return { rok: q[1] || "Schemat", mina: q[2], konflikt: q[4] === true }; });
   }
   /* ---------- symulacje na mapie ---------- */
   /* Gładka droga przez punkty (Catmull-Rom). Punkt bez nazwy tylko wygina trasę. */
@@ -285,8 +285,9 @@ window.OPOWIESCI_SYM = function (ctx) {
       const opis = t => { const e = plan.stan(t), q = Y[e.i], etap = e.tryb === "pozar" ? e.q < .20 ? "Rozbłysk" : e.q < .70 ? "Płomienie i dym" : "Zgliszcza" : "";
         return `<span><b>${e.rok}</b> ${q[2]}${etap ? '<br><span class="op-sy-ogien">' + etap + '</span>' : ""}</span>`; };
       odtwarzacz(host, s, klucz, plan.czas, obraz, opis, undefined, t => {
-        const e = plan.stan(t), mina = e.tryb === "pozar" ? (e.q < .24 ? "fear" : "sad") : e.tryb === "postoj" ? (s.minY || {})[Y[e.i][0]] || "neutral" : (s.minY || {})[Y[e.i][0]] === "focus" ? "focus" : "neutral";
-        return { rok: e.rok, mina };
+        const e = plan.stan(t), konflikt = e.tryb === "pozar" && (s.konflikty || []).includes(e.rok);
+        const mina = e.tryb === "pozar" ? (e.q < .24 ? (konflikt ? "fear" : "focus") : "sad") : e.tryb === "postoj" ? (s.minY || {})[Y[e.i][0]] || "neutral" : (s.minY || {})[Y[e.i][0]] === "focus" ? "focus" : "neutral";
+        return { rok: e.rok, mina, konflikt };
       });
     },
     /* Dawne mapy tego samego miejsca: jedna przechodzi w drugą, na końcu zostaje dzisiejsze zdjęcie. mapy: [[plik, opis], …]; las: zarys lasu, domy: miejsca, które go zastąpiły */
@@ -342,8 +343,11 @@ window.OPOWIESCI_SYM = function (ctx) {
     if (sledzi) { sledzi = false; map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); } // margines ze śledzenia popsułby następny kadr
   }
   function start(st, step, hosty) {
-    stop(); const S = [].concat(step.k?.sym || []); if (!S.length) return; if (S.some(q => !["schemat", "kadry", "quiz"].includes(q.typ))) warstwy();
-    const ma = new Set((step.k.x || []).map(p => p[2])), z = st.szczeg ? S.findIndex(maCzas) : -1;
+    stop(); const S = [].concat(step.k?.sym || []), z = S.findIndex((q, i) => hosty[i] && maCzas(q));
+    // Strażnik jest także w zwykłych opowieściach. Zegar animacji ma pierwszeństwo; bez niej użyj wyłącznie jawnej daty opisu.
+    if (z < 0) { const data = window.OPOWIESCI_CZAS_KROK?.(st, step); if (data) straznik?.pokaz(data); } if (!S.length) return;
+    if (S.some(q => !["schemat", "kadry", "quiz"].includes(q.typ))) warstwy();
+    const ma = new Set((step.k.x || []).map(p => p[2]));
     S.forEach((q, i) => { const h = hosty[i], s = { ...q, ma, straznik: i === z }; const p = h && SYM[s.typ](h, s, `${st.id}/${step.title}/${i}`), my = nr; p?.then?.(() => { if (my === nr) po?.(); }); }); // po wczytaniu danych karta rośnie, więc trzeba ją zmierzyć jeszcze raz
   }
   return { start, stop, klik: () => klik?.(), typy: Object.keys(SYM), nowa: () => pamiec.clear() };
