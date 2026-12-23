@@ -25,16 +25,16 @@ const D = w.OPOWIESCI_DWUNASTE({esc:String},{seria,W:"wiki"}).find(x=>x.id==="du
 const step = title => D.steps.find(k=>k.title===title);
 function fixture(reduced=false) {
   let now=0, motion=reduced, fns=new Map(), seq=0, after=0, stopped=0, active=null, playing=false;
-  const ticks=[], zr=new Map(), wr=new Map(), W={}, setPaint=[];
-  const clock={pokaz(d){active=d; ticks.push({ d, caption:out.innerHTML, playing });},ruch(x){playing=x;},stop(){active=null;playing=false;stopped++;}};
+  const ticks=[], zr=new Map(), wr=new Map(), W={}, setPaint=[], models=new Map();
+  const clock={pokaz(d){active=d; const data=zr.get("op-s")?.d?.features||[], values=[...models.values()]; ticks.push({ d, caption:out.innerHTML, playing, effects:{flash:data.filter(x=>x.properties.blysk).length, fire:data.filter(x=>x.properties.plomien).length, smoke:data.filter(x=>x.properties.dym).length}, char:values.filter(x=>x.f===4&&x.k>0).length, colored:values.filter(x=>x.f>0).length, buildingSum:values.reduce((a,x)=>a+x.k,0) });},ruch(x){playing=x;},stop(){active=null;playing=false;stopped++;}};
   const out={innerHTML:""}, cls=new Set(), button={ querySelector:()=>out,setAttribute(){},addEventListener(){} };
   const host={isConnected:true,insertAdjacentHTML(){},querySelector:k=>k===".op-sy"?button:null,querySelectorAll:()=>[],classList:{add(){},remove(){},toggle(k,b){b?cls.add(k):cls.delete(k)}}};
-  const map={once(){},jumpTo(){},setPadding(){},getSource:id=>zr.get(id),addSource:(id,s)=>zr.set(id,{...s,setData(d){this.d=d;}}),removeSource:id=>zr.delete(id),getLayer:id=>wr.get(id),addLayer:l=>wr.set(l.id,l),removeLayer:id=>wr.delete(id),hasImage:()=>true,setPaintProperty:(...args)=>setPaint.push(args),setFeatureState(){},getZoom:()=>13};
+  const map={once(){},jumpTo(){},setPadding(){},getSource:id=>zr.get(id),addSource:(id,s)=>zr.set(id,{...s,setData(d){this.d=d;}}),removeSource:id=>zr.delete(id),getLayer:id=>wr.get(id),addLayer:l=>wr.set(l.id,l),removeLayer:id=>wr.delete(id),hasImage:()=>true,setPaintProperty:(...args)=>setPaint.push(args),setFeatureState(q,v){for(const x of Object.values(v))assert.ok(Number.isFinite(x)); models.set(q.id,v)},getZoom:()=>13};
   W.OPOWIESCI_CZAS=()=>clock;
   vm.runInNewContext(read("opowiesci-symulacje.js"),{window:W,document:{createElement:()=>({}),head:{append(){}}},requestAnimationFrame:f=>(fns.set(++seq,f),seq),cancelAnimationFrame:n=>fns.delete(n),setTimeout:f=>{f();return 1},clearTimeout(){},innerWidth:1000,innerHeight:800});
   const sym=W.OPOWIESCI_SYM({map,ic:()=>"",esc:String,json:async u=>JSON.parse(read(u)),bezRuchu:()=>motion,po:()=>after++});
   const advance=ms=>{for(let end=now+ms;now<end;) { now+=40;const jobs=[...fns.values()];fns.clear();jobs.forEach(f=>f(now)); }};
-  return {sym,host,ticks,advance,setReduced:x=>motion=x,clock:()=>({active,playing,stopped,after}),setPaint,out,cls};
+  return {sym,host,ticks,advance,setReduced:x=>motion=x,clock:()=>({active,playing,stopped,after}),setPaint,out,cls, layers:()=>wr.size, sources:()=>zr.size};
 }
 test("historyczne mapy: dokładne lata źródeł, podpis, pauza, pętla i sprzątanie",()=>{
   const k=D.steps.find(x=>x.k.sym?.typ==="mapy"&&x.k.sym.datyMap[0][0]===1914&&x.k.sym.datyMap[1]===1942);
@@ -49,7 +49,7 @@ test("historyczne mapy: dokładne lata źródeł, podpis, pauza, pętla i sprzą
 });
 test("rozwój miasta: ten sam rok co podpis, smutek przy pożarze; wyłączenie ruchu zatrzymuje na końcu",async()=>{
   const k=step("Miasto, które płonęło"), f=fixture();f.sym.start(D,k,[f.host]);await new Promise(r=>setImmediate(r));assert.equal(f.clock().active.rok,1286);
-  f.advance(10000);assert.ok(f.ticks.some(x=>x.d.mina==="sad"&&x.d.rok>=1508&&x.d.rok<1517));
+  f.advance(16000);assert.ok(f.ticks.some(x=>x.d.mina==="sad"&&x.d.rok===1508));
   for (const x of f.ticks) assert.ok(x.caption.startsWith("<span><b>"+x.d.rok+"</b>"),x.caption);
   f.setReduced(true);f.advance(40);assert.equal(f.clock().active.rok,2026);assert.equal(f.clock().playing,false);const n=f.ticks.length;f.advance(10000);assert.equal(f.ticks.length,n);
   f.sym.stop();assert.equal(f.clock().active,null);
@@ -68,5 +68,36 @@ test("jawne daty odpowiadają datowanym zdjęciom, mapom i przystankom",()=>{
     if(q.datyKadrow){assert.equal(q.datyKadrow.length,q.kadry.length);for(let i=0;i<q.kadry.length;i++)assert.ok(q.kadry[i][1].includes(String(Array.isArray(q.datyKadrow[i])?q.datyKadrow[i][0]:q.datyKadrow[i])));n++;}
     if(q.datyPrzystankow){assert.equal(q.datyPrzystankow.length,q.trasy[0].pkt.filter(p=>p[2]).length);n++;}
   }assert.equal(n,6);
-  const loader=read("side-modules.js");assert.ok(loader.indexOf("opowiesci-czas.js?v=1")<loader.indexOf("opowiesci-symulacje.js?v=7"));
+  const loader=read("side-modules.js");assert.ok(loader.indexOf("opowiesci-czas.js?v=")<loader.indexOf("opowiesci-symulacje.js?v=8"));
+});
+
+test("Pożary to osobne sceny: 4,8 s jednego roku, rozbłysk, płomienie, dym, kolor i zniszczenia rzeczywistych modeli",async()=>{
+  const k=step("Miasto, które płonęło"), f=fixture();f.sym.start(D,k,[f.host]);await new Promise(r=>setImmediate(r));
+  f.advance(65000);
+  for (const rok of k.k.sym.pozary) {
+    const scena=f.ticks.filter(x=>x.d.rok===rok);
+    // Odstęp fixture 40 ms, minimum 4,6 s; rok nie przesuwa się w trakcie efektu.
+    assert.ok(scena.length>=115,`Za krótki pożar ${rok}: ${scena.length}`);
+    assert.ok(scena.filter(x=>x.d.mina==="fear").length>=25,rok);
+    assert.ok(scena.filter(x=>x.d.mina==="sad").length>=80,rok);
+    assert.ok(scena.some(x=>x.effects.flash===1),rok);
+    assert.ok(scena.some(x=>x.effects.fire>0 && x.colored>0),rok);
+    assert.ok(scena.some(x=>x.effects.smoke>0),rok);
+    assert.ok(scena.some(x=>x.caption.includes("Płomienie i dym")),rok);
+    assert.ok(scena.some(x=>x.caption.includes("Zgliszcza")),rok);
+    for(const x of scena){assert.ok(x.effects.fire<=22&&x.effects.smoke<=22);assert.ok(Number.isFinite(x.buildingSum));}
+    assert.ok(scena.at(-1).buildingSum < scena[0].buildingSum || rok===1881,rok);
+  }
+  assert.ok(f.ticks.filter(x=>x.d.rok===1827).length>=25,"zwykły ważny rok ma co najmniej sekundę na przeczytanie");
+  assert.ok(f.ticks.some(x=>x.d.rok===2026&&x.effects.fire===0&&x.effects.smoke===0&&x.colored===0));
+  f.sym.stop();assert.equal(f.layers(),0);assert.equal(f.sources(),0);assert.equal(f.clock().active,null);
+  assert.match(k.k.sym.u,/symbolizują pożary/);
+});
+test("Pauza działa podczas pożaru; po ponownym uruchomieniu scena nie przeskakuje",async()=>{
+  const k=step("Miasto, które płonęło"), f=fixture();f.sym.start(D,k,[f.host]);await new Promise(r=>setImmediate(r));
+  for(let n=0;n<1000&&!(f.clock().active?.rok===1508 && f.ticks.at(-1).effects.fire>0);n++)f.advance(40);
+  const a=f.ticks.at(-1);assert.equal(a.d.rok,1508);assert.ok(a.effects.fire>0);
+  f.sym.klik();const n=f.ticks.length;f.advance(5000);assert.equal(f.ticks.length,n);assert.equal(f.clock().active.rok,1508);
+  f.sym.klik();f.advance(250);assert.equal(f.clock().active.rok,1508);
+  f.sym.stop();
 });

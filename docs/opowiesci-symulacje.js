@@ -3,12 +3,12 @@
    W karcie: kadry (makieta wykonana według zdjęć, etap po etapie), quiz. Obrazy mają grać same: klikania w części i układanek nie dodajemy. Rysuje własne warstwy op-s-*, sprząta je stop(). Wszystko gra w pętli, kliknięcie zatrzymuje. Bez animacji pokazuje od razu stan końcowy. */
 window.OPOWIESCI_SYM = function (ctx) {
   "use strict"; const { map, ic, esc, json, bezRuchu, po } = ctx;
-  const WAR = ["op-s-f", "op-s-l", "op-s-p", "op-s-t", "op-s-i"], FC = f => ({ type: "FeatureCollection", features: f });
+  const WAR = ["op-s-f", "op-s-l", "op-s-p", "op-s-t", "op-s-i", "op-s-fire", "op-s-smoke", "op-s-flash"], FC = f => ({ type: "FeatureCollection", features: f });
   const P = (c, p) => ({ type: "Feature", properties: p, geometry: { type: "Point", coordinates: c } }), L = (c, p) => ({ type: "Feature", properties: p, geometry: { type: "LineString", coordinates: c } });
   let raf = 0, zegar = 0, sledzi = false, nr = 0, klik = null, dod = []; const pamiec = new Map(), straznik = window.OPOWIESCI_CZAS?.(map);
   const css = `.op-sym{margin:4px 0 12px;user-select:none;-webkit-user-select:none}.op-sc.op-zf>.op-sym{grid-column:1/-1}.op-sy{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:2px 0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}.op-sy output{flex:1;font:600 15px/1.35 system-ui,sans-serif;color:#1c1c1e;min-height:2.7em;cursor:pointer;transition:opacity .3s}.op-sy output b{color:var(--op-c);font-weight:750}.op-sy:focus-visible{outline:2px solid var(--op-c);outline-offset:3px;border-radius:6px}
 .op-sy-z{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--op-c);color:#fff;opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s}.op-sy-z .ic{width:15px;height:15px}.op-stoi .op-sy-z{opacity:1;transform:none}.op-maB3{position:relative;display:flex;flex-direction:column}.op-maB3 .op-sy{order:-1;padding:0 0 6px}.op-maB3 .op-sy output{min-height:1.35em}.op-maB3 .op-b3{margin-bottom:4px}.op-maB3 .op-b3{cursor:pointer}.op-maB3 .op-sy-z{position:absolute;right:10px;top:38px;width:38px;height:38px;pointer-events:none}.op-maB3 .op-sy-z .ic{width:18px;height:18px}.op-znika output{opacity:0}
-.op-sy-u{margin:5px 2px 0;font-size:11.5px;line-height:1.35;color:#6b7280}.op-sg{border-radius:14px;overflow:hidden;background:#eef3f0}.op-sg svg{display:block;width:100%;height:auto}
+.op-sy-ogien{display:inline-block;margin-top:3px;padding:2px 8px;border-radius:7px;background:#ffe4ce;color:#8f2f17;font:750 12px/1.35 system-ui,sans-serif}.op-sy-u{margin:5px 2px 0;font-size:11.5px;line-height:1.35;color:#6b7280}.op-sg{border-radius:14px;overflow:hidden;background:#eef3f0}.op-sg svg{display:block;width:100%;height:auto}
 .op-so{margin:8px 0 0;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--op-c) 8%,#fff);font-size:14px;line-height:1.4;min-height:38px}.op-so b{color:var(--op-c)}.op-sb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.op-sb button{border:1.5px solid color-mix(in srgb,var(--op-c) 35%,#fff);background:#fff;border-radius:999px;padding:7px 13px;min-height:40px;font:600 13.5px/1.1 system-ui,sans-serif;color:#1c1c1e;cursor:pointer;transition:background .18s,color .18s,transform .18s}.op-sb button:active{transform:scale(.95)}.op-sb button[aria-pressed=true]{background:var(--op-c);border-color:var(--op-c);color:#fff}
 .op-b3{position:relative;width:100%;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#cbe1f9;margin-bottom:8px}.op-b3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}.op-b3 img.op-kt{opacity:1}
 .op-szcz{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#e8a33d;color:#2b1a00;font:700 11px/1.5 system-ui,sans-serif;letter-spacing:.01em;text-transform:none;white-space:nowrap}.op-k2>span>.op-szcz{align-self:flex-start}`;
@@ -40,6 +40,43 @@ window.OPOWIESCI_SYM = function (ctx) {
     const im = new Image(88, 88); im.onload = () => { if (map.hasImage(id)) return; const k = document.createElement("canvas"); k.width = k.height = 88; const x = k.getContext("2d"); x.drawImage(im, 0, 0, 88, 88); map.addImage(id, x.getImageData(0, 0, 88, 88), { pixelRatio: 2 }); };
     im.src = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="88" height="88"><circle cx="32" cy="32" r="30" fill="#fff"/><circle cx="32" cy="32" r="27" fill="${c}"/><g fill="#fff" transform="translate(7.500 7.500) scale(.766)">${GLIF[n]}</g></svg>`); return id; };
 
+  /* Rysunkowe efekty pożaru: nie rekonstrukcja rzeczywistego przebiegu. Przezroczyste duszki nad konkretnymi bryłami. */
+  const OGIEN = [
+    '<path d="M47 86C12 82 7 52 24 32c-2 17 10 19 10 19C30 24 51 18 51 4c18 20 25 36 16 48 9-5 12-14 11-22 25 33 12 53-10 56Z" fill="#ec4d19" stroke="#812b15" stroke-width="2"/><path d="M48 81C33 76 30 62 40 49c2 10 6 10 6 10-1-14 11-21 11-31 13 14 17 32 6 42-4 5-7 11-15 11Z" fill="#ffb331"/><path d="M50 79c-6-4-7-10 2-23 8 13 8 19-2 23Z" fill="#fff2a3"/>',
+    '<path d="M50 86C20 87 7 67 21 41c3 7 7 10 11 10C18 27 52 19 43 2c23 15 34 39 22 49 6 3 12-3 15-15 23 31 1 50-30 50Z" fill="#f06418" stroke="#812b15" stroke-width="2"/><path d="M53 81C36 82 28 64 43 48c4 11 7 10 7 10-4-16 12-19 10-31 19 25 15 46-7 54Z" fill="#ffc638"/><path d="M53 80q-17-8 1-27 14 20-1 27Z" fill="#fff6c4"/>',
+    '<path d="M50 87C19 84 11 65 21 38c2 14 9 14 10 14C26 35 46 27 49 5c12 10 28 31 19 47 11-8 13-16 13-26 20 28 13 60-31 61Z" fill="#df3d16" stroke="#812b15" stroke-width="2"/><path d="M49 81C33 79 28 68 39 45c3 11 8 12 8 12-2-12 5-20 8-29 12 17 17 31 10 43-4 7-9 10-16 10Z" fill="#ff9e1d"/><path d="M57 81c-11 0-13-10-4-25 12 13 12 19 4 25Z" fill="#fff0a1"/>'
+  ];
+  const DYM = '<g fill="#4a4543"><circle cx="48" cy="69" r="13" opacity=".8"/><circle cx="41" cy="49" r="19" opacity=".75"/><circle cx="57" cy="31" r="24" opacity=".64"/><circle cx="34" cy="23" r="19" opacity=".55"/><circle cx="72" cy="18" r="18" opacity=".34"/></g><g fill="#817c77"><circle cx="39" cy="48" r="10" opacity=".5"/><circle cx="51" cy="29" r="14" opacity=".43"/></g>';
+  const BLYSK = '<path d="M48 5 54 28 75 13 67 36 92 36 75 52 90 74 64 68 48 91 40 67 15 80 22 54 4 38 29 34 19 12 40 27Z" fill="#ff8625" opacity=".87" stroke="#be4816" stroke-width="2"/><path d="M48 21 56 39 74 43 58 54 60 72 46 61 29 67 35 50 21 38 40 37Z" fill="#ffdc61"/><circle cx="48" cy="48" r="13" fill="#fff6d5"/>';
+  function duszek(id, html) {
+    if (map.hasImage(id)) return;
+    const im = new Image(96, 96); im.onload = () => { if (map.hasImage(id)) return; const k = document.createElement("canvas"); k.width = k.height = 96; const x = k.getContext("2d"); if (!x) return; x.drawImage(im, 0, 0, 96, 96); map.addImage(id, x.getImageData(0, 0, 96, 96), { pixelRatio: 2 }); };
+    im.src = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">${html}</svg>`);
+  }
+  function warstwyOgnia() {
+    OGIEN.forEach((s, i) => duszek("op-ogien-" + i, s)); duszek("op-dym", DYM); duszek("op-blysk", BLYSK);
+    const war = (id, klucz, off) => {
+      if (map.getLayer(id)) return;
+      map.addLayer({ id, type: "symbol", source: "op-s", filter: ["has", klucz], layout: { "icon-image": ["get", klucz], "icon-size": ["get", "rozmiar"], "icon-anchor": "bottom", "icon-offset": [0, off], "icon-allow-overlap": true, "icon-ignore-placement": true }, paint: { "icon-opacity": ["get", "wid"] } });
+    };
+    war("op-s-fire", "plomien", -4); war("op-s-smoke", "dym", -22); war("op-s-flash", "blysk", -4);
+  }
+  const ogranicz = (x) => Math.max(0, Math.min(1, x)), gladko = x => { x = ogranicz(x); return x * x * (3 - 2 * x); };
+  /* Zegar sceny. Czas wydarzenia jest stały przez całe ujęcie, zmienia się tylko faza efektu. */
+  function planMiasta(Y, s) {
+    let ms = 0; const etapy = [], ognie = new Set(s.pozary || []), a = Y[0][0], b = Y[Y.length-1][0], jazda = s.czas || 20000;
+    const dod = (i, tryb, dur) => { etapy.push({ i, tryb, od: ms, do: ms + dur }); ms += dur; };
+    Y.forEach((q, i) => {
+      if (i) dod(i - 1, "przejscie", Math.max(240, jazda * (q[0] - Y[i-1][0]) / (b - a || 1)));
+      dod(i, ognie.has(q[0]) ? "pozar" : "postoj", ognie.has(q[0]) ? (s.postojPozaru || 4800) : (s.postojRoku || 950));
+    });
+    const stan = t => {
+      const m = ogranicz(t) * ms, e = etapy.find(e => m < e.do) || etapy[etapy.length - 1], q = ogranicz((m - e.od) / (e.do - e.od));
+      const rok = e.tryb === "przejscie" ? Math.min(Y[e.i + 1][0] - 1, Math.floor(Y[e.i][0] + (Y[e.i + 1][0] - Y[e.i][0]) * q)) : Y[e.i][0];
+      return { ...e, rok, q };
+    };
+    return { czas: ms, stan };
+  }
   /* ---------- odtwarzacz: animacja gra w pętli, kliknięcie obrazu, podpisu albo mapy zatrzymuje ją i puszcza dalej ---------- */
   const metaCzas = (q) => q && (Array.isArray(q) ? { rok: q[0], mina: q[1] } : { rok: q });
   const etapCzas = (s, t) => { const q = [...(s.datyEtapow || [])].reverse().find(x => t >= x[0]); return q && { rok: q[1], mina: q[2] }; };
@@ -81,14 +118,73 @@ window.OPOWIESCI_SYM = function (ctx) {
     },
     /* lata: [[rok, liczba domów, opis], …], pozary: [rok, …]; bryly: dzisiejsze domy [wysokość, x, y, x, y, …] w stutysięcznych stopnia od [19, 51], stawiane od rynku na zewnątrz */
     async miasto(host, s, klucz) {
-      const my = nr, H = await json(s.bryly); if (my !== nr || !host.isConnected || !H) return; const [cx, cy] = s.srodek, los = i => { const x = Math.sin(i * 91.7) * 43758.5; return x - Math.floor(x); };
-      const D = H.map((h, i) => { const c = []; for (let k = 1; k < h.length; k += 2) c.push([19 + h[k] / 1e5, 51 + h[k + 1] / 1e5]); c.push(c[0]); return { c, h: h[0], d: Math.hypot((c[0][0] - cx) * 68, (c[0][1] - cy) * 111) * (.8 + los(i) * .4), u: los(i + 999), k: -1, p: false }; }).sort((a, b) => a.d - b.d), Y = s.lata, A = Y[0][0], B = Y[Y.length - 1][0];
-      dodaj("op-s-3", { type: "geojson", data: FC(D.map((d, i) => ({ type: "Feature", id: i, properties: { h: d.h * 1.5 }, geometry: { type: "Polygon", coordinates: [d.c] } }))) }, { type: "fill-extrusion", paint: { "fill-extrusion-color": ["case", ["boolean", ["feature-state", "p"], false], "#e8590c", s.c], "fill-extrusion-height": ["*", ["get", "h"], ["coalesce", ["feature-state", "k"], 0]], "fill-extrusion-opacity": .94, "fill-extrusion-vertical-gradient": true } });
-      const ile = r => { for (let i = 1; i < Y.length; i++) if (r <= Y[i][0]) { const a = Y[i - 1], b = Y[i]; return a[1] + (b[1] - a[1]) * (r - a[0]) / (b[0] - a[0]); } return Y[Y.length - 1][1]; }, rok = t => A + (B - A) * t;
-      odtwarzacz(host, s, klucz, s.czas || 24000, t => { const r = Math.round(rok(t)), n = ile(r) * D.length / Y[Y.length - 1][1], og = s.pozary.find(q => r >= q && r < q + 10), sila = og ? 1 - (r - og) / 10 : 0, f = [];
-        D.forEach((h, i) => { let k = Math.max(0, Math.min(1, n - i)); const pl = !!og && k >= .02 && h.u < .75 && i < s.zasieg; if (pl && k) k *= .25 + .75 * Math.abs(1 - 2 * (1 - sila)); k = Math.round(k * 50) / 50; if (k !== h.k || pl !== h.p) { h.k = k; h.p = pl; map.setFeatureState({ source: "op-s-3", id: i }, { k, p: pl }); } if (pl && k && sila > .15) f.push(P(h.c[0], { pl: sila * (.4 + .35 * Math.sin(r * 5 + i)) })); });
-        rys(f); }, t => { const r = Math.round(rok(t)), q = [...Y].reverse().find(x => r >= x[0]) || Y[0]; return `<span><b>${r}</b> ${q[2]}</span>`; }, undefined,
-      t => { const r = Math.round(rok(t)), q = [...Y].reverse().find(x => r >= x[0]) || Y[0]; return { rok: r, mina: (s.minY || {})[q[0]] || "neutral" }; });
+      const my = nr, H = await json(s.bryly); if (my !== nr || !host.isConnected || !H) return;
+      const [cx, cy] = s.srodek, los = i => { const x = Math.sin(i * 91.7) * 43758.5; return x - Math.floor(x); };
+      const D = H.map((h, i) => {
+        const c = []; for (let k = 1; k < h.length; k += 2) c.push([19 + h[k] / 1e5, 51 + h[k + 1] / 1e5]);
+        const p = c.reduce((a, v) => [a[0] + v[0] / c.length, a[1] + v[1] / c.length], [0, 0]); c.push(c[0]);
+        return { c, p, h: h[0], d: Math.hypot((c[0][0] - cx) * 68, (c[0][1] - cy) * 111) * (.8 + los(i) * .4), u: los(i + 999), k: -1, f: -1 };
+      }).sort((a, b) => a.d - b.d), Y = s.lata, skala = D.length / Y[Y.length - 1][1], ognie = new Set(s.pozary || []);
+      if (!D.length || !Number.isFinite(skala)) return;
+      dodaj("op-s-3", { type: "geojson", data: FC(D.map((d, i) => ({ type: "Feature", id: i, properties: { h: d.h * 1.5 }, geometry: { type: "Polygon", coordinates: [d.c] } }))) }, { type: "fill-extrusion", paint: {
+        "fill-extrusion-color": ["match", ["number", ["feature-state", "f"], 0], 1, "#ffb52e", 2, "#f36a1d", 3, "#e33e16", 4, "#46372f", s.c],
+        "fill-extrusion-height": ["*", ["get", "h"], ["coalesce", ["feature-state", "k"], 0]], "fill-extrusion-opacity": .94, "fill-extrusion-vertical-gradient": true
+      } });
+      warstwyOgnia();
+      const rank = a => { const R = []; a.forEach((v, i) => { R[v] = i; }); return R; };
+      // Wybieramy deterministycznie stojące modele. Po pożarze ocalone pozostają na swoich miejscach;
+      // zniszczone mogą wracać w dalszych latach. Liczby są proporcją źródłowych etapów, a nie rekonstrukcją konkretnych działek.
+      let kolejnosc = D.map((_, i) => i);
+      const M = Y.map((q, i) => {
+        const przed = q[1] * skala, po = Math.min(przed, (Y[i + 1]?.[1] ?? q[1]) * skala), R0 = rank(kolejnosc);
+        if (!ognie.has(q[0])) return { przed, po: przed, R0, R1: R0, spalone: new Set(), punkty: [] };
+        const wid = kolejnosc.slice(0, Math.ceil(przed)), zgon = Math.max(0, Math.ceil(przed) - Math.ceil(po));
+        const ile = Math.min(wid.length, Math.max(1, zgon));
+        const cele = wid.slice().sort((x, y) => (D[x].d * .32 + los(x + q[0])) - (D[y].d * .32 + los(y + q[0]))).slice(0, ile);
+        const spalone = new Set(cele);
+        if (zgon) kolejnosc = [...wid.filter(j => !spalone.has(j)), ...cele, ...kolejnosc.slice(wid.length)];
+        const R1 = rank(kolejnosc);
+        // Całe modele zmieniają kolor; dodatkowe duże, czytelne płomienie i dym na maks. 22 rzeczywiście dotkniętych bryłach.
+        const cap = Math.min(22, cele.length), punkty = Array.from({ length: cap }, (_, j) => cele[Math.floor(j * cele.length / cap)]);
+        return { przed, po, R0, R1, spalone, punkty };
+      });
+      const plan = planMiasta(Y, s), smooth = gladko;
+      const obraz = t => {
+        const e = plan.stan(t), q = Y[e.i], m = M[e.i], f = [], fire = e.tryb === "pozar", faza = e.q;
+        const n = e.tryb === "przejscie" ? m.po + (Y[e.i+1][1] * skala - m.po) * faza : m.przed;
+        const ranki = e.tryb === "przejscie" ? m.R1 : m.R0;
+        const spadek = smooth((faza - .44) / .42);
+        D.forEach((h, j) => {
+          let k = ogranicz(n - ranki[j]), kolor = 0;
+          if (fire && m.spalone.has(j)) {
+            const po = m.po < m.przed ? ogranicz(m.po - m.R1[j]) : k * .92;
+            k = k + (po - k) * spadek;
+            kolor = faza < .14 ? 1 : faza < .68 ? 1 + (Math.floor(faza * 48 + h.u * 12) % 3) : 4;
+          } else if (e.tryb === "przejscie" && m.spalone.has(j) && faza < .12 && k > .02) kolor = 4;
+          k = Math.round(k * 50) / 50;
+          if (k !== h.k || kolor !== h.f) { h.k = k; h.f = kolor; map.setFeatureState({ source: "op-s-3", id: j }, { k, f: kolor }); }
+        });
+        if (fire && m.punkty.length) {
+          const szczyt = ogranicz(faza / .19) * (1 - smooth((faza - .62) / .3));
+          if (faza < .20) f.push(P(D[m.punkty[0]].p, { blysk: "op-blysk", rozmiar: .9 + faza * 4.4, wid: 1 - smooth(faza / .20) }));
+          m.punkty.forEach((j, i) => {
+            const h = D[j], lag = (i % 7) * .017, w = ogranicz((faza - lag) / .17) * szczyt;
+            if (w > .03) {
+              f.push(P(h.p, { plomien: "op-ogien-" + ((Math.floor(faza * 32 + h.u * 10)) % 3), rozmiar: (.68 + h.u * .48) * (.65 + w * .65), wid: Math.min(1, .2 + w) }));
+              f.push(P(h.p, { pl: w * .72 }));
+            }
+            const dym = smooth((faza - .11 - lag) / .26) * (1 - smooth((faza - .87) / .13));
+            if (dym > .02) f.push(P([h.p[0] + faza * .00012, h.p[1] + faza * .000055], { dym: "op-dym", rozmiar: .65 + faza * .8, wid: dym * .86 }));
+          });
+        }
+        rys(f);
+      };
+      const opis = t => { const e = plan.stan(t), q = Y[e.i], etap = e.tryb === "pozar" ? e.q < .20 ? "Rozbłysk" : e.q < .70 ? "Płomienie i dym" : "Zgliszcza" : "";
+        return `<span><b>${e.rok}</b> ${q[2]}${etap ? '<br><span class="op-sy-ogien">' + etap + '</span>' : ""}</span>`; };
+      odtwarzacz(host, s, klucz, plan.czas, obraz, opis, undefined, t => {
+        const e = plan.stan(t), mina = e.tryb === "pozar" ? (e.q < .24 ? "fear" : "sad") : e.tryb === "postoj" ? (s.minY || {})[Y[e.i][0]] || "neutral" : (s.minY || {})[Y[e.i][0]] === "focus" ? "focus" : "neutral";
+        return { rok: e.rok, mina };
+      });
     },
     /* Dawne mapy tego samego miejsca: jedna przechodzi w drugą, na końcu zostaje dzisiejsze zdjęcie. mapy: [[plik, opis], …]; las: zarys lasu, domy: miejsca, które go zastąpiły */
     mapy(host, s, klucz) {
