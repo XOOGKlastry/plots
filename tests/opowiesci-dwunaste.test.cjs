@@ -6,8 +6,8 @@ vm.runInNewContext(src, { window: w, Promise, Math, Object, console });
 const seria = () => (title, o) => ({ title, k: o, draw: async () => { const r = { feats: (o.x || []).map(([a, b, l]) => pt([a, b], { l })), html: `<p class="op-t">${o.t}</p>` }; return { ...r, ...await o.dod(r) }; } });
 const L = w.OPOWIESCI_DWUNASTE({ esc: String }, { seria, W: "pl.wikipedia.org" });
 const el = () => { const e = { style: { setProperty() {} }, dataset: {}, classList: { toggle() {}, remove() {}, add() {}, remove() {} }, setAttribute() {}, addEventListener() {}, querySelector: () => el(), querySelectorAll: () => [], insertAdjacentHTML() {}, matches: () => true, append() {}, isConnected: true, children: [] }; Object.defineProperty(e, "lastElementChild", { get: () => el() }); return e; };
-test("seria dwunasta: sześć opowieści, dwie szczegółowe, okładki i krótkie tytuły", () => {
-  assert.equal(L.length, 6); assert.deepEqual(L.filter(s => s.szczeg).map(s => s.id), ["brzeznica", "dubidze"]); assert.ok(L[0].steps.length >= 18); assert.ok(L[1].steps.length >= 12);
+test("seria dwunasta: pięć opowieści, jedna szczegółowa, okładki i krótkie tytuły", () => {
+  assert.equal(L.length, 5); assert.deepEqual(L.filter(s => s.szczeg).map(s => s.id), ["dubidze"]); const D = L.find(s => s.id === "dubidze"); assert.ok(D.steps.length >= 40); assert.equal(new Set(D.steps.map(k => k.rozdz)).size, 7); assert.ok(D.steps.every(k => k.rozdz)); assert.ok(!/samiswoi|Kargul/.test(src));
   for (const s of L) { assert.ok(fs.existsSync(path.join(docs, "img", "opowiesci", s.id + ".webp")), s.id); assert.ok(s.title.length <= 23, s.title); assert.ok(!/—/.test(src)); assert.equal(new Set(s.steps.map(k => k.title)).size, s.steps.length); }
 });
 test("seria dwunasta: punkty leżą w Polsce, zdjęcia są w spisie albo w katalogu, symulacja ma swoje miejsce w karcie", async () => {
@@ -34,8 +34,8 @@ test("animacje: bez suwaków, w pętli, kliknięcie zatrzymuje i puszcza dalej",
   const map = { getSource: () => 1, getLayer: () => 0, removeSource() {}, removeLayer() {} };
   vm.runInNewContext(fs.readFileSync(path.join(docs, "opowiesci-symulacje.js"), "utf8"), { window: okno, document: { createElement: el, head: el() }, requestAnimationFrame: f => ram.push(f), cancelAnimationFrame: () => { ram.length = 0; }, setTimeout: f => { f(); return 1; }, clearTimeout() {}, Math, Map, Set });
   const sym = okno.OPOWIESCI_SYM({ map, ic: () => "", esc: String, bezRuchu: () => false }), licz = ms => { for (const k = czas + ms; czas < k;) { czas += 40; ram.splice(0).forEach(f => f(czas)); } };
-  sym.start({ id: "a" }, { title: "b", k: { sym: { typ: "bruzdy", czas: 3000, opis: ["jeden", "dwa", "trzy"] } } }, [host]);
-  assert.doesNotMatch(host.h, /type="range"/); licz(400); assert.match(out.innerHTML, /jeden/); licz(2400); assert.match(out.innerHTML, /trzy/); licz(3300); assert.match(out.innerHTML, /jeden/, "po końcu zaczyna od nowa");
+  sym.start({ id: "a" }, { title: "b", k: { sym: { typ: "kadry", czas: 3000, postoj: 2600, alt: "", kadry: [["a", "jeden"], ["b", "dwa"], ["c", "trzy"]] } } }, [host]);
+  assert.doesNotMatch(host.h, /type="range"/); licz(400); assert.match(out.innerHTML, /jeden/); licz(2900); assert.match(out.innerHTML, /trzy/); licz(3300); assert.match(out.innerHTML, /jeden/, "po końcu zaczyna od nowa");
   kl.click(); assert.ok(kla.has("op-stoi")); licz(9000); assert.match(out.innerHTML, /jeden/, "stoi"); sym.klik(); assert.ok(!kla.has("op-stoi")); licz(1600); assert.match(out.innerHTML, /dwa/, "gra dalej od tego miejsca");
 });
 test("krok z ukosa: mapa prostuje się przy każdym innym locie i po wyjściu", () => {
@@ -46,7 +46,7 @@ test("symulacje znikają przy zmianie kroku i po wyjściu z opowieści", () => {
   for (const n of ["function close(", "function wizOff("]) assert.match(cialo(n), /sym\?\.stop\(\)/, n);
 });
 test("Brzeźnica: przeniesienie miasta w 1287, datowane dane historyczne i koronacja w Białogrodzie Królewskim", () => {
-  const B = L.find(s => s.id === "brzeznica").steps;
+  const B = L.find(s => s.id === "dubidze").steps;
   const osada = B.find(k => k.title === "Dwie Brzeźnice").k;
   assert.match(osada.t, /W 1287 r\. przeniesiono tam ośrodek miejski/);
   const miasto = B.find(k => k.title === "Miasto, które płonęło").k.sym;

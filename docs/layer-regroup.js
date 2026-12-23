@@ -20,8 +20,7 @@
     ["Kultura i nauka", "mask-happy", "", ["x-sceny", "x-muzea"]],
     ["Fabryki, kopalnie, rolnictwo", "factory", "", ["x-fabryki", "x-kopalnie", "x-rolnictwo"]],
     ["Miasta i wsie", "buildings", "", ["x-rodowod", "x-rynki"]],
-    ["Historia", "castle-turret", "hist-section", ["x-jezyki", "x-stare-mapy", "x-zabory", "x-zabytki", "x-zamki", "x-archeo", "x-grodziska", "x-pomniki"], "nid_rejestr_100km2"],
-    ["Dla zabawy", "sparkle", "", ["x-figurki", "x-smieszne"]],
+    ["Historia", "castle-turret", "hist-section", ["x-jezyki", "x-stare-mapy", "x-zabory", "x-zabytki", "x-zamki", "x-szlaki", "x-wieze", "x-archeo", "x-grodziska", "x-pomniki"], "nid_rejestr_100km2"],
     ["Przygoda", "warning", "adv-section", ["x-urbex", "x-bunkry", "x-zanikle", "x-odludzia"]]
   ];
   /* Warstwy, które można łączyć z innymi. Pozostałe włączają się pojedynczo: nowa wyłącza poprzednią. */
@@ -58,8 +57,11 @@
       if (stat) { const b = document.createElement("button"); b.type = "button"; b.className = "to-stats"; b.innerHTML = `${Icons.svg("poland")}<span>Gminy na tle Polski</span>${Icons.svg("caret-right")}`; b.onclick = () => window.StatsMap?.open(stat); sec.querySelector(".layer-section-body").append(b); }
       if (cls) fun.before(sec); else { anchor.after(sec); anchor = sec; }
     }
-    /* stare grupy, z których wszystko wyjechało, znikają */
-    panel.querySelectorAll(".layer-section:not(.v2-section):not(.fun-section)").forEach(s => { if (!s.querySelector(".layer-entry")) s.hidden = true; });
+    /* 4FUN: figurki i zabawne nazwy na samej górze ciekawostek */
+    const cu = document.getElementById("curioLayers");
+    if (cu) for (const id of ["x-smieszne", "x-figurki"]) { const e = document.getElementById(id)?.closest(".layer-entry"); if (!e) continue; const h = cu.querySelector("h3"); if (h) h.after(e); else cu.prepend(e); }
+    /* stare grupy, z których wszystko wyjechało, znikają na dobre; klasa zamiast hidden, bo szukanie warstw samo steruje hidden */
+    panel.querySelectorAll(".layer-section:not(.v2-section):not(.fun-section)").forEach(s => { if (!s.querySelector(".layer-entry")) s.classList.add("pusta"); });
     panel.dispatchEvent(new Event("change", { bubbles: true }));
     return true;
   }

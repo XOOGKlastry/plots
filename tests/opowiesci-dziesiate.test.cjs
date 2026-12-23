@@ -9,8 +9,8 @@ const slask2 = fs.readFileSync(path.join(docs, "opowiesci-slask2.js"), "utf8");
 const jeden = fs.readFileSync(path.join(docs, "opowiesci-jedenaste.js"), "utf8");
 const w = {}; vm.runInNewContext(src + "\n" + slask + "\n" + slask2 + "\n" + jeden, { window: w, Promise, Math, Object, console });
 const P = [{ esc: String, nf: x => String(x) }, { D: async n => json(n), pt, p: t => `<p>${t}</p>`, seria, fo: async k => `<figure class="op-foto">${k}</figure>`, W: "pl.wikipedia.org" }], L = [...w.OPOWIESCI_DZIESIATE(...P), ...w.OPOWIESCI_SLASK(...P), ...w.OPOWIESCI_SLASK2(...P), ...w.OPOWIESCI_JEDENASTE(...P)];
-test("serie dziesiąta i śląska: dwadzieścia siedem opowieści z okładkami i krótkimi tytułami", () => {
-  assert.equal(L.length, 27);
+test("serie dziesiąta i śląska: dwadzieścia sześć opowieści z okładkami i krótkimi tytułami", () => {
+  assert.equal(L.length, 26);
   for (const s of L) { assert.ok(fs.existsSync(path.join(docs, "img", "opowiesci", s.id + ".webp")), s.id); assert.ok(s.title.length <= 23, s.title); assert.ok(!/—/.test(s.sub)); }
 });
 test("serie dziesiąta i śląska: punkty mają współrzędne z okolic Polski, zdjęcia są w spisie", async () => {

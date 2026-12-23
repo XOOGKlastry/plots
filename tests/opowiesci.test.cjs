@@ -72,7 +72,7 @@ test('telefon: dzióbek na dole opowieści i karta gminy z widocznymi przyciskam
 });
 test('etykiety: własny krój Barlow, pliki glifów na miejscu, podkład bez zmian',()=>{
   const {readdirSync,existsSync}=require('node:fs'),D=__dirname+'/../docs/';
-  for(const f of readdirSync(D).filter(f=>f.endsWith('.js')))assert.doesNotMatch(czytaj(f),/"text-font": \["Noto/,f);
+  for(const f of readdirSync(D).filter(f=>f.endsWith('.js')))assert.doesNotMatch(czytaj(f),/text-font["']: ?\[["']Noto/,f);
   for(const k of ['Medium','SemiBold'])for(const z of ['0-255','256-511','8192-8447'])assert.ok(existsSync(`${D}czcionki/Barlow Semi Condensed ${k}/${z}.pbf`));
   assert.match(czytaj('styles/map-light.json'),/Noto Sans/);
 });

@@ -1,6 +1,6 @@
 /* Symulacje w opowieściach szczegółowych. Krok ma w opisie `sym`: jedną symulację albo listę.
    Na mapie: szlak (wędrówka z przystankami), miasto (bryły domów przybywają i płoną), osada (przenosiny), powodz, plan (dawny plan nałożony na teren), mapy (dawne mapy przenikają się w czasie), wiatraki (rosną i się kręcą).
-   W karcie: kadry (makieta wykonana według zdjęć, etap po etapie), bruzdy, quiz. Obrazy mają grać same: klikania w części i układanek nie dodajemy. Rysuje własne warstwy op-s-*, sprząta je stop(). Wszystko gra w pętli, kliknięcie zatrzymuje. Bez animacji pokazuje od razu stan końcowy. */
+   W karcie: kadry (makieta wykonana według zdjęć, etap po etapie), quiz. Obrazy mają grać same: klikania w części i układanek nie dodajemy. Rysuje własne warstwy op-s-*, sprząta je stop(). Wszystko gra w pętli, kliknięcie zatrzymuje. Bez animacji pokazuje od razu stan końcowy. */
 window.OPOWIESCI_SYM = function (ctx) {
   "use strict"; const { map, ic, esc, json, bezRuchu, po } = ctx;
   const WAR = ["op-s-f", "op-s-l", "op-s-p", "op-s-t", "op-s-i"], FC = f => ({ type: "FeatureCollection", features: f });
@@ -123,20 +123,12 @@ window.OPOWIESCI_SYM = function (ctx) {
     /* ---------- symulacje w karcie ---------- */
     /* makieta: obrazy tego samego miejsca przenikają się po kolei. kadry: [[plik w img/brzeznica, opis], …] */
     kadry(host, s, klucz) {
-      const n = s.kadry.length; host.insertAdjacentHTML("beforeend", `<div class="op-b3" role="img" aria-label="${esc(s.alt)}">${s.kadry.map(([u]) => `<img src="img/brzeznica/${u}.webp?v=1" alt="" width="900" height="600" decoding="async">`).join("")}</div>`); const I = [...host.querySelectorAll(".op-b3 img")]; let b = -1;
+      const n = s.kadry.length; host.insertAdjacentHTML("beforeend", `<div class="op-b3" role="img" aria-label="${esc(s.alt)}">${s.kadry.map(([u]) => `<img src="img/brzeznica/${u}.webp?v=2" alt="" width="900" height="600" decoding="async">`).join("")}</div>`); const I = [...host.querySelectorAll(".op-b3 img")]; let b = -1;
       odtwarzacz(host, { zwloka: 900, postoj: 3200, ...s }, klucz, s.czas || (n - 1) * 3400, t => { const k = Math.min(n - 1, Math.floor(t * (n - 1) + .001)); if (k === b) return; b = k; I.forEach((x, i) => x.classList.toggle("op-kt", i <= k)); }, t => `<span>${s.kadry[Math.min(n - 1, Math.floor(t * (n - 1) + .001))][1]}</span>`);
-    },
-    bruzdy(host, s, klucz) {
-      host.innerHTML = `<div class="op-sg">${RYS.bruzdy}</div>`; const g = host.querySelector("[data-plug]"), br = [...host.querySelectorAll("[data-br]")], dl = 300;
-      odtwarzacz(host, { ...s, zwloka: 900 }, klucz, s.czas || 9000, t => { const k = Math.min(2.999, t * 3), n = Math.floor(k), f = k - n; br.forEach((b, i) => b.setAttribute("stroke-dashoffset", i < n ? 0 : i > n ? dl : dl * (1 - f))); const y = 92 + n * 17; g.setAttribute("transform", `translate(${20 + f * 280} ${y}) `); }, t => `<span>${s.opis[Math.min(2, Math.floor(t * 3))]}</span>`);
     },
     /* pytanie z odpowiedziami: odp [[przycisk, wynik], …] */
     quiz(host, s) { host.innerHTML = `<p class="op-so" aria-live="polite">${esc(s.py)}</p><div class="op-sb">${s.odp.map(([n], i) => `<button type="button" aria-pressed="false" data-o="${i}">${esc(n)}</button>`).join("")}</div>`;
       host.addEventListener("click", e => { const b = e.target.closest("[data-o]"); if (!b) return; host.querySelectorAll("[data-o]").forEach(x => x.setAttribute("aria-pressed", x === b)); host.querySelector(".op-so").innerHTML = s.odp[+b.dataset.o][1]; }); },
-  };
-  const kon = (x, y, k = 1, c = "#7a5230") => `<g transform="translate(${x} ${y}) scale(${k})" fill="${c}"><path d="M2 12c6-3 20-3 26 0l6-10 6 2 4 6-3 3-5-1-4 8v16h-3V24H9l-1 12H5l-1-14c-2-2-3-7-2-10z"/><path d="M2 12c-4 2-5 8-4 13l2-1c-1-4 0-7 3-9z"/></g>`, czlek = (x, y, c, b = "") => `<g transform="translate(${x} ${y})"><circle cx="0" cy="-22" r="5" fill="#e0b48c"/><path d="M-6-16h12l2 16H3l-1 13h-5V0h-5z" fill="${c}"/>${b}</g>`;
-  const RYS = {
-    bruzdy: `<svg viewBox="0 0 340 150"><rect width="340" height="150" fill="#cfe3ea"/><path d="M0 58q90-18 180-4t160-6v102H0z" fill="#a9c07c"/><path d="M0 82h340v68H0z" fill="#86a55c"/><path d="M0 82h340" stroke="#f1f3e4" stroke-width="3" stroke-dasharray="8 6"/><g transform="translate(236 26)"><path d="M0 24L34 0l34 24z" fill="#8a6a3c"/><path d="M6 24h56v24H6z" fill="#6d4a2a"/><path d="M26 30h16v18H26z" fill="#3a2612"/></g>${[0, 1, 2].map(i => `<path data-br="${i}" d="M20 ${98 + i * 17}h300" stroke="#5a3a20" stroke-width="13" stroke-dasharray="300" stroke-dashoffset="300"/>`).join("")}<g data-plug transform="translate(20 92)">${kon(14, -26, .85)}<path d="M-14 4l26-8" stroke="#4a3019" stroke-width="3"/>${czlek(-20, -2, "#7a5c46")}</g></svg>`
   };
   function stop() {
     nr++; clearTimeout(zegar); cancelAnimationFrame(raf); raf = 0; klik = null; for (const id of [...WAR, "op-s-plan", ...dod]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-s", "op-s-plan", ...dod]) if (map.getSource(id)) map.removeSource(id); dod = [];
