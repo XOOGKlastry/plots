@@ -37,6 +37,7 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .op-top{list-style:none;margin:6px 0 10px;padding:0;counter-reset:t}
 .op-top li{display:flex;gap:8px;align-items:baseline;padding:6px 8px;border-radius:10px;font-size:13.5px;counter-increment:t}.op-top li:before{content:counter(t) ".";font-weight:700;color:#868e96;min-width:20px}
 .op-top li:first-child{background:#f1f3f5;font-weight:600}.op-top li span{flex:1}.op-top li small{color:#868e96;font-weight:400}.op-top li b{font-variant-numeric:tabular-nums}
+.op-rz{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 4px;padding:10px 14px;border:1px solid #dee2e6;border-radius:14px;background:#fff;color:#1c1c1e;font:inherit;text-align:left;cursor:pointer}.op-rz:hover{border-color:var(--op-c,#495057)}.op-rz span{flex:1;min-width:0}.op-rz b,.op-rz small{display:block}.op-rz small{color:#5c636a}.op-rz .ic{width:20px;height:20px;flex:none;color:var(--op-c,#495057)}
 .op-nav{display:flex;align-items:center;gap:10px;padding:10px 14px 14px;border-top:1px solid #f1f3f5}
 .op-nav button{border:0;border-radius:12px;padding:10px 14px;font:600 14px system-ui,sans-serif;cursor:pointer;display:flex;gap:6px;align-items:center}
 .op-nav .op-prev{background:#f1f3f5;color:#1c1c1e}.op-nav .op-next{background:var(--op-c,#1c1c1e);color:#fff;margin-left:auto}
@@ -383,7 +384,7 @@ body.no-anim .op-r i u{transition:none}`;
       if (!map.getLayer("op-rec-t")) map.addLayer({ id: "op-rec-t", type: "symbol", source: "op-rec", layout: { "text-field": ["get", "_l"], "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": 13, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 10, "symbol-placement": "point" },
         paint: { "text-color": col, "text-halo-color": "#fff", "text-halo-width": 2.2 } }); }
   }
-  function unlayers() { for (const id of ["op-rec-t", "op-rec-p", "op-rec-l", "op-rec-h", "op-rec-f", "op-ct", "op-c", "op-zab", "op-sel", "op-line", "op-fill", ...WIZ]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-rec", "op-c", "op-zab", "op-g", "op-v", "op-orto", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); }
+  function unlayers() { lotyOff(); for (const id of ["op-rec-t", "op-rec-p", "op-rec-l", "op-rec-h", "op-rec-f", "op-ct", "op-c", "op-zab", "op-sel", "op-line", "op-fill", ...WIZ]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-rec", "op-c", "op-zab", "op-g", "op-v", "op-orto", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); }
   /* Kroki z opowiesci-nowe.js: wielokąty, linie, kropki i podpisy z kolorem w danych, pod nimi opcjonalnie ortofotomapa albo obszary państw z 1914 r. */
   const WIZ = ["op-v-t", "op-v-k", "op-v-p", "op-v-a", "op-v-l", "op-v-h", "op-v-o", "op-v-f", "op-zf", "op-stara", "op-orto"], PUSTY = { type: "FeatureCollection", features: [] };
   const ORTO = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=EPSG:3857&TILEMATRIX=EPSG:3857:{z}&TILEROW={y}&TILECOL={x}";
@@ -392,19 +393,16 @@ body.no-anim .op-r i u{transition:none}`;
   const WMS = "SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Raster&STYLES=&SRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=512&HEIGHT=512";
   /* klucz: wydanie z data/stare/p albo „topo” (mapa topograficzna z końca XX w.) albo „orto:rok” (dawne zdjęcie lotnicze) */
   const stareAdres = key => (((window.PLOTS_CONFIG || {}).STARE_INNE || {})[key] || (window.PLOTS_CONFIG || {}).STARE_URL || "").replace(/\/$/, "");
-  /* „lidar:klucz”: gotowy obraz cieniowanego modelu terenu GUGiK (kwadrat 4*km, data/opowiesci/laser); „waw:1935|1945”: zdjęcia lotnicze z serwera m.st. Warszawy */
-  const LASERY = { krze: [21.4965, 50.9727, 1.1], odry: [17.994, 53.8985, 0.6], stra: [20.48, 50.37694, 0.8], ledn: [17.3777, 52.5272, 0.8], sreb: [16.6415, 50.574, 1.3], boye: [21.74804, 54.03212, 1.2], zboj: [19.13, 53.008, 5.0], kamp: [20.55, 52.305, 5.0], mora: [16.8965, 52.4902, 0.7], korz: [21.9801, 51.3207, 1.6], ostr: [15.76333, 51.05611, 1.8], dusz: [22.16772, 49.3135, 1.7], zamosc: [23.25258, 50.7175, 1], kostrzyn: [14.6356, 52.5789, 0.8], cisowa: [22.90977, 54.25137, 1.4], anna: [18.16933, 50.45626, 1], modlin: [20.67693, 52.43786, 1.8], lysa: [21.05315, 50.85914, 1], sleza: [16.7075, 50.86409, 1.2], klodzko: [16.65276, 50.44032, 1], tgory: [18.80366, 50.42846, 0.9] }; // środek i km: obraz ma bok 4*km
-  const laserRogi = k => { const [x, y, km] = LASERY[k], X = 2 * km / 111.32 / Math.cos(y * Math.PI / 180), m = Math.log(Math.tan(Math.PI / 4 + y * Math.PI / 360)), L = q => Math.atan(Math.sinh(m + q * X * Math.PI / 180)) * 180 / Math.PI; return [[x - X, L(1)], [x + X, L(1)], [x + X, L(-1)], [x - X, L(-1)]]; };
-  const laserObok = m => Object.keys(LASERY).find(k => { const [x, y, km] = LASERY[k]; return m.km <= 3 * km && Math.hypot((m.at[0] - x) * 68, (m.at[1] - y) * 111) < km * .7; });
+  /* „nmt”: rzeźba terenu GUGiK na żywo z usługi WMTS (cieniowanie.js), cała Polska, można po niej jeździć; „waw:1935|1945”: zdjęcia lotnicze z serwera m.st. Warszawy */
   const WAW = { 1935: "RASTER_FOTOPLAN_1935", 1945: "RASTER_ORTOFOTO_1945" };
-  const staraUrl = (key, u) => key.startsWith("lidar:") ? `data/opowiesci/laser/${key.slice(6)}.webp?v=1` : key.startsWith("waw:") ? `https://wms.um.warszawa.pl/serwis?${WMS.replace("LAYERS=Raster", "LAYERS=" + WAW[key.slice(4)])}&FORMAT=image/jpeg` : key === "topo" ? `https://mapy.geoportal.gov.pl/wss/service/img/guest/TOPO/MapServer/WMSServer?${WMS}&FORMAT=image/png` : key.startsWith("orto:") ? `https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolutionTime?${WMS}&FORMAT=image/jpeg&TIME=${key.slice(5)}-01-01/${key.slice(5)}-12-31` : `pmtiles://${u}/p/${key}.pmtiles/{z}/{x}/{y}`;
+  const staraUrl = (key, u) => key.startsWith("waw:") ? `https://wms.um.warszawa.pl/serwis?${WMS.replace("LAYERS=Raster", "LAYERS=" + WAW[key.slice(4)])}&FORMAT=image/jpeg` : key === "topo" ? `https://mapy.geoportal.gov.pl/wss/service/img/guest/TOPO/MapServer/WMSServer?${WMS}&FORMAT=image/png` : key.startsWith("orto:") ? `https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolutionTime?${WMS}&FORMAT=image/jpeg&TIME=${key.slice(5)}-01-01/${key.slice(5)}-12-31` : `pmtiles://${u}/p/${key}.pmtiles/{z}/{x}/{y}`;
   function stara(key, bb) {
-    const u = stareAdres(key), wms = key === "topo" || String(key).startsWith("orto:"), laser = String(key).startsWith("lidar:");
+    const u = stareAdres(key), wms = key === "topo" || String(key).startsWith("orto:"), laser = key === "nmt" && !!window.CIENIOWANIE;
     if (!key || (!wms && !laser && (!u || !window.pmtiles))) { vis("op-stara", false); return false; }
     if (staraK !== key || !map.getLayer("op-stara")) {
       if (map.getLayer("op-stara")) map.removeLayer("op-stara"); if (map.getSource("op-stara")) map.removeSource("op-stara");
       try { maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile); } catch (e) {}
-      map.addSource("op-stara", laser ? { type: "image", url: staraUrl(key), coordinates: laserRogi(key.slice(6)) } : { type: "raster", tiles: [staraUrl(key, u)], tileSize: wms ? 512 : 256, ...(wms ? { minzoom: 11, maxzoom: 17 } : { maxzoom: 14 }), ...(bb ? { bounds: bb } : {}), attribution: wms ? "© GUGiK" : "Archiwum Map Zachodniej Polski" });
+      map.addSource("op-stara", laser ? CIENIOWANIE.zrodlo() : { type: "raster", tiles: [staraUrl(key, u)], tileSize: wms ? 512 : 256, ...(wms ? { minzoom: 11, maxzoom: 17 } : { maxzoom: 14 }), ...(bb ? { bounds: bb } : {}), attribution: wms ? "© GUGiK" : "Archiwum Map Zachodniej Polski" });
       map.addLayer({ id: "op-stara", type: "raster", source: "op-stara", paint: { "raster-fade-duration": 200 } }, map.getLayer("op-v-f") ? "op-v-f" : undefined); staraK = key; }
     vis("op-stara", true); return true;
   }
@@ -419,7 +417,7 @@ body.no-anim .op-r i u{transition:none}`;
   function lotyDalej() { clearTimeout(LOTY.t); LOTY.t = setTimeout(() => { if (!LOTY.l.length || !ui) return; if (!document.hidden && LOTY.l.every(v => map.isSourceLoaded(lotId(v)))) lotyPokaz(LOTY.l[(LOTY.i + 1) % LOTY.l.length]); lotyDalej(); }, 3600); }
   function lotyOn(step, p, on) {
     const id = story.id + "|" + step.title; if (LOTY.id === id) return; lotyOff(); LOTY.id = id; LOTY.l = p.lista.filter(q => q.v !== "mapa").map(q => q.v);
-    LOTY.l.forEach(v => { if (v.startsWith("lidar:")) map.addSource(lotId(v), { type: "image", url: staraUrl(v), coordinates: laserRogi(v.slice(6)) });
+    LOTY.l.forEach(v => { if (v === "nmt") map.addSource(lotId(v), CIENIOWANIE.zrodlo());
       else map.addSource(lotId(v), { type: "raster", tiles: [v === "orto" ? ORTO : staraUrl(v)], tileSize: v === "orto" ? 256 : 512, minzoom: 9, maxzoom: v === "orto" ? 19 : 18, attribution: v.startsWith("waw:") ? "© m.st. Warszawa" : "© GUGiK" });
       map.addLayer({ id: lotId(v), type: "raster", source: lotId(v), paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: calm() ? 0 : 1100 }, "raster-fade-duration": 0 } }, map.getLayer("op-v-f") ? "op-v-f" : undefined); });
     lotyPokaz(on); if (!calm() && on !== "mapa") lotyDalej();
@@ -565,7 +563,7 @@ body.no-anim .op-r i u{transition:none}`;
     let m = step.k?.wybor ? null : miejsce(step, d); // k.wybor: kilka miejsc obok siebie, najpierw „Z bliska”
     if (!m && d) { const M = miejscaKroku(st, step, d.feats); if (blisko) m = { at: blisko.c, km: blisko.km, z: 1, wroc: M.length > 1 }; else if (M.length === 1) m = { at: M[0].c, km: M[0].km, z: 1 }; else if (M.length) return { wybor: M, at: M[0].c, lista: [] }; }
     if (!m || m.at[0] < 14 || m.at[0] > 24.2 || m.at[1] < 49 || m.at[1] > 54.9) return null;
-    if (step.k?.loty) { const lista = [...step.k.loty.map(([v, n]) => ({ v, n })), { v: "orto", n: "Dziś" }, { v: "mapa", n: "Mapa" }]; return { ...m, km: step.k.km || m.km, lista, loty: 1, start: lista[0].v }; }
+    if (step.k?.loty) { const lista = [...step.k.loty.filter(([v]) => v !== "nmt" || window.CIENIOWANIE).map(([v, n]) => ({ v, n })), { v: "orto", n: "Dziś" }, { v: "mapa", n: "Mapa" }]; return { ...m, km: step.k.km || m.km, lista, loty: 1, start: lista[0].v }; }
     const model = window.OPOWIESCI_PODKLADY, era = model?.timeFor(st,step,d?.html);
     const [zas, wyc, indeks] = await Promise.all([geojson(ZASIEG), geojson(WYCINKI), geojson(INDEX_MAP).catch(() => ({}))]), [x, y] = wezel(m.at, 13);
     const w0 = wyc?.[st.id + "|" + step.title], w = w0 && Math.hypot((w0[3][0]-m.at[0])*68,(w0[3][1]-m.at[1])*111) <= Math.max(.4, w0[4]/2) ? w0 : null;
@@ -596,14 +594,14 @@ body.no-anim .op-r i u{transition:none}`;
       for (const q of [...maps,...flights].filter(Boolean)) dodaj(q);
     }
     const dawne = l.filter(q => q.stara).sort((a,b) => a.rok-b.rok);
-    const lista = [l[0], l[1], ...dawne, { v: "topo", n: "Topograficzna" }], las = laserObok(m); if (las) lista.splice(2, 0, { v: "lidar:" + las, n: "Laser", km: LASERY[las][2] });
+    const lista = [l[0], l[1], ...dawne, { v: "topo", n: "Topograficzna" }]; if (window.CIENIOWANIE) lista.splice(2, 0, { v: "nmt", n: "Rzeźba", km: Math.max(.6, Math.min(m.km || 2, 12)) });
     const ownAnimation = [].concat(step.k?.sym || []).some(q => ["mapy","plan","miasto"].includes(q.typ));
     const start = model?.pick(lista,era,{pk:step.k?.pk,fields:wlasny(step,d)==="pola",preferPhoto:!!(step.k?.orto || step.v0==="orto" || step.k?.pk==="orto" || blisko),ownAnimation}) || lista.find(q=>q.v===step.k?.pk)?.v || (step.v0==="orto"||blisko?"orto":lista[0].v);
     return { ...m, lista, start, era };
   }
   /* Własny przełącznik kroku: samo zdjęcie z lotu ptaka albo pola zastępuje pasek podkładów, inne wybory (lata, gatunki) zostają w karcie. */
   const wlasny = (step, d) => { if (step.k) return ""; const v = [...(d?.html || "").matchAll(/data-op-v="([^"]*)"/g)].map(x => x[1]); return !v.length ? "" : v.every(x => x === "orto" || x === "mapa") ? "orto" : v.every(x => x === "orto" || x === "pola") ? "pola" : "inny"; };
-  const opisPodkladu = q => q.v === "pola" ? "Pola w kolorach" : q.v === "mapa" ? "Dzisiejsza mapa" : q.v === "orto" ? "Dzisiejsze zdjęcie z lotu ptaka" : q.v.startsWith("lidar:") ? "Rzeźba terenu ze skanu laserowego" : q.v.startsWith("waw:") ? `Zdjęcie lotnicze z ${q.v.slice(4)} r.` : q.v === "topo" ? "Mapa topograficzna z końca XX w." : q.v.startsWith("orto:") ? `Zdjęcie lotnicze z ${q.rok} r.` : `Mapa z ${q.rok} r.`;
+  const opisPodkladu = q => q.v === "pola" ? "Pola w kolorach" : q.v === "mapa" ? "Dzisiejsza mapa" : q.v === "orto" ? "Dzisiejsze zdjęcie z lotu ptaka" : q.v === "nmt" ? "Rzeźba terenu ze skanu laserowego" : q.v.startsWith("waw:") ? `Zdjęcie lotnicze z ${q.v.slice(4)} r.` : q.v === "topo" ? "Mapa topograficzna z końca XX w." : q.v.startsWith("orto:") ? `Zdjęcie lotnicze z ${q.rok} r.` : `Mapa z ${q.rok} r.`;
   const podkladHtml = (p, on) => p.wybor ? `<b>Z bliska</b>${p.wybor.map((m, i) => `<button type="button" data-op-bl="${i}" aria-label="Zobacz z bliska: ${esc(m.l)}"><i><img data-pk="orto" data-at="${m.c}" alt=""></i>${esc(m.l)}</button>`).join("")}` : `<div class="op-pk-head"><b>Podkład mapy</b><button type="button" class="op-pk-close" aria-label="Zamknij wybór podkładu">×</button></div>${p.wroc ? `<button type="button" data-op-bl="-1" aria-label="Wróć do wszystkich miejsc"><i>${ic("caret-left")}</i>Wszystkie</button>` : ""}${p.lista.map(q => `<button type="button" data-op-v="${q.v}" aria-pressed="${q.v === on}" aria-label="${esc(opisPodkladu(q))}"><i>${q.v === "mapa" || q.v === "pola" ? ic("map-trifold") : `<img data-pk="${q.v}" alt=""${q.im ? ` src="img/wycinki/${q.im}.webp"` : ""}>`}</i>${esc(q.n)}</button>`).join("")}`;
   /* Miniatury to kafelki tych samych map, więc zawsze pokazują opisywane miejsce. */
   const miniatury = new Map(), archiwa = new Map();
@@ -611,7 +609,7 @@ body.no-anim .op-r i u{transition:none}`;
     const id = v + at; if (miniatury.has(id)) return miniatury.get(id);
     const u = stareAdres(v); let w = "";
     if (v === "orto") { const [x, y] = wezel(at, 16); w = ORTO.replace("{z}", 16).replace("{x}", x).replace("{y}", y); }
-    else if (v.startsWith("lidar:")) w = staraUrl(v);
+    else if (v === "nmt") { const [x, y] = wezel(at, 14); w = await CIENIOWANIE.obraz(14, x, y); }
     else if (v === "topo" || /^(orto|waw):/.test(v)) { const [x, y] = [at[0] * 111319.49, Math.asinh(Math.tan(at[1] * Math.PI / 180)) * 6378137]; w = staraUrl(v).replace("{bbox-epsg-3857}", [x - 900, y - 900, x + 900, y + 900].join()).replace("WIDTH=512&HEIGHT=512", "WIDTH=160&HEIGHT=160"); }
     else if (u && window.pmtiles) { const q = (await geojson(INDEX_MAP).catch(()=>({})))?.[v], z = Math.min(14, q?.z?.[1] || 14), [x, y] = wezel(at, z); if (!archiwa.has(v)) archiwa.set(v, new pmtiles.PMTiles(`${u}/p/${v}.pmtiles`)); const t = await archiwa.get(v).getZxy(z, x, y).catch(() => null); if (t) w = URL.createObjectURL(new Blob([t.data])); }
     if (w) miniatury.set(id, w); return w;
@@ -656,7 +654,7 @@ body.no-anim .op-r i u{transition:none}`;
     let p = wst, on = wyb; if (!p && (p = await podklady(st, step, d))) on = p.lista.some(q => q.v === wariant) ? wariant : p.start; if (!ui || my !== rtok) return null;
     if (p?.wybor) on = null;
     else if (p?.loty) { const [x, y] = p.at, km = p.km; d.orto = false; d.stara = null; d.view = [[x - km / 136, y - km * .4 / 111], [x + km / 136, y + km * .4 / 111]]; d.feats = (d.feats || []).map(f => f.geometry.type === "Point" && f.properties.l ? { ...f, properties: { ...f.properties, r: 0, big: 1 } } : f); d.src = `${d.src || ""}; ${p.lista.some(q => q.v.startsWith("waw:")) ? "zdjęcia lotnicze: m.st. Warszawa, GUGiK" : "GUGiK, numeryczny model terenu i ortofotomapa"}`; }
-    else if (p) { const q = p.lista.find(x => x.v === on), dawna = on !== "mapa" && on !== "orto" && on !== "pola", km = dawna ? on.startsWith("lidar:") ? q.km : Math.max(q.km || 0, on === "topo" ? 1.6 : 2.4, Math.min(p.km * 1.6, 30)) : p.km;
+    else if (p) { const q = p.lista.find(x => x.v === on), dawna = on !== "mapa" && on !== "orto" && on !== "pola", km = dawna ? on === "nmt" ? q.km : Math.max(q.km || 0, on === "topo" ? 1.6 : 2.4, Math.min(p.km * 1.6, 30)) : p.km;
       if (dawna && wlasny(step, d)) d = { ...await step.draw("orto") }; if (!ui || my !== rtok) return null;
       d.orto = on === "orto"; d.stara = dawna ? on : null; d.staraBB = dawna ? q.bb || null : null; const [x, y] = p.at;
       if (dawna || !step.k?.at) d.view = dawna ? [[x - km / 136, y - km * .4 / 111], [x + km / 136, y + km * .4 / 111]] : d.view;
@@ -664,7 +662,7 @@ body.no-anim .op-r i u{transition:none}`;
       if (p.z && (on !== "mapa" || blisko || wariant != null || jedno)) { d.view = [[x - km / 136, y - km * .4 / 111], [x + km / 136, y + km * .4 / 111]]; d.fill = d.zab = d.zabFill = null; if (on !== "mapa") d.leg = null; const c = map.getCenter(); if (Math.hypot((c.lng - x) * 68, (c.lat - y) * 111) > km * 1.5 || map.getZoom() < 10.5) d.lot = true; }
       if (on !== "mapa" && on !== "pola") d.feats = (d.feats || []).map(f => f.geometry.type === "Point" && f.properties.l ? { ...f, properties: { ...f.properties, r: dawna ? 5 : 0, big: 1 } } : f);
       d.html = d.html.replace(/<div class="op-seg"[\s\S]*?<\/div>/, "");
-      if (dawna) d.src = `${d.src || ""}; ${on.startsWith("lidar:") ? "GUGiK, numeryczny model terenu" : /^(topo|orto)/.test(on) ? "GUGiK" : "stara mapa: Archiwum Map Zachodniej Polski"}`; else if (d.orto && !/ortofoto/.test(d.src || "")) d.src = `${d.src || ""}; GUGiK, ortofotomapa`;
+      if (dawna) d.src = `${d.src || ""}; ${on === "nmt" ? "GUGiK, numeryczny model terenu" : /^(topo|orto)/.test(on) ? "GUGiK" : "stara mapa: Archiwum Map Zachodniej Polski"}`; else if (d.orto && !/ortofoto/.test(d.src || "")) d.src = `${d.src || ""}; GUGiK, ortofotomapa`;
       if (!dawna && p.era && !p.era.today && p.era.to < new Date().getFullYear()-2 && (on==="mapa"||on==="orto")) d.src = `${d.src || ""}; współczesny podkład pokazuje położenie, nie stan z epoki`; }
     pasekPodkladow(p, on, st);
     wizLayers(); wizTip = d.tip || null; obiekty = d.feats || [];
@@ -677,8 +675,9 @@ body.no-anim .op-r i u{transition:none}`;
     if (p?.loty) lotyOn(step, p, on); else { lotyOff(); window.PLOTS_PODKLAD_ZNAK?.story(jestStara ? d.stara : d.orto ? "orto" : null, {bbox:d.staraBB || undefined,point:p?.at}); } vis("op-zf", !!d.zabFill); vis("op-zab", !!(d.zab || d.zabFill));
     if (wariant == null || d.lot || blNowe) { if (d.view) flyTo(d.view, 16); else flyTo(POLAND, 9); }
     else if (p && d.view) { widok = [d.view, 16]; const z = map.cameraForBounds(d.view, { padding: padding(), maxZoom: 16 })?.zoom; // zmiana podkładu zostawia kadr, chyba że stara mapa nie ma już szczegółów
-      const zmin = on === "mapa" || on === "orto" ? null : 15.2; if (zmin && map.getZoom() > zmin) map.easeTo({ zoom: Math.min(z, zmin), center: kam, duration: calm() ? 0 : 500 }); }
-    return { html: d.html + legenda(d.leg), src: d.src ? `Źródło: ${esc(d.src)}.` : "" };
+      const zmin = on === "mapa" || on === "orto" || on === "nmt" ? null : 15.2; if (zmin && map.getZoom() > zmin) map.easeTo({ zoom: Math.min(z, zmin), center: kam, duration: calm() ? 0 : 500 }); }
+    const doRzezby = p && window.CIENIOWANIE && (p.loty ? p.lista.some(q => q.v === "nmt") : on === "nmt") ? `<button type="button" class="op-rz" data-op-rzezba>${ic("mountains")}<span><b>Oglądaj rzeźbę dalej</b><small>cała Polska, już bez opowieści</small></span>${ic("caret-right")}</button>` : "";
+    return { html: d.html + legenda(d.leg) + doRzezby, src: d.src ? `Źródło: ${esc(d.src)}.` : "" };
   }
   /* Dodatkowe zdjęcia kroków: data/opowiesci/gal/<id>.json, { tytuł kroku: [[plik Commons, autor, licencja, podpis], …] }. */
   const galerie = new Map(), DUZY = matchMedia("(min-width:1100px)");
@@ -832,7 +831,7 @@ body.no-anim .op-r i u{transition:none}`;
     // pastylka przepuszcza dotyk (da się na niej zacząć przewijanie), a stuknięcie w nią przewija tekst
     card.addEventListener("click", e => { const w = card.querySelector(".op-wie"), b = w.firstChild.getBoundingClientRect(); if (w.classList.contains("nie") || !e.clientX || e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) return;
       e.stopPropagation(); e.preventDefault(); const s = card.querySelector(".op-sc"); s.scrollBy({ top: s.clientHeight * .75, behavior: bezRuchu() ? "auto" : "smooth" }); }, true);
-    card.onclick = e => { if (punkty.wKarcie(e)) return; const v = e.target.closest("[data-op-v]"); if (v) { if (v.getAttribute("aria-pressed") !== "true") { wariant = v.dataset.opV; render(); } } else if (e.target.closest(".op-mapa")) rozmiar(card.dataset.w === "mini" ? "pol" : "mini"); else if (e.target.closest(".op-uch")) rozmiar(card.dataset.w === "duza" ? "pol" : card.dataset.w === "mini" ? "pol" : "duza"); else if (e.target.closest(".op-next,.op-dziob")) app.isMobile() ? przewin(1) : go(idx + 1); else if (e.target.closest(".op-prev")) app.isMobile() ? przewin(-1) : go(idx - 1); else if (e.target.closest("[data-op-close]")) close(); };
+    card.onclick = e => { if (punkty.wKarcie(e)) return; if (e.target.closest("[data-op-rzezba]")) { doRzezbyTerenu(); return; } const v = e.target.closest("[data-op-v]"); if (v) { if (v.getAttribute("aria-pressed") !== "true") { wariant = v.dataset.opV; render(); } } else if (e.target.closest(".op-mapa")) rozmiar(card.dataset.w === "mini" ? "pol" : "mini"); else if (e.target.closest(".op-uch")) rozmiar(card.dataset.w === "duza" ? "pol" : card.dataset.w === "mini" ? "pol" : "duza"); else if (e.target.closest(".op-next,.op-dziob")) app.isMobile() ? przewin(1) : go(idx + 1); else if (e.target.closest(".op-prev")) app.isMobile() ? przewin(-1) : go(idx - 1); else if (e.target.closest("[data-op-close]")) close(); };
     { const u = card.querySelector(".op-uch"); let y0 = null; u.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; }, { passive: true });
       u.addEventListener("touchend", e => { if (y0 == null) return; const d = e.changedTouches[0].clientY - y0; y0 = null; if (Math.abs(d) < 24) return; e.preventDefault(); const S = ["mini", "pol", "duza"], i = S.indexOf(card.dataset.w); rozmiar(S[Math.max(0, Math.min(2, i + (d < 0 ? 1 : -1)))]); }); }
     gesty(card);
@@ -890,6 +889,11 @@ body.no-anim .op-r i u{transition:none}`;
     start(id, step || 0);
   }
   /* Zamknięcie wraca do galerii; przełącznik trybów (leave) zamyka bez powrotu. */
+  /* Z opowieści prosto do rzeźby terenu: ten sam widok, ale bez karty, cała Polska do oglądania. */
+  function doRzezbyTerenu() {
+    const c = map.getCenter(), z = map.getZoom(); window.CIENIOWANIE.moc = 1; leave(); map.stop(); map.jumpTo({ center: c, zoom: z, bearing: 0, pitch: 0 });
+    window.ExtraLayers?.show("cieniowanie"); if (map.getLayer("x-cieniowanie")) map.setPaintProperty("x-cieniowanie", "raster-opacity", 1);
+    app.toast?.("Rzeźba terenu: przesuwaj i przybliżaj mapę. Wyłączysz ją w warstwach."); }
   function close(silent, back = true) {
     if (!document.body.classList.contains("op-open")) return;
     document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); map.off("mousemove", onMove); map.off("click", onClick); map.off("styledata", restyle); punkty.zamknij(); map.getCanvas().style.cursor = ""; tip?.remove(); tip = null; ++rtok; sym?.stop(); window.PLOTS_PODKLAD_ZNAK?.leave();

@@ -1085,9 +1085,10 @@
         stStatus();
       } },
     { id: "cieniowanie", box: "terrainLayers", label: "Cieniowanie terenu", desc: "Rzeźba terenu z numerycznego modelu terenu", kw: "cieniowanie terenu rzeźba hillshade nmt numeryczny model terenu wysokości ukształtowanie skarpy doliny lidar",
-      icon: ["mountains", "#6b6b6b"], tiles: () => wmsT(`${GPW}/PZGIK/NMT/GRID1/WMS/ShadedRelief`, "Raster", "", "image/png"), minz: 9, attr: "GUGiK, cieniowanie numerycznego modelu terenu (geoportal.gov.pl)",
-      layers: s => [{ id: "x-cieniowanie", type: "raster", source: s, paint: { "raster-opacity": .45, "raster-fade-duration": 0 } }],
-      legend: () => note("Cieniowanie rzeźby terenu z numerycznego modelu terenu GUGiK (lotniczy skaning laserowy). Działa razem ze starymi mapami: włącz obie warstwy, żeby zobaczyć rzeźbę pod dawną mapą. Źródło: GUGiK, geoportal.gov.pl.") },
+      icon: ["mountains", "#6b6b6b"], tiles: () => window.CIENIOWANIE?.wlacz() ? "nmt://{z}/{x}/{y}" : wmsT(`${GPW}/PZGIK/NMT/GRID1/WMS/ShadedRelief`, "Raster", "", "image/png"), rozm: window.CIENIOWANIE ? 512 : 256, minz: window.CIENIOWANIE ? 5 : 9, maxz: 17, bounds: [14, 48.9, 24.3, 55], attr: "GUGiK, cieniowanie numerycznego modelu terenu (geoportal.gov.pl)",
+      layers: s => [{ id: "x-cieniowanie", type: "raster", source: s, paint: { "raster-opacity": window.CIENIOWANIE?.moc || .45, "raster-fade-duration": 0 } }],
+      legendInit: leg => leg.querySelectorAll("[data-cien]").forEach(b => { b.onclick = () => { if (window.CIENIOWANIE) window.CIENIOWANIE.moc = +b.dataset.cien; map.setPaintProperty("x-cieniowanie", "raster-opacity", +b.dataset.cien); leg.querySelectorAll("[data-cien]").forEach(q => q.setAttribute("aria-pressed", q === b)); }; }),
+      legend: () => `<div class="stats-seg ext-seg su-seg" role="group" aria-label="Siła cieniowania">${[[.45, "Delikatnie"], [1, "Sama rzeźba"]].map(([v, n]) => `<button type="button" data-cien="${v}" aria-pressed="${(window.CIENIOWANIE?.moc || .45) === v}">${n}</button>`).join("")}</div>` + note("Cieniowanie rzeźby terenu z numerycznego modelu terenu GUGiK (lotniczy skaning laserowy). Działa razem ze starymi mapami: włącz obie warstwy, żeby zobaczyć rzeźbę pod dawną mapą. Źródło: GUGiK, geoportal.gov.pl.") },
     { id: "gleby", box: "terrainLayers", label: "Mapa glebowo-rolnicza", desc: "Kompleksy przydatności rolniczej gleb", kw: "gleby gleba mapa glebowo rolnicza kompleksy przydatności rolniczej bonitacja grunty orne pszenny żytni użytki zielone oze fotowoltaika",
       icon: ["leaf", "#8a5a2b"], tiles: () => wmsT(`${GPW}/pub/guest/MapaGlebowoRolnicza/MapServer/WMSServer`, "0", "&TRANSPARENT=TRUE", "image/png"), minz: 11, attr: "GUGiK, mapa glebowo-rolnicza",
       layers: s => [{ id: "x-gleby", type: "raster", source: s, paint: { "raster-opacity": .7, "raster-fade-duration": 0 } }],
@@ -1209,7 +1210,7 @@
       const src = "x-" + L.id;
       for (let i = 0; i < 100 && !styleReady(); i++) await new Promise(r => setTimeout(r, 150));  /* styl mapy może się jeszcze przeładowywać (zmiana podkładu) */
       try {
-        if (!map.getSource(src)) { map.addSource(src, L.vtiles || L.rtiles ? vtSource(L) : L.tiles ? { type: "raster", tiles: [L.tiles()], tileSize: 256, minzoom: L.minz || 0, maxzoom: L.maxz || 19, ...(L.bounds ? { bounds: L.bounds } : {}), attribution: L.attr || "" } : { type: "geojson", data: L.toGeo ? L.toGeo(d) : d, attribution: L.attr || "" }); app.registerOverlaySource?.(src); }
+        if (!map.getSource(src)) { map.addSource(src, L.vtiles || L.rtiles ? vtSource(L) : L.tiles ? { type: "raster", tiles: [L.tiles()], tileSize: L.rozm || 256, minzoom: L.minz || 0, maxzoom: L.maxz || 19, ...(L.bounds ? { bounds: L.bounds } : {}), attribution: L.attr || "" } : { type: "geojson", data: L.toGeo ? L.toGeo(d) : d, attribution: L.attr || "" }); app.registerOverlaySource?.(src); }
         for (const spec of L.layers(src)) if (!map.getLayer(spec.id)) map.addLayer(spec, spec.type === "fill" || spec.type === "line" || spec.type === "raster" ? firstSymbol() : undefined);
         added.add(L.id); L._retry = 0;
       } catch (e) { /* styl jeszcze się przeładowuje: spróbuj ponownie, gdy mapa będzie gotowa */ L._retry = (L._retry || 0) + 1; if (L._retry < 30) setTimeout(() => { if (document.getElementById("x-" + L.id)?.checked && !added.has(L.id)) apply(L, true); }, 400); return; }

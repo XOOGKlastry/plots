@@ -13,7 +13,7 @@ test("seria szesnasta: punkt w Polsce, zdjęcie z autorem, źródło i galeria w
   for (const s of L) { const G = JSON.parse(czytaj(`data/opowiesci/gal/${s.id}.json`)), t = new Set(s.steps.map(k => k.title)); for (const g of Object.keys(G)) assert.ok(t.has(g), g);
     for (const { title, k } of s.steps) { assert.ok(foto[k.f]?.[1] && foto[k.f][2], title); assert.ok(k.s && k.t.length < 420, title); const [x, y] = k.x[0]; assert.ok(x > 14 && x < 24.2 && y > 49 && y < 55, title); assert.ok(!(G[title] || []).some(z => z[0] === foto[k.f][0]), title); } }
 });
-test("obrazy do przenikania: znane klucze, a rzeźba terenu leży gotowa u nas", () => {
-  for (const s of L) for (const { title, k } of s.steps) { assert.ok(k.loty?.length, title); for (const [v, n] of k.loty) { assert.ok(n, title); if (v.startsWith("lidar:")) assert.ok(fs.statSync(path.join(docs, "data/opowiesci/laser", v.slice(6) + ".webp")).size > 40000, title); else assert.match(v, /^waw:(1935|1945)$/); } }
+test("obrazy do przenikania: znane klucze, rzeźba terenu na żywo z GUGiK", () => {
+  for (const s of L) for (const { title, k } of s.steps) { assert.ok(k.loty?.length, title); for (const [v, n] of k.loty) { assert.ok(n, title); assert.match(v, /^(nmt|waw:(1935|1945))$/); } }
   assert.match(O, /if \(!calm\(\) && on !== "mapa"\) lotyDalej\(\)/); assert.match(O, /function wizOff\(\) \{ lotyOff\(\)/);
 });
