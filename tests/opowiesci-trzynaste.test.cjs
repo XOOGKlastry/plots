@@ -24,3 +24,34 @@ test("szukanie: bez polskich znaków, w tytule, w kroku i w miejscach, a pusty w
 test("lista: pole szukania, losowanie, dalszy ciąg i bez obietnicy minuty czytania", () => {
   assert.match(O, /type="search"/); assert.match(O, /class="op-los"/); assert.match(O, /\$\{dalej\(pos\)\}/); assert.doesNotMatch(O, /minuta czytania/); assert.match(O, /p\._ = id/);
 });
+test("Orzesze: grupa i dwie indywidualne figurki, źródła lokalne oraz zachowana legenda OSM", async () => {
+  const d=JSON.parse(czytaj("data/miejsca/figurki.geojson")).features;
+  const grp=d.find(f=>f.properties.m==="Orzesze");
+  assert.equal(grp.properties.g,2);
+  assert.equal(d.filter(f=>f.properties.g).length,35);
+  const pts=d.filter(f=>String(f.properties.z).endsWith(", Orzesze"));
+  assert.equal(pts.length,2);
+  assert.deepEqual(pts.map(f=>f.properties.n),["Wiewiórka z herbem","OKejko"]);
+  const s=L.find(s=>s.id==="figurki"), r=await s.steps[6].draw();
+  assert.equal(r.feats.length,35);
+  assert.ok(r.feats.some(f=>f.properties.n==="Orzesze"&&f.properties.t==="Wiewiórki: 2"));
+  assert.doesNotMatch(s.steps[6].k.t,/Wszystkie są na mapie/);
+  const q={};vm.runInNewContext(czytaj("warstwy-miejsca.js"),{window:q});
+  const layer=q.MIEJSCA.warstwy({legendRow:()=>"",note:String,link:()=>"",esc:String}).find(l=>l.id==="figurki");
+  assert.equal(layer.attr,"© OpenStreetMap");
+  assert.match(layer.card(pts[0].properties).src,/Portal Miasta Orzesze/);
+  assert.match(layer.card(pts[1].properties).body,/Rynek 6/);
+  assert.equal(layer.card(d[0].properties).src,"© OpenStreetMap");
+  assert.equal(layer.layers("s").find(l=>l.id==="x-figurki").minzoom,9.5);
+  assert.equal(layer.layers("s").find(l=>l.id==="x-figurki-m").maxzoom,9.5);
+});
+test("oryginał niedźwiadka i warszawska kolumna mają odpowiadające im pinezki oraz podpisy",()=>{
+  const bear=L.find(s=>s.id==="figurki").steps[4].k;
+  assert.equal(bear.x[1][0],14.55499);assert.equal(bear.x[1][1],53.42791);
+  assert.match(bear.n,/2010 r\./);assert.match(bear.t,/Staromłyńskiej 27/);
+  const clock=L.find(s=>s.id==="zegary").steps[3].k;
+  assert.equal(clock.x[0][0],21.00918);assert.equal(clock.x[0][1],52.24397);
+  assert.match(clock.t,/6°/);assert.match(clock.t,/cztery minuty/);assert.match(clock.t,/5 sierpnia 1915/);
+  const foto=JSON.parse(czytaj("data/opowiesci/kolejne.json")).foto[clock.f];
+  assert.deepEqual(foto,["Warsaw meridian.JPG","PawełMM","CC BY-SA 3.0"]);
+});
