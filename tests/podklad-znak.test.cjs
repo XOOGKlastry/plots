@@ -10,7 +10,7 @@ function fixture(ortofoto){
 }
 test("źródło i data zależą od wydania, nie kraju na mapie; USA 1945 ma 48, 1965 ma 50 gwiazd",()=>{
  const a=fixture().api;
- for(const [key,year,flag,source] of [["ros84_1914","1914","ru","Rosja carska"],["ussr50_1942","1942","ussr","ZSRR"],["ams50_1965","1965","us50","USA · AMS"],["ams100_1945","1945","us48","USA · AMS"],["wig100_1933","1933","pl","Polska · WIG"],["kuk75_1914","1914","ah","Austro-Węgry"],["gr100_1944","1944","","Niemcy"]]){
+ for(const [key,year,flag,source] of [["ros84_1914","1914","ru","Rosja carska"],["ussr50_1942","1942","ussr","ZSRR"],["ams50_1965","1965","us50","USA · AMS"],["ams100_1945","1945","us48","USA · AMS"],["wig100_1933","1933","pl","Polska · WIG"],["kuk75_1914","1914","ah","Austro-Węgry"],["gr100_1944","1944","","III Rzesza"]]){
   const d=a.resolve(key,{},null,db);assert.equal(d.year,year,key);assert.equal(d.flag,flag,key);assert.equal(d.source,source,key);
  }
  assert.equal((a.svgFor(a.resolve("ams50_1965",{},null,db)).match(/<polygon/g)||[]).length,50);
@@ -48,7 +48,7 @@ test("jedna instancja: podkład główny, stare mapy, porównanie, opowieść i 
  a.base("map");assert.ok(f.box().hidden);assert.equal(f.nodes(),1);
 });
 test("moduł ładowany przed mapą, obie ścieżki podkładów i wejście/wyjście opowieści podłączone",()=>{
- const html=read("index.html");assert.ok(html.indexOf("podklad-znak.js?v=3")<html.indexOf("app.js"));assert.match(read("sw.js"),/podklad-znak.js\?v=3/);
+ const html=read("index.html");assert.ok(html.indexOf("podklad-znak.js?v=4")<html.indexOf("app.js"));assert.match(read("sw.js"),/podklad-znak.js\?v=4/);
  assert.match(read("app.js"),/PLOTS_PODKLAD_ZNAK\?\.base/);assert.match(read("extra-layers.js"),/PLOTS_PODKLAD_ZNAK\?\.history/);
  const o=read("opowiesci.js");for(const v of ["story","enter","leave"])assert.ok(o.includes("PLOTS_PODKLAD_ZNAK?."+v+"("),v);
 });
@@ -91,4 +91,18 @@ test("belka przylega do lewej krawędzi Mapa, nie zajmuje miejsca przełącznika
  const narrow=a.toolbarLayout(box(133,80,44,44),[box(14,80,44,44)],280);assert.equal(narrow.top,132);assert.ok(narrow.width<=280);
  const photo=a.toolbarFor(a.resolve("gp-orto"));assert.match(photo,/Z lotu ptaka/);assert.match(photo,/Stan serwisu/);assert.doesNotMatch(photo,/<image|Z LOTU/);
  const m=a.toolbarFor(a.resolve("wig100_1933",{},null,db));assert.match(m,/1933/);assert.match(m,/Polska · WIG/);assert.doesNotMatch(m,/podklad-wax/);
+});
+
+test("znak archiwalny III Rzeszy tylko dla rozpoznanego wydania niemieckiego; nie jest flagą",()=>{
+ const a=fixture().api;
+ for(const key of ["gr100_1936","gr100_1944","gr100_1945","kdr100_1943","bsk25_1943","rmtb_1940"]){
+  const d=a.resolve(key,{},null,db);assert.equal(d.source,"III Rzesza",key);assert.equal(d.flag,"",key);assert.equal(d.mark,"reich-archive",key);
+  assert.match(a.svgFor(d),/class="reich-archive"/);assert.match(a.toolbarFor(d),/III Rzesza/);assert.match(a.toolbarFor(d),/class="reich-archive"/);
+ }
+ for(const key of ["gr100_1921","mtb_1883","mtb_1914","wig100_1942","ams100_1945","zmtb_1940","gm200_1939"]){
+  const d=a.resolve(key,{},null,db);assert.notEqual(d?.mark,"reich-archive",key);if(d)assert.doesNotMatch(a.svgFor(d),/reich-archive/);
+ }
+ const [y,spans]=Object.entries(db.coverage.zmtb_1940)[0],[x,_,rok]=spans[0];
+ const pt=[(x+.5)/8192*360-180,Math.atan(Math.sinh(Math.PI*(1-2*(+y+.5)/8192)))*180/Math.PI];
+ const mosaic=a.resolve("zmtb_1940",{},pt,db);assert.equal(mosaic.year,String(rok));assert.equal(mosaic.mark,"reich-archive");
 });
