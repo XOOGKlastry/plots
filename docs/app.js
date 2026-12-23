@@ -319,11 +319,13 @@
   }
   const card = $("#card");
   function clearPlace(){addressRequest++;selectedParcelId=null;currentPlace=null;highlight(null);if(selMarker){selMarker.remove();selMarker=null;}card.innerHTML='<div class="emptymsg"><h1>Wybierz miejsce</h1><p>Wskaż punkt na mapie lub użyj wyszukiwarki.</p></div>';card.classList.add("empty");document.dispatchEvent(new Event("plots:selection"));snap("hidden");document.body.classList.add("collapsed");}
+  /* Karta sklepu, szkoły itp. to „Obiekt”, karta działki i adresu to „Działka”. */
+  function nameTab(obiekt){document.querySelectorAll('[data-tab="info"]').forEach(b=>{const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);for(let n;(n=w.nextNode());)if(/^\s*(Działka|Obiekt)\s*$/.test(n.data))n.data=obiekt?"Obiekt":"Działka";});}
   function showCard(html) {
     const distanceOpen=window.DistanceModule?.isOpen();if(distanceOpen)window.DistanceModule.close({history:false});window.UIHistory?.open("place",clearPlace,distanceOpen);
     closeLayers();
     document.dispatchEvent(new Event("plots:selection"));
-    card.classList.remove("empty"); card.innerHTML = html;card.classList.remove("card-enter");void card.offsetWidth;card.classList.add("card-enter"); tab("info");
+    card.classList.remove("empty"); card.innerHTML = html;card.classList.remove("card-enter");void card.offsetWidth;card.classList.add("card-enter"); nameTab(!/parcel-register|adrParcel|Wskazane miejsce|>Planowanie<|>Obwód spisowy</.test(html)); tab("info");
     if (isMobile()) snap("half");
     else document.body.classList.remove("collapsed");
   }
@@ -564,7 +566,7 @@
     clearTimeout(retryTimer); retryTimer = setTimeout(() => { if (Date.now() - lastRetry > 8000) retryTiles(); }, 2500);
   });
   map.on("sourcedata", (e) => { if (e.sourceId === "dzialki" && e.isSourceLoaded && e.tile) { tileErrors = 0; try { sessionStorage.removeItem("plots.tunnelReload"); } catch {} } });
-  window.PLOTS = { map, basemap: () => bmId, setBasemap, base: BASE, store, esc, toast, tab, snap, isMobile, padding, openLayers, closeLayers, showAddress, navButtons, markPoint:mark, currentTab:()=>curTab, focusMap, api, frame, framePoint, setDistanceMode, clearPlace, addressAt, currentPlace:()=>currentPlace, setCurrentPlace:p=>{currentPlace=p;}, setParcelColors(mode){parcelColors=mode;store.set('parcelColors',mode);applyParcelColors();document.dispatchEvent(new CustomEvent('plots:parcel-colors',{detail:mode}));},
+  window.PLOTS = { map, basemap: () => bmId, setBasemap, base: BASE, store, esc, toast, tab, snap, isMobile, padding, openLayers, closeLayers, showAddress, navButtons, markPoint:mark, currentTab:()=>curTab, focusMap, api, frame, framePoint, setDistanceMode, clearPlace, parcelAt:async(lon,lat)=>selectParcel(await fetchAt(lon,lat),{lon,lat}), addressAt, currentPlace:()=>currentPlace, setCurrentPlace:p=>{currentPlace=p;}, setParcelColors(mode){parcelColors=mode;store.set('parcelColors',mode);applyParcelColors();document.dispatchEvent(new CustomEvent('plots:parcel-colors',{detail:mode}));},
     registerOverlaySource(id) { overlaySourceIds.add(id); },
     showInfo(html) { showCard(html); },
     showGmina() { tab("gmina"); document.body.classList.remove("collapsed"); if (isMobile()) snap("half"); } };

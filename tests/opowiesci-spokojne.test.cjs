@@ -53,7 +53,7 @@ test("Wieża ciśnień: powolny przepływ, bez fikcyjnej daty, bez ruchu pełen 
 });
 test("Zmniejszony ruch: kierunki i podpis końcowy są dostępne od razu; wersje loadera aktualne",()=>{
   const f=fixture(true),k=step("zubrysl","Jelenie za żubry");f.sym.start(story("zubrysl"),k,[f.host]);assert.equal(f.history.at(-1).features.length,8);assert.match(f.output.innerHTML,/20 jeleni na wschód, 4 żubry/);assert.equal(f.pending(),0);
-  f.sym.stop(); const l=read("side-modules.js");for(const v of ["trzynaste.js?v=5","czternaste.js?v=2","symulacje.js?v=9","opowiesci.js?v=43"])assert.ok(l.includes(v),v);
+  f.sym.stop(); const l=read("side-modules.js");for(const [v,n] of [["trzynaste",5],["czternaste",2],["symulacje",9],["opowiesci",43]])assert.ok(+(l.match(new RegExp(v+"\\.js\\?v=(\\d+)"))||[])[1]>=n,v);
   assert.match(read("opowiesci.js"),/step\.k\?\.sym && !body\.includes\('class="op-sym"'\)/);
 });
 

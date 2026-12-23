@@ -795,7 +795,7 @@ body.urz-open #layersFab,body.urz-open .bm-toggle,body.urz-open #layerPanel,body
 .zab-more{display:flex;align-items:center;gap:7px;margin-top:10px;padding:0;border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;color:var(--acc,#306078);cursor:pointer}.zab-more .ic{width:16px;height:16px}
 .zab-rank{list-style:none;margin:6px 0 0;padding:0}
 .zab-rank button{display:flex;width:100%;gap:8px;align-items:center;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid rgba(0,0,0,.06);background:none;padding:7px 0;font:inherit;font-size:12.5px;color:var(--fg,#1d1d1f);cursor:pointer}
-.zab-rank small{display:block;font-size:10.5px;color:var(--mut,#6e6e73)}.zab-rank b{font-variant-numeric:tabular-nums}
+.zab-rank small{display:block;font-size:10.5px;color:var(--mut,#6e6e73)}.zab-rank b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .zab-src{margin:8px 0 0;font-size:11px;line-height:1.4;color:var(--mut,#6e6e73)}
 @media(max-width:767px){.zab-med li{font-size:13px}.zab-btn{min-height:44px}}
 .sp-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
@@ -823,8 +823,8 @@ body.urz-open #layersFab,body.urz-open .bm-toggle,body.urz-open #layerPanel,body
 .zab-f>button i{font-style:normal;font-size:12px;font-weight:650;color:var(--acc,#306078)}
 .zab-f>button.is-suggested{border-color:var(--acc,#306078);box-shadow:0 0 0 3px rgba(48,96,120,.18);animation:zabPulse 1.6s ease-in-out 3}
 .zab-f.is-open>button{border-color:#1d1d1f}.zab-f .zab-med{margin:8px 4px 4px}
-.zab-chips{display:flex;gap:6px;overflow-x:auto;margin:8px 0 0;padding-bottom:2px}
-.zab-chips button{flex:none;padding:6px 10px;border:1px solid var(--line,#d1d1d6);border-radius:999px;background:var(--solid,#fff);font:inherit;font-size:12px;cursor:pointer}
+.zab-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.zab-chips button{flex:none;padding:6px 9px;border:1px solid var(--line,#d1d1d6);border-radius:999px;background:var(--solid,#fff);font:inherit;font-size:12px;cursor:pointer}
 .zab-chips button[aria-pressed=true]{background:#1d1d1f;color:#fff;border-color:transparent}
 /* Polska map: categorical (mayors by committee) */
 .stats-cat .stats-controls,.stats-cat .stats-style,.stats-cat .stats-rank,.stats-cat #statsTime,.stats-cat #statsHist{display:none!important}

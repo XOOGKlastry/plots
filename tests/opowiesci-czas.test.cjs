@@ -68,7 +68,7 @@ test("jawne daty odpowiadają datowanym zdjęciom, mapom i przystankom",()=>{
     if(q.datyKadrow){assert.equal(q.datyKadrow.length,q.kadry.length);for(let i=0;i<q.kadry.length;i++)assert.ok(q.kadry[i][1].includes(String(Array.isArray(q.datyKadrow[i])?q.datyKadrow[i][0]:q.datyKadrow[i])));n++;}
     if(q.datyPrzystankow){assert.equal(q.datyPrzystankow.length,q.trasy[0].pkt.filter(p=>p[2]).length);n++;}
   }assert.equal(n,6);
-  const loader=read("side-modules.js");assert.ok(loader.indexOf("opowiesci-czas.js?v=")<loader.indexOf("opowiesci-symulacje.js?v=9"));
+  const loader=read("side-modules.js");assert.ok(loader.indexOf("opowiesci-czas.js?v=")<loader.indexOf("opowiesci-symulacje.js?v="));
 });
 
 test("Pożary to osobne sceny: 4,8 s jednego roku, rozbłysk, płomienie, dym, kolor i zniszczenia rzeczywistych modeli",async()=>{

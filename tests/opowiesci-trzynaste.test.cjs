@@ -32,10 +32,10 @@ test("Orzesze: grupa i dwie indywidualne figurki, źródła lokalne oraz zachowa
   const pts=d.filter(f=>String(f.properties.z).endsWith(", Orzesze"));
   assert.equal(pts.length,2);
   assert.deepEqual(pts.map(f=>f.properties.n),["Wiewiórka z herbem","OKejko"]);
-  const s=L.find(s=>s.id==="figurki"), r=await s.steps[6].draw();
+  const s=L.find(s=>s.id==="figurki"), r=await s.steps[7].draw();
   assert.equal(r.feats.length,35);
   assert.ok(r.feats.some(f=>f.properties.n==="Orzesze"&&f.properties.t==="Wiewiórki: 2"));
-  assert.doesNotMatch(s.steps[6].k.t,/Wszystkie są na mapie/);
+  assert.doesNotMatch(s.steps[7].k.t,/Wszystkie są na mapie/);
   const q={};vm.runInNewContext(czytaj("warstwy-miejsca.js"),{window:q});
   const layer=q.MIEJSCA.warstwy({legendRow:()=>"",note:String,link:()=>"",esc:String}).find(l=>l.id==="figurki");
   assert.equal(layer.attr,"© OpenStreetMap");

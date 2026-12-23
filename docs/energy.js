@@ -10,7 +10,7 @@
     wn: "OpenStreetMap (linie elektroenergetyczne, stan 2023)", sn: "BDOT10k, GUGiK (linie średniego napięcia)", gpz: "OpenStreetMap (stacje elektroenergetyczne)",
     turbiny: "Prezes URE, rejestr koncesji", wpoz: "GUNB, Rejestr wniosków, decyzji i zgłoszeń (dane.gov.pl)", turbiny_plan: "GDOŚ i RDOŚ, decyzje środowiskowe dla farm wiatrowych (zestawienie bazamocy.pl)",
     pv: "bazamocy.pl, GDOŚ", woda: "bazamocy.pl, GDOŚ", biogaz: "KOWR, rejestr wytwórców biogazu rolniczego", cieplownie: "bazamocy.pl",
-    ladowanie: "Ewidencja Infrastruktury Paliw Alternatywnych EIPA (UDT)", magazyny: "OpenStreetMap (magazyny energii), stan 17.11.2026",
+    ladowanie: "rejestr EIPA (Urząd Dozoru Technicznego), © OpenStreetMap, stan 23.12.2026", magazyny: "OpenStreetMap (magazyny energii), stan 17.11.2026",
     miejsca: "plany ogólne gmin (Rejestr Urbanistyczny, zestawienie bazamocy.pl), BDOT10k (GUGiK), CRFOP (GDOŚ), Energa-Operator i PSE; obliczenia własne",
     pog: "plany ogólne gmin (Rejestr Urbanistyczny, zestawienie bazamocy.pl)", odb: "BDOT10k, GUGiK (kompleksy przemysłowo-gospodarcze)",
     wiatr: "obliczenia własne na podstawie BDOT10k (GUGiK), CRFOP (GDOŚ) i ustawy o inwestycjach w zakresie elektrowni wiatrowych"
@@ -60,8 +60,9 @@
           layout: { "text-field": ["coalesce", ["get", "n"], ""], "text-size": 11, "text-font": ["Barlow Semi Condensed Medium"], "text-offset": [0, 1.1], "text-anchor": "top", "text-max-width": 12 },
           paint: { "text-color": "#880e4f", "text-halo-color": "#fff", "text-halo-width": 1.5 } }],
       legend: () => legendRow([["#d81b60", "magazyn energii"]]) + note("Źródło: OpenStreetMap. Rejestry URE nie podają położenia magazynów, więc lista może być niepełna.") },
-    { id: "ladowanie", label: "Stacje ładowania samochodów", desc: "Ogólnodostępne stacje z ewidencji EIPA", kw: "stacje ładowania ładowarki samochody elektryczne elektromobilność eipa udt",
-      layers: () => [dot("en-lad", "ladowanie", "#7b1fa2", 6, { minzoom: 7 })], legend: () => legendRow([["#7b1fa2", "stacja ładowania"]]) + note("Źródło: Ewidencja Infrastruktury Paliw Alternatywnych EIPA (UDT)."), minz: 7 },
+    { id: "ladowanie", label: "Stacje ładowania samochodów", desc: "Ponad 7 tysięcy miejsc: EIPA i OpenStreetMap", kw: "stacje ładowania ładowarki samochody elektryczne elektromobilność eipa udt",
+      layers: () => [{ id: "en-lad", type: "circle", source: "energia-lad", layout: { "circle-sort-key": ["coalesce", ["get", "w"], 0] }, paint: { "circle-color": ["case", ["==", ["get", "e"], 2], "#adb5bd", [">=", ["coalesce", ["get", "w"], 0], 100], "#c2255c", [">=", ["coalesce", ["get", "w"], 0], 40], "#7b1fa2", "#1c7ed6"], "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 1.7, 9, 4, 13, 7.5], "circle-stroke-color": "#fff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, .2, 10, 1.3] } }],
+      legend: () => legendRow([["#c2255c", "bardzo szybka, od 100 kW"], ["#7b1fa2", "szybka, 40–99 kW"], ["#1c7ed6", "zwykła albo bez podanej mocy"], ["#adb5bd", "ze starszego wykazu, może już nie działać"]]) + note("Rejestr EIPA (Urząd Dozoru Technicznego) i OpenStreetMap, stan na 23.12.2026. Jeden punkt to jedno miejsce, czasem z kilkoma stanowiskami.") },
     { id: "miejsca", label: "Miejsca pod wiatraki i fotowoltaikę", desc: "Strefy planów ogólnych dopuszczające OZE, na wolnym terenie", kw: "miejsca inwestycji oze gdzie budować farma wiatrowa fotowoltaiczna plan ogólny pog teren pod inwestycję ocena działki pod farmę",
       layers: () => [{ id: "oze-miejsca", type: "fill", source: OZE, "source-layer": "miejsca", minzoom: 8,
           paint: { "fill-color": ["match", ["get", "pv"], 1, "#ef6c00", "#1565c0"], "fill-opacity": ["interpolate", ["linear"], ["get", "s"], 20, .15, 60, .4, 85, .7] } },
@@ -100,6 +101,7 @@
     if (!map.getSource(OZE)) { map.addSource(OZE, { type: "vector", tiles: [BASE + "/tiles/oze/{z}/{x}/{y}.pbf"], minzoom: 7, maxzoom: 14, attribution: "GUGiK, GDOŚ, Rejestr Urbanistyczny" }); app.registerOverlaySource?.(OZE); }
     if (!map.getSource("energia-moce")) map.addSource("energia-moce", { type: "geojson", data: "data/gpz-moce.geojson", attribution: "Energa-Operator, PSE, © OpenStreetMap" });
     if (!map.getSource("energia-wpoz")) map.addSource("energia-wpoz", { type: "geojson", data: "data/energia/wiatr_pozwolenia.geojson", attribution: "GUNB (RWDZ)" });
+    if (!map.getSource("energia-lad")) map.addSource("energia-lad", { type: "geojson", data: "data/ladowanie.geojson", attribution: "UDT (EIPA), © OpenStreetMap" });
     if (!map.getSource("energia-mag")) map.addSource("energia-mag", { type: "geojson", data: "data/magazyny-energii.geojson", attribution: "© OpenStreetMap" });
   }
   const added = new Set();
@@ -156,7 +158,8 @@
     else if (l === "woda") { title = "Elektrownia wodna"; }
     else if (l === "biogaz") { title = "Biogazownia rolnicza"; body = row("Wytwórca", p.n) + row("Moc elektryczna", p.mw ? `${fmt(p.mw, 3)} MW` : ""); }
     else if (l === "cieplownie") { title = p.r ? p.r.charAt(0).toUpperCase() + p.r.slice(1) : "Ciepłownia"; }
-    else if (l === "ladowanie") { title = "Stacja ładowania samochodów"; body = `<p>Ogólnodostępna stacja ładowania. Moc, złącza i ceny sprawdzisz w <a href="https://eipa.udt.gov.pl/" target="_blank" rel="noopener noreferrer">EIPA</a>.</p>`; }
+    else if (f.source === "energia-lad") { title = p.n || "Stacja ładowania samochodów"; body = row("Sieć", p.o) + row("Moc", p.w ? `do ${fmt(p.w)} kW` : "") + row("Złącza", p.z) + row(p.e === 1 ? "Stacje w tym miejscu" : "Stanowiska", p.i) + row("Dostęp", p.a) +
+      (p.s ? `<p><b>Stacja czasowo wyłączona</b></p>` : "") + (p.e === 2 ? `<p>Punkt ze starszego wykazu. Rejestr EIPA już go nie pokazuje, więc stacja może nie działać.</p>` : p.e === 1 ? `<p>Ceny i to, czy stacja jest wolna, sprawdzisz w <a href="https://eipa.udt.gov.pl/" target="_blank" rel="noopener noreferrer">EIPA</a>.</p>` : `<p>Stację zaznaczyli użytkownicy OpenStreetMap. Nie ma jej w rejestrze EIPA.</p>`); }
     else if (f.source === "energia-wpoz") { title = "Pozwolenie na budowę elektrowni wiatrowych"; body = row("Decyzja", p.d) + row("Liczba turbin", p.n) + `<p>${esc(p.o || "")}${(p.o || "").length >= 160 ? "…" : ""}</p><p class="muted small">Punkt w środku ${p.dz} działek z wniosku, turbiny stoją na części z nich. Pozwolenie nie oznacza, że farma już działa.</p>`; }
     else if (f.source === "energia-moce") { title = p.n || "Stacja elektroenergetyczna"; body = mocCard(p); }
     else if (f.source === "energia-mag") { title = p.typ === "szczytowo-pompowy" ? "Elektrownia szczytowo-pompowa" : "Magazyn energii"; body = row("Nazwa", p.n) + row("Operator", p.op) + row("Moc", p.mw ? `${fmt(p.mw)} MW` : "") + row("Pojemność", p.mwh ? `${fmt(p.mwh)} MWh` : ""); }
@@ -179,7 +182,7 @@
       body += `<p class="muted small">Założono turbinę o wysokości 200 m i wirniku 160 m oraz 700 m od budynków mieszkalnych (minimum, które może ustalić plan miejscowy). Lokalizację rozstrzyga plan miejscowy i decyzja środowiskowa.</p>`; }
     else if (l === "gpz") { title = "Stacja elektroenergetyczna (GPZ)"; body = row("Nazwa", (p.n || "").trim().replace(/^[„"]|[”"]$/g, "")); }
     const [lon, lat] = ll || f.geometry.coordinates;
-    app.showInfo(`<div class="phead"><h2>${esc(title)}</h2></div><div class="en-card">${body}${f.source === "energia-moce" ? "" : `<p><small class="muted">Źródło: ${esc(SOURCES[f.source === "energia-mag" ? "magazyny" : f.source === "energia-wpoz" ? "wpoz" : l] || "")}</small></p>`}
+    app.showInfo(`<div class="phead"><h2>${esc(title)}</h2></div><div class="en-card">${body}${f.source === "energia-moce" ? "" : `<p><small class="muted">Źródło: ${esc(SOURCES[f.source === "energia-mag" ? "magazyny" : f.source === "energia-wpoz" ? "wpoz" : f.source === "energia-lad" ? "ladowanie" : l] || "")}</small></p>`}
       ${app.navButtons({ lat, lon, adres: title })}</div>`);
   }
   function handleClick(e) {
