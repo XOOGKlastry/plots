@@ -1,7 +1,7 @@
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
 const docs = path.join(__dirname, "..", "docs"), read = n => fs.readFileSync(path.join(docs, n), "utf8");
 const miny = ["neutral","curious","happy","wow","thinking","sad","blink","focus","delight","laugh","wink","skeptical","fear","angry","touched","embarrassed","impatient","sleepy","relieved","proud","look-left","look-right","look-up","look-down"];
-const stroje = ["mitra","piuska","wojskowa","cylinder","kask","widly","biret","binokle","kapelusz","kolejarz"];
+const stroje = ["mitra","piuska","wojskowa","cylinder","kask","kask-bialy","kask-gorniczy","widly","biret","binokle","kapelusz","kolejarz"];
 
 function fixture() {
   let rokSystemu=2026, okoZapisy=0, kostiumZapisy=0;
@@ -18,7 +18,7 @@ function fixture() {
   return {window,boxes,eyes,kostium,year,svg,liczOczy:()=>okoZapisy,liczKostium:()=>kostiumZapisy,ustawRok:r=>rokSystemu=r};
 }
 
-test("10 różnych akcesoriów jest dekoracyjną warstwą jednego SVG, bez wymiany oczu i licznika",()=>{
+test("12 różnych akcesoriów jest dekoracyjną warstwą jednego SVG, bez wymiany oczu i licznika",()=>{
   const f=fixture(), z=f.window.OPOWIESCI_CZAS({});
   z.pokaz({rok:1957,mina:"curious"});
   const base=f.eyes.innerHTML, paths=new Set(), before=f.liczOczy(), b=f.boxes[0];
@@ -38,7 +38,7 @@ test("10 różnych akcesoriów jest dekoracyjną warstwą jednego SVG, bez wymia
     assert.equal(f.liczKostium(),n,"kolejna klatka nie przebudowuje stroju");
     paths.add(f.kostium.innerHTML);
   }
-  assert.equal(paths.size,10); assert.equal(f.boxes.length,1);
+  assert.equal(paths.size,12); assert.equal(f.boxes.length,1);
   // Nieznany identyfikator nie staje się treścią SVG, nie przenosi się do kolejnego kroku.
   z.pokaz({rok:1957,mina:"curious",akcesorium:"<img onerror=alert(1)>"});
   assert.equal(f.kostium.innerHTML,"");assert.equal(b.dataset.akcesorium,"");assert.equal(f.svg.viewBox,"0 0 170 138");assert.equal(f.svg.height,"138");
@@ -73,11 +73,11 @@ test("teraźniejszość na liczniku ma dynamiczny rok kalendarzowy, data history
   z.pokaz({rok:"1805 / dziś"});assert.equal(f.year.textContent,"1805 / dziś");
 });
 
-test("18 dopasowań strojów to istniejące kroki i ich dosłowne fragmenty, nie rozpoznawanie słów kluczowych",()=>{
+test("22 dopasowania strojów to istniejące kroki i ich dosłowne fragmenty, nie rozpoznawanie słów kluczowych",()=>{
   const window={MIEJSCA:{K:{}}};
   vm.runInNewContext(read("opowiesci-czas.js"),{window});
   const H={seria:()=> (title,k)=>({title,k}),krok:(title,k)=>({title,k}),W:"wiki",dodatki:{}}, ctx={esc:String}, stories=[];
-  for(const n of ["dziewiate","trzecie","pietnaste","slask","slask2","dwunaste","czwarte","piate","trzynaste"]){
+  for(const n of ["dziewiate","trzecie","pietnaste","slask","slask2","dwunaste","czwarte","piate","szoste","trzynaste"]){
     vm.runInNewContext(read("opowiesci-"+n+".js"),{window});
     const f=Object.keys(window).find(k=>k.toLowerCase().endsWith("_"+n));
     stories.push(...window[f](ctx,H));
@@ -92,14 +92,33 @@ test("18 dopasowań strojów to istniejące kroki i ich dosłowne fragmenty, nie
     assert.equal(window.OPOWIESCI_CZAS_AKCESORIUM(st,{...step,title:"inna"}),undefined,k);
     assert.equal(window.OPOWIESCI_CZAS_AKCESORIUM(st,{...step,k:{t:"W opisie występuje słowo biskup, żołnierz, kino i kask."}}),undefined,k);
   }
-  assert.equal(seen.size,18); assert.equal(types.size,10);assert.ok(staticMatches.length>=7,staticMatches.join(", "));
+  assert.equal(seen.size,22); assert.equal(types.size,12);assert.ok(staticMatches.length>=7,staticMatches.join(", "));
   assert.equal(seen.get("skradzione/Książę okradł papieża"),"piuska");
   assert.equal(seen.get("slgranice/Państwo biskupa"),"mitra");
   assert.equal(seen.get("slpowstania/Bitwa o świętą górę"),"wojskowa");
   assert.equal(seen.get("dubidze/Profesor od ziemi"),"biret");
   assert.equal(seen.get("dubidze/Wiatraki zamiast drzew"),"kask");
+  assert.equal(seen.get("plan/Osiedla od A do Z"),"kask-bialy");
+  assert.equal(seen.get("kopalnie/Miedź spod Lubina"),"kask-bialy");
+  assert.equal(seen.get("kopalnie/Zjedź na dół"),"kask-gorniczy");
+  assert.equal(seen.get("zfabryki/Miedziane miasta"),"kask-bialy");
+  const kop=stories.find(x=>x.id==="kopalnie"), dol=kop.steps.find(x=>x.title==="Zjedź na dół");
+  assert.equal(window.OPOWIESCI_CZAS_KROK(kop,dol).rok,"Dziś");
   // Bitwa z kapeluszem nie mogła przypadkiem zmienić statusu konfliktu.
   const st=stories.find(x=>x.id==="slpowstania"), step=st.steps.find(x=>x.title==="Bitwa o świętą górę");
   const d=window.OPOWIESCI_CZAS_KROK(st,step);
   assert.equal(d.konflikt,true);assert.equal(d.mina,"fear");
+});
+
+
+test("kaski zachowują geometrię osłony, lampę ma tylko wariant górniczy",()=>{
+  const f=fixture(), z=f.window.OPOWIESCI_CZAS({});
+  for(const a of ["kask","kask-bialy","kask-gorniczy"]){
+    z.pokaz({rok:1957,mina:"focus",akcesorium:a});
+    assert.equal(f.svg.viewBox,"0 -23 170 161");
+    assert.match(f.kostium.innerHTML,/id="kaskSkorupa"/);
+    assert.match(f.kostium.innerHTML,/id="kaskDaszek"/);
+    assert.equal(f.kostium.innerHTML.includes('cx="87.5" cy="8" r="10.8"'),a==="kask-gorniczy");
+    assert.equal(f.boxes[0].dataset.mina,"focus");
+  }
 });

@@ -90,6 +90,7 @@ body.no-anim .op-czas .eyes{animation:none!important}
     ["Marzenie na czterech kołach",[1973,"happy"]],
     ["Słodka mapa",[1851,"curious"]],
     ["Miedź spod Lubina",[1957,"focus"]],
+    ["Miedziane miasta",[1957,"focus"]],
     ["Noc, w której podniesiono szlabany",[2007,"relieved"]],
     ["Hotel pianisty i premiera",[1901,"curious"]],
     ["Grand Hotel przy molo",[1927,"curious"]],
@@ -213,11 +214,34 @@ body.no-anim .op-czas .eyes{animation:none!important}
     ["Gdzie je zobaczyć",["Dziś","W Jankowicach jest rezerwat Żubrowisko","happy"]],
     ["Królowa wiatru",["Dziś","Na Śnieżce silny wiatr wieje","curious"]],
     ["Zegar z jednym palcem",["XV w.","Pochodzi z XV wieku","thinking"]],
-    ["Klasztor na skale",["XI w.","Benedyktyni przyszli tu w XI w.","curious"]]
+    ["Klasztor na skale",["XI w.","Benedyktyni przyszli tu w XI w.","curious"]],
+    ["Zjedź na dół",["Dziś","Wiele kopalń można dziś zwiedzić","curious"]],
+    ["Dziura, z której świeci żarówka",["Dziś","Kopalnia w Bełchatowie to jeden z największych dołów","focus"]]
   ]);
   /* Akcesoria to oszczędne symbole tematu, nie odtworzone stroje konkretnych postaci.
      Kula, oczy i licznik zachowują geometrię 01A. Nie dodajemy oznak jednostek wojskowych ani broni.
      Wysokie nakrycia mają zapas nad głową; rozmiar liczników i źrenic pozostaje ten sam. */
+  // Wspólna bryła kasku: wypukła skorupa z grzbietem, osobny daszek i cień pod rondem.
+  // Warianty symbolizują zawód/temat, a nie rzeczywisty model historycznego wyposażenia.
+  function kask(rodzaj) {
+    const bialy = rodzaj === "inzynier", lampa = rodzaj === "gornik";
+    const jasny = bialy ? "#FFFDF3" : lampa ? "#F0C77B" : "#FFDE82";
+    const sredni = bialy ? "#D5D8D2" : lampa ? "#C5873F" : "#F2B62E";
+    const ciemny = bialy ? "#929C99" : lampa ? "#94612E" : "#C17C18";
+    const grzbiet = bialy ? "#FFFFFF" : lampa ? "#F5D79B" : "#FFE8A2";
+    return { nad: 23, svg: `<g class="kask-bryla" stroke-linejoin="round" stroke-linecap="round">
+      <defs><linearGradient id="kaskSkorupa" x1="0" y1="0" x2=".95" y2=".85"><stop stop-color="${jasny}"/><stop offset=".58" stop-color="${sredni}"/><stop offset="1" stop-color="${ciemny}"/></linearGradient><linearGradient id="kaskDaszek" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${jasny}"/><stop offset="1" stop-color="${sredni}"/></linearGradient></defs>
+      <path d="M47 20 Q86 18 123 15 L122 24 Q91 31 48 27Z" fill="#2B1D0E" opacity=".16"/>
+      <path d="M43 17 C43 -2 57 -13 76 -16 Q81 -21 92 -17 C111 -14 123 -2 124 17 L120 21 Q87 28 44 22Z" fill="url(#kaskSkorupa)" stroke="#2B1D0E" stroke-width="2.4"/>
+      <path d="M96 -14 C112 -9 122 3 124 17 L120 21 L104 23 C108 10 104 -5 96 -14Z" fill="${ciemny}" opacity=".57"/>
+      <path d="M70 16 C70 4 72 -8 78 -15 Q83 -20 91 -16 C87 -6 86 5 88 16Z" fill="${grzbiet}" stroke="${ciemny}" stroke-width="1.25"/>
+      <path d="M50 10 C52 -1 61 -8 68 -9" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".65"/>
+      <path d="M45 17 Q79 23 119 16 L126 17 Q135 20 130 25 Q116 32 78 28 L47 25 Q36 24 37 21 Q38 18 45 17Z" fill="${ciemny}" stroke="#2B1D0E" stroke-width="2.2"/>
+      <path d="M45 16 Q80 22 119 15 L127 16 Q134 19 128 22 Q108 28 78 25 L44 22 Q35 21 41 18Z" fill="url(#kaskDaszek)" stroke="#2B1D0E" stroke-width="1.8"/>
+      <path d="M50 21 Q80 25 103 23" fill="none" stroke="${grzbiet}" stroke-width="1.7" opacity=".9"/>
+      ${lampa ? '<rect x="77" y="-2" width="17" height="20" rx="4" fill="#555C54" stroke="#2B1D0E" stroke-width="1.7"/><circle cx="87.5" cy="8" r="10.8" fill="#495B61" stroke="#2B1D0E" stroke-width="2"/><circle cx="87.5" cy="8" r="7.5" fill="#D9E5E5" stroke="#86999E" stroke-width="1"/><circle cx="85" cy="5.5" r="2.5" fill="#FFF9D6"/><path d="M90 10l2 2" stroke="#FFFFFF" stroke-width="1.3"/>' : ''}
+    </g>` };
+  }
   const AKCESORIA = {
   "mitra": {
     "nad": 30,
@@ -235,10 +259,9 @@ body.no-anim .op-czas .eyes{animation:none!important}
     "nad": 28,
     "svg": "<g stroke=\"#2B1D0E\" stroke-width=\"2.35\" stroke-linejoin=\"round\"><path d=\"M55 16 L53 -15 Q81 -27 111 -18 L109 16Z\" fill=\"#4B4944\"/><path d=\"M96 -22 Q106 -22 111 -18 L109 14 L96 14Z\" fill=\"#343832\" stroke=\"none\"/><ellipse cx=\"82\" cy=\"-16\" rx=\"29\" ry=\"7\" fill=\"#62645B\"/><path d=\"M55 9 Q82 14 109 9 L109 18 Q80 25 55 18Z\" fill=\"#806754\"/><path d=\"M45 17 Q81 10 119 17 Q124 23 112 27 Q78 32 44 24 Q39 21 45 17Z\" fill=\"#3D4139\"/><path d=\"M55 21 Q80 25 107 21\" fill=\"none\" stroke=\"#777A69\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g>"
   },
-  "kask": {
-    "nad": 16,
-    "svg": "<g transform=\"translate(0 -9)\"><g stroke=\"#2B1D0E\" stroke-width=\"2.3\" stroke-linejoin=\"round\"><path d=\"M44 21 Q43 -1 66 -4 L75 -6 L89 -6 L96 -3 Q118 2 120 22 L117 27 Q81 34 44 24Z\" fill=\"#E6B94F\"/><path d=\"M91 -5 Q116 0 120 22 L113 25 L101 23 Q99 8 91 -5Z\" fill=\"#C68C31\" stroke=\"none\"/><path d=\"M70 17 L71 4 Q80 -2 89 3 L89 18\" fill=\"#F2D37D\" stroke=\"#A9752C\" stroke-width=\"1.6\"/><path d=\"M43 21 Q81 27 119 21 L127 26 Q128 30 120 31 Q81 39 39 29 Q36 25 43 21Z\" fill=\"#D99D35\"/><path d=\"M50 25 Q81 30 112 26\" fill=\"none\" stroke=\"#F3D889\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g></g>"
-  },
+  "kask": kask("budowa"),
+  "kask-bialy": kask("inzynier"),
+  "kask-gorniczy": kask("gornik"),
   "widly": {
     "nad": 0,
     "svg": "<g transform=\"rotate(10 141 49)\" stroke=\"#2B1D0E\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M138 85 L139 37 Q141 32 145 37 L143 85Z\" fill=\"#B0875D\"/><path d=\"M141 38 Q127 34 128 25 L128 17 Q128 14 131 15 L131 26 Q132 32 140 32 L140 12 Q140 9 143 11 L143 32 Q151 31 152 25 L152 15 Q154 12 155 15 L155 25 Q155 34 145 38Z\" fill=\"#849792\"/><path d=\"M130 17 V25 M142 12 V26 M154 17 V24\" stroke=\"#C9D0C2\" fill=\"none\" stroke-width=\".8\"/></g>"
@@ -270,7 +293,11 @@ body.no-anim .op-czas .eyes{animation:none!important}
     ["zwierzaki\nNiedźwiedzica salutuje",["wojskowa", "na defiladzie w Warszawie"]],
     ["hotele\nHotel pianisty i premiera",["cylinder", "Bristol otwarto w Warszawie w 1901 r."]],
     ["plan\nMiasto dla huty",["kask", "budowano wielką hutę stali"]],
-    ["kopalnie\nMiedź spod Lubina",["kask", "geolog Jan Wyżykowski trafił pod Lubinem"]],
+    ["kopalnie\nMiedź spod Lubina",["kask-bialy", "geolog Jan Wyżykowski trafił pod Lubinem"]],
+    ["kopalnie\nZjedź na dół",["kask-gorniczy", "zjeżdża się prawdziwą górniczą szolą"]],
+    ["kopalnie\nDziura, z której świeci żarówka",["kask", "Kopalnia w Bełchatowie to jeden z największych dołów"]],
+    ["plan\nOsiedla od A do Z",["kask-bialy", "budowano tu nowe miasto dla górników i hutników"]],
+    ["zfabryki\nMiedziane miasta",["kask-bialy", "W 1957 r. geolog Jan Wyżykowski trafił na wielkie złoże miedzi"]],
     ["dubidze\nWiatraki zamiast drzew",["kask", "farma wiatrowa Nowa Brzeźnica"]],
     ["smaki\nCukier z buraka",["widly", "ze zwykłych buraków"]],
     ["rolnictwo\nZiemia decyduje",["widly", "rolnicy postawili na trawę i krowy"]],
