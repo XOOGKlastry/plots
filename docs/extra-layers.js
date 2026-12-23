@@ -100,7 +100,7 @@
     if (t === "orto") return wmsT(ORTO_T, "Raster", `&TIME=${x}-01-01/${x}-12-31`);
     if (t === "topo") return x === "bdot" ? wmsT(BDOT_W, BDOT_L, "&TRANSPARENT=FALSE", "image/png") : wmsT(TOPO_W, "Raster");
     const rel = t === "p" ? "p/" + x : t;
-    if (STARE_R2) return `pmtiles://${STARE_R2}/${rel}.pmtiles/{z}/{x}/{y}`;
+    if (STARE_R2) return `pmtiles://${((window.PLOTS_CONFIG || {}).STARE_INNE || {})[x] || STARE_R2}/${rel}.pmtiles/{z}/{x}/{y}`;
     return new URL(`data/stare/${rel}/{z}/{x}/{y}.webp`, location.href).href.replace(/%7B/g, "{").replace(/%7D/g, "}"); };
   let stA = (() => { try { const v = app.store.get("stare.v", "mtb"); return STARE[vSplit(v)[0]] ? v : "mtb"; } catch (e) { return "mtb"; } })();
   let stOp = 1, stYears = null, stProbe = "", stProbing = false, cmp = null, cmpB = "now";

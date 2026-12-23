@@ -6,6 +6,8 @@
 #   R2_SECRET=<Secret Access Key>
 #   R2_BUCKET=<nazwa bucketu>
 # Użycie: bash r2_wyslij.sh <folder z plikami .pmtiles> [prefiks w buckecie, np. stare]
+# Zanim cokolwiek wyśle, liczy miejsce w buckecie i przerywa, gdy po wysyłce przekroczyłoby LIMIT_MB (domyślnie 9800, darmowe jest 10 GB).
+# Tylko sprawdzenie, bez wysyłki: SUCHO=1
 # Pliki o tej samej wielkości co w buckecie są pomijane.
 set -euo pipefail
 KF="${R2_KLUCZ:-/c/Users/kompu/Documents/mapgen/r2_klucz.txt}"
@@ -14,7 +16,14 @@ source <(tr -d '\r' < "$KF")
 SRC="${1:?folder z .pmtiles}"; PRE="${2:-stare}"
 EP="https://${R2_ACCOUNT}.r2.cloudflarestorage.com/${R2_BUCKET}"
 SIG=(--aws-sigv4 "aws:amz:auto:s3" --user "${R2_KEY}:${R2_SECRET}")
-cd "$SRC"; n=0; skip=0
+cd "$SRC"; n=0; skip=0; LIMIT_MB="${LIMIT_MB:-9800}"
+LISTA=$(curl -sf "${SIG[@]}" "$EP?list-type=2&max-keys=1000") || { echo "BŁĄD: nie mogę odczytać zawartości bucketu"; exit 1; }
+if grep -q "<IsTruncated>true" <<< "$LISTA"; then echo "BŁĄD: ponad 1000 plików w buckecie, nie policzę miejsca"; exit 1; fi
+ZDALNE=$(sed 's/<Contents>/\n/g' <<< "$LISTA" | sed -nE 's/.*<Key>([^<]*)<\/Key>.*<Size>([0-9]+)<\/Size>.*/\2 \1/p')
+PO=$( { echo "$ZDALNE"; find . -name "*.pmtiles" | while IFS= read -r f; do echo "$(stat -c %s "$f") ${PRE:+$PRE/}${f#./}"; done; } | awk 'NF{s=$1; sub(/^[0-9]+ /,""); r[$0]=s} END{for(k in r)t+=r[k]; printf "%d", t/1000000}')
+echo "miejsce: teraz $(awk '{t+=$1} END{printf "%d", t/1000000}' <<< "$ZDALNE") MB, po wysyłce $PO MB, limit $LIMIT_MB MB"
+if [ "$PO" -gt "$LIMIT_MB" ]; then echo "STOP: przekroczony limit, nic nie wysłano"; exit 1; fi
+if [ -n "${SUCHO:-}" ]; then exit 0; fi
 while IFS= read -r f; do
   rel="${f#./}"; key="${PRE:+$PRE/}${rel}"; sz=$(stat -c %s "$f")
   have=$(curl -sI "${SIG[@]}" "$EP/$key" | tr -d '\r' | awk -F': ' 'tolower($1)=="content-length"{print $2}')

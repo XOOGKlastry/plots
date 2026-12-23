@@ -365,9 +365,10 @@ body.no-anim .op-r i u{transition:none}`;
   let staraK = "";
   const WMS = "SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Raster&STYLES=&SRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=512&HEIGHT=512";
   /* klucz: wydanie z data/stare/p albo „topo” (mapa topograficzna z końca XX w.) albo „orto:rok” (dawne zdjęcie lotnicze) */
+  const stareAdres = key => (((window.PLOTS_CONFIG || {}).STARE_INNE || {})[key] || (window.PLOTS_CONFIG || {}).STARE_URL || "").replace(/\/$/, "");
   const staraUrl = (key, u) => key === "topo" ? `https://mapy.geoportal.gov.pl/wss/service/img/guest/TOPO/MapServer/WMSServer?${WMS}&FORMAT=image/png` : key.startsWith("orto:") ? `https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolutionTime?${WMS}&FORMAT=image/jpeg&TIME=${key.slice(5)}-01-01/${key.slice(5)}-12-31` : `pmtiles://${u}/p/${key}.pmtiles/{z}/{x}/{y}`;
   function stara(key, bb) {
-    const u = ((window.PLOTS_CONFIG || {}).STARE_URL || "").replace(/\/$/, ""), wms = key === "topo" || String(key).startsWith("orto:");
+    const u = stareAdres(key), wms = key === "topo" || String(key).startsWith("orto:");
     if (!key || (!wms && (!u || !window.pmtiles))) { vis("op-stara", false); return false; }
     if (staraK !== key || !map.getLayer("op-stara")) {
       if (map.getLayer("op-stara")) map.removeLayer("op-stara"); if (map.getSource("op-stara")) map.removeSource("op-stara");
@@ -515,7 +516,7 @@ body.no-anim .op-r i u{transition:none}`;
   const miniatury = new Map(), archiwa = new Map();
   async function miniatura(v, at) {
     const id = v + at; if (miniatury.has(id)) return miniatury.get(id);
-    const u = ((window.PLOTS_CONFIG || {}).STARE_URL || "").replace(/\/$/, ""); let w = "";
+    const u = stareAdres(v); let w = "";
     if (v === "orto") { const [x, y] = wezel(at, 16); w = ORTO.replace("{z}", 16).replace("{x}", x).replace("{y}", y); }
     else if (v === "topo" || v.startsWith("orto:")) { const [x, y] = [at[0] * 111319.49, Math.asinh(Math.tan(at[1] * Math.PI / 180)) * 6378137]; w = staraUrl(v).replace("{bbox-epsg-3857}", [x - 900, y - 900, x + 900, y + 900].join()).replace("WIDTH=512&HEIGHT=512", "WIDTH=160&HEIGHT=160"); }
     else if (u && window.pmtiles) { const [x, y] = wezel(at, 14); if (!archiwa.has(v)) archiwa.set(v, new pmtiles.PMTiles(`${u}/p/${v}.pmtiles`)); const t = await archiwa.get(v).getZxy(14, x, y).catch(() => null); if (t) w = URL.createObjectURL(new Blob([t.data])); }
