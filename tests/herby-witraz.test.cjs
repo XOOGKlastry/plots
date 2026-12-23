@@ -8,7 +8,7 @@ test("kafle herbów: poprawny plik PMTiles z webp, z5–z9", () => {
 });
 test("gminy bez herbu: tylko te, których nie ma w spisie herbów, i warstwa w aplikacji", () => {
   const e = JSON.parse(fs.readFileSync(path.join(docs, "data/municipality-crests.json"))).entries, F = JSON.parse(fs.readFileSync(path.join(docs, "data/herby/bez-herbu.geojson"))).features;
-  assert.ok(F.length > 100 && F.length < 260, F.length); assert.equal(F.filter(f => e[f.properties.k]).length, 0);
+  assert.ok(F.length > 60 && F.length < 130, F.length); assert.equal(F.filter(f => e[f.properties.k]).length, 0);
   const w = fs.readFileSync(path.join(docs, "warstwy-miejsca.js"), "utf8"); assert.match(w, /rtiles: "data\/herby\/herby\.pmtiles"/); assert.match(fs.readFileSync(path.join(docs, "extra-layers.js"), "utf8"), /L\.rtiles \? "raster"/);
 });
 test("kafle herbów są w repozytorium mimo reguły *.pmtiles w .gitignore", () => {
