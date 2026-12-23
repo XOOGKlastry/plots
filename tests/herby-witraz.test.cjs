@@ -11,3 +11,6 @@ test("gminy bez herbu: tylko te, których nie ma w spisie herbów, i warstwa w a
   assert.ok(F.length > 100 && F.length < 260, F.length); assert.equal(F.filter(f => e[f.properties.k]).length, 0);
   const w = fs.readFileSync(path.join(docs, "warstwy-miejsca.js"), "utf8"); assert.match(w, /rtiles: "data\/herby\/herby\.pmtiles"/); assert.match(fs.readFileSync(path.join(docs, "extra-layers.js"), "utf8"), /L\.rtiles \? "raster"/);
 });
+test("kafle herbów są w repozytorium mimo reguły *.pmtiles w .gitignore", () => {
+  const o = require("child_process").execFileSync("git", ["ls-files", "docs/data/herby/herby.pmtiles"], { cwd: path.join(__dirname, ".."), encoding: "utf8" }); assert.match(o, /herby\.pmtiles/);
+});
