@@ -1,11 +1,11 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const docs=path.join(__dirname,"..","docs"),read=n=>fs.readFileSync(path.join(docs,n),"utf8"),json=n=>JSON.parse(read(n));
 const db={coverage:json("data/opowiesci/stare_zasieg.json"),index:json("data/stare/p/index.json"),series:json("data/stare/index.json")};
-function fixture(){
+function fixture(ortofoto){
   let box,images=[],attrs={},style,nodes=0;
   const mak=()=>({dataset:{},hidden:true,setAttribute(k,v){this[k]=v},classList:{add(){},remove(){}},querySelector(){return images.at(-1)},set innerHTML(x){this.html=x;let a={setAttribute(k,v){attrs[k]=v},removeAttribute(k){delete attrs[k]}};images.push(a)}});
-  let window={};
-  vm.runInNewContext(read("podklad-znak.js"),{window,document:{createElement:()=>mak(),head:{append:x=>style=x},body:{append:x=>{box=x;nodes++}}},fetch:async u=>({ok:true,json:async()=>json(u)})});
+  let window=ortofoto?{PLOTS_ORTOFOTO_ROCZNIK:ortofoto}:{};
+  vm.runInNewContext(read("podklad-znak.js"),{window,AbortController,document:{createElement:()=>mak(),head:{append:x=>style=x},body:{append:x=>{box=x;nodes++}}},fetch:async u=>({ok:true,json:async()=>json(u)})});
   return {api:window.PLOTS_PODKLAD_ZNAK,box:()=>box,attrs,nodes:()=>nodes};
 }
 test("źródło i data zależą od wydania, nie kraju na mapie; USA 1945 ma 48, 1965 ma 50 gwiazd",()=>{
@@ -31,7 +31,7 @@ test("mozaika bierze rzeczywistą datę z pokrycia środka, a nie nominalną; br
 });
 test("kartusz 14: prawdziwy kafel z Geoportalu, archiwalna data WMS, współczesna bez wymyślonego roku",()=>{
  const a=fixture().api, pt=[19.185,51.08], d=a.resolve("gp-orto"); assert.equal(d.year,"");assert.equal(d.kind,"photo");
- const s=a.svgFor(d);assert.match(s,/Z LOTU<\/text>/);assert.match(s,/PTAKA<\/text>/);assert.match(s,/aktualne/);assert.doesNotMatch(s,/2024|ORTO<\/text>/);
+ const s=a.svgFor(d);assert.match(s,/Z LOTU<\/text>/);assert.match(s,/PTAKA<\/text>/);assert.match(s,/STAN SERWISU/);assert.match(s,new RegExp(String(new Date().getFullYear())));assert.doesNotMatch(s,/aktualne|ORTO<\/text>/);
  assert.match(s,/<image class="podklad-foto-img"/);assert.match(s,/clip-path="url\(#podklad-foto-clip\)"/);
  const url=new URL(a.thumbnail(pt,16,""));assert.equal(url.hostname,"mapy.geoportal.gov.pl");assert.equal(url.searchParams.get("TILECOL"),"36260");assert.equal(url.searchParams.get("TILEROW"),"21916");
  const hist=a.resolve("orto:2018");assert.equal(hist.year,"2018");const t=new URL(a.thumbnail(pt,16,hist.year));assert.equal(t.searchParams.get("TIME"),"2018-01-01/2018-12-31");assert.ok(t.pathname.includes("StandardResolutionTime"));
@@ -48,7 +48,24 @@ test("jedna instancja: podkład główny, stare mapy, porównanie, opowieść i 
  a.base("map");assert.ok(f.box().hidden);assert.equal(f.nodes(),1);
 });
 test("moduł ładowany przed mapą, obie ścieżki podkładów i wejście/wyjście opowieści podłączone",()=>{
- const html=read("index.html");assert.ok(html.indexOf("podklad-znak.js?v=1")<html.indexOf("app.js"));assert.match(read("sw.js"),/podklad-znak.js\?v=1/);
+ const html=read("index.html");assert.ok(html.indexOf("podklad-znak.js?v=2")<html.indexOf("app.js"));assert.match(read("sw.js"),/podklad-znak.js\?v=2/);
  assert.match(read("app.js"),/PLOTS_PODKLAD_ZNAK\?\.base/);assert.match(read("extra-layers.js"),/PLOTS_PODKLAD_ZNAK\?\.history/);
  const o=read("opowiesci.js");for(const v of ["story","enter","leave"])assert.ok(o.includes("PLOTS_PODKLAD_ZNAK?."+v+"("),v);
+});
+
+test("rocznik aktualnego zdjęcia nie zmienia źródła na archiwalny WMS; stare odpowiedzi ignorowane",async()=>{
+ const pending=[];
+ const api={tile(p){return {z:p.z,col:Math.floor(p.lng*100),row:1,i:1,j:1}},getCurrent(p,{signal}){return new Promise(resolve=>pending.push({resolve,signal,p}))},
+ getArchive(){return Promise.resolve({status:"coverage",year:null,years:[2012,2018]})}};
+ const f=fixture(api),a=f.api;a.base("gp-orto");a.camera({lng:19.1,lat:51.08},16);assert.equal(pending.length,1);
+ a.camera({lng:19.2,lat:51.08},16);assert.equal(pending.length,2);assert.equal(pending[0].signal.aborted,true);
+ pending[0].resolve({status:"confirmed",year:2013,years:[2013]});await new Promise(r=>setImmediate(r));assert.doesNotMatch(f.box().html,/2013/);
+ pending[1].resolve({status:"probable",year:2025,years:[2018,2025]});await new Promise(r=>setImmediate(r));assert.match(f.box().html,/≈2025/);assert.match(f.box().html,/SZAC. NALOT/);assert.match(f.attrs.href,/GetTile/);assert.doesNotMatch(f.attrs.href,/TIME=/);
+ a.enter();a.story("orto:2018",{point:[19.1,51.08]});await new Promise(r=>setImmediate(r));assert.match(f.box().html,/2018/);assert.match(f.box().html,/WYBRANY ROK/);assert.match(f.attrs.href,/TIME=2018/);
+ a.leave();
+});
+
+test("gdy nie da się ustalić daty piksela, pokazujemy udokumentowany najnowszy arkusz, a nie fałszywy rok nalotu",()=>{
+ const a=fixture().api, d={...a.resolve("orto"),status:"ambiguous",years:[1996,2018,2025]};
+ assert.match(a.svgFor(d),/2025/);assert.match(a.svgFor(d),/ARKUSZE DO/);assert.doesNotMatch(a.svgFor(d),/STAN SERWISU/);
 });

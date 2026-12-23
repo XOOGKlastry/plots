@@ -9,7 +9,7 @@
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const yearOK = y => Number.isInteger(+y) && +y >= 1500 && +y <= 2100 && /^\d{4}$/.test(String(y));
   const split = v => String(v || "").replace(/^p:/,"").match(/^([a-z0-9]+)_(\d{4})$/);
-  const photo = year => ({kind:"photo",year:yearOK(year)?String(year):"",source:"GUGiK",flag:"pl"});
+  const photo = year => ({kind:"photo",year:yearOK(year)?String(year):"",requested:yearOK(year),source:"GUGiK",flag:"pl"});
   const catalogPromise = () => catalogs || (catalogs = Promise.all(["data/opowiesci/stare_zasieg.json","data/stare/p/index.json","data/stare/index.json"].map(url=>fetch(url).then(r=>r.ok?r.json():{}).catch(()=>({}))))
     .then(([coverage,index,series]) => { data={coverage,index,series}; refresh(); return data; }));
   let catalogs=null,data={coverage:{},index:{},series:{}};
@@ -97,10 +97,53 @@
   }
   const svgFor = d => {
     if(!d)return "";
-    if(d.kind==="photo")return PHOTO.replace("{{YEAR}}",esc(d.year||"aktualne")).replace("{{SIZE}}",d.year?"25":"13");
+    if(d.kind==="photo"){
+      const latest=!d.requested&&!d.year&&d.years?.length?Math.max(...d.years):null;
+      const show=d.year ? (d.status==="probable"?"≈":"")+d.year : String(latest||new Date().getFullYear());
+      const mark=d.requested?(d.status==="no-coverage"?"BRAK POKRYCIA":"WYBRANY ROK"):d.status==="confirmed"?"NALOT · GUGiK":d.status==="probable"?"SZAC. NALOT":latest?"ARKUSZE DO":"STAN SERWISU";
+      return PHOTO.replace("{{YEAR}}",esc(show)).replace("{{SIZE}}",show.length>4?"20":"25").replace(">GUGiK</text>",">"+mark+"</text>");
+    }
     return SEAL.replace("{{FLAG}}",flag(d.flag)).replaceAll("{{YEAR}}",esc(d.year||"—")).replaceAll("{{SIZE}}",d.year?.length>5?"20":"34").replace("{{SOURCE}}",esc(d.source||"Arkusz")).replace("{{SOURCE_SIZE}}",(d.source||"").length>17?"7.5":"9.3");
   };
   let base=null,history=null,story=null,simulation=null,storyMode=false,point=null,zoom=16,box=null,last="",photoRequest="";
+  let lookupKey="", lookupResult=null, lookupAbort=null;
+  const recent = new Map(), TTL=15*60*1000;
+  // Raster źródłowy 256 px; zoom MapLibre odnosi się do kafli 512 px.
+  const sourceZoom = z => Math.min(19,Math.round(Number(z)+1));
+  function resetLookup(){if(lookupAbort)lookupAbort.abort();lookupAbort=null;lookupKey="";lookupResult=null;}
+  function photoMeta(d,p,z){
+    const api=window.PLOTS_ORTOFOTO_ROCZNIK;
+    if(!api||!p||!p.every(Number.isFinite)||z<12||z>19){resetLookup();return;}
+    const place={lng:p[0],lat:p[1],z:d.requested?Math.min(17,z):z}, t=api.tile(place);
+    if(!t){resetLookup();return;}
+    const key=[d.requested?d.year:"now",t.z,t.col,t.row,t.i,t.j].join("/");
+    if(lookupKey!==key){
+      resetLookup();lookupKey=key;
+      const cached=recent.get(key);
+      if(cached&&cached.until>Date.now())lookupResult=cached.value;
+      else {
+        const c=new AbortController();lookupAbort=c;
+        const task=d.requested?api.getArchive(place,+d.year,{signal:c.signal}):(async()=>{
+          // Szybciej pokaż udokumentowaną najnowszą datę arkusza, a dopiero
+          // po porównaniu rzeczywistego obrazu ewentualnie określ rok nalotu.
+          if(api.years){
+            const years=await api.years(place,place.z,{signal:c.signal});
+            if(c.signal.aborted||lookupKey!==key)return;
+            if(years?.length){lookupResult={status:"ambiguous",year:null,years};refresh();}
+          }
+          return api.getCurrent(place,{signal:c.signal});
+        })();
+        Promise.resolve(task).then(result=>{
+          if(c.signal.aborted||lookupKey!==key||!result)return;
+          const earlier=lookupResult?.years; if(!result.years?.length&&earlier?.length)result={...result,years:earlier};
+          lookupResult=result;lookupAbort=null;
+          recent.set(key,{value:result,until:Date.now()+TTL});if(recent.size>96)recent.delete(recent.keys().next().value);
+          refresh();
+        }).catch(()=>{if(!c.signal.aborted&&lookupKey===key){lookupResult={status:"unavailable",year:null,years:[]};lookupAbort=null;refresh();}});
+      }
+    }
+    return lookupResult;
+  }
   const css=`
 .plots-podklad-znak{position:fixed;z-index:42;right:calc(65px + env(safe-area-inset-right,0px));top:calc(86px + env(safe-area-inset-top,0px));width:104px;line-height:0;pointer-events:none;filter:drop-shadow(0 3px 4px #251B1530);user-select:none}
 .plots-podklad-znak[data-kind=photo]{width:146px}.plots-podklad-znak svg{display:block;width:100%;height:auto}.plots-podklad-znak[hidden]{display:none!important}
@@ -114,12 +157,26 @@ body.layers-open .plots-podklad-znak,body.stats-open .plots-podklad-znak,body.op
     const style=document.createElement("style");style.textContent=css;document.head.append(style);
     box=document.createElement("div");box.className="plots-podklad-znak";box.hidden=true;box.setAttribute("role","img");document.body.append(box);
   }
-  function describe(d){return d.kind==="photo"?`Zdjęcie z lotu ptaka — GUGiK, ${d.year?"rok wybranego nalotu "+d.year:"rok nalotu nieustalony"}`:`Mapa historyczna, ${d.year?"wydanie "+d.year:"rok wydania nieustalony"}${d.source?", wydawca: "+d.source:""}`;}
+  function describe(d){
+    if(d.kind!=="photo")return `Mapa historyczna, ${d.year?"wydanie "+d.year:"rok wydania nieustalony"}${d.source?", wydawca: "+d.source:""}`;
+    const frames=d.years?.length?`; roczniki arkuszy GUGiK w tym miejscu: ${d.years.join(", ")}`:"";
+    const what=d.requested ? `wybrany rocznik ${d.year}, ${d.status==="no-coverage"?"brak pokrycia": "data żądana w serwisie, nie dowód daty każdego piksela"}` :
+      d.status==="confirmed"?`rok nalotu ${d.year}, dopasowanie obrazu`:
+      d.status==="probable"?`prawdopodobny rok nalotu ${d.year} (porównanie obrazów)`:
+      d.years?.length?`najnowszy datowany arkusz w miejscu: ${Math.max(...d.years)}, rok widocznego nalotu nieustalony`:
+      `stan serwisu ${new Date().getFullYear()}, rok nalotu nieustalony`;
+    return "Zdjęcie z lotu ptaka — GUGiK, "+what+frames;
+  }
   function refresh(){
     const a=storyMode?(simulation||story):(history||base);
-    if(a?.hide){if(box)box.hidden=true;last="";photoRequest="";return;}
-    const d=a&&resolve(a.key,a.opts,point,data);
-    if (!d) {if(box)box.hidden=true;last="";photoRequest="";return;}
+    if(a?.hide){resetLookup();if(box)box.hidden=true;last="";photoRequest="";return;}
+    const at=a?.opts?.point || point, z=sourceZoom(zoom);
+    let d=a&&resolve(a.key,a.opts,at,data);
+    if (!d) {resetLookup();if(box)box.hidden=true;last="";photoRequest="";return;}
+    if(d.kind==="photo"){
+      const meta=photoMeta(d,at,z);
+      if(meta)d={...d,status:meta.status,years:meta.years,year:!d.requested&&["confirmed","probable"].includes(meta.status)&&yearOK(meta.year)?String(meta.year):d.year};
+    }else resetLookup();
     ensure();const sig=JSON.stringify(d);
     if(sig!==last){
       box.innerHTML=svgFor(d);box.dataset.kind=d.kind;box.setAttribute("aria-label",describe(d));box.title=describe(d);
@@ -129,7 +186,7 @@ body.layers-open .plots-podklad-znak,body.stats-open .plots-podklad-znak,body.op
     }
     box.hidden=false;
     if(d.kind==="photo"){
-      const url=thumbnail(point,zoom,d.year), im=box.querySelector(".podklad-foto-img");
+      const url=d.status==="no-coverage"?"":thumbnail(at,z,d.requested?d.year:""), im=box.querySelector(".podklad-foto-img");
       if(im&&url!==photoRequest){photoRequest=url;im.removeAttribute("href");if(url){im.onerror=()=>{if(photoRequest===url)im.removeAttribute("href");};im.setAttribute("href",url);}}
     }
   }

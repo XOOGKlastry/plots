@@ -506,19 +506,64 @@ body.no-anim .op-r i u{transition:none}`;
   }
   let blisko = null, blNowe = false; // miejsce wybrane z kilku; blNowe: właśnie wybrane, mapa ma tam podlecieć
   function zbliz(m) { blisko = m; blNowe = true; wariant = null; punkty.zamknij(); render(); window.Track?.("opowiesc-blisko", { id: story.id }); }
+  // Dodatkowe wydania lokalne z katalogu PMTiles: sam prostokąt zasięgu
+  // nie wystarcza (może mieć dziury), sprawdzamy kafel miejsca przed wyborem.
+  const INDEX_MAP = "data/stare/p/index.json", sprawdzoneKafle = new Map();
+  async function kafelIstnieje(q, at) {
+    const u = stareAdres(q.v); if (!u || !window.pmtiles) return false;
+    const z = q.z || 14, [x, y] = wezel(at, z), key = [q.v,z,x,y].join("/");
+    if (sprawdzoneKafle.has(key)) return sprawdzoneKafle.get(key);
+    if (!archiwa.has(q.v)) archiwa.set(q.v, new pmtiles.PMTiles(`${u}/p/${q.v}.pmtiles`));
+    const task = archiwa.get(q.v).getZxy(z,x,y).then(t => !!t?.data?.byteLength).catch(() => false);
+    sprawdzoneKafle.set(key, task);
+    if (sprawdzoneKafle.size > 256) sprawdzoneKafle.delete(sprawdzoneKafle.keys().next().value);
+    return task;
+  }
+  // Czekamy tylko chwilę na dodatkowe serwisy; istniejące mapy z lokalnym
+  // indeksem zawsze działają także przy chwilowo niedostępnym Geoportalu.
+  const zLimitem = (task, ms, fallback) => new Promise(resolve => {
+    const t = setTimeout(() => resolve(fallback),ms);
+    Promise.resolve(task).then(result => { clearTimeout(t); resolve(result); }, () => { clearTimeout(t); resolve(fallback); });
+  });
   async function podklady(st, step, d) {
     if (step.bezPodkladu || d?.bezPodkladu || wlasny(step, d) === "inny") return null; // krok ma własny przełącznik
     let m = step.k?.wybor ? null : miejsce(step, d); // k.wybor: kilka miejsc obok siebie, najpierw „Z bliska”
     if (!m && d) { const M = miejscaKroku(st, step, d.feats); if (blisko) m = { at: blisko.c, km: blisko.km, z: 1, wroc: M.length > 1 }; else if (M.length === 1) m = { at: M[0].c, km: M[0].km, z: 1 }; else if (M.length) return { wybor: M, at: M[0].c, lista: [] }; }
     if (!m || m.at[0] < 14 || m.at[0] > 24.2 || m.at[1] < 49 || m.at[1] > 54.9) return null;
-    const [zas, wyc] = await Promise.all([geojson(ZASIEG), geojson(WYCINKI)]), [x, y] = wezel(m.at, 13), w = wyc?.[st.id + "|" + step.title];
+    const model = window.OPOWIESCI_PODKLADY, era = model?.timeFor(st,step,d?.html);
+    const [zas, wyc, indeks] = await Promise.all([geojson(ZASIEG), geojson(WYCINKI), geojson(INDEX_MAP).catch(() => ({}))]), [x, y] = wezel(m.at, 13);
+    const w0 = wyc?.[st.id + "|" + step.title], w = w0 && Math.hypot((w0[3][0]-m.at[0])*68,(w0[3][1]-m.at[1])*111) <= Math.max(.4, w0[4]/2) ? w0 : null;
     const l = [wlasny(step, d) === "pola" ? { v: "pola", n: "Pola" } : { v: "mapa", n: "Dziś" }, { v: "orto", n: "Z lotu ptaka" }];
-    for (const k in zas || {}) { if (step.k?.bez === k) continue; const o = zas[k][y]?.find(q => q[0] <= x && q[1] >= x); if (o && !l.some(q => q.rok === o[2])) l.push({ v: k, n: String(o[2] || k.split("_")[1]), rok: o[2] || +k.split("_")[1], stara: 1 }); }
-    if (w && !l.some(q => q.v === w[1]) && w[1] !== "topo") l.push({ v: w[1], n: w[1].startsWith("orto:") ? "Lot " + w[2] : String(w[2]), rok: w[2], im: w[0], stara: 1, km: w[4] });
-    l.push({ v: "topo", n: "Topograficzna" }); const dawne = l.filter(q => q.stara).sort((a, b) => a.rok - b.rok);
-    const lista = [l[0], l[1], ...dawne, l[l.length - 1]], pm = dawne.filter(q => !q.v.startsWith("orto:"));
-    const pk = lista.some(q => q.v === step.k?.pk) && step.k.pk; // stara mapa z definicji kroku może tu nie sięgać
-    return { ...m, lista, start: pk || (m.z && !blisko ? (pm[0] && /historia|miasta|praca/.test(st.grupa) ? pm[0].v : "mapa") : wlasny(step, d) === "pola" ? "pola" : pm[0]?.v || (step.v0 === "orto" || blisko ? "orto" : "mapa")) }; // k.pk: podkład na start
+    const dodaj = q => { if (!l.some(a => a.v === q.v || (a.rok === q.rok && a.v.startsWith("orto:") === q.v.startsWith("orto:")))) l.push(q); };
+    for (const k in zas || {}) { if (step.k?.bez === k) continue; const o = zas[k][y]?.find(q => q[0] <= x && q[1] >= x); if (o && Number.isInteger(o[2])) dodaj({ v: k, n: String(o[2]), rok: o[2], stara: 1 }); }
+    if (w && w[1] !== "topo") dodaj({ v: w[1], n: w[1].startsWith("orto:") ? "Lot " + w[2] : String(w[2]), rok: w[2], im: w[0], stara: 1, km: w[4] });
+    if (model && era && !era.today) {
+      // Zweryfikowane dodatkowe arkusze dla epoki, np. 1953/1956/1965,
+      // zamiast poprzestawać na ogólnopolskiej mozaice 1885.
+      const extra = model.exactCatalog(indeks,m.at,zas,window.PLOTS_PODKLAD_ZNAK?.resolve)
+        .filter(q => q.v !== step.k?.bez && !l.some(a => a.rok === q.rok && !a.v.startsWith("orto:")))
+        .sort((a,b) => model.compare(a,b,era));
+      const shows = []; for (const q of extra) { if (!shows.some(a => a.rok === q.rok)) shows.push(q); if (shows.length >= 8) break; }
+      // Archiwalne loty dobieramy tylko według jawnych ramki/roku oraz
+      // dostępnego piksela WMS; przy błędzie nadal mamy lokalne archiwa.
+      const ortoAPI = window.PLOTS_ORTOFOTO_ROCZNIK, point = {lng:m.at[0],lat:m.at[1],z:16};
+      const archive = async () => {
+        if (!ortoAPI || era.to < 1990 || era.from >= new Date().getFullYear()-1) return [];
+        const years = await ortoAPI.years(point,16);
+        const choices = years.map(rok => ({v:"orto:"+rok,n:"Lot "+rok,rok,stara:1,km:1.6})).filter(q => !l.some(a=>a.v===q.v)).sort((a,b)=>model.compare(a,b,era)).slice(0,3);
+        return (await Promise.all(choices.map(async q => ["coverage","confirmed"].includes((await ortoAPI.getArchive(point,q.rok)).status) ? q : null))).filter(Boolean);
+      };
+      const [maps, flights] = await Promise.all([
+        Promise.all(shows.map(q => zLimitem(kafelIstnieje(q,m.at),3400,false).then(ok=>ok?q:null))),
+        zLimitem(archive(),4000,[])
+      ]);
+      for (const q of [...maps,...flights].filter(Boolean)) dodaj(q);
+    }
+    const dawne = l.filter(q => q.stara).sort((a,b) => a.rok-b.rok);
+    const lista = [l[0], l[1], ...dawne, { v: "topo", n: "Topograficzna" }];
+    const ownAnimation = [].concat(step.k?.sym || []).some(q => ["mapy","plan","miasto"].includes(q.typ));
+    const start = model?.pick(lista,era,{pk:step.k?.pk,fields:wlasny(step,d)==="pola",preferPhoto:!!(step.k?.orto || step.v0==="orto" || blisko),ownAnimation}) || lista.find(q=>q.v===step.k?.pk)?.v || (step.v0==="orto"||blisko?"orto":lista[0].v);
+    return { ...m, lista, start, era };
   }
   /* Własny przełącznik kroku: samo zdjęcie z lotu ptaka albo pola zastępuje pasek podkładów, inne wybory (lata, gatunki) zostają w karcie. */
   const wlasny = (step, d) => { if (step.k) return ""; const v = [...(d?.html || "").matchAll(/data-op-v="([^"]*)"/g)].map(x => x[1]); return !v.length ? "" : v.every(x => x === "orto" || x === "mapa") ? "orto" : v.every(x => x === "orto" || x === "pola") ? "pola" : "inny"; };
@@ -531,7 +576,7 @@ body.no-anim .op-r i u{transition:none}`;
     const u = stareAdres(v); let w = "";
     if (v === "orto") { const [x, y] = wezel(at, 16); w = ORTO.replace("{z}", 16).replace("{x}", x).replace("{y}", y); }
     else if (v === "topo" || v.startsWith("orto:")) { const [x, y] = [at[0] * 111319.49, Math.asinh(Math.tan(at[1] * Math.PI / 180)) * 6378137]; w = staraUrl(v).replace("{bbox-epsg-3857}", [x - 900, y - 900, x + 900, y + 900].join()).replace("WIDTH=512&HEIGHT=512", "WIDTH=160&HEIGHT=160"); }
-    else if (u && window.pmtiles) { const [x, y] = wezel(at, 14); if (!archiwa.has(v)) archiwa.set(v, new pmtiles.PMTiles(`${u}/p/${v}.pmtiles`)); const t = await archiwa.get(v).getZxy(14, x, y).catch(() => null); if (t) w = URL.createObjectURL(new Blob([t.data])); }
+    else if (u && window.pmtiles) { const q = (await geojson(INDEX_MAP).catch(()=>({})))?.[v], z = Math.min(14, q?.z?.[1] || 14), [x, y] = wezel(at, z); if (!archiwa.has(v)) archiwa.set(v, new pmtiles.PMTiles(`${u}/p/${v}.pmtiles`)); const t = await archiwa.get(v).getZxy(z, x, y).catch(() => null); if (t) w = URL.createObjectURL(new Blob([t.data])); }
     if (w) miniatury.set(id, w); return w;
   }
   function pasekPodkladow(p, on, st) {
@@ -552,13 +597,14 @@ body.no-anim .op-r i u{transition:none}`;
     if (p?.wybor) on = null;
     else if (p) { const q = p.lista.find(x => x.v === on), dawna = on !== "mapa" && on !== "orto" && on !== "pola", km = dawna ? Math.max(q.km || 0, on === "topo" ? 1.6 : 2.4, Math.min(p.km * 1.6, 30)) : p.km;
       if (dawna && wlasny(step, d)) d = { ...await step.draw("orto") }; if (!ui || my !== rtok) return null;
-      d.orto = on === "orto"; d.stara = dawna ? on : null; d.staraBB = null; const [x, y] = p.at;
+      d.orto = on === "orto"; d.stara = dawna ? on : null; d.staraBB = dawna ? q.bb || null : null; const [x, y] = p.at;
       if (dawna || !step.k?.at) d.view = dawna ? [[x - km / 136, y - km * .4 / 111], [x + km / 136, y + km * .4 / 111]] : d.view;
       const jedno = p.z && on === "mapa" && !d.fill && !d.zab && !d.zabFill && (d.feats || []).every(f => f.geometry.type === "Point"); /* samo jedno miejsce: mapa podlatuje do niego od razu */
       if (p.z && (on !== "mapa" || blisko || wariant != null || jedno)) { d.view = [[x - km / 136, y - km * .4 / 111], [x + km / 136, y + km * .4 / 111]]; d.fill = d.zab = d.zabFill = null; if (on !== "mapa") d.leg = null; const c = map.getCenter(); if (Math.hypot((c.lng - x) * 68, (c.lat - y) * 111) > km * 1.5 || map.getZoom() < 10.5) d.lot = true; }
       if (on !== "mapa" && on !== "pola") d.feats = (d.feats || []).map(f => f.geometry.type === "Point" && f.properties.l ? { ...f, properties: { ...f.properties, r: dawna ? 5 : 0, big: 1 } } : f);
       d.html = d.html.replace(/<div class="op-seg"[\s\S]*?<\/div>/, "");
-      if (dawna) d.src = `${d.src || ""}; ${/^(topo|orto)/.test(on) ? "GUGiK" : "stara mapa: Archiwum Map Zachodniej Polski"}`; else if (d.orto && !/ortofoto/.test(d.src || "")) d.src = `${d.src || ""}; GUGiK, ortofotomapa`; }
+      if (dawna) d.src = `${d.src || ""}; ${/^(topo|orto)/.test(on) ? "GUGiK" : "stara mapa: Archiwum Map Zachodniej Polski"}`; else if (d.orto && !/ortofoto/.test(d.src || "")) d.src = `${d.src || ""}; GUGiK, ortofotomapa`;
+      if (!dawna && p.era && !p.era.today && p.era.to < new Date().getFullYear()-2 && (on==="mapa"||on==="orto")) d.src = `${d.src || ""}; współczesny podkład pokazuje położenie, nie stan z epoki`; }
     pasekPodkladow(p, on, st);
     wizLayers(); wizTip = d.tip || null; obiekty = d.feats || [];
     map.getSource("op-v").setData({ type: "FeatureCollection", features: d.feats || [] });
@@ -567,7 +613,7 @@ body.no-anim .op-r i u{transition:none}`;
     if (d.zab || d.zabFill) liniaZaborow();
     vis("op-fill", !!d.fill); vis("op-line", !!d.fill); vis("op-sel", !!d.fill); vis("op-orto", !!d.orto); const jestStara = stara(d.stara, d.staraBB);
     // Znak źródła należy do faktycznie wybranego podkładu, nie do tekstu opowieści.
-    window.PLOTS_PODKLAD_ZNAK?.story(jestStara ? d.stara : d.orto ? "orto" : null, {bbox:d.staraBB || undefined}); vis("op-zf", !!d.zabFill); vis("op-zab", !!(d.zab || d.zabFill));
+    window.PLOTS_PODKLAD_ZNAK?.story(jestStara ? d.stara : d.orto ? "orto" : null, {bbox:d.staraBB || undefined,point:p?.at}); vis("op-zf", !!d.zabFill); vis("op-zab", !!(d.zab || d.zabFill));
     if (wariant == null || d.lot || blNowe) { if (d.view) flyTo(d.view, 16); else flyTo(POLAND, 9); }
     else if (p && d.view) { widok = [d.view, 16]; const z = map.cameraForBounds(d.view, { padding: padding(), maxZoom: 16 })?.zoom; // zmiana podkładu zostawia kadr, chyba że stara mapa nie ma już szczegółów
       const zmin = on === "mapa" || on === "orto" ? null : 15.2; if (zmin && map.getZoom() > zmin) map.easeTo({ zoom: Math.min(z, zmin), center: kam, duration: calm() ? 0 : 500 }); }

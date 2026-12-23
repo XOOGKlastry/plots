@@ -2,7 +2,7 @@
    Żadnego losowania emocji ani osobnego zegara. Metadane historii wybierają minę; spojrzenie może śledzić punkt. */
 (function () {
   "use strict";
-  const SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 138\" width=\"170\" height=\"138\" role=\"img\" aria-hidden=\"true\"><defs><clipPath id=\"clipopTime\"><circle cx=\"82\" cy=\"52\" r=\"44\"/></clipPath><radialGradient id=\"whiteopTime\" cx=\".3\" cy=\".2\" r=\".92\"><stop offset=\"0\" stop-color=\"#fffefb\"/><stop offset=\".68\" stop-color=\"#FFFDF6\"/><stop offset=\"1\" stop-color=\"#d9d3c8\"/></radialGradient><radialGradient id=\"redopTime\" cx=\".26\" cy=\".18\" r=\"1\"><stop offset=\"0\" stop-color=\"#FF5750\"/><stop offset=\".40\" stop-color=\"#E23B3B\"/><stop offset=\"1\" stop-color=\"#A91E28\"/></radialGradient><linearGradient id=\"frontopTime\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#487C89\"/><stop offset=\"1\" stop-color=\"#2B5468\"/></linearGradient><linearGradient id=\"screenopTime\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E1E3D8\"/><stop offset=\".24\" stop-color=\"#FFFDF6\"/><stop offset=\"1\" stop-color=\"#F6F2E6\"/></linearGradient></defs><ellipse cx=\"85\" cy=\"133\" rx=\"66\" ry=\"3.3\" fill=\"#2B1D0E\" opacity=\".13\"/><g class=\"head\"><g clip-path=\"url(#clipopTime)\"><circle cx=\"82\" cy=\"52\" r=\"44\" fill=\"url(#whiteopTime)\"/><path d=\"M29 56 Q83 61 135 45 L137 109 L29 110Z\" fill=\"url(#redopTime)\"/><path d=\"M49 21 Q66 8 88 12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".8\"/></g><circle cx=\"82\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"#2B1D0E\" stroke-width=\"3.4\"/><g class=\"eyes\"></g></g><g class=\"clock\"><path d=\"M15 81 Q15 70 26 70 H141 Q151 70 156 78 L163 87 V117 Q163 125 153 126 H32 L18 115Z\" fill=\"#233E4A\" stroke=\"#2B1D0E\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M24 70 H142 Q150 70 156 78 L163 87 H33 L15 81 Q15 73 24 70Z\" fill=\"#6C98A1\" stroke=\"#2B1D0E\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"80\" width=\"146\" height=\"43\" rx=\"9\" fill=\"url(#frontopTime)\" stroke=\"#2B1D0E\" stroke-width=\"3.1\"/><path d=\"M15 88 H143\" stroke=\"#A3C1C1\" stroke-width=\"1.25\" opacity=\".65\" stroke-linecap=\"round\"/><rect x=\"15\" y=\"88\" width=\"130\" height=\"29\" rx=\"5.5\" fill=\"#172F39\" stroke=\"#1D3033\" stroke-width=\"1.5\"/><rect x=\"18\" y=\"90\" width=\"124\" height=\"25\" rx=\"4\" fill=\"url(#screenopTime)\"/><text class=\"year\" x=\"80\" y=\"111.5\" text-anchor=\"middle\" font-family=\"Inter,DejaVu Sans,sans-serif\" font-weight=\"800\" font-size=\"23.5\" fill=\"#254B5D\" style=\"font-variant-numeric:tabular-nums\">1840</text><circle cx=\"23\" cy=\"102\" r=\"1.5\" fill=\"#8DB1A1\"/><circle cx=\"137\" cy=\"102\" r=\"1.5\" fill=\"#8DB1A1\"/></g></svg>";
+  const SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 138\" width=\"170\" height=\"138\" role=\"img\" aria-hidden=\"true\"><defs><clipPath id=\"clipopTime\"><circle cx=\"82\" cy=\"52\" r=\"44\"/></clipPath><radialGradient id=\"whiteopTime\" cx=\".3\" cy=\".2\" r=\".92\"><stop offset=\"0\" stop-color=\"#fffefb\"/><stop offset=\".68\" stop-color=\"#FFFDF6\"/><stop offset=\"1\" stop-color=\"#d9d3c8\"/></radialGradient><radialGradient id=\"redopTime\" cx=\".26\" cy=\".18\" r=\"1\"><stop offset=\"0\" stop-color=\"#FF5750\"/><stop offset=\".40\" stop-color=\"#E23B3B\"/><stop offset=\"1\" stop-color=\"#A91E28\"/></radialGradient><linearGradient id=\"frontopTime\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#487C89\"/><stop offset=\"1\" stop-color=\"#2B5468\"/></linearGradient><linearGradient id=\"screenopTime\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E1E3D8\"/><stop offset=\".24\" stop-color=\"#FFFDF6\"/><stop offset=\"1\" stop-color=\"#F6F2E6\"/></linearGradient></defs><ellipse cx=\"85\" cy=\"133\" rx=\"66\" ry=\"3.3\" fill=\"#2B1D0E\" opacity=\".13\"/><g class=\"head\"><g clip-path=\"url(#clipopTime)\"><circle cx=\"82\" cy=\"52\" r=\"44\" fill=\"url(#whiteopTime)\"/><path d=\"M29 56 Q83 61 135 45 L137 109 L29 110Z\" fill=\"url(#redopTime)\"/><path d=\"M49 21 Q66 8 88 12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".8\"/></g><circle cx=\"82\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"#2B1D0E\" stroke-width=\"3.4\"/><g class=\"eyes\"></g></g><g class=\"akcesorium\" aria-hidden=\"true\"></g><g class=\"clock\"><path d=\"M15 81 Q15 70 26 70 H141 Q151 70 156 78 L163 87 V117 Q163 125 153 126 H32 L18 115Z\" fill=\"#233E4A\" stroke=\"#2B1D0E\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M24 70 H142 Q150 70 156 78 L163 87 H33 L15 81 Q15 73 24 70Z\" fill=\"#6C98A1\" stroke=\"#2B1D0E\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"80\" width=\"146\" height=\"43\" rx=\"9\" fill=\"url(#frontopTime)\" stroke=\"#2B1D0E\" stroke-width=\"3.1\"/><path d=\"M15 88 H143\" stroke=\"#A3C1C1\" stroke-width=\"1.25\" opacity=\".65\" stroke-linecap=\"round\"/><rect x=\"15\" y=\"88\" width=\"130\" height=\"29\" rx=\"5.5\" fill=\"#172F39\" stroke=\"#1D3033\" stroke-width=\"1.5\"/><rect x=\"18\" y=\"90\" width=\"124\" height=\"25\" rx=\"4\" fill=\"url(#screenopTime)\"/><text class=\"year\" x=\"80\" y=\"111.5\" text-anchor=\"middle\" font-family=\"Inter,DejaVu Sans,sans-serif\" font-weight=\"800\" font-size=\"23.5\" fill=\"#254B5D\" style=\"font-variant-numeric:tabular-nums\">1840</text><circle cx=\"23\" cy=\"102\" r=\"1.5\" fill=\"#8DB1A1\"/><circle cx=\"137\" cy=\"102\" r=\"1.5\" fill=\"#8DB1A1\"/></g></svg>";
   const OCZY = {
   "neutral": "<ellipse cx=\"66.5\" cy=\"46.6\" rx=\"9.0\" ry=\"12.0\" fill=\"#fff\" stroke=\"#2B1D0E\" stroke-width=\"2.9\"/><ellipse cx=\"67.8\" cy=\"48.5\" rx=\"5.1\" ry=\"7.0\" fill=\"#1D140A\"/><circle cx=\"66.2\" cy=\"45.7\" r=\"1.8\" fill=\"#fff\"/><ellipse cx=\"95\" cy=\"42.7\" rx=\"9.0\" ry=\"12.0\" fill=\"#fff\" stroke=\"#2B1D0E\" stroke-width=\"2.9\"/><ellipse cx=\"96.3\" cy=\"44.6\" rx=\"5.1\" ry=\"7.0\" fill=\"#1D140A\"/><circle cx=\"94.7\" cy=\"41.800000000000004\" r=\"1.8\" fill=\"#fff\"/>",
   "curious": "<ellipse cx=\"66.5\" cy=\"46.6\" rx=\"9.0\" ry=\"12.0\" fill=\"#fff\" stroke=\"#2B1D0E\" stroke-width=\"2.9\"/><ellipse cx=\"69.5\" cy=\"47.7\" rx=\"5.1\" ry=\"7.0\" fill=\"#1D140A\"/><circle cx=\"67.9\" cy=\"44.900000000000006\" r=\"1.8\" fill=\"#fff\"/><ellipse cx=\"95\" cy=\"42.7\" rx=\"9.0\" ry=\"12.0\" fill=\"#fff\" stroke=\"#2B1D0E\" stroke-width=\"2.9\"/><ellipse cx=\"98.0\" cy=\"43.800000000000004\" rx=\"5.1\" ry=\"7.0\" fill=\"#1D140A\"/><circle cx=\"96.4\" cy=\"41.00000000000001\" r=\"1.8\" fill=\"#fff\"/>",
@@ -215,6 +215,76 @@ body.no-anim .op-czas .eyes{animation:none!important}
     ["Zegar z jednym palcem",["XV w.","Pochodzi z XV wieku","thinking"]],
     ["Klasztor na skale",["XI w.","Benedyktyni przyszli tu w XI w.","curious"]]
   ]);
+  /* Akcesoria to oszczędne symbole tematu, nie odtworzone stroje konkretnych postaci.
+     Kula, oczy i licznik zachowują geometrię 01A. Nie dodajemy oznak jednostek wojskowych ani broni.
+     Wysokie nakrycia mają zapas nad głową; rozmiar liczników i źrenic pozostaje ten sam. */
+  const AKCESORIA = {
+  "mitra": {
+    "nad": 30,
+    "svg": "<g transform=\"translate(0 -4)\"><g stroke=\"#2B1D0E\" stroke-width=\"2.25\" stroke-linejoin=\"round\"><path d=\"M56 22 Q54 12 61 2 L81 -19 Q82 -21 85 -18 L105 3 Q111 12 108 22 Q82 32 56 22Z\" fill=\"#FFF6DF\"/><path d=\"M83 -18 L105 3 Q111 12 108 22 Q101 26 94 27 L94 5Z\" fill=\"#D9C79C\" stroke=\"none\"/><path d=\"M56 22 Q82 30 108 22 L109 28 Q82 36 55 27Z\" fill=\"#D7A84E\"/><path d=\"M81 -16 L81 22 M70 9 L92 9\" stroke=\"#BC8D39\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M62 7 L76 -9\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></g></g>"
+  },
+  "piuska": {
+    "nad": 9,
+    "svg": "<g stroke=\"#2B1D0E\" stroke-width=\"2.1\" stroke-linejoin=\"round\"><path d=\"M58 14 Q63 -2 82 -3 Q103 -3 108 14 Q82 23 58 14Z\" fill=\"#FFFDF6\"/><path d=\"M84 -2 Q102 1 108 14 Q98 19 96 17 Q96 4 84 -2\" fill=\"#E0DACB\" stroke=\"none\"/><path d=\"M82 -3 Q73 4 72 17 M82 -3 Q91 4 93 17\" stroke=\"#D2C9B6\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M80 -3 Q82 -6 84 -3\" fill=\"none\" stroke-linecap=\"round\"/></g>"
+  },
+  "wojskowa": {
+    "nad": 21,
+    "svg": "<g transform=\"translate(0 -13)\"><g stroke=\"#2B1D0E\" stroke-width=\"2.25\" stroke-linejoin=\"round\"><path d=\"M47 22 L48 10 Q79 -8 113 8 L119 18 L111 26 Q82 32 47 22Z\" fill=\"#788263\"/><path d=\"M91 0 Q103 3 113 8 L119 18 L111 26 Q98 30 90 30Z\" fill=\"#5A674E\" stroke=\"none\"/><path d=\"M48 22 Q82 29 113 24 L116 31 Q88 37 47 28Z\" fill=\"#59634F\"/><path d=\"M47 28 Q75 35 116 31 Q121 36 110 38 Q80 39 47 28Z\" fill=\"#3E4938\"/><path d=\"M54 12 Q69 5 85 5\" fill=\"none\" stroke=\"#B4BC96\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g></g>"
+  },
+  "cylinder": {
+    "nad": 28,
+    "svg": "<g stroke=\"#2B1D0E\" stroke-width=\"2.35\" stroke-linejoin=\"round\"><path d=\"M55 16 L53 -15 Q81 -27 111 -18 L109 16Z\" fill=\"#4B4944\"/><path d=\"M96 -22 Q106 -22 111 -18 L109 14 L96 14Z\" fill=\"#343832\" stroke=\"none\"/><ellipse cx=\"82\" cy=\"-16\" rx=\"29\" ry=\"7\" fill=\"#62645B\"/><path d=\"M55 9 Q82 14 109 9 L109 18 Q80 25 55 18Z\" fill=\"#806754\"/><path d=\"M45 17 Q81 10 119 17 Q124 23 112 27 Q78 32 44 24 Q39 21 45 17Z\" fill=\"#3D4139\"/><path d=\"M55 21 Q80 25 107 21\" fill=\"none\" stroke=\"#777A69\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g>"
+  },
+  "kask": {
+    "nad": 16,
+    "svg": "<g transform=\"translate(0 -9)\"><g stroke=\"#2B1D0E\" stroke-width=\"2.3\" stroke-linejoin=\"round\"><path d=\"M44 21 Q43 -1 66 -4 L75 -6 L89 -6 L96 -3 Q118 2 120 22 L117 27 Q81 34 44 24Z\" fill=\"#E6B94F\"/><path d=\"M91 -5 Q116 0 120 22 L113 25 L101 23 Q99 8 91 -5Z\" fill=\"#C68C31\" stroke=\"none\"/><path d=\"M70 17 L71 4 Q80 -2 89 3 L89 18\" fill=\"#F2D37D\" stroke=\"#A9752C\" stroke-width=\"1.6\"/><path d=\"M43 21 Q81 27 119 21 L127 26 Q128 30 120 31 Q81 39 39 29 Q36 25 43 21Z\" fill=\"#D99D35\"/><path d=\"M50 25 Q81 30 112 26\" fill=\"none\" stroke=\"#F3D889\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g></g>"
+  },
+  "widly": {
+    "nad": 0,
+    "svg": "<g transform=\"rotate(10 141 49)\" stroke=\"#2B1D0E\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M138 85 L139 37 Q141 32 145 37 L143 85Z\" fill=\"#B0875D\"/><path d=\"M141 38 Q127 34 128 25 L128 17 Q128 14 131 15 L131 26 Q132 32 140 32 L140 12 Q140 9 143 11 L143 32 Q151 31 152 25 L152 15 Q154 12 155 15 L155 25 Q155 34 145 38Z\" fill=\"#849792\"/><path d=\"M130 17 V25 M142 12 V26 M154 17 V24\" stroke=\"#C9D0C2\" fill=\"none\" stroke-width=\".8\"/></g>"
+  },
+  "biret": {
+    "nad": 19,
+    "svg": "<g stroke=\"#2B1D0E\" stroke-width=\"2.25\" stroke-linejoin=\"round\"><path d=\"M57 12 L57 21 Q81 30 107 21 L107 12Z\" fill=\"#384348\"/><path d=\"M42 8 L80 -15 L124 5 L84 26Z\" fill=\"#485F66\"/><path d=\"M80 -15 L124 5 L84 26 L88 17Z\" fill=\"#34474D\" stroke=\"none\"/><path d=\"M42 8 L84 26 L124 5\" stroke=\"#2B1D0E\" stroke-width=\"2.25\" fill=\"none\"/><path d=\"M83 3 L116 14 L116 29\" stroke=\"#CEA64D\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"83\" cy=\"3\" r=\"2.3\" fill=\"#CEA64D\" stroke-width=\"1.5\"/><path d=\"M113 28 L119 28 L121 37 Q117 40 112 37Z\" fill=\"#CEA64D\" stroke-width=\"1.5\"/></g>"
+  },
+  "binokle": {
+    "nad": 0,
+    "svg": "<g stroke=\"#795D37\" stroke-width=\"1.65\" fill=\"none\" stroke-linecap=\"round\"><ellipse cx=\"66.5\" cy=\"46\" rx=\"12.2\" ry=\"15.3\"/><ellipse cx=\"95\" cy=\"42.7\" rx=\"12.2\" ry=\"15.3\"/><path d=\"M78 42 Q81 37 84 41\"/><path d=\"M106 47 Q121 62 109 77\" stroke-dasharray=\"2 2\"/><path d=\"M58 38 L60 35 M87 34 L89 31\" stroke=\"#D4AE65\" stroke-width=\"1.4\"/></g>"
+  },
+  "kapelusz": {
+    "nad": 17,
+    "svg": "<g transform=\"translate(0 -9)\"><g stroke=\"#2B1D0E\" stroke-width=\"2.1\" stroke-linejoin=\"round\"><path d=\"M55 17 L59 2 Q80 -8 103 1 L109 18Z\" fill=\"#D6B87D\"/><path d=\"M95 -2 L103 1 L109 18 L96 19Z\" fill=\"#B79051\" stroke=\"none\"/><path d=\"M56 11 Q81 18 105 10 L109 18 Q81 25 55 17Z\" fill=\"#9E7848\"/><path d=\"M42 17 Q81 10 121 18 Q127 24 115 30 Q80 39 43 30 Q35 24 42 17Z\" fill=\"#DABC80\"/><path d=\"M44 23 Q81 17 117 23 M48 28 Q80 34 113 28\" fill=\"none\" stroke=\"#AD864F\" stroke-width=\"1.35\" stroke-linecap=\"round\"/><path d=\"M65 3 Q79 0 91 2\" fill=\"none\" stroke=\"#F6E2AE\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></g></g>"
+  },
+  "kolejarz": {
+    "nad": 20,
+    "svg": "<g transform=\"translate(0 -10)\"><g stroke=\"#2B1D0E\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><path d=\"M48 21 L47 9 Q80 -9 114 6 L117 21 Q82 30 48 21Z\" fill=\"#385B6B\"/><path d=\"M96 0 Q109 2 114 6 L117 21 L103 25Z\" fill=\"#294653\" stroke=\"none\"/><path d=\"M48 20 Q81 27 117 20 L117 28 Q82 35 48 28Z\" fill=\"#2B3D46\"/><path d=\"M68 26 Q94 26 117 28 Q124 32 115 36 Q88 38 68 26Z\" fill=\"#314952\"/><path d=\"M76 11 H89\" stroke=\"#CFA758\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><path d=\"M53 11 Q66 4 79 4\" stroke=\"#8CB4BF\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\"/></g></g>"
+  }
+};
+  // id opowieści, tytuł kroku, symbol, dokładny fragment redakcyjnego tekstu.
+  const KOSTIUMY = new Map([
+    ["skradzione\nKsiążę okradł papieża",["piuska", "w papieskiej kaplicy"]],
+    ["slgranice\nPaństwo biskupa",["mitra", "biskup krakowski kupił sobie całe księstwo"]],
+    ["panstwa\nKradnij, ale Siewierz omijaj",["mitra", "Biskup krakowski miał własne państwo"]],
+    ["biblioteki\nKsiążki jadą do Petersburga",["mitra", "Bracia Załuscy, obaj biskupi"]],
+    ["slpowstania\nBitwa o świętą górę",["wojskowa", "bitwa powstań"]],
+    ["zwierzaki\nNiedźwiedzica salutuje",["wojskowa", "na defiladzie w Warszawie"]],
+    ["hotele\nHotel pianisty i premiera",["cylinder", "Bristol otwarto w Warszawie w 1901 r."]],
+    ["plan\nMiasto dla huty",["kask", "budowano wielką hutę stali"]],
+    ["kopalnie\nMiedź spod Lubina",["kask", "geolog Jan Wyżykowski trafił pod Lubinem"]],
+    ["dubidze\nWiatraki zamiast drzew",["kask", "farma wiatrowa Nowa Brzeźnica"]],
+    ["smaki\nCukier z buraka",["widly", "ze zwykłych buraków"]],
+    ["rolnictwo\nZiemia decyduje",["widly", "rolnicy postawili na trawę i krowy"]],
+    ["dubidze\nDwór, len i książki",["widly", "uprawiali len"]],
+    ["mosty\nMost bez nitów",["biret", "profesor Stefan Bryła"]],
+    ["dubidze\nProfesor od ziemi",["biret", "katedrę na uniwersytecie"]],
+    ["slkino\nGabinet Iluzji",["binokle", "Mieli projektor i osiemnaście krótkich filmów"]],
+    ["slzwyczaje\nNajwiększy kapelusz",["kapelusz", "mieszkańcy spletli kapelusz"]],
+    ["dworce\nKolejarz z kuferkiem",["kolejarz", "kolejarz z brązu"]],
+  ]);
+  window.OPOWIESCI_CZAS_AKCESORIUM = (st, step) => {
+    const wpis = KOSTIUMY.get(st?.id + "\n" + step?.title), tekst = step?.k?.t;
+    return wpis && typeof tekst === "string" && tekst.includes(wpis[1]) ? wpis[0] : undefined;
+  };
   const znanyRok = r => Number.isInteger(r) && r >= 1 && r <= 9999 ? String(r) : typeof r === "string" && /^(Dziś|Schemat|[IVX]{1,6} w\.|[0-9]{1,4}–[0-9]{1,4}|[0-9]{1,4} \/ dziś)$/.test(r) ? r : "";
   /* Oczy szeroko otwarte i przestraszone są zastrzeżone dla jawnie oznaczonego konfliktu zbrojnego.
      Brak oznaczenia nigdy nie jest zgodą na taką minę (także w przyszłych symulacjach). */
@@ -225,20 +295,21 @@ body.no-anim .op-czas .eyes{animation:none!important}
   window.OPOWIESCI_CZAS_KROK = (st, step) => {
     const q = DATY.get(step?.title), tekst = step?.k?.t, k = KONTEKST.get(step?.title);
     if (typeof tekst !== "string") return;
-    if (!q && k && tekst.includes(k[1])) return { rok: k[0], mina: k[2], konflikt: false };
+    const a = window.OPOWIESCI_CZAS_AKCESORIUM(st, step), wyglad = a ? { akcesorium: a } : {};
+    if (!q && k && tekst.includes(k[1])) return { rok: k[0], mina: k[2], konflikt: false, ...wyglad };
     // Jeżeli redaktor zmienił datę lub usunął ją z opisu, nie pokazuj starej.
     if (!q || !String(q[0]).split("–").every(rok => new RegExp("(^|\\D)" + rok + "(?!\\d)").test(tekst))) return;
     const d = { rok: q[0], mina: q[1], konflikt: q[2] === true };
-    return { ...d, mina: minaCzasu(d) };
+    return { ...d, mina: minaCzasu(d), ...wyglad };
   };
   window.OPOWIESCI_CZAS = function (map) {
-    let box, etykieta, oczy, ostatniaMina = "", ostatniRok = "", gra = false;
+    let box, etykieta, oczy, nakladka, szata, ostatnieAkcesorium = "", ostatniaMina = "", ostatniRok = "", gra = false;
     function utworz() {
       if (!document.getElementById("op-czas-styl")) {
         const s = document.createElement("style"); s.id = "op-czas-styl"; s.textContent = styl; document.head.append(s);
       }
       box = document.createElement("div"); box.className = "op-czas"; box.setAttribute("role", "img"); box.innerHTML = SVG;
-      etykieta = box.querySelector(".year"); oczy = box.querySelector(".eyes"); document.body.append(box);
+      etykieta = box.querySelector(".year"); oczy = box.querySelector(".eyes"); nakladka = box.querySelector(".akcesorium"); szata = box.querySelector("svg"); document.body.append(box);
     }
     function spojrzenie(p) {
       if (!Array.isArray(p) || p.length < 2 || !p.slice(0,2).every(Number.isFinite) || typeof map?.project !== "function") return "curious";
@@ -254,18 +325,30 @@ body.no-anim .op-czas .eyes{animation:none!important}
       if (!rok) { if (box) box.hidden = true; return; }
       if (!box) utworz();
       box.hidden = false; box.dataset.ruch = gra ? "1" : "0";
+      const akcesorium = Object.hasOwn(AKCESORIA, d?.akcesorium) ? d.akcesorium : "";
+      if (akcesorium !== ostatnieAkcesorium) {
+        const a = akcesorium ? AKCESORIA[akcesorium] : null, nad = a?.nad || 0;
+        // Zmieniamy wyłącznie warstwę stroju. Zapas góry zwiększa obszar SVG, nie skaluje postaci.
+        nakladka.innerHTML = a?.svg || "";
+        szata.setAttribute("viewBox", "0 " + (-nad) + " 170 " + (138 + nad));
+        szata.setAttribute("height", String(138 + nad));
+        box.dataset.akcesorium = akcesorium;
+        ostatnieAkcesorium = akcesorium;
+      }
       const m0 = minaCzasu(d), m = d?.punkt && (!m0 || m0 === "curious") ? spojrzenie(d.punkt) : m0;
       const mina = Object.hasOwn(OCZY, m) ? m : "neutral";
       if (mina !== ostatniaMina) {
         oczy.innerHTML = OCZY[mina]; ostatniaMina = mina;
         box.dataset.mina = mina; box.dataset.mrug = /^(neutral|curious|look-)/.test(mina) ? "1" : "0";
       }
-      if (rok !== ostatniRok) {
-        etykieta.textContent = rok; etykieta.setAttribute("font-size", rok.length > 7 ? "17" : rok.length > 4 ? "21" : "26");
-        box.setAttribute("aria-label", rok === "Dziś" ? "Czas opowieści: dziś" : "Czas opowieści: " + rok); ostatniRok = rok;
+      // Teraźniejszość ma swój rzeczywisty rok kalendarzowy. Dane i zegar kroków nadal używają słowa „Dziś”.
+      const napis = rok === "Dziś" ? String(new Date().getFullYear()) : rok, kluczRoku = rok === "Dziś" ? rok + "|" + napis : rok;
+      if (kluczRoku !== ostatniRok) {
+        etykieta.textContent = napis; etykieta.setAttribute("font-size", napis.length > 7 ? "17" : napis.length > 4 ? "21" : "26");
+        box.setAttribute("aria-label", rok === "Dziś" ? "Czas opowieści: dziś, " + napis : "Czas opowieści: " + rok); ostatniRok = kluczRoku;
       }
     }
-    function stop() { box?.remove(); box = etykieta = oczy = null; gra = false; ostatniRok = ostatniaMina = ""; }
+    function stop() { box?.remove(); box = etykieta = oczy = nakladka = szata = null; gra = false; ostatniRok = ostatniaMina = ostatnieAkcesorium = ""; }
     return { pokaz, ruch, stop };
   };
 })();

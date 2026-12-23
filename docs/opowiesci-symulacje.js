@@ -90,7 +90,7 @@ window.OPOWIESCI_SYM = function (ctx) {
   function odtwarzacz(host, s, klucz, czas, rysuj, opis, stoj, daneCzasu) {
     const myNr = nr, czasTu = s.straznik ? straznik : null;
     const aktualny = () => myNr === nr && host.isConnected;
-    const pokazCzas = t => { if (czasTu) czasTu.pokaz(daneCzasu ? daneCzasu(t) : etapCzas(s, t)); };
+    const pokazCzas = t => { if (czasTu) { const dane = daneCzasu ? daneCzasu(t) : etapCzas(s,t); czasTu.pokaz(dane && s.akcesorium ? {...dane,akcesorium:s.akcesorium} : dane); } };
     host.insertAdjacentHTML("beforeend", `<button type="button" class="op-sy"><output aria-live="off"></output><i class="op-sy-z" aria-hidden="true">${ic("play")}</i></button>${s.u ? `<p class="op-sy-u">${esc(s.u)}</p>` : ""}`);
     if (s.spokojna) host.classList.add("op-sym-spokojna");
     const b = host.querySelector(".op-sy"), o = b.querySelector("output"), b3 = host.querySelector(".op-b3"), POSTOJ = s.postoj ?? 2600; if (b3) host.classList.add("op-maB3");
@@ -353,10 +353,18 @@ window.OPOWIESCI_SYM = function (ctx) {
   function start(st, step, hosty) {
     stop(); const S = [].concat(step.k?.sym || []), z = S.findIndex((q, i) => hosty[i] && maCzas(q));
     // Strażnik jest także w zwykłych opowieściach. Zegar animacji ma pierwszeństwo; bez niej użyj wyłącznie jawnej daty opisu.
-    if (z < 0) { const data = window.OPOWIESCI_CZAS_KROK?.(st, step); if (data) straznik?.pokaz(data); } if (!S.length) return;
+    const akcesorium=window.OPOWIESCI_CZAS_AKCESORIUM?.(st,step);
+    if (z < 0) {
+      let data = window.OPOWIESCI_CZAS_KROK?.(st, step);
+      if(!data && akcesorium){
+        const p=window.OPOWIESCI_PODKLADY?.timeFor(st,step);
+        if(p) data={rok:p.today?"Dziś":p.from===p.to?p.from:`${p.from}–${p.to}`,mina:"neutral",konflikt:false,akcesorium};
+      }
+      if (data) straznik?.pokaz(data);
+    } if (!S.length) return;
     if (S.some(q => !["schemat", "kadry", "quiz"].includes(q.typ))) warstwy();
     const ma = new Set((step.k.x || []).map(p => p[2]));
-    S.forEach((q, i) => { const h = hosty[i], s = { ...q, ma, straznik: i === z }; const p = h && SYM[s.typ](h, s, `${st.id}/${step.title}/${i}`), my = nr; p?.then?.(() => { if (my === nr) po?.(); }); }); // po wczytaniu danych karta rośnie, więc trzeba ją zmierzyć jeszcze raz
+    S.forEach((q, i) => { const h = hosty[i], s = { ...q, ma, straznik: i === z, akcesorium }; const p = h && SYM[s.typ](h, s, `${st.id}/${step.title}/${i}`), my = nr; p?.then?.(() => { if (my === nr) po?.(); }); }); // po wczytaniu danych karta rośnie, więc trzeba ją zmierzyć jeszcze raz
   }
   return { start, stop, klik: () => klik?.(), typy: Object.keys(SYM), nowa: () => pamiec.clear() };
 };
