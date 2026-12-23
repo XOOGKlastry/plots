@@ -16,7 +16,7 @@
   css.textContent = `
 body.op-open #panel,body.op-open .side-mods,body.op-open #layerPanel,body.op-open #layersFab,body.op-open .fabs,body.op-open #collapse,body.op-open #search,body.op-open .mode-switch,body.op-open #statsPanel,
 body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-panel,body.op-open .ext-chip,body.op-open .bm-toggle,body.op-open .distance-fab,body.op-open .maplibregl-marker,body.op-open .maplibregl-popup:not(.op-pop){display:none!important}
-.op-card{position:fixed;z-index:60;left:16px;top:16px;bottom:16px;width:460px;display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.16);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c1c1e}
+:root{--op-w:460px}.op-card{position:fixed;z-index:60;left:16px;top:16px;bottom:16px;width:var(--op-w);display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.16);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c1c1e}
 .op-sc{flex:1;overflow:auto;padding:18px 20px 8px;scrollbar-width:thin;scrollbar-color:#cfd4da transparent}@media (max-width:760px){.op-sc{scrollbar-width:none}}
 .op-k{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--op-c,#495057);text-transform:uppercase}
 .op-k .ic{width:18px;height:18px}.op-k span{flex:1}
@@ -46,7 +46,7 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .op-dots{display:flex;gap:clamp(2px,.4vw,5px);flex:0 1 128px;min-width:0;justify-content:center}.op-dots i{flex:0 1 7px;min-width:3px;aspect-ratio:1;border-radius:50%;background:#dee2e6}.op-dots i.on{background:var(--op-c,#1c1c1e)}.op-dots.duzo{gap:0;border-radius:3px;overflow:hidden;align-self:center}.op-dots.duzo i{flex:1 1 0;min-width:0;height:5px;aspect-ratio:auto;border-radius:0}.op-dots.duzo i.by{background:var(--op-c,#1c1c1e)}
 .op-tip{position:fixed;z-index:62;pointer-events:none;background:#1c1c1e;color:#fff;font-size:12.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
 .op-card :focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
-.op-pk{position:fixed;z-index:6;left:492px;bottom:34px;display:flex;gap:4px;max-width:calc(100vw - 510px);padding:5px;overflow-x:auto;scrollbar-width:none;border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 4px 18px rgba(20,30,60,.22)}.op-pk::-webkit-scrollbar{display:none}.op-pk[hidden]{display:none}.op-pk>b{flex:none;align-self:center;padding:0 4px 0 9px;font:600 12px/1.2 system-ui,sans-serif;color:#5f636c}
+.op-pk{position:fixed;z-index:6;left:calc(var(--op-w) + 32px);bottom:34px;display:flex;gap:4px;max-width:calc(100vw - var(--op-w) - 50px);padding:5px;overflow-x:auto;scrollbar-width:none;border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 4px 18px rgba(20,30,60,.22)}.op-pk::-webkit-scrollbar{display:none}.op-pk[hidden]{display:none}.op-pk>b{flex:none;align-self:center;padding:0 4px 0 9px;font:600 12px/1.2 system-ui,sans-serif;color:#5f636c}
 .op-pk button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 4px;border:0;border-radius:12px;background:none;color:#495057;font:600 13px/1.2 system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .op-pk i{flex:none;display:grid;place-items:center;width:40px;height:36px;border-radius:9px;overflow:hidden;background:#e9edf0;color:#306078}.op-pk img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}.op-pk img[src]{opacity:1}.op-pk i .ic{width:20px;height:20px}
 .op-pk button[aria-pressed=true]{color:#fff;background:var(--op-c,#1c1c1e)}.op-pk button:focus-visible{outline:3px solid #1c7ed6;outline-offset:-1px}
@@ -82,6 +82,18 @@ body.no-anim :is(.op-k2,.op-k3){transition:none}body:not(.no-anim) .op-menu:not(
   .op-k2.duza{flex-direction:column}.op-k2.duza>img{width:100%;aspect-ratio:16/9;min-height:0}.op-g3{grid-template-columns:1fr 1fr}.op-k3{flex-direction:column;align-items:flex-start}
   body.op-menu-on:not(.dash-open) .mode-switch{display:flex}}
 @media (max-width:760px){.op-card{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:46dvh;max-height:none;border-radius:16px;transition:height .28s cubic-bezier(.2,.9,.3,1)}.op-card[data-w="duza"]{height:min(80dvh,calc(100dvh - 96px))}.op-card[data-w="mini"]{height:auto}.op-card[data-w="mini"] :is(.op-mjs,.op-sc>:not(.op-k):not(h2)){display:none}.op-card[data-w="mini"] .op-sc{flex:none;padding-bottom:10px}body.no-anim .op-card{transition:none}.op-uch{display:flex;flex:none;align-items:center;justify-content:center;width:100%;height:24px;padding:0;border:0;background:none;cursor:pointer;touch-action:none}.op-uch::before{content:"";width:44px;height:5px;border-radius:3px;background:#ced4da}.op-uch+.op-sc{padding-top:2px}.op-nav{padding:7px 12px 10px;gap:8px}.op-nav .op-mapa{display:flex;background:#f1f3f5;color:#1c1c1e;padding:10px 11px}.op-nav .op-prev{font-size:0;gap:0;padding:12px}.op-dots{max-width:88px}.op-card h2{font-size:20px}.op-sc{padding:14px 16px 6px}.op-t{font-size:15.5px;line-height:1.5}.op-foto{float:right;width:34%;margin:4px 0 6px 12px}.op-foto img{height:auto;aspect-ratio:1}.op-foto figcaption{font-size:10.5px;line-height:1.3}.op-sc::after{content:"";display:block;clear:both}.op-r{grid-template-columns:96px 1fr 56px;font-size:12.5px}}
+/* zdjęcia: na dużym ekranie mozaika nad tekstem, na telefonie rządek do przesuwania pod tekstem */
+.op-gal{display:flex;gap:8px;min-height:122px;overflow-x:auto;scrollbar-width:none;margin:4px 0 12px;overscroll-behavior-x:contain}.op-gal::-webkit-scrollbar{display:none}.op-card .op-kf{position:relative;float:none;flex:none;width:148px;margin:0}.op-card .op-kf img{width:100%;height:104px;aspect-ratio:auto;object-fit:cover;object-position:50% 35%;border-radius:12px}.op-card .op-kf figcaption{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10px}
+@media (min-width:1100px){:root{--op-w:clamp(500px,46vw,1080px)}body.a11y-big{--op-w:clamp(440px,40vw,940px)}
+  .op-card .op-sc{padding:22px 30px 10px}.op-card h2{margin:12px 0 14px;font-size:clamp(28px,2.25vw,42px);line-height:1.12;letter-spacing:-.022em;text-wrap:balance}.op-card .op-t{max-width:64ch;margin:18px 0 14px;font-size:clamp(17.5px,1.12vw,21px);line-height:1.6;color:#2b3036;text-wrap:pretty}
+  .op-card .op-foto.op-gl img{height:clamp(230px,44vh,600px);border-radius:16px}
+  .op-moz{display:grid;gap:8px;height:clamp(240px,46vh,640px);grid-template-columns:1.75fr 1fr;grid-template-rows:1fr 1fr}.op-moz[data-n="1"]{grid-template-columns:1.35fr 1fr;grid-template-rows:1fr}.op-moz:is([data-n="3"],[data-n="4"]){grid-template-columns:1.5fr .8fr .8fr}.op-moz.pion{grid-template-columns:.95fr 1fr}.op-moz.pion:is([data-n="3"],[data-n="4"]){grid-template-columns:1.1fr .9fr .9fr}
+  .op-moz>.op-foto{position:relative;float:none!important;width:auto!important;margin:0!important;min-width:0;min-height:0;overflow:hidden;border-radius:14px}.op-moz>.op-gl{grid-row:1/-1}.op-moz[data-n="3"]>.op-kf:nth-child(2){grid-column:2/-1}
+  .op-card .op-moz>.op-foto img{width:100%;height:100%!important;max-height:none;aspect-ratio:auto!important;object-fit:cover!important;object-position:50% 35%;border-radius:0;transition:transform .5s cubic-bezier(.2,.9,.3,1)}.op-moz>.op-foto img:hover{transform:scale(1.03)}
+  .op-moz figcaption{position:absolute;inset:auto 0 0;margin:0!important;padding:22px 11px 8px;background:linear-gradient(transparent,rgba(12,16,22,.78));color:#fff!important;font-size:12px!important;line-height:1.3;white-space:normal!important;pointer-events:none}.op-moz figcaption a{pointer-events:auto;color:#e6e9ed}.op-moz>.op-kf figcaption{font-size:11px!important;padding:18px 9px 6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .op-sc:has(.op-sym) .op-moz{height:clamp(190px,30vh,420px)}.op-sc:has(.op-sym)>.op-foto.op-gl img{height:clamp(190px,30vh,420px)!important}
+  .op-card .op-foto.op-f2 img{max-height:min(46vh,560px)}.op-card .op-mjs{padding-inline:18px!important}.op-card .op-nav{padding:12px 28px 18px}.op-card .op-nav button{padding:13px 22px;font-size:16px;border-radius:14px}.op-card .op-dots{flex-basis:220px}.op-card .op-src{font-size:12.5px}}
+body.no-anim .op-moz img{transition:none!important}
 .op-pas,.op-nt,.op-zas,.op-wyj.op-lista{display:none}.op-card .op-foto.op-szer{float:none;width:auto;margin:2px 0 12px}
 @media (max-width:760px){.op-card{overflow:hidden}.op-card[data-w="pol"]{height:50dvh}.op-sc{overscroll-behavior:contain;padding-bottom:20px;mask-image:linear-gradient(#000 calc(100% - 20px),transparent)}.op-uch,.op-pas,.op-mjs{position:relative;z-index:1;background:#fff}.op-pas{display:flex;flex:none;gap:3px;padding:0 16px 8px}.op-pas i{flex:1;height:3px;border-radius:2px;background:#e3e7ea;transition:background .25s}.op-pas i.on{background:var(--op-c,#1c1c1e)}
   .op-nav{border-top:0;padding-top:5px;position:relative;background:#fff}.op-nav .op-dots,.op-nav .op-prev:disabled{display:none}.op-nav .op-prev{order:-2;min-width:44px;min-height:44px;justify-content:center}.op-nav .op-prev .ic{transform:rotate(90deg)}.op-nav .op-mapa{order:-1;min-height:44px}
@@ -331,7 +343,7 @@ body.no-anim .op-r i u{transition:none}`;
   function rozmiar(w) { if (!ui) return; ui.card.dataset.w = w; ui.pk.style.setProperty("--op-h", (w === "duza" ? innerHeight * .9 : kartaH()) + "px"); const b = ui.card.querySelector(".op-mapa"), u = ui.card.querySelector(".op-uch"), m = w === "mini";
     b.innerHTML = ic(m ? "book-open" : "caret-down") + (m ? "Tekst" : "Zwiń"); b.setAttribute("aria-label", m ? "Pokaż tekst" : "Zwiń tekst i pokaż całą mapę"); setTimeout(wiecej, 320); u.setAttribute("aria-label", w === "duza" ? "Zmniejsz tekst" : "Powiększ tekst");
     if (w !== "duza" && widok) flyTo(widok[0], widok[1]); }
-  const padding = () => app.isMobile() ? { top: innerHeight > 640 ? 58 : 34, bottom: kartaH() + (ui?.pk && !ui.pk.hidden ? 66 : 26), left: 10, right: 10 } : { top: 30, bottom: ui?.pk && !ui.pk.hidden ? 95 : 30, left: 500, right: 30 };
+  const padding = () => app.isMobile() ? { top: innerHeight > 640 ? 58 : 34, bottom: kartaH() + (ui?.pk && !ui.pk.hidden ? 66 : 26), left: 10, right: 10 } : { top: 30, bottom: ui?.pk && !ui.pk.hidden ? 95 : 30, left: Math.round(ui?.card.getBoundingClientRect().right || 476) + 24, right: 30 };
   const liniaZaborow = () => { if (!Z.zab?.granice) return; if (!map.getSource("op-zab")) map.addSource("op-zab", { type: "geojson", data: Z.zab.granice });
     if (!map.getLayer("op-zab")) map.addLayer({ id: "op-zab", type: "line", source: "op-zab", filter: ["==", ["get", "t"], "1914"], paint: { "line-color": "#1c1c1e", "line-width": 2.2, "line-dasharray": [2.5, 1.5] } }); };
   function layers(st) {
@@ -559,11 +571,27 @@ body.no-anim .op-r i u{transition:none}`;
       const zmin = on === "mapa" || on === "orto" ? null : 15.2; if (zmin && map.getZoom() > zmin) map.easeTo({ zoom: Math.min(z, zmin), center: kam, duration: calm() ? 0 : 500 }); }
     return { html: d.html + legenda(d.leg), src: d.src ? `Źródło: ${esc(d.src)}.` : "" };
   }
+  /* Dodatkowe zdjęcia kroków: data/opowiesci/gal/<id>.json, { tytuł kroku: [[plik Commons, autor, licencja, podpis], …] }. */
+  const galerie = new Map(), DUZY = matchMedia("(min-width:1100px)");
+  const galeria = id => { if (!galerie.has(id)) galerie.set(id, fetch(`data/opowiesci/gal/${id}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}))); return galerie.get(id); };
+  const commons = (f, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/ /g, "_"))}?width=${w}`;
+  const kafelek = ([f, a, l, o], tyt) => `<figure class="op-foto op-kf"><img src="${commons(f, 500)}" alt="${esc(o || tyt)}" tabindex="0" role="button" decoding="async" onerror="this.parentNode.remove()"><figcaption>${o ? esc(o) + ". " : ""}<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, "_"))}" target="_blank" rel="noopener">Fot. ${esc(a)}, ${esc(l)}</a></figcaption></figure>`;
+  function ulozZdjecia(s, G, tyt) {
+    const f1 = s.querySelector(":scope>.op-foto:not(.op-f2):not(.op-szer)"), im = f1?.querySelector("img"); let K = (G || []).map(g => kafelek(g, tyt));
+    if (!DUZY.matches) { if (K.length) { const t = [...s.querySelectorAll(":scope>.op-t")].pop(); (t || s.lastElementChild).insertAdjacentHTML("afterend", `<div class="op-gal">${K.join("")}</div>`); } return; }
+    if (im) { im.src = im.src.replace(/width=640$/, "width=960"); const f2 = [...s.querySelectorAll(":scope>.op-f2")]; if (!K.length && !f2.length) return;
+      const m = document.createElement("div"); m.className = "op-moz"; f1.before(m); f1.classList.add("op-gl"); m.append(f1); f2.forEach(e => { e.classList.remove("op-f2"); e.classList.add("op-kf"); m.append(e); }); m.insertAdjacentHTML("beforeend", K.slice(0, 4 - Math.min(4, f2.length)).join(""));
+      const n = () => { m.dataset.n = Math.min(4, m.children.length - 1); }; n(); new MutationObserver(n).observe(m, { childList: true }); const p = () => m.classList.toggle("pion", im.naturalHeight > im.naturalWidth); im.complete ? p() : im.addEventListener("load", p, { once: true });
+    } else if (K.length && !s.querySelector(".op-foto")) { s.querySelector("h2").insertAdjacentHTML("afterend", `<div class="op-moz">${K.slice(0, 5).join("")}</div>`); const m = s.querySelector(".op-moz"); m.firstElementChild.classList.add("op-gl"); m.dataset.n = Math.min(4, m.children.length - 1); }
+    else if (K.length) s.querySelector(".op-foto").insertAdjacentHTML("afterend", `<div class="op-gal">${K.join("")}</div>`);
+  }
+  DUZY.addEventListener("change", () => { if (ui && story) render(); });
   /* Następny krok przygotowuje się, gdy czytelnik czyta obecny: dane i zdjęcia są gotowe przed „Dalej”. */
   let zapasT = 0; const gotowe = new Set();
   function zapas(st, i) {
     clearTimeout(zapasT); zapasT = setTimeout(async () => { const step = st.steps[i], id = st.id + i; if (!step?.draw || story !== st || gotowe.has(id)) return; gotowe.add(id);
-      const h = await Promise.resolve(step.draw(step.v0)).then(d => d.html).catch(() => ""); for (const m of h.matchAll(/<img[^>]*?src="([^"]+)"/g)) { const im = new Image(); im.decoding = "async"; im.src = m[1].replace(/&amp;/g, "&"); } }, 350);
+      const h = await Promise.resolve(step.draw(step.v0)).then(d => d.html).catch(() => ""); for (const m of h.matchAll(/<img[^>]*?src="([^"]+)"/g)) { const im = new Image(); im.decoding = "async"; im.src = DUZY.matches ? m[1].replace(/&amp;/g, "&").replace(/width=640$/, "width=960") : m[1].replace(/&amp;/g, "&"); }
+      for (const g of ((await galeria(st.id))[step.title] || []).slice(0, 4)) { const im = new Image(); im.decoding = "async"; im.src = commons(g[0], 500); } }, 350);
   }
   /* Czarne granice działek z podkładu zasłaniałyby rysunek. */
   function wizOff() { sym?.stop(); wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); staraK = ""; for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
@@ -578,10 +606,11 @@ body.no-anim .op-r i u{transition:none}`;
     else { const G = GROUPS[st.groups], { vals, sc } = paintMap(step, st), m = vals ? medians(G, vals) : {}, d = step.key ? Z.defs.get(step.key) : null;
       body = `<p class="op-t">${step.text(m)}</p>${step.groups ? legendG(G) : chart(G, m, vals, step)}${legHtml(sc, d)}`;
       src = `${d ? `Źródło: ${esc(d.source || "GUS, BDL")}. ` : ""}${st.zab ? "Granice 1914: OpenHistoricalMap. " : ""}${step.groups ? "" : "Mediana, czyli wartość typowej gminy w grupie."}${st.zab ? " Gminy przecięte granicą z 1914 r. (poniżej 80% w jednym państwie) pominięte." : ""}`; }
-    if (!ui) return;
+    const gal = step.draw ? (await galeria(st.id))[step.title] : null; if (!ui || my !== rtok) return;
     { const rzad = punkty.akcje(obiekty); ui.card.querySelector(".op-mjs").innerHTML = rzad || ""; }
     if (!step.draw && st.kind === "groups" && st.zab && map.getZoom() > 8) flyTo(POLAND, 9);
     ui.card.querySelector(".op-sc").innerHTML = head(st, step) + body + `<p class="op-src">${src}</p>`;
+    ulozZdjecia(ui.card.querySelector(".op-sc"), gal, step.title);
     sym?.start(st, step, ui.card.querySelectorAll(".op-sym"));
     { const d = ui.card.querySelector(".op-dots"); d.classList.toggle("duzo", st.steps.length > 16); d.innerHTML = st.steps.map((_, i) => `<i class="${i === idx ? "on" : i < idx ? "by" : ""}"></i>`).join(""); } // w długiej opowieści kropki zlewają się w pasek
     ui.card.querySelector(".op-pas").innerHTML = st.steps.map((_, i) => `<i class="${i <= idx ? "on" : ""}"></i>`).join("");
@@ -653,11 +682,11 @@ body.no-anim .op-r i u{transition:none}`;
     const puszcza = () => { sc.style.transition = "transform .22s cubic-bezier(.2,.9,.3,1),opacity .22s"; sc.style.transform = sc.style.opacity = ""; };
     card.addEventListener("touchstart", e => {
       g = null; if (e.touches.length > 1 || wjazd || !story || !app.isMobile() || e.target.closest(".op-mj,.op-mjs,.op-uch")) return;
-      const t = e.touches[0]; g = { x: t.clientX, y: t.clientY, t: Date.now(), os: "", d: 0, gora: sc.scrollTop <= 1, dol: sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2 };
+      const t = e.touches[0]; g = { gal: !!e.target.closest(".op-gal"), x: t.clientX, y: t.clientY, t: Date.now(), os: "", d: 0, gora: sc.scrollTop <= 1, dol: sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2 };
     }, { passive: true });
     card.addEventListener("touchmove", e => {
       if (!g) return; const t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
-      if (!g.os) { if (Math.hypot(dx, dy) < 8) return; g.os = Math.abs(dx) > Math.abs(dy) ? "X" : "Y"; if (g.os === "Y" && !(dy < 0 ? g.dol : g.gora)) { g = null; return; } }
+      if (!g.os) { if (Math.hypot(dx, dy) < 8) return; g.os = Math.abs(dx) > Math.abs(dy) ? "X" : "Y"; if ((g.os === "X" && g.gal) || (g.os === "Y" && !(dy < 0 ? g.dol : g.gora))) { g = null; return; } }
       if (e.cancelable) e.preventDefault();
       g.d = g.os === "X" ? dx : dy; const opor = g.d > 0 && !idx ? .18 : .6; // przed pierwszym krokiem nic nie ma
       sc.style.transition = "none"; sc.style.transform = `translate${g.os}(${g.d * opor}px)`; zaslona(g.d > 0 && !idx ? 0 : g.d, g.os);

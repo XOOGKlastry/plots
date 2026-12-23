@@ -120,7 +120,8 @@ body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@ke
   function klik(e) { const m = trafiony(e.point, app.isMobile() ? 16 : 7); if (m) { pokaz(m); return true; } zamknij(); return false; }
   function wKarcie(e) { const b = e.target.closest("[data-op-m]"); if (b) { pokaz(lista[+b.dataset.opM]); return true; } if (e.target.closest("[data-op-mapa]")) { naMape(cel); return true; }
     if (e.target.closest("[data-op-los]")) { app.toast?.("Dotknij dowolnego punktu na mapie"); return true; }
-    const z = e.target.closest(".op-foto img"); if (z) { const a = z.closest("figure").querySelector("figcaption a"), [, au = "", li = ""] = a?.textContent.match(/^\S+\s(.*),\s([^,]*)$/) || []; window.GminaWiki?.openPhoto?.([{ f: z.alt, c: z.alt, t: z.src.replace(/width=\d+/, "width=1280"), a: au, l: li, u: a?.href || "" }], 0, z.alt); return true; }
+    const z = e.target.closest(".op-foto img"); if (z) { const I = [...z.closest(".op-sc").querySelectorAll(".op-foto img")]; // wszystkie zdjęcia kroku, od klikniętego
+      window.GminaWiki?.openPhoto?.(I.map(q => { const a = q.closest("figure").querySelector("figcaption a"), [, au = "", li = ""] = a?.textContent.match(/^\S+\s(.*),\s([^,]*)$/) || []; return { f: q.alt, c: q.alt, t: q.src.replace(/width=\d+/, "width=1280"), a: au, l: li, u: a?.href || "" }; }), I.indexOf(z), z.alt); return true; }
     return false; }
 
   /* ---------- na mapę i z powrotem ---------- */

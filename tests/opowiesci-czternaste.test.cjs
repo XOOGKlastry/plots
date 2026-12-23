@@ -24,3 +24,9 @@ test("kategorie: opróżnione grupy znikają na stałe, a figurki i śmieszne na
   const R = czytaj("layer-regroup.js"); assert.match(R, /pusta/); assert.match(czytaj("design.css"), /\.layer-section\.pusta\{display:none!important\}/); assert.doesNotMatch(R, /Dla zabawy/); assert.match(R, /curioLayers/);
 });
 test("podkład startowy kroku musi być na liście podkładów tego kroku", () => { assert.match(O, /lista\.some|lista\.find/); });
+test("duży ekran: karta zajmuje blisko połowę szerokości, a mapa liczy margines od jej brzegu", () => {
+  assert.match(O, /@media \(min-width:1100px\)\{:root\{--op-w:clamp\(500px,46vw,1080px\)\}/); assert.match(O, /getBoundingClientRect\(\)\.right \|\| 476/); assert.doesNotMatch(O, /left:492px/); assert.match(czytaj("opowiesci-czas.js"), /var\(--op-w,460px\)/);
+});
+test("galerie: pliki pasują do opowieści, każde zdjęcie ma autora i licencję", () => {
+  const d = path.join(docs, "data", "opowiesci", "gal"); for (const f of fs.readdirSync(d)) { const G = JSON.parse(fs.readFileSync(path.join(d, f), "utf8")); for (const [t, L] of Object.entries(G)) { assert.ok(L.length && L.length <= 5, `${f}: ${t}`); assert.equal(new Set(L.map(x => x[0])).size, L.length, t); for (const [p, a, l] of L) { assert.match(p, /\.(jpe?g|png|webp|tiff?)$/i, p); assert.ok(a && l, p); } } }
+});
