@@ -5,7 +5,7 @@ window.OPOWIESCI_SYM = function (ctx) {
   "use strict"; const { map, ic, esc, json, bezRuchu, po } = ctx;
   const WAR = ["op-s-f", "op-s-l", "op-s-p", "op-s-t", "op-s-i"], FC = f => ({ type: "FeatureCollection", features: f });
   const P = (c, p) => ({ type: "Feature", properties: p, geometry: { type: "Point", coordinates: c } }), L = (c, p) => ({ type: "Feature", properties: p, geometry: { type: "LineString", coordinates: c } });
-  let raf = 0, zegar = 0, sledzi = false, nr = 0, klik = null, dod = []; const pamiec = new Map();
+  let raf = 0, zegar = 0, sledzi = false, nr = 0, klik = null, dod = []; const pamiec = new Map(), straznik = window.OPOWIESCI_CZAS?.(map);
   const css = `.op-sym{margin:4px 0 12px;user-select:none;-webkit-user-select:none}.op-sc.op-zf>.op-sym{grid-column:1/-1}.op-sy{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:2px 0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}.op-sy output{flex:1;font:600 15px/1.35 system-ui,sans-serif;color:#1c1c1e;min-height:2.7em;cursor:pointer;transition:opacity .3s}.op-sy output b{color:var(--op-c);font-weight:750}.op-sy:focus-visible{outline:2px solid var(--op-c);outline-offset:3px;border-radius:6px}
 .op-sy-z{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--op-c);color:#fff;opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s}.op-sy-z .ic{width:15px;height:15px}.op-stoi .op-sy-z{opacity:1;transform:none}.op-maB3{position:relative;display:flex;flex-direction:column}.op-maB3 .op-sy{order:-1;padding:0 0 6px}.op-maB3 .op-sy output{min-height:1.35em}.op-maB3 .op-b3{margin-bottom:4px}.op-maB3 .op-b3{cursor:pointer}.op-maB3 .op-sy-z{position:absolute;right:10px;top:38px;width:38px;height:38px;pointer-events:none}.op-maB3 .op-sy-z .ic{width:18px;height:18px}.op-znika output{opacity:0}
 .op-sy-u{margin:5px 2px 0;font-size:11.5px;line-height:1.35;color:#6b7280}.op-sg{border-radius:14px;overflow:hidden;background:#eef3f0}.op-sg svg{display:block;width:100%;height:auto}
@@ -41,18 +41,24 @@ window.OPOWIESCI_SYM = function (ctx) {
     im.src = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="88" height="88"><circle cx="32" cy="32" r="30" fill="#fff"/><circle cx="32" cy="32" r="27" fill="${c}"/><g fill="#fff" transform="translate(7.500 7.500) scale(.766)">${GLIF[n]}</g></svg>`); return id; };
 
   /* ---------- odtwarzacz: animacja gra w pętli, kliknięcie obrazu, podpisu albo mapy zatrzymuje ją i puszcza dalej ---------- */
-  function odtwarzacz(host, s, klucz, czas, rysuj, opis, stoj) {
+  const metaCzas = (q) => q && (Array.isArray(q) ? { rok: q[0], mina: q[1] } : { rok: q });
+  const etapCzas = (s, t) => { const q = [...(s.datyEtapow || [])].reverse().find(x => t >= x[0]); return q && { rok: q[1], mina: q[2] }; };
+  const maCzas = q => q.typ === "miasto" || [q.datyEtapow, q.datyMap, q.datyKadrow, q.datyPrzystankow].some(Array.isArray);
+  function odtwarzacz(host, s, klucz, czas, rysuj, opis, stoj, daneCzasu) {
+    const myNr = nr, czasTu = s.straznik ? straznik : null;
+    const aktualny = () => myNr === nr && host.isConnected;
+    const pokazCzas = t => { if (czasTu) czasTu.pokaz(daneCzasu ? daneCzasu(t) : etapCzas(s, t)); };
     host.insertAdjacentHTML("beforeend", `<button type="button" class="op-sy"><output aria-live="off"></output><i class="op-sy-z" aria-hidden="true">${ic("play")}</i></button>${s.u ? `<p class="op-sy-u">${esc(s.u)}</p>` : ""}`);
     const b = host.querySelector(".op-sy"), o = b.querySelector("output"), b3 = host.querySelector(".op-b3"), POSTOJ = s.postoj ?? 2600; if (b3) host.classList.add("op-maB3");
     let t = pamiec.get(klucz) ?? 0, gra = false, ost = 0, tekst = "", ram = 0, koniec = 0; if (t >= 1) t = 0;
-    const pokaz = () => { const x = opis(t); if (x !== tekst) o.innerHTML = tekst = x; rysuj(t); pamiec.set(klucz, t); };
-    const krok = n => { if (!gra) return; if (n - ram > 30) { const d = ost ? Math.min(120, n - ost) : 0; ost = ram = n;
+    const pokaz = () => { if (!aktualny()) return; const x = opis(t); if (x !== tekst) o.innerHTML = tekst = x; rysuj(t); pokazCzas(t); pamiec.set(klucz, t); };
+    const krok = n => { if (!gra || !aktualny()) return; if (bezRuchu()) { graj(false); t = 1; pokaz(); return; } if (n - ram > 30) { const d = ost ? Math.min(120, n - ost) : 0; ost = ram = n;
         if (t < 1) { t = Math.min(1, t + d / czas); pokaz(); } else { koniec += d; host.classList.toggle("op-znika", koniec > POSTOJ - 320); if (koniec > POSTOJ) { koniec = t = 0; pokaz(); host.classList.remove("op-znika"); } } } // na końcu chwila na obejrzenie, potem od nowa
       raf = requestAnimationFrame(krok); };
-    const graj = on => { gra = on; cancelAnimationFrame(raf); host.classList.toggle("op-stoi", !on); host.classList.remove("op-znika"); b.setAttribute("aria-label", on ? "Zatrzymaj animację" : "Puść animację"); stoj?.(!on); if (on) { ost = ram = 0; raf = requestAnimationFrame(krok); } };
+    const graj = on => { if (!aktualny()) return; if (on && bezRuchu()) { t = 1; pokaz(); on = false; } gra = on; czasTu?.ruch(on); cancelAnimationFrame(raf); host.classList.toggle("op-stoi", !on); host.classList.remove("op-znika"); b.setAttribute("aria-label", on ? "Zatrzymaj animację" : "Puść animację"); stoj?.(!on); if (on) { ost = ram = 0; raf = requestAnimationFrame(krok); } };
     klik = () => { clearTimeout(zegar); graj(!gra); window.Track?.("symulacja", { id: klucz }); }; const k = klik; b.addEventListener("click", k); b3?.addEventListener("click", k);
     b.idz = v => { clearTimeout(zegar); graj(false); t = v; pokaz(); }; // do podglądu wybranej chwili
-    if (bezRuchu()) { t = 1; pokaz(); graj(false); } else { pokaz(); b.setAttribute("aria-label", "Zatrzymaj animację"); zegar = setTimeout(() => host.isConnected && graj(true), s.zwloka ?? 1700); } // najpierw mapa dolatuje na miejsce
+    if (bezRuchu()) { t = 1; pokaz(); graj(false); } else { pokaz(); b.setAttribute("aria-label", "Zatrzymaj animację"); zegar = setTimeout(() => aktualny() && graj(true), s.zwloka ?? 1700); } // najpierw mapa dolatuje na miejsce
   }
 
   /* ---------- symulacje na mapie ---------- */
@@ -70,7 +76,8 @@ window.OPOWIESCI_SYM = function (ctx) {
       const jedz = t => { if (!za1 || t === 0) return; const r = T[0], g = gdzie(r, t), a = Math.floor(g), b = r.w[Math.min(a + 1, r.w.length - 1)], c = [r.w[a][0] + (b[0] - r.w[a][0]) * (g - a), r.w[a][1] + (b[1] - r.w[a][1]) * (g - a)], dol = innerHeight - (host.closest(".op-card")?.getBoundingClientRect().top || innerHeight); sledzi = true; map.jumpTo({ center: c, zoom: s.sledz, padding: { top: 60, bottom: Math.max(0, dol), left: 0, right: 0 } }); };
       odtwarzacz(host, s, klucz, s.czas || 16000, t => { jedz(t); rys(T.flatMap(r => { const g = gdzie(r, t), a = Math.floor(g), n = r.w[Math.min(a + 1, r.w.length - 1)], x = [r.w[a][0] + (n[0] - r.w[a][0]) * (g - a), r.w[a][1] + (n[1] - r.w[a][1]) * (g - a)], za = [...r.w.slice(0, a + 1), x];
         return [L(r.w, { c: r.c, w: 2, o: .28 }), ...(za.length > 1 ? [L(za, { c: "#fff", w: 7, o: .85 }), L(za, { c: r.c, w: 4, o: .95 })] : []), ...r.st.map(q => P(q.p.slice(0, 2), { c: r.c, r: g >= q.i ? 5.5 : 4, s: 1.6, o: g >= q.i ? 1 : .45, ...(s.ma.has(q.p[2].trim()) || q.p[2].trim() !== q.p[2] || T.some(o => o !== r && T.indexOf(o) < T.indexOf(r) && o.st.some(y => y.p[2] === q.p[2])) ? {} : { l: q.p[2].trim(), lo: g >= q.i ? 1 : .55 }) })), P(x, { ik: r.ik })]; })); },
-      t => { const r = T[0], g = gdzie(r, t), q = [...r.st].reverse().find(x => g >= x.i - .01) || r.st[0]; return `<span><b>${esc(q.p[2].trim())}</b>${q.p[3] ? ": " + esc(q.p[3]) : ""}</span>`; });
+      t => { const r = T[0], g = gdzie(r, t), q = [...r.st].reverse().find(x => g >= x.i - .01) || r.st[0]; return `<span><b>${esc(q.p[2].trim())}</b>${q.p[3] ? ": " + esc(q.p[3]) : ""}</span>`; }, undefined,
+      t => { const r = T[0], g = gdzie(r, t), i = r.st.findLastIndex(x => g >= x.i - .01), q = s.datyPrzystankow ? metaCzas(s.datyPrzystankow[Math.max(0, i)]) : etapCzas(s, t); if (!q) return; const a = Math.floor(g), b = r.w[Math.min(a + 1, r.w.length - 1)]; return { ...q, punkt: r.w[a].map((v, j) => v + (b[j] - v) * (g - a)) }; });
     },
     /* lata: [[rok, liczba domów, opis], …], pozary: [rok, …]; bryly: dzisiejsze domy [wysokość, x, y, x, y, …] w stutysięcznych stopnia od [19, 51], stawiane od rynku na zewnątrz */
     async miasto(host, s, klucz) {
@@ -78,20 +85,21 @@ window.OPOWIESCI_SYM = function (ctx) {
       const D = H.map((h, i) => { const c = []; for (let k = 1; k < h.length; k += 2) c.push([19 + h[k] / 1e5, 51 + h[k + 1] / 1e5]); c.push(c[0]); return { c, h: h[0], d: Math.hypot((c[0][0] - cx) * 68, (c[0][1] - cy) * 111) * (.8 + los(i) * .4), u: los(i + 999), k: -1, p: false }; }).sort((a, b) => a.d - b.d), Y = s.lata, A = Y[0][0], B = Y[Y.length - 1][0];
       dodaj("op-s-3", { type: "geojson", data: FC(D.map((d, i) => ({ type: "Feature", id: i, properties: { h: d.h * 1.5 }, geometry: { type: "Polygon", coordinates: [d.c] } }))) }, { type: "fill-extrusion", paint: { "fill-extrusion-color": ["case", ["boolean", ["feature-state", "p"], false], "#e8590c", s.c], "fill-extrusion-height": ["*", ["get", "h"], ["coalesce", ["feature-state", "k"], 0]], "fill-extrusion-opacity": .94, "fill-extrusion-vertical-gradient": true } });
       const ile = r => { for (let i = 1; i < Y.length; i++) if (r <= Y[i][0]) { const a = Y[i - 1], b = Y[i]; return a[1] + (b[1] - a[1]) * (r - a[0]) / (b[0] - a[0]); } return Y[Y.length - 1][1]; }, rok = t => A + (B - A) * t;
-      odtwarzacz(host, s, klucz, s.czas || 24000, t => { const r = rok(t), n = ile(r) * D.length / Y[Y.length - 1][1], og = s.pozary.find(q => r >= q && r < q + 10), sila = og ? 1 - (r - og) / 10 : 0, f = [];
-        D.forEach((h, i) => { const pl = !!og && h.u < .75 && i < s.zasieg; let k = Math.max(0, Math.min(1, n - i)); if (pl && k) k *= .25 + .75 * Math.abs(1 - 2 * (1 - sila)); k = Math.round(k * 50) / 50; if (k !== h.k || pl !== h.p) { h.k = k; h.p = pl; map.setFeatureState({ source: "op-s-3", id: i }, { k, p: pl }); } if (pl && k && sila > .15) f.push(P(h.c[0], { pl: sila * (.4 + .35 * Math.sin(r * 5 + i)) })); });
-        rys(f); }, t => { const r = rok(t), q = [...Y].reverse().find(x => r >= x[0]) || Y[0]; return `<span><b>${Math.round(r)}</b> ${q[2]}</span>`; });
+      odtwarzacz(host, s, klucz, s.czas || 24000, t => { const r = Math.round(rok(t)), n = ile(r) * D.length / Y[Y.length - 1][1], og = s.pozary.find(q => r >= q && r < q + 10), sila = og ? 1 - (r - og) / 10 : 0, f = [];
+        D.forEach((h, i) => { let k = Math.max(0, Math.min(1, n - i)); const pl = !!og && k >= .02 && h.u < .75 && i < s.zasieg; if (pl && k) k *= .25 + .75 * Math.abs(1 - 2 * (1 - sila)); k = Math.round(k * 50) / 50; if (k !== h.k || pl !== h.p) { h.k = k; h.p = pl; map.setFeatureState({ source: "op-s-3", id: i }, { k, p: pl }); } if (pl && k && sila > .15) f.push(P(h.c[0], { pl: sila * (.4 + .35 * Math.sin(r * 5 + i)) })); });
+        rys(f); }, t => { const r = Math.round(rok(t)), q = [...Y].reverse().find(x => r >= x[0]) || Y[0]; return `<span><b>${r}</b> ${q[2]}</span>`; }, undefined,
+      t => { const r = Math.round(rok(t)), q = [...Y].reverse().find(x => r >= x[0]) || Y[0]; return { rok: r, mina: (s.minY || {})[q[0]] || "neutral" }; });
     },
     /* Dawne mapy tego samego miejsca: jedna przechodzi w drugą, na końcu zostaje dzisiejsze zdjęcie. mapy: [[plik, opis], …]; las: zarys lasu, domy: miejsca, które go zastąpiły */
     mapy(host, s, klucz) {
       const n = s.mapy.length, ids = s.mapy.map(([u], i) => { const id = "op-s-m" + i; dodaj(id, { type: "image", url: `img/brzeznica/${u}.webp`, coordinates: s.rogi }, { type: "raster", paint: { "raster-opacity": i ? 0 : 1, "raster-fade-duration": 0 } }); return id; });
       if (s.las) dodaj("op-s-las", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [s.las] } } }, { type: "fill", paint: { "fill-color": "#2f7d3a", "fill-opacity": 0 } });
-      const gdzie = t => Math.min(n, t * (n + .55)); let pop = "";
+      const gdzie = t => Math.min(n, t * (n + .55)), etap = t => Math.min(n, Math.floor(gdzie(t) + .14)); let pop = "";
       odtwarzacz(host, s, klucz, s.czas || (n + 1) * 4600, t => { const g = gdzie(t), i = Math.floor(g), q = Math.max(0, (g - i - .72) / .28), o = ids.map((_, k) => k === i ? (i === n - 1 ? 1 - q : 1) : k === i + 1 ? q : 0);
         o.forEach((v, k) => { if (map.getLayer(ids[k])) map.setPaintProperty(ids[k], "raster-opacity", v); });
         const l = s.las ? Math.max(0, 1 - Math.max(0, g - .55) / .5) : 0; if (s.las && map.getLayer("op-s-las")) map.setPaintProperty("op-s-las", "fill-opacity", l * .42);
         const d = s.domy && g >= .8 ? Math.min(s.domy.length, Math.ceil((g - .8) * 26)) : 0, kl = d + ""; if (kl !== pop) { pop = kl; rys((s.domy || []).slice(0, d).map(c => P(c, { c: s.c, r: 5, s: 1.6, o: 1 }))); }
-      }, t => { const g = gdzie(t), i = Math.min(n, Math.floor(g + .14)); return `<span>${i < n ? s.mapy[i][1] : s.dzis}</span>`; });
+      }, t => { const i = etap(t); return `<span>${i < n ? s.mapy[i][1] : s.dzis}</span>`; }, undefined, t => metaCzas(s.datyMap?.[etap(t)]));
     },
     /* Wiatraki w miejscach z mapy: rosną po kolei, potem kręcą się same. Bryły rysuje warstwa z opowiesci-bryly.js. */
     wiatraki(host, s, klucz) {
@@ -124,20 +132,20 @@ window.OPOWIESCI_SYM = function (ctx) {
     /* makieta: obrazy tego samego miejsca przenikają się po kolei. kadry: [[plik w img/brzeznica, opis], …] */
     kadry(host, s, klucz) {
       const n = s.kadry.length; host.insertAdjacentHTML("beforeend", `<div class="op-b3" role="img" aria-label="${esc(s.alt)}">${s.kadry.map(([u]) => `<img src="img/brzeznica/${u}.webp?v=2" alt="" width="900" height="600" decoding="async">`).join("")}</div>`); const I = [...host.querySelectorAll(".op-b3 img")]; let b = -1;
-      odtwarzacz(host, { zwloka: 900, postoj: 3200, ...s }, klucz, s.czas || (n - 1) * 3400, t => { const k = Math.min(n - 1, Math.floor(t * (n - 1) + .001)); if (k === b) return; b = k; I.forEach((x, i) => x.classList.toggle("op-kt", i <= k)); }, t => `<span>${s.kadry[Math.min(n - 1, Math.floor(t * (n - 1) + .001))][1]}</span>`);
+      odtwarzacz(host, { zwloka: 900, postoj: 3200, ...s }, klucz, s.czas || (n - 1) * 3400, t => { const k = Math.min(n - 1, Math.floor(t * (n - 1) + .001)); if (k === b) return; b = k; I.forEach((x, i) => x.classList.toggle("op-kt", i <= k)); }, t => `<span>${s.kadry[Math.min(n - 1, Math.floor(t * (n - 1) + .001))][1]}</span>`, undefined, t => metaCzas(s.datyKadrow?.[Math.min(n - 1, Math.floor(t * (n - 1) + .001))]));
     },
     /* pytanie z odpowiedziami: odp [[przycisk, wynik], …] */
     quiz(host, s) { host.innerHTML = `<p class="op-so" aria-live="polite">${esc(s.py)}</p><div class="op-sb">${s.odp.map(([n], i) => `<button type="button" aria-pressed="false" data-o="${i}">${esc(n)}</button>`).join("")}</div>`;
       host.addEventListener("click", e => { const b = e.target.closest("[data-o]"); if (!b) return; host.querySelectorAll("[data-o]").forEach(x => x.setAttribute("aria-pressed", x === b)); host.querySelector(".op-so").innerHTML = s.odp[+b.dataset.o][1]; }); },
   };
   function stop() {
-    nr++; clearTimeout(zegar); cancelAnimationFrame(raf); raf = 0; klik = null; for (const id of [...WAR, "op-s-plan", ...dod]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-s", "op-s-plan", ...dod]) if (map.getSource(id)) map.removeSource(id); dod = [];
+    nr++; straznik?.stop(); clearTimeout(zegar); cancelAnimationFrame(raf); raf = 0; klik = null; for (const id of [...WAR, "op-s-plan", ...dod]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-s", "op-s-plan", ...dod]) if (map.getSource(id)) map.removeSource(id); dod = [];
     if (sledzi) { sledzi = false; map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); } // margines ze śledzenia popsułby następny kadr
   }
   function start(st, step, hosty) {
     stop(); const S = [].concat(step.k?.sym || []); if (!S.length) return; warstwy();
-    const ma = new Set((step.k.x || []).map(p => p[2]));
-    S.forEach((q, i) => { const h = hosty[i], s = { ...q, ma }; const p = h && SYM[s.typ](h, s, `${st.id}/${step.title}/${i}`), my = nr; p?.then?.(() => { if (my === nr) po?.(); }); }); // po wczytaniu danych karta rośnie, więc trzeba ją zmierzyć jeszcze raz
+    const ma = new Set((step.k.x || []).map(p => p[2])), z = st.szczeg ? S.findIndex(maCzas) : -1;
+    S.forEach((q, i) => { const h = hosty[i], s = { ...q, ma, straznik: i === z }; const p = h && SYM[s.typ](h, s, `${st.id}/${step.title}/${i}`), my = nr; p?.then?.(() => { if (my === nr) po?.(); }); }); // po wczytaniu danych karta rośnie, więc trzeba ją zmierzyć jeszcze raz
   }
   return { start, stop, klik: () => klik?.(), typy: Object.keys(SYM), nowa: () => pamiec.clear() };
 };
