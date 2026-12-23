@@ -1172,7 +1172,7 @@
   const added = new Set();
   let pmOn = false;  /* kafle wektorowe z jednego pliku PMTiles obok strony */
   const vtSource = L => { if (!pmOn && window.pmtiles) { try { maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile); } catch (e) {} pmOn = true; }
-    return { type: "vector", url: "pmtiles://" + new URL(L.vtiles, location.href).href, attribution: L.attr || "" }; };
+    return { type: L.rtiles ? "raster" : "vector", ...(L.rtiles ? { tileSize: 512 } : {}), url: "pmtiles://" + new URL(L.vtiles || L.rtiles, location.href).href, attribution: L.attr || "" }; };
   /* Rankingi 4FUN: L.rank(dane) -> [{t: tytuł, c: kolor, items: [[nazwa, liczba, jednostka, [lon, lat], podpis]]}] */
   function renderRank(L, leg, d) {
     let secs; try { secs = L.rank(d) || []; } catch (e) { console.warn(e); return; }
@@ -1202,14 +1202,14 @@
     if (leg) { leg.hidden = !on; if (on) leg.innerHTML = L.legend(); }
     if (on && !added.has(L.id)) {
       let d = null;
-      if (!L.tiles && !L.vtiles) { try { d = await load(L); } catch (e) { app.toast("Nie udało się wczytać warstwy"); return; } }
+      if (!L.tiles && !L.vtiles && !L.rtiles) { try { d = await load(L); } catch (e) { app.toast("Nie udało się wczytać warstwy"); return; } }
       raw[L.id] = d;
       if (L.side) fetch(L.side).then(r => r.ok ? r.json() : null).then(x => { sideData[L.id] = x; }).catch(() => {});
       if (L.side2) fetch(L.side2[1]).then(r => r.ok ? r.json() : null).then(x => { sideData[L.side2[0]] = x; }).catch(() => {});
       const src = "x-" + L.id;
       for (let i = 0; i < 100 && !styleReady(); i++) await new Promise(r => setTimeout(r, 150));  /* styl mapy może się jeszcze przeładowywać (zmiana podkładu) */
       try {
-        if (!map.getSource(src)) { map.addSource(src, L.vtiles ? vtSource(L) : L.tiles ? { type: "raster", tiles: [L.tiles()], tileSize: 256, minzoom: L.minz || 0, maxzoom: L.maxz || 19, ...(L.bounds ? { bounds: L.bounds } : {}), attribution: L.attr || "" } : { type: "geojson", data: L.toGeo ? L.toGeo(d) : d, attribution: L.attr || "" }); app.registerOverlaySource?.(src); }
+        if (!map.getSource(src)) { map.addSource(src, L.vtiles || L.rtiles ? vtSource(L) : L.tiles ? { type: "raster", tiles: [L.tiles()], tileSize: 256, minzoom: L.minz || 0, maxzoom: L.maxz || 19, ...(L.bounds ? { bounds: L.bounds } : {}), attribution: L.attr || "" } : { type: "geojson", data: L.toGeo ? L.toGeo(d) : d, attribution: L.attr || "" }); app.registerOverlaySource?.(src); }
         for (const spec of L.layers(src)) if (!map.getLayer(spec.id)) map.addLayer(spec, spec.type === "fill" || spec.type === "line" || spec.type === "raster" ? firstSymbol() : undefined);
         added.add(L.id); L._retry = 0;
       } catch (e) { /* styl jeszcze się przeładowuje: spróbuj ponownie, gdy mapa będzie gotowa */ L._retry = (L._retry || 0) + 1; if (L._retry < 30) setTimeout(() => { if (document.getElementById("x-" + L.id)?.checked && !added.has(L.id)) apply(L, true); }, 400); return; }

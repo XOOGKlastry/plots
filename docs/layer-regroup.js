@@ -59,7 +59,7 @@
     }
     /* 4FUN: figurki i zabawne nazwy na samej górze ciekawostek */
     const cu = document.getElementById("curioLayers");
-    if (cu) for (const id of ["x-smieszne", "x-figurki"]) { const e = document.getElementById(id)?.closest(".layer-entry"); if (!e) continue; const h = cu.querySelector("h3"); if (h) h.after(e); else cu.prepend(e); }
+    if (cu) for (const id of ["x-bezherbu", "x-smieszne", "x-figurki", "x-herby"]) { const e = document.getElementById(id)?.closest(".layer-entry"); if (!e) continue; const h = cu.querySelector("h3"); if (h) h.after(e); else cu.prepend(e); }
     /* stare grupy, z których wszystko wyjechało, znikają na dobre; klasa zamiast hidden, bo szukanie warstw samo steruje hidden */
     panel.querySelectorAll(".layer-section:not(.v2-section):not(.fun-section)").forEach(s => { if (!s.querySelector(".layer-entry")) s.classList.add("pusta"); });
     panel.dispatchEvent(new Event("change", { bubbles: true }));
