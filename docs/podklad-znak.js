@@ -1,0 +1,152 @@
+/* Oznaczenia źródła obrazu: pieczęć mapy 01 i kartusz zdjęcia 14.
+   Rok arkusza nie jest rokiem wydarzenia. Rok nalotu podajemy tylko, gdy jest znany.
+   Flaga oznacza wydawcę, nigdy państwo przedstawionego obszaru. */
+(function () {
+  "use strict";
+  const SEAL = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"29 9 162 163\" aria-hidden=\"true\"><defs>\n<radialGradient id=\"podklad-wax\" cx=\".35\" cy=\".2\" r=\".92\"><stop offset=\"0\" stop-color=\"#E06759\"/><stop offset=\".43\" stop-color=\"#AD2F38\"/><stop offset=\".86\" stop-color=\"#821C25\"/><stop offset=\"1\" stop-color=\"#66171B\"/></radialGradient>\n<radialGradient id=\"podklad-center\" cx=\".42\" cy=\".32\" r=\".75\"><stop stop-color=\"#AD2F38\"/><stop offset=\".86\" stop-color=\"#821C25\"/><stop offset=\"1\" stop-color=\"#66171B\"/></radialGradient>\n<linearGradient id=\"podklad-ring\" x2=\".6\" y2=\"1\"><stop stop-color=\"#FFB2A0\"/><stop offset=\".42\" stop-color=\"#E06759\"/><stop offset=\"1\" stop-color=\"#66171B\"/></linearGradient>\n\n</defs><ellipse cx=\"110\" cy=\"159\" rx=\"58.099999999999994\" ry=\"4\" fill=\"#3A211C\" stroke=\"none\" stroke-width=\"1\" opacity=\".17\"/><path d=\"M178.34 75.40 Q176.91 84.00 180.43 93.11 Q183.96 102.23 176.04 108.37 Q168.12 114.51 166.36 123.43 Q164.59 132.36 155.79 134.98 Q146.99 137.60 140.41 142.20 Q133.82 146.80 126.53 153.44 Q119.24 160.08 110.60 155.14 Q101.96 150.20 93.19 150.83 Q84.42 151.45 77.37 146.46 Q70.33 141.47 64.06 135.87 Q57.78 130.26 52.77 123.46 Q47.76 116.66 46.61 108.29 Q45.46 99.91 40.47 91.95 Q35.49 84.00 41.10 76.20 Q46.72 68.40 48.69 60.63 Q50.67 52.86 56.27 47.11 Q61.87 41.36 66.79 34.94 Q71.71 28.52 78.59 23.92 Q85.47 19.31 93.19 14.22 Q100.91 9.13 109.60 12.40 Q118.30 15.68 125.76 19.22 Q133.22 22.77 140.73 25.69 Q148.23 28.61 157.76 30.93 Q167.29 33.24 167.36 43.55 Q167.42 53.87 173.60 60.33 Q179.78 66.80 178.34 75.40Z\" fill=\"#66171B\" stroke=\"#4C1219\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" transform=\"translate(0 3)\"/><path d=\"M178.34 75.40 Q176.91 84.00 180.43 93.11 Q183.96 102.23 176.04 108.37 Q168.12 114.51 166.36 123.43 Q164.59 132.36 155.79 134.98 Q146.99 137.60 140.41 142.20 Q133.82 146.80 126.53 153.44 Q119.24 160.08 110.60 155.14 Q101.96 150.20 93.19 150.83 Q84.42 151.45 77.37 146.46 Q70.33 141.47 64.06 135.87 Q57.78 130.26 52.77 123.46 Q47.76 116.66 46.61 108.29 Q45.46 99.91 40.47 91.95 Q35.49 84.00 41.10 76.20 Q46.72 68.40 48.69 60.63 Q50.67 52.86 56.27 47.11 Q61.87 41.36 66.79 34.94 Q71.71 28.52 78.59 23.92 Q85.47 19.31 93.19 14.22 Q100.91 9.13 109.60 12.40 Q118.30 15.68 125.76 19.22 Q133.22 22.77 140.73 25.69 Q148.23 28.61 157.76 30.93 Q167.29 33.24 167.36 43.55 Q167.42 53.87 173.60 60.33 Q179.78 66.80 178.34 75.40Z\" fill=\"url(#podklad-wax)\" stroke=\"#66171B\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><ellipse cx=\"110\" cy=\"84\" rx=\"59.15\" ry=\"59.15\" fill=\"#711B23\" stroke=\"#5F1720\" stroke-width=\"2.2\" /><ellipse cx=\"110\" cy=\"83\" rx=\"55.300000000000004\" ry=\"55.300000000000004\" fill=\"url(#podklad-center)\" stroke=\"url(#podklad-ring)\" stroke-width=\"3.5\" /><ellipse cx=\"110\" cy=\"83\" rx=\"52.15\" ry=\"52.15\" fill=\"none\" stroke=\"#D39474\" stroke-width=\"1.0\" /><ellipse cx=\"110\" cy=\"83\" rx=\"48.86\" ry=\"48.86\" fill=\"none\" stroke=\"#821C25\" stroke-width=\"1.3\" /><ellipse cx=\"158.68266164496904\" cy=\"97.04447987316705\" rx=\"0.85\" ry=\"0.85\" fill=\"#C77A69\" stroke=\"none\" stroke-width=\"1\" opacity=\".65\"/><ellipse cx=\"153.6476803507357\" cy=\"109.19999999999999\" rx=\"0.85\" ry=\"0.85\" fill=\"#C77A69\" stroke=\"none\" stroke-width=\"1\" opacity=\".65\"/><ellipse cx=\"66.35231964926429\" cy=\"109.19999999999999\" rx=\"0.85\" ry=\"0.85\" fill=\"#C77A69\" stroke=\"none\" stroke-width=\"1\" opacity=\".65\"/><ellipse cx=\"61.31733835503096\" cy=\"97.04447987316706\" rx=\"0.85\" ry=\"0.85\" fill=\"#C77A69\" stroke=\"none\" stroke-width=\"1\" opacity=\".65\"/><ellipse cx=\"59.6\" cy=\"84.0\" rx=\"0.85\" ry=\"0.85\" fill=\"#C77A69\" stroke=\"none\" stroke-width=\"1\" opacity=\".65\"/><ellipse cx=\"61.31733835503096\" cy=\"70.95552012683295\" rx=\"0.85\" ry=\"0.85\" fill=\"#C77A69\" stroke=\"none\" stroke-width=\"1\" opacity=\".65\"/><ellipse cx=\"66.3523196492643\" cy=\"58.8\" rx=\"0.85\" ry=\"0.85\" fill=\"#C77A69\" stroke=\"none\" stroke-width=\"1\" opacity=\".65\"/><ellipse cx=\"74.36181822819799\" cy=\"48.36181822819801\" rx=\"0.85\" ry=\"0.85\" fill=\"#C77A69\" stroke=\"none\" stroke-width=\"1\" opacity=\".65\"/><ellipse cx=\"84.79999999999998\" cy=\"40.35231964926431\" rx=\"0.85\" ry=\"0.85\" fill=\"#C77A69\" stroke=\"none\" stroke-width=\"1\" opacity=\".65\"/><ellipse cx=\"96.95552012683297\" cy=\"35.31733835503096\" rx=\"0.85\" ry=\"0.85\" fill=\"#C77A69\" stroke=\"none\" stroke-width=\"1\" opacity=\".65\"/><ellipse cx=\"109.99999999999999\" cy=\"33.6\" rx=\"0.85\" ry=\"0.85\" fill=\"#C77A69\" stroke=\"none\" stroke-width=\"1\" opacity=\".65\"/><ellipse cx=\"123.04447987316702\" cy=\"35.317338355030955\" rx=\"0.85\" ry=\"0.85\" fill=\"#C77A69\" stroke=\"none\" stroke-width=\"1\" opacity=\".65\"/><ellipse cx=\"135.2\" cy=\"40.352319649264295\" rx=\"0.85\" ry=\"0.85\" fill=\"#C77A69\" stroke=\"none\" stroke-width=\"1\" opacity=\".65\"/><ellipse cx=\"145.63818177180198\" cy=\"48.361818228198\" rx=\"0.85\" ry=\"0.85\" fill=\"#C77A69\" stroke=\"none\" stroke-width=\"1\" opacity=\".65\"/><ellipse cx=\"153.6476803507357\" cy=\"58.79999999999998\" rx=\"0.85\" ry=\"0.85\" fill=\"#C77A69\" stroke=\"none\" stroke-width=\"1\" opacity=\".65\"/><ellipse cx=\"158.68266164496904\" cy=\"70.95552012683297\" rx=\"0.85\" ry=\"0.85\" fill=\"#C77A69\" stroke=\"none\" stroke-width=\"1\" opacity=\".65\"/><path d=\"M65.9 39.9Q100.2 16.10000000000001 131.7 26.6\" fill=\"none\" stroke=\"#FFB2A0\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".68\"/><path d=\"M136.6 140.7Q157.6 135.8 170.9 101.5\" fill=\"none\" stroke=\"#66171B\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".9\"/>{{FLAG}}<text class=\"\" x=\"110.65\" y=\"70.6\" font-family=\"DejaVu Sans\" font-weight=\"800\" font-size=\"12\" fill=\"#4C1219\" text-anchor=\"middle\">MAPA</text><text class=\"\" x=\"110\" y=\"69\" font-family=\"DejaVu Sans\" font-weight=\"800\" font-size=\"12\" fill=\"#FFF5D9\" text-anchor=\"middle\">MAPA</text><text class=\"map-year\" x=\"110.65\" y=\"104.6\" font-family=\"DejaVu Serif\" font-weight=\"800\" font-size=\"{{SIZE}}\" fill=\"#4C1219\" text-anchor=\"middle\">{{YEAR}}</text><text class=\"map-year\" x=\"110\" y=\"103\" font-family=\"DejaVu Serif\" font-weight=\"800\" font-size=\"{{SIZE}}\" fill=\"#FFF5D9\" text-anchor=\"middle\">{{YEAR}}</text><text class=\"map-source\" x=\"110\" y=\"125\" font-family=\"DejaVu Sans\" font-weight=\"800\" font-size=\"{{SOURCE_SIZE}}\" fill=\"#F9E9CC\" text-anchor=\"middle\">{{SOURCE}}</text></svg>";
+  const PHOTO = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"12 30 196 126\" aria-hidden=\"true\"><defs><clipPath id=\"podklad-foto-clip\"><rect x=\"24\" y=\"43\" width=\"86\" height=\"96\" rx=\"4\"/></clipPath></defs><ellipse cx=\"110\" cy=\"155\" rx=\"82\" ry=\"5\" fill=\"#331B15\" stroke=\"none\" stroke-width=\"1\" opacity=\".14\"/><rect x=\"17\" y=\"35\" width=\"186\" height=\"113\" rx=\"12\" fill=\"#F5F7F1\" stroke=\"#315B6A\" stroke-width=\"2.8\" /><rect x=\"24\" y=\"43\" width=\"86\" height=\"96\" rx=\"4\" fill=\"#CBDAD8\" stroke=\"#597B80\" stroke-width=\"1.2\"/><g stroke=\"#75989C\" fill=\"none\" stroke-width=\"2.5\"><rect x=\"49\" y=\"78\" width=\"36\" height=\"26\" rx=\"4\"/><circle cx=\"67\" cy=\"91\" r=\"7\"/><path d=\"M56 78l4-5h11l4 5\"/></g><image class=\"podklad-foto-img\" x=\"24\" y=\"43\" width=\"86\" height=\"96\" preserveAspectRatio=\"xMidYMid slice\" clip-path=\"url(#podklad-foto-clip)\"/><rect x=\"116\" y=\"43\" width=\"80\" height=\"97\" rx=\"5\" fill=\"#2C5265\" stroke=\"#224454\" stroke-width=\"2\" /><text x=\"156\" y=\"60\" font-family=\"DejaVu Sans,sans-serif\" font-weight=\"800\" font-size=\"11.5\" fill=\"#D9ECEC\" text-anchor=\"middle\">Z LOTU</text><text x=\"156\" y=\"74\" font-family=\"DejaVu Sans,sans-serif\" font-weight=\"800\" font-size=\"11.5\" fill=\"#D9ECEC\" text-anchor=\"middle\">PTAKA</text><text class=\"map-year\" x=\"156\" y=\"102\" font-family=\"DejaVu Sans\" font-weight=\"800\" font-size=\"{{SIZE}}\" fill=\"#FFFDF4\" text-anchor=\"middle\">{{YEAR}}</text><g transform=\"translate(146 111) rotate(0 14.5 8.7) scale(0.3333333333333333 0.3333333333333333)\" ><rect x=\"-2\" y=\"-2\" width=\"64\" height=\"40\" rx=\"4\" fill=\"#F5E5C5\" stroke=\"#80563B\" stroke-width=\"1.8\" /><rect x=\"0\" y=\"0.0\" width=\"60\" height=\"18.0\" rx=\"0\" fill=\"#FFFDF6\" stroke=\"none\" stroke-width=\"1\" /><rect x=\"0\" y=\"18.0\" width=\"60\" height=\"18.0\" rx=\"0\" fill=\"#D63D45\" stroke=\"none\" stroke-width=\"1\" /><rect x=\"0\" y=\"0\" width=\"60\" height=\"36\" rx=\"0\" fill=\"none\" stroke=\"#5D4135\" stroke-width=\"0.8\" /></g><text x=\"156\" y=\"135\" fill=\"#D9ECEC\" font-family=\"DejaVu Sans,sans-serif\" font-size=\"8.5\" font-weight=\"700\" text-anchor=\"middle\">GUGiK</text></svg>";
+  const GP = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO";
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const yearOK = y => Number.isInteger(+y) && +y >= 1500 && +y <= 2100 && /^\d{4}$/.test(String(y));
+  const split = v => String(v || "").replace(/^p:/,"").match(/^([a-z0-9]+)_(\d{4})$/);
+  const photo = year => ({kind:"photo",year:yearOK(year)?String(year):"",source:"GUGiK",flag:"pl"});
+  const catalogPromise = () => catalogs || (catalogs = Promise.all(["data/opowiesci/stare_zasieg.json","data/stare/p/index.json","data/stare/index.json"].map(url=>fetch(url).then(r=>r.ok?r.json():{}).catch(()=>({}))))
+    .then(([coverage,index,series]) => { data={coverage,index,series}; refresh(); return data; }));
+  let catalogs=null,data={coverage:{},index:{},series:{}};
+  const tile = (point,z) => {const n=2**z, [lng,lat]=point;return [Math.floor((lng+180)/360*n),Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n)];};
+  const inside = (p,b) => !b || p[0]>=b[0]&&p[0]<=b[2]&&p[1]>=b[1]&&p[1]<=b[3];
+  const context = (key,y) => {
+    const n=+y, s=split(key)?.[1] || key;
+    if (key==="plan1805") return {source:"Prusy",flag:"pr"};
+    if (s.startsWith("ams")) return {source:"USA · AMS",flag:n>=1961?"us50":n>=1912&&n<=1958?"us48":""};
+    if (s.startsWith("gsgs")) return {source:"Wielka Brytania · GSGS",flag:"gb"};
+    if (/^(ros84|rus25)$/.test(s)) return {source:"Rosja carska",flag:n>=1896&&n<=1917?"ru":""};
+    if (/^ussr/.test(s)) return {source:"ZSRR",flag:n>=1922&&n<=1991?"ussr":""};
+    if (/^kuk75$/.test(s)||key==="gm200_1914") return {source:"Austro-Węgry",flag:n>=1867&&n<=1918?"ah":""};
+    if (key==="gm200_1939") return {source:"Generalkarte",flag:""};
+    if (s==="wiel") return {source:"Śląsk · Wieland",flag:""}; // przed powstaniem Austro-Węgier
+    if (/^(plwig|zwig|rwig|wig)/.test(s)) {
+      if (n>=1919 && n<=1939 || /^1928–1939$|^1930–1940$/.test(String(y))&&s==="plwig100") return {source:"Polska · WIG",flag:"pl"};
+      if (n>=1940 || key==="zwig_1944") return {source:"Seria WIG",flag:""}; // przedruk lub wydanie o nieustalonym wydawcy
+      return {source:"Seria WIG",flag:""};
+    }
+    if (/^(zmtb|rmtb|mtb|rey200|tudr200|gr100|bsk25|kwr100|kdr100)/.test(s)) {
+      if (n>=1701&&n<1919 && /^(zmtb|mtb|rey200)/.test(s) || key==="mtb"&&String(y)==="1883–1884") return {source:"Prusy",flag:"pr"};
+      return {source:"Niemcy",flag:""}; // bez znaków reżimu, bez mylenia barw Prus z późniejszymi Niemcami
+    }
+    return {source:"",flag:""};
+  };
+  const labels = y => yearOK(y)?String(y):"";
+  function resolve(v,opts={},point,db=data) {
+    if (!v || v==="mapa" || v==="map" || v==="pola" || v==="topo:bdot") return null;
+    if (v==="orto" || v==="now" || v==="gp-orto") return photo("");
+    if (v.startsWith("orto:")) return yearOK(v.slice(5))?photo(v.slice(5)):photo("");
+    if (v==="topo" || v==="topo:92") return {kind:"map",year:"1990–2000",source:"GUGiK",flag:"pl"};
+    const key=v.replace(/^p:/,"");
+    const id=split(key), row=db.index?.[key], set=db.coverage?.[key], known=key==="mtb"||key==="wig"||key==="plan1805";
+    if (!id && !known) return null;
+    let year="";
+    if (opts.image===true) year=labels(opts.year) || (key==="plan1805"?"1805":"");
+    else if (set && point) {
+      const [x,y]=tile(point,13), o=set[y]?.find(q=>q[0]<=x&&x<=q[1]);
+      if (!o) return null; // nie ma pokrycia tej mozaiki w środku widoku
+      year=labels(o[2]);
+    } else if (key==="mtb"||key==="wig") {
+      const series=db.series?.serie?.[key], ark=point&&series?.arkusze?.find(a=>inside(point,a.bbox));
+      if (series&&point&&!ark) return null;
+      year=labels(ark?.rok) || (key==="mtb"?"1883–1884":"1933");
+    } else {
+      if (point && row?.bbox && !inside(point,row.bbox)) return null;
+      if (opts.bbox&&point&&!inside(point,opts.bbox)) return null;
+      // Kilka wydań w jednym pliku nie może udawać jednego rocznika.
+      const ranges={plwig100_1935:"1928–1939",rmtb_1940:"1939–1944",rwig_1933:"1930–1940",wig_1933:"1930–1939"};
+      if (Object.hasOwn(ranges,key)) year=ranges[key];
+      else if (/^(zmtb|zwig)_/.test(key)||key==="wig_1935"||key==="rey200_1850") year="";
+      else if (row||opts.bbox||opts.year) year=labels(opts.year)||labels(id?.[2])||"";
+      else return null;
+    }
+    const c=context(key,year);
+    return {kind:"map",year,...c};
+  }
+  const rect=(x,y,w,h,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+  const bars=(colors,w=60)=>colors.map((c,i)=>rect(0,i*36/colors.length,w,36/colors.length,c)).join("");
+  const star=(x,y,r,f)=>`<polygon points="${Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,k=i%2?r*.39:r;return `${(x+k*Math.cos(a)).toFixed(2)},${(y+k*Math.sin(a)).toFixed(2)}`;}).join(" ")}" fill="${f}"/>`;
+  function flag(code) {
+    let a="";
+    if(code==="pl")a=bars(["#FFFDF6","#D63D45"]);
+    else if(code==="pr")a=bars(["#202326","#FAFAF1"]);
+    else if(code==="ru")a=bars(["#FAFAF2","#264EAC","#C83D3D"]);
+    else if(code==="ah")a=bars(["#202124","#DAB24D"],29)+`<g transform="translate(31 0)">${bars(["#B83C3D","#FAFAEE","#42764D"],29)}</g>`+rect(29,0,2,36,"#FFF5DA");
+    else if(code==="us50"||code==="us48"){
+      a=bars(Array.from({length:13},(_,i)=>i%2?"#FFFCF1":"#B83A3D"))+rect(0,0,24,36*7/13,"#293E70");
+      const rows=code==="us50"?9:6;
+      for(let r=0;r<rows;r++){const cols=code==="us50"?(r%2?5:6):8;for(let i=0;i<cols;i++)a+=star((code==="us50"&&cols===5?(i+1)*4:(i+.5)*24/cols),(r+.5)*(36*7/13)/rows,.72,"#FFF9EA");}
+    } else if(code==="ussr")a=rect(0,0,60,36,"#BE3038")+star(10,6,2.4,"#F2C34D")+'<path d="M8 11Q16 10 17 17Q18 22 11 22Q7 22 5 19Q13 24 15 17Q16 13 8 11Z" fill="#F2C34D"/><g transform="rotate(-42 9.5 15)"><path d="M8 11H11V25H8ZM4 9H14V13H4Z" fill="#F2C34D"/></g>';
+    else if(code==="gb")a='<rect width="60" height="36" fill="#012169"/><path d="M0 0L60 36M60 0L0 36" stroke="#fff" stroke-width="7"/><path d="M0 0L60 36M60 0L0 36" stroke="#C8102E" stroke-width="2.5"/><path d="M30 0V36M0 18H60" stroke="#fff" stroke-width="9"/><path d="M30 0V36M0 18H60" stroke="#C8102E" stroke-width="5"/>';
+    if(!a)return '<g fill="none" stroke="#EAB9A2" stroke-width="1.7"><circle cx="110" cy="42" r="11"/><path d="M110 32L113 39 120 42 113 45 110 52 107 45 100 42 107 39Z"/></g>';
+    return `<g transform="translate(89 29) scale(.7)"><rect x="-2" y="-2" width="64" height="40" rx="4" fill="#F5E5C5" stroke="#80563B" stroke-width="1.8"/>${a}<rect width="60" height="36" rx="0" fill="none" stroke="#5D4135" stroke-width=".8"/></g>`;
+  }
+  function thumbnail(point,zoom,year){
+    if (!point || !point.every(Number.isFinite)||point[1]<49||point[1]>55||point[0]<14||point[0]>24.3)return "";
+    if (yearOK(year)) {
+      const [lon,lat]=point,x=lon*20037508.34/180,y=Math.asinh(Math.tan(lat*Math.PI/180))*6378137,half=320;
+      return `${GP}/WMS/StandardResolutionTime?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Raster&STYLES=&SRS=EPSG:3857&BBOX=${[x-half,y-half,x+half,y+half].map(Math.round).join(",")}&WIDTH=256&HEIGHT=256&FORMAT=image/jpeg&TIME=${year}-01-01/${year}-12-31`;
+    }
+    const z=Math.max(12,Math.min(19,Math.round(zoom)||16)),[x,y]=tile(point,z);
+    return `${GP}/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=EPSG:3857&TILEMATRIX=EPSG:3857:${z}&TILEROW=${y}&TILECOL=${x}`;
+  }
+  const svgFor = d => {
+    if(!d)return "";
+    if(d.kind==="photo")return PHOTO.replace("{{YEAR}}",esc(d.year||"aktualne")).replace("{{SIZE}}",d.year?"25":"13");
+    return SEAL.replace("{{FLAG}}",flag(d.flag)).replaceAll("{{YEAR}}",esc(d.year||"—")).replaceAll("{{SIZE}}",d.year?.length>5?"20":"34").replace("{{SOURCE}}",esc(d.source||"Arkusz")).replace("{{SOURCE_SIZE}}",(d.source||"").length>17?"7.5":"9.3");
+  };
+  let base=null,history=null,story=null,simulation=null,storyMode=false,point=null,zoom=16,box=null,last="",photoRequest="";
+  const css=`
+.plots-podklad-znak{position:fixed;z-index:42;right:calc(65px + env(safe-area-inset-right,0px));top:calc(86px + env(safe-area-inset-top,0px));width:104px;line-height:0;pointer-events:none;filter:drop-shadow(0 3px 4px #251B1530);user-select:none}
+.plots-podklad-znak[data-kind=photo]{width:146px}.plots-podklad-znak svg{display:block;width:100%;height:auto}.plots-podklad-znak[hidden]{display:none!important}
+body.op-open .plots-podklad-znak{z-index:45;right:calc(15px + env(safe-area-inset-right,0px));top:calc(65px + env(safe-area-inset-top,0px))}
+body.layers-open .plots-podklad-znak,body.stats-open .plots-podklad-znak,body.op-menu-on .plots-podklad-znak,body.distance-mode .plots-podklad-znak,body.urz-open .plots-podklad-znak{display:none!important}
+@media(max-width:767px){.plots-podklad-znak{top:calc(128px + env(safe-area-inset-top,0px));right:calc(54px + env(safe-area-inset-right,0px));width:86px}.plots-podklad-znak[data-kind=photo]{width:120px}body.op-open .plots-podklad-znak{top:calc(64px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:86px}body.op-open .plots-podklad-znak[data-kind=photo]{width:120px}body.op-open:has(.op-card[data-w="duza"]) .plots-podklad-znak{width:63px;top:calc(57px + env(safe-area-inset-top,0px))}body.op-open:has(.op-card[data-w="duza"]) .plots-podklad-znak[data-kind=photo]{width:89px}body.map-tight:not(.op-open) .plots-podklad-znak{display:none!important}}
+@media(max-width:767px) and (max-height:520px){body.op-open:has(.op-card[data-w="duza"]) .plots-podklad-znak{display:none!important}}
+.plots-podklad-znak.pieczec-nowa{animation:podklad-stempel .24s ease-out both}@keyframes podklad-stempel{0%{transform:scale(1.09);opacity:.73}70%{transform:scale(.97)}100%{transform:none;opacity:1}}body.no-anim .plots-podklad-znak{animation:none!important}@media(prefers-reduced-motion:reduce){.plots-podklad-znak{animation:none!important}}`;
+  function ensure(){
+    if(box)return;
+    const style=document.createElement("style");style.textContent=css;document.head.append(style);
+    box=document.createElement("div");box.className="plots-podklad-znak";box.hidden=true;box.setAttribute("role","img");document.body.append(box);
+  }
+  function describe(d){return d.kind==="photo"?`Zdjęcie z lotu ptaka — GUGiK, ${d.year?"rok wybranego nalotu "+d.year:"rok nalotu nieustalony"}`:`Mapa historyczna, ${d.year?"wydanie "+d.year:"rok wydania nieustalony"}${d.source?", wydawca: "+d.source:""}`;}
+  function refresh(){
+    const a=storyMode?(simulation||story):(history||base);
+    if(a?.hide){if(box)box.hidden=true;last="";photoRequest="";return;}
+    const d=a&&resolve(a.key,a.opts,point,data);
+    if (!d) {if(box)box.hidden=true;last="";photoRequest="";return;}
+    ensure();const sig=JSON.stringify(d);
+    if(sig!==last){
+      box.innerHTML=svgFor(d);box.dataset.kind=d.kind;box.setAttribute("aria-label",describe(d));box.title=describe(d);
+      if(d.kind==="map"){box.classList.remove("pieczec-nowa");void box.offsetWidth;box.classList.add("pieczec-nowa");}
+      else box.classList.remove("pieczec-nowa");
+      last=sig;photoRequest="";
+    }
+    box.hidden=false;
+    if(d.kind==="photo"){
+      const url=thumbnail(point,zoom,d.year), im=box.querySelector(".podklad-foto-img");
+      if(im&&url!==photoRequest){photoRequest=url;im.removeAttribute("href");if(url){im.onerror=()=>{if(photoRequest===url)im.removeAttribute("href");};im.setAttribute("href",url);}}
+    }
+  }
+  const record=(key,opts={})=>key?{key,opts}:null;
+  const set=(which,key,opts)=>{
+    const a=record(key,opts);
+    if(which==="base")base=a;
+    else if(which==="history")history=key==="__compare"?{hide:true}:a;
+    else if(which==="story")story=a;
+    else simulation=a;
+    if(a&&a.key!=="orto"&&a.key!=="now"&&a.key!=="gp-orto"&&!a.key.startsWith("orto:")&&!a.opts.image&&!a.key.startsWith("topo")){catalogPromise();}
+    refresh();
+  };
+  window.PLOTS_PODKLAD_ZNAK={
+    base:(k,o)=>set("base",k,o),history:(k,o)=>set("history",k,o),story:(k,o)=>set("story",k,o),
+    simulation:(k,o)=>set("simulation",k,o),enter(){storyMode=true;story=null;simulation=null;refresh();},leave(){storyMode=false;story=null;simulation=null;refresh();},
+    camera(p,z){if(p&&Number.isFinite(p.lng)&&Number.isFinite(p.lat)){point=[p.lng,p.lat];zoom=z;refresh();}},
+    resolve,thumbnail,svgFor
+  };
+})();

@@ -95,6 +95,7 @@
     const isLabel = (l) => l.id.startsWith("ortho-");
     map.setStyle({ ...baseStyle, sources: { ...baseStyle.sources, ...overlaySources }, layers: [...baseStyle.layers.filter((l) => !isLabel(l)), ...overlays, ...baseStyle.layers.filter(isLabel)] });
     bmId = b.id; if (save !== false) store.set("basemap", b.id);
+    window.PLOTS_PODKLAD_ZNAK?.base(b.id === "gp-orto" ? b.id : null); window.PLOTS_PODKLAD_ZNAK?.camera(map.getCenter(), map.getZoom());
     document.querySelectorAll(".bm").forEach((el) => el.setAttribute("aria-pressed", el.dataset.id === b.id));
     // lighter outlines on imagery / dark maps
     if (map.getLayer("dz-line")) map.setPaintProperty("dz-line", "line-color", /img|orto|hr|dark/.test(b.id) ? "#ffffff" : "#1b1e24");
@@ -123,7 +124,7 @@
     Object.assign(bmToggle.style, { top: f.top + "px", right: (innerWidth - f.left + 8) + "px", width: f.height + "px", height: f.height + "px" });
   }
   let bmThumbTimer = 0;
-  map.on("moveend", () => { clearTimeout(bmThumbTimer); bmThumbTimer = setTimeout(syncBmToggle, 350); });
+  map.on("moveend", () => { clearTimeout(bmThumbTimer); bmThumbTimer = setTimeout(() => { syncBmToggle(); window.PLOTS_PODKLAD_ZNAK?.camera(map.getCenter(), map.getZoom()); }, 350); });
   addEventListener("resize", placeBmToggle);
   new MutationObserver(() => requestAnimationFrame(placeBmToggle)).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   if (window.ResizeObserver) new ResizeObserver(placeBmToggle).observe(document.getElementById("layersFab"));

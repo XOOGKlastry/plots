@@ -27,9 +27,10 @@ const w = {}, seria = () => (title,k)=>({title,k});
 vm.runInNewContext(read("opowiesci-dwunaste.js"), {window:w});
 const D = w.OPOWIESCI_DWUNASTE({esc:String},{seria,W:"wiki"}).find(x=>x.id==="dubidze");
 const step = title => D.steps.find(k=>k.title===title);
-function fixture(reduced=false) {
+function fixture(reduced=false, badge=false) {
   let now=0, motion=reduced, fns=new Map(), seq=0, after=0, stopped=0, active=null, playing=false;
-  const ticks=[], zr=new Map(), wr=new Map(), W={}, setPaint=[], models=new Map();
+  const ticks=[], seals=[], zr=new Map(), wr=new Map(), W={}, setPaint=[], models=new Map();
+  if(badge)W.PLOTS_PODKLAD_ZNAK={simulation:(key,o)=>seals.push({key,year:o?.year})};
   const clock={pokaz(d){active=d; const data=zr.get("op-s")?.d?.features||[], values=[...models.values()]; ticks.push({ d, caption:out.innerHTML, playing, effects:{flash:data.filter(x=>x.properties.blysk).length, fire:data.filter(x=>x.properties.plomien).length, smoke:data.filter(x=>x.properties.dym).length}, char:values.filter(x=>x.f===4&&x.k>0).length, colored:values.filter(x=>x.f>0).length, buildingSum:values.reduce((a,x)=>a+x.k,0) });},ruch(x){playing=x;},stop(){active=null;playing=false;stopped++;}};
   const out={innerHTML:""}, cls=new Set(), button={ querySelector:()=>out,setAttribute(){},addEventListener(){} };
   const host={isConnected:true,insertAdjacentHTML(){},querySelector:k=>k===".op-sy"?button:null,querySelectorAll:()=>[],classList:{add(){},remove(){},toggle(k,b){b?cls.add(k):cls.delete(k)}}};
@@ -38,7 +39,7 @@ function fixture(reduced=false) {
   vm.runInNewContext(read("opowiesci-symulacje.js"),{window:W,document:{createElement:()=>({}),head:{append(){}}},requestAnimationFrame:f=>(fns.set(++seq,f),seq),cancelAnimationFrame:n=>fns.delete(n),setTimeout:f=>{f();return 1},clearTimeout(){},innerWidth:1000,innerHeight:800});
   const sym=W.OPOWIESCI_SYM({map,ic:()=>"",esc:String,json:async u=>JSON.parse(read(u)),bezRuchu:()=>motion,po:()=>after++});
   const advance=ms=>{for(let end=now+ms;now<end;) { now+=40;const jobs=[...fns.values()];fns.clear();jobs.forEach(f=>f(now)); }};
-  return {sym,host,ticks,advance,setReduced:x=>motion=x,clock:()=>({active,playing,stopped,after}),setPaint,out,cls, layers:()=>wr.size, sources:()=>zr.size};
+  return {sym,host,ticks,seals,advance,setReduced:x=>motion=x,clock:()=>({active,playing,stopped,after}),setPaint,out,cls, layers:()=>wr.size, sources:()=>zr.size};
 }
 test("historyczne mapy: dokładne lata źródeł, podpis, pauza, pętla i sprzątanie",()=>{
   const k=D.steps.find(x=>x.k.sym?.typ==="mapy"&&x.k.sym.datyMap[0][0]===1914&&x.k.sym.datyMap[1]===1942);
@@ -124,4 +125,12 @@ test("Jawne daty obejmują ponad 150 kroków, a groźna mina tylko jawne walki",
   }
   assert.ok(seen.size>=165,seen.size);assert.equal(conflicts.size,6);
   assert.equal(lookup({}, {title:"Rzeka, która wybrała sobie wyjście",k:{t:"Zimą 1840 r. powstała Wisła Śmiała."}}).mina,"curious");
+});
+
+test("pieczęć przejmuje chronologię mapy, rok strażnika nie duplikuje daty arkusza",()=>{
+ const k=D.steps.find(x=>x.k.sym?.typ==="mapy"&&x.k.sym.datyMap[0][0]===1914&&x.k.sym.datyMap[1]===1942);
+ const f=fixture(false,true);f.sym.start(D,k,[f.host]);assert.equal(f.clock().active,null);assert.equal(f.seals.at(-1).key,"ros84_1914");
+ f.advance(19500);assert.deepEqual([...new Set(f.seals.filter(x=>x.key).map(x=>x.year))],[1914,1942,1944,1965]);assert.equal(f.clock().active,null);
+ f.advance(4000);assert.equal(f.seals.at(-1).key,null);f.sym.stop();assert.equal(f.seals.at(-1).key,null);
+ const pl=step("Ładna wdowa i złoto"),g=fixture(false,true);g.sym.start(D,pl,[g.host]);assert.equal(g.seals.at(-1).key,null);g.advance(4000);assert.equal(g.seals.at(-1).key,"plan1805");g.sym.stop();assert.equal(g.seals.at(-1).key,null);
 });

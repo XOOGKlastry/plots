@@ -183,7 +183,15 @@
     `<div class="st-cmp-box"><button type="button" class="st-cmp-btn" data-cmp aria-pressed="${!!cmp}">${cmp ? "Zakończ porównanie" : "Porównaj z inną mapą (suwak na mapie)"}</button>` +
     (cmp ? `<label class="st-lbl" for="st-cmpb">Po prawej stronie linii</label><select id="st-cmpb" data-cmpb>${cmpOpts().map(v => `<option value="${v}"${v === cmpB ? " selected" : ""}>${esc(vName(v))}</option>`).join("")}</select><p class="st-hint">Po lewej: ${esc(vName(stA))}. Przeciągnij pionową linię na mapie.</p>` : "") + `</div>` +
     note(`${S.d}. Źródło: ${S.src}.`) + (S.bb ? `<p class="small"><a href="#" data-st-go>Pokaż arkusze na mapie</a></p>` : ""); };
+  function stSeal() {
+    const z = map.getZoom(), c = map.getCenter(), S = vOpt(stA);
+    const on = document.getElementById("x-stare-mapy")?.checked && map.getLayer("x-stare") &&
+      map.getLayoutProperty("x-stare","visibility") !== "none" && stOp > .02 && z >= S.minz &&
+      (!S.bb || (c.lng >= S.bb[0] && c.lng <= S.bb[2] && c.lat >= S.bb[1] && c.lat <= S.bb[3]));
+    window.PLOTS_PODKLAD_ZNAK?.history(cmp ? "__compare" : on ? stA : null, {bbox:S.bb});
+  }
   function stStatus() {
+    stSeal();
     const el = document.querySelector("#x-leg-stare-mapy [data-st-status]"); if (!el) return;
     const S = vOpt(stA), z = map.getZoom(), c = map.getCenter(); let cls = "ok", txt;
     if (z < S.minz) { cls = "zoom"; txt = "Przybliż mapę, aby zobaczyć tę mapę."; }
@@ -193,12 +201,12 @@
   }
   let stHooked = false;
   const hookStatus = () => { if (stHooked) return; stHooked = true; let raf = 0; const kick = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; stStatus(); }); };
-    map.on("sourcedata", kick); map.on("idle", kick); map.on("moveend", kick);
+    map.on("sourcedata", kick); map.on("idle", kick); map.on("moveend", kick); map.on("styledata", kick);
     let tm = 0; map.on("moveend", () => { clearTimeout(tm); tm = setTimeout(() => { if (document.getElementById("x-stare-mapy")?.checked && (stT() === "orto" || cmp)) probeYears(); }, 500); }); };
   function refreshLegend() { const box = document.getElementById("x-leg-stare-mapy"); if (!box || box.hidden) return; box.innerHTML = stLegend(); STL().legendInit(box); }
   const STL = () => window.ExtraLayers.LAYERS.find(x => x.id === "stare-mapy");
   function setA(v) {
-    stA = v; try { app.store.set("stare.v", v); } catch (e) {}
+    stA = v; window.PLOTS_PODKLAD_ZNAK?.history(cmp ? "__compare" : null); try { app.store.set("stare.v", v); } catch (e) {}
     if (map.getLayer("x-stare")) map.removeLayer("x-stare"); if (map.getSource("x-stare-mapy")) map.removeSource("x-stare-mapy");
     added.delete("stare-mapy"); apply(STL(), true);
     if (cmp && cmpB === stA) { cmpB = stA === "now" ? "topo:bdot" : "now"; cmpSetB(); }
@@ -214,7 +222,7 @@
       interactive: false, attributionControl: false, fadeDuration: 0, center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() });
     const sync = () => m2.jumpTo({ center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() });
     map.on("move", sync);
-    cmp = { wrap, m2, sync, x: .5 };
+    cmp = { wrap, m2, sync, x: .5 }; stSeal();
     if (vSplit(stA)[0] === "orto" && stYears?.length) cmpB = "orto:" + stYears[stYears.length - 1]; else if (cmpB === stA) cmpB = "now";
     if (cmpB === stA) cmpB = "topo:bdot";
     m2.on("load", cmpSetB);
@@ -244,7 +252,7 @@
     m2.addLayer({ id: "b", type: "raster", source: "b", paint: { "raster-fade-duration": 0 } });
     cmpLabels();
   }
-  function cmpClose() { const ch = document.getElementById("stCmpChip"); if (ch) ch.hidden = true; if (!cmp) return; map.off("move", cmp.sync); try { cmp.m2.remove(); } catch (e) {} cmp.wrap.remove(); cmp = null; }
+  function cmpClose() { const ch = document.getElementById("stCmpChip"); if (ch) ch.hidden = true; if (!cmp) return; map.off("move", cmp.sync); try { cmp.m2.remove(); } catch (e) {} cmp.wrap.remove(); cmp = null; stSeal(); }
 
   /* ---------- GIOŚ stations ---------- */
   const NORM = { pm25: [10, 20], pm10: [20, 40], pm10_36: [45, 50], no2: [20, 40], bap: [1, 1], arsen: [6, 6], o3_dni: [18, 25], so2: [20, 20] };
@@ -1056,7 +1064,7 @@
       icon: ["map-trifold", "#8d6e3f"], tiles: () => vUrl(stA), get minz() { return vOpt(stA).minz; }, get maxz() { return vOpt(stA).maxz; }, get bounds() { return vOpt(stA).bb; }, get attr() { return vOpt(stA).src; },
       layers: s => [{ id: "x-stare", type: "raster", source: s, paint: { "raster-opacity": stOp, "raster-fade-duration": 0 } }],
       legend: stLegend,
-      onToggle: on => { hookStatus(); if (!on) { cmpClose(); return; }
+      onToggle: on => { hookStatus(); if (!on) { cmpClose(); window.PLOTS_PODKLAD_ZNAK?.history(null); return; } stSeal();
         const S = vOpt(stA), c = map.getCenter();
         if (S.bb && (map.getZoom() < S.minz || !(c.lng > S.bb[0] && c.lng < S.bb[2] && c.lat > S.bb[1] && c.lat < S.bb[3]))) map.fitBounds([[S.bb[0], S.bb[1]], [S.bb[2], S.bb[3]]], { padding: 30 });
         else if (map.getZoom() < S.minz) map.easeTo({ zoom: S.minz });
@@ -1070,7 +1078,7 @@
         box.querySelectorAll("[data-ste]").forEach(b => b.onclick = () => setA("topo:" + b.dataset.ste));
         const op = box.querySelector("[data-sto]");
         if (op) { const paint = () => op.style.setProperty("--v", op.value + "%"); paint();
-          op.oninput = () => { stOp = 1 - op.value / 100; box.querySelector("[data-sto-out]").textContent = op.value + "%"; paint(); if (map.getLayer("x-stare")) map.setPaintProperty("x-stare", "raster-opacity", stOp); }; }
+          op.oninput = () => { stOp = 1 - op.value / 100; box.querySelector("[data-sto-out]").textContent = op.value + "%"; paint(); if (map.getLayer("x-stare")) map.setPaintProperty("x-stare", "raster-opacity", stOp); stSeal(); }; }
         const cb = box.querySelector("[data-cmp]"); if (cb) cb.onclick = () => { if (cmp) cmpClose(); else cmpOpen(); refreshLegend(); };
         const sel = box.querySelector("[data-cmpb]"); if (sel) sel.onchange = () => { cmpB = sel.value; cmpSetB(); };
         const go = box.querySelector("[data-st-go]"); if (go) go.onclick = e => { e.preventDefault(); const bb = STARE_BB(); map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: 30 }); };

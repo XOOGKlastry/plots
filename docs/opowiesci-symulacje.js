@@ -86,7 +86,7 @@ window.OPOWIESCI_SYM = function (ctx) {
   /* ---------- odtwarzacz: animacja gra w pętli, kliknięcie obrazu, podpisu albo mapy zatrzymuje ją i puszcza dalej ---------- */
   const metaCzas = (q) => q && (Array.isArray(q) ? { rok: q[0], mina: q[1], konflikt: q[2] === true } : { rok: q });
   const etapCzas = (s, t) => { const q = [...(s.datyEtapow || [])].reverse().find(x => t >= x[0]); return q && { rok: q[1], mina: q[2], konflikt: q[3] === true }; };
-  const maCzas = q => q.typ === "miasto" || q.typ === "przeplyw" || q.typ === "schemat" || [q.datyEtapow, q.datyMap, q.datyKadrow, q.datyPrzystankow].some(Array.isArray);
+  const maCzas = q => !(window.PLOTS_PODKLAD_ZNAK && ["mapy","plan"].includes(q.typ)) && (q.typ === "miasto" || q.typ === "przeplyw" || q.typ === "schemat" || [q.datyEtapow, q.datyMap, q.datyKadrow, q.datyPrzystankow].some(Array.isArray));
   function odtwarzacz(host, s, klucz, czas, rysuj, opis, stoj, daneCzasu) {
     const myNr = nr, czasTu = s.straznik ? straznik : null;
     const aktualny = () => myNr === nr && host.isConnected;
@@ -297,6 +297,12 @@ window.OPOWIESCI_SYM = function (ctx) {
       const gdzie = t => Math.min(n, t * (n + .55)), etap = t => Math.min(n, Math.floor(gdzie(t) + .14)); let pop = "";
       odtwarzacz(host, s, klucz, s.czas || (n + 1) * 4600, t => { const g = gdzie(t), i = Math.floor(g), q = Math.max(0, (g - i - .72) / .28), o = ids.map((_, k) => k === i ? (i === n - 1 ? 1 - q : 1) : k === i + 1 ? q : 0);
         o.forEach((v, k) => { if (map.getLayer(ids[k])) map.setPaintProperty(ids[k], "raster-opacity", v); });
+        // Pokazuj metadane dominanty przejścia, nie przyszłej mapy ani roku wydarzenia.
+        const dom = etap(t);
+        if (dom < n && map.getLayer(ids[dom])) {
+          const key = s.mapy[dom][0].replace(/^m_(?:nb|pd)_/,""), data = metaCzas(s.datyMap?.[dom]);
+          window.PLOTS_PODKLAD_ZNAK?.simulation(key, {image:true,year:data?.rok});
+        } else window.PLOTS_PODKLAD_ZNAK?.simulation(null);
         const l = s.las ? Math.max(0, 1 - Math.max(0, g - .55) / .5) : 0; if (s.las && map.getLayer("op-s-las")) map.setPaintProperty("op-s-las", "fill-opacity", l * .42);
         const d = s.domy && g >= .8 ? Math.min(s.domy.length, Math.ceil((g - .8) * 26)) : 0, kl = d + ""; if (kl !== pop) { pop = kl; rys((s.domy || []).slice(0, d).map(c => P(c, { c: s.c, r: 5, s: 1.6, o: 1 }))); }
       }, t => { const i = etap(t); return `<span>${i < n ? s.mapy[i][1] : s.dzis}</span>`; }, undefined, t => metaCzas(s.datyMap?.[etap(t)]));
@@ -325,7 +331,9 @@ window.OPOWIESCI_SYM = function (ctx) {
     /* Dawny plan położony na dzisiejszym zdjęciu, pojawia się i znika. */
     plan(host, s, klucz) {
       const daj = () => { if (map.getSource("op-s-plan")) return; map.addSource("op-s-plan", { type: "image", url: s.url, coordinates: s.rogi }); map.addLayer({ id: "op-s-plan", type: "raster", source: "op-s-plan", paint: { "raster-opacity": 0, "raster-fade-duration": 0 } }, "op-s-f"); };
-      daj(); odtwarzacz(host, s, klucz, s.czas || 9000, t => { if (map.getLayer("op-s-plan")) map.setPaintProperty("op-s-plan", "raster-opacity", t < .8 ? 1 - Math.abs(t - .4) / .4 * .999 : (t - .8) * 4.5); }, t => `<span>${t < .16 ? "<b>Dziś</b> z lotu ptaka" : t < .64 ? "<b>1805</b> plan pruskiego mierniczego" : t < .86 ? "<b>Dziś</b> z lotu ptaka" : "<b>1805 i dziś</b> jedno na drugim"}</span>`);
+      daj(); odtwarzacz(host, s, klucz, s.czas || 9000, t => { const opacity = t < .8 ? 1 - Math.abs(t - .4) / .4 * .999 : (t - .8) * 4.5;
+        if (map.getLayer("op-s-plan")) map.setPaintProperty("op-s-plan", "raster-opacity", opacity);
+        window.PLOTS_PODKLAD_ZNAK?.simulation(opacity >= .5 ? "plan1805" : null, {image:true,year:1805}); }, t => `<span>${t < .16 ? "<b>Dziś</b> z lotu ptaka" : t < .64 ? "<b>1805</b> plan pruskiego mierniczego" : t < .86 ? "<b>Dziś</b> z lotu ptaka" : "<b>1805 i dziś</b> jedno na drugim"}</span>`);
     },
 
     /* ---------- symulacje w karcie ---------- */
@@ -339,7 +347,7 @@ window.OPOWIESCI_SYM = function (ctx) {
       host.addEventListener("click", e => { const b = e.target.closest("[data-o]"); if (!b) return; host.querySelectorAll("[data-o]").forEach(x => x.setAttribute("aria-pressed", x === b)); host.querySelector(".op-so").innerHTML = s.odp[+b.dataset.o][1]; }); },
   };
   function stop() {
-    nr++; straznik?.stop(); clearTimeout(zegar); cancelAnimationFrame(raf); raf = 0; klik = null; for (const id of [...WAR, "op-s-plan", ...dod]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-s", "op-s-plan", ...dod]) if (map.getSource(id)) map.removeSource(id); dod = [];
+    nr++; straznik?.stop(); window.PLOTS_PODKLAD_ZNAK?.simulation(null); clearTimeout(zegar); cancelAnimationFrame(raf); raf = 0; klik = null; for (const id of [...WAR, "op-s-plan", ...dod]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-s", "op-s-plan", ...dod]) if (map.getSource(id)) map.removeSource(id); dod = [];
     if (sledzi) { sledzi = false; map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); } // margines ze śledzenia popsułby następny kadr
   }
   function start(st, step, hosty) {

@@ -565,7 +565,9 @@ body.no-anim .op-r i u{transition:none}`;
     if (map.getSource("op-g")) { map.removeFeatureState({ source: "op-g" }); if (d.fill) for (const f of Z.geo.features) { const c = d.fill(f.properties.k); if (c) map.setFeatureState({ source: "op-g", id: f.properties.k }, { c }); }
       const me = window.PLOTS_GMINY?.current?.(); if (d.fill && me) map.setFeatureState({ source: "op-g", id: me }, { sel: true }); }
     if (d.zab || d.zabFill) liniaZaborow();
-    vis("op-fill", !!d.fill); vis("op-line", !!d.fill); vis("op-sel", !!d.fill); vis("op-orto", !!d.orto); stara(d.stara, d.staraBB); vis("op-zf", !!d.zabFill); vis("op-zab", !!(d.zab || d.zabFill));
+    vis("op-fill", !!d.fill); vis("op-line", !!d.fill); vis("op-sel", !!d.fill); vis("op-orto", !!d.orto); const jestStara = stara(d.stara, d.staraBB);
+    // Znak źródła należy do faktycznie wybranego podkładu, nie do tekstu opowieści.
+    window.PLOTS_PODKLAD_ZNAK?.story(jestStara ? d.stara : d.orto ? "orto" : null, {bbox:d.staraBB || undefined}); vis("op-zf", !!d.zabFill); vis("op-zab", !!(d.zab || d.zabFill));
     if (wariant == null || d.lot || blNowe) { if (d.view) flyTo(d.view, 16); else flyTo(POLAND, 9); }
     else if (p && d.view) { widok = [d.view, 16]; const z = map.cameraForBounds(d.view, { padding: padding(), maxZoom: 16 })?.zoom; // zmiana podkładu zostawia kadr, chyba że stara mapa nie ma już szczegółów
       const zmin = on === "mapa" || on === "orto" ? null : 15.2; if (zmin && map.getZoom() > zmin) map.easeTo({ zoom: Math.min(z, zmin), center: kam, duration: calm() ? 0 : 500 }); }
@@ -594,9 +596,9 @@ body.no-anim .op-r i u{transition:none}`;
       for (const g of ((await galeria(st.id))[step.title] || []).slice(0, 4)) { const im = new Image(); im.decoding = "async"; im.src = commons(g[0], 500); } }, 350);
   }
   /* Czarne granice działek z podkładu zasłaniałyby rysunek. */
-  function wizOff() { sym?.stop(); wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); staraK = ""; for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
+  function wizOff() { window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); staraK = ""; for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
   async function render() {
-    const st = story, step = st.steps[idx], my = ++rtok; sym?.stop(); punkty.zamknij(); obiekty = null; if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
+    const st = story, step = st.steps[idx], my = ++rtok; window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); punkty.zamknij(); obiekty = null; if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
     ui.card.style.setProperty("--op-c", st.color);
     let body = "", src = "";
     if (!step.draw) { wizOff(); pasekPodkladow(null); }
@@ -758,7 +760,7 @@ body.no-anim .op-r i u{transition:none}`;
     if (window.Dashboard?.isOpen?.()) await window.Dashboard.close();
     window.DistanceModule?.isOpen?.() && window.DistanceModule.close();
     schowajMenu(); window.PlotsState?.set({ tryb: "opowiesci" }, "opowiesci");
-    document.body.classList.add("op-open"); window.UIHistory?.open("opowiesci", () => close(true));
+    document.body.classList.add("op-open"); window.PLOTS_PODKLAD_ZNAK?.enter(); window.UIHistory?.open("opowiesci", () => close(true));
     shell();
     try { await load(); } catch { app.toast?.("Dane gmin są chwilowo niedostępne"); close(); return; }
     if (!ui) return;
@@ -772,7 +774,7 @@ body.no-anim .op-r i u{transition:none}`;
   /* Zamknięcie wraca do galerii; przełącznik trybów (leave) zamyka bez powrotu. */
   function close(silent, back = true) {
     if (!document.body.classList.contains("op-open")) return;
-    document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); map.off("mousemove", onMove); map.off("click", onClick); map.off("styledata", restyle); punkty.zamknij(); map.getCanvas().style.cursor = ""; tip?.remove(); tip = null; ++rtok; sym?.stop();
+    document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); map.off("mousemove", onMove); map.off("click", onClick); map.off("styledata", restyle); punkty.zamknij(); map.getCanvas().style.cursor = ""; tip?.remove(); tip = null; ++rtok; sym?.stop(); window.PLOTS_PODKLAD_ZNAK?.leave();
     unlayers();
     ui?.card.remove(); ui?.wyj.remove(); ui?.lista.remove(); ui?.pk.remove(); removeEventListener("resize", wiecej); removeEventListener("resize", dopasujSam); ui = null; story = null; prosto();
     if (!silent) window.UIHistory?.dismiss?.("opowiesci");
