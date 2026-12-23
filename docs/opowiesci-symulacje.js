@@ -8,6 +8,12 @@ window.OPOWIESCI_SYM = function (ctx) {
   let raf = 0, zegar = 0, sledzi = false, nr = 0, klik = null, dod = []; const pamiec = new Map(), straznik = window.OPOWIESCI_CZAS?.(map);
   const css = `.op-sym{margin:4px 0 12px;user-select:none;-webkit-user-select:none}.op-sc.op-zf>.op-sym{grid-column:1/-1}.op-sy{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:2px 0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}.op-sy output{flex:1;font:600 15px/1.35 system-ui,sans-serif;color:#1c1c1e;min-height:2.7em;cursor:pointer;transition:opacity .3s}.op-sy output b{color:var(--op-c);font-weight:750}.op-sy:focus-visible{outline:2px solid var(--op-c);outline-offset:3px;border-radius:6px}
 .op-sy-z{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--op-c);color:#fff;opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s}.op-sy-z .ic{width:15px;height:15px}.op-stoi .op-sy-z{opacity:1;transform:none}.op-maB3{position:relative;display:flex;flex-direction:column}.op-maB3 .op-sy{order:-1;padding:0 0 6px}.op-maB3 .op-sy output{min-height:1.35em}.op-maB3 .op-b3{margin-bottom:4px}.op-maB3 .op-b3{cursor:pointer}.op-maB3 .op-sy-z{position:absolute;right:10px;top:38px;width:38px;height:38px;pointer-events:none}.op-maB3 .op-sy-z .ic{width:18px;height:18px}.op-znika output{opacity:0}
+.op-sym-spokojna .op-sy-z{opacity:1;transform:none;width:34px;height:34px}
+.op-sym-spokojna .op-sy{align-items:center;margin-top:5px}
+.op-sym-spokojna .op-sg{background:#f4f6f5;border:1px solid #dfe5e2}
+.op-sym-spokojna .op-sg svg{max-height:200px}
+.op-sg .op-scena-grupa:not(.aktywna)>:not(text){opacity:.42}
+.op-sg text{font-family:system-ui,sans-serif;fill:#223c40}
 .op-sy-ogien{display:inline-block;margin-top:3px;padding:2px 8px;border-radius:7px;background:#ffe4ce;color:#8f2f17;font:750 12px/1.35 system-ui,sans-serif}.op-sy-u{margin:5px 2px 0;font-size:11.5px;line-height:1.35;color:#6b7280}.op-sg{border-radius:14px;overflow:hidden;background:#eef3f0}.op-sg svg{display:block;width:100%;height:auto}
 .op-so{margin:8px 0 0;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--op-c) 8%,#fff);font-size:14px;line-height:1.4;min-height:38px}.op-so b{color:var(--op-c)}.op-sb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.op-sb button{border:1.5px solid color-mix(in srgb,var(--op-c) 35%,#fff);background:#fff;border-radius:999px;padding:7px 13px;min-height:40px;font:600 13.5px/1.1 system-ui,sans-serif;color:#1c1c1e;cursor:pointer;transition:background .18s,color .18s,transform .18s}.op-sb button:active{transform:scale(.95)}.op-sb button[aria-pressed=true]{background:var(--op-c);border-color:var(--op-c);color:#fff}
 .op-b3{position:relative;width:100%;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#cbe1f9;margin-bottom:8px}.op-b3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}.op-b3 img.op-kt{opacity:1}
@@ -80,29 +86,126 @@ window.OPOWIESCI_SYM = function (ctx) {
   /* ---------- odtwarzacz: animacja gra w pętli, kliknięcie obrazu, podpisu albo mapy zatrzymuje ją i puszcza dalej ---------- */
   const metaCzas = (q) => q && (Array.isArray(q) ? { rok: q[0], mina: q[1] } : { rok: q });
   const etapCzas = (s, t) => { const q = [...(s.datyEtapow || [])].reverse().find(x => t >= x[0]); return q && { rok: q[1], mina: q[2] }; };
-  const maCzas = q => q.typ === "miasto" || [q.datyEtapow, q.datyMap, q.datyKadrow, q.datyPrzystankow].some(Array.isArray);
+  const maCzas = q => q.typ === "miasto" || q.typ === "przeplyw" || q.sceny?.some(e => e[1]) || [q.datyEtapow, q.datyMap, q.datyKadrow, q.datyPrzystankow].some(Array.isArray);
   function odtwarzacz(host, s, klucz, czas, rysuj, opis, stoj, daneCzasu) {
     const myNr = nr, czasTu = s.straznik ? straznik : null;
     const aktualny = () => myNr === nr && host.isConnected;
     const pokazCzas = t => { if (czasTu) czasTu.pokaz(daneCzasu ? daneCzasu(t) : etapCzas(s, t)); };
     host.insertAdjacentHTML("beforeend", `<button type="button" class="op-sy"><output aria-live="off"></output><i class="op-sy-z" aria-hidden="true">${ic("play")}</i></button>${s.u ? `<p class="op-sy-u">${esc(s.u)}</p>` : ""}`);
+    if (s.spokojna) host.classList.add("op-sym-spokojna");
     const b = host.querySelector(".op-sy"), o = b.querySelector("output"), b3 = host.querySelector(".op-b3"), POSTOJ = s.postoj ?? 2600; if (b3) host.classList.add("op-maB3");
     let t = pamiec.get(klucz) ?? 0, gra = false, ost = 0, tekst = "", ram = 0, koniec = 0; if (t >= 1) t = 0;
     const pokaz = () => { if (!aktualny()) return; const x = opis(t); if (x !== tekst) o.innerHTML = tekst = x; rysuj(t); pokazCzas(t); pamiec.set(klucz, t); };
     const krok = n => { if (!gra || !aktualny()) return; if (bezRuchu()) { graj(false); t = 1; pokaz(); return; } if (n - ram > 30) { const d = ost ? Math.min(120, n - ost) : 0; ost = ram = n;
         if (t < 1) { t = Math.min(1, t + d / czas); pokaz(); } else { koniec += d; host.classList.toggle("op-znika", koniec > POSTOJ - 320); if (koniec > POSTOJ) { koniec = t = 0; pokaz(); host.classList.remove("op-znika"); } } } // na końcu chwila na obejrzenie, potem od nowa
       raf = requestAnimationFrame(krok); };
-    const graj = on => { if (!aktualny()) return; if (on && bezRuchu()) { t = 1; pokaz(); on = false; } gra = on; czasTu?.ruch(on); cancelAnimationFrame(raf); host.classList.toggle("op-stoi", !on); host.classList.remove("op-znika"); b.setAttribute("aria-label", on ? "Zatrzymaj animację" : "Puść animację"); stoj?.(!on); if (on) { ost = ram = 0; raf = requestAnimationFrame(krok); } };
+    const graj = on => { if (!aktualny()) return; if (on && bezRuchu()) { t = 1; pokaz(); on = false; } gra = on; czasTu?.ruch(on); cancelAnimationFrame(raf); host.classList.toggle("op-stoi", !on); host.classList.remove("op-znika"); b.setAttribute("aria-label", on ? "Zatrzymaj animację" : "Puść animację"); if (s.spokojna) { const i = b.querySelector(".op-sy-z"); if (i) i.innerHTML = on ? '<span aria-hidden="true">Ⅱ</span>' : ic("play"); } stoj?.(!on); if (on) { ost = ram = 0; raf = requestAnimationFrame(krok); } };
     klik = () => { clearTimeout(zegar); graj(!gra); window.Track?.("symulacja", { id: klucz }); }; const k = klik; b.addEventListener("click", k); b3?.addEventListener("click", k);
     b.idz = v => { clearTimeout(zegar); graj(false); t = v; pokaz(); }; // do podglądu wybranej chwili
-    if (bezRuchu()) { t = 1; pokaz(); graj(false); } else { pokaz(); b.setAttribute("aria-label", "Zatrzymaj animację"); zegar = setTimeout(() => aktualny() && graj(true), s.zwloka ?? 1700); } // najpierw mapa dolatuje na miejsce
+    if (bezRuchu()) { t = 1; pokaz(); graj(false); } else { pokaz(); b.setAttribute("aria-label", "Zatrzymaj animację"); if (s.spokojna) { const i = b.querySelector(".op-sy-z"); if (i) i.innerHTML = '<span aria-hidden="true">Ⅱ</span>'; } zegar = setTimeout(() => aktualny() && graj(true), s.zwloka ?? 1700); } // najpierw mapa dolatuje na miejsce
   }
 
+  // Sceny rozdzielone w czasie: do przestojów nie dopisujemy nieznanych lat ani pomiarów.
+  function planScen(czasy) {
+    const czas = czasy.reduce((a, b) => a + b, 0);
+    const stan = t => { let m = ogranicz(t) * czas; for (let i = 0; i < czasy.length; i++) {
+      if (m < czasy[i] || i === czasy.length - 1) return { i, q: ogranicz(m / czasy[i]) };
+      m -= czasy[i];
+    } };
+    return { czas, stan };
+  }
+  /* ------ małe schematy w karcie, nigdy dane pośrednie udające pomiar ------ */
+  const ramka = (html, alt) => `<div class="op-sg" role="img" aria-label="${esc(alt)}"><svg viewBox="0 0 360 148" aria-hidden="true">${html}</svg></div>`;
+  const grupa = (i, html) => `<g class="op-scena-grupa" data-etap="${i}">${html}</g>`;
+  const napis = (x, y, t, size = 12, extra = "") => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" ${extra}>${esc(t)}</text>`;
+  function schemat(s) {
+    if (s.rodzaj === "liczebnosc") {
+      const max = Math.max(...s.wartosci.map(q => q[1]), 1);
+      return ramka(s.wartosci.map(([rok, n], i) => {
+        const y = 25 + i * 58;
+        return grupa(i, `${napis(38, y + 22, rok, 14, 'font-weight="700"')}
+          <rect x="76" y="${y}" width="226" height="32" fill="#e1e8e3" rx="8"/>
+          <rect x="76" y="${y}" width="${226 * n / max}" height="32" rx="${Math.min(8, 113 * n / max)}" fill="${i ? "#a9754c" : "#547d68"}"/>
+          ${napis(328, y + 22, n, 19, 'font-weight="750"')}`);
+      }).join("") + napis(180, 138, "Liczba żubrów (osobniki)", 11), s.alt);
+    }
+    if (s.rodzaj === "cisnienie") return ramka(`
+      <path d="M12 128H348" stroke="#a9b5b0" stroke-width="2"/>
+      <path d="M82 49v79m42-79v79" stroke="#8c9b95" stroke-width="8"/>
+      <rect x="210" y="52" width="116" height="76" fill="#fff" stroke="#9eaaa5" stroke-width="2" rx="4"/>
+      <path d="M211 91H325" stroke="#9eaaa5" stroke-width="1.5"/>
+      ${napis(268, 68, "piętro", 10)}
+      <path d="M103 46V111H242V79H265" fill="none" stroke="#bccbc9" stroke-width="10" stroke-linejoin="round"/>
+      ${grupa(0, '<rect x="56" y="12" width="94" height="43" rx="9" fill="#daeef5" stroke="#467385" stroke-width="2"/><path d="M60 33Q82 29 104 33T146 33V46Q146 51 142 51H65Q60 51 60 46Z" fill="#469cc4"/>' + napis(103, 27, "zbiornik", 11))}
+      ${grupa(1, '<path data-prad="1" d="M103 55V111H242V78H254" fill="none" stroke="#237da5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M96 76l7 8 7-8M165 104l8 7-8 7" fill="none" stroke="#237da5" stroke-width="2.5"/>' + napis(169, 102, "rura", 11))}
+      ${grupa(2, '<path d="M254 78h17q5 0 5 5v4" fill="none" stroke="#40585d" stroke-width="5" stroke-linecap="round"/><path d="M276 91q-9 12 0 13 9-1 0-13" fill="#237da5"/>' + napis(300, 112, "kran", 11))}
+      ${napis(180, 142, "Schemat zasady działania, nie przekrój rzeczywistej wieży", 10.5)}`, s.alt);
+    if (s.rodzaj === "delta") return ramka(`
+      <rect width="360" height="148" fill="#e1eadc"/><path d="M0 0H360V33Q270 27 180 33T0 33Z" fill="#c5e1ee"/>
+      ${napis(180, 19, "Zatoka Gdańska", 12, 'font-weight="700"')}
+      <path d="M0 102Q50 95 92 100T174 99T247 103L291 108V148" stroke="#81bbd3" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path data-odnoga="0" d="M90 100Q85 81 91 62T90 27" stroke="#2981ab" stroke-width="10" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke-linecap="round"/>
+      <path data-odnoga="1" d="M291 148V27" stroke="#2981ab" stroke-width="10" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke-linecap="round"/>
+      ${napis(45, 59, "Wisła", 11)}${napis(45, 72, "Śmiała", 11)}
+      <g data-przyszla>${napis(326, 59, "Przekop", 10.5)}${napis(326, 72, "Wisły", 10.5)}</g>
+      <text data-wyspa="1" x="188" y="71" font-size="15" font-weight="750" text-anchor="middle" fill="#223c40">Półwysep</text>
+      ${napis(181, 120, "dawne koryto Wisły", 10.5)}
+      ${napis(180, 142, "Schemat połączeń wodnych, bez skali", 10.5)}`, s.alt);
+    // Dwa przykładowe zegary pokazują to samo zjawisko w tym samym momencie.
+    const tarcza = (x, min, label, i) => grupa(i, `<circle cx="${x}" cy="56" r="37" fill="#fff" stroke="#617c80" stroke-width="2"/>
+      ${Array.from({ length: 12 }, (_, j) => { const a = j * Math.PI / 6; return `<path d="M${x + 29*Math.sin(a)} ${56-29*Math.cos(a)}L${x+33*Math.sin(a)} ${56-33*Math.cos(a)}" stroke="#617c80" stroke-width="1.6"/>`; }).join("")}
+      <path d="M${x} 56v-19" stroke="#223c40" stroke-width="4" stroke-linecap="round" transform="rotate(${min/2} ${x} 56)"/>
+      <path d="M${x} 56v-27" stroke="#17769a" stroke-width="3" stroke-linecap="round" transform="rotate(${min*6} ${x} 56)"/>
+      <circle cx="${x}" cy="56" r="3" fill="#223c40"/>${napis(x, 109, label, 11)}${napis(x, 128, "12:" + String(min).padStart(2, "0"), 18, 'font-weight="750"')}`);
+    return ramka(tarcza(87, 0, "Czas środkowoeuropejski", 0) + tarcza(273, 24, "Warszawa, czas miejscowy", 1) +
+      grupa(2, '<path d="M137 56H223m-7-6 7 6-7 6" fill="none" stroke="#17769a" stroke-width="2"/>' + napis(180, 45, "+24 min", 13, 'font-weight="750"')), s.alt);
+  }
+  function spokojnySchemat(host, s, klucz) {
+    const plan = planScen(s.sceny.map(q => q[0]));
+    host.insertAdjacentHTML("beforeend", schemat(s));
+    const groups = [...host.querySelectorAll(".op-scena-grupa")], prad = host.querySelector("[data-prad]");
+    const odnogi = [...host.querySelectorAll("[data-odnoga]")], wyspa = host.querySelector("[data-wyspa]"), przyszla = host.querySelector("[data-przyszla]");
+    let ostatni = -1;
+    const obraz = t => { const e = plan.stan(t);
+      if (e.i !== ostatni) { ostatni = e.i; groups.forEach(g => g.classList.toggle("aktywna", Number(g.dataset.etap) <= e.i)); }
+      if (prad) prad.setAttribute("stroke-dashoffset", String(e.i < 1 ? 1 : e.i > 1 ? 0 : 1 - gladko(e.q / .6)));
+      odnogi.forEach((g, i) => g.setAttribute("stroke-dashoffset", String(e.i < i ? 1 : e.i > i ? 0 : 1 - gladko(e.q / .52))));
+      if (przyszla) przyszla.setAttribute("visibility", e.i === 0 ? "hidden" : "visible");
+      if (wyspa) { const tekst = e.i === 1 && e.q >= .52 ? "Wyspa Sobieszewska" : "Półwysep"; if (wyspa.textContent !== tekst) wyspa.textContent = tekst; }
+    };
+    odtwarzacz(host, { spokojna: true, postoj: 3800, ...s }, klucz, plan.czas, obraz,
+      t => `<span>${esc(s.sceny[plan.stan(t).i][3])}</span>`, undefined,
+      t => { const q = s.sceny[plan.stan(t).i]; return q[1] ? { rok: q[1], mina: q[2] } : undefined; });
+  }
   /* ---------- symulacje na mapie ---------- */
   /* Gładka droga przez punkty (Catmull-Rom). Punkt bez nazwy tylko wygina trasę. */
   function gladka(p) { const w = [], ost = p.length - 1; for (let i = 0; i < ost; i++) { const a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], d = p[Math.min(ost, i + 2)];
     for (let k = 0; k < 24; k++) { const t = k / 24, f = j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t); w.push([f(0), f(1)]); } } w.push(p[ost].slice(0, 2)); return w; }
   const SYM = {
+    schemat: spokojnySchemat,
+    // Umowny kierunek przemieszczenia między miejscami, nie odtworzony przebieg drogi.
+    przeplyw(host, s, klucz) {
+      const plan = planScen(s.odcinki.map(() => 5200));
+      const T = s.odcinki.map(([a, b, etykieta, c, wygiecie]) => {
+        const w = Array.from({ length: 33 }, (_, i) => { const t = i / 32; return [a[0] + (b[0] - a[0])*t, a[1] + (b[1] - a[1])*t + Math.sin(Math.PI*t)*wygiecie]; });
+        // Strzałka w połowie kierunku, czytelna również po ukończeniu animacji i bez ruchu.
+        const m = w[22], p = w[19], d = [m[0]-p[0], m[1]-p[1]], h = [d[0] * .6, d[1] * .6];
+        const skrzydlo = znak => [m[0] - h[0] - znak * h[1]*.8, m[1] - h[1] + znak * h[0]*.45];
+        return { w, c, etykieta, strz: [skrzydlo(1), m, skrzydlo(-1)] };
+      });
+      const obraz = t => { const e = plan.stan(t); rys(T.flatMap((r, i) => {
+        if (i > e.i) return [];
+        const q = i < e.i ? 1 : gladko(e.q / .56), k = q * 32, a = Math.floor(k), b = r.w[Math.min(32, a+1)],
+          x = r.w[a].map((v, j) => v + (b[j]-v)*(k-a)), linia = [...r.w.slice(0,a+1),x];
+        const f = q > 0 ? [L(linia, { c: "#fff", w: 6, o: .85 }), L(linia, { c:r.c, w: 3.5, o: .95 })] : [];
+        if (q >= .72) f.push(L(r.strz,{ c:"#fff",w:6,o:.85 }), L(r.strz,{ c:r.c,w:3.5,o:1 }));
+        if (q < 1) f.push(P(x,{ c:r.c,r:5,s:1.6,o:1 }));
+        return f;
+      })); };
+      odtwarzacz(host, { spokojna:true,postoj:4000,...s }, klucz, plan.czas, obraz,
+        t => { const e=plan.stan(t); return `<span><b>${esc(s.rok)}</b> ${esc(e.i === T.length-1 && e.q >= .56 ? s.podsumowanie : T[e.i].etykieta)}</span>`; }, undefined,
+        t => { const e=plan.stan(t); return { rok:s.rok,mina:e.q >= .56 ? "relieved" : "focus" }; });
+    },
     /* trasy: [{ c, ikona, pkt: [[lon, lat, nazwa, opis], …] }]; każdy odcinek trwa tym dłużej, im jest dłuższy, a na przystanku chwila na przeczytanie */
     szlak(host, s, klucz) {
       const T = s.trasy.map(r => { const w = gladka(r.pkt), st = r.pkt.map((p, i) => ({ p, i: i * 24 })).filter(x => x.p[2]); let suma = 0; const cz = []; // odcinki czasu [od, do, indeks od, indeks do]
@@ -239,7 +342,7 @@ window.OPOWIESCI_SYM = function (ctx) {
     if (sledzi) { sledzi = false; map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); } // margines ze śledzenia popsułby następny kadr
   }
   function start(st, step, hosty) {
-    stop(); const S = [].concat(step.k?.sym || []); if (!S.length) return; warstwy();
+    stop(); const S = [].concat(step.k?.sym || []); if (!S.length) return; if (S.some(q => !["schemat", "kadry", "quiz"].includes(q.typ))) warstwy();
     const ma = new Set((step.k.x || []).map(p => p[2])), z = st.szczeg ? S.findIndex(maCzas) : -1;
     S.forEach((q, i) => { const h = hosty[i], s = { ...q, ma, straznik: i === z }; const p = h && SYM[s.typ](h, s, `${st.id}/${step.title}/${i}`), my = nr; p?.then?.(() => { if (my === nr) po?.(); }); }); // po wczytaniu danych karta rośnie, więc trzeba ją zmierzyć jeszcze raz
   }

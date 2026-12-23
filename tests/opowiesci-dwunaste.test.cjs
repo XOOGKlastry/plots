@@ -20,7 +20,13 @@ test("symulacje: każdy rodzaj istnieje, startuje bez błędu i po sobie sprząt
   const map = { once() {}, jumpTo() {}, setPadding() {}, getSource: id => zr.get(id), addSource: (id, s) => zr.set(id, { ...s, setData(d) { this.d = d; } }), setFeatureState(q, v) { assert.ok(zr.has(q.source)); for (const w of Object.values(v)) if (typeof w === "number") assert.ok(Number.isFinite(w)); }, removeSource: id => zr.delete(id), getLayer: id => wr.get(id), addLayer: l => wr.set(l.id, l), removeLayer: id => wr.delete(id), hasImage: () => true, setPaintProperty() {}, getZoom: () => 13 };
   vm.runInNewContext(fs.readFileSync(path.join(docs, "opowiesci-symulacje.js"), "utf8"), { window: Object.assign(okno, { OPOWIESCI_BRYLY: { wiatraki: (id, p) => { assert.ok(p.length === 8); return { wzrost() {}, stoj() {}, warstwa: { id, type: "custom" } }; } } }), document: { createElement: el, head: el(), body: el() }, requestAnimationFrame: f => ram.push(f), cancelAnimationFrame() {}, setTimeout: () => 0, clearTimeout() {}, Math, Map, Set, innerWidth: 1200, innerHeight: 800, Object, Array, Promise, performance });
   const sym = okno.OPOWIESCI_SYM({ map, ic: () => "", esc: String, json: async u => JSON.parse(fs.readFileSync(path.join(docs, u), "utf8")), bezRuchu: () => true });
-  for (const s of L) for (const k of s.steps) { const l = [].concat(k.k.sym || []); for (const q of l) { assert.ok(sym.typy.includes(q.typ), q.typ); S[q.typ] = 1; } sym.start(s, k, l.map(el)); await new Promise(r => setImmediate(r)); 
+  for (const [file, name] of [["trzynaste", "TRZYNASTE"], ["czternaste", "CZTERNASTE"]]) {
+    vm.runInNewContext(fs.readFileSync(path.join(docs, "opowiesci-" + file + ".js"), "utf8"), {window:w});
+  }
+  const inne = (title, o) => ({title,k:o});
+  const wszystkie = [...L, ...w.OPOWIESCI_TRZYNASTE({esc:String},{seria:()=>inne,W:"wiki"}),
+    ...w.OPOWIESCI_CZTERNASTE({esc:String},{seria:()=>inne,W:"wiki"})];
+  for (const s of wszystkie) for (const k of s.steps) { const l = [].concat(k.k.sym || []); for (const q of l) { assert.ok(sym.typy.includes(q.typ), q.typ); S[q.typ] = 1; } sym.start(s, k, l.map(el)); await new Promise(r => setImmediate(r));
     if (l.some(q => ["szlak", "osada", "powodz", "drzewka"].includes(q.typ))) { const F = zr.get("op-s").d.features; assert.ok(F.length, k.title); for (const f of F) for (const c of [f.geometry.coordinates].flat(f.geometry.type === "Point" ? 0 : 1)) assert.ok(c.every(Number.isFinite), k.title); } }
   assert.equal(Object.keys(S).length, sym.typy.length, "każdy rodzaj symulacji jest użyty"); sym.stop(); assert.equal(zr.size, 0); assert.equal(wr.size, 0);
 });

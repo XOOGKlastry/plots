@@ -609,6 +609,10 @@ body.no-anim .op-r i u{transition:none}`;
     const gal = step.draw ? (await galeria(st.id))[step.title] : null; if (!ui || my !== rtok) return;
     { const rzad = punkty.akcje(obiekty); ui.card.querySelector(".op-mjs").innerHTML = rzad || ""; }
     if (!step.draw && st.kind === "groups" && st.zab && map.getZoom() > 8) flyTo(POLAND, 9);
+    // Starsze rozdziały mają własne miejsca na symulacje; pozostałym dodajemy jedno przed tekstem.
+    if (step.k?.sym && !body.includes('class="op-sym"') && body.includes('<p class="op-t">') && sym) {
+      body = body.replace('<p class="op-t">', [].concat(step.k.sym).map(() => '<div class="op-sym"></div>').join("") + '<p class="op-t">');
+    }
     ui.card.querySelector(".op-sc").innerHTML = head(st, step) + body + `<p class="op-src">${src}</p>`;
     ulozZdjecia(ui.card.querySelector(".op-sc"), gal, step.title);
     sym?.start(st, step, ui.card.querySelectorAll(".op-sym"));
