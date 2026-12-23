@@ -122,6 +122,7 @@
   function placeBmToggle() {
     const f = document.getElementById("layersFab")?.getBoundingClientRect(); if (!f || !f.width) return;
     Object.assign(bmToggle.style, { top: f.top + "px", right: (innerWidth - f.left + 8) + "px", width: f.height + "px", height: f.height + "px" });
+    window.PLOTS_PODKLAD_ZNAK?.placeToolbar?.();
   }
   let bmThumbTimer = 0;
   map.on("moveend", () => { clearTimeout(bmThumbTimer); bmThumbTimer = setTimeout(() => { syncBmToggle(); window.PLOTS_PODKLAD_ZNAK?.camera(map.getCenter(), map.getZoom()); }, 350); });

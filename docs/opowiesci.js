@@ -50,6 +50,20 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .op-pk button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 4px;border:0;border-radius:12px;background:none;color:#495057;font:600 13px/1.2 system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .op-pk i{flex:none;display:grid;place-items:center;width:40px;height:36px;border-radius:9px;overflow:hidden;background:#e9edf0;color:#306078}.op-pk img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}.op-pk img[src]{opacity:1}.op-pk i .ic{width:20px;height:20px}
 .op-pk button[aria-pressed=true]{color:#fff;background:var(--op-c,#1c1c1e)}.op-pk button:focus-visible{outline:3px solid #1c7ed6;outline-offset:-1px}
+.op-pk-head{display:none}
+@media(max-width:767px){
+  .op-pk[data-compact="1"]:not([data-open="1"]){display:none!important}
+  .op-pk[data-compact="1"][data-open="1"]:not([hidden]){display:flex;position:fixed;z-index:65;left:auto;right:calc(10px + env(safe-area-inset-right,0px));top:calc(164px + env(safe-area-inset-top,0px));bottom:auto;width:min(264px,calc(100vw - 20px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));max-width:none;max-height:calc(100dvh - 180px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain;flex-direction:column;flex-wrap:nowrap;gap:3px;padding:7px;border-radius:16px;box-shadow:0 7px 30px rgba(20,30,60,.26);transition:none;background:#fff}
+  body.op-open:has(.op-card[data-w="duza"]) .op-pk[data-compact="1"][data-open="1"]{top:calc(132px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 146px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+  .op-pk[data-compact="1"] .op-pk-head{display:flex;align-items:center;justify-content:space-between;padding:1px 5px 3px 9px;border-bottom:1px solid #E8ECEE;color:#254B5D;font:700 13px system-ui,sans-serif}
+  .op-pk[data-compact="1"] .op-pk-head button{display:grid;place-items:center;width:44px;min-height:44px;padding:0;background:#f1f3f5;border-radius:12px;font-size:23px;line-height:1}
+  .op-pk[data-compact="1"][data-open="1"]>button{width:100%;min-height:46px;padding:3px 9px 3px 4px;gap:9px;white-space:normal;text-align:left;font-size:14px}
+  .op-pk[data-compact="1"][data-open="1"]>button>i{display:grid;width:38px;height:38px}
+  .op-pk[data-compact="1"]>button[aria-pressed=true]::after{content:"✓";font-weight:800;margin-left:auto}
+}
+@media(max-width:767px) and (max-height:520px){
+  .op-pk[data-compact="1"][data-open="1"]:not([hidden]){top:calc(132px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 146px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
 .op-wy{display:grid;gap:4px;margin:0 0 12px}.op-wy button{position:relative;display:flex;align-items:center;gap:10px;min-height:42px;padding:7px 12px;border:0;border-radius:11px;background:#f4f5f7;color:#1c1c1e;font:600 14px/1.2 system-ui,sans-serif;text-align:left;cursor:pointer;overflow:hidden;transition:background .15s}
 .op-wy button:hover{background:#eaecef}.op-wy u{position:absolute;inset:auto auto 0 0;height:3px;background:var(--w)}.op-wy i{flex:none;width:14px;height:14px;border-radius:5px;background:var(--w);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}.op-wy span{flex:1}.op-wy b{font-weight:700;font-variant-numeric:tabular-nums}
 .op-wy button[aria-pressed=true]{background:color-mix(in srgb,var(--w) 20%,#fff);box-shadow:inset 0 0 0 2px var(--w)}.op-wy button:focus-visible{outline:3px solid #1c7ed6;outline-offset:1px}
@@ -343,7 +357,7 @@ body.no-anim .op-r i u{transition:none}`;
   function rozmiar(w) { if (!ui) return; ui.card.dataset.w = w; ui.pk.style.setProperty("--op-h", (w === "duza" ? innerHeight * .9 : kartaH()) + "px"); const b = ui.card.querySelector(".op-mapa"), u = ui.card.querySelector(".op-uch"), m = w === "mini";
     b.innerHTML = ic(m ? "book-open" : "caret-down") + (m ? "Tekst" : "Zwiń"); b.setAttribute("aria-label", m ? "Pokaż tekst" : "Zwiń tekst i pokaż całą mapę"); setTimeout(wiecej, 320); u.setAttribute("aria-label", w === "duza" ? "Zmniejsz tekst" : "Powiększ tekst");
     if (w !== "duza" && widok) flyTo(widok[0], widok[1]); }
-  const padding = () => app.isMobile() ? { top: innerHeight > 640 ? 58 : 34, bottom: kartaH() + (ui?.pk && !ui.pk.hidden ? 66 : 26), left: 10, right: 10 } : { top: 30, bottom: ui?.pk && !ui.pk.hidden ? 95 : 30, left: Math.round(ui?.card.getBoundingClientRect().right || 476) + 24, right: 30 };
+  const padding = () => app.isMobile() ? { top: innerHeight > 640 ? 58 : 34, bottom: kartaH() + (ui?.pk && !ui.pk.hidden && ui.pk.dataset.compact !== "1" ? 66 : 26), left: 10, right: 10 } : { top: 30, bottom: ui?.pk && !ui.pk.hidden ? 95 : 30, left: Math.round(ui?.card.getBoundingClientRect().right || 476) + 24, right: 30 };
   const liniaZaborow = () => { if (!Z.zab?.granice) return; if (!map.getSource("op-zab")) map.addSource("op-zab", { type: "geojson", data: Z.zab.granice });
     if (!map.getLayer("op-zab")) map.addLayer({ id: "op-zab", type: "line", source: "op-zab", filter: ["==", ["get", "t"], "1914"], paint: { "line-color": "#1c1c1e", "line-width": 2.2, "line-dasharray": [2.5, 1.5] } }); };
   function layers(st) {
@@ -400,7 +414,7 @@ body.no-anim .op-r i u{transition:none}`;
   function lotyPokaz(v) {
     LOTY.i = LOTY.l.indexOf(v); LOTY.l.forEach((q, i) => { if (map.getLayer(lotId(q))) map.setPaintProperty(lotId(q), "raster-opacity", v !== "mapa" && i <= LOTY.i ? 1 : 0); });
     for (const b of ui?.pk.querySelectorAll("[data-op-v]") || []) b.setAttribute("aria-pressed", b.dataset.opV === v);
-    window.PLOTS_PODKLAD_ZNAK?.story(v === "orto" ? "orto" : null, {});
+    window.PLOTS_PODKLAD_ZNAK?.story(v === "orto" ? "orto" : null, {}); syncPodklady();
   }
   function lotyDalej() { clearTimeout(LOTY.t); LOTY.t = setTimeout(() => { if (!LOTY.l.length || !ui) return; if (!document.hidden && LOTY.l.every(v => map.isSourceLoaded(lotId(v)))) lotyPokaz(LOTY.l[(LOTY.i + 1) % LOTY.l.length]); lotyDalej(); }, 3600); }
   function lotyOn(step, p, on) {
@@ -590,7 +604,7 @@ body.no-anim .op-r i u{transition:none}`;
   /* Własny przełącznik kroku: samo zdjęcie z lotu ptaka albo pola zastępuje pasek podkładów, inne wybory (lata, gatunki) zostają w karcie. */
   const wlasny = (step, d) => { if (step.k) return ""; const v = [...(d?.html || "").matchAll(/data-op-v="([^"]*)"/g)].map(x => x[1]); return !v.length ? "" : v.every(x => x === "orto" || x === "mapa") ? "orto" : v.every(x => x === "orto" || x === "pola") ? "pola" : "inny"; };
   const opisPodkladu = q => q.v === "pola" ? "Pola w kolorach" : q.v === "mapa" ? "Dzisiejsza mapa" : q.v === "orto" ? "Dzisiejsze zdjęcie z lotu ptaka" : q.v.startsWith("lidar:") ? "Rzeźba terenu ze skanu laserowego" : q.v.startsWith("waw:") ? `Zdjęcie lotnicze z ${q.v.slice(4)} r.` : q.v === "topo" ? "Mapa topograficzna z końca XX w." : q.v.startsWith("orto:") ? `Zdjęcie lotnicze z ${q.rok} r.` : `Mapa z ${q.rok} r.`;
-  const podkladHtml = (p, on) => p.wybor ? `<b>Z bliska</b>${p.wybor.map((m, i) => `<button type="button" data-op-bl="${i}" aria-label="Zobacz z bliska: ${esc(m.l)}"><i><img data-pk="orto" data-at="${m.c}" alt=""></i>${esc(m.l)}</button>`).join("")}` : `${p.wroc ? `<button type="button" data-op-bl="-1" aria-label="Wróć do wszystkich miejsc"><i>${ic("caret-left")}</i>Wszystkie</button>` : ""}${p.lista.map(q => `<button type="button" data-op-v="${q.v}" aria-pressed="${q.v === on}" aria-label="${esc(opisPodkladu(q))}"><i>${q.v === "mapa" || q.v === "pola" ? ic("map-trifold") : `<img data-pk="${q.v}" alt=""${q.im ? ` src="img/wycinki/${q.im}.webp"` : ""}>`}</i>${esc(q.n)}</button>`).join("")}`;
+  const podkladHtml = (p, on) => p.wybor ? `<b>Z bliska</b>${p.wybor.map((m, i) => `<button type="button" data-op-bl="${i}" aria-label="Zobacz z bliska: ${esc(m.l)}"><i><img data-pk="orto" data-at="${m.c}" alt=""></i>${esc(m.l)}</button>`).join("")}` : `<div class="op-pk-head"><b>Podkład mapy</b><button type="button" class="op-pk-close" aria-label="Zamknij wybór podkładu">×</button></div>${p.wroc ? `<button type="button" data-op-bl="-1" aria-label="Wróć do wszystkich miejsc"><i>${ic("caret-left")}</i>Wszystkie</button>` : ""}${p.lista.map(q => `<button type="button" data-op-v="${q.v}" aria-pressed="${q.v === on}" aria-label="${esc(opisPodkladu(q))}"><i>${q.v === "mapa" || q.v === "pola" ? ic("map-trifold") : `<img data-pk="${q.v}" alt=""${q.im ? ` src="img/wycinki/${q.im}.webp"` : ""}>`}</i>${esc(q.n)}</button>`).join("")}`;
   /* Miniatury to kafelki tych samych map, więc zawsze pokazują opisywane miejsce. */
   const miniatury = new Map(), archiwa = new Map();
   async function miniatura(v, at) {
@@ -602,13 +616,36 @@ body.no-anim .op-r i u{transition:none}`;
     else if (u && window.pmtiles) { const q = (await geojson(INDEX_MAP).catch(()=>({})))?.[v], z = Math.min(14, q?.z?.[1] || 14), [x, y] = wezel(at, z); if (!archiwa.has(v)) archiwa.set(v, new pmtiles.PMTiles(`${u}/p/${v}.pmtiles`)); const t = await archiwa.get(v).getZxy(z, x, y).catch(() => null); if (t) w = URL.createObjectURL(new Blob([t.data])); }
     if (w) miniatury.set(id, w); return w;
   }
+  function zwinPodklady(focus=false) {
+    const e=ui?.pk;if(!e||e.dataset.open!=="1")return false;
+    e.dataset.open="0";syncPodklady();
+    if(focus)window.PLOTS_PODKLAD_ZNAK?.pickerFocus?.();
+    return true;
+  }
+  function wyborPodkladow() {
+    const e=ui?.pk;if(!e||e.hidden||e.dataset.compact!=="1")return;
+    if(e.dataset.open==="1"){zwinPodklady();return;}
+    e.dataset.open="1";syncPodklady();
+    const b=e.querySelector("[aria-pressed=true]");b?.scrollIntoView?.({block:"nearest"});
+    b?.focus?.({preventScroll:true});
+  }
+  function syncPodklady() {
+    const e=ui?.pk;if(!e)return;const api=window.PLOTS_PODKLAD_ZNAK;
+    const compact=app.isMobile()&&!e.hidden&&!!e.warianty?.lista?.length&&typeof api?.picker==="function";
+    e.dataset.compact=compact?"1":"0";
+    if(!compact)e.dataset.open="0";
+    const on=e.querySelector("[data-op-v][aria-pressed=true]"),q=e.warianty?.lista?.find(x=>x.v===on?.dataset.opV);
+    api?.picker?.(compact?{label:q?.n||"Podkład",controls:e.id,open:e.dataset.open==="1",toggle:wyborPodkladow}:null);
+  }
+  const klikPozaPodkladami=e=>{if(ui?.pk.dataset.open==="1"&&!e.target.closest?.(".op-pk,.plots-podklad-znak"))zwinPodklady();};
   function pasekPodkladow(p, on, st) {
     const e = ui?.pk; if (!e) return; const id = p ? st.id + p.at + p.lista.map(q => q.v) + (p.wybor ? p.wybor.map(m => m.l) : "") + !!p.wroc : "";
-    if (e.dataset.id !== id) e.scrollLeft = 0; e.miejsca = p?.wybor;
-    e.hidden = !p; if (!p) { e.dataset.id = ""; return; }
-    e.style.setProperty("--op-c", st.color);
-    if (e.dataset.id !== id) { e.dataset.id = id; e.innerHTML = podkladHtml(p, on); wstawMiniatury(p.at); } else for (const b of e.querySelectorAll("[data-op-v]")) b.setAttribute("aria-pressed", b.dataset.opV === on);
-    const b = e.querySelector("[aria-pressed=true]"); if (b) e.scrollTo({ left: b.offsetLeft - e.clientWidth / 2 + b.offsetWidth / 2, behavior: "instant" });
+    if (e.dataset.id !== id) { e.scrollLeft=0;e.dataset.open="0"; } e.miejsca=p?.wybor;e.warianty=p;
+    e.hidden=!p;if(!p){e.dataset.id="";e.dataset.open="0";syncPodklady();return;}
+    e.style.setProperty("--op-c",st.color);
+    if (e.dataset.id !== id) { e.dataset.id=id;e.innerHTML=podkladHtml(p,on);wstawMiniatury(p.at); } else for(const b of e.querySelectorAll("[data-op-v]"))b.setAttribute("aria-pressed",b.dataset.opV===on);
+    syncPodklady();
+    const b=e.querySelector("[aria-pressed=true]");if(b&&e.dataset.compact!=="1")e.scrollTo({left:b.offsetLeft-e.clientWidth/2+b.offsetWidth/2,behavior:"instant"});
   }
   function wstawMiniatury(at) { for (const im of ui?.pk.querySelectorAll("[data-pk]:not([src])") || []) miniatura(im.dataset.pk, im.dataset.at ? im.dataset.at.split(",").map(Number) : at).then(u => { if (u) im.src = u; }).catch(() => {}); }
   const legenda = l => l?.length ? `<ul class="op-lg">${l.map(([c, t]) => `<li><i style="background:${c}"></i>${esc(t)}</li>`).join("")}</ul>` : "";
@@ -668,13 +705,13 @@ body.no-anim .op-r i u{transition:none}`;
   /* Czarne granice działek z podkładu zasłaniałyby rysunek. */
   function wizOff() { lotyOff(); window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); staraK = ""; for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
   async function render() {
-    const st = story, step = st.steps[idx], my = ++rtok; window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); punkty.zamknij(); obiekty = null; if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
+    const st = story, step = st.steps[idx], my = ++rtok; if(ui.pk.dataset.compact==="1"){ui.pk.hidden=true;zwinPodklady();syncPodklady();} window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); punkty.zamknij(); obiekty = null; if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
     ui.card.style.setProperty("--op-c", st.color);
     let body = "", src = "";
     if (!step.draw) { wizOff(); pasekPodkladow(null); }
     if (st.kind === "rec") { setRec([]); ui.card.querySelector(".op-sc").innerHTML = head(st, step) + `<p class="op-t">Wczytuję…</p>`; const r = await recStep(st, step); if (!r || !ui || my !== rtok) return; body = r.html; src = r.src ? `Źródło: ${esc(r.src)}.` : ""; }
     else if (st.kind === "top") { const r = topStep(st, step); body = r.html; src = r.src ? `Źródło: ${esc(r.src)}.` : ""; }
-    else if (step.draw) { const r = await wizStep(st, step, my).catch(() => ({ html: "<p class=\"op-t\">Nie udało się wczytać danych. Sprawdź połączenie i spróbuj ponownie.</p>", src: "" })); if (!r || !ui || my !== rtok) return; body = r.html; src = r.src; }
+    else if (step.draw) { const r = await wizStep(st, step, my).catch(() => { if(ui && my===rtok)pasekPodkladow(null);return ({ html: "<p class=\"op-t\">Nie udało się wczytać danych. Sprawdź połączenie i spróbuj ponownie.</p>", src: "" });}); if (!r || !ui || my !== rtok) return; body = r.html; src = r.src; }
     else { const G = GROUPS[st.groups], { vals, sc } = paintMap(step, st), m = vals ? medians(G, vals) : {}, d = step.key ? Z.defs.get(step.key) : null;
       body = `<p class="op-t">${step.text(m)}</p>${step.groups ? legendG(G) : chart(G, m, vals, step)}${legHtml(sc, d)}`;
       src = `${d ? `Źródło: ${esc(d.source || "GUS, BDL")}. ` : ""}${st.zab ? "Granice 1914: OpenHistoricalMap. " : ""}${step.groups ? "" : "Mediana, czyli wartość typowej gminy w grupie."}${st.zab ? " Gminy przecięte granicą z 1914 r. (poniżej 80% w jednym państwie) pominięte." : ""}`; }
@@ -777,10 +814,19 @@ body.no-anim .op-r i u{transition:none}`;
     card.dataset.w = "pol"; card.innerHTML = `<button type="button" class="op-uch" aria-label="Powiększ tekst"></button><div class="op-pas" aria-hidden="true"></div><div class="op-sc"><p class="op-t">Wczytuję dane gmin…</p></div><div class="op-zas" aria-hidden="true"><i>${ic("caret-down")}</i></div><div class="op-wie nie" aria-hidden="true"><button type="button" tabindex="-1">Czytaj dalej${ic("caret-right")}</button></div><div class="op-palec" aria-hidden="true"><i>${PALEC}</i><span>Przesuń palcem w górę<br><small>a zobaczysz, co jest dalej</small></span></div><div class="op-mjs"></div><nav class="op-nav" aria-label="Kroki opowieści"><button type="button" class="op-prev" aria-label="Wstecz">${ic("caret-left")}Wstecz</button><div class="op-dots" aria-hidden="true"></div><button type="button" class="op-mapa" aria-label="Zwiń tekst i pokaż całą mapę">${ic("caret-down")}Zwiń</button><button type="button" class="op-next">Dalej${ic("caret-right")}</button></nav><button type="button" class="op-dziob" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 46 17"><path d="M4 4l19 9 19-9" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
     const wyj = document.createElement("button"); wyj.type = "button"; wyj.className = "op-wyj"; wyj.setAttribute("aria-label", "Zamknij opowieść i wróć do mapy"); wyj.innerHTML = `${ic("x")}Do mapy`; wyj.onclick = () => leave();
     const lista = document.createElement("button"); lista.type = "button"; lista.className = "op-wyj op-lista"; lista.setAttribute("aria-label", "Wróć do listy opowieści"); lista.innerHTML = `${ic("caret-left")}Opowieści`; lista.onclick = () => close();
-    const pk = document.createElement("div"); pk.className = "op-pk"; pk.hidden = true; pk.setAttribute("role", "group"); pk.setAttribute("aria-label", "Podkład mapy");
-    pk.onclick = e => { const bl = e.target.closest("[data-op-bl]"); if (bl) { zbliz(pk.miejsca?.[+bl.dataset.opBl] || null); return; } const b = e.target.closest("[data-op-v]"); if (b && LOTY.l.length) { clearTimeout(LOTY.t); wariant = b.dataset.opV; lotyPokaz(wariant); return; } if (b && b.getAttribute("aria-pressed") !== "true") { wariant = b.dataset.opV; punkty.zamknij(); render(); } };
+    const pk = document.createElement("div"); pk.className = "op-pk"; pk.id="op-podklady";pk.hidden = true;pk.dataset.open="0"; pk.setAttribute("role", "group"); pk.setAttribute("aria-label", "Podkład mapy");
+    pk.onclick = e => {
+      if(e.target.closest(".op-pk-close")){zwinPodklady(true);return;}
+      const bl=e.target.closest("[data-op-bl]");if(bl){zwinPodklady();zbliz(pk.miejsca?.[+bl.dataset.opBl]||null);return;}
+      const b=e.target.closest("[data-op-v]");if(!b)return;
+      zwinPodklady();
+      if(LOTY.l.length){clearTimeout(LOTY.t);wariant=b.dataset.opV;lotyPokaz(wariant);return;}
+      if(b.getAttribute("aria-pressed")!=="true"){wariant=b.dataset.opV;punkty.zamknij();render();}
+      else window.PLOTS_PODKLAD_ZNAK?.pickerFocus?.();
+    };
     document.body.append(card, lista, wyj, pk);
     ui = { card, wyj, lista, pk };
+    document.addEventListener("pointerdown",klikPozaPodkladami,true);addEventListener("resize",syncPodklady,{passive:true});
     card.addEventListener("load", e => { if (e.target.closest?.(".op-f2")) { dopasuj(); wiecej(); } }, true); // drugie zdjęcie zmienia wysokość treści
     card.querySelector(".op-sc").addEventListener("scroll", wiecej, { passive: true }); addEventListener("resize", wiecej, { passive: true }); addEventListener("resize", dopasujSam, { passive: true });
     // pastylka przepuszcza dotyk (da się na niej zacząć przewijanie), a stuknięcie w nią przewija tekst
@@ -793,6 +839,8 @@ body.no-anim .op-r i u{transition:none}`;
   }
   function onKey(e) {
     if (!ui || e.target.closest?.("input,select,textarea") || document.querySelector("dialog[open]")) return;
+    if(e.key==="Escape"&&zwinPodklady(true)){e.preventDefault();return;}
+    if(e.target.closest?.(".op-pk,.plots-podklad-znak")&&e.key!=="Escape")return;
     if (e.key === "Escape" && punkty.otwarty()) { e.preventDefault(); punkty.zamknij(); return; }
     if (e.key === "Escape") { e.preventDefault(); close(); }
     else if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".op-foto img")) { e.preventDefault(); e.target.click(); }
@@ -846,7 +894,7 @@ body.no-anim .op-r i u{transition:none}`;
     if (!document.body.classList.contains("op-open")) return;
     document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); map.off("mousemove", onMove); map.off("click", onClick); map.off("styledata", restyle); punkty.zamknij(); map.getCanvas().style.cursor = ""; tip?.remove(); tip = null; ++rtok; sym?.stop(); window.PLOTS_PODKLAD_ZNAK?.leave();
     unlayers();
-    ui?.card.remove(); ui?.wyj.remove(); ui?.lista.remove(); ui?.pk.remove(); removeEventListener("resize", wiecej); removeEventListener("resize", dopasujSam); ui = null; story = null; prosto();
+    ui?.card.remove(); ui?.wyj.remove(); ui?.lista.remove(); ui?.pk.remove(); document.removeEventListener("pointerdown",klikPozaPodkladami,true);removeEventListener("resize",syncPodklady);removeEventListener("resize", wiecej); removeEventListener("resize", dopasujSam); ui = null; story = null; prosto();
     if (!silent) window.UIHistory?.dismiss?.("opowiesci");
     try { const u = new URL(location.href); u.searchParams.delete("opowiesc"); u.searchParams.delete("krok"); history.replaceState(history.state, "", u); } catch { /* bez zmiany adresu */ }
     if (back) menu();

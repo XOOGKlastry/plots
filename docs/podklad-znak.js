@@ -97,6 +97,10 @@
   }
   const svgFor = d => {
     if(!d)return "";
+    if(d.kind==="selector"){
+      const label=esc(d.label||"Podkład"),size=label.length>13?14:label.length>9?16:21;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 92" aria-hidden="true"><rect x="4" y="8" width="162" height="80" rx="14" fill="#254B5D" stroke="#1B3745" stroke-width="2"/><rect x="4" y="4" width="162" height="76" rx="14" fill="#FFFDF6" stroke="#254B5D" stroke-width="2.6"/><path d="M17 25L31 19 43 25 57 19V58L43 64 31 58 17 64Z" fill="#E4ECE6" stroke="#306078" stroke-width="2.5" stroke-linejoin="round"/><path d="M31 19V58M43 25V64" fill="none" stroke="#306078" stroke-width="2"/><text x="109" y="30" text-anchor="middle" fill="#59737B" font-size="10" font-family="system-ui,sans-serif" font-weight="700">PODKŁAD</text><text x="109" y="53" text-anchor="middle" fill="#254B5D" font-size="${size}" font-family="system-ui,sans-serif" font-weight="800">${label}</text></svg>`;
+    }
     if(d.kind==="photo"){
       const latest=!d.requested&&!d.year&&d.years?.length?Math.max(...d.years):null;
       const show=d.year ? (d.status==="probable"?"≈":"")+d.year : String(latest||new Date().getFullYear());
@@ -105,7 +109,37 @@
     }
     return SEAL.replace("{{FLAG}}",flag(d.flag)).replaceAll("{{YEAR}}",esc(d.year||"—")).replaceAll("{{SIZE}}",d.year?.length>5?"20":"34").replace("{{SOURCE}}",esc(d.source||"Arkusz")).replace("{{SOURCE_SIZE}}",(d.source||"").length>17?"7.5":"9.3");
   };
-  let base=null,history=null,story=null,simulation=null,storyMode=false,point=null,zoom=16,box=null,last="",photoRequest="";
+  // W zwykłej mapie źródło opisujemy jak inne elementy paska narzędzi, bez ozdobnego laku.
+  function toolbarFor(d) {
+    if(d.kind==="photo"){
+      const latest=!d.requested&&!d.year&&d.years?.length?Math.max(...d.years):null;
+      const rok=d.year?(d.status==="probable"?"≈":"")+d.year:String(latest||new Date().getFullYear());
+      const mark=d.requested?(d.status==="no-coverage"?"Brak pokrycia":"Wybrany rok"):d.status==="confirmed"?"Nalot · GUGiK":d.status==="probable"?"Szac. nalot":latest?"Arkusze do":"Stan serwisu";
+      return `<span class="pz-bar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 6l2-3h6l2 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="pz-bar-info"><small>Z lotu ptaka</small><span class="pz-bar-row"><strong>${esc(rok)}</strong><small>${esc(mark)}</small></span></span>`;
+    }
+    const fl=d.flag?`<span class="pz-bar-icon pz-bar-flag"><svg viewBox="87 27 46 31" aria-hidden="true">${flag(d.flag)}</svg></span>`:`<span class="pz-bar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>`;
+    return fl+`<span class="pz-bar-info"><strong${d.year?"":" class=\"pz-bar-nodate\""}>${esc(d.year||"Rok nieustalony")}</strong><small>${esc(d.source||"Mapa historyczna")}</small></span>`;
+  }
+  // Pozycja z rzeczywistej krawędzi przełącznika, nie stała szerokość przycisku Warstwy.
+  function toolbarLayout(anchor,others,width,side=12){
+    if(!anchor||!anchor.width||!anchor.height||!Number.isFinite(width))return null;
+    const left=Math.max(side,...others.filter(r=>r&&r.width>0&&r.top<anchor.bottom&&r.bottom>anchor.top&&r.left<anchor.left).map(r=>Math.min(anchor.left,r.right)));
+    const gap=8,avail=anchor.left-left-2*gap,wide=Math.min(192,avail);
+    if(wide>=82)return {top:anchor.top,right:width-anchor.left+gap,width:wide,height:anchor.height};
+    // Bardzo wąski telefon / większy tekst: belka w następnym rzędzie po lewej, bez kolizji.
+    const w=Math.min(150,Math.max(82,width-2*side));
+    return {top:anchor.bottom+gap,right:width-side-w,width:w,height:anchor.height};
+  }
+  function placeToolbar(){
+    if(!box||storyMode||!document.getElementById)return;
+    const b=document.getElementById("bmToggle"),anchor=b?.getBoundingClientRect?.();
+    const others=["collapse","search"].map(id=>document.getElementById(id)?.getBoundingClientRect?.());
+    const pos=toolbarLayout(anchor,others,typeof innerWidth==="number"?innerWidth:0,12);
+    if(!pos||!box.style)return;
+    for(const k of ["top","right","width","height"])box.style.setProperty("--pz-toolbar-"+k,pos[k]+"px");
+    box.dataset.narrow=pos.width<124?"1":"0";
+  }
+  let base=null,history=null,story=null,simulation=null,storyMode=false,picker=null,point=null,zoom=16,box=null,last="",photoRequest="";
   let lookupKey="", lookupResult=null, lookupAbort=null;
   const recent = new Map(), TTL=15*60*1000;
   // Raster źródłowy 256 px; zoom MapLibre odnosi się do kafli 512 px.
@@ -151,13 +185,47 @@ body.op-open .plots-podklad-znak{z-index:45;right:calc(15px + env(safe-area-inse
 body.layers-open .plots-podklad-znak,body.stats-open .plots-podklad-znak,body.op-menu-on .plots-podklad-znak,body.distance-mode .plots-podklad-znak,body.urz-open .plots-podklad-znak{display:none!important}
 @media(max-width:767px){.plots-podklad-znak{top:calc(128px + env(safe-area-inset-top,0px));right:calc(54px + env(safe-area-inset-right,0px));width:86px}.plots-podklad-znak[data-kind=photo]{width:120px}body.op-open .plots-podklad-znak{top:calc(64px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:86px}body.op-open .plots-podklad-znak[data-kind=photo]{width:120px}body.op-open:has(.op-card[data-w="duza"]) .plots-podklad-znak{width:63px;top:calc(57px + env(safe-area-inset-top,0px))}body.op-open:has(.op-card[data-w="duza"]) .plots-podklad-znak[data-kind=photo]{width:89px}body.map-tight:not(.op-open) .plots-podklad-znak{display:none!important}}
 @media(max-width:767px) and (max-height:520px){body.op-open:has(.op-card[data-w="duza"]) .plots-podklad-znak{display:none!important}}
+.plots-podklad-znak[data-mode="toolbar"]{display:flex;align-items:center;gap:6px;top:var(--pz-toolbar-top,calc(20px + var(--st,0px)));right:var(--pz-toolbar-right,calc(204px + var(--sr,0px)));width:var(--pz-toolbar-width,166px);height:var(--pz-toolbar-height,46px);padding:4px 8px;box-sizing:border-box;line-height:1.13;color:var(--fg,#202126);background:var(--surf,rgba(251,251,253,.96));border-radius:15px;box-shadow:var(--shadow,0 2px 8px #0001);filter:none;backdrop-filter:blur(16px);font:inherit;pointer-events:none;z-index:6;animation:none!important}
+.plots-podklad-znak[data-mode="toolbar"] .pz-bar-icon{width:24px;flex:none;color:var(--acc,#306078);line-height:0}
+.plots-podklad-znak[data-mode="toolbar"] .pz-bar-icon svg{width:100%;height:auto}
+.plots-podklad-znak[data-mode="toolbar"] .pz-bar-info{display:flex;min-width:0;flex:1;flex-direction:column;justify-content:center;gap:2px}
+.plots-podklad-znak[data-mode="toolbar"] strong{font:750 14px/1.05 var(--ui,system-ui,sans-serif);color:var(--acc,#306078);white-space:nowrap;letter-spacing:-.25px;font-variant-numeric:tabular-nums}
+.plots-podklad-znak[data-mode="toolbar"] small{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 10px/1.15 var(--ui,system-ui,sans-serif);color:var(--mut,#565E66)}
+.plots-podklad-znak[data-mode="toolbar"] .pz-bar-row{display:flex;align-items:baseline;gap:4px;min-width:0}
+.plots-podklad-znak[data-mode="toolbar"] .pz-bar-row small{font-size:9px}
+.plots-podklad-znak[data-mode="toolbar"][data-narrow="1"]{gap:4px;padding-inline:6px}
+.plots-podklad-znak[data-mode="toolbar"][data-narrow="1"] .pz-bar-icon{display:none}
+.plots-podklad-znak[data-mode="toolbar"][data-narrow="1"] strong{font-size:13px}
+.plots-podklad-znak[data-mode="toolbar"][data-kind="photo"][data-narrow="1"] .pz-bar-row{flex-direction:column;align-items:flex-start;gap:1px}.plots-podklad-znak[data-mode="toolbar"][data-kind="photo"][data-narrow="1"] .pz-bar-info{gap:1px}.plots-podklad-znak[data-mode="toolbar"] .pz-bar-nodate{font-size:11px;white-space:normal}
+body.pz-open .plots-podklad-znak[data-mode="toolbar"],body.struct-open .plots-podklad-znak[data-mode="toolbar"],body.dash-open .plots-podklad-znak[data-mode="toolbar"]{display:none!important}
+@media(max-width:767px){
+ .plots-podklad-znak[data-mode="toolbar"]{top:var(--pz-toolbar-top,calc(80px + var(--st,0px)));right:var(--pz-toolbar-right,calc(166px + var(--sr,0px)));width:var(--pz-toolbar-width,108px);height:var(--pz-toolbar-height,44px)}
+ .plots-podklad-znak[data-mode="toolbar"] .pz-bar-icon{width:20px}
+}
+.plots-podklad-znak[data-kind=selector]{width:118px}
+@media(max-width:767px){
+  body.op-open .plots-podklad-znak[data-picker="1"]:not([hidden]){display:block!important;pointer-events:auto;cursor:pointer;z-index:63;touch-action:manipulation;min-height:44px}
+  body.op-open .plots-podklad-znak[data-picker="1"]::after{content:"";position:absolute;right:-2px;bottom:-3px;width:23px;height:23px;border:1.5px solid #D7DEE0;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23254B5D' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/17px no-repeat;box-shadow:0 2px 6px #24353C44}
+  body.op-open .plots-podklad-znak[data-picker="1"][aria-expanded="true"]::after{transform:rotate(180deg)}
+  body.op-open .plots-podklad-znak[data-picker="1"]:focus-visible{outline:3px solid #1C7ED6;outline-offset:3px;border-radius:12px}
+  body.op-open .plots-podklad-znak[data-kind=selector]{width:110px}
+  body.op-open:has(.op-card[data-w="duza"]) .plots-podklad-znak[data-kind=selector]{width:90px}
+}
+@media(max-width:767px) and (max-height:520px){
+ body.op-open .plots-podklad-znak[data-picker="1"]:not([hidden]){display:block!important;width:62px;top:calc(58px + env(safe-area-inset-top,0px))}
+ body.op-open .plots-podklad-znak[data-picker="1"][data-kind=photo],body.op-open .plots-podklad-znak[data-picker="1"][data-kind=selector]{width:89px}
+}
 .plots-podklad-znak.pieczec-nowa{animation:podklad-stempel .24s ease-out both}@keyframes podklad-stempel{0%{transform:scale(1.09);opacity:.73}70%{transform:scale(.97)}100%{transform:none;opacity:1}}body.no-anim .plots-podklad-znak{animation:none!important}@media(prefers-reduced-motion:reduce){.plots-podklad-znak{animation:none!important}}`;
   function ensure(){
     if(box)return;
     const style=document.createElement("style");style.textContent=css;document.head.append(style);
     box=document.createElement("div");box.className="plots-podklad-znak";box.hidden=true;box.setAttribute("role","img");document.body.append(box);
+    box.onclick=e=>{if(storyMode&&picker){e.preventDefault();e.stopPropagation();picker.toggle();}};
+    box.onkeydown=e=>{if(storyMode&&picker&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();picker.toggle();}};
+
   }
   function describe(d){
+    if(d.kind==="selector")return "Wybrany podkład: "+d.label;
     if(d.kind!=="photo")return `Mapa historyczna, ${d.year?"wydanie "+d.year:"rok wydania nieustalony"}${d.source?", wydawca: "+d.source:""}`;
     const frames=d.years?.length?`; roczniki arkuszy GUGiK w tym miejscu: ${d.years.join(", ")}`:"";
     const what=d.requested ? `wybrany rocznik ${d.year}, ${d.status==="no-coverage"?"brak pokrycia": "data żądana w serwisie, nie dowód daty każdego piksela"}` :
@@ -172,20 +240,29 @@ body.layers-open .plots-podklad-znak,body.stats-open .plots-podklad-znak,body.op
     if(a?.hide){resetLookup();if(box)box.hidden=true;last="";photoRequest="";return;}
     const at=a?.opts?.point || point, z=sourceZoom(zoom);
     let d=a&&resolve(a.key,a.opts,at,data);
+    if (!d && storyMode && picker) d={kind:"selector",label:picker.label||"Podkład"};
     if (!d) {resetLookup();if(box)box.hidden=true;last="";photoRequest="";return;}
     if(d.kind==="photo"){
       const meta=photoMeta(d,at,z);
       if(meta)d={...d,status:meta.status,years:meta.years,year:!d.requested&&["confirmed","probable"].includes(meta.status)&&yearOK(meta.year)?String(meta.year):d.year};
     }else resetLookup();
-    ensure();const sig=JSON.stringify(d);
+    ensure();const mode=storyMode?"story":"toolbar",sig=JSON.stringify([mode,d]);
     if(sig!==last){
-      box.innerHTML=svgFor(d);box.dataset.kind=d.kind;box.setAttribute("aria-label",describe(d));box.title=describe(d);
-      if(d.kind==="map"){box.classList.remove("pieczec-nowa");void box.offsetWidth;box.classList.add("pieczec-nowa");}
+      box.innerHTML=storyMode?svgFor(d):toolbarFor(d);box.dataset.kind=d.kind;box.dataset.mode=mode;
+      if(storyMode&&d.kind==="map"){box.classList.remove("pieczec-nowa");void box.offsetWidth;box.classList.add("pieczec-nowa");}
       else box.classList.remove("pieczec-nowa");
       last=sig;photoRequest="";
     }
     box.hidden=false;
-    if(d.kind==="photo"){
+    const active=storyMode&&!!picker;
+    box.dataset.picker=active?"1":"0";
+    box.setAttribute("role",active?"button":"img");
+    box.setAttribute("aria-label",active?describe(d)+". Zmień podkład mapy":describe(d));
+    box.title=active?"Zmień podkład mapy — "+describe(d):describe(d);
+    if(active){box.setAttribute("tabindex","0");box.setAttribute("aria-controls",picker.controls);box.setAttribute("aria-expanded",String(!!picker.open));}
+    else {box.removeAttribute("tabindex");box.removeAttribute("aria-controls");box.removeAttribute("aria-expanded");}
+    if(!storyMode)placeToolbar();
+    if(storyMode&&d.kind==="photo"){
       const url=d.status==="no-coverage"?"":thumbnail(at,z,d.requested?d.year:""), im=box.querySelector(".podklad-foto-img");
       if(im&&url!==photoRequest){photoRequest=url;im.removeAttribute("href");if(url){im.onerror=()=>{if(photoRequest===url)im.removeAttribute("href");};im.setAttribute("href",url);}}
     }
@@ -202,8 +279,10 @@ body.layers-open .plots-podklad-znak,body.stats-open .plots-podklad-znak,body.op
   };
   window.PLOTS_PODKLAD_ZNAK={
     base:(k,o)=>set("base",k,o),history:(k,o)=>set("history",k,o),story:(k,o)=>set("story",k,o),
-    simulation:(k,o)=>set("simulation",k,o),enter(){storyMode=true;story=null;simulation=null;refresh();},leave(){storyMode=false;story=null;simulation=null;refresh();},
+    simulation:(k,o)=>set("simulation",k,o),enter(){storyMode=true;story=null;simulation=null;picker=null;refresh();},leave(){storyMode=false;story=null;simulation=null;picker=null;refresh();},
+    picker(o){picker=storyMode&&o&&typeof o.toggle==="function"?o:null;refresh();},
+    pickerFocus(){if(storyMode&&picker&&!box?.hidden)box?.focus?.({preventScroll:true});},
     camera(p,z){if(p&&Number.isFinite(p.lng)&&Number.isFinite(p.lat)){point=[p.lng,p.lat];zoom=z;refresh();}},
-    resolve,thumbnail,svgFor
+    placeToolbar,toolbarLayout,toolbarFor,resolve,thumbnail,svgFor
   };
 })();
