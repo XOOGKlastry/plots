@@ -34,5 +34,5 @@ test("rzeczywisty katalog lokalnych map ma nowsze wydania dla Tychów, tylko w g
  const src=read("opowiesci.js"),loader=read("side-modules.js");
  assert.match(src,/kafelIstnieje\(q,m.at\)/);
  assert.match(src,/model\?\.pick\(lista,era/);
- assert.ok(loader.indexOf("opowiesci-podklady.js?v=1")<loader.indexOf("opowiesci.js?v=46"));
+ const lp=loader.search(/opowiesci-podklady\.js\?v=\d+/),lo=loader.search(/"opowiesci\.js\?v=\d+/);assert.ok(lp>=0&&lp<lo);
 });
