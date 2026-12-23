@@ -93,7 +93,8 @@ def fact_html(f):
     if ph:
         picture = f'<a class="f-photo" href="{e(ph["u"])}"><img src="{e(ph["t"])}" alt="{e(ph["c"])}" loading="lazy" referrerpolicy="no-referrer" width="150" height="110" onerror="this.parentElement.remove()"></a>'
         credit = f'<small><a href="{e(ph["u"])}">Fot. {e(ph["a"])} · {e(ph["l"])}</a></small>'
-    cite = f'<small><a href="{e(source)}">Źródło</a></small>' if https_url(source) else ""
+    book = f.get("ks")  # źródło książkowe: tytuł zamiast słowa „Źródło”
+    cite = f'<small><a href="{e(source)}">{e(book or "Źródło")}</a></small>' if https_url(source) else f"<small>{e(book)}</small>" if book else ""
     return f'<article class="f">{picture}<div><h3>{e(f["t"])}</h3><p>{e(f.get("o"))}</p>{cite} {credit}</div></article>'
 
 

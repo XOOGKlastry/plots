@@ -76,3 +76,14 @@ test('wszystkie jednostki z katalogu mają ciekawostki, w tym pięć uzupełnion
     assert.match(fs.readFileSync(path.join(root,'g',k+'.html'),'utf8'), /Ciekawostki/);
   }
 });
+
+test('ciekawostki z książek: tytuł książki jako źródło, własny krótki tekst, bez skanów, na stronie statycznej tytuł zamiast słowa „Źródło”', () => {
+  const zks = Object.entries(facts).flatMap(([k, l]) => l.filter(f => f.ks).map(f => [k, f]));
+  assert.ok(zks.length >= 25);
+  for (const [, f] of zks) {
+    assert.ok(f.ks.length > 10 && f.o.length < 300 && !/—/.test(f.o + f.t + f.ks), f.t);
+    assert.ok(!f.src || media.https(f.src), f.t);
+    assert.equal(f.img, undefined, 'skanów książek nie publikujemy');
+  }
+  assert.match(fs.readFileSync(path.join(root, 'g', '1601011.html'), 'utf8'), /Z Brzegu do Szwecji[\s\S]*?<a href="https:\/\/zabytek\.pl[^>]*>L\. Szaraniec, Zabytkowe ośrodki/);
+});

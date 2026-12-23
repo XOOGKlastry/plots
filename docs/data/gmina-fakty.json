@@ -804,6 +804,127 @@
     "kat": "kultura",
     "src": "https://umtychy.pl/artykul/1604/pierwsza-inwestycja-w-ramach-inicjatywy-jessica-na-slasku",
     "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Usługa kulturalna z krzyżem",
+    "o": "Na planie z 1951 r. projektanci zaznaczyli cztery miejsca na kościoły, ale podpisali je „usługa kulturalna”. Gdy Edward Ochab zapytał, dlaczego jest tam krzyż, usłyszał: „A czy jest gdzieś napisane, że nie można?”.",
+    "kat": "historia",
+    "ks": "H. Adamczewska-Wejchert, K. Wejchert, Jak powstawało miasto, 1995",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "house",
+    "t": "Barak na 40 lat",
+    "o": "Drewniane zaplecze budowy postawione od 1951 r. miało służyć tylko chwilę. Ostatnie prowizorki zniknęły z Tychów dopiero w 1991 r.",
+    "kat": "historia",
+    "ks": "H. Adamczewska-Wejchert, K. Wejchert, Jak powstawało miasto, 1995",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "train",
+    "t": "Pętla, której nie domknięto",
+    "o": "Już w 1950 r. planowano kolejową pętlę łączącą miasto z kopalniami i fabrykami. W latach 60. Władysław Gomułka uznał, że kolej jest w Tychach „elementem konsumpcji, a nie produkcji”, i pomysł odłożono na lata.",
+    "kat": "transport",
+    "ks": "H. Adamczewska-Wejchert, K. Wejchert, Jak powstawało miasto, 1995",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "buildings",
+    "t": "Wieżowce wygięte w podkowę",
+    "o": "Na osiedlu U (Urszula) miały stanąć niskie domy tarasowe. Kazano budować wysoko, więc architekt wygiął bloki w podkowę otwartą na południe, żeby z jak największej liczby mieszkań było widać las.",
+    "kat": "historia",
+    "ks": "H. Adamczewska-Wejchert, K. Wejchert, Jak powstawało miasto, 1995",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Zwierzęta zamiast numerów",
+    "o": "Nad wejściami do klatek na osiedlu A są ceramiczne płytki z wiewiórką, sową, żabą, lwem, a nawet strusiem. Dzięki nim najmłodsi łatwiej trafiali do swojej klatki.",
+    "kat": "kultura",
+    "src": "https://umtychy.pl/media/pdf/10014892.pdf",
+    "zr": "www"
+   },
+   {
+    "ic": "factory",
+    "t": "Piwowar pod kluczem",
+    "o": "W dawnym tyskim browarze pisarz zamykał piwowara w piwnicy na klucz na czas przelewania piwa. Potem razem zaznaczali na karbnikach, ile trunku spłynęło.",
+    "kat": "historia",
+    "ks": "Miasto z Bramą Słońca. Bedeker tyski",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "stamp",
+    "t": "Przysięga pomocnika piwowara",
+    "o": "Instrukcja z 1690 r. kazała pomocnikowi piwowara żyć bogobojnie i wystrzegać się pijaństwa, zwłaszcza podczas warzenia. Składał też przysięgę, że gospodarz nie poniesie przez niego szkody.",
+    "kat": "historia",
+    "ks": "Miasto z Bramą Słońca. Bedeker tyski",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Karol Miarka uczył w Urbanowicach",
+    "o": "Zanim został znanym działaczem i wydawcą polskich książek, Karol Miarka był młodym nauczycielem. W 1847 r. przez pół roku uczył w Urbanowicach, dziś dzielnicy Tychów.",
+    "kat": "historia",
+    "src": "https://pl.wikipedia.org/wiki/Karol_Miarka_(ojciec)",
+    "ks": "Miasto z Bramą Słońca. Bedeker tyski",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "film-strip",
+    "t": "Kino nazwane po filmie",
+    "o": "Pierwsze stałe kino w Tychach nosiło nazwę „Halka”, od filmu nakręconego na podstawie opery Moniuszki.",
+    "kat": "kultura",
+    "ks": "Opracowania o historii Tychów",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "hammer",
+    "t": "Lufy z Jaroszowic",
+    "o": "W XVII w. w Jaroszowicach, nad wielkim stawem na Mlecznej, pracowała książęca kuźnica. Słynęła z wyrobu luf do strzelb.",
+    "kat": "historia",
+    "ks": "Opracowania o historii Tychów",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "leaf",
+    "t": "Trzy liście paproci",
+    "o": "Nazwę Paprocan łączono z paprociami tak mocno, że na pieczęci gminnej umieszczono trzy liście tej rośliny.",
+    "kat": "historia",
+    "ks": "Opracowania o historii Tychów",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "shield",
+    "t": "Jeden piechur z całej wsi",
+    "o": "Pod koniec XVI w. Paprocany, a właściwie ich sołtys, musiały na wezwanie pana pszczyńskiego wystawić jednego piechura ze strzelbą i mieczem.",
+    "kat": "historia",
+    "ks": "Opracowania o historii Tychów",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "road-horizon",
+    "t": "Prywatna szosa z opłatą",
+    "o": "W 1863 r. ukończono prywatną szosę księcia pszczyńskiego z Kobióra przez Tychy do Murcek. Za przejazd trzeba było zapłacić.",
+    "kat": "transport",
+    "ks": "Opracowania o historii Tychów",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "church",
+    "t": "Proboszcz wraca z więzienia",
+    "o": "W lutym 1875 r., w czasie Kulturkampfu, aresztowano tyskiego proboszcza Karola Palicę. Gdy po kilku tygodniach wrócił, parafianie powitali go biciem w dzwony.",
+    "kat": "historia",
+    "ks": "Opracowania o historii Tychów",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "plant",
+    "t": "Roślina, która łapie owady",
+    "o": "Na podmokłej, torfowej łące obok osiedla Z rosła rosiczka okrągłolistna, roślina owadożerna objęta w Polsce ochroną.",
+    "kat": "natura",
+    "ks": "Opracowania o historii Tychów",
+    "zr": "ksiazka"
    }
   ],
   "2061011": [
@@ -3644,6 +3765,14 @@
     "o": "Warsztaty Naprawcze Górnośląskich Kolei Wąskotorowych, Bytom Budowę warsztatów rozpoczęto w 1898.",
     "src": "https://opencaching.pl/viewcache.php?wp=OPA4X8",
     "auto": 2
+   },
+   {
+    "ic": "train",
+    "t": "Siłacz z wąskich torów",
+    "o": "Na stacji Bytom Karb Wąskotorowy stoi Tw47-2558, ostatni zachowany parowóz tej serii. Zbudowano go po wojnie w Chrzanowie, a na śląskich wąskich torach przepracował 32 lata.",
+    "kat": "transport",
+    "src": "https://dzieje.pl/node/157073",
+    "zr": "www"
    }
   ],
   "2411022": [
@@ -5062,6 +5191,14 @@
     "o": "W lipcu 1997 r. między Kaletami a Kuczowem wały Małej Panwi przerwały się na długości 10 km. Według ekspertów miasto uratował górny staw w Zielonej z lat 70.; woda zalała cztery budynki i trzysta piwnic.",
     "kat": "natura",
     "src": "https://kalety.pl/Historia-27-3.html",
+    "zr": "www"
+   },
+   {
+    "ic": "train",
+    "t": "Tory w 404 dni",
+    "o": "Linię z Kalet do Podzamcza zbudowano w 404 dni, żeby pociągi ze Śląska do Poznania omijały niemiecki wówczas Kluczbork. Pierwsze składy towarowe ruszyły w listopadzie 1926 r.",
+    "kat": "transport",
+    "src": "https://dzieje.pl/node/170366",
     "zr": "www"
    }
   ],
@@ -12161,6 +12298,15 @@
     "o": "Książę słynął z gospodarności, inwestując w huty, tartaki, przemysł drzewny i rolny. Budowę browaru w Żywcu rozpoczęto w 1852 roku.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP81ES",
     "auto": 2
+   },
+   {
+    "ic": "book-open",
+    "t": "Burmistrz, który spisał miasto",
+    "o": "Andrzej Komoniecki, burmistrz, a potem wójt Żywca, przez lata pisał „Dziejopis żywiecki”. Na około 500 kartach opisał dzieje okolicy aż do 1728 r.",
+    "kat": "kultura",
+    "src": "https://dzieje.pl/node/88456",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "2404143": [
@@ -13774,6 +13920,15 @@
     "kat": "kultura",
     "src": "https://gliwice.eu/aktualnosci/dzieje-sie/slaski-tydzien-po-raz-dziesiaty-przed-nami-spotkania-z-kultura-i-historia",
     "zr": "www"
+   },
+   {
+    "ic": "coins",
+    "t": "Miasto, które samo się kupiło",
+    "o": "W XVI w. Gliwice wykupiły książęce prawa do siebie i podległych wsi za ogromną sumę 27 tysięcy talarów. Źródła różnią się tylko co do roku: podają 1569 albo 1596.",
+    "kat": "historia",
+    "src": "https://pl.wikipedia.org/wiki/Historia_Gliwic",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "2413041": [
@@ -14097,6 +14252,24 @@
     "kat": "kultura",
     "src": "https://tarnowskiegory.pl/2018/08/historia-miasta/",
     "zr": "www"
+   },
+   {
+    "ic": "hammer",
+    "t": "Bunt górników z 1534 roku",
+    "o": "W 1534 r. górnicy z Tarnowskich Gór zbuntowali się, co Lech Szaraniec nazywa pierwszym buntem w dziejach polskiego górnictwa. Przywódców zamknięto w piwnicach kamienicy przy Rynku 6.",
+    "kat": "historia",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Dzwon na piątą rano",
+    "o": "Dzwonek górniczy z Bobrownik wzywał gwarków do pracy o 5.00 i 17.00. Dzwonnicę przeniesiono potem na plac Gwarków.",
+    "kat": "historia",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "2406072": [
@@ -16568,6 +16741,14 @@
     "kat": "zabytki",
     "src": "https://piekary.pl/chodnik-cwiczebny-kopalni-julian-przejety-przez-miasto/",
     "zr": "www"
+   },
+   {
+    "ic": "train",
+    "t": "Dworzec z konkursu",
+    "o": "Dworzec Szarlej Piekary z 1928 r. zaprojektował warszawski architekt Lech Niemojewski, wybrany w konkursie. Budynek rozebrano w 1982 r.",
+    "kat": "transport",
+    "src": "https://pl.wikipedia.org/wiki/Piekary_%C5%9Al%C4%85skie_Szarlej",
+    "zr": "www"
    }
   ],
   "2407072": [
@@ -19019,6 +19200,15 @@
     "kat": "kultura",
     "src": "https://mikolow.eu/kandydaci-mural/",
     "zr": "www"
+   },
+   {
+    "ic": "church",
+    "t": "Proboszcz Czarniecki",
+    "o": "W 1630 r., gdy parafia w Mikołowie wróciła do katolików, proboszczem został Tomasz Aleksander Czarniecki. Lech Szaraniec podaje, że był bratem hetmana Stefana Czarnieckiego.",
+    "kat": "historia",
+    "src": "https://pl.wikipedia.org/wiki/Miko%C5%82%C3%B3w",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "2410032": [
@@ -20304,6 +20494,15 @@
      "c": "Miejski Ośrodek Kultury w Żorach",
      "ok": true
     }
+   },
+   {
+    "ic": "paw-print",
+    "t": "Końskie jarmarki i karety",
+    "o": "W XIX w. żorskie jarmarki końskie trwały po kilka dni. Miejscowa fabryka robiła powozy, karety i dyliżanse znane w Niemczech i Rosji.",
+    "kat": "historia",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "2401073": [
@@ -20494,6 +20693,15 @@
      "c": "Izba Tradycji i Kultury Dawnej w Siewierzu",
      "ok": true
     }
+   },
+   {
+    "ic": "shield",
+    "t": "Państwo krakowskich biskupów",
+    "o": "Księstwo siewierskie należało do biskupów krakowskich i miało własny skarb, wojsko i surowe prawo z karą śmierci. Do Rzeczypospolitej włączył je dopiero Sejm Wielki w 1790 r.",
+    "kat": "historia",
+    "src": "https://pl.wikipedia.org/wiki/Ksi%C4%99stwo_siewierskie",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "2461011": [
@@ -32111,6 +32319,15 @@
     "kat": "historia",
     "src": "https://www.rybnik.eu/miasto/o-miescie/historia",
     "zr": "www"
+   },
+   {
+    "ic": "buildings",
+    "t": "Zamek inwalidów i sędziów",
+    "o": "Pod koniec XVIII w. dawny zamek w Rybniku zamieniono na dom inwalidów. Od 1842 r. działa w nim sąd.",
+    "kat": "historia",
+    "src": "https://pl.wikipedia.org/wiki/Zamek_w_Rybniku",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "2401062": [
@@ -33396,6 +33613,15 @@
      "w": 1
     },
     "kat": "historia"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "17 studentów z Wodzisławia",
+    "o": "W XV w. na krakowskim uniwersytecie studiowało 17 mieszkańców Wodzisławia. To dowód, że miasto było wtedy zamożne.",
+    "kat": "kultura",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "2410022": [
@@ -50858,6 +51084,15 @@
     "o": "Cmentarz żydowski w Leśnicy – powstał przed 1841 i znajduje się przy ulicy Starostrzeleckiej. Ma powierzchnię 0,06 ha.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP3F15",
     "auto": 2
+   },
+   {
+    "ic": "drop",
+    "t": "Siedem Źródeł",
+    "o": "W Porębie pod Górą św. Anny woda wypływa z wapieni w miejscu zwanym Siedem Źródeł i daje początek potokowi Cedron. Przez cały rok ma około 9,4°C.",
+    "kat": "natura",
+    "src": "https://ceeol.com/search/book-detail?id=839841",
+    "ks": "R. Dulias, Geografia fizyczna Wyżyny Śląskiej",
+    "zr": "ksiazka"
    }
   ],
   "1609083": [
@@ -51862,6 +52097,15 @@
     "o": "Do dziś znajdują się w nim portale z herbami fundatorów. Sam kościół przez pierwsze 100 lat należał do protestantów. Dopiero w 1700 roku jego właściciele przeszli na katolicyzm.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8C7Y",
     "auto": 2
+   },
+   {
+    "ic": "plant",
+    "t": "Miasteczko z winoroślą",
+    "o": "Dawne Strzelce należały do najmniejszych śląskich miasteczek. Mieszkańcy żyli z rzemiosła, uprawy roli i winorośli, a w herbie miasta do dziś jest winna latorośl.",
+    "kat": "historia",
+    "src": "https://pl.wikipedia.org/wiki/Strzelce_Opolskie",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "1603062": [
@@ -53455,6 +53699,15 @@
     "o": "1822 komuna miejska uważała jednak za bardziej celowe zaoszczędzenie wycinki drewna budowlanego na potrzeby cegielni w lasach miejskich i zastąpienie jej zakupem potrzebnego drewna opałowego (do wypalania cegieł), jednakże bez znoszenia służebności.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8KUW",
     "auto": 2
+   },
+   {
+    "ic": "buildings",
+    "t": "Z Brzegu do Szwecji",
+    "o": "Parrowie, włoscy budowniczowie renesansowego zamku w Brzegu, pracowali później w Szwecji, przy królewskich zamkach w Uppsali i Kalmarze.",
+    "kat": "historia",
+    "src": "https://zabytek.pl/en/obiekty/brzeg-zamek-piastow-slaskich-z-renesansowa-brama-i-kaplica",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "1604013": [
@@ -53482,6 +53735,15 @@
     "o": "Zabytkowy Ratusz w Byczynie to serce jednego z najstarszych miast na ziemi kluczborskiej, którego początki architektoniczne sięgają przełomu XV i XVI wieku.",
     "src": "https://opencaching.pl/viewcache.php?wp=OPA8SE",
     "auto": 2
+   },
+   {
+    "ic": "books",
+    "t": "Kronikarz z Byczyny",
+    "o": "Z rodziny pochodzącej z Byczyny był Piotr, zmarły w 1389 r. kanonik z Brzegu. Uważa się go za prawdopodobnego autora „Kroniki książąt polskich”.",
+    "kat": "kultura",
+    "src": "https://pl.wikipedia.org/wiki/Piotr_z_Byczyny",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "1608013": [
