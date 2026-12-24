@@ -46,7 +46,7 @@
      const v=textOf(card);if(!v)return;const changed=v!==text;text=v;
      const head=card.querySelector(".op-k");if(!head)return;
      button=win.document.createElement("button");button.type="button";button.className="as-lektor";
-     button.innerHTML='<img src="mapapolski/asystent.svg?v=2" alt=""><span class="as-lektor-label">Czytaj</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 4V6l-4 4H4m10-1a4 4 0 0 1 0 6m2-9a7 7 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+     button.innerHTML='<img src="mapapolski/asystent.svg?v=3" alt=""><span class="as-lektor-label">Czytaj</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 4V6l-4 4H4m10-1a4 4 0 0 1 0 6m2-9a7 7 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
      head.append(button);
      if(!supported){button.disabled=true;button.setAttribute("aria-label","Czytanie niedostępne w tej przeglądarce");button.title="Czytanie niedostępne w tej przeglądarce";return;}
      button.onclick=e=>{e.stopPropagation();status="";if(enabled){enabled=false;cancel();}else{enabled=true;speak();}update();};

@@ -3,10 +3,10 @@
  "use strict";
  const M=window.KamerdynerModel, R=window.AsystentRuch, app=window.PLOTS, $=s=>document.querySelector(s);
  if(!M||!app||!$("#layersFab")||!$("#layerPanel"))return;
- const IMG="mapapolski/asystent.svg?v=2", EXAMPLES=["Tychy","Ludność","Tychy ludność","Włącz zagrożenie powodziowe","Ile mieszkańców ma Tychy?","Pokaż wykres ludności w Krakowie","Pokaż lesistość w całej Polsce","Opowiedz o zaborach","Skąd są dane o bezrobociu?","Pokaż stare mapy","Włącz herby gmin","Czy mogę tu wybudować dom?","Porównaj Tychy i Gliwice pod względem bezrobocia","Pokaż profil Krakowa"];
+ const IMG="mapapolski/asystent.svg?v=3", EXAMPLES=["Tychy","Ludność","Tychy ludność","Włącz zagrożenie powodziowe","Ile mieszkańców ma Tychy?","Pokaż wykres ludności w Krakowie","Pokaż lesistość w całej Polsce","Opowiedz o zaborach","Skąd są dane o bezrobociu?","Pokaż stare mapy","Włącz herby gmin","Czy mogę tu wybudować dom?","Porównaj Tychy i Gliwice pod względem bezrobocia","Pokaż profil Krakowa"];
  const svg=n=>`<svg viewBox="0 0 256 256" aria-hidden="true"><use href="icons/phosphor.svg#${n}"/></svg>`;
  const read=()=>{try{return localStorage.getItem("mp.kamerdyner")==="dock";}catch{return false;}};
- let docked=read(),open=false,seq=0,pending=null,lastMetric=null,contextG=null,contextReset=false,navigating=null,dockFlight=false,flightId=0;
+ let moodToken=0,docked=read(),open=false,seq=0,pending=null,lastMetric=null,contextG=null,contextReset=false,navigating=null,dockFlight=false,flightId=0;
  const el=document.createElement("section");el.id="mpKamerdyner";el.setAttribute("aria-label","Asystent mapy");
  // Ten sam rysunek co mapapolski/asystent.svg. Grupy oczu pozostają w DOM dla animacji.
  const art=`<svg class="mk-art" viewBox="0 0 100 100" aria-hidden="true">
@@ -22,11 +22,15 @@
 <path d="M 23 84 Q 57 97 90 76 L 94 99 H 20Z" fill="#843942" opacity=".14"/>
 </g>
 <circle cx="56" cy="58" r="37.5" fill="none" stroke="#253e49" stroke-width="3.3"/>
-<g class="mk-eye-white" fill="#fff" stroke="#253e49" stroke-width="2.6">
-<ellipse cx="46" cy="52" rx="11" ry="15"/><ellipse cx="73" cy="47" rx="10.5" ry="14.5"/>
+<g class="mk-face">
+<g class="mk-blink">
+<g class="mk-eye-white" fill="#fffdf8" stroke="#253e49" stroke-width="2.4">
+<ellipse cx="44.5" cy="54" rx="8.5" ry="11.5"/><ellipse cx="67" cy="51.5" rx="8.5" ry="11.5"/>
 </g>
-<g class="mk-pupils" fill="#1a3442"><ellipse cx="47.75" cy="54" rx="6.4" ry="8.5"/><ellipse cx="74.75" cy="49" rx="6.1" ry="8.1"/><g fill="#fff"><circle cx="45.6" cy="51" r="2.5"/><circle cx="72.8" cy="46.3" r="2.3"/></g></g>
-<g class="mk-brows" stroke="#253e49" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M36 35q7-5 14-3M65 32q7-6 14-1"/></g>
+<g class="mk-pupils"><g class="mk-pupil-drift" fill="#1a3442"><ellipse cx="45" cy="55" rx="4.65" ry="6.6"/><ellipse cx="67.5" cy="52.5" rx="4.65" ry="6.6"/><g fill="#fff"><circle cx="43.6" cy="52.6" r="1.85"/><circle cx="66.1" cy="50.1" r="1.85"/></g></g></g>
+</g>
+<g class="mk-brows" stroke="#253e49" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M39 39.5q5-2 10-.5M62 37q5-2 10-.5"/></g>
+</g>
 <!-- A compact teal speech bubble is the guide's signature, not a game logo. -->
 <g aria-hidden="true">
 <path d="M17 7H32Q45 7 45 21V25Q45 39 31 39H26L17 46 18 38Q4 36 4 25V21Q4 7 17 7Z" fill="#326c79" opacity=".22" transform="translate(1 2)"/>
@@ -36,9 +40,10 @@
 </g>
 <g class="mk-stars" fill="#F2B84A" stroke="#634811" stroke-width="1"><path d="M12 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM87 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
 </svg>`;
+ const headerArt=art.replace(/asystent-(kolo|papier|czerwien|spinacz)/g,"asystent-header-$1").replace("mk-art","mk-art mk-header-art");
  el.innerHTML=`<button type="button" class="mk-ball" aria-label="Otwórz Asystenta mapy" aria-expanded="false" aria-controls="mkPanel">${art}<span class="mk-hint">Jak mogę Ci pomóc? Przeciągnij, aby mnie schować.</span></button>
  <section id="mkPanel" class="mk-panel" aria-label="Jak mogę Ci pomóc?" hidden>
-  <header><img src="${IMG}" alt=""><div><strong>Asystent mapy</strong><small>Twój przewodnik po mapapolski.com</small></div><button type="button" data-mk-close aria-label="Zamknij rozmowę">×</button></header>
+  <header>${headerArt}<div><strong>Asystent mapy</strong><small>Twój przewodnik po mapapolski.com</small></div><button type="button" data-mk-close aria-label="Zamknij rozmowę">×</button></header>
   <div class="mk-context" hidden><span></span><button type="button" data-mk-reset>Od nowa</button></div><div class="mk-content"><div class="mk-question" hidden></div><div class="mk-greeting"><b>Jak mogę Ci pomóc?</b><p>Znajdę warstwę, rozdział opowieści, porównam gminy lub sprawdzę liczbę i jej źródło. Pytaj po swojemu!</p></div>
   <div class="mk-samples"><small>SPRÓBUJ ZAPYTAĆ</small><div class="mk-examples"></div></div>
   <div class="mk-result" role="status" aria-live="polite"></div></div>
@@ -91,12 +96,19 @@
    if(excluded())return false;
    if(document.body.classList.contains("layers-open"))app.closeLayers();
    flightId++;dockFlight=false;setDocked(false);el.classList.remove("mk-welcome");open=true;panel.hidden=false;ball.setAttribute("aria-expanded","true");
-   if(query){input.value=query;submit(query);}else if(!compact())input.focus({preventScroll:true});
+   if(query){input.value=query;submit(query);}else {mood("hello");if(!compact())input.focus({preventScroll:true});}
    return true;
  }
- function close(focus=false){clearSuggestions();open=false;panel.hidden=true;ball.setAttribute("aria-expanded","false");seq++;if(focus&&!el.hidden)ball.focus({preventScroll:true});}
+ function close(focus=false){clearSuggestions();open=false;panel.hidden=true;ball.setAttribute("aria-expanded","false");seq++;mood("idle");if(focus&&!el.hidden)ball.focus({preventScroll:true});}
  const motion=()=>window.Motion?.on?.()!==false&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
- function mood(kind){ball.dataset.mood=kind;}
+ function mood(kind){
+   const token=++moodToken;
+   ball.dataset.mood=el.dataset.mood=kind;
+   // Reakcja nie może na stałe zatrzymać animacji oczekiwania.
+   if(["hello","happy","puzzled","typing"].includes(kind)){
+     setTimeout(()=>{if(token===moodToken)mood("idle");},kind==="typing"?1300:1050);
+   }
+ }
  function flyGhost(at){const img=document.createElement("img");img.className="mk-fly";img.src=IMG;img.alt="";Object.assign(img.style,{left:(at.x-25)+"px",top:(at.y-25)+"px"});document.body.append(img);return img;}
  async function sleep(throwData=null){
    const a=ball.getBoundingClientRect(),b=$("#layersFab").getBoundingClientRect();
@@ -115,7 +127,8 @@
    }finally{first.remove();if(token===flightId){dockFlight=false;sync();badge.classList.remove("mk-dock-land");badge.classList.add("mk-dock-land");}}
  }
  let drag=null,skipClick=false;
- ball.onclick=e=>{if(skipClick){skipClick=false;e?.preventDefault?.();return;}mood("hello");open?close(true):show();};
+ ball.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!open&&!drag&&(!ball.dataset.mood||ball.dataset.mood==="idle"))mood("hello");});
+ ball.onclick=e=>{if(skipClick){skipClick=false;e?.preventDefault?.();return;}open?close(true):show();};
  ball.addEventListener("pointerdown",e=>{
    if(!R||e.button!==0||drag)return;const rect=ball.getBoundingClientRect(),p={x:e.clientX,y:e.clientY};
    drag={id:e.pointerId,start:p,last:p,t:performance.now(),center:R.center(rect),moved:false};
@@ -139,9 +152,31 @@
    mood("idle");
  };
  ball.addEventListener("pointerup",e=>endDrag(e));ball.addEventListener("pointercancel",e=>endDrag(e,true));ball.addEventListener("lostpointercapture",e=>endDrag(e,true));
- // Wzrok podąża za kursorem tylko w pobliżu maskotki. Animacja nie wpływa na mapę.
- let gazeFrame=0;
- document.addEventListener("pointermove",e=>{if(el.hidden||e.pointerType!=="mouse"||gazeFrame||!motion())return;const x=e.clientX,y=e.clientY;gazeFrame=requestAnimationFrame(()=>{gazeFrame=0;const r=ball.getBoundingClientRect();const d=Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2);const scale=d>300?0:1;ball.style.setProperty("--mk-eye-x",R?.clamp((x-r.left-r.width/2)/40,-3,3)*scale+"px");ball.style.setProperty("--mk-eye-y",R?.clamp((y-r.top-r.height/2)/45,-2,2)*scale+"px");});},{passive:true});
+ // Kursor i dotknięcia kierują wzrokiem, ale nigdy nie przejmują gestu mapy.
+ let gazeFrame=0,touchLook=0;
+ function look(x,y){
+   if(el.hidden||!motion()||drag?.moved)return;
+   const r=ball.getBoundingClientRect(),dx=x-r.left-r.width/2,dy=y-r.top-r.height/2;
+   const nearby=Math.hypot(dx,dy)<=300;
+   ball.dataset.looking=nearby?"1":"0";
+   const clamp=(n,max)=>Math.max(-max,Math.min(max,n));
+   ball.style.setProperty("--mk-eye-x",(nearby?clamp(dx/55,1.8):0)+"px");
+   ball.style.setProperty("--mk-eye-y",(nearby?clamp(dy/65,1.5):0)+"px");
+ }
+ document.addEventListener("pointermove",e=>{
+   if(el.hidden||e.pointerType!=="mouse"||gazeFrame||!motion()||drag?.moved)return;
+   const x=e.clientX,y=e.clientY;
+   gazeFrame=requestAnimationFrame(()=>{gazeFrame=0;look(x,y);});
+ },{passive:true});
+ document.addEventListener("pointerout",e=>{
+   if(e.pointerType==="mouse"&&!e.relatedTarget){ball.dataset.looking="0";ball.style.setProperty("--mk-eye-x","0px");ball.style.setProperty("--mk-eye-y","0px");}
+ },{passive:true});
+ document.addEventListener("pointerdown",e=>{
+   if(e.pointerType!=="touch"&&e.pointerType!=="pen")return;
+   if(el.hidden||!motion())return;
+   look(e.clientX,e.clientY);const token=++touchLook;
+   setTimeout(()=>{if(token===touchLook){ball.dataset.looking="0";ball.style.setProperty("--mk-eye-x","0px");ball.style.setProperty("--mk-eye-y","0px");}},1600);
+ },{passive:true});
  dock.onclick=()=>{app.closeLayers();show();};
  el.querySelector("[data-mk-close]").onclick=()=>close(true);
  el.querySelector("[data-mk-dock]").onclick=()=>sleep();
@@ -420,7 +455,7 @@
      }
      if(q.kind==="compare")return await compareActions(q,token);
      if(q.kind==="profile")return await profileActions(q,token);
-     if(q.kind==="help"){result.replaceChildren();samples.hidden=false;return;}
+     if(q.kind==="help"){result.replaceChildren();samples.hidden=false;mood("hello");return;}
      if(q.kind==="layer"){
        // Explicit municipality before a thematic layer, e.g. "Tychy hokej".
        // Direct commands ("włącz powódź") retain immediate layer discovery.
@@ -454,6 +489,7 @@
    }catch{if(token===seq)message("Nie udało się wczytać danych. Spróbuj ponownie albo wybierz narzędzie z przykładów.");}
  }
  input.addEventListener("input",async()=>{
+   if(open)mood("typing");
    if(!typeahead)return;
    clearSuggestions();const raw=input.value.trim(),prefix=M.fold(raw),token=suggestSeq;
    if(prefix.length<2||prefix.length>45)return;

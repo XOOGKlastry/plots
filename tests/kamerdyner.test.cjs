@@ -27,14 +27,14 @@ test("przykłady z wprowadzenia są obsługiwane, a wersje i pliki offline spój
  const fs=require("node:fs"),path=require("node:path"),read=n=>fs.readFileSync(path.join(__dirname,"../docs",n),"utf8");
  const intro=read("mapapolski/wstep.js"),html=read("index.html"),sw=read("sw.js");
  const qs=[...intro.matchAll(/data-pytanie="([^"]+)"/g)].map(m=>m[1]);assert.ok(qs.length>=5);assert.ok(qs.every(q=>!["unknown","place"].includes(M.parse(q).kind)));
- for(const src of ["kamerdyner-model.js?v=4","kamerdyner.js?v=5","kamerdyner.css?v=5","mapapolski/asystent-parser.js"]){assert.ok(html.includes(src));assert.ok(sw.includes(src));}
- assert.ok(read("mapapolski/index.html").includes("wstep.js?v=7"));assert.ok(sw.includes("mapapolski/wstep.js?v=7"));
+ for(const src of ["kamerdyner-model.js?v=4","kamerdyner.js?v=6","kamerdyner.css?v=6","mapapolski/asystent-parser.js"]){assert.ok(html.includes(src));assert.ok(sw.includes(src));}
+ assert.ok(read("mapapolski/index.html").includes("wstep.js?v=8"));assert.ok(sw.includes("mapapolski/wstep.js?v=8"));
  assert.ok(read("opowiesci.js").includes("catalog: () => STORIES.map"));assert.ok(read("side-modules.js").includes("opowiesci.js?v=59"));
 });
 test("kamerdyner: realny handler wyboru warstwy, schowanie i ponowne otwarcie bez zmiany warstw",async()=>{
  const fs=require("node:fs"),vm=require("node:vm");
  class E {
-  constructor(tag="div"){this.tagName=tag.toUpperCase();this.nodes=[];this.attrs={};this.dataset={};this.listeners={};this.style={setProperty(){}};this.classList={contains:()=>false,add(){},remove(){}};this.hidden=false;this.checked=false;this.textContent="";}
+  constructor(tag="div"){this.tagName=tag.toUpperCase();this.nodes=[];this.attrs={};this.dataset={};this.listeners={};this.style={setProperty:(k,v)=>this.style[k]=v};this.classList={contains:()=>false,add(){},remove(){}};this.hidden=false;this.checked=false;this.textContent="";}
   append(...x){this.nodes.push(...x)} before(x){this.beforeEl=x} replaceChildren(...x){this.nodes=x} setAttribute(k,v){this.attrs[k]=v} addEventListener(k,f){this.listeners[k]=f;} scrollIntoView(){} focus(){} remove(){} animate(){return {finished:Promise.resolve()};} querySelector(){return null} getBoundingClientRect(){return {width:50,height:50,left:0,top:0}} contains(){return false}
   set innerHTML(t){this.html=t;}
   get innerHTML(){return this.html||"";}
@@ -42,21 +42,32 @@ test("kamerdyner: realny handler wyboru warstwy, schowanie i ponowne otwarcie be
  const selectors=[".mk-ball",".mk-panel",".mk-result",".mk-samples","input","[data-mk-close]","[data-mk-dock]",".mk-examples",".mk-content","form"];
  const parts=Object.fromEntries(selectors.map(x=>[x,new E()])),root=new E("section");root.querySelector=s=>parts[s];
  const fab=new E("button"),lp=new E(),basemaps=new E(),body=new E();body.className="";
- let changes=0,stored=null,opened=0,closed=0,toasts=[];
+ let changes=0,stored=null,opened=0,closed=0,toasts=[];const timers=[],events={};
  const cb=new E("input");cb.id="terr-powodz";cb.dispatchEvent=e=>{changes++;assert.equal(e.type,"change")};
  const name=new E();name.childNodes=[{nodeType:3,textContent:"Zagrożenie powodziowe"}];
  const row=new E();row.dataset={keywords:"powódź zagrożenie powodziowe"};row.querySelector=s=>s.includes("checkbox")?cb:name;
  const app={closeLayers:()=>closed++,openLayers:()=>opened++,toast:x=>toasts.push(x)};
- const doc={body,querySelector:s=>({"#layersFab":fab,"#layerPanel":lp,"#basemaps":basemaps}[s]||null),querySelectorAll:s=>s.includes("layer-entry")?[row]:[],createElement:t=>t==="section"?root:new E(t),addEventListener(){}};
+ const doc={body,querySelector:s=>({"#layersFab":fab,"#layerPanel":lp,"#basemaps":basemaps}[s]||null),querySelectorAll:s=>s.includes("layer-entry")?[row]:[],createElement:t=>t==="section"?root:new E(t),addEventListener(k,f){(events[k]??=[]).push(f)}};
  const w={KamerdynerModel:M,AsystentRuch:require("../docs/asystent-ruch.js"),PLOTS:app,Motion:{on:()=>false}};
- vm.runInNewContext(fs.readFileSync(require("node:path").join(__dirname,"../docs/kamerdyner.js"),"utf8"),{window:w,document:doc,localStorage:{getItem:()=>stored,setItem:(k,v)=>stored=v},sessionStorage:{getItem:()=>true},MutationObserver:class{observe(){}},addEventListener(){},matchMedia:()=>({matches:false}),Event,innerHeight:800,innerWidth:1000,URL,performance:{now:()=>1000},setTimeout:(fn)=>{fn();return 1;}});
+ vm.runInNewContext(fs.readFileSync(require("node:path").join(__dirname,"../docs/kamerdyner.js"),"utf8"),{window:w,document:doc,localStorage:{getItem:()=>stored,setItem:(k,v)=>stored=v},sessionStorage:{getItem:()=>true},MutationObserver:class{observe(){}},addEventListener(){},matchMedia:()=>({matches:false}),Event,innerHeight:800,innerWidth:1000,URL,performance:{now:()=>1000},setTimeout:(fn,ms)=>{if([1050,1300,1600].includes(ms))timers.push(fn);else fn();return 1;}});
  assert.equal(w.Kamerdyner.show("Włącz zagrożenie powodziowe"),true);
  assert.equal(cb.checked,false,"nie zmienia mapy, zanim użytkownik wybierze wynik");
+ const ball=parts[".mk-ball"];
+ assert.equal(ball.dataset.mood,"happy");assert.equal(root.dataset.mood,"happy");
+ timers.shift()();assert.equal(ball.dataset.mood,"idle","reakcja kończy się powrotem do spokojnego ruchu");
+ assert.match(root.html,/<header><svg class="mk-art mk-header-art"/);
+ assert.match(root.html,/asystent-header-kolo/);
  const action=parts[".mk-result"].nodes.find(n=>n.tagName==="BUTTON");assert.ok(action);await action.onclick();assert.equal(cb.checked,true);assert.equal(changes,1);assert.match(toasts[0],/Zagrożenie powodziowe/);
  w.Kamerdyner.show();parts["[data-mk-dock]"].onclick();assert.equal(root.hidden,true);assert.equal(stored,"dock");assert.equal(cb.checked,true);
  basemaps.beforeEl.onclick();assert.equal(root.hidden,false);assert.equal(parts[".mk-panel"].hidden,false);assert.equal(stored,"show");assert.equal(changes,1);
  // Test rzeczywistych handlerów pointer, także telefonicznego przeciągnięcia i stanu po animacji.
  w.Motion.on=()=>true;
+ assert.equal(ball.dataset.mood,"hello");
+ events.pointerdown[0]({pointerType:"touch",clientX:40,clientY:55,target:ball});
+ assert.equal(ball.dataset.looking,"1");assert.ok(Number.parseFloat(ball.style["--mk-eye-y"])>0);
+ while(timers.length)timers.shift()();
+ assert.equal(ball.dataset.looking,"0");assert.equal(ball.style["--mk-eye-x"],"0px");
+ assert.equal(ball.dataset.mood,"idle");
  const b=parts[".mk-ball"],ev=(x,y)=>({button:0,pointerId:1,clientX:x,clientY:y,pointerType:"touch",preventDefault(){}});
  b.listeners.pointerdown(ev(15,15));b.listeners.pointermove(ev(130,100));b.listeners.pointerup(ev(130,100));
  assert.equal(stored,"dock");assert.equal(root.hidden,true);assert.equal(changes,1);
@@ -148,4 +159,18 @@ test("Asystent: rzeczywisty formularz Tychy → ludność → Tychy ludność �
  await query("- od nowa");assert.equal(parts[".mk-context"].hidden,true);await query("ludność");assert.match(flat(result),/Dla której gminy/);assert.doesNotMatch(flat(result),/Rok 2025/);
  await query("Tychy");assert.match(flat(result),/Mieszkańcy/);assert.match(flat(result),/Metropolia/);
  await query("Bolesławiec");assert.match(flat(result),/kilka gmin/);assert.equal(nav.length,1,"nie zgaduje spośród duplikatów");
+});
+
+test("maskotka: ta sama naturalna twarz w SVG i dwóch animowanych widokach, ruch bez końca",()=>{
+ const fs=require("node:fs"),path=require("node:path"),read=n=>fs.readFileSync(path.join(__dirname,"../docs",n),"utf8");
+ const js=read("kamerdyner.js"),icon=read("mapapolski/asystent.svg"),css=read("kamerdyner.css");
+ const face=s=>s.match(/<g class="mk-face">[\s\S]*?<!-- A compact teal/)[0];
+ assert.equal(face(js),face(icon));
+ assert.match(icon,/rx="8.5" ry="11.5"/);
+ assert.match(css,/\.mk-blink\{[^}]*animation:mk-blink [^}]*infinite/);
+ assert.match(css,/\.mk-pupil-drift\{[^}]*animation:mk-look-around [^}]*infinite/);
+ assert.match(css,/\.mk-art\{[^}]*animation:mk-idle [^}]*infinite/);
+ assert.match(css,/transform:scaleY\(\.09\)/);
+ assert.match(css,/prefers-reduced-motion:reduce[^\n]*mk-blink[^\n]*transform:none!important/);
+ assert.match(read("sw.js"),/mapapolski\/asystent.svg\?v=3/);
 });

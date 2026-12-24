@@ -44,17 +44,37 @@ body.no-anim #mpKamerdyner *{animation:none!important;transition:none!important}
 /* Żywy Asystent: kulka jest uchwytem, a nie elementem przesuwającym mapę. */
 .mk-ball{touch-action:none;cursor:grab;transform:translate(var(--mk-dx,0px),var(--mk-dy,0px)) rotate(var(--mk-tilt,0deg));transition:transform .22s cubic-bezier(.25,1.3,.5,1)}
 .mk-ball.mk-drag{cursor:grabbing;transition:none;z-index:101}
-.mk-art{display:block;width:100%;height:100%;transform-origin:50% 87%;animation:mk-hop 9s ease-in-out 4}
+.mk-art{display:block;width:100%;height:100%;transform-origin:50% 87%;animation:mk-idle 12s ease-in-out infinite}
+.mk-panel header .mk-header-art{width:42px;height:42px;flex:none;animation:mk-header-idle 9s ease-in-out infinite}
+@media(max-width:767px){.mk-panel header .mk-header-art{width:36px;height:36px}}
+/* Powieki i źrenice mają niezależne warstwy: spojrzenie nie przerywa mrugnięcia. */
+.mk-blink{transform-box:fill-box;transform-origin:center;animation:mk-blink 13.2s ease-in-out infinite}
+.mk-pupil-drift{animation:mk-look-around 9.7s ease-in-out infinite}
+.mk-ball[data-looking="1"] .mk-pupil-drift{animation:none}
+.mk-panel .mk-blink{animation-delay:-.7s}
+.mk-panel .mk-pupil-drift{animation-delay:-1.6s}
+@keyframes mk-blink{0%,9%,11.2%,39%,41.2%,70%,72.2%,74%,76.2%,100%{transform:scaleY(1)}10.1%,40.1%,71.1%,75.1%{transform:scaleY(.09)}}
+@keyframes mk-look-around{0%,12%,100%{transform:translate(0,0)}20%,36%{transform:translate(1.55px,-1px)}48%,63%{transform:translate(-1.35px,.6px)}75%,85%{transform:translate(.5px,1.4px)}}
+@keyframes mk-idle{0%,20%,45%,67%,100%{transform:none}9%,32%{transform:translateY(-1.5px) rotate(-3deg)}53%{transform:translateY(-2px) rotate(3deg)}82%{transform:scale(1.04,.96)}88%{transform:translateY(-5px) rotate(-5deg)}95%{transform:none}}
+@keyframes mk-header-idle{0%,30%,65%,100%{transform:none}17%{transform:rotate(-3deg)}49%{transform:rotate(3deg)}}
+
 .mk-pupils{transform:translate(var(--mk-eye-x,0px),var(--mk-eye-y,0px));transition:transform .09s}
-.mk-brows,.mk-stars{transform-origin:center}.mk-brows{opacity:.9}.mk-stars{opacity:0}
-.mk-ball[data-mood="think"] .mk-brows,.mk-ball[data-mood="puzzled"] .mk-brows,.mk-ball[data-mood="drag"] .mk-brows{opacity:1}
+.mk-brows,.mk-stars{transform-box:fill-box;transform-origin:center}.mk-brows{opacity:.72}.mk-stars{opacity:0}
+#mpKamerdyner:is([data-mood="think"],[data-mood="puzzled"],[data-mood="drag"]) .mk-brows{opacity:1;transform:rotate(-5deg)}
+#mpKamerdyner[data-mood="typing"] .mk-pupil-drift{animation:none;transform:translate(.7px,1.4px)}
+#mpKamerdyner[data-mood="typing"] .mk-brows{opacity:.45}
+#mpKamerdyner[data-mood="happy"] .mk-header-art .mk-stars{animation:as-spark .85s both}
+#mpKamerdyner:is([data-mood="hello"],[data-mood="happy"]) .mk-header-art{animation:mk-hello .5s ease-out}
+#mpKamerdyner[data-mood="think"] .mk-header-art{animation:as-think 1.4s ease-in-out infinite}
+#mpKamerdyner[data-mood="puzzled"] .mk-header-art{animation:as-no .58s ease-in-out}
+
 .mk-ball[data-mood="think"] .mk-art{animation:as-think 1.4s ease-in-out infinite}
 .mk-ball[data-mood="puzzled"] .mk-art{animation:as-no .58s cubic-bezier(.3,1.2,.4,1)}
 .mk-ball[data-mood="happy"] .mk-stars{animation:as-spark .85s both}
 .mk-ball[data-mood="happy"] .mk-art,.mk-ball[data-mood="hello"] .mk-art{animation:as-bounce .65s cubic-bezier(.3,1.3,.4,1)}
 .mk-ball.mk-drag .mk-art{animation:none;transform:scale(1.09,.92)}
-.mk-ball.mk-drag .mk-eye-white{transform:scale(1,1.1);transform-origin:50% 42%}
-.mk-ball.mk-drag .mk-pupils{transform:translate(1px,4px)}
+.mk-ball.mk-drag .mk-pupil-drift{animation:none;transform:translate(.5px,1.5px)}
+.mk-ball.mk-drag .mk-pupils{transform:none}
 .mk-ball.mk-drag .mk-hint{opacity:0;visibility:hidden}
 .mk-target{outline:3px dashed #306078;outline-offset:4px;box-shadow:0 0 0 8px #cce0d980!important}
 .mk-dock-land{animation:as-land .5s ease-out}
@@ -92,3 +112,6 @@ body.no-anim :is(.mk-ball,.mk-layer-target,.mk-dock-land,.as-lektor *){animation
 @media(max-width:767px){.mk-panel.mk-keyboard{top:calc(var(--mk-vtop,0px) + 8px);bottom:auto;max-height:calc(var(--mk-vh,100dvh) - 16px)}}
 .mk-typeahead{padding:3px 12px 5px;border-top:1px solid #e4eced;background:#f8faf9;max-height:160px;overflow:auto;overscroll-behavior:contain}
 .mk-typeahead .mk-action{margin:3px 0;padding-top:6px;padding-bottom:6px;min-height:44px;background:white}
+
+body.no-anim #mpKamerdyner :is(.mk-blink,.mk-pupils,.mk-pupil-drift,.mk-brows){transform:none!important}
+@media(prefers-reduced-motion:reduce){#mpKamerdyner :is(.mk-blink,.mk-pupils,.mk-pupil-drift,.mk-brows){transform:none!important}}

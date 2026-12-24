@@ -13,11 +13,15 @@
 <path d="M 23 84 Q 57 97 90 76 L 94 99 H 20Z" fill="#843942" opacity=".14"/>
 </g>
 <circle cx="56" cy="58" r="37.5" fill="none" stroke="#253e49" stroke-width="3.3"/>
-<g class="mk-eye-white" fill="#fff" stroke="#253e49" stroke-width="2.6">
-<ellipse cx="46" cy="52" rx="11" ry="15"/><ellipse cx="73" cy="47" rx="10.5" ry="14.5"/>
+<g class="mk-face">
+<g class="mk-blink">
+<g class="mk-eye-white" fill="#fffdf8" stroke="#253e49" stroke-width="2.4">
+<ellipse cx="44.5" cy="54" rx="8.5" ry="11.5"/><ellipse cx="67" cy="51.5" rx="8.5" ry="11.5"/>
 </g>
-<g class="mk-pupils" fill="#1a3442"><ellipse cx="47.75" cy="54" rx="6.4" ry="8.5"/><ellipse cx="74.75" cy="49" rx="6.1" ry="8.1"/><g fill="#fff"><circle cx="45.6" cy="51" r="2.5"/><circle cx="72.8" cy="46.3" r="2.3"/></g></g>
-<g class="mk-brows" stroke="#253e49" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M36 35q7-5 14-3M65 32q7-6 14-1"/></g>
+<g class="mk-pupils"><g class="mk-pupil-drift" fill="#1a3442"><ellipse cx="45" cy="55" rx="4.65" ry="6.6"/><ellipse cx="67.5" cy="52.5" rx="4.65" ry="6.6"/><g fill="#fff"><circle cx="43.6" cy="52.6" r="1.85"/><circle cx="66.1" cy="50.1" r="1.85"/></g></g></g>
+</g>
+<g class="mk-brows" stroke="#253e49" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M39 39.5q5-2 10-.5M62 37q5-2 10-.5"/></g>
+</g>
 <!-- A compact teal speech bubble is the guide's signature, not a game logo. -->
 <g aria-hidden="true">
 <path d="M17 7H32Q45 7 45 21V25Q45 39 31 39H26L17 46 18 38Q4 36 4 25V21Q4 7 17 7Z" fill="#326c79" opacity=".22" transform="translate(1 2)"/>
