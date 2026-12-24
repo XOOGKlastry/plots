@@ -8,10 +8,11 @@ window.MPWstep = (() => {
   const ic = n => `<svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#${n}"/></svg>`;
   const KROKI = [
     { t: "Cała Polska na jednej mapie", p: "Każda kropka to gmina. Jest ich 2479 i o każdej coś tu znajdziesz. <b>Dotknij dowolnej.</b>" },
-    { i: "map-trifold", k: "Mapa", t: "Sprawdź dowolne miejsce", p: "Wpisz adres albo dotknij mapy. Zobaczysz, co&nbsp;jest w&nbsp;okolicy, czy obowiązuje plan zabudowy i czy grozi tam powódź.", a: "Mapa Torunia z panelem wybranego miejsca" },
-    { i: "buildings", k: "Profil", t: "Poznaj swoją gminę", p: "Zdjęcia, ciekawostki, historia i setki liczb. Przy każdej widać, które to miejsce w Polsce.", a: "Profil Torunia z najważniejszymi liczbami" },
-    { i: "poland", k: "Polska", t: "Porównaj wszystkie gminy", p: "Wybierz temat: gaz, lasy albo wiek mieszkańców. Mapa od razu pokaże, gdzie jest najwięcej, a&nbsp;gdzie najmniej.", a: "Mapa Polski z gminami w różnych kolorach" },
-    { i: "book-open", k: "Opowieści", t: "Posłuchaj, co&nbsp;opowiada mapa", p: "Smoki, wraki, zaginione wsie i dawne granice. Ponad 50 krótkich historii. Dotknij punktu, a&nbsp;zobaczysz zdjęcie.", a: "Opowieść o legendach z otwartym zdjęciem Krzywej Wieży" },
+    { i: "map-trifold", k: "Mapa", t: "Sprawdź dowolne miejsce", p: "Wpisz adres albo dotknij mapy. Zobaczysz, co&nbsp;jest w&nbsp;okolicy, czy obowiązuje plan zabudowy i czy grozi tam powódź.", o: 1, a: "Mapa Torunia z panelem wybranego miejsca" },
+    { i: "stack", k: "Warstwy", o: "warstwy", t: "Włącz, co chcesz zobaczyć", p: "Zagrożenia, zabytki, drogi, stare mapy: ponad sto warstw. W grupie <b>4FUN</b> zabawa: herby gmin jak witraż, krasnale i śmieszne nazwy.", a: "Mapa Polski z herbami gmin i otwarty panel warstw z grupą 4FUN", z: "Mapa: © OpenStreetMap, GUGiK, herby: Wikimedia Commons" },
+    { i: "buildings", k: "Profil", t: "Poznaj swoją gminę", p: "Zdjęcia, ciekawostki, historia i setki liczb. Przy każdej widać, które to miejsce w Polsce.", o: 2, a: "Profil Torunia z najważniejszymi liczbami" },
+    { i: "poland", k: "Polska", t: "Porównaj wszystkie gminy", p: "Wybierz temat: gaz, lasy albo wiek mieszkańców. Mapa od razu pokaże, gdzie jest najwięcej, a&nbsp;gdzie najmniej.", o: 3, a: "Mapa Polski z gminami w różnych kolorach" },
+    { i: "book-open", k: "Opowieści", t: "Posłuchaj, co&nbsp;opowiada mapa", p: "Smoki, wraki, zaginione wsie i dawne granice. Ponad 50 krótkich historii. Dotknij punktu, a&nbsp;zobaczysz zdjęcie.", o: 4, a: "Opowieść o legendach z otwartym zdjęciem Krzywej Wieży" },
     { t: "Od czego zaczynasz?", p: "Wszystko jest za darmo i bez zakładania konta." }];
   const CSS = `
 #wstep{position:fixed;inset:0;z-index:50;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);background:#FBFAF5;color:var(--ink);transition:opacity .35s}
@@ -33,15 +34,16 @@ window.MPWstep = (() => {
 #wstep .wb{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}
 #wstep .wb>*{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:132px;padding:18px;border:0;border-radius:22px;background:var(--c);text-align:left;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.35;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}#wstep .wb>*:hover{transform:translateY(-3px)}#wstep .wb>*:active{transform:scale(.97)}
 #wstep .wb b{font-size:19px;letter-spacing:-.01em}#wstep .wb svg,#wstep .wb img{width:34px;height:34px;margin-bottom:auto;color:var(--d);fill:currentColor}#wstep .wb img{width:44px;height:44px}
+#wstep .wb .wh{grid-column:1/3;min-height:104px;justify-content:flex-end;color:#fff;background:linear-gradient(90deg,rgba(20,14,8,.86) 35%,rgba(20,14,8,.1) 85%),url(wstep/herby-pas.webp) center/cover}
 #wstep .wd{display:flex;align-items:center;gap:16px;width:min(1180px,100%);margin:0 auto;padding:10px 28px calc(24px + env(safe-area-inset-bottom))}
 #wstep .wd i{width:8px;height:8px;border-radius:4px;background:#d5d8df;transition:width .3s,background .3s}#wstep .wd i.on{width:24px;background:var(--blue)}#wstep .wd>div{display:flex;gap:7px;margin-right:auto}
-#wstep .dal,#wstep .wst{min-height:52px;padding:0 26px;border:0;border-radius:999px;font-weight:700;font-size:17px}#wstep .dal{background:var(--blue);color:#fff}#wstep .dal:hover{background:var(--ciemny)}#wstep .wst{background:#EBEAE1}#wstep .wst[disabled]{visibility:hidden}
+#wstep .dal,#wstep .wst{white-space:nowrap;min-height:52px;padding:0 26px;border:0;border-radius:999px;font-weight:700;font-size:17px}#wstep .dal{background:var(--blue);color:#fff}#wstep .dal:hover{background:var(--ciemny)}#wstep .wst{background:#EBEAE1}#wstep .wst[disabled]{visibility:hidden}
 html.bez-ruchu #wstep,html.bez-ruchu #wstep *{transition:none!important}
 @media(max-width:767px){#wstep .wg{padding:calc(10px + env(safe-area-inset-top)) 12px 0 18px}#wstep .wg .logo{--h:32px}
   #wstep .ws{grid-template:minmax(0,1fr) auto/minmax(0,1fr);gap:14px;padding:10px 20px 0;align-items:stretch}#wstep .wo{order:-1;height:auto}#wstep .wt{min-height:226px;justify-content:flex-start}
   #wstep .wk{margin-bottom:6px;font-size:14px}#wstep h1{font-size:28px}#wstep .wt p{margin-top:9px;font-size:16px;line-height:1.45}#wstep .wn{margin-top:12px}#wstep .wo figure img{border-radius:18px;width:min(100%,(100dvh - 430px)*1.33)}
-  #wstep .wb{gap:10px}#wstep .wb>*{min-height:0;padding:14px;font-size:13px;border-radius:18px}#wstep .wb b{font-size:16px}#wstep .wb svg{width:28px;height:28px}#wstep .wb img{width:34px;height:34px}
-  #wstep .wd{padding:8px 20px calc(16px + env(safe-area-inset-bottom));gap:10px}#wstep .dal,#wstep .wst{padding:0 20px;font-size:16px}}
+  #wstep .wb{gap:10px}#wstep .wb .wh{min-height:78px}#wstep .wb>*{min-height:0;padding:14px;font-size:13px;border-radius:18px}#wstep .wb b{font-size:16px}#wstep .wb svg{width:28px;height:28px}#wstep .wb img{width:34px;height:34px}
+  #wstep .wd>div{gap:5px}#wstep .wd i{width:6px;height:6px}#wstep .wd i.on{width:16px}#wstep .wd{padding:8px 20px calc(16px + env(safe-area-inset-bottom));gap:10px}#wstep .dal,#wstep .wst{padding:0 20px;font-size:16px}}
 @media(max-width:767px) and (max-height:700px){#wstep .wt{min-height:196px}#wstep h1{font-size:24px}#wstep .wt p{font-size:15px}}
 @media(max-height:480px){#wstep .wg{padding-top:6px}#wstep .wg .logo{--h:26px}#wstep .ws{grid-template:minmax(0,1fr)/1fr 1fr}#wstep .wo{order:0;height:100%}#wstep .wo figure img{width:min(100%,(100dvh - 150px)*1.33)}#wstep .wt{min-height:0}#wstep h1{font-size:22px}#wstep .wt p{font-size:14px;margin-top:6px}#wstep .wn{margin-top:6px}#wstep .wd{padding:4px 28px 8px}#wstep .dal,#wstep .wst{min-height:44px}}`;
 
@@ -74,6 +76,7 @@ html.bez-ruchu #wstep,html.bez-ruchu #wstep *{transition:none!important}
   const IDZ = {
     adres: async () => { zamknij(); const w = await gotowa(); w?.document.querySelector("#search input")?.focus(); },
     gmina: () => zakladka("profil"), opowiesci: () => zakladka("opowiesci"),
+    warstwy: async () => { zamknij(); (await gotowa())?.HerbyMapa?.warstwa(); },
     kropka: async () => { const k = wybr?.[3]; zamknij(); const w = await gotowa(); if (w && k) { await w.PLOTS_GMINY.select(k, true); w.PLOTS_GMINY.openDetails(); } } };
 
   function krok(i) {
@@ -93,8 +96,8 @@ html.bez-ruchu #wstep,html.bez-ruchu #wstep *{transition:none!important}
     if (!document.getElementById("wstepStyl")) { const s = document.createElement("style"); s.id = "wstepStyl"; s.textContent = CSS; document.head.append(s); }
     box = document.createElement("section"); box.id = "wstep"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Jak działa mapapolski");
     box.innerHTML = `<div class="wg"><div class="logo"><img src="logo.svg" alt="mapapolski.com" width="320" height="48"></div><button type="button" class="pom" data-koniec>Pomiń</button></div>
-      <div class="ws"><div class="wt"></div><div class="wo"><canvas role="img" aria-label="Mapa Polski z kropek, każda to jedna gmina"></canvas>${KROKI.slice(1, 5).map((k, i) => `<figure><img data-src="wstep/${i + 1}.webp" alt="${k.a}" width="800" height="600"><figcaption>Mapa: © OpenStreetMap, GUGiK</figcaption></figure>`).join("")}
-        <div class="wb"><button type="button" data-idz="adres" style="--c:#E3EDF1;--d:#306078">${ic("magnifying-glass")}<b>Znajdź adres</b>Twój dom i okolica</button><button type="button" data-idz="gmina" style="--c:#F6EDD3;--d:#8A6416">${ic("buildings")}<b>Moja gmina</b>zdjęcia, liczby, ciekawostki</button>
+      <div class="ws"><div class="wt"></div><div class="wo"><canvas role="img" aria-label="Mapa Polski z kropek, każda to jedna gmina"></canvas>${KROKI.filter(k => k.a).map(k => `<figure><img data-src="wstep/${k.o}.webp" alt="${k.a}" width="800" height="600"><figcaption>${k.z || "Mapa: © OpenStreetMap, GUGiK"}</figcaption></figure>`).join("")}
+        <div class="wb"><button type="button" class="wh" data-idz="warstwy"><b>Warstwy 4FUN</b>herby gmin, krasnale, śmieszne nazwy</button><button type="button" data-idz="adres" style="--c:#E3EDF1;--d:#306078">${ic("magnifying-glass")}<b>Znajdź adres</b>Twój dom i okolica</button><button type="button" data-idz="gmina" style="--c:#F6EDD3;--d:#8A6416">${ic("buildings")}<b>Moja gmina</b>zdjęcia, liczby, ciekawostki</button>
         <button type="button" data-idz="opowiesci" style="--c:#F9E6DC;--d:#A84B24">${ic("book-open")}<b>Opowieści</b>krótkie historie na mapie</button><a href="../../Miasta-pl/" data-przejscie="#7DB36B" style="--c:#E6F3DF"><img src="kulka.svg" alt=""><b>PolskoZnawca</b>gra o geografii Polski</a></div></div></div>
       <div class="wd"><div aria-hidden="true">${KROKI.map(() => "<i></i>").join("")}</div><button type="button" class="wst">Wstecz</button><button type="button" class="dal"></button></div>`;
     document.body.append(box); reszta(true); html.classList.remove("ze-wstepem"); krok(0);

@@ -9,6 +9,7 @@
   const MODES = [
     ["op-open", OP, "op"],
     ["op-menu-on", OP, "op"],
+    ["herby-on", s => s.startsWith("x-herby") || s === "hm-g"],
     ["struct-open", s => s.startsWith("st-")],
     ["dash-open", () => false],
     ["stats-open", s => s === "stats-gminy" || s.startsWith("zabory-")],

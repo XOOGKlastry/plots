@@ -175,17 +175,19 @@ document.querySelector("nav").addEventListener("click", e => {
   const t = e.target.closest("button")?.dataset.t, d = doc(), w = frame.contentWindow; if (!t || !d) return;
   const fr = frame.getBoundingClientRect(); w.Micro?.from?.(e.clientX - fr.left, e.clientY - fr.top); // panel rośnie z klikniętej zakładki
   if (t === "profil") {
+    if (w.HerbyMapa?.isOpen()) w.HerbyMapa.close(false);
     if (profil(d)?.open) return;
     if (w.PLOTS_GMINY?.current()) return w.PLOTS_GMINY.openDetails();
     d.querySelector('.mode-switch [data-mode-go="mapa"]')?.click(); d.querySelector("#gminaCard input")?.focus(); return;
   }
   navigator.vibrate?.(8);
   if (profil(d)?.open) profil(d).close();
+  if (w.HerbyMapa?.isOpen()) { w.HerbyMapa.close(false); if (t === "mapa") return; }
   const b = d.querySelector(`.mode-switch [data-mode-go="${t}"]`);
   if (b) b.click(); else w.Dashboard?.go?.(t);
 });
 </script>
 <script src="../micro.js"></script>
-<script src="wstep.js?v=2" onerror="document.documentElement.classList.remove('ze-wstepem')"></script>
+<script src="wstep.js?v=3" onerror="document.documentElement.classList.remove('ze-wstepem')"></script>
 </body>
 </html>

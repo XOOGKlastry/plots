@@ -44,7 +44,8 @@
     if (!panel || panel.dataset.v2 || !panel.dataset.grouped || !fun || !document.getElementById("x-srodki") || (!document.getElementById("poiLayers") && tries < 40)) return false;
     panel.dataset.v2 = "1";
     const planning = document.getElementById("planningLayers")?.closest(".layer-section");
-    let anchor = planning || fun;
+    if (planning) planning.after(fun); // 4FUN wysoko: zaraz po planowaniu, przed resztą grup
+    let anchor = fun;
     for (const [label, ic, cls, ids, stat] of GROUPS) {
       const sec = section(label, ic, cls), box = sec.querySelector(".layer-group");
       for (const id of ids) {
@@ -55,11 +56,12 @@
       }
       if (!box.children.length) continue;
       if (stat) { const b = document.createElement("button"); b.type = "button"; b.className = "to-stats"; b.innerHTML = `${Icons.svg("poland")}<span>Gminy na tle Polski</span>${Icons.svg("caret-right")}`; b.onclick = () => window.StatsMap?.open(stat); sec.querySelector(".layer-section-body").append(b); }
-      if (cls) fun.before(sec); else { anchor.after(sec); anchor = sec; }
+      anchor.after(sec); anchor = sec;
     }
-    /* 4FUN: figurki i zabawne nazwy na samej górze ciekawostek */
+    /* 4FUN: najpierw mapa herbów, potem figurki i zabawne nazwy, a filmy z YouTube na końcu */
     const cu = document.getElementById("curioLayers");
     if (cu) for (const id of ["x-bezherbu", "x-smieszne", "x-figurki", "x-herby"]) { const e = document.getElementById(id)?.closest(".layer-entry"); if (!e) continue; const h = cu.querySelector("h3"); if (h) h.after(e); else cu.prepend(e); }
+    { const f = document.getElementById("funLayers"), e = document.getElementById("x-herby")?.closest(".layer-entry"), yt = document.getElementById("youtubeLayers"); if (f && e) { f.prepend(e); if (yt) f.append(yt); } }
     /* stare grupy, z których wszystko wyjechało, znikają na dobre; klasa zamiast hidden, bo szukanie warstw samo steruje hidden */
     panel.querySelectorAll(".layer-section:not(.v2-section):not(.fun-section)").forEach(s => { if (!s.querySelector(".layer-entry")) s.classList.add("pusta"); });
     panel.dispatchEvent(new Event("change", { bubbles: true }));

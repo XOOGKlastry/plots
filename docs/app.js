@@ -500,7 +500,7 @@
     // tap: address point has priority, with a touch-friendly hit box
     let clickRevision=0;
     map.on("click", async (e) => {
-      if(document.body.classList.contains("op-open"))return; // w opowieści klik należy do jej punktów, nie do gmin i działek
+      if(document.body.classList.contains("op-open")||document.body.classList.contains("herby-on"))return; // w opowieści klik należy do jej punktów, nie do gmin i działek
       const click=++clickRevision;
       if(window.DistanceModule?.handleClick(e))return;
       if(window.PLOTS_TERRAIN?.handleClick(e))return;

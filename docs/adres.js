@@ -3,7 +3,7 @@
    Parametry z otwartego odnośnika czekają, aż ich widok się wczyta. */
 (function () {
   "use strict";
-  const WIDOK = { opowiesc: "op", krok: "op", stat: "wsk", rok: "wsk", miara: "wsk", tab: "karta", tryb: "tryb", gmina: "tryb", q: "gmina", pz: "pz" };
+  const WIDOK = { opowiesc: "op", krok: "op", stat: "wsk", rok: "wsk", miara: "wsk", tab: "karta", tryb: "tryb", gmina: "tryb", q: "gmina", pz: "pz", herby: "herby" };
   const start = new URLSearchParams(location.search), czeka = new Set(Object.keys(WIDOK).filter(p => start.has(p)).map(p => WIDOK[p]));
   /* Czysta funkcja (testowana): jakie parametry mają zostać przy danym stanie widoku. */
   function nowy(search, s) {
@@ -12,7 +12,8 @@
     if (!s.wsk && !trzyma.has("wsk")) usun("stat", "rok", "miara");
     if (!s.karta && !trzyma.has("karta")) usun("tab");
     if (!s.tryb && !trzyma.has("tryb")) usun("tryb", "gmina");
-    if (!trzyma.has("gmina")) {
+    if (s.herby) { usun("q", "tab"); p.set("herby", "1"); } else if (!trzyma.has("herby")) usun("herby");
+    if (!trzyma.has("gmina") && !s.herby) {
       if (s.op || s.tryb) usun("q", "tab"); // karta zostaje pod spodem, a wraca razem z gminą
       else if (s.gmina) { if (p.get("q") !== s.gmina) p.set("q", s.gmina); }
       else if (/^\d{7}$/.test(p.get("q") || "")) usun("q");
@@ -21,7 +22,7 @@
   }
   function stan() {
     const b = document.body.classList, op = b.contains("op-open"), dash = b.contains("dash-open"), wsk = !!window.StatsMap?.isOpen?.() || dash, menu = b.contains("op-menu-on");
-    const s = { op, wsk, tryb: dash || menu, karta: !!document.getElementById("gminaDialog")?.open, gmina: window.PLOTS_GMINY?.current?.() || null, pz: b.contains("pz-open") };
+    const s = { op, wsk, tryb: dash || menu, karta: !!document.getElementById("gminaDialog")?.open, gmina: window.PLOTS_GMINY?.current?.() || null, pz: b.contains("pz-open"), herby: b.contains("herby-on") };
     for (const k of [...czeka]) if (s[k]) czeka.delete(k);
     if ((op && !start.has("opowiesc")) || (menu && !start.has("tryb"))) czeka.clear(); // otwarto coś innego niż w odnośniku, więc na resztę już nie czekamy
     s.czeka = czeka; return s;
