@@ -54,14 +54,14 @@ test("27 różnych akcesoriów jest dekoracyjną warstwą jednego SVG, bez wymia
 test("żadna czapka nie zmienia miny na groźną: strach wyłącznie w jawnym konflikcie",()=>{
   const f=fixture(), z=f.window.OPOWIESCI_CZAS({});
   z.pokaz({rok:1921,akcesorium:"wojskowa",mina:"fear",konflikt:false});
-  assert.equal(f.boxes[0].dataset.mina,"sad");
+  assert.equal(f.boxes[0].dataset.mina,"curious");
   z.pokaz({rok:1921,akcesorium:"wojskowa",mina:"wow"});
   assert.equal(f.boxes[0].dataset.mina,"curious");
   z.pokaz({rok:1921,akcesorium:"wojskowa",mina:"fear",konflikt:true});
   assert.equal(f.boxes[0].dataset.mina,"fear");
   const p=new Set();
   for(const mina of miny){z.pokaz({rok:1921,akcesorium:"wojskowa",mina,konflikt:true});p.add(f.eyes.innerHTML);}
-  assert.equal(p.size,46);
+  assert.equal(p.size,13);
 });
 
 test("teraźniejszość na liczniku ma dynamiczny rok kalendarzowy, data historyczna nie zależy od zegara",()=>{
@@ -119,6 +119,6 @@ test("kaski zachowują geometrię osłony, lampę ma tylko wariant górniczy",()
     assert.match(f.kostium.innerHTML,/id="kaskSkorupa"/);
     assert.match(f.kostium.innerHTML,/id="kaskDaszek"/);
     assert.equal(f.kostium.innerHTML.includes('cx="87.5" cy="8" r="10.8"'),a==="kask-gorniczy");
-    assert.equal(f.boxes[0].dataset.mina,"focus");
+    assert.equal(f.boxes[0].dataset.mina,"curious");
   }
 });

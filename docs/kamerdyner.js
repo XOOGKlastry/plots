@@ -3,7 +3,17 @@
  "use strict";
  const M=window.KamerdynerModel, R=window.AsystentRuch, app=window.PLOTS, $=s=>document.querySelector(s);
  if(!M||!app||!$("#layersFab")||!$("#layerPanel"))return;
- const IMG="mapapolski/asystent.svg?v=3", EXAMPLES=["Tychy","Ludność","Tychy ludność","Włącz zagrożenie powodziowe","Ile mieszkańców ma Tychy?","Pokaż wykres ludności w Krakowie","Pokaż lesistość w całej Polsce","Opowiedz o zaborach","Skąd są dane o bezrobociu?","Pokaż stare mapy","Włącz herby gmin","Czy mogę tu wybudować dom?","Porównaj Tychy i Gliwice pod względem bezrobocia","Pokaż profil Krakowa"];
+ const IMG="mapapolski/asystent.svg?v=4", EXAMPLES=["Tychy","Ludność","Tychy ludność","Włącz zagrożenie powodziowe","Ile mieszkańców ma Tychy?","Pokaż wykres ludności w Krakowie","Pokaż lesistość w całej Polsce","Opowiedz o zaborach","Skąd są dane o bezrobociu?","Pokaż stare mapy","Włącz herby gmin","Czy mogę tu wybudować dom?","Porównaj Tychy i Gliwice pod względem bezrobocia","Pokaż profil Krakowa","Aktywne warstwy","Zmień podkład","Ta gmina","Odległości","Komunikacja","Skopiuj link do mapy","Katalog danych"];
+ const SHORTCUTS=[
+   ["crosshair","Ta gmina","Dane miejsca z mapy","Ta gmina"],
+   ["stack","Warstwy","Co jest włączone?","Aktywne warstwy"],
+   ["map-trifold","Podkład","Mapa lub zdjęcie","Zmień podkład"],
+   ["chart-bar","Statystyki","Liczby i rankingi","Pokaż lesistość w całej Polsce"],
+   ["book-open","Opowieści","Odkrywaj Polskę","Wszystkie opowieści"],
+   ["person-simple-walk","Odległości","Usługi w okolicy","Odległości"],
+   ["bus","Komunikacja","Przystanki i dojazd","Komunikacja"],
+   ["arrow-right","Udostępnij","Link do widoku","Skopiuj link do mapy"]
+ ];
  const svg=n=>`<svg viewBox="0 0 256 256" aria-hidden="true"><use href="icons/phosphor.svg#${n}"/></svg>`;
  const read=()=>{try{return localStorage.getItem("mp.kamerdyner")==="dock";}catch{return false;}};
  let moodToken=0,docked=read(),open=false,seq=0,pending=null,lastMetric=null,contextG=null,contextReset=false,navigating=null,dockFlight=false,flightId=0;
@@ -41,24 +51,26 @@
 <g class="mk-stars" fill="#F2B84A" stroke="#634811" stroke-width="1"><path d="M12 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM87 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
 </svg>`;
  const headerArt=art.replace(/asystent-(kolo|papier|czerwien|spinacz)/g,"asystent-header-$1").replace("mk-art","mk-art mk-header-art");
- el.innerHTML=`<button type="button" class="mk-ball" aria-label="Otwórz Asystenta mapy" aria-expanded="false" aria-controls="mkPanel">${art}<span class="mk-hint">Jak mogę Ci pomóc? Przeciągnij, aby mnie schować.</span></button>
+ el.innerHTML=`<button type="button" class="mk-ball" aria-label="Otwórz Asystenta mapy" aria-expanded="false" aria-controls="mkPanel">${art}<span class="mk-launch-label"><b>Asystent</b><small>Zapytaj mapę</small></span><span class="mk-hint">Przeciągnij, by schować do Warstw.</span></button>
  <section id="mkPanel" class="mk-panel" aria-label="Jak mogę Ci pomóc?" hidden>
-  <header>${headerArt}<div><strong>Asystent mapy</strong><small>Twój przewodnik po Polskim Atlasie</small></div><button type="button" data-mk-close aria-label="Zamknij rozmowę">×</button></header>
-  <div class="mk-context" hidden><span></span><button type="button" data-mk-reset>Od nowa</button></div><div class="mk-content"><div class="mk-question" hidden></div><div class="mk-greeting"><b>Jak mogę Ci pomóc?</b><p>Znajdę warstwę, rozdział opowieści, porównam gminy lub sprawdzę liczbę i jej źródło. Pytaj po swojemu!</p></div>
-  <div class="mk-samples"><small>SPRÓBUJ ZAPYTAĆ</small><div class="mk-examples"></div></div>
+  <header>${headerArt}<div><strong>Asystent mapy</strong><small>Szukaj w Polskim Atlasie</small></div><button type="button" data-mk-close aria-label="Zamknij rozmowę">×</button></header>
+  <div class="mk-context" hidden><span></span><button type="button" data-mk-reset>Od nowa</button></div>
+  <form class="mk-form" role="search">${svg("magnifying-glass")}<input type="text" maxlength="300" aria-label="Zapytaj Asystenta" placeholder="Np. Tychy, kopalnie, ludność…" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="Szukaj odpowiedzi">${svg("arrow-right")}</button></form>
+  <div class="mk-typeahead" aria-label="Podpowiedzi miejsc i tematów" hidden></div>
+  <div class="mk-content"><div class="mk-question" hidden></div><div class="mk-greeting"><b>Co dziś odkrywamy?</b><p>Wpisz miejsce, temat albo pytanie. Pomogę znaleźć dane i od razu pokażę, gdzie ich szukać.</p></div>
+  <div class="mk-samples"><h3>Szybki dostęp</h3><div class="mk-shortcuts"></div><h3>Zapytaj własnymi słowami</h3><div class="mk-examples"></div><details class="mk-more-examples"><summary>Więcej przykładowych pytań</summary><div class="mk-examples-more"></div></details></div>
   <div class="mk-result" role="status" aria-live="polite"></div></div>
-  <div class="mk-typeahead" aria-label="Podpowiedzi miejsc i tematów" hidden></div><form class="mk-form"><input type="text" maxlength="300" aria-label="Zapytaj Asystenta" placeholder="Np. pokaż zabytki…" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Szukaj odpowiedzi">${svg("arrow-right")}</button></form>
-  <footer><span>Dane i opowieści z portalu.</span><button type="button" data-mk-dock>${svg("stack")} Schowaj do Warstw</button></footer>
+  <footer><button type="button" data-mk-home>${svg("map-trifold")} Pytania i narzędzia</button><button type="button" data-mk-dock>${svg("stack")} Schowaj</button></footer>
  </section>`;
  document.body.append(el);
  const ball=el.querySelector(".mk-ball"),panel=el.querySelector(".mk-panel"),result=el.querySelector(".mk-result"),samples=el.querySelector(".mk-samples"),input=el.querySelector("input");
- const contextBar=el.querySelector(".mk-context"),question=el.querySelector(".mk-question"),typeahead=el.querySelector(".mk-typeahead");
+ const contextBar=el.querySelector(".mk-context"),question=el.querySelector(".mk-question"),typeahead=el.querySelector(".mk-typeahead"),content=el.querySelector(".mk-content");
  let suggestSeq=0;
  function clearSuggestions(){suggestSeq++;if(typeahead){typeahead.hidden=true;typeahead.replaceChildren();}}
  function setContext(g,{navigate=false}={}){
    if(g?.k!==contextG?.k)lastMetric=null;contextG=g;contextReset=!g;
    if(contextBar){contextBar.hidden=!g;contextBar.querySelector("span").textContent=g?"Rozmawiamy o: "+g.n:"";}
-   input.placeholder=g?"Zapytaj o "+g.n+"…":"Np. Tychy, ludność, zabytki…";
+   input.placeholder=g?"Zapytaj o "+g.n+"…":"Np. Tychy, kopalnie, ludność…";
    if(navigate&&g&&(navigate==="force"||G()?.current()!==g.k)&&navigating!==g.k){
      navigating=g.k;Promise.resolve(G().select(g.k,true)).catch(()=>{}).finally(()=>{if(navigating===g.k)navigating=null;});
    }
@@ -73,10 +85,18 @@
    const hidden=docked||excluded()||document.body.classList.contains("layers-open")||!!$("dialog[open]");
    el.hidden=hidden;badge.hidden=!docked||dockFlight;
    if(hidden&&open){close();}
-   // Telefon: kamerdyner pozostaje ponad kartą gminy, nie w rzędzie przełączników.
+   // Nie przykrywamy przycisku Warstwy ani samej karty gminy.
+   // Wąski pasek po rozwinięciu karty pozostawia więcej mapy.
    if(compact()){
      const r=$("#panel")?.getBoundingClientRect(),top=r&&r.width>0?Math.min(innerHeight,r.top):innerHeight;
-     el.style.setProperty("--mk-top",Math.max(136,Math.min(190,top-66))+"px");
+     const c=$("#collapse")?.getBoundingClientRect(),below=c?.height?Math.max(126,c.bottom+9):136;
+     el.style.setProperty("--mk-top",below+"px");
+     el.classList.toggle?.("mk-tight",!!r?.width&&top<below+48);
+   }else{
+     const side=$(".side-mods")?.getBoundingClientRect();
+     const offset=side?.width&&side?.height?Math.max(18,innerWidth-side.left+10):18;
+     el.style.setProperty("--mk-right",offset+"px");
+     el.classList.remove("mk-tight");
    }
  }
  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["class","data-snap"]});
@@ -95,11 +115,12 @@
  function show(query=null){
    if(excluded())return false;
    if(document.body.classList.contains("layers-open"))app.closeLayers();
-   flightId++;dockFlight=false;setDocked(false);el.classList.remove("mk-welcome");open=true;panel.hidden=false;ball.setAttribute("aria-expanded","true");
+   flightId++;dockFlight=false;setDocked(false);el.classList.remove("mk-welcome");open=true;panel.hidden=false;ball.setAttribute("aria-expanded","true");ball.setAttribute("aria-label","Zamknij Asystenta mapy");keyboardLayout();
    if(query){input.value=query;submit(query);}else {mood("hello");if(!compact())input.focus({preventScroll:true});}
    return true;
  }
- function close(focus=false){clearSuggestions();open=false;panel.hidden=true;ball.setAttribute("aria-expanded","false");seq++;mood("idle");if(focus&&!el.hidden)ball.focus({preventScroll:true});}
+ function close(focus=false){clearSuggestions();open=false;panel.hidden=true;ball.setAttribute("aria-expanded","false");ball.setAttribute("aria-label","Otwórz Asystenta mapy");seq++;mood("idle");if(focus&&!el.hidden)ball.focus({preventScroll:true});}
+ const ballRect=()=>ball.querySelector?.(".mk-art")?.getBoundingClientRect?.()||ball.getBoundingClientRect();
  const motion=()=>window.Motion?.on?.()!==false&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
  function mood(kind){
    const token=++moodToken;
@@ -111,7 +132,7 @@
  }
  function flyGhost(at){const img=document.createElement("img");img.className="mk-fly";img.src=IMG;img.alt="";Object.assign(img.style,{left:(at.x-25)+"px",top:(at.y-25)+"px"});document.body.append(img);return img;}
  async function sleep(throwData=null){
-   const a=ball.getBoundingClientRect(),b=$("#layersFab").getBoundingClientRect();
+   const a=ballRect(),b=$("#layersFab").getBoundingClientRect();
    const token=++flightId,run=motion()&&R&&a.width&&b.width;
    dockFlight=!!run;close();setDocked(true);mood("idle");
    if(!run)return;
@@ -130,7 +151,7 @@
  ball.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!open&&!drag&&(!ball.dataset.mood||ball.dataset.mood==="idle"))mood("hello");});
  ball.onclick=e=>{if(skipClick){skipClick=false;e?.preventDefault?.();return;}open?close(true):show();};
  ball.addEventListener("pointerdown",e=>{
-   if(!R||e.button!==0||drag)return;const rect=ball.getBoundingClientRect(),p={x:e.clientX,y:e.clientY};
+   if(!R||e.button!==0||drag)return;const rect=ballRect(),p={x:e.clientX,y:e.clientY};
    drag={id:e.pointerId,start:p,last:p,t:performance.now(),center:R.center(rect),moved:false};
    ball.setPointerCapture?.(e.pointerId);
  });
@@ -156,7 +177,7 @@
  let gazeFrame=0,touchLook=0;
  function look(x,y){
    if(el.hidden||!motion()||drag?.moved)return;
-   const r=ball.getBoundingClientRect(),dx=x-r.left-r.width/2,dy=y-r.top-r.height/2;
+   const r=ballRect(),dx=x-r.left-r.width/2,dy=y-r.top-r.height/2;
    const nearby=Math.hypot(dx,dy)<=300;
    ball.dataset.looking=nearby?"1":"0";
    const clamp=(n,max)=>Math.max(-max,Math.min(max,n));
@@ -188,13 +209,24 @@
    if(sub){const s=document.createElement("small");s.textContent=sub;b.append(s);}
    b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{await fn();}catch{if(open)message("Nie udało się wykonać tej czynności. Spróbuj ponownie.");}finally{b.disabled=false;}};return b;
  }
- for(const ex of EXAMPLES){const b=document.createElement("button");b.type="button";b.textContent=ex;b.onclick=()=>submit(ex);el.querySelector(".mk-examples").append(b);}
+ const quick=el.querySelector(".mk-shortcuts");
+ if(quick)for(const [i,title,sub,query] of SHORTCUTS){
+   const b=document.createElement("button");b.type="button";b.className="mk-quick";b.innerHTML=svg(i);
+   const desc=document.createElement("span"),t=document.createElement("b"),small=document.createElement("small");
+   t.textContent=title;small.textContent=sub;desc.append(t,small);b.append(desc);b.onclick=()=>submit(query,title);quick.append(b);
+ }
+ const firstExamples=["Ile mieszkańców ma Tychy?","Włącz zagrożenie powodziowe","Pokaż wykres ludności w Krakowie","Opowiedz o zaborach"];
+ for(const ex of [...firstExamples,...EXAMPLES.filter(x=>!firstExamples.includes(x))]){
+   const b=document.createElement("button");b.type="button";b.textContent=ex;b.onclick=()=>submit(ex);
+   (firstExamples.includes(ex)?el.querySelector(".mk-examples"):el.querySelector(".mk-examples-more")||el.querySelector(".mk-examples")).append(b);
+ }
  const reset=document.createElement("button");reset.type="button";reset.className="mk-reset";reset.textContent="Od nowa";reset.onclick=resetConversation;el.querySelector(".mk-content").append(reset);
  function resetConversation(){
    seq++;clearSuggestions();pending=null;lastMetric=null;setContext(null);clearSuggestions();input.value="";if(question)question.hidden=true;result.replaceChildren();samples.hidden=false;
-   message("Zaczynamy od nowa. Wpisz nazwę miejscowości albo temat.");
+   content.scrollTop=0;mood("hello");
  }
  const clearContext=el.querySelector("[data-mk-reset]");if(clearContext)clearContext.onclick=resetConversation;
+ const home=el.querySelector("[data-mk-home]");if(home)home.onclick=()=>{seq++;pending=null;clearSuggestions();question&&(question.hidden=true);input.value="";result.replaceChildren();samples.hidden=false;content.scrollTop=0;mood("hello");};
  function section(title){const e=document.createElement("h3");e.className="mk-section-title";e.textContent=title;append(e);return e;}
  function message(text){mood(/^Szukam/.test(text)?"think":/Nie (znalaz|rozumiem|udało|ma wartości|rozpozna)/.test(text)?"puzzled":"happy");const p=document.createElement("p");p.textContent=text;result.replaceChildren(p);return p;}
  function append(...args){result.append(...args);}
@@ -306,8 +338,8 @@
    add(0,5);
    if(hits.length>5){const more=button("Pokaż wszystkie ("+hits.length+")",()=>{more.hidden=true;add(5,hits.length);});area.append(more);}
  }
- function placeOverview(g,token){
-   setContext(g,{navigate:"force"});message("Wybrano: "+g.n);
+ function placeOverview(g,token,navigate="force"){
+   setContext(g,{navigate});message("Wybrano: "+g.n);
    const pop=model().definitions.find(d=>d.key==="ludnosc"),o=pop&&M.observation(g,pop,null,model());
    if(o){const p=document.createElement("small");p.className="mk-source";p.textContent=(g.typ||"Gmina")+" · "+o.value+" ("+(o.year||"rok niepodany")+") · "+o.source;append(p);}
    searchMore(g);void placeStorySection(g,token);
@@ -439,13 +471,78 @@
    message("Nie rozpoznałem gminy ani wskaźnika. Mogę wyszukać to miejsce lub adres w głównej wyszukiwarce.");
    append(button("Znajdź · "+q.place,()=>{close();const s=$("#q");s.value=q.place;$("#search").requestSubmit();}));
  }
+ const activeLayers=()=>layers().filter(l=>l.cb.checked&&(!l.master||l.master.checked));
+ function openCatalogue(){close();app.openLayers();}
+ async function toolActions(q,token){
+   const openMode=mode=>{if(!window.Dashboard?.go){message("To narzędzie jeszcze się ładuje. Spróbuj ponownie.");return;}close();return window.Dashboard.go(mode);};
+   switch(q.tool){
+     case "here":{
+       const list=G()?await data():[];if(token!==seq)return;
+       const g=list.find(g=>g.k===G()?.current())||contextG;
+       if(g){placeOverview(g,token,false);return;}
+       message("Na mapie nie wybrano jeszcze gminy. Wpisz nazwę lub kod TERYT, albo kliknij miejsce na mapie.");
+       append(button("Wybierz gminę na mapie",()=>{close();app.showGmina?.();$("#gminaSearch")?.focus({preventScroll:true});}));return;
+     }
+     case "active-layers":{
+       const active=activeLayers(),base=app.basemap?.()==="gp-orto"?"Z lotu ptaka":"Mapa";
+       message("Podkład: "+base+" · "+(active.length?"Aktywne warstwy: "+active.length:"Brak włączonych warstw tematycznych")+".");
+       if(active.length)section("Włączone warstwy");
+       const add=items=>{for(const l of items)append(button("Wyłącz · "+l.label,()=>{
+         if(l.cb.checked){l.cb.checked=false;l.cb.dispatchEvent(new Event("change",{bubbles:true}));}
+         return toolActions(q,seq);
+       },[l.group,l.sub].filter(Boolean).join(" · ")));};
+       add(active.slice(0,8));
+       if(active.length>8){const more=button("Pokaż wszystkie ("+active.length+")",()=>{more.hidden=true;add(active.slice(8));});append(more);}
+       append(button("Otwórz katalog warstw",openCatalogue,"Pełny katalog, legendy i ustawienia."));
+       return;
+     }
+     case "layers":
+       message("Katalog warstw pokazuje dostępne tematy, przełączniki i źródła.");
+       append(button("Otwórz Warstwy",openCatalogue),button("Pokaż aktywne warstwy",()=>submit("Aktywne warstwy")));return;
+     case "basemap":{
+       if(!app.setBasemap){message("Podkłady mapy jeszcze się ładują.");return;}
+       const current=app.basemap?.();message("Wybierz, jak oglądasz to miejsce. Zmieniasz podkład, nie wybór warstw tematycznych.");
+       for(const [id,title,sub] of [["map","Mapa","Czytelne ulice i miejscowości."],["gp-orto","Z lotu ptaka","Ortofotomapa GUGiK. Rok nalotu zależy od miejsca."]]){
+         if(current===id){const mark=document.createElement("p");mark.className="mk-current-base";mark.textContent=title+" · aktualny podkład";append(mark);continue;}
+         append(button("Przełącz · "+title,async()=>{await app.setBasemap(id,true);if(open&&token===seq)toolActions(q,token);},sub));
+       }return;
+     }
+     case "distance":case "transit":{
+       const transit=q.tool==="transit";message(transit?"W module Komunikacja sprawdzisz przystanki i zasięg dojazdu z wybranego punktu, tam gdzie są dostępne dane.":"W module Odległości wybierzesz punkt na mapie oraz rodzaj usług w okolicy.");
+       if(window.DistanceModule?.open)append(button(transit?"Otwórz Komunikację":"Otwórz Odległości",()=>{close();return window.DistanceModule.open(app.currentPlace?.(),null,{transit});},app.currentPlace?.()?"Skorzysta z wybranego miejsca.":"Możesz wskazać punkt na mapie."));
+       else message("Narzędzie jeszcze się ładuje. Spróbuj ponownie.");
+       return;
+     }
+     case "share-map":{
+       const c=app.map?.getCenter(),z=app.map?.getZoom();
+       if(!c||!Number.isFinite(c.lng)||!Number.isFinite(c.lat)||!Number.isFinite(z)){message("Nie udało się odczytać widoku mapy.");return;}
+       let url;try{url=new URL(window.location.href);url.search="";url.hash="";url.searchParams.set("lon",c.lng.toFixed(5));url.searchParams.set("lat",c.lat.toFixed(5));url.searchParams.set("z",z.toFixed(2));}catch{message("Nie udało się zbudować linku.");return;}
+       message("Oto link do aktualnego położenia i skali mapy. Nie zawiera aktywnych warstw ani dodatkowych informacji o użytkowniku.");
+       const field=document.createElement("input");field.type="text";field.className="mk-share-url";field.readOnly=true;field.value=url.href;field.setAttribute("aria-label","Link do widoku mapy");append(field);
+       append(button("Kopiuj link",async()=>{try{if(!window.navigator?.clipboard)throw Error();await window.navigator.clipboard.writeText(url.href);app.toast?.("Skopiowano link do widoku mapy");}catch{field.focus();field.select?.();app.toast?.("Zaznaczyłem link. Skopiuj go ręcznie.");}}));
+       return;
+     }
+     case "catalog":{
+       message("W katalogu danych znajdziesz informacje o źródłach, licencjach i sposobie aktualizacji warstw.");
+       const a=document.createElement("a");a.href="katalog.html";a.className="mk-action mk-catalog-link";a.textContent="Otwórz katalog danych i licencje";append(a);return;
+     }
+     case "stories":
+       message("Galeria opowieści pozwala wybierać wśród ilustrowanych tematów.");
+       append(button("Otwórz wszystkie opowieści",()=>openMode("opowiesci")));return;
+     case "charts":case "statistics": {
+       const stats=q.tool==="statistics";message(stats?"Wybierz wskaźnik, rok i sposób prezentacji mapy Polski.":"Zobacz wykresy gmin, rankingi i porównania.");
+       append(button(stats?"Otwórz mapę Polski":"Otwórz Wykresy",()=>openMode(stats?"statystyki":"dashboard")));return;
+     }
+   }
+ }
  async function submit(raw,label=null){
    const original=M.parse(raw), q=M.catalogueIntent(original,layers());if(!q.raw&&q.kind!=="help")return;
    if(q.kind==="reset"){resetConversation();return;}
-   clearSuggestions();input.value="";if(question){question.textContent=label||q.raw;question.hidden=false;}samples.hidden=true;const token=++seq;message("Szukam w funkcjach mapy…");
+   clearSuggestions();input.value="";if(question){question.textContent=label||q.raw;question.hidden=false;}samples.hidden=true;content.scrollTop=0;const token=++seq;message("Szukam w funkcjach mapy…");
    try{
      if(pending&&["place","unknown"].includes(q.kind)){const item=pending;pending=null;await chooseMunicipality({...item.q,place:raw.trim(),matches:null},item.d,item.list,token);return;}
      pending=null;
+     if(q.kind==="tool")return await toolActions(q,token);
      if(q.kind==="dock")return sleep();
      if(q.kind==="greeting"){message("Hej! Z mapą jestem za pan brat. Co dziś odkrywamy?");samples.hidden=false;return;}
      if(q.kind==="followup"){
@@ -455,7 +552,7 @@
      }
      if(q.kind==="compare")return await compareActions(q,token);
      if(q.kind==="profile")return await profileActions(q,token);
-     if(q.kind==="help"){result.replaceChildren();samples.hidden=false;mood("hello");return;}
+     if(q.kind==="help"){result.replaceChildren();question&&(question.hidden=true);samples.hidden=false;mood("hello");return;}
      if(q.kind==="layer"){
        // Explicit municipality before a thematic layer, e.g. "Tychy hokej".
        // Direct commands ("włącz powódź") retain immediate layer discovery.
@@ -496,20 +593,23 @@
    await delay(120);
    if(token!==suggestSeq||!open)return;
    try{
+     const suggestions=[],seen=new Set();
+     const add=(label,query,sub)=>{if(!seen.has(query)){seen.add(query);suggestions.push({label,query,sub});}};
+     for(const t of M.questionSuggestions(raw,[],contextG))add(t.label,t.query,t.sub);
+     for(const [,,sub,query] of SHORTCUTS.filter(x=>M.fold(x[3]).startsWith(prefix)||M.fold(x[1]).startsWith(prefix)))add(query,query,sub);
      for(const m of M.layerMatches(raw,layers(),{prefix:true,limit:4}).filter(m=>m.confident)){
-       const l=m.item;typeahead.append(button(l.label,()=>submit("Włącz warstwę "+l.label,l.label),"Warstwa · "+(l.group||l.sub||"Mapa")));
+       const l=m.item;
+       // Prefix corrections use actual switch labels. No layer is activated.
+       add(l.label,"Włącz warstwę "+l.label,"Warstwa · "+(l.group||l.sub||"Mapa"));
      }
-     typeahead.hidden=!typeahead.childElementCount;
+     const paint=items=>{typeahead.replaceChildren();for(const t of items.slice(0,7))typeahead.append(button(t.label,()=>submit(t.query,t.label),t.sub));typeahead.hidden=!typeahead.childElementCount;};
+     paint(suggestions);
      if(!G())return;
      const list=await G().all();if(token!==suggestSeq||!open)return;
-     // Exact prefix suggestions, no fuzzy guesses or arbitrary automatic navigation.
-     const hits=list.filter(g=>M.fold(g.n).startsWith(prefix)).slice(0,4);
-     for(const g of hits){const b=button(g.n,()=>submit(g.k,g.n),[g.typ,"TERYT "+g.k].filter(Boolean).join(" · "));typeahead.append(b);}
-     if(contextG){
-       const topics=["Ludność","Bezrobocie","Lesistość","Ciekawostki","Opowieści","Powierzchnia"];
-       for(const t of topics.filter(t=>M.fold(t).startsWith(prefix)).slice(0,3))typeahead.append(button(t,()=>submit(t),"Dla "+contextG.n));
-     }
-     typeahead.hidden=!typeahead.childElementCount;
+     const named=M.questionSuggestions(raw,list,contextG);
+     const hits=list.filter(g=>M.fold(g.n).startsWith(prefix)||String(g.k).startsWith(prefix)).slice(0,4).map(g=>({label:g.n,query:g.k,sub:[g.typ,"TERYT "+g.k].filter(Boolean).join(" · ")}));
+     // Prefer real place+topic and same-name alternatives over catalogue hits.
+     const keys=new Set();paint([...named,...hits,...suggestions].filter(x=>{if(keys.has(x.query))return false;keys.add(x.query);return true;}));
    }catch{clearSuggestions();}
  });
  el.querySelector("form").onsubmit=e=>{e.preventDefault();if(input.value.trim())submit(input.value);};

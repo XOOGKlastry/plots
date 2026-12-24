@@ -1,21 +1,15 @@
 (function(){
   "use strict";
   const app=window.PLOTS,button=document.getElementById("installApp");let prompt=null;
-  // w portalu mapapolski aplikacja jest w ramce, a instalację obsługuje okno nadrzędne
-  let host=null;try{host=window.parent!==window?window.parent.MPInstaluj:null;}catch{/* inna domena */}
   const ua=navigator.userAgent,android=/android/i.test(ua),inApp=/FBAN|FBAV|FB_IAB|Instagram|Messenger|TikTok|musical_ly|Snapchat|LinkedInApp|GSA\//i.test(ua)||(android&&/; wv\)/.test(ua));
-  // „Jak to działa” obok instalacji: na telefonie to jedyna droga, żeby zobaczyć wstęp portalu jeszcze raz
-  let wstep=null;try{wstep=window.parent!==window?window.parent.document.querySelector("nav .jak"):null;}catch{/* inna domena */}
-  if(wstep){const b=document.createElement("button");b.type="button";b.id="jakToDziala";b.className=button.className;b.textContent="Jak to działa";b.onclick=()=>{app.closeLayers();wstep.click();};button.after(b);}
   const standalone=()=>matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
-  if(standalone()||host?.jest)button.hidden=true;
+  if(standalone())button.hidden=true;
   window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();prompt=event;button.hidden=false;});
   window.addEventListener("appinstalled",()=>{button.hidden=true;prompt=null;app.toast("Aplikacja jest zainstalowana");});
   button.onclick=async()=>{
-    if(host&&await host.zainstaluj())return;
     if(prompt){const event=prompt;prompt=null;await event.prompt();await event.userChoice;return;}
     let dialog=document.getElementById("installDialog");
-    if(!dialog){dialog=document.createElement("dialog");dialog.id="installDialog";dialog.className="install-dialog";dialog.setAttribute("aria-labelledby","installTitle");dialog.innerHTML='<h2 id="installTitle">Mapa na Twoim telefonie</h2>'+(inApp?'<p><b>Ta strona jest otwarta wewnątrz innej aplikacji, a ona nie pozwala instalować.</b> '+(android?'<a href="intent://'+location.host+'/plots/mapapolski/#Intent;scheme=https;package=com.android.chrome;end" target="_top">Otwórz w Chrome</a>':'Stuknij ⋯ i wybierz „Otwórz w Safari”.')+'</p>':'')+'<p>Własna ikona, pełny ekran i zapisane profile gmin.</p><h3>iPhone i iPad</h3><p>Otwórz stronę w Safari. Wybierz <b>Udostępnij</b>, a następnie <b>Dodaj do ekranu początkowego</b>.</p><h3>Android</h3><p>Otwórz stronę w Chrome. W menu przeglądarki wybierz <b>Zainstaluj aplikację</b> lub <b>Dodaj do ekranu głównego</b>.</p><p class="muted small">Mapy i nowe dane wymagają internetu. Zapisane profile i dane referencyjne są dostępne również bez połączenia.</p><form method="dialog"><button class="primary">Gotowe</button></form>';document.body.append(dialog);}
+    if(!dialog){dialog=document.createElement("dialog");dialog.id="installDialog";dialog.className="install-dialog";dialog.setAttribute("aria-labelledby","installTitle");dialog.innerHTML='<h2 id="installTitle">Mapa na Twoim telefonie</h2>'+(inApp?'<p><b>Ta strona jest otwarta wewnątrz innej aplikacji, a ona nie pozwala instalować.</b> '+(android?'<a href="intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end" target="_top">Otwórz w Chrome</a>':'Stuknij ⋯ i wybierz „Otwórz w Safari”.')+'</p>':'')+'<p>Własna ikona, pełny ekran i zapisane profile gmin.</p><h3>iPhone i iPad</h3><p>Otwórz stronę w Safari. Wybierz <b>Udostępnij</b>, a następnie <b>Dodaj do ekranu początkowego</b>.</p><h3>Android</h3><p>Otwórz stronę w Chrome. W menu przeglądarki wybierz <b>Zainstaluj aplikację</b> lub <b>Dodaj do ekranu głównego</b>.</p><p class="muted small">Mapy i nowe dane wymagają internetu. Zapisane profile i dane referencyjne są dostępne również bez połączenia.</p><form method="dialog"><button class="primary">Gotowe</button></form>';document.body.append(dialog);}
     dialog.showModal();
   };
   window.addEventListener("offline",()=>app.toast("Tryb offline: dostępne są zapisane profile gmin. Mapa wymaga internetu.",6000));

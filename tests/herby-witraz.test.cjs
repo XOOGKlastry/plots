@@ -27,6 +27,6 @@ test("barwy herbów: każda gmina raz, bez białych, a widok pełnoekranowy ma s
 });
 test("herby są pierwszą warstwą 4FUN, 4FUN stoi zaraz po planowaniu, a na mapie nie ma osobnego kafelka herbów", () => {
   const R = fs.readFileSync(path.join(docs, "layer-regroup.js"), "utf8"); assert.match(R, /planning\.after\(fun\)/); assert.match(R, /f\.prepend\(e\)/);
-  assert.doesNotMatch(fs.readFileSync(path.join(docs, "herby-mapa.js"), "utf8"), /herby-fab/); assert.doesNotMatch(fs.readFileSync(path.join(docs, "mapapolski/index.html"), "utf8"), /data-t="herby"/);
+  assert.doesNotMatch(fs.readFileSync(path.join(docs, "herby-mapa.js"), "utf8"), /herby-fab/); assert.doesNotMatch(fs.readFileSync(path.join(docs, "index.html"), "utf8"), /data-t="herby"/);
   const w = fs.readFileSync(path.join(docs, "mapapolski/wstep.js"), "utf8"); assert.match(w, /4FUN/); assert.match(w, /action:"warstwy"/); assert.ok(fs.statSync(path.join(docs, "mapapolski/wstep/warstwy.webp")).size > 1000);
 });

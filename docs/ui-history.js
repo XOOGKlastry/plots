@@ -25,5 +25,5 @@
     if(entries.at(-1)?.closed&&entries.at(-1).id===target){pending=true;history.back();return;}
     pending=false;const tasks=queued;queued=[];tasks.forEach(task=>task());
   });
-  window.UIHistory={open,dismiss,current:()=>entries.at(-1)?.key||null};
+  window.UIHistory={open,dismiss,settled:()=>pending?new Promise(resolve=>queued.push(resolve)):Promise.resolve(),current:()=>entries.at(-1)?.key||null};
 })();

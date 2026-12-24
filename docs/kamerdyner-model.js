@@ -120,6 +120,50 @@
      return [{...s,score:Math.max(overall,h?.score||0),...(h&&h.score>overall?{step:h.step,stepTitle:h.stepTitle}:{step:0})}];
    }).sort((a,b)=>b.score-a.score).slice(0,5);
  }
+ // Explicit, short tool commands. Narrow matches preserve all existing
+ // municipality/indicator/layer/lecture queries and never trigger a side effect.
+ const toolPatterns=[
+   ["active-layers",/^(?:(?:pokaz|sprawdz|wymien|lista)\s+)?(?:aktywne|wlaczone|widoczne) warstwy$|^(?:co|jakie warstwy) (?:jest|sa) wlaczone$/],
+   ["layers",/^(?:(?:otworz|pokaz)\s+)?(?:wszystkie warstwy|katalog warstw|warstwy mapy|warstwy)$/],
+   ["basemap",/^(?:(?:zmien|wybierz|pokaz|przelacz)\s+)?(?:podklad|podklad mapy|podklady mapy|rodzaj mapy|widok mapy)$/],
+   ["here",/^(?:(?:pokaz|sprawdz|poznaj)\s+)?(?:ta gmina|te gmine|gmina tutaj|aktualna gmina|wybrana gmina|biezaca gmina|co to za gmina)$/],
+   ["distance",/^(?:(?:otworz|pokaz|sprawdz|uruchom)\s+)?(?:odleglosci|dostepnosc uslug|najblizsze uslugi|jak daleko do uslug|dojscie do uslug)$/],
+   ["transit",/^(?:(?:otworz|pokaz|sprawdz|uruchom)\s+)?(?:komunikacja|komunikacje|komunikacja miejska|komunikacje miejska|transport publiczny|najblizsze przystanki)$/],
+   ["share-map",/^(?:(?:skopiuj|kopiuj|pokaz|udostepnij)\s+)?(?:link do mapy|link do widoku|widok mapy link|udostepnij mape)$/],
+   ["catalog",/^(?:(?:otworz|pokaz|sprawdz)\s+)?(?:katalog danych|katalog zrodel|zrodla danych|licencje|zrodla i licencje)$/],
+   ["stories",/^(?:(?:otworz|pokaz)\s+)?(?:wszystkie opowiesci|katalog opowiesci|galeria opowiesci)$/],
+   ["charts",/^(?:(?:otworz|pokaz)\s+)?(?:wykresy|tabela gmin|ranking gmin)$/],
+   ["statistics",/^(?:(?:otworz|pokaz)\s+)?(?:statystyki|mapa wskaznikow|mapa statystyczna)$/]
+ ];
+ function toolIntent(raw){const f=fold(raw).trim().replace(/[.!?]+$/,"").trim();return toolPatterns.find(([,re])=>re.test(f))?.[0]||null;}
+ // Every suggestion has an actual target in the tool/metric/story parser.
+ const commonTopics=[
+   {label:"Ludność",query:"ludność",keys:["ludnosc","mieszkancy","populacja"]},
+   {label:"Bezrobocie",query:"bezrobocie",keys:["bezrobocie","bezrobotni"]},
+   {label:"Lesistość",query:"lesistość",keys:["lesistosc","lasy"]},
+   {label:"Powierzchnia",query:"powierzchnia",keys:["powierzchnia","obszar"]},
+   {label:"Ciekawostki",query:"ciekawostki",keys:["ciekawostki","fakty"]},
+   {label:"Opowieści",query:"opowieści",keys:["opowiesci","historia"]}
+ ];
+ function questionSuggestions(raw,list=[],context=null){
+   const f=fold(raw).trim().replace(/\s+/g," ");if(f.length<2||f.length>80)return [];
+   // Prefer exact names or TERYT codes, then the topic typed after them.
+   // Duplicate names remain separate selectable questions.
+   const named=list.filter(g=>{const n=fold(g.n);return f.startsWith(n+" ")||f.startsWith(String(g.k)+" ");});
+   if(named.length){
+      const size=Math.max(...named.map(g=>f.startsWith(String(g.k)+" ")?String(g.k).length:fold(g.n).length));
+      const result=[];
+      for(const g of named.filter(g=>(f.startsWith(String(g.k)+" ")?String(g.k).length:fold(g.n).length)===size)){
+        const suffix=f.slice(size).trim();if(!suffix)continue;
+        for(const t of commonTopics.filter(t=>t.keys.some(k=>k.startsWith(suffix)))){
+          result.push({label:g.n+" · "+t.label,query:String(g.k)+" "+t.query,sub:[g.typ,"TERYT "+g.k].filter(Boolean).join(" · ")});
+          if(result.length>=5)return result;
+        }
+      }
+      if(result.length)return result;
+   }
+   return commonTopics.filter(t=>t.keys.some(k=>k.startsWith(f))).map(t=>({label:t.label,query:t.query,sub:context?"Gmina: "+context.n:"Zapytaj o gminę"})).slice(0,5);
+ }
  function parse(input){
    const raw=String(input??"").trim().slice(0,300),f=fold(raw);
    const y=f.match(/\b(19\d{2}|20\d{2})\b/);const year=y?Number(y[1]):null;
@@ -132,6 +176,7 @@
    const place=raw.replace(/[?!]+$/,"").replace(/\b(?:w|za|z)\s+(?:19|20)\d{2}\s*(?:r\.?|roku)?\s*$/i,"").match(/(?:^|\s)(?:w|we|dla|ma|mają|maja|mieszka|mieszkają|mieszkaja)\s+(.+)$/i)?.[1]?.trim().replace(/^(?:w|we|dla)\s+/i,"")||"";
    const clean=raw.replace(/^(pokaż|pokaz|znajdź|znajdz|wskaż|wskaz|przejdź do|przejdz do|wyszukaj)\s+/i,"").replace(/[?!]+$/,"").trim();
    if(/^(?:[-–—]\s*)?(?:od nowa|zacznij od nowa|reset|nowa rozmowa|wyczysc kontekst)[.!? ]*$/.test(f))return {kind:"reset",raw};
+   const tool=toolIntent(raw);if(tool)return {kind:"tool",tool,raw,year};
    if(!raw||/^(pomoc|co umiesz|jak to dziala|przyklady)$/.test(f))return {kind:"help",raw,year};
    if(/^(czesc|hej|siema|dzien dobry|dziekuje|dzieki|super)[!.? ]*$/.test(f))return {kind:"greeting",raw};
    if(/^a (?:w|we|dla|za)\s+/.test(f)&&!layer&&!story)return {kind:"followup",raw,place:year?null:place,year};
@@ -217,5 +262,5 @@
    if(!Number.isFinite(m.value))return null;
    return {value:model.formatValue(m),year:m.year||null,source:m.source||d.source||"Źródło niepodane w danych",url:m.sourceUrl||((m.variableId&&/^\d+$/.test(m.variableId))?"https://bdl.stat.gov.pl/api/v1/variables/"+m.variableId:(/GUS BDL/.test(m.source||d.source||"")?"https://bdl.stat.gov.pl/bdl/start":"")),level:d.level};
  }
- return {fold,terms,rank,rankLayers,layerMatches,catalogueIntent,layerTargets,storyHits,metric,parse,municipalities,locate,placeStories,observation};
+ return {fold,terms,rank,rankLayers,layerMatches,catalogueIntent,layerTargets,storyHits,metric,parse,toolIntent,questionSuggestions,municipalities,locate,placeStories,observation};
 });

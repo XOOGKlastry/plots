@@ -19,3 +19,6 @@ test('panel zamknięty pod innym jest pomijany przy cofaniu',()=>{
   const e=srodowisko(),z=[];e.H.open('menu',()=>z.push('menu'));e.H.open('dash',()=>z.push('dash'));
   e.H.dismiss('menu');e.history.back();e.dalej();assert.deepEqual(z,['dash']);assert.equal(e.H.current(),null);assert.equal(e.poz(),0);
 });
+test('przełączenie zakładki może zaczekać na zamknięcie wpisu historii',async()=>{
+ const e=srodowisko();e.H.open('gmina-details',()=>{});e.H.dismiss('gmina-details');let settled=false;const p=e.H.settled().then(()=>{settled=true});await Promise.resolve();assert.equal(settled,false);e.dalej();await p;assert.equal(e.H.current(),null);assert.equal(settled,true);
+});

@@ -15,7 +15,7 @@ test('miejsca na granicy mają obszary państw i linię granicy',()=>{
   for(const i of m){const s=JSON.parse(czytaj(`data/opowiesci/miejsce_${i}.json`)).features.map(x=>x.properties.s);for(const k of i==='trojkat'?'prag':i==='michalowice'?'arg':'prg')assert.ok(s.includes(k),i+k);}
 });
 test('Słupca jest tylko w opowieści o granicy',()=>{assert.doesNotMatch(A,/slupca/i);});
-test('zakładka Opowieści',()=>{assert.match(czytaj('dashboard.js'),/"opowiesci", "book-open"/);assert.match(czytaj('mapapolski/index.html'),/data-t="opowiesci"/);});
+test('zakładka Opowieści',()=>{assert.match(czytaj('dashboard.js'),/"opowiesci", "book-open"/);assert.match(czytaj('index.html'),/data-t="opowiesci"/);});
 test('zdjęcia w opowieściach: każdy klucz jest w kolejne.json i ma autora oraz licencję',()=>{
   const F=JSON.parse(czytaj('data/opowiesci/kolejne.json')).foto,k=[...(B+C).matchAll(/(?:fo\(|[{ ]f: )"(\w+)"/g)].map(m=>m[1]);
   assert.ok(k.length>180,k.length);for(const i of k){assert.ok(F[i],i);assert.ok(F[i][0]&&F[i][2],i);}
@@ -34,7 +34,7 @@ test('punkty opowieści: zdjęcia, przejście na mapę i powrót',()=>{
   assert.match(p,/Zobacz na mapie/);assert.match(p,/Wróć do opowieści/);assert.match(czytaj('app.js'),/contains\("op-open"\)/);
 });
 test('wstęp portalu: raz, z pominięciem i bez przeszkadzania odnośnikom do gmin',()=>{
-  const h=czytaj('mapapolski/index.html'),w=czytaj('mapapolski/wstep.js'),sw=czytaj('sw.js'),v=h.match(/wstep\.js\?v=\d+/)[0];
+  const h=czytaj('index.html'),w=czytaj('mapapolski/wstep.js'),sw=czytaj('sw.js'),v=h.match(/wstep\.js\?v=\d+/)[0];
   assert.ok(sw.includes('mapapolski/'+v));assert.match(h,/!u\.search && !u\.hash && !localStorage/);assert.match(w,/Pomiń/);
   assert.equal(JSON.parse(czytaj('mapapolski/kropki.json')).length,2479);
 });
@@ -43,10 +43,10 @@ test('przyciski miejsc są na końcu karty, pod tekstem opowieści',()=>{
   assert.ok(A.indexOf('class="op-sc"')<A.indexOf('class="op-mjs"')&&A.indexOf('class="op-mjs"')<A.indexOf('<nav class="op-nav"'));
 });
 test('nowy znak: logotyp, symbol i ikony istnieją, starego logo nikt nie woła',()=>{
-  const h=czytaj('mapapolski/index.html'),m=JSON.parse(czytaj('manifest.webmanifest'));
+  const h=czytaj('index.html'),m=JSON.parse(czytaj('manifest.webmanifest'));
   for(const f of ['logo.svg','ikona.svg'])assert.match(czytaj('mapapolski/'+f),/^<svg /);
   for(const t of [h,czytaj('mapapolski/wstep.js'),czytaj('sw.js')])assert.doesNotMatch(t,/logo\.png/);
-  for(const f of ['mapapolski/logo.svg','mapapolski/ikona.svg','icons/icon.svg'])assert.match(czytaj(f),/fill="#254B5D"/,f+' bez napisu mapapolski.com');
+  for(const f of ['mapapolski/logo.svg','mapapolski/ikona.svg','icons/icon.svg'])assert.match(czytaj(f),/fill="#254B5D"/,f+' z aktualnym logotypem Polskiego Atlasu');
   for(const i of m.icons)assert.ok(fs.existsSync(path.join(D,i.src)),i.src);
 });
 test('telefon: opowieść przewija się palcem, przyciski zostają',()=>{

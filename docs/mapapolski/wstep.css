@@ -1,6 +1,6 @@
 /* Wstęp portalu: białe tło, jeden kolor akcentu, prawdziwe zrzuty zamiast ozdób.
    Bez skryptu przewijania wszystko i tak jest czytelne. */
-#wstep{position:fixed;inset:0;z-index:50;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:#fff;color:#16242b;scroll-padding-top:76px;transition:opacity .28s;--bok:clamp(20px,5vw,72px)}
+#wstep{position:fixed;inset:0;z-index:10000;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:#fff;color:#16242b;scroll-padding-top:76px;transition:opacity .28s;--bok:clamp(20px,5vw,72px)}
 #wstep.znika{opacity:0;pointer-events:none}
 #wstep *{box-sizing:border-box}
 #wstep [hidden]{display:none!important}

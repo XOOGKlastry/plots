@@ -17,5 +17,5 @@ test('parametry z otwartego odnośnika czekają na swój widok',()=>{
   assert.equal(nowy('?q=1465011&stat=gaz_proc',{czeka:new Set(['gmina','wsk'])}),'?q=1465011&stat=gaz_proc');
 });
 test('adres.js jest w aplikacji i w pamięci podręcznej, a logo zaczyna od nowa',()=>{
-  assert.match(plik('index.html'),/adres\.js/);assert.match(plik('sw.js'),/"adres\.js"/);assert.match(plik('mapapolski/index.html'),/odNowa\(\)/);
+  assert.match(plik('index.html'),/adres\.js/);assert.match(plik('sw.js'),/"adres\.js"/);assert.match(plik('atlas-shell.js'),/odNowa\(\)/);
 });

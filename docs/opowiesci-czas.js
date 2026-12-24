@@ -1,5 +1,6 @@
-/* Strażnik czasu (01A): SVG Polandballa, 46 min/kierunków. Źródło czasu: odtwarzacz symulacji albo jawna data opisu.
-   Żadnego losowania emocji ani osobnego zegara. Metadane historii wybierają minę; spojrzenie może śledzić punkt. */
+/* Strażnik czasu (01A): SVG Polandballa, spójne oczy uważnego przewodnika.
+   Źródło czasu: odtwarzacz symulacji albo jawna data opisu.
+   Metadane wybierają odpowiednią emocję, nie losujemy min ani osobnego zegara. */
 (function () {
   "use strict";
   const SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 138\" width=\"170\" height=\"138\" role=\"img\" aria-hidden=\"true\"><defs><clipPath id=\"clipopTime\"><circle cx=\"82\" cy=\"52\" r=\"44\"/></clipPath><radialGradient id=\"whiteopTime\" cx=\".3\" cy=\".2\" r=\".92\"><stop offset=\"0\" stop-color=\"#fffefb\"/><stop offset=\".68\" stop-color=\"#FFFDF6\"/><stop offset=\"1\" stop-color=\"#d9d3c8\"/></radialGradient><radialGradient id=\"redopTime\" cx=\".26\" cy=\".18\" r=\"1\"><stop offset=\"0\" stop-color=\"#FF5750\"/><stop offset=\".40\" stop-color=\"#E23B3B\"/><stop offset=\"1\" stop-color=\"#A91E28\"/></radialGradient><linearGradient id=\"frontopTime\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#487C89\"/><stop offset=\"1\" stop-color=\"#2B5468\"/></linearGradient><linearGradient id=\"screenopTime\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E1E3D8\"/><stop offset=\".24\" stop-color=\"#FFFDF6\"/><stop offset=\"1\" stop-color=\"#F6F2E6\"/></linearGradient></defs><ellipse cx=\"85\" cy=\"133\" rx=\"66\" ry=\"3.3\" fill=\"#2B1D0E\" opacity=\".13\"/><g class=\"head\"><g clip-path=\"url(#clipopTime)\"><circle cx=\"82\" cy=\"52\" r=\"44\" fill=\"url(#whiteopTime)\"/><path d=\"M29 56 Q83 61 135 45 L137 109 L29 110Z\" fill=\"url(#redopTime)\"/><path d=\"M49 21 Q66 8 88 12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".8\"/></g><circle cx=\"82\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"#2B1D0E\" stroke-width=\"3.4\"/><g class=\"eyes\"></g></g><g class=\"akcesorium\" aria-hidden=\"true\"></g><g class=\"clock\"><path d=\"M15 81 Q15 70 26 70 H141 Q151 70 156 78 L163 87 V117 Q163 125 153 126 H32 L18 115Z\" fill=\"#233E4A\" stroke=\"#2B1D0E\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M24 70 H142 Q150 70 156 78 L163 87 H33 L15 81 Q15 73 24 70Z\" fill=\"#6C98A1\" stroke=\"#2B1D0E\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"80\" width=\"146\" height=\"43\" rx=\"9\" fill=\"url(#frontopTime)\" stroke=\"#2B1D0E\" stroke-width=\"3.1\"/><path d=\"M15 88 H143\" stroke=\"#A3C1C1\" stroke-width=\"1.25\" opacity=\".65\" stroke-linecap=\"round\"/><rect x=\"15\" y=\"88\" width=\"130\" height=\"29\" rx=\"5.5\" fill=\"#172F39\" stroke=\"#1D3033\" stroke-width=\"1.5\"/><rect x=\"18\" y=\"90\" width=\"124\" height=\"25\" rx=\"4\" fill=\"url(#screenopTime)\"/><text class=\"year\" x=\"80\" y=\"111.5\" text-anchor=\"middle\" font-family=\"Inter,DejaVu Sans,sans-serif\" font-weight=\"800\" font-size=\"23.5\" fill=\"#254B5D\" style=\"font-variant-numeric:tabular-nums\">1840</text><circle cx=\"23\" cy=\"102\" r=\"1.5\" fill=\"#8DB1A1\"/><circle cx=\"137\" cy=\"102\" r=\"1.5\" fill=\"#8DB1A1\"/></g></svg>";
@@ -54,9 +55,32 @@
   "look-down-left": "<ellipse cx=\"66.5\" cy=\"46.6\" rx=\"9.4\" ry=\"12\" fill=\"#fff\" stroke=\"#2B1D0E\" stroke-width=\"2.7\"/><ellipse cx=\"63.7\" cy=\"49.6\" rx=\"4.5\" ry=\"6.6\" fill=\"#21170E\" stroke=\"none\" stroke-width=\"0\"/><ellipse cx=\"62.1\" cy=\"47.5\" rx=\"1.65\" ry=\"1.65\" fill=\"#fff\" stroke=\"none\" stroke-width=\"0\"/><ellipse cx=\"95\" cy=\"42.7\" rx=\"9.4\" ry=\"12\" fill=\"#fff\" stroke=\"#2B1D0E\" stroke-width=\"2.7\"/><ellipse cx=\"92.2\" cy=\"45.7\" rx=\"4.5\" ry=\"6.6\" fill=\"#21170E\" stroke=\"none\" stroke-width=\"0\"/><ellipse cx=\"90.6\" cy=\"43.6\" rx=\"1.65\" ry=\"1.65\" fill=\"#fff\" stroke=\"none\" stroke-width=\"0\"/>",
   "look-down-right": "<ellipse cx=\"66.5\" cy=\"46.6\" rx=\"9.4\" ry=\"12\" fill=\"#fff\" stroke=\"#2B1D0E\" stroke-width=\"2.7\"/><ellipse cx=\"69.3\" cy=\"49.6\" rx=\"4.5\" ry=\"6.6\" fill=\"#21170E\" stroke=\"none\" stroke-width=\"0\"/><ellipse cx=\"67.7\" cy=\"47.5\" rx=\"1.65\" ry=\"1.65\" fill=\"#fff\" stroke=\"none\" stroke-width=\"0\"/><ellipse cx=\"95\" cy=\"42.7\" rx=\"9.4\" ry=\"12\" fill=\"#fff\" stroke=\"#2B1D0E\" stroke-width=\"2.7\"/><ellipse cx=\"97.8\" cy=\"45.7\" rx=\"4.5\" ry=\"6.6\" fill=\"#21170E\" stroke=\"none\" stroke-width=\"0\"/><ellipse cx=\"96.2\" cy=\"43.6\" rx=\"1.65\" ry=\"1.65\" fill=\"#fff\" stroke=\"none\" stroke-width=\"0\"/>"
 });
+  // Jedna geometria oczu i wspólna kreska: niezależnie od kierunku patrzenia.
+  // Normalna, ciekawa i ucieszona twarz nie ma brwi; dodajemy je wyłącznie
+  // przy smutku, strachu i zaskoczeniu w jawnej historii konfliktu.
+  const kierunki = {
+    "look-left": [-2.7, 0], "look-right": [2.7, 0],
+    "look-up": [0, -2.7], "look-down": [0, 2.7],
+    "look-up-left": [-2, -2.5], "look-up-right": [2, -2.5],
+    "look-down-left": [-2, 2.5], "look-down-right": [2, 2.5]
+  };
+  const otwarteOczy = (dx = 0, dy = 0, radosne = false, powazne = false) => [[66.5,46.6],[95,42.7]].map(([x,y],i) => {
+    const n = v => +v.toFixed(2), a = n(x+dx), b = n(y+dy);
+    const r = radosne ? 5.55 : 4.9, ry = radosne ? 7.25 : 6.8;
+    const brew = powazne ? `<path d="M${n(x-7)} ${n(y-(i ? 16 : 14))} Q${x} ${n(y-18)} ${n(x+7)} ${n(y-(i ? 14 : 16))}" fill="none" stroke="#2B1D0E" stroke-width="2.1" stroke-linecap="round"/>` : "";
+    return `<ellipse cx="${x}" cy="${y}" rx="9.3" ry="12.1" fill="#fff" stroke="#2B1D0E" stroke-width="2.8"/><ellipse cx="${a}" cy="${b}" rx="${r}" ry="${ry}" fill="#1D140A"/><circle cx="${n(a-1.6)}" cy="${n(b-2.55)}" r="1.85" fill="#fff"/>${radosne ? `<circle cx="${n(a+2.35)}" cy="${n(b+2.5)}" r="1" fill="#fff"/>` : ""}${brew}`;
+  }).join("");
+  OCZY.neutral = otwarteOczy(0, .7);
+  OCZY.curious = otwarteOczy(1.7, -.2);
+  OCZY.happy = otwarteOczy(0, -.2, true);
+  OCZY.sad = otwarteOczy(0, 2.1, false, true);
+  for (const [k,v] of Object.entries(kierunki)) OCZY[k] = otwarteOczy(...v);
+  const radosne = new Set(["happy","delight","laugh","wink","relieved","proud",
+    "eureka","zachwyt-spokojny","zadowolony","rozbawiony","usmiech-dumny","spokoj"]);
   const styl = `
 .op-czas{position:fixed;z-index:45;left:calc(var(--op-w,460px) + 32px);top:calc(12px + env(safe-area-inset-top,0px));width:112px;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(43,29,14,.18));user-select:none;line-height:0}
 .op-czas svg{display:block;width:100%;height:auto;overflow:visible}
+.op-czas .year{font-family:"Barlow Semi Condensed",var(--ui,system-ui),sans-serif;font-weight:600}
 .op-czas[hidden],body:not(.op-open) .op-czas{display:none!important}
 .op-czas[data-ruch="1"][data-mrug="1"] .eyes{transform-box:fill-box;transform-origin:center;animation:op-czas-mrug 6s ease infinite}
 @keyframes op-czas-mrug{0%,91%,95%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
@@ -148,7 +172,7 @@ body.no-anim .op-czas .eyes{animation:none!important}
     ["Ostatnia taka krowa",[1627,"sad"]],
     ["Kot sławniejszy od zamku",[2023,"rozbawiony"]],
     ["Zegar, który wie wszystko",[1464,"focus"]],
-    ["Zawsze o 11.15",["1939–1974","touched"]],
+    ["Zawsze o 11.15",["1939–1974","sad"]],
     ["Królewskie polowania",[1918,"thinking"]],
     ["Ślązacy w Bieszczadach",[1963,"happy"]],
     ["Kopuła nad Katowicami",["1900–1939","neutral"]],
@@ -420,17 +444,25 @@ body.no-anim .op-czas .eyes{animation:none!important}
     return wpis && typeof tekst === "string" && tekst.includes(wpis[1]) ? wpis[0] : undefined;
   };
   const znanyRok = r => Number.isInteger(r) && r >= 1 && r <= 9999 ? String(r) : typeof r === "string" && /^(Dziś|Schemat|[IVX]{1,6} w\.|[0-9]{1,4}–[0-9]{1,4}|[0-9]{1,4} \/ dziś)$/.test(r) ? r : "";
-  /* Oczy szeroko otwarte i przestraszone są zastrzeżone dla jawnie oznaczonego konfliktu zbrojnego.
-     Brak oznaczenia nigdy nie jest zgodą na taką minę (także w przyszłych symulacjach). */
+  /* Strażnik to ciekawy, pogodny przewodnik, nie narrator znudzony własną historią.
+     Stary katalog min pozostaje dostępny do wykorzystania w innych kontekstach, lecz
+     opowieści mają ograniczoną, spójną paletę. Nieznana mina, "focus", "thinking",
+     "sleepy", "zmeczony" itp. oznaczają zainteresowanie, nigdy znużenie.
+     Szerokie oczy/strach tylko podczas jawnie oznaczonego konfliktu.
+     Smutek zachowujemy, gdy autor wyraźnie opisuje stratę lub tragedię. */
   function minaCzasu(d) {
-    if (d?.konflikt !== true) { if (d?.mina === "fear") return "sad"; if (d?.mina === "wow") return "curious"; }
-    return d?.mina;
+    const m = d?.mina;
+    if ((m === "fear" || m === "wow") && d?.konflikt === true) return m;
+    if (m === "sad" || m === "wspolczucie") return "sad";
+    if (radosne.has(m)) return "happy";
+    if (Object.hasOwn(kierunki, m)) return m;
+    return "curious";
   }
   window.OPOWIESCI_CZAS_KROK = (st, step) => {
     const q = DATY.get(step?.title), tekst = step?.k?.t, k = KONTEKST.get(step?.title);
     if (typeof tekst !== "string") return;
     const a = window.OPOWIESCI_CZAS_AKCESORIUM(st, step), wyglad = a ? { akcesorium: a } : {};
-    if (!q && k && tekst.includes(k[1])) return { rok: k[0], mina: k[2], konflikt: false, ...wyglad };
+    if (!q && k && tekst.includes(k[1])) return { rok: k[0], mina: minaCzasu({mina:k[2]}), konflikt: false, ...wyglad };
     // Jeżeli redaktor zmienił datę lub usunął ją z opisu, nie pokazuj starej.
     if (!q || !String(q[0]).split("–").every(rok => new RegExp("(^|\\D)" + rok + "(?!\\d)").test(tekst))) return;
     const d = { rok: q[0], mina: q[1], konflikt: q[2] === true };
@@ -470,11 +502,11 @@ body.no-anim .op-czas .eyes{animation:none!important}
         box.dataset.akcesorium = akcesorium;
         ostatnieAkcesorium = akcesorium;
       }
-      const m0 = minaCzasu(d), m = d?.punkt && (!m0 || m0 === "curious") ? spojrzenie(d.punkt) : m0;
-      const mina = Object.hasOwn(OCZY, m) ? m : "neutral";
+      const m0 = minaCzasu(d), m = d?.punkt && m0 === "curious" ? spojrzenie(d.punkt) : m0;
+      const mina = Object.hasOwn(OCZY, m) ? m : "curious";
       if (mina !== ostatniaMina) {
         oczy.innerHTML = OCZY[mina]; ostatniaMina = mina;
-        box.dataset.mina = mina; box.dataset.mrug = /^(neutral|curious|look-)/.test(mina) ? "1" : "0";
+        box.dataset.mina = mina; box.dataset.mrug = /^(curious|happy|look-)/.test(mina) ? "1" : "0";
       }
       // Teraźniejszość ma swój rzeczywisty rok kalendarzowy. Dane i zegar kroków nadal używają słowa „Dziś”.
       const napis = rok === "Dziś" ? String(new Date().getFullYear()) : rok, kluczRoku = rok === "Dziś" ? rok + "|" + napis : rok;

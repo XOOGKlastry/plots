@@ -7,7 +7,7 @@ window.MPWstep = (() => {
   const html = document.documentElement;
   const ruch = () => !html.classList.contains("bez-ruchu") && (window.Przejscie?.ruch?.() ?? true) && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pamietaj = () => { try { localStorage.setItem("mp.wstep", "1"); } catch { /* bez pamięci pokaże się jeszcze raz */ } };
-  const ic = n => `<svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#${n}"/></svg>`;
+  const ic = n => `<svg viewBox="0 0 256 256" aria-hidden="true"><use href="icons/phosphor.svg#${n}"/></svg>`;
   const KROKI = [
     { id:"mapa", k:"Mapa", t:"Adres albo działka", p:"Granice działek, plan miejscowy, zagrożenie powodzią i zdjęcia lotnicze z różnych lat.", a:"Działka w Tychach i panel z jej danymi", action:"adres", cta:"Szukaj na mapie" },
     { id:"warstwy", k:"Warstwy", t:"Ponad sto warstw", p:"Kolej, zabytki, lasy, ceny mieszkań. W 4FUN znajdziesz herby, krasnale i niezwykłe nazwy.", a:"Mapa Polski z herbami gmin i otwarty panel warstw", z:"herby: Wikimedia Commons", action:"warstwy", cta:"Włącz warstwy" },
@@ -31,9 +31,9 @@ window.MPWstep = (() => {
       <div class="w-karty-copy"><h2 id="w-karty-h">Zbieraj karty gmin</h2><p>Herby i pytania o gminy dają fragmenty. Rozpoznanie konturu odblokowuje całą kartę od razu. 25 żetonów to paczka kart.</p>
       <ul class="w-rzad" aria-label="Fragmenty do odblokowania karty">${RZADKOSC.map(([n,v],i)=>`<li data-rz="${i}"><span>${n}</span><b>${v}</b><small>fragm.</small></li>`).join("")}</ul>
       <p class="w-karty-small">Rzadkość wynika z rekordów gminy, nie z OVR. Legenda zajmuje 1. miejsce w Polsce, diament 2–3. Złoto oznacza 1., srebro 2–3. miejsce w województwie.</p>
-      <a class="w-action" href="../../Miasta-pl/karty.html" data-przejscie="#7DB36B">Zobacz album kart${ic("arrow-right")}</a></div>
+      <a class="w-action" href="https://xoogklastry.github.io/Miasta-pl/karty.html" data-przejscie="#7DB36B">Zobacz album kart${ic("arrow-right")}</a></div>
       <div class="w-ovr">
-        <div class="w-ovr-top"><div><h3>Co oznacza OVR?</h3><p>Oceny wskaźników tworzą średnią ważoną. Jej pozycja w grupie daje OVR 40–94. Liczymy osobno miasta (także miejsko-wiejskie) i wsie.</p></div><img class="w-ovr-kulka" src="kulka.svg" alt="" width="58" height="58"></div>
+        <div class="w-ovr-top"><div><h3>Co oznacza OVR?</h3><p>Oceny wskaźników tworzą średnią ważoną. Jej pozycja w grupie daje OVR 40–94. Liczymy osobno miasta (także miejsko-wiejskie) i wsie.</p></div><img class="w-ovr-kulka" src="mapapolski/kulka.svg" alt="" width="58" height="58"></div>
         <div class="w-ovr-switch" aria-label="Grupa gmin"><button type="button" data-ovr-grupa="miasto" aria-pressed="true">Miasta</button><button type="button" data-ovr-grupa="wies" aria-pressed="false">Wsie</button></div>
         <ul class="w-ovr-list" aria-label="Wagi wskaźników w OVR">${wagi("miasto")}</ul>
         <p class="w-ovr-note">↑ wyższa wartość daje lepszą ocenę, ↓ niższa. Waga ×2 wpływa dwukrotnie mocniej niż ×1. PIT/os. to dochód gminy z PIT, nie wynagrodzenie. W edycji 2026 zadłużenie jest wstrzymane; wskaźnik wymaga danych dla 80% grupy, a karta potrzebuje co najmniej 75% pokrycia wagami.</p>
@@ -75,7 +75,7 @@ window.MPWstep = (() => {
     if(f<1.05)klatka=requestAnimationFrame(rysuj);
   }
   function podpis(g,u,k){
-    g.font="600 14px system-ui,sans-serif";const s=g.measureText(k[2]).width+18,x=Math.max(2,Math.min(u.w-s-2,u.x(k[0])-s/2)),y=Math.max(2,u.y(k[1])-42);
+    g.font="600 14px 'Plus Jakarta Sans',sans-serif";const s=g.measureText(k[2]).width+18,x=Math.max(2,Math.min(u.w-s-2,u.x(k[0])-s/2)),y=Math.max(2,u.y(k[1])-42);
     g.fillStyle="#16242b";g.beginPath();g.roundRect(x,y,s,27,7);g.fill();g.fillStyle="#fff";g.textBaseline="middle";g.fillText(k[2],x+9,y+14);
   }
   function odswiez(){cancelAnimationFrame(klatka);if(box)klatka=requestAnimationFrame(rysuj);}
@@ -97,10 +97,10 @@ window.MPWstep = (() => {
     return z.sort((a,b)=>a[2].length-b[2].length||a[2].localeCompare(b[2],"pl")).concat(w).slice(0,6);}
   function lista(q){const l=$(".w-lista");if(!l)return;const z=szukaj(q);l.hidden=!z.length;l.innerHTML=z.map(p=>`<button type="button" data-teryt="${p[3]}"><b>${p[2]}</b> ${WOJ[p[3].slice(0,2)]||""}</button>`).join("");}
 
-  /* Otwieranie rzeczywistych modułów ramki portalu przez istniejące API. */
-  const ramka = () => document.querySelector("iframe")?.contentWindow;
-  async function gotowa(){for(let i=0;i<150;i++){const w=ramka();try{if(w?.PlotsState&&w.PLOTS_GMINY&&w.Dashboard)return w;}catch{return null;}await new Promise(r=>setTimeout(r,100));}return null;}
-  const zakladka = async t => {zamknij();if(await gotowa())document.querySelector(`nav [data-t="${t}"]`)?.click();};
+  /* Otwieranie rzeczywistych modułów w tym samym dokumencie przez istniejące API. */
+  const aplikacja = () => window;
+  async function gotowa(){for(let i=0;i<150;i++){const w=aplikacja();try{if(w?.PlotsState&&w.PLOTS_GMINY&&w.Dashboard)return w;}catch{return null;}await new Promise(r=>setTimeout(r,100));}return null;}
+  const zakladka = async t => {zamknij();if(await gotowa())document.querySelector(`#atlasNav [data-t="${t}"]`)?.click();};
   async function doMapy(){
     zamknij();const w=await gotowa();if(!w)return null;
     const dialog=w.document.querySelector("#gminaDialog[open]");dialog?.close();
@@ -114,8 +114,10 @@ window.MPWstep = (() => {
     kamerdyner:async e=>{const q=e?.dataset?.pytanie||null,w=await doMapy();if(!w)return;for(let i=0;i<50&&!(w.AsystentMapy||w.Kamerdyner);i++)await new Promise(r=>setTimeout(r,100));(w.AsystentMapy||w.Kamerdyner)?.show(q);},
     kropka:async()=>{const k=wybr?.[3];if(!k)return;const w=await doMapy();if(w){await w.PLOTS_GMINY.select(k,true);w.PLOTS_GMINY.openDetails();}}
   };
-  const zrzut = (k,tel) => `<img${tel?' class="w-foto"':""} src="wstep/${tel?"tel-":""}${k.id}.webp?v=2" loading="lazy" decoding="async" alt="${tel?k.a:""}" width="${tel?780:1440}" height="${tel?1000:1080}">`;
-  const zrodlo = k => "Mapa: © OpenStreetMap, GUGiK"+(k.z?"; "+k.z:"");
+  const zrzut = (k,tel) => k.id==="asystent"
+    ? `<img class="w-asystent-znak${tel?' w-foto':''}" src="mapapolski/asystent.svg?v=4" loading="lazy" alt="${tel?'Znak Asystenta Polskiego Atlasu':''}" width="360" height="360">`
+    : `<img${tel?' class="w-foto"':""} src="mapapolski/wstep/${tel?"tel-":""}${k.id}.webp?v=2" loading="lazy" decoding="async" alt="${tel?k.a:""}" width="${tel?780:1440}" height="${tel?1000:1080}">`;
+  const zrodlo = k => k.id==="asystent"?"Asystent Polskiego Atlasu · otwórz, by wypróbować":"Mapa: © OpenStreetMap, GUGiK"+(k.z?"; "+k.z:"");
   function chapter(k,i){
     return `<section class="w-chapter" id="w-${k.id}" data-i="${i}" aria-labelledby="w-h-${k.id}"><p class="w-gdzie">${k.k}</p><h2 id="w-h-${k.id}">${k.t}</h2><p>${k.p}</p><button type="button" class="w-action" data-idz="${k.action}"${k.pyt?` data-pytanie="${k.pyt}"`:""}>${k.cta}${ic("arrow-right")}</button>${zrzut(k,true)}<p class="w-zr">${zrodlo(k)}</p></section>`;
   }
@@ -166,15 +168,15 @@ window.MPWstep = (() => {
   async function pokaz(){
     if(box)return;bylo=document.activeElement;wybr=null;t0=0;
     box=document.createElement("section");box.id="wstep";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","Poznaj Polski Atlas");
-    box.innerHTML=`<header class="w-top"><img class="w-logo" src="logo.svg?v=2" alt="polskiatlas.pl" width="320" height="48"><button type="button" class="pom" data-koniec>Pomiń</button></header>
+    box.innerHTML=`<header class="w-top"><img class="w-logo" src="mapapolski/logo.svg?v=2" alt="polskiatlas.pl" width="320" height="48"><button type="button" class="pom" data-koniec>Pomiń</button></header>
     <main><section class="w-hero"><div class="w-hero-copy"><h1>Cała Polska na jednej mapie</h1><p class="w-lead">Działki, statystyki gmin i mapy historyczne. Bezpłatnie, bez konta.</p>
       <label class="w-szukaj">${ic("magnifying-glass")}<input class="w-pole" type="search" placeholder="Wpisz swoją gminę" aria-label="Wpisz nazwę gminy" autocomplete="off" spellcheck="false"></label><div class="w-lista" hidden></div>
       <div class="w-actions"><button type="button" class="w-btn w-open-place" data-idz="kropka" hidden>Otwórz gminę</button><button type="button" class="w-btn" data-koniec>Otwórz mapę</button><button type="button" class="w-link" data-scroll="w-mapa">Poznaj funkcje ${ic("arrow-down")}</button></div><p class="w-selected" role="status"></p></div>
       <canvas role="img" aria-label="Mapa Polski z kropek, każda kropka to jedna gmina. To samo zrobisz, wpisując nazwę gminy w polu wyszukiwania."></canvas></section>
     <div class="w-uklad"><div class="w-chapters">${KROKI.map(chapter).join("")}</div><div class="w-scena" aria-hidden="true"><div>${KROKI.map(k=>zrzut(k)).join("")}</div><p class="w-zrodlo"></p></div></div>
-    <section class="w-gra"><div><h2>Polski Atlas: The Game</h2><p>Sprawdź, ile wiesz o Polsce. Miasta, herby, rzeki i tablice rejestracyjne.</p><a class="w-btn" href="../../Miasta-pl/" data-przejscie="#7DB36B">Zagraj</a></div><ul>${GRY.map(g=>`<li><img src="wstep/gra-${g[0]}.webp?v=1" loading="lazy" decoding="async" alt="Pytanie z gry: ${g[1]}" width="480" height="886"></li>`).join("")}</ul></section>
-    ${karty()}<footer class="w-footer"><button type="button" class="w-btn" data-koniec>Otwórz mapę</button></footer></main>`;
-    document.body.append(box);if(ruch())box.classList.add("w-ruch");reszta(true);html.classList.remove("ze-wstepem");
+    <section class="w-gra"><div><h2>Polski Atlas: The Game</h2><p>Sprawdź, ile wiesz o Polsce. Miasta, herby, rzeki i tablice rejestracyjne.</p><a class="w-btn" href="https://xoogklastry.github.io/Miasta-pl/" data-przejscie="#7DB36B">Zagraj</a></div><ul>${GRY.map(g=>`<li><img src="mapapolski/wstep/gra-${g[0]}.webp?v=1" loading="lazy" decoding="async" alt="Pytanie z gry: ${g[1]}" width="480" height="886"></li>`).join("")}</ul></section>
+    ${karty()}<aside data-atlas-slot="wstep" hidden></aside><footer class="w-footer"><button type="button" class="w-btn" data-koniec>Otwórz mapę</button><button type="button" class="w-link" data-atlas-about>O projekcie · Wesprzyj</button></footer></main>`;
+    document.body.append(box);window.AtlasProject?.refreshSlots?.();if(ruch())box.classList.add("w-ruch");reszta(true);html.classList.remove("ze-wstepem");
     const current=box;
     box.addEventListener("click",e=>{const grupa=e.target.closest("[data-ovr-grupa]"),premia=e.target.closest("[data-ovr-premia]");if(grupa){zmienOVR(grupa.dataset.ovrGrupa);return;}if(premia){premiaOVR(premia);return;}const action=e.target.closest("[data-idz]"),scroll=e.target.closest("[data-scroll]"),dot=e.target.closest("[data-teryt]");if(action)void IDZ[action.dataset.idz]?.(action);else if(scroll)scrollToChapter("#"+scroll.dataset.scroll);else if(dot)wybierz(punkty.find(p=>p[3]===dot.dataset.teryt));else if(e.target.closest("[data-koniec]"))zamknij();else if(e.target.closest("a[data-przejscie]"))pamietaj();});
     $("canvas").addEventListener("click",wskaz);$("canvas").addEventListener("pointermove",najedz);$("canvas").addEventListener("pointerleave",()=>{naKropce=null;odswiez();});
@@ -183,7 +185,7 @@ window.MPWstep = (() => {
     box.addEventListener("scroll",onScroll,{passive:true});
     addEventListener("keydown",klaw);addEventListener("resize",odswiez);addEventListener("resize",onScroll);
     box.tabIndex=-1;box.focus({preventScroll:true});updateScroll();
-    if(!punkty.length)punkty=await fetch("kropki.json").then(r=>{if(!r.ok)throw Error("Brak punktów");return r.json();}).catch(()=>[]);
+    if(!punkty.length)punkty=await fetch("mapapolski/kropki.json").then(r=>{if(!r.ok)throw Error("Brak punktów");return r.json();}).catch(()=>[]);
     if(box!==current)return;
     if(!punkty.length)$(".w-selected").textContent="Lista gmin chwilowo się nie wczytała. Mapa działa normalnie.";
     t0=0;odswiez();

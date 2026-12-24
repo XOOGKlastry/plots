@@ -1,16 +1,36 @@
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
 const docs = path.join(__dirname, "..", "docs"), read = n => fs.readFileSync(path.join(docs, n), "utf8");
 const miny = ["neutral","curious","happy","wow","thinking","sad","blink","focus","delight","laugh","wink","skeptical","fear","angry","touched","embarrassed","impatient","sleepy","relieved","proud","look-left","look-right","look-up","look-down","ciekawy-ukos","badacz","zachwyt-spokojny","slucha","zaduma","nostalgia","eureka","zadowolony","rozbawiony","usmiech-dumny","determinacja","odleglosc","zmeczony","wiatr","spokoj","wspolczucie","czeka","patrzy-na-mape","look-up-left","look-up-right","look-down-left","look-down-right"];
-test("Strażnik czasu: jeden SVG, 46 min, daty i zakresy bez HTML, czyszczenie", () => {
+test("Strażnik czasu: jeden SVG, pogodny repertuar, daty i zakresy bez HTML, czyszczenie", () => {
   const boxy = [], styles = [], label = { setAttribute(k,v) { this[k] = v; } }, eyes = {}, window = {};
   const mk = tag => ({ tag, hidden: false, dataset: {}, setAttribute(k,v) { this[k] = v; }, querySelector(q) { return q === ".year" ? label : eyes; }, remove() { this.removed = true; }, getBoundingClientRect() { return { left:12, top:64, width:132, height:107 }; } });
   const doc = { createElement: mk, getElementById: () => styles[0], body:{append: b => boxy.push(b)}, head:{append: b => styles.push(b)} };
   vm.runInNewContext(read("opowiesci-czas.js"), { document:doc, window });
   const z = window.OPOWIESCI_CZAS({ project: p => ({ x: p[0], y: p[1] }) });
   z.pokaz({rok:1944,mina:"sad"}); assert.equal(boxy.length,1); assert.equal(styles.length,1); assert.equal(label.textContent,"1944"); assert.equal(boxy[0].dataset.mina,"sad");
-  const paths = new Set();
-  for (const mina of miny) { z.pokaz({rok:1944,mina,konflikt:["wow","fear"].includes(mina)}); assert.equal(boxy[0].dataset.mina,mina); paths.add(eyes.innerHTML); }
-  assert.equal(paths.size,46); assert.equal(boxy.length,1);
+  const paths = new Set(), permitted = new Set(["curious","happy","sad","wow","fear",...miny.filter(m=>m.startsWith("look-"))]);
+  for (const mina of miny) {
+    z.pokaz({rok:1944,mina,konflikt:["wow","fear"].includes(mina)});
+    const actual=boxy[0].dataset.mina;
+    assert.ok(permitted.has(actual),mina+" -> "+actual);
+    if (!["sad","wow","fear"].includes(actual)) {
+      // Stała geometria: otwarte oczy, bez brwi i bez sztucznego wytrzeszczu.
+      assert.equal((eyes.innerHTML.match(/rx="9.3" ry="12.1"/g)||[]).length,2,mina);
+      assert.equal((eyes.innerHTML.match(/<path/g)||[]).length,0,mina);
+    } else {
+      assert.equal((eyes.innerHTML.match(/<path/g)||[]).length,2,mina);
+    }
+    paths.add(eyes.innerHTML);
+  }
+  assert.equal(paths.size,13); assert.equal(boxy.length,1);
+  for (const mina of ["sleepy","zmeczony","focus","odleglosc","angry","impatient","czeka","zaduma","__proto__","blink"]) {
+    z.pokaz({rok:1840,mina}); assert.equal(boxy[0].dataset.mina,"curious",mina);
+  }
+  for(const mina of ["proud","happy","eureka","delight","spokoj","relieved"]) {
+    z.pokaz({rok:1840,mina});assert.equal(boxy[0].dataset.mina,"happy",mina);
+    assert.equal(boxy[0].dataset.mrug,"1");
+  }
+  z.pokaz({rok:1840,mina:"sad"});assert.equal(boxy[0].dataset.mina,"sad");assert.equal(boxy[0].dataset.mrug,"0");
   z.pokaz({rok:1440,punkt:[400,110]}); assert.equal(boxy[0].dataset.mina,"look-right");
   for (const [punkt,mina] of [[[22,40],"look-up-left"],[[138,40],"look-up-right"],[[22,158],"look-down-left"],[[138,158],"look-down-right"],[[78,20],"look-up"],[[78,180],"look-down"]]) {
     z.pokaz({rok:1440,punkt}); assert.equal(boxy[0].dataset.mina,mina);
@@ -18,9 +38,9 @@ test("Strażnik czasu: jeden SVG, 46 min, daty i zakresy bez HTML, czyszczenie",
   z.ruch(true); assert.equal(boxy[0].dataset.ruch,"1"); z.ruch(false); assert.equal(boxy[0].dataset.ruch,"0");
   z.pokaz({rok:"1265–1287",mina:"proud"}); assert.equal(label.textContent,"1265–1287"); assert.equal(label["font-size"],"17");
   z.pokaz({rok:"<img>",mina:"__proto__"}); assert.equal(boxy[0].hidden,true);
-  z.pokaz({rok:"Dziś",mina:"__proto__"}); assert.equal(boxy[0].hidden,false); assert.equal(boxy[0].dataset.mina,"neutral");
+  z.pokaz({rok:"Dziś",mina:"__proto__"}); assert.equal(boxy[0].hidden,false); assert.equal(boxy[0].dataset.mina,"curious");
   z.pokaz({rok:1840,mina:"wow"});assert.equal(boxy[0].dataset.mina,"curious","przyroda nie wywołuje szerokich oczu");
-  z.pokaz({rok:1840,mina:"fear",konflikt:false});assert.equal(boxy[0].dataset.mina,"sad");
+  z.pokaz({rok:1840,mina:"fear",konflikt:false});assert.equal(boxy[0].dataset.mina,"curious");
   z.pokaz({rok:1939,mina:"fear",konflikt:true});assert.equal(boxy[0].dataset.mina,"fear");
   z.pokaz({rok:"Schemat",mina:"focus"});assert.equal(label.textContent,"Schemat");
   z.stop(); assert.equal(boxy[0].removed,true); z.pokaz({rok:1944}); assert.equal(boxy.length,2); assert.equal(styles.length,1);
@@ -113,7 +133,7 @@ test("Pauza działa podczas pożaru; po ponownym uruchomieniu scena nie przeskak
 
 test("Jawne daty obejmują ponad 150 kroków, a groźna mina tylko jawne walki",()=>{
   const window={};vm.runInNewContext(read("opowiesci-czas.js"),{window});
-  const lookup=window.OPOWIESCI_CZAS_KROK, seen=new Set(), conflicts=new Set();
+  const lookup=window.OPOWIESCI_CZAS_KROK, seen=new Set(), conflicts=new Set(), pogodny=new Set(), smutny=new Set();
   for(const name of fs.readdirSync(docs).filter(f=>/^opowiesci-.*\.js$/.test(f)&&f!=="opowiesci-czas.js")){
     for(const l of read(name).split("\n")){
       const m=l.match(/\b[A-Z][A-Za-z0-9]*\("([^"]+)",\s*\{/), t=l.match(/\bt: "([^"]+)"/);
@@ -122,11 +142,15 @@ test("Jawne daty obejmują ponad 150 kroków, a groźna mina tylko jawne walki",
       if(!d)continue;
       seen.add(m[1]);if(d.rok!=="Dziś"&&!/^[IVX]+ w\.$/.test(d.rok))assert.ok(String(d.rok).split("–").every(rok=>t[1].match(new RegExp("(^|\\D)"+rok+"(?!\\d)"))),m[1]);
       if(d.mina==="fear"||d.mina==="wow"){assert.equal(d.konflikt,true,m[1]);assert.match(t[1],/obleg|bitw|walcz|powstań|rozgrom|pobili/i,m[1]);conflicts.add(m[1]);}
-      else assert.equal(d.konflikt,false,m[1]);
+      else {
+        assert.equal(d.konflikt,false,m[1]);
+        if (d.mina === "sad") smutny.add(m[1]);
+        else { assert.ok(["curious","happy"].includes(d.mina),m[1]+": "+d.mina); pogodny.add(m[1]);}
+      }
       assert.equal(lookup({}, {title:m[1],k:{t:"Opis bez daty"}}),undefined,m[1]);
     }
   }
-  assert.ok(seen.size>=165,seen.size);assert.equal(conflicts.size,6);
+  assert.ok(seen.size>=165,seen.size);assert.equal(conflicts.size,6);assert.ok(pogodny.size/seen.size>.85, pogodny.size);assert.ok(smutny.size > 0 && smutny.size <= 15, smutny.size);
   assert.equal(lookup({}, {title:"Rzeka, która wybrała sobie wyjście",k:{t:"Zimą 1840 r. powstała Wisła Śmiała."}}).mina,"curious");
 });
 
@@ -136,4 +160,24 @@ test("pieczęć przejmuje chronologię mapy, rok strażnika nie duplikuje daty a
  f.advance(19500);assert.deepEqual([...new Set(f.seals.filter(x=>x.key).map(x=>x.year))],[1914,1942,1944,1965]);assert.equal(f.clock().active,null);
  f.advance(4000);assert.equal(f.seals.at(-1).key,null);f.sym.stop();assert.equal(f.seals.at(-1).key,null);
  const pl=step("Ładna wdowa i złoto"),g=fixture(false,true);g.sym.start(D,pl,[g.host]);assert.equal(g.seals.at(-1).key,null);g.advance(4000);assert.equal(g.seals.at(-1).key,"plan1805");g.sym.stop();assert.equal(g.seals.at(-1).key,null);
+});
+
+test("spójna typografia opowieści: krój Barlow Semi Condensed na etykietach i schematach, UI zgodne z Atlasem",()=>{
+ const main=read("opowiesci.js"),sym=read("opowiesci-symulacje.js"),pts=read("opowiesci-punkty.js"),clock=read("opowiesci-czas.js");
+ for(const [src,id] of [[main,"op-ct"],[main,"op-rec-t"],[main,"op-v-t"],[sym,"op-s-t"]]){
+  const fragment=src.slice(src.indexOf('id: "'+id+'"'),src.indexOf('id: "'+id+'"')+350);
+  assert.match(fragment,/"text-font": \["Barlow Semi Condensed SemiBold"\]/,id);
+ }
+ assert.match(main,/\.op-tip\{[^}]*"Barlow Semi Condensed"/);
+ assert.match(main,/\.op-card \.op-foto svg text\{font-family:"Barlow Semi Condensed"/);
+ assert.match(sym,/\.op-sg text\{font-family:"Barlow Semi Condensed"/);
+ assert.match(clock,/\.op-czas \.year\{font-family:"Barlow Semi Condensed"/);
+ assert.match(main,/\.op-card\{[^}]*var\(--ui,/);
+ assert.match(pts,/\.op-place-dialog\{[^}]*var\(--ui,/);
+ for(const x of ["Medium","SemiBold"]){
+   for(const r of ["0-255","256-511","8192-8447"])
+     assert.ok(fs.statSync(path.join(docs,"czcionki","Barlow Semi Condensed "+x,r+".pbf")).size>100);
+ }
+ for(const x of ["medium","semibold"])assert.ok(fs.statSync(path.join(docs,"czcionki","barlow-"+x+".woff")).size>100);
+ assert.match(read("app.js"),/transformRequest: krojEtykiet/);
 });
