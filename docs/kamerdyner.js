@@ -3,12 +3,39 @@
  "use strict";
  const M=window.KamerdynerModel, R=window.AsystentRuch, app=window.PLOTS, $=s=>document.querySelector(s);
  if(!M||!app||!$("#layersFab")||!$("#layerPanel"))return;
- const IMG="mapapolski/kulka.svg", EXAMPLES=["Tychy","Ludność","Tychy ludność","Włącz zagrożenie powodziowe","Ile mieszkańców ma Tychy?","Pokaż wykres ludności w Krakowie","Pokaż lesistość w całej Polsce","Opowiedz o zaborach","Skąd są dane o bezrobociu?","Pokaż stare mapy","Włącz herby gmin","Czy mogę tu wybudować dom?","Porównaj Tychy i Gliwice pod względem bezrobocia","Pokaż profil Krakowa"];
+ const IMG="mapapolski/asystent.svg", EXAMPLES=["Tychy","Ludność","Tychy ludność","Włącz zagrożenie powodziowe","Ile mieszkańców ma Tychy?","Pokaż wykres ludności w Krakowie","Pokaż lesistość w całej Polsce","Opowiedz o zaborach","Skąd są dane o bezrobociu?","Pokaż stare mapy","Włącz herby gmin","Czy mogę tu wybudować dom?","Porównaj Tychy i Gliwice pod względem bezrobocia","Pokaż profil Krakowa"];
  const svg=n=>`<svg viewBox="0 0 256 256" aria-hidden="true"><use href="icons/phosphor.svg#${n}"/></svg>`;
  const read=()=>{try{return localStorage.getItem("mp.kamerdyner")==="dock";}catch{return false;}};
  let docked=read(),open=false,seq=0,pending=null,lastMetric=null,contextG=null,contextReset=false,navigating=null,dockFlight=false,flightId=0;
  const el=document.createElement("section");el.id="mpKamerdyner";el.setAttribute("aria-label","Asystent mapy");
- const art=`<svg class="mk-art" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="asystent-kolo"><circle cx="50" cy="50" r="47"/></clipPath></defs><g clip-path="url(#asystent-kolo)"><rect width="100" height="100" fill="#FFFDF6"/><path d="M-5 57L105 40V105H-5Z" fill="#E23B3B"/></g><circle cx="50" cy="50" r="47" fill="none" stroke="#2B1D0E" stroke-width="3.52"/><g class="mk-eye-white" fill="#fff" stroke="#2B1D0E" stroke-width="3"><ellipse cx="34.5" cy="42.7" rx="9.4" ry="12.7"/><ellipse cx="65.5" cy="38.5" rx="9.4" ry="12.7"/></g><g class="mk-pupils" fill="#1D140A"><ellipse cx="36.1" cy="45" rx="5.4" ry="7.3"/><ellipse cx="67.1" cy="40.8" rx="5.4" ry="7.3"/><g fill="#fff"><circle cx="34.5" cy="42.2" r="2"/><circle cx="65.5" cy="38" r="2"/></g></g><g class="mk-brows" stroke="#2B1D0E" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M27 24q7-4 14 0M59 20q7-4 14 0"/></g><g class="mk-stars" fill="#F2B84A" stroke="#634811" stroke-width="1"><path d="M16 19l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM84 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg>`;
+ // Ten sam rysunek co mapapolski/asystent.svg. Grupy oczu pozostają w DOM dla animacji.
+ const art=`<svg class="mk-art" viewBox="0 0 100 100" aria-hidden="true">
+<defs>
+<clipPath id="asystent-kolo"><circle cx="50" cy="50" r="46"/></clipPath>
+<linearGradient id="asystent-papier" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#fffef8"/><stop offset="1" stop-color="#e8e7d9"/></linearGradient>
+<linearGradient id="asystent-czerwien" x1="0%" y1="0%" x2="30%" y2="100%"><stop stop-color="#df625b"/><stop offset="1" stop-color="#b84c49"/></linearGradient>
+<linearGradient id="asystent-morski" x1="0%" x2="65%" y1="0%" y2="100%"><stop stop-color="#508f98"/><stop offset=".48" stop-color="#306b78"/><stop offset="1" stop-color="#234b61"/></linearGradient>
+</defs>
+<g clip-path="url(#asystent-kolo)">
+<circle cx="50" cy="50" r="46" fill="url(#asystent-papier)"/>
+<path d="M-5 56Q48 62 105 44V105H-5Z" fill="url(#asystent-czerwien)"/>
+<!-- The guide's scarf; a broad sea-blue fold, clasped by a small compass. -->
+<path d="M-3 62Q20 78 46 72Q64 68 88 51L104 49V104H-3Z" fill="url(#asystent-morski)" stroke="#234b61" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M-5 69Q18 89 47 80L64 74 47 72Q20 78-3 62Z" fill="#70a3a9" opacity=".8"/>
+<path d="M0 81Q20 93 47 80L64 74 60 88Q32 101 4 89Z" fill="#1c4458" opacity=".55"/>
+</g>
+<circle cx="50" cy="50" r="46" fill="none" stroke="#253e49" stroke-width="3.4"/>
+<g class="mk-eye-white" fill="#fff" stroke="#253e49" stroke-width="2.7">
+<ellipse cx="34.5" cy="42.7" rx="9.4" ry="12.7"/><ellipse cx="65.5" cy="38.5" rx="9.4" ry="12.7"/>
+</g>
+<g class="mk-pupils" fill="#1a3442"><ellipse cx="36.1" cy="45" rx="5.4" ry="7.3"/><ellipse cx="67.1" cy="40.8" rx="5.4" ry="7.3"/><g fill="#fff"><circle cx="34.5" cy="42.2" r="2"/><circle cx="65.5" cy="38" r="2"/></g></g>
+<g class="mk-brows" stroke="#253e49" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M27 24q7-4 14 0M59 20q7-4 14 0"/></g>
+<g aria-hidden="true" transform="translate(67 73) rotate(20)">
+<circle cy="2" r="11.5" fill="#193b4c" opacity=".6"/><circle r="11.5" fill="#e1c39a" stroke="#244854" stroke-width="2.3"/><circle r="8.6" fill="#fffaf0"/>
+<path d="M0-7.5 3.2 1.3 0 0-3.2 1.3Z" fill="#bf514b"/><path d="M0 7.5-3.2-1.3 0 0 3.2-1.3Z" fill="#306b78"/><circle r="1.25" fill="#284a57"/>
+</g>
+<g class="mk-stars" fill="#F2B84A" stroke="#634811" stroke-width="1"><path d="M16 19l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM84 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+</svg>`;
  el.innerHTML=`<button type="button" class="mk-ball" aria-label="Otwórz Asystenta mapy" aria-expanded="false" aria-controls="mkPanel">${art}<span class="mk-hint">Jak mogę Ci pomóc? Przeciągnij, aby mnie schować.</span></button>
  <section id="mkPanel" class="mk-panel" aria-label="Jak mogę Ci pomóc?" hidden>
   <header><img src="${IMG}" alt=""><div><strong>Asystent mapy</strong><small>Twój przewodnik po mapapolski.com</small></div><button type="button" data-mk-close aria-label="Zamknij rozmowę">×</button></header>
