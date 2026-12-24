@@ -11,7 +11,7 @@ test('Polski Atlas: publiczna nazwa, adresy i tożsamość zainstalowanej aplika
   assert.equal(manifest.short_name, 'Polski Atlas');
   assert.match(portal, /Polski Atlas/); assert.match(portal, /polskiatlas\.pl/);
   assert.match(intro, /polskiatlas\.pl/); assert.match(read('kamerdyner.js'), /Polskim Atlasie/);
-  for (const [file, version] of [['logo.svg','2'],['przejscie.js','3'],['wstep.js','12']]) {
+  for (const [file, version] of [['logo.svg','2'],['przejscie.js','4'],['wstep.js','13']]) {
     assert.ok(portal.includes(file+'?v='+version));
     assert.ok(sw.includes('mapapolski/'+file+'?v='+version));
   }

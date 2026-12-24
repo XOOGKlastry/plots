@@ -18,7 +18,7 @@ window.MPWstep = (() => {
     { id:"asystent", k:"Asystent", t:"Zapytaj zwykłym zdaniem", p:"„Ile osób mieszka w Tychach?” Asystent znajdzie dane, źródło i wykres.", a:"Asystent odpowiada, że w Tychach mieszka 120 081 osób", action:"kamerdyner", pyt:"Ile osób mieszka w Tychach?", cta:"Zapytaj o to" }
   ];
   const GRY = [["gdzie","Gdzie to jest?"],["herb","Jaki to herb?"],["tablice","Tablice"],["wiecej","Więcej czy mniej?"]];
-  // Reguły zgodne z KartyModel z PolskoZnawcy, edycja 2026.
+  // Reguły zgodne z KartyModel z gry Polski Atlas: The Game, edycja 2026.
   // Wagi są względnym znaczeniem ocen statystycznych, nie liczbą punktów za działanie.
   const OVR = {
     miasto:[["PIT na mieszkańca","↑",2],["Bezrobocie","↓",2],["Firmy na 1000 os.","↑",1.5],["Saldo migracji","↑",1.5],["Ludność","↑",1],["Gęstość zaludnienia","↑",1],["Mieszkanie na osobę","↑",1],["Obciążenie demograficzne","↓",1]],
@@ -172,7 +172,7 @@ window.MPWstep = (() => {
       <div class="w-actions"><button type="button" class="w-btn w-open-place" data-idz="kropka" hidden>Otwórz gminę</button><button type="button" class="w-btn" data-koniec>Otwórz mapę</button><button type="button" class="w-link" data-scroll="w-mapa">Poznaj funkcje ${ic("arrow-down")}</button></div><p class="w-selected" role="status"></p></div>
       <canvas role="img" aria-label="Mapa Polski z kropek, każda kropka to jedna gmina. To samo zrobisz, wpisując nazwę gminy w polu wyszukiwania."></canvas></section>
     <div class="w-uklad"><div class="w-chapters">${KROKI.map(chapter).join("")}</div><div class="w-scena" aria-hidden="true"><div>${KROKI.map(k=>zrzut(k)).join("")}</div><p class="w-zrodlo"></p></div></div>
-    <section class="w-gra"><div><h2>PolskoZnawca</h2><p>Sprawdź, ile wiesz o Polsce. Miasta, herby, rzeki i tablice rejestracyjne.</p><a class="w-btn" href="../../Miasta-pl/" data-przejscie="#7DB36B">Zagraj</a></div><ul>${GRY.map(g=>`<li><img src="wstep/gra-${g[0]}.webp?v=1" loading="lazy" decoding="async" alt="Pytanie z gry: ${g[1]}" width="480" height="886"></li>`).join("")}</ul></section>
+    <section class="w-gra"><div><h2>Polski Atlas: The Game</h2><p>Sprawdź, ile wiesz o Polsce. Miasta, herby, rzeki i tablice rejestracyjne.</p><a class="w-btn" href="../../Miasta-pl/" data-przejscie="#7DB36B">Zagraj</a></div><ul>${GRY.map(g=>`<li><img src="wstep/gra-${g[0]}.webp?v=1" loading="lazy" decoding="async" alt="Pytanie z gry: ${g[1]}" width="480" height="886"></li>`).join("")}</ul></section>
     ${karty()}<footer class="w-footer"><button type="button" class="w-btn" data-koniec>Otwórz mapę</button></footer></main>`;
     document.body.append(box);if(ruch())box.classList.add("w-ruch");reszta(true);html.classList.remove("ze-wstepem");
     const current=box;

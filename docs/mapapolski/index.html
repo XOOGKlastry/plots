@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <title>Polski Atlas – mapa Polski, historia i dane gmin</title>
-<script src="przejscie.js?v=3"></script>
+<script src="przejscie.js?v=4"></script>
 <script>
 // Wstęp: tylko przy pierwszym wejściu na stronę główną (odnośnik do gminy albo opowieści otwiera się od razu); ?wstep=1 pokazuje go ponownie
 (() => { try {
@@ -39,7 +39,7 @@ nav svg{width:20px;height:20px;flex:none;fill:currentColor}
 nav button:hover{background:var(--bg)}
 nav button[aria-pressed=true]{background:var(--sel);color:var(--ciemny)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-/* wejście do gry PolskoZnawca: kulka z oczami przy prawej krawędzi paska */
+/* wejście do gry Polski Atlas: The Game: kulka z oczami przy prawej krawędzi paska */
 nav .gra{margin-left:auto;margin-right:max(16px,env(safe-area-inset-right));display:flex;align-items:center;gap:9px;padding:6px 18px 6px 8px;border-radius:999px;background:#E6F3DF;color:#24481A;font:700 15px/1 var(--ui);text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .2s,transform .18s cubic-bezier(.3,1.6,.5,1)}
 nav .gra:hover{background:#D5EBCB}nav .gra:active{transform:scale(.95)}
 nav .gra img{width:34px;height:34px;flex:none;transform-origin:50% 90%}
@@ -93,7 +93,7 @@ html:not(.bez-ruchu) #inst{animation:inst .35s cubic-bezier(.2,1.1,.4,1)}@keyfra
 </head>
 <body>
 <header class="top"><a class="logo" href="./" aria-label="polskiatlas.pl, strona główna"><img src="logo.svg?v=2" alt="polskiatlas.pl" width="320" height="48"></a></header>
-<nav aria-label="Zakładki"><button type="button" data-t="mapa" aria-pressed="true"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#map-trifold"/></svg>Mapa</button><button type="button" data-t="profil" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#buildings"/></svg>Profil</button><button type="button" data-t="statystyki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#poland"/></svg>Polska</button><button type="button" data-t="dashboard" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#chart-bar"/></svg>Wykresy</button><button type="button" data-t="opowiesci" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#book-open"/></svg>Opowieści</button><button type="button" class="jak" aria-label="Jak to działa" title="Jak to działa">?</button><a class="gra" href="../../Miasta-pl/" data-przejscie="#7DB36B" aria-label="Zagraj w PolskoZnawcę, grę o geografii Polski"><img src="kulka.svg" alt="" width="34" height="34"><span class="dl">Zagraj w PolskoZnawcę</span><span class="kr">Gra</span></a></nav>
+<nav aria-label="Zakładki"><button type="button" data-t="mapa" aria-pressed="true"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#map-trifold"/></svg>Mapa</button><button type="button" data-t="profil" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#buildings"/></svg>Profil</button><button type="button" data-t="statystyki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#poland"/></svg>Polska</button><button type="button" data-t="dashboard" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#chart-bar"/></svg>Wykresy</button><button type="button" data-t="opowiesci" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#book-open"/></svg>Opowieści</button><button type="button" class="jak" aria-label="Jak to działa" title="Jak to działa">?</button><a class="gra" href="../../Miasta-pl/" data-przejscie="#7DB36B" aria-label="Zagraj w Polski Atlas: The Game, grę o geografii Polski"><img src="kulka.svg" alt="" width="34" height="34"><span class="dl">Atlas Game</span><span class="kr">Gra</span></a></nav>
 <iframe title="polskiatlas.pl" allow="geolocation; clipboard-write; fullscreen"></iframe>
 <div id="inst" role="region" aria-label="Instalacja aplikacji" hidden><img src="ikona-192.png" alt="" width="44" height="44"><p><b>Zainstaluj Polski Atlas</b>Ikona na ekranie</p><button type="button" id="instOk">Zainstaluj</button><button type="button" id="instNie" aria-label="Zamknij">✕</button></div>
 <script>
@@ -189,6 +189,6 @@ document.querySelector("nav").addEventListener("click", e => {
 });
 </script>
 <script src="../micro.js"></script>
-<script src="wstep.js?v=12" onerror="document.documentElement.classList.remove('ze-wstepem')"></script>
+<script src="wstep.js?v=13" onerror="document.documentElement.classList.remove('ze-wstepem')"></script>
 </body>
 </html>

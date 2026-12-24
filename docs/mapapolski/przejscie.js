@@ -1,7 +1,7 @@
-/* Przejście między polskiatlas.pl a grą PolskoZnawca. Ten sam plik jest w obu projektach (gra i mapa).
+/* Przejście między polskiatlas.pl a grą Polski Atlas: The Game. Ten sam plik jest w obu projektach (gra i mapa).
    Gra → mapa: kulka toczy się od klikniętego miejsca i rozpłaszcza w pierwszą warstwę, a już na mapie spadają kolejne warstwy,
    składają się w znak, wyskakuje nazwa polskiatlas.pl i logo odlatuje na swoje miejsce na stronie.
-   Mapa → gra: warstwy zwijają się w kulkę, a już w grze wyskakuje napis PolskoZnawca i kulka leci na swoje miejsce.
+   Mapa → gra: warstwy zwijają się w kulkę, a już w grze wyskakuje napis Polski Atlas: The Game i kulka leci na swoje miejsce.
    Przejscie.do(adres, {x, y, ruch}) zasłania ekran i przechodzi pod adres; druga strona odsłania się sama.
    Druga część trwa, gdy strona pod spodem się wczytuje. Dlatego ruszają się tylko transform i opacity osobnych elementów:
    liczy je karta graficzna i nie zacinają się, gdy przeglądarka jest zajęta. Stuknięcie pomija animację.
@@ -190,21 +190,23 @@
   }
 
   function scenaGry(z,c){
-    const k=kulka(),rozm=Math.min(root.innerWidth*.066,44),litery=[...("PolskoZnawca")];
-    const n=el("left:0;right:0;top:calc(50% + 84px);text-align:center;white-space:nowrap;font:400 "+rozm+"px/1.2 Bungee,BungeeZ,'Arial Black',Arial,sans-serif;color:#FFF6E0;text-shadow:0 4px 0 #3A2A14,2px 0 0 #3A2A14,-2px 0 0 #3A2A14,0 -2px 0 #3A2A14,0 2px 0 #3A2A14");
-    const l=litery.map(t=>{const s=d.createElement("span");s.textContent=t;s.style.cssText="display:inline-block;will-change:transform,opacity";n.append(s);return s;});
+    const k=kulka(),W=Math.min(root.innerWidth*.68,300),H=W*156/284;
+    const n=el("left:50%;top:50%;width:"+W+"px;height:"+H+"px;margin:"+(-H/2)+"px 0 0 "+(-W/2)+"px;will-change:transform,opacity",
+      '<img src="logo-gry.svg?v=1" alt="" style="width:100%;height:100%;display:block;background:#FFF6E0;border-radius:18px;padding:12px;box-sizing:border-box">');
     z.append(n,k);
     const sc={cel:celGry,czekanie:null,
       zagraj(gotowe){
-        if(c){ruszaj(n,{opacity:[0,1]},{duration:260});setTimeout(gotowe,800);return;}
+        if(c){k.style.opacity="0";ruszaj(n,{opacity:[0,1]},{duration:260});setTimeout(gotowe,800);return;}
         ruszaj(k,[{transform:"none",easing:"ease-out"},{transform:"translateY(9px) scale(1.14,.84)",offset:.16,easing:"cubic-bezier(.2,.6,.4,1)"},{transform:"translateY(-92px) scale(.95,1.06) rotate(-10deg)",offset:.48,easing:"cubic-bezier(.6,0,.8,.5)"},{transform:"translateY(7px) scale(1.12,.86)",offset:.8,easing:"ease-out"},{transform:"none"}],{duration:760});
-        l.forEach((s,i)=>ruszaj(s,[{opacity:0,transform:"translateY(30px) scale(.3)"},{opacity:1,transform:"translateY(-12px) scale(1.12)",offset:.6},{opacity:1,transform:"none"}],{duration:340,delay:240+i*32,easing:"ease-out"}));
+        ruszaj(n,[{opacity:0,transform:"scale(.92)"},{opacity:1,transform:"none"}],{duration:420,delay:550,easing:"ease-out"});
+        ruszaj(k,{opacity:[1,0]},{duration:260,delay:550});
         setTimeout(gotowe,1250);
       },
-      czekaj(){if(!c)sc.czekanie=k.animate([{transform:"translateY(0)"},{transform:"translateY(-16px)"},{transform:"translateY(0)"}],{duration:700,iterations:Infinity,easing:"ease-in-out"});},
+      czekaj(){},
       odlot(cel){
         ruszaj(n,[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(40px) scale(.8)"}],{duration:260,easing:"ease-in"});
-        if(!cel){ruszaj(k,[{transform:"none"},{transform:"scale(0) rotate(200deg)"}],{duration:560,easing:"ease-in"});return;}
+        if(!cel||c)return;
+        ruszaj(k,{opacity:[0,1,1]},{duration:600,offset:[0,.16,1]});
         const r=k.getBoundingClientRect(),sk=cel.r.width/132*(cel.e.tagName==="IMG"?.8:1);
         ruszaj(k,[{transform:"none"},{transform:"translate("+(cel.r.left+cel.r.width/2-r.left-66)+"px,"+(cel.r.top+cel.r.height/2-r.top-66)+"px) scale("+sk+") rotate(360deg)"}],{duration:600,easing:"cubic-bezier(.6,0,.25,1)"});
       }};
