@@ -27,7 +27,7 @@ test("przykłady z wprowadzenia są obsługiwane, a wersje i pliki offline spój
  const fs=require("node:fs"),path=require("node:path"),read=n=>fs.readFileSync(path.join(__dirname,"../docs",n),"utf8");
  const intro=read("mapapolski/wstep.js"),html=read("index.html"),sw=read("sw.js");
  const qs=[...intro.matchAll(/data-pytanie="([^"]+)"/g)].map(m=>m[1]);assert.ok(qs.length>=5);assert.ok(qs.every(q=>!["unknown","place"].includes(M.parse(q).kind)));
- for(const src of ["kamerdyner-model.js?v=2","kamerdyner.js?v=2","kamerdyner.css?v=2","mapapolski/asystent-parser.js"]){assert.ok(html.includes(src));assert.ok(sw.includes(src));}
+ for(const src of ["kamerdyner-model.js?v=3","kamerdyner.js?v=3","kamerdyner.css?v=3","mapapolski/asystent-parser.js"]){assert.ok(html.includes(src));assert.ok(sw.includes(src));}
  assert.ok(read("mapapolski/index.html").includes("wstep.js?v=5"));assert.ok(sw.includes("mapapolski/wstep.js?v=5"));
  assert.ok(read("opowiesci.js").includes("catalog: () => STORIES.map"));assert.ok(read("side-modules.js").includes("opowiesci.js?v=56"));
 });
@@ -104,4 +104,48 @@ test("lektor czyta tylko treść kroku, zatrzymuje poprzednią i kończy po wyj�
  old.onend();assert.equal(spoken.length,2,"stare zdarzenie nie wznawia czytania");
  n.stop();assert.equal(cancels,2);spoken[1].onend();assert.equal(spoken.length,2);
  assert.ok(L.chunks("raz ".repeat(200)).every(s=>s.length<=220));
+});
+
+test("pełny słownik gmin: nazwa przed i po wskaźniku, odmiana, powtórzenie nazw i reset",()=>{
+ const list=require("../docs/data/gminy.json").gminy;
+ for(const q of ["Tychy","Tychy ludność","ludność Tychy","ludność w Tychach","Ile mieszkańców ma Tychy?","Tychów bezrobocie"]){
+   const h=M.locate(q,list,A.lemmaName);assert.equal(h.matches.length,1,q);assert.equal(h.matches[0].k,"2477011",q);
+ }
+ assert.equal(M.locate("ludność",list,A.lemmaName).matches.length,0);
+ assert.ok(M.locate("Bolesławiec",list,A.lemmaName).matches.length>1);
+ assert.equal(M.locate("Tychy i Gliwice ludność",list,A.lemmaName).multiple,true);
+ assert.equal(M.parse("- od nowa").kind,"reset");
+});
+test("opowieści o miejscowości: wszystkie trafienia, także wzmianki w rozdziałach, bez fałszywych tematów",()=>{
+ const vm=require("node:vm"),fs=require("node:fs"),w={};vm.runInNewContext(fs.readFileSync(require("node:path").join(__dirname,"../docs/opowiesci-szoste.js"),"utf8"),{window:w});
+ const stories=w.OPOWIESCI_SZOSTE({esc:String,gmName:String},{seria:()=>((title,k)=>({title,k}))});
+ const catalog=stories.map(s=>({id:s.id,title:s.title,sub:s.sub,steps:s.steps.map(q=>({title:q.title,search:[q.k?.n,...(q.k?.x||[]).map(p=>p[2]),...(q.k?.z||[]),q.k?.t].join(" ")}))}));
+ const hits=M.placeStories({n:"Tychy"},catalog,A.lemmaName);
+ assert.equal(hits[0].id,"tychy");assert.ok(hits.some(s=>s.id==="gzm"));assert.ok(hits.some(s=>s.id==="lod"));assert.ok(!hits.some(s=>s.id==="hanza"));
+ assert.ok(hits.every(s=>Number.isInteger(s.step)&&s.step>=0));
+});
+test("Asystent: rzeczywisty formularz Tychy → ludność → Tychy ludność → od nowa, z danymi portalu",async()=>{
+ const fs=require("node:fs"),vm=require("node:vm"),list=require("../docs/data/gminy.json").gminy;
+ const pop=require("../docs/data/gus-population.json").values["2477011"];
+ class E{
+   constructor(tag="div"){this.tagName=tag.toUpperCase();this.nodes=[];this.dataset={};this.style={setProperty(){}};this.classList={contains:()=>false,add(){},remove(){}};this.hidden=false;this.checked=false;this.textContent="";this.listeners={};this.value="";}
+   get childElementCount(){return this.nodes.length;} append(...x){this.nodes.push(...x)} before(x){this.beforeEl=x} replaceChildren(...x){this.nodes=x} setAttribute(){} addEventListener(k,f){this.listeners[k]=f;} focus(){} querySelector(s){return this.parts?.[s]||null} getBoundingClientRect(){return {width:50,height:50,left:0,top:0}} contains(){return false}
+ }
+ const parts=Object.fromEntries([".mk-ball",".mk-panel",".mk-result",".mk-samples","input","[data-mk-close]","[data-mk-dock]",".mk-examples",".mk-content","form",".mk-context",".mk-question","[data-mk-reset]",".mk-typeahead"].map(x=>[x,new E()]));
+ parts[".mk-context"].parts={span:new E("span")};parts[".mk-context"].append(parts[".mk-context"].parts.span);
+ const root=new E("section");root.parts=parts;const fab=new E("button"),lp=new E(),basemaps=new E(),body=new E();body.className="";
+ const doc={body,querySelector:s=>({"#layersFab":fab,"#layerPanel":lp,"#basemaps":basemaps}[s]||null),querySelectorAll:()=>[],createElement:t=>t==="section"?root:new E(t),addEventListener(){}};
+ let current=null,nav=[],opened=[];
+ const stories=[{id:"tychy",title:"Tychy, miasto z alfabetu",sub:"Miasto",steps:[{title:"Miasto na lodzie",search:"GKS Tychy"}]},{id:"gzm",title:"Metropolia",sub:"Śląsk",steps:[{title:"Miasto z 41 kawałków",search:"Gliwice Tychach Katowice"}]},{id:"inny",title:"Warszawa",steps:[{title:"Warszawa",search:"Wisła"}]}];
+ const w={KamerdynerModel:M,Asystent:A,AsystentRuch:require("../docs/asystent-ruch.js"),PLOTS:{closeLayers(){},openLayers(){}},Motion:{on:()=>false},GminyModel:G,
+ PLOTS_GMINY:{all:async()=>list,current:()=>current,select:async(k,fly)=>{current=k;nav.push([k,fly]);},openDetails(){}},GusClient:{seed:async()=>{},ready:async()=>{},energy:async()=>{}},Opowiesci:{catalog:()=>stories,open:async(...a)=>opened.push(a)}};
+ vm.runInNewContext(fs.readFileSync(require("node:path").join(__dirname,"../docs/kamerdyner.js"),"utf8"),{window:w,document:doc,localStorage:{getItem:()=>null,setItem(){}},sessionStorage:{getItem:()=>true},MutationObserver:class{observe(){}},addEventListener(){},matchMedia:()=>({matches:false}),Event,innerHeight:800,innerWidth:1000,URL,performance:{now:()=>1000},setTimeout:(fn)=>{fn();return 1;}});
+ const input=parts.input,result=parts[".mk-result"],flat=e=>[e.textContent,...e.nodes.flatMap(flat)].join(" ");
+ const query=async q=>{input.value=q;parts.form.onsubmit({preventDefault(){}});for(let i=0;i<4;i++)await new Promise(r=>setImmediate(r));};
+ w.AsystentMapy.show();input.value="Tych";await input.listeners.input();assert.match(flat(parts[".mk-typeahead"]),/Tychy/);await query("Tychy");assert.equal(parts[".mk-typeahead"].hidden,true);assert.deepEqual(nav,[["2477011",true]]);assert.match(flat(result),/Tychy, miasto z alfabetu/);assert.match(flat(result),/Metropolia/);assert.doesNotMatch(flat(result),/Warszawa/);assert.match(flat(parts[".mk-context"]),/Tychy/);
+ await query("ludność");assert.match(flat(result),new RegExp(String(pop.value).replace(/(\d{3})$/,"[\\s\\u00a0\\u202f]*$1")));assert.match(flat(result),/Rok 2025/);assert.match(flat(result),/Źródło/);assert.match(flat(result),/Tychy, miasto z alfabetu/);
+ await query("Tychy ludność");assert.match(flat(result),/Mieszkańcy/);assert.match(flat(result),/Metropolia/);assert.equal(nav.length,1,"nie przeskakuje ponownie na tę samą gminę");
+ await query("- od nowa");assert.equal(parts[".mk-context"].hidden,true);await query("ludność");assert.match(flat(result),/Dla której gminy/);assert.doesNotMatch(flat(result),/Rok 2025/);
+ await query("Tychy");assert.match(flat(result),/Mieszkańcy/);assert.match(flat(result),/Metropolia/);
+ await query("Bolesławiec");assert.match(flat(result),/kilka gmin/);assert.equal(nav.length,1,"nie zgaduje spośród duplikatów");
 });

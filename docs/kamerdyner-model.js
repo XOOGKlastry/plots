@@ -3,7 +3,7 @@
  "use strict";
  const fold=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l");
  const words=s=>fold(s).match(/[a-z0-9]+/g)||[];
- const stop=new Set("a i albo oraz w we na do dla z ze od po o czy jak co jaki jaka jakie jest sa pokaz mi prosze chcialbym chce wlacz wylacz ukryj warstwa warstwe warstwy mapie mapa mapy dane podaj sprawdz znajdz ile liczba gdzie tego ten tej tu tutaj opowiedz opowiesc opowiesci opowiesciach historie historia ciekawostki szukaj wyszukaj znajdz przeczytaj czytaj posluchaj opowiadanie poczytaj temat dotyczace dotyczacy zwiazane chcialabym poprosze mozna moge powinien gdzie znajde przenies przejdz otworz pokazac wyswietl ustaw jaki jaka jakie mamy rozdzial krok warstwach warstwie".split(" "));
+ const stop=new Set("a i albo oraz w we na do dla z ze od po o czy jak co jaki jaka jakie jest sa pokaz mi prosze chcialbym chce wlacz wylacz ukryj warstwa warstwe warstwy mapie mapa mapy dane podaj sprawdz znajdz ile liczba gdzie tego ten tej tu tutaj tych tym tego taka taki takie tam opowiedz opowiesc opowiesci opowiesciach historie historia ciekawostki szukaj wyszukaj znajdz przeczytaj czytaj posluchaj opowiadanie poczytaj temat dotyczace dotyczacy zwiazane chcialabym poprosze mozna moge powinien gdzie znajde przenies przejdz otworz pokazac wyswietl ustaw jaki jaka jakie mamy rozdzial krok warstwach warstwie".split(" "));
  const terms=s=>words(s).filter(w=>w.length>2&&!stop.has(w)&&!/^\d+$/.test(w));
  const related=(a,b)=>a===b||Math.min(a.length,b.length)>=4&&(a.startsWith(b)||b.startsWith(a)||a.slice(0,4)===b.slice(0,4)&&Math.min(a.length,b.length)>=5);
  function rank(q,items,limit=4){
@@ -79,6 +79,7 @@
    const story=/opowies|opowiedz|opowiad|histori[aei]|ciekawost|ciekaw[ey]g|dawniej|legenda|poczytaj|przeczytaj|czytaj|posluchaj/.test(f)&&!/stare mapy|map[ay] historyczn|pomnik\w* historii/.test(f);
    const place=raw.replace(/[?!]+$/,"").replace(/\b(?:w|za|z)\s+(?:19|20)\d{2}\s*(?:r\.?|roku)?\s*$/i,"").match(/(?:^|\s)(?:w|we|dla|ma|mają|maja|mieszka|mieszkają|mieszkaja)\s+(.+)$/i)?.[1]?.trim().replace(/^(?:w|we|dla)\s+/i,"")||"";
    const clean=raw.replace(/^(pokaż|pokaz|znajdź|znajdz|wskaż|wskaz|przejdź do|przejdz do|wyszukaj)\s+/i,"").replace(/[?!]+$/,"").trim();
+   if(/^(?:[-–—]\s*)?(?:od nowa|zacznij od nowa|reset|nowa rozmowa|wyczysc kontekst)[.!? ]*$/.test(f))return {kind:"reset",raw};
    if(!raw||/^(pomoc|co umiesz|jak to dziala|przyklady)$/.test(f))return {kind:"help",raw,year};
    if(/^(czesc|hej|siema|dzien dobry|dziekuje|dzieki|super)[!.? ]*$/.test(f))return {kind:"greeting",raw};
    if(/^a (?:w|we|dla|za)\s+/.test(f)&&!layer&&!story)return {kind:"followup",raw,place:year?null:place,year};
@@ -108,10 +109,61 @@
    if(resolved)return list.filter(g=>fold(g.n)===fold(resolved));
    return [];
  }
+ // Resolve a municipality independently of word order. Exact full names/codes
+ // outrank inflected fragments; never silently choose one of duplicate TERYTs.
+ function locate(raw,list,lemma){
+   const q=fold(raw).trim(), direct=municipalities(q,list,lemma);
+   if(direct.length)return {matches:direct,rest:"",explicit:true};
+   const tok=words(raw), names=new Map();
+   for(const g of list){const n=words(g.n).join(" ");if(!names.has(n))names.set(n,[]);names.get(n).push(g);names.set(String(g.k),[g]);}
+   const spans=[];
+   for(let len=Math.min(5,tok.length);len>=1;len--)for(let i=0;i+len<=tok.length;i++){
+     const phrase=tok.slice(i,i+len).join(" ");
+     if(len===1&&(stop.has(phrase)||phrase.length<3||/^\d{4}$/.test(phrase)))continue;
+     const exact=names.get(phrase);
+     if(exact)spans.push({i,len,matches:exact,exact:true});
+   }
+   if(!spans.length&&lemma){
+     const nmap=new Map([...names].filter(([k])=>!/^\d+$/.test(k)).map(([k,v])=>[k,v[0].n]));
+     // Only consider plausible noun phrases, not isolated command or metric words.
+     for(let len=Math.min(4,tok.length);len>=1;len--)for(let i=0;i+len<=tok.length;i++){
+       const t=tok.slice(i,i+len),phrase=t.join(" ");
+       if(t.some(x=>stop.has(x)||/^\d+$/.test(x))||phrase.length<4||statsAliases.some(x=>x[1].test(phrase)))continue;
+       const n=lemma(phrase,nmap), matches=n&&names.get(words(n).join(" "));
+       if(matches?.length)spans.push({i,len,matches,exact:false});
+     }
+   }
+   if(!spans.length)return {matches:[],rest:raw,explicit:false};
+   spans.sort((a,b)=>b.len-a.len||Number(b.exact)-Number(a.exact)||a.i-b.i);
+   const a=spans[0], others=spans.filter(b=>b.i>=a.i+a.len||b.i+b.len<=a.i);
+   // Multiple independent named municipalities require a comparison or clarification.
+   if(others.some(b=>!b.matches.some(g=>a.matches.some(x=>x.k===g.k))))return {matches:[],rest:raw,explicit:true,multiple:true};
+   return {matches:a.matches,rest:tok.slice(0,a.i).concat(tok.slice(a.i+a.len)).join(" "),explicit:true};
+ }
+ function placeStories(g,catalog,lemma){
+   const n=words(g.n),name=n.join(" "),names=new Map([[fold(g.n),g.n],[name,g.n]]);
+   const seen=new Map();
+   const has=text=>{
+     const t=words(text);
+     for(let i=0;i+n.length<=t.length;i++){
+       const phrase=t.slice(i,i+n.length).join(" ");
+       if(phrase===name)return true;
+       if(lemma&&phrase.length>=name.length&&phrase.slice(0,3)===name.slice(0,3)&&fold(lemma(phrase,names)||"")===fold(g.n))return true;
+     }return false;
+   };
+   for(const s of catalog){
+     const title=has(s.title),sub=has(s.sub);let best=null,count=0;
+     (s.steps||[]).forEach((st,i)=>{const a=has(st.title),b=has(st.search);if(!a&&!b)return;count++;
+       const score=a?12:5;if(!best||score>best.score)best={step:i,stepTitle:st.title,score};
+     });
+     if(title||sub||best)seen.set(s.id,{...s,step:best?.step||0,stepTitle:best?.stepTitle,count,score:(title?30:0)+(sub?10:0)+(best?.score||0)+Math.min(count,5)});
+   }
+   return [...seen.values()].sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title,"pl"));
+ }
  function observation(g,d,year,model){
    const m=model.metric(g,d,year||null);
    if(!Number.isFinite(m.value))return null;
-   return {value:model.formatValue(m),year:m.year||null,source:m.source||d.source||"Źródło niepodane w danych",url:m.sourceUrl||((m.variableId&&/^\d+$/.test(m.variableId))?"https://bdl.stat.gov.pl/api/v1/variables/"+m.variableId:""),level:d.level};
+   return {value:model.formatValue(m),year:m.year||null,source:m.source||d.source||"Źródło niepodane w danych",url:m.sourceUrl||((m.variableId&&/^\d+$/.test(m.variableId))?"https://bdl.stat.gov.pl/api/v1/variables/"+m.variableId:(/GUS BDL/.test(m.source||d.source||"")?"https://bdl.stat.gov.pl/bdl/start":"")),level:d.level};
  }
- return {fold,terms,rank,rankLayers,layerTargets,storyHits,metric,parse,municipalities,observation};
+ return {fold,terms,rank,rankLayers,layerTargets,storyHits,metric,parse,municipalities,locate,placeStories,observation};
 });

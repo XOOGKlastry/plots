@@ -74,3 +74,21 @@ body.no-anim #mpKamerdyner *{animation:none!important;transition:none!important}
 @media(max-width:767px){.op-k .as-lektor{padding:3px 4px;gap:2px;min-height:40px}.op-k .as-lektor img{width:23px;height:23px}.op-k .as-lektor svg{width:14px;height:14px}.op-k .as-lektor-label{display:none}.mk-welcome .mk-hint,.mk-ball:hover .mk-hint{white-space:normal;width:min(204px,calc(100vw - 83px));text-align:left}}
 @media(prefers-reduced-motion:reduce){.mk-ball,.mk-layer-target,.mk-dock-land,.as-lektor *{animation:none!important;transition:none!important}}
 body.no-anim :is(.mk-ball,.mk-layer-target,.mk-dock-land,.as-lektor *){animation:none!important;transition:none!important}
+
+/* Conversation context and grouped search results: keep input and reset visible. */
+.mk-panel{width:min(410px,calc(100vw - 28px));max-height:min(650px,calc(100dvh - 138px));background:#fff}
+.mk-context{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:8px 14px;background:#dcece7;color:#23556a;font-size:12px;font-weight:700;border-bottom:1px solid #d5e4e0}
+.mk-context span{overflow-wrap:anywhere;min-width:0}.mk-context button{flex:none;border:1px solid #b7cfca;border-radius:12px;background:#fff;padding:6px 10px;min-height:34px}
+.mk-content:has(.mk-result:not(:empty)) .mk-greeting{display:none}
+.mk-section-title{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#526b75;margin:16px 0 6px;padding-top:9px;border-top:1px solid #e4eced}
+.mk-value-card{display:flex;flex-direction:column;gap:2px;background:#eaf3f3;border:1px solid #cfe0e0;border-radius:16px;padding:14px 15px;margin:6px 0 8px;color:#234e60}
+.mk-value-card small{font-size:12px;font-weight:650}.mk-value-card strong{font-size:27px;font-weight:800;letter-spacing:-.03em}
+.mk-action{position:relative;padding-right:28px;background:#f8faf9}.mk-action::after{content:"›";position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:22px;color:#6b8892;line-height:1}
+.mk-panel footer{border-top:1px solid #edf1ef}.mk-panel footer button{min-height:36px}
+@media(max-width:767px){.mk-panel{position:fixed;top:calc(10px + var(--st,0px));left:12px;right:12px;width:auto;bottom:auto;max-height:min(690px,calc(100dvh - 20px - var(--st,0px) - var(--sb,0px)));}.mk-panel header{padding:9px 13px}.mk-panel header img{width:36px;height:36px}.mk-context button{min-height:40px}.mk-form button{width:44px;height:44px}}
+.mk-question{display:table;margin:0 0 12px auto;padding:7px 12px;border-radius:14px 14px 3px 14px;background:#306078;color:white;font-size:13px;font-weight:650;max-width:90%;overflow-wrap:anywhere}
+@media(max-width:767px) and (min-height:621px){.mk-panel{top:auto;bottom:calc(65px + var(--sb,0px));max-height:calc(100dvh - 185px - var(--st,0px) - var(--sb,0px));}}
+/* Android/iOS resize the visual viewport with the keyboard. */
+@media(max-width:767px){.mk-panel.mk-keyboard{top:calc(var(--mk-vtop,0px) + 8px);bottom:auto;max-height:calc(var(--mk-vh,100dvh) - 16px)}}
+.mk-typeahead{padding:3px 12px 5px;border-top:1px solid #e4eced;background:#f8faf9;max-height:160px;overflow:auto;overscroll-behavior:contain}
+.mk-typeahead .mk-action{margin:3px 0;padding-top:6px;padding-bottom:6px;min-height:44px;background:white}
