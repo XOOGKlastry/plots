@@ -165,8 +165,8 @@ window.MPWstep = (() => {
   }
   async function pokaz(){
     if(box)return;bylo=document.activeElement;wybr=null;t0=0;
-    box=document.createElement("section");box.id="wstep";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","Poznaj możliwości mapapolski");
-    box.innerHTML=`<header class="w-top"><img class="w-logo" src="logo.svg" alt="mapapolski.com" width="320" height="48"><button type="button" class="pom" data-koniec>Pomiń</button></header>
+    box=document.createElement("section");box.id="wstep";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","Poznaj Polski Atlas");
+    box.innerHTML=`<header class="w-top"><img class="w-logo" src="logo.svg?v=2" alt="polskiatlas.pl" width="320" height="48"><button type="button" class="pom" data-koniec>Pomiń</button></header>
     <main><section class="w-hero"><div class="w-hero-copy"><h1>Cała Polska na jednej mapie</h1><p class="w-lead">Działki, statystyki gmin i mapy historyczne. Bezpłatnie, bez konta.</p>
       <label class="w-szukaj">${ic("magnifying-glass")}<input class="w-pole" type="search" placeholder="Wpisz swoją gminę" aria-label="Wpisz nazwę gminy" autocomplete="off" spellcheck="false"></label><div class="w-lista" hidden></div>
       <div class="w-actions"><button type="button" class="w-btn w-open-place" data-idz="kropka" hidden>Otwórz gminę</button><button type="button" class="w-btn" data-koniec>Otwórz mapę</button><button type="button" class="w-link" data-scroll="w-mapa">Poznaj funkcje ${ic("arrow-down")}</button></div><p class="w-selected" role="status"></p></div>

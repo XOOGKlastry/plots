@@ -1,7 +1,7 @@
 {
   "id":"/plots/mapapolski/",
-  "name":"mapapolski.com: mapa i dane gmin",
-  "short_name":"mapapolski",
+  "name":"Polski Atlas – mapa i dane gmin",
+  "short_name":"Polski Atlas",
   "description":"Mapa Polski: gminy, działki, statystyki, ciekawostki i rekordy.",
   "lang":"pl",
   "start_url":"./mapapolski/?app=1",

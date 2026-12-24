@@ -150,7 +150,7 @@ def page(g):
     return f"""<!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="light"/>
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"/><link rel="canonical" href="{URL}g/{k}.html"/>
-<meta property="og:type" content="website"/><meta property="og:locale" content="pl_PL"/><meta property="og:site_name" content="mapapolski.com"/><meta property="og:title" content="{e(n)}: dane, mapa i ciekawostki"/><meta property="og:description" content="{e(desc)}"/><meta property="og:url" content="{URL}g/{k}.html"/>
+<meta property="og:type" content="website"/><meta property="og:locale" content="pl_PL"/><meta property="og:site_name" content="Polski Atlas"/><meta property="og:title" content="{e(n)}: dane, mapa i ciekawostki"/><meta property="og:description" content="{e(desc)}"/><meta property="og:url" content="{URL}g/{k}.html"/>
 {f'<meta property="og:image" content="{e(ph["t"])}"/><meta name="twitter:card" content="summary_large_image"/>' if ph else '<meta name="twitter:card" content="summary"/>'}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="g.css"/></head><body><main>
@@ -161,7 +161,7 @@ def page(g):
 {f'<section aria-labelledby="h-o"><h2 id="h-o">O gminie</h2><p>{e(intro)}</p><p class="src">Źródło: <a href="{e(wk.get("url"))}">Wikipedia</a>, licencja CC BY-SA 4.0.</p></section>' if intro else ''}
 {f'<section aria-labelledby="h-c"><h2 id="h-c">Ciekawostki</h2>{f_html}</section>' if f_html else ''}
 {f'<section aria-labelledby="h-s"><h2 id="h-s">Sąsiednie gminy</h2><ul class="nb">{nb_html}</ul></section>' if nb_html else ''}
-<footer><a href="../">mapapolski.com</a> · <a href="index.html">Wszystkie gminy</a> · <a href="../dostepnosc.html">Deklaracja dostępności</a></footer>
+<footer><a href="../">polskiatlas.pl</a> · <a href="index.html">Wszystkie gminy</a> · <a href="../dostepnosc.html">Deklaracja dostępności</a></footer>
 </main></body></html>
 """
 
@@ -186,8 +186,8 @@ open(os.path.join(ROOT, "g", "index.html"), "w", encoding="utf-8", newline="\n")
 <html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="light"/>
 <title>Gminy w Polsce: dane, mapy i ciekawostki wszystkich {len(gminy)} gmin</title><meta name="description" content="Spis wszystkich {len(gminy)} gmin w Polsce według województw i powiatów: liczba mieszkańców, mapa, prezentacja i ciekawostki."/>
 <link rel="canonical" href="{URL}g/"/><link rel="icon" href="../icons/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="g.css"/><style>h3{{font-size:16px;margin:14px 0 2px}} section p{{margin:0 0 6px;font-size:15px}}</style></head><body><main>
-<nav class="bc"><a href="../">mapapolski.com</a></nav><h1>Gminy w Polsce</h1><p class="typ">{len(gminy)} gmin według województw i powiatów</p>{body}
-<footer><a href="../">mapapolski.com</a> · <a href="../dostepnosc.html">Deklaracja dostępności</a></footer></main></body></html>
+<nav class="bc"><a href="../">polskiatlas.pl</a></nav><h1>Gminy w Polsce</h1><p class="typ">{len(gminy)} gmin według województw i powiatów</p>{body}
+<footer><a href="../">polskiatlas.pl</a> · <a href="../dostepnosc.html">Deklaracja dostępności</a></footer></main></body></html>
 """)
 urls = [URL, URL + "g/", URL + "dostepnosc.html"] + [f"{URL}g/{g['k']}.html" for g in gminy]
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")

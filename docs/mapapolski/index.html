@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
-<title>mapapolski.com</title>
-<script src="przejscie.js?v=2"></script>
+<title>Polski Atlas – mapa Polski, historia i dane gmin</title>
+<script src="przejscie.js?v=3"></script>
 <script>
 // Wstęp: tylko przy pierwszym wejściu na stronę główną (odnośnik do gminy albo opowieści otwiera się od razu); ?wstep=1 pokazuje go ponownie
 (() => { try {
@@ -21,7 +21,7 @@
 <link rel="alternate icon" href="ikona.png" type="image/png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="ikona-192.png">
-<meta name="apple-mobile-web-app-title" content="mapapolski">
+<meta name="apple-mobile-web-app-title" content="Polski Atlas">
 <link rel="stylesheet" href="../micro.css">
 <link rel="stylesheet" href="wstep.css?v=4">
 <style>
@@ -29,7 +29,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:var(--ui);color:var(--ink);background:#fff;height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template:auto minmax(0,1fr)/auto minmax(0,1fr)}
-/* logotyp 320x48 (wariant 02 z paczki „nadruk”); znak zawsze występuje z napisem mapapolski.com */
+/* logotyp 320x48 (wariant 02 z paczki „nadruk”); znak zawsze występuje z napisem polskiatlas.pl */
 .top{display:flex;align-items:center;padding:8px 28px 8px max(20px,env(safe-area-inset-left))}
 .logo{--h:42px;flex:none;display:block;border-radius:8px}
 .logo img{display:block;height:var(--h);width:auto}
@@ -92,10 +92,10 @@ html:not(.bez-ruchu) #inst{animation:inst .35s cubic-bezier(.2,1.1,.4,1)}@keyfra
 </style>
 </head>
 <body>
-<header class="top"><a class="logo" href="./" aria-label="mapapolski.com, strona główna"><img src="logo.svg" alt="mapapolski.com" width="320" height="48"></a></header>
+<header class="top"><a class="logo" href="./" aria-label="polskiatlas.pl, strona główna"><img src="logo.svg?v=2" alt="polskiatlas.pl" width="320" height="48"></a></header>
 <nav aria-label="Zakładki"><button type="button" data-t="mapa" aria-pressed="true"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#map-trifold"/></svg>Mapa</button><button type="button" data-t="profil" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#buildings"/></svg>Profil</button><button type="button" data-t="statystyki" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#poland"/></svg>Polska</button><button type="button" data-t="dashboard" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#chart-bar"/></svg>Wykresy</button><button type="button" data-t="opowiesci" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#book-open"/></svg>Opowieści</button><button type="button" class="jak" aria-label="Jak to działa" title="Jak to działa">?</button><a class="gra" href="../../Miasta-pl/" data-przejscie="#7DB36B" aria-label="Zagraj w PolskoZnawcę, grę o geografii Polski"><img src="kulka.svg" alt="" width="34" height="34"><span class="dl">Zagraj w PolskoZnawcę</span><span class="kr">Gra</span></a></nav>
-<iframe title="mapapolski.com" allow="geolocation; clipboard-write; fullscreen"></iframe>
-<div id="inst" role="region" aria-label="Instalacja aplikacji" hidden><img src="ikona-192.png" alt="" width="44" height="44"><p><b>Zainstaluj mapapolski</b>Ikona na ekranie</p><button type="button" id="instOk">Zainstaluj</button><button type="button" id="instNie" aria-label="Zamknij">✕</button></div>
+<iframe title="polskiatlas.pl" allow="geolocation; clipboard-write; fullscreen"></iframe>
+<div id="inst" role="region" aria-label="Instalacja aplikacji" hidden><img src="ikona-192.png" alt="" width="44" height="44"><p><b>Zainstaluj Polski Atlas</b>Ikona na ekranie</p><button type="button" id="instOk">Zainstaluj</button><button type="button" id="instNie" aria-label="Zamknij">✕</button></div>
 <script>
 // Instalacja: przeglądarka zgłasza ją tylko głównemu oknu, a przycisk „Zainstaluj” jest też w ramce (Warstwy), dlatego stan trzyma portal
 const MPInstaluj = (() => {
@@ -150,8 +150,8 @@ document.querySelector(".logo").addEventListener("click", e => { if (e.ctrlKey |
 // logo w polu wyszukiwania; stuknięcie wraca do widoku całej Polski
 function logo(d) {
   const f = d.getElementById("search"); if (!f || d.getElementById("mpLogo")) return;
-  const b = d.createElement("button"); b.type = "button"; b.id = "mpLogo"; b.setAttribute("aria-label", "mapapolski.com, wróć na stronę główną");
-  const i = d.createElement("img"); i.src = new URL("logo.svg", location.href).href; i.alt = ""; b.append(i);
+  const b = d.createElement("button"); b.type = "button"; b.id = "mpLogo"; b.setAttribute("aria-label", "polskiatlas.pl, wróć na stronę główną");
+  const i = d.createElement("img"); i.src = new URL("logo.svg?v=2", location.href).href; i.alt = ""; b.append(i);
   b.addEventListener("click", () => { navigator.vibrate?.(8); odNowa(); });
   f.prepend(b);
 }
@@ -189,6 +189,6 @@ document.querySelector("nav").addEventListener("click", e => {
 });
 </script>
 <script src="../micro.js"></script>
-<script src="wstep.js?v=11" onerror="document.documentElement.classList.remove('ze-wstepem')"></script>
+<script src="wstep.js?v=12" onerror="document.documentElement.classList.remove('ze-wstepem')"></script>
 </body>
 </html>

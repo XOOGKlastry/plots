@@ -1,4 +1,4 @@
-/* Asystent mapapolski: lokalny katalog funkcji, żadnych wysyłanych zapytań do LLM. */
+/* Asystent Polskiego Atlasu: lokalny katalog funkcji, żadnych wysyłanych zapytań do LLM. */
 (() => {
  "use strict";
  const M=window.KamerdynerModel, R=window.AsystentRuch, app=window.PLOTS, $=s=>document.querySelector(s);
@@ -43,7 +43,7 @@
  const headerArt=art.replace(/asystent-(kolo|papier|czerwien|spinacz)/g,"asystent-header-$1").replace("mk-art","mk-art mk-header-art");
  el.innerHTML=`<button type="button" class="mk-ball" aria-label="Otwórz Asystenta mapy" aria-expanded="false" aria-controls="mkPanel">${art}<span class="mk-hint">Jak mogę Ci pomóc? Przeciągnij, aby mnie schować.</span></button>
  <section id="mkPanel" class="mk-panel" aria-label="Jak mogę Ci pomóc?" hidden>
-  <header>${headerArt}<div><strong>Asystent mapy</strong><small>Twój przewodnik po mapapolski.com</small></div><button type="button" data-mk-close aria-label="Zamknij rozmowę">×</button></header>
+  <header>${headerArt}<div><strong>Asystent mapy</strong><small>Twój przewodnik po Polskim Atlasie</small></div><button type="button" data-mk-close aria-label="Zamknij rozmowę">×</button></header>
   <div class="mk-context" hidden><span></span><button type="button" data-mk-reset>Od nowa</button></div><div class="mk-content"><div class="mk-question" hidden></div><div class="mk-greeting"><b>Jak mogę Ci pomóc?</b><p>Znajdę warstwę, rozdział opowieści, porównam gminy lub sprawdzę liczbę i jej źródło. Pytaj po swojemu!</p></div>
   <div class="mk-samples"><small>SPRÓBUJ ZAPYTAĆ</small><div class="mk-examples"></div></div>
   <div class="mk-result" role="status" aria-live="polite"></div></div>
