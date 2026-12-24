@@ -85,3 +85,48 @@ html.bez-ruchu #wstep,html.bez-ruchu #wstep *{transition:none!important}html.bez
 /* Ustawienie ruchu portalu obowiązuje również wtedy, gdy system nie zgłasza reduce. */
 #wstep:not(.w-ruch) .w-scena img{transition:none!important;transform:none!important}
 #wstep .w-selected:empty{display:none}
+
+/* Karty gmin: małe, uczciwie opisane demo zasad, bez ingerencji w konto gracza. */
+#wstep .w-karty{max-width:1560px;margin:auto;padding:clamp(36px,6vw,80px) var(--bok);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(30px,5vw,70px);align-items:start}
+#wstep .w-karty-copy>p{margin:14px 0 18px}
+#wstep .w-rzad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;list-style:none;padding:0;margin:20px 0}
+#wstep .w-rzad li{min-width:0;text-align:center;padding:12px 3px;border:1px solid #d5dad6;border-radius:9px;background:#f6f7f4;color:#34443c}
+#wstep .w-rzad li[data-rz="1"]{background:#edf1f3;border-color:#cdd8df}
+#wstep .w-rzad li[data-rz="2"]{background:#fff1ce;border-color:#e8c86b}
+#wstep .w-rzad li[data-rz="3"]{background:#e5f3f5;border-color:#98c8d2}
+#wstep .w-rzad li[data-rz="4"]{background:#f3e8f4;border-color:#caaacc}
+#wstep .w-rzad span,#wstep .w-rzad small{display:block;font-size:clamp(10px,1vw,12px);overflow-wrap:anywhere}
+#wstep .w-rzad b{display:block;font-size:24px;line-height:1.3}
+#wstep .w-karty-small{font-size:14px;color:#51655b}
+#wstep .w-ovr{border:1px solid #d5e0d0;border-radius:16px;padding:clamp(14px,3vw,26px);background:#f8faf6}
+#wstep .w-ovr-top{display:flex;align-items:flex-start;gap:12px}
+#wstep .w-ovr-top>div{flex:1;min-width:0}
+#wstep .w-ovr-top h3{margin:0 0 5px;font-size:23px;letter-spacing:-.02em;color:#233b2b}
+#wstep .w-ovr-top p{font-size:15px}
+#wstep .w-ovr-kulka{flex:none;width:52px;height:52px;transform-origin:50% 80%}
+#wstep .w-ovr-switch{display:flex;gap:4px;padding:4px;margin:16px 0 12px;border-radius:10px;background:#e5ede0}
+#wstep .w-ovr-switch button{flex:1;border:0;border-radius:7px;min-height:44px;background:none;font-weight:650;font-size:15px;color:#233c2c}
+#wstep .w-ovr-switch button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 5px #15261b16}
+#wstep .w-ovr-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+#wstep .w-ovr-list li{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(36px,20%) 40px;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #e2e8de;font-size:13px;font-variant-numeric:tabular-nums}
+#wstep .w-ovr-kier{color:#2e6848;text-align:center;font-size:15px}
+#wstep .w-ovr-list i{height:6px;background:#dee7dc;border-radius:6px;overflow:hidden}
+#wstep .w-ovr-list em{display:block;height:100%;width:calc(var(--waga)*100%);background:#548253;transform-origin:left}
+#wstep.w-ruch .w-ovr-list em{animation:w-waga .46s cubic-bezier(.22,.7,.25,1) both}
+@keyframes w-waga{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#wstep .w-ovr-list strong{text-align:right}
+#wstep .w-ovr-note{font-size:12px;line-height:1.45;margin:12px 0;color:#526357}
+#wstep .w-ovr-demo{display:grid;grid-template-columns:108px minmax(0,1fr);align-items:center;gap:14px;margin-top:18px;padding:14px;border:1px solid #d6e0d2;border-radius:12px;background:#fff}
+#wstep .w-ovr-demo>div:first-child{min-width:0}
+#wstep .w-ovr-demo small{font-size:11px;color:#526357}
+#wstep .w-ovr-demo b{display:flex;align-items:baseline;gap:5px;font-size:36px;font-variant-numeric:tabular-nums;line-height:1.15;letter-spacing:-.045em}
+#wstep .w-ovr-demo b em{font-size:18px;font-style:normal;color:#357443}
+#wstep .w-ovr-demo p{font-size:12px}
+#wstep .w-ovr-demo button{margin-top:7px;min-height:44px;border:0;border-radius:8px;padding:7px 12px;background:#306078;color:white;font-size:13px;font-weight:650;text-align:left}
+#wstep .w-ovr-demo.ulepszona{border-color:#85b67b;background:#f0f8ec}
+#wstep.w-ruch .w-ovr-demo.ulepszona b{animation:w-ovr-podskok .5s ease-out}
+#wstep.w-ruch .w-ovr:has(.ulepszona) .w-ovr-kulka{animation:w-ovr-podskok .65s cubic-bezier(.2,.8,.25,1)}
+@keyframes w-ovr-podskok{0%,100%{transform:none}40%{transform:translateY(-5px) scale(1.07)}}
+@media(max-width:900px){#wstep .w-karty{grid-template-columns:minmax(0,1fr);max-width:600px;gap:24px}#wstep .w-ovr-demo{grid-template-columns:80px minmax(0,1fr);gap:10px;padding:10px}#wstep .w-ovr-demo b{font-size:30px}}
+@media(prefers-reduced-motion:reduce){#wstep :is(.w-ovr-kulka,.w-ovr-list em,.w-ovr-demo b){animation:none!important}}
+html.bez-ruchu #wstep :is(.w-ovr-kulka,.w-ovr-list em,.w-ovr-demo b){animation:none!important}

@@ -18,6 +18,40 @@ window.MPWstep = (() => {
     { id:"asystent", k:"Asystent", t:"Zapytaj zwykłym zdaniem", p:"„Ile osób mieszka w Tychach?” Asystent znajdzie dane, źródło i wykres.", a:"Asystent odpowiada, że w Tychach mieszka 120 081 osób", action:"kamerdyner", pyt:"Ile osób mieszka w Tychach?", cta:"Zapytaj o to" }
   ];
   const GRY = [["gdzie","Gdzie to jest?"],["herb","Jaki to herb?"],["tablice","Tablice"],["wiecej","Więcej czy mniej?"]];
+  // Reguły zgodne z KartyModel z PolskoZnawcy, edycja 2026.
+  // Wagi są względnym znaczeniem ocen statystycznych, nie liczbą punktów za działanie.
+  const OVR = {
+    miasto:[["PIT na mieszkańca","↑",2],["Bezrobocie","↓",2],["Firmy na 1000 os.","↑",1.5],["Saldo migracji","↑",1.5],["Ludność","↑",1],["Gęstość zaludnienia","↑",1],["Mieszkanie na osobę","↑",1],["Obciążenie demograficzne","↓",1]],
+    wies:[["Lesistość","↑",2],["Saldo migracji","↑",1.5],["Przyrost naturalny","↑",1.5],["Drogi twarde","↑",1],["Szkoły podstawowe","↑",1],["Bezrobocie","↓",1],["Obciążenie demograficzne","↓",1],["Ludność","↓",1],["Gęstość zaludnienia","↓",1]]
+  };
+  const RZADKOSC=[["Zwykła",3],["Srebrna",4],["Złota",5],["Diamentowa",6],["Legendarna",7]];
+  const wagi = gr => OVR[gr].map(([n,k,w])=>`<li><span>${n}</span><b class="w-ovr-kier" aria-label="${k==="↑"?"więcej daje wyższą ocenę":"mniej daje wyższą ocenę"}">${k}</b><i aria-hidden="true"><em style="--waga:${w/2}"></em></i><strong>×${String(w).replace(".",",")}</strong></li>`).join("");
+  function karty(){
+    return `<section class="w-karty" aria-labelledby="w-karty-h">
+      <div class="w-karty-copy"><h2 id="w-karty-h">Zbieraj karty gmin</h2><p>Herby i pytania o gminy dają fragmenty. Rozpoznanie konturu odblokowuje całą kartę od razu. 25 żetonów to paczka kart.</p>
+      <ul class="w-rzad" aria-label="Fragmenty do odblokowania karty">${RZADKOSC.map(([n,v],i)=>`<li data-rz="${i}"><span>${n}</span><b>${v}</b><small>fragm.</small></li>`).join("")}</ul>
+      <p class="w-karty-small">Rzadkość wynika z rekordów gminy, nie z OVR. Legenda zajmuje 1. miejsce w Polsce, diament 2–3. Złoto oznacza 1., srebro 2–3. miejsce w województwie.</p>
+      <a class="w-action" href="../../Miasta-pl/karty.html" data-przejscie="#7DB36B">Zobacz album kart${ic("arrow-right")}</a></div>
+      <div class="w-ovr">
+        <div class="w-ovr-top"><div><h3>Co oznacza OVR?</h3><p>Oceny wskaźników tworzą średnią ważoną. Jej pozycja w grupie daje OVR 40–94. Liczymy osobno miasta (także miejsko-wiejskie) i wsie.</p></div><img class="w-ovr-kulka" src="kulka.svg" alt="" width="58" height="58"></div>
+        <div class="w-ovr-switch" aria-label="Grupa gmin"><button type="button" data-ovr-grupa="miasto" aria-pressed="true">Miasta</button><button type="button" data-ovr-grupa="wies" aria-pressed="false">Wsie</button></div>
+        <ul class="w-ovr-list" aria-label="Wagi wskaźników w OVR">${wagi("miasto")}</ul>
+        <p class="w-ovr-note">↑ wyższa wartość daje lepszą ocenę, ↓ niższa. Waga ×2 wpływa dwukrotnie mocniej niż ×1. PIT/os. to dochód gminy z PIT, nie wynagrodzenie. W edycji 2026 zadłużenie jest wstrzymane; wskaźnik wymaga danych dla 80% grupy, a karta potrzebuje co najmniej 75% pokrycia wagami.</p>
+        <div class="w-ovr-demo"><div><small>Przykład premii</small><b><span data-ovr-liczba>70</span><em data-ovr-plus hidden>+5</em></b></div><div><p>+1 za każde 10 trafień konturu (maks. +4) i +1 za zebranie całego powiatu (nie dotyczy miast na prawach powiatu). +5 daje hologram; limit 99.</p><button type="button" data-ovr-premia aria-pressed="false">Pokaż ulepszenie</button></div></div>
+      </div>
+    </section>`;
+  }
+  function zmienOVR(gr){
+    if(!OVR[gr]||!box)return;
+    for(const b of box.querySelectorAll("[data-ovr-grupa]"))b.setAttribute("aria-pressed",String(b.dataset.ovrGrupa===gr));
+    const l=$(".w-ovr-list");if(l)l.innerHTML=wagi(gr);
+  }
+  function premiaOVR(b){
+    const on=b.getAttribute("aria-pressed")!=="true",demo=$(".w-ovr-demo"),liczba=$("[data-ovr-liczba]"),plus=$("[data-ovr-plus]");
+    if(!demo||!liczba||!plus)return;
+    b.setAttribute("aria-pressed",String(on));b.textContent=on?"Cofnij przykład":"Pokaż ulepszenie";
+    demo.classList.toggle("ulepszona",on);liczba.textContent=on?"75":"70";plus.hidden=!on;
+  }
   const WOJ = {"02":"dolnośląskie","04":"kujawsko-pomorskie","06":"lubelskie","08":"lubuskie",10:"łódzkie",12:"małopolskie",14:"mazowieckie",16:"opolskie",18:"podkarpackie",20:"podlaskie",22:"pomorskie",24:"śląskie",26:"świętokrzyskie",28:"warmińsko-mazurskie",30:"wielkopolskie",32:"zachodniopomorskie"};
   let box = null, punkty = [], wybr = null, klatka = 0, scrollFrame = 0, t0 = 0, bylo = null, inertStates = [], naKropce = null, aktywny = -1;
   const $ = q => box?.querySelector(q);
@@ -139,10 +173,10 @@ window.MPWstep = (() => {
       <canvas role="img" aria-label="Mapa Polski z kropek, każda kropka to jedna gmina. To samo zrobisz, wpisując nazwę gminy w polu wyszukiwania."></canvas></section>
     <div class="w-uklad"><div class="w-chapters">${KROKI.map(chapter).join("")}</div><div class="w-scena" aria-hidden="true"><div>${KROKI.map(k=>zrzut(k)).join("")}</div><p class="w-zrodlo"></p></div></div>
     <section class="w-gra"><div><h2>PolskoZnawca</h2><p>Sprawdź, ile wiesz o Polsce. Miasta, herby, rzeki i tablice rejestracyjne.</p><a class="w-btn" href="../../Miasta-pl/" data-przejscie="#7DB36B">Zagraj</a></div><ul>${GRY.map(g=>`<li><img src="wstep/gra-${g[0]}.webp?v=1" loading="lazy" decoding="async" alt="Pytanie z gry: ${g[1]}" width="480" height="886"></li>`).join("")}</ul></section>
-    <footer class="w-footer"><button type="button" class="w-btn" data-koniec>Otwórz mapę</button></footer></main>`;
+    ${karty()}<footer class="w-footer"><button type="button" class="w-btn" data-koniec>Otwórz mapę</button></footer></main>`;
     document.body.append(box);if(ruch())box.classList.add("w-ruch");reszta(true);html.classList.remove("ze-wstepem");
     const current=box;
-    box.addEventListener("click",e=>{const action=e.target.closest("[data-idz]"),scroll=e.target.closest("[data-scroll]"),dot=e.target.closest("[data-teryt]");if(action)void IDZ[action.dataset.idz]?.(action);else if(scroll)scrollToChapter("#"+scroll.dataset.scroll);else if(dot)wybierz(punkty.find(p=>p[3]===dot.dataset.teryt));else if(e.target.closest("[data-koniec]"))zamknij();else if(e.target.closest("a[data-przejscie]"))pamietaj();});
+    box.addEventListener("click",e=>{const grupa=e.target.closest("[data-ovr-grupa]"),premia=e.target.closest("[data-ovr-premia]");if(grupa){zmienOVR(grupa.dataset.ovrGrupa);return;}if(premia){premiaOVR(premia);return;}const action=e.target.closest("[data-idz]"),scroll=e.target.closest("[data-scroll]"),dot=e.target.closest("[data-teryt]");if(action)void IDZ[action.dataset.idz]?.(action);else if(scroll)scrollToChapter("#"+scroll.dataset.scroll);else if(dot)wybierz(punkty.find(p=>p[3]===dot.dataset.teryt));else if(e.target.closest("[data-koniec]"))zamknij();else if(e.target.closest("a[data-przejscie]"))pamietaj();});
     $("canvas").addEventListener("click",wskaz);$("canvas").addEventListener("pointermove",najedz);$("canvas").addEventListener("pointerleave",()=>{naKropce=null;odswiez();});
     const pole=$(".w-pole");if(pole){pole.addEventListener("input",()=>lista(pole.value));pole.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const w=szukaj(pole.value)[0];if(w){wybierz(w);$(".w-open-place").focus();}}else if(e.key==="ArrowDown"){const b=$(".w-lista button");if(b){e.preventDefault();b.focus();}}});}
     aktywny=-1;for(const n of ["pointerover","focusin"])box.addEventListener(n,e=>{if(n==="pointerover"&&e.pointerType!=="mouse")return;const s=e.target.closest(".w-chapter");if(s)pokazZrzut(+s.dataset.i);});
