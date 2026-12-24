@@ -166,7 +166,7 @@ test("spójna typografia opowieści: krój Barlow Semi Condensed na etykietach i
  const main=read("opowiesci.js"),sym=read("opowiesci-symulacje.js"),pts=read("opowiesci-punkty.js"),clock=read("opowiesci-czas.js");
  for(const [src,id] of [[main,"op-ct"],[main,"op-rec-t"],[main,"op-v-t"],[sym,"op-s-t"]]){
   const fragment=src.slice(src.indexOf('id: "'+id+'"'),src.indexOf('id: "'+id+'"')+350);
-  assert.match(fragment,/"text-font": \["Barlow Semi Condensed SemiBold"\]/,id);
+  assert.match(fragment,/"text-font": \["Barlow Semi Condensed Medium"\]/,id);
  }
  assert.match(main,/\.op-tip\{[^}]*"Barlow Semi Condensed"/);
  assert.match(main,/\.op-card \.op-foto svg text\{font-family:"Barlow Semi Condensed"/);

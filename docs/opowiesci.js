@@ -356,6 +356,20 @@ body.no-anim .op-r i u{transition:none}`;
 
   /* ---------- mapa ---------- */
   const POLAND = [[14.1, 49.0], [24.15, 54.85]];
+  // Barlow Medium, bez „naklejki”: etykiety są kartograficzne, kolor opowieści zostaje na obiekcie.
+  const aerialLabelBase = v => typeof v === "string" && /^(?:orto(?:$|:)|waw:)/.test(v);
+  function storyLabelPaint(aerial = false) {
+    return {
+      "text-color": aerial ? "#fffdf7" : ["case", ["has", "big"], "#25343a", ["coalesce", ["get", "c"], "#25343a"]],
+      "text-halo-color": aerial ? "#17242a" : "#fffdf7",
+      "text-halo-width": aerial ? 1.35 : 1.15,
+      "text-halo-blur": aerial ? .35 : .22
+    };
+  }
+  function storyLabelTone(aerial) {
+    if (!map.getLayer("op-v-t")) return;
+    for (const [k,v] of Object.entries(storyLabelPaint(aerial))) map.setPaintProperty("op-v-t", k, v);
+  }
   let podklad = null, tip = null;
   /* Telefon: wysokość karty liczy dopasuj(), punkty mieszczą się nad nią. Uchwyt i przycisk mapy zmieniają jej rozmiar. */
   const kartaH = () => { const c = ui?.card, w = c?.dataset.w; return w === "mini" ? c.offsetHeight : ui?.h || Math.round(innerHeight * .5); };
@@ -377,8 +391,8 @@ body.no-anim .op-r i u{transition:none}`;
     if (st.zab) liniaZaborow();
     if (st.cities) { if (!map.getSource("op-c")) map.addSource("op-c", { type: "geojson", data: { type: "FeatureCollection", features: Z.cities.map(k => ({ type: "Feature", properties: { n: Z.names.get(k) || k }, geometry: { type: "Point", coordinates: Z.ctr[k] } })) } });
       if (!map.getLayer("op-c")) map.addLayer({ id: "op-c", type: "circle", source: "op-c", paint: { "circle-radius": 3.5, "circle-color": "#1c1c1e", "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
-      if (!map.getLayer("op-ct")) map.addLayer({ id: "op-ct", type: "symbol", source: "op-c", layout: { "text-field": ["get", "n"], "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": 11, "text-offset": [0, .8], "text-anchor": "top", "text-padding": 3 },
-        paint: { "text-color": "#1c1c1e", "text-halo-color": "#fff", "text-halo-width": 1.6 } }); }
+      if (!map.getLayer("op-ct")) map.addLayer({ id: "op-ct", type: "symbol", source: "op-c", layout: { "text-field": ["get", "n"], "text-font": ["Barlow Semi Condensed Medium"], "text-size": 12, "text-offset": [0, .8], "text-anchor": "top", "text-padding": 3 },
+        paint: { "text-color": "#25343a", "text-halo-color": "#fffdf7", "text-halo-width": 1.15, "text-halo-blur": .22 } }); }
     // rekordy: obiekty z danych (linie, wyspy, punkty, gminy) w kolorze opowieści
     if (st.kind !== "groups") { const col = st.color;
       if (!map.getSource("op-rec")) map.addSource("op-rec", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
@@ -386,8 +400,8 @@ body.no-anim .op-r i u{transition:none}`;
       if (!map.getLayer("op-rec-h")) map.addLayer({ id: "op-rec-h", type: "line", source: "op-rec", filter: ["!=", ["geometry-type"], "Point"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#fff", "line-width": 7, "line-opacity": .9 } });
       if (!map.getLayer("op-rec-l")) map.addLayer({ id: "op-rec-l", type: "line", source: "op-rec", filter: ["!=", ["geometry-type"], "Point"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": col, "line-width": 3.5 } });
       if (!map.getLayer("op-rec-p")) map.addLayer({ id: "op-rec-p", type: "circle", source: "op-rec", filter: ["==", ["geometry-type"], "Point"], paint: { "circle-color": col, "circle-radius": ["case", ["==", ["get", "_i"], 0], 9, 5.5], "circle-stroke-color": "#fff", "circle-stroke-width": 2.5 } });
-      if (!map.getLayer("op-rec-t")) map.addLayer({ id: "op-rec-t", type: "symbol", source: "op-rec", layout: { "text-field": ["get", "_l"], "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": 13, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 10, "symbol-placement": "point" },
-        paint: { "text-color": col, "text-halo-color": "#fff", "text-halo-width": 2.2 } }); }
+      if (!map.getLayer("op-rec-t")) map.addLayer({ id: "op-rec-t", type: "symbol", source: "op-rec", layout: { "text-field": ["get", "_l"], "text-font": ["Barlow Semi Condensed Medium"], "text-size": 13, "text-line-height": 1.15, "text-letter-spacing": .012, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 10, "symbol-placement": "point" },
+        paint: { "text-color": col, "text-halo-color": "#fffdf7", "text-halo-width": 1.15, "text-halo-blur": .22 } }); }
   }
   function unlayers() { lotyOff(); for (const id of ["op-rec-t", "op-rec-p", "op-rec-l", "op-rec-h", "op-rec-f", "op-ct", "op-c", "op-zab", "op-sel", "op-line", "op-fill", ...WIZ]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-rec", "op-c", "op-zab", "op-g", "op-v", "op-orto", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); }
   /* Kroki z opowiesci-nowe.js: wielokąty, linie, kropki i podpisy z kolorem w danych, pod nimi opcjonalnie ortofotomapa albo obszary państw z 1914 r. */
@@ -417,7 +431,7 @@ body.no-anim .op-r i u{transition:none}`;
   function lotyPokaz(v) {
     LOTY.i = LOTY.l.indexOf(v); LOTY.l.forEach((q, i) => { if (map.getLayer(lotId(q))) map.setPaintProperty(lotId(q), "raster-opacity", v !== "mapa" && i <= LOTY.i ? 1 : 0); });
     for (const b of ui?.pk.querySelectorAll("[data-op-v]") || []) b.setAttribute("aria-pressed", b.dataset.opV === v);
-    window.PLOTS_PODKLAD_ZNAK?.story(v === "orto" ? "orto" : null, {}); syncPodklady();
+    storyLabelTone(aerialLabelBase(v)); window.PLOTS_PODKLAD_ZNAK?.story(v === "orto" ? "orto" : null, {}); syncPodklady();
   }
   function lotyDalej() { clearTimeout(LOTY.t); LOTY.t = setTimeout(() => { if (!LOTY.l.length || !ui) return; if (!document.hidden && LOTY.l.every(v => map.isSourceLoaded(lotId(v)))) lotyPokaz(LOTY.l[(LOTY.i + 1) % LOTY.l.length]); lotyDalej(); }, 3600); }
   function lotyOn(step, p, on) {
@@ -441,8 +455,8 @@ body.no-anim .op-r i u{transition:none}`;
     map.addLayer({ id: "op-v-a", type: "circle", source: "op-v", filter: ["all", g("Point"), [">", ["get", "r"], 0], ["has", "l"]], paint: { "circle-color": ["get", "c"], "circle-opacity": 0, "circle-radius": 7 } }); // kręgi: punktu można dotknąć
     map.addLayer({ id: "op-v-k", type: "circle", source: "op-v", minzoom: 13, filter: ["all", g("Point"), ["==", ["get", "r"], 0], ["has", "big"], ["has", "l"]], paint: { "circle-opacity": 0, "circle-radius": 24, "circle-stroke-color": "#fff", "circle-stroke-width": 2.5, "circle-stroke-opacity": .95 } }); // z lotu ptaka: obiekt w kółku, podpis obok
     map.addLayer({ id: "op-v-p", type: "circle", source: "op-v", filter: ["all", g("Point"), [">", ["get", "r"], 0]], paint: { "circle-color": ["get", "c"], "circle-opacity": ["coalesce", ["get", "o"], 1], "circle-radius": z(app.isMobile() ? .72 : 1, 1.9), "circle-stroke-color": "#fff", "circle-stroke-width": ["case", [">", ["get", "r"], 3], 1, 0] } });
-    map.addLayer({ id: "op-v-t", type: "symbol", source: "op-v", filter: ["all", g("Point"), ["has", "l"]], layout: { "text-field": ["get", "l"], "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": ["case", ["has", "big"], 17, 12], "text-max-width": 8, "text-variable-anchor": ["top", "bottom", "left", "right", "center"], "text-radial-offset": ["interpolate", ["linear"], ["zoom"], 5, ["case", [">", ["get", "r"], 0], .8, 0], 9, ["case", [">", ["get", "r"], 0], ["max", .8, ["/", ["+", ["*", 1.9, ["get", "r"]], 3], 12]], 0], 12.5, ["case", [">", ["get", "r"], 0], ["max", .8, ["/", ["+", ["*", 1.9, ["get", "r"]], 3], 12]], 0], 13, ["case", [">", ["get", "r"], 0], ["max", .8, ["/", ["+", ["*", 1.9, ["get", "r"]], 3], 12]], ["case", ["has", "big"], 1.9, 0]]], "text-padding": 3, "text-allow-overlap": ["step", ["zoom"], false, 11, true] },
-      paint: { "text-color": ["get", "c"], "text-halo-color": "#fff", "text-halo-width": 2.4 } });
+    map.addLayer({ id: "op-v-t", type: "symbol", source: "op-v", filter: ["all", g("Point"), ["has", "l"]], layout: { "text-field": ["get", "l"], "text-font": ["Barlow Semi Condensed Medium"], "text-size": ["case", ["has", "big"], 16, 13], "text-max-width": 11, "text-line-height": 1.15, "text-letter-spacing": .012, "text-variable-anchor": ["top", "bottom", "left", "right", "center"], "text-radial-offset": ["interpolate", ["linear"], ["zoom"], 5, ["case", [">", ["get", "r"], 0], .8, 0], 9, ["case", [">", ["get", "r"], 0], ["max", .8, ["/", ["+", ["*", 1.9, ["get", "r"]], 3], 12]], 0], 12.5, ["case", [">", ["get", "r"], 0], ["max", .8, ["/", ["+", ["*", 1.9, ["get", "r"]], 3], 12]], 0], 13, ["case", [">", ["get", "r"], 0], ["max", .8, ["/", ["+", ["*", 1.9, ["get", "r"]], 3], 12]], ["case", ["has", "big"], 1.9, 0]]], "text-padding": 3, "text-allow-overlap": ["step", ["zoom"], false, 11, true] },
+      paint: storyLabelPaint(false) });
   }
   const SEQ = ["#f7feae", "#b7e6a5", "#7ccba2", "#46aea0", "#089099", "#00718b", "#045275"], DIV = ["#b35806", "#f1a340", "#fee0b6", "#f2f2f2", "#d8daeb", "#998ec3", "#542788"];
   function scheme(vals, div) {
@@ -680,6 +694,7 @@ body.no-anim .op-r i u{transition:none}`;
       const me = window.PLOTS_GMINY?.current?.(); if (d.fill && me) map.setFeatureState({ source: "op-g", id: me }, { sel: true }); }
     if (d.zab || d.zabFill) liniaZaborow();
     vis("op-fill", !!d.fill); vis("op-line", !!d.fill); vis("op-sel", !!d.fill); vis("op-orto", !!d.orto); const jestStara = stara(d.stara, d.staraBB);
+    storyLabelTone(!!d.orto || (jestStara && aerialLabelBase(d.stara)));
     // Znak źródła należy do faktycznie wybranego podkładu, nie do tekstu opowieści.
     if (p?.loty) lotyOn(step, p, on); else { lotyOff(); window.PLOTS_PODKLAD_ZNAK?.story(jestStara ? d.stara : d.orto ? "orto" : null, {bbox:d.staraBB || undefined,point:p?.at}); } vis("op-zf", !!d.zabFill); vis("op-zab", !!(d.zab || d.zabFill));
     if (wariant == null || d.lot || blNowe) { if (d.view) flyTo(d.view, 16); else flyTo(POLAND, 9); }
