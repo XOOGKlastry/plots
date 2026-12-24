@@ -68,14 +68,14 @@ html:not(.no-anim) .nm:not([hidden]){animation:nm .3s cubic-bezier(.2,1,.4,1)}@k
   /* „Linde to po niemiecku lipa”: znaczenie pokazujemy na słowach, które widać w obu nazwach */
   function opisSkad(i, q) {
     const w = O?.o?.[i], rod = SKAD.find(x => x[0] === q[7]), h = O?.w?.[i], wiki = (t, n) => `<a href="https://pl.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(n)}</a>`; if (!O) return "";
-    const sl = (O.s?.[i] || []).map(j => O.c[j]).map(([a, b]) => `${esc(a)} to po polsku ${esc(b)}`).join(", ");
-    const t = w ? esc(w[0]) : q[7] === "t" ? `${sl}.` : q[7] === "b" ? "Obie nazwy brzmią podobnie, więc jedna najpewniej powstała z drugiej." : q[7] === "i" ? "Polska nazwa nie przypomina niemieckiej ani brzmieniem, ani znaczeniem. Mogła wrócić z dawnych dokumentów albo powstać po wojnie." : "Z samych nazw nie da się tego rozstrzygnąć.";
+    const sl = (O.s?.[i] || []).map(j => O.c[j]).map(([a, b]) => `${esc(a)} to ${esc(b)}`).join(", ");
+    const t = w ? esc(w[0]) : q[7] === "t" ? `To samo znaczenie: ${sl}.` : q[7] === "b" ? "Obie nazwy brzmią podobnie, więc jedna najpewniej powstała z drugiej." : q[7] === "i" ? "Polska nazwa nie przypomina niemieckiej ani brzmieniem, ani znaczeniem. Mogła wrócić z dawnych dokumentów albo powstać po wojnie." : "Z samych nazw nie da się tego rozstrzygnąć.";
     const art = h === 1 ? q[2] : h; return `<div class="nm-sk"><b style="--c:${rod?.[2] || "#a7adb5"}"><i></i>${rod?.[1] || "Pochodzenie niepewne"}</b><p>${t}</p>${w?.[1] ? wiki(w[1], w[1].replace(/ \(.*/, "")) : ""}${art ? wiki(art, "Wikipedia: " + q[2]) : ""}</div>`;
   }
   function karta(i) {
     kto = i; const e = $(".nm-k"), q = i == null ? null : D.p[i]; e.hidden = !q; if (map.getLayer(W + "-s")) map.setFilter(W + "-s", ["==", ["get", "i"], i ?? -1]);
     if (q) e.innerHTML = `<dl>${POLA.map(([p, , c, l]) => { const v = p === "d" ? q[3] : p === "w" ? q[6] : q[2]; return v ? `<dt>${l}</dt><dd style="--c:${c}">${esc(v)}</dd>` : ""; }).join("")}</dl>${pole === "w" && !q[6] ? "<p>Nie znamy nazwy, której używano tu w pierwszych miesiącach.</p>" : gm(q) ? `<p>${esc(gm(q))}</p>` : ""}${opisSkad(i, q)}<section class="nm-ops" hidden></section>`;
-    const OM = window.OpowiesciMiejsca; if (q && OM) Promise.all([q[7] === "o" ? OM.krok("zachod", "Kętrzyn od") : null, OM.punkt(q[0], q[1], q[4] < 2 ? 5 : 2.5)]).then(([o, L]) => { if (kto !== i) return; if (o) L = [o, ...L.filter(x => x.id !== o.id)]; L = L.filter(x => !(wroc && x.id === wroc.story && x.krok === wroc.idx)); OM.wstaw(e.querySelector(".nm-ops"), L, "To miejsce w opowieściach", 2); wys(); }).catch(() => {});
+    const OM = window.OpowiesciMiejsca; if (q && OM) Promise.all([q[7] === "o" ? OM.krok("zachod", "Kętrzyn od") : null, OM.punkt(q[0], q[1], q[4] < 2 ? 5 : 2.5)]).then(([o, L]) => { if (kto !== i) return; if (o) L = [o, ...L.filter(x => x.id !== o.id)]; L = L.filter(x => !(wroc && x.id === wroc.story && x.krok === wroc.idx)); OM.wstaw(e.querySelector(".nm-ops"), L, "W opowieściach", 2); wys(); }).catch(() => {});
     wys(); e.scrollIntoView?.({ block: "nearest" });
   }
   function lec(i, z) { const q = D.p[i]; if (skad && tylko && q[7] !== tylko) pokazSkad(true); karta(i); map.fitBounds([[q[0], q[1]], [q[0], q[1]]], { padding: margines(), maxZoom: z || Math.max(map.getZoom(), q[4] < 2 ? 9 : 10.5), duration: 1500 }); }
@@ -114,7 +114,7 @@ html:not(.no-anim) .nm:not([hidden]){animation:nm .3s cubic-bezier(.2,1,.4,1)}@k
     kto = null; $(".nm-k").hidden = true; wys(); calosc(900);
     try { D = await window.ExtraLayers.data(ID); if (!S) S = { k: D.p.map(q => [q[2], q[3], q[6]].filter(Boolean).map(goly)), gm: new Map() }; } catch { return; }
     if (!on) return; pokazSkad(!!o.skad); wybierz(o.pole || pole); podklad();
-    if (!O) fetch("data/opowiesci/nazwy_skad.json?v=1").then(r => r.ok ? r.json() : null).then(x => { O = x; if (on && kto != null) karta(kto); }).catch(() => {});
+    if (!O) fetch("data/opowiesci/nazwy_skad.json?v=2").then(r => r.ok ? r.json() : null).then(x => { O = x; if (on && kto != null) karta(kto); }).catch(() => {});
     window.PLOTS_GMINY?.all?.().then(L => { S.gm = new Map(L.map(g => [g.k, g.n])); }).catch(() => {});
     window.Track?.("nazwy");
   }

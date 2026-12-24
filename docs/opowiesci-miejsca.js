@@ -41,7 +41,7 @@ window.OpowiesciMiejsca = (() => {
   async function krok(id, tytul) { const s = (await katalog()).find(x => x.id === id), i = s ? s.steps.findIndex(k => k.title.startsWith(tytul)) : -1; return i < 0 ? null : wpis(s, i, 99); }
   const guzik = q => `<button type="button" class="om-o" data-open-opowiesci="${esc(q.id)}" data-krok="${q.krok}"><img src="img/opowiesci/${esc(q.id)}.webp?v=1" alt="" width="136" height="92" loading="lazy" decoding="async"><span><b>${esc(q.tytul)}</b><small>${esc(q.opowiesc === q.tytul ? "Opowieść" : q.opowiesc)}</small></span>${window.Icons?.svg("caret-right") || ""}</button>`;
   function wstaw(el, L, tyt, ile = 3) {
-    if (!el?.isConnected) return; if (!L.length) { el.innerHTML = ""; el.hidden = true; return; } el.hidden = false; el.className = "om";
+    if (!el?.isConnected) return; if (!L.length) { el.innerHTML = ""; el.hidden = true; return; } el.hidden = false; el.classList.add("om");
     el.innerHTML = `<h3>${esc(tyt)}</h3>${L.slice(0, ile).map(guzik).join("")}${L.length > ile ? `<button type="button" class="om-w">Pokaż wszystkie (${L.length})</button>` : ""}`;
     el.querySelectorAll("img").forEach(i => i.addEventListener("error", () => i.remove(), { once: true }));
     el.querySelector(".om-w")?.addEventListener("click", () => wstaw(el, L, tyt, 99));
