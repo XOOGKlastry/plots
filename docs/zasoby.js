@@ -227,7 +227,8 @@
     const key = L.breaks ? `<div class="zas-classes">${L.pal.map((c, i) => `<span><i style="background:${c}"></i>${i === 0 ? "poniżej " + nf(L.breaks[0], L.breaks[0] % 1 ? 2 : 0) : i === L.breaks.length ? nf(L.breaks[i - 1], L.breaks[i - 1] % 1 ? 2 : 0) + " i więcej" : nf(L.breaks[i - 1], L.breaks[i - 1] % 1 ? 2 : 0) + "–" + nf(L.breaks[i], L.breaks[i] % 1 ? 2 : 0)}</span>`).join("")}</div><p class="zas-norms">${esc(L.name)}, ${esc(L.unit)}. ${L.norms.map(([v, t]) => `${nf(v, v % 1 ? 1 : 0)} ${esc(t)}`).join(" · ")}</p>`
       : `<div class="zas-ramp" style="background:linear-gradient(90deg,${L.pal.join(",")})"></div><div class="zas-ticks" data-zas-ticks><span></span><span></span><span></span></div>`;
     const stat = STAT[L.id] ? `<button type="button" class="zas-pl" data-zas-stat="${esc(STAT[L.id])}">${svg("map-trifold")}Porównaj gminy na mapie Polski</button>` : "";
-    return seg + scale + key + `<p class="zas-read" data-zas-read>…</p>` + iso + stat;
+    const src = g.box === "airLayers" ? "Źródło: GIOŚ, roczna ocena jakości powietrza 2025, model stężeń (siatka ok. 1,5 km)." : `Źródło: ${/^(w|p)\d/.test(L.id) ? "Global Wind Atlas 3 (DTU, Bank Światowy)" : "Global Solar Atlas 2 (Solargis, Bank Światowy)"}, średnie wieloletnie z modelu.`;
+    return seg + scale + key + `<p class="zas-read" data-zas-read>…</p>` + iso + stat + `<p class="source-note muted">${src}</p>`;
   }
   function legendUpdate(g, L, v) {
     const box = document.getElementById("zas-leg-" + g.id); if (!box || box.hidden) return;
@@ -242,6 +243,14 @@
       r.textContent = Number.isFinite(val) ? `W środku mapy: ${fmtV(L, val)} · więcej niż na ${share(L, val)}% powierzchni Polski` : "W środku mapy: brak danych";
     }
   }
+  /* Po kliknięciu w legendzie: zaznaczenie zmienia się od razu, mapa dochodzi po wczytaniu danych. */
+  async function odswiez(g) {
+    render();
+    const box = document.getElementById("zas-leg-" + g.id), m = await meta().catch(() => null), L = m?.layers.find(x => x.id === layerId(g)); if (!box || !L) return;
+    const f = box.contains(document.activeElement) ? Object.entries(document.activeElement.dataset)[0] : null;
+    box.dataset.layer = L.id; box.innerHTML = legendHtml(g, L);
+    if (f) [...box.querySelectorAll("button")].find(b => b.dataset[f[0]] === f[1])?.focus({ preventScroll: true });
+  }
   function mountPanels() {
     const boxes = {};
     for (const g of GROUPS) (boxes[g.box] = boxes[g.box] || []).push(g);
@@ -250,15 +259,16 @@
       const air = boxId === "airLayers";
       el.innerHTML = `<h3>${air ? "Jakość powietrza" : "Wiatr i słońce"}</h3>` + gs.map(g => `<div class="layer-entry" data-keywords="${esc(g.kw)}"><label class="sw"><input type="checkbox" id="zas-${g.id}"/><span></span><div>${esc(g.label)}<small>${esc(g.desc)}</small></div></label><div class="zas-leg" id="zas-leg-${g.id}" hidden></div></div>`).join("") +
         `<p class="source-note muted">${air ? "Źródło: GIOŚ, roczna ocena jakości powietrza 2025, wyniki modelowania stężeń (siatka ok. 1,5 km). Normy: rozporządzenie w sprawie poziomów substancji w powietrzu i dyrektywa UE 2024/2881 (od 2030 r.), zalecenia WHO 2021." : "Źródła: Global Wind Atlas 3 (DTU, Bank Światowy), Global Solar Atlas 2 (Solargis, Bank Światowy). Wartości modelowe, średnie wieloletnie."} Naraz widać jedną warstwę z tej i sąsiedniej grupy.</p>`;
-      el.addEventListener("click", e => {
-        const g = GROUPS.find(x => e.target.closest("#zas-leg-" + x.id)); if (!g) return;
-        const h = e.target.closest("[data-zas-h]"), sc = e.target.closest("[data-zas-scale]"), st = e.target.closest("[data-zas-stat]");
-        if (h) { state.h[g.id] = h.dataset.zasH; save(); document.getElementById("zas-leg-" + g.id).dataset.layer = ""; render(); }
-        if (sc) { state.scale = sc.dataset.zasScale; save(); document.getElementById("zas-leg-" + g.id).dataset.layer = ""; render(); }
-        if (st) window.StatsMap?.open(st.dataset.zasStat);
-        if (e.target.closest("[data-zas-iso]")) { state.iso = !state.iso; save(); document.getElementById("zas-leg-" + g.id).dataset.layer = ""; setVisible(state.on); render(); }
-      });
     }
+    // cały panel, nie grupa: layer-regroup.js przenosi wpisy warstw do innych grup
+    document.getElementById("layerPanel")?.addEventListener("click", e => {
+      const g = GROUPS.find(x => e.target.closest("#zas-leg-" + x.id)); if (!g) return;
+      const h = e.target.closest("[data-zas-h]"), sc = e.target.closest("[data-zas-scale]"), st = e.target.closest("[data-zas-stat]");
+      if (h) { state.h[g.id] = h.dataset.zasH; save(); odswiez(g); }
+      if (sc) { state.scale = sc.dataset.zasScale; save(); odswiez(g); }
+      if (st) window.StatsMap?.open(st.dataset.zasStat);
+      if (e.target.closest("[data-zas-iso]")) { state.iso = !state.iso; save(); setVisible(state.on); odswiez(g); }
+    });
     for (const g of GROUPS) {
       const cb = document.getElementById("zas-" + g.id); if (!cb) continue;
       cb.checked = state.on === g.id;

@@ -186,7 +186,8 @@
   }
   // basemap switches rebuild the style: re-add what was on
   map.on("styledata", () => { for (const L of LAYERS) if (added.has(L.id) && !map.getLayer(L.ids[0])) { added.delete(L.id); if (document.getElementById("terr-" + L.id).checked) apply(L, true); } });
-  panel.addEventListener("click", e => {
+  // cały panel, nie grupa: layer-regroup.js przenosi wpisy warstw do innych grup
+  (document.getElementById("layerPanel") || panel).addEventListener("click", e => {
     const b = e.target.closest("[data-spis]"); if (!b) return;
     spisMode = b.dataset.spis; app.store.set("terrain.spisMode", spisMode);
     if (map.getLayer("terr-spis")) map.setPaintProperty("terr-spis", "fill-color", stepExpr(spisMode));
