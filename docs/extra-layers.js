@@ -824,7 +824,7 @@
       card: p => ({ title: p.n, src: "GUGiK PRNG", body: `<p class="gs-st"><i style="background:${(NSUF.find(r => r[0] === p.s) || [])[1]}"></i>Końcówka ${(NSUF.find(r => r[0] === p.s) || [])[2]}</p>` }) },
     { id: "dawne-nazwy", box: "curioLayers", label: "Dawne nazwy miejscowości", desc: "Niemieckie, z pierwszych miesięcy po wojnie i dzisiejsze nazwy na ziemiach zachodnich i północnych", kw: "dawne nazwy miejscowości niemieckie nazwy breslau stettin rastenburg rastembork 1945 ziemie odzyskane zachodnie poniemieckie przemianowanie historia ciekawostki",
       icon: ["clock-counter-clockwise", "#306078"], url: "data/opowiesci/nazwy.json", attr: "© autorzy OpenStreetMap", onToggle: on => window.NazwyMapa?.przelacz(on),
-      toGeo: d => ({ type: "FeatureCollection", features: d.p.map(([x, y, n, de, r, , w], i) => ({ type: "Feature", properties: { n, d: de, r, i, ...(w ? { w } : {}) }, geometry: { type: "Point", coordinates: [x, y] } })) }),
+      toGeo: d => ({ type: "FeatureCollection", features: d.p.map(([x, y, n, de, r, , w, k], i) => ({ type: "Feature", properties: { n, d: de, r, i, ...(w ? { w } : {}), ...(k ? { k } : {}) }, geometry: { type: "Point", coordinates: [x, y] } })) }),
       layers: s => { const t = { "text-field": ["get", "d"], "text-font": ["Barlow Semi Condensed Medium"], "text-size": ["interpolate", ["linear"], ["zoom"], 5, ["match", ["get", "r"], 0, 15, 13], 11, ["match", ["get", "r"], 0, 21, 1, 18, 15]], "symbol-sort-key": ["get", "i"], "text-variable-anchor": ["top", "bottom", "left", "right"], "text-radial-offset": .5, "text-padding": 3 }, p = { "text-color": "#3d5a73", "text-halo-color": "#fffdf7", "text-halo-width": 1.4 };
         return [{ id: "x-dawne-nazwy", type: "circle", source: s, paint: { "circle-color": "#3d5a73", "circle-radius": 2, "circle-stroke-color": "#fff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 7, 0, 9, 1] } },
           { id: "x-dawne-nazwy-s", type: "circle", source: s, filter: ["==", ["get", "i"], -1], paint: { "circle-radius": 12, "circle-opacity": 0, "circle-stroke-color": "#1b1e24", "circle-stroke-width": 2.5 }, noClick: true },
@@ -1261,7 +1261,7 @@
     const [lon, lat] = ll;
     if (L.showGmina) { const gid = window.MunicipalityContext?.local?.(lon, lat); if (gid) window.MunicipalBoundaries?.show(gid); }
     app.showInfo(`<div class="phead"><h2>${esc(c.title || L.label)}</h2></div><div class="en-card">${c.body || ""}<p><small class="muted">Źródło: ${esc(c.src || "")}</small></p>
-      ${c.blisko ? "" : app.navButtons({ lat, lon, adres: c.title || L.label })}</div>`); // blisko: punkt przybliżony, więc bez odnośników do map
+      ${c.blisko ? "" : app.navButtons({ lat, lon, adres: c.title || L.label })}<section id="omObiekt" hidden></section></div>`); window.OpowiesciMiejsca?.obiekt(document.getElementById("omObiekt"), lon, lat, L.id); // blisko: punkt przybliżony, więc bez odnośników do map
     return true;
   }
   function handleClick(e) {

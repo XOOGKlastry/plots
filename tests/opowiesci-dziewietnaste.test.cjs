@@ -48,3 +48,27 @@ test("mapa dawnych nazw: warstwa, trzy przyciski, wyszukiwarka, wejście z opowi
   new Function("window", "location", "document", czytaj("adres.js"))(okno, { search: "" }, undefined); const { nowy } = okno.Adres;
   assert.equal(nowy("?nazwy=1", {}), ""); assert.equal(nowy("?q=2477011", { nazwy: true, gmina: "2477011" }), "?nazwy=1"); assert.equal(nowy("?nazwy=1", { czeka: new Set(["nazwy"]) }), "?nazwy=1");
 });
+test("pochodzenie nazw: rodzaj przy miejscu, opis i hasło, od którego się wzięło", () => {
+  const N = JSON.parse(czytaj("data/opowiesci/nazwy.json")).p, O = JSON.parse(czytaj("data/opowiesci/nazwy_skad.json")), m = czytaj("nazwy-mapa.js"), nr = n => N.findIndex(q => q[2] === n);
+  for (const q of N) assert.ok([undefined, "o", "t", "b", "i"].includes(q[7]), q[2]);
+  for (const [n, k] of [["Kętrzyn", "o"], ["Giżycko", "o"], ["Zielona Góra", "t"], ["Jelenia Góra", "t"], ["Wrocław", undefined]]) assert.equal(N[nr(n)][7], k ?? N[nr(n)][7], n);
+  assert.equal(O.o[nr("Kętrzyn")][1], "Wojciech Kętrzyński"); assert.ok(Object.keys(O.w).length > 8000);
+  for (const [i, q] of N.entries()) { if (q[7] === "o") assert.ok(O.o[i]?.[0] && O.w[i], q[2]); if (q[7] === "t") assert.ok(O.o[i] || O.s[i]?.length && O.s[i].every(j => O.c[j]), q[2]); }
+  for (const [t] of Object.values(O.o)) { assert.ok(t.length < 190, t); assert.ok(!/—/.test(t), t); } assert.match(m, /Pochodzenie niepewne/); assert.match(m, /pl\.wikipedia\.org\/wiki\//);
+});
+test("opowieści przy miejscach: punkty, gminy i warstwy prowadzą do istniejących kroków", async () => {
+  const s = czytaj("opowiesci-miejsca.js"), okno = { PLOTS: { esc: String } }, el = () => ({ append() {}, addEventListener() {} }), PK = JSON.parse(czytaj("data/opowiesci/punkty.json"));
+  const K = [{ id: "a", title: "Statki", sub: "", steps: [{ title: "Wrak", x: [[18.6, 54.35, "Gdańsk"]] }, { title: "Gdańsk i Żuraw", x: [[18.65, 54.35, "Żuraw"]] }] }, { id: "b", title: "Góra gór", sub: "", steps: [{ title: "Szczyt", x: [[20, 49.2, "Rysy"]] }] }];
+  okno.Opowiesci = { catalog: () => K }; okno.MunicipalityContext = { ready: async () => {}, local: (x, y) => y > 54 ? "2261011" : "1217011" };
+  new Function("window", "document", "fetch", s)(okno, { createElement: el, head: el(), getElementById: () => null, addEventListener() {} }, async () => ({ ok: false }));
+  const M = okno.OpowiesciMiejsca, G = await M.gmina({ k: "2261011", n: "Gdańsk", lon: 18.6, lat: 54.35 }); assert.deepEqual(G.map(q => [q.id, q.krok]), [["a", 1]], "z jednej opowieści tylko najlepszy krok");
+  assert.deepEqual(await M.gmina({ k: "0", n: "Góra", lon: 16.5, lat: 51.7 }), [], "sama nazwa w tytule nie wystarcza"); assert.equal((await M.punkt(18.6, 54.351))[0].tytul, "Wrak"); assert.equal((await M.punkt(17, 52)).length, 0);
+  const wszystko = fs.readdirSync(path.join(docs)).filter(f => /^opowiesci.*\.js$/.test(f)).map(czytaj).join("\n"), e = fs.readdirSync(docs).filter(f => /\.js$/.test(f)).map(czytaj).join("\n") + czytaj("index.html") + czytaj("app.js");
+  for (const [w, [id, t]] of Object.entries(M.WARSTWY)) { assert.ok(new RegExp(`["(]${id}"|\\b${id}: `).test(wszystko), id); if (w.startsWith("x-")) assert.ok(e.includes(`id: "${w.slice(2)}"`) || e.includes(w), w); if (t) assert.ok(wszystko.includes(t), t); }
+  for (const [id, k] of Object.entries(PK)) for (const [t, x] of Object.entries(k)) for (const [a, b] of x) assert.ok(a > 13 && a < 25 && b > 48 && b < 56, id + "/" + t);
+  assert.match(czytaj("index.html"), /opowiesci-miejsca\.js\?v=\d+/); assert.match(czytaj("extra-layers.js"), /OpowiesciMiejsca\?\.obiekt/);
+});
+test("opowieści mają różne oznaczenia, więc każdą da się otworzyć", () => {
+  const T = O.match(/id: "[a-z]+", from: "(?:rekordy|liczby)"/g).map(x => x.match(/"([a-z]+)"/)[1]), inne = fs.readdirSync(docs).filter(f => /^opowiesci-.*\.js$/.test(f)).map(czytaj).join("\n");
+  assert.equal(new Set(T).size, T.length); for (const id of T) assert.ok(!inne.includes(`S("${id}"`), id);
+});
