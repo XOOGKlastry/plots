@@ -227,8 +227,16 @@ window.OPOWIESCI_SYM = function (ctx) {
       map.addLayer({ id: "op-dz-d", type: "line", source: "op-dz", filter: ["==", ["get", "t"], "d"], layout: { "line-join": "round" }, paint: { "line-color": "#1c1c1e", "line-width": 1.6, "line-dasharray": [2.5, 1.6], "line-opacity": .75 } }, "op-s-f");
       map.addLayer({ id: "op-dz-h", type: "line", source: "op-dz", filter: ["==", ["get", "t"], "p"], layout: { "line-join": "round" }, paint: { "line-color": "#fff", "line-width": 5.5, "line-opacity": .85 } }, "op-s-f");
       map.addLayer({ id: "op-dz-l", type: "line", source: "op-dz", filter: ["==", ["get", "t"], "p"], layout: { "line-join": "round" }, paint: { "line-color": "#8f1226", "line-width": 2.6 } }, "op-s-f");
+      /* nazwy: plik z parami nazw; scena mówi polem `pole`, które pokazać (d niemiecka, w z 1945 r., n dzisiejsza). Podpisy same się przerzedzają i przybywają przy zbliżaniu. */
+      if (s.nazwy) { const N = await json(s.nazwy); if (my !== nr || !host.isConnected) return; const NK = { d: "#3d5a73", w: "#9a5b13", n: "#8f1226" };
+        map.addSource("op-naz", { type: "geojson", data: FC((N?.p || []).map(([x, y, n, d, r, , w], i) => P([x, y], { n, d, ...(w ? { w } : {}), r, i }))) }); dod.push("op-naz-t", "op-naz-w", "op-naz-c", "op-naz");
+        map.addLayer({ id: "op-naz-c", type: "circle", source: "op-naz", paint: { "circle-color": NK.d, "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["match", ["get", "r"], 0, 3.6, 1, 2.4, .9], 11, ["match", ["get", "r"], 0, 7, 1, 6, 4]], "circle-opacity": .85 } });
+        /* wsie dopiero od zoomu 8: wszystkie naraz przepełniłyby kafelek */
+        for (const [id, mz, ft] of [["op-naz-w", 8, [">", ["get", "r"], 1]], ["op-naz-t", 0, ["<", ["get", "r"], 2]]]) map.addLayer({ id, type: "symbol", source: "op-naz", minzoom: mz, filter: ft, layout: { "text-field": ["get", "d"], "text-font": ["Barlow Semi Condensed Medium"], "text-size": ["match", ["get", "r"], 0, 15.5, 1, 13.5, 12], "symbol-sort-key": ["case", ["has", "w"], -1, ["get", "i"]], "text-variable-anchor": ["top", "bottom", "left", "right"], "text-radial-offset": .45, "text-padding": 3 }, paint: { "text-color": NK.d, "text-halo-color": "#fffdf7", "text-halo-width": 1.3 } });
+        const KL = p => p === "w" ? ["case", ["has", "w"], NK.w, "#8a9aa8"] : NK[p]; // w 1945 r. większość miejsc ma jeszcze nazwę niemiecką
+        s.nazwyScena = i => { const p = K[i][2]?.pole || "n"; for (const id of ["op-naz-t", "op-naz-w"]) { map.setLayoutProperty(id, "text-field", ["coalesce", ["get", p], ["get", "d"]]); map.setPaintProperty(id, "text-color", KL(p)); } map.setPaintProperty("op-naz-c", "circle-color", KL(p)); }; }
       const maluj = i => {
-        const y = rokM(K[i]), w = d.d.map(q => D.kod(q, y)), przed = i ? d.d.map(q => D.kod(q, rokM(K[i - 1]))) : w;
+        s.nazwyScena?.(i); const y = rokM(K[i]), w = d.d.map(q => D.kod(q, y)), przed = i ? d.d.map(q => D.kod(q, rokM(K[i - 1]))) : w;
         if (map.getSource("op-g")) for (const k of G) { const n = d.g[k], c = s.przybylo !== false && w[n] === "P" && przed[n] !== "P" ? D.nowe : D.kto[w[n]]?.c || "#e9ecef"; if (ostatni.get(k) !== c) { map.setFeatureState({ source: "op-g", id: k }, { c }); ostatni.set(k, c); } }
         map.getSource("op-dz")?.setData(zr(y, true));
         stare.forEach(m => m.remove()); znaczniki = []; const rF = typeof K[i][0] === "number" ? K[i][0] : y, rokF = Object.keys(d.f).map(Number).filter(q => q <= y).pop(), F = [...(K[i][2]?.bezFlag ? [] : (s.flagiMapy === false ? [] : d.f[rokF] || [])), ...(K[i][2]?.flagi || [])];
@@ -414,9 +422,9 @@ window.OPOWIESCI_SYM = function (ctx) {
   let schowane = [];
   function podpisy(step) {
     for (const [id, f, v] of schowane) if (map.getLayer(id)) { map.setFilter(id, f); map.setLayoutProperty(id, "visibility", v); } schowane = []; if (!step) return;
-    const s = [].concat(step.k?.sym || []).find(q => q.typ === "dzieje"), n = (s?.pkt || []).map(q => String(q[2] || "").replace(/ \d.*$/, "")).filter(Boolean);
+    const s = [].concat(step.k?.sym || []).find(q => q.typ === "dzieje"), n = [...(s?.pkt || []).map(q => String(q[2] || "").replace(/ \d.*$/, "")), ...(s?.k || []).flatMap(q => q[2]?.flagi || []).map(q => String(q[0]).startsWith("@") ? q[0].slice(1) : "")].filter(Boolean);
     for (const w of map.getStyle()?.layers || []) { if (w["source-layer"] !== "place" || !/^label_(state|country|city|town|village)/.test(w.id)) continue; const v = map.getLayoutProperty(w.id, "visibility") || "visible", f = map.getFilter(w.id) || null, kraj = /state|country/.test(w.id);
-      if (kraj ? s || /state/.test(w.id) : n.length) { schowane.push([w.id, f, v]); if (kraj) map.setLayoutProperty(w.id, "visibility", "none"); else map.setFilter(w.id, ["all", ...(f ? [f] : []), ["!", ["in", ["coalesce", ["get", "name:pl"], ["get", "name"], ""], ["literal", n]]]]); } }
+      if (kraj ? s || /state/.test(w.id) : n.length || s?.nazwy) { schowane.push([w.id, f, v]); if (kraj) map.setLayoutProperty(w.id, "visibility", "none"); else if (s?.nazwy) map.setLayoutProperty(w.id, "visibility", "none"); else map.setFilter(w.id, ["all", ...(f ? [f] : []), ["!", ["in", ["coalesce", ["get", "name:pl"], ["get", "name"], ""], ["literal", n]]]]); } }
   }
   function stop() {
     nr++; znaczniki.forEach(m => m.remove()); znaczniki = []; podpisy(null); if (map.getLayer("op-fill")) map.setPaintProperty("op-fill", "fill-opacity", .92); straznik?.stop(); window.PLOTS_PODKLAD_ZNAK?.simulation(null); clearTimeout(zegar); cancelAnimationFrame(raf); raf = 0; klik = null; for (const id of [...WAR, "op-s-plan", ...dod]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-s", "op-s-plan", ...dod]) if (map.getSource(id)) map.removeSource(id); dod = [];

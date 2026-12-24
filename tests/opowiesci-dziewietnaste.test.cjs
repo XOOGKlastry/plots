@@ -32,3 +32,10 @@ test("zachód: języki, plebiscyty i pochodzenie mieszkańców mieszczą się w 
   for (const [n, a, b, c] of z.w) assert.ok(a >= 0 && b >= 0 && c >= 0 && a + b + c <= 100.2, n); for (const i of Object.values(z.a)) assert.ok(z.w[i], i);
   assert.equal(z.p["2862011"], 2); assert.equal(z.p["2814042"], 13.3); // Olsztyn i dawny powiat olsztyński
 });
+test("nazwy: tysiące miejscowości z nazwą niemiecką i dzisiejszą, a trzy sceny pokazują właściwe pola", () => {
+  const N = JSON.parse(czytaj("data/opowiesci/nazwy.json")), para = (n, d) => N.p.some(q => q[2] === n && q[3] === d); assert.ok(N.p.length > 10000);
+  for (const [x, y, n, d, r, g] of N.p) { assert.ok(x > 14 && x < 24.2 && y > 49 && y < 55, n); assert.ok(n && d && n !== d, n); assert.ok(r >= 0 && r <= 3); assert.ok(z.a[N.g[g]] !== undefined, n); }
+  for (const [n, d] of [["Szczecin", "Stettin"], ["Wrocław", "Breslau"], ["Kętrzyn", "Rastenburg"], ["Nidzica", "Neidenburg"], ["Pisz", "Johannisburg"], ["Lubsko", "Sommerfeld"]]) assert.ok(para(n, d), n);
+  assert.equal(N.p.find(q => q[2] === "Giżycko")[6], "Lec"); assert.equal(N.p.filter(q => q[6]).length, 10);
+  const k = L.flatMap(s => s.steps).find(k => [].concat(k.k.sym || []).some(q => q.nazwy)); assert.deepEqual([...[].concat(k.k.sym).find(q => q.nazwy).k.map(q => q[2].pole)], ["d", "w", "n"]);
+});
