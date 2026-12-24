@@ -29,7 +29,7 @@ test("przykłady z wprowadzenia są obsługiwane, a wersje i pliki offline spój
  const qs=[...intro.matchAll(/data-pytanie="([^"]+)"/g)].map(m=>m[1]);assert.ok(qs.length>=5);assert.ok(qs.every(q=>!["unknown","place"].includes(M.parse(q).kind)));
  for(const src of ["kamerdyner-model.js?v=3","kamerdyner.js?v=3","kamerdyner.css?v=3","mapapolski/asystent-parser.js"]){assert.ok(html.includes(src));assert.ok(sw.includes(src));}
  assert.ok(read("mapapolski/index.html").includes("wstep.js?v=5"));assert.ok(sw.includes("mapapolski/wstep.js?v=5"));
- assert.ok(read("opowiesci.js").includes("catalog: () => STORIES.map"));assert.ok(read("side-modules.js").includes("opowiesci.js?v=56"));
+ assert.ok(read("opowiesci.js").includes("catalog: () => STORIES.map"));assert.ok(read("side-modules.js").includes("opowiesci.js?v=57"));
 });
 test("kamerdyner: realny handler wyboru warstwy, schowanie i ponowne otwarcie bez zmiany warstw",async()=>{
  const fs=require("node:fs"),vm=require("node:vm");
@@ -117,8 +117,8 @@ test("pełny słownik gmin: nazwa przed i po wskaźniku, odmiana, powtórzenie n
  assert.equal(M.parse("- od nowa").kind,"reset");
 });
 test("opowieści o miejscowości: wszystkie trafienia, także wzmianki w rozdziałach, bez fałszywych tematów",()=>{
- const vm=require("node:vm"),fs=require("node:fs"),w={};vm.runInNewContext(fs.readFileSync(require("node:path").join(__dirname,"../docs/opowiesci-szoste.js"),"utf8"),{window:w});
- const stories=w.OPOWIESCI_SZOSTE({esc:String,gmName:String},{seria:()=>((title,k)=>({title,k}))});
+ const vm=require("node:vm"),fs=require("node:fs"),w={};for(const f of ["opowiesci-szoste.js","opowiesci-tychy.js"])vm.runInNewContext(fs.readFileSync(require("node:path").join(__dirname,"../docs",f),"utf8"),{window:w});
+ const H={seria:()=>((title,k)=>({title,k}))},stories=[...w.OPOWIESCI_SZOSTE({esc:String,gmName:String},H),...w.OPOWIESCI_TYCHY({esc:String,gmName:String},H)];
  const catalog=stories.map(s=>({id:s.id,title:s.title,sub:s.sub,steps:s.steps.map(q=>({title:q.title,search:[q.k?.n,...(q.k?.x||[]).map(p=>p[2]),...(q.k?.z||[]),q.k?.t].join(" ")}))}));
  const hits=M.placeStories({n:"Tychy"},catalog,A.lemmaName);
  assert.equal(hits[0].id,"tychy");assert.ok(hits.some(s=>s.id==="gzm"));assert.ok(hits.some(s=>s.id==="lod"));assert.ok(!hits.some(s=>s.id==="hanza"));

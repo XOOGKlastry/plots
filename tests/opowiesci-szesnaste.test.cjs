@@ -1,4 +1,4 @@
-/* Seria szesnasta: Warszawa z lotu ptaka i Polska widziana laserem; obrazy tego samego miejsca przenikają się same. */
+/* Seria szesnasta: Warszawa z lotu ptaka i Polska widziana lidarem; obrazy tego samego miejsca przenikają się same. */
 const test = require("node:test"), assert = require("node:assert"), fs = require("fs"), path = require("path"), vm = require("vm");
 const docs = path.join(__dirname, "..", "docs"), czytaj = f => fs.readFileSync(path.join(docs, f), "utf8"), src = czytaj("opowiesci-szesnaste.js"), O = czytaj("opowiesci.js");
 const w = {}; vm.runInNewContext(src, { window: w, Math, Object, String });

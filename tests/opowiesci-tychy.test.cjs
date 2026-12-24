@@ -1,0 +1,20 @@
+/* Tychy od A do Z: największa opowieść, zawsze na samej górze zakładki. */
+const test = require("node:test"), assert = require("node:assert"), fs = require("fs"), path = require("path"), vm = require("vm");
+const docs = path.join(__dirname, "..", "docs"), czytaj = f => fs.readFileSync(path.join(docs, f), "utf8"), jest = f => fs.existsSync(path.join(docs, f)), src = czytaj("opowiesci-tychy.js"), O = czytaj("opowiesci.js");
+const w = {}; vm.runInNewContext(src, { window: w });
+const [S] = w.OPOWIESCI_TYCHY({ esc: String }, { seria: () => (title, k) => ({ title, k }), W: "wiki" }), FOTO = JSON.parse(czytaj("data/opowiesci/kolejne.json")).foto, GAL = JSON.parse(czytaj("data/opowiesci/gal/tychy.json"));
+test("Tychy stoją na samej górze, przed działami i „Czytaj dalej”", () => {
+  assert.match(O, /const NA_GORZE = "tychy"/); assert.match(O, /const KOLEJ = \["tychy"/); assert.match(O, /mapami\.<\/p>\$\{baner\(pos\)\}/); assert.match(czytaj("side-modules.js"), /opowiesci-tychy\.js/);
+  assert.equal(S.id, "tychy"); assert.ok(S.title.length <= 23); assert.ok(jest("img/opowiesci/tychy.webp")); assert.ok(!/"tychy"/.test(czytaj("opowiesci-szoste.js")));
+});
+test("kroki: rozdziały po kolei, krótkie teksty, punkty w Polsce, zdjęcia z autorem", () => {
+  assert.ok(S.steps.length >= 50); const R = S.steps.map(k => k.rozdz), bez = R.filter((r, i) => r !== R[i - 1]); assert.equal(new Set(bez).size, bez.length, "rozdział jest jednym ciągiem"); assert.ok(bez.length >= 10);
+  assert.equal(new Set(S.steps.map(k => k.title)).size, S.steps.length);
+  for (const { title, k } of S.steps) { assert.ok(k.t.length < 420, `${title}: ${k.t.length}`); assert.ok(k.s, title); for (const [x, y] of k.x || []) assert.ok(x > 14 && x < 24.2 && y > 49 && y < 55, title);
+    for (const f of [k.f, k.f2?.[0]].filter(Boolean)) assert.ok(FOTO[f]?.[0] && FOTO[f][1] && FOTO[f][2], `${title}: ${f}`); for (const z of [k.im, ...(k.im2 || [])].filter(Boolean)) assert.ok(jest(`img/tychy/${z[0]}.webp`), z[0]);
+    for (const q of [].concat(k.sym || [])) for (const [u] of q.kadry || []) assert.ok(jest(u + ".webp"), u); }
+  for (const [t, L] of Object.entries(GAL)) { assert.ok(S.steps.some(k => k.title === t), t); assert.ok(L.length <= 5, t); for (const z of L) assert.ok(z.length === 4 && z.every(Boolean), z[0]); }
+});
+test("w opowieściach i warstwach piszemy lidar", () => { assert.ok(!/—/.test(src)); for (const f of fs.readdirSync(docs).filter(f => /^(opowiesci.*|extra-layers|cieniowanie)\.js$/.test(f))) assert.doesNotMatch(czytaj(f).replace(/laser: "lidar"/, ""), /\blaser(?!ow\w* wyci|em wyci)/i, f); });
+test("rosnące miasto: każda bryła ma okres i poprawny kształt", () => { const B = JSON.parse(czytaj("data/opowiesci/tychy_bryly.json")); assert.ok(B.length > 2000);
+  for (const [okres, wys, ...xy] of B) { assert.ok(Number.isInteger(okres) && okres >= 1 && okres <= 9, "okres " + okres); assert.ok(wys > 0 && wys <= 80, "wysokość " + wys); assert.ok(xy.length >= 6 && xy.length % 2 === 0 && xy.every(Number.isInteger)); } });

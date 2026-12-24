@@ -1,5 +1,5 @@
 /* Symulacje w opowieściach szczegółowych. Krok ma w opisie `sym`: jedną symulację albo listę.
-   Na mapie: szlak (wędrówka z przystankami), miasto (bryły domów przybywają i płoną), osada (przenosiny), powodz, plan (dawny plan nałożony na teren), mapy (dawne mapy przenikają się w czasie), wiatraki (rosną i się kręcą).
+   Na mapie: szlak (wędrówka z przystankami), miasto (bryły domów przybywają i płoną), rosnie (prawdziwe bloki wyrastają okres po okresie), osada (przenosiny), powodz, plan (dawny plan nałożony na teren), mapy (dawne mapy przenikają się w czasie), wiatraki (rosną i się kręcą).
    W karcie: kadry (makieta wykonana według zdjęć, etap po etapie), quiz. Obrazy mają grać same: klikania w części i układanek nie dodajemy. Rysuje własne warstwy op-s-*, sprząta je stop(). Wszystko gra w pętli, kliknięcie zatrzymuje. Bez animacji pokazuje od razu stan końcowy. */
 window.OPOWIESCI_SYM = function (ctx) {
   "use strict"; const { map, ic, esc, json, bezRuchu, po } = ctx;
@@ -30,6 +30,7 @@ window.OPOWIESCI_SYM = function (ctx) {
     map.addLayer({ id: "op-s-t", type: "symbol", source: "op-s", filter: g("Point", ["has", "l"]), layout: { "text-field": ["get", "l"], "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": 14, "text-variable-anchor": ["top", "bottom", "left", "right"], "text-radial-offset": .9, "text-padding": 2 }, paint: { "text-color": ["get", "c"], "text-opacity": ["get", "lo"], "text-halo-color": "#fff", "text-halo-width": 2.2 } });
     map.addLayer({ id: "op-s-i", type: "symbol", source: "op-s", filter: g("Point", ["has", "ik"]), layout: { "icon-image": ["get", "ik"], "icon-size": ["coalesce", ["get", "is"], 1], "icon-allow-overlap": true, "icon-ignore-placement": true }, paint: { "icon-opacity": ["coalesce", ["get", "io"], 1] } });
   }
+  const plik = u => (u.includes("/") ? u : "img/brzeznica/" + u) + ".webp"; // nazwa z ukośnikiem to cała ścieżka
   const dodaj = (id, src, l) => { if (map.getSource(id)) return; map.addSource(id, src); map.addLayer({ id, source: id, ...l }, "op-s-f"); dod.push(id); };
   const rys = f => { if (!map.getSource("op-s")) return; map.getSource("op-s").setData(FC(f)); };
   /* Znaczek na mapie: biały rysunek w kolorowym kole. */
@@ -41,6 +42,9 @@ window.OPOWIESCI_SYM = function (ctx) {
     film: '<rect x="12" y="26" width="28" height="22" rx="3"/><circle cx="20" cy="18" r="7"/><circle cx="34" cy="17" r="8"/><path d="M42 33l11-6v20l-11-6z"/>',
     ksiega: '<path d="M10 18c8-4 16-3 21 2v31c-6-5-14-5-21-2zM54 18c-8-4-16-3-21 2v31c6-5 14-5 21-2z"/>',
     pociag: '<path d="M18 12h28a6 6 0 0 1 6 6v22a7 7 0 0 1-7 7H19a7 7 0 0 1-7-7V18a6 6 0 0 1 6-6zM19 19v11h11V19zM34 19v11h11V19zM21 35a3.500 3.500 0 1 0 .01 0zM43 35a3.500 3.500 0 1 0 .01 0z" fill-rule="evenodd"/><path d="M20 48l-6 8h6l5-8zM44 48l6 8h-6l-5-8z"/>',
+    trolejbus: '<path d="M14 20h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4zM15 25v9h9v-9zM28 25v9h9v-9zM41 25v9h8v-9z" fill-rule="evenodd"/><circle cx="20" cy="50" r="5"/><circle cx="44" cy="50" r="5"/><path d="M30 20L14 7M36 20L20 7" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+    kropla: '<path d="M32 6c8 12 17 21 17 32a17 17 0 0 1-34 0c0-11 9-20 17-32z"/><path d="M24 40a8 8 0 0 0 8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+    auto: '<path d="M8 36l5-3 7-12h20l9 12 7 3v10H8zM23 24l-5 9h12v-9zM34 24v9h11l-6-9z" fill-rule="evenodd"/><circle cx="19" cy="46" r="6"/><circle cx="45" cy="46" r="6"/>',
     wirus: '<circle cx="32" cy="32" r="12"/><g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M32 12v40M12 32h40M18 18l28 28M46 18L18 46"/></g>' };
   const ikona = (n, c) => { const id = `op-s-${n}-${c}`; if (map.hasImage(id)) return id;
     const im = new Image(88, 88); im.onload = () => { if (map.hasImage(id)) return; const k = document.createElement("canvas"); k.width = k.height = 88; const x = k.getContext("2d"); x.drawImage(im, 0, 0, 88, 88); map.addImage(id, x.getImageData(0, 0, 88, 88), { pixelRatio: 2 }); };
@@ -86,7 +90,7 @@ window.OPOWIESCI_SYM = function (ctx) {
   /* ---------- odtwarzacz: animacja gra w pętli, kliknięcie obrazu, podpisu albo mapy zatrzymuje ją i puszcza dalej ---------- */
   const metaCzas = (q) => q && (Array.isArray(q) ? { rok: q[0], mina: q[1], konflikt: q[2] === true } : { rok: q });
   const etapCzas = (s, t) => { const q = [...(s.datyEtapow || [])].reverse().find(x => t >= x[0]); return q && { rok: q[1], mina: q[2], konflikt: q[3] === true }; };
-  const maCzas = q => !(window.PLOTS_PODKLAD_ZNAK && ["mapy","plan"].includes(q.typ)) && (q.typ === "miasto" || q.typ === "przeplyw" || q.typ === "schemat" || [q.datyEtapow, q.datyMap, q.datyKadrow, q.datyPrzystankow].some(Array.isArray));
+  const maCzas = q => !(window.PLOTS_PODKLAD_ZNAK && ["mapy","plan"].includes(q.typ)) && (q.typ === "miasto" || q.typ === "rosnie" || q.typ === "przeplyw" || q.typ === "schemat" || [q.datyEtapow, q.datyMap, q.datyKadrow, q.datyPrzystankow].some(Array.isArray));
   function odtwarzacz(host, s, klucz, czas, rysuj, opis, stoj, daneCzasu) {
     const myNr = nr, czasTu = s.straznik ? straznik : null;
     const aktualny = () => myNr === nr && host.isConnected;
@@ -290,9 +294,24 @@ window.OPOWIESCI_SYM = function (ctx) {
         return { rok: e.rok, mina, konflikt };
       });
     },
+    /* Miasto rośnie osiedle po osiedlu: prawdziwe dzisiejsze budynki, każdy z okresem budowy z planu architektów.
+       bryly: [[okres od 1, wysokość w m, x, y, …], …], współrzędne w 1e-5 stopnia od `zero`; okresy: [[od, do, opis, kolor], …] */
+    async rosnie(host, s, klucz) {
+      const my = nr, H = await json(s.bryly); if (my !== nr || !host.isConnected || !H?.length) return;
+      const [zx, zy] = s.zero, E = s.okresy, n = E.length, ile = E.map(() => 0);
+      const D = H.filter(h => h[0] <= n).map(h => { const c = []; for (let k = 2; k < h.length; k += 2) c.push([zx + h[k] / 1e5, zy + h[k + 1] / 1e5]); c.push(c[0]); return { c, h: h[1], o: h[0] - 1, nr: ile[h[0] - 1]++, k: -1 }; });
+      dodaj("op-s-3", { type: "geojson", data: FC(D.map((d, i) => ({ type: "Feature", id: i, properties: { h: d.h * (s.razy || 2), o: d.o }, geometry: { type: "Polygon", coordinates: [d.c] } }))) }, { type: "fill-extrusion", paint: {
+        "fill-extrusion-color": ["match", ["get", "o"], ...E.slice(1).flatMap((e, i) => [i + 1, e[3]]), E[0][3]],
+        "fill-extrusion-height": ["*", ["get", "h"], ["coalesce", ["feature-state", "k"], 0]], "fill-extrusion-opacity": .95, "fill-extrusion-vertical-gradient": true } });
+      const faza = t => { const g = Math.min(n - 1e-6, ogranicz(t / .96) * n), i = Math.floor(g); return [i, g - i]; };
+      odtwarzacz(host, s, klucz, s.czas || n * 5200, t => { const [i, q] = faza(t), koniec = t >= .96;
+        D.forEach((d, j) => { const k = koniec || d.o < i ? 1 : d.o > i ? 0 : Math.round(gladko((q - d.nr / ile[i] * .86) / .14) * 20) / 20; if (k !== d.k) { d.k = k; map.setFeatureState({ source: "op-s-3", id: j }, { k }); } });
+      }, t => { if (t >= .985) return `<span><b>Dziś</b> ${s.dzis}</span>`; const [i, q] = faza(t), e = E[i]; return `<span><b style="color:${e[3]}">${Math.min(e[1], Math.floor(e[0] + (e[1] - e[0] + 1) * q))}</b> ${e[2]}</span>`; }, undefined,
+      t => { const [i, q] = faza(t), e = E[i]; return t >= .985 ? { rok: "Dziś", mina: "proud" } : { rok: Math.min(e[1], Math.floor(e[0] + (e[1] - e[0] + 1) * q)), mina: "focus" }; });
+    },
     /* Dawne mapy tego samego miejsca: jedna przechodzi w drugą, na końcu zostaje dzisiejsze zdjęcie. mapy: [[plik, opis], …]; las: zarys lasu, domy: miejsca, które go zastąpiły */
     mapy(host, s, klucz) {
-      const n = s.mapy.length, ids = s.mapy.map(([u], i) => { const id = "op-s-m" + i; dodaj(id, { type: "image", url: `img/brzeznica/${u}.webp`, coordinates: s.rogi }, { type: "raster", paint: { "raster-opacity": i ? 0 : 1, "raster-fade-duration": 0 } }); return id; });
+      const n = s.mapy.length, ids = s.mapy.map(([u], i) => { const id = "op-s-m" + i; dodaj(id, { type: "image", url: plik(u), coordinates: s.rogi }, { type: "raster", paint: { "raster-opacity": i ? 0 : 1, "raster-fade-duration": 0 } }); return id; });
       if (s.las) dodaj("op-s-las", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [s.las] } } }, { type: "fill", paint: { "fill-color": "#2f7d3a", "fill-opacity": 0 } });
       const gdzie = t => Math.min(n, t * (n + .55)), etap = t => Math.min(n, Math.floor(gdzie(t) + .14)); let pop = "";
       odtwarzacz(host, s, klucz, s.czas || (n + 1) * 4600, t => { const g = gdzie(t), i = Math.floor(g), q = Math.max(0, (g - i - .72) / .28), o = ids.map((_, k) => k === i ? (i === n - 1 ? 1 - q : 1) : k === i + 1 ? q : 0);
@@ -333,13 +352,13 @@ window.OPOWIESCI_SYM = function (ctx) {
       const daj = () => { if (map.getSource("op-s-plan")) return; map.addSource("op-s-plan", { type: "image", url: s.url, coordinates: s.rogi }); map.addLayer({ id: "op-s-plan", type: "raster", source: "op-s-plan", paint: { "raster-opacity": 0, "raster-fade-duration": 0 } }, "op-s-f"); };
       daj(); odtwarzacz(host, s, klucz, s.czas || 9000, t => { const opacity = t < .8 ? 1 - Math.abs(t - .4) / .4 * .999 : (t - .8) * 4.5;
         if (map.getLayer("op-s-plan")) map.setPaintProperty("op-s-plan", "raster-opacity", opacity);
-        window.PLOTS_PODKLAD_ZNAK?.simulation(opacity >= .5 ? "plan1805" : null, {image:true,year:1805}); }, t => `<span>${t < .16 ? "<b>Dziś</b> z lotu ptaka" : t < .64 ? "<b>1805</b> plan pruskiego mierniczego" : t < .86 ? "<b>Dziś</b> z lotu ptaka" : "<b>1805 i dziś</b> jedno na drugim"}</span>`);
+        window.PLOTS_PODKLAD_ZNAK?.simulation(opacity >= .5 && !s.opis ? "plan1805" : null, {image:true,year:1805}); }, t => `<span>${t < .16 ? "<b>Dziś</b> z lotu ptaka" : t < .64 ? `<b>${s.opis?.[0] || 1805}</b> ${s.opis?.[1] || "plan pruskiego mierniczego"}` : t < .86 ? "<b>Dziś</b> z lotu ptaka" : `<b>${s.opis?.[0] || 1805} i dziś</b> jedno na drugim`}</span>`);
     },
 
     /* ---------- symulacje w karcie ---------- */
     /* makieta: obrazy tego samego miejsca przenikają się po kolei. kadry: [[plik w img/brzeznica, opis], …] */
     kadry(host, s, klucz) {
-      const n = s.kadry.length; host.insertAdjacentHTML("beforeend", `<div class="op-b3" role="img" aria-label="${esc(s.alt)}">${s.kadry.map(([u]) => `<img src="img/brzeznica/${u}.webp?v=2" alt="" width="900" height="600" decoding="async">`).join("")}</div>`); const I = [...host.querySelectorAll(".op-b3 img")]; let b = -1;
+      const n = s.kadry.length; host.insertAdjacentHTML("beforeend", `<div class="op-b3" role="img" aria-label="${esc(s.alt)}">${s.kadry.map(([u]) => `<img src="${plik(u)}?v=2" alt="" width="900" height="600" decoding="async">`).join("")}</div>`); const I = [...host.querySelectorAll(".op-b3 img")]; let b = -1;
       odtwarzacz(host, { zwloka: 900, postoj: 3200, ...s }, klucz, s.czas || (n - 1) * 3400, t => { const k = Math.min(n - 1, Math.floor(t * (n - 1) + .001)); if (k === b) return; b = k; I.forEach((x, i) => x.classList.toggle("op-kt", i <= k)); }, t => `<span>${s.kadry[Math.min(n - 1, Math.floor(t * (n - 1) + .001))][1]}</span>`, undefined, t => metaCzas(s.datyKadrow?.[Math.min(n - 1, Math.floor(t * (n - 1) + .001))]));
     },
     /* pytanie z odpowiedziami: odp [[przycisk, wynik], …] */

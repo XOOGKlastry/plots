@@ -24,7 +24,7 @@
     const own = [].concat(step.k?.sym || []);
     // Animacje z własnymi historycznymi zdjęciami / planem / bryłami
     // mają jawnie wybrany podkład techniczny i nie zmieniamy go automatycznie.
-    if (own.some(s => ["mapy","plan","miasto"].includes(s.typ))) return null;
+    if (own.some(s => ["mapy","plan","miasto","rosnie"].includes(s.typ))) return null;
     const s = own.find(x => x.rok || x.datyKadrow || x.datyEtapow || x.datyPrzystankow);
     const first = s?.rok ?? s?.datyKadrow?.[0] ?? s?.datyEtapow?.[0]?.[1] ?? s?.datyPrzystankow?.[0];
     const timed = period(Array.isArray(first) ? first[0] : first);
