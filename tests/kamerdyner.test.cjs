@@ -27,7 +27,7 @@ test("przykłady z wprowadzenia są obsługiwane, a wersje i pliki offline spój
  const fs=require("node:fs"),path=require("node:path"),read=n=>fs.readFileSync(path.join(__dirname,"../docs",n),"utf8");
  const intro=read("mapapolski/wstep.js"),html=read("index.html"),sw=read("sw.js");
  const qs=[...intro.matchAll(/pyt:"([^"]+)"/g)].map(m=>m[1]);assert.ok(qs.length>=1);assert.ok(qs.every(q=>!["unknown","place"].includes(M.parse(q).kind)));
- for(const src of ["kamerdyner-model.js?v=5","kamerdyner.js?v=8","kamerdyner.css?v=7","mapapolski/asystent-parser.js"]){assert.ok(html.includes(src));assert.ok(sw.includes(src));}
+ for(const src of ["kamerdyner-model.js?v=6","kamerdyner.js?v=9","kamerdyner.css?v=7","mapapolski/asystent-parser.js"]){assert.ok(html.includes(src));assert.ok(sw.includes(src));}
  assert.ok(read("index.html").includes("wstep.js?v=14"));assert.ok(sw.includes("mapapolski/wstep.js?v=14"));
  assert.ok(read("opowiesci.js").includes("catalog: () => STORIES.map"));assert.ok(read("side-modules.js").includes("opowiesci.js?v=64"));
 });
@@ -89,8 +89,8 @@ test("kamerdyner: realny handler wyboru warstwy, schowanie i ponowne otwarcie be
  const share=rr.nodes.find(e=>e.tagName==="INPUT");
  assert.equal(share.value,"https://example.test/plots/?lon=19.20000&lat=50.10000&z=11.43");assert.equal(share.readOnly,true);
  await find("Kopiuj link").onclick();assert.deepEqual(copied,[share.value]);
- await w.Kamerdyner.submit("Odległości");await find("Otwórz Odległości").onclick();assert.equal(dist.length,1);assert.equal(dist[0][2].transit,false);
- w.Kamerdyner.show();await w.Kamerdyner.submit("Komunikacja");await find("Otwórz Komunikację").onclick();assert.equal(dist[1][2].transit,true);
+ await w.Kamerdyner.submit("Odległości");assert.equal(find("Otwórz Odległości"),undefined);
+ w.Kamerdyner.show();await w.Kamerdyner.submit("Komunikacja");assert.equal(find("Otwórz Komunikację"),undefined);assert.equal(dist.length,0);
  w.Kamerdyner.show();await w.Kamerdyner.submit("Wszystkie opowieści");await find("Otwórz wszystkie opowieści").onclick();assert.deepEqual(modes,["opowiesci"]);
  w.Kamerdyner.show();await w.Kamerdyner.submit("Źródła i licencje");assert.equal(rr.nodes.find(e=>e.tagName==="A").href,"katalog.html");
  assert.match(root.html,/mk-launch-label.*Zapytaj mapę/);assert.match(root.html,/mk-shortcuts/);
@@ -200,7 +200,8 @@ test("maskotka: ta sama naturalna twarz w SVG i dwóch animowanych widokach, ruc
 });
 
 test("Skróty i podpowiedzi tematów rozpoznają istniejące narzędzia, nie psując złożonych pytań",()=>{
- const pairs=[["Aktywne warstwy","active-layers"],["Co jest włączone?","active-layers"],["Wszystkie warstwy","layers"],["Zmień podkład mapy","basemap"],["Co to za gmina?","here"],["Odległości","distance"],["Najbliższe przystanki","transit"],["Skopiuj link do widoku","share-map"],["Źródła i licencje","catalog"],["Wszystkie opowieści","stories"],["Wykresy","charts"]];
+ const pairs=[["Aktywne warstwy","active-layers"],["Co jest włączone?","active-layers"],["Wszystkie warstwy","layers"],["Zmień podkład mapy","basemap"],["Co to za gmina?","here"],["Skopiuj link do widoku","share-map"],["Źródła i licencje","catalog"],["Wszystkie opowieści","stories"],["Wykresy","charts"]];
+ assert.equal(M.toolIntent("Odległości"),null);assert.equal(M.toolIntent("Komunikacja"),null);
  for(const [q,tool] of pairs){assert.equal(M.parse(q).kind,"tool",q);assert.equal(M.parse(q).tool,tool,q);}
  assert.equal(M.parse("Pokaż wykres ludności w Krakowie").kind,"chart");
  assert.equal(M.parse("Pokaż lesistość w całej Polsce").kind,"stats");

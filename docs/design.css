@@ -1182,10 +1182,8 @@ button.key-tile:hover{box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 26px rgba(20,3
 .pz-promo b{display:block;font-size:15.5px;line-height:1.25}.pz-promo small{display:block;font-size:12.5px;opacity:.92;margin-top:2px}
 .pz-promo-ic{flex:none;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center}.pz-promo-ic .ic{width:22px;height:22px}
 
-/* Komunikacja publiczna ukryta (wersja zarchiwizowana w tagu archiwum-komunikacja-2026-12-06); ?komunikacja=1 ją przywraca */
-body:not(.komunikacja-on) [data-open-transit]{display:none!important}
-/* Moduł Odległości ukryty (stan sprzed ukrycia: tag archiwum-odleglosci-2026-12-19); ?odleglosci=1 go przywraca */
-body:not(.odleglosci-on) :is([data-open-distance],[data-distance-from],[data-enable-category],[data-distance-note]){display:none!important}
+/* Moduły odległości i komunikacji są wyłączone w interfejsie Atlasu, także dla starych linków. */
+:is([data-open-transit],[data-open-distance],[data-distance-from],[data-enable-category],[data-distance-note]){display:none!important}
 
 /* Wydajność na telefonie: rozmycie tła (backdrop-filter) przeliczane w każdej klatce ruchu mapy spowalnia przesuwanie i animacje.
    Panele są i tak prawie nieprzezroczyste, więc na telefonie zastępuje je pełniejsze tło. */

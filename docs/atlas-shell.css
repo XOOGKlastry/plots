@@ -26,14 +26,13 @@ html[data-atlas-portal] #map{inset:var(--atlas-top) 0 var(--atlas-bottom);--st:0
 html:not(.bez-ruchu) #atlasNav .gra img{animation:pa-gra-hop 7s ease infinite}
 @keyframes pa-gra-hop{0%,84%,100%{transform:none}88%{transform:scale(1.08,.91)}92%{transform:translateY(-5px) rotate(-8deg)}96%{transform:scale(1.03,.96)}}
 html[data-atlas-portal] .mode-switch,html[data-atlas-portal] :is(.side-mods,.quick-actions)>:is([data-open-stats],[data-mode-go]){display:none!important}
-html[data-atlas-portal] body:not(.odleglosci-on):not(.komunikacja-on) :is(.side-mods,.quick-actions){display:none!important}
+html[data-atlas-portal] :is(.side-mods,.quick-actions){display:none!important}
 #mpLogo{display:none}
 html[data-atlas-portal] .dash,html[data-atlas-portal] .op-menu{inset:var(--atlas-top) 0 var(--atlas-bottom);padding-top:18px;padding-bottom:24px}
 html[data-atlas-portal] body.dash-open::before{display:none}
 html[data-atlas-portal] .op-card{top:calc(16px + var(--atlas-top));bottom:calc(16px + var(--atlas-bottom))}
 html[data-atlas-portal] .op-wyj,html[data-atlas-portal] .op-czas{top:calc(12px + var(--st))}
 html[data-atlas-portal] body.op-open .plots-podklad-znak{top:calc(65px + var(--st))}
-html[data-atlas-portal] body:not(.op-open) .plots-podklad-znak{top:calc(86px + var(--st))}
 html[data-atlas-portal] .op-pk{bottom:calc(34px + var(--atlas-bottom))}
 html[data-atlas-portal] #gminaDialog[open]{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:var(--atlas-top) 0 var(--atlas-bottom);border-radius:0}
 html[data-atlas-portal] #gminaDialog[open] .data-shell{max-width:1450px;margin:auto;height:100%}
@@ -71,7 +70,6 @@ html.ze-wstepem[data-atlas-portal] body::before{content:"";position:fixed;inset:
  html[data-atlas-portal] .op-wyj{top:calc(12px + var(--st))}
  html[data-atlas-portal] .op-czas{top:calc(64px + var(--st))}
  html[data-atlas-portal] body:has(.op-card[data-w="duza"]) .op-czas{top:calc(10px + var(--st))}
- html[data-atlas-portal] body:not(.op-open) .plots-podklad-znak{top:calc(128px + var(--st))}
  html[data-atlas-portal] .op-pk:not([data-compact="1"]){bottom:calc(var(--op-h,50vh) + var(--atlas-bottom) + 14px)}
  html[data-atlas-portal] .op-pk[data-compact="1"][data-open="1"]:not([hidden]){max-height:calc(var(--atlas-height) - 180px - var(--st))}
  html[data-atlas-portal] .stats-panel{max-height:calc(var(--atlas-height) - 100px)}
@@ -81,3 +79,17 @@ html.ze-wstepem[data-atlas-portal] body::before{content:"";position:fixed;inset:
 @media(max-width:374px){#mpLogo,#mpLogo img{width:100px}#mpLogo img{height:15px}}
 @media(max-height:480px) and (max-width:767px){:root[data-atlas-portal]{--atlas-bottom:calc(48px + var(--atlas-safe-bottom))}#atlasNav button[data-t],#atlasNav .gra{min-height:40px;font-size:10px;gap:2px}#atlasNav svg,#atlasNav .gra img{width:19px;height:19px}}
 @media(prefers-reduced-motion:reduce){#atlasNav .gra img,#search,#mpLogo{animation:none!important;transition:none!important}}
+
+/* Wyszukiwanie nad kontrolkami mapy, niezależnie od stanu panelu i klawiatury. */
+html[data-atlas-portal] #search:focus-within,
+html[data-atlas-portal] #search:has(#sugg:not([hidden])){z-index:79;overflow:visible;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-atlas-portal] #sugg:not([hidden]){top:calc(100% + 6px);max-height:min(50vh,var(--atlas-search-space,50vh));overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid #dfe7ea;box-shadow:0 10px 24px #17242a36;z-index:1}
+html[data-atlas-portal] #sugg li{min-height:44px;overflow-wrap:anywhere}
+html[data-atlas-portal] .data-heading{display:block;min-width:0}
+html[data-atlas-portal] .municipality-title{min-width:0}
+html[data-atlas-portal] .municipality-title h1{min-width:0;overflow-wrap:anywhere}
+@media(max-width:767px){
+ html[data-atlas-portal] .data-heading h1{font-size:clamp(24px,6.6vw,34px);line-height:1.15;letter-spacing:-.7px}
+ html[data-atlas-portal] #search:has(#sugg:not([hidden])) #mpLogo{width:0;margin:0;opacity:0;pointer-events:none}
+ html[data-atlas-portal] body.map-tight .plots-podklad-znak[data-mode="toolbar"]{visibility:hidden}
+}

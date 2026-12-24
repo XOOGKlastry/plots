@@ -3,15 +3,15 @@
  "use strict";
  const M=window.KamerdynerModel, R=window.AsystentRuch, app=window.PLOTS, $=s=>document.querySelector(s);
  if(!M||!app||!$("#layersFab")||!$("#layerPanel"))return;
- const IMG="mapapolski/asystent.svg?v=4", EXAMPLES=["Tychy","Ludność","Tychy ludność","Włącz zagrożenie powodziowe","Ile mieszkańców ma Tychy?","Pokaż wykres ludności w Krakowie","Pokaż lesistość w całej Polsce","Opowiedz o zaborach","Skąd są dane o bezrobociu?","Pokaż stare mapy","Włącz herby gmin","Czy mogę tu wybudować dom?","Porównaj Tychy i Gliwice pod względem bezrobocia","Pokaż profil Krakowa","Aktywne warstwy","Zmień podkład","Ta gmina","Odległości","Komunikacja","Skopiuj link do mapy","Katalog danych"];
+ const IMG="mapapolski/asystent.svg?v=4", EXAMPLES=["Tychy","Ludność","Tychy ludność","Włącz zagrożenie powodziowe","Ile mieszkańców ma Tychy?","Pokaż wykres ludności w Krakowie","Pokaż lesistość w całej Polsce","Opowiedz o zaborach","Skąd są dane o bezrobociu?","Pokaż stare mapy","Włącz herby gmin","Czy mogę tu wybudować dom?","Porównaj Tychy i Gliwice pod względem bezrobocia","Pokaż profil Krakowa","Aktywne warstwy","Zmień podkład","Ta gmina","Skopiuj link do mapy","Katalog danych"];
  const SHORTCUTS=[
    ["crosshair","Ta gmina","Dane miejsca z mapy","Ta gmina"],
    ["stack","Warstwy","Co jest włączone?","Aktywne warstwy"],
    ["map-trifold","Podkład","Mapa lub zdjęcie","Zmień podkład"],
    ["chart-bar","Statystyki","Liczby i rankingi","Pokaż lesistość w całej Polsce"],
    ["book-open","Opowieści","Odkrywaj Polskę","Wszystkie opowieści"],
-   ["person-simple-walk","Odległości","Usługi w okolicy","Odległości"],
-   ["bus","Komunikacja","Przystanki i dojazd","Komunikacja"],
+   ["info","Źródła","Skąd pochodzą dane?","Katalog danych"],
+   ["chart-line","Wykresy","Porównaj wskaźniki","Wykresy"],
    ["arrow-right","Udostępnij","Link do widoku","Skopiuj link do mapy"]
  ];
  const svg=n=>`<svg viewBox="0 0 256 256" aria-hidden="true"><use href="icons/phosphor.svg#${n}"/></svg>`;
@@ -506,12 +506,6 @@
          if(current===id){const mark=document.createElement("p");mark.className="mk-current-base";mark.textContent=title+" · aktualny podkład";append(mark);continue;}
          append(button("Przełącz · "+title,async()=>{await app.setBasemap(id,true);if(open&&token===seq)toolActions(q,token);},sub));
        }return;
-     }
-     case "distance":case "transit":{
-       const transit=q.tool==="transit";message(transit?"W module Komunikacja sprawdzisz przystanki i zasięg dojazdu z wybranego punktu, tam gdzie są dostępne dane.":"W module Odległości wybierzesz punkt na mapie oraz rodzaj usług w okolicy.");
-       if(window.DistanceModule?.open)append(button(transit?"Otwórz Komunikację":"Otwórz Odległości",()=>{close();return window.DistanceModule.open(app.currentPlace?.(),null,{transit});},app.currentPlace?.()?"Skorzysta z wybranego miejsca.":"Możesz wskazać punkt na mapie."));
-       else message("Narzędzie jeszcze się ładuje. Spróbuj ponownie.");
-       return;
      }
      case "share-map":{
        const c=app.map?.getCenter(),z=app.map?.getZoom();

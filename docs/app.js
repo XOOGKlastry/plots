@@ -398,10 +398,20 @@
   /* ---------- Search ---------- */
   const q = $("#q"), sugg = $("#sugg"), qClear = $("#qClear");
   const isId = (s) => /^\d{6}_\d\.\d{4}\./.test(s) || (/_/.test(s) && /\./.test(s) && !/\s/.test(s));
-  let items = [], active = -1, seq = 0, deb;
+  let items = [], active = -1, seq = 0, deb, blurTimer;
+  const searchForm = $("#search");
+  function sizeSuggestions(){
+    const v=window.visualViewport, bottom=v?v.offsetTop+v.height:innerHeight;
+    const available=Math.max(0,bottom-searchForm.getBoundingClientRect().bottom-12);
+    searchForm.style.setProperty("--atlas-search-space",available+"px");
+  }
+  window.visualViewport?.addEventListener("resize",sizeSuggestions);
+  window.visualViewport?.addEventListener("scroll",sizeSuggestions);
+  addEventListener("resize",sizeSuggestions);
   document.addEventListener("plots:selection",()=>seq++);
   function renderSugg() {
     sugg.hidden = !items.length;
+    if(items.length)sizeSuggestions();
     q.setAttribute("aria-expanded", String(items.length > 0));
     if (active >= 0) q.setAttribute("aria-activedescendant", "suggestion-" + active); else q.removeAttribute("aria-activedescendant");
     sugg.innerHTML = items.map((it, i) => `<li id="suggestion-${i}" role="option" data-i="${i}" aria-selected="${i === active}">${esc(it.title)}<small>${esc(it.sub || "")}</small></li>`).join("");
@@ -409,16 +419,16 @@
   async function suggest(s) {
     const my = ++seq;
     if (s.length < 2 || isId(s)) { items = []; renderSugg(); return; }
-    const gminy = await window.PLOTS_GMINY.search(s).catch(() => []);
-    if (my !== seq) return;
+    const gminy = await (window.PLOTS_GMINY?.search(s) || Promise.resolve([])).catch(() => []);
+    if (my !== seq || document.activeElement!==q) return;
     items = gminy; active = -1; renderSugg();
     if (s.length < 3) return;
     try {
       const j = await api(`/api/adres?q=${encodeURIComponent(s)}`);
-      if (my !== seq) return;
+      if (my !== seq || document.activeElement!==q) return;
       items = gminy.concat((j.wyniki || []).slice(0, 4).map((w) => ({ kind: "adr", data: w, title: [w.ulica || w.miejscowosc, w.numer].filter(Boolean).join(" "), sub: [w.kod, w.miejscowosc, w.gmina && w.gmina !== w.miejscowosc ? "gm. " + w.gmina : ""].filter(Boolean).join(" · ") })));
       active = -1; renderSugg();
-    } catch (e) { if (my === seq) { items = gminy; renderSugg(); } }
+    } catch (e) { if (my === seq && document.activeElement===q) { items = gminy; renderSugg(); } }
   }
   q.addEventListener("input", () => { seq++;items=[];active=-1;renderSugg(); qClear.hidden = !q.value; clearTimeout(deb); deb = setTimeout(() => suggest(q.value.trim()), 250); });
   q.addEventListener("keydown", (e) => {
@@ -427,7 +437,10 @@
   });
   sugg.addEventListener("mousedown", (e) => e.preventDefault());
   sugg.addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) pick(items[+li.dataset.i]); });
-  q.addEventListener("blur", () => setTimeout(() => { items = []; renderSugg(); }, 150));
+  q.addEventListener("focus",()=>{clearTimeout(blurTimer);sizeSuggestions();if(q.value.trim().length>=2&&!items.length){clearTimeout(deb);deb=setTimeout(()=>suggest(q.value.trim()),150);}});
+  q.addEventListener("blur", () => {clearTimeout(blurTimer);blurTimer=setTimeout(() => { if(document.activeElement===q)return;items = []; renderSugg(); }, 150);});
+  // Na wolnym telefonie można zacząć pisać, zanim skrypty skończą się ładować.
+  window.addEventListener("DOMContentLoaded",()=>{if(document.activeElement===q&&q.value.trim().length>=2){clearTimeout(deb);deb=setTimeout(()=>suggest(q.value.trim()),0);}});
   qClear.onclick = () => { seq++; clearTimeout(deb); q.value = ""; qClear.hidden = true; items = []; renderSugg(); q.focus(); };
   function pick(it) {
     seq++; items = []; renderSugg(); q.blur();
@@ -442,7 +455,7 @@
     items = []; renderSugg(); q.blur();
     try {
       if (isId(s)) { const d=await api(`/api/dzialka?id=${encodeURIComponent(s)}`);if(requestId===seq)showParcelFull(d);return; }
-      const gminy = await window.PLOTS_GMINY.search(s).catch(() => []);
+      const gminy = await (window.PLOTS_GMINY?.search(s) || Promise.resolve([])).catch(() => []);
       if(requestId!==seq)return;
       const exact = gminy.find((it) => it.data.k === s || window.GminyModel.normalize(it.data.n) === window.GminyModel.normalize(s));
       if (exact && gminy.filter((it) => window.GminyModel.normalize(it.data.n) === window.GminyModel.normalize(s)).length <= 1) { pick(exact); return; }

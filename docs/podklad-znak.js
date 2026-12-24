@@ -138,18 +138,19 @@
   function toolbarLayout(anchor,others,width,side=12){
     if(!anchor||!anchor.width||!anchor.height||!Number.isFinite(width))return null;
     const left=Math.max(side,...others.filter(r=>r&&r.width>0&&r.top<anchor.bottom&&r.bottom>anchor.top&&r.left<anchor.left).map(r=>Math.min(anchor.left,r.right)));
-    const gap=8,avail=anchor.left-left-2*gap,wide=Math.min(192,avail);
-    if(wide>=82)return {top:anchor.top,right:width-anchor.left+gap,width:wide,height:anchor.height};
-    // Bardzo wąski telefon / większy tekst: belka w następnym rzędzie po lewej, bez kolizji.
-    const w=Math.min(150,Math.max(82,width-2*side));
-    return {top:anchor.bottom+gap,right:width-side-w,width:w,height:anchor.height};
+    const gap=6,avail=anchor.left-left-2*gap,wide=Math.min(192,avail);
+    // Nawet na małym ekranie belka pozostaje w tym samym rzędzie co Mapa i Warstwy.
+    if(wide>=52)return {top:anchor.top,right:width-anchor.left+gap,width:wide,height:anchor.height};
+    return null;
   }
   function placeToolbar(){
     if(!box||storyMode||!document.getElementById)return;
     const b=document.getElementById("bmToggle"),anchor=b?.getBoundingClientRect?.();
     const others=["collapse","search"].map(id=>document.getElementById(id)?.getBoundingClientRect?.());
     const pos=toolbarLayout(anchor,others,typeof innerWidth==="number"?innerWidth:0,12);
-    if(!pos||!box.style)return;
+    if(!box.style)return;
+    box.dataset.noRoom=pos?"0":"1";
+    if(!pos)return;
     for(const k of ["top","right","width","height"])box.style.setProperty("--pz-toolbar-"+k,pos[k]+"px");
     box.dataset.narrow=pos.width<124?"1":"0";
   }
@@ -200,6 +201,7 @@ body.layers-open .plots-podklad-znak,body.stats-open .plots-podklad-znak,body.op
 @media(max-width:767px){.plots-podklad-znak{top:calc(128px + env(safe-area-inset-top,0px));right:calc(54px + env(safe-area-inset-right,0px));width:86px}.plots-podklad-znak[data-kind=photo]{width:120px}body.op-open .plots-podklad-znak{top:calc(64px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:86px}body.op-open .plots-podklad-znak[data-kind=photo]{width:120px}body.op-open:has(.op-card[data-w="duza"]) .plots-podklad-znak{width:63px;top:calc(57px + env(safe-area-inset-top,0px))}body.op-open:has(.op-card[data-w="duza"]) .plots-podklad-znak[data-kind=photo]{width:89px}body.map-tight:not(.op-open) .plots-podklad-znak{display:none!important}}
 @media(max-width:767px) and (max-height:520px){body.op-open:has(.op-card[data-w="duza"]) .plots-podklad-znak{display:none!important}}
 .plots-podklad-znak[data-mode="toolbar"]{display:flex;align-items:center;gap:6px;top:var(--pz-toolbar-top,calc(20px + var(--st,0px)));right:var(--pz-toolbar-right,calc(204px + var(--sr,0px)));width:var(--pz-toolbar-width,166px);height:var(--pz-toolbar-height,46px);padding:4px 8px;box-sizing:border-box;line-height:1.13;color:var(--fg,#202126);background:var(--surf,rgba(251,251,253,.96));border-radius:15px;box-shadow:var(--shadow,0 2px 8px #0001);filter:none;backdrop-filter:blur(16px);font:inherit;pointer-events:none;z-index:6;animation:none!important}
+.plots-podklad-znak[data-mode="toolbar"][data-no-room="1"]{display:none!important}
 .plots-podklad-znak[data-mode="toolbar"] .pz-bar-icon{width:24px;flex:none;color:var(--acc,#306078);line-height:0}
 .plots-podklad-znak[data-mode="toolbar"] .pz-bar-icon svg{width:100%;height:auto}
 .plots-podklad-znak[data-mode="toolbar"] .pz-bar-info{display:flex;min-width:0;flex:1;flex-direction:column;justify-content:center;gap:2px}

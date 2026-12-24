@@ -141,6 +141,33 @@ body.no-anim .pz-ph img.on{animation:none}
 body.pz-open .maplibregl-ctrl-attrib,body.pz-open .maplibregl-ctrl-logo{display:none!important}
 body.pz-open #panel,body.pz-open .side-mods,body.pz-open #layerPanel,body.pz-open #layersFab,body.pz-open .layer-fab,body.pz-open .fabs,body.pz-open #collapse,body.pz-open #search,body.pz-open .maplibregl-ctrl-top-right,body.pz-open .maplibregl-ctrl-scale,body.pz-open .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group,
 body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-open .ext-chip,body.pz-open .bm-toggle,body.pz-open .maplibregl-popup,body.pz-open .distance-fab,body.pz-open .mode-switch{display:none!important}`;
+  css.textContent += `
+/* Prezentacja jest trybem pełnoekranowym: nawigacja nie przykrywa karty,
+   a stale widoczne sterowanie nie jest częścią przewijanego tekstu. */
+html[data-atlas-portal] body.pz-open #map{inset:0!important}
+html[data-atlas-portal] body.pz-open #atlasChrome,body.pz-open .plots-podklad-znak{display:none!important}
+.pz-card{box-sizing:border-box;display:flex;flex-direction:column;max-height:46dvh;overflow:hidden;padding-bottom:10px}
+.pz-content{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 3px 4px 0}.pz-content .pz-chips{margin:8px 0 0;padding:0 0 3px}
+.pz-card .pz-foot{flex:none;padding-top:7px;margin-top:3px;border-top:1px solid #e8ebee}
+.pz-card .pz-ctl{gap:5px}.pz-card .pz-ctl button{min-width:40px;min-height:40px}
+.pz-card .pz-src{overflow-wrap:anywhere;max-width:100%}
+.pz-t,.pz-tx,.pz-row span{overflow-wrap:anywhere}.pz-k{min-width:0}.pz-kl{min-width:0}
+.pz-top .pz-gn{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.pz-crest{pointer-events:none;display:inline-flex!important;align-items:center;justify-content:center;filter:grayscale(1);opacity:.56;transition:opacity .55s}
+.pz-crest .municipality-crest{position:relative;min-width:0;min-height:0;width:28px;height:34px;overflow:visible}
+.pz-crest .municipality-crest a{pointer-events:none}.pz-crest .municipality-crest img{width:28px;height:34px;object-fit:contain}
+.pz-crest .municipality-crest>svg{width:18px;height:21px}
+.pz-crest.me{opacity:1;filter:none;z-index:2}
+.pz-crest.me .municipality-crest{width:42px;height:49px;filter:drop-shadow(0 0 7px #fff)}
+.pz-crest.me .municipality-crest img{width:42px;height:49px}
+.pz-crest.me .municipality-crest::after{content:"";position:absolute;inset:-5px;border:2px solid #1c7ed6;border-radius:20px;animation:pzCrest 2s ease-out infinite}
+@keyframes pzCrest{0%{opacity:.9;transform:scale(.88)}75%,100%{opacity:0;transform:scale(1.3)}}
+.pz-crest.fade{opacity:0}
+@media(min-width:900px){.pz-card{max-height:calc(100dvh - 110px)}}
+@media(max-height:500px) and (max-width:899px){.pz-card{max-height:50dvh;padding-top:8px}.pz-card .pz-foot{gap:5px}.pz-card .pz-ctl button{min-width:36px;min-height:36px}.pz-big b{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.pz-crest.me .municipality-crest::after{animation:none}.pz-card,.pz-crest{transition:none}}
+body.no-anim .pz-crest.me .municipality-crest::after{animation:none}
+`;
   document.head.append(css);
 
   /* ---------- ikony OZE: pinezka z białym krążkiem i animowanym rysunkiem (SVG SMIL, bez konfliktu z pozycją markera) ---------- */
@@ -208,13 +235,32 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   /* Czeka, aż źródło wczyta kafle w bieżącym widoku i mapa stanie (najwyżej ms). */
   function idle(src, ms = 7000, still = true) { return new Promise(r => { const t0 = performance.now(); const f = () => { if (!document.body.classList.contains("pz-open")) return r(false);
     if ((map.getSource(src) && map.isSourceLoaded(src) && (!still || !map.isMoving())) || performance.now() - t0 > ms) return r(true); setTimeout(f, 120); }; setTimeout(f, 200); }); }
-  function pad() { const card = ui?.card; if (app.isMobile()) return { top: 74, bottom: Math.min(innerHeight * .42, Math.max(card?.offsetHeight || 0, innerHeight * .37)) + 16, left: 20, right: 20 };
-    return { top: 64, bottom: 50, left: 440, right: 60 }; }
+  // Rzeczywisty obszar mapy i kart, także przy krótkim ekranie i pasku Chrome.
+  const stacked = () => innerWidth < 900;
+  const frameInsets = (h, header, card, stacked) => {
+    const top = Math.min(Math.max(0, header + 12), h * .22);
+    const bottom = stacked ? Math.min(Math.max(card + 20, h * .29), h - top - Math.min(110, h * .25)) : 34;
+    return { top, bottom, left: stacked ? 18 : 440, right: stacked ? 18 : 28 };
+  };
+  function pad() {
+    const h = map.getCanvas().clientHeight || innerHeight;
+    return frameInsets(h, ui?.top.offsetHeight || 64, ui?.card.offsetHeight || h * .30, stacked());
+  }
+  function freeFrame() {
+    const p = pad(), w = innerWidth, h = innerHeight;
+    return { L: p.left, R: p.right, T: p.top + 5, B: p.bottom + 5, width: Math.max(1, w - p.left - p.right), height: Math.max(1, h - p.top - p.bottom - 10) };
+  }
+  function watchFrame(fn) {
+    addEventListener("resize", fn);
+    const ob = typeof ResizeObserver === "function" && ui ? new ResizeObserver(fn) : null;
+    if (ob) { ob.observe(ui.top); ob.observe(ui.card); }
+    owned.scene.stop.push(() => { removeEventListener("resize",fn); ob?.disconnect(); });
+  }
   /* Kamera na obszar: środek obszaru w środku widocznej części mapy (nad kartą), zoom liczony w Mercatorze, przy pochyleniu nieco mniejszy. */
   const merc = ([x, y]) => [(x + 180) / 360 * 512, (1 - Math.log(Math.tan(Math.PI / 4 + y * Math.PI / 360)) / Math.PI) / 2 * 512];
   function camFor(bounds, extra = {}) {
     const p = pad(), [[x0, y0], [x1, y1]] = bounds, a = merc([x0, y1]), b = merc([x1, y0]), Wd = map.getCanvas().clientWidth, H = map.getCanvas().clientHeight;
-    const z = Math.log2(Math.min((Wd - p.left - p.right) / Math.max(1e-9, b[0] - a[0]), (H - p.top - p.bottom) / Math.max(1e-9, b[1] - a[1])));
+    const z = Math.log2(Math.min(Math.max(1, Wd - p.left - p.right) / Math.max(1e-9, b[0] - a[0]), Math.max(1, H - p.top - p.bottom) / Math.max(1e-9, b[1] - a[1])));
     const tilt = (extra.pitch || 0) / 220 + Math.abs(extra.bearing || 0) / 300;
     return { center: [(x0 + x1) / 2, (y0 + y1) / 2], zoom: Math.max(2, Math.min(16, z - .08 - tilt + (extra.dz || 0))), padding: p, pitch: extra.pitch || 0, bearing: extra.bearing || 0 };
   }
@@ -243,11 +289,21 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     const tap = document.createElement("div"); tap.className = "pz-tap"; tap.setAttribute("aria-hidden", "true");
     const intro = document.createElement("div"); intro.className = "pz-intro"; intro.innerHTML = `<div><i class="pz-ii"></i><small></small><h2></h2><p></p><div class="pz-prog" hidden role="progressbar" aria-label="Wczytywanie prezentacji" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>`;
     const card = document.createElement("section"); card.className = "pz-card"; card.setAttribute("aria-label", "Prezentacja gminy"); card.setAttribute("aria-live", "polite");
-    card.innerHTML = `<div class="pz-k"><i class="pz-ic"></i><span class="pz-kl"></span><span class="pz-n"></span></div><h2 class="pz-t"></h2><div class="pz-big"><b></b><small></small></div><p class="pz-tx"></p><div class="pz-more"></div><div class="pz-chips"></div>
+    card.innerHTML = `<div class="pz-content"><div class="pz-k"><i class="pz-ic"></i><span class="pz-kl"></span><span class="pz-n"></span></div><h2 class="pz-t"></h2><div class="pz-big"><b></b><small></small></div><p class="pz-tx"></p><div class="pz-more"></div><div class="pz-chips"></div></div>
       <div class="pz-foot"><p class="pz-src"></p><div class="pz-ctl">${ctlHtml()}</div></div>`;
     const strz = ["l", "p"].map(k => { const e = document.createElement("div"); e.className = "pz-dal " + k; e.setAttribute("aria-hidden", "true"); e.innerHTML = ic(k === "l" ? "caret-left" : "caret-right"); return e; });
     document.body.append(...strz, tap, intro, card, top);
     ui = { root: [top, tap, intro, card, ...strz], strz, top, tap, intro, card, bars: top.querySelector(".pz-bars"), q: s => card.querySelector(s) };
+    let lastPad = "";
+    const refit = () => {
+      if (!ui || ui.card !== card || cur < 0 || !stacked()) return;
+      const p = pad(), key = JSON.stringify(p);
+      if (key !== lastPad) { lastPad = key; if (!map.isMoving() && JSON.stringify(map.getPadding()) !== key) map.setPadding(p); }
+    };
+    const obs = typeof ResizeObserver === "function" ? new ResizeObserver(refit) : null;
+    if (obs) { obs.observe(top); obs.observe(card); owned.global.stop.push(() => obs.disconnect()); }
+    const settled = () => { const p = pad(); if (["top","bottom","left","right"].some(k => Math.abs(map.getPadding()[k] - p[k]) > 1)) { lastPad = ""; refit(); } };
+    map.on("moveend", settled); owned.global.stop.push(() => map.off("moveend", settled));
     top.querySelector(".pz-end").onclick = () => close(); top.querySelector(".pz-sh").onclick = () => share();
     card.querySelector(".pz-ctl").onclick = e => { const b = e.target.closest("[data-pz]"); if (!b) return; const a = b.dataset.pz;
       if (a === "prev") nav(-1); else if (a === "next") nav(1); else if (a === "play") { if (ended) restart(); else setPaused(!paused); }
@@ -289,15 +345,15 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     if (!ui) return; const q = ui.q, s = scenes[cur];
     if (s) { ui.card.style.setProperty("--pz-c", s.color); q(".pz-ic").innerHTML = ic(s.icon); q(".pz-kl").textContent = o.kicker || s.label; q(".pz-n").textContent = `${cur + 1}/${scenes.length}`; }
     const set = (sel, html) => { const el = q(sel); el.innerHTML = html; if (animate && !calm && html) { el.classList.remove("pz-in"); void el.offsetWidth; el.classList.add("pz-in"); } };
-    if ("title" in o) set(".pz-t", esc(o.title || ""));
+    if ("title" in o) { set(".pz-t", esc(o.title || "")); q(".pz-content").scrollTop = 0; }
     if ("big" in o) { const b = q(".pz-big b"); b.dataset.n = ""; b.textContent = o.big == null ? "" : typeof o.big === "number" ? nf(0, o.dec || 0) : o.big; q(".pz-big small").textContent = o.unit || "";
       if (typeof o.big === "number") count(b, o.big, o.dec || 0, o.countMs); }
     if ("text" in o) set(".pz-tx", o.text || "");
     if ("more" in o) set(".pz-more", o.more || "");
     if ("chips" in o) q(".pz-chips").innerHTML = (o.chips || []).map((c, i) => `<span class="pz-chip" data-i="${i}"${c.ring ? ` style="color:${c.c}"` : ""}>${c.svg || (c.c ? `<i${c.ring ? ` class="ring"` : ""} style="background:${c.c}"></i>` : "")}${c.html || esc(c.t)}</span>`).join("");
-    if ("src" in o) q(".pz-src").textContent = (o.src ? "Źródło: " + o.src + ". " : "") + "Podkład: © OpenStreetMap, OpenFreeMap";
+    if ("src" in o) q(".pz-src").textContent = (o.src ? "Źródło: " + o.src + ". " : "") + ("baseSrc" in o ? o.baseSrc : "Podkład: © OpenStreetMap, OpenFreeMap");
   }
-  function chipState(i, cls = "on") { if (!ui) return; ui.card.querySelectorAll(".pz-chip").forEach(c => { const k = +c.dataset.i; c.classList.toggle("on", cls === "on" && k === i); if (cls === "upto") c.classList.toggle("dim", k > i); if (cls === "on" && k === i) c.scrollIntoView?.({ inline: "center", block: "nearest", behavior: calm ? "auto" : "smooth" }); }); }
+  function chipState(i, cls = "on") { if (!ui) return; ui.card.querySelectorAll(".pz-chip").forEach(c => { const k = +c.dataset.i; c.classList.toggle("on", cls === "on" && k === i); if (cls === "upto") c.classList.toggle("dim", k > i); if (cls === "on" && k === i) c.parentElement.scrollTo?.({ left: Math.max(0,c.offsetLeft-c.parentElement.offsetLeft-(c.parentElement.clientWidth-c.offsetWidth)/2), behavior: calm ? "auto" : "smooth" }); }); }
   function count(el, to, dec, ms = 1300) { const t0 = performance.now(), my = String(++count.n); el.dataset.n = my;
     const f = now => { if (el.dataset.n !== my) return; const q = calm ? 1 : Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - q, 3); el.textContent = nf(to * e, dec); if (q < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
   count.n = 0;
@@ -330,11 +386,13 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   const SCENE_RASTERS = ["pow", "osuw", "egms", "gorn"];
   async function go(i, dir = 1, sub = null) {
     if (i < 0) i = 0; if (i >= scenes.length) return;
+    // Nawigacja może pominąć pierwszy przelot; kafle demograficzne i infrastrukturalne muszą wtedy i tak zobaczyć całą gminę.
+    if (scenes[cur]===S.gmina && i!==cur && t<off+3400) map.jumpTo(camFor(gBounds()));
     const my = ++token; clear("scene"); steps = []; subs = []; t = 0; ended = false; clearInterval(endTimer); cur = i; barFill(); strzalki();
     const s = scenes[i]; off = calm || sub != null ? 0 : INTRO; dur = 0; setDur(s.dur);
     if (s !== S.gmina) { lineFull(); mask(.86); }
     paint("pz-veil", "fill-opacity", .38); paint("pz-line-glow", "line-opacity", .22);
-    const nb = s === S.gmina || s === S.skrot ? 1 : 0; paint("pz-nb", "line-opacity", .7 * nb); paint("pz-nb-t", "text-opacity", nb); paint("pz-place", "text-opacity", nb);
+    const nb = s === S.skrot ? 1 : 0; paint("pz-nb", "line-opacity", .7 * nb); paint("pz-nb-t", "text-opacity", nb); paint("pz-place", "text-opacity", nb);
     SCENE_RASTERS.forEach(id => paint("pz-z-" + id, "raster-opacity", 0));
     card({ kicker: s.label, title: s.title || G.n, big: null, text: "", more: "", chips: [], src: "" }, false);
     ui.q(".pz-ctl").innerHTML = ctlHtml();
@@ -373,20 +431,60 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
 
   /* ---------- rozdziały: prep() liczy dane przed startem (false = rozdział pomijany), play(d) pokazuje ---------- */
   const S = {};
-  S.gmina = { key: "gmina", label: "Gmina", icon: "map-trifold", color: BLUE, dur: 9500, async prep() { return true; }, async play() {
-    const g = G.g, area = g.powierzchnia;
-    const fit = camFor(gBounds(), { pitch: 30, bearing: -10, dz: -.15 });
-    map.jumpTo({ center: G.center, zoom: Math.max(5, (fit?.zoom || 10) - 3), pitch: 0, bearing: 0 });
-    paint("pz-line", "line-gradient", ["step", ["line-progress"], BLUE, .0001, "rgba(28,126,214,0)"]);
-    card({ title: G.n, big: g.ludnosc || null, unit: g.ludnosc ? pl(g.ludnosc, "mieszkaniec", "mieszkańców", "mieszkańców") + (g.ludnosc_rok ? " · " + g.ludnosc_rok : "") : "",
-      text: `${esc(G.mnpp ? "Miasto na prawach powiatu" : g.typ ? g.typ.charAt(0).toUpperCase() + g.typ.slice(1) : "Gmina")}${G.pow ? ` w powiecie <b>${esc(G.powMsc)}</b>` : ""}${G.woj ? `, województwo <b>${esc(G.woj)}</b>` : ""}.` +
-        (G.nb.length ? ` Sąsiaduje z ${G.nb.length === 1 ? "gminą" : cnt(G.nb.length, "gminą", "gminami", "gminami")}: ${G.nb.map(x => esc(x.n)).join(", ")}.` : ""),
-      chips: [area && { t: nf(area, 2) + " km²" }, area && g.ludnosc && { t: nf(g.ludnosc / area) + " os./km²" }, g.lesistosc_proc != null && { t: "lasy " + nf(g.lesistosc_proc, 1) + "%" }].filter(Boolean),
-      src: "GUS (Bank Danych Lokalnych), GUGiK (PRG, urzędowe nazwy miejscowości PRNG)" });
-    fly(fit, calm ? 0 : 3600); mask(.86);
-    at(-300, () => tween(2400, p => { if (p >= 1) lineFull(); else paint("pz-line", "line-gradient", ["step", ["line-progress"], BLUE, Math.max(.0001, p), "rgba(28,126,214,0)"]); }));
-    at(3000, () => drift(6000, .12, 10));
-  } };
+  // Otoczenie tworzą prawdziwe sąsiednie gminy z PRG, nie schemat.
+  function contextRows(g) {
+    const rows = [{id:g.k,n:g.n,c:g.center,polys:g.polys,me:1},...g.nb.map(x=>({...x,me:0}))];
+    return rows.filter(x=>x.polys?.length);
+  }
+  function crestPoints(rows, project, minGap, limit=8) {
+    const used=[], result=[];
+    for (const row of rows) {
+      if (!row.c?.every(Number.isFinite)) continue;
+      const p = project(row.c);
+      if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y) || used.some(q=>Math.hypot(p.x-q.x,p.y-q.y)<minGap)) continue;
+      result.push(row); used.push(p);
+      if (result.length>=limit) break;
+    }
+    return result;
+  }
+  function localCard(g, area) {
+    return { kicker:"Gmina · z bliska", title:G.n,big:g.ludnosc||null,unit:g.ludnosc?pl(g.ludnosc,"mieszkaniec","mieszkańców","mieszkańców")+(g.ludnosc_rok?" · "+g.ludnosc_rok:""):"",
+      text:`${esc(G.mnpp ? "Miasto na prawach powiatu" : g.typ ? g.typ.charAt(0).toUpperCase()+g.typ.slice(1) : "Gmina")}${G.pow?` w powiecie <b>${esc(G.powMsc)}</b>`:""}${G.woj?`, województwo <b>${esc(G.woj)}</b>`:""}.` +
+        (G.nb.length?` Sąsiaduje z ${G.nb.length===1?"gminą":cnt(G.nb.length,"gminą","gminami","gminami")}: ${G.nb.map(x=>esc(x.n)).join(", ")}.`:""),
+      chips:[area&&{t:nf(area,2)+" km²"},area&&g.ludnosc&&{t:nf(g.ludnosc/area)+" os./km²"},g.lesistosc_proc!=null&&{t:"lasy "+nf(g.lesistosc_proc,1)+"%"}].filter(Boolean),
+      src:"GUS (Bank Danych Lokalnych), GUGiK (PRG, urzędowe nazwy miejscowości PRNG)" };
+  }
+  S.gmina = { key:"gmina",label:"Gmina",icon:"map-trifold",color:BLUE,dur:11500,async prep(){return true;}, async play(){
+    const rows=contextRows(G), g=G.g, area=g.powierzchnia, region=bboxOf(rows.flatMap(r=>r.polys.flatMap(p=>p[0])));
+    const rCam=()=>camFor(bnds(region),{pitch:0,dz:-.15}), markers=[];
+    const cr=(row)=>{const el=document.createElement("div");el.className="pz-crest"+(row.me?" me":"");el.innerHTML=window.MunicipalityCrests?.render({k:row.id,n:row.n})||"";
+      const m=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat(row.c).addTo(map);
+      markers.push(m);owned.scene.markers.push(m);};
+    addSrc("pz-region",{type:"geojson",data:fc(rows.map(r=>({type:"Feature",properties:{me:r.me},geometry:{type:"MultiPolygon",coordinates:r.polys}})))});
+    addLyr({id:"pz-region-f",type:"fill",source:"pz-region",paint:{"fill-color":["match",["get","me"],1,"#d4ebf9","#e0e3e7"],"fill-opacity":0,"fill-opacity-transition":{duration:calm?0:600}}},"pz-line-glow");
+    addLyr({id:"pz-region-l",type:"line",source:"pz-region",paint:{"line-color":["match",["get","me"],1,BLUE,"#a3abb4"],"line-width":["match",["get","me"],1,3,1],"line-opacity":0,"line-opacity-transition":{duration:calm?0:600}}},"pz-line-glow");
+    map.jumpTo({...rCam(),zoom:Math.max(2,rCam().zoom-0.8)});
+    subAt(0,()=>{
+      mask(.97);paint("pz-veil","fill-opacity",.98);paint("pz-line-glow","line-opacity",.42);
+      paint("pz-nb","line-opacity",0);paint("pz-nb-t","text-opacity",0);paint("pz-place","text-opacity",0);
+      paint("pz-region-f","fill-opacity",1);paint("pz-region-l","line-opacity",1);
+      card({kicker:"Gmina · położenie",title:G.n,big:null,text:esc(G.region||g.typ||"Gmina")+" · na tle sąsiadów",chips:[],src:"Granice: GUGiK (PRG); herby z katalogu Polskiego Atlasu"});
+      fly(rCam(),calm?0:1000);
+      // Po dojściu kamery wyświetlamy herby, tylko te, które mieszczą się bez kolizji.
+      const show=()=>{if(!map.getLayer("pz-region-f")||t>off+3400)return;crestPoints(rows,c=>map.project(c),stacked()?38:44).forEach(cr);};
+      if(calm)show();else at(1200,show);
+    });
+    subAt(3400,()=>{
+      markers.forEach(m=>m.getElement().classList.add("fade"));
+      paint("pz-region-f","fill-opacity",0);paint("pz-region-l","line-opacity",0);
+      mask(.86);paint("pz-veil","fill-opacity",.18);paint("pz-line-glow","line-opacity",.22);
+      paint("pz-nb","line-opacity",.7);paint("pz-nb-t","text-opacity",1);paint("pz-place","text-opacity",1);
+      card(localCard(g,area));fly(camFor(gBounds(),{pitch:0,bearing:0,dz:-.18}),calm?0:2600);
+      paint("pz-line","line-gradient",["step",["line-progress"],BLUE,.0001,"rgba(28,126,214,0)"]);
+      tween(2200,p=>{if(p>=1)lineFull();else paint("pz-line","line-gradient",["step",["line-progress"],BLUE,Math.max(.0001,p),"rgba(28,126,214,0)"]);});
+    });
+    subDur(11500);
+  }};
 
   /* Zmiany 2015–2025 (data/zmiany): mieszkańcy zawsze, do tego trzy wskaźniki, w których gmina najbardziej odstaje od innych. */
   const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + nf(Math.abs(v), Math.abs(v) < 10 ? 1 : 0);
@@ -429,11 +527,10 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     fig.innerHTML = items.map(x => x ? `<img alt="" referrerpolicy="no-referrer" src="${esc(x.t)}">` : `<img alt="" hidden>`).join("") + "<figcaption></figcaption>";
     document.body.append(fig); owned.scene.stop.push(() => { fig.classList.remove("on"); setTimeout(() => fig.remove(), 500); });
     const imgs = [...fig.querySelectorAll("img")], cap = fig.querySelector("figcaption");
-    const place = r => { const m = app.isMobile(), L = m ? 12 : 450, R = m ? 12 : 40, T = m ? 84 : 76, B = m ? (ui?.card.offsetHeight || innerHeight * .3) + 24 : 40;
-      const aw = innerWidth - L - R, ah = Math.max(150, innerHeight - T - B); let w = aw, h = aw / r; if (h > ah) { h = ah; w = ah * r; }
-      Object.assign(fig.style, { left: L + (aw - w) / 2 + "px", top: T + (ah - h) / (m ? 2 : 3) + "px", width: Math.round(w) + "px", height: Math.round(h) + "px" }); };
-    let curI = -1; const ratio = i => items[i]?.r || (imgs[i].naturalWidth && imgs[i].naturalWidth / imgs[i].naturalHeight) || 1.5;
-    addEventListener("resize", () => curI >= 0 && items[curI] && place(ratio(curI)));
+    const place=r=>{const f=freeFrame(),w=Math.min(f.width,f.height*r),h=w/r;
+      Object.assign(fig.style,{left:f.L+(f.width-w)/2+"px",top:f.T+(f.height-h)/2+"px",width:Math.round(w)+"px",height:Math.round(h)+"px"});};
+    let curI=-1;const ratio=i=>items[i]?.r||(imgs[i].naturalWidth&&imgs[i].naturalWidth/imgs[i].naturalHeight)||1.5;
+    watchFrame(()=>{if(curI>=0&&items[curI])place(ratio(curI));});
     return { show(i, html) { curI = i; const x = items[i]; fig.classList.toggle("on", !!x); imgs.forEach((im, j) => im.classList.toggle("on", j === i)); if (!x) return;
       place(ratio(i)); cap.innerHTML = html; } };
   }
@@ -1124,7 +1221,8 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   /* ---------- nakładka z wykresem nad mapą (piramida wieku) ---------- */
   function viz(html) { const el = document.createElement("div"); el.className = "pz-viz"; el.innerHTML = html; document.body.append(el);
     owned.scene.stop.push(() => { el.classList.remove("on"); setTimeout(() => el.remove(), 450); });
-    const fit = () => { if (!app.isMobile() || !ui) return; const top = 72 + 10, bottom = (ui.card.offsetHeight || innerHeight * .3) + 24; el.style.height = Math.max(190, innerHeight - top - bottom) + "px"; };
+    const fit = () => { if (!stacked() || !ui) return; const f=freeFrame(); el.style.top=f.T+"px";el.style.height=f.height+"px"; };
+    watchFrame(fit);
     return { el, fit, show() { fit(); requestAnimationFrame(() => el.classList.add("on")); } }; }
 
   /* Struktura terenu z BDOT10k (to samo API co moduł Struktura): grupy klas po kolei, od największej. */
@@ -1290,7 +1388,54 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
   } };
 
   // kolejność: struktura, potem drogi i kolej, zaraz po nich inwestycje (prośba użytkownika); zagrożenia na końcu
-  const ORDER = [S.gmina, S.wyroznia, S.zdjecia, S.fakty, S.skrot, S.ludzie, S.pokolenia, S.dojazdy, S.struktura, S.drogi, S.tram, S.inwest, S.uslugi, S.przyroda, S.historia, S.energia, S.oze, S.ciekawe, S.enklawy, S.zagrozenia, S.final];
+  // Mapa archiwalna: tylko lokalny rok arkusza z indeksu i faktycznie dostępny kafel.
+  const archiveTile=(c,z=13)=>{const n=2**z;return [Math.floor((c[0]+180)/360*n),Math.floor((1-Math.asinh(Math.tan(c[1]*Math.PI/180))/Math.PI)/2*n)];};
+  function archivalCandidates(coverage,c,cfg){
+    const [x,y]=archiveTile(c);
+    return Object.entries(coverage||{}).flatMap(([key,rows])=>{
+      const hit=rows?.[y]?.find(q=>q[0]<=x&&x<=q[1]&&Number.isInteger(q[2])&&q[2]>=1500&&q[2]<=new Date().getFullYear());
+      const base=String(cfg.STARE_INNE?.[key]||cfg.STARE_URL||"").replace(/\/$/,"");
+      return hit&&base&&/^[a-z0-9_]+$/.test(key)?[{key,year:hit[2],base,x,y}]:[];
+    }).sort((a,b)=>a.year-b.year||a.key.localeCompare(b.key));
+  }
+  S.archiwum={key:"archiwum",label:"Dawne mapy",sub:"Ten sam fragment gminy w czasie",icon:"scroll",color:"#92573d",dur:14000,async prep(){
+    if(!window.pmtiles?.PMTiles)return false;
+    const c=G.center.slice(),coverage=await cached("data/opowiesci/stare_zasieg.json"), list=archivalCandidates(coverage,c,window.PLOTS_CONFIG||{});
+    const byYear=new Map();
+    for(const q of list){if(!byYear.has(q.year))byYear.set(q.year,[]);byYear.get(q.year).push(q);}
+    const distinct=[...byYear.values()], ordered=distinct.length<=4?distinct:[distinct[0],distinct[1],distinct.at(-2),distinct.at(-1)];
+    const checks=await Promise.all(ordered.map(async group=>{
+      const found=await Promise.all(group.slice(0,2).map(async q=>{
+        try{
+          const ok=await Promise.race([new window.pmtiles.PMTiles(q.base+"/p/"+q.key+".pmtiles").getZxy(13,q.x,q.y).then(tile=>!!tile?.data?.byteLength).catch(()=>false),sleep(3200).then(()=>false)]);
+          return ok?q:null;
+        }catch{return null;}
+      }));
+      return found.find(Boolean)||null;
+    }));
+    const good=checks.filter(Boolean);
+    return good.length?{c,frames:good.length===1?good:[good[0],good.at(-1)]}:false;
+  },async play({c,frames:maps}){
+    try{maplibregl.addProtocol("pmtiles",new window.pmtiles.Protocol().tile);}catch{/* zarejestrowano wcześniej */}
+    mask(.18);paint("pz-veil","fill-opacity",0);paint("pz-line-glow","line-opacity",.12);
+    // Brakujący kafel historyczny nie może odsłonić współczesnej mapy.
+    addLyr({id:"pz-archive-paper",type:"background",paint:{"background-color":"#e9e6df"}},"pz-mask");
+    maps.forEach((q,i)=>{
+      const id="pz-archive-"+i;
+      addSrc(id,{type:"raster",tiles:["pmtiles://"+q.base+"/p/"+q.key+".pmtiles/{z}/{x}/{y}"],tileSize:256,maxzoom:13,attribution:"Archiwum Map Zachodniej Polski"});
+      addLyr({id,type:"raster",source:id,paint:{"raster-opacity":0,"raster-opacity-transition":{duration:calm?0:750},"raster-fade-duration":0}},"pz-mask");
+    });
+    const cam={center:c,zoom:13,padding:pad(),pitch:0,bearing:0};
+    fly(cam,calm?0:1200);
+    maps.forEach((q,i)=>subAt(i*5900,()=>{
+      maps.forEach((_,j)=>paint("pz-archive-"+j,"raster-opacity",j===i?1:0));
+      const origin=window.PLOTS_PODKLAD_ZNAK?.resolve(q.key,{year:q.year},c)?.source;
+      card({kicker:"Dawne mapy · arkusz",title:"Fragment gminy na starej mapie",big:String(q.year),unit:origin||"wydanie archiwalne",text:"Rok według lokalnego indeksu map. Pokazujemy dostępny fragment w okolicy środka gminy, nie całe jej historyczne terytorium. Jasne puste obszary oznaczają brak obrazu.",chips:[],src:"Archiwum Map Zachodniej Polski; granice: GUGiK (PRG, współczesne)",baseSrc:""});
+    }));
+    subDur(maps.length*5900);
+  }};
+
+  const ORDER = [S.gmina, S.wyroznia, S.zdjecia, S.fakty, S.skrot, S.ludzie, S.pokolenia, S.dojazdy, S.struktura, S.drogi, S.tram, S.inwest, S.uslugi, S.przyroda, S.historia, S.archiwum, S.energia, S.oze, S.ciekawe, S.enklawy, S.zagrozenia, S.final];
 
   /* ---------- otwieranie: wczytanie wszystkiego przed startem ---------- */
   /* Rozdział bez danych znika z paska (przy liczeniu w tle); bieżący zostaje na swoim miejscu. */
@@ -1306,7 +1451,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     window.DistanceModule?.isOpen?.() && window.DistanceModule.close();
     saved = [...document.querySelectorAll("#layerPanel .layer-entry input[type=checkbox]:checked")].map(i => i.id).filter(id => id && id !== "lyrAdr" && id !== "lyrAnim");
     document.getElementById("layersOff")?.click(); app.closeLayers?.();
-    document.body.classList.add("pz-open"); window.UIHistory?.open("prezentacja", () => close(true));
+    document.body.classList.add("pz-open"); map.resize(); window.UIHistory?.open("prezentacja", () => close(true));
     calm = calmNow(); paused = false; held = false; ended = false; scenes = []; cur = -1; const my = ++token, ss = ++sid;
     shell(); G = null; keepAwake();
     const all = await window.PLOTS_GMINY.all?.(), g = all?.find(x => x.k === k);
@@ -1348,9 +1493,9 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
       paint: { "text-color": "#868e96", "text-halo-color": "rgba(255,255,255,.9)", "text-halo-width": 1.5, "text-opacity": 0, "text-opacity-transition": { duration: 600 } } }, null, "global");
     addSrc("pz-place", { type: "geojson", data: fc([]) }, "global");
     Dp.then(() => { if (ss !== sid) return; const places = (D.msc?.m || []).filter(r => inside([r[1], r[2]]));
-      map.getSource("pz-place")?.setData(fc(places.map(r => ({ type: "Feature", geometry: { type: "Point", coordinates: [r[1], r[2]] }, properties: { n: r[0], t: r[3] } })))); });
+      map.getSource("pz-place")?.setData(fc(places.map(r => ({ type: "Feature", geometry: { type: "Point", coordinates: [r[1], r[2]] }, properties: { n: r[0], t: r[3], o: r[3] ?? 9 } })))); });
     addLyr({ id: "pz-place", type: "symbol", source: "pz-place",
-      layout: { "text-field": ["get", "n"], "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": ["match", ["get", "t"], 0, 14, 1, 11.5, 10.5], "text-max-width": 8, "text-padding": 2, "symbol-sort-key": ["get", "o"] },
+      layout: { "text-field": ["get", "n"], "text-font": ["Barlow Semi Condensed Medium"], "text-size": ["match", ["get", "t"], 0, 14, 1, 12.5, 11.5], "text-max-width": 11, "text-padding": 3, "symbol-sort-key": ["get", "o"] },
       paint: { "text-color": ["match", ["get", "t"], 2, "#495057", "#212529"], "text-halo-color": "rgba(255,255,255,.95)", "text-halo-width": 1.6, "text-opacity": 0, "text-opacity-transition": { duration: 600 } } }, null, "global");
     addLyr({ id: "pz-line-glow", type: "line", source: "pz-line", layout: { "line-join": "round" }, paint: { "line-color": "#4dabf7", "line-width": 12, "line-blur": 8, "line-opacity": .22 } }, "pz-nb", "global");
     addLyr({ id: "pz-line-halo", type: "line", source: "pz-line", layout: { "line-join": "round" }, paint: { "line-color": "#fff", "line-width": 6, "line-opacity": .85 } }, "pz-nb", "global");
@@ -1371,7 +1516,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     // Start bez ekranu wczytywania: pierwszy rozdział rusza od razu, dane kolejnych liczą się w tle (po 4 naraz, w kolejności rozdziałów).
     // Rozdziały liczone z kafli (NEEDS) czekają, aż kamera dojdzie do widoku całej gminy i kafle się wczytają; rastry zagrożeń
     // wczytują się w tle (rozdział Zagrożenia sam na nie czeka). Rozdział bez danych znika z paska.
-    const atFit = sleep(calm ? 300 : 4000);
+    const atFit = sleep(calm ? 4200 : 7200);
     const ready = Object.fromEntries(["pz-spis", "pz-en", "pz-oze", "openmaptiles"].map(s => [s, atFit.then(() => idle(s, 6000, false))]));
     const NEEDS = { ludzie: ["pz-spis"], energia: ["pz-en"], oze: ["pz-en", "pz-oze"], drogi: ["openmaptiles"] };
     const prep1 = async s => { let d = false;
@@ -1402,7 +1547,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
     ++token; cancelAnimationFrame(raf); steps = [];
     clear("scene"); clear("global");
     hid.splice(0).forEach(id => map.getLayer(id) && map.setLayoutProperty(id, "visibility", "visible"));
-    document.body.classList.remove("pz-open");
+    document.body.classList.remove("pz-open"); map.resize();
     const r = ui?.root; ui?.card.classList.remove("in"); ui?.intro.classList.remove("on"); r?.filter(e => e.matches(".pz-wst,.pz-dal")).forEach(e => e.remove()); ui = null; setTimeout(() => r?.forEach(e => e.remove()), 500);
     map.stop(); map.easeTo({ pitch: 0, bearing: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: calm ? 0 : 900 });
     for (const id of saved) { const i = document.getElementById(id); if (i && !i.checked) { i.checked = true; i.dispatchEvent(new Event("change", { bubbles: true })); } }

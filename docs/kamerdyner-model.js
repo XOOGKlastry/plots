@@ -127,8 +127,6 @@
    ["layers",/^(?:(?:otworz|pokaz)\s+)?(?:wszystkie warstwy|katalog warstw|warstwy mapy|warstwy)$/],
    ["basemap",/^(?:(?:zmien|wybierz|pokaz|przelacz)\s+)?(?:podklad|podklad mapy|podklady mapy|rodzaj mapy|widok mapy)$/],
    ["here",/^(?:(?:pokaz|sprawdz|poznaj)\s+)?(?:ta gmina|te gmine|gmina tutaj|aktualna gmina|wybrana gmina|biezaca gmina|co to za gmina)$/],
-   ["distance",/^(?:(?:otworz|pokaz|sprawdz|uruchom)\s+)?(?:odleglosci|dostepnosc uslug|najblizsze uslugi|jak daleko do uslug|dojscie do uslug)$/],
-   ["transit",/^(?:(?:otworz|pokaz|sprawdz|uruchom)\s+)?(?:komunikacja|komunikacje|komunikacja miejska|komunikacje miejska|transport publiczny|najblizsze przystanki)$/],
    ["share-map",/^(?:(?:skopiuj|kopiuj|pokaz|udostepnij)\s+)?(?:link do mapy|link do widoku|widok mapy link|udostepnij mape)$/],
    ["catalog",/^(?:(?:otworz|pokaz|sprawdz)\s+)?(?:katalog danych|katalog zrodel|zrodla danych|licencje|zrodla i licencje)$/],
    ["stories",/^(?:(?:otworz|pokaz)\s+)?(?:wszystkie opowiesci|katalog opowiesci|galeria opowiesci)$/],

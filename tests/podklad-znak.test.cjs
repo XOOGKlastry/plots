@@ -48,7 +48,7 @@ test("jedna instancja: podkład główny, stare mapy, porównanie, opowieść i 
  a.base("map");assert.ok(f.box().hidden);assert.equal(f.nodes(),1);
 });
 test("moduł ładowany przed mapą, obie ścieżki podkładów i wejście/wyjście opowieści podłączone",()=>{
- const html=read("index.html");assert.ok(html.indexOf("podklad-znak.js?v=4")<html.indexOf("app.js"));assert.match(read("sw.js"),/podklad-znak.js\?v=4/);
+ const html=read("index.html");assert.ok(html.indexOf("podklad-znak.js?v=5")<html.indexOf("app.js"));assert.match(read("sw.js"),/podklad-znak.js\?v=5/);
  assert.match(read("app.js"),/PLOTS_PODKLAD_ZNAK\?\.base/);assert.match(read("extra-layers.js"),/PLOTS_PODKLAD_ZNAK\?\.history/);
  const o=read("opowiesci.js");for(const v of ["story","enter","leave"])assert.ok(o.includes("PLOTS_PODKLAD_ZNAK?."+v+"("),v);
 });
@@ -87,8 +87,8 @@ test("tryb opowieści: aktywny selektor nie znika na zwykłej mapie, działa kla
 test("belka przylega do lewej krawędzi Mapa, nie zajmuje miejsca przełącznika ani przycisku panelu",()=>{
  const a=fixture().api,box=(left,top,width,height)=>({left,right:left+width,top,bottom:top+height,width,height});
  const pos=a.toolbarLayout(box(200,80,44,44),[box(14,80,44,44),box(14,14,332,51)],360);
- assert.equal(pos.top,80);assert.equal(pos.height,44);assert.equal(pos.right,168);assert.equal(360-pos.right-pos.width,58+8);assert.ok(pos.width>=82);
- const narrow=a.toolbarLayout(box(133,80,44,44),[box(14,80,44,44)],280);assert.equal(narrow.top,132);assert.ok(narrow.width<=280);
+ assert.equal(pos.top,80);assert.equal(pos.height,44);assert.equal(pos.right,166);assert.equal(360-pos.right-pos.width,58+6);assert.ok(pos.width>=82);
+ const narrow=a.toolbarLayout(box(133,80,44,44),[box(14,80,44,44)],280);assert.equal(narrow.top,80);assert.ok(narrow.width>=52&&narrow.width<=280);
  const photo=a.toolbarFor(a.resolve("gp-orto"));assert.match(photo,/Z lotu ptaka/);assert.match(photo,/Stan serwisu/);assert.doesNotMatch(photo,/<image|Z LOTU/);
  const m=a.toolbarFor(a.resolve("wig100_1933",{},null,db));assert.match(m,/1933/);assert.match(m,/Polska · WIG/);assert.doesNotMatch(m,/podklad-wax/);
 });
