@@ -1337,3 +1337,5 @@ body :is(.pz-pin,.op-tip,.urz-pin-b,.pz-ref,.analysis-origin-marker span){font-f
 .ks-inne{margin:4px 0 8px!important;font:500 13px/1.4 var(--ui,system-ui)!important;color:#3a3a3c}.ks-btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.ks-btns .dyk-btn{background:#fff;color:#306078}
 #gminaStory .gs-sec{scroll-margin-top:72px}
 .photo-book img{background:#f3ecdd;min-width:min(900px,88vw);object-fit:contain}
+/* stan warstwy: zwykła czcionka zamiast maszynowej */
+.sw em.lst{font-family:var(--ui,system-ui)}
