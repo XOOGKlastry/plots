@@ -16,19 +16,22 @@ test("seria dwunasta: punkty leżą w Polsce, zdjęcia są w spisie albo w katal
     for (const f of d.feats) { const [x, y] = f.geometry.coordinates; assert.ok(x > 14 && x < 24.2 && y > 49 && y < 55, `${s.id}: ${k.title}`); if (k.k.okolo) assert.ok(f.properties.blisko); } }
 });
 test("symulacje: każdy rodzaj istnieje, startuje bez błędu i po sobie sprząta", async () => {
-  const S = {}, zr = new Map(), wr = new Map(), okno = {}, ram = [];
-  const map = { once() {}, jumpTo() {}, setPadding() {}, getSource: id => zr.get(id), addSource: (id, s) => zr.set(id, { ...s, setData(d) { this.d = d; } }), setFeatureState(q, v) { assert.ok(zr.has(q.source)); for (const w of Object.values(v)) if (typeof w === "number") assert.ok(Number.isFinite(w)); }, removeSource: id => zr.delete(id), getLayer: id => wr.get(id), addLayer: l => wr.set(l.id, l), removeLayer: id => wr.delete(id), hasImage: () => true, setPaintProperty() {}, getZoom: () => 13 };
-  vm.runInNewContext(fs.readFileSync(path.join(docs, "opowiesci-symulacje.js"), "utf8"), { window: Object.assign(okno, { OPOWIESCI_BRYLY: { wiatraki: (id, p) => { assert.ok(p.length === 8); return { wzrost() {}, stoj() {}, warstwa: { id, type: "custom" } }; } } }), document: { createElement: el, head: el(), body: el() }, requestAnimationFrame: f => ram.push(f), cancelAnimationFrame() {}, setTimeout: () => 0, clearTimeout() {}, Math, Map, Set, innerWidth: 1200, innerHeight: 800, Object, Array, Promise, performance });
+  const S = {}, zr = new Map(), wr = new Map(), okno = {}, ram = [], PODPISY = ["label_state", "label_country_1", "label_city"].map(id => ({ id, "source-layer": "place", filter: ["==", ["get", "class"], id], widok: "visible" }));
+  const map = { once() {}, jumpTo() {}, setPadding() {}, getSource: id => zr.get(id), addSource: (id, s) => zr.set(id, { ...s, setData(d) { this.d = d; } }), setFeatureState(q, v) { assert.ok(zr.has(q.source)); for (const w of Object.values(v)) if (typeof w === "number") assert.ok(Number.isFinite(w)); }, removeSource: id => zr.delete(id), getLayer: id => wr.get(id), addLayer: l => wr.set(l.id, l), removeLayer: id => wr.delete(id), hasImage: () => true, setPaintProperty() {}, getZoom: () => 13,
+    getStyle: () => ({ layers: PODPISY }), getFilter: id => PODPISY.find(q => q.id === id)?.filter, setFilter: (id, v) => { PODPISY.find(q => q.id === id).filter = v; }, getLayoutProperty: id => PODPISY.find(q => q.id === id)?.widok, setLayoutProperty: (id, n, v) => { PODPISY.find(q => q.id === id).widok = v; } };
+  const BAZA = PODPISY.map(q => JSON.stringify(q)); map.getLayer = id => wr.get(id) || PODPISY.find(q => q.id === id);
+  vm.runInNewContext(fs.readFileSync(path.join(docs, "opowiesci-symulacje.js"), "utf8"), { window: Object.assign(okno, { OPOWIESCI_BRYLY: { wiatraki: (id, p) => { assert.ok(p.length === 8); return { wzrost() {}, stoj() {}, warstwa: { id, type: "custom" } }; } } }), document: { createElement: el, head: el(), body: el() }, requestAnimationFrame: f => ram.push(f), cancelAnimationFrame() {}, setTimeout: () => 0, clearTimeout() {}, Math, Map, Set, innerWidth: 1200, innerHeight: 800, Object, Array, Promise, performance, Image: class {}, encodeURIComponent });
   const sym = okno.OPOWIESCI_SYM({ map, ic: () => "", esc: String, json: async u => JSON.parse(fs.readFileSync(path.join(docs, u), "utf8")), bezRuchu: () => true });
-  for (const [file, name] of [["trzynaste", "TRZYNASTE"], ["czternaste", "CZTERNASTE"], ["tychy", "TYCHY"]]) {
-    vm.runInNewContext(fs.readFileSync(path.join(docs, "opowiesci-" + file + ".js"), "utf8"), {window:w});
-  }
+  for (const [file, name] of [["trzynaste", "TRZYNASTE"], ["czternaste", "CZTERNASTE"], ["tychy", "TYCHY"], ["dziewietnaste", "DZIEWIETNASTE"]]) {
+    vm.runInNewContext(fs.readFileSync(path.join(docs, "opowiesci-" + file + ".js"), "utf8"), { window: w, Promise, encodeURIComponent });
+  } okno.OPOWIESCI_DZIEJE = w.OPOWIESCI_DZIEJE;
   const inne = (title, o) => ({title,k:o});
   const wszystkie = [...L, ...w.OPOWIESCI_TRZYNASTE({esc:String},{seria:()=>inne,W:"wiki"}),
-    ...w.OPOWIESCI_CZTERNASTE({esc:String},{seria:()=>inne,W:"wiki"}), ...w.OPOWIESCI_TYCHY({esc:String},{seria:()=>inne,W:"wiki"})];
+    ...w.OPOWIESCI_CZTERNASTE({esc:String},{seria:()=>inne,W:"wiki"}), ...w.OPOWIESCI_TYCHY({esc:String},{seria:()=>inne,W:"wiki"}), ...w.OPOWIESCI_DZIEWIETNASTE({ esc: String }, { seria: () => inne })];
   for (const s of wszystkie) for (const k of s.steps) { const l = [].concat(k.k.sym || []); for (const q of l) { assert.ok(sym.typy.includes(q.typ), q.typ); S[q.typ] = 1; } sym.start(s, k, l.map(el)); await new Promise(r => setImmediate(r));
     if (l.some(q => ["szlak", "osada", "powodz", "drzewka"].includes(q.typ))) { const F = zr.get("op-s").d.features; assert.ok(F.length, k.title); for (const f of F) for (const c of [f.geometry.coordinates].flat(f.geometry.type === "Point" ? 0 : 1)) assert.ok(c.every(Number.isFinite), k.title); } }
   assert.equal(Object.keys(S).length, sym.typy.length, "każdy rodzaj symulacji jest użyty"); sym.stop(); assert.equal(zr.size, 0); assert.equal(wr.size, 0);
+  assert.deepEqual(PODPISY.map(q => JSON.stringify(q)), BAZA, "dzisiejsze podpisy mapy wracają po opowieści");
 });
 test("makiety: każdy etap ma obraz i opis, a pod spodem jest wzór i autor", () => {
   const K = L.flatMap(s => s.steps).flatMap(k => [].concat(k.k.sym || [])).filter(q => q.typ === "kadry"); assert.ok(K.length >= 4);

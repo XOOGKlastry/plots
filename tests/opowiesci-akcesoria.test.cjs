@@ -1,7 +1,7 @@
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
 const docs = path.join(__dirname, "..", "docs"), read = n => fs.readFileSync(path.join(docs, n), "utf8");
 const miny = ["neutral","curious","happy","wow","thinking","sad","blink","focus","delight","laugh","wink","skeptical","fear","angry","touched","embarrassed","impatient","sleepy","relieved","proud","look-left","look-right","look-up","look-down","ciekawy-ukos","badacz","zachwyt-spokojny","slucha","zaduma","nostalgia","eureka","zadowolony","rozbawiony","usmiech-dumny","determinacja","odleglosc","zmeczony","wiatr","spokoj","wspolczucie","czeka","patrzy-na-mape","look-up-left","look-up-right","look-down-left","look-down-right"];
-const stroje = ["mitra","piuska","wojskowa","cylinder","kask","kask-bialy","kask-gorniczy","widly","biret","binokle","kapelusz","kolejarz","korona","lotnik","astronauta","marynarz","strazak","rowerzysta","muzyk","astronom","kucharz","kibic","kompas","wedrowiec","malarz","lupa","naukowiec"];
+const stroje = ["mitra","piuska","wojskowa","cylinder","kask","kask-bialy","kask-gorniczy","widly","biret","binokle","kapelusz","kolejarz","korona","helm","husarz","lotnik","astronauta","marynarz","strazak","rowerzysta","muzyk","astronom","kucharz","kibic","kompas","wedrowiec","malarz","lupa","naukowiec"];
 
 function fixture() {
   let rokSystemu=2026, okoZapisy=0, kostiumZapisy=0;
@@ -18,7 +18,7 @@ function fixture() {
   return {window,boxes,eyes,kostium,year,svg,liczOczy:()=>okoZapisy,liczKostium:()=>kostiumZapisy,ustawRok:r=>rokSystemu=r};
 }
 
-test("27 różnych akcesoriów jest dekoracyjną warstwą jednego SVG, bez wymiany oczu i licznika",()=>{
+test("29 różnych akcesoriów jest dekoracyjną warstwą jednego SVG, bez wymiany oczu i licznika",()=>{
   const f=fixture(), z=f.window.OPOWIESCI_CZAS({});
   z.pokaz({rok:1957,mina:"curious"});
   const base=f.eyes.innerHTML, paths=new Set(), before=f.liczOczy(), b=f.boxes[0];
@@ -38,7 +38,7 @@ test("27 różnych akcesoriów jest dekoracyjną warstwą jednego SVG, bez wymia
     assert.equal(f.liczKostium(),n,"kolejna klatka nie przebudowuje stroju");
     paths.add(f.kostium.innerHTML);
   }
-  assert.equal(paths.size,27); assert.equal(f.boxes.length,1);
+  assert.equal(paths.size,29); assert.equal(f.boxes.length,1);
   // Nieznany identyfikator nie staje się treścią SVG, nie przenosi się do kolejnego kroku.
   z.pokaz({rok:1957,mina:"curious",akcesorium:"<img onerror=alert(1)>"});
   assert.equal(f.kostium.innerHTML,"");assert.equal(b.dataset.akcesorium,"");assert.equal(f.svg.viewBox,"0 0 170 138");assert.equal(f.svg.height,"138");

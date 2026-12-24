@@ -1,13 +1,14 @@
 /* Symulacje w opowieściach szczegółowych. Krok ma w opisie `sym`: jedną symulację albo listę.
-   Na mapie: szlak (wędrówka z przystankami), miasto (bryły domów przybywają i płoną), rosnie (prawdziwe bloki wyrastają okres po okresie), osada (przenosiny), powodz, plan (dawny plan nałożony na teren), mapy (dawne mapy przenikają się w czasie), wiatraki (rosną i się kręcą).
+   Na mapie: szlak (wędrówka z przystankami), miasto (bryły domów przybywają i płoną), rosnie (prawdziwe bloki wyrastają okres po okresie), osada (przenosiny), powodz, plan (dawny plan nałożony na teren), mapy (dawne mapy przenikają się w czasie), wiatraki (rosną i się kręcą), dzieje (granice Polski i sąsiadów rok po roku, z flagami).
    W karcie: kadry (makieta wykonana według zdjęć, etap po etapie), quiz. Obrazy mają grać same: klikania w części i układanek nie dodajemy. Rysuje własne warstwy op-s-*, sprząta je stop(). Wszystko gra w pętli, kliknięcie zatrzymuje. Bez animacji pokazuje od razu stan końcowy. */
 window.OPOWIESCI_SYM = function (ctx) {
   "use strict"; const { map, ic, esc, json, bezRuchu, po } = ctx;
   const WAR = ["op-s-f", "op-s-l", "op-s-p", "op-s-t", "op-s-i", "op-s-fire", "op-s-smoke", "op-s-flash"], FC = f => ({ type: "FeatureCollection", features: f });
   const P = (c, p) => ({ type: "Feature", properties: p, geometry: { type: "Point", coordinates: c } }), L = (c, p) => ({ type: "Feature", properties: p, geometry: { type: "LineString", coordinates: c } });
-  let raf = 0, zegar = 0, sledzi = false, nr = 0, klik = null, dod = []; const pamiec = new Map(), straznik = window.OPOWIESCI_CZAS?.(map);
+  let raf = 0, zegar = 0, sledzi = false, nr = 0, klik = null, dod = [], znaczniki = []; const pamiec = new Map(), straznik = window.OPOWIESCI_CZAS?.(map);
   const css = `.op-sym{margin:4px 0 12px;user-select:none;-webkit-user-select:none}.op-sc.op-zf>.op-sym{grid-column:1/-1}.op-sy{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:2px 0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}.op-sy output{flex:1;font:600 15px/1.35 var(--ui,system-ui,sans-serif);color:#1c1c1e;min-height:2.7em;cursor:pointer;transition:opacity .3s}.op-sy output b{color:var(--op-c);font-weight:750}.op-sy:focus-visible{outline:2px solid var(--op-c);outline-offset:3px;border-radius:6px}
 .op-sy-z{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--op-c);color:#fff;opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s}.op-sy-z .ic{width:15px;height:15px}.op-stoi .op-sy-z{opacity:1;transform:none}.op-maB3{position:relative;display:flex;flex-direction:column}.op-maB3 .op-sy{order:-1;padding:0 0 6px}.op-maB3 .op-sy output{min-height:1.35em}.op-maB3 .op-b3{margin-bottom:4px}.op-maB3 .op-b3{cursor:pointer}.op-maB3 .op-sy-z{position:absolute;right:10px;top:38px;width:38px;height:38px;pointer-events:none}.op-maB3 .op-sy-z .ic{width:18px;height:18px}.op-znika output{opacity:0}
+.op-fm{display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none}.op-fl{display:block;height:24px;width:auto;max-width:44px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.95),0 1px 5px rgba(0,0,0,.4)}.op-fm span{font:600 12.5px/1.15 "Barlow Semi Condensed",var(--ui,system-ui,sans-serif);color:#1c1c1e;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,0 0 4px #fff;white-space:nowrap}@media(max-width:760px){.op-fl{height:19px}.op-fm span{font-size:11.5px}}
 .op-sym-spokojna .op-sy-z{opacity:1;transform:none;width:34px;height:34px}
 .op-sym-spokojna .op-sy{align-items:center;margin-top:5px}
 .op-sym-spokojna .op-sg{background:#f4f6f5;border:1px solid #dfe5e2}
@@ -90,7 +91,7 @@ window.OPOWIESCI_SYM = function (ctx) {
   /* ---------- odtwarzacz: animacja gra w pętli, kliknięcie obrazu, podpisu albo mapy zatrzymuje ją i puszcza dalej ---------- */
   const metaCzas = (q) => q && (Array.isArray(q) ? { rok: q[0], mina: q[1], konflikt: q[2] === true } : { rok: q });
   const etapCzas = (s, t) => { const q = [...(s.datyEtapow || [])].reverse().find(x => t >= x[0]); return q && { rok: q[1], mina: q[2], konflikt: q[3] === true }; };
-  const maCzas = q => !(window.PLOTS_PODKLAD_ZNAK && ["mapy","plan"].includes(q.typ)) && (q.typ === "miasto" || q.typ === "rosnie" || q.typ === "przeplyw" || q.typ === "schemat" || [q.datyEtapow, q.datyMap, q.datyKadrow, q.datyPrzystankow].some(Array.isArray));
+  const maCzas = q => !(window.PLOTS_PODKLAD_ZNAK && ["mapy","plan"].includes(q.typ)) && (q.typ === "miasto" || q.typ === "dzieje" || q.typ === "rosnie" || q.typ === "przeplyw" || q.typ === "schemat" || [q.datyEtapow, q.datyMap, q.datyKadrow, q.datyPrzystankow].some(Array.isArray));
   function odtwarzacz(host, s, klucz, czas, rysuj, opis, stoj, daneCzasu) {
     const myNr = nr, czasTu = s.straznik ? straznik : null;
     const aktualny = () => myNr === nr && host.isConnected;
@@ -209,6 +210,49 @@ window.OPOWIESCI_SYM = function (ctx) {
       odtwarzacz(host, { spokojna:true,postoj:4000,...s }, klucz, plan.czas, obraz,
         t => { const e=plan.stan(t); return `<span><b>${esc(s.rok)}</b> ${esc(e.i === T.length-1 && e.q >= .56 ? s.podsumowanie : T[e.i].etykieta)}</span>`; }, undefined,
         t => { const e=plan.stan(t); return { rok:s.rok,mina:e.q >= .56 ? "relieved" : "focus" }; });
+    },
+    /* Mapa czasu: każda dzisiejsza gmina w kolorze państwa, do którego należała w danym roku. Obrys ówczesnej Polski, obrys dzisiejszej i flagi władców.
+       k: [[rok, opis, { r, mina, konflikt, akcesorium, ms, bezFlag, flagi: [[kod albo "@podpis", x, y], …] }], …]; pkt: [[x, y, podpis, od sceny, do sceny, kolor], …]; linie: [{ c, xy, od, do, grot }] rysują się w swojej scenie.
+       Dane i nazwy państw: window.OPOWIESCI_DZIEJE (opowiesci-dziewietnaste.js) oraz data/opowiesci/dzieje.json. */
+    async dzieje(host, s, klucz) {
+      const my = nr, D = window.OPOWIESCI_DZIEJE, d = await D?.dane(json); if (my !== nr || !host.isConnected || !d) return;
+      const K = s.k, plan = planScen(K.map(q => q[2]?.ms || s.ms || 3400)), G = Object.keys(d.g), ostatni = new Map(); let scena = -1, stare = [];
+      const rokM = q => q[2]?.r ?? q[0]; // r: rok, z którego bierzemy granice, gdy scena opowiada o innej chwili
+      const geo = y => ({ type: "MultiPolygon", coordinates: d.o.filter(q => q[0] <= y).pop()?.[1] || [] }), jest = y => !(y < 966 || (y >= 1795 && y < 1807) || (y >= 1815 && y < 1918) || (y >= 1939 && y < 1945));
+      const zr = (y, dzis) => FC([...(jest(y) ? [{ type: "Feature", properties: { t: "p" }, geometry: geo(y) }] : []), ...(dzis ? [{ type: "Feature", properties: { t: "d" }, geometry: geo(2026) }] : [])]);
+      if (map.getLayer("op-fill")) map.setPaintProperty("op-fill", "fill-opacity", s.kryc ?? .74);
+      const pod = map.getLayer("op-fill") ? "op-fill" : "op-s-f"; warstwy();
+      map.addSource("op-dz", { type: "geojson", data: zr(rokM(K[0]), true), tolerance: .2 }); dod.push("op-dz-f", "op-dz-h", "op-dz-l", "op-dz-d", "op-dz");
+      map.addLayer({ id: "op-dz-f", type: "fill", source: "op-dz", filter: ["==", ["get", "t"], "p"], paint: { "fill-color": D.kto.P.c, "fill-opacity": Math.min(.5, s.kryc ?? .5) } }, pod);
+      map.addLayer({ id: "op-dz-d", type: "line", source: "op-dz", filter: ["==", ["get", "t"], "d"], layout: { "line-join": "round" }, paint: { "line-color": "#1c1c1e", "line-width": 1.6, "line-dasharray": [2.5, 1.6], "line-opacity": .75 } }, "op-s-f");
+      map.addLayer({ id: "op-dz-h", type: "line", source: "op-dz", filter: ["==", ["get", "t"], "p"], layout: { "line-join": "round" }, paint: { "line-color": "#fff", "line-width": 5.5, "line-opacity": .85 } }, "op-s-f");
+      map.addLayer({ id: "op-dz-l", type: "line", source: "op-dz", filter: ["==", ["get", "t"], "p"], layout: { "line-join": "round" }, paint: { "line-color": "#8f1226", "line-width": 2.6 } }, "op-s-f");
+      const maluj = i => {
+        const y = rokM(K[i]), w = d.d.map(q => D.kod(q, y)), przed = i ? d.d.map(q => D.kod(q, rokM(K[i - 1]))) : w;
+        if (map.getSource("op-g")) for (const k of G) { const n = d.g[k], c = s.przybylo !== false && w[n] === "P" && przed[n] !== "P" ? D.nowe : D.kto[w[n]]?.c || "#e9ecef"; if (ostatni.get(k) !== c) { map.setFeatureState({ source: "op-g", id: k }, { c }); ostatni.set(k, c); } }
+        map.getSource("op-dz")?.setData(zr(y, true));
+        stare.forEach(m => m.remove()); znaczniki = []; const rF = typeof K[i][0] === "number" ? K[i][0] : y, rokF = Object.keys(d.f).map(Number).filter(q => q <= y).pop(), F = [...(K[i][2]?.bezFlag ? [] : (s.flagiMapy === false ? [] : d.f[rokF] || [])), ...(K[i][2]?.flagi || [])];
+        // na telefonie flagi z atlasu nie mogą na siebie wchodzić ani zakrywać naszych punktów: skala z kadru, bo mapa jeszcze leci
+        const V = s.kadr, tel = innerWidth < 760, ppd = V ? Math.min((tel ? 360 : 780) / (V[1][0] - V[0][0]), (tel ? 200 : 740) / ((V[1][1] - V[0][1]) * 1.62)) : 0, stoja = [], wlasne = new Set(K[i][2]?.flagi || []);
+        F.sort((a, b) => (wlasne.has(b) - wlasne.has(a)) || (b[0] === "P") - (a[0] === "P"));
+        for (const w0 of F) { const [q, x, y0] = w0; let yy = y0;
+          if (ppd && !wlasne.has(w0)) { const blisko = (a, b, m) => Math.abs(a[0] - x) * ppd < m && Math.abs(a[1] - b) * 1.62 * ppd < 30; if (stoja.some(a => blisko(a, yy, 44))) continue; for (const p of s.pkt || []) if ((p[3] || 0) <= i && (p[4] ?? 99) >= i && blisko(p, yy, 36)) { yy = p[1] - 34 / ppd / 1.62; break; } }
+          stoja.push([x, yy]); const el = document.createElement("div"); el.className = "op-fm"; el.innerHTML = D.flaga(q, rF) + `<span>${esc(D.nazwa(q, rF))}</span>`; if (window.maplibregl) znaczniki.push(new window.maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([x, yy]).addTo(map)); }
+        stare = znaczniki;
+      };
+      K.forEach(q => [...(q[2]?.flagi || []), ...(q[2]?.bezFlag || s.flagiMapy === false ? [] : d.f[Object.keys(d.f).map(Number).filter(r => r <= rokM(q)).pop()] || [])].forEach(([k]) => { const m = D.flaga(k, typeof q[0] === "number" ? q[0] : rokM(q)).match(/src="([^"]+)"/); if (m && !flagi.has(m[1])) { const o = new Image(); o.src = m[1]; flagi.set(m[1], o); } })); // flagi dalszych scen wczytane zawczasu
+      const ruchome = (s.linie || []).length > 0; let klatka = "";
+      const obraz = t => {
+        const e = plan.stan(t); if (e.i !== scena) { scena = e.i; maluj(scena); klatka = ""; } if (!ruchome && klatka === "ok") return; klatka = "ok";
+        const f = [];
+        for (const r of s.linie || []) { if (e.i < (r.od || 0) || e.i > (r.do ?? K.length - 1)) continue; const w = r.w0 || (r.w0 = r.prosta ? r.xy : gladka(r.xy)), q = e.i > (r.od || 0) ? 1 : gladko(e.q / .75), k = q * (w.length - 1), a = Math.floor(k), b = w[Math.min(w.length - 1, a + 1)], x = w[a].map((v, j) => v + (b[j] - v) * (k - a)), za = [...w.slice(0, a + 1), x]; if (za.length < 2) continue;
+          if (r.grot) { const z = za[Math.max(0, za.length - 5)], dx = (x[0] - z[0]) * .62, dy = x[1] - z[1], m = Math.hypot(dx, dy) || 1, g = r.grot === true ? .2 : r.grot, ux = dx / m, uy = dy / m, sk = n => [x[0] + (-ux * g + n * uy * g * .6) / .62, x[1] - uy * g - n * ux * g * .6]; f.push(L([sk(1), x, sk(-1)], { c: "#fff", w: 7, o: .9 })); za.grot = [sk(1), x, sk(-1)]; }
+          f.push(L(za, { c: "#fff", w: (r.w || 3.5) + 3.5, o: .85 }), L(za, { c: r.c, w: r.w || 3.5, o: .95 })); if (za.grot) f.push(L(za.grot, { c: r.c, w: r.w || 3.5, o: .95 })); }
+        for (const [x, y, l, od = 0, dok = K.length - 1, c = "#1c1c1e"] of s.pkt || []) if (e.i >= od && e.i <= dok) f.push(P([x, y], { c, r: 5, s: 1.8, o: 1, ...(l ? { l, lo: 1 } : {}) }));
+        rys(f);
+      };
+      odtwarzacz(host, { postoj: 4200, zwloka: 1200, ...s }, klucz, plan.czas, obraz, t => { const q = K[plan.stan(t).i]; return `<span><b>${esc(q[2]?.napis || q[0])}</b> ${esc(q[1])}</span>`; }, undefined,
+        t => { const q = K[plan.stan(t).i], o = q[2] || {}; return { rok: q[0], mina: o.mina || "curious", konflikt: o.konflikt === true, akcesorium: o.akcesorium || s.stroj, punkt: o.punkt }; });
     },
     /* trasy: [{ c, ikona, pkt: [[lon, lat, nazwa, opis], …] }]; każdy odcinek trwa tym dłużej, im jest dłuższy, a na przystanku chwila na przeczytanie */
     szlak(host, s, klucz) {
@@ -365,12 +409,21 @@ window.OPOWIESCI_SYM = function (ctx) {
     quiz(host, s) { host.innerHTML = `<p class="op-so" aria-live="polite">${esc(s.py)}</p><div class="op-sb">${s.odp.map(([n], i) => `<button type="button" aria-pressed="false" data-o="${i}">${esc(n)}</button>`).join("")}</div>`;
       host.addEventListener("click", e => { const b = e.target.closest("[data-o]"); if (!b) return; host.querySelectorAll("[data-o]").forEach(x => x.setAttribute("aria-pressed", x === b)); host.querySelector(".op-so").innerHTML = s.odp[+b.dataset.o][1]; }); },
   };
+  /* Mapa historyczna ma własne nazwy: na jej czas znikają dzisiejsze województwa, a przy flagach także państwa i miasta podpisane przez nas. */
+  const flagi = new Map(); // wczytane flagi trzymamy, żeby przy zmianie sceny stały od razu
+  let schowane = [];
+  function podpisy(step) {
+    for (const [id, f, v] of schowane) if (map.getLayer(id)) { map.setFilter(id, f); map.setLayoutProperty(id, "visibility", v); } schowane = []; if (!step) return;
+    const s = [].concat(step.k?.sym || []).find(q => q.typ === "dzieje"), n = (s?.pkt || []).map(q => String(q[2] || "").replace(/ \d.*$/, "")).filter(Boolean);
+    for (const w of map.getStyle()?.layers || []) { if (w["source-layer"] !== "place" || !/^label_(state|country|city|town|village)/.test(w.id)) continue; const v = map.getLayoutProperty(w.id, "visibility") || "visible", f = map.getFilter(w.id) || null, kraj = /state|country/.test(w.id);
+      if (kraj ? s || /state/.test(w.id) : n.length) { schowane.push([w.id, f, v]); if (kraj) map.setLayoutProperty(w.id, "visibility", "none"); else map.setFilter(w.id, ["all", ...(f ? [f] : []), ["!", ["in", ["coalesce", ["get", "name:pl"], ["get", "name"], ""], ["literal", n]]]]); } }
+  }
   function stop() {
-    nr++; straznik?.stop(); window.PLOTS_PODKLAD_ZNAK?.simulation(null); clearTimeout(zegar); cancelAnimationFrame(raf); raf = 0; klik = null; for (const id of [...WAR, "op-s-plan", ...dod]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-s", "op-s-plan", ...dod]) if (map.getSource(id)) map.removeSource(id); dod = [];
+    nr++; znaczniki.forEach(m => m.remove()); znaczniki = []; podpisy(null); if (map.getLayer("op-fill")) map.setPaintProperty("op-fill", "fill-opacity", .92); straznik?.stop(); window.PLOTS_PODKLAD_ZNAK?.simulation(null); clearTimeout(zegar); cancelAnimationFrame(raf); raf = 0; klik = null; for (const id of [...WAR, "op-s-plan", ...dod]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-s", "op-s-plan", ...dod]) if (map.getSource(id)) map.removeSource(id); dod = [];
     if (sledzi) { sledzi = false; map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); } // margines ze śledzenia popsułby następny kadr
   }
   function start(st, step, hosty) {
-    stop(); const S = [].concat(step.k?.sym || []), z = S.findIndex((q, i) => hosty[i] && maCzas(q));
+    stop(); if (st.mapaDziejow) { podpisy(step); if ([].concat(step.k?.sym || []).some(q => q.typ === "szlak") && map.getLayer("op-fill")) map.setPaintProperty("op-fill", "fill-opacity", .45); } const S = [].concat(step.k?.sym || []), z = S.findIndex((q, i) => hosty[i] && maCzas(q));
     // Strażnik jest także w zwykłych opowieściach. Zegar animacji ma pierwszeństwo; bez niej użyj wyłącznie jawnej daty opisu.
     const akcesorium=window.OPOWIESCI_CZAS_AKCESORIUM?.(st,step);
     if (z < 0) {
@@ -383,7 +436,7 @@ window.OPOWIESCI_SYM = function (ctx) {
     } if (!S.length) return;
     if (S.some(q => !["schemat", "kadry", "quiz"].includes(q.typ))) warstwy();
     const ma = new Set((step.k.x || []).map(p => p[2]));
-    S.forEach((q, i) => { const h = hosty[i], s = { ...q, ma, straznik: i === z, akcesorium }; const p = h && SYM[s.typ](h, s, `${st.id}/${step.title}/${i}`), my = nr; p?.then?.(() => { if (my === nr) po?.(); }); }); // po wczytaniu danych karta rośnie, więc trzeba ją zmierzyć jeszcze raz
+    S.forEach((q, i) => { const h = hosty[i], s = { ...q, ma, kadr: step.k.view, straznik: i === z, akcesorium }; const p = h && SYM[s.typ](h, s, `${st.id}/${step.title}/${i}`), my = nr; p?.then?.(() => { if (my === nr) po?.(); }); }); // po wczytaniu danych karta rośnie, więc trzeba ją zmierzyć jeszcze raz
   }
   return { start, stop, klik: () => klik?.(), typy: Object.keys(SYM), nowa: () => pamiec.clear() };
 };
