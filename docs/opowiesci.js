@@ -15,7 +15,7 @@
   const css = document.createElement("style");
   css.textContent = `
 body.op-open #panel,body.op-open .side-mods,body.op-open #layerPanel,body.op-open #layersFab,body.op-open .fabs,body.op-open #collapse,body.op-open #search,body.op-open .mode-switch,body.op-open #statsPanel,
-body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-panel,body.op-open .ext-chip,body.op-open .bm-toggle,body.op-open .distance-fab,body.op-open .maplibregl-marker,body.op-open .maplibregl-popup:not(.op-pop){display:none!important}
+body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-panel,body.op-open .ext-chip,body.op-open .bm-toggle,body.op-open .distance-fab,body.op-open .maplibregl-marker,body.op-open .maplibregl-popup{display:none!important}
 :root{--op-w:460px}.op-card{position:fixed;z-index:60;left:16px;top:16px;bottom:16px;width:var(--op-w);display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.16);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c1c1e}
 .op-sc{flex:1;overflow:auto;padding:18px 20px 8px;scrollbar-width:thin;scrollbar-color:#cfd4da transparent}@media (max-width:760px){.op-sc{scrollbar-width:none}}
 .op-k{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--op-c,#495057);text-transform:uppercase}
@@ -471,9 +471,9 @@ body.no-anim .op-r i u{transition:none}`;
   const prosto = () => { if (!map.getPitch()) return; map.once("moveend", () => { if (!story && map.getPitch()) map.jumpTo({ pitch: 0, bearing: 0 }); }); map.easeTo({ pitch: 0, bearing: 0, duration: calm() ? 0 : 500 }); };
 
   /* ---------- karta ---------- */
-  let ui = null, story = null, idx = 0, rtok = 0, wariant = null, wizTip = null, obiekty = null;
-  /* Dymki ze zdjęciami, „Zobacz na mapie” i „Wróć do opowieści” (opowiesci-punkty.js). */
-  const punkty = window.OPOWIESCI_PUNKTY({ app, map, esc, ic, calm, padding, gmName, wszystkie: () => STORIES, stan: () => ({ story, idx }), blisko: m => ui?.pk.miejsca?.find(x => x.l === m.l) || null, zbliz: m => zbliz(m), idz: i => go(i), otworz: (id, i) => open(id, i), wyjdz: () => leave(), foto: async () => (await geojson("data/opowiesci/kolejne.json"))?.foto });
+  let ui = null, story = null, idx = 0, rtok = 0, wariant = null, wizTip = null, obiekty = null, punktyGotowe = false;
+  /* Karty miejsc, „Zobacz na mapie” i „Wróć do opowieści” (opowiesci-punkty.js). */
+  const punkty = window.OPOWIESCI_PUNKTY({ app, map, esc, ic, calm, wszystkie: () => STORIES, stan: () => ({ story, idx }), blisko: m => ui?.pk.miejsca?.find(x => x.l === m.l) || null, zbliz: m => zbliz(m), idz: i => go(i), otworz: (id, i) => open(id, i), wyjdz: () => leave() });
   function chart(G, m, vals, step) {
     const ids = G.list.filter(([id]) => Number.isFinite(m[id]));
     if (!ids.length) return "";
@@ -713,6 +713,7 @@ body.no-anim .op-r i u{transition:none}`;
   function wizOff() { lotyOff(); window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); staraK = ""; for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
   async function render() {
     const st = story, step = st.steps[idx], my = ++rtok; window.AsystentLektor?.prepare(st.id+":"+idx); if(ui.pk.dataset.compact==="1"){ui.pk.hidden=true;zwinPodklady();syncPodklady();} window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); punkty.zamknij(); obiekty = null; if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
+    punktyGotowe = false; map.getCanvas().style.cursor = ""; punkty.akcje([]); ui.card.querySelector(".op-mjs").innerHTML = "";
     ui.card.style.setProperty("--op-c", st.color);
     let body = "", src = "";
     if (!step.draw) { wizOff(); pasekPodkladow(null); }
@@ -723,7 +724,7 @@ body.no-anim .op-r i u{transition:none}`;
       body = `<p class="op-t">${step.text(m)}</p>${step.groups ? legendG(G) : chart(G, m, vals, step)}${legHtml(sc, d)}`;
       src = `${d ? `Źródło: ${esc(d.source || "GUS, BDL")}. ` : ""}${st.zab ? "Granice 1914: OpenHistoricalMap. " : ""}${step.groups ? "" : "Mediana, czyli wartość typowej gminy w grupie."}${st.zab ? " Gminy przecięte granicą z 1914 r. (poniżej 80% w jednym państwie) pominięte." : ""}`; }
     const gal = step.draw ? (await galeria(st.id))[step.title] : null; if (!ui || my !== rtok) return;
-    { const rzad = punkty.akcje(obiekty); ui.card.querySelector(".op-mjs").innerHTML = rzad || ""; }
+    { const rzad = punkty.akcje(obiekty); ui.card.querySelector(".op-mjs").innerHTML = rzad || ""; punktyGotowe = true; }
     if (!step.draw && st.kind === "groups" && st.zab && map.getZoom() > 8) flyTo(POLAND, 9);
     // Starsze rozdziały mają własne miejsca na symulacje; pozostałym dodajemy jedno przed tekstem.
     if (step.k?.sym && !body.includes('class="op-sym"') && body.includes('<p class="op-t">') && sym) {
@@ -861,7 +862,7 @@ body.no-anim .op-r i u{transition:none}`;
   let rs = 0;
   function restyle() { if (!story || rs) return; rs = setTimeout(() => { rs = 0; if (story && map.style?._loaded && !map.getLayer(story.kind === "rec" ? "op-rec-l" : "op-fill")) { layers(story); render(); } }, 120); }
   function onMove(e) {
-    const chowaj = () => { if (tip) tip.hidden = true; }; if (!story || (app.isMobile() && e.type !== "click")) return chowaj();
+    const chowaj = () => { if (tip) tip.hidden = true; }; if (!story || !punktyGotowe || (app.isMobile() && e.type !== "click")) return chowaj();
     const step = story.steps[idx], q = (l, r = 0) => { const x = l.filter(i => map.getLayer(i)); return x.length ? map.queryRenderedFeatures(r ? [[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]] : e.point, { layers: x }) : []; };
     let h = step.draw ? q(["op-v-p", "op-v-l"], app.isMobile() ? 12 : 4).find(f => f.properties.t)?.properties.t || (map.getLayer("op-v-f") && q(["op-v-f"]).find(f => f.properties.t)?.properties.t) || "" : "";
     if (!h) { const k = q(["op-fill"])[0]?.properties.k;
@@ -875,6 +876,7 @@ body.no-anim .op-r i u{transition:none}`;
     tip.style.left = Math.max(6, Math.min(x + 14, innerWidth - b.width - 6)) + "px"; tip.style.top = (y + 12 + b.height > innerHeight ? y - b.height - 10 : y + 12) + "px";
   }
   function onClick(e) {
+    if (!story || !punktyGotowe) return;
     { const f = map.queryRenderedFeatures([[e.point.x - 8, e.point.y - 8], [e.point.x + 8, e.point.y + 8]], { layers: ["op-v-l", "op-v-f"].filter(i => map.getLayer(i)) }).find(f => f.properties.wv); // obiekt, który da się wybrać (granica z sąsiadem, rodzaj gleby)
       if (f && ui?.card.querySelector(`.op-wy [data-op-v="${f.properties.wv}"]`)) { if (tip) tip.hidden = true; if (wariant !== f.properties.wv) { wariant = f.properties.wv; render(); } return; } }
     if (punkty.klik(e)) { if (tip) tip.hidden = true; } else { onMove(e); if (!tip || tip.hidden) sym?.klik(); } }
