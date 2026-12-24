@@ -3,9 +3,9 @@
  "use strict";
  const fold=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l");
  const words=s=>fold(s).match(/[a-z0-9]+/g)||[];
- const stop=new Set("a i albo oraz w we na do dla z ze od po o czy jak co jaki jaka jakie jest sa pokaz mi prosze chcialbym chce wlacz wylacz ukryj warstwa warstwe warstwy mapie mapa mapy dane podaj sprawdz znajdz ile liczba gdzie tego ten tej tu tutaj".split(" "));
+ const stop=new Set("a i albo oraz w we na do dla z ze od po o czy jak co jaki jaka jakie jest sa pokaz mi prosze chcialbym chce wlacz wylacz ukryj warstwa warstwe warstwy mapie mapa mapy dane podaj sprawdz znajdz ile liczba gdzie tego ten tej tu tutaj opowiedz opowiesc opowiesci opowiesciach historie historia ciekawostki szukaj wyszukaj znajdz przeczytaj czytaj posluchaj opowiadanie poczytaj temat dotyczace dotyczacy zwiazane chcialabym poprosze mozna moge powinien gdzie znajde przenies przejdz otworz pokazac wyswietl ustaw jaki jaka jakie mamy rozdzial krok warstwach warstwie".split(" "));
  const terms=s=>words(s).filter(w=>w.length>2&&!stop.has(w)&&!/^\d+$/.test(w));
- const related=(a,b)=>a===b||Math.min(a.length,b.length)>=4&&(a.startsWith(b)||b.startsWith(a)||a.slice(0,4)===b.slice(0,4)&&Math.min(a.length,b.length)>=6);
+ const related=(a,b)=>a===b||Math.min(a.length,b.length)>=4&&(a.startsWith(b)||b.startsWith(a)||a.slice(0,4)===b.slice(0,4)&&Math.min(a.length,b.length)>=5);
  function rank(q,items,limit=4){
    const t=terms(q);if(!t.length)return [];
    return items.map(x=>{
@@ -17,6 +17,11 @@
    }).filter(x=>x&&x.score>0).sort((a,b)=>b.score-a.score).slice(0,limit).map(o=>o.x);
  }
  const statsAliases=[
+  ["gestosc_ludnosci",/gestosc zalud|gestosc ludnosci|osob na km/],
+  ["dochod_na_mieszk",/dochod\w* (?:budzet\w* )?na mieszk/],
+  ["pit_na_mieszk",/pit na mieszk/],
+  ["mieszkanie_m2_os",/powierzchni\w* mieszkan|metrow kwadratowych na osobe/],
+  ["firmy_na_1000",/regon|firm\w* na 1000|przedsiebiorstw na 1000/],
   ["ludnosc",/mieszkanc|ludnosc|populac|ile osob/],["lesistosc_proc",/lesist|odsetek las|procent las/],
   ["bezrobocie_proc",/bezroboc/],["powierzchnia",/powierzchni(?!.*mieszkan)|obszar gmin/],
   ["kanalizacja_proc",/kanalizac/],["wodociag_proc",/wodociag/],["gaz_proc",/gaz(y|u|em|ow|\b)/],
@@ -26,6 +31,43 @@
    const f=fold(q);const alias=statsAliases.find(x=>x[1].test(f));const d=alias&&defs.find(d=>d.key===alias[0]);if(d)return [d];
    return rank(q,defs.map(d=>({...d,search:[d.key.replaceAll("_"," "),d.category,d.group].join(" ")})));
  }
+ const layerAliases=[
+  ["terr-powodz",/powodz|zalew|podtop|zaleje|wyleje|teren zalewowy/],
+  ["terr-lasy",/\blasy\b|\blasy panstwowe|drzewostan/],["terr-osuwiska",/osuwisk|osuwa sie/],["x-susza",/susza|suszy/],
+  ["plan-mpzp",/mpzp|plan miejscow|plan zagospodarowania|czy moge (?:tu |tutaj )?(?:budowac|wybudowac|postawic)|co moge wybudowac/],
+  ["plan-pog",/plan ogolny/],["lyrDz",/granice dzialek|ewidencj\w* grunt|dzialk\w* ewidencyjn|numery dzialek/],
+  ["lyrAdr",/punkty adres|numery adres|adresy na mapie/],
+  ["x-stare-mapy",/stare mapy|stara mape|mapy historycz|mapa historycz|przedwojenn\w* map|archiwaln\w* map|wig\b/],
+  ["x-zabory",/granice zabor|mapa zabor|zabor\w* na mapie/],
+  ["x-herby",/herb(y|ow|ami|\b)|witra[zz]/],["x-figurki",/krasnal|figurk/],["x-smieszne",/smiesz\w* nazw|dziwn\w* nazw/],
+  ["x-gios",/jakosc powietrza|smog|zanieczyszczen\w* powietrza|gios/],
+  ["en-moce",/wolne moce|moc przylacz|przylaczyc|przylaczeniow/],["en-wn",/\bgpz\b|wysoki\w* napiec|stacj\w* elektroenergetyczn/],
+  ["en-pv",/fotowolta|farmy solar|elektrown\w* slonecz/],["en-wiatr",/wiatrak|farmy wiatrow/],
+  ["x-zamki",/zamk[io]|zamkow/],["x-zabytki",/zabytk|rejestr zabytk/],["x-pomniki",/pomnik\w* histori/],
+  ["x-kolej",/linia kolej|linie kolej|tor\w* kolej|kolejowa/],["x-kolej-dawna",/dawna kolej|nieczynna kolej|kolej historycz/],
+  ["x-hokej",/hokej|lodowisk/],["x-zuzel",/zuzel|zuzlow/],["x-lotniska",/lotnisk/]
+ ];
+ function layerTargets(q){const f=fold(q);return layerAliases.filter(x=>x[1].test(f)).map(x=>x[0]);}
+ function rankLayers(q,items){
+   const ids=layerTargets(q),explicit=items.filter(x=>ids.includes(x.id));
+   return [...explicit,...rank(q,items).filter(x=>!explicit.includes(x))].slice(0,4);
+ }
+ function storyHits(q,catalog){
+   const t=terms(q);if(!t.length)return [];
+   const best=(text)=>{const a=words(text);return t.filter(w=>a.some(v=>related(w,v))).length;};
+   return catalog.flatMap(s=>{
+     const title=best(s.title),sub=best(s.sub),steps=s.steps||[];
+     let h=null;
+     for(let i=0;i<steps.length;i++){const st=steps[i],a=best(st.title),b=best(st.search);const total=best(st.title+" "+st.search);if(!total)continue;
+       // Konkretne trafienie w tytule kroku ma pierwszeństwo przed przypadkową wzmianką.
+       const score=a*7+total*3+b-(t.length-total)*3;
+       if(score>0&&(!h||score>h.score))h={step:i,stepTitle:st.title,score};
+     }
+     const combined=best(s.title+" "+s.sub),overall=title*10+sub*4-(t.length-combined)*3;
+     if(overall<=0&&!h)return [];
+     return [{...s,score:Math.max(overall,h?.score||0),...(h&&h.score>overall?{step:h.step,stepTitle:h.stepTitle}:{step:0})}];
+   }).sort((a,b)=>b.score-a.score).slice(0,5);
+ }
  function parse(input){
    const raw=String(input??"").trim().slice(0,300),f=fold(raw);
    const y=f.match(/\b(19\d{2}|20\d{2})\b/);const year=y?Number(y[1]):null;
@@ -33,13 +75,23 @@
    const chart=/wykres|trend|jak .*zmien|na przestrzeni|w czasie/.test(f);
    const value=/^(?:ile|jaki jest|jaka jest|jakie jest|podaj wartosc|podaj liczbe)/.test(f);
    const national=/\b(?:w calej polsce|w polsce|na mapie polski|porownaj gminy|kartogram|mapa statystyczna)\b/.test(f);
-   const layer=/warstw|wlacz|wylacz|ukryj|powodz|zalewow|zabytk|grodzisk|dzialk|gpz|ortofoto|z lotu ptaka|stare mapy|herby|krasnal|mpzp|zamk[io]|wiatrak|linie kolejow|linia kolejowa|szlaki|parking|pomnik\w* przyrody/.test(f);
-   const story=/opowies|opowiedz|opowiad|histori[aei]|ciekawost|dawniej|legenda/.test(f)&&!/stare mapy|map[ay] historyczn|pomnik\w* historii/.test(f);
+   const layer=layerTargets(f).length>0||/warstw|wlacz|wylacz|ukryj|powodz|zalewow|zabytk|grodzisk|dzialk|gpz|ortofoto|z lotu ptaka|stare mapy|herby|krasnal|mpzp|zamk[io]|wiatrak|linie kolejow|linia kolejowa|szlaki|parking|pomnik\w* przyrody/.test(f);
+   const story=/opowies|opowiedz|opowiad|histori[aei]|ciekawost|ciekaw[ey]g|dawniej|legenda|poczytaj|przeczytaj|czytaj|posluchaj/.test(f)&&!/stare mapy|map[ay] historyczn|pomnik\w* historii/.test(f);
    const place=raw.replace(/[?!]+$/,"").replace(/\b(?:w|za|z)\s+(?:19|20)\d{2}\s*(?:r\.?|roku)?\s*$/i,"").match(/(?:^|\s)(?:w|we|dla|ma|mają|maja|mieszka|mieszkają|mieszkaja)\s+(.+)$/i)?.[1]?.trim().replace(/^(?:w|we|dla)\s+/i,"")||"";
    const clean=raw.replace(/^(pokaż|pokaz|znajdź|znajdz|wskaż|wskaz|przejdź do|przejdz do|wyszukaj)\s+/i,"").replace(/[?!]+$/,"").trim();
    if(!raw||/^(pomoc|co umiesz|jak to dziala|przyklady)$/.test(f))return {kind:"help",raw,year};
+   if(/^(czesc|hej|siema|dzien dobry|dziekuje|dzieki|super)[!.? ]*$/.test(f))return {kind:"greeting",raw};
+   if(/^a (?:w|we|dla|za)\s+/.test(f)&&!layer&&!story)return {kind:"followup",raw,place:year?null:place,year};
+   const cmpRaw=raw.replace(/\s+(?:w|za|z)\s+(?:19|20)\d{2}\s*(?:r\.?|roku)?[?!]?$/i,"");
+   const cmp=cmpRaw.match(/^porównaj\s+(.+?)\s+(?:i|z|oraz)\s+(.+?)\s+(?:pod względem|według|w kategorii)\s+(.+)$/i)||cmpRaw.match(/^porownaj\s+(.+?)\s+(?:i|z|oraz)\s+(.+?)\s+(?:pod wzgledem|wedlug|w kategorii)\s+(.+)$/i);
+   if(cmp)return {kind:"compare",raw,places:[cmp[1],cmp[2]],indicator:cmp[3],year};
+   if(/^porownaj\s+/.test(f)){const c=cmpRaw.match(/^por[oó]wnaj\s+(.+?)\s+(?:w|we|dla)\s+(.+?)\s+(?:i|oraz|z)\s+(.+?)[?!]?$/i);if(c)return {kind:"compare",raw,indicator:c[1],places:[c[2],c[3]],year};}
+   const prof=raw.match(/^(?:pokaż|pokaz|otwórz|otworz|przejdź do|przejdz do)?\s*(?:profil|dane|informacje)\s+(?:gminy\s+|miasta\s+|o\s+)?(.+)$/i);
+   if(prof&&!source&&!chart&&!layer&&!statsAliases.some(x=>x[1].test(f)))return {kind:"profile",raw,place:prof[1].replace(/[?!]+$/,""),year};
    if(/^(schowaj sie|ukryj sie|do warstw|zniknij)$/.test(f))return {kind:"dock",raw};
    if(source&&!layer&&!story)return {kind:"source",raw,place,year};
+   if(story&&/opowies|opowiedz|opowiad|poczytaj|przeczytaj|czytaj|posluchaj|ciekawost/.test(f))return {kind:"story",raw,source,year};
+   if(layer&&!chart&&!national&&(!value||/\bczy\b|powodz|budowac/.test(f)))return {kind:"layer",raw,on:!/^(wylacz|ukryj)/.test(f),source,year,place};
    if(chart||national||value)return {kind:chart?"chart":national?"stats":"value",raw,place,year};
    if(story)return {kind:"story",raw,source,year};
    if(layer||source)return {kind:"layer",raw,on:!/^(wylacz|ukryj)/.test(f),source,year};
@@ -61,5 +113,5 @@
    if(!Number.isFinite(m.value))return null;
    return {value:model.formatValue(m),year:m.year||null,source:m.source||d.source||"Źródło niepodane w danych",url:m.sourceUrl||((m.variableId&&/^\d+$/.test(m.variableId))?"https://bdl.stat.gov.pl/api/v1/variables/"+m.variableId:""),level:d.level};
  }
- return {fold,terms,rank,metric,parse,municipalities,observation};
+ return {fold,terms,rank,rankLayers,layerTargets,storyHits,metric,parse,municipalities,observation};
 });

@@ -1,25 +1,26 @@
-/* Kamerdyner mapapolski: lokalny katalog funkcji, żadnych wysyłanych zapytań do LLM. */
+/* Asystent mapapolski: lokalny katalog funkcji, żadnych wysyłanych zapytań do LLM. */
 (() => {
  "use strict";
- const M=window.KamerdynerModel, app=window.PLOTS, $=s=>document.querySelector(s);
+ const M=window.KamerdynerModel, R=window.AsystentRuch, app=window.PLOTS, $=s=>document.querySelector(s);
  if(!M||!app||!$("#layersFab")||!$("#layerPanel"))return;
- const IMG="mapapolski/kulka.svg", EXAMPLES=["Włącz zagrożenie powodziowe","Ile mieszkańców ma Tychy?","Pokaż wykres ludności w Krakowie","Pokaż lesistość w całej Polsce","Opowiedz o zaborach","Skąd są dane o bezrobociu?","Pokaż stare mapy","Włącz herby gmin"];
+ const IMG="mapapolski/kulka.svg", EXAMPLES=["Włącz zagrożenie powodziowe","Ile mieszkańców ma Tychy?","Pokaż wykres ludności w Krakowie","Pokaż lesistość w całej Polsce","Opowiedz o zaborach","Skąd są dane o bezrobociu?","Pokaż stare mapy","Włącz herby gmin","Czy mogę tu wybudować dom?","Porównaj Tychy i Gliwice pod względem bezrobocia","Pokaż profil Krakowa"];
  const svg=n=>`<svg viewBox="0 0 256 256" aria-hidden="true"><use href="icons/phosphor.svg#${n}"/></svg>`;
  const read=()=>{try{return localStorage.getItem("mp.kamerdyner")==="dock";}catch{return false;}};
- let docked=read(),open=false,seq=0,pending=null;
- const el=document.createElement("section");el.id="mpKamerdyner";el.setAttribute("aria-label","Kamerdyner mapy");
- el.innerHTML=`<button type="button" class="mk-ball" aria-label="Otwórz kamerdynera mapy" aria-expanded="false" aria-controls="mkPanel"><img src="${IMG}" alt=""><span class="mk-hint">Jak mogę Ci pomóc?</span></button>
+ let docked=read(),open=false,seq=0,pending=null,lastMetric=null,dockFlight=false,flightId=0;
+ const el=document.createElement("section");el.id="mpKamerdyner";el.setAttribute("aria-label","Asystent mapy");
+ const art=`<svg class="mk-art" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="asystent-kolo"><circle cx="50" cy="50" r="47"/></clipPath></defs><g clip-path="url(#asystent-kolo)"><rect width="100" height="100" fill="#FFFDF6"/><path d="M-5 57L105 40V105H-5Z" fill="#E23B3B"/></g><circle cx="50" cy="50" r="47" fill="none" stroke="#2B1D0E" stroke-width="3.52"/><g class="mk-eye-white" fill="#fff" stroke="#2B1D0E" stroke-width="3"><ellipse cx="34.5" cy="42.7" rx="9.4" ry="12.7"/><ellipse cx="65.5" cy="38.5" rx="9.4" ry="12.7"/></g><g class="mk-pupils" fill="#1D140A"><ellipse cx="36.1" cy="45" rx="5.4" ry="7.3"/><ellipse cx="67.1" cy="40.8" rx="5.4" ry="7.3"/><g fill="#fff"><circle cx="34.5" cy="42.2" r="2"/><circle cx="65.5" cy="38" r="2"/></g></g><g class="mk-brows" stroke="#2B1D0E" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M27 24q7-4 14 0M59 20q7-4 14 0"/></g><g class="mk-stars" fill="#F2B84A" stroke="#634811" stroke-width="1"><path d="M16 19l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM84 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg>`;
+ el.innerHTML=`<button type="button" class="mk-ball" aria-label="Otwórz Asystenta mapy" aria-expanded="false" aria-controls="mkPanel">${art}<span class="mk-hint">Jak mogę Ci pomóc? Przeciągnij, aby mnie schować.</span></button>
  <section id="mkPanel" class="mk-panel" aria-label="Jak mogę Ci pomóc?" hidden>
-  <header><img src="${IMG}" alt=""><div><strong>Kamerdyner mapy</strong><small>Twój przewodnik po mapapolski.com</small></div><button type="button" data-mk-close aria-label="Zamknij rozmowę">×</button></header>
-  <div class="mk-content"><div class="mk-greeting"><b>Jak mogę Ci pomóc?</b><p>Znajdę narzędzie, warstwę lub opowieść. Mogę też sprawdzić liczbę i jej źródło.</p></div>
+  <header><img src="${IMG}" alt=""><div><strong>Asystent mapy</strong><small>Twój przewodnik po mapapolski.com</small></div><button type="button" data-mk-close aria-label="Zamknij rozmowę">×</button></header>
+  <div class="mk-content"><div class="mk-greeting"><b>Jak mogę Ci pomóc?</b><p>Znajdę warstwę, rozdział opowieści, porównam gminy lub sprawdzę liczbę i jej źródło. Pytaj po swojemu!</p></div>
   <div class="mk-samples"><small>SPRÓBUJ ZAPYTAĆ</small><div class="mk-examples"></div></div>
   <div class="mk-result" role="status" aria-live="polite"></div></div>
-  <form class="mk-form"><input type="text" maxlength="300" aria-label="Zapytaj kamerdynera" placeholder="Np. pokaż zabytki…" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Szukaj odpowiedzi">${svg("arrow-right")}</button></form>
+  <form class="mk-form"><input type="text" maxlength="300" aria-label="Zapytaj Asystenta" placeholder="Np. pokaż zabytki…" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Szukaj odpowiedzi">${svg("arrow-right")}</button></form>
   <footer><span>Przewodnik po danych, nie czat AI.</span><button type="button" data-mk-dock>${svg("stack")} Schowaj do Warstw</button></footer>
  </section>`;
  document.body.append(el);
  const ball=el.querySelector(".mk-ball"),panel=el.querySelector(".mk-panel"),result=el.querySelector(".mk-result"),samples=el.querySelector(".mk-samples"),input=el.querySelector("input");
- const dock=document.createElement("button");dock.type="button";dock.className="mk-dock";dock.innerHTML=`<img src="${IMG}" alt=""><span><b>Kamerdyner mapy</b><small>Zapytaj o warstwy, dane i opowieści</small></span>${svg("caret-right")}`;
+ const dock=document.createElement("button");dock.type="button";dock.className="mk-dock";dock.innerHTML=`<img src="${IMG}" alt=""><span><b>Asystent mapy</b><small>Zapytaj o warstwy, dane i opowieści</small></span>${svg("caret-right")}`;
  $("#basemaps")?.before(dock);
  const badge=document.createElement("img");badge.className="mk-dock-badge";badge.src=IMG;badge.alt="";badge.hidden=true;$("#layersFab").append(badge);
  function setDocked(v){docked=v;try{localStorage.setItem("mp.kamerdyner",v?"dock":"show");}catch{}sync();}
@@ -27,7 +28,7 @@
  const excluded=()=>/\b(op-open|op-menu-on|dash-open|stats-open|distance-mode|pz-open|struct-open|herby-on|urz-open|transit-module)\b/.test(document.body.className);
  function sync(){
    const hidden=docked||excluded()||document.body.classList.contains("layers-open")||!!$("dialog[open]");
-   el.hidden=hidden;badge.hidden=!docked;
+   el.hidden=hidden;badge.hidden=!docked||dockFlight;
    if(hidden&&open){close();}
    // Telefon: kamerdyner pozostaje ponad kartą gminy, nie w rzędzie przełączników.
    if(compact()){
@@ -44,24 +45,61 @@
  function show(query=null){
    if(excluded())return false;
    if(document.body.classList.contains("layers-open"))app.closeLayers();
-   setDocked(false);el.classList.remove("mk-welcome");open=true;panel.hidden=false;ball.setAttribute("aria-expanded","true");
+   flightId++;dockFlight=false;setDocked(false);el.classList.remove("mk-welcome");open=true;panel.hidden=false;ball.setAttribute("aria-expanded","true");
    if(query){input.value=query;submit(query);}else if(!compact())input.focus({preventScroll:true});
    return true;
  }
  function close(focus=false){open=false;panel.hidden=true;ball.setAttribute("aria-expanded","false");seq++;if(focus&&!el.hidden)ball.focus({preventScroll:true});}
- function sleep(){
-   const a=ball.getBoundingClientRect(),b=$("#layersFab").getBoundingClientRect();close();setDocked(true);
-   if(window.Motion?.on?.()!==false&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&a.width&&b.width){
-     const x=a.left+a.width/2,y=a.top+a.height/2,dx=b.left+b.width/2-x,dy=b.top+b.height/2-y;
-     const ghost=document.createElement("img");ghost.className="mk-fly";ghost.src=IMG;ghost.alt="";Object.assign(ghost.style,{left:(x-25)+"px",top:(y-25)+"px"});document.body.append(ghost);
-     if(typeof ghost.animate!=="function"){ghost.remove();return;}
-     ghost.animate([{transform:"scale(1)",opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-24}px) scale(.8) rotate(45deg)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.15) rotate(100deg)`,opacity:0}],{duration:640,easing:"cubic-bezier(.27,.65,.3,1)"}).finished.catch(()=>{}).finally(()=>ghost.remove());
-   }
+ const motion=()=>window.Motion?.on?.()!==false&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function mood(kind){ball.dataset.mood=kind;}
+ function flyGhost(at){const img=document.createElement("img");img.className="mk-fly";img.src=IMG;img.alt="";Object.assign(img.style,{left:(at.x-25)+"px",top:(at.y-25)+"px"});document.body.append(img);return img;}
+ async function sleep(throwData=null){
+   const a=ball.getBoundingClientRect(),b=$("#layersFab").getBoundingClientRect();
+   const token=++flightId,run=motion()&&R&&a.width&&b.width;
+   dockFlight=!!run;close();setDocked(true);mood("idle");
+   if(!run)return;
+   const from=throwData?.point||R.center(a),target=R.center(b),r=R.route(from,target,throwData?.v,{w:innerWidth,h:innerHeight});
+   const first=flyGhost(from);
+   try{
+     if(typeof first.animate!=="function")return;
+     await first.animate([{transform:"scale(1)",opacity:1},{transform:`translate(${r.exit.x-from.x}px,${r.exit.y-from.y}px) rotate(${(throwData?.v?.x||1)<0?-270:270}deg) scale(.75)`,opacity:0}],{duration:380,easing:"cubic-bezier(.45,.1,.9,.55)"}).finished.catch(()=>{});
+     first.remove();await delay(260);if(token!==flightId||!docked||excluded())return;
+     const two=flyGhost(r.corner);
+     try{await two.animate([{transform:"scale(.15) rotate(-35deg)",opacity:0},{transform:"translateY(-13px) scale(1.05) rotate(12deg)",opacity:1,offset:.34},{transform:`translate(${target.x-r.corner.x}px,${target.y-r.corner.y-8}px) scale(.6) rotate(-20deg)`,opacity:1,offset:.78},{transform:`translate(${target.x-r.corner.x}px,${target.y-r.corner.y}px) scale(.22)`,opacity:0}],{duration:670,easing:"cubic-bezier(.25,.65,.25,1)"}).finished.catch(()=>{});
+     }finally{two.remove();}
+   }finally{first.remove();if(token===flightId){dockFlight=false;sync();badge.classList.remove("mk-dock-land");badge.classList.add("mk-dock-land");}}
  }
- ball.onclick=()=>open?close(true):show();
+ let drag=null,skipClick=false;
+ ball.onclick=e=>{if(skipClick){skipClick=false;e?.preventDefault?.();return;}mood("hello");open?close(true):show();};
+ ball.addEventListener("pointerdown",e=>{
+   if(!R||e.button!==0||drag)return;const rect=ball.getBoundingClientRect(),p={x:e.clientX,y:e.clientY};
+   drag={id:e.pointerId,start:p,last:p,t:performance.now(),center:R.center(rect),moved:false};
+   ball.setPointerCapture?.(e.pointerId);
+ });
+ ball.addEventListener("pointermove",e=>{
+   if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.start.x,dy=e.clientY-drag.start.y;
+   if(!drag.moved&&Math.hypot(dx,dy)<8)return;
+   if(!drag.moved){drag.moved=true;if(open)close();ball.classList.add("mk-drag");$("#layersFab").classList.add("mk-target");mood("drag");}
+   ball.style.setProperty("--mk-dx",dx+"px");ball.style.setProperty("--mk-dy",dy+"px");ball.style.setProperty("--mk-tilt",R.clamp(dx/5,-32,32)+"deg");
+   drag.last={x:e.clientX,y:e.clientY};e.preventDefault();
+ });
+ const endDrag=(e,canceled=false)=>{
+   if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;ball.releasePointerCapture?.(e.pointerId);
+   if(!d.moved)return;
+   skipClick=true;setTimeout(()=>{skipClick=false;},200);const end={x:e.clientX,y:e.clientY},delta={x:end.x-d.start.x,y:end.y-d.start.y};
+   const target=R.center($("#layersFab").getBoundingClientRect()),elapsed=Math.max(1,performance.now()-d.t);
+   const p={x:d.center.x+delta.x,y:d.center.y+delta.y};
+   ball.classList.remove("mk-drag");$("#layersFab").classList.remove("mk-target");ball.style.setProperty("--mk-dx","0px");ball.style.setProperty("--mk-dy","0px");ball.style.setProperty("--mk-tilt","0deg");
+   if(!canceled&&R.drop(d.start,end,target,elapsed)){sleep({point:p,v:{x:delta.x/elapsed*1000,y:delta.y/elapsed*1000}});return;}
+   mood("idle");
+ };
+ ball.addEventListener("pointerup",e=>endDrag(e));ball.addEventListener("pointercancel",e=>endDrag(e,true));ball.addEventListener("lostpointercapture",e=>endDrag(e,true));
+ // Wzrok podąża za kursorem tylko w pobliżu maskotki. Animacja nie wpływa na mapę.
+ let gazeFrame=0;
+ document.addEventListener("pointermove",e=>{if(el.hidden||e.pointerType!=="mouse"||gazeFrame||!motion())return;const x=e.clientX,y=e.clientY;gazeFrame=requestAnimationFrame(()=>{gazeFrame=0;const r=ball.getBoundingClientRect();const d=Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2);const scale=d>300?0:1;ball.style.setProperty("--mk-eye-x",R?.clamp((x-r.left-r.width/2)/40,-3,3)*scale+"px");ball.style.setProperty("--mk-eye-y",R?.clamp((y-r.top-r.height/2)/45,-2,2)*scale+"px");});},{passive:true});
  dock.onclick=()=>{app.closeLayers();show();};
  el.querySelector("[data-mk-close]").onclick=()=>close(true);
- el.querySelector("[data-mk-dock]").onclick=sleep;
+ el.querySelector("[data-mk-dock]").onclick=()=>sleep();
  el.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();close(true);}});
  document.addEventListener("pointerdown",e=>{if(open&&!el.contains(e.target)&&!dock.contains(e.target))close();});
  function button(label,fn,sub=""){
@@ -72,7 +110,7 @@
  }
  for(const ex of EXAMPLES){const b=document.createElement("button");b.type="button";b.textContent=ex;b.onclick=()=>submit(ex);el.querySelector(".mk-examples").append(b);}
  const reset=document.createElement("button");reset.type="button";reset.className="mk-reset";reset.textContent="Pokaż przykłady";reset.onclick=()=>{seq++;pending=null;input.placeholder="Np. pokaż zabytki…";result.replaceChildren();samples.hidden=false;};el.querySelector(".mk-content").append(reset);
- function message(text){const p=document.createElement("p");p.textContent=text;result.replaceChildren(p);return p;}
+ function message(text){mood(/^Szukam/.test(text)?"think":/Nie (znalaz|rozumiem|udało|ma wartości|rozpozna)/.test(text)?"puzzled":"happy");const p=document.createElement("p");p.textContent=text;result.replaceChildren(p);return p;}
  function append(...args){result.append(...args);}
  function link(label,url){try{const u=new URL(url);if(u.protocol!=="https:")return;const a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;append(a);}catch{}}
  function layers(){
@@ -88,25 +126,26 @@
    const s=l.row.closest(".layer-group")?.querySelector(".source-note")?.textContent;return s?.trim()||"Źródło i legenda są dostępne przy warstwie, jeśli zostały opisane.";}
  function layerDetails(l){close();app.openLayers();const f=$("#layerFilter");if(f?.value){f.value="";f.dispatchEvent(new Event("input",{bubbles:true}));}
    for(let p=l.row.parentElement;p&&p!==$("#layerPanel");p=p.parentElement)if(p.tagName==="DETAILS")p.open=true;
-   l.row.scrollIntoView({block:"center",behavior:"auto"});l.cb.focus({preventScroll:true});}
+   l.row.scrollIntoView({block:"center",behavior:motion()?"smooth":"auto"});l.row.classList.add("mk-layer-target");setTimeout(()=>l.row.classList.remove("mk-layer-target"),1800);l.cb.focus({preventScroll:true});}
  function layerActions(q){
-   const f=M.fold(q.raw);let hits=M.rank(q.raw,layers());
+   const f=M.fold(q.raw);let hits=M.rankLayers(q.raw,layers());
    if(/z lotu ptaka|ortofoto|ortofotomapa/.test(f)){
      message(q.source?"Zdjęcia z lotu ptaka pochodzą z usług ortofotomapy GUGiK. Rok widocznego zdjęcia zależy od miejsca i nalotu.":"Zdjęcie z lotu ptaka to podkład mapy. Możesz także szukać archiwalnych zdjęć w Starych mapach.");
      if(q.source)link("Geoportal GUGiK ↗","https://www.geoportal.gov.pl/");
-     append(button("Z lotu ptaka",()=>{close();return app.setBasemap("gp-orto",true);},"Rok i dostępność zależą od zdjęcia źródłowego."));
+     append(button("Z lotu ptaka",async()=>{close();await app.setBasemap("gp-orto",true);app.openLayers();$("#basemaps")?.scrollIntoView({block:"center",behavior:"auto"});},"Rok i dostępność zależą od zdjęcia źródłowego."));
      const hist=layers().find(l=>l.id==="x-stare-mapy");if(hist)append(button("Stare mapy i loty archiwalne",()=>layerDetails(hist)));return;
    }
    if(!hits.length){message("Nie znalazłem takiej warstwy. Otwórz katalog albo spróbuj nazwać temat inaczej.");append(button("Otwórz Warstwy",()=>{close();app.openLayers();}));return;}
-   message(q.source?"Oto pasujące źródła warstw. Szczegóły sprawdzisz w ich legendach.":"Znalazłem pasujące warstwy. Wybierz, którą mam "+(q.on?"włączyć.":"wyłączyć."));
+   const plan=M.layerTargets(q.raw).some(id=>id.startsWith("plan-")),flood=M.layerTargets(q.raw).includes("terr-powodz");
+   message(q.source?"Oto pasujące źródła warstw. Szczegóły sprawdzisz w ich legendach.":plan?"Sprawdź planowanie przestrzenne. Warstwa pomoże znaleźć dokumenty, ale sama nie rozstrzyga, czy możesz budować.":flood?"Sprawdź zagrożenie powodziowe na wybranym obszarze. Mapa nie prognozuje konkretnej powodzi.":"Znalazłem pasujące warstwy. Wybierz, do której mam Cię przenieść.");
    for(const l of hits){
      const desc=q.source?layerSource(l):l.sub;
      append(button((q.source?"Źródło · ":q.on?"Włącz · ":"Wyłącz · ")+l.label,()=>{
        if(q.source)return layerDetails(l);
        if(l.cb.checked!==q.on){l.cb.checked=q.on;l.cb.dispatchEvent(new Event("change",{bubbles:true}));}
-       close();app.toast?.(q.on?"Wybrano warstwę: "+l.label+". Dane mogą wymagać przybliżenia.":"Wyłączono warstwę: "+l.label);
+       layerDetails(l);app.toast?.(q.on?"Wybrano warstwę: "+l.label+". Dane mogą wymagać przybliżenia.":"Wyłączono warstwę: "+l.label);
      },desc));
-     if(!q.source)append(button("Legenda i źródło · "+l.label,()=>layerDetails(l)));
+     if(!q.source)append(button("Przejdź do warstwy · "+l.label,()=>layerDetails(l),"Otworzę właściwą grupę i wskażę przełącznik."));
    }
  }
  const delay=ms=>new Promise(r=>setTimeout(r,ms));
@@ -114,9 +153,9 @@
    for(let i=0;i<60&&!window.Opowiesci?.catalog;i++)await delay(100);
    if(token!==seq)return;
    const cat=window.Opowiesci?.catalog?.()||[];
-   const hits=M.rank(q.raw,cat.map(x=>({ ...x,label:x.title,search:x.sub+" "+x.id})),4);
+   const hits=M.storyHits(q.raw,cat);
    message(hits.length?(q.source?"W opowieściach znajdziesz tekst, kontekst oraz podane źródła.":"Mam kilka opowieści na ten temat."):"Otwórz galerię opowieści, w której możesz wybrać temat.");
-   for(const s of hits)append(button(s.label,async()=>{close();await window.Opowiesci.open(s.id);},s.sub));
+   for(const s of hits)append(button(s.title,async()=>{close();await window.Opowiesci.open(s.id,s.step||0);},s.stepTitle?"Rozdział: "+s.stepTitle:s.sub));
    append(button("Wszystkie opowieści",()=>{close();document.querySelector('[data-mode-go="opowiesci"]')?.click();}));
  }
  const G=()=>window.PLOTS_GMINY, model=()=>window.GminyModel;
@@ -135,6 +174,7 @@
    window.PlotsState?.set({gmina:g.k,wskaznik:d.key,rok:year||null},"kamerdyner");return window.Dashboard.go("dashboard");
  }
  async function values(q,d,g,token){
+   lastMetric={d,g,year:q.year||null};
    if(q.kind==="chart"){message("Wykres dla "+g.n+" — "+d.label);append(button("Pokaż wykres i porównania",()=>chart(g,d,q.year,"chart")));return;}
    if(q.year)await window.GusClient?.history?.(d.key).catch(()=>{});
    await window.GusClient?.seed?.(g).catch(()=>{});
@@ -169,6 +209,32 @@
    message("O który wskaźnik chodzi?");
    for(const d of ds)append(button(d.label,()=>chooseMunicipality(q,d,list,seq),[d.category,d.unit].filter(Boolean).join(" · ")));
  }
+ async function profileActions(q,token){
+   const list=await G().all();if(token!==seq)return;
+   const hits=/^(?:tu|tutaj|tej gminy|gminie|mojej gminy)$/i.test(q.place)?list.filter(g=>g.k===G().current()):M.municipalities(q.place,list,window.Asystent?.lemmaName);
+   message(hits.length?"Który profil mam otworzyć?":"Nie rozpoznałem gminy. Skorzystaj z wyszukiwarki miejsc.");
+   for(const g of hits.slice(0,10))append(button("Profil · "+g.n,async()=>{close();await G().select(g.k,true);G().openDetails();},(g.typ||"")+" · TERYT "+g.k));
+   if(!hits.length)append(button("Wyszukaj miejsce",()=>{close();$("#q").value=q.place;$("#search").requestSubmit();}));
+ }
+ async function compareActions(q,token){
+   const list=await data();if(token!==seq)return;
+   const ds=M.metric(q.indicator,model().definitions);
+   if(!ds.length){message("Nie rozpoznałem porównywanego wskaźnika. Dopisz jego nazwę.");return;}
+   const a=M.municipalities(q.places[0],list,window.Asystent?.lemmaName),b=M.municipalities(q.places[1].replace(/[?!]+$/,""),list,window.Asystent?.lemmaName);
+   if(a.length!==1||b.length!==1){message("Nie potrafię jednoznacznie ustalić obu gmin. Podaj pełne nazwy lub kody TERYT.");return;}
+   const go=async d=>{const current=seq;if(q.year)await window.GusClient?.history?.(d.key).catch(()=>{});
+     await Promise.allSettled([window.GusClient?.seed(a[0]),window.GusClient?.seed(b[0])]);if(current!==seq)return;
+     // Porównanie tylko wspólnego roku, bez udawania że różne roczniki są porównywalne.
+     const aa=M.observation(a[0],d,q.year,model()),bb=M.observation(b[0],d,q.year,model());
+     message(d.label+" — "+(q.year||((aa?.year&&aa.year===bb?.year)?aa.year:"najnowsze dostępne dane")));
+     for(const [g,o] of [[a[0],aa],[b[0],bb]]){const p=document.createElement("p");p.textContent=g.n+": "+(o?o.value+" ("+(o.year||"rok niepodany")+")":"brak danych");append(p);if(o?.url)link("Źródło · "+g.n,o.url);}
+     if(!aa?.year||aa.year!==bb?.year){const p=document.createElement("small");p.textContent="Roczniki są różne lub nieustalone — nie wyliczam różnicy.";append(p);}
+     else {const p=document.createElement("small");p.textContent="Źródło: "+aa.source+(aa.source!==bb.source?" / "+bb.source:"");append(p);}
+     append(button("Wykres · "+a[0].n,()=>chart(a[0],d,q.year,"chart")),button("Wykres · "+b[0].n,()=>chart(b[0],d,q.year,"chart")));
+   };
+   if(ds.length===1)return go(ds[0]);
+   message("Wybierz wskaźnik do porównania.");for(const d of ds)append(button(d.label,()=>go(d),d.unit));
+ }
  function placeActions(q){
    if(!q.place){message("Wpisz nazwę miejsca, adres lub identyfikator działki.");return;}
    message("Mogę wyszukać to miejsce na mapie. Skorzystam z normalnej wyszukiwarki miejsc i adresów.");
@@ -181,6 +247,14 @@
      if(pending&&["place","unknown"].includes(q.kind)){const item=pending;pending=null;input.placeholder="Np. pokaż zabytki…";await chooseMunicipality({...item.q,place:raw.trim()},item.d,item.list,token);return;}
      pending=null;input.placeholder="Np. pokaż zabytki…";
      if(q.kind==="dock")return sleep();
+     if(q.kind==="greeting"){message("Hej! Z mapą jestem za pan brat. Co dziś odkrywamy?");samples.hidden=false;return;}
+     if(q.kind==="followup"){
+       if(!lastMetric){message("Najpierw zapytaj mnie o konkretną gminę i wskaźnik.");samples.hidden=false;return;}
+       const l=lastMetric,list=await G().all();if(token!==seq)return;
+       return chooseMunicipality({kind:"value",raw:q.raw,place:q.place||l.g.n,year:q.year||l.year},l.d,list,token);
+     }
+     if(q.kind==="compare")return await compareActions(q,token);
+     if(q.kind==="profile")return await profileActions(q,token);
      if(q.kind==="help"){result.replaceChildren();samples.hidden=false;return;}
      if(q.kind==="layer")return layerActions(q);
      if(q.kind==="story")return await storyActions(q,token);
@@ -191,5 +265,5 @@
 
  }
  el.querySelector("form").onsubmit=e=>{e.preventDefault();if(input.value.trim())submit(input.value);};
- window.Kamerdyner={show,close,hide:sleep,examples:EXAMPLES};
+ window.AsystentMapy=window.Kamerdyner={show,close,hide:sleep,examples:EXAMPLES};
 })();
