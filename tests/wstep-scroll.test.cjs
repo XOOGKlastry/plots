@@ -4,10 +4,10 @@ test("ciągły wstęp: wszystkie sekcje, scroll bez karuzeli, odrębna identyfik
  const css=read("mapapolski/wstep.css"),html=read("mapapolski/index.html"),sw=read("sw.js");
  assert.match(css,/#wstep\{[^}]*overflow-y:auto/);assert.match(css,/position:sticky/);assert.match(css,/prefers-reduced-motion/);
  assert.doesNotMatch(src,/touchstart|touchend|krok\(nr/);assert.match(src,/KROKI\.map\(chapter\)/);assert.match(src,/data-scroll="w-mapa"/);
- for(const f of ["wstep.js?v=6","wstep.css?v=1"]){assert.ok(html.includes(f));assert.ok(sw.includes("mapapolski/"+f));}
+ for(const f of ["wstep.js?v=7","wstep.css?v=1"]){assert.ok(html.includes(f));assert.ok(sw.includes("mapapolski/"+f));}
  for(const f of ["asystent.svg","wstep/1.webp","wstep/2.webp","wstep/3.webp","wstep/4.webp","wstep/warstwy.webp"]){assert.ok(sw.includes("mapapolski/"+f));assert.ok(read("mapapolski/"+f).length>100);}
- assert.match(src,/img src="asystent.svg"/);assert.match(src,/data-przejscie="#7DB36B"><img src="kulka.svg"/);
- assert.match(read("kamerdyner.js"),/IMG="mapapolski\/asystent.svg"/);assert.match(read("asystent-lektor.js"),/mapapolski\/asystent.svg/);
+ assert.match(src,/img src="asystent.svg\?v=2"/);assert.match(src,/data-przejscie="#7DB36B"><img src="kulka.svg"/);
+ assert.match(read("kamerdyner.js"),/IMG="mapapolski\/asystent.svg\?v=2"/);assert.match(read("asystent-lektor.js"),/mapapolski\/asystent.svg/);
 });
 test("wprowadzenie: rzeczywisty handler wyboru gminy przechodzi do właściwego TERYT, resetuje inert i pamięta pominięcie",async()=>{
  const dots=JSON.parse(read("mapapolski/kropki.json")),events={},stored={},calls=[];

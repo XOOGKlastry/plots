@@ -3,7 +3,7 @@
  "use strict";
  const M=window.KamerdynerModel, R=window.AsystentRuch, app=window.PLOTS, $=s=>document.querySelector(s);
  if(!M||!app||!$("#layersFab")||!$("#layerPanel"))return;
- const IMG="mapapolski/asystent.svg", EXAMPLES=["Tychy","Ludność","Tychy ludność","Włącz zagrożenie powodziowe","Ile mieszkańców ma Tychy?","Pokaż wykres ludności w Krakowie","Pokaż lesistość w całej Polsce","Opowiedz o zaborach","Skąd są dane o bezrobociu?","Pokaż stare mapy","Włącz herby gmin","Czy mogę tu wybudować dom?","Porównaj Tychy i Gliwice pod względem bezrobocia","Pokaż profil Krakowa"];
+ const IMG="mapapolski/asystent.svg?v=2", EXAMPLES=["Tychy","Ludność","Tychy ludność","Włącz zagrożenie powodziowe","Ile mieszkańców ma Tychy?","Pokaż wykres ludności w Krakowie","Pokaż lesistość w całej Polsce","Opowiedz o zaborach","Skąd są dane o bezrobociu?","Pokaż stare mapy","Włącz herby gmin","Czy mogę tu wybudować dom?","Porównaj Tychy i Gliwice pod względem bezrobocia","Pokaż profil Krakowa"];
  const svg=n=>`<svg viewBox="0 0 256 256" aria-hidden="true"><use href="icons/phosphor.svg#${n}"/></svg>`;
  const read=()=>{try{return localStorage.getItem("mp.kamerdyner")==="dock";}catch{return false;}};
  let docked=read(),open=false,seq=0,pending=null,lastMetric=null,contextG=null,contextReset=false,navigating=null,dockFlight=false,flightId=0;
@@ -11,30 +11,30 @@
  // Ten sam rysunek co mapapolski/asystent.svg. Grupy oczu pozostają w DOM dla animacji.
  const art=`<svg class="mk-art" viewBox="0 0 100 100" aria-hidden="true">
 <defs>
-<clipPath id="asystent-kolo"><circle cx="50" cy="50" r="46"/></clipPath>
-<linearGradient id="asystent-papier" x1="0%" y1="0%" x2="28%" y2="100%"><stop stop-color="#fffef8"/><stop offset="1" stop-color="#e8e7d9"/></linearGradient>
-<linearGradient id="asystent-czerwien" x1="0%" y1="0%" x2="30%" y2="100%"><stop stop-color="#df625b"/><stop offset="1" stop-color="#b84c49"/></linearGradient>
-<linearGradient id="asystent-morski" x1="0%" x2="65%" y1="0%" y2="100%"><stop stop-color="#508f98"/><stop offset=".48" stop-color="#306b78"/><stop offset="1" stop-color="#234b61"/></linearGradient>
+<clipPath id="asystent-kolo"><circle cx="56" cy="58" r="37.5"/></clipPath>
+<linearGradient id="asystent-papier" x1="10%" y1="0%" x2="65%" y2="100%"><stop stop-color="#fffef8"/><stop offset="1" stop-color="#e8e7d9"/></linearGradient>
+<linearGradient id="asystent-czerwien" x1="0%" y1="0%" x2="60%" y2="100%"><stop stop-color="#e86b60"/><stop offset="1" stop-color="#b83d43"/></linearGradient>
+<linearGradient id="asystent-spinacz" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#8bbec4"/><stop offset=".5" stop-color="#478792"/><stop offset="1" stop-color="#29586c"/></linearGradient>
 </defs>
 <g clip-path="url(#asystent-kolo)">
-<circle cx="50" cy="50" r="46" fill="url(#asystent-papier)"/>
-<path d="M-5 56Q48 62 105 44V105H-5Z" fill="url(#asystent-czerwien)"/>
-<!-- The guide's scarf; a broad sea-blue fold, clasped by a small compass. -->
-<path d="M-3 62Q20 78 46 72Q64 68 88 51L104 49V104H-3Z" fill="url(#asystent-morski)" stroke="#234b61" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M-5 69Q18 89 47 80L64 74 47 72Q20 78-3 62Z" fill="#70a3a9" opacity=".8"/>
-<path d="M0 81Q20 93 47 80L64 74 60 88Q32 101 4 89Z" fill="#1c4458" opacity=".55"/>
+<circle cx="56" cy="58" r="37.5" fill="url(#asystent-papier)"/>
+<path d="M 5 64 Q 56 70 104 53 V100 H5Z" fill="url(#asystent-czerwien)"/>
+<path d="M 23 84 Q 57 97 90 76 L 94 99 H 20Z" fill="#843942" opacity=".14"/>
 </g>
-<circle cx="50" cy="50" r="46" fill="none" stroke="#253e49" stroke-width="3.4"/>
-<g class="mk-eye-white" fill="#fff" stroke="#253e49" stroke-width="2.7">
-<ellipse cx="34.5" cy="42.7" rx="9.4" ry="12.7"/><ellipse cx="65.5" cy="38.5" rx="9.4" ry="12.7"/>
+<circle cx="56" cy="58" r="37.5" fill="none" stroke="#253e49" stroke-width="3.3"/>
+<g class="mk-eye-white" fill="#fff" stroke="#253e49" stroke-width="2.6">
+<ellipse cx="46" cy="52" rx="11" ry="15"/><ellipse cx="73" cy="47" rx="10.5" ry="14.5"/>
 </g>
-<g class="mk-pupils" fill="#1a3442"><ellipse cx="36.1" cy="45" rx="5.4" ry="7.3"/><ellipse cx="67.1" cy="40.8" rx="5.4" ry="7.3"/><g fill="#fff"><circle cx="34.5" cy="42.2" r="2"/><circle cx="65.5" cy="38" r="2"/></g></g>
-<g class="mk-brows" stroke="#253e49" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M27 24q7-4 14 0M59 20q7-4 14 0"/></g>
-<g aria-hidden="true" transform="translate(67 73) rotate(20)">
-<circle cy="2" r="11.5" fill="#193b4c" opacity=".6"/><circle r="11.5" fill="#e1c39a" stroke="#244854" stroke-width="2.3"/><circle r="8.6" fill="#fffaf0"/>
-<path d="M0-7.5 3.2 1.3 0 0-3.2 1.3Z" fill="#bf514b"/><path d="M0 7.5-3.2-1.3 0 0 3.2-1.3Z" fill="#306b78"/><circle r="1.25" fill="#284a57"/>
+<g class="mk-pupils" fill="#1a3442"><ellipse cx="47.75" cy="54" rx="6.4" ry="8.5"/><ellipse cx="74.75" cy="49" rx="6.1" ry="8.1"/><g fill="#fff"><circle cx="45.6" cy="51" r="2.5"/><circle cx="72.8" cy="46.3" r="2.3"/></g></g>
+<g class="mk-brows" stroke="#253e49" fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M36 35q7-5 14-3M65 32q7-6 14-1"/></g>
+<!-- A compact teal speech bubble is the guide's signature, not a game logo. -->
+<g aria-hidden="true">
+<path d="M17 7H32Q45 7 45 21V25Q45 39 31 39H26L17 46 18 38Q4 36 4 25V21Q4 7 17 7Z" fill="#326c79" opacity=".22" transform="translate(1 2)"/>
+<path d="M17 5H30Q44 5 44 19V23Q44 37 30 37H25L15 44 17 36Q3 34 3 23V19Q3 5 17 5Z" fill="url(#asystent-spinacz)" stroke="#234653" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M18 15Q19 11 24 11Q30 11 30 16Q30 20 25 22Q23 23 23 26" fill="none" stroke="#fffef8" stroke-width="3.7" stroke-linecap="round"/>
+<circle cx="23" cy="31" r="2" fill="#fffef8"/>
 </g>
-<g class="mk-stars" fill="#F2B84A" stroke="#634811" stroke-width="1"><path d="M16 19l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM84 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+<g class="mk-stars" fill="#F2B84A" stroke="#634811" stroke-width="1"><path d="M12 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM87 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
 </svg>`;
  el.innerHTML=`<button type="button" class="mk-ball" aria-label="Otwórz Asystenta mapy" aria-expanded="false" aria-controls="mkPanel">${art}<span class="mk-hint">Jak mogę Ci pomóc? Przeciągnij, aby mnie schować.</span></button>
  <section id="mkPanel" class="mk-panel" aria-label="Jak mogę Ci pomóc?" hidden>
@@ -166,12 +166,26 @@
  function link(label,url){try{const u=new URL(url);if(u.protocol!=="https:")return;const a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;append(a);}catch{}}
  function layers(){
    const extra=window.ExtraLayers?.LAYERS||[];
-   return [...document.querySelectorAll("#layerPanel .layer-entry")].flatMap(row=>{
+   const main=[...document.querySelectorAll("#layerPanel .layer-entry")].flatMap(row=>{
      const cb=row.querySelector('input[type="checkbox"][id]'),name=row.querySelector("label.sw div");if(!cb||!name||cb.disabled)return [];
      const label=[...name.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("").trim()||name.textContent.trim();
      const entry=extra.find(x=>"x-"+x.id===cb.id);
-     return [{label,id:cb.id,search:row.dataset.keywords+" "+name.textContent,sub:name.querySelector("small")?.textContent||"",cb,row,entry}];
+     const group=row.closest?.(".layer-section")?.querySelector("summary span")?.textContent||"";
+     const sub=name.querySelector("small")?.textContent||entry?.desc||"";
+     const keywords=[row.dataset.keywords,entry?.kw].filter(Boolean).join(" ");
+     return [{label,id:cb.id,search:keywords+" "+sub,keywords,sub,group,cb,row,entry}];
    });
+   // Individual services are real switches too (e.g. Żabka, apteki), not
+   // just the broad "Usługi i miejsca" master overlay. Exclude duplicate
+   // transient search results and use the actual category row.
+   const master=$("#poiAll"),poi=[];
+   if(master)for(const cb of document.querySelectorAll("#poiCats input[data-net]")){
+     const row=cb.closest(".ios-row"), label=row?.querySelector(".ios-tx")?.textContent?.trim();
+     if(!label||cb.disabled)continue;
+     const group=row.closest(".ios-group")?.querySelector(".ios-cat-n")?.textContent||"Usługi i miejsca";
+     poi.push({id:"poi:"+cb.dataset.net,label,keywords:cb.dataset.net.replaceAll("_"," "),sub:"Punkty usługowe na mapie",group,cb,row,master});
+   }
+   return [...main,...poi];
  }
  function layerSource(l){const attr=l.entry?.attr;if(attr){const t=document.createElement("template");t.innerHTML=attr;return t.content.textContent.trim();}
    const s=l.row.closest(".layer-group")?.querySelector(".source-note")?.textContent;return s?.trim()||"Źródło i legenda są dostępne przy warstwie, jeśli zostały opisane.";}
@@ -179,25 +193,37 @@
    for(let p=l.row.parentElement;p&&p!==$("#layerPanel");p=p.parentElement)if(p.tagName==="DETAILS")p.open=true;
    l.row.scrollIntoView({block:"center",behavior:motion()?"smooth":"auto"});l.row.classList.add("mk-layer-target");setTimeout(()=>l.row.classList.remove("mk-layer-target"),1800);l.cb.focus({preventScroll:true});}
  function layerActions(q){
-   const f=M.fold(q.raw);let hits=M.rankLayers(q.raw,layers());
+   const f=M.fold(q.raw),catalog=layers(), ranked=M.layerMatches(q.raw,catalog,{limit:30});
+   let hits=ranked.filter(x=>x.confident);if(!hits.length)hits=ranked;
+   const exact=hits.filter(x=>x.exact), direct=hits.filter(x=>x.alias||x.titleHits>0);
+   const main=exact.length?exact:direct.length?direct:hits.slice(0,5);
+   const primary=main.map(x=>x.item),related=hits.filter(x=>!main.includes(x)).map(x=>x.item);hits=hits.map(x=>x.item);
    if(/z lotu ptaka|ortofoto|ortofotomapa/.test(f)){
      message(q.source?"Zdjęcia z lotu ptaka pochodzą z usług ortofotomapy GUGiK. Rok widocznego zdjęcia zależy od miejsca i nalotu.":"Zdjęcie z lotu ptaka to podkład mapy. Możesz także szukać archiwalnych zdjęć w Starych mapach.");
      if(q.source)link("Geoportal GUGiK ↗","https://www.geoportal.gov.pl/");
      append(button("Z lotu ptaka",async()=>{close();await app.setBasemap("gp-orto",true);app.openLayers();$("#basemaps")?.scrollIntoView({block:"center",behavior:"auto"});},"Rok i dostępność zależą od zdjęcia źródłowego."));
-     const hist=layers().find(l=>l.id==="x-stare-mapy");if(hist)append(button("Stare mapy i loty archiwalne",()=>layerDetails(hist)));return;
+     const hist=catalog.find(l=>l.id==="x-stare-mapy");if(hist)append(button("Stare mapy i loty archiwalne",()=>layerDetails(hist)));return;
    }
    if(!hits.length){message("Nie znalazłem takiej warstwy. Otwórz katalog albo spróbuj nazwać temat inaczej.");append(button("Otwórz Warstwy",()=>{close();app.openLayers();}));return;}
    const plan=M.layerTargets(q.raw).some(id=>id.startsWith("plan-")),flood=M.layerTargets(q.raw).includes("terr-powodz");
-   message(q.source?"Oto pasujące źródła warstw. Szczegóły sprawdzisz w ich legendach.":plan?"Sprawdź planowanie przestrzenne. Warstwa pomoże znaleźć dokumenty, ale sama nie rozstrzyga, czy możesz budować.":flood?"Sprawdź zagrożenie powodziowe na wybranym obszarze. Mapa nie prognozuje konkretnej powodzi.":"Znalazłem pasujące warstwy. Wybierz, do której mam Cię przenieść.");
-   for(const l of hits){
-     const desc=q.source?layerSource(l):l.sub;
-     append(button((q.source?"Źródło · ":q.on?"Włącz · ":"Wyłącz · ")+l.label,()=>{
-       if(q.source)return layerDetails(l);
-       if(l.cb.checked!==q.on){l.cb.checked=q.on;l.cb.dispatchEvent(new Event("change",{bubbles:true}));}
-       layerDetails(l);app.toast?.(q.on?"Wybrano warstwę: "+l.label+". Dane mogą wymagać przybliżenia.":"Wyłączono warstwę: "+l.label);
-     },desc));
-     if(!q.source)append(button("Przejdź do warstwy · "+l.label,()=>layerDetails(l),"Otworzę właściwą grupę i wskażę przełącznik."));
-   }
+   message(q.source?"Oto pasujące źródła warstw. Szczegóły sprawdzisz w ich legendach.":plan?"Sprawdź planowanie przestrzenne. Warstwa pomoże znaleźć dokumenty, ale sama nie rozstrzyga, czy możesz budować.":flood?"Sprawdź zagrożenie powodziowe na wybranym obszarze. Mapa nie prognozuje konkretnej powodzi.":"Znalazłem "+hits.length+" pasujących warstw. Wybierz, do której mam Cię przenieść.");
+   section("Najlepsze dopasowania");
+   const add=(rows)=>{
+     for(const l of rows){
+       const desc=q.source?layerSource(l):[l.group,l.sub,l.cb.checked&&(!l.master||l.master.checked)?"Włączona":null].filter(Boolean).join(" · ");
+       const activate=button((q.source?"Źródło · ":q.on?l.cb.checked&&(!l.master||l.master.checked)?"Otwórz · ":"Włącz · ":"Wyłącz · ")+l.label,()=>{
+         if(q.source)return layerDetails(l);
+         if(q.on&&l.master&&!l.master.checked){l.master.checked=true;l.master.dispatchEvent(new Event("change",{bubbles:true}));}
+         if(l.cb.checked!==q.on){l.cb.checked=q.on;l.cb.dispatchEvent(new Event("change",{bubbles:true}));}
+         layerDetails(l);app.toast?.(q.on?"Wybrano warstwę: "+l.label+". Dane mogą wymagać przybliżenia.":"Wyłączono warstwę: "+l.label);
+       },desc);
+       append(activate);
+     }
+   };
+   add(primary.slice(0,5));
+   if(primary.length>5){const more=button("Więcej trafnych warstw ("+(primary.length-5)+")",()=>{more.hidden=true;add(primary.slice(5));});append(more);}
+   if(related.length){const more=button("Inne powiązane warstwy ("+related.length+")",()=>{more.hidden=true;section("Powiązane tematy");add(related);});append(more);}
+   if(!q.source&&hits[0]&&(!hits[0].master||hits[0].master.checked))append(button("Pokaż położenie przełącznika · "+hits[0].label,()=>layerDetails(hits[0]),"Bez zmieniania aktywnych warstw."));
  }
  const delay=ms=>new Promise(r=>setTimeout(r,ms));
  async function storyActions(q,token){
@@ -362,9 +388,14 @@
    // A concise query with a recognized place plus metric can be phrased
    // without verbs. For arbitrary addresses leave the regular search intact.
    if(hit.matches.length===1){
+     const named=M.catalogueIntent({...M.parse(hit.rest),kind:"unknown",raw:hit.rest},layers());
+     const explicitStat=M.parse(hit.rest).kind==="value";
+     if(named.kind==="layer"&&!explicitStat){setContext(hit.matches[0],{navigate:true});layerActions(named);void placeStorySection(hit.matches[0],token);return;}
      const ds=M.metric(hit.rest,model().definitions);
      if(ds.length===1)return values({...q,kind:"value"},ds[0],hit.matches[0],token);
    }
+   const thematic=M.catalogueIntent(q,layers());
+   if(thematic.kind==="layer"){layerActions(thematic);if(contextG)void placeStorySection(contextG,token);return;}
    if(contextG){
      const ds=await catalogMetrics(q.raw);if(token!==seq)return;
      if(ds.length===1)return values({...q,kind:"value"},ds[0],contextG,token);
@@ -374,7 +405,7 @@
    append(button("Znajdź · "+q.place,()=>{close();const s=$("#q");s.value=q.place;$("#search").requestSubmit();}));
  }
  async function submit(raw,label=null){
-   const q=M.parse(raw);if(!q.raw&&q.kind!=="help")return;
+   const original=M.parse(raw), q=M.catalogueIntent(original,layers());if(!q.raw&&q.kind!=="help")return;
    if(q.kind==="reset"){resetConversation();return;}
    clearSuggestions();input.value="";if(question){question.textContent=label||q.raw;question.hidden=false;}samples.hidden=true;const token=++seq;message("Szukam w funkcjach mapy…");
    try{
@@ -393,10 +424,19 @@
      if(q.kind==="layer"){
        // Explicit municipality before a thematic layer, e.g. "Tychy hokej".
        // Direct commands ("włącz powódź") retain immediate layer discovery.
-       if(G()&&!/^(wlacz|wylacz|ukryj|czy|pokaz warstwe)/.test(M.fold(q.raw))){
+       const best=M.layerMatches(q.raw,layers(),{limit:1})[0];
+       const explicitlyLayer=/^(wlacz|wylacz|ukryj|czy|pokaz warstwe)/.test(M.fold(q.raw));
+       // Full thematic match can answer immediately; derived ambiguous place
+       // requests still check the municipality index before choosing a layer.
+       if(G()&&!explicitlyLayer&&(!best?.complete||original.kind==="place"||original.kind==="unknown")){
          const list=await G().all();if(token!==seq)return;
+         if(["place","unknown"].includes(original.kind)){
+           const exact=M.municipalities(original.place||original.raw,list,window.Asystent?.lemmaName);
+           if(exact.length===1){placeOverview(exact[0],token);return;}
+           if(exact.length>1){return placeActions(original,token);}
+         }
          const hit=M.locate(q.raw,list,window.Asystent?.lemmaName);
-         if(hit.matches.length===1)setContext(hit.matches[0],{navigate:contextG?.k===hit.matches[0].k?true:"force"});
+         if(hit.matches.length===1){setContext(hit.matches[0],{navigate:contextG?.k===hit.matches[0].k?true:"force"});if(M.layerMatches(hit.rest,layers(),{limit:1})[0]?.confident){layerActions({...q,raw:hit.rest});void placeStorySection(hit.matches[0],token);return;}}
          else if(hit.matches.length>1){message("Którą gminę masz na myśli?");for(const g of hit.matches.slice(0,12))append(button(g.n,()=>{setContext(g,{navigate:true});layerActions({...q,raw:hit.rest});void placeStorySection(g,seq);},[g.typ,"TERYT "+g.k].join(" · ")));return;}
        }
        layerActions(q);if(contextG)void placeStorySection(contextG,token);return;
@@ -416,10 +456,15 @@
  input.addEventListener("input",async()=>{
    if(!typeahead)return;
    clearSuggestions();const raw=input.value.trim(),prefix=M.fold(raw),token=suggestSeq;
-   if(prefix.length<2||prefix.length>45||!G())return;
+   if(prefix.length<2||prefix.length>45)return;
    await delay(120);
    if(token!==suggestSeq||!open)return;
    try{
+     for(const m of M.layerMatches(raw,layers(),{prefix:true,limit:4}).filter(m=>m.confident)){
+       const l=m.item;typeahead.append(button(l.label,()=>submit("Włącz warstwę "+l.label,l.label),"Warstwa · "+(l.group||l.sub||"Mapa")));
+     }
+     typeahead.hidden=!typeahead.childElementCount;
+     if(!G())return;
      const list=await G().all();if(token!==suggestSeq||!open)return;
      // Exact prefix suggestions, no fuzzy guesses or arbitrary automatic navigation.
      const hits=list.filter(g=>M.fold(g.n).startsWith(prefix)).slice(0,4);

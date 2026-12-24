@@ -44,13 +44,65 @@
   ["en-moce",/wolne moce|moc przylacz|przylaczyc|przylaczeniow/],["en-wn",/\bgpz\b|wysoki\w* napiec|stacj\w* elektroenergetyczn/],
   ["en-pv",/fotowolta|farmy solar|elektrown\w* slonecz/],["en-wiatr",/wiatrak|farmy wiatrow/],
   ["x-zamki",/zamk[io]|zamkow/],["x-zabytki",/zabytk|rejestr zabytk/],["x-pomniki",/pomnik\w* histori/],
-  ["x-kolej",/linia kolej|linie kolej|tor\w* kolej|kolejowa/],["x-kolej-dawna",/dawna kolej|nieczynna kolej|kolej historycz/],
-  ["x-hokej",/hokej|lodowisk/],["x-zuzel",/zuzel|zuzlow/],["x-lotniska",/lotnisk/]
+  ["x-kolej",/linia kolej|linie kolej|tor\w* kolej|kolejowa|tras\w* kolej/],["x-kolej-dawna",/dawna kolej|nieczynna kolej|kolej historycz/],
+  ["x-hokej",/hokej|lodowisk/],["x-zuzel",/zuzel|zuzlow/],["x-lotniska",/lotnisk/],["x-kopalnie",/kopaln|gornictw|hutnictw/],["x-yt-legendy",/\byou\s*tube\b|\byt\b|kultow\w* mem/],["x-yt-drogi",/autostrady polska|ciekawostki drogowe/]
  ];
  function layerTargets(q){const f=fold(q);return layerAliases.filter(x=>x[1].test(f)).map(x=>x[0]);}
- function rankLayers(q,items){
-   const ids=layerTargets(q),explicit=items.filter(x=>ids.includes(x.id));
-   return [...explicit,...rank(q,items).filter(x=>!explicit.includes(x))].slice(0,4);
+ // Search the live catalogue, rather than maintaining an intent whitelist.
+ // A name hit always outranks a keyword or group hit. One typo is tolerated
+ // only in longer words; no result is inferred from arbitrary partial matches.
+ const layerText=s=>fold(s).replace(/\byou\s+tube\b/g,"youtube").replace(/\byt\b/g,"youtube").replace(/[^a-z0-9]+/g," ").trim();
+ const layerPhrase=s=>layerText(s).replace(/^(?:(?:prosze|pokaz(?:ac)?|wlacz|wylacz|ukryj|odkryj|otworz|wyswietl|ustaw|znajdz|szukaj|wyszukaj|wskaz|przejdz do|warstw(?:a|e|y|ie|ach)|mi|na mapie|na mapach)\s+)+/,"").replace(/\s+(?:na mapie|prosze)$/,"").trim();
+ const layerWords=s=>words(layerText(s)).filter(w=>w.length>=2&&!stop.has(w)&&!["legende","legendzie","zrodlo","zrodla","aktywne","aktywnych","sa","r"].includes(w));
+ function oneEdit(a,b){
+   if(Math.min(a.length,b.length)<5||Math.abs(a.length-b.length)>1)return false;
+   if(a.length===b.length){const miss=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])miss.push(i);return miss.length===1||(miss.length===2&&miss[1]===miss[0]+1&&a[miss[0]]===b[miss[1]]&&a[miss[1]]===b[miss[0]]);}
+   if(a.length>b.length)[a,b]=[b,a];let i=0,j=0,skip=0;
+   while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;}else if(++skip>1)return false;else j++;}return true;
+ }
+ function wordScore(a,b,prefix=false){
+   if(a===b)return 5;
+   if(prefix&&a.length>=3&&b.startsWith(a))return 4;
+   // Tighter than the generic story matcher: nieruchome != nierealny.
+   let common=0;while(common<Math.min(a.length,b.length)&&a[common]===b[common])common++;
+   const short=Math.min(a.length,b.length),long=Math.max(a.length,b.length);
+   if(short>=4&&common>=Math.max(4,Math.ceil(short*.75))&&long-short<=4)return 3;
+   return oneEdit(a,b)?2:0;
+ }
+ function layerMatches(q,items,{limit=8,prefix=false}={}){
+   const f=layerPhrase(q),tokens=layerWords(f),ids=layerTargets(q);
+   if(!f&&!ids.length)return [];
+   return items.flatMap(x=>{
+     const title=layerText(x.label),tw=words(title),kw=words(layerText(x.keywords||x.search||"")),dw=words(layerText(x.sub||x.desc||"")),gw=words(layerText(x.group||""));
+     const exact=title===f, alias=ids.includes(x.id);
+     const matches=tokens.map(t=>{
+       const best=a=>Math.max(0,...a.map(v=>wordScore(t,v,prefix)));
+       return {title:best(tw),keyword:best(kw),desc:best(dw),group:best(gw)};
+     });
+     const n=tokens.length,covered=matches.filter(m=>m.title||m.keyword||m.desc||m.group).length,
+       titleHits=matches.filter(m=>m.title).length, realHits=matches.filter(m=>m.title||m.keyword||m.desc).length;
+     const complete=!!n&&covered===n, titleAll=!!n&&titleHits===n;
+     const contentAll=!!n&&realHits===n;
+     if(!exact&&!alias&&(!covered||(!complete&&titleHits===0)))return [];
+     const quality=matches.reduce((sum,m)=>sum+(m.title?m.title*16:m.keyword?m.keyword*5:m.desc?m.desc*3:m.group||0),0);
+     const score=(exact?1200:0)+(titleAll?340:0)+(contentAll?90:0)+(alias?220:0)+quality-(n-covered)*90;
+     const confident=exact||alias||contentAll||complete&&titleHits>0;
+     if(score<=0)return [];
+     return [{item:x,score,exact,alias,complete:exact||contentAll,confident,titleHits,covered}];
+   }).sort((a,b)=>b.score-a.score||a.item.label.localeCompare(b.item.label,"pl")).slice(0,limit);
+ }
+ function rankLayers(q,items,limit=8){return layerMatches(q,items,{limit}).map(x=>x.item);}
+ function catalogueIntent(q,items){
+   if(!["place","unknown","story","source","value"].includes(q.kind))return q;
+   const f=fold(q.raw), explicitStory=/^(?:prosze\s+)?(?:opowiedz|opowiesc|opowiesci|przeczytaj|czytaj|posluchaj|poczytaj)\b/.test(f);
+   if(explicitStory||/^(ile|jaki jest|jaka jest|podaj wartosc|podaj liczbe)\b/.test(f))return q;
+   const best=layerMatches(q.raw,items,{limit:1})[0];
+   if(!best?.confident)return q;
+   // A bare statistical indicator (e.g. "ludność") keeps its conversation
+   // meaning. "Pokaż [exact layer name]" can select a named thematic layer.
+   if(q.kind==="value"&&!(best.exact&&/^(pokaz|otworz|wyswietl|wlacz)\b/.test(f)))return q;
+   if(q.kind==="story"&&!best.exact&&!best.alias&&!best.titleHits)return q;
+   return {...q,kind:"layer",source:q.kind==="source"||q.source||false,on:!/^(wylacz|ukryj)/.test(f)};
  }
  function storyHits(q,catalog){
    const t=terms(q);if(!t.length)return [];
@@ -165,5 +217,5 @@
    if(!Number.isFinite(m.value))return null;
    return {value:model.formatValue(m),year:m.year||null,source:m.source||d.source||"Źródło niepodane w danych",url:m.sourceUrl||((m.variableId&&/^\d+$/.test(m.variableId))?"https://bdl.stat.gov.pl/api/v1/variables/"+m.variableId:(/GUS BDL/.test(m.source||d.source||"")?"https://bdl.stat.gov.pl/bdl/start":"")),level:d.level};
  }
- return {fold,terms,rank,rankLayers,layerTargets,storyHits,metric,parse,municipalities,locate,placeStories,observation};
+ return {fold,terms,rank,rankLayers,layerMatches,catalogueIntent,layerTargets,storyHits,metric,parse,municipalities,locate,placeStories,observation};
 });
