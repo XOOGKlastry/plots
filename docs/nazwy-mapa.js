@@ -114,7 +114,7 @@ html:not(.no-anim) .nm:not([hidden]){animation:nm .3s cubic-bezier(.2,1,.4,1)}@k
     kto = null; $(".nm-k").hidden = true; wys(); calosc(900);
     try { D = await window.ExtraLayers.data(ID); if (!S) S = { k: D.p.map(q => [q[2], q[3], q[6]].filter(Boolean).map(goly)), gm: new Map() }; } catch { return; }
     if (!on) return; pokazSkad(!!o.skad); wybierz(o.pole || pole); podklad();
-    if (!O) fetch("data/opowiesci/nazwy_skad.json?v=2").then(r => r.ok ? r.json() : null).then(x => { O = x; if (on && kto != null) karta(kto); }).catch(() => {});
+    if (!O) fetch("data/opowiesci/nazwy_skad.json?v=3").then(r => r.ok ? r.json() : null).then(x => { O = x; if (on && kto != null) karta(kto); }).catch(() => {});
     window.PLOTS_GMINY?.all?.().then(L => { S.gm = new Map(L.map(g => [g.k, g.n])); }).catch(() => {});
     window.Track?.("nazwy");
   }
