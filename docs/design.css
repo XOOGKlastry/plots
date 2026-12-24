@@ -1339,3 +1339,7 @@ body :is(.pz-pin,.op-tip,.urz-pin-b,.pz-ref,.analysis-origin-marker span){font-f
 .photo-book img{background:#f3ecdd;min-width:min(900px,88vw);object-fit:contain}
 /* stan warstwy: zwykła czcionka zamiast maszynowej */
 .sw em.lst{font-family:var(--ui,system-ui)}
+
+/* Gdy nie ma wiarygodnego motywu, duża karta zachowuje sam tekst zamiast przypadkowej dekoracji. */
+.dyk .fact-art[data-art="neutral"],.gs-fact .fact-art[data-art="neutral"]{display:none!important}
+.dyk.dyk-noimg:not(:has(.fact-art:not([data-art="neutral"]))){grid-template-columns:1fr}

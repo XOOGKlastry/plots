@@ -9,10 +9,10 @@ test('ocena wyróżnień: dobrze, źle albo bez oceny',()=>{
   assert.equal(judge({key:'pkw_s23_frek',descriptive:true,category:'Wybory'},'hi').tone,'good');
   assert.equal(judge({key:'nsp_niepelnospr_proc',lowerBetter:true},'hi').tone,'neutral');
 });
-test('każda ikona ciekawostki ma ilustrację, a treść decyduje przy ikonach ogólnych',()=>{
+test('treść ciekawostki ma pierwszeństwo przed mylącą ikoną; nieznany temat neutralny',()=>{
   for(const [ic,s] of Object.entries(Art.icons)){assert.ok(Art.scenes.includes(s),ic);assert.match(Art.html({t:'Test'},ic),/<svg viewBox/);}
-  assert.equal(Art.scene({t:'Najstarszy dokument'},'church'),'church');
+  assert.equal(Art.scene({t:'Najstarszy dokument'},'church'),'scroll');
   assert.equal(Art.scene({t:'Legenda o diable'},'sparkle'),'magic');
   assert.equal(Art.scene({t:'Kopalnia Guido'},'castle-turret'),'mine');
-  assert.equal(Art.scene({t:'Bez ikony'},undefined),'spark');
+  assert.equal(Art.scene({t:'Bez ikony'},undefined),'neutral');
 });

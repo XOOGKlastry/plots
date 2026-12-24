@@ -82,13 +82,33 @@
     vest: [[28, 345, 48], `${g("fa-hop", `${c(24, 19, 6, "#f2c6a0")}${p("M17 18q7-12 14 0z", "#d8352c")}${p("M14 48V36q0-9 10-9t10 9v12z", "#fff")}${p("M17 30h5v18h-5zM26 30h5v18h-5z", "#2b3340")}${r(18, 48, 12, 13, "#31527a", 1)}`)}${g("fa-hop", `${c(48, 19, 6, "#f2c6a0")}${c(48, 15, 5, "#8a5a38")}${p("M39 45V35q0-8 9-8t9 8v10z", "#d8352c")}${p("M36 61l6-18h12l6 18z", "#49a85c")}${l("M39 55h18", "#ffd04a", 2.4)}`, "--t:-.7s")}`]
   };
 
-  // najpierw treść tytułu, potem ikona
-  const TEXT = [[/partner|współprac/, "partner"], [/legend|diab|diabe|podani|duch|skrzat|czarow/, "magic"], [/herb\b|herbie|pieczę|godło|barwy/, "shield"], [/straż|osp\b|strażac/, "fireman"],
-    [/poczt|telegraf/, "mail"], [/fontann/, "fountain"], [/dzwon/, "bell"], [/neon|elektrown|elektryczn/, "bolt"], [/pomnik(?!ow)|rzeźb|ławeczk/, "statue"], [/wież[aęy] (widok|na wzg)|widoki|panoram/, "tower"],
-    [/młyn|wiatrak/, "wind"], [/kapela|chór|zespół|orkiestr|koncert|organ[yo]|festiwal|muzyk/, "music"], [/lecie|jubileusz|lat praw/, "calendar"], [/kgw|regionaln|dożynk|wałas|góral|ludow/, "vest"],
-    [/ryb[ayn]|karp/, "fish"], [/koni[aeck]|koń|stadnin|jeźdz/, "horse"], [/mural|malar|obraz|tryptyk|polichrom/, "palette"], [/miecz|bitw|wojsk|partyz|powsta|schron|bunk|tobruk/, "sword"],
-    [/most\b|wiadukt/, "bridge"], [/jarmark|monet|floren|skarb|cło|celna/, "coins"], [/kuźni/, "hammer"], [/kopaln|sztoln|górni/, "mine"], [/wzmiank|prawa miejsk|przywilej|lokac|nazwa|dokument/, "scroll"],
-    [/jedyn|największ|najstarsz|najdłuższ|rekord/, "spark"]];
+  // Distinct editorial vignettes for topics which must not fall through to a misleading icon.
+  const ink="#264457", cream="#f5eee1", red="#ab6045", blue="#86aebc", green="#618b78", gold="#c7a466";
+  const line=(d,w=1.6,s=ink)=>l(d,s,w);
+  const sceneBg = (h,body)=>[[h,h+3,h-3],body];
+  Object.assign(SCENE,{
+    floorball:sceneBg(168,`${r(5,15,62,47,"#dce4cd",8)}${line("M8 36h56M36 17v43",1.3,"#9db7a1")}${line("M13 10L45 50q4 5 10 2l6-3",5,ink)}${line("M14 10L31 31",2.4,gold)}${c(45,53,9,cream)}${[[-3,-4],[4,-3],[0,2],[-5,3],[5,4]].map(([x,y])=>c(45+x,53+y,1.3,ink)).join("")}`),
+    hockey:sceneBg(199,`${e(36,61,28,5,"#adcbd2")}${r(5,13,62,47,"#edf7f7",9)}${line("M8 35h56",1.15,"#a8cbd3")}${line("M36 15v43",1.1,"#be7769")}${e(36,36,13,12,"none")}${line("M36 24a12 12 0 1 0 .01 0",1.2,"#b5ced3")}${line("M14 9L46 50q3 4 9 2l6-3",5,ink)}${line("M15 9L31 30",2.7,"#c18a61")}${e(46,57,9,3,"#1c3440")}${r(37,53,18,4,"#1c3440",1.8)}${e(46,53,9,3,"#455c67")}`),
+    baseball:sceneBg(33,`${p("M6 57L36 24 66 57 36 68z","#b7cfad")}${p("M17 56L36 37 55 56 36 64z","#d8b27f")}${r(34,34,4,4,cream,1)}${c(19,23,11,cream)}${line("M13 14Q23 23 13 32M25 14Q15 23 25 32",1.2,red)}${line("M44 16L61 49",8,gold)}${line("M59 44l4 9",4,ink)}`),
+    basketball:sceneBg(27,`${r(38,9,27,19,cream,2)}${line("M51 12v13H40",1.4)}${e(47,30,12,4,red)}${line("M36 31l5 13h12l5-13M40 33l12 10M54 33L42 43",1,blue)}${c(25,49,14,"#d69457")}${line("M11 49h28M25 35v28M13 40Q29 49 13 58M37 40Q21 49 37 58",1.4)}`),
+    volleyball:sceneBg(44,`${line("M7 25h58M8 50h56M8 22v35M64 22v35",1.8)}${[14,22,30,38,46,54,62].map(x=>line(`M${x} 25v25`,.8,"#9faca8")).join("")}${line("M8 32h56M8 40h56",.8,"#9faca8")}${c(37,23,15,cream)}${p("M37 8q-8 9-5 17l-9 5q-5-13 9-21z",gold)}${p("M37 8q13 6 15 18l-14-2q3-8-1-16z",blue)}${line("M37 8q-8 9-5 17l-9 5M32 25l6-1 14 2M38 24q-1 11-7 14",1.2)}`),
+    ski:sceneBg(205,`${p("M0 50L23 14 37 34 49 12 72 49V72H0z","#a4bcc4")}${p("M10 42L23 14 31 26 23 24 19 29zM39 32L49 12 59 30 49 24z",cream)}${p("M0 54Q40 43 72 56V72H0z","#eaf4f5")}${line("M16 59l33-35M25 65l33-35",3,red)}${line("M19 54l3 5M28 60l3 5",2,ink)}`),
+    skate:sceneBg(205,`${e(36,61,27,4,"#b3cfd5")}${p("M21 13h22l3 20 13 9q6 6 2 11H15q-4 0-3-7l7-21z",cream)}${line("M21 13h22l3 20 13 9q6 6 2 11H15q-4 0-3-7l7-21z",1.5)}${line("M26 24h15M25 29h17M24 34h18M24 53v5M49 53v5M10 61h49q6 0 5-7",2)}`),
+    tennis:sceneBg(155,`${e(33,28,18,22,cream)}${line("M33 8v40M23 10v35M43 10v35M17 18h32M14 28h38M18 38h30",.9,green)}${line("M33 48v15",5,ink)}${c(55,51,9,"#d6b960")}${line("M51 43q10 8 0 16",1.4,cream)}`),
+    boxing:sceneBg(12,`${line("M27 8l7 17M47 8L39 26",2)}${p("M14 28q0-12 11-12 13 0 14 12 0 8-7 14L20 55H10V35q0-5 4-7z",red)}${p("M45 25q0-11 10-10 12 0 12 12v14l-8 16H45l-4-15q-6-12 4-17z","#c98a67")}${r(10,48,18,10,ink,2)}${r(44,49,17,10,ink,2)}`),
+    swim:sceneBg(194,`${r(6,18,60,44,"#9ec2ce",8)}${line("M9 33Q17 28 25 33T41 33 57 33 67 33M9 48Q17 43 25 48T41 48 57 48 67 48",2,"#ecf6f7")}${c(47,30,6,gold)}${line("M43 39L31 35 23 25 14 27",5,ink)}${line("M32 39l-15 9",4,ink)}${line("M50 28h6",1.8,ink)}`),
+    tram:sceneBg(195,`${line("M6 61h60M10 66h52",2,"#7e9197")}${r(13,25,46,33,red,5)}${r(17,30,16,14,cream,2)}${r(37,30,16,14,cream,2)}${r(19,48,10,3,gold,1)}${r(43,48,10,3,gold,1)}${line("M36 26l-9-11 9-8 8 8-8 11M5 8h62",1.5)}${c(23,60,4,ink)}${c(49,60,4,ink)}`),
+    trolley:sceneBg(195,`${line("M7 63h58",2,"#8d9da2")}${r(8,29,55,26,red,5)}${r(12,33,12,11,cream,2)}${r(27,33,12,11,cream,2)}${r(42,33,16,11,cream,2)}${line("M24 29L44 9M36 29L57 9M4 9h64M4 14h64",1.5)}${c(20,56,4.5,ink)}${c(52,56,4.5,ink)}`),
+    bus:sceneBg(37,`${r(8,27,57,29,gold,5)}${r(12,31,12,13,cream,2)}${r(27,31,13,13,cream,2)}${r(43,31,18,13,cream,2)}${line("M8 48h57",1.4)}${c(20,57,5,ink)}${c(53,57,5,ink)}${line("M5 64h63",1.5)}`),
+    palace:sceneBg(34,`${e(36,62,31,4,"#c9bba3")}${r(7,29,58,30,cream,1)}${p("M5 31l31-17 31 17z",red)}${p("M20 31l16-12 16 12z",gold)}${r(29,38,14,21,"#a88a6e",1)}${[12,20,47,55].map(x=>r(x,35,5,8,blue,1)+r(x,48,5,7,blue,1)).join("")}${[25,46].map(x=>r(x,32,3,26,"#d8cbb6")).join("")}${line("M4 59h64",1.5)}`),
+    grave:sceneBg(210,`${p("M0 55Q36 46 72 55V72H0z","#bdc9bf")}${r(23,25,26,32,"#b4bab5",4)}${p("M23 32v-7q13-19 26 0v7z","#d8ded8")}${line("M29 36h14M29 42h14M29 48h9",1.4,"#6e8586")}${r(19,56,34,6,"#819597",2)}${r(55,47,7,12,cream,2)}${p("M58 47q-5-4 0-10 5 7 0 10z",gold)}`),
+    rock:sceneBg(42,`${p("M0 55Q25 47 72 55V72H0z","#b8c5a5")}${p("M12 52l5-22 13-13 24 3 12 26-10 10H15z","#b8b2a1")}${p("M17 30l13-13 24 3-11 17-17 3z","#d2cdbd")}${line("M26 40l17-3 13 19M43 37l11-17",1.2,"#899797")}`),
+    windmill:sceneBg(70,`${p("M0 60Q36 53 72 60V72H0z","#b1c59c")}${r(28,27,16,33,cream,2)}${p("M23 29l13-11 13 11z",red)}${line("M36 31L15 10M36 31l21-21M36 31L15 52M36 31l21 21",2.3)}${p("M12 8l8 3 12 13-4 4zM60 8l-3 8-14 12-4-4zM12 54l3-8 14-12 4 4zM60 54l-8-3-12-13 4-4z","#c6ad79")}${c(36,31,3,ink)}`),
+    mill:sceneBg(66,`${p("M0 56Q36 47 72 56V72H0z","#b6cba8")}${r(7,29,32,28,cream,2)}${p("M4 30l19-14 19 14z",red)}${r(16,39,9,18,gold,1)}${e(49,43,15,15,ink)}${e(49,43,11,11,"#c6ad79")}${line("M34 43h30M49 28v30M39 33l20 20M59 33L39 53",1.8)}${p("M0 60q9-4 18 0t18 0 18 0 18 0v12H0z",blue)}`),
+    shield:sceneBg(34,`${p("M36 9l21 8v17q0 17-21 27-21-10-21-27V17z","#c2b59d")}${p("M36 13l17 7v14q0 15-17 23-17-8-17-23V20z",cream)}${line("M36 13l17 7v14q0 15-17 23-17-8-17-23V20z",1.5)}${line("M27 27h18M29 33h14M31 39h10",1.4,"#9ba7a7")}`),
+    neutral:sceneBg(202,`${r(20,11,32,47,"#91a7ad",3)}${r(17,9,32,47,cream,3)}${line("M24 21h17M24 28h17M24 35h12M24 42h17",1.6,"#718d97")}${c(47,46,9,"#d8dfd8")}${line("M47 39a7 7 0 1 0 .01 0M52 52l9 9",2.0,green)}`)
+  });
+
   const ICON = { church: "church", "castle-turret": "castle", factory: "factory", tree: "tree", park: "tree", leaf: "plant", plant: "plant", users: "people", "users-three": "people", student: "school", "graduation-cap": "school",
     flame: "fire", fire: "fire", "fire-truck": "fireman", train: "train", tram: "train", subway: "train", waves: "water", drop: "water", "swimming-pool": "water", fish: "fish", "clock-counter-clockwise": "clock", clock: "clock",
     stamp: "scroll", scroll: "scroll", "file-text": "scroll", house: "house", storefront: "house", mountains: "mountain", "paw-print": "animal", bird: "bird", horse: "horse", "book-open": "book", books: "book", feather: "book",
@@ -97,23 +117,85 @@
     heart: "heart", cross: "cross", "airplane-tilt": "plane", "airplane-takeoff": "plane", wind: "wind", bridge: "bridge", lightning: "bolt", "beer-stein": "beer", wine: "beer", "fork-knife": "food", "cooking-pot": "food", bread: "bread", pitchfork: "bread",
     sparkle: "spark", star: "spark", "magic-wand": "magic", "mask-happy": "mask", car: "car", bus: "car", "road-horizon": "car", synagogue: "synagogue", planet: "planet", flag: "flag", "first-aid": "health", hospital: "health", stethoscope: "health",
     "map-pin": "map", "map-trifold": "map", poland: "flag", ruler: "map", "calendar-dots": "calendar", bell: "bell", sun: "sun", binoculars: "tower", "trend-up": "plan" };
-  // ikona jednoznaczna wygrywa z treścią (kościół zostaje kościołem), ogólna ustępuje
-  const WEAK = new Set(["users-three", "users", "map-pin", "stamp", "flag", "clock-counter-clockwise", "clock", "calendar-dots", "sparkle", "star", "shield", "map-trifold", "poland", "book-open", "storefront", "house", "buildings", "bank", "palette", "drop", "waves", "factory", "shovel", "bread", "scroll", "crown"]);
-  // te słowa w tytule wygrywają nawet z jednoznaczną ikoną
-  const FIRST = [[/ławeczk|pomnik(?!ow)|rzeźb|popiersie/, "statue"], [/synagog|kirkut|żydows/, "synagogue"], [/cmentarz|mogi[łl]/, "cross"], [/plebiscyt|referendum/, "scroll"], [/kopalni|sztoln/, "mine"]];
-  // rysunki, które można odbić w poziomie bez szkody dla treści
-  const FLIP = new Set(["church", "castle", "factory", "tree", "people", "train", "water", "fish", "house", "mountain", "bird", "horse", "animal", "mine", "hammer", "bike", "town", "cross", "plane", "bridge", "car", "fireman", "statue", "tower", "wind", "vest", "bread", "palette", "plant"]);
-  function scene(f, icon) {
-    const own = ICON[icon], t = String(f?.t || "").toLocaleLowerCase("pl-PL");
-    for (const [re, s] of FIRST) if (re.test(t)) return s;
-    if (own && !WEAK.has(icon)) return own;
-    for (const [re, s] of TEXT) if (re.test(t)) return s;
-    return own || "spark";
+  // Topic evidence: word starts prevent accidents such as Kwatera Koniewa -> horse,
+  // Kapelan -> band, Świętego Ducha -> ghost or Skarpetkowo -> fish.
+  const norm = s=>String(s||"").toLocaleLowerCase("pl-PL").normalize("NFD").replace(/\p{M}/gu,"").replace(/ł/g,"l");
+  const TOPICS = [
+    ["floorball",/\bunihokej|\bfloorball/], ["hockey",/\bhokej|\bkrazek hokej|\bkra[żz]k(?:iem|a|u) na lodzie/],
+    ["baseball",/\bbaseball|\bpalant\b|\bsoftball/],
+    ["basketball",/\bkoszykowk|\bkoszykar/], ["volleyball",/\bsiatkowk|\bsiatkar/],
+    ["ski",/\bnarciar|\bskocz[nk]|\bstok narciarski|\bnarty\b/], ["skate",/\blyzw|\blodowisk|\barena lodowa/],
+    ["tennis",/\btenis|\bkort tenis/], ["boxing",/\bboks|\bpiesciar/],
+    ["swim",/\bplywak|\bplywac|\bbasen|\bplywaln|\baquapark/],
+    ["ball",/\bpilk(?:a|i|e|ar|ars|arz) (?:nozn|kopan)|\bfutbol|\bpilkar/],
+    ["trolley",/\btrolejbus/], ["tram",/\btramwaj/], ["bus",/\bautobus|\bautokar/],
+    ["train",/\bkolej(?:ka|ki|owa|owy|owej|owych|a|e|\b)|\bpociag|\bparowoz|\blokomotyw|\btorowisk|\bdworzec kolej/],
+    ["plane",/\blotnisk|\bsamolot|\blotnik|\bsmiglow|\bszybowc/], ["bike",/\brower|\bkolar/],
+    ["bridge",/\bmost(?:u|y|em|\b)|\bwiadukt/], ["car",/\bsamochod|\bautostrad|\bmotoryzac/],
+    ["grave",/\bcmentar|\bkirkut|\bnekropol|\bmogil|\bnagrob|\bgrob(?:owiec|ow|u|em|\b)/],
+    ["synagogue",/\bsynagog/], ["church",/\bkosciol|\bkosciol|\bkaplic|\bklasztor|\bparafi|\bsanktuar|\bcerkiew|\bcerkwi/],
+    ["bell",/\bdzwon/], ["palace",/\bpalac|\bdwor(?:ek|ku|u|ow|\b)|\brezydencj/],
+    ["castle",/\bzamek|\bzamk(?:u|iem|ow)|\bwarown|\bgrodzisk|\bgrod\b|\bbaszt/],
+    ["town",/\bratusz|\bkamienic|\brynek miejski/], ["house",/\bchat(?:a|y|e|\b)|\bdom(?:ek|y|u|\b)|\bwill(?:a|i|e)/],
+    ["tree",/\bpomnik(?:ow|i|\b) przyrody|\bdrzew|\bdab\b|\bdeby|\bdeb(?:owy|ow)|\blipa|\blipy|\bpuszcz|\blas(?:y|ow|em|\b)|\bbuczyn/],
+    ["rock",/\bglaz|\bskala|\bskaly|\bskalne|\bmaczuga|\bjaskini|\bgrota/],
+    ["mountain",/\bgor(?:a|y|sk|ach)|\bszczyt|\bwzgorz|\bbeskid/], ["water",/\bjezior|\brzek(?:a|i|e|\b)|\bzalew|\bwodospad|\bstaw(?:y|u|ow|\b)|\bkanal wod/],
+    ["fish",/\bryb(?:a|y|ak|actw|olow)|\bkarp(?:ia|ie|\b)|\bpstrag/], ["horse",/\bkon(?:ie|ia|ik|mi)?\b|\bstadnin|\bjezdziec|\bjezdziectw/],
+    ["bird",/\bptak|\bbocian|\bzuraw|\borel|\borzel/], ["animal",/\bzwierzat|\bzwierzeta|\bzubr|\bniedzwiedz|\bhodowla zwierzat/],
+    ["plant",/\bkwiat|\bstorczy|\broz(?:a|e)\b|\btorfowisk|\bcebula|\broslin/],
+    ["statue",/\bpomnik(?:i|u|ow|\b)|\brzezb|\bpopiers|\blaweczk/],
+    ["windmill",/\bwiatrak|\bmlyn wiatrow/], ["mill",/\bmlyn/], ["fountain",/\bfontann/],
+    ["mine",/\bkopalni|\bsztolni|\bwydobyci|\bgornictw|\bwegiel|\bodkrywk/], ["factory",/\bfabryk|\bhut(?:a|y|e|\b)|\bcukrowni|\bcegielni|\btkalni|\bprzedzalni|\bzaklad przem/],
+    ["hammer",/\bkuzni|\bkowal|\brzemiosl/], ["beer",/\bbrowar|\bpiw(?:o|a|em)/], ["food",/\bzupa|\bknedl|\bpotraw|\bkapust|\bser(?:y|ow|em|\b)/], ["bread",/\bchleb|\bobwarzan|\bpiekarn/],
+    ["fireman",/\bstraz pozar|\bstrazak|\bosp\b/], ["fire",/\bpozar|\bsplon/],
+    ["health",/\bszpital|\bchorob|\bzaraz|\bepidemi|\blecznic/],
+    ["music",/\bmuzyk|\bkoncert|\borkiestr|\bkapela\b|\bzespol muzy|\bzespol rock|\bzespol dzem|\bkompozytor|\bch[oó]r|\bfortepian|\borgan(?:y|ow)\b|\bpiosenk/],
+    ["film",/\bfilm|\bserial|\bkin(?:o|a|em)|\baktor/], ["palette",/\bmalar|\bpolichrom|\bmural|\bgaleri(?:a|i|e) sztuk|\bobrazy/],
+    ["school",/\bszkol|\buniwersyt|\bakademi|\bucze[nń]/], ["book",/\bpisarz|\bpoet|\bksiazk|\bpowiesc|\bwiersz|\bbibliotek|\bgazet|\bkronik/],
+    ["shield",/\bherb|\bgodlo|\bpieczec/], ["scroll",/\bprawa miejsk|\bloka(?:cj|cyjn)|\bwzmiank|\bprzywilej|\bdokument|\bakt erekcyj/],
+    ["mail",/\bpoczt|\btelegraf/], ["bolt",/\belektrowni|\belektryfik|\bneon/],
+    ["planet",/\bastronom|\bplanetarium|\bkosmonaut|\bmeteoryt/], ["magic",/\blegend|\bpodanie\b|\bupior|\bczarown/],
+    ["crown",/\bkrol(?:owa|em|owie|\b)|\bcesarz/], ["people",/\burodzil|\burodzila|\bmieszkal|\bpochodzil/]
+  ];
+  function bestIn(str) {
+    let best=null;
+    for(const [s,re] of TOPICS) {
+      const match=re.exec(str);
+      if(match && (!best || match.index<best.i)) best={s,i:match.index};
+    }
+    return best?.s || null;
   }
+  function scene(f, icon) {
+    const title=norm(f?.t), body=norm(f?.o);
+    // Sports and transport often use legacy soccer/train icons. Explicit discipline wins.
+    const distinct = new Set(["floorball","hockey","baseball","basketball","volleyball","ski","skate","tennis","boxing","swim","ball","trolley","tram","bus","train","plane","bike","bridge","car"]);
+    const titleTopic=bestIn(title), bodyTopic=bestIn(body);
+    if(/^(?:zona|maz|ojciec|matka|syn|corka|brat|siostra)\b/.test(title)) return "neutral";
+    if(/\bherb|\bgodlo|\bpieczec/.test(title)) return "shield";
+    if(titleTopic && distinct.has(titleTopic)) return titleTopic;
+    if((!titleTopic || ["people","scroll","crown"].includes(titleTopic)) && distinct.has(bodyTopic)) return bodyTopic;
+    // A named discipline in body is safer than a generic sporting icon.
+    if(["soccer-ball","trophy","barbell","sport"].includes(f?.ic) || f?.kat==="sport") {
+      const found=TOPICS.find(([s,re])=>distinct.has(s)&&/^(floorball|hockey|baseball|basketball|volleyball|ski|skate|tennis|boxing|swim|ball|bike)$/.test(s)&&re.test(title+" "+body));
+      return found ? found[0] : "neutral";
+    }
+    if(titleTopic) return titleTopic;
+    if(bodyTopic) return bodyTopic;
+    return "neutral";
+  }
+
   const hash = s => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
   function html(f, icon, cls = "") {
-    const s = scene(f, icon), [hues, body] = SCENE[s], h = hash(f?.t), hue = hues[h % hues.length] + (h >>> 5) % 5 * 8 - 16, flip = FLIP.has(s) && (h >>> 3) % 2;
-    return `<span class="fact-art ${cls}" data-art="${s}" style="--ah:${hue};--ad:-${(h % 40) / 10}s" aria-hidden="true"><svg viewBox="0 0 72 72" focusable="false"${flip ? ' class="flip"' : ""}>${body}</svg></span>`;
+    const s=scene(f,icon), [hues,body]=SCENE[s], h=hash(f?.t), hue=hues[0];
+    const background=`hsl(${hue} 24% 91%)`, paper=`hsl(${hue} 30% 96%)`;
+    const clsSafe=String(cls).replace(/[^a-zA-Z0-9_ -]/g,"");
+    // Restrained print-style backdrop, consistent outer palette, no random bright gradients.
+    const art=body.replace(/#[0-9a-f]{6}(?![0-9a-f])/gi,hex=>{
+      if(["#ffffff","#fffaf0","#fff8e8"].includes(hex.toLowerCase())) return "#faf6ed";
+      const rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16)), mean=rgb.reduce((a,b)=>a+b)/3;
+      return "#"+rgb.map(v=>Math.round(v*.78+mean*.16+10).toString(16).padStart(2,"0")).join("");
+    });
+    return `<span class="fact-art ${clsSafe}" data-art="${s}" style="--ah:${hue};--ad:-${(h%40)/10}s;background:${background}" aria-hidden="true"><svg viewBox="0 0 72 72" focusable="false"><rect width="72" height="72" rx="8" fill="${paper}"/><path d="M5 5h62v62H5z" fill="none" stroke="#264457" stroke-opacity=".13" stroke-width=".6"/><g transform="translate(5 4) scale(.86)">${art}</g></svg></span>`;
   }
   let io = null;
   function watch(el) {

@@ -96,19 +96,19 @@
     "kat": "historia"
    },
    {
-    "ic": "soccer-ball",
+    "ic": "trophy",
     "t": "Hokejowe miasto",
     "o": "GKS Tychy wielokrotnie zdobywał mistrzostwo Polski w hokeju na lodzie.",
     "src": "https://pl.wikipedia.org/wiki/GKS_Tychy_(hokej_na_lodzie)",
     "img": {
-     "f": "Gkstychy.png",
-     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Gkstychy.png/960px-Gkstychy.png",
-     "u": "https://commons.wikimedia.org/wiki/File:Gkstychy.png",
-     "a": "хоккейный клуб ГКС",
-     "l": "Public domain",
-     "r": 0.79,
-     "c": "GKS Tychy",
-     "w": 1
+     "f": "Mistrzostwa Polski 2018-19 Ostatni Mecz Finałowy Cracovia - GKS Tychy (1-2) 3.jpg",
+     "t": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Mistrzostwa_Polski_2018-19_Ostatni_Mecz_Fina%C5%82owy_Cracovia_-_GKS_Tychy_%281-2%29_3.jpg/960px-Mistrzostwa_Polski_2018-19_Ostatni_Mecz_Fina%C5%82owy_Cracovia_-_GKS_Tychy_%281-2%29_3.jpg",
+     "u": "https://commons.wikimedia.org/wiki/File:Mistrzostwa_Polski_2018-19_Ostatni_Mecz_Fina%C5%82owy_Cracovia_-_GKS_Tychy_%281-2%29_3.jpg",
+     "a": "Tomasz Gonsior",
+     "l": "CC BY-SA 4.0",
+     "r": 1.5,
+     "c": "GKS Tychy i Cracovia podczas finału mistrzostw Polski 13 kwietnia 2019 r.",
+     "ok": true
     },
     "kat": "sport"
    },
