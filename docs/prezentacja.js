@@ -153,20 +153,21 @@ html[data-atlas-portal] body.pz-open #atlasChrome,body.pz-open .plots-podklad-zn
 .pz-card .pz-src{overflow-wrap:anywhere;max-width:100%}
 .pz-t,.pz-tx,.pz-row span{overflow-wrap:anywhere}.pz-k{min-width:0}.pz-kl{min-width:0}
 .pz-top .pz-gn{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.pz-crest{pointer-events:none;display:inline-flex!important;align-items:center;justify-content:center;filter:grayscale(1);opacity:.56;transition:opacity .55s}
+.pz-crest{pointer-events:none;display:inline-flex!important;align-items:center;justify-content:center;filter:none;opacity:1;transition:opacity .55s,filter .65s}
+.pz-crest.muted{filter:grayscale(1);opacity:.50}
 .pz-crest .municipality-crest{position:relative;min-width:0;min-height:0;width:28px;height:34px;overflow:visible}
-.pz-crest .municipality-crest a{pointer-events:none}.pz-crest .municipality-crest img{width:28px;height:34px;object-fit:contain}
-.pz-crest .municipality-crest>svg{width:18px;height:21px}
+.pz-crest .municipality-crest a{pointer-events:none;position:absolute;inset:0;display:grid;place-items:center}.pz-crest .municipality-crest small{display:none}.pz-crest .municipality-crest img{width:28px;height:34px;object-fit:contain}
+.pz-crest .municipality-crest>svg{width:28px;height:28px;display:block}
 .pz-crest.me{opacity:1;filter:none;z-index:2}
-.pz-crest.me .municipality-crest{width:42px;height:49px;filter:drop-shadow(0 0 7px #fff)}
-.pz-crest.me .municipality-crest img{width:42px;height:49px}
-.pz-crest.me .municipality-crest::after{content:"";position:absolute;inset:-5px;border:2px solid #1c7ed6;border-radius:20px;animation:pzCrest 2s ease-out infinite}
+.pz-crest.me.focused .municipality-crest{width:42px;height:49px;filter:drop-shadow(0 0 7px #fff)}
+.pz-crest.me.focused .municipality-crest img{width:42px;height:49px}.pz-crest.me.focused .municipality-crest>svg{width:42px;height:42px}
+.pz-crest.me.focused .municipality-crest::after{content:"";position:absolute;inset:-5px;border:2px solid #1c7ed6;border-radius:20px;animation:pzCrest 2s ease-out infinite}
 @keyframes pzCrest{0%{opacity:.9;transform:scale(.88)}75%,100%{opacity:0;transform:scale(1.3)}}
 .pz-crest.fade{opacity:0}
 @media(min-width:900px){.pz-card{max-height:calc(100dvh - 110px)}}
 @media(max-height:500px) and (max-width:899px){.pz-card{max-height:50dvh;padding-top:8px}.pz-card .pz-foot{gap:5px}.pz-card .pz-ctl button{min-width:36px;min-height:36px}.pz-big b{font-size:30px}}
-@media(prefers-reduced-motion:reduce){.pz-crest.me .municipality-crest::after{animation:none}.pz-card,.pz-crest{transition:none}}
-body.no-anim .pz-crest.me .municipality-crest::after{animation:none}
+@media(prefers-reduced-motion:reduce){.pz-crest.me.focused .municipality-crest::after{animation:none}.pz-card,.pz-crest{transition:none}}
+body.no-anim .pz-crest.me.focused .municipality-crest::after{animation:none}
 `;
   document.head.append(css);
 
@@ -387,10 +388,10 @@ body.no-anim .pz-crest.me .municipality-crest::after{animation:none}
   async function go(i, dir = 1, sub = null) {
     if (i < 0) i = 0; if (i >= scenes.length) return;
     // Nawigacja może pominąć pierwszy przelot; kafle demograficzne i infrastrukturalne muszą wtedy i tak zobaczyć całą gminę.
-    if (scenes[cur]===S.gmina && i!==cur && t<off+3400) map.jumpTo(camFor(gBounds()));
+    if (scenes[cur]===S.gmina && i!==cur && t<off+CREST_ZOOM+CREST_FLY) map.jumpTo(camFor(gBounds()));
     const my = ++token; clear("scene"); steps = []; subs = []; t = 0; ended = false; clearInterval(endTimer); cur = i; barFill(); strzalki();
     const s = scenes[i]; off = calm || sub != null ? 0 : INTRO; dur = 0; setDur(s.dur);
-    if (s !== S.gmina) { lineFull(); mask(.86); }
+    if (s !== S.gmina) { lineFull(); mask(.86); paint("pz-line","line-opacity",1);paint("pz-line-halo","line-opacity",.85); }
     paint("pz-veil", "fill-opacity", .38); paint("pz-line-glow", "line-opacity", .22);
     const nb = s === S.skrot ? 1 : 0; paint("pz-nb", "line-opacity", .7 * nb); paint("pz-nb-t", "text-opacity", nb); paint("pz-place", "text-opacity", nb);
     SCENE_RASTERS.forEach(id => paint("pz-z-" + id, "raster-opacity", 0));
@@ -447,6 +448,14 @@ body.no-anim .pz-crest.me .municipality-crest::after{animation:none}
     }
     return result;
   }
+  const CREST_FOCUS=3400, CREST_ZOOM=5100, CREST_FLY=2600;
+  // MunicipalityCrests usuwa tymczasowy SVG dopiero po poprawnym wczytaniu herbu.
+  // Dzięki temu brak wpisu lub błąd zdjęcia pozostawia prawdziwą maskotkę Atlasu.
+  function crestHtml(row, render){
+    const ball='<svg viewBox="0 0 100 100" role="img" aria-label="Polandball – zastępczy symbol"><image href="mapapolski/kulka.svg" width="100" height="100"/></svg>';
+    const html=render?.({k:row.id,n:row.n});
+    return html ? html.replace(/<svg\b[\s\S]*?<\/svg>/i,ball) : '<span class="municipality-crest">'+ball+'</span>';
+  }
   function localCard(g, area) {
     return { kicker:"Gmina · z bliska", title:G.n,big:g.ludnosc||null,unit:g.ludnosc?pl(g.ludnosc,"mieszkaniec","mieszkańców","mieszkańców")+(g.ludnosc_rok?" · "+g.ludnosc_rok:""):"",
       text:`${esc(G.mnpp ? "Miasto na prawach powiatu" : g.typ ? g.typ.charAt(0).toUpperCase()+g.typ.slice(1) : "Gmina")}${G.pow?` w powiecie <b>${esc(G.powMsc)}</b>`:""}${G.woj?`, województwo <b>${esc(G.woj)}</b>`:""}.` +
@@ -454,36 +463,50 @@ body.no-anim .pz-crest.me .municipality-crest::after{animation:none}
       chips:[area&&{t:nf(area,2)+" km²"},area&&g.ludnosc&&{t:nf(g.ludnosc/area)+" os./km²"},g.lesistosc_proc!=null&&{t:"lasy "+nf(g.lesistosc_proc,1)+"%"}].filter(Boolean),
       src:"GUS (Bank Danych Lokalnych), GUGiK (PRG, urzędowe nazwy miejscowości PRNG)" };
   }
-  S.gmina = { key:"gmina",label:"Gmina",icon:"map-trifold",color:BLUE,dur:11500,async prep(){return true;}, async play(){
+  S.gmina = { key:"gmina",label:"Gmina",icon:"map-trifold",color:BLUE,dur:13500,async prep(){return true;}, async play(){
     const rows=contextRows(G), g=G.g, area=g.powierzchnia, region=bboxOf(rows.flatMap(r=>r.polys.flatMap(p=>p[0])));
     const rCam=()=>camFor(bnds(region),{pitch:0,dz:-.15}), markers=[];
-    const cr=(row)=>{const el=document.createElement("div");el.className="pz-crest"+(row.me?" me":"");el.innerHTML=window.MunicipalityCrests?.render({k:row.id,n:row.n})||"";
+    const cr=(row)=>{const el=document.createElement("div");el.className="pz-crest"+(row.me?" me":"");el.innerHTML=crestHtml(row,window.MunicipalityCrests?.render);
       const m=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat(row.c).addTo(map);
       markers.push(m);owned.scene.markers.push(m);};
     addSrc("pz-region",{type:"geojson",data:fc(rows.map(r=>({type:"Feature",properties:{me:r.me},geometry:{type:"MultiPolygon",coordinates:r.polys}})))});
-    addLyr({id:"pz-region-f",type:"fill",source:"pz-region",paint:{"fill-color":["match",["get","me"],1,"#d4ebf9","#e0e3e7"],"fill-opacity":0,"fill-opacity-transition":{duration:calm?0:600}}},"pz-line-glow");
-    addLyr({id:"pz-region-l",type:"line",source:"pz-region",paint:{"line-color":["match",["get","me"],1,BLUE,"#a3abb4"],"line-width":["match",["get","me"],1,3,1],"line-opacity":0,"line-opacity-transition":{duration:calm?0:600}}},"pz-line-glow");
+    addLyr({id:"pz-region-f",type:"fill",source:"pz-region",paint:{"fill-color":"#d4ebf9","fill-opacity":0,"fill-opacity-transition":{duration:calm?0:600}}},"pz-line-glow");
+    addLyr({id:"pz-region-l",type:"line",source:"pz-region",paint:{"line-color":"#719eb9","line-width":1.5,"line-opacity":0,"line-opacity-transition":{duration:calm?0:600}}},"pz-line-glow");
     map.jumpTo({...rCam(),zoom:Math.max(2,rCam().zoom-0.8)});
     subAt(0,()=>{
-      mask(.97);paint("pz-veil","fill-opacity",.98);paint("pz-line-glow","line-opacity",.42);
+      mask(.97);paint("pz-veil","fill-opacity",.98);paint("pz-line-glow","line-opacity",0);paint("pz-line","line-opacity",0);paint("pz-line-halo","line-opacity",0);
       paint("pz-nb","line-opacity",0);paint("pz-nb-t","text-opacity",0);paint("pz-place","text-opacity",0);
       paint("pz-region-f","fill-opacity",1);paint("pz-region-l","line-opacity",1);
-      card({kicker:"Gmina · położenie",title:G.n,big:null,text:esc(G.region||g.typ||"Gmina")+" · na tle sąsiadów",chips:[],src:"Granice: GUGiK (PRG); herby z katalogu Polskiego Atlasu"});
+      card({kicker:"Gmina · położenie",title:G.n,big:null,text:esc(G.region||g.typ||"Gmina")+" · na tle sąsiadów",chips:[],src:"Granice: GUGiK (PRG); herby z katalogu Polskiego Atlasu. Polandball oznacza brak dostępnego herbu."});
       fly(rCam(),calm?0:1000);
       // Po dojściu kamery wyświetlamy herby, tylko te, które mieszczą się bez kolizji.
-      const show=()=>{if(!map.getLayer("pz-region-f")||t>off+3400)return;crestPoints(rows,c=>map.project(c),stacked()?38:44).forEach(cr);};
+      const show=()=>{if(!map.getLayer("pz-region-f")||t>=off+CREST_ZOOM)return;crestPoints(rows,c=>map.project(c),stacked()?38:44).forEach(cr);};
       if(calm)show();else at(1200,show);
     });
-    subAt(3400,()=>{
-      markers.forEach(m=>m.getElement().classList.add("fade"));
+    subAt(CREST_FOCUS,()=>{
+      for(const m of markers){const el=m.getElement();el.classList.add(el.classList.contains("me")?"focused":"muted");}
+      paint("pz-region-f","fill-color",["match",["get","me"],1,"#d4ebf9","#e0e3e7"]);
+      paint("pz-region-l","line-color",["match",["get","me"],1,BLUE,"#a3abb4"]);
+      paint("pz-region-l","line-width",["match",["get","me"],1,3,1]);
+      paint("pz-line","line-opacity",1);paint("pz-line-halo","line-opacity",.85);paint("pz-line-glow","line-opacity",.42);
+    });
+    subAt(CREST_ZOOM,()=>{
+      // Sąsiedzi znikają w trakcie lotu, wybrany herb zostaje do końca zbliżenia.
+      markers.forEach(m=>{if(!m.getElement().classList.contains("me"))m.getElement().classList.add("fade");});
       paint("pz-region-f","fill-opacity",0);paint("pz-region-l","line-opacity",0);
       mask(.86);paint("pz-veil","fill-opacity",.18);paint("pz-line-glow","line-opacity",.22);
-      paint("pz-nb","line-opacity",.7);paint("pz-nb-t","text-opacity",1);paint("pz-place","text-opacity",1);
-      card(localCard(g,area));fly(camFor(gBounds(),{pitch:0,bearing:0,dz:-.18}),calm?0:2600);
+      paint("pz-nb","line-opacity",.7);
+      card(localCard(g,area));fly(camFor(gBounds(),{pitch:0,bearing:0,dz:-.18}),calm?0:CREST_FLY);
+      const finish=()=>{
+        // Nie pozostawiamy ukrytych markerów nad etykietami miejscowości.
+        for(const m of markers.splice(0)){m.remove();const i=owned.scene.markers.indexOf(m);if(i>=0)owned.scene.markers.splice(i,1);}
+        paint("pz-nb-t","text-opacity",1);paint("pz-place","text-opacity",1);
+      };
+      if(calm)finish();else at(CREST_ZOOM+CREST_FLY,finish);
       paint("pz-line","line-gradient",["step",["line-progress"],BLUE,.0001,"rgba(28,126,214,0)"]);
       tween(2200,p=>{if(p>=1)lineFull();else paint("pz-line","line-gradient",["step",["line-progress"],BLUE,Math.max(.0001,p),"rgba(28,126,214,0)"]);});
     });
-    subDur(11500);
+    subDur(13500);
   }};
 
   /* Zmiany 2015–2025 (data/zmiany): mieszkańcy zawsze, do tego trzy wskaźniki, w których gmina najbardziej odstaje od innych. */
@@ -1388,54 +1411,7 @@ body.no-anim .pz-crest.me .municipality-crest::after{animation:none}
   } };
 
   // kolejność: struktura, potem drogi i kolej, zaraz po nich inwestycje (prośba użytkownika); zagrożenia na końcu
-  // Mapa archiwalna: tylko lokalny rok arkusza z indeksu i faktycznie dostępny kafel.
-  const archiveTile=(c,z=13)=>{const n=2**z;return [Math.floor((c[0]+180)/360*n),Math.floor((1-Math.asinh(Math.tan(c[1]*Math.PI/180))/Math.PI)/2*n)];};
-  function archivalCandidates(coverage,c,cfg){
-    const [x,y]=archiveTile(c);
-    return Object.entries(coverage||{}).flatMap(([key,rows])=>{
-      const hit=rows?.[y]?.find(q=>q[0]<=x&&x<=q[1]&&Number.isInteger(q[2])&&q[2]>=1500&&q[2]<=new Date().getFullYear());
-      const base=String(cfg.STARE_INNE?.[key]||cfg.STARE_URL||"").replace(/\/$/,"");
-      return hit&&base&&/^[a-z0-9_]+$/.test(key)?[{key,year:hit[2],base,x,y}]:[];
-    }).sort((a,b)=>a.year-b.year||a.key.localeCompare(b.key));
-  }
-  S.archiwum={key:"archiwum",label:"Dawne mapy",sub:"Ten sam fragment gminy w czasie",icon:"scroll",color:"#92573d",dur:14000,async prep(){
-    if(!window.pmtiles?.PMTiles)return false;
-    const c=G.center.slice(),coverage=await cached("data/opowiesci/stare_zasieg.json"), list=archivalCandidates(coverage,c,window.PLOTS_CONFIG||{});
-    const byYear=new Map();
-    for(const q of list){if(!byYear.has(q.year))byYear.set(q.year,[]);byYear.get(q.year).push(q);}
-    const distinct=[...byYear.values()], ordered=distinct.length<=4?distinct:[distinct[0],distinct[1],distinct.at(-2),distinct.at(-1)];
-    const checks=await Promise.all(ordered.map(async group=>{
-      const found=await Promise.all(group.slice(0,2).map(async q=>{
-        try{
-          const ok=await Promise.race([new window.pmtiles.PMTiles(q.base+"/p/"+q.key+".pmtiles").getZxy(13,q.x,q.y).then(tile=>!!tile?.data?.byteLength).catch(()=>false),sleep(3200).then(()=>false)]);
-          return ok?q:null;
-        }catch{return null;}
-      }));
-      return found.find(Boolean)||null;
-    }));
-    const good=checks.filter(Boolean);
-    return good.length?{c,frames:good.length===1?good:[good[0],good.at(-1)]}:false;
-  },async play({c,frames:maps}){
-    try{maplibregl.addProtocol("pmtiles",new window.pmtiles.Protocol().tile);}catch{/* zarejestrowano wcześniej */}
-    mask(.18);paint("pz-veil","fill-opacity",0);paint("pz-line-glow","line-opacity",.12);
-    // Brakujący kafel historyczny nie może odsłonić współczesnej mapy.
-    addLyr({id:"pz-archive-paper",type:"background",paint:{"background-color":"#e9e6df"}},"pz-mask");
-    maps.forEach((q,i)=>{
-      const id="pz-archive-"+i;
-      addSrc(id,{type:"raster",tiles:["pmtiles://"+q.base+"/p/"+q.key+".pmtiles/{z}/{x}/{y}"],tileSize:256,maxzoom:13,attribution:"Archiwum Map Zachodniej Polski"});
-      addLyr({id,type:"raster",source:id,paint:{"raster-opacity":0,"raster-opacity-transition":{duration:calm?0:750},"raster-fade-duration":0}},"pz-mask");
-    });
-    const cam={center:c,zoom:13,padding:pad(),pitch:0,bearing:0};
-    fly(cam,calm?0:1200);
-    maps.forEach((q,i)=>subAt(i*5900,()=>{
-      maps.forEach((_,j)=>paint("pz-archive-"+j,"raster-opacity",j===i?1:0));
-      const origin=window.PLOTS_PODKLAD_ZNAK?.resolve(q.key,{year:q.year},c)?.source;
-      card({kicker:"Dawne mapy · arkusz",title:"Fragment gminy na starej mapie",big:String(q.year),unit:origin||"wydanie archiwalne",text:"Rok według lokalnego indeksu map. Pokazujemy dostępny fragment w okolicy środka gminy, nie całe jej historyczne terytorium. Jasne puste obszary oznaczają brak obrazu.",chips:[],src:"Archiwum Map Zachodniej Polski; granice: GUGiK (PRG, współczesne)",baseSrc:""});
-    }));
-    subDur(maps.length*5900);
-  }};
-
-  const ORDER = [S.gmina, S.wyroznia, S.zdjecia, S.fakty, S.skrot, S.ludzie, S.pokolenia, S.dojazdy, S.struktura, S.drogi, S.tram, S.inwest, S.uslugi, S.przyroda, S.historia, S.archiwum, S.energia, S.oze, S.ciekawe, S.enklawy, S.zagrozenia, S.final];
+  const ORDER = [S.gmina, S.wyroznia, S.zdjecia, S.fakty, S.skrot, S.ludzie, S.pokolenia, S.dojazdy, S.struktura, S.drogi, S.tram, S.inwest, S.uslugi, S.przyroda, S.historia, S.energia, S.oze, S.ciekawe, S.enklawy, S.zagrozenia, S.final];
 
   /* ---------- otwieranie: wczytanie wszystkiego przed startem ---------- */
   /* Rozdział bez danych znika z paska (przy liczeniu w tle); bieżący zostaje na swoim miejscu. */
@@ -1516,7 +1492,7 @@ body.no-anim .pz-crest.me .municipality-crest::after{animation:none}
     // Start bez ekranu wczytywania: pierwszy rozdział rusza od razu, dane kolejnych liczą się w tle (po 4 naraz, w kolejności rozdziałów).
     // Rozdziały liczone z kafli (NEEDS) czekają, aż kamera dojdzie do widoku całej gminy i kafle się wczytają; rastry zagrożeń
     // wczytują się w tle (rozdział Zagrożenia sam na nie czeka). Rozdział bez danych znika z paska.
-    const atFit = sleep(calm ? 4200 : 7200);
+    const atFit = sleep(CREST_ZOOM + (calm?0:CREST_FLY) + INTRO + 500);
     const ready = Object.fromEntries(["pz-spis", "pz-en", "pz-oze", "openmaptiles"].map(s => [s, atFit.then(() => idle(s, 6000, false))]));
     const NEEDS = { ludzie: ["pz-spis"], energia: ["pz-en"], oze: ["pz-en", "pz-oze"], drogi: ["openmaptiles"] };
     const prep1 = async s => { let d = false;

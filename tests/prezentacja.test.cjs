@@ -6,7 +6,7 @@ const src=fs.readFileSync(path.join(__dirname,'../docs/prezentacja.js'),'utf8');
 const read=(a,b)=>{let i=src.indexOf(a),j=src.indexOf(b,i);assert.ok(i>=0&&j>i,a);return src.slice(i,j);};
 const frameInsets=new Function(read('  const frameInsets =','  function pad()')+'\nreturn frameInsets;')();
 const {contextRows,crestPoints}=new Function(read('  function contextRows(','  function localCard(')+'\nreturn {contextRows,crestPoints};')();
-const {archiveTile,archivalCandidates}=new Function(read('  const archiveTile=','  S.archiwum=')+'\nreturn {archiveTile,archivalCandidates};')();
+const {crestHtml,CREST_FOCUS,CREST_ZOOM,CREST_FLY}=new Function(read('  const CREST_FOCUS=','  function localCard(')+'\nreturn {crestHtml,CREST_FOCUS,CREST_ZOOM,CREST_FLY};')();
 
 test('presentation controls and map fit short and tall mobile without negative map area',()=>{
  for(const h of [300,480,640,900]){
@@ -20,7 +20,6 @@ test('presentation controls and map fit short and tall mobile without negative m
  assert.match(src,/body\.pz-open #map\{inset:0!important/);
  assert.match(src,/class="pz-content">[\s\S]+class="pz-chips"><\/div><\/div>\s+<div class="pz-foot">/);
  assert.match(src,/map\.resize\(\);/);
- assert.match(src,/tileSize:256,maxzoom:13,attribution:"Archiwum Map Zachodniej Polski"/);
 });
 
 test('PRG geometry for actual Goczałkowice-Zdrój and neighbours, with selected crest preserved',()=>{
@@ -38,38 +37,41 @@ test('PRG geometry for actual Goczałkowice-Zdrój and neighbours, with selected
  const out=crestPoints(rows,()=>({x:10,y:10}),30);
  assert.equal(out.length,1);assert.equal(out[0].id,g.k);
  assert.match(src,/G\.nb = neighbours\(k\)/);
- assert.match(src,/subAt\(3400,/);
+ assert.match(src,/subAt\(CREST_FOCUS,/);
  assert.match(src,/paint\("pz-place","text-opacity",1\)/);
 });
 
-test('selected archival year based on exact indexed tile in Goczałkowice-Zdrój not series key or arbitrary date',()=>{
- const cov=require('../docs/data/opowiesci/stare_zasieg.json');
- const g=require('../docs/data/gminy.json').gminy.find(g=>g.k==='2410012'), c=[g.lon,g.lat];
- assert.deepEqual(archiveTile(c),[4527,2780]);
- const rows=archivalCandidates(cov,c,{STARE_URL:'https://test.invalid/'});
- assert.ok(rows.some(x=>x.key==='zmtb_1885'&&x.year===1883));
- assert.ok(rows.some(x=>x.year===1939));
- assert.ok(rows.every(x=>x.base==='https://test.invalid'));
- assert.deepEqual(archivalCandidates(cov,[1,1],{STARE_URL:'https://test.invalid'}),[]);
- assert.deepEqual(archivalCandidates(cov,c,{}),[]);
-});
 
-test('archive slide omits missing tiles and recovers alternate same-year edition',async()=>{
- const cov=require('../docs/data/opowiesci/stare_zasieg.json'), G={center:[18.9825,49.9372]};
- const only=read('  S.archiwum=','  const ORDER =');
- const S={}, sleep=()=>new Promise(()=>{});
- class PMTiles {constructor(url){this.url=url;}async getZxy(z,x,y){assert.deepEqual([z,x,y],[13,4527,2780]);return this.url.includes('zmtb_1940')?{data:new Uint8Array([1])}:undefined;}}
- const W={pmtiles:{PMTiles},PLOTS_CONFIG:{STARE_URL:'https://test.invalid'}};
- new Function('S','G','window','cached','sleep','archivalCandidates',only)(S,G,W,async()=>cov,sleep,archivalCandidates);
- const result=await S.archiwum.prep();
- assert.equal(result.frames.length,1);assert.equal(result.frames[0].year,1939);assert.equal(result.frames[0].key,'zmtb_1940');
- W.pmtiles.PMTiles=class {async getZxy(){return undefined;}};
- assert.equal(await S.archiwum.prep(),false);
+test('missing crest uses original Polandball, and real crest hydration retains its metadata',()=>{
+ const row={id:'2410012',n:'Goczałkowice-Zdrój'};
+ const html=crestHtml(row,g=>`<span class="municipality-crest" data-crest="${g.k}" data-name="${g.n}"><svg><use href="shield"/></svg></span>`);
+ assert.match(html,/data-crest="2410012"/);
+ assert.match(html,/mapapolski\/kulka\.svg/);assert.doesNotMatch(html,/shield/);
+ assert.equal((html.match(/<svg\b/g)||[]).length,1);
+ assert.match(crestHtml(row),/mapapolski\/kulka\.svg/);
+ const crests=fs.readFileSync(path.join(__dirname,'../docs/municipality-crests.js'),'utf8');
+ assert.match(crests,/img.onload=\(\)=>\{el.querySelector\('svg'\)\?\.remove\(\)/);
+ assert.match(crests,/img.onerror=\(\)=>\{a.remove\(\)/);
 });
-test('archival raster uses verified tile level and neutral background not contemporary fallback',()=>{
- const scene=read('  S.archiwum=','  const ORDER =');
- assert.match(scene,/maxzoom:13/);
- assert.match(scene,/pz-archive-paper.*type:"background"/);
- assert.ok(scene.indexOf('pz-archive-paper')<scene.indexOf('type:"raster"'));
- assert.match(scene,/Jasne puste obszary oznaczają brak obrazu/);
+test('intro shows all crests in color, then grays neighbours, then removes all after zoom',async()=>{
+ const S={},markers=[],owned={scene:{markers:[]}},steps=[],paints=[];
+ const G={n:'Gmina',region:'region',g:{},center:[19,50]};
+ const polys=[[[[19,50],[20,50],[19,51],[19,50]]]];const rows=[{id:'a',n:'A',me:1,c:[19,50],polys},{id:'b',n:'B',me:0,c:[20,50],polys}];
+ const makeEl=()=>({className:'',innerHTML:'',get classList(){const el=this;return {add(c){el.className+=' '+c},contains(c){return el.className.split(/ +/).includes(c)}}}});
+ class Marker{constructor({element}){this.el=element;markers.push(this)}setLngLat(){return this}addTo(){return this}getElement(){return this.el}remove(){this.removed=true}}
+ const env={S,G,BLUE:'#2288aa',contextRows:()=>rows,bboxOf:()=>[18,49,21,51],bnds:x=>x,camFor:()=>({zoom:8}),document:{createElement:makeEl},window:{},crestHtml,maplibregl:{Marker},owned,addSrc(){},addLyr(){},fc:x=>x,map:{jumpTo(){},getLayer:()=>true,project:()=>({x:0,y:0})},calm:false,subAt:(at,fn)=>steps.push({at,fn}),at:(at,fn)=>steps.push({at,fn}),subDur(){},mask(){},paint:(...args)=>paints.push(args),card(){},esc:x=>x,fly(){},crestPoints:r=>r,stacked:()=>true,t:0,off:0,gBounds:()=>[],localCard:()=>({}),tween:(ms,fn)=>fn(1),lineFull(){},CREST_FOCUS,CREST_ZOOM,CREST_FLY};
+ new Function(...Object.keys(env),read('  S.gmina =','  /* Zmiany 2015'))(...Object.values(env));
+ await S.gmina.play();
+ const run=when=>{const step=steps.find(s=>s.at===when);assert.ok(step,'Missing step '+when);step.fn()};
+ run(0);run(1200);
+ assert.equal(markers.length,2);assert.ok(markers.every(m=>!m.el.classList.contains('muted')));
+ run(CREST_FOCUS);assert.ok(markers[0].el.classList.contains('focused'));assert.ok(markers[1].el.classList.contains('muted'));
+ run(CREST_ZOOM);assert.ok(markers[1].el.classList.contains('fade'));assert.ok(!markers[0].removed&&!markers[0].el.classList.contains('fade'));
+ run(CREST_ZOOM+CREST_FLY);assert.ok(markers.every(m=>m.removed));assert.equal(owned.scene.markers.length,0);
+ assert.ok(paints.some(x=>x[0]==='pz-place'&&x[1]==='text-opacity'&&x[2]===1));
+});
+test('presentation has no archival slide and does not request archival coverage',()=>{
+ assert.doesNotMatch(src,/S\.archiwum|archivalCandidates|stare_zasieg\.json|pz-archive-paper/);
+ assert.match(src,/\.pz-crest\{[^}]*filter:none;opacity:1/);
+ assert.match(src,/\.pz-crest\.muted\{filter:grayscale\(1\)/);
 });
