@@ -18,3 +18,7 @@ test("kroki: rozdziały po kolei, krótkie teksty, punkty w Polsce, zdjęcia z a
 test("w opowieściach i warstwach piszemy lidar", () => { assert.ok(!/—/.test(src)); for (const f of fs.readdirSync(docs).filter(f => /^(opowiesci.*|extra-layers|cieniowanie)\.js$/.test(f))) assert.doesNotMatch(czytaj(f).replace(/laser: "lidar"/, ""), /\blaser(?!ow\w* wyci|em wyci)/i, f); });
 test("rosnące miasto: każda bryła ma okres i poprawny kształt", () => { const B = JSON.parse(czytaj("data/opowiesci/tychy_bryly.json")); assert.ok(B.length > 2000);
   for (const [okres, wys, ...xy] of B) { assert.ok(Number.isInteger(okres) && okres >= 1 && okres <= 9, "okres " + okres); assert.ok(wys > 0 && wys <= 80, "wysokość " + wys); assert.ok(xy.length >= 6 && xy.length % 2 === 0 && xy.every(Number.isInteger)); } });
+test("opowieść jest lekka: pokazuje się bez danych gmin, bo z nich nie korzysta; inne nadal na nie czekają", () => {
+  assert.ok(S.lekka); assert.match(src, /const \{ esc \} = ctx, /); assert.doesNotMatch(src, /ctx\.|\bfill:/);
+  assert.match(O, /if \(!lekka\(id\) && !await dane\(\)\) return;/); assert.match(O, /if \(!lekka\(id\)\) \{ if \(!Z\.geo && !await dane\(\)\) return;/); assert.match(O, /data: Z\.geo \|\| \{ type: "FeatureCollection", features: \[\] \}/);
+});

@@ -368,7 +368,7 @@ body.no-anim .op-r i u{transition:none}`;
   function layers(st) {
     const before = map.getStyle().layers.find(l => l.type === "symbol")?.id;
     if (st.kind !== "rec") {
-      if (!map.getSource("op-g")) map.addSource("op-g", { type: "geojson", data: Z.geo, promoteId: "k" });
+      if (!map.getSource("op-g")) map.addSource("op-g", { type: "geojson", data: Z.geo || { type: "FeatureCollection", features: [] }, promoteId: "k" });
       if (!map.getLayer("op-fill")) map.addLayer({ id: "op-fill", type: "fill", source: "op-g", paint: { "fill-color": ["coalesce", ["feature-state", "c"], "#e9ecef"], "fill-opacity": .92 } }, before);
       if (!map.getLayer("op-line")) map.addLayer({ id: "op-line", type: "line", source: "op-g", paint: { "line-color": "#fff", "line-width": ["interpolate", ["linear"], ["zoom"], 5, .15, 9, 1], "line-opacity": .7 } }, before);
       if (!map.getLayer("op-sel")) map.addLayer({ id: "op-sel", type: "line", source: "op-g", paint: { "line-color": "#1c1c1e", "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 2.5, 0] } }, before);
@@ -750,7 +750,10 @@ body.no-anim .op-r i u{transition:none}`;
   const PKEY = "plots.op", postepy = () => { try { return JSON.parse(localStorage.getItem(PKEY) || "{}"); } catch { return {}; } };
   function postep(id, n) { try { const p = postepy(); if ((p[id] || 0) < n || p._ !== id) { p[id] = Math.max(p[id] || 0, n); p._ = id; localStorage.setItem(PKEY, JSON.stringify(p)); } } catch { /* bez pamięci postępu */ } }
   function go(i) { if (!story) return; if (i >= story.steps.length) { const n = nastepna(story); n ? start(n.id) : close(); return; } idx = Math.max(0, i); wariant = blisko = null; render(); }
+  const lekka = id => !!STORIES.find(s => s.id === (ALIAS[id] || id))?.lekka;
+  async function dane() { try { await load(); return true; } catch { app.toast?.("Dane gmin są chwilowo niedostępne"); close(); return false; } }
   async function start(id, step = 0) {
+    if (!lekka(id)) { if (!Z.geo && !await dane()) return; if (!ui) return; } else if (!Z.geo) setTimeout(() => load().catch(() => {}), 4000);
     const st = STORIES.find(s => s.id === (ALIAS[id] || id)); if (!st) { close(); return; }
     story = st; idx = Math.min(step, st.steps.length - 1); wariant = blisko = null;
     unlayers(); layers(st); if (st.kind !== "rec" && !st.steps[idx].draw) flyTo(POLAND, 9);
@@ -887,7 +890,8 @@ body.no-anim .op-r i u{transition:none}`;
     schowajMenu(); window.PlotsState?.set({ tryb: "opowiesci" }, "opowiesci");
     document.body.classList.add("op-open"); window.PLOTS_PODKLAD_ZNAK?.enter(); window.UIHistory?.open("opowiesci", () => close(true));
     shell();
-    try { await load(); } catch { app.toast?.("Dane gmin są chwilowo niedostępne"); close(); return; }
+    /* Opowieść oznaczona „lekka” nie używa danych gmin (kilka MB), więc pokazuje się od razu, a dane dochodzą w tle. */
+    if (!lekka(id) && !await dane()) return;
     if (!ui) return;
     /* Obce warstwy (działki, przyroda, sieci, punkty usług…) chowa solo-mode.js; opowieść zawsze stoi na zwykłej mapie, nie na zdjęciu satelitarnym. */
     if (app.basemap() !== "map") { podklad = podklad || app.basemap(); await app.setBasemap("map", false); if (!ui) return; }

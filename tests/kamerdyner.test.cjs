@@ -29,7 +29,7 @@ test("przykłady z wprowadzenia są obsługiwane, a wersje i pliki offline spój
  const qs=[...intro.matchAll(/data-pytanie="([^"]+)"/g)].map(m=>m[1]);assert.ok(qs.length>=5);assert.ok(qs.every(q=>!["unknown","place"].includes(M.parse(q).kind)));
  for(const src of ["kamerdyner-model.js?v=3","kamerdyner.js?v=3","kamerdyner.css?v=3","mapapolski/asystent-parser.js"]){assert.ok(html.includes(src));assert.ok(sw.includes(src));}
  assert.ok(read("mapapolski/index.html").includes("wstep.js?v=5"));assert.ok(sw.includes("mapapolski/wstep.js?v=5"));
- assert.ok(read("opowiesci.js").includes("catalog: () => STORIES.map"));assert.ok(read("side-modules.js").includes("opowiesci.js?v=57"));
+ assert.ok(read("opowiesci.js").includes("catalog: () => STORIES.map"));assert.ok(read("side-modules.js").includes("opowiesci.js?v=58"));
 });
 test("kamerdyner: realny handler wyboru warstwy, schowanie i ponowne otwarcie bez zmiany warstw",async()=>{
  const fs=require("node:fs"),vm=require("node:vm");
