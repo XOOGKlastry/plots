@@ -68,7 +68,7 @@
     const n = v => +v.toFixed(2), a = n(x+dx), b = n(y+dy);
     const r = radosne ? 5.55 : 4.9, ry = radosne ? 7.25 : 6.8;
     const brew = powazne ? `<path d="M${n(x-7)} ${n(y-(i ? 16 : 14))} Q${x} ${n(y-18)} ${n(x+7)} ${n(y-(i ? 14 : 16))}" fill="none" stroke="#2B1D0E" stroke-width="2.1" stroke-linecap="round"/>` : "";
-    return `<ellipse cx="${x}" cy="${y}" rx="9.3" ry="12.1" fill="#fff" stroke="#2B1D0E" stroke-width="2.8"/><ellipse cx="${a}" cy="${b}" rx="${r}" ry="${ry}" fill="#1D140A"/><circle cx="${n(a-1.6)}" cy="${n(b-2.55)}" r="1.85" fill="#fff"/>${radosne ? `<circle cx="${n(a+2.35)}" cy="${n(b+2.5)}" r="1" fill="#fff"/>` : ""}${brew}`;
+    return `<ellipse cx="${x}" cy="${y}" rx="9.3" ry="12.1" fill="#fff" stroke="#2B1D0E" stroke-width="2.8"/><ellipse cx="${a}" cy="${b}" rx="${r}" ry="${ry}" fill="#1D140A"/><circle cx="${n(a-1.6)}" cy="${n(b-2.55)}" r="1.85" fill="#fff"/>${brew}`;
   }).join("");
   OCZY.neutral = otwarteOczy(0, .7);
   OCZY.curious = otwarteOczy(1.7, -.2);
@@ -82,7 +82,7 @@
 .op-czas svg{display:block;width:100%;height:auto;overflow:visible}
 .op-czas .year{font-family:"Barlow Semi Condensed",var(--ui,system-ui),sans-serif;font-weight:600}
 .op-czas[hidden],body:not(.op-open) .op-czas{display:none!important}
-.op-czas[data-ruch="1"][data-mrug="1"] .eyes{transform-box:fill-box;transform-origin:center;animation:op-czas-mrug 6s ease infinite}
+.op-czas:is([data-ruch="1"],[data-spokojnie="1"])[data-mrug="1"] .eyes{transform-box:fill-box;transform-origin:center;animation:op-czas-mrug 6s ease infinite}
 @keyframes op-czas-mrug{0%,91%,95%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
 @media(max-width:760px){.op-czas{left:max(12px,env(safe-area-inset-left,0px));top:calc(64px + env(safe-area-inset-top,0px));width:100px}body:has(.op-card[data-w="duza"]) .op-czas{left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));width:82px}}
 @media(max-width:360px){body:has(.op-card[data-w="duza"]) .op-czas{width:68px}}
@@ -447,9 +447,70 @@ body.no-anim .op-czas .eyes{animation:none!important}
     ["muzea\nDotknij i sprawdź", ["naukowiec", "W centrum nauki trzeba"]],
     ["wynalazki\nŚwiatło z ropy", ["naukowiec", "aptekarz Ignacy Łukasiewicz zapalił"]],
   ]);
+  // Kolejne ręcznie dobrane daty: klucz opowieści, tytuł, dosłowna kotwica w tekście.
+  // Zakres lub stulecie pozostają zakresami, a rok teraźniejszości wyznacza zegar.
+  const ROZDZIALY = new Map([
+    ["tychy\nPięć groszy za gonty",[1467,"W 1467 r. pisarz z Pszczyny","curious",""]],
+    ["tychy\nGroby pod boiskiem",["XIII w.","28 grobów z XIII w.","curious","lupa"]],
+    ["tychy\nPiwo na drodze",[1629,"warzył tu piwo już w 1629 r.","curious",""]],
+    ["tychy\nDrugi browar i pociąg",[1898,"Warzono je tu od 1898 r.","happy","kolejarz"]],
+    ["tychy\nPałac przy browarze",["Dziś","Tuż za browarem stoi pałac myśliwski","curious",""]],
+    ["tychy\nJezioro zrobione dla huty",[1703,"huty żelaza, którą założono w 1703 r.","curious",""]],
+    ["tychy\nAmazonka z Paprocan",[1802,"urodzony w Paprocanach w 1802 r.","curious",""]],
+    ["tychy\nKsiążęta i winda na obiad",[1861,"Zbudowano go w 1861 r.","curious","cylinder"]],
+    ["tychy\nChór z jednym fletem",[1910,"W listopadzie 1910 r. w domu Krzyżowskich na Glince powstał chór Harmonia","happy","muzyk"]],
+    ["tychy\nNoc w Paprocanach",[1919,"1919 r. w Paprocanach zaczęło się pierwsze powstanie śląskie","fear","",true]],
+    ["tychy\nBomba, która się odbiła",[1939,"We wrześniu 1939 r. na torach między Tychami a Kobiorem walczył","fear","",true]],
+    ["tychy\nNie nad węglem",[1950,"4 października 1950 r. rząd uchwalił","curious","kask-bialy"]],
+    ["tychy\nGoście na budowie",[1954,"W maju 1954 r. przyjechali architekci","happy","kask-bialy"]],
+    ["tychy\nHerb jak ściana",[1950,"W 1950 r. miasto dostało nowy herb","curious",""]],
+    ["tychy\nAleja z rur",[1954,"Dopiero w lipcu 1954 r. zastąpiła je jedna","curious","kask"]],
+    ["tychy\nDorosłe drzewa w prezencie",[1954,"w 1954 r. na dzisiejszy plac Baczyńskiego przewieziono lipy","happy",""]],
+    ["tychy\nStary Rynek jest nowy",["Dziś","w dzisiejszej fontannie bawią się trzy wydry z brązu","curious",""]],
+    ["tychy\nAnna, czyli pałace",["1951–1955","Osiedle A budowano w latach 1951 do 1955","curious","kask-bialy"]],
+    ["tychy\nOsiedle gra w filmach",[2024,"W 2024 r. osiedle A wygrało plebiscyt","happy",""]],
+    ["tychy\nTrafisz do domu po słoniu",["Dziś","Tabliczki są tam do dziś","curious",""]],
+    ["tychy\nLampa dla olbrzyma",[2009,"obecna w 2009 r.","sad","kask-gorniczy"]],
+    ["tychy\nBarbara i chłopcy z gęsią",[1957,"Na skwerze od 1957 r.","happy",""]],
+    ["tychy\nDomy schodkami",["Dziś","Na osiedlu L stoją domy ułożone schodkami","curious",""]],
+    ["tychy\nTrzy misie i gąska",[2018,"imiona dostały dopiero w 2018 r.","happy",""]],
+    ["tychy\nZegar między blokami",[2009,"Zbudował go w 2009 r.","curious","naukowiec"]],
+    ["tychy\nMozaika się przeprowadza",[1965,"Na ścianie Teatru Małego od 1965 r.","curious","malarz"]],
+    ["tychy\nŻyrafa bez żyrafy",[1975,"Odsłonięto go 5 maja 1975 r.","curious",""]],
+    ["tychy\nKrzyż wraca na miejsce",[1979,"23 kwietnia 1979 r. dźwig miał zabrać","happy",""]],
+    ["tychy\nOddech kopalni",[1960,"W 1960 r. kopalnia Boże Dary","curious","kask-gorniczy"]],
+    ["tychy\nTrzy misy w lesie",["Dziś","Dziś osadnik jest rekultywowany","curious",""]],
+    ["tychy\nRzeka zwana Dupiną",["Dziś","Rzeka przy stawach nazywa się dziś Mleczna","curious",""]],
+    ["tychy\nPapier znad Mlecznej",[1887,"Fabrykę celulozy w Czułowie uruchomiono w 1887 r.","curious",""]],
+    ["tychy\nZ fabryki na Everest",[1980,"17 lutego 1980 r. stanął z Leszkiem Cichym","happy","wedrowiec"]],
+    ["tychy\nPort bez morza",[2002,"W 2002 r. prezydent ogłosił je miastem portowym","happy","marynarz"]],
+    ["tychy\nSkazany na bluesa",["Dziś","Dziś stoi z brązu przy alei Niepodległości","curious","muzyk"]],
+    ["tychy\nMiasto na lodzie",[1969,"Sztuczny lód jest tu od 1969 r.","happy","kibic"]],
+    ["tychy\nKot, orkiestra i fortepian",[2022,"od 2022 r. fortepian","happy","muzyk"]],
+    ["tychy\nMedale z jeziora",["Dziś","Dziś jest tu nowa przystań kajakowa","happy",""]],
+    ["tychy\nNamiot pełen ikon",[1982,"Kościół poświęcono w 1982 r.","curious",""]],
+    ["tychy\nMały Asyż",[2000,"Zaczęli dopiero w 2000 r.","curious",""]],
+    ["tychy\nPięć hektarów kwiatów",[1987,"Śląska Giełda Kwiatowa działa tu od 1987 r.","happy",""]],
+    ["tychy\nPatrzą na południe",["Dziś","Hanna i Kazimierz Wejchertowie stoją dziś w parku","curious",""]],
+    ["dzieje\nGłosowanie na Mazurach i Warmii",[1920,"11 lipca 1920 r. mieszkańcy Warmii, Mazur i Powiśla wybierali","curious",""]],
+    ["dzieje\nGłosowanie na Górnym Śląsku",[1921,"20 marca 1921 r. do urn poszło","curious",""]],
+    ["pojezierza\nZiemia, która się zapadła",[1997,"Od 1997 r. to miejsce jest pod ochroną","happy",""]],
+    ["znikaja\nSosna na Sokolicy",[2018,"We wrześniu 2018 r. podmuch śmigłowca ratunkowego odłamał","sad",""]],
+    ["znikaja\nWsie pod jeziorem",[1997,"latem 1997 r. zapora zatrzymała wielką powódź","curious",""]],
+    ["zkolei\nKrzyż od krzyżowania",[1851,"W 1851 r. przecięły się tu dwie linie","curious",""]],
+    ["sceny\nTeatr na wsi",[1977,"Od 1977 r. w Gardzienicach pod Lublinem działa teatr","happy",""]],
+    ["muzea\nPrzeszłość – przyszłości",[1801,"Pierwsze polskie muzeum otworzyła w Puławach księżna Izabela Czartoryska w 1801 r.","happy",""]],
+    ["swieta\nPiernik z powiedzenia",[1380,"O toruńskich piernikach pisano już w 1380 r.","happy",""]],
+    ["kobiety\nStudent Tadeusz",[1911,"W 1911 r. akademia w Monachium nie przyjmowała kobiet","curious",""]],
+    ["mosty\nAkrobaci nad Wisłą",[2010,"Kładkę między Kazimierzem a Podgórzem złożono w 2010 r.","happy",""]],
+  ]);
+  const rozdzial = (st, step) => {
+    const r = ROZDZIALY.get(st?.id + "\n" + step?.title), tekst = step?.k?.t;
+    return r && typeof tekst === "string" && tekst.includes(r[1]) ? r : undefined;
+  };
   window.OPOWIESCI_CZAS_AKCESORIUM = (st, step) => {
     const wpis = KOSTIUMY.get(st?.id + "\n" + step?.title), tekst = step?.k?.t;
-    return wpis && typeof tekst === "string" && tekst.includes(wpis[1]) ? wpis[0] : undefined;
+    return rozdzial(st, step)?.[3] || (wpis && typeof tekst === "string" && tekst.includes(wpis[1]) ? wpis[0] : undefined);
   };
   const znanyRok = r => Number.isInteger(r) && r >= 1 && r <= 9999 ? String(r) : typeof r === "string" && /^(Dziś|Schemat|[IVX]{1,6} w\.|[0-9]{1,4}–[0-9]{1,4}|[0-9]{1,4} \/ dziś)$/.test(r) ? r : "";
   /* Strażnik to ciekawy, pogodny przewodnik, nie narrator znudzony własną historią.
@@ -470,6 +531,11 @@ body.no-anim .op-czas .eyes{animation:none!important}
     const q = DATY.get(step?.title), tekst = step?.k?.t, k = KONTEKST.get(step?.title);
     if (typeof tekst !== "string") return;
     const a = window.OPOWIESCI_CZAS_AKCESORIUM(st, step), wyglad = a ? { akcesorium: a } : {};
+    const r = rozdzial(st, step);
+    if (r) {
+      const d = { rok: r[0], mina: r[2], konflikt: r[4] === true };
+      return { ...d, mina: minaCzasu(d), ...wyglad };
+    }
     if (!q && k && tekst.includes(k[1])) return { rok: k[0], mina: minaCzasu({mina:k[2]}), konflikt: false, ...wyglad };
     // Jeżeli redaktor zmienił datę lub usunął ją z opisu, nie pokazuj starej.
     if (!q || !String(q[0]).split("–").every(rok => new RegExp("(^|\\D)" + rok + "(?!\\d)").test(tekst))) return;
@@ -499,7 +565,7 @@ body.no-anim .op-czas .eyes{animation:none!important}
       const rok = znanyRok(d?.rok);
       if (!rok) { if (box) box.hidden = true; return; }
       if (!box) utworz();
-      box.hidden = false; box.dataset.ruch = gra ? "1" : "0";
+      box.hidden = false; box.dataset.ruch = gra ? "1" : "0"; box.dataset.spokojnie = d?.spokojnie === true ? "1" : "0";
       const akcesorium = Object.hasOwn(AKCESORIA, d?.akcesorium) ? d.akcesorium : "";
       if (akcesorium !== ostatnieAkcesorium) {
         const a = akcesorium ? AKCESORIA[akcesorium] : null, nad = a?.nad || 0;

@@ -181,3 +181,52 @@ test("spójna typografia opowieści: krój Barlow Semi Condensed na etykietach i
  for(const x of ["medium","semibold"])assert.ok(fs.statSync(path.join(docs,"czcionki","barlow-"+x+".woff")).size>100);
  assert.match(read("app.js"),/transformRequest: krojEtykiet/);
 });
+
+test("Kolejne daty Strażnika są związane z konkretnymi opowieściami i ich tekstem, nie ze zdjęciami",()=>{
+  const window={MIEJSCA:{K:{}}};
+  vm.runInNewContext(read("opowiesci-czas.js"),{window});
+  vm.runInNewContext(read("opowiesci-podklady.js"),{window});
+  const H={seria:()=> (title,k)=>({title,k}),krok:(title,k)=>({title,k}),W:"wiki",dodatki:{}}, ctx={esc:String}, stories=[];
+  for(const name of ["tychy","dziewietnaste","dziesiate","dziewiate","szoste"]){
+    vm.runInNewContext(read("opowiesci-"+name+".js"),{window});
+    stories.push(...window["OPOWIESCI_"+name.toUpperCase()](ctx,H));
+  }
+  const lookup=window.OPOWIESCI_CZAS_KROK, seen=[];
+  for(const st of stories) for(const step of st.steps){
+    if(lookup({},step))continue; // wyłącznie nowe, przypisane do id wpisy
+    const d=lookup(st,step);if(!d)continue;
+    const p=window.OPOWIESCI_PODKLADY.timeFor(st,step);
+    seen.push([st.id,step.title,d]);
+    if(d.rok==="Dziś"){assert.ok(p?.today,step.title);assert.match(step.k.t,/dziś|dzisiejsz|stoi|stoją/i);}
+    else if(d.rok==="XIII w."){assert.equal(p.from,1201);assert.equal(p.to,1300);}
+    else if(d.rok==="1951–1955"){assert.equal(p.from,1951);assert.equal(p.to,1955);}
+    else {assert.equal(p.from,d.rok,step.title);assert.equal(p.to,d.rok);assert.ok(step.k.t.includes(String(d.rok)),step.title);}
+    assert.equal(lookup({id:"nie-ta-opowiesc"},step),undefined,step.title);
+    assert.equal(lookup(st,{...step,k:{t:"Niepowiązany opis "+d.rok}}),undefined,step.title);
+    assert.ok(["curious","happy","sad","fear"].includes(d.mina));
+    assert.equal(d.konflikt,d.mina==="fear");
+  }
+  assert.equal(seen.length,53);
+  assert.equal(seen.filter(x=>x[0]==="tychy").length,42);
+  assert.deepEqual(seen.filter(x=>x[2].mina==="fear").map(x=>x[1]),["Noc w Paprocanach","Bomba, która się odbiła"]);
+  assert.equal(seen.find(x=>x[1]==="Chór z jednym fletem")[2].akcesorium,"muzyk");
+  assert.equal(seen.find(x=>x[1]==="Oddech kopalni")[2].akcesorium,"kask-gorniczy");
+  assert.equal(seen.find(x=>x[1]==="Ziemia, która się zapadła")[2].mina,"happy");
+});
+test("Strażnik w statycznym rozdziale mruga dyskretnie, a bezruch i zmiana kroku działają",()=>{
+  const w={};vm.runInNewContext(read("opowiesci-czas.js"),{window:w});
+  vm.runInNewContext(read("opowiesci-tychy.js"),{window:w});
+  const st=w.OPOWIESCI_TYCHY({esc:String},{seria:()=> (title,k)=>({title,k}),W:"wiki"})[0];
+  const k=st.steps.find(q=>q.title==="Pięć groszy za gonty"), data=w.OPOWIESCI_CZAS_KROK(st,k);
+  const fakeWindow={OPOWIESCI_CZAS_KROK:w.OPOWIESCI_CZAS_KROK};
+  let active=null, redukcja=false, stops=0;
+  fakeWindow.OPOWIESCI_CZAS=()=>({pokaz:d=>active=d,stop:()=>{active=null;stops++;}});
+  vm.runInNewContext(read("opowiesci-symulacje.js"),{window:fakeWindow,document:{createElement:()=>({}),head:{append(){}}},requestAnimationFrame:()=>1,cancelAnimationFrame(){},clearTimeout(){},innerWidth:1000,innerHeight:800});
+  const map={getLayer:()=>null,getSource:()=>null};
+  const sym=fakeWindow.OPOWIESCI_SYM({map,ic:()=>"",esc:String,json:async()=>null,bezRuchu:()=>redukcja});
+  sym.start(st,k,[]);assert.equal(active.rok,data.rok);assert.equal(active.spokojnie,true);
+  redukcja=true;sym.start(st,k,[]);assert.equal(active.spokojnie,false);
+  sym.start(st,{title:"Bez daty",k:{}},[]);assert.equal(active,null);assert.ok(stops>=3);
+  assert.match(read("opowiesci-czas.js"),/data-spokojnie="1"/);
+  assert.match(read("opowiesci-czas.js"),/prefers-reduced-motion:reduce/);
+});

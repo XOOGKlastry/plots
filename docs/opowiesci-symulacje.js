@@ -440,7 +440,7 @@ window.OPOWIESCI_SYM = function (ctx) {
         const p=window.OPOWIESCI_PODKLADY?.timeFor(st,step);
         if(p) data={rok:p.today?"Dziś":p.from===p.to?p.from:`${p.from}–${p.to}`,mina:"neutral",konflikt:false,akcesorium};
       }
-      if (data) straznik?.pokaz(data);
+      if (data) straznik?.pokaz({ ...data, spokojnie: !bezRuchu() });
     } if (!S.length) return;
     if (S.some(q => !["schemat", "kadry", "quiz"].includes(q.typ))) warstwy();
     const ma = new Set((step.k.x || []).map(p => p[2]));
