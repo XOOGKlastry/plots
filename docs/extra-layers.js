@@ -822,6 +822,15 @@
       layers: s => [{ id: "x-nazwy-suf", type: "circle", source: s, paint: { "circle-color": ["match", ["get", "s"], ...NSUF.flatMap(r => [r[0], r[1]]), "#868e96"], "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 1.6, 10, 5], "circle-opacity": .8 } }],
       legend: () => `<select class="bud-metric" onchange="NazwySuf(this.value)"><option value="">wszystkie końcówki</option>${NSUF.map(r => `<option value="${r[0]}">${r[2]}</option>`).join("")}</select>` + legendRow(NSUF.map(r => [r[1], r[2]])) + note("Jednowyrazowe nazwy wsi. Na zachodzie i północy więcej -owo i -in, na południu -ice i -ów, na wschodzie -ki i -y. Źródło: GUGiK PRNG, obliczenia własne."),
       card: p => ({ title: p.n, src: "GUGiK PRNG", body: `<p class="gs-st"><i style="background:${(NSUF.find(r => r[0] === p.s) || [])[1]}"></i>Końcówka ${(NSUF.find(r => r[0] === p.s) || [])[2]}</p>` }) },
+    { id: "dawne-nazwy", box: "curioLayers", label: "Dawne nazwy miejscowości", desc: "Niemieckie, z pierwszych miesięcy po wojnie i dzisiejsze nazwy na ziemiach zachodnich i północnych", kw: "dawne nazwy miejscowości niemieckie nazwy breslau stettin rastenburg rastembork 1945 ziemie odzyskane zachodnie poniemieckie przemianowanie historia ciekawostki",
+      icon: ["clock-counter-clockwise", "#306078"], url: "data/opowiesci/nazwy.json", attr: "© autorzy OpenStreetMap", onToggle: on => window.NazwyMapa?.przelacz(on),
+      toGeo: d => ({ type: "FeatureCollection", features: d.p.map(([x, y, n, de, r, , w], i) => ({ type: "Feature", properties: { n, d: de, r, i, ...(w ? { w } : {}) }, geometry: { type: "Point", coordinates: [x, y] } })) }),
+      layers: s => { const t = { "text-field": ["get", "d"], "text-font": ["Barlow Semi Condensed Medium"], "text-size": ["interpolate", ["linear"], ["zoom"], 5, ["match", ["get", "r"], 0, 15, 13], 11, ["match", ["get", "r"], 0, 21, 1, 18, 15]], "symbol-sort-key": ["get", "i"], "text-variable-anchor": ["top", "bottom", "left", "right"], "text-radial-offset": .5, "text-padding": 3 }, p = { "text-color": "#3d5a73", "text-halo-color": "#fffdf7", "text-halo-width": 1.4 };
+        return [{ id: "x-dawne-nazwy", type: "circle", source: s, paint: { "circle-color": "#3d5a73", "circle-radius": 2, "circle-stroke-color": "#fff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 7, 0, 9, 1] } },
+          { id: "x-dawne-nazwy-s", type: "circle", source: s, filter: ["==", ["get", "i"], -1], paint: { "circle-radius": 12, "circle-opacity": 0, "circle-stroke-color": "#1b1e24", "circle-stroke-width": 2.5 }, noClick: true },
+          { id: "x-dawne-nazwy-w", type: "symbol", source: s, minzoom: 8, filter: [">", ["get", "r"], 1], layout: t, paint: p }, // wsie dopiero z bliska: wszystkie naraz przepełniłyby kafelek
+          { id: "x-dawne-nazwy-t", type: "symbol", source: s, filter: ["<", ["get", "r"], 2], layout: t, paint: p }]; },
+      legend: () => note("Nazwy niemieckie i dzisiejsze: © autorzy OpenStreetMap. Nazwy z pierwszych miesięcy po wojnie: polska Wikipedia.") },
     { id: "nazwy-op", box: "curioLayers", label: "Nazwy miejscowości: skąd się wzięły", desc: "Wole i Ligoty, Polskie i Ruskie, Olędry, Huty, a także granice, ostrowy, brody, rozstaje i karczunki", kw: "nazwy miejscowości pochodzenie wola wólka ligota lgota ulga polskie ruskie niemieckie olędry holendry tatary wołoskie szlacheckie huta budy osadnictwo prng ciekawostki",
       icon: ["map-pin", "#7b6fd6"], url: "data/granice/nazwy_opowiesci.geojson",
       layers: s => [
@@ -1224,7 +1233,7 @@
   }
   function mount() {
     const boxes = {};
-    const ORDER = ["nazwy-msc", "ksztalty", "proste", "odludzia", "wysokosci", "enklawy", "rekordy-granic", "ulice-dl", "urzad-daleko"], ord = L => { const i = ORDER.indexOf(L.id); return i < 0 ? 99 : i; };
+    const ORDER = ["dawne-nazwy", "nazwy-msc", "ksztalty", "proste", "odludzia", "wysokosci", "enklawy", "rekordy-granic", "ulice-dl", "urzad-daleko"], ord = L => { const i = ORDER.indexOf(L.id); return i < 0 ? 99 : i; };
     for (const L of [...LAYERS].sort((a, b) => a.box === "curioLayers" && b.box === "curioLayers" ? ord(a) - ord(b) : 0)) (boxes[L.box] = boxes[L.box] || []).push(L);
     for (const [id, ls] of Object.entries(boxes)) {
       const el = document.getElementById(id); if (!el) continue;

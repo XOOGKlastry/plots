@@ -36,6 +36,15 @@ test("nazwy: tysiące miejscowości z nazwą niemiecką i dzisiejszą, a trzy sc
   const N = JSON.parse(czytaj("data/opowiesci/nazwy.json")), para = (n, d) => N.p.some(q => q[2] === n && q[3] === d); assert.ok(N.p.length > 10000);
   for (const [x, y, n, d, r, g] of N.p) { assert.ok(x > 14 && x < 24.2 && y > 49 && y < 55, n); assert.ok(n && d && n !== d, n); assert.ok(r >= 0 && r <= 3); assert.ok(z.a[N.g[g]] !== undefined, n); }
   for (const [n, d] of [["Szczecin", "Stettin"], ["Wrocław", "Breslau"], ["Kętrzyn", "Rastenburg"], ["Nidzica", "Neidenburg"], ["Pisz", "Johannisburg"], ["Lubsko", "Sommerfeld"]]) assert.ok(para(n, d), n);
-  assert.equal(N.p.find(q => q[2] === "Giżycko")[6], "Lec"); assert.equal(N.p.filter(q => q[6]).length, 10);
+  assert.equal(N.p.find(q => q[2] === "Giżycko")[6], "Lec"); const po = N.p.filter(q => q[6]); assert.ok(po.length > 100, po.length); for (const q of po) { assert.ok(q[6] !== q[2] && q[6] !== q[3], q[2]); assert.match(q[6], /^[A-ZŁŚŻŹĆ]/, q[2]); }
+  assert.equal(N.o.type, "MultiPolygon");
   const k = L.flatMap(s => s.steps).find(k => [].concat(k.k.sym || []).some(q => q.nazwy)); assert.deepEqual([...[].concat(k.k.sym).find(q => q.nazwy).k.map(q => q[2].pole)], ["d", "w", "n"]);
+});
+test("mapa dawnych nazw: warstwa, trzy przyciski, wyszukiwarka, wejście z opowieści i własny adres", () => {
+  const m = czytaj("nazwy-mapa.js"), e = czytaj("extra-layers.js"), okno = {}; assert.match(czytaj("index.html"), /nazwy-mapa\.js\?v=\d+/); assert.match(czytaj("sw.js"), /nazwy-mapa\.js\?v=\d+/);
+  assert.match(e, /id: "dawne-nazwy", box: "curioLayers"/); assert.match(e, /NazwyMapa\?\.przelacz\(on\)/); assert.match(m, /data-p=/); assert.match(m, /type="search"/); assert.ok(!/—/.test(m)); assert.doesNotMatch(m, /flyTo/); // flyTo z marginesem przesuwa potem mapę opowieści
+  assert.equal(L.find(s => s.id === "zachod").steps.filter(k => k.k.mapaNazw).length, 2); assert.match(O, /data-nazwy-mapa/);
+  for (const f of ["app.js", "kamerdyner.js"]) assert.match(czytaj(f), /nazwy-on/, f); assert.equal(czytaj("atlas-shell.js").match(/NazwyMapa/g).length >= 2, true);
+  new Function("window", "location", "document", czytaj("adres.js"))(okno, { search: "" }, undefined); const { nowy } = okno.Adres;
+  assert.equal(nowy("?nazwy=1", {}), ""); assert.equal(nowy("?q=2477011", { nazwy: true, gmina: "2477011" }), "?nazwy=1"); assert.equal(nowy("?nazwy=1", { czeka: new Set(["nazwy"]) }), "?nazwy=1");
 });
