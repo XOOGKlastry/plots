@@ -9,13 +9,13 @@ window.MPWstep = (() => {
   const pamietaj = () => { try { localStorage.setItem("mp.wstep", "1"); } catch { /* bez pamięci pokaże się jeszcze raz */ } };
   const ic = n => `<svg viewBox="0 0 256 256" aria-hidden="true"><use href="../icons/phosphor.svg#${n}"/></svg>`;
   const KROKI = [
-    { id:"mapa", k:"Mapa", t:"Adres albo działka", p:"Wpisz ulicę lub numer działki. Zobaczysz granice, plan miejscowy, zagrożenie powodzią i zdjęcia z góry z różnych lat.", a:"Działka w Tychach i panel z jej danymi", action:"adres", cta:"Szukaj na mapie" },
-    { id:"warstwy", k:"Warstwy", t:"Ponad sto warstw", p:"Kolej, zabytki, lasy, jakość powietrza, ceny mieszkań. W dziale 4FUN są herby gmin, krasnale i śmieszne nazwy wsi.", a:"Mapa Polski z herbami gmin i otwarty panel warstw", z:"herby: Wikimedia Commons", action:"warstwy", cta:"Włącz warstwy" },
-    { id:"profil", k:"Profil gminy", t:"Wszystko o Twojej gminie", p:"Ludność, pieniądze, szkoły, zdjęcia i ciekawostki. Przy każdej liczbie jest rok i miejsce w Polsce.", a:"Profil Tychów z liczbą mieszkańców, powierzchnią i dochodami", action:"gmina", cta:"Wybierz gminę" },
-    { id:"polska", k:"Polska", t:"Jeden wskaźnik, cały kraj", p:"Lasy, bezrobocie, gaz czy migracje. Wybierasz temat, a 2479 gmin zmienia kolor.", a:"Mapa lesistości gmin w Polsce", action:"polska", cta:"Pokaż mapę Polski" },
-    { id:"wykresy", k:"Wykresy", t:"Gmina obok sąsiadów", p:"Porównanie z sąsiadami, powiatem, województwem i Polską, a niżej zmiana rok po roku.", a:"Wykres liczby mieszkańców Tychów na tle sąsiednich gmin", action:"wykresy", cta:"Otwórz wykresy" },
-    { id:"opowiesci", k:"Opowieści", t:"Co tu było wcześniej", p:"Ponad 140 historii ze starymi mapami i zdjęciami. Zacznij od Tychów, które wyrosły w polu.", a:"Opowieść o budowie Tychów na mapie z 1953 roku", z:"stara mapa: Archiwum Map Zachodniej Polski; zdjęcia: H. Adamczewska-Wejchert, K. Wejchert, Jak powstawało miasto, Tychy 1995", action:"opowiesci", cta:"Czytaj opowieści" },
-    { id:"asystent", k:"Asystent", t:"Zapytaj zwykłym zdaniem", p:"Na przykład: ile osób mieszka w Tychach? Dostaniesz liczbę, źródło i odnośnik do wykresu.", a:"Asystent odpowiada, że w Tychach mieszka 120 081 osób", action:"kamerdyner", pyt:"Ile osób mieszka w Tychach?", cta:"Zapytaj o to" }
+    { id:"mapa", k:"Mapa", t:"Adres albo działka", p:"Granice działek, plan miejscowy, zagrożenie powodzią i zdjęcia lotnicze z różnych lat.", a:"Działka w Tychach i panel z jej danymi", action:"adres", cta:"Szukaj na mapie" },
+    { id:"warstwy", k:"Warstwy", t:"Ponad sto warstw", p:"Kolej, zabytki, lasy, ceny mieszkań. W 4FUN znajdziesz herby, krasnale i niezwykłe nazwy.", a:"Mapa Polski z herbami gmin i otwarty panel warstw", z:"herby: Wikimedia Commons", action:"warstwy", cta:"Włącz warstwy" },
+    { id:"profil", k:"Profil gminy", t:"Wszystko o Twojej gminie", p:"Ludność, budżet, szkoły, zdjęcia i ciekawostki. Dane z rocznikami i pozycją w Polsce.", a:"Profil Tychów z liczbą mieszkańców, powierzchnią i dochodami", action:"gmina", cta:"Wybierz gminę" },
+    { id:"polska", k:"Polska", t:"Polska w liczbach", p:"Porównuj gminy: lesistość, bezrobocie, migracje i inne wskaźniki.", a:"Mapa lesistości gmin w Polsce", action:"polska", cta:"Pokaż mapę Polski" },
+    { id:"wykresy", k:"Wykresy", t:"Porównaj z sąsiadami", p:"Gmina, powiat, województwo i Polska na jednym wykresie. Zobacz zmiany rok po roku.", a:"Wykres liczby mieszkańców Tychów na tle sąsiednich gmin", action:"wykresy", cta:"Otwórz wykresy" },
+    { id:"opowiesci", k:"Opowieści", t:"Jak zmieniała się Polska", p:"Stare mapy, zdjęcia i animacje. Zobacz, jak powstawały miasta i zmieniały się granice.", a:"Opowieść o budowie Tychów na mapie z 1953 roku", z:"stara mapa: Archiwum Map Zachodniej Polski; zdjęcia: H. Adamczewska-Wejchert, K. Wejchert, Jak powstawało miasto, Tychy 1995", action:"opowiesci", cta:"Czytaj opowieści" },
+    { id:"asystent", k:"Asystent", t:"Zapytaj zwykłym zdaniem", p:"„Ile osób mieszka w Tychach?” Asystent znajdzie dane, źródło i wykres.", a:"Asystent odpowiada, że w Tychach mieszka 120 081 osób", action:"kamerdyner", pyt:"Ile osób mieszka w Tychach?", cta:"Zapytaj o to" }
   ];
   const GRY = [["gdzie","Gdzie to jest?"],["herb","Jaki to herb?"],["tablice","Tablice"],["wiecej","Więcej czy mniej?"]];
   const WOJ = {"02":"dolnośląskie","04":"kujawsko-pomorskie","06":"lubelskie","08":"lubuskie",10:"łódzkie",12:"małopolskie",14:"mazowieckie",16:"opolskie",18:"podkarpackie",20:"podlaskie",22:"pomorskie",24:"śląskie",26:"świętokrzyskie",28:"warmińsko-mazurskie",30:"wielkopolskie",32:"zachodniopomorskie"};
@@ -87,17 +87,32 @@ window.MPWstep = (() => {
   }
   /* Który opis jest teraz przy zrzucie: przewijanie, mysz i klawiatura ustawiają to samo. */
   function pokazZrzut(i){
-    if(!box||i===aktywny||!KROKI[i])return;aktywny=i;
+    if(!box||i===aktywny||!KROKI[i])return;
+    const poprzedni=aktywny,scena=$(".w-scena");aktywny=i;
+    if(scena)scena.dataset.kierunek=poprzedni>=0&&i<poprzedni?"gora":"dol";
     box.querySelectorAll(".w-chapter").forEach(s=>s.classList.toggle("teraz",+s.dataset.i===i));
-    box.querySelectorAll(".w-scena img").forEach((m,j)=>m.classList.toggle("teraz",j===i));
+    // Tylko dwa widoki są w ruchu: nowy i poprzedni. Następne dwa są gotowe do przejścia.
+    box.querySelectorAll(".w-scena img").forEach((m,j)=>{
+      m.classList.toggle("odchodzi",j===poprzedni&&j!==i);
+      m.classList.toggle("teraz",j===i);
+      if(Math.abs(j-i)<=1&&matchMedia("(min-width:901px)").matches)m.loading="eager";
+    });
     const z=$(".w-zrodlo");if(z)z.textContent=zrodlo(KROKI[i]);
   }
   function updateScroll(){
     scrollFrame=0;if(!box)return;
     $(".w-top")?.classList.toggle("zjechane",box.scrollTop>8);
-    const srodek=box.getBoundingClientRect().top+box.clientHeight*.5;let i=0;
+    const top=box.getBoundingClientRect().top, h=box.clientHeight, srodek=top+h*.52;let i=0;
     for(const s of box.querySelectorAll(".w-chapter"))if(s.getBoundingClientRect().top<=srodek)i=+s.dataset.i;
     pokazZrzut(i);
+    // Telefon: zwyczajny scroll, bez przyciągania do ekranów. Ujawnienie raz przy wejściu
+    // obrazu w pole widzenia, potem pozostaje nieruchomy, także przy przewijaniu wstecz.
+    if(ruch()&&matchMedia("(max-width:900px)").matches){
+      for(const img of box.querySelectorAll(".w-foto:not(.w-widoczne)")){
+        const r=img.getBoundingClientRect();
+        if(r.top<top+h*.90&&r.bottom>top+60)img.classList.add("w-widoczne");
+      }
+    }
   }
   const onScroll=()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll);};
   function scrollToChapter(id){const s=$(id);if(!s)return;s.scrollIntoView({block:"start",behavior:ruch()?"smooth":"auto"});}
@@ -118,14 +133,14 @@ window.MPWstep = (() => {
     if(box)return;bylo=document.activeElement;wybr=null;t0=0;
     box=document.createElement("section");box.id="wstep";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","Poznaj możliwości mapapolski");
     box.innerHTML=`<header class="w-top"><img class="w-logo" src="logo.svg" alt="mapapolski.com" width="320" height="48"><button type="button" class="pom" data-koniec>Pomiń</button></header>
-    <main><section class="w-hero"><div class="w-hero-copy"><h1>Cała Polska na jednej mapie</h1><p class="w-lead">Działki, gminy, dane i historia. Bezpłatnie i bez konta.</p>
+    <main><section class="w-hero"><div class="w-hero-copy"><h1>Cała Polska na jednej mapie</h1><p class="w-lead">Działki, statystyki gmin i mapy historyczne. Bezpłatnie, bez konta.</p>
       <label class="w-szukaj">${ic("magnifying-glass")}<input class="w-pole" type="search" placeholder="Wpisz swoją gminę" aria-label="Wpisz nazwę gminy" autocomplete="off" spellcheck="false"></label><div class="w-lista" hidden></div>
-      <div class="w-actions"><button type="button" class="w-btn w-open-place" data-idz="kropka" hidden>Otwórz gminę</button><button type="button" class="w-btn" data-koniec>Otwórz mapę</button><button type="button" class="w-link" data-scroll="w-mapa">Zobacz, co tu jest</button></div><p class="w-selected" role="status"></p></div>
+      <div class="w-actions"><button type="button" class="w-btn w-open-place" data-idz="kropka" hidden>Otwórz gminę</button><button type="button" class="w-btn" data-koniec>Otwórz mapę</button><button type="button" class="w-link" data-scroll="w-mapa">Poznaj funkcje ${ic("arrow-down")}</button></div><p class="w-selected" role="status"></p></div>
       <canvas role="img" aria-label="Mapa Polski z kropek, każda kropka to jedna gmina. To samo zrobisz, wpisując nazwę gminy w polu wyszukiwania."></canvas></section>
     <div class="w-uklad"><div class="w-chapters">${KROKI.map(chapter).join("")}</div><div class="w-scena" aria-hidden="true"><div>${KROKI.map(k=>zrzut(k)).join("")}</div><p class="w-zrodlo"></p></div></div>
-    <section class="w-gra"><div><h2>Sprawdź się w grze</h2><p>PolskoZnawca pyta o miasta, herby, rzeki i tablice. Tak wyglądają pytania.</p><a class="w-btn" href="../../Miasta-pl/" data-przejscie="#7DB36B">Zagraj</a></div><ul>${GRY.map(g=>`<li><img src="wstep/gra-${g[0]}.webp?v=1" loading="lazy" decoding="async" alt="Pytanie z gry: ${g[1]}" width="480" height="886"></li>`).join("")}</ul></section>
+    <section class="w-gra"><div><h2>PolskoZnawca</h2><p>Sprawdź, ile wiesz o Polsce. Miasta, herby, rzeki i tablice rejestracyjne.</p><a class="w-btn" href="../../Miasta-pl/" data-przejscie="#7DB36B">Zagraj</a></div><ul>${GRY.map(g=>`<li><img src="wstep/gra-${g[0]}.webp?v=1" loading="lazy" decoding="async" alt="Pytanie z gry: ${g[1]}" width="480" height="886"></li>`).join("")}</ul></section>
     <footer class="w-footer"><button type="button" class="w-btn" data-koniec>Otwórz mapę</button></footer></main>`;
-    document.body.append(box);reszta(true);html.classList.remove("ze-wstepem");
+    document.body.append(box);if(ruch())box.classList.add("w-ruch");reszta(true);html.classList.remove("ze-wstepem");
     const current=box;
     box.addEventListener("click",e=>{const action=e.target.closest("[data-idz]"),scroll=e.target.closest("[data-scroll]"),dot=e.target.closest("[data-teryt]");if(action)void IDZ[action.dataset.idz]?.(action);else if(scroll)scrollToChapter("#"+scroll.dataset.scroll);else if(dot)wybierz(punkty.find(p=>p[3]===dot.dataset.teryt));else if(e.target.closest("[data-koniec]"))zamknij();else if(e.target.closest("a[data-przejscie]"))pamietaj();});
     $("canvas").addEventListener("click",wskaz);$("canvas").addEventListener("pointermove",najedz);$("canvas").addEventListener("pointerleave",()=>{naKropce=null;odswiez();});

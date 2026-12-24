@@ -4,7 +4,7 @@ test("ciągły wstęp: wszystkie sekcje, scroll bez karuzeli, odrębna identyfik
  const css=read("mapapolski/wstep.css"),html=read("mapapolski/index.html"),sw=read("sw.js");
  assert.match(css,/#wstep\{[^}]*overflow-y:auto/);assert.match(css,/position:sticky/);assert.match(css,/prefers-reduced-motion/);
  assert.doesNotMatch(src,/touchstart|touchend|krok\(nr/);assert.match(src,/KROKI\.map\(chapter\)/);assert.match(src,/data-scroll="w-mapa"/);
- for(const f of ["wstep.js?v=9","wstep.css?v=2"]){assert.ok(html.includes(f));assert.ok(sw.includes("mapapolski/"+f));}
+ for(const f of ["wstep.js?v=10","wstep.css?v=3"]){assert.ok(html.includes(f));assert.ok(sw.includes("mapapolski/"+f));}
  assert.ok(sw.includes("mapapolski/asystent.svg"));
  const ids=[...src.matchAll(/\{ id:"([a-z]+)"/g)].map(m=>m[1]);assert.equal(ids.length,7);
  for(const id of ids)for(const f of [id,"tel-"+id])assert.ok(read("mapapolski/wstep/"+f+".webp").length>5000,f);
@@ -33,4 +33,23 @@ test("wprowadzenie: rzeczywisty handler wyboru gminy przechodzi do właściwego 
  click("[data-idz]",{dataset:{idz:"kropka"}});for(let i=0;i<5;i++)await new Promise(r=>setImmediate(r));
  assert.deepEqual(calls.filter(x=>["mode","select","details"].includes(x[0])),[["mode","mapa"],["select","2477011",true],["details"]]);
  assert.equal(stored["mp.wstep"],"1");assert.equal(nav.inert,false);assert.equal(frame.inert,false);assert.equal(pre.inert,true);assert.equal(context.window.MPWstep.otwarty(),false);
+});
+test("przewijanie: jeden aktywny zrzut, kierunek w obie strony i ujawnienie telefonu bez karuzeli",async()=>{
+ const events={},frames=[],calls=[];let mobile=false,reduce=false,scrolled=0;
+ function el(y=0,h=0){const classes=new Set();return {classList:{add:k=>classes.add(k),remove:k=>classes.delete(k),contains:k=>classes.has(k),toggle(k,v){if(v)classes.add(k);else classes.delete(k)}},dataset:{},attrs:{},listeners:{},style:{},hidden:false,inert:false,classes,setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){this.listeners[k]=f},focus(){},remove(){},getBoundingClientRect(){return {top:y-scrolled,bottom:y+h-scrolled}}};}
+ const scene=el(),caption=el(),points=el(),chapters=Array.from({length:7},(_,i)=>Object.assign(el(800+i*580,580),{dataset:{i:String(i)}})),shots=chapters.map(()=>el()),photos=chapters.map((_,i)=>el(1000+i*580,350));
+ const root=el();root.clientHeight=740;root.scrollHeight=6000;root.scrollTop=0;root.getBoundingClientRect=()=>({top:0});root.querySelector=s=>({"canvas":points,".w-scena":scene,".w-zrodlo":caption,".w-selected":el(),".w-top":el()}[s]||null);root.querySelectorAll=s=>({".w-chapter":chapters,".w-scena img":shots,".w-foto:not(.w-widoczne)":photos.filter(p=>!p.classes.has("w-widoczne"))}[s]||[]);
+ const doc={documentElement:el(),activeElement:el(),body:{append(){}},createElement:()=>root,querySelector:()=>null,querySelectorAll:()=>[]};
+ const context={window:{},document:doc,localStorage:{setItem(){}},matchMedia:q=>({matches:q.includes("reduced-motion")?reduce:q.includes("max-width")?mobile:!mobile}),fetch:async()=>({ok:true,json:async()=>[[19,50,"Tychy","2477011"]]}),requestAnimationFrame:f=>{frames.push(f);return frames.length},cancelAnimationFrame(){},setTimeout:f=>{f();return 1},addEventListener:(k,f)=>events[k]=f,removeEventListener(){},dispatchEvent(){},Event,devicePixelRatio:1};
+ vm.runInNewContext(src,context);await context.window.MPWstep.pokaz();
+ assert.equal(root.classes.has("w-ruch"),true);assert.equal(shots[0].classes.has("teraz"),true);
+ function scroll(y){scrolled=y;root.scrollTop=y;root.listeners.scroll();frames.at(-1)();}
+ scroll(1250);assert.equal(scene.dataset.kierunek,"dol");assert.equal(shots[1].classes.has("teraz"),true);assert.equal(shots[0].classes.has("odchodzi"),true);assert.equal(shots.filter(s=>s.classes.has("teraz")).length,1);assert.match(caption.textContent,/Wikimedia Commons/);
+ scroll(450);assert.equal(scene.dataset.kierunek,"gora");assert.equal(shots[0].classes.has("teraz"),true);assert.equal(shots[1].classes.has("odchodzi"),true);
+ mobile=true;scroll(500);assert.equal(photos[0].classes.has("w-widoczne"),true);assert.equal(photos[1].classes.has("w-widoczne"),false);
+ scroll(900);assert.equal(photos[0].classes.has("w-widoczne"),true);assert.equal(photos[1].classes.has("w-widoczne"),false);
+ reduce=true;scroll(1650);assert.equal(photos[2].classes.has("w-widoczne"),false);
+ assert.equal(root.scrollTop,1650,"kod nie przejmuje przewijania");assert.equal(calls.length,0);
+ const css=read("mapapolski/wstep.css");assert.match(css,/w-scena img\.odchodzi/);assert.match(css,/w-foto\.w-widoczne/);assert.doesNotMatch(css,/scroll-snap-type/);
+ events.keydown({key:"Escape",preventDefault(){}});assert.equal(context.window.MPWstep.otwarty(),false);
 });
