@@ -958,7 +958,7 @@ body.no-anim .op-r i u{transition:none}`;
     window.PlotsState?.set({ tryb: "mapa" }, "opowiesci");
     try { const u = new URL(location.href); u.searchParams.delete("tryb"); history.replaceState(history.state, "", u); } catch { /* bez zmiany adresu */ }
   }
-  window.Opowiesci = { open, menu, leave, close, isOpen: () => document.body.classList.contains("op-open"), stories: () => STORIES.map(s => s.id), go: i => go(i), state: () => ({ story: story?.id, idx }) };
+  window.Opowiesci = { open, menu, leave, close, isOpen: () => document.body.classList.contains("op-open"), stories: () => STORIES.map(s => s.id), catalog: () => STORIES.map(({id,title,sub}) => ({id,title,sub})), go: i => go(i), state: () => ({ story: story?.id, idx }) };
   document.addEventListener("click", e => { const d = e.target.closest("[data-op-dz]"); if (d) document.getElementById("op-dz-" + d.dataset.opDz)?.scrollIntoView({ behavior: document.body.classList.contains("no-anim") ? "auto" : "smooth" }); });
   document.addEventListener("click", e => { const b = e.target.closest("[data-open-opowiesci]"), rl = e.target.closest("[data-rek-list]");
     if (rl) { e.preventDefault(); window.Dashboard?.fun?.(rl.dataset.rekList); }
