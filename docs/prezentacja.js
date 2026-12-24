@@ -556,7 +556,7 @@ body.pz-open .urz-pin,body.pz-open .urz-panel,body.pz-open .urz-view,body.pz-ope
       const citation = source ? ` <a href="${esc(source.href)}" target="_blank" rel="noopener noreferrer">${esc(x.f.ks || "Źródło")}</a>` : x.f.ks ? ` <small>${esc(x.f.ks)}</small>` : "";
       card({ kicker: `Czy wiesz, że… ${i + 1}/${list.length}`, title: x.f.t, big: null, text: esc(x.f.o) + citation, src: "" });
       // ciekawostka bez pasującego zdjęcia: sama karta nad mapą gminy
-      box.show(i, x.ph ? `${x.ph.c ? `<b>${esc(x.ph.c)}</b>` : ""}fot. <a href="${esc(x.ph.u)}" target="_blank" rel="noopener noreferrer">${esc(auth(x.ph.a))} · ${esc(x.ph.l)}</a>` : "");
+      box.show(i, x.ph ? `${x.ph.c ? `<b>${esc(x.ph.c)}</b>` : ""}${x.ph.ks ? `Z książki: ${esc(x.ph.ks)}` : `fot. <a href="${esc(x.ph.u)}" target="_blank" rel="noopener noreferrer">${esc(auth(x.ph.a))} · ${esc(x.ph.l)}</a>`}` : "");
       if (ui) ui.q(".pz-n").textContent = `${cur + 1}/${scenes.length}`; }));
     dur = 0; subDur(list.length * per + 400);
   } };

@@ -87,12 +87,22 @@ def approved_photo(fact):
     return None
 
 
+def book_plate(f):
+    """Rycina z książki, ta sama zasada co w docs/fact-media.js: tylko z podpisem i pełnym źródłem."""
+    r = f.get("ryc") or {}
+    ok = re.fullmatch(r"data/ksiazki/[\w-]+\.webp", r.get("p") or "") and len(r.get("c") or "") > 8 and len(r.get("zr") or "") > 8
+    return r if ok else None
+
+
 def fact_html(f):
     ph, source = approved_photo(f), f.get("src")
     picture = credit = ""
     if ph:
         picture = f'<a class="f-photo" href="{e(ph["u"])}"><img src="{e(ph["t"])}" alt="{e(ph["c"])}" loading="lazy" referrerpolicy="no-referrer" width="150" height="110" onerror="this.parentElement.remove()"></a>'
         credit = f'<small><a href="{e(ph["u"])}">Fot. {e(ph["a"])} · {e(ph["l"])}</a></small>'
+    elif (r := book_plate(f)):
+        picture = f'<a class="f-photo" href="../{e(r["p"])}"><img src="../{e(r["p"])}" alt="{e(r["c"])}" loading="lazy" width="150" height="110" style="object-fit:contain;background:#f3ecdd"></a>'
+        credit = f'<small>{e(r["c"])}. Z książki: {e(r["zr"])}</small>'
     book = f.get("ks")  # źródło książkowe: tytuł zamiast słowa „Źródło”
     cite = f'<small><a href="{e(source)}">{e(book or "Źródło")}</a></small>' if https_url(source) else f"<small>{e(book)}</small>" if book else ""
     return f'<article class="f">{picture}<div><h3>{e(f["t"])}</h3><p>{e(f.get("o"))}</p>{cite} {credit}</div></article>'
@@ -122,9 +132,9 @@ def page(g):
            ("Firmy na 1000 mieszkańców", nf(u.get("firmy_na_1000"), 1) if u.get("firmy_na_1000") else None, None)]
     kpi_html = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}{f' <small>{y}</small>' if y else ''}</dd></div>" for a, b, y in kpi if b)
     intro = (wk.get("intro") or "").split("\n")[0]
-    fl = sorted(facts, key=lambda f: 0 if approved_photo(f) else 1)[:8]
+    fl = sorted(facts, key=lambda f: 0 if approved_photo(f) or book_plate(f) else 1)[:8]
     f_html = "".join(fact_html(f) for f in fl)
-    sas = sorted((by_k[x] for x in nb.get(k, ()) if x in by_k), key=lambda x: x["n"])
+    sas = sorted((by_k[x] for x in nb.get(k, ()) if x in by_k), key=lambda x: (x["n"], x["k"]))
     nb_html = "".join(f'<li><a href="{x["k"]}.html">{e(x["n"])}</a> <small>({e(x.get("typ", ""))})</small></li>' for x in sas)
     c = centra.get(k)
     ld = {"@context": "https://schema.org", "@type": "AdministrativeArea", "name": n, "description": desc, "url": f"{URL}g/{k}.html",
@@ -168,7 +178,7 @@ body = ""
 for wk_ in sorted(grp, key=lambda x: woj.get(x, "")):
     body += f'<section id="w{wk_}"><h2>Województwo {e(woj.get(wk_, wk_))}</h2>'
     for pk in sorted(grp[wk_], key=lambda x: (x[2:4] >= "61", pow_.get(x, ""))):
-        lst = sorted(grp[wk_][pk], key=lambda x: x["n"])
+        lst = sorted(grp[wk_][pk], key=lambda x: (x["n"], x["k"]))
         nm = "Miasto na prawach powiatu" if pk[2:4] >= "61" else f"Powiat {pow_.get(pk, pk)}"
         body += f'<h3>{e(nm)}</h3><p>' + " · ".join(f'<a href="{g["k"]}.html">{e(g["n"])}</a>' for g in lst) + "</p>"
     body += "</section>"

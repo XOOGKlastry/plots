@@ -5,7 +5,14 @@
     try { const u = new URL(value); return u.protocol === "https:" && !u.username && !u.password ? u : null; }
     catch { return null; }
   }
-  function photo(fact) {
+  /* Rycina z książki (ryc): plik z data/ksiazki, podpis oraz autor, tytuł i rok książki. Bez źródła nie pokazujemy. */
+  function book(fact) {
+    const r = fact?.ryc;
+    if (!r || !/^data\/ksiazki\/[\w-]+\.webp$/.test(r.p) || ![r.c, r.zr].every(x => typeof x === "string" && x.trim().length > 8)) return null;
+    return { f: r.c, t: r.p, c: r.c, ks: r.zr, r: r.r, u: https(fact.src) && /sbc\.org\.pl/.test(fact.src) ? fact.src : "", a: "", l: "" };
+  }
+  function photo(fact) { return commons(fact) || book(fact); }
+  function commons(fact) {
     const p = fact?.img;
     if (p?.ok !== true || ![p.t, p.u, p.a, p.l, p.c].every(x => typeof x === "string" && x.trim())) return null;
     const image = https(p.t), file = https(p.u);
@@ -25,7 +32,7 @@
       if (img.complete && img.naturalWidth === 0) hide();
     }
   }
-  const api = { photo, https, hideBroken };
+  const api = { photo, book, https, hideBroken };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.FactMedia = api;
 })(globalThis);

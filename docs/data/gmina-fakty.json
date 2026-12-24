@@ -925,6 +925,98 @@
     "kat": "natura",
     "ks": "Opracowania o historii Tychów",
     "zr": "ksiazka"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Trzy pomysły na jedno miasto",
+    "o": "Nowe Tychy mogły powstać wzdłuż szosy, nad szosą mikołowską albo poniżej, aż do lasu. Wygrał wariant leśny, bo teren był prawie pusty i opadał ku południowi.",
+    "kat": "historia",
+    "ks": "H. Adamczewska-Wejchert, K. Wejchert, Jak powstawało miasto, 1995",
+    "ryc": {
+     "p": "data/ksiazki/1_002_1.webp",
+     "c": "Miasta i lasy wokół Katowic. 1: nowe miasta, 2: miasta istniejące, 3: lasy",
+     "zr": "H. Adamczewska-Wejchert, K. Wejchert, „Jak powstawało miasto. Monografia planowania”, Tychy 1995, ryc. I-1",
+     "r": 1.025
+    },
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "stamp",
+    "t": "Plan na 100 tysięcy ludzi",
+    "o": "W 1950 r. rząd postanowił rozbudować miasteczko do 100 tysięcy mieszkańców. Z tego samego roku jest projekt planu prof. T. Todorowskiego, wysłany do ministerstwa.",
+    "kat": "historia",
+    "ks": "H. Adamczewska-Wejchert, K. Wejchert, Jak powstawało miasto, 1995",
+    "ryc": {
+     "p": "data/ksiazki/1_013_1.webp",
+     "c": "Projekt planu nowych Tychów prof. T. Todorowskiego, 1950 r.",
+     "zr": "H. Adamczewska-Wejchert, K. Wejchert, „Jak powstawało miasto. Monografia planowania”, Tychy 1995, ryc. I-23",
+     "r": 0.724
+    },
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "hammer",
+    "t": "Cztery projekty, sześć zebrań",
+    "o": "Plany nowych Tychów rysowały konkurujące zespoły, także architekci Nowej Huty. Komisja oceniła cztery projekty na sześciu zebraniach i pojechała obejrzeć teren.",
+    "kat": "historia",
+    "ks": "H. Adamczewska-Wejchert, K. Wejchert, Jak powstawało miasto, 1995",
+    "ryc": {
+     "p": "data/ksiazki/1_017_1.webp",
+     "c": "Projekt konkursowy zespołu Miastoprojektu Nowa Huta pod kierunkiem T. Ptaszyckiego",
+     "zr": "H. Adamczewska-Wejchert, K. Wejchert, „Jak powstawało miasto. Monografia planowania”, Tychy 1995, ryc. I-27",
+     "r": 1.562
+    },
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "road-horizon",
+    "t": "Zanim wyrosły bloki",
+    "o": "Mapa z 1950 r. pokazuje kilka dróg, małe skupiska domów i ogromny las. Na pustym miejscu między starymi Tychami a Paprocanami stoi dziś miasto.",
+    "kat": "historia",
+    "ks": "H. Adamczewska-Wejchert, K. Wejchert, Jak powstawało miasto, 1995",
+    "ryc": {
+     "p": "data/ksiazki/1_070_1.webp",
+     "c": "Drogi, zabudowa i lasy w Tychach w 1950 r.",
+     "zr": "H. Adamczewska-Wejchert, K. Wejchert, „Jak powstawało miasto. Monografia planowania”, Tychy 1995, ryc. IV-80",
+     "r": 1.343
+    },
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "train",
+    "t": "Tablica dla dojeżdżających",
+    "o": "W 1950 r. na tablicy informacyjnej rozrysowano, jak z Tychów dojechać do pracy w okolicznych kopalniach i hutach. Nowe miasto miało być domem dla górników z wielu zakładów.",
+    "kat": "transport",
+    "ks": "H. Adamczewska-Wejchert, K. Wejchert, Jak powstawało miasto, 1995",
+    "ryc": {
+     "p": "data/ksiazki/1_154_1.webp",
+     "c": "Dojazdy z Tychów do kopalń i hut, tablica informacyjna z 1950 r.",
+     "zr": "H. Adamczewska-Wejchert, K. Wejchert, „Jak powstawało miasto. Monografia planowania”, Tychy 1995, ryc. VII-11",
+     "r": 1.232
+    },
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "crane",
+    "t": "Czterdzieści lat na jednym planie",
+    "o": "Najciemniejsze plamy to domy z lat 1951–1956. Potem miasto rosło ku południowi, w stronę lasów i jeziora, aż do 1990 r.",
+    "kat": "historia",
+    "ks": "H. Adamczewska-Wejchert, K. Wejchert, Jak powstawało miasto, 1995",
+    "ryc": {
+     "p": "data/ksiazki/1_165_2.webp",
+     "c": "Kolejność budowy. 1: przed 1951, 2: 1951–1956, 3: 1957–1970, 4: 1971–1980, 5: 1981–1990",
+     "zr": "H. Adamczewska-Wejchert, K. Wejchert, „Jak powstawało miasto. Monografia planowania”, Tychy 1995, ryc. VII-29",
+     "r": 0.799
+    },
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "users",
+    "t": "Koźlarze i wozacy",
+    "o": "Pierwsze bloki w Tychach murowano z cegły noszonej na piętra na plecach przez „koźlarzy”. Na budowę przywozili ją „wozacy” z konnymi zaprzęgami.",
+    "kat": "historia",
+    "ks": "H. Adamczewska-Wejchert, K. Wejchert, Jak powstawało miasto, 1995",
+    "zr": "ksiazka"
    }
   ],
   "2061011": [
@@ -3593,6 +3685,30 @@
     "src": "https://opencaching.pl/viewcache.php?wp=OP8SNF",
     "auto": 2,
     "rw": 1
+   },
+   {
+    "ic": "waves",
+    "t": "Łodzie pod zamkiem",
+    "o": "Czarna Przemsza tworzyła kiedyś zatokę u podnóża Góry Zamkowej. Była tam przystań dla łodzi rybackich i tych, które woziły towary w górę i w dół rzeki.",
+    "kat": "historia",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "ryc": {
+     "p": "data/ksiazki/3_052_1.webp",
+     "c": "Zamek w Będzinie w XIX w., według ówczesnego rysunku",
+     "zr": "L. Szaraniec, „Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza”, 1986",
+     "r": 1.392
+    },
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "leaf",
+    "t": "Bachus w parku",
+    "o": "W parku przy pałacu Mieroszewskich wśród starych drzew ustawiono w 1718 r. barokowe, kamienne figury Bachusa i Bachantki.",
+    "kat": "zabytki",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "2462011": [
@@ -3773,6 +3889,15 @@
     "kat": "transport",
     "src": "https://dzieje.pl/node/157073",
     "zr": "www"
+   },
+   {
+    "ic": "graduation-cap",
+    "t": "Polska szkoła w redakcji",
+    "o": "W 1932 r. w niemieckim wtedy Bytomiu otwarto Gimnazjum Polskie. Lekcje odbywały się w dawnym gmachu redakcji „Katolika”, przeniesionej do Opola.",
+    "kat": "historia",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "2411022": [
@@ -4266,6 +4391,33 @@
     "kat": "kultura",
     "src": "https://www.cieszyn.pl/urzad-miejski/pages/jak-zalatwic-sprawe/wydzial-kultury-i-promocji-miasta/laureaci-nagrod/1155,laur-srebrnej-cieszynianki",
     "zr": "www"
+   },
+   {
+    "ic": "speaker-high",
+    "t": "Dzwon z orłem Piastów",
+    "o": "Na dzwonie z 1641 r. w cieszyńskim kościele św. Trójcy jest herb miasta z piastowskim orłem. Ufundowała go księżna Elżbieta Lukrecja, ostatnia z cieszyńskich Piastów.",
+    "kat": "zabytki",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "flame",
+    "t": "Ratusz po trzech pożarach",
+    "o": "Cieszyński ratusz niszczyły pożary z 1720, 1789 i 1836 r. Po ostatnim odbudowano go według projektu wiedeńskiego architekta Josepha Kornhäusla.",
+    "kat": "historia",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "drop",
+    "t": "Altanka nad źródłem",
+    "o": "Studnię Trzech Braci nakrywa żeliwna altanka z 1868 r. Umieszczono na niej tekst legendy, która każe wierzyć, że Cieszyn powstał w roku 810.",
+    "kat": "legenda",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "2464011": [
@@ -12307,6 +12459,15 @@
     "src": "https://dzieje.pl/node/88456",
     "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
     "zr": "ksiazka"
+   },
+   {
+    "ic": "shield",
+    "t": "Górale kontra Szwedzi",
+    "o": "W marcu 1656 r. żywieccy górale bili się ze Szwedami pod Mikuszowicami i atakowali zajęty przez nich Żywiec. Miasto gościło też wtedy uchodzącego króla Jana Kazimierza.",
+    "kat": "historia",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "2404143": [
@@ -14270,6 +14431,15 @@
     "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
     "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
     "zr": "ksiazka"
+   },
+   {
+    "ic": "book-open",
+    "t": "Goethe i Niemcewicz pod jednym dachem",
+    "o": "Lech Szaraniec podaje, że w dworku przy ul. Górniczej 7 mieszkał w 1790 r. Goethe, a w 1821 r. Julian Ursyn Niemcewicz.",
+    "kat": "kultura",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "2406072": [
@@ -15896,6 +16066,12 @@
      "r": 1.5,
      "c": "Zamek w Raciborzu",
      "w": 1
+    },
+    "ryc": {
+     "p": "data/ksiazki/3_081_1.webp",
+     "c": "Kaplica zamkowa w Raciborzu, rysunek",
+     "zr": "L. Szaraniec, „Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza”, 1986",
+     "r": 1.067
     }
    },
    {
@@ -16070,6 +16246,21 @@
     "o": "1 września 1963 roku utworzono w nim Zasadniczą Szkołę Zawodową Po wybudowaniu w 1857 roku raciborskiej gazowni, 13 marca 1858 roku w mieście, w niektórych mieszkaniach, kantorach i halach fabrycznych, zapłonęły lampy oświetlenia gazowego.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP89CH",
     "auto": 2
+   },
+   {
+    "ic": "stamp",
+    "t": "Sobieski na zamku",
+    "o": "W 1683 r. na raciborskim zamku witano Jana III Sobieskiego, który spieszył z wojskiem pod Wiedeń. Najstarszy gród stał tu na wyspie zwanej Ostrogiem.",
+    "kat": "historia",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "ryc": {
+     "p": "data/ksiazki/3_080_1.webp",
+     "c": "Zamek w Raciborzu w XVIII w.",
+     "zr": "L. Szaraniec, „Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza”, 1986",
+     "r": 1.329
+    },
+    "zr": "ksiazka"
    }
   ],
   "2414042": [
@@ -19209,6 +19400,15 @@
     "src": "https://pl.wikipedia.org/wiki/Miko%C5%82%C3%B3w",
     "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
     "zr": "ksiazka"
+   },
+   {
+    "ic": "books",
+    "t": "Norwid u przyjaciela",
+    "o": "Lech Szaraniec podaje, że w 1845 r. był w Mikołowie Cyprian Norwid. Odwiedził mieszkającego tu przyjaciela, doktora Władysława Wężyka.",
+    "kat": "kultura",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "2410032": [
@@ -20503,6 +20703,21 @@
     "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
     "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
     "zr": "ksiazka"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Miasto jak jajko",
+    "o": "Na widoku z lotu ptaka z XVIII w. Żory mają kształt jajka. Dookoła biegną obwarowania, a w środku jest prostokątny rynek. Ten układ widać w mieście do dziś.",
+    "kat": "historia",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "ryc": {
+     "p": "data/ksiazki/3_097_1.webp",
+     "c": "Panorama Żor w XVIII w.",
+     "zr": "L. Szaraniec, „Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza”, 1986",
+     "r": 1.661
+    },
+    "zr": "ksiazka"
    }
   ],
   "2401073": [
@@ -20700,6 +20915,21 @@
     "o": "Księstwo siewierskie należało do biskupów krakowskich i miało własny skarb, wojsko i surowe prawo z karą śmierci. Do Rzeczypospolitej włączył je dopiero Sejm Wielki w 1790 r.",
     "kat": "historia",
     "src": "https://pl.wikipedia.org/wiki/Ksi%C4%99stwo_siewierskie",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka",
+    "ryc": {
+     "p": "data/ksiazki/3_084_1.webp",
+     "c": "Zamek w Siewierzu, litografia ze zbiorów Biblioteki Śląskiej",
+     "zr": "L. Szaraniec, „Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza”, 1986",
+     "r": 1.24
+    }
+   },
+   {
+    "ic": "factory",
+    "t": "18 browarów",
+    "o": "Do końca XVIII w. Siewierz słynął z garncarstwa i dobrego piwa. Działało tu 18 browarów, a trunek wysyłano między innymi na Śląsk.",
+    "kat": "gospodarka",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
     "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
     "zr": "ksiazka"
    }
@@ -26982,6 +27212,21 @@
      "c": "Zagroda Wsi Pszczyńskiej",
      "ok": true
     }
+   },
+   {
+    "ic": "paw-print",
+    "t": "Rynek z powozami",
+    "o": "Na dawnym widoku pszczyńskiego rynku mijają się jeźdźcy, powozy i spacerowicze. Nad dachami widać dwie wieże, a w tle długi rząd białych domów.",
+    "kat": "historia",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "ryc": {
+     "p": "data/ksiazki/3_077_1.webp",
+     "c": "Dawny widok rynku w Pszczynie",
+     "zr": "L. Szaraniec, „Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza”, 1986",
+     "r": 1.884
+    },
+    "zr": "ksiazka"
    }
   ],
   "2417152": [
@@ -31164,6 +31409,12 @@
      "r": 0.63,
      "c": "Ratusz w Skoczowie",
      "ok": true
+    },
+    "ryc": {
+     "p": "data/ksiazki/3_086_1.webp",
+     "c": "Ratusz w Skoczowie, rysunek",
+     "zr": "L. Szaraniec, „Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza”, 1986",
+     "r": 0.75
     }
    },
    {
@@ -32328,6 +32579,21 @@
     "src": "https://pl.wikipedia.org/wiki/Zamek_w_Rybniku",
     "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
     "zr": "ksiazka"
+   },
+   {
+    "ic": "flame",
+    "t": "Ogień dwa razy",
+    "o": "W 1788 r. spłonął drewniany ratusz, a w 1822 r. większość zabudowy Rybnika. Miasto odbudowano w stylu klasycznym, już z nowym ratuszem.",
+    "kat": "historia",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "ryc": {
+     "p": "data/ksiazki/3_083_1.webp",
+     "c": "Panorama Rybnika, w książce podpisana jako sztych z XVII w.",
+     "zr": "L. Szaraniec, „Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza”, 1986",
+     "r": 1.418
+    },
+    "zr": "ksiazka"
    }
   ],
   "2401062": [
@@ -33419,7 +33685,13 @@
     "t": "Ratusz z 1628 r.",
     "o": "Ratusz z 1628 r. rozbudowano na początku XIX w. Wokół rynku stoją barokowe kamieniczki.",
     "kat": "zabytki",
-    "src": "https://pl.wikipedia.org/wiki/Strumień_(miasto)#Zabytki"
+    "src": "https://pl.wikipedia.org/wiki/Strumień_(miasto)#Zabytki",
+    "ryc": {
+     "p": "data/ksiazki/3_088_1.webp",
+     "c": "Ratusz w Strumieniu, rysunek",
+     "zr": "L. Szaraniec, „Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza”, 1986",
+     "r": 0.702
+    }
    },
    {
     "ic": "church",
@@ -52106,6 +52378,15 @@
     "src": "https://pl.wikipedia.org/wiki/Strzelce_Opolskie",
     "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
     "zr": "ksiazka"
+   },
+   {
+    "ic": "coins",
+    "t": "Miasto za królewski posag",
+    "o": "W XVII w. Strzelce trafiły w zastaw do polskich Wazów za niewypłacony posag żony Zygmunta III. Miastem zarządzał Casper Colonna, który w 1650 r. kupił je na własność.",
+    "kat": "historia",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
    }
   ],
   "1603062": [
@@ -53707,6 +53988,36 @@
     "kat": "historia",
     "src": "https://zabytek.pl/en/obiekty/brzeg-zamek-piastow-slaskich-z-renesansowa-brama-i-kaplica",
     "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "waves",
+    "t": "Las wież nad Odrą",
+    "o": "Na dawnym rysunku Brzeg ogląda się od strony rzeki: z mostem, umocnieniami i lasem wież. Numery odsyłają do objaśnień na dole, na przykład do Bramy Odrzańskiej i ratusza.",
+    "kat": "historia",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "ryc": {
+     "p": "data/ksiazki/3_057_1.webp",
+     "c": "Dawny widok Brzegu od strony Odry, z numerami kościołów i bram",
+     "zr": "L. Szaraniec, „Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza”, 1986",
+     "r": 1.384
+    },
+    "zr": "ksiazka"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Pięć bram i szachownica ulic",
+    "o": "Średniowieczny Brzeg miał pięć bram: Wrocławską, Opolską, Małujowicką, Odrzańską i Starobrzeską. Równą siatkę ulic przecinał tylko trakt z Wrocławia do Krakowa, czyli ulica Długa.",
+    "kat": "historia",
+    "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
+    "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
+    "ryc": {
+     "p": "data/ksiazki/3_056_2.webp",
+     "c": "Plan starego Brzegu z zamkiem, ratuszem i kościołami",
+     "zr": "L. Szaraniec, „Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza”, 1986",
+     "r": 0.66
+    },
     "zr": "ksiazka"
    }
   ],

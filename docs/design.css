@@ -1328,3 +1328,12 @@ body.no-anim :is(.gmina-gra,.gg-dymek){animation:none}body.no-anim .gg-dymek{opa
 @font-face{font-family:"Barlow Semi Condensed";font-weight:400 500;font-display:swap;src:url(czcionki/barlow-medium.woff) format("woff")}
 @font-face{font-family:"Barlow Semi Condensed";font-weight:600 800;font-display:swap;src:url(czcionki/barlow-semibold.woff) format("woff")}
 body :is(.pz-pin,.op-tip,.urz-pin-b,.pz-ref,.analysis-origin-marker span){font-family:"Barlow Semi Condensed",var(--ui),sans-serif}body .pz-pin{font-size:14.5px}body :is(.op-tip,.urz-pin-b){font-size:14px}
+/* mapy i ryciny z książek: cały rysunek na papierze, znacznik i pełne źródło */
+.is-ks .gs-fph,.is-ks .dyk-ph{position:relative;background:#f3ecdd}.is-ks .gs-fph img{height:210px;object-fit:contain;padding:8px 8px 0}.is-ks .dyk-ph img{object-fit:contain;padding:8px}
+.ks-tag{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:#5b4a2f;color:#fff;font:600 12px/1 var(--ui,system-ui)}.ks-tag .ic{width:14px;height:14px}
+.ks-foot{display:flex;align-items:center;gap:10px;margin:8px 0;padding:9px 11px;border-radius:12px;background:#f3ecdd}.ks-foot p{flex:1;min-width:0;margin:0!important;font:400 12px/1.4 var(--ui,system-ui)!important;color:#5b4a2f!important}.ks-foot b{display:block;color:#33291a}.ks-foot p a{font:inherit;color:#5b4a2f;text-decoration:underline}.ks-foot .dyk-btn{flex:none;background:#306078;color:#fff}@media(max-width:600px){.ks-foot{flex-direction:column;align-items:flex-start}}
+.ks-grid{columns:2 240px;column-gap:10px}.ks-fig{break-inside:avoid;margin:0 0 10px;border-radius:16px;overflow:hidden;background:#f3ecdd}.ks-fig button{display:block;width:100%;padding:8px 8px 0;border:0;background:none;cursor:zoom-in}.ks-fig img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:9px}
+.ks-fig figcaption{padding:9px 12px 12px;font:400 12px/1.4 var(--ui,system-ui);color:#5b4a2f}.ks-fig b{display:block;margin-bottom:4px;font-size:13.5px;color:#33291a}.ks-fig figcaption span{display:flex;gap:5px;align-items:flex-start}.ks-fig .ic{width:14px;height:14px;flex:none;margin-top:1px}
+.ks-inne{margin:4px 0 8px!important;font:500 13px/1.4 var(--ui,system-ui)!important;color:#3a3a3c}.ks-btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.ks-btns .dyk-btn{background:#fff;color:#306078}
+#gminaStory .gs-sec{scroll-margin-top:72px}
+.photo-book img{background:#f3ecdd;min-width:min(900px,88vw);object-fit:contain}

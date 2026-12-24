@@ -77,13 +77,27 @@ test('wszystkie jednostki z katalogu mają ciekawostki, w tym pięć uzupełnion
   }
 });
 
-test('ciekawostki z książek: tytuł książki jako źródło, własny krótki tekst, bez skanów, na stronie statycznej tytuł zamiast słowa „Źródło”', () => {
+test('ciekawostki z książek: tytuł książki jako źródło, własny krótki tekst, na stronie statycznej tytuł zamiast słowa „Źródło”', () => {
   const zks = Object.entries(facts).flatMap(([k, l]) => l.filter(f => f.ks).map(f => [k, f]));
   assert.ok(zks.length >= 25);
   for (const [, f] of zks) {
     assert.ok(f.ks.length > 10 && f.o.length < 300 && !/—/.test(f.o + f.t + f.ks), f.t);
     assert.ok(!f.src || media.https(f.src), f.t);
-    assert.equal(f.img, undefined, 'skanów książek nie publikujemy');
   }
   assert.match(fs.readFileSync(path.join(root, 'g', '1601011.html'), 'utf8'), /Z Brzegu do Szwecji[\s\S]*?<a href="https:\/\/zabytek\.pl[^>]*>L\. Szaraniec, Zabytkowe ośrodki/);
+});
+
+test('mapy i ryciny z książek: plik istnieje, podpis, autor, tytuł i rok, oznaczenie w aplikacji i na stronie statycznej', () => {
+  const ryc = Object.values(facts).flat().filter(f => f.ryc);
+  assert.ok(ryc.length >= 17);
+  const pliki = fs.readdirSync(path.join(root, 'data/ksiazki')).sort();
+  assert.deepEqual([...new Set(ryc.map(f => path.basename(f.ryc.p)))].sort(), pliki, 'bez plików, których nikt nie podpisuje');
+  for (const f of ryc) {
+    const b = media.book(f);
+    assert.ok(b, f.t); assert.match(b.ks, /^[^,]+.*„.+”.*\b(19|20)\d\d\b/, f.t); assert.ok(!/—/.test(b.c + b.ks));
+    assert.ok(fs.statSync(path.join(root, f.ryc.p)).size < 340000, f.t);
+  }
+  assert.equal(media.book({ ryc: { ...ryc[0].ryc, zr: '' } }), null, 'bez źródła nie ma ryciny');
+  assert.equal(media.photo({ ryc: { ...ryc[0].ryc, p: 'https://example.org/x.webp' } }), null);
+  assert.match(fs.readFileSync(path.join(root, 'g', '1601011.html'), 'utf8'), /data\/ksiazki\/3_057_1\.webp[\s\S]*?Z książki: L\. Szaraniec/);
 });
