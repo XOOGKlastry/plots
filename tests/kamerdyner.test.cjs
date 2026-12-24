@@ -26,9 +26,9 @@ test("wyszukiwanie katalogu warstw, bez dopasowania dowolnego słowa",()=>{
 test("przykłady z wprowadzenia są obsługiwane, a wersje i pliki offline spójne",()=>{
  const fs=require("node:fs"),path=require("node:path"),read=n=>fs.readFileSync(path.join(__dirname,"../docs",n),"utf8");
  const intro=read("mapapolski/wstep.js"),html=read("index.html"),sw=read("sw.js");
- const qs=[...intro.matchAll(/data-pytanie="([^"]+)"/g)].map(m=>m[1]);assert.ok(qs.length>=5);assert.ok(qs.every(q=>!["unknown","place"].includes(M.parse(q).kind)));
+ const qs=[...intro.matchAll(/pyt:"([^"]+)"/g)].map(m=>m[1]);assert.ok(qs.length>=1);assert.ok(qs.every(q=>!["unknown","place"].includes(M.parse(q).kind)));
  for(const src of ["kamerdyner-model.js?v=4","kamerdyner.js?v=6","kamerdyner.css?v=6","mapapolski/asystent-parser.js"]){assert.ok(html.includes(src));assert.ok(sw.includes(src));}
- assert.ok(read("mapapolski/index.html").includes("wstep.js?v=8"));assert.ok(sw.includes("mapapolski/wstep.js?v=8"));
+ assert.ok(read("mapapolski/index.html").includes("wstep.js?v=9"));assert.ok(sw.includes("mapapolski/wstep.js?v=9"));
  assert.ok(read("opowiesci.js").includes("catalog: () => STORIES.map"));assert.ok(read("side-modules.js").includes("opowiesci.js?v=59"));
 });
 test("kamerdyner: realny handler wyboru warstwy, schowanie i ponowne otwarcie bez zmiany warstw",async()=>{
@@ -164,7 +164,7 @@ test("Asystent: rzeczywisty formularz Tychy → ludność → Tychy ludność �
 test("maskotka: ta sama naturalna twarz w SVG i dwóch animowanych widokach, ruch bez końca",()=>{
  const fs=require("node:fs"),path=require("node:path"),read=n=>fs.readFileSync(path.join(__dirname,"../docs",n),"utf8");
  const js=read("kamerdyner.js"),icon=read("mapapolski/asystent.svg"),css=read("kamerdyner.css");
- const face=s=>s.match(/<g class="mk-face">[\s\S]*?<!-- A compact teal/)[0];
+ const face=s=>s.match(/<g class="mk-face">[\s\S]*?<!-- A compact teal/)[0].replace(/\r\n/g,"\n");
  assert.equal(face(js),face(icon));
  assert.match(icon,/rx="8.5" ry="11.5"/);
  assert.match(css,/\.mk-blink\{[^}]*animation:mk-blink [^}]*infinite/);

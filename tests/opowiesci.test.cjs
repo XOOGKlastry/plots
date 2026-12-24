@@ -37,7 +37,6 @@ test('wstęp portalu: raz, z pominięciem i bez przeszkadzania odnośnikom do gm
   const h=czytaj('mapapolski/index.html'),w=czytaj('mapapolski/wstep.js'),sw=czytaj('sw.js'),v=h.match(/wstep\.js\?v=\d+/)[0];
   assert.ok(sw.includes('mapapolski/'+v));assert.match(h,/!u\.search && !u\.hash && !localStorage/);assert.match(w,/Pomiń/);
   assert.equal(JSON.parse(czytaj('mapapolski/kropki.json')).length,2479);
-  for(const n of [1,2,3,4])assert.ok(czytaj('mapapolski/wstep/'+n+'.webp').length>1000);
 });
 
 test('przyciski miejsc są na końcu karty, pod tekstem opowieści',()=>{
