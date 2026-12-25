@@ -1173,6 +1173,7 @@
   window.BudMetric = k => { budCur = k; const m = window.PLOTS?.map; if (m?.getLayer("x-bud-gmin")) m.setPaintProperty("x-bud-gmin", "fill-color", BudPaint(k)); const e = document.getElementById("budLeg"); if (e) e.innerHTML = budLegend(); };
   const TITLES = { transportLayers: "Drogi i kolej", limitLayers: "Lotnictwo, wojsko, przesył", heritageLayers: "Zabytki", sportLayers: "Sport, imprezy i noclegi", workLayers: "Fabryki, kopalnie, rolnictwo", curioLayers: "Rekordy i ciekawostki", urbexLayers: "Opuszczone miejsca", youtubeLayers: "Z YouTube" };
   LAYERS.push(...(window.MIEJSCA?.warstwy({ legendRow, note, link, esc, map }) || []));
+  LAYERS.push(...(window.DROGI_NUMERY?.warstwy({ legendRow, esc, map }) || []));
   window.ExtraLayers = { LAYERS, legendRow, note, row, link, fmt };
 
   /* ---------- engine ---------- */
@@ -1265,7 +1266,7 @@
   function restyle() { for (const L of LAYERS) if (added.has(L.id) && !map.getLayer(L._l0 || (L._l0 = L.layers("x-" + L.id)[0].id))) { added.delete(L.id); if (document.getElementById("x-" + L.id)?.checked) apply(L, true); } }
 
   function card(L, f, ll) {
-    const c = L.card(f.properties || {}, raw[L.id], f, sideData[L.id]); if (!c) return false;
+    const c = L.card(f.properties || {}, raw[L.id], f, sideData[L.id], ll); if (!c) return false; if (c.gotowe) return true; // warstwa sama pokazuje kartę
     const [lon, lat] = ll;
     if (L.showGmina) { const gid = window.MunicipalityContext?.local?.(lon, lat); if (gid) window.MunicipalBoundaries?.show(gid); }
     app.showInfo(`<div class="phead"><h2>${esc(c.title || L.label)}</h2></div><div class="en-card">${c.body || ""}<p><small class="muted">Źródło: ${esc(c.src || "")}</small></p>

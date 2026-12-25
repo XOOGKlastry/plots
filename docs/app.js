@@ -39,7 +39,7 @@
   /* Nasze etykiety (nie podkład) mają własny krój: Barlow Semi Condensed z katalogu czcionki/ (robi je mapgen/nowe/czcionka/glify.py).
      Nazwy niemieckie i pruskie mają krój gotycki, a dawne nazwy odmianę „Skreslony” z kreską wrysowaną w znaki (gotyk.py).
      Zakresy znaków, których tam nie ma, dalej idą z Noto Sans na serwerze podkładu. */
-  const krojEtykiet = (url) => { const m = /\/((?:Barlow(?:%20| )Semi(?:%20| )Condensed|Grenze(?:%20| )Gotisch)(?:%20| )(Medium|SemiBold|Skreslony))\/(\d+-\d+)\.pbf/.exec(url); if (!m) return undefined;
+  const krojEtykiet = (url) => { const m = /\/((?:Barlow(?:%20| )Semi(?:%20| )Condensed|Grenze(?:%20| )Gotisch|Drogowskaz)(?:%20| )(Medium|SemiBold|Skreslony))\/(\d+-\d+)\.pbf/.exec(url); if (!m) return undefined;
     return { url: /^(0-255|256-511|8192-8447)$/.test(m[3]) ? new URL(`czcionki/${m[1].replace(/ /g, "%20")}/${m[3]}.pbf`, document.baseURI).href : `https://tiles.openfreemap.org/fonts/Noto%20Sans%20${m[2] === "SemiBold" ? "Bold" : "Regular"}/${m[3]}.pbf` }; };
   const map = new maplibregl.Map({
     container: "map", transformRequest: krojEtykiet,
@@ -556,7 +556,7 @@
     updStatus();
   });
   function syncMapScale(){const far=map.getZoom()<MINZ;document.body.classList.toggle("municipality-scale",far);// A chosen point or parcel keeps its card when zooming out; only an empty card gives way to the gmina view.
-    if(far&&curTab!=="gmina"&&!currentPlace&&!window.DistanceModule?.isOpen())tab("gmina");
+    if(far&&curTab!=="gmina"&&!currentPlace&&!card.querySelector(".dn-karta")&&!window.DistanceModule?.isOpen())tab("gmina");
     }
   map.on("load",syncMapScale);map.on("zoomend",syncMapScale);
   map.on("dragstart", () => { if (isMobile() && (panel.dataset.snap === "half" || panel.dataset.snap === "full")) snap("peek"); });

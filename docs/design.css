@@ -1325,6 +1325,8 @@ body.no-anim :is(.gmina-gra,.gg-dymek){animation:none}body.no-anim .gg-dymek{opa
 /* krój naszych etykiet na mapie: Barlow Semi Condensed (OFL, czcionki/OFL.txt) */
 @font-face{font-family:"Barlow Semi Condensed";font-weight:400 500;font-display:swap;src:url(czcionki/barlow-medium.woff) format("woff")}
 @font-face{font-family:"Barlow Semi Condensed";font-weight:600 800;font-display:swap;src:url(czcionki/barlow-semibold.woff) format("woff")}
+/* tablice drogowe: Drogowskaz (freeware, czcionki/drogowskaz.txt) */
+@font-face{font-family:"Drogowskaz";font-display:swap;src:url(czcionki/drogowskaz.woff) format("woff")}
 /* nazwy niemieckie i pruskie oraz pieczęcie niemieckich map */
 @font-face{font-family:"Grenze Gotisch";font-weight:400 800;font-display:swap;src:url(czcionki/gotyk.woff) format("woff")}
 body :is(.pz-pin,.op-tip,.urz-pin-b,.pz-ref,.analysis-origin-marker span){font-family:"Barlow Semi Condensed",var(--ui),sans-serif}body .pz-pin{font-size:14.5px}body :is(.op-tip,.urz-pin-b){font-size:14px}
@@ -1343,3 +1345,41 @@ body :is(.pz-pin,.op-tip,.urz-pin-b,.pz-ref,.analysis-origin-marker span){font-f
 /* Gdy nie ma wiarygodnego motywu, duża karta zachowuje sam tekst zamiast przypadkowej dekoracji. */
 .dyk .fact-art[data-art="neutral"],.gs-fact .fact-art[data-art="neutral"]{display:none!important}
 .dyk.dyk-noimg:not(:has(.fact-art:not([data-art="neutral"]))){grid-template-columns:1fr}
+
+/* Drogi z numerami i linie kolejowe (drogi-numery.js) */
+.dn-tab{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 7px;border-radius:5px;font:400 15px/1 "Drogowskaz","Barlow Semi Condensed",sans-serif;color:#fff;background:#c1121f;box-shadow:inset 0 0 0 1.5px #c1121f,inset 0 0 0 3px #fff;white-space:nowrap}
+.dn-tab.dn-W{background:#ffcf1f;color:#111;box-shadow:inset 0 0 0 1.5px #111}
+.dn-tab.dn-E{background:#0a7d3c;box-shadow:inset 0 0 0 1.5px #0a7d3c,inset 0 0 0 3px #fff}
+.dn-tab.dn-K{background:#1f3b73;box-shadow:inset 0 0 0 1.5px #1f3b73,inset 0 0 0 3px #fff}.dn-tab.dn-K2{background:#7b8591;box-shadow:inset 0 0 0 1.5px #7b8591,inset 0 0 0 3px #fff}
+.dn-tab.dn-duza{height:46px;min-width:58px;padding:0 13px;font-size:28px;border-radius:9px;box-shadow:inset 0 0 0 2.5px #c1121f,inset 0 0 0 5px #fff}
+.dn-tab.dn-duza.dn-W{box-shadow:inset 0 0 0 2.5px #111}.dn-tab.dn-duza.dn-E{box-shadow:inset 0 0 0 2.5px #0a7d3c,inset 0 0 0 5px #fff}.dn-tab.dn-duza.dn-K{box-shadow:inset 0 0 0 2.5px #1f3b73,inset 0 0 0 5px #fff}
+.dn-gl{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.dn-gl>div{display:grid;gap:2px;min-width:0}.dn-gl b{font-size:18px;line-height:1.2}.dn-gl div span{color:#5b6470;font-size:14px;line-height:1.3}
+.dn-obok{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:13px;color:#5b6470}.dn-obok button,.dn-sas>button:first-child{border:0;background:none;padding:4px 0;cursor:pointer}
+.dn-tablice{display:grid;gap:8px;margin:0 0 10px}
+.dn-tablica{padding:9px 11px 8px;border-radius:10px;background:#0a7d3c;color:#fff;box-shadow:inset 0 0 0 2px #0a7d3c,inset 0 0 0 4px #fff;font-family:"Drogowskaz","Barlow Semi Condensed",sans-serif}
+.dn-tablica.dn-tA{background:#1f5fbf;box-shadow:inset 0 0 0 2px #1f5fbf,inset 0 0 0 4px #fff}
+.dn-tg{display:flex;align-items:center;gap:9px;padding:2px 4px 4px}.dn-tg svg{width:26px;height:26px;flex:none}.dn-tg small{font:400 14px/1 "Drogowskaz","Barlow Semi Condensed",sans-serif;margin-left:auto}
+.dn-tablica button{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;min-height:30px;padding:3px 5px;border:0;border-radius:5px;background:none;color:#fff;font:400 18px/1.2 "Drogowskaz","Barlow Semi Condensed",sans-serif;text-align:left;cursor:pointer}
+.dn-tablica button b{font-weight:400}.dn-tablica button:hover{background:rgba(255,255,255,.16)}
+.dn-prz{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.dn-prz button{flex:1 1 130px;display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 12px;border:1px solid #cfd8dd;border-radius:11px;background:#fff;color:#254b5d;font:600 14.5px/1 inherit;cursor:pointer}.dn-prz button svg{width:18px;height:18px}.dn-prz .dn-jedz{background:#306078;border-color:#306078;color:#fff}
+.dn-karta details{border-top:1px solid #e6eaed;padding:4px 0}.dn-karta summary{padding:9px 0;font-weight:600;cursor:pointer}
+.dn-lista{display:grid}.dn-ls{display:flex;justify-content:space-between;gap:10px;min-height:34px;align-items:center;padding:4px 6px;border:0;border-radius:7px;background:none;font:500 14.5px/1.25 inherit;color:#1f2933;text-align:left;cursor:pointer}.dn-ls small{color:#5b6470;white-space:nowrap;font-size:13px}.dn-ls:hover{background:#eef3f5}
+.dn-karta h3{font-size:15px;margin:14px 0 6px}
+.dn-fakty{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 4px;font-size:14px;color:#4a5560}.dn-fakty b{color:#1f2933;font-size:16px}
+.dn-schemat{list-style:none;margin:0;padding:0;--t:#1f3b73}.dn-schemat.bez{--t:#a0622d}.dn-schemat.nie{--t:#98a1a8}
+.dn-schemat li{position:relative;padding-left:26px}.dn-schemat li::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:5px;background:var(--t)}.dn-schemat li:first-child::before{top:50%}.dn-schemat li:last-child::before{bottom:50%}
+.dn-schemat li::after{content:"";position:absolute;left:3.5px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;box-sizing:border-box;background:#fff;border:3px solid var(--t)}.dn-schemat li.dn-s1::after{left:6px;width:9px;height:9px;margin-top:-4.5px;border-width:2px}.dn-schemat li.dn-s2::after{left:7px;width:7px;height:7px;margin-top:-3.5px;border-width:0;background:#fff}
+.dn-schemat button{display:flex;align-items:center;gap:7px;width:100%;min-height:32px;padding:3px 6px;border:0;border-radius:7px;background:none;text-align:left;font:600 14.5px/1.2 inherit;color:#1f2933;cursor:pointer}.dn-schemat .dn-s1 button{font-weight:500}.dn-schemat .dn-s2 button{font-weight:400;color:#6b7580;font-size:13px}.dn-schemat button:hover{background:#eef3f5}
+.dn-schemat em{font:400 11.5px/1 "Drogowskaz","Barlow Semi Condensed",sans-serif;color:#1f3b73;background:#e6ebf5;border-radius:4px;padding:3px 5px}.dn-schemat small{margin-left:auto;color:#5b6470;font-weight:400;font-size:12.5px;white-space:nowrap}.dn-schemat .tu button{background:#fff3c4}
+.dn-peron{margin:4px 0 10px;padding:12px 14px;border-radius:8px;background:#1f3b73;color:#fff;text-align:center}.dn-peron b{font:400 25px/1.15 "Drogowskaz","Barlow Semi Condensed",sans-serif}
+.dn-sas{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;padding:5px 0;border-top:1px solid #e6eaed}.dn-sas button:not(:first-child){border:0;border-radius:8px;background:#eef3f5;padding:7px 9px;min-height:44px;font:600 13.5px/1.25 inherit;color:#1f3b73;text-align:left;cursor:pointer}.dn-sas button:last-child{text-align:right}.dn-sas small{display:block;font-weight:400;color:#5b6470;font-size:12px}.dn-sas i{font-style:normal;color:#5b6470;font-size:13px;text-align:center}
+.dn-szukaj{display:flex;align-items:center;gap:8px;margin:4px 0 8px;padding:0 10px;height:42px;border:1px solid #cfd8dd;border-radius:11px;background:#fff}.dn-szukaj svg{width:18px;height:18px;color:#5b6470;flex:none}.dn-szukaj input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 16px/1 inherit;color:#1f2933}.dn-szukaj:focus-within{border-color:#306078;box-shadow:0 0 0 2px rgba(48,96,120,.2)}
+.dn-wyniki{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;max-height:196px;overflow:auto}.dn-wyniki button{border:0;background:none;padding:2px 0;cursor:pointer}.dn-wyniki .dn-st{padding:6px 10px;border-radius:7px;background:#1f3b73;color:#fff;font:400 14px/1.1 "Drogowskaz","Barlow Semi Condensed",sans-serif}
+.dn-rodz{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.dn-rodz button{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border:1px solid #cfd8dd;border-radius:9px;background:#fff;color:#1f2933;font:600 13px/1 inherit;cursor:pointer}.dn-rodz i{width:14px;height:5px;border-radius:2px}.dn-rodz [aria-pressed=false]{color:#8b949c;background:#f3f5f6}.dn-rodz [aria-pressed=false] i{opacity:.3}
+.dn-auto{z-index:5;pointer-events:none}.dn-auto .dn-tab{height:32px;min-width:40px;font-size:20px;border-radius:7px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
+.dn-hud{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));width:min(400px,calc(100vw - 24px));box-sizing:border-box;padding:12px 14px 14px;border-radius:12px;background:#0a7d3c;color:#fff;box-shadow:inset 0 0 0 2px #0a7d3c,inset 0 0 0 4px #fff,0 8px 28px rgba(0,0,0,.3);font-family:"Drogowskaz","Barlow Semi Condensed",sans-serif}
+.dn-hud.dn-tA{background:#1f5fbf;box-shadow:inset 0 0 0 2px #1f5fbf,inset 0 0 0 4px #fff,0 8px 28px rgba(0,0,0,.3)}.dn-hud.dn-tK{background:#1f3b73;box-shadow:inset 0 0 0 2px #1f3b73,inset 0 0 0 4px #fff,0 8px 28px rgba(0,0,0,.3)}
+.dn-hud .dn-tg{padding-right:84px}.dn-hud .dn-tg small{margin:0}.dn-nast{min-height:78px}.dn-nast span{display:flex;justify-content:space-between;gap:12px;font-size:19px;line-height:26px}.dn-nast b{font-weight:400}
+.dn-pas{height:4px;border-radius:2px;background:rgba(255,255,255,.3);margin-top:8px;overflow:hidden}.dn-pas i{display:block;height:100%;width:0;background:#fff}
+.dn-pauza,.dn-stop{position:absolute;top:10px;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:9px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}.dn-pauza{right:54px}.dn-stop{right:10px}.dn-pauza svg,.dn-stop svg{width:20px;height:20px}
+@media(max-width:767px){.dn-hud{bottom:calc(84px + env(safe-area-inset-bottom))}}
