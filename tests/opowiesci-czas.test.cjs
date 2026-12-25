@@ -165,7 +165,7 @@ test("pieczęć przejmuje chronologię mapy, rok strażnika nie duplikuje daty a
 test("spójna typografia opowieści: krój Barlow Semi Condensed na etykietach i schematach, UI zgodne z Atlasem",()=>{
  const main=read("opowiesci.js"),sym=read("opowiesci-symulacje.js"),pts=read("opowiesci-punkty.js"),clock=read("opowiesci-czas.js");
  for(const [src,id] of [[main,"op-ct"],[main,"op-rec-t"],[main,"op-v-t"],[sym,"op-s-t"]]){
-  const fragment=src.slice(src.indexOf('id: "'+id+'"'),src.indexOf('id: "'+id+'"')+350);
+  const fragment=src.slice(src.indexOf('id: "'+id+'"'),src.indexOf('id: "'+id+'"')+420);
   assert.match(fragment,/"text-font": \["Barlow Semi Condensed Medium"\]/,id);
  }
  assert.match(main,/\.op-tip\{[^}]*"Barlow Semi Condensed"/);

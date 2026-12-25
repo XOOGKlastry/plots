@@ -10,7 +10,7 @@
     ["Ludzie i okolica", "users-three", "", ["terr-spis", "terr-gunb", "terr-internet", "x-noc", "surPrices", "poiAll"], "gestosc_ludnosci"],
     ["Zagrożenia", "warning", "", ["terr-powodz", "x-susza", "terr-osuwiska", "terr-egms", "terr-gornicze"], "powodz_1_proc"],
     ["Woda", "drop", "", ["x-wp-zlewnie", "x-wp-rzeki", "x-kanaly", "x-wp-podziemne", "x-wp-nadzory", "x-wp-chronione"], "wodociag_proc"],
-    ["Przyroda i grunt", "tree", "", ["terr-lasy", "x-gleby", "x-cieniowanie", "x-wysokosci"], "lesistosc_proc"],
+    ["Przyroda i grunt", "tree", "", ["terr-lasy", "x-gleby", "x-cieniowanie", "x-wysokosci", "x-widoki", "x-jaskinie"], "lesistosc_proc"],
     ["Energetyka", "lightning", "", ["en-wn", "x-przesyl", "en-moce", "en-sn", "en-wiatr", "x-wiatr-domy", "en-pv", "en-inne", "en-magazyny", "en-ladowanie", "en-odb"], "turbiny_100km2"],
     ["OZE i klimat", "wind", "", ["zas-wind", "zas-power", "zas-pvout", "zas-ghi", "zas-temp", "x-klimat-st", "en-miejsca", "en-wdost", "en-pog", "terr-geotermia", "x-cieplo"], "wiatr_dost2_proc"],
     ["Powietrze", "cloud", "", ["zas-air", "x-gios", "x-eprtr"], "ceeb_kociol_pozakl_proc"],
@@ -20,7 +20,7 @@
     ["Kultura i nauka", "mask-happy", "", ["x-sceny", "x-muzea"]],
     ["Fabryki, kopalnie, rolnictwo", "factory", "", ["x-fabryki", "x-kopalnie", "x-rolnictwo"]],
     ["Miasta i wsie", "buildings", "", ["x-rodowod", "x-rynki"]],
-    ["Historia", "castle-turret", "hist-section", ["x-jezyki", "x-stare-mapy", "x-zabory", "x-zabytki", "x-zamki", "x-szlaki", "x-latarnie", "x-mlyny", "x-wieze", "x-archeo", "x-grodziska", "x-pomniki"], "nid_rejestr_100km2"],
+    ["Historia", "castle-turret", "hist-section", ["x-jezyki", "x-stare-mapy", "x-zabory", "x-zabytki", "x-zamki", "x-szlaki", "x-kapliczki", "x-latarnie", "x-mlyny", "x-wieze", "x-archeo", "x-grodziska", "x-pomniki"], "nid_rejestr_100km2"],
     ["Przygoda", "warning", "adv-section", ["x-urbex", "x-bunkry", "x-zanikle", "x-odludzia"]]
   ];
   /* Warstwy, które można łączyć z innymi. Pozostałe włączają się pojedynczo: nowa wyłącza poprzednią. */

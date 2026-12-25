@@ -1,7 +1,7 @@
 // Warstwy z miejscami: dane pasują do kolorów, a opowieści z serii piątej wołają miejsca, które są w warstwach.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const D=path.join(__dirname,'../docs'),czytaj=f=>fs.readFileSync(path.join(D,f),'utf8');
-const w={};vm.runInNewContext(czytaj('warstwy-miejsca.js'),{window:w});const K=w.MIEJSCA.K,ids=Object.keys(K).filter(i=>i!=='rolnictwo');
+const w={};vm.runInNewContext(czytaj('warstwy-miejsca.js'),{window:w});const K=w.MIEJSCA.K,ids=Object.keys(K).filter(i=>i!=='rolnictwo'&&i!=='kapliczki');
 const dane=Object.fromEntries(ids.map(i=>[i,JSON.parse(czytaj(`data/miejsca/${i}.geojson`)).features]));
 test('każdy punkt leży w Polsce albo tuż przy granicy, ma nazwę i znany rodzaj',()=>{
   for(const i of ids){assert.ok(dane[i].length>20,i);for(const f of dane[i]){const p=f.properties,c=f.geometry.coordinates;assert.ok(p.n,i);if(p.k==="z")continue;assert.ok(K[i][p.k],`${i} ${p.n} ${p.k}`);for(const [x,y] of f.geometry.type==="Point"?[c]:c.flat())assert.ok(x>14&&x<24.4&&y>48.9&&y<55,`${i} ${p.n} ${x} ${y}`);if(p.it)assert.ok(p.il,`${i} ${p.n} bez licencji`);}}
@@ -15,6 +15,10 @@ test('miejsca z opowieści są w warstwach',()=>{
     for(const m of cz[i+2].matchAll(/\bna: "([^"]+)"/g))if(!naz.has(m[1]))brak.push(id+': '+m[1]);}
   }
   assert.ok(n>200,n);assert.deepEqual(brak,[]);
+});
+test('kapliczki: zwarta tablica, punkty w Polsce, znany rodzaj i bez telefonów',()=>{
+  const L=JSON.parse(czytaj('data/miejsca/kapliczki.json'));assert.ok(L.length>50000);
+  for(const [x,y,k,l,n,t,o] of L){assert.ok(x>14&&x<24.4&&y>48.9&&y<55,`${x} ${y}`);assert.ok(K.kapliczki[k]);assert.ok(!l||l>=1400&&l<=2026,l);assert.doesNotMatch([n,t,o].join(' '),/\+48|@/);}
 });
 test('warstwy są w panelu i w pamięci podręcznej',()=>{
   const r=czytaj('layer-regroup.js');for(const i of Object.keys(K))assert.ok(r.includes(`"x-${i}"`),i);

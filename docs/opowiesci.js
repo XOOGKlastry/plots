@@ -282,7 +282,7 @@ body.no-anim .op-r i u{transition:none}`;
   const Z = {}, gj = new Map(), geojson = u => { if (!gj.has(u)) gj.set(u, fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)); return gj.get(u); };
   const values = key => (key === "wydluzenie" || key === "obwod" ? Z.custom[key] : null) || (Z.defs.get(key) ? window.StatsMap.series(Z.defs.get(key)) : new Map());
   const NOWE = window.OPOWIESCI_NOWE?.({ Z, esc, nf, values, gmName, json: geojson, OI });
-  if (NOWE) STORIES.unshift(...NOWE.nowe, ...[window.OPOWIESCI_KOLEJNE, window.OPOWIESCI_TRZECIE, window.OPOWIESCI_CZWARTE, window.OPOWIESCI_PIATE, window.OPOWIESCI_SZOSTE, window.OPOWIESCI_SIODME, window.OPOWIESCI_OSME, window.OPOWIESCI_DZIEWIATE, window.OPOWIESCI_DZIESIATE, window.OPOWIESCI_SLASK, window.OPOWIESCI_SLASK2, window.OPOWIESCI_JEDENASTE, window.OPOWIESCI_DWUNASTE, window.OPOWIESCI_TRZYNASTE, window.OPOWIESCI_CZTERNASTE, window.OPOWIESCI_PIETNASTE, window.OPOWIESCI_SZESNASTE, window.OPOWIESCI_SIEDEMNASTE, window.OPOWIESCI_OSIEMNASTE, window.OPOWIESCI_DZIEWIETNASTE, window.OPOWIESCI_DWUDZIESTE, window.OPOWIESCI_DWUDZIESTEPIERWSZE, window.OPOWIESCI_TYCHY].flatMap(f => f?.({ Z, esc, nf, values, gmName, json: geojson }, NOWE.H) || []));
+  if (NOWE) STORIES.unshift(...NOWE.nowe, ...[window.OPOWIESCI_KOLEJNE, window.OPOWIESCI_TRZECIE, window.OPOWIESCI_CZWARTE, window.OPOWIESCI_PIATE, window.OPOWIESCI_SZOSTE, window.OPOWIESCI_SIODME, window.OPOWIESCI_OSME, window.OPOWIESCI_DZIEWIATE, window.OPOWIESCI_DZIESIATE, window.OPOWIESCI_SLASK, window.OPOWIESCI_SLASK2, window.OPOWIESCI_JEDENASTE, window.OPOWIESCI_DWUNASTE, window.OPOWIESCI_TRZYNASTE, window.OPOWIESCI_CZTERNASTE, window.OPOWIESCI_PIETNASTE, window.OPOWIESCI_SZESNASTE, window.OPOWIESCI_SIEDEMNASTE, window.OPOWIESCI_OSIEMNASTE, window.OPOWIESCI_DZIEWIETNASTE, window.OPOWIESCI_DWUDZIESTE, window.OPOWIESCI_DWUDZIESTEPIERWSZE, window.OPOWIESCI_DWUDZIESTEDRUGIE, window.OPOWIESCI_DWUDZIESTETRZECIE, window.OPOWIESCI_DWUDZIESTECZWARTE, window.OPOWIESCI_TYCHY].flatMap(f => f?.({ Z, esc, nf, values, gmName, json: geojson }, NOWE.H) || []));
   for (const [id, d] of Object.entries(NOWE?.H.dodatki || {})) { const s = STORIES.find(x => x.id === id); if (s) s.steps = [...(d.p || []), ...s.steps, ...(d.k || [])]; } // kroki dołożone w nowszych plikach
   const GRUPY = [["miasta", "Miasta i wsie", "skąd się wzięły, jak rosły i jak wyglądają z góry"], ["historia", "Ślady historii", "co z przeszłości widać na mapie do dziś"], ["kultura", "Kultura i nauka", "teatry, muzea i filmy"], ["sport", "Sport i wielkie imprezy", "stadiony, tory, lodowiska i festiwale"], ["praca", "Praca i przemysł", "kopalnie, fabryki, pola i prąd"], ["droga", "W drodze", "granice, samoloty, pociągi i noclegi"], ["ludzie", "Ludzie i miejsca", "jak mieszkamy, mówimy i co jemy"], ["przyroda", "Przyroda i krajobraz", "rzeki, drzewa, skały i morze"]];
   /* Opowieści przeniesione do nowych grup; reszta zostaje w grupie z definicji. */
@@ -415,9 +415,9 @@ body.no-anim .op-r i u{transition:none}`;
       if (!map.getLayer("op-rec-t")) map.addLayer({ id: "op-rec-t", type: "symbol", source: "op-rec", layout: { "text-field": ["get", "_l"], "text-font": ["Barlow Semi Condensed Medium"], "text-size": 13, "text-line-height": 1.15, "text-letter-spacing": .012, "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 10, "symbol-placement": "point" },
         paint: { "text-color": col, "text-halo-color": "#fffdf7", "text-halo-width": 1.15, "text-halo-blur": .22 } }); }
   }
-  function unlayers() { lotyOff(); for (const id of ["op-rec-t", "op-rec-p", "op-rec-l", "op-rec-h", "op-rec-f", "op-ct", "op-c", "op-zab", "op-sel", "op-line", "op-fill", ...WIZ]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-rec", "op-c", "op-zab", "op-g", "op-v", "op-orto", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); }
+  function unlayers() { lotyOff(); for (const id of ["op-rec-t", "op-rec-p", "op-rec-l", "op-rec-h", "op-rec-f", "op-ct", "op-c", "op-zab", "op-sel", "op-line", "op-fill", ...WIZ]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-rec", "op-c", "op-zab", "op-g", "op-v", "op-orto", "op-maska", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); }
   /* Kroki z opowiesci-nowe.js: wielokąty, linie, kropki i podpisy z kolorem w danych, pod nimi opcjonalnie ortofotomapa albo obszary państw z 1914 r. */
-  const WIZ = ["op-v-t", "op-v-k", "op-v-p", "op-v-a", "op-v-l", "op-v-h", "op-v-o", "op-v-f", "op-zf", "op-stara", "op-orto"], PUSTY = { type: "FeatureCollection", features: [] };
+  const WIZ = ["op-v-t", "op-v-k", "op-v-p", "op-v-a", "op-v-l", "op-v-h", "op-v-o", "op-v-f", "op-zf", "op-stara", "op-maska", "op-orto"], PUSTY = { type: "FeatureCollection", features: [] };
   const ORTO = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=EPSG:3857&TILEMATRIX=EPSG:3857:{z}&TILEROW={y}&TILECOL={x}";
   /* stara mapa w kroku opowieści (d.stara = klucz wydania z data/stare/p, pliki PMTiles w R2) */
   let staraK = "";
@@ -491,15 +491,29 @@ body.no-anim .op-r i u{transition:none}`;
   const setRec = fs => (obiekty = fs, map.getSource("op-rec"))?.setData({ type: "FeatureCollection", features: fs });
   /* Krok ze `skos` ogląda się z ukosa. Każdy inny lot i wyjście z opowieści prostują mapę, bo użytkownik sam jej nie wyprostuje. */
   let bliskiModel = false, modelZwiniety = false;
+  /* W locie ziemia jest płaska, a potem wyrasta góra i środek kadru ucieka do góry. Gdy teren się wczyta, kamera spokojnie wraca na właściwe miejsce. */
+  const osadz = (b, w, step) => {
+    let n = 0, ile = 0, reka = false; const stop = () => { reka = true; }, cel = step.k.na || [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2]; map.once("dragstart", stop); map.once("wheel", stop);
+    const koniec = () => { clearInterval(t); map.off("dragstart", stop); map.off("wheel", stop); };
+    const t = setInterval(() => {
+      if (story?.steps[idx] !== step || reka || ++n > 40) return koniec();
+      if (!map.getTerrain?.() || map.isMoving() || !map.isSourceLoaded(map.getTerrain().source)) return;
+      const k = map.getContainer(), q = map.project(cel), x = q.x - (w.left + k.clientWidth - w.right) / 2, y = q.y - (w.top + k.clientHeight - w.bottom) / 2;
+      if (++ile > 3 || Math.hypot(x, y) < 26) return koniec();
+      map.panBy([x, y], { duration: calm() ? 0 : 600, essential: true });
+    }, 160);
+  };
   const flyTo = (b, z) => {
-    const step = story?.steps[idx], p = step?.k?.skos || 0, d = { duration: calm() ? 0 : 1600, essential: true }, w = padding(); widok = [b, z];
+    const step = story?.steps[idx], p = step?.k?.skos || 0, d = { duration: calm() ? 0 : 1600, essential: true, freezeElevation: true }, w = padding(); widok = [b, z]; // freezeElevation: teren 3D wolno włączyć w trakcie lotu, inaczej mapa staje
     if (!p) { map.fitBounds(b, { padding: w, retainPadding:false, maxZoom: z, pitch: 0, bearing: 0, ...d }); return; }
     const api=window.OPOWIESCI_KAMERA, k=map.getContainer();
     // Lokalny budynek: rzeczywisty zarys na obu pozycjach i cały ruch.
     const model=[].concat(step.k.sym || []).map(s=>api?.movingBuilding?.(s)).find(Boolean);
     const target=model || b, max=model ? Math.max(z,19.5) : z;
     const pose=api?.pose?.(target,max,p,w,k.clientWidth,k.clientHeight,bliskiModel);
+    if(pose && step.k.kier!=null)pose.bearing=step.k.kier; // krok wybiera stronę świata, na którą patrzy
     if(pose)map.easeTo({...pose,padding:{top:0,bottom:0,left:0,right:0},...d});
+    if(pose && step.k.teren)osadz(b,w,step);
     else map.fitBounds(target, { padding:w,retainPadding:false,maxZoom:max,pitch:0,bearing:0,...d });
   };
   const prosto = () => { if (!map.getPitch()) return; map.once("moveend", () => { if (!story && map.getPitch()) map.jumpTo({ pitch: 0, bearing: 0 }); }); map.easeTo({ pitch: 0, bearing: 0, duration: calm() ? 0 : 500 }); };
@@ -560,6 +574,13 @@ body.no-anim .op-r i u{transition:none}`;
   /* Symulacje opowieści szczegółowych (opowiesci-symulacje.js): własne warstwy, sprzątane przed każdym krokiem. */
   const sym = window.OPOWIESCI_SYM?.({ map, ic, esc, json: u => geojson(u), bezRuchu: () => bezRuchu(), po: () => { dopasuj(); wiecej(); } });
   const vis = (id, on) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+  /* Widok z ukosa sięga za granicę, gdzie ortofotomapa ma czarne kafle. Zasłania je jasna plama wzdłuż dokładnej granicy; od morza zostaje otwarta. */
+  let maskaDane = null, maskaChce = false;
+  const maska = async on => { maskaChce = on; if (!on || map.getLayer("op-maska")) return vis("op-maska", on);
+    maskaDane ??= fetch("data/opowiesci/granica_panstwa.json").then(r => r.json()).then(j => { const L = Object.fromEntries(j.features.map(f => [f.properties.k, f.geometry.coordinates])), w = [...L.cz, ...L.sk, ...L.ua, ...L.by, ...L.lt, ...L.ru, [19.6435, 57], [14.2261, 57], ...L.de]; w.push(w[0]);
+      return { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[0, 42], [40, 42], [40, 62], [0, 62], [0, 42]], w] } }; }).catch(() => (maskaDane = null));
+    const g = await maskaDane; if (!g || !maskaChce || !map.getLayer("op-orto") || map.getSource("op-maska")) return;
+    const po = map.getStyle().layers, i = po.findIndex(l => l.id === "op-orto"); map.addSource("op-maska", { type: "geojson", data: g, tolerance: .05 }); map.addLayer({ id: "op-maska", type: "fill", source: "op-maska", paint: { "fill-color": "#e7ebe4", "fill-antialias": false } }, po[i + 1]?.id); };
   /* Podkład kroku o jednym miejscu: dzisiejsza mapa, zdjęcie z lotu ptaka i dawne mapy tej okolicy. Gdzie mamy starą mapę, wczytuje się od razu.
      data/opowiesci/stare_zasieg.json: wydanie → wiersz kafli z13 → [od, do, rok]; wycinki.json: dodatkowo dawne zdjęcia lotnicze
      „opowieść|tytuł kroku” → [obrazek, klucz dla stara(), rok, środek, szerokość kadru w km] */
@@ -637,7 +658,7 @@ body.no-anim .op-r i u{transition:none}`;
     }
     const dawne = l.filter(q => q.stara).sort((a,b) => a.rok-b.rok);
     const lista = [l[0], l[1], ...dawne, { v: "topo", n: "Topograficzna" }]; if (window.CIENIOWANIE) lista.splice(2, 0, { v: "nmt", n: "Rzeźba", km: Math.max(.6, Math.min(m.km || 2, 12)) });
-    const ownAnimation = [].concat(step.k?.sym || []).some(q => ["mapy","plan","miasto","rosnie"].includes(q.typ));
+    const ownAnimation = [].concat(step.k?.sym || []).some(q => ["mapy","plan","miasto","rosnie","bryla","przejazd","kronika"].includes(q.typ));
     const start = model?.pick(lista,era,{pk:step.k?.pk,fields:wlasny(step,d)==="pola",preferPhoto:!!(step.k?.orto || step.v0==="orto" || step.k?.pk==="orto" || blisko),ownAnimation}) || lista.find(q=>q.v===step.k?.pk)?.v || (step.v0==="orto"||blisko?"orto":lista[0].v);
     return { ...m, lista, start, era };
   }
@@ -712,7 +733,7 @@ body.no-anim .op-r i u{transition:none}`;
     if (map.getSource("op-g")) { map.removeFeatureState({ source: "op-g" }); if (d.fill) for (const f of Z.geo.features) { const c = d.fill(f.properties.k); if (c) map.setFeatureState({ source: "op-g", id: f.properties.k }, { c }); }
       const me = window.PLOTS_GMINY?.current?.(); if (d.fill && me) map.setFeatureState({ source: "op-g", id: me }, { sel: true }); }
     if (d.zab || d.zabFill) liniaZaborow();
-    vis("op-fill", !!d.fill); vis("op-line", !!d.fill); vis("op-sel", !!d.fill); vis("op-orto", !!d.orto); const jestStara = stara(d.stara, d.staraBB);
+    vis("op-fill", !!d.fill); vis("op-line", !!d.fill); vis("op-sel", !!d.fill); vis("op-orto", !!d.orto); maska(!!d.orto && !!(step.k?.skos || step.k?.teren)); const jestStara = stara(d.stara, d.staraBB);
     storyLabelTone(!!d.orto || (jestStara && aerialLabelBase(d.stara)));
     // Znak źródła należy do faktycznie wybranego podkładu, nie do tekstu opowieści.
     if (p?.loty) lotyOn(step, p, on); else { lotyOff(); window.PLOTS_PODKLAD_ZNAK?.story(jestStara ? d.stara : d.orto ? "orto" : null, {bbox:d.staraBB || undefined,point:p?.at}); } vis("op-zf", !!d.zabFill); vis("op-zab", !!(d.zab || d.zabFill));
@@ -745,7 +766,7 @@ body.no-anim .op-r i u{transition:none}`;
       for (const g of ((await galeria(st.id))[step.title] || []).slice(0, 4)) { const im = new Image(); im.decoding = "async"; im.src = commons(g[0], 500); } }, 350);
   }
   /* Czarne granice działek z podkładu zasłaniałyby rysunek. */
-  function wizOff() { lotyOff(); window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); staraK = ""; for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
+  function wizOff() { lotyOff(); window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-maska", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); staraK = ""; for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
   async function render() {
     const st = story, step = st.steps[idx], my = ++rtok; window.AsystentLektor?.prepare(st.id+":"+idx); if(ui.pk.dataset.compact==="1"){ui.pk.hidden=true;zwinPodklady();syncPodklady();} window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); punkty.zamknij(); obiekty = null; if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
     punktyGotowe = false; map.getCanvas().style.cursor = ""; punkty.akcje([]); ui.card.querySelector(".op-mjs").innerHTML = "";

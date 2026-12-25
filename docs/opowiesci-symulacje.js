@@ -1,5 +1,6 @@
 /* Symulacje w opowieściach szczegółowych. Krok ma w opisie `sym`: jedną symulację albo listę.
    Na mapie: szlak (wędrówka z przystankami), miasto (bryły domów przybywają i płoną), rosnie (prawdziwe bloki wyrastają okres po okresie), osada (przenosiny), powodz, plan (dawny plan nałożony na teren), mapy (dawne mapy przenikają się w czasie), wiatraki (rosną i się kręcą), przesuw (budynek jedzie na nowe miejsce po dawnym zdjęciu lotniczym), dzieje (granice Polski i sąsiadów rok po roku, z flagami).
+   bryla (makieta 3D rośnie na mapie w prawdziwej wysokości), kronika (wydarzenia godzina po godzinie, strzałki, linia frontu, śnieg), semafor (telegraf optyczny), przejazd (kamera jedzie drogą nad ukształtowaniem terenu).
    W karcie: kadry (makieta wykonana według zdjęć, etap po etapie), quiz. Obrazy mają grać same: klikania w części i układanek nie dodajemy. Rysuje własne warstwy op-s-*, sprząta je stop(). Wszystko gra w pętli, kliknięcie zatrzymuje. Bez animacji pokazuje od razu stan końcowy. */
 window.OPOWIESCI_SYM = function (ctx) {
   "use strict"; const { map, ic, esc, json, bezRuchu, po } = ctx;
@@ -9,6 +10,7 @@ window.OPOWIESCI_SYM = function (ctx) {
   const css = `.op-sym{margin:4px 0 12px;user-select:none;-webkit-user-select:none}.op-sc.op-zf>.op-sym{grid-column:1/-1}.op-sy{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:2px 0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}.op-sy output{flex:1;font:600 15px/1.35 var(--ui,system-ui,sans-serif);color:#1c1c1e;min-height:2.7em;cursor:pointer;transition:opacity .3s}.op-sy output b{color:var(--op-c);font-weight:750}.op-sy:focus-visible{outline:2px solid var(--op-c);outline-offset:3px;border-radius:6px}
 .op-sy-z{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--op-c);color:#fff;opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s}.op-sy-z .ic{width:15px;height:15px}.op-stoi .op-sy-z{opacity:1;transform:none}.op-maB3{position:relative;display:flex;flex-direction:column}.op-maB3 .op-sy{order:-1;padding:0 0 6px}.op-maB3 .op-sy output{min-height:1.35em}.op-maB3 .op-b3{margin-bottom:4px}.op-maB3 .op-b3{cursor:pointer}.op-maB3 .op-sy-z{position:absolute;right:10px;top:38px;width:38px;height:38px;pointer-events:none}.op-maB3 .op-sy-z .ic{width:18px;height:18px}.op-znika output{opacity:0}
 .op-fm{display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none}.op-fl{display:block;height:24px;width:auto;max-width:44px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.95),0 1px 5px rgba(0,0,0,.4)}.op-fm span{font:600 12.5px/1.15 "Barlow Semi Condensed",var(--ui,system-ui,sans-serif);color:#1c1c1e;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,0 0 4px #fff;white-space:nowrap}.op-fm .op-got{font-family:"Grenze Gotisch","Barlow Semi Condensed",serif;font-size:1.16em;letter-spacing:.01em}.op-fm s{display:block;order:-1;font:600 12px/1.15 "Barlow Semi Condensed",var(--ui,system-ui,sans-serif);color:#48637a;position:relative;text-decoration:none;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}.op-fm s::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:1.5px;background:#c92a2a}.op-fm s.op-got{font-size:15px}.op-fm-n span{font-size:15px}.op-fm-n small{font-size:12.5px}.op-fm s+.op-got,.op-fm s+span{animation:op-nowa .5s ease-out}.op-fm small{font:500 11px/1.15 "Barlow Semi Condensed",var(--ui,system-ui,sans-serif);color:#5b6470;text-shadow:0 0 3px #fff,0 0 3px #fff}@keyframes op-nowa{from{opacity:0;transform:translateY(7px)}}@media(max-width:760px){.op-fl{height:19px}.op-fm span{font-size:11.5px}}
+.op-kro{font-variant-numeric:tabular-nums}.op-kro b{font-size:1.45em;line-height:1.1}.op-kro i{font-style:normal;font-weight:700}.op-snieg{position:absolute;inset:0;pointer-events:none;z-index:2;background:rgba(236,243,250,.3)}.op-smf{display:grid;justify-items:center;width:64px;pointer-events:none}.op-smf svg{width:46px;height:auto;display:block;filter:drop-shadow(0 1px 2px rgba(30,40,50,.35))}.op-smf span{font:600 14px/1.1 'Barlow Semi Condensed',system-ui,sans-serif;color:#33281c;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;white-space:nowrap}
 .op-sym-spokojna .op-sy-z{opacity:1;transform:none;width:34px;height:34px}
 .op-sym-spokojna .op-sy{align-items:center;margin-top:5px}
 .op-sym-spokojna .op-sg{background:#f4f6f5;border:1px solid #dfe5e2}
@@ -28,7 +30,7 @@ window.OPOWIESCI_SYM = function (ctx) {
     map.addLayer({ id: "op-s-f", type: "circle", source: "op-s", filter: g("Point", ["has", "pl"]), paint: { "circle-color": "#ff922b", "circle-opacity": ["get", "pl"], "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 5, 16, 20], "circle-blur": 1 } });
     map.addLayer({ id: "op-s-l", type: "line", source: "op-s", filter: g("LineString"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": ["get", "w"], "line-opacity": ["get", "o"], "line-blur": ["coalesce", ["get", "b"], 0] } });
     map.addLayer({ id: "op-s-p", type: "circle", source: "op-s", filter: g("Point", ["has", "r"]), paint: { "circle-color": ["get", "c"], "circle-opacity": ["get", "o"], "circle-stroke-opacity": ["get", "o"], "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["*", .8, ["get", "r"]], 13, ["get", "r"], 16, ["*", 2, ["get", "r"]]], "circle-stroke-color": "#fff", "circle-stroke-width": ["get", "s"] } });
-    map.addLayer({ id: "op-s-t", type: "symbol", source: "op-s", filter: g("Point", ["has", "l"]), layout: { "text-field": ["get", "l"], "text-font": ["Barlow Semi Condensed Medium"], "text-size": 14, "text-line-height": 1.15, "text-letter-spacing": .012, "text-variable-anchor": ["top", "bottom", "left", "right"], "text-radial-offset": .9, "text-padding": 2 }, paint: { "text-color": ["get", "c"], "text-opacity": ["get", "lo"], "text-halo-color": "#fffdf7", "text-halo-width": 1.15, "text-halo-blur": .22 } });
+    map.addLayer({ id: "op-s-t", type: "symbol", source: "op-s", filter: g("Point", ["has", "l"]), layout: { "text-field": ["case", ["has", "g"], ["format", ["get", "g"], { "text-font": ["literal", ["Grenze Gotisch Medium"]], "font-scale": 1.12 }, ["case", ["==", ["get", "l"], ""], "", ["concat", "\n", ["get", "l"]]], { "font-scale": .86 }], ["format", ["get", "l"], {}]], "text-font": ["Barlow Semi Condensed Medium"], "text-size": 14, "text-line-height": 1.15, "text-letter-spacing": .012, "text-variable-anchor": ["top", "bottom", "left", "right"], "text-radial-offset": .9, "text-padding": 2 }, paint: { "text-color": ["get", "c"], "text-opacity": ["get", "lo"], "text-halo-color": "#fffdf7", "text-halo-width": 1.15, "text-halo-blur": .22 } });
     map.addLayer({ id: "op-s-i", type: "symbol", source: "op-s", filter: g("Point", ["has", "ik"]), layout: { "icon-image": ["get", "ik"], "icon-size": ["coalesce", ["get", "is"], 1], "icon-allow-overlap": true, "icon-ignore-placement": true }, paint: { "icon-opacity": ["coalesce", ["get", "io"], 1] } });
   }
   const plik = u => (u.includes("/") ? u : "img/brzeznica/" + u) + ".webp"; // nazwa z ukośnikiem to cała ścieżka
@@ -198,6 +200,31 @@ window.OPOWIESCI_SYM = function (ctx) {
     if (p === "w") return ["case", ["!", ["has", "w"]], sama("d"), inne("d", "w"), ["format", ...stara("d"), ...teraz("w")], sama("w")];
     return ["case", ["all", ["has", "w"], ["!=", ["coalesce", g("w"), ""], g("n")], ["!=", ["coalesce", g("w"), ""], g("d")]], ["format", ...stara("d"), ...stara("w"), ...teraz("n")], inne("d", "n"), ["format", ...stara("d"), ...teraz("n")], sama("n")];
   }
+  /* Kamera powoli obchodzi punkt i wraca; ruch palcem albo myszą ją zwalnia. */
+  function obiegnij(os, ile) {
+    let b0 = null, wolno = !!ile; const pusc = e => { if (e.originalEvent) wolno = false; }, Z = ["dragstart", "rotatestart", "zoomstart", "pitchstart"];
+    for (const z of Z) map.on(z, pusc); znaczniki.push({ remove() { for (const z of Z) map.off(z, pusc); } });
+    return t => { if (!wolno || t <= 0 || bezRuchu() || map.isMoving()) return; b0 ??= map.getBearing(); map.easeTo({ bearing: b0 + ile * Math.sin(Math.PI * t), around: os, duration: 0, essential: true }); };
+  }
+  /* Śnieg nad mapą; zwraca funkcję zatrzymującą razem z animacją. */
+  function zadymka(sila) {
+    const k = document.createElement("canvas"), box = map.getContainer(), w = k.width = box.clientWidth, h = k.height = box.clientHeight, x = k.getContext("2d"); k.className = "op-snieg"; k.setAttribute("aria-hidden", "true"); box.querySelector(".maplibregl-canvas-container").append(k); znaczniki.push(k);
+    const n = Math.round(Math.min(420, w * h / 2600) * sila), T = Array.from({ length: n }, (_, i) => ({ x: Math.sin(i * 91.7) * 43758.5 % 1 * w, y: Math.sin(i * 47.3) * 24634.6 % 1 * h, r: 1.1 + i % 7 * .42, v: .7 + i % 5 * .33 })); T.forEach(p => { p.x = Math.abs(p.x); p.y = Math.abs(p.y); });
+    let r = 0; const rysuj = () => { x.clearRect(0, 0, w, h); x.fillStyle = "#fff"; x.strokeStyle = "rgba(70,100,130,.28)"; x.lineWidth = .8; for (const p of T) { x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); x.stroke(); } }, krok = () => { if (!k.isConnected) return; for (const p of T) { p.y += p.v * 1.5; p.x += p.v * 1.1 * sila; if (p.y > h) p.y = -4; if (p.x > w) p.x = -4; } rysuj(); r = requestAnimationFrame(krok); };
+    rysuj(); return stoi => { cancelAnimationFrame(r); if (!stoi && !bezRuchu()) r = requestAnimationFrame(krok); };
+  }
+  /* Ukształtowanie terenu 3D (krok z polem `teren`: przewyższenie). Kafle wysokości ładują się tylko na taki krok. */
+  function teren(ile, cien) {
+    if (!ile) { if (map.getTerrain?.()) map.setTerrain(null); for (const id of ["op-teren-c", "op-teren"]) { if (map.getLayer(id)) map.removeLayer(id); if (map.getSource(id)) map.removeSource(id); } return; }
+    const dem = { type: "raster-dem", tiles: ["https://tiles.mapterhorn.com/{z}/{x}/{y}.webp"], encoding: "terrarium", tileSize: 512, maxzoom: 12, attribution: '<a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">© Mapterhorn</a>' };
+    if (!map.getSource("op-teren")) map.addSource("op-teren", dem);
+    // Na jasnej mapie bez cieniowania gór nie widać (osobne źródło: tak zaleca MapLibre).
+    if (cien && !map.getSource("op-teren-c")) { map.addSource("op-teren-c", dem); const po = map.getStyle().layers.find(l => l.type === "line" || l.type === "symbol")?.id; map.addLayer({ id: "op-teren-c", type: "hillshade", source: "op-teren-c", paint: { "hillshade-exaggeration": .62, "hillshade-shadow-color": "#41576a", "hillshade-highlight-color": "#ffffff", "hillshade-accent-color": "#7b8f83" } }, po); }
+    map.setTerrain({ source: "op-teren", exaggeration: ile });
+  }
+  /* Podpis „~Gleiwitz|Gliwice”: niemiecka nazwa z epoki gotykiem, pod nią dzisiejsza. */
+  const podp = n => { if (!n.startsWith("~")) return { l: n }; const [g, l = ""] = n.slice(1).split("|"); return { g, l }; };
+  const podpHtml = n => { if (!n.startsWith("~")) return esc(n.replace(/\n/g, " ")); const [g, l] = n.slice(1).split("|"); return `<span class="op-got">${esc(g)}</span>${l ? ` (${esc(l)})` : ""}`; };
   const SYM = {
     schemat: spokojnySchemat,
     // Umowny kierunek przemieszczenia między miejscami, nie odtworzony przebieg drogi.
@@ -286,8 +313,8 @@ window.OPOWIESCI_SYM = function (ctx) {
       let za1 = s.sledz && innerWidth <= 760; if (za1) map.once("dragstart", () => { za1 = false; });
       const jedz = t => { if (!za1 || t === 0) return; const r = T[0], g = gdzie(r, t), a = Math.floor(g), b = r.w[Math.min(a + 1, r.w.length - 1)], c = [r.w[a][0] + (b[0] - r.w[a][0]) * (g - a), r.w[a][1] + (b[1] - r.w[a][1]) * (g - a)], dol = innerHeight - (host.closest(".op-card")?.getBoundingClientRect().top || innerHeight); sledzi = true; map.jumpTo({ center: c, zoom: s.sledz, padding: { top: 60, bottom: Math.max(0, dol), left: 0, right: 0 } }); };
       odtwarzacz(host, s, klucz, s.czas || 16000, t => { jedz(t); rys(T.flatMap(r => { const g = gdzie(r, t), a = Math.floor(g), n = r.w[Math.min(a + 1, r.w.length - 1)], x = [r.w[a][0] + (n[0] - r.w[a][0]) * (g - a), r.w[a][1] + (n[1] - r.w[a][1]) * (g - a)], za = [...r.w.slice(0, a + 1), x];
-        return [L(r.w, { c: r.c, w: 2, o: .28 }), ...(za.length > 1 ? [L(za, { c: "#fff", w: 7, o: .85 }), L(za, { c: r.c, w: 4, o: .95 })] : []), ...r.st.map(q => P(q.p.slice(0, 2), { c: r.c, r: g >= q.i ? 5.5 : 4, s: 1.6, o: g >= q.i ? 1 : .45, ...(s.ma.has(q.p[2].trim()) || q.p[2].trim() !== q.p[2] || T.some(o => o !== r && T.indexOf(o) < T.indexOf(r) && o.st.some(y => y.p[2] === q.p[2])) ? {} : { l: q.p[2].trim(), lo: g >= q.i ? 1 : .55 }) })), P(x, { ik: r.ik })]; })); },
-      t => { const r = T[0], g = gdzie(r, t), q = [...r.st].reverse().find(x => g >= x.i - .01) || r.st[0]; return `<span><b>${esc(q.p[2].trim())}</b>${q.p[3] ? ": " + esc(q.p[3]) : ""}</span>`; }, undefined,
+        return [L(r.w, { c: r.c, w: 2, o: .28 }), ...(za.length > 1 ? [L(za, { c: "#fff", w: 7, o: .85 }), L(za, { c: r.c, w: 4, o: .95 })] : []), ...r.st.map(q => P(q.p.slice(0, 2), { c: r.c, r: g >= q.i ? 5.5 : 4, s: 1.6, o: g >= q.i ? 1 : .45, ...(s.ma.has(q.p[2].trim()) || q.p[2].trim() !== q.p[2] || T.some(o => o !== r && T.indexOf(o) < T.indexOf(r) && o.st.some(y => y.p[2] === q.p[2])) ? {} : { ...podp(q.p[2].trim()), lo: g >= q.i ? 1 : .55 }) })), P(x, { ik: r.ik })]; })); },
+      t => { const r = T[0], g = gdzie(r, t), q = [...r.st].reverse().find(x => g >= x.i - .01) || r.st[0]; return `<span><b>${podpHtml(q.p[2].trim())}</b>${q.p[3] ? ": " + esc(q.p[3]) : ""}</span>`; }, undefined,
       t => { const r = T[0], g = gdzie(r, t), i = r.st.findLastIndex(x => g >= x.i - .01), q = s.datyPrzystankow ? metaCzas(s.datyPrzystankow[Math.max(0, i)]) : etapCzas(s, t); if (!q) return; const a = Math.floor(g), b = r.w[Math.min(a + 1, r.w.length - 1)]; return { ...q, punkt: r.w[a].map((v, j) => v + (b[j] - v) * (g - a)) }; });
     },
     /* lata: [[rok, liczba domów, opis], …], pozary: [rok, …]; bryly: dzisiejsze domy [wysokość, x, y, x, y, …] w stutysięcznych stopnia od [19, 51], stawiane od rynku na zewnątrz */
@@ -395,7 +422,7 @@ window.OPOWIESCI_SYM = function (ctx) {
     },
     /* Wiatraki w miejscach z mapy: rosną po kolei, potem kręcą się same. Bryły rysuje warstwa z opowiesci-bryly.js. */
     wiatraki(host, s, klucz) {
-      const n = s.pkt.length, w = window.OPOWIESCI_BRYLY?.wiatraki("op-s-w", s.pkt, bezRuchu()); if (w && !map.getLayer("op-s-w")) { map.addLayer(w.warstwa); dod.push("op-s-w"); }
+      const n = s.pkt.length, w = window.OPOWIESCI_BRYLY?.wiatraki("op-s-w", s.pkt, bezRuchu(), s.dawny); if (w && !map.getLayer("op-s-w")) { map.addLayer(w.warstwa); dod.push("op-s-w"); }
       odtwarzacz(host, s, klucz, s.czas || 11000, t => { w?.wzrost(s.pkt.map((_, i) => Math.max(0, Math.min(1, t * 1.25 * n - i)))); map.triggerRepaint?.(); }, t => `<span>${[...s.opis].reverse().find(q => t >= q[0])[1]}</span>`, on => w?.stoj(on));
     },
     /* Osadnicy z jednego miejsca zakładają drugie. */
@@ -434,6 +461,72 @@ window.OPOWIESCI_SYM = function (ctx) {
       odtwarzacz(host, s, klucz, s.czas || 12000, t => { map.getSource("op-s-dom")?.setData(F1(poz(gladko((t - .16) / .5)))); if (map.getLayer("op-s-zdj")) map.setPaintProperty("op-s-zdj", "raster-opacity", 1 - gladko((t - .72) / .16)); }, t => `<span>${[...s.opis].reverse().find(q => t >= q[0])[1]}</span>`);
     },
 
+    /* ---------- makieta 3D: bryły o prawdziwej wysokości, w metrach od punktu `os` (obrót `kat`) ----------
+       cz: [[kształt, od wysokości, do wysokości, kolor, chwila od, chwila do], …]; kształt: ["r", x, y, szer, głęb, obrót] prostokąt, ["o", x, y, promień, boki] koło, ["w", [[x, y], …]] wielobok.
+       maszt: { h, bok, c: [kolor, kolor], odc: [[wysokość, promień], …], zlom, pad: [od, do] }. obrot: o ile stopni kamera obchodzi makietę. */
+    bryla(host, s, klucz) {
+      const [ox, oy] = s.os, ky = 111200, kx = 111320 * Math.cos(oy * Math.PI / 180), ka = -(s.kat || 0) * Math.PI / 180, C = Math.cos(ka), S = Math.sin(ka);
+      const ll = ([x, y]) => [ox + (x * C - y * S) / kx, oy + (x * S + y * C) / ky];
+      const prost = (x, y, w, d, o = 0) => { const a = o * Math.PI / 180, c = Math.cos(a), z = Math.sin(a); return [[-w, -d], [w, -d], [w, d], [-w, d]].map(([p, q]) => [x + (p * c - q * z) / 2, y + (p * z + q * c) / 2]); };
+      const ksz = q => q[0] === "r" ? prost(q[1], q[2], q[3], q[4], q[5]) : q[0] === "o" ? Array.from({ length: q[4] || 20 }, (_, i) => [q[1] + q[3] * Math.cos(i * 2 * Math.PI / (q[4] || 20)), q[2] + q[3] * Math.sin(i * 2 * Math.PI / (q[4] || 20))]) : q[1];
+      const W = (r, b, h, c) => { const k = r.map(ll); return { type: "Feature", properties: { b: Math.max(0, b), h: Math.max(0, h), c }, geometry: { type: "Polygon", coordinates: [[...k, k[0]]] } }; };
+      const cz = (s.cz || []).map(q => ({ r: ksz(q[0]), b: q[1], h: q[2], c: q[3], od: q[4] ?? .06, doo: q[5] })), m = s.maszt, wz = s.wzrost || .1;
+      const tka = (x, y, z, dz, bok, c) => W(prost(x, y, bok, bok), z - dz / 2, z + dz / 2, c);
+      const maszt = t => { const f = [], n = 60, d = m.h / n, up = gladko((t - .04) / .4), [p0, p1] = m.pad || [2, 3], u = ogranicz((t - p0) / (p1 - p0)), a = Math.PI * .97 * gladko(u / .62), g = Math.PI / 2 * gladko((u - .5) / .42);
+        for (let i = 0; i < n; i++) { const z = (i + .5) * d; if (z > m.h * up) break; let x = 0, v = z; if (u > 0) { if (z > m.zlom) { x = Math.sin(a) * (z - m.zlom); v = m.zlom + Math.cos(a) * (z - m.zlom); } const r = Math.min(v, m.zlom); x -= Math.sin(g) * r * (z > m.zlom ? 1 : 1); v = v - r + r * Math.cos(g); }
+          f.push(tka(x, x * .18, Math.max(3, v), d * (u > 0 ? .8 : 1.02), m.bok, m.c[Math.floor(i / 5) % 2])); }
+        if (!u) for (const [w, r] of m.odc) if (w <= m.h * up) for (const k of [90, 210, 330]) for (let j = 1; j < 16; j++) { const q = j / 16; f.push(tka(Math.cos(k * Math.PI / 180) * r * q, Math.sin(k * Math.PI / 180) * r * q, w * (1 - q), w / 22, m.bok * .28, "#8c97a1")); }
+        return f; };
+      const F = t => FC([...cz.flatMap(q => { const k = gladko((t - q.od) / wz) * (q.doo ? 1 - gladko((t - q.doo) / wz) : 1); return k > .004 ? [W(q.r, q.b * (q.doo && t > q.doo ? k : 1), q.b + (q.h - q.b) * k, q.c)] : []; }), ...(m ? maszt(t) : [])]);
+      if (s.rzut) dodaj("op-s-rzut", { type: "geojson", data: FC(cz.filter(q => !q.b).map(q => W(q.r, 0, 0, q.c))) }, { type: "line", paint: { "line-color": "#ffd43b", "line-width": 2.5, "line-dasharray": [2, 1.4] } });
+      dodaj("op-s-bryla", { type: "geojson", data: FC([]) }, { type: "fill-extrusion", paint: { "fill-extrusion-color": ["get", "c"], "fill-extrusion-base": ["get", "b"], "fill-extrusion-height": ["get", "h"], "fill-extrusion-opacity": s.kryje || .96, "fill-extrusion-vertical-gradient": true } });
+      const kreci = obiegnij(s.os, s.obrot ?? 26);
+      odtwarzacz(host, { postoj: 3400, ...s }, klucz, s.czas || 14000, t => { map.getSource("op-s-bryla")?.setData(F(t)); kreci(t); }, t => `<span>${[...s.opis].reverse().find(q => t >= q[0])[1]}</span>`);
+    },
+    /* ---------- kronika: wydarzenia po kolei na mapie ----------
+       zd: [[godzina albo data, nazwa, lon, lat, opis, rodzaj: "b" wybuch | "w" walka | "", { strz: [[[x, y], …], …], front: [[x, y], …] }], …]; snieg: siła zadymki 0–1. */
+    kronika(host, s, klucz) {
+      const Z = s.zd, plan = planScen(Z.map(q => q[6]?.czas || s.tempo || 2300)), c = s.c || "#c0392b"; warstwyOgnia();
+      const rowno = p => { const d = [0]; for (let i = 1; i < p.length; i++) d.push(d[i - 1] + Math.hypot((p[i][0] - p[i - 1][0]) * .63, p[i][1] - p[i - 1][1])); const n = 70, S = d[d.length - 1]; return Array.from({ length: n + 1 }, (_, k) => { const g = S * k / n; let i = 1; while (i < d.length - 1 && d[i] < g) i++; const q = (g - d[i - 1]) / (d[i] - d[i - 1] || 1); return [0, 1].map(j => p[i - 1][j] + (p[i][j] - p[i - 1][j]) * q); }); };
+      const fr = Z.map(q => q[6]?.front && rowno(gladka(q[6].front.map(p => [...p]))));
+      const strzalka = (p, q) => { const w = rowno(gladka(p.map(x => [...x]))), k = Math.max(1, Math.round(70 * gladko(q))), a = w.slice(0, k + 1), e = a[a.length - 1], b = a[Math.max(0, a.length - 6)], dx = (e[0] - b[0]) * .63, dy = e[1] - b[1], n = Math.hypot(dx, dy) || 1, r = s.grot || .16, g = o => { const K = Math.atan2(dy / n, dx / n) + o; return [e[0] - Math.cos(K) * r / .63, e[1] - Math.sin(K) * r]; }; return [a, [g(.5), e, g(-.5)]]; };
+      const platki = s.snieg ? zadymka(s.snieg) : null;
+      odtwarzacz(host, { zwloka: 1500, postoj: 3600, ...s }, klucz, plan.czas, t => {
+        const { i, q } = plan.stan(t), f = []; let st = -1; for (let j = i; j >= 0; j--) if (fr[j]) { st = j; break; }
+        if (st >= 0) { let pr = -1; for (let j = st - 1; j >= 0; j--) if (fr[j]) { pr = j; break; } const e = st === i && pr >= 0 ? gladko(q / .75) : 1, w = pr < 0 ? fr[st] : fr[st].map((p, k) => [0, 1].map(j => fr[pr][k][j] + (p[j] - fr[pr][k][j]) * e)); if (fr[0]) f.push(L(fr[0], { c, w: 1.6, o: .35 })); f.push(L(w, { c: "#fff", w: 9, o: .8 }), L(w, { c, w: 5, o: 1 })); }
+        for (let j = 0; j <= i; j++) { const [, n, x, y, , rodz, d = {}] = Z[j], teraz = j === i, k = teraz ? q : 1;
+          for (const p of d.strz || []) if (teraz || s.sladStrz !== 0) for (const w of strzalka(p, teraz ? q / .7 : 1)) f.push(L(w, { c: "#fff", w: teraz ? 8 : 5, o: teraz ? .85 : .4 }), L(w, { c: d.cs || "#3d4a55", w: teraz ? 4.5 : 2.5, o: teraz ? 1 : .5 }));
+          if (x == null) continue;
+          if (teraz) f.push(P([x, y], { c, r: 6 + 34 * ((k * 2.5) % 1), s: 0, o: .4 * (1 - (k * 2.5) % 1) }));
+          f.push(P([x, y], { c: teraz ? c : "#6b2a22", r: teraz ? 7 : 5, s: 1.8, o: 1, ...(!n || (s.nap === 0 && !teraz) ? {} : { ...podp(n), lo: 1 }) }));
+          if (rodz === "b" && !bezRuchu()) { if (teraz && q < .8) f.push(P([x, y], { blysk: "op-blysk", rozmiar: .5 + .75 * Math.abs(Math.sin(q * 17)), wid: .45 + .55 * Math.abs(Math.sin(q * 17)) })); f.push(P([x, y], { dym: "op-dym", rozmiar: teraz ? .5 + .4 * k : .55, wid: teraz ? Math.min(.8, k * 2) : .4 })); }
+          if (rodz === "w" && teraz) f.push(P([x, y], { plomien: "op-ogien-" + Math.floor(q * 24) % OGIEN.length, rozmiar: .8, wid: Math.min(1, 3 * (1 - q)) }));
+        } rys(f); }, t => { const [h, n, , , o] = Z[plan.stan(t).i]; return `<span class="op-kro"><b>${esc(h)}</b>${n ? ` <i>${podpHtml(n)}</i>` : ""}<br>${esc(o)}</span>`; }, platki,
+        t => { const z = Z[plan.stan(t).i]; return { rok: z[0], mina: z[6]?.mina || s.mina || (z[5] ? "fear" : "focus"), konflikt: !!z[5] && !s.snieg }; });
+    },
+    /* ---------- telegraf optyczny: znak przeskakuje od wieży do wieży. st: [[lon, lat, nazwa], …] ---------- */
+    semafor(host, s, klucz) {
+      const N = s.st.length, ZN = [45, 135, 200, 300, 90, 250], M = s.st.map(([x, y, n], i) => { const e = document.createElement("div"); e.className = "op-smf"; e.innerHTML = `<svg viewBox="0 0 60 92" aria-hidden="true"><path d="M20 90 24 44h12l4 46z" fill="#efe6d6" stroke="#5b4a36" stroke-width="2.200"/><path d="M26 58h8v10h-8z" fill="#5b4a36"/><path d="M30 44V20" stroke="#3b3025" stroke-width="4"/><g class="op-smf-r"><path d="M30 20h22M52 11v18M30 20H17" stroke="${s.c || "#a3341f"}" stroke-width="5" stroke-linecap="round" fill="none"/></g><circle cx="30" cy="20" r="3.500" fill="#3b3025"/></svg><span>${esc(n)}</span>`; const m = new maplibregl.Marker({ element: e, anchor: "bottom" }).setLngLat([x, y]).addTo(map); znaczniki.push(m); return e.querySelector(".op-smf-r"); });
+      const kr = 1 / (ZN.length + N - 1);
+      odtwarzacz(host, s, klucz, s.czas || 14000, t => { const f = [L(s.st.map(q => q.slice(0, 2)), { c: "#8a7a63", w: 1.6, o: .7 })];
+        M.forEach((g, i) => { const v = t / kr - i, k = Math.floor(v), a = k < 0 ? -90 : ZN[Math.min(k, ZN.length - 1)], b = k <= 0 ? -90 : ZN[Math.min(k - 1, ZN.length - 1)]; g.setAttribute("transform", `rotate(${b + (a - b) * gladko((v - k) / .45)} 30 20)`); });
+        for (let i = 0; i < N - 1; i++) { const v = t / kr - i, q = v - Math.floor(v); if (v > 0 && v < ZN.length && q > .5) { const [a, b] = [s.st[i], s.st[i + 1]], e = gladko((q - .5) / .45), p = [0, 1].map(j => a[j] + (b[j] - a[j]) * e); f.push(L([a.slice(0, 2), p], { c: "#e8a33d", w: 6, o: .75, b: 1 }), P(p, { c: "#fff3c4", r: 6, s: 2, o: 1 })); } } rys(f); },
+        t => `<span>${[...s.opis].reverse().find(q => t >= q[0])[1]}</span>`);
+    },
+    /* ---------- przejazd: kamera jedzie za pojazdem nad ukształtowaniem terenu. linia: [[lon, lat], …] albo plik ---------- */
+    async przejazd(host, s, klucz) {
+      const my = nr, R = Array.isArray(s.linia) ? s.linia : (await json(s.linia))?.[s.czesc]; if (my !== nr || !host.isConnected || !R) return;
+      const ko = Math.cos(R[0][1] * Math.PI / 180), d = [0]; for (let i = 1; i < R.length; i++) d.push(d[i - 1] + Math.hypot((R[i][0] - R[i - 1][0]) * ko, R[i][1] - R[i - 1][1]));
+      const D = d[d.length - 1], na = u => { const g = ogranicz(u) * D; let a = 0, b = d.length - 1; while (b - a > 1) { const m = a + b >> 1; d[m] <= g ? a = m : b = m; } const q = (g - d[a]) / (d[b] - d[a] || 1); return [0, 1].map(j => R[a][j] + (R[b][j] - R[a][j]) * q); };
+      const wyg = s.wyg || .035, kier = u => { const a = na(u - wyg * .4), b = na(u + wyg); return Math.atan2((b[0] - a[0]) * ko, b[1] - a[1]) * 180 / Math.PI; }, ik = s.ikona ? ikona(s.ikona, s.c || "#c0392b") : null;
+      let za = true; const pusc = e => { if (e.originalEvent) za = false; }; for (const z of ["dragstart", "zoomstart", "rotatestart"]) map.on(z, pusc); znaczniki.push({ remove() { for (const z of ["dragstart", "zoomstart", "rotatestart"]) map.off(z, pusc); } });
+      odtwarzacz(host, s, klucz, s.czas || 26000, t => { const p = na(t), n = d.findLastIndex(x => x <= t * D), prz = [...R.slice(0, n + 1), p];
+        rys([L(R, { c: "#fff", w: 7, o: .75 }), L(R, { c: s.c || "#c0392b", w: 3, o: .6 }), ...(prz.length > 1 ? [L(prz, { c: s.c || "#c0392b", w: 6, o: 1 })] : []), ...(s.pkt || []).map(([x, y, l]) => P([x, y], { c: "#1f2d3a", r: 5, s: 2, o: 1, ...podp(l), lo: 1 })), P(p, ik ? { ik, is: 1.15 } : { c: s.c || "#c0392b", r: 9, s: 3, o: 1 })]);
+        if (!za || t === 0 || bezRuchu()) return; const w = innerWidth <= 760, dol = w ? Math.max(0, innerHeight - (host.closest(".op-card")?.getBoundingClientRect().top || innerHeight)) : 0, lewo = w ? 0 : host.closest(".op-card")?.getBoundingClientRect().right || 0; sledzi = true;
+        map.jumpTo({ center: p, bearing: kier(t), pitch: s.pochyl || 58, zoom: s.zoom || 14, padding: { top: w ? 40 : 120, bottom: dol, left: lewo, right: 0 } }); },
+        t => `<span>${[...s.opis].reverse().find(q => t >= q[0])[1]}</span>`);
+    },
+
     /* ---------- symulacje w karcie ---------- */
     /* makieta: obrazy tego samego miejsca przenikają się po kolei. kadry: [[plik w img/brzeznica, opis], …] */
     kadry(host, s, klucz) {
@@ -454,7 +547,7 @@ window.OPOWIESCI_SYM = function (ctx) {
       if (kraj ? s || /state/.test(w.id) : n.length || s?.nazwy) { schowane.push([w.id, f, v]); if (kraj) map.setLayoutProperty(w.id, "visibility", "none"); else if (s?.nazwy) map.setLayoutProperty(w.id, "visibility", "none"); else map.setFilter(w.id, ["all", ...(f ? [f] : []), ["!", ["in", ["coalesce", ["get", "name:pl"], ["get", "name"], ""], ["literal", n]]]]); } }
   }
   function stop() {
-    nr++; znaczniki.forEach(m => m.remove()); znaczniki = []; podpisy(null); if (map.getLayer("op-fill")) map.setPaintProperty("op-fill", "fill-opacity", .92); straznik?.stop(); window.PLOTS_PODKLAD_ZNAK?.simulation(null); clearTimeout(zegar); cancelAnimationFrame(raf); raf = 0; klik = null; for (const id of [...WAR, "op-s-plan", ...dod]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-s", "op-s-plan", ...dod]) if (map.getSource(id)) map.removeSource(id); dod = [];
+    nr++; teren(0); znaczniki.forEach(m => m.remove()); znaczniki = []; podpisy(null); if (map.getLayer("op-fill")) map.setPaintProperty("op-fill", "fill-opacity", .92); straznik?.stop(); window.PLOTS_PODKLAD_ZNAK?.simulation(null); clearTimeout(zegar); cancelAnimationFrame(raf); raf = 0; klik = null; for (const id of [...WAR, "op-s-plan", ...dod]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-s", "op-s-plan", ...dod]) if (map.getSource(id)) map.removeSource(id); dod = [];
     if (sledzi) { sledzi = false; map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); } // margines ze śledzenia popsułby następny kadr
   }
   function start(st, step, hosty) {
@@ -468,7 +561,7 @@ window.OPOWIESCI_SYM = function (ctx) {
         if(p) data={rok:p.today?"Dziś":p.from===p.to?p.from:`${p.from}–${p.to}`,mina:"neutral",konflikt:false,akcesorium};
       }
       if (data) straznik?.pokaz({ ...data, spokojnie: !bezRuchu() });
-    } if (!S.length) return;
+    } teren(step.k?.teren, step.k?.cien); if (!S.length) return;
     if (S.some(q => !["schemat", "kadry", "quiz"].includes(q.typ))) warstwy();
     const ma = new Set((step.k.x || []).map(p => p[2]));
     S.forEach((q, i) => { const h = hosty[i], s = { ...q, ma, kadr: step.k.view, straznik: i === z, akcesorium }; const p = h && SYM[s.typ](h, s, `${st.id}/${step.title}/${i}`), my = nr; p?.then?.(() => { if (my === nr) po?.(); }); }); // po wczytaniu danych karta rośnie, więc trzeba ją zmierzyć jeszcze raz
