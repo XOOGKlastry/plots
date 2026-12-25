@@ -13,10 +13,49 @@ window.DROGI_NUMERY = (() => {
   /* Geometria: zapis różnicowy w 1e-5 stopnia; q to początek i koniec każdego kawałka głównej trasy w kilometrach. */
   function lin(r) { const o = []; let x = 0, y = 0; for (let i = 0; i < r.length; i += 2) o.push([(x += r[i]) / 1e5, (y += r[i + 1]) / 1e5]); return o; }
   const d2 = (a, b) => Math.hypot((b[0] - a[0]) * KX, (b[1] - a[1]) * KY);
-  function trasa(o, G) { // punkty z kilometrem
-    const T = []; for (let i = 0; i * 2 < o.q.length; i++) { const c = G[i], k0 = o.q[2 * i], k1 = o.q[2 * i + 1], S = [0]; for (let j = 1; j < c.length; j++) S.push(S[j - 1] + d2(c[j - 1], c[j])); const f = (k1 - k0) / (S[S.length - 1] || 1); c.forEach((p, j) => T.push([p[0], p[1], k0 + S[j] * f])); } return T; }
-  function wKm(T, k) { let a = 0, b = T.length - 1; if (k <= T[0][2]) return T[0]; if (k >= T[b][2]) return T[b]; while (b - a > 1) { const m = a + b >> 1; T[m][2] <= k ? a = m : b = m; } const p = T[a], q = T[b], f = (k - p[2]) / (q[2] - p[2] || 1); return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f, k]; }
-  function najblizej(c, x, y) { let best = [1e9, 0]; for (let i = 1; i < c.length; i++) { const ax = (c[i - 1][0] - x) * KX, ay = (c[i - 1][1] - y) * KY, bx = (c[i][0] - x) * KX - ax, by = (c[i][1] - y) * KY - ay, t = Math.max(0, Math.min(1, -(ax * bx + ay * by) / (bx * bx + by * by || 1))), d = Math.hypot(ax + bx * t, ay + by * t); if (d < best[0]) best = [d, c[i][2] === undefined ? 0 : c[i - 1][2] + (c[i][2] - c[i - 1][2]) * t]; } return best; }
+  // Oś kilometrowa ma osobne odcinki głównego przebiegu (pozostałe geometrie to np. łącznice).
+  // Nie interpolujemy pomiędzy końcem jednego odcinka a początkiem kolejnego.
+  function trasa(o, G) {
+    const T = [], pieces = [], gaps = [];
+    for (let i = 0; i * 2 < o.q.length; i++) {
+      const c = G[i], k0 = o.q[2 * i], k1 = o.q[2 * i + 1], S = [0];
+      if (!c?.length) continue;
+      for (let j = 1; j < c.length; j++) S.push(S[j - 1] + d2(c[j - 1], c[j]));
+      const f = (k1 - k0) / (S.at(-1) || 1), P = c.map((p, j) => [p[0], p[1], j === c.length - 1 ? k1 : j === 0 ? k0 : k0 + S[j] * f]);
+      const prev = T.at(-1);
+      if (prev && (k0 > prev[2] || d2(prev, P[0]) > .01)) gaps.push([prev[2], k0]);
+      pieces.push(P); T.push(...P);
+    }
+    T.pieces = pieces; T.gaps = gaps; return T;
+  }
+  const odcinek = (T, k) => (T.pieces || [T]).find(P => k >= P[0][2] && k <= P.at(-1)[2]);
+  function wKm(T, k) {
+    if (!T.length || !Number.isFinite(k)) return null;
+    if (k <= T[0][2]) return T[0];
+    if (k >= T.at(-1)[2]) return T.at(-1);
+    const P = odcinek(T, k); if (!P) return null;
+    let a = 0, b = P.length - 1;
+    while (b - a > 1) { const m = (a + b) >> 1; P[m][2] <= k ? a = m : b = m; }
+    const p = P[a], q = P[b], f = (k - p[2]) / (q[2] - p[2] || 1);
+    return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f, k];
+  }
+  // Najbliższy istniejący punkt tylko dla startowego kadru i automatycznych etykiet.
+  function bliskiKm(T, k) {
+    const p = wKm(T, k); if (p) return p;
+    return T.pieces.flatMap(P => [P[0], P.at(-1)]).reduce((a, b) => !a || Math.abs(b[2] - k) < Math.abs(a[2] - k) ? b : a, null);
+  }
+  const przerwa = (T, a, b) => {
+    const lo = Math.min(a, b), hi = Math.max(a, b);
+    return T.gaps.some(([x, y]) => lo < y && hi > x);
+  };
+  const osDlugosc = (o, T) => T.gaps.length ? `${nf(o.km)} km osi (z przerwami)` : `${nf(o.km)} km`;
+  const przerwaOpis = o => o.k === "A" && o.r === "A2" ? "Przerwa w geometrii A2 (w Warszawie przebieg kontynuuje S2)" : "Przerwa w geometrii trasy";
+  function najblizej(c, x, y) {
+    if (c.pieces) return c.pieces.reduce((a, P) => {const b = najblizej(P, x, y); return b[0] < a[0] ? b : a;}, [Infinity, 0]);
+    let best = [Infinity, c[0]?.[2] || 0];
+    for (let i = 1; i < c.length; i++) { const ax = (c[i - 1][0] - x) * KX, ay = (c[i - 1][1] - y) * KY, bx = (c[i][0] - x) * KX - ax, by = (c[i][1] - y) * KY - ay, t = Math.max(0, Math.min(1, -(ax * bx + ay * by) / (bx * bx + by * by || 1))), d = Math.hypot(ax + bx * t, ay + by * t); if (d < best[0]) best = [d, c[i][2] === undefined ? 0 : c[i - 1][2] + (c[i][2] - c[i - 1][2]) * t]; }
+    return best;
+  }
   const ramka = G => { let a = 180, b = 90, c = -180, d = -90; for (const l of G) for (const p of l) { if (p[0] < a) a = p[0]; if (p[0] > c) c = p[0]; if (p[1] < b) b = p[1]; if (p[1] > d) d = p[1]; } return [a, b, c, d]; };
   const pobierz = u => fetch(u).then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
   const drogi = () => dr ||= pobierz("data/drogi/numery.json?v=1").then(D => { D.forEach((o, i) => { o.i = i; o.G = o.g.map(lin); o.g = null; o.R = ramka(o.G); }); return D; }).catch(e => { dr = null; throw e; });
@@ -45,9 +84,16 @@ window.DROGI_NUMERY = (() => {
     dod(L[0]); dod(L.find(q => q[2] <= 1 && q !== L[0])); dod(L.find(q => q[2] === 0 && !w.includes(q)));
     const kon = wprzod ? [o.b, o.km - k, 1, o.km] : [o.a, k, 1, 0]; if (kon[1] > 1.5 && !w.some(z => z[0] === kon[0])) w.push(kon); if (w.length < 3) dod(L[1]);
     return w.sort((a, b) => a[1] - b[1]).slice(0, 4); }
-  function tablica(o, k, wprzod) { const w = dalej(o, k, wprzod); if (!w.length) return ""; const T = tr(o), a = wKm(T, k), b = wKm(T, Math.max(0, Math.min(o.km, k + (wprzod ? 6 : -6)))), az = Math.atan2((b[0] - a[0]) * KX, (b[1] - a[1]) * KY) * 180 / Math.PI;
-    return `<div class="dn-tablica dn-t${o.k}" role="group" aria-label="Kierunek ${esc(w[w.length - 1][0])}"><div class="dn-tg"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${Math.round(az)}deg)"><path d="M12 2.5 5 10h4.6v11.5h4.8V10H19Z" fill="currentColor"/></svg>${htab(o)}</div>${w.map(q => `<button type="button" data-dn-km="${o.i}|${q[3]}"><span>${esc(q[0])}</span><b>${nf(Math.max(1, Math.round(q[1])))}</b></button>`).join("")}</div>`; }
-  function lista(o, L, co_) { return L.map(q => `<button type="button" class="dn-ls" data-dn-km="${o.i}|${q[1]}"><span>${esc(q[0])}</span><small>${co_}${nf(q[1])} km</small></button>`).join(""); }
+  function tablica(o, k, wprzod) {
+    const w = dalej(o, k, wprzod); if (!w.length) return "";
+    const T = tr(o), a = wKm(T, k), P = odcinek(T, k); if (!a || !P) return "";
+    const kier = wprzod ? 1 : -1;
+    let b = wKm(P, Math.max(P[0][2], Math.min(P.at(-1)[2], k + kier * 6))), odw = 1;
+    if (b[0] === a[0] && b[1] === a[1]) { b = wKm(P, Math.max(P[0][2], Math.min(P.at(-1)[2], k - kier * 6))); odw = -1; }
+    const az = Math.atan2((b[0] - a[0]) * KX * odw, (b[1] - a[1]) * KY * odw) * 180 / Math.PI;
+    return `<div class="dn-tablica dn-t${o.k}" role="group" aria-label="Kierunek ${esc(w[w.length - 1][0])}"><div class="dn-tg"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${Math.round(az)}deg)"><path d="M12 2.5 5 10h4.6v11.5h4.8V10H19Z" fill="currentColor"/></svg>${htab(o)}</div>${w.map(q => `<button type="button" data-dn-km="${o.i}|${q[3]}"${wKm(T, q[3]) ? "" : " disabled"}><span>${esc(q[0])}</span><b${przerwa(T, k, q[3]) ? ' title="Odległość nieznana: przerwa w danych"' : ""}>${przerwa(T, k, q[3]) ? "—" : nf(Math.max(1, Math.round(q[1])))}</b></button>`).join("")}</div>`;
+  }
+  function lista(o, L, co_) { const T = tr(o); return L.map(q => `<button type="button" class="dn-ls" data-dn-km="${o.i}|${q[1]}"${wKm(T,q[1]) ? "" : " disabled"}><span>${esc(q[0])}</span><small>${co_}${przerwa(T,0,q[1]) ? "oś " : ""}${nf(q[1])} km</small></button>`).join(""); }
   function opisNr(o) { const n = +o.r.replace(/\D/g, "");
     if (o.k === "E") return (KRAJE[o.r] ? `<p>Cała trasa: ${esc(KRAJE[o.r])}.</p>` : "") + `<p>${n < 100 ? (n % 2 ? "Numer nieparzysty: trasa biegnie z północy na południe." : "Numer parzysty: trasa biegnie z zachodu na wschód.") : "Trzy cyfry oznaczają krótszą trasę, która łączy główne."}</p>`;
     if (o.k === "W") return "<p>Trzy cyfry na żółtym tle to droga wojewódzka. Dba o nią samorząd województwa.</p>";
@@ -55,14 +101,14 @@ window.DROGI_NUMERY = (() => {
     return ""; }
   async function kartaDrogi(i, ll) {
     const D = await drogi(), o = D[i], T = tr(o); wybierz("numery", i);
-    let k = o.km / 2; if (ll) { const n = najblizej(T, ...ll); if (n[0] < 6) k = n[1]; }
+    let k = bliskiKm(T, o.km / 2)[2], odKliku = false; if (ll) { const n = najblizej(T, ...ll); if (n[0] < 6) { k = n[1]; odKliku = true; } }
     const razem = ll ? D.filter(q => q !== o && ll[0] > q.R[0] - .006 && ll[0] < q.R[2] + .006 && ll[1] > q.R[1] - .004 && ll[1] < q.R[3] + .004 && q.G.some(l => najblizej(l, ...ll)[0] < .12)) : [];
     const mi = o.t.filter(q => q[2] < 3).length;
     co(`<div class="dn-gl">${htab(o, "dn-duza")}<div><b>${RODZ[o.k][0]}</b><span>${esc(o.a)} – ${esc(o.b)}</span></div></div>
       ${razem.length ? `<div class="dn-obok"><span>Tędy biegnie też</span>${razem.slice(0, 6).map(q => `<button type="button" data-dn-dr="${q.i}" aria-label="${esc(RODZ[q.k][0] + " " + q.r)}">${htab(q)}</button>`).join("")}</div>` : ""}
       <div class="dn-tablice">${tablica(o, k, false)}${tablica(o, k, true)}</div>
-      <p>${ll ? "Kilometry liczone drogą od miejsca, które klikasz." : "Kilometry liczone od połowy trasy. Kliknij drogę na mapie, a policzymy od tego miejsca."}</p>
-      <p>Długość: <b>${nf(o.dl, o.dl < 20 ? 1 : 0)} km</b>${o.p ? ". W przerwach trasa korzysta z innych dróg" : ""}.</p>${opisNr(o)}
+      <p>${odKliku ? "Kilometry liczone z geometrii od klikniętego odcinka." : "Kilometry od odcinka najbliższego połowie osi trasy."} ${T.gaps.length ? "Kreska zamiast odległości oznacza przerwę w przebiegu na tej mapie; pozycje osi są orientacyjne." : ""}</p>
+      <p>Długość odwzorowanych odcinków: <b>${nf(o.dl, o.dl < 20 ? 1 : 0)} km</b>${T.gaps.length ? ". " + przerwaOpis(o) + ". Nie rysujemy brakujących połączeń" : ""}.</p>${opisNr(o)}
       <div class="dn-prz"><button type="button" class="dn-jedz" data-dn-jedz="d|${o.i}">${ic("play")}Jedź tą drogą</button><button type="button" data-dn-cala="d|${o.i}">${ic("poland")}Cała droga</button></div>
       ${o.w?.length ? `<details><summary>Węzły (${o.w.length})</summary><div class="dn-lista">${lista(o, o.w, "")}</div></details>` : ""}
       ${o.t.length ? `<details><summary>${mi ? `Miasta przy trasie (${mi})` : "Miejscowości przy trasie"}</summary><div class="dn-lista">${lista(o, mi ? o.t.filter(q => q[2] < 3) : o.t, "")}</div></details>` : ""}`, "© autorzy OpenStreetMap, stan z października 2026 r.; długości liczone z mapy");
@@ -74,18 +120,18 @@ window.DROGI_NUMERY = (() => {
     const D = await linie(), o = D.l[i]; wybierz("linie", i); const T = tr(o), k = ll ? najblizej(T, ...ll)[1] : -1;
     let tu = -1; if (ll) o.s.forEach(([, q], p) => { if (tu < 0 || Math.abs(q - k) < Math.abs(o.s[tu][1] - k)) tu = p; });
     const st = o.s.map(([j, q], p) => { const s = D.s[j], inne = [...new Set(D.w[j].map(z => z[0]))].filter(z => z !== i).map(z => D.l[z]).filter(z => !z.w).slice(0, 5);
-      return `<li class="dn-s${s[3]}${p === tu ? " tu" : ""}"><button type="button" data-dn-st="${j}"><span>${esc(s[0])}</span>${inne.length ? `<em>${inne.map(z => esc(z.r)).join(", ")}</em>` : ""}<small>${nf(q, q < 10 ? 1 : 0)} km</small></button></li>`; }).join("");
+      return `<li class="dn-s${s[3]}${p === tu ? " tu" : ""}"><button type="button" data-dn-st="${j}"><span>${esc(s[0])}</span>${inne.length ? `<em>${inne.map(z => esc(z.r)).join(", ")}</em>` : ""}<small>${przerwa(T, 0, q) ? "oś " : ""}${nf(q, q < 10 ? 1 : 0)} km</small></button></li>`; }).join("");
     co(`<div class="dn-gl">${hlin(o, "dn-duza")}<div><b>${esc(nazwaLin(o))}</b><span>${esc(o.w ? "kolej wąskotorowa" : o.n || (o.s.length ? `${D.s[o.s[0][0]][0]} – ${D.s[o.s[o.s.length - 1][0]][0]}` : "łącznica"))}</span></div></div>
-      <div class="dn-fakty"><span><b>${nf(o.km, o.km < 20 ? 1 : 0)}</b> km</span>${o.v ? `<span><b>${o.v}</b> km/h najszybciej</span>` : ""}<span><b>${o.x > 90 ? "nieczynna" : o.e > 95 ? "cała" : o.e < 3 ? "bez" : o.e + "%"}</b>${o.x > 90 ? "" : o.e > 95 ? " pod prądem" : o.e < 3 ? " prądu" : " pod prądem"}</span>${o.sz ? `<span>rozstaw <b>${esc(o.sz.split(";").pop())}</b> mm</span>` : ""}</div>
+      <div class="dn-fakty"><span><b>${nf(o.km, o.km < 20 ? 1 : 0)}</b> km${T.gaps.length ? " osi (z przerwami)" : ""}</span>${o.v ? `<span><b>${o.v}</b> km/h najszybciej</span>` : ""}<span><b>${o.x > 90 ? "nieczynna" : o.e > 95 ? "cała" : o.e < 3 ? "bez" : o.e + "%"}</b>${o.x > 90 ? "" : o.e > 95 ? " pod prądem" : o.e < 3 ? " prądu" : " pod prądem"}</span>${o.sz ? `<span>rozstaw <b>${esc(o.sz.split(";").pop())}</b> mm</span>` : ""}</div>
       <div class="dn-prz"><button type="button" class="dn-jedz" data-dn-jedz="k|${o.i}">${ic("play")}Jedź tą linią</button><button type="button" data-dn-cala="k|${o.i}">${ic("poland")}Cała linia</button></div>
-      ${st ? `<h3>Stacje i przystanki przy linii</h3><ol class="dn-schemat${o.x > 50 ? " nie" : o.e < 50 ? " bez" : ""}">${st}</ol><p class="muted small">Mały numer obok nazwy to inna linia, która tam dochodzi.</p>` : ""}`, "© autorzy OpenStreetMap, stan z października 2026 r.; długości liczone z mapy");
+      ${st ? `<h3>Stacje i przystanki przy linii</h3><ol class="dn-schemat${o.x > 50 ? " nie" : o.e < 50 ? " bez" : ""}">${st}</ol><p class="muted small">Mały numer obok nazwy to inna linia, która tam dochodzi.${T.gaps.length ? " Kilometry osi zawierają przerwy w geometrii; nie są pomiarem odległości po torach." : ""}</p>` : ""}`, "© autorzy OpenStreetMap, stan z października 2026 r.; długości liczone z mapy");
     document.querySelector("#card .dn-schemat .tu")?.scrollIntoView?.({ block: "nearest" });
     return o; }
   const ROD_ST = ["stacja", "przystanek", "posterunek ruchu"];
   async function kartaStacji(j, lec) {
     const D = await linie(), s = D.s[j], L = D.w[j].map(([i, p, k]) => [D.l[i], p, k]).sort((a, b) => b[0].km - a[0].km);
     if (lec) map.flyTo({ center: [s[1], s[2]], zoom: Math.max(map.getZoom(), 12.5), speed: 1.7 });
-    const sas = L.slice(0, 6).map(([o, p, k]) => { const w = d => { for (let q = p + d; o.s[q]; q += d) if (D.s[o.s[q][0]][3] < 2) return o.s[q]; return null; }, a = w(-1), b = w(1), g = (z, st) => z ? `<button type="button" data-dn-st="${z[0]}">${st < 0 ? "‹ " : ""}${esc(D.s[z[0]][0])}${st > 0 ? "&nbsp;›" : ""}<small>${nf(Math.abs(z[1] - k), 1)} km</small></button>` : `<i>koniec</i>`;
+    const sas = L.slice(0, 6).map(([o, p, k]) => { const w = d => { for (let q = p + d; o.s[q]; q += d) if (D.s[o.s[q][0]][3] < 2) return o.s[q]; return null; }, a = w(-1), b = w(1), g = (z, st) => z ? `<button type="button" data-dn-st="${z[0]}">${st < 0 ? "‹ " : ""}${esc(D.s[z[0]][0])}${st > 0 ? "&nbsp;›" : ""}<small>${przerwa(tr(o), z[1], k) ? "—" : nf(Math.abs(z[1] - k), 1) + " km"}</small></button>` : `<i>koniec</i>`;
       if (!a && !b) return "";
       return `<div class="dn-sas"><button type="button" data-dn-li="${o.i}" aria-label="${esc(nazwaLin(o))}">${hlin(o)}</button>${g(a, -1)}${g(b, 1)}</div>`; }).join("");
     co(`<div class="dn-peron"><b>${esc(s[0])}</b></div><p class="gs-st"><i style="background:#1f3b73"></i>${ROD_ST[s[3]]}${s[4] ? `, skrót kolejowy ${esc(s[4])}` : ""}</p>
@@ -97,37 +143,42 @@ window.DROGI_NUMERY = (() => {
   function cala(o) { if (tel()) app.snap("peek"); app.frame(o.R, 13, { duration: bezRuchu() ? 1 : 1200 }); }
 
   /* Przejazd: kamera jedzie trasą, na dole tablica z następnym miastem. */
-  function stop() { if (!jazda) return; cancelAnimationFrame(jazda.raf); jazda.m.remove(); jazda.h.remove(); jazda = null; document.body.classList.remove("dn-jedzie"); }
+  function stop() { if (!jazda) return; cancelAnimationFrame(jazda.raf); clearTimeout(jazda.end); jazda.m.remove(); jazda.h.remove(); jazda = null; document.body.classList.remove("dn-jedzie"); }
   async function jedz(typ, i) {
     stop(); const D = typ === "d" ? await drogi() : await linie(), o = typ === "d" ? D[i] : D.l[i]; if (bezRuchu()) { cala(o); return; }
-    const T = tr(o), P = typ === "d" ? (o.k === "W" ? o.t : o.t.filter(q => q[2] < 3)) : o.s.map(([j, k]) => [D.s[j][0], k, D.s[j][3]]).filter(q => q[2] < 2), czas = Math.max(14, Math.min(60, 10 + o.km / 9)) * 1000, z = o.km > 250 ? 10.4 : o.km > 80 ? 11 : o.km > 25 ? 12 : 13.2;
+    const T = tr(o); if (!T.length || !(o.km > 0)) { cala(o); return; } const P = typ === "d" ? (o.k === "W" ? o.t : o.t.filter(q => q[2] < 3)) : o.s.map(([j, k]) => [D.s[j][0], k, D.s[j][3]]).filter(q => q[2] < 2), czas = Math.max(14, Math.min(60, 10 + o.km / 9)) * 1000, z = o.km > 250 ? 10.4 : o.km > 80 ? 11 : o.km > 25 ? 12 : 13.2;
     const el = document.createElement("div"); el.className = "dn-auto"; el.innerHTML = typ === "d" ? htab(o) : hlin(o); const m = new maplibregl.Marker({ element: el }).setLngLat(T[0].slice(0, 2)).addTo(map);
     const h = document.createElement("div"); h.className = `dn-hud dn-t${typ === "d" ? o.k : "K"}`; h.setAttribute("role", "status"); h.innerHTML = `<div class="dn-tg">${typ === "d" ? htab(o) : hlin(o)}<small></small></div><div class="dn-nast"></div><div class="dn-pas"><i></i></div><button type="button" class="dn-pauza" aria-label="Zatrzymaj na chwilę">${ic("pause")}</button><button type="button" class="dn-stop" aria-label="Zakończ przejazd">${ic("x")}</button>`; document.body.append(h); document.body.classList.add("dn-jedzie");
     if (tel()) app.snap("hidden");
-    jazda = { m, h, raf: 0, stoi: false }; const ja = jazda; let t0 = 0, t = 0, ost = "";
+    jazda = { m, h, raf: 0, end: 0, stoi: false }; const ja = jazda; let t0 = 0, t = 0, ost = "";
     h.querySelector(".dn-stop").onclick = () => { stop(); if (tel()) app.snap("half"); }; h.querySelector(".dn-pauza").onclick = e => { ja.stoi = !ja.stoi; t0 = 0; e.currentTarget.innerHTML = ic(ja.stoi ? "play" : "pause"); e.currentTarget.setAttribute("aria-label", ja.stoi ? "Jedź dalej" : "Zatrzymaj na chwilę"); };
     const pas = h.querySelector(".dn-pas i"), km = h.querySelector("small"), nast = h.querySelector(".dn-nast");
     const krok = now => { if (jazda !== ja) return; if (!ja.stoi) { if (t0) t += Math.min(100, now - t0); t0 = now; }
-      const k = Math.min(1, t / czas) * o.km, p = wKm(T, k); m.setLngLat([p[0], p[1]]); if (!ja.stoi) map.jumpTo({ center: [p[0], p[1]] });
-      const L = P.filter(q => q[1] > k).slice(0, 3), s = L.map(q => q[0]).join(); km.textContent = `${nf(k)} z ${nf(o.km)} km`; pas.style.width = `${100 * k / o.km}%`;
-      if (s !== ost) { ost = s; nast.innerHTML = L.length ? L.map(q => `<span>${esc(q[0])}<b data-k="${q[1]}"></b></span>`).join("") : `<span>Koniec trasy<b></b></span>`; } nast.querySelectorAll("b[data-k]").forEach(b => { b.textContent = nf(Math.max(1, Math.round(b.dataset.k - k))); });
-      if (k >= o.km) { ja.raf = setTimeout(stop, 3500); return; } ja.raf = requestAnimationFrame(krok); };
+      const k = Math.min(1, t / czas) * o.km, p = wKm(T, k);
+      el.style.visibility = p ? "" : "hidden";
+      if (p) { m.setLngLat(p.slice(0, 2)); if (!ja.stoi) map.jumpTo({ center: p.slice(0, 2) }); }
+      const L = P.filter(q => q[1] > k).slice(0, 3), s = p ? L.map(q => q[0]).join() : "przerwa";
+      km.textContent = T.gaps.length ? `${nf(100 * k / o.km)}% osi trasy` : `${nf(k)} z ${nf(o.km)} km`;
+      pas.style.width = `${100 * k / o.km}%`;
+      if (s !== ost) { ost = s; nast.innerHTML = !p ? `<span>${przerwaOpis(o)}. Wznowienie na następnym odcinku.</span>` : L.length ? L.map(q => `<span>${esc(q[0])}<b data-k="${q[1]}"></b></span>`).join("") : `<span>Koniec trasy<b></b></span>`; }
+      nast.querySelectorAll("b[data-k]").forEach(b => { b.textContent = przerwa(T,k,+b.dataset.k) ? "—" : nf(Math.max(1, Math.round(b.dataset.k - k))); });
+      if (k >= o.km) { ja.end = setTimeout(() => { if (jazda === ja) stop(); }, 3500); return; } ja.raf = requestAnimationFrame(krok); };
     map.flyTo({ center: T[0].slice(0, 2), zoom: z, pitch: 0, bearing: 0, duration: 1400 }); setTimeout(() => { if (jazda === ja) ja.raf = requestAnimationFrame(krok); }, 1500); }
 
   /* Opowieści: linie z tabliczkami i tabliczki, które same jeżdżą po trasach. */
   const TAB = { A: "tab-A", S: "tab-A", D: "tab-D", W: "tab-W", E: "tab-E" };
-  async function naTrasy(L, bezTab) { const F = []; for (const q of L) { const [t, r, kol, gr, tu] = q.split("|"), D = t === "d" ? await drogi() : (await linie()).l; for (const o of D.filter(z => r === "*" ? !z.w : /^[ASDWE]\*$/.test(r) ? z.k === r[0] : z.r === r)) { const wild = r.includes("*"), T = tr(o); F.push({ type: "Feature", geometry: { type: "MultiLineString", coordinates: o.G }, properties: { c: kol || (t === "d" ? RODZ[o.k][2] : o.x > 50 ? TOR[2] : o.e < 50 ? TOR[1] : TOR[0]), w: +gr || 4, ...(wild ? {} : { h: 1 }), t: t === "d" ? `<b>${RODZ[o.k][0]} ${o.r}</b><br>${o.a} – ${o.b}, ${nf(o.dl)} km` : `<b>Linia nr ${o.r}</b><br>${o.n}, ${nf(o.km)} km` } });
-      if (bezTab?.includes?.(`${t}|${o.r}`) || (wild && !("ASE".includes(o.k) && o.km > 110))) continue; /* tabliczka z numerem w stałym miejscu trasy, starsze drogi obok autostrad w innym niż one */
-      for (const u of tu ? tu.split(";") : wild ? [.5] : o.k === "D" ? [.4, .85] : [.22, .68]) F.push({ type: "Feature", geometry: { type: "Point", coordinates: tu ? u.split(" ").map(Number) : wKm(T, T[T.length - 1][2] * u).slice(0, 2) }, properties: { r: 0, nr: o.r, tab: t === "d" ? TAB[o.k] : o.x > 50 ? "tab-K2" : o.e < 50 ? "tab-K1" : "tab-K" } }); } } return F; }
+  async function naTrasy(L, bezTab) { const F = []; for (const q of L) { const [t, r, kol, gr, tu] = q.split("|"), D = t === "d" ? await drogi() : (await linie()).l; for (const o of D.filter(z => r === "*" ? !z.w : /^[ASDWE]\*$/.test(r) ? z.k === r[0] : z.r === r)) { const wild = r.includes("*"), T = tr(o); F.push({ type: "Feature", geometry: { type: "MultiLineString", coordinates: o.G }, properties: { c: kol || (t === "d" ? RODZ[o.k][2] : o.x > 50 ? TOR[2] : o.e < 50 ? TOR[1] : TOR[0]), w: +gr || 4, ...(wild ? {} : { h: 1 }), t: t === "d" ? `<b>${RODZ[o.k][0]} ${o.r}</b><br>${o.a} – ${o.b}, ${nf(o.dl)} km odwzorowanych odcinków` : `<b>Linia nr ${o.r}</b><br>${o.n}, ${osDlugosc(o,T)}` } });
+      if (!T.length || bezTab?.includes?.(`${t}|${o.r}`) || (wild && !("ASE".includes(o.k) && o.km > 110))) continue; /* tabliczka z numerem w stałym miejscu trasy, starsze drogi obok autostrad w innym niż one */
+      for (const u of tu ? tu.split(";") : wild ? [.5] : o.k === "D" ? [.4, .85] : [.22, .68]) F.push({ type: "Feature", geometry: { type: "Point", coordinates: tu ? u.split(" ").map(Number) : bliskiKm(T, T.at(-1)[2] * u).slice(0, 2) }, properties: { r: 0, nr: o.r, tab: t === "d" ? TAB[o.k] : o.x > 50 ? "tab-K2" : o.e < 50 ? "tab-K1" : "tab-K" } }); } } return F; }
   let RU = null;
   async function ruch(L) { if (RU) { cancelAnimationFrame(RU.raf); RU.m.forEach(q => q.mk.remove()); RU = null; } if (!L?.length || bezRuchu()) return; const ja = RU = { raf: 0, m: [], stoi: false }, mp = window.PLOTS.map;
     const O = await Promise.all(L.map(async q => { const [t, r] = q.split("|"), D = t === "d" ? await drogi() : (await linie()).l; return [t, D.find(z => z.r === r)]; })); if (RU !== ja) return;
-    const naj = Math.max(...O.map(q => q[1]?.km || 0)), v = naj / 20000; for (const [t, o] of O) { if (!o) continue; const el = document.createElement("button"); el.type = "button"; el.className = "dn-auto dn-jezdzi"; el.setAttribute("aria-label", `${o.r}: zatrzymaj albo puść ruch`); el.innerHTML = `<span class="dn-tab dn-${t === "d" ? o.k : "K"}">${o.r}</span>`; el.onclick = e => { e.stopPropagation(); ja.stoi = !ja.stoi; };
-      const T = tr(o); ja.m.push({ o, T, mk: new maplibregl.Marker({ element: el }).setLngLat(T[0].slice(0, 2)).addTo(mp) }); }
-    let p = 0, t = 0; const krok = now => { if (RU !== ja) return; if (p && !ja.stoi) t += Math.min(60, now - p); p = now; for (const [i, q] of ja.m.entries()) { const d = (t * v + i * .43 * q.o.km) % (2 * q.o.km), z = wKm(q.T, d < q.o.km ? d : 2 * q.o.km - d); q.mk.setLngLat([z[0], z[1]]); } ja.raf = requestAnimationFrame(krok); }; ja.raf = requestAnimationFrame(krok); }
+    const naj = Math.max(...O.map(q => q[1]?.km || 0)), v = naj / 20000; for (const [t, o] of O) { if (!o || !(o.km > 0)) continue; const el = document.createElement("button"); el.type = "button"; el.className = "dn-auto dn-jezdzi"; el.setAttribute("aria-label", `${o.r}: zatrzymaj albo puść ruch`); el.innerHTML = `<span class="dn-tab dn-${t === "d" ? o.k : "K"}">${o.r}</span>`; el.onclick = e => { e.stopPropagation(); ja.stoi = !ja.stoi; };
+      const T = tr(o); if (!T.length) continue; ja.m.push({ o, T, el, mk: new maplibregl.Marker({ element: el }).setLngLat(T[0].slice(0, 2)).addTo(mp) }); }
+    let p = 0, t = 0; const krok = now => { if (RU !== ja) return; if (p && !ja.stoi) t += Math.min(60, now - p); p = now; for (const [i, q] of ja.m.entries()) { const d = (t * v + i * .43 * q.o.km) % (2 * q.o.km), z = wKm(q.T, d < q.o.km ? d : 2 * q.o.km - d); q.el.style.visibility = z ? "" : "hidden"; if (z) q.mk.setLngLat(z.slice(0, 2)); } ja.raf = requestAnimationFrame(krok); }; ja.raf = requestAnimationFrame(krok); }
 
   function klik(e) { const b = e.target.closest?.("[data-dn-km],[data-dn-dr],[data-dn-li],[data-dn-st],[data-dn-jedz],[data-dn-cala]"); if (!b) return; const d = b.dataset;
-    if (d.dnKm) { const [i, k] = d.dnKm.split("|").map(Number); drogi().then(D => { const p = wKm(tr(D[i]), k).slice(0, 2); map.flyTo({ center: p, zoom: Math.max(map.getZoom(), 11.5), speed: 1.7 }); kartaDrogi(i, p); }); }
+    if (d.dnKm) { const [i, k] = d.dnKm.split("|").map(Number); drogi().then(D => { const z = wKm(tr(D[i]), k); if (!z) return; const p = z.slice(0, 2); map.flyTo({ center: p, zoom: Math.max(map.getZoom(), 11.5), speed: 1.7 }); kartaDrogi(i, p); }); }
     else if (d.dnDr) drogi().then(D => kartaDrogi(+d.dnDr, map.getZoom() > 9 && b.closest("#card") ? map.getCenter().toArray() : null).then(o => { if (!b.closest("#card")) cala(o); }));
     else if (d.dnLi) linie().then(() => kartaLinii(+d.dnLi).then(o => { if (!b.closest("#card")) cala(o); }));
     else if (d.dnSt) kartaStacji(+d.dnSt, true);
@@ -186,5 +237,5 @@ window.DROGI_NUMERY = (() => {
         legendInit: leg => szukajka(leg, "linie"), onToggle: on => { if (!on) { stop(); wybierz("linie", -1); } },
         card: (p, d, ft, side, ll) => { const q = map.project(ll), st = p.j === undefined && map.getLayer("x-linie-s") ? map.queryRenderedFeatures([[q.x - 11, q.y - 11], [q.x + 11, q.y + 11]], { layers: ["x-linie-s"] })[0] : null;
           if (p.j !== undefined || st) kartaStacji(+(p.j ?? st.properties.j)); else kartaLinii(+p.i, ll); return { gotowe: true }; } } ]; }
-  return { warstwy, drogi, linie, obrazki, naTrasy, ruch, trasa: tr, wKm, lin, RODZ, TOR, pokazDroge: r => drogi().then(D => { const o = D.find(q => q.r.replace(" ", "") === r.replace(" ", "")); if (o) kartaDrogi(o.i).then(cala); }), pokazLinie: r => linie().then(D => { const o = D.l.find(q => q.r === r); if (o) kartaLinii(o.i).then(cala); }), stop };
+  return { warstwy, drogi, linie, obrazki, naTrasy, ruch, trasa: tr, wKm, najblizej, przerwa, bliskiKm, lin, RODZ, TOR, pokazDroge: r => drogi().then(D => { const o = D.find(q => q.r.replace(" ", "") === r.replace(" ", "")); if (o) kartaDrogi(o.i).then(cala); }), pokazLinie: r => linie().then(D => { const o = D.l.find(q => q.r === r); if (o) kartaLinii(o.i).then(cala); }), stop };
 })();

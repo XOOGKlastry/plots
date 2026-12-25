@@ -450,6 +450,7 @@ body.no-anim .op-czas .eyes{animation:none!important}
   // Kolejne ręcznie dobrane daty: klucz opowieści, tytuł, dosłowna kotwica w tekście.
   // Zakres lub stulecie pozostają zakresami, a rok teraźniejszości wyznacza zegar.
   const ROZDZIALY = new Map([
+    ["numery\nKamień w połowie drogi",[1151,"Słup w Koninie pochodzi z 1151 r.","curious",""]],
     ["tychy\nPięć groszy za gonty",[1467,"W 1467 r. pisarz z Pszczyny","curious",""]],
     ["tychy\nGroby pod boiskiem",["XIII w.","28 grobów z XIII w.","curious","lupa"]],
     ["tychy\nPiwo na drodze",[1629,"warzył tu piwo już w 1629 r.","curious",""]],

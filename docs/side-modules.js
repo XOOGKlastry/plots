@@ -55,14 +55,14 @@
       ["opowiesci-dwudziestetrzecie.js?v=2", "OPOWIESCI_DWUDZIESTETRZECIE"],
       ["opowiesci-dwudziesteczwarte.js?v=2", "OPOWIESCI_DWUDZIESTECZWARTE"],
       ["opowiesci-dwudziestepiate.js?v=1", "OPOWIESCI_DWUDZIESTEPIATE"],
-      ["opowiesci-dwudziesteszoste.js?v=4", "OPOWIESCI_DWUDZIESTESZOSTE"],
+      ["opowiesci-dwudziesteszoste.js?v=5", "OPOWIESCI_DWUDZIESTESZOSTE"],
     ["opowiesci-tychy.js?v=4", "OPOWIESCI_TYCHY"],
     ["opowiesci-bryly.js?v=4", "OPOWIESCI_BRYLY"],
-    ["opowiesci-czas.js?v=11", "OPOWIESCI_CZAS"],
+    ["opowiesci-czas.js?v=12", "OPOWIESCI_CZAS"],
     ["opowiesci-symulacje.js?v=26", "OPOWIESCI_SYM"],
     ["opowiesci-punkty.js?v=10", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=2", "OPOWIESCI_PODKLADY"],
-    ["opowiesci-daty.js?v=13", "OPOWIESCI_DATY"],
+    ["opowiesci-daty.js?v=14", "OPOWIESCI_DATY"],
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
   ];
   let storiesPending=null;
