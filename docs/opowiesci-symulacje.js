@@ -1,6 +1,6 @@
 /* Symulacje w opowieściach szczegółowych. Krok ma w opisie `sym`: jedną symulację albo listę.
    Na mapie: szlak (wędrówka z przystankami), miasto (bryły domów przybywają i płoną), rosnie (prawdziwe bloki wyrastają okres po okresie), osada (przenosiny), powodz, plan (dawny plan nałożony na teren), mapy (dawne mapy przenikają się w czasie), wiatraki (rosną i się kręcą), przesuw (budynek jedzie na nowe miejsce po dawnym zdjęciu lotniczym), dzieje (granice Polski i sąsiadów rok po roku, z flagami).
-   bryla (makieta 3D rośnie na mapie w prawdziwej wysokości), kronika (wydarzenia godzina po godzinie, strzałki, linia frontu, śnieg), semafor (telegraf optyczny), przejazd (kamera jedzie drogą), profil (przekrój wysokości w karcie i ten sam punkt na mapie), miara (śnieg przy drzwiach domu albo termometr, miasto po mieście).
+   bryla (makieta 3D rośnie na mapie w prawdziwej wysokości), kronika (wydarzenia godzina po godzinie, strzałki, linia frontu, śnieg), semafor (telegraf optyczny), przejazd (kamera jedzie drogą), profil (przekrój wysokości w karcie i ten sam punkt na mapie), miara (śnieg przy drzwiach domu albo termometr, miasto po mieście), skosy (przejazdy kolejowe i ich prawdziwe kąty na zdjęciu lotniczym).
    W karcie: kadry (makieta wykonana według zdjęć, etap po etapie), quiz. Obrazy mają grać same: klikania w części i układanek nie dodajemy. Rysuje własne warstwy op-s-*, sprząta je stop(). Wszystko gra w pętli, kliknięcie zatrzymuje. Bez animacji pokazuje od razu stan końcowy. */
 window.OPOWIESCI_SYM = function (ctx) {
   "use strict"; const { map, ic, esc, json, bezRuchu, po } = ctx;
@@ -557,6 +557,27 @@ window.OPOWIESCI_SYM = function (ctx) {
         if (!za || t === 0 || bezRuchu()) return; const w = innerWidth <= 760, dol = w ? Math.max(0, innerHeight - (host.closest(".op-card")?.getBoundingClientRect().top || innerHeight)) : 0, lewo = w ? 0 : host.closest(".op-card")?.getBoundingClientRect().right || 0; sledzi = true;
         map.jumpTo({ center: p, bearing: s.pochyl === 0 ? 0 : kier(t), pitch: s.pochyl ?? 58, zoom: s.zoom || 14, padding: { top: w ? 40 : 120, bottom: dol, left: lewo, right: 0 } }); },
         t => `<span>${[...s.opis].reverse().find(q => t >= q[0])[1]}</span>`);
+    },
+
+    /* ---------- skosy: kamera leci od przejazdu do przejazdu, na zdjęciu z lotu ptaka rysują się tory, droga i łuk kąta, a w karcie ciężarówka przejeżdża przez tory pod tym samym kątem.
+       d: [[lon, lat, oś torów, oś drogi, nazwa, zdanie], …]; osie w stopniach od wschodu przeciwnie do zegara ---------- */
+    skosy(host, s, klucz) {
+      const Z = s.d.map(q => { const r = ((q[3] - q[2]) % 180 + 180) % 180, k = Math.min(r, 180 - r); return { x: q[0], y: q[1], tor: q[2], dr: r > 90 ? r - 180 : r, k, n: q[4], o: q[5] }; }), plan = planScen(Z.map(() => s.tempo || 6200)), c = k => k < 30 ? "#e03131" : k < 45 ? "#f76707" : k < 60 ? "#f2b705" : "#37b24d", R = Math.PI / 180;
+      const m = (z, kat, d) => [z.x + Math.cos(kat * R) * d / (111320 * Math.cos(z.y * R)), z.y + Math.sin(kat * R) * d / 111320];
+      host.insertAdjacentHTML("beforeend", `<div class="op-sg" role="img" aria-label="${esc(s.alt || "Ciężarówka przejeżdża przez tory pod coraz ostrzejszym kątem")}"><svg viewBox="0 0 360 148" aria-hidden="true"><rect width="360" height="148" fill="#dfe8dc"/><g data-d><path d="M-420 0H420" stroke="#fff" stroke-width="34"/><path d="M-420 0H420" stroke="#8b9197" stroke-width="30"/><path d="M-420 0H420" stroke="#fff" stroke-width="1.6" stroke-dasharray="11 9"/></g><path d="M0 74H360" stroke="#7a5a3c" stroke-width="24" stroke-dasharray="4 8"/><path data-t d="M0 74H360" stroke="#e03131" stroke-width="30" opacity="0"/><path d="M0 66H360M0 82H360" stroke="#343a40" stroke-width="2.6"/><g data-a><rect x="-30" y="0" width="44" height="13" rx="2" fill="#f1f3f5" stroke="#343a40" stroke-width="1.4"/><rect x="16" y="0" width="15" height="13" rx="3" fill="#1864ab" stroke="#343a40" stroke-width="1.4"/></g><path data-l fill="none" stroke-width="5" stroke-linecap="round"/></svg></div>`);
+      const g = q => host.querySelector(`[data-${q}]`), dr = g("d"), au = g("a"), tr = g("t"), lu = g("l"); let byl = -1, za = true;
+      const pusc = e => { if (e.originalEvent) za = false; }; for (const z of ["dragstart", "zoomstart"]) map.on(z, pusc); znaczniki.push({ remove() { for (const z of ["dragstart", "zoomstart"]) map.off(z, pusc); } });
+      odtwarzacz(host, { postoj: 3000, zwloka: 900, ...s }, klucz, plan.czas, t => {
+        const { i, q } = plan.stan(t), z = Z[i], a = i ? Z[i - 1].k : 90, k = a + (z.k - a) * gladko(q / .22), u = -230 + 460 * ogranicz((q - .3) / .62), sn = Math.sin(k * R), cs = Math.cos(k * R);
+        dr?.setAttribute("transform", `translate(180 74) rotate(${-k})`); au?.setAttribute("transform", `translate(180 74) rotate(${-k}) translate(${u} 1)`); tr?.setAttribute("opacity", Math.abs(u) * sn < 13 + 31 * sn + 7 * cs ? .55 : 0);
+        lu?.setAttribute("d", `M234 74A54 54 0 0 0 ${180 + 54 * cs} ${74 - 54 * sn}`); lu?.setAttribute("stroke", c(k));
+        const e = gladko((q - .16) / .2), f = Z.map((w, j) => P([w.x, w.y], { c: c(w.k), r: j === i ? 0 : 6, s: 2, o: j === i ? 0 : .95 }));
+        if (e > 0) { const luk = Array.from({ length: 17 }, (_, j) => m(z, z.tor + z.dr * e * j / 16, 19)), d1 = 62;
+          f.push(L([m(z, z.tor, d1), m(z, z.tor + 180, d1)], { c: "#1c1c1e", w: 8, o: .55 * e }), L([m(z, z.tor, d1), m(z, z.tor + 180, d1)], { c: "#fff", w: 4, o: e }), L([m(z, z.tor + z.dr, d1 * e), m(z, z.tor + z.dr + 180, d1 * e)], { c: "#1c1c1e", w: 8, o: .55 }), L([m(z, z.tor + z.dr, d1 * e), m(z, z.tor + z.dr + 180, d1 * e)], { c: c(z.k), w: 4.5, o: 1 }), L(luk, { c: c(z.k), w: 6, o: 1 }), P(m(z, z.tor + z.dr / 2, z.k < 30 ? 40 : 30), { c: "#1c1c1e", r: 0, s: 0, o: 0, l: `${Math.round(z.k)}°`, lo: e })); }
+        rys(f);
+        if (i === byl) return; byl = i; if (!za) return; const w = innerWidth <= 760, dol = w ? Math.max(0, innerHeight - (host.closest?.(".op-card")?.getBoundingClientRect().top || innerHeight)) : 0, lewo = w ? 0 : host.closest?.(".op-card")?.getBoundingClientRect().right || 0; sledzi = true;
+        const cel = { center: [z.x, z.y], zoom: s.zoom || (w ? 17 : 17.4), pitch: 0, bearing: 0, padding: { top: w ? 40 : 90, bottom: dol, left: lewo, right: 0 } }; if (bezRuchu() || !map.flyTo) map.jumpTo(cel); else map.flyTo({ ...cel, duration: 1500, essential: true });
+      }, t => { const z = Z[plan.stan(t).i]; return `<span><b>${esc(z.n)}, ${Math.round(z.k)}°.</b> ${esc(z.o)}</span>`; });
     },
 
     /* ---------- symulacje w karcie ---------- */
