@@ -1,5 +1,5 @@
 /* Symulacje w opowieściach szczegółowych. Krok ma w opisie `sym`: jedną symulację albo listę.
-   Na mapie: szlak (wędrówka z przystankami), miasto (bryły domów przybywają i płoną), rosnie (prawdziwe bloki wyrastają okres po okresie), osada (przenosiny), powodz, plan (dawny plan nałożony na teren), mapy (dawne mapy przenikają się w czasie), wiatraki (rosną i się kręcą), dzieje (granice Polski i sąsiadów rok po roku, z flagami).
+   Na mapie: szlak (wędrówka z przystankami), miasto (bryły domów przybywają i płoną), rosnie (prawdziwe bloki wyrastają okres po okresie), osada (przenosiny), powodz, plan (dawny plan nałożony na teren), mapy (dawne mapy przenikają się w czasie), wiatraki (rosną i się kręcą), przesuw (budynek jedzie na nowe miejsce po dawnym zdjęciu lotniczym), dzieje (granice Polski i sąsiadów rok po roku, z flagami).
    W karcie: kadry (makieta wykonana według zdjęć, etap po etapie), quiz. Obrazy mają grać same: klikania w części i układanek nie dodajemy. Rysuje własne warstwy op-s-*, sprząta je stop(). Wszystko gra w pętli, kliknięcie zatrzymuje. Bez animacji pokazuje od razu stan końcowy. */
 window.OPOWIESCI_SYM = function (ctx) {
   "use strict"; const { map, ic, esc, json, bezRuchu, po } = ctx;
@@ -405,6 +405,18 @@ window.OPOWIESCI_SYM = function (ctx) {
       daj(); odtwarzacz(host, s, klucz, s.czas || 9000, t => { const opacity = t < .8 ? 1 - Math.abs(t - .4) / .4 * .999 : (t - .8) * 4.5;
         if (map.getLayer("op-s-plan")) map.setPaintProperty("op-s-plan", "raster-opacity", opacity);
         window.PLOTS_PODKLAD_ZNAK?.simulation(opacity >= .5 && !s.opis ? "plan1805" : null, {image:true,year:1805}); }, t => `<span>${t < .16 ? "<b>Dziś</b> z lotu ptaka" : t < .64 ? `<b>${s.opis?.[0] || 1805}</b> ${s.opis?.[1] || "plan pruskiego mierniczego"}` : t < .86 ? "<b>Dziś</b> z lotu ptaka" : `<b>${s.opis?.[0] || 1805} i dziś</b> jedno na drugim`}</span>`);
+    },
+
+    /* Prawdziwy budynek jedzie albo obraca się z dawnego miejsca na dzisiejsze. obrys: dzisiejszy zarys [[x, y], …]; na początku budynek stoi obrócony o kat stopni (zgodnie z zegarem) wokół os i odsunięty o dx, dy metrów. zdj, rogi: dawne zdjęcie lotnicze pod spodem, znika na koniec. */
+    przesuw(host, s, klucz) {
+      const [ox, oy] = s.os || s.obrys[0], ky = 111200, kx = 111320 * Math.cos(oy * Math.PI / 180), a0 = -(s.kat || 0) * Math.PI / 180;
+      const poz = e => { const a = a0 * (1 - e), C = Math.cos(a), S = Math.sin(a), R = s.obrys.map(([x, y]) => { const X = (x - ox) * kx, Y = (y - oy) * ky; return [ox + (X * C - Y * S + (s.dx || 0) * (1 - e)) / kx, oy + (X * S + Y * C + (s.dy || 0) * (1 - e)) / ky]; }); return [...R, R[0]]; };
+      const F1 = c => FC([{ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [c] } }]), dawniej = poz(0);
+      dodaj("op-s-zdj", { type: "image", url: s.zdj, coordinates: s.rogi }, { type: "raster", paint: { "raster-opacity": 1, "raster-fade-duration": 0 } });
+      dodaj("op-s-tlo", { type: "geojson", data: F1(dawniej) }, { type: "fill", paint: { "fill-color": "#ffd43b", "fill-opacity": .3 } });
+      dodaj("op-s-slad", { type: "geojson", data: F1(dawniej) }, { type: "line", paint: { "line-color": "#ffd43b", "line-width": 3.5 } });
+      dodaj("op-s-dom", { type: "geojson", data: F1(dawniej) }, { type: "fill-extrusion", paint: { "fill-extrusion-color": s.c, "fill-extrusion-height": s.h || 14, "fill-extrusion-opacity": .93 } });
+      odtwarzacz(host, s, klucz, s.czas || 12000, t => { map.getSource("op-s-dom")?.setData(F1(poz(gladko((t - .16) / .5)))); if (map.getLayer("op-s-zdj")) map.setPaintProperty("op-s-zdj", "raster-opacity", 1 - gladko((t - .72) / .16)); }, t => `<span>${[...s.opis].reverse().find(q => t >= q[0])[1]}</span>`);
     },
 
     /* ---------- symulacje w karcie ---------- */

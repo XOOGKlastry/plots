@@ -206,12 +206,28 @@ test("Kolejne daty Strażnika są związane z konkretnymi opowieściami i ich te
     assert.ok(["curious","happy","sad","fear"].includes(d.mina));
     assert.equal(d.konflikt,d.mina==="fear");
   }
-  assert.equal(seen.length,53);
+  assert.equal(seen.length,77);
   assert.equal(seen.filter(x=>x[0]==="tychy").length,42);
   assert.deepEqual(seen.filter(x=>x[2].mina==="fear").map(x=>x[1]),["Noc w Paprocanach","Bomba, która się odbiła"]);
   assert.equal(seen.find(x=>x[1]==="Chór z jednym fletem")[2].akcesorium,"muzyk");
   assert.equal(seen.find(x=>x[1]==="Oddech kopalni")[2].akcesorium,"kask-gorniczy");
   assert.equal(seen.find(x=>x[1]==="Ziemia, która się zapadła")[2].mina,"happy");
+});
+test("miny kulki: każdy wpis trafia w istniejący rozdział, a rok zgadza się z podkładem",()=>{
+  const window={MIEJSCA:{K:{}}},ctx={esc:String,json:async()=>null,Z:{}},H={seria:()=> (title,k)=>({title,k}),krok:(title,k)=>({title,k}),W:"wiki",dodatki:{}},S=[];
+  for(const f of ["opowiesci-czas.js","opowiesci-podklady.js"])vm.runInNewContext(read(f),{window});
+  for(const f of fs.readdirSync(docs).filter(f=>/^opowiesci-(?!czas|podklady|symulacje|punkty|model|miejsca)/.test(f)&&f.endsWith(".js"))){
+    const byly=new Set(Object.keys(window));vm.runInNewContext(read(f),{window,encodeURIComponent,Promise});
+    const n=Object.keys(window).find(q=>!byly.has(q)&&typeof window[q]==="function");if(!n)continue;
+    const l=window[n](ctx,H);S.push(...(Array.isArray(l)?l:l?.nowe||[]));
+  }
+  const src=read("opowiesci-czas.js"),blok=src.slice(src.indexOf("// seria 21"),src.indexOf("const rozdzial =")),wpisy=[...blok.matchAll(/\["([^\\]+)\\n([^"]+)",\[(\d+),"([^"]+)","(\w+)","([^"]*)"\]\]/g)];
+  assert.ok(wpisy.length>=130);assert.equal(wpisy.length,blok.split("\n").filter(l=>/^\s+\["/.test(l)).length);
+  for(const [,id,title,rok,,mina,a] of wpisy){
+    const st=S.find(s=>s.id===id),step=st?.steps.find(k=>k.title===title);assert.ok(step,id+": "+title);
+    const d=window.OPOWIESCI_CZAS_KROK(st,step);assert.ok(d,title);assert.equal(d.rok,+rok,title);assert.equal(d.mina,mina,title);assert.ok(["curious","happy","sad"].includes(mina));
+    assert.equal(window.OPOWIESCI_PODKLADY.timeFor(st,step).from,+rok,title);if(a)assert.ok(src.includes('"'+a+'": '),a);
+  }
 });
 test("Strażnik w statycznym rozdziale mruga dyskretnie, a bezruch i zmiana kroku działają",()=>{
   const w={};vm.runInNewContext(read("opowiesci-czas.js"),{window:w});

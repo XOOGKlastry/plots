@@ -48,7 +48,7 @@ test("jedna instancja: podkład główny, stare mapy, porównanie, opowieść i 
  a.base("map");assert.ok(f.box().hidden);assert.equal(f.nodes(),1);
 });
 test("moduł ładowany przed mapą, obie ścieżki podkładów i wejście/wyjście opowieści podłączone",()=>{
- const html=read("index.html");assert.ok(html.indexOf("podklad-znak.js?v=5")<html.indexOf("app.js"));assert.match(read("sw.js"),/podklad-znak.js\?v=5/);
+ const html=read("index.html");assert.ok(html.indexOf("podklad-znak.js?v=6")<html.indexOf("app.js"));assert.match(read("sw.js"),/podklad-znak.js\?v=6/);
  assert.match(read("app.js"),/PLOTS_PODKLAD_ZNAK\?\.base/);assert.match(read("extra-layers.js"),/PLOTS_PODKLAD_ZNAK\?\.history/);
  const o=read("opowiesci.js");for(const v of ["story","enter","leave"])assert.ok(o.includes("PLOTS_PODKLAD_ZNAK?."+v+"("),v);
 });

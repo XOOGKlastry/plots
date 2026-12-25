@@ -20,6 +20,9 @@ window.MIEJSCA = (() => {
     rynki: { d: ["#c92a2a", "największe i najdłuższe"], p: ["#f08c00", "piękne i niezwykłe"], r: ["#4dabf7", "rynek"], u: ["#7048e8", "ulica Rynkowa lub ulica w roli rynku"] },
     figurki: { k: ["#e8590c", "krasnale"], b: ["#495057", "beboki i utopki"], w: ["#7048e8", "Bachusiki"], m: ["#a0522d", "misie"], s: ["#2b8a3e", "smoki"], z: ["#1971c2", "inne zwierzęta"], p: ["#c2255c", "postacie"], r: ["#0c8599", "radia i ciężarówki"] },
     smieszne: { s: ["#d6336c", "zabawna"], j: ["#f08c00", "jak z kuchni"], p: ["#7048e8", "niebo i piekło"], z: ["#1971c2", "jak z atlasu świata"] },
+    kanaly: { k: ["#1971c2", "kanał"], n: ["#adb5bd", "kanał nieskończony"], s: ["#0c8599", "śluza"], p: ["#2b8a3e", "pochylnia: statek na szynach"], x: ["#868e96", "śluza nieskończona"] },
+    mlyny: { w: ["#e8590c", "wiatrak"], m: ["#1971c2", "młyn wodny"], r: ["#868e96", "ruina"] },
+    latarnie: { w: ["#e8a317", "latarnia morska"], s: ["#868e96", "małe światło portowe"], m: ["#495057", "wyłączona, do zwiedzania"] },
     wieze: { k: ["#c92a2a", "kolejowa"], m: ["#1971c2", "miejska"], z: ["#e8590c", "zakładowa"] },
     szlaki: { d: ["#a0522d", "Szlak Architektury Drewnianej"], o: ["#c92a2a", "Szlak Orlich Gniazd"], r: ["#c2255c", "Szlak Renesansu"], c: ["#495057", "Szlak Cysterski"], j: ["#e0a800", "Droga św. Jakuba"], w: ["#5c940d", "szlak I wojny światowej"], t: ["#0c8599", "baseny termalne"], k: ["#7048e8", "instytucje kultury województwa"] },
     rodowod: { h: ["#1864ab", "miasto Hanzy"], k: ["#c92a2a", "z kolei"], f: ["#7048e8", "z fabryki"], g: ["#495057", "z kopalni"], u: ["#0c8599", "z portu, wojska albo uzdrowiska"], w: ["#5c940d", "wieś o ciekawym kształcie"] }
@@ -27,7 +30,8 @@ window.MIEJSCA = (() => {
   const TY = { wk: "węgiel kamienny", wb: "węgiel brunatny", s: "sól", m: "miedź", h: "huta metali", hs: "huta szkła", i: "inna kopalnia" };
   const kolor = id => ["match", ["to-string", ["get", "k"]], ...Object.entries(K[id]).flatMap(([k, v]) => [k, v[0]]), "#868e96"];
 
-  function warstwy({ legendRow, note, link, esc }) {
+  function warstwy({ legendRow, note, link, esc, map }) {
+    mapa = map;
     const punkty = (id, min = 9) => s => [
       { id: "x-" + id, type: "circle", source: s, layout: { "circle-sort-key": ["case", ["has", "g"], 1, 0] }, paint: { "circle-color": kolor(id), "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["case", ["has", "g"], 4.5, /pilka|kopalnie|przejscia|muzea|sceny|rynki|szlaki/.test(id) ? 2.2 : id === "rowery" ? 1.8 : 3.4], 10, ["case", ["has", "g"], 8, 5.5], 14, 10], "circle-stroke-color": "#fff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, ["case", ["has", "g"], 1.2, .4], 10, 1.4] } },
       { id: `x-${id}-lbl`, type: "symbol", source: s, minzoom: 6.4, filter: ["has", "g"], layout: { "text-field": ["get", "n"], "text-size": 11.5, "text-font": ["Barlow Semi Condensed Medium"], "text-offset": [0, 1], "text-anchor": "top", "text-max-width": 11, "text-padding": 4 }, paint: { "text-color": "#212529", "text-halo-color": "#fff", "text-halo-width": 1.7 }, noClick: true },
@@ -84,6 +88,20 @@ window.MIEJSCA = (() => {
       W("muzea", "sportLayers", "Muzea i centra nauki", "Ponad tysiąc: od Wawelu po muzeum guzików", "muzeum muzea skansen centrum nauki kopernik planetarium akwarium wystawa izba pamięci technika", ["bank", "#1971c2"], WK, "Muzea, które mają własne hasło w Wikipedii. Małych izb regionalnych jest więcej."),
       W("rynki", "heritageLayers", "Rynki i ulice Rynkowe", "Największe, najdłuższe, najładniejsze i zwykłe", "rynek rynki plac targ stary rynek rynkowa kamienice ratusz miasto", ["storefront", "#f08c00"], "Rejestr ulic TERYT (GUS), PRG (GUGiK), Wikipedia", "Niebieskie punkty: miejscowości, w których rejestr ulic zna nazwę Rynek lub Stary Rynek."),
       W("wieze", "heritageLayers", "Wieże ciśnień", "160 wież Dolnego Śląska: kolejowe, miejskie i zakładowe", "wieża ciśnień wieże ciśnień wodna wodociąg wodociągowa kolej parowóz zbiornik dolny śląsk", ["drop", "#1971c2"], "Geoportal Dolnego Śląska; wiezecisnien.eu", "Na razie tylko województwo dolnośląskie. Źródło: Geoportal Dolnego Śląska.", { attr: "Geoportal Dolnego Śląska" }),
+      W("kanaly", "terrainLayers", "Kanały i śluzy", "Statki na szynach, śluza na granicy i kanał bez statków", "kanał kanały śluza śluzy pochylnia pochylnie żegluga barka statek kajak elbląski augustowski gliwicki bydgoski mazurski droga wodna", ["sailboat", "#1971c2"], "© OpenStreetMap; Wikipedia", "Położenie śluz według OpenStreetMap. Zanim popłyniesz, sprawdź godziny śluzowania w Wodach Polskich.", { attr: "© OpenStreetMap",
+        layers: s => [
+          { id: "x-kanaly-l", type: "line", source: s, filter: ["!=", ["geometry-type"], "Point"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": kolor("kanaly"), "line-width": ["interpolate", ["linear"], ["zoom"], 5, 2.4, 10, 4.5, 14, 7], "line-opacity": .85 } },
+          { id: "x-kanaly-nz", type: "symbol", source: s, minzoom: 7.5, filter: ["!=", ["geometry-type"], "Point"], layout: { "symbol-placement": "line", "text-field": ["get", "n"], "text-size": 12, "text-font": ["Barlow Semi Condensed Medium"], "text-offset": [0, -.9] }, paint: { "text-color": "#1864ab", "text-halo-color": "#fff", "text-halo-width": 1.8 }, noClick: true },
+          ...punkty("kanaly", 10)(s).map(l => ({ ...l, filter: ["all", rf("Point"), ...(l.filter ? [l.filter] : [])] }))] }),
+      W("mlyny", "heritageLayers", "Wiatraki i młyny wodne", "Ponad tysiąc: koźlaki, holendry, młyny nad rzeką i ich ruiny", "wiatrak wiatraki młyn młyny wodny koźlak holender paltrak skansen mąka młynarz ruina koło wodne", ["windmill", "#e8590c"], "© OpenStreetMap", "Wiatraki to dawne młyny, a nie turbiny. Wiele stoi na prywatnym terenie. Dane z OpenStreetMap, więc części obiektów może brakować.", { attr: "© OpenStreetMap" }),
+      W("latarnie", "heritageLayers", "Latarnie morskie", "Każda miga na mapie w swoim prawdziwym rytmie", "latarnia latarnie morska morskie światło bałtyk morze zasięg rozewie stilo hel niechorze świnoujście czołpino gąski kołobrzeg ustka jarosławiec", ["lighthouse", "#e8a317"], "Wikipedia; Urzędy Morskie w Gdyni i Szczecinie; © OpenStreetMap", "Jasne pole na morzu pokazuje, skąd widać światło. Godziny zwiedzania sprawdź przed wyjazdem.", { attr: "© OpenStreetMap", onToggle: migaj,
+        layers: s => [
+          { id: "x-latarnie-z", type: "fill", source: s, filter: ["==", ["get", "k"], "z"], paint: { "fill-color": "#ffd43b", "fill-opacity": .13 }, noClick: true },
+          { id: "x-latarnie-zl", type: "line", source: s, filter: ["==", ["get", "k"], "z"], paint: { "line-color": "#b7791f", "line-opacity": .32, "line-width": .8 }, noClick: true },
+          { id: "x-latarnie-b", type: "circle", source: s, filter: ["has", "ry"], paint: { "circle-color": "#ffc21a", "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 15, 10, 30, 14, 46], "circle-blur": .75, "circle-opacity": .8, "circle-opacity-transition": { duration: 120 } }, noClick: true },
+          ...punkty("latarnie")(s).map(l => ({ ...l, filter: ["all", rf("Point"), ...(l.filter ? [l.filter] : [])] }))],
+        card: p => { const k = karta("latarnie", "Wikipedia; Urzędy Morskie; © OpenStreetMap")(p), r = p.ry ? JSON.parse(p.ry) : null, s = r && r.reduce((a, b) => a + b, 0);
+          return { ...k, title: "Latarnia " + p.n, body: k.body + (r ? `<p>Rytm światła: powtarza się co ${s >= 5 ? Math.round(s) + " sekund" : Math.round(s) + " sekundy"}</p><p>Widać ją z <b>${p.zs} km</b></p>` : "") + `<p>Wieża: ${String(p.wh).replace(".", ",")} m, światło ${String(p.hs).replace(".", ",")} m nad morzem</p>` }; } }),
       W("szlaki", "heritageLayers", "Szlaki i kultura Małopolski", "Drewniane kościoły, Orle Gniazda, renesans, cystersi, I wojna, termy i muzea", "szlak szlaki małopolska architektura drewniana cerkiew kościół orle gniazda renesans cystersi cysterski święty jakub camino i wojna cmentarz wojenny termy baseny termalne instytucje kultury", ["signpost", "#a0522d"], "Małopolska Infrastruktura Informacji Przestrzennej (MIIP)", "Tylko województwo małopolskie. Przed wizytą sprawdź godziny otwarcia. Źródło: MIIP, Urząd Marszałkowski Województwa Małopolskiego.", { attr: "MIIP, Województwo Małopolskie" }),
       W("rodowod", "heritageLayers", "Skąd to miasto?", "Hanza, kolej, fabryki, kopalnie i wsie o ciekawych kształtach", "hanza hanzeatyckie miasto kolejowe fabryczne górnicze ulicówka owalnica okolnica łańcuchówka układ wsi historia miast", ["buildings", "#1864ab"], WK, "Wybór znanych przykładów, a nie pełna lista.")
       ,W("figurki", "heritageLayers", "Krasnale, beboki i spółka", "Małe figurki w 35 miastach, radia w Dzierżoniowie i ciężarówki w Starachowicach", "krasnal krasnale krasnoludki trakt diory radio radia dzierżoniów star starachowice ciężarówka ciężarówki beboki bebok bachusiki smoki misie koziołki figurki rzeźby lwy gwarki czarownice wiewiórki orzesze zabawa dzieci spacer szlak wrocław", ["sparkle", "#e8590c"], "© OpenStreetMap", "Każda mała kropka to jedna figurka. Dane z OpenStreetMap i lokalnych źródeł (Orzesze). To niepełny wykaz, więc najnowszych może brakować.", { attr: "© OpenStreetMap",
@@ -109,6 +127,15 @@ window.MIEJSCA = (() => {
         legend: () => `<p class="source-note">Pomarańczowe gminy nie mają herbu w naszym zbiorze. Szukaliśmy w Wikipedii, w Wikimedia Commons i na stronach gmin. Wiele z nich używa tylko logo.</p>`,
         card: p => ({ title: p.n, src: "Wikimedia Commons, stan 24.12.2026", body: "<p>Nie mamy herbu tej gminy. Szukaliśmy w Wikipedii, w Wikimedia Commons i na stronie gminy. Możliwe, że gmina jeszcze go nie przyjęła.</p>" }) })
     ];
+  }
+  /* Latarnie migają na mapie tak jak naprawdę: [świeci, przerwa, …] w sekundach. Bez animacji świecą stale. */
+  let mapa = null, zegarL = 0, rytmy = null, ostatnie = "";
+  async function migaj(on) {
+    clearInterval(zegarL); zegarL = 0; ostatnie = ""; if (!on || document.body.classList.contains("no-anim") || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    rytmy = rytmy || (await fetch("data/miejsca/latarnie.geojson").then(r => r.json())).features.filter(f => f.properties.ry).map((f, i) => { const r = JSON.parse(f.properties.ry); return [f.properties.n, r, r.reduce((a, b) => a + b, 0), i * .7]; });
+    clearInterval(zegarL); zegarL = setInterval(() => { const m = mapa; if (document.hidden || !m?.getLayer?.("x-latarnie-b")) return; const t = performance.now() / 1000;
+      const jest = rytmy.filter(([, r, s, d]) => { let q = (t + d) % s; for (let i = 0; i < r.length; i += 2) { const sw = Math.max(r[i], .3); if (q < sw) return true; q -= r[i] + r[i + 1]; if (q < 0) return false; } return false; }).map(q => q[0]), k = jest.join();
+      if (k === ostatnie) return; ostatnie = k; m.setPaintProperty("x-latarnie-b", "circle-opacity", jest.length ? ["match", ["get", "n"], jest, .9, .06] : .06); }, 100);
   }
   /* Rodzaj gminy: [sady %, plantacje %, szkółki %]. */
   function rodzaj(v) { return v[0] >= 4 && v[0] >= v[1] * 1.3 ? "sad" : v[1] >= 2 ? "krz" : v[2] >= .5 ? "szk" : v[0] >= 4 ? "sad" : null; }

@@ -73,7 +73,7 @@ test("teraźniejszość na liczniku ma dynamiczny rok kalendarzowy, data history
   z.pokaz({rok:"1805 / dziś"});assert.equal(f.year.textContent,"1805 / dziś");
 });
 
-test("41 dopasowań strojów to istniejące kroki i ich dosłowne fragmenty, nie rozpoznawanie słów kluczowych",()=>{
+test("95 dopasowań strojów to istniejące kroki i ich dosłowne fragmenty, nie rozpoznawanie słów kluczowych",()=>{
   const window={MIEJSCA:{K:{}}};
   vm.runInNewContext(read("opowiesci-czas.js"),{window});
   const H={seria:()=> (title,k)=>({title,k}),krok:(title,k)=>({title,k}),W:"wiki",dodatki:{}}, ctx={esc:String}, stories=[];
@@ -92,7 +92,7 @@ test("41 dopasowań strojów to istniejące kroki i ich dosłowne fragmenty, nie
     assert.equal(window.OPOWIESCI_CZAS_AKCESORIUM(st,{...step,title:"inna"}),undefined,k);
     assert.equal(window.OPOWIESCI_CZAS_AKCESORIUM(st,{...step,k:{t:"W opisie występuje słowo biskup, żołnierz, kino i kask."}}),undefined,k);
   }
-  assert.equal(seen.size,41); assert.equal(types.size,27);assert.ok(staticMatches.length>=7,staticMatches.join(", "));
+  assert.equal(seen.size,95); assert.equal(types.size,27);assert.ok(staticMatches.length>=7,staticMatches.join(", "));
   assert.equal(seen.get("skradzione/Książę okradł papieża"),"piuska");
   assert.equal(seen.get("slgranice/Państwo biskupa"),"mitra");
   assert.equal(seen.get("slpowstania/Bitwa o świętą górę"),"wojskowa");

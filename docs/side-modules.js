@@ -50,10 +50,11 @@
     ["opowiesci-osiemnaste.js?v=2", "OPOWIESCI_OSIEMNASTE"],
     ["opowiesci-dziewietnaste.js?v=3", "OPOWIESCI_DZIEWIETNASTE"],
     ["opowiesci-dwudzieste.js?v=1", "OPOWIESCI_DWUDZIESTE"],
+    ["opowiesci-dwudziestepierwsze.js?v=1", "OPOWIESCI_DWUDZIESTEPIERWSZE"],
     ["opowiesci-tychy.js?v=2", "OPOWIESCI_TYCHY"],
     ["opowiesci-bryly.js?v=3", "OPOWIESCI_BRYLY"],
-    ["opowiesci-czas.js?v=10", "OPOWIESCI_CZAS"],
-    ["opowiesci-symulacje.js?v=19", "OPOWIESCI_SYM"],
+    ["opowiesci-czas.js?v=11", "OPOWIESCI_CZAS"],
+    ["opowiesci-symulacje.js?v=20", "OPOWIESCI_SYM"],
     ["opowiesci-punkty.js?v=10", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=2", "OPOWIESCI_PODKLADY"],
   ];
@@ -61,7 +62,7 @@
   function loadStories(){
     if(window.Opowiesci)return Promise.resolve(window.Opowiesci);
     if(!storiesPending)storiesPending=Promise.all(stories.map(([src,name])=>load(src,name)))
-      .then(()=>load("opowiesci.js?v=67","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
+      .then(()=>load("opowiesci.js?v=68","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
     return storiesPending;
   }
   window.AtlasLoadStories=loadStories;

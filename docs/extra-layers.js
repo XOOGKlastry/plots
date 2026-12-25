@@ -83,7 +83,11 @@
     wig: { n: "WIG 1933", d: "Mapa Wojskowego Instytutu Geograficznego 1:25 000 z 1933 r. Na razie arkusze Orzesze, Tychy i Bieruń Stary", src: AMZP + ", skany Archiwum Map WIG", bb: [18.6667, 50.0833, 19.1667, 50.1667], minz: 11, maxz: 16, gdzie: "Orzesze, Tychy i Bieruń" },
     topo: { n: "Topograficzna", d: "Mapa topograficzna GUGiK, cały kraj. Starsze wydania (układ 1965 i 1942) GUGiK udostępnia tylko jako skany do pobrania", src: "GUGiK, usługi WMS mapy topograficznej i BDOT10k (geoportal.gov.pl)", minz: 8, maxz: 19 },
     p: { n: "Inne wydania", d: "Dla całej Polski: WIG 1:100 000 z lat 1928–1939 w jednej mozaice. Do tego wszystkie wydania map w skali do 1:100 000 dostępne w archiwum dla Tychów i Dubidzy (gmina Kleszczów), a dla Górnego Śląska od Gliwic i Tarnowskich Gór po Pszczynę 30 arkuszy Messtischblatt i 32 arkusze WIG: pruskie, austriackie, rosyjskie, polskie WIG, niemieckie, amerykańskie i radzieckie. Arkusze ustawione według narożników ramki, możliwe przesunięcie do około 100–200 m", src: AMZP + ", skany Biblioteki Narodowej, Library of Congress, Archiwum Map WIG i innych bibliotek", bb: [18.6, 50.0, 19.35, 50.25], minz: 10, maxz: 15, gdzie: "Tychy, Dubidze i Górny Śląsk; dla całej Polski jest WIG 1:100 000" },
-    orto: { n: "Ortofoto archiwalne", d: "Archiwalne ortofotomapy GUGiK, cały kraj. Lata do wyboru to roczniki zdjęć, które istnieją w środku widoku mapy", src: "GUGiK, usługa WMS ortofotomap archiwalnych (geoportal.gov.pl)", minz: 13, maxz: 19 } };
+    orto: { n: "Ortofoto archiwalne", d: "Archiwalne ortofotomapy GUGiK, cały kraj. Lata do wyboru to roczniki zdjęć, które istnieją w środku widoku mapy", src: "GUGiK, usługa WMS ortofotomap archiwalnych (geoportal.gov.pl)", minz: 13, maxz: 19 },
+    waw: { n: "Warszawa 1768–1994", d: "Dawne plany i zdjęcia lotnicze samej Warszawy, od 1768 r. do lat dziewięćdziesiątych XX w. Zdjęcie z 1945 r. pokazuje miasto po zniszczeniu", src: "Urząd m.st. Warszawy (mapa.um.warszawa.pl)", bb: [20.84, 52.09, 21.28, 52.37], minz: 10, maxz: 19, gdzie: "Warszawa" } };
+  /* wydania warszawskie: [warstwa na serwerze miasta, podpis, zasięg] */
+  const WAW_E = { 1768: ["LEROUGE_1768", "Plan z 1768 r.", [20.96, 52.2, 21.06, 52.27]], 1808: ["PLAN_BACHA_1808", "Plan Bacha, 1808", [20.95, 52.2, 21.07, 52.28]], 1900: ["LINDLEY_2500_S", "Plan Lindleya, około 1900", [20.95, 52.18, 21.08, 52.28]],
+    1935: ["FOTOPLAN_1935", "Zdjęcia lotnicze, 1935", [20.87, 52.13, 21.12, 52.31]], 1945: ["ORTOFOTO_1945", "Zdjęcia lotnicze, 1945", [20.86, 52.12, 21.13, 52.32]], 1976: ["FOTOSZKIC_1976", "Zdjęcia lotnicze, 1976"], 1982: ["FOTOSZKIC_1982", "Zdjęcia lotnicze, 1982"], 1987: ["FOTOSZKIC_1987", "Zdjęcia lotnicze, 1987"], 1994: ["FOTOSZKIC_1990_1994", "Zdjęcia lotnicze, 1990–1994"] };
   const P_N = { plwig100: "WIG 1:100 000, cała Polska", zmtb: "Messtischblatt 1:25 000, mozaika arkuszy (Śląsk Opolski i Górny)", zwig: "WIG 1:25 000, mozaika arkuszy (Wielkopolska, łódzkie, Śląsk)", rmtb: "Messtischblatt 1:25 000 (lata 1939–1944)", rwig: "WIG 1:25 000 (lata 1930–1940)", mtb: "Messtischblatt 1:25 000", wig: "WIG 1:25 000", wig26: "WIG 1:25 000, wydanie wczesne", ams25: "Amerykańska AMS 1:25 000", ussr50: "Radziecka 1:50 000", ams50: "Amerykańska AMS 1:50 000", kuk75: "Austro-węgierska 1:75 000", ros84: "Rosyjska 1:84 000", wig100: "WIG 1:100 000", bsk25: "Niemiecka mapa gleb (Bodenschätzung) 1:25 000", rus25: "Rosyjska 1:25 000 (1915)", kdr100: "Karte des Deutschen Reiches 1:100 000", kwr100: "Niemiecka mapa zachodniej Rosji 1:100 000", ussr100: "Radziecka 1:100 000", gr100: "Niemiecka 1:100 000 (Generalstab)", gsgs100: "Brytyjska GSGS 1:100 000", ams100: "Amerykańska AMS 1:100 000", rey200: "Mapa Reymanna 1:200 000 (dopasowanie przybliżone, ±0,5 km)", gm200: "Generalkarte von Mitteleuropa 1:200 000", tudr200: "Topographische Übersichtskarte des Deutschen Reiches 1:200 000", wig300: "WIG 1:300 000 (mapa operacyjna)", gsgs300: "Brytyjska GSGS 1:300 000", wiel: "Mapa Wielanda i Schubartha, księstwo raciborskie i Państwo Pszczyńskie (Homann, dopasowanie przybliżone, ±1 km)" };
   /* stare mapy z Cloudflare R2: jeden plik PMTiles na wydanie (mapgen/xyz2pmtiles.py); bez adresu działają kafle z data/stare */
   const STARE_R2 = (() => { try { const q = new URLSearchParams(location.search).get("stare"); const u = (q || (window.PLOTS_CONFIG || {}).STARE_URL || "").replace(/\/$/, "");
@@ -92,13 +96,15 @@
   const pSer = k => k.replace(/_\d+$/, ""), pYr = k => k.match(/\d+$/)[0], pRok = k => k === "plwig100_1935" ? "1928–1939" : pYr(k); // mozaika z wydań z kilku lat
   const TOPO_E = { 92: "lata 1990–2000", bdot: "dziś (BDOT10k)" };
   const vSplit = v => v.split(":");
-  const vName = v => { const [t, x] = vSplit(v); return t === "now" ? "Ortofoto aktualne" : t === "orto" ? `Ortofoto ${x}` : t === "topo" ? `Topograficzna ${TOPO_E[x]}` : t === "p" ? (x ? `${P_N[pSer(x)] || pSer(x)}, ${pRok(x)}` : STARE.p.n) : STARE[t].n; };
+  const vName = v => { const [t, x] = vSplit(v); return t === "now" ? "Ortofoto aktualne" : t === "orto" ? `Ortofoto ${x}` : t === "topo" ? `Topograficzna ${TOPO_E[x]}` : t === "p" ? (x ? `${P_N[pSer(x)] || pSer(x)}, ${pRok(x)}` : STARE.p.n) : t === "waw" ? `Warszawa: ${(WAW_E[x] || WAW_E[1935])[1].replace(/^[PZ]/, c => c.toLowerCase())}` : STARE[t].n; };
   const vOpt = v => { const [t, x] = vSplit(v); if (t === "now") return { minz: 0, maxz: 19 };
+    if (t === "waw") return { ...STARE.waw, bb: WAW_E[x]?.[2] || STARE.waw.bb };
     const e = t === "p" && x && stPI && stPI[x]; return e ? { ...STARE.p, minz: e.z[0], maxz: e.z[1], bb: e.bbox } : STARE[t]; };
   const vUrl = v => { const [t, x] = vSplit(v);
     if (t === "now") return ORTO_NOW;
     if (t === "orto") return wmsT(ORTO_T, "Raster", `&TIME=${x}-01-01/${x}-12-31`);
     if (t === "topo") return x === "bdot" ? wmsT(BDOT_W, BDOT_L, "&TRANSPARENT=FALSE", "image/png") : wmsT(TOPO_W, "Raster");
+    if (t === "waw") return wmsT("https://mapa.um.warszawa.pl/mapviewer/wms", (WAW_E[x] || WAW_E[1935])[0], "&DATASOURCE=dane_wawa");
     const rel = t === "p" ? "p/" + x : t;
     if (STARE_R2) return `pmtiles://${((window.PLOTS_CONFIG || {}).STARE_INNE || {})[x] || STARE_R2}/${rel}.pmtiles/{z}/{x}/{y}`;
     return new URL(`data/stare/${rel}/{z}/{x}/{y}.webp`, location.href).href.replace(/%7B/g, "{").replace(/%7D/g, "}"); };
@@ -151,7 +157,7 @@
     `<input type="range" min="0" max="100" step="5" value="${Math.round((1 - stOp) * 100)}" data-sto aria-label="Przezroczystość starej mapy"></div>`;
   const yearsHtml = (cur, attr) => stProbing ? `<p class="st-hint st-load-h">Sprawdzam, z jakich lat są zdjęcia w tym miejscu (<span data-st-prog>${stDone} z ${new Date().getFullYear() - 1994}</span>). Serwer GUGiK bywa wolny.</p>` : map.getZoom() < 11 ? `<p class="st-hint">Przybliż mapę, żeby sprawdzić lata zdjęć w tym miejscu.</p>` :
     stYears && !stYears.length ? `<p class="st-hint">Brak zdjęć archiwalnych w tym miejscu.</p>` : stYears ? (stFail ? `<p class="st-hint">Serwer GUGiK nie odpowiedział na czas, więc nie wiadomo, z których lat są zdjęcia w tym miejscu. Pokazuję wszystkie lata, niektóre mogą być puste.</p>` : "") + `<div class="st-years" role="group" aria-label="Rok zdjęcia">${stYears.map(y => `<button type="button" ${attr}="${y}" aria-pressed="${y === +cur}">${y}</button>`).join("")}</div>` : "";
-  const cmpOpts = () => { const o = ["now", ...(stYears || []).map(y => "orto:" + y), "topo:92", "topo:bdot", "mtb", "wig", ...Object.keys(stPI || {}).map(k => "p:" + k)].filter(v => v !== stA); if (!o.includes(cmpB)) o.unshift(cmpB); return o; };
+  const cmpOpts = () => { const o = ["now", ...(stYears || []).map(y => "orto:" + y), "topo:92", "topo:bdot", ...(stT() === "waw" ? Object.keys(WAW_E).map(k => "waw:" + k) : []), "mtb", "wig", ...Object.keys(stPI || {}).map(k => "p:" + k)].filter(v => v !== stA); if (!o.includes(cmpB)) o.unshift(cmpB); return o; };
 
   /* editions grouped by the country that made them; each edition says for which area it exists */
   const FLAG = (c, h = "") => `<svg class="st-flag" viewBox="0 0 30 20" aria-hidden="true">${c.map((col, i) => `<rect y="${i * 20 / c.length}" width="30" height="${20 / c.length + .2}" fill="${col}"/>`).join("")}${h}</svg>`;
@@ -177,6 +183,7 @@
     return `<div class="st-series" role="group" aria-label="Seria map">${Object.entries(STARE).map(([k, v]) => `<button type="button" data-st="${k}" aria-pressed="${k === t}">${esc(v.n)}</button>`).join("")}</div>` +
     (t === "orto" ? `<p class="st-lbl">Rok zdjęcia</p>` + yearsHtml(vSplit(stA)[1], "data-sty") : "") +
     (t === "topo" ? `<div class="st-years" role="group" aria-label="Wydanie">${Object.entries(TOPO_E).map(([k, n]) => `<button type="button" data-ste="${k}" aria-pressed="${stA === "topo:" + k}">${esc(n)}</button>`).join("")}</div>` : "") +
+    (t === "waw" ? `<div class="st-years" role="group" aria-label="Rok">${Object.entries(WAW_E).map(([k, e]) => `<button type="button" data-stw="${k}" aria-pressed="${stA === "waw:" + k}">${k === "1994" ? "1990–1994" : k === "1900" ? "ok. 1900" : k}</button>`).join("")}</div><p class="small"><a href="#" data-stgo="21.0045,52.2405" data-stz="15">Pokaż Śródmieście</a></p>` : "") +
     (t === "p" ? (!stPI ? `<p class="st-hint">Wczytuję listę wydań…</p>` : pListHtml()) : "") +
     (t === "p" ? `<p class="small">Pokaż na mapie: <a href="#" data-stgo="18.99,50.12">Tychy</a> · <a href="#" data-stgo="19.15,51.1">Dubidze</a> · <a href="#" data-stgo="18.85,50.2" data-stz="10">Górny Śląsk</a></p>` : "") +
     `<p class="st-status" data-st-status></p>` + stOpHtml() +
@@ -1069,7 +1076,7 @@
         { id: "x-wp-och-l", type: "line", source: s, minzoom: 8, paint: { "line-color": ochColor, "line-width": 1 }, noClick: true }],
       legend: () => legendRow(Object.values(OCH).filter(v => !/pomnik|stanowisko/.test(v[0])).map(([l, c]) => [c, l, "box"])) + note("Obszary chronione, których stan zależy od wód (bez otulin; obszary poniżej 10 ha pominięte, poza rezerwatami, parkami narodowymi i pomnikami)."),
       card: p => ({ title: p.n || "Obszar chroniony", src: WP_SRC + ", rejestr obszarów chronionych", body: `<p class="gs-st"><i style="background:${(OCH[p.t] || ["", "#868e96"])[1]}"></i>${esc((OCH[p.t] || [p.t])[0])}</p>` }) },
-    { id: "stare-mapy", box: "terrainLayers", label: "Stare mapy", desc: "Messtischblatt, WIG, topograficzna, ortofoto archiwalne, porównanie suwakiem", kw: "stare mapy archiwalne historyczne messtischblatt wig mapa topograficzna przedwojenna niemiecka pruska orzesze mikołów tychy lędziny bieruń igrek amzp ortofotomapa archiwalna zdjęcia lotnicze gugik bdot10k porównanie",
+    { id: "stare-mapy", box: "terrainLayers", label: "Stare mapy", desc: "Messtischblatt, WIG, topograficzna, ortofoto archiwalne, Warszawa 1768–1994, porównanie suwakiem", kw: "warszawa 1945 1935 lindley ruiny stare mapy archiwalne historyczne messtischblatt wig mapa topograficzna przedwojenna niemiecka pruska orzesze mikołów tychy lędziny bieruń igrek amzp ortofotomapa archiwalna zdjęcia lotnicze gugik bdot10k porównanie",
       icon: ["map-trifold", "#8d6e3f"], tiles: () => vUrl(stA), get minz() { return vOpt(stA).minz; }, get maxz() { return vOpt(stA).maxz; }, get bounds() { return vOpt(stA).bb; }, get attr() { return vOpt(stA).src; },
       layers: s => [{ id: "x-stare", type: "raster", source: s, paint: { "raster-opacity": stOp, "raster-fade-duration": 0 } }],
       legend: stLegend,
@@ -1080,10 +1087,11 @@
         if (stT() === "orto") setTimeout(probeYears, 900); setTimeout(stStatus, 50); },
       legendInit: box => {
         box.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { const k = b.dataset.st; if (k === stT()) return;
-          setA(k === "topo" ? "topo:92" : k === "orto" ? "orto:" + (stYears?.length ? stYears[0] : 2003) : k === "p" ? "p:" + (Object.keys(stPI || {})[0] || "") : k); });
+          setA(k === "topo" ? "topo:92" : k === "orto" ? "orto:" + (stYears?.length ? stYears[0] : 2003) : k === "waw" ? "waw:1945" : k === "p" ? "p:" + (Object.keys(stPI || {})[0] || "") : k); });
         box.querySelectorAll("[data-stp]").forEach(b => b.onclick = () => setA("p:" + b.dataset.stp));
         box.querySelectorAll("[data-stgo]").forEach(a => a.onclick = e => { e.preventDefault(); map.easeTo({ center: a.dataset.stgo.split(",").map(Number), zoom: +(a.dataset.stz || 12.5) }); });
         box.querySelectorAll("[data-sty]").forEach(b => b.onclick = () => setA("orto:" + b.dataset.sty));
+        box.querySelectorAll("[data-stw]").forEach(b => b.onclick = () => setA("waw:" + b.dataset.stw));
         box.querySelectorAll("[data-ste]").forEach(b => b.onclick = () => setA("topo:" + b.dataset.ste));
         const op = box.querySelector("[data-sto]");
         if (op) { const paint = () => op.style.setProperty("--v", op.value + "%"); paint();
@@ -1164,7 +1172,7 @@
   window.KlMetric = k => { klCur = k; const m = window.PLOTS?.map; if (m?.getLayer("x-klimat")) { m.setPaintProperty("x-klimat", "circle-color", KlPaint(k)); m.setFilter("x-klimat", ["has", k]); } const e = document.getElementById("klLeg"); if (e) e.innerHTML = klLegend(); };
   window.BudMetric = k => { budCur = k; const m = window.PLOTS?.map; if (m?.getLayer("x-bud-gmin")) m.setPaintProperty("x-bud-gmin", "fill-color", BudPaint(k)); const e = document.getElementById("budLeg"); if (e) e.innerHTML = budLegend(); };
   const TITLES = { transportLayers: "Drogi i kolej", limitLayers: "Lotnictwo, wojsko, przesył", heritageLayers: "Zabytki", sportLayers: "Sport, imprezy i noclegi", workLayers: "Fabryki, kopalnie, rolnictwo", curioLayers: "Rekordy i ciekawostki", urbexLayers: "Opuszczone miejsca", youtubeLayers: "Z YouTube" };
-  LAYERS.push(...(window.MIEJSCA?.warstwy({ legendRow, note, link, esc }) || []));
+  LAYERS.push(...(window.MIEJSCA?.warstwy({ legendRow, note, link, esc, map }) || []));
   window.ExtraLayers = { LAYERS, legendRow, note, row, link, fmt };
 
   /* ---------- engine ---------- */

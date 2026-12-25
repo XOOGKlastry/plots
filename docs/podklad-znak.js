@@ -48,6 +48,7 @@
     if (v==="orto" || v==="now" || v==="gp-orto") return photo("");
     if (v.startsWith("orto:")) return yearOK(v.slice(5))?photo(v.slice(5)):photo("");
     if (v==="topo" || v==="topo:92") return {kind:"map",year:"1990–2000",source:"GUGiK",flag:"pl"};
+    if (v.startsWith("waw:")) return opts.bbox&&point&&!inside(point,opts.bbox) ? null : {kind:"map",year:v==="waw:1900"?"ok. 1900":v==="waw:1994"?"1990–1994":v.slice(4),source:"m.st. Warszawa",flag:""}; // plany i zdjęcia lotnicze z serwera miasta
     const key=v.replace(/^p:/,"");
     const id=split(key), row=db.index?.[key], set=db.coverage?.[key], known=key==="mtb"||key==="wig"||key==="plan1805";
     if (!id && !known) return null;

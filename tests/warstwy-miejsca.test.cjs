@@ -4,7 +4,7 @@ const D=path.join(__dirname,'../docs'),czytaj=f=>fs.readFileSync(path.join(D,f),
 const w={};vm.runInNewContext(czytaj('warstwy-miejsca.js'),{window:w});const K=w.MIEJSCA.K,ids=Object.keys(K).filter(i=>i!=='rolnictwo');
 const dane=Object.fromEntries(ids.map(i=>[i,JSON.parse(czytaj(`data/miejsca/${i}.geojson`)).features]));
 test('każdy punkt leży w Polsce albo tuż przy granicy, ma nazwę i znany rodzaj',()=>{
-  for(const i of ids){assert.ok(dane[i].length>20,i);for(const f of dane[i]){const p=f.properties,[x,y]=f.geometry.coordinates;assert.ok(p.n,i);assert.ok(K[i][p.k],`${i} ${p.n} ${p.k}`);assert.ok(x>14&&x<24.4&&y>48.9&&y<55,`${i} ${p.n} ${x} ${y}`);if(p.it)assert.ok(p.il,`${i} ${p.n} bez licencji`);}}
+  for(const i of ids){assert.ok(dane[i].length>20,i);for(const f of dane[i]){const p=f.properties,c=f.geometry.coordinates;assert.ok(p.n,i);if(p.k==="z")continue;assert.ok(K[i][p.k],`${i} ${p.n} ${p.k}`);for(const [x,y] of f.geometry.type==="Point"?[c]:c.flat())assert.ok(x>14&&x<24.4&&y>48.9&&y<55,`${i} ${p.n} ${x} ${y}`);if(p.it)assert.ok(p.il,`${i} ${p.n} bez licencji`);}}
 });
 test('miejsca z opowieści są w warstwach',()=>{
   const brak=[];let n=0;

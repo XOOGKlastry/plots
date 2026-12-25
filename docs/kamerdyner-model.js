@@ -42,7 +42,7 @@
   ["x-herby",/herb(y|ow|ami|\b)|witra[zz]/],["x-figurki",/krasnal|figurk/],["x-smieszne",/smiesz\w* nazw|dziwn\w* nazw/],
   ["x-gios",/jakosc powietrza|smog|zanieczyszczen\w* powietrza|gios/],
   ["en-moce",/wolne moce|moc przylacz|przylaczyc|przylaczeniow/],["en-wn",/\bgpz\b|wysoki\w* napiec|stacj\w* elektroenergetyczn/],
-  ["en-pv",/fotowolta|farmy solar|elektrown\w* slonecz/],["en-wiatr",/wiatrak|farmy wiatrow/],
+  ["en-pv",/fotowolta|farmy solar|elektrown\w* slonecz/],["en-wiatr",/farmy wiatrow|turbin\w* wiatrow/],["x-mlyny",/wiatrak|mlyn/],["x-latarnie",/latarni\w* morsk|latarnie/],["x-kanaly",/\bkanaly?\b.*(wodn|zeglown|sluz)|\bsluz[ay]?\b|pochylni/],
   ["x-zamki",/zamk[io]|zamkow/],["x-zabytki",/zabytk|rejestr zabytk/],["x-pomniki",/pomnik\w* histori/],
   ["x-kolej",/linia kolej|linie kolej|tor\w* kolej|kolejowa|tras\w* kolej/],["x-kolej-dawna",/dawna kolej|nieczynna kolej|kolej historycz/],
   ["x-hokej",/hokej|lodowisk/],["x-zuzel",/zuzel|zuzlow/],["x-lotniska",/lotnisk/],["x-kopalnie",/kopaln|gornictw|hutnictw/],["x-yt-legendy",/\byou\s*tube\b|\byt\b|kultow\w* mem/],["x-yt-drogi",/autostrady polska|ciekawostki drogowe/]
