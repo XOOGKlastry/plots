@@ -4,9 +4,9 @@ function fixture(){
   let mobile=true,picker=null,focused=0,scrolled=0,htmlCount=0,thumb=0,scrolls=0;
   const btn=v=>({dataset:{opV:v},attrs:{},setAttribute(k,x){this.attrs[k]=String(x)},focus(){focused++},scrollIntoView(){scrolled++}});
   const e={id:"op-podklady",dataset:{},hidden:true,buttons:[],style:{setProperty(){}},querySelector(){return this.buttons.find(b=>b.attrs["aria-pressed"]==="true")},querySelectorAll(){return this.buttons},scrollTo(){scrolls++},set innerHTML(x){htmlCount++;this.buttons=x.p.lista.map(q=>btn(q.v));for(const b of this.buttons)b.setAttribute("aria-pressed",b.dataset.opV===x.on)}};
-  const window={PLOTS_PODKLAD_ZNAK:{picker(p){picker=p},pickerFocus(){focused++}}},ctx=vm.createContext({window,ui:{pk:e},app:{isMobile:()=>mobile},podkladHtml:(p,on)=>({p,on}),wstawMiniatury:()=>thumb++});
+  const window={PLOTS_PODKLAD_ZNAK:{picker(p){picker=p},pickerFocus(){focused++}}},ctx=vm.createContext({window,film:false,ui:{pk:e},app:{isMobile:()=>mobile},podkladHtml:(p,on)=>({p,on}),wstawMiniatury:()=>thumb++});
   vm.runInContext(src.slice(src.indexOf("  function zwinPodklady("),src.indexOf("  function wstawMiniatury("))+"\nwindow.test={pasekPodkladow,syncPodklady,zwinPodklady,wyborPodkladow,klikPozaPodkladami};",ctx);
-  return {e,api:window.test,picker:()=>picker,setMobile:x=>mobile=x,counts:()=>({focused,scrolled,htmlCount,thumb,scrolls}),window};
+  return {e,api:window.test,picker:()=>picker,setMobile:x=>mobile=x,setFilm:x=>{ctx.film=x},counts:()=>({focused,scrolled,htmlCount,thumb,scrolls}),window};
 }
 const p={at:[17.06,51.10],lista:[{v:"mapa",n:"Dziś"},{v:"orto",n:"Z lotu ptaka"},{v:"zmtb_1885",n:"1886"},{v:"topo",n:"Topograficzna"}]},st={id:"wiezewody",color:"#1c7ed6"};
 test("mobilne: Forteca nad Odrą zachowuje wszystkie cztery opcje, zwinięty pasek rozwija pieczęć",()=>{
@@ -33,4 +33,11 @@ test("CSS: desktop zachowany, mobilna lista otwiera się w górze ekranu i nie z
  assert.match(src,/e\.key==="Escape"&&zwinPodklady\(true\)/);
  const z=read("podklad-znak.js");assert.match(z,/data-mode="toolbar"/);assert.match(z,/body\.op-open \.plots-podklad-znak\[data-picker="1"\]:not\(\[hidden\]\)/);
  assert.match(read("app.js"),/PLOTS_PODKLAD_ZNAK\?\.placeToolbar\?\.\(/);
+});
+
+test("kino wyłącza przełącznik pieczęci bez zmiany faktycznego podkładu ani listy wyboru",()=>{
+ const f=fixture(),{e,api}=f;api.pasekPodkladow(p,"zmtb_1885",st);
+ const selected=e.buttons.find(b=>b.attrs["aria-pressed"]==="true");f.picker().toggle();api.zwinPodklady();f.setFilm(true);api.syncPodklady();
+ assert.equal(f.picker(),null);assert.equal(e.dataset.open,"0");assert.equal(e.buttons.length,4);assert.equal(selected.attrs["aria-pressed"],"true");
+ api.wyborPodkladow();assert.equal(e.dataset.open,"0");f.setFilm(false);api.syncPodklady();assert.equal(f.picker().label,"1886");
 });

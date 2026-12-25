@@ -7,7 +7,16 @@
   element.before(details);details.lastElementChild.append(element);details.addEventListener('toggle',()=>{if(details.open&&!document.getElementById('layerFilter').value.trim())panel.querySelectorAll('.layer-section').forEach(d=>{if(d!==details)d.open=false;});});return details;
  }
  const LOOK={lyrDz:['squares-four','#30b0c7'],lyrParcelColors:['palette','#ff9f0a'],lyrAdr:['map-pin','#ff3b30'],lyrOrthoLabels:['list-bullets','#64748b'],'plan-mpzp':['map-trifold','#0a84ff'],'plan-pog':['file-text','#5e5ce6'],'plan-pog-draft':['file-text','#bf5af2'],surPrices:['coins','#30d158'],poiAll:['storefront','#d6336c'],lyrAnim:['play','#8e8e93']};
- function decorate(){panel.querySelectorAll('.layer-entry label.sw').forEach(l=>{const input=l.querySelector('input'),look=input&&((window.LayerLook||{})[input.id]||LOOK[input.id]);if(!look||l.querySelector('.lk-ic'))return;const ic=document.createElement('span');ic.className='lk-ic';ic.style.setProperty('--c',look[1]);const img=(window.LayerImg||{})[input.id];ic.innerHTML=img?`<img src="${img}" alt="" class="lk-img">`:icon(look[0]);l.insertBefore(ic,l.querySelector('div'));});}
+ // Istniejące, rzeczywiste kadry warstw z Atlasu; bez sztucznych miniatur i bez pobierania nowych serwisów na starcie.
+ const PREVIEWS={lyrDz:"img/widok/t-adres.webp",lyrAdr:"img/widok/t-adres.webp","plan-mpzp":"img/widok/t-plan.webp",surPrices:"img/widok/t-ceny.webp","terr-powodz":"img/widok/t-powodz.webp","terr-osuwiska":"img/widok/t-osuwiska.webp","x-stare-mapy":"img/widok/t-stare.webp","x-herby":"img/widok/t-herby.webp","x-urbex":"img/widok/t-urbex.webp","en-moce":"img/widok/t-moce.webp","en-miejsca":"img/widok/t-miejsca.webp","en-pog":"img/widok/t-pog.webp","x-cieniowanie":"img/podklady/m/nmt-00dffad.webp"};
+ function decorate(){panel.querySelectorAll('.layer-entry label.sw').forEach(l=>{
+  const input=l.querySelector('input'),look=input&&((window.LayerLook||{})[input.id]||LOOK[input.id]);
+  if(!look||l.querySelector('.lk-ic'))return;
+  const ic=document.createElement('span');ic.className='lk-ic';ic.style.setProperty('--c',look[1]);ic.innerHTML=icon(look[0]);
+  const preview=PREVIEWS[input.id],img=preview||(window.LayerImg||{})[input.id];if(img){const el=document.createElement('img');el.src=img;el.alt="";el.loading="lazy";el.decoding="async";el.className="lk-img";el.onerror=()=>el.remove();ic.append(el);if(preview){ic.classList.add("lk-preview");ic.title="Przykładowy kadr tej warstwy (inne miejsce może wyglądać inaczej)";}}
+  l.insertBefore(ic,l.querySelector('div'));
+ });}
+
  function counts(){panel.querySelectorAll('.layer-section').forEach(d=>{const n=d.querySelectorAll('.layer-entry input[type=checkbox]:checked').length;d.querySelector('.group-count').textContent=n?n+' aktywne':'';});}
  function setup(){
   if(panel.dataset.grouped||!document.getElementById('surPrices')||!document.getElementById('plan-mpzp'))return;

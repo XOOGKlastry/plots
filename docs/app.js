@@ -21,12 +21,16 @@
   const GP = "https://mapy.geoportal.gov.pl/wss/service";
   const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services";
   const BASEMAPS = [
-    { id: "map", name: "Mapa", style: true, url: `${ESRI}/World_Street_Map/MapServer/tile/{z}/{y}/{x}`, max: 19, attr: "© Esri" },
-    { id: "gp-orto", name: "Satelita", url: `${GP}/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=EPSG:3857&TILEMATRIX=EPSG:3857:{z}&TILEROW={y}&TILECOL={x}`, max: 19, attr: "© GUGiK geoportal.gov.pl" },
+    { id: "map", name: "Jasna", style: "map-light.json", preview: "light", desc: "OpenFreeMap · styl Positron" },
+    { id: "dark", name: "Ciemna", style: "map-dark.json", preview: "dark", desc: "OpenFreeMap · styl Dark" },
+    { id: "classic", name: "Klasyczna", url: `${ESRI}/World_Street_Map/MapServer/tile/{z}/{y}/{x}`, max: 19, attr: "© Esri", desc: "Esri · mapa uliczna" },
+    { id: "gp-orto", name: "Z lotu ptaka", photo: true, desc: "GUGiK · ortofotomapa", url: `${GP}/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=EPSG:3857&TILEMATRIX=EPSG:3857:{z}&TILEROW={y}&TILECOL={x}`, max: 19, attr: "© GUGiK geoportal.gov.pl" },
   ];
   const overlaySourceIds = new Set(["dzialki", "adresy"]);
   let bmId = store.get("basemap", "map");
   if (!BASEMAPS.some((b) => b.id === bmId)) bmId = /img|orto|hr/.test(bmId) ? "gp-orto" : "map";
+  let lastMapId = bmId !== "gp-orto" ? bmId : store.get("basemapMap", "map");
+  if (!BASEMAPS.some(b => b.id === lastMapId && !b.photo)) lastMapId = "map";
 
   /* ---------- Map ---------- */
   const view = store.get("view", { center: [19.2, 52.1], zoom: 6 });
@@ -55,22 +59,24 @@
   let basemapRequest = 0;
   async function setBasemap(id, save) {
     const requestId = ++basemapRequest;
-    const b = BASEMAPS.find((x) => x.id === id) || BASEMAPS[0];
+    let b = BASEMAPS.find((x) => x.id === id) || BASEMAPS[0];
+    const requested = b.id;
     let baseStyle;
     if (b.style) {
       try {
-        const response = await fetch("styles/map-light.json", { signal: AbortSignal.timeout(10000) });
+        const response = await fetch("styles/" + b.style, { signal: AbortSignal.timeout(10000) });
         if (!response.ok) throw new Error("Map style unavailable");
         baseStyle = await response.json();
 
       } catch (error) {
         if (requestId !== basemapRequest) return;
-        toast("Wczytano zapasowy podkład mapy. Spróbuj ponownie później.");
+        b = BASEMAPS.find(x => x.id === "classic");
+        toast("Wybrany styl jest niedostępny. Wyświetlam mapę klasyczną.");
       }
     }
     // Imagery gets street and place names from the vector map (OpenFreeMap / OSM), restyled for photos.
     let labels = null;
-    if (!b.style) {
+    if (b.photo) {
       try {
         const response = await fetch("styles/map-light.json", { signal: AbortSignal.timeout(10000) });
         if (response.ok) {
@@ -86,7 +92,7 @@
     if (requestId !== basemapRequest) return;
     if (!baseStyle) baseStyle = {
       version: 8, glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
-      sources: { base: { type: "raster", tiles: [b.url || BASEMAPS[0].url], tileSize: 256, maxzoom: b.max, attribution: b.attr } },
+      sources: { base: { type: "raster", tiles: [b.url || BASEMAPS.find(x => x.id === "classic").url], tileSize: 256, maxzoom: b.max, attribution: b.attr } },
       layers: [{ id: "base", type: "raster", source: "base", paint: { "raster-fade-duration": 200 } }]
     };
     if (labels) { baseStyle.sources = { ...baseStyle.sources, ...labels.sources }; baseStyle.layers = [...baseStyle.layers, ...labels.layers]; baseStyle.glyphs = labels.glyphs || baseStyle.glyphs; }
@@ -95,15 +101,17 @@
     const overlays = current.layers.filter((layer) => Object.prototype.hasOwnProperty.call(overlaySources, layer.source));
     const isLabel = (l) => l.id.startsWith("ortho-");
     map.setStyle({ ...baseStyle, sources: { ...baseStyle.sources, ...overlaySources }, layers: [...baseStyle.layers.filter((l) => !isLabel(l)), ...overlays, ...baseStyle.layers.filter(isLabel)] });
-    bmId = b.id; if (save !== false) store.set("basemap", b.id);
+    bmId = b.id; if (save !== false && requested === b.id) { store.set("basemap", b.id); if (!b.photo) { lastMapId = b.id; store.set("basemapMap", b.id); } }
     window.PLOTS_PODKLAD_ZNAK?.base(b.id === "gp-orto" ? b.id : null); window.PLOTS_PODKLAD_ZNAK?.camera(map.getCenter(), map.getZoom());
     document.querySelectorAll(".bm").forEach((el) => el.setAttribute("aria-pressed", el.dataset.id === b.id));
     // lighter outlines on imagery / dark maps
     if (map.getLayer("dz-line")) map.setPaintProperty("dz-line", "line-color", /img|orto|hr|dark/.test(b.id) ? "#ffffff" : "#1b1e24");
     syncBmToggle();
+    document.dispatchEvent(new CustomEvent("plots:basemap", { detail: b.id }));
   }
   /* Basemap switch like in Google Maps: a live thumbnail of the other basemap; hover shows its name, a click switches. */
   function bmThumb(b) {
+    if (!b.url) return null;
     const c = map.getCenter(), z = Math.max(3, Math.min(17, Math.round(map.getZoom()) - 1)), n = 2 ** z, la = c.lat * Math.PI / 180;
     const x = Math.floor((c.lng + 180) / 360 * n), y = Math.floor((1 - Math.log(Math.tan(la) + 1 / Math.cos(la)) / Math.PI) / 2 * n);
     return b.url.replace("{z}", z).replace("{y}", y).replace("{x}", x);
@@ -112,14 +120,23 @@
   bmToggle.id = "bmToggle"; bmToggle.type = "button"; bmToggle.className = "bm-toggle"; bmToggle.innerHTML = `<img alt=""><span></span>`;
   document.body.append(bmToggle);
   bmToggle.querySelector("img").onerror = e => { e.target.removeAttribute("src"); };
-  bmToggle.onclick = () => setBasemap(BASEMAPS.find(b => b.id !== bmId).id);
+  const otherBase = () => BASEMAPS.find(b => b.id === (bmId === "gp-orto" ? lastMapId : "gp-orto"));
+  function thumb(el, b) {
+    if (!el || !b) return;
+    el.dataset.preview = b.preview || "tile";
+    const i = el.querySelector("img"), u = bmThumb(b);
+    if (!i) return;
+    if (u && i.getAttribute("src") !== u) i.src = u;
+    else if (!u) i.removeAttribute("src");
+  }
+  bmToggle.onclick = () => setBasemap(otherBase().id);
   function syncBmToggle() {
-    const other = BASEMAPS.find(b => b.id !== bmId), sat = other.id === "gp-orto";
-    bmToggle.dataset.label = sat ? "Widok satelitarny" : "Widok mapy"; bmToggle.setAttribute("aria-label", "Przełącz na: " + bmToggle.dataset.label.toLowerCase()); bmToggle.title = "";
-    bmToggle.querySelector("span").textContent = sat ? "Satelita" : "Mapa";
-    const img = bmToggle.querySelector("img"), u = bmThumb(other); if (img.getAttribute("src") !== u) img.src = u;
+    const other = otherBase(), sat = other.photo;
+    bmToggle.dataset.label = sat ? "Zdjęcie z lotu ptaka" : "Widok mapy · " + other.name; bmToggle.setAttribute("aria-label", "Przełącz na: " + bmToggle.dataset.label); bmToggle.title = "";
+    bmToggle.querySelector("span").textContent = sat ? "Z lotu ptaka" : "Mapa";
+    thumb(bmToggle, other);
     // Miniatury schowane w panelu nie potrzebują kafli po każdym przesunięciu mapy.
-    if(!$("#layerPanel").hidden)document.querySelectorAll(".bm").forEach(el => { const b = BASEMAPS.find(x => x.id === el.dataset.id), i = el.querySelector("img"), t = b && bmThumb(b); if (i && t && i.getAttribute("src") !== t) i.src = t; });
+    if(!$("#layerPanel").hidden)document.querySelectorAll(".bm[data-id]").forEach(el => thumb(el, BASEMAPS.find(x => x.id === el.dataset.id)));
   }
   function placeBmToggle() {
     const f = document.getElementById("layersFab")?.getBoundingClientRect(); if (!f || !f.width) return;
@@ -136,7 +153,9 @@
   BASEMAPS.forEach((b) => {
     const el = document.createElement("button");
     el.className = "bm"; el.dataset.id = b.id; el.type = "button"; el.setAttribute("aria-pressed", "false");
-    el.innerHTML = `<img class="bm-th" alt=""><span>${esc(b.name)}</span>`;
+    el.dataset.preview = b.preview || "tile";
+    el.innerHTML = `<span class="bm-preview" aria-hidden="true"><img class="bm-th" alt="" loading="lazy"><i></i></span><span class="bm-label"><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></span>`;
+    el.querySelector("img").onerror = e => { e.target.removeAttribute("src"); };
     el.onclick = () => setBasemap(b.id);
     bmBox.appendChild(el);
   });

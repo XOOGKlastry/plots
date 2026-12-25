@@ -97,7 +97,7 @@
   const TOPO_E = { 92: "lata 1990–2000", bdot: "dziś (BDOT10k)" };
   const vSplit = v => v.split(":");
   const vName = v => { const [t, x] = vSplit(v); return t === "now" ? "Ortofoto aktualne" : t === "orto" ? `Ortofoto ${x}` : t === "topo" ? `Topograficzna ${TOPO_E[x]}` : t === "p" ? (x ? `${P_N[pSer(x)] || pSer(x)}, ${pRok(x)}` : STARE.p.n) : t === "waw" ? `Warszawa: ${(WAW_E[x] || WAW_E[1935])[1].replace(/^[PZ]/, c => c.toLowerCase())}` : STARE[t].n; };
-  const vOpt = v => { const [t, x] = vSplit(v); if (t === "now") return { minz: 0, maxz: 19 };
+  const vOpt = v => { const [t, x] = vSplit(v); if (t === "now") return { minz: 0, maxz: 19, src: "GUGiK, ortofotomapa aktualna (geoportal.gov.pl)" };
     if (t === "waw") return { ...STARE.waw, bb: WAW_E[x]?.[2] || STARE.waw.bb };
     const e = t === "p" && x && stPI && stPI[x]; return e ? { ...STARE.p, minz: e.z[0], maxz: e.z[1], bb: e.bbox } : STARE[t]; };
   const vUrl = v => { const [t, x] = vSplit(v);
@@ -223,43 +223,74 @@
   function cmpOpen() {
     if (cmp) return;
     const host = map.getContainer(), wrap = document.createElement("div"); wrap.className = "st-cmp";
-    wrap.innerHTML = `<div class="st-cmp-map"></div><div class="st-cmp-line"><button type="button" class="st-cmp-h" aria-label="Przeciągnij, aby porównać mapy"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="st-cmp-tag st-cmp-l"></span><span class="st-cmp-tag st-cmp-r"></span></div>`;
+    wrap.innerHTML = `<div class="st-cmp-map" aria-hidden="true"></div><div class="st-cmp-line"><button type="button" class="st-cmp-h" role="slider" aria-label="Położenie suwaka porównania map" aria-valuemin="15" aria-valuemax="85" aria-valuenow="50"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="st-cmp-tag st-cmp-l"></span><span class="st-cmp-tag st-cmp-r"></span></div>`;
     host.insertBefore(wrap, host.querySelector(".maplibregl-control-container"));
-    const m2 = new maplibregl.Map({ container: wrap.querySelector(".st-cmp-map"), style: { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#f2f2f2" } }] },
-      interactive: false, attributionControl: false, fadeDuration: 0, center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() });
-    const sync = () => m2.jumpTo({ center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() });
-    map.on("move", sync);
-    cmp = { wrap, m2, sync, x: .5 }; stSeal();
+    // Drugą instancję uruchamiaj wyłącznie po świadomym włączeniu porównania, z ograniczoną gęstością pikseli.
+    let m2;
+    try {
+      m2 = new maplibregl.Map({ container: wrap.querySelector(".st-cmp-map"), style: { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#f2f2f2" } }] },
+        interactive: false, attributionControl: false, fadeDuration: 0, pixelRatio: Math.min(1.5, window.devicePixelRatio || 1), refreshExpiredTiles: false, center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() });
+    } catch (e) { wrap.remove(); app.toast("Nie udało się uruchomić porównania. Przeglądarka potrzebuje drugiego kontekstu WebGL."); return; }
+    let frame = 0;
+    const sync = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; if (cmp?.m2 !== m2) return; m2.jumpTo({ center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() }); }); };
+    const resize = () => { m2.resize(); sync(); };
+    map.on("move", sync); map.on("resize", resize); map.on("moveend", cmpLabels);
+    cmp = { wrap, m2, sync, resize, cancel: () => cancelAnimationFrame(frame), x: .5, failed: false };
+    document.body.classList.add("st-compare-open"); stSeal();
+    const modeObserver = new MutationObserver(() => { if (cmp?.m2===m2 && document.body.matches(".op-open,.op-menu-on,.stats-open,.dash-open,.struct-open,.pz-open,.herby-on,.urz-open")) { cmpClose(); refreshLegend(); } });
+    modeObserver.observe(document.body,{attributes:true,attributeFilter:["class"]});
+    cmp.modeObserver=modeObserver;
     if (vSplit(stA)[0] === "orto" && stYears?.length) cmpB = "orto:" + stYears[stYears.length - 1]; else if (cmpB === stA) cmpB = "now";
     if (cmpB === stA) cmpB = "topo:bdot";
-    m2.on("load", cmpSetB);
-    const h = wrap.querySelector(".st-cmp-line");
-    h.addEventListener("pointerdown", e => { e.preventDefault(); h.setPointerCapture(e.pointerId); const mv = ev => { const r = host.getBoundingClientRect(); cmp.x = Math.min(.85, Math.max(.15, (ev.clientX - r.left) / r.width)); cmpPos(); };
+    m2.on("load", () => { if (cmp?.m2 === m2) cmpSetB(); });
+    m2.on("error", e => { if (cmp?.m2 !== m2 || e.sourceId !== "b") return; cmp.failed = true; cmpLabels(); });
+    const h = wrap.querySelector(".st-cmp-line"), slider = h.querySelector(".st-cmp-h");
+    h.addEventListener("pointerdown", e => { if (!cmp) return; e.preventDefault(); slider.focus({preventScroll:true}); h.setPointerCapture(e.pointerId); const mv = ev => { if (!cmp) return; const r = host.getBoundingClientRect(); cmp.x = Math.min(.85, Math.max(.15, (ev.clientX - r.left) / r.width)); cmpPos(); };
       const up = () => { h.removeEventListener("pointermove", mv); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up); };
       h.addEventListener("pointermove", mv); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up); });
-    h.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { cmp.x = Math.min(.85, Math.max(.15, cmp.x + (e.key === "ArrowLeft" ? -.05 : .05))); cmpPos(); } });
+    slider.addEventListener("keydown", e => { if (!cmp || !["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return; e.preventDefault(); e.stopPropagation(); cmp.x = e.key === "Home" ? .15 : e.key === "End" ? .85 : Math.min(.85, Math.max(.15, cmp.x + (e.key === "ArrowLeft" ? -.05 : .05))); cmpPos(); });
     cmpPos(); cmpLabels(); probeYears();
-    // like the commute flows: a "Cofnij" chip at the top and the phone's back gesture leave the comparison
     let chip = document.getElementById("stCmpChip");
     if (!chip) { chip = document.createElement("div"); chip.id = "stCmpChip"; chip.className = "ext-chip"; document.body.appendChild(chip); }
-    chip.innerHTML = `<button type="button" class="ext-back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Cofnij</button>`;
+    chip.innerHTML = `<button type="button" class="ext-back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Zakończ porównanie</button><button type="button" class="st-cmp-settings">Wydania</button>`;
     chip.hidden = false; chip.querySelector(".ext-back").onclick = () => { cmpClose(); refreshLegend(); };
+    chip.querySelector(".st-cmp-settings").onclick = () => { app.openLayers(); const row = document.getElementById("x-stare-mapy")?.closest(".layer-entry"), sec = row?.closest(".layer-section"); if (sec) sec.open = true; row?.scrollIntoView({block:"start"}); };
     document.querySelectorAll("dialog[open]").forEach(d => d.close());
     if (app.isMobile?.()) app.snap?.("peek");
     if (!document.getElementById("layerPanel")?.hidden) document.querySelector("[data-close-layers]")?.click();
-    setTimeout(() => window.UIHistory?.open("stcmp", () => { cmpClose(); refreshLegend(); }), 0);
+    setTimeout(() => { if (cmp?.m2 === m2) window.UIHistory?.open("stcmp", () => { cmpClose(); refreshLegend(); }); }, 0);
   }
-  function cmpPos() { if (!cmp) return; const p = (cmp.x * 100).toFixed(2) + "%"; cmp.wrap.querySelector(".st-cmp-map").style.clipPath = `inset(0 0 0 ${p})`; cmp.wrap.querySelector(".st-cmp-line").style.left = p; }
-  function cmpLabels() { if (!cmp) return; const sh = v => vName(v).replace(/ (.*)/, ""); cmp.wrap.querySelector(".st-cmp-l").textContent = "◀ " + sh(stA); cmp.wrap.querySelector(".st-cmp-r").textContent = sh(cmpB) + " ▶"; }
+  function cmpPos() { if (!cmp) return; const p = (cmp.x * 100).toFixed(2) + "%"; cmp.wrap.querySelector(".st-cmp-map").style.clipPath = `inset(0 0 0 ${p})`; cmp.wrap.querySelector(".st-cmp-line").style.left = p; const h = cmp.wrap.querySelector(".st-cmp-h"); h.setAttribute("aria-valuenow", Math.round(cmp.x * 100)); h.setAttribute("aria-valuetext", `Lewa mapa ${Math.round(cmp.x*100)}%, prawa ${Math.round((1-cmp.x)*100)}%`); }
+  const shortSource = v => { const t = vSplit(v)[0]; return t === "waw" ? "Urząd m.st. Warszawy" : ["now","orto","topo"].includes(t) ? "GUGiK" : "AMZP i archiwa"; };
+  function cmpLabels() {
+    if (!cmp) return;
+    const z = map.getZoom(), c = map.getCenter();
+    for (const [which,v] of [["l",stA],["r",cmpB]]) {
+      const o = vOpt(v), label = cmp.wrap.querySelector(".st-cmp-" + which), name = vName(v);
+      const outside = z < (o.minz || 0) || (o.bb && !(c.lng >= o.bb[0] && c.lng <= o.bb[2] && c.lat >= o.bb[1] && c.lat <= o.bb[3]));
+      const state = outside ? " · poza zasięgiem" : which === "r" && cmp.failed ? " · błąd części kafli" : "";
+      label.textContent = ""; const strong = document.createElement("strong"), small = document.createElement("small");
+      strong.textContent = (which === "l" ? "◀ " : "▶ ") + name; small.textContent = shortSource(v) + state; label.append(strong,small);
+      label.title = `Wybrane wydanie: ${name}. Źródło: ${o.src || shortSource(v)}${state}. Dostępność kafli zależy od pokrycia.`;
+    }
+  }
   function cmpSetB() {
     if (!cmp) return; const m2 = cmp.m2; if (!m2.isStyleLoaded()) return;
+    cmp.failed = false;
     if (m2.getLayer("b")) m2.removeLayer("b"); if (m2.getSource("b")) m2.removeSource("b");
     const o = vOpt(cmpB);
-    m2.addSource("b", { type: "raster", tiles: [vUrl(cmpB)], tileSize: 256, minzoom: o.minz || 0, maxzoom: o.maxz || 19, ...(o.bb ? { bounds: o.bb } : {}) });
+    m2.addSource("b", { type: "raster", tiles: [vUrl(cmpB)], tileSize: 256, minzoom: o.minz || 0, maxzoom: o.maxz || 19, attribution: o.src || shortSource(cmpB), ...(o.bb ? { bounds: o.bb } : {}) });
     m2.addLayer({ id: "b", type: "raster", source: "b", paint: { "raster-fade-duration": 0 } });
     cmpLabels();
   }
-  function cmpClose() { const ch = document.getElementById("stCmpChip"); if (ch) ch.hidden = true; if (!cmp) return; map.off("move", cmp.sync); try { cmp.m2.remove(); } catch (e) {} cmp.wrap.remove(); cmp = null; stSeal(); }
+  function cmpClose() { const ch = document.getElementById("stCmpChip"); if (ch) ch.hidden = true; document.body.classList.remove("st-compare-open"); if (!cmp) return; map.off("move", cmp.sync); map.off("resize", cmp.resize); map.off("moveend", cmpLabels); cmp.cancel(); cmp.modeObserver?.disconnect(); window.UIHistory?.dismiss("stcmp"); try { cmp.m2.remove(); } catch (e) {} cmp.wrap.remove(); cmp = null; stSeal(); }
+  // Szybki, prawdziwy przykład: dzisiejsza mapa topograficzna BDOT10k i aktualne zdjęcie GUGiK.
+  function cmpQuick() {
+    if (cmp) { cmpClose(); refreshLegend(); return; }
+    const cb = document.getElementById("x-stare-mapy"); if (!cb) return;
+    if (!cb.checked) { stA = "topo:bdot"; stOp = 1; cmpB = "now"; app.store.set("stare.v", stA); cb.checked = true; cb.dispatchEvent(new Event("change",{bubbles:true})); }
+    cmpOpen(); refreshLegend();
+  }
 
   /* ---------- GIOŚ stations ---------- */
   const NORM = { pm25: [10, 20], pm10: [20, 40], pm10_36: [45, 50], no2: [20, 40], bap: [1, 1], arsen: [6, 6], o3_dni: [18, 25], so2: [20, 20] };
@@ -1174,7 +1205,7 @@
   const TITLES = { transportLayers: "Drogi i kolej", limitLayers: "Lotnictwo, wojsko, przesył", heritageLayers: "Zabytki", sportLayers: "Sport, imprezy i noclegi", workLayers: "Fabryki, kopalnie, rolnictwo", curioLayers: "Rekordy i ciekawostki", urbexLayers: "Opuszczone miejsca", youtubeLayers: "Z YouTube" };
   LAYERS.push(...(window.MIEJSCA?.warstwy({ legendRow, note, link, esc, map }) || []));
   LAYERS.push(...(window.DROGI_NUMERY?.warstwy({ legendRow, esc, map }) || []));
-  window.ExtraLayers = { LAYERS, legendRow, note, row, link, fmt };
+  window.ExtraLayers = { LAYERS, legendRow, note, row, link, fmt, compare: cmpQuick, comparisonActive: () => !!cmp };
 
   /* ---------- engine ---------- */
   const cache = {};

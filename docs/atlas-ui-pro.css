@@ -1,0 +1,15 @@
+/* Polski Atlas — wspólny, lekko papierowy system powierzchni. Bez zmiany stylów źródłowych map. */
+:root[data-atlas-portal]{--atlas-paper:#f6f5f0;--atlas-surface:#fffefa;--atlas-ink:#22353c;--atlas-muted:#596c72;--atlas-border:#dfe5e3;--atlas-radius-card:22px;--atlas-radius-control:12px;--atlas-elev:0 12px 32px #1a373b14;--atlas-fast:160ms cubic-bezier(.2,.7,.25,1);--bg:#f2f3ef;--solid:#fffefa;--surf:rgba(255,254,250,.97);--line:#dfe5e3;--mut:#596c72;--shadow:var(--atlas-elev)}
+html[data-atlas-portal] :is(#atlasChrome,#panel,.floating-panel){border-color:var(--atlas-border)}
+html[data-atlas-portal] :is(.primary,.more,.retry,.back-button,#atlasNav button[data-t]){touch-action:manipulation;transition:background-color var(--atlas-fast),color var(--atlas-fast),box-shadow var(--atlas-fast)}
+html[data-atlas-portal] :is(.primary,.more,.retry,.back-button,#atlasNav button[data-t]):not(:disabled):active{filter:brightness(.94)}
+html[data-atlas-portal] :is(button,input,select,a,summary):focus-visible{outline:2px solid #306078;outline-offset:3px}
+html[data-atlas-portal] :is(.gmina-stat strong,.cell b,.range output,.num){font-variant-numeric:tabular-nums}
+html[data-atlas-portal] .inline-error{background:#f9eee8;color:#793c28;border:1px solid #e8cdbf;line-height:1.55;border-radius:var(--atlas-radius-control)}
+html[data-atlas-portal] .retry{min-height:44px;font-weight:650}
+html[data-atlas-portal] .emptymsg p{color:var(--atlas-muted)}
+html[data-atlas-portal] .source-note{line-height:1.6;color:var(--atlas-muted)}
+.atlas-map-unavailable{position:absolute;z-index:4;top:50%;left:56%;transform:translate(-50%,-50%);width:min(390px,calc(100% - 32px));box-sizing:border-box;padding:24px;text-align:left;background:var(--atlas-surface,#fffefa);color:var(--atlas-ink,#22353c);border:1px solid var(--atlas-border,#dfe5e3);border-radius:var(--atlas-radius-card,22px);box-shadow:var(--atlas-elev);line-height:1.55}
+.atlas-map-unavailable img{max-width:100%;height:auto}.atlas-map-unavailable h2{font-size:clamp(20px,4vw,25px);line-height:1.22;margin:16px 0 8px;letter-spacing:-.03em}.atlas-map-unavailable p{margin:0;color:var(--atlas-muted);font-size:14px}.atlas-unavailable-actions{display:grid;gap:8px;margin-top:18px}.atlas-unavailable-actions a{display:grid;place-items:center;min-height:44px;border:1px solid var(--atlas-border);border-radius:12px;font-weight:650;font-size:13px;text-decoration:none}
+@media (max-width:700px){.atlas-map-unavailable{left:50%;top:54%;max-height:calc(100% - 80px);overflow:auto;padding:20px}}
+@media (prefers-reduced-motion:reduce){html[data-atlas-portal] :is(.primary,.more,.retry,.back-button,#atlasNav button[data-t]){transition:none}}
