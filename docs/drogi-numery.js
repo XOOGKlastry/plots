@@ -114,6 +114,18 @@ window.DROGI_NUMERY = (() => {
       if (k >= o.km) { ja.raf = setTimeout(stop, 3500); return; } ja.raf = requestAnimationFrame(krok); };
     map.flyTo({ center: T[0].slice(0, 2), zoom: z, pitch: 0, bearing: 0, duration: 1400 }); setTimeout(() => { if (jazda === ja) ja.raf = requestAnimationFrame(krok); }, 1500); }
 
+  /* Opowieści: linie z tabliczkami i tabliczki, które same jeżdżą po trasach. */
+  const TAB = { A: "tab-A", S: "tab-A", D: "tab-D", W: "tab-W", E: "tab-E" };
+  async function naTrasy(L, bezTab) { const F = []; for (const q of L) { const [t, r, kol, gr, tu] = q.split("|"), D = t === "d" ? await drogi() : (await linie()).l; for (const o of D.filter(z => r === "*" ? !z.w : /^[ASDWE]\*$/.test(r) ? z.k === r[0] : z.r === r)) { const wild = r.includes("*"), T = tr(o); F.push({ type: "Feature", geometry: { type: "MultiLineString", coordinates: o.G }, properties: { c: kol || (t === "d" ? RODZ[o.k][2] : o.x > 50 ? TOR[2] : o.e < 50 ? TOR[1] : TOR[0]), w: +gr || 4, ...(wild ? {} : { h: 1 }), t: t === "d" ? `<b>${RODZ[o.k][0]} ${o.r}</b><br>${o.a} – ${o.b}, ${nf(o.dl)} km` : `<b>Linia nr ${o.r}</b><br>${o.n}, ${nf(o.km)} km` } });
+      if (bezTab?.includes?.(`${t}|${o.r}`) || (wild && !("ASE".includes(o.k) && o.km > 110))) continue; /* tabliczka z numerem w stałym miejscu trasy, starsze drogi obok autostrad w innym niż one */
+      for (const u of tu ? tu.split(";") : wild ? [.5] : o.k === "D" ? [.4, .85] : [.22, .68]) F.push({ type: "Feature", geometry: { type: "Point", coordinates: tu ? u.split(" ").map(Number) : wKm(T, T[T.length - 1][2] * u).slice(0, 2) }, properties: { r: 0, nr: o.r, tab: t === "d" ? TAB[o.k] : o.x > 50 ? "tab-K2" : o.e < 50 ? "tab-K1" : "tab-K" } }); } } return F; }
+  let RU = null;
+  async function ruch(L) { if (RU) { cancelAnimationFrame(RU.raf); RU.m.forEach(q => q.mk.remove()); RU = null; } if (!L?.length || bezRuchu()) return; const ja = RU = { raf: 0, m: [], stoi: false }, mp = window.PLOTS.map;
+    const O = await Promise.all(L.map(async q => { const [t, r] = q.split("|"), D = t === "d" ? await drogi() : (await linie()).l; return [t, D.find(z => z.r === r)]; })); if (RU !== ja) return;
+    const naj = Math.max(...O.map(q => q[1]?.km || 0)), v = naj / 20000; for (const [t, o] of O) { if (!o) continue; const el = document.createElement("button"); el.type = "button"; el.className = "dn-auto dn-jezdzi"; el.setAttribute("aria-label", `${o.r}: zatrzymaj albo puść ruch`); el.innerHTML = `<span class="dn-tab dn-${t === "d" ? o.k : "K"}">${o.r}</span>`; el.onclick = e => { e.stopPropagation(); ja.stoi = !ja.stoi; };
+      const T = tr(o); ja.m.push({ o, T, mk: new maplibregl.Marker({ element: el }).setLngLat(T[0].slice(0, 2)).addTo(mp) }); }
+    let p = 0, t = 0; const krok = now => { if (RU !== ja) return; if (p && !ja.stoi) t += Math.min(60, now - p); p = now; for (const [i, q] of ja.m.entries()) { const d = (t * v + i * .43 * q.o.km) % (2 * q.o.km), z = wKm(q.T, d < q.o.km ? d : 2 * q.o.km - d); q.mk.setLngLat([z[0], z[1]]); } ja.raf = requestAnimationFrame(krok); }; ja.raf = requestAnimationFrame(krok); }
+
   function klik(e) { const b = e.target.closest?.("[data-dn-km],[data-dn-dr],[data-dn-li],[data-dn-st],[data-dn-jedz],[data-dn-cala]"); if (!b) return; const d = b.dataset;
     if (d.dnKm) { const [i, k] = d.dnKm.split("|").map(Number); drogi().then(D => { const p = wKm(tr(D[i]), k).slice(0, 2); map.flyTo({ center: p, zoom: Math.max(map.getZoom(), 11.5), speed: 1.7 }); kartaDrogi(i, p); }); }
     else if (d.dnDr) drogi().then(D => kartaDrogi(+d.dnDr, map.getZoom() > 9 && b.closest("#card") ? map.getCenter().toArray() : null).then(o => { if (!b.closest("#card")) cala(o); }));
@@ -174,5 +186,5 @@ window.DROGI_NUMERY = (() => {
         legendInit: leg => szukajka(leg, "linie"), onToggle: on => { if (!on) { stop(); wybierz("linie", -1); } },
         card: (p, d, ft, side, ll) => { const q = map.project(ll), st = p.j === undefined && map.getLayer("x-linie-s") ? map.queryRenderedFeatures([[q.x - 11, q.y - 11], [q.x + 11, q.y + 11]], { layers: ["x-linie-s"] })[0] : null;
           if (p.j !== undefined || st) kartaStacji(+(p.j ?? st.properties.j)); else kartaLinii(+p.i, ll); return { gotowe: true }; } } ]; }
-  return { warstwy, drogi, linie, trasa: tr, wKm, lin, RODZ, TOR, pokazDroge: r => drogi().then(D => { const o = D.find(q => q.r.replace(" ", "") === r.replace(" ", "")); if (o) kartaDrogi(o.i).then(cala); }), pokazLinie: r => linie().then(D => { const o = D.l.find(q => q.r === r); if (o) kartaLinii(o.i).then(cala); }), stop };
+  return { warstwy, drogi, linie, obrazki, naTrasy, ruch, trasa: tr, wKm, lin, RODZ, TOR, pokazDroge: r => drogi().then(D => { const o = D.find(q => q.r.replace(" ", "") === r.replace(" ", "")); if (o) kartaDrogi(o.i).then(cala); }), pokazLinie: r => linie().then(D => { const o = D.l.find(q => q.r === r); if (o) kartaLinii(o.i).then(cala); }), stop };
 })();

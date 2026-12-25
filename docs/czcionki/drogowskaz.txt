@@ -1,2 +1,5 @@
 Drogowskaz, wersja 001.2 (2006). Freeware.
 Font opracowany w oparciu o wytyczne co do liternictwa na znakach drogowych (Dz.U. nr 220, poz. 2181). Opis licencji pochodzi z samego pliku czcionki.
+
+Krój Drogowskaz: Emil Wojtacki, 2006, na podstawie liternictwa znaków drogowych Marka Sigmunda (1975).
+Bezpłatny do użytku niekomercyjnego.

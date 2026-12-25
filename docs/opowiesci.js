@@ -15,7 +15,7 @@
   const css = document.createElement("style");
   css.textContent = `
 body.op-open #panel,body.op-open .side-mods,body.op-open #layerPanel,body.op-open #layersFab,body.op-open .fabs,body.op-open #collapse,body.op-open #search,body.op-open .mode-switch,body.op-open #statsPanel,
-body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-panel,body.op-open .ext-chip,body.op-open .bm-toggle,body.op-open .distance-fab,body.op-open .maplibregl-marker:not(.op-fm),body.op-open .maplibregl-popup{display:none!important}
+body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-panel,body.op-open .ext-chip,body.op-open .bm-toggle,body.op-open .distance-fab,body.op-open .maplibregl-marker:not(.op-fm,.dn-jezdzi),body.op-open .maplibregl-popup{display:none!important}
 :root{--op-w:460px}.op-card{position:fixed;z-index:60;left:16px;top:16px;bottom:16px;width:var(--op-w);display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.16);font:15px/1.5 var(--ui,system-ui,sans-serif);color:#1c1c1e}
 .op-sc{flex:1;overflow:auto;padding:18px 20px 8px;scrollbar-width:thin;scrollbar-color:#cfd4da transparent}@media (max-width:760px){.op-sc{scrollbar-width:none}}
 .op-k{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--op-c,#495057);text-transform:uppercase}
@@ -417,7 +417,7 @@ body.no-anim .op-r i u{transition:none}`;
   }
   function unlayers() { lotyOff(); for (const id of ["op-rec-t", "op-rec-p", "op-rec-l", "op-rec-h", "op-rec-f", "op-ct", "op-c", "op-zab", "op-sel", "op-line", "op-fill", ...WIZ]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-rec", "op-c", "op-zab", "op-g", "op-v", "op-orto", "op-maska", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); }
   /* Kroki z opowiesci-nowe.js: wielokąty, linie, kropki i podpisy z kolorem w danych, pod nimi opcjonalnie ortofotomapa albo obszary państw z 1914 r. */
-  const WIZ = ["op-v-t", "op-v-k", "op-v-p", "op-v-a", "op-v-l", "op-v-h", "op-v-o", "op-v-f", "op-zf", "op-stara", "op-maska", "op-orto"], PUSTY = { type: "FeatureCollection", features: [] };
+  const WIZ = ["op-v-n", "op-v-t", "op-v-k", "op-v-p", "op-v-a", "op-v-l", "op-v-h", "op-v-o", "op-v-f", "op-zf", "op-stara", "op-maska", "op-orto"], PUSTY = { type: "FeatureCollection", features: [] };
   const ORTO = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=EPSG:3857&TILEMATRIX=EPSG:3857:{z}&TILEROW={y}&TILECOL={x}";
   /* stara mapa w kroku opowieści (d.stara = klucz wydania z data/stare/p, pliki PMTiles w R2) */
   let staraK = "";
@@ -485,6 +485,8 @@ body.no-anim .op-r i u{transition:none}`;
     map.addLayer({ id: "op-v-p", type: "circle", source: "op-v", filter: ["all", g("Point"), [">", ["get", "r"], 0]], paint: { "circle-color": ["get", "c"], "circle-opacity": ["coalesce", ["get", "o"], 1], "circle-radius": z(app.isMobile() ? .72 : 1, 1.9), "circle-stroke-color": "#fff", "circle-stroke-width": ["case", [">", ["get", "r"], 3], 1, 0] } });
     map.addLayer({ id: "op-v-t", type: "symbol", source: "op-v", filter: ["all", g("Point"), ["has", "l"]], layout: { "text-field": ["get", "l"], "text-font": ["Barlow Semi Condensed Medium"], "text-size": ["case", ["has", "big"], 16, 13], "text-max-width": 11, "text-line-height": 1.15, "text-letter-spacing": .012, "text-variable-anchor": ["top", "bottom", "left", "right", "center"], "text-radial-offset": ["interpolate", ["linear"], ["zoom"], 5, ["case", [">", ["get", "r"], 0], .8, 0], 9, ["case", [">", ["get", "r"], 0], ["max", .8, ["/", ["+", ["*", 1.9, ["get", "r"]], 3], 12]], 0], 12.5, ["case", [">", ["get", "r"], 0], ["max", .8, ["/", ["+", ["*", 1.9, ["get", "r"]], 3], 12]], 0], 13, ["case", [">", ["get", "r"], 0], ["max", .8, ["/", ["+", ["*", 1.9, ["get", "r"]], 3], 12]], ["case", ["has", "big"], 1.9, 0]]], "text-padding": 3, "text-allow-overlap": ["step", ["zoom"], false, 11, true] },
       paint: storyLabelPaint(false) });
+    if (window.DROGI_NUMERY) { DROGI_NUMERY.obrazki(map); /* numery dróg i linii kolejowych jak na znakach */
+      map.addLayer({ id: "op-v-n", type: "symbol", source: "op-v", filter: ["all", g("Point"), ["has", "tab"]], layout: { "text-field": ["get", "nr"], "text-font": ["Drogowskaz Medium"], "text-size": 14, "icon-image": ["get", "tab"], "icon-text-fit": "both", "icon-text-fit-padding": [1, 3, 1, 3], "text-padding": 4 }, paint: { "text-color": ["case", ["==", ["get", "tab"], "tab-W"], "#111", "#fff"] } }); }
   }
   const SEQ = ["#f7feae", "#b7e6a5", "#7ccba2", "#46aea0", "#089099", "#00718b", "#045275"], DIV = ["#b35806", "#f1a340", "#fee0b6", "#f2f2f2", "#d8daeb", "#998ec3", "#542788"];
   function scheme(vals, div) {
@@ -748,7 +750,7 @@ body.no-anim .op-r i u{transition:none}`;
       if (!dawna && p.era && !p.era.today && p.era.to < new Date().getFullYear()-2 && (on==="mapa"||on==="orto")) d.src = `${d.src || ""}; współczesny podkład pokazuje położenie, nie stan z epoki`; }
     pasekPodkladow(p, on, st);
     wizLayers(); wizTip = d.tip || null; obiekty = d.feats || [];
-    map.getSource("op-v").setData({ type: "FeatureCollection", features: d.feats || [] });
+    map.getSource("op-v").setData({ type: "FeatureCollection", features: d.feats || [] }); window.DROGI_NUMERY?.ruch(step.k?.jedzie);
     if (map.getSource("op-g")) { map.removeFeatureState({ source: "op-g" }); if (d.fill) for (const f of Z.geo.features) { const c = d.fill(f.properties.k); if (c) map.setFeatureState({ source: "op-g", id: f.properties.k }, { c }); }
       const me = window.PLOTS_GMINY?.current?.(); if (d.fill && me) map.setFeatureState({ source: "op-g", id: me }, { sel: true }); }
     if (d.zab || d.zabFill) liniaZaborow();
@@ -787,7 +789,7 @@ body.no-anim .op-r i u{transition:none}`;
       for (const g of ((await galeria(st.id))[step.title] || []).slice(0, 4)) { const im = new Image(); im.decoding = "async"; im.src = commons(g[0], 500); } }, 350);
   }
   /* Czarne granice działek z podkładu zasłaniałyby rysunek. */
-  function wizOff() { lotyOff(); window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-maska", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); staraK = ""; for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
+  function wizOff() { lotyOff(); window.DROGI_NUMERY?.ruch(null); window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-maska", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); staraK = ""; for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
   async function render() {
     const st = story, step = st.steps[idx], my = ++rtok; window.AsystentLektor?.prepare(st.id+":"+idx); if(ui.pk.dataset.compact==="1"){ui.pk.hidden=true;zwinPodklady();syncPodklady();} window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); punkty.zamknij(); obiekty = null; if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
     punktyGotowe = false; map.getCanvas().style.cursor = ""; punkty.akcje([]); ui.card.querySelector(".op-mjs").innerHTML = "";
