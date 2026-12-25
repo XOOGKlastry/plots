@@ -144,7 +144,7 @@ window.OPOWIESCI_DATY = {
   "wieze": {"updated":"2026-12-25T02:33:17+01:00","fingerprint":"ce93ae4419c41e1247905e7d16adcc47cb31443a58931ea201c25b21a473c1d8"},
   "wiezewody": {"updated":"2026-12-23T16:30:56+01:00","fingerprint":"322dc9895f9dee88d9b9fbad0b579ef799d949d6f23f7e62fd39222c07b88d85"},
   "wisla": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"4fe068379310d06422fb16667fa731f085543cd12e9879049bba9de14fc57261"},
-  "wrzesien": {"updated":"2026-12-25T12:26:16.651Z","fingerprint":"5ac44a6887ad8403ed650afcf107621b8e12aaea0b39578bc768a8589906e5b2"},
+  "wrzesien": {"updated":"2026-12-25T12:27:57.143Z","fingerprint":"ced3fa98e9bba1bb2b81f7dca34eca4551f5e154ca62c3001698add9dbddcf22"},
   "wsie": {"updated":"2026-12-24T15:52:10+01:00","fingerprint":"f702746fda3105d4c58a1ce89df16a9039e82f52f771d516c5e113394e6187c9"},
   "wsieliczby": {"updated":"2026-12-24T15:52:10+01:00","fingerprint":"17f5d2c7a8ecf18bde51273e6681b980f5614948d46440b26d51395efae2269c"},
   "wynalazki": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"01c337c936fc8af7db7125450f058858f3ed85b55504a3b48a79c68646f70b5e"},

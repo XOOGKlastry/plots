@@ -51,7 +51,7 @@
     ["opowiesci-dziewietnaste.js?v=5", "OPOWIESCI_DZIEWIETNASTE"],
     ["opowiesci-dwudzieste.js?v=3", "OPOWIESCI_DWUDZIESTE"],
     ["opowiesci-dwudziestepierwsze.js?v=2", "OPOWIESCI_DWUDZIESTEPIERWSZE"],
-      ["opowiesci-dwudziestedrugie.js?v=2", "OPOWIESCI_DWUDZIESTEDRUGIE"],
+      ["opowiesci-dwudziestedrugie.js?v=3", "OPOWIESCI_DWUDZIESTEDRUGIE"],
       ["opowiesci-dwudziestetrzecie.js?v=2", "OPOWIESCI_DWUDZIESTETRZECIE"],
       ["opowiesci-dwudziesteczwarte.js?v=2", "OPOWIESCI_DWUDZIESTECZWARTE"],
     ["opowiesci-tychy.js?v=2", "OPOWIESCI_TYCHY"],
@@ -60,7 +60,7 @@
     ["opowiesci-symulacje.js?v=24", "OPOWIESCI_SYM"],
     ["opowiesci-punkty.js?v=10", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=2", "OPOWIESCI_PODKLADY"],
-    ["opowiesci-daty.js?v=5", "OPOWIESCI_DATY"],
+    ["opowiesci-daty.js?v=6", "OPOWIESCI_DATY"],
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
   ];
   let storiesPending=null;
