@@ -22,3 +22,10 @@ test("opowieść jest lekka: pokazuje się bez danych gmin, bo z nich nie korzys
   assert.ok(S.lekka); assert.match(src, /const \{ esc \} = ctx, /); assert.doesNotMatch(src, /ctx\.|\bfill:/);
   assert.match(O, /if \(!lekka\(id\) && !await dane\(\)\) return;/); assert.match(O, /if \(!lekka\(id\)\) \{ if \(!Z\.geo && !await dane\(\)\) return;/); assert.match(O, /data: Z\.geo \|\| \{ type: "FeatureCollection", features: \[\] \}/);
 });
+test("rosnące miasto uwzględnia domy sprzed budowy: stoją od początku na dawnej mapie, a przyszłe bloki są wtedy niewidoczne", () => {
+  const q = S.steps.find(k => k.title === "Miasto, które wyrosło").k.sym, B = JSON.parse(czytaj("data/opowiesci/tychy_stare.json")), SYM = czytaj("opowiesci-symulacje.js");
+  assert.equal(q.stare, "data/opowiesci/tychy_stare.json"); assert.ok(q.dawna && q.przed.length === 4); assert.ok(B.length > 1000);
+  for (const [znika, wys, ...xy] of B) { assert.ok(Number.isInteger(znika) && znika >= 0 && znika <= q.okresy.length); assert.ok(wys > 0 && wys <= 20); assert.ok(xy.length >= 6 && xy.length % 2 === 0 && xy.every(Number.isInteger)); }
+  assert.ok(B.some(b => b[0] === 0) && B.some(b => b[0] > 0)); assert.match(SYM, /pokazB\("op-s-3" \+ o, koniec \|\| t >= W && o <= i\)/); assert.match(czytaj("opowiesci.js"), /OPOWIESCI_SYM\?\.\(\{ map, dawneKafle,/);
+  assert.equal(S.steps[1].title, "Te adresy już tu były");
+});

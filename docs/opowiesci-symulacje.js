@@ -3,7 +3,7 @@
    bryla (makieta 3D rośnie na mapie w prawdziwej wysokości), kronika (wydarzenia godzina po godzinie, strzałki, linia frontu, śnieg), semafor (telegraf optyczny), przejazd (kamera jedzie drogą), profil (przekrój wysokości w karcie i ten sam punkt na mapie), miara (śnieg przy drzwiach domu albo termometr, miasto po mieście), skosy (przejazdy kolejowe i ich prawdziwe kąty na zdjęciu lotniczym).
    W karcie: kadry (makieta wykonana według zdjęć, etap po etapie), quiz. Obrazy mają grać same: klikania w części i układanek nie dodajemy. Rysuje własne warstwy op-s-*, sprząta je stop(). Wszystko gra w pętli, kliknięcie zatrzymuje. Bez animacji pokazuje od razu stan końcowy. */
 window.OPOWIESCI_SYM = function (ctx) {
-  "use strict"; const { map, ic, esc, json, bezRuchu, po } = ctx;
+  "use strict"; const { map, ic, esc, json, bezRuchu, po, dawneKafle } = ctx;
   const WAR = ["op-s-f", "op-s-l", "op-s-p", "op-s-t", "op-s-i", "op-s-fire", "op-s-smoke", "op-s-flash"], FC = f => ({ type: "FeatureCollection", features: f });
   const P = (c, p) => ({ type: "Feature", properties: p, geometry: { type: "Point", coordinates: c } }), L = (c, p) => ({ type: "Feature", properties: p, geometry: { type: "LineString", coordinates: c } });
   let raf = 0, zegar = 0, sledzi = false, nr = 0, klik = null, dod = [], znaczniki = []; const pamiec = new Map(), straznik = window.OPOWIESCI_CZAS?.(map);
@@ -391,19 +391,30 @@ window.OPOWIESCI_SYM = function (ctx) {
       });
     },
     /* Miasto rośnie osiedle po osiedlu: prawdziwe dzisiejsze budynki, każdy z okresem budowy z planu architektów.
-       bryly: [[okres od 1, wysokość w m, x, y, …], …], współrzędne w 1e-5 stopnia od `zero`; okresy: [[od, do, opis, kolor], …] */
+       bryly: [[okres od 1, wysokość w m, x, y, …], …], współrzędne w 1e-5 stopnia od `zero`; okresy: [[od, do, opis, kolor], …]
+       stare: domy sprzed budowy odczytane z dawnej mapy, [[okres, w którym ustąpiły nowym, 0 = zostają, wysokość, x, y, …], …]; dawna: klucz tej mapy, leży pod nimi na początku; przed: [napis roku, opis, kolor] */
     async rosnie(host, s, klucz) {
-      const my = nr, H = await json(s.bryly); if (my !== nr || !host.isConnected || !H?.length) return;
-      const [zx, zy] = s.zero, E = s.okresy, n = E.length, ile = E.map(() => 0);
-      const D = H.filter(h => h[0] <= n).map(h => { const c = []; for (let k = 2; k < h.length; k += 2) c.push([zx + h[k] / 1e5, zy + h[k + 1] / 1e5]); c.push(c[0]); return { c, h: h[1], o: h[0] - 1, nr: ile[h[0] - 1]++, k: -1 }; });
-      dodaj("op-s-3", { type: "geojson", data: FC(D.map((d, i) => ({ type: "Feature", id: i, properties: { h: d.h * (s.razy || 2), o: d.o }, geometry: { type: "Polygon", coordinates: [d.c] } }))) }, { type: "fill-extrusion", paint: {
-        "fill-extrusion-color": ["match", ["get", "o"], ...E.slice(1).flatMap((e, i) => [i + 1, e[3]]), E[0][3]],
-        "fill-extrusion-height": ["*", ["get", "h"], ["coalesce", ["feature-state", "k"], 0]], "fill-extrusion-opacity": .95, "fill-extrusion-vertical-gradient": true } });
-      const faza = t => { const g = Math.min(n - 1e-6, ogranicz(t / .96) * n), i = Math.floor(g); return [i, g - i]; };
+      const my = nr, [H, S] = await Promise.all([json(s.bryly), s.stare ? json(s.stare) : null]); if (my !== nr || !host.isConnected || !H?.length) return;
+      const [zx, zy] = s.zero, E = s.okresy, n = E.length, ile = E.map(() => 0), W = S?.length ? .15 : 0;
+      const obrys = h => { const c = []; for (let k = 2; k < h.length; k += 2) c.push([zx + h[k] / 1e5, zy + h[k + 1] / 1e5]); c.push(c[0]); return c; };
+      const D = H.filter(h => h[0] <= n).map(h => ({ c: obrys(h), h: h[1], o: h[0] - 1, nr: ile[h[0] - 1]++, k: -1 })), B = W ? S.map(h => ({ c: obrys(h), h: h[1], z: h[0] - 1, k: -1 })) : [];
+      /* każdy okres to osobna warstwa: niewidoczna, dopóki nie zacznie się jej budowa, żeby przyszłe bloki nie prześwitywały na dawnej mapie */
+      const widac = new Map(), pokazB = (id, on) => { if (widac.get(id) !== on && map.getLayer(id)) { widac.set(id, on); map.setLayoutProperty(id, "visibility", on ? "visible" : "none"); } };
+      const bryly = (id, L, kolor) => dodaj(id, { type: "geojson", data: FC(L.map((d, i) => ({ type: "Feature", id: d.id = i, properties: { h: d.h * (s.razy || 2) }, geometry: { type: "Polygon", coordinates: [d.c] } }))) }, { type: "fill-extrusion", paint: {
+        "fill-extrusion-color": kolor, "fill-extrusion-height": ["*", ["get", "h"], ["coalesce", ["feature-state", "k"], 0]], "fill-extrusion-opacity": .95, "fill-extrusion-vertical-gradient": true } });
+      const kafle = W && s.dawna ? dawneKafle?.(s.dawna) : null; if (kafle) dodaj("op-s-dawna", kafle, { type: "raster", paint: { "raster-opacity": .62, "raster-fade-duration": 0 } });
+      const OS = [-1, ...E.keys()].map(o => ["op-s-4" + (o + 1), B.filter(d => d.z === o), o]).filter(q => q[1].length); // stare domy według okresu, w którym ustąpiły; -1: zostają
+      for (const [id, L] of OS) bryly(id, L, s.przed[2]);
+      E.forEach((e, i) => bryly("op-s-3" + i, D.filter(d => d.o === i), e[3]));
+      const faza = t => { const g = Math.min(n - 1e-6, ogranicz((t - W) / (.96 - W)) * n), i = Math.floor(g); return [i, g - i]; }; let kr = -1;
+      const ustaw = (zr, d, j, k) => { if (k !== d.k) { d.k = k; map.setFeatureState({ source: zr, id: j }, { k }); } }, rok = (e, q) => Math.min(e[1], Math.floor(e[0] + (e[1] - e[0] + 1) * q));
       odtwarzacz(host, s, klucz, s.czas || n * 5200, t => { const [i, q] = faza(t), koniec = t >= .96;
-        D.forEach((d, j) => { const k = koniec || d.o < i ? 1 : d.o > i ? 0 : Math.round(gladko((q - d.nr / ile[i] * .86) / .14) * 20) / 20; if (k !== d.k) { d.k = k; map.setFeatureState({ source: "op-s-3", id: j }, { k }); } });
-      }, t => { if (t >= .985) return `<span><b>Dziś</b> ${s.dzis}</span>`; const [i, q] = faza(t), e = E[i]; return `<span><b style="color:${e[3]}">${Math.min(e[1], Math.floor(e[0] + (e[1] - e[0] + 1) * q))}</b> ${e[2]}</span>`; }, undefined,
-      t => { const [i, q] = faza(t), e = E[i]; return t >= .985 ? { rok: "Dziś", mina: "proud" } : { rok: Math.min(e[1], Math.floor(e[0] + (e[1] - e[0] + 1) * q)), mina: "focus" }; });
+        E.forEach((e, o) => pokazB("op-s-3" + o, koniec || t >= W && o <= i)); for (const [id, , o] of OS) pokazB(id, o < 0 || t < W || !koniec && (o > i || o === i && q < .4));
+        for (const d of D) ustaw("op-s-3" + d.o, d, d.id, koniec || d.o < i ? 1 : d.o > i || t < W ? 0 : Math.round(gladko((q - d.nr / ile[i] * .86) / .14) * 20) / 20);
+        for (const [id, L, o] of OS) for (const d of L) ustaw(id, d, d.id, o < 0 || o > i || t < W ? 1 : koniec || o < i ? 0 : Math.round((1 - gladko(q / .4)) * 20) / 20);
+        if (kafle) { const k = Math.round(.62 * (1 - ogranicz((t < W ? 0 : i + q) / 1.7)) * 40) / 40; if (k !== kr && map.getLayer("op-s-dawna")) map.setPaintProperty("op-s-dawna", "raster-opacity", kr = k); }
+      }, t => { if (t >= .985) return `<span><b>Dziś</b> ${s.dzis}</span>`; if (t < W) return `<span><b style="color:${s.przed[2]}">${s.przed[0]}</b> ${s.przed[1]}</span>`; const [i, q] = faza(t), e = E[i]; return `<span><b style="color:${e[3]}">${rok(e, q)}</b> ${e[2]}</span>`; }, undefined,
+      t => { const [i, q] = faza(t); return t >= .985 ? { rok: "Dziś", mina: "proud" } : t < W ? { rok: s.przed[3], mina: "curious" } : { rok: rok(E[i], q), mina: "focus" }; });
     },
     /* Dawne mapy tego samego miejsca: jedna przechodzi w drugą, na końcu zostaje dzisiejsze zdjęcie. mapy: [[plik, opis], …]; las: zarys lasu, domy: miejsca, które go zastąpiły */
     mapy(host, s, klucz) {

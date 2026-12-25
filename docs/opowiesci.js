@@ -445,6 +445,7 @@ body.no-anim .op-r i u{transition:none}`;
     LOTY.i = LOTY.l.indexOf(v); LOTY.l.forEach((q, i) => { if (map.getLayer(lotId(q))) map.setPaintProperty(lotId(q), "raster-opacity", v !== "mapa" && i <= LOTY.i ? 1 : 0); });
     for (const b of ui?.pk.querySelectorAll("[data-op-v]") || []) b.setAttribute("aria-pressed", b.dataset.opV === v);
     storyLabelTone(aerialLabelBase(v)); if (map.getLayer("op-v-t") && (dawna(v) || /^(plan|topo)/.test(v))) { map.setPaintProperty("op-v-t", "text-color", "#1c1c1e"); map.setPaintProperty("op-v-t", "text-halo-color", "#fff"); map.setPaintProperty("op-v-t", "text-halo-width", 3); } // na gęstej starej mapie podpis potrzebuje mocnej obwódki
+    if (map.getLayer("op-v-k")) { map.setPaintProperty("op-v-k", "circle-stroke-color", dawna(v) ? story.color || "#b4232f" : "#fff"); map.setPaintProperty("op-v-k", "circle-stroke-width", dawna(v) ? 3 : 2.5); } // białe kółko ginie na jasnej dawnej mapie
     window.PLOTS_PODKLAD_ZNAK?.story(v === "orto" ? "orto" : null, {}); syncPodklady(); lotyOpis();
   }
   /* Krok może opisać każdy obraz: [klucz, podpis, zdanie, [rok, mina, konflikt]]. Zdanie stoi w karcie, a Strażnik czasu pokazuje rok oglądanej mapy. */
@@ -586,7 +587,9 @@ body.no-anim .op-r i u{transition:none}`;
       <p class="op-src" style="margin:2px 0 6px">${esc(d.label || "")}</p>${legHtml(sc, d)}`, src: d.source };
   }
   /* Symulacje opowieści szczegółowych (opowiesci-symulacje.js): własne warstwy, sprzątane przed każdym krokiem. */
-  const sym = window.OPOWIESCI_SYM?.({ map, ic, esc, json: u => geojson(u), bezRuchu: () => bezRuchu(), po: () => { dopasuj(); wiecej(); } });
+  /* źródło kafli dawnej mapy dla symulacji (np. „rosnie”: miasto wyrasta na mapie sprzed budowy) */
+  const dawneKafle = key => { const u = stareAdres(key); if (!u || !window.pmtiles) return null; try { maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile); } catch (e) {} return { type: "raster", tiles: [staraUrl(key, u)], tileSize: 256, maxzoom: starZ(key), attribution: "Archiwum Map Zachodniej Polski" }; };
+  const sym = window.OPOWIESCI_SYM?.({ map, dawneKafle, ic, esc, json: u => geojson(u), bezRuchu: () => bezRuchu(), po: () => { dopasuj(); wiecej(); } });
   const vis = (id, on) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
   /* Widok z ukosa sięga za granicę, gdzie ortofotomapa ma czarne kafle. Zasłania je jasna plama wzdłuż dokładnej granicy; od morza zostaje otwarta. */
   let maskaDane = null, maskaChce = false;
