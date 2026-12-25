@@ -17,3 +17,8 @@ test("planer energii jest podpięty, a progi zgadzają się z ustawą",()=>{
  for(const f of ["opowiesci.js","gmina-extra.js","energy.js"])assert.match(R(f),/data-energia-plan/);assert.match(R("opowiesci-kolejne.js"),/k: \{ energia: 1 \}/);
  assert.match(b,/r \* \.7 \? "ok"/);assert.match(b,/moce <= 10\.0001/);assert.match(b,/w\.brak - \.6 \* w\.wpr/);assert.doesNotMatch(b,/—|Noto|gisss|bazamocy|laser/);
 });
+test("planer energii zaczyna od prostej odpowiedzi, trzech zestawów i miejsc na mapie",()=>{
+ const b=R("energia-plan.js");for(const k of ["kiedy","gdzie","kto","reszta","spol"])assert.match(b,new RegExp(`sek\\("${k}"`));
+ for(const n of ["Najlepszy zestaw","Bez wiatraków","Same panele"])assert.ok(b.includes(n),n);assert.match(b,/własnego prądu/);assert.match(b,/od = 500 \/ t\.m/);assert.match(b,/przykładowe miejsca, a nie plan budowy/);
+ for(const k of ["2807043","1205092","2477011","3007102"])assert.ok(D.g.some(g=>g[0]===k),k);
+});

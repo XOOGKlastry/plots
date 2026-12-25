@@ -19,3 +19,7 @@ test("planer jest podpięty: wczytywanie na żądanie, warstwa, widok energii, o
  assert.match(R("warstwy-miejsca.js"),/W\("biogazownie"/);assert.match(R("layer-regroup.js"),/"x-biogazownie"/);assert.match(R("opowiesci-miejsca.js"),/"x-biogazownie": \["biogaz"\]/);
  assert.match(R("widok.js"),/AtlasBiogaz/);assert.match(R("opowiesci.js"),/data-biogaz=/);assert.doesNotMatch(b,/—|Noto|gisss|bazamocy/);
 });
+test("planer biogazowni zaczyna od prostej odpowiedzi, a szczegóły rozwija",()=>{
+ const b=R("biogaz.js");for(const k of ["miejsce","skad","wiecej","kto","siec"])assert.match(b,new RegExp(`sek\\("${k}"`));
+ assert.match(b,/Prąd dla \$\{fmt\(okragla\(w\.osob\)\)\} osób/);assert.match(b,/L\.auto \/ 365/);assert.match(b,/AtlasEnergia/);assert.doesNotMatch(b,/data-przyklad>/);
+});
