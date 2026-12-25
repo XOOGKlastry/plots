@@ -512,8 +512,7 @@ body.no-anim .op-r i u{transition:none}`;
     const target=model || b, max=model ? Math.max(z,19.5) : z;
     const pose=api?.pose?.(target,max,p,w,k.clientWidth,k.clientHeight,bliskiModel);
     if(pose && step.k.kier!=null)pose.bearing=step.k.kier; // krok wybiera stronę świata, na którą patrzy
-    if(pose)map.easeTo({...pose,padding:{top:0,bottom:0,left:0,right:0},...d});
-    if(pose && step.k.teren)osadz(b,w,step);
+    if(pose){map.easeTo({...pose,padding:{top:0,bottom:0,left:0,right:0},...d});if(step.k.teren)osadz(b,w,step);}
     else map.fitBounds(target, { padding:w,retainPadding:false,maxZoom:max,pitch:0,bearing:0,...d });
   };
   const prosto = () => { if (!map.getPitch()) return; map.once("moveend", () => { if (!story && map.getPitch()) map.jumpTo({ pitch: 0, bearing: 0 }); }); map.easeTo({ pitch: 0, bearing: 0, duration: calm() ? 0 : 500 }); };

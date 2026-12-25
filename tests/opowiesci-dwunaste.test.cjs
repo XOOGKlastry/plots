@@ -50,6 +50,14 @@ test("animacje: bez suwaków, w pętli, kliknięcie zatrzymuje i puszcza dalej",
 test("krok z ukosa: mapa prostuje się przy każdym innym locie i po wyjściu", () => {
   const s = fs.readFileSync(path.join(docs, "opowiesci.js"), "utf8"); assert.match(s, /pitch: 0, bearing: 0, \.\.\.d/); assert.match(s, /story = null; prosto\(\);/);
 });
+test("krok z ukosa: makieta bez terenu dostaje jeden lot z nachyleniem, teren dodatkowo dosuwa cel", () => {
+  const s = fs.readFileSync(path.join(docs, "opowiesci.js"), "utf8"), i = s.indexOf("const flyTo = (b, z) => {"), kod = s.slice(i, s.indexOf("const prosto = ", i)); assert.ok(i > 0);
+  for (const [k, loty, dos] of [[{ skos: 60 }, ["ease60"], 0], [{ skos: 60, teren: 1.5 }, ["ease60"], 1], [{}, ["fit0"], 0]]) {
+    const L = []; let ile = 0;
+    vm.runInNewContext(`let widok, bliskiModel = false; const idx = 0; ${kod}; flyTo([[21, 52], [21.01, 52.01]], 17);`, { story: { steps: [{ k }] }, calm: () => true, padding: () => ({ top: 0, bottom: 0, left: 0, right: 0 }), osadz: () => ile++, window: { OPOWIESCI_KAMERA: require("../docs/opowiesci-kamera.js") }, map: { getContainer: () => ({ clientWidth: 900, clientHeight: 700 }), easeTo: o => L.push("ease" + o.pitch), fitBounds: (b, o) => L.push("fit" + o.pitch) } });
+    assert.deepEqual(L, loty); assert.equal(ile, dos);
+  }
+});
 test("symulacje znikają przy zmianie kroku i po wyjściu z opowieści", () => {
   const s = fs.readFileSync(path.join(docs, "opowiesci.js"), "utf8"), cialo = n => { const i = s.indexOf(n); assert.ok(i > 0, n); return s.slice(i, i + 700); };
   for (const n of ["function close(", "function wizOff("]) assert.match(cialo(n), /sym\?\.stop\(\)/, n);
