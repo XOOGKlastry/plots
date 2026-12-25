@@ -1325,6 +1325,8 @@ body.no-anim :is(.gmina-gra,.gg-dymek){animation:none}body.no-anim .gg-dymek{opa
 /* krój naszych etykiet na mapie: Barlow Semi Condensed (OFL, czcionki/OFL.txt) */
 @font-face{font-family:"Barlow Semi Condensed";font-weight:400 500;font-display:swap;src:url(czcionki/barlow-medium.woff) format("woff")}
 @font-face{font-family:"Barlow Semi Condensed";font-weight:600 800;font-display:swap;src:url(czcionki/barlow-semibold.woff) format("woff")}
+/* nazwy niemieckie i pruskie oraz pieczęcie niemieckich map */
+@font-face{font-family:"Grenze Gotisch";font-weight:400 800;font-display:swap;src:url(czcionki/gotyk.woff) format("woff")}
 body :is(.pz-pin,.op-tip,.urz-pin-b,.pz-ref,.analysis-origin-marker span){font-family:"Barlow Semi Condensed",var(--ui),sans-serif}body .pz-pin{font-size:14.5px}body :is(.op-tip,.urz-pin-b){font-size:14px}
 /* mapy i ryciny z książek: cały rysunek na papierze, znacznik i pełne źródło */
 .is-ks .gs-fph,.is-ks .dyk-ph{position:relative;background:#f3ecdd}.is-ks .gs-fph img{height:210px;object-fit:contain;padding:8px 8px 0}.is-ks .dyk-ph img{object-fit:contain;padding:8px}

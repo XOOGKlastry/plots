@@ -110,6 +110,7 @@
     const z=Math.max(12,Math.min(19,Math.round(zoom)||16)),[x,y]=tile(point,z);
     return `${GP}/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=EPSG:3857&TILEMATRIX=EPSG:3857:${z}&TILEROW=${y}&TILECOL=${x}`;
   }
+  const niemiecka = d => /^(Prusy|III Rzesza|Niemcy|Generalkarte)$/.test(d?.source||""); // te mapy podpisujemy krojem gotyckim
   const svgFor = d => {
     if(!d)return "";
     if(d.kind==="selector"){
@@ -122,7 +123,7 @@
       const mark=d.requested?(d.status==="no-coverage"?"BRAK POKRYCIA":"WYBRANY ROK"):d.status==="confirmed"?"NALOT · GUGiK":d.status==="probable"?"SZAC. NALOT":latest?"ARKUSZE DO":"STAN SERWISU";
       return PHOTO.replace("{{YEAR}}",esc(show)).replace("{{SIZE}}",show.length>4?"20":"25").replace(">GUGiK</text>",">"+mark+"</text>");
     }
-    return SEAL.replace("{{FLAG}}",d.mark==="reich-archive"?archiveMark():flag(d.flag)).replaceAll("{{YEAR}}",esc(d.year||"—")).replaceAll("{{SIZE}}",d.year?.length>5?"20":"34").replace("{{SOURCE}}",esc(d.source||"Arkusz")).replace("{{SOURCE_SIZE}}",(d.source||"").length>17?"7.5":"9.3");
+    return (niemiecka(d)?SEAL.replace("<svg ",'<svg class="pz-got" '):SEAL).replace("{{FLAG}}",d.mark==="reich-archive"?archiveMark():flag(d.flag)).replaceAll("{{YEAR}}",esc(d.year||"—")).replaceAll("{{SIZE}}",d.year?.length>5?"20":"34").replace("{{SOURCE}}",esc(d.source||"Arkusz")).replace("{{SOURCE_SIZE}}",(d.source||"").length>17?"7.5":"9.3");
   };
   // W zwykłej mapie źródło opisujemy jak inne elementy paska narzędzi, bez ozdobnego laku.
   function toolbarFor(d) {
@@ -133,7 +134,7 @@
       return `<span class="pz-bar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 6l2-3h6l2 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="pz-bar-info"><small>Z lotu ptaka</small><span class="pz-bar-row"><strong>${esc(rok)}</strong><small>${esc(mark)}</small></span></span>`;
     }
     const fl=d.mark==="reich-archive"?`<span class="pz-bar-icon" aria-hidden="true"><svg viewBox="76 28 68 38"><rect x="76" y="28" width="68" height="38" rx="4" fill="#4B4B49"/>${archiveMark()}</svg></span>`:d.flag?`<span class="pz-bar-icon pz-bar-flag"><svg viewBox="87 27 46 31" aria-hidden="true">${flag(d.flag)}</svg></span>`:`<span class="pz-bar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>`;
-    return fl+`<span class="pz-bar-info"><strong${d.year?"":" class=\"pz-bar-nodate\""}>${esc(d.year||"Rok nieustalony")}</strong><small>${esc(d.source||"Mapa historyczna")}</small></span>`;
+    return fl+`<span class="pz-bar-info"><strong${d.year?niemiecka(d)?" class=\"pz-got\"":"":" class=\"pz-bar-nodate\""}>${esc(d.year||"Rok nieustalony")}</strong><small>${esc(d.source||"Mapa historyczna")}</small></span>`;
   }
   // Pozycja z rzeczywistej krawędzi przełącznika, nie stała szerokość przycisku Warstwy.
   function toolbarLayout(anchor,others,width,side=12){
@@ -208,6 +209,7 @@ body.layers-open .plots-podklad-znak,body.stats-open .plots-podklad-znak,body.op
 .plots-podklad-znak[data-mode="toolbar"] .pz-bar-info{display:flex;min-width:0;flex:1;flex-direction:column;justify-content:center;gap:2px}
 .plots-podklad-znak[data-mode="toolbar"] strong{font:750 14px/1.05 var(--ui,system-ui,sans-serif);color:var(--acc,#306078);white-space:nowrap;letter-spacing:-.25px;font-variant-numeric:tabular-nums}
 .plots-podklad-znak[data-mode="toolbar"] small{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 10px/1.15 var(--ui,system-ui,sans-serif);color:var(--mut,#565E66)}
+.plots-podklad-znak svg.pz-got text{font-family:"Grenze Gotisch",Georgia,serif;letter-spacing:0}.plots-podklad-znak[data-mode="toolbar"] strong.pz-got{font-family:"Grenze Gotisch",Georgia,serif;font-size:19px;line-height:.95}
 .plots-podklad-znak[data-mode="toolbar"] .pz-bar-row{display:flex;align-items:baseline;gap:4px;min-width:0}
 .plots-podklad-znak[data-mode="toolbar"] .pz-bar-row small{font-size:9px}
 .plots-podklad-znak[data-mode="toolbar"][data-narrow="1"]{gap:4px;padding-inline:6px}

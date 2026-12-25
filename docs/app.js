@@ -37,9 +37,10 @@
   // Slow WMS servers (Geoportal, PIG-PIB) must not hold up the basemap and other raster layers in MapLibre's image queue (default 16).
   try { maplibregl.setMaxParallelImageRequests(32); } catch (e) {}
   /* Nasze etykiety (nie podkład) mają własny krój: Barlow Semi Condensed z katalogu czcionki/ (robi je mapgen/nowe/czcionka/glify.py).
+     Nazwy niemieckie i pruskie mają krój gotycki, a dawne nazwy odmianę „Skreslony” z kreską wrysowaną w znaki (gotyk.py).
      Zakresy znaków, których tam nie ma, dalej idą z Noto Sans na serwerze podkładu. */
-  const krojEtykiet = (url) => { const m = /\/(Barlow(?:%20| )Semi(?:%20| )Condensed(?:%20| )(Medium|SemiBold))\/(\d+-\d+)\.pbf/.exec(url); if (!m) return undefined;
-    return { url: /^(0-255|256-511|8192-8447)$/.test(m[3]) ? new URL(`czcionki/${m[1].replace(/ /g, "%20")}/${m[3]}.pbf`, document.baseURI).href : `https://tiles.openfreemap.org/fonts/Noto%20Sans%20${m[2] === "Medium" ? "Regular" : "Bold"}/${m[3]}.pbf` }; };
+  const krojEtykiet = (url) => { const m = /\/((?:Barlow(?:%20| )Semi(?:%20| )Condensed|Grenze(?:%20| )Gotisch)(?:%20| )(Medium|SemiBold|Skreslony))\/(\d+-\d+)\.pbf/.exec(url); if (!m) return undefined;
+    return { url: /^(0-255|256-511|8192-8447)$/.test(m[3]) ? new URL(`czcionki/${m[1].replace(/ /g, "%20")}/${m[3]}.pbf`, document.baseURI).href : `https://tiles.openfreemap.org/fonts/Noto%20Sans%20${m[2] === "SemiBold" ? "Bold" : "Regular"}/${m[3]}.pbf` }; };
   const map = new maplibregl.Map({
     container: "map", transformRequest: krojEtykiet,
     style: { version: 8, sources: {}, layers: [], glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf" },
