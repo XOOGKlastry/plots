@@ -50,7 +50,7 @@
     ["opowiesci-osiemnaste.js?v=2", "OPOWIESCI_OSIEMNASTE"],
     ["opowiesci-dziewietnaste.js?v=3", "OPOWIESCI_DZIEWIETNASTE"],
     ["opowiesci-dwudzieste.js?v=1", "OPOWIESCI_DWUDZIESTE"],
-    ["opowiesci-dwudziestepierwsze.js?v=1", "OPOWIESCI_DWUDZIESTEPIERWSZE"],
+    ["opowiesci-dwudziestepierwsze.js?v=2", "OPOWIESCI_DWUDZIESTEPIERWSZE"],
     ["opowiesci-tychy.js?v=2", "OPOWIESCI_TYCHY"],
     ["opowiesci-bryly.js?v=3", "OPOWIESCI_BRYLY"],
     ["opowiesci-czas.js?v=11", "OPOWIESCI_CZAS"],
