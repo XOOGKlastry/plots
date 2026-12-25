@@ -25,7 +25,7 @@ test('dyskretne miejsca reklam i typografia działają offline, stare zdjęcie a
  assert.match(s,/@font-face\{font-family:"Plus Jakarta Sans"/);assert.match(s,/--atlas-bottom/);
  assert.match(s,/#map\{inset:var\(--atlas-top\) 0 var\(--atlas-bottom\)/);
  assert.ok(fs.statSync('docs/czcionki/plus-jakarta-sans.woff').size>10000);
- for(const p of ['atlas-shell.css?v=2','atlas-shell.js?v=3','atlas-project.css?v=1','atlas-project.js?v=1','czcionki/plus-jakarta-sans.woff','mapapolski/wstep.js?v=15'])assert.ok(sw.includes('"'+p+'"'),p);
+ for(const p of ['atlas-shell.css?v=2','atlas-shell.js?v=3','atlas-project.css?v=1','atlas-project.js?v=1','czcionki/plus-jakarta-sans.woff','mapapolski/wstep.js?v=16'])assert.ok(sw.includes('"'+p+'"'),p);
  assert.match(w,/data-atlas-slot="wstep" hidden/);assert.match(read('gminy.js'),/data-atlas-slot="profile-bottom" hidden/);assert.match(read('opowiesci.js'),/data-atlas-slot="story-gallery" hidden/);
  assert.match(w,/k.id==="asystent"/);assert.match(w,/mapapolski\/asystent.svg\?v=4/);
 });

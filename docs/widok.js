@@ -18,27 +18,30 @@
       tabs: ["mapa", "opowiesci", "profil"], dzialy: ["O gminie", "Turystyka", "Edukacja i kultura", "Szkoły i rekreacja"],
       grupy: ["4FUN", "Historia", "Przygoda", "Miasta i wsie", "Kultura i nauka", "Przyroda i grunt", "Drogi i kolej", "Sport, imprezy i noclegi", "Lotnictwo i wojsko", "Fabryki, kopalnie, rolnictwo", "Zabytki"],
       start: () => idz("opowiesci"),
-      skroty: [["sparkle", "Wylosuj opowieść", "krótka historia opowiedziana mapą", losuj], ["castle-turret", "Zamki i pałace", "także ruiny i rezydencje", warstwa("x-zamki")], ["scroll", "Stare mapy", "ta sama okolica sto lat temu", warstwa("x-stare-mapy")], ["shield", "Herby gmin", "cała Polska jak witraż", () => window.HerbyMapa?.warstwa()], ["house", "Opuszczone miejsca", "to, co zostało bez gospodarza", warstwa("x-urbex")]],
+      skroty: [["sparkle", "Wylosuj opowieść", "krótka historia opowiedziana mapą", losuj, "opowiesc"], ["castle-turret", "Zamki i pałace", "także ruiny i rezydencje", warstwa("x-zamki"), "zamek"], ["scroll", "Stare mapy", "ta sama okolica sto lat temu", warstwa("x-stare-mapy"), "stare"], ["shield", "Herby gmin", "cała Polska jak witraż", () => window.HerbyMapa?.warstwa(), "herby"], ["house", "Opuszczone miejsca", "to, co zostało bez gospodarza", warstwa("x-urbex"), "urbex"]],
       gmina: [["sparkle", "Ciekawostki", "zdjęcia, historia i rekordy gminy", dzial("O gminie")], ["castle-turret", "Zamki i pałace w okolicy", "włącz na mapie", warstwa("x-zamki")], ["scroll", "Stara mapa tego miejsca", "włącz na mapie", warstwa("x-stare-mapy")]] },
     energia: { n: "Analityk energii", i: "lightning", o: "Sieci, wolne moce, wiatr, słońce i plany",
       tabs: ["mapa", "statystyki", "dashboard", "profil"], dzialy: ["Energia i ciepło", "Infrastruktura", "Planowanie", "Środowisko"], wsk: "turbiny_100km2",
       grupy: ["Energetyka", "OZE i klimat", "Planowanie przestrzenne", "Powietrze"],
       start: async () => { await idz("mapa"); wlacz(["en-wn", "en-moce"]); },
-      skroty: [["plug", "Wolne moce przyłączeniowe", "przy głównych punktach zasilania", warstwa("en-wn", "en-moce")], ["pinwheel", "Miejsca pod wiatraki i fotowoltaikę", "wskazane tereny z odległością do sieci", zBliska("en-miejsca", 9.5, 18.3, 52.3, "okolice Konina")], ["map-trifold", "Strefy OZE w planach ogólnych", "gdzie gminy je przewidują", zBliska("en-pog", 10.8, 16.95, 51.6, "okolice Rawicza")], ["poland", "Wiatraki w gminach", "ile działa na 100 km²", mapaPolski("turbiny_100km2")], ["chart-bar", "Ranking gmin pod OZE", "arkusz z ocenami", link("oze.html")], ["book-open", "Skąd płynie prąd", "opowieść", opowiesc("prad")]],
+      skroty: [["plug", "Wolne moce przyłączeniowe", "przy głównych punktach zasilania", warstwa("en-wn", "en-moce"), "moce"], ["pinwheel", "Miejsca pod wiatraki i fotowoltaikę", "wskazane tereny z odległością do sieci", zBliska("en-miejsca", 9.5, 18.3, 52.3, "okolice Konina"), "miejsca"], ["map-trifold", "Strefy OZE w planach ogólnych", "gdzie gminy je przewidują", zBliska("en-pog", 10.8, 16.95, 51.6, "okolice Rawicza"), "pog"], ["poland", "Wiatraki w gminach", "ile działa na 100 km²", mapaPolski("turbiny_100km2"), "wiatraki"], ["chart-bar", "Ranking gmin pod OZE", "arkusz z ocenami", link("oze.html"), "ranking"], ["book-open", "Skąd płynie prąd", "opowieść", opowiesc("prad"), "prad"]],
       gmina: [["lightning", "Energia i ciepło", "wskaźniki tej gminy", dzial("Energia i ciepło")], ["chart-bar", "Ocena pod OZE", "arkusz dla tej gminy", k => ({ href: "oze.html?k=" + k })], ["plug", "Wolne moce w okolicy", "włącz na mapie", warstwa("en-wn", "en-moce")], ["map-trifold", "Plany w gminie", "ile terenu obejmują", dzial("Planowanie")]] },
     wskazniki: { n: "Analiza wskaźników", i: "chart-bar", o: "Rankingi gmin, porównania i wykresy",
       tabs: ["statystyki", "dashboard", "profil", "mapa"], dzialy: ["Ludność", "Migracje", "Finanse i firmy", "Warunki życia", "Porównanie"], wsk: "saldo_migracji",
       grupy: ["Ludzie i okolica", "Planowanie przestrzenne", "Zagrożenia", "Powietrze"],
       start: () => polska(P()?.get("wskaznik") || "saldo_migracji"),
-      skroty: [["arrows-left-right", "Kto zyskuje mieszkańców", "saldo migracji w gminach", mapaPolski("saldo_migracji")], ["coins", "Dochody na mieszkańca", "mapa i ranking", mapaPolski("dochod_na_mieszk")], ["briefcase", "Bezrobocie", "mapa i ranking", mapaPolski("bezrobocie_proc")], ["calendar-dots", "Gdzie Polska się starzeje", "seniorzy na 100 dzieci", mapaPolski("indeks_starosci")], ["chart-bar", "Wykresy", "gmina, sąsiedzi, województwo, Polska", () => idz("dashboard")]],
+      skroty: [["arrows-left-right", "Kto zyskuje mieszkańców", "saldo migracji w gminach", mapaPolski("saldo_migracji"), "saldo"], ["coins", "Dochody na mieszkańca", "mapa i ranking", mapaPolski("dochod_na_mieszk"), "dochod"], ["briefcase", "Bezrobocie", "mapa i ranking", mapaPolski("bezrobocie_proc"), "bezrobocie"], ["calendar-dots", "Gdzie Polska się starzeje", "seniorzy na 100 dzieci", mapaPolski("indeks_starosci"), "starosc"], ["chart-bar", "Wykresy", "gmina, sąsiedzi, województwo, Polska", () => idz("dashboard"), "wykresy"]],
       gmina: [["chart-bar", "Wykresy", "na tle sąsiadów i Polski", () => idz("dashboard")], ["arrows-left-right", "Porównanie", "ta gmina i podobne", dzial("Porównanie")], ["poland", "Na tle Polski", "mapa i ranking wskaźnika", () => polska(P()?.get("wskaznik") || "saldo_migracji")]] },
     dzialka: { n: "Działka i okolica", i: "house-line", o: "Granice, plany, zagrożenia i ceny",
       tabs: ["mapa", "profil"], dzialy: ["Planowanie", "Infrastruktura", "Środowisko", "Transport"],
       grupy: ["Planowanie przestrzenne", "Zagrożenia", "Ludzie i okolica", "Przyroda i grunt", "Woda", "Powietrze", "Drogi i kolej"],
       start: async () => { await idz("mapa"); if (!app.isMobile()) szukajAdresu(); },
-      skroty: [["map-pin", "Znajdź adres albo działkę", "granice i dane z ewidencji", szukajAdresu], ["map-trifold", "Plany miejscowe", "co wolno zbudować", zBliska("plan-mpzp", 15.2, 18.9969, 50.1145, "Tychy")], ["waves", "Zagrożenie powodzią", "obszary z map urzędowych", zBliska("terr-powodz", 14.3, 17.09, 51.1, "Odra we Wrocławiu")], ["money", "Ceny mieszkań", "z aktów notarialnych", warstwa("surPrices")], ["warning", "Osuwiska", "i tereny zagrożone", zBliska("terr-osuwiska", 12.6, 20.65, 49.69, "Beskid Wyspowy")]],
+      skroty: [["map-pin", "Znajdź adres albo działkę", "granice i dane z ewidencji", szukajAdresu, "adres"], ["map-trifold", "Plany miejscowe", "co wolno zbudować", zBliska("plan-mpzp", 15.2, 18.9969, 50.1145, "Tychy"), "plan"], ["waves", "Zagrożenie powodzią", "obszary z map urzędowych", zBliska("terr-powodz", 14.3, 17.09, 51.1, "Odra we Wrocławiu"), "powodz"], ["money", "Ceny mieszkań", "z aktów notarialnych", warstwa("surPrices"), "ceny"], ["warning", "Osuwiska", "i tereny zagrożone", zBliska("terr-osuwiska", 12.6, 20.65, 49.69, "Beskid Wyspowy"), "osuwiska"]],
       gmina: [["map-trifold", "Planowanie", "plany w tej gminie", dzial("Planowanie")], ["map-trifold", "Plan miejscowy na mapie", "włącz warstwę", zBliska("plan-mpzp", 15.2)], ["waves", "Zagrożenie powodzią", "włącz warstwę", zBliska("terr-powodz", 14.3)]] }
   };
+  /* Obraz widoku i kulka w przebraniu: img/widok (mapy z atlasu i ortofotomapa GUGiK). */
+  const obraz = k => `img/widok/${k}.webp?v=1`, kulka = k => `<img class="wi-ku" src="${k === "caly" ? "mapapolski/kulka.svg" : `img/widok/k-${k}.svg?v=1`}" alt="" width="40" height="47" decoding="async">`;
+  const kafel = (k, atr) => `<button type="button" class="wi-kafel" ${atr}><span class="wi-ob"><img src="${obraz(k)}" alt="" width="320" height="180" decoding="async">${kulka(k)}</span><b>${WIDOKI[k].n}</b><small>${WIDOKI[k].o}</small></button>`;
   const ZAWSZE = new Set(["Wygląd i informacje", "Działki i adresy"]);
   const czytaj = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const params = new URLSearchParams(location.search), zLinku = WIDOKI[params.get("widok")] ? params.get("widok") : null;
@@ -63,7 +66,7 @@
     const t = W().tabs || KOLEJ, jak = nav.querySelector(".jak");
     for (const k of [...t, ...KOLEJ.filter(k => !t.includes(k))]) { const b = nav.querySelector(`[data-t="${k}"]`); if (b) nav.insertBefore(b, jak); }
     nav.insertBefore(guzik, jak);
-    guzik.innerHTML = `${ic(W().i)}<span class="dl">${W().n}</span><span class="kr">Widok</span>${ic("caret-down")}`;
+    guzik.innerHTML = `${kulka(id)}<span class="dl">${W().n}</span><span class="kr">Widok</span>${ic("caret-down")}`;
     guzik.setAttribute("aria-label", `Widok serwisu: ${W().n}. Zmień`); guzik.title = "Zmień widok serwisu";
   }
 
@@ -79,7 +82,7 @@
     const g = W().grupy, kol = g ? [...sekcje].sort((a, b) => { const x = g.indexOf(nazwa(a)), y = g.indexOf(nazwa(b)); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }) : sekcje;
     let po = znacznik; for (const s of kol) { po.after(s); po = s; const poza = !!g && !g.includes(nazwa(s)) && !ZAWSZE.has(nazwa(s)); s.classList.toggle("wi-poza", poza); if (poza) s.open = false; }
     po.after(reszta); panel.classList.remove("wi-wszystko"); podpisReszty(); wlaczone();
-    pasek.innerHTML = `${ic(W().i)}<span><small>Widok</small><b>${W().n}</b></span><em>Zmień</em>`;
+    pasek.innerHTML = `${kulka(id)}<span><small>Widok</small><b>${W().n}</b></span><em>Zmień</em>`;
   }
   /* dział z włączoną warstwą jest zawsze widoczny */
   const wlaczone = () => sekcje?.forEach(s => s.classList.toggle("wi-ma", !!s.querySelector(".layer-entry input[type=checkbox]:checked")));
@@ -99,10 +102,10 @@
     const k = G()?.current?.() || null, w = W(), L = k ? w.gmina : w.skroty; akcje = [];
     if (k && card.querySelector(".gmina-more")) { if (blok.previousElementSibling !== card.querySelector(".gmina-more")) card.querySelector(".gmina-more").after(blok); } else if (blok.previousElementSibling !== card) card.after(blok);
     if (!L && k) { blok.hidden = true; return; } blok.hidden = false;
-    const rz = (i, n, o, a) => { if (typeof a === "function" && a.length && k) a = a(k); const tresc = `${ic(i)}<span><b>${n}</b><small>${o}</small></span>${ic("caret-right")}`;
+    const rz = (i, n, o, a, mini) => { if (typeof a === "function" && a.length && k) a = a(k); const tresc = `${mini ? `<img src="img/widok/t-${mini}.webp?v=1" alt="" width="60" height="45" loading="lazy" decoding="async">` : `<i>${ic(i)}</i>`}<span><b>${n}</b><small>${o}</small></span>${ic("caret-right")}`;
       return a.href ? `<a href="${esc(a.href)}">${tresc}</a>` : a.op ? `<button type="button" data-open-opowiesci="${a.op}">${tresc}</button>` : `<button type="button" data-wi="${akcje.push(a) - 1}">${tresc}</button>`; };
-    blok.innerHTML = L ? `<h3>${k ? w.n : "Zacznij od"}</h3>${L.map(q => rz(...q)).join("")}`
-      : `<h3>Co Cię interesuje?</h3>${Object.entries(WIDOKI).filter(([q]) => q !== "caly").map(([q, z]) => rz(z.i, z.n, z.o, () => ustaw(q))).join("")}`;
+    blok.innerHTML = L ? `${k ? `<h3 class="wi-kto">${kulka(id)}${w.n}</h3>` : `<div class="wi-baner"><img src="${obraz(id)}" alt="" width="320" height="180" decoding="async">${kulka(id)}<div><b>${w.n}</b><button type="button" data-wi="${akcje.push(() => otworz()) - 1}">Zmień widok</button></div></div>`}${L.map(q => rz(...q)).join("")}`
+      : `<h3>Co Cię interesuje?</h3><div class="wi-siatka">${Object.keys(WIDOKI).filter(q => q !== "caly").map(q => kafel(q, `data-wi="${akcje.push(() => ustaw(q)) - 1}"`)).join("")}</div>`;
   }
   blok.addEventListener("click", e => { const b = e.target.closest("[data-wi]"); if (b) akcje[+b.dataset.wi]?.(); });
   { const c = $("#gminaCard"); if (c) new MutationObserver(() => { if (!blok.isConnected || (G()?.current?.() || "") !== (blok.dataset.k || "")) { blok.dataset.k = G()?.current?.() || ""; start(); } }).observe(c, { childList: true }); }
@@ -114,8 +117,8 @@
     if (!okno) { okno = document.createElement("dialog"); okno.className = "wi-okno"; okno.setAttribute("aria-labelledby", "wiTytul"); document.body.append(okno);
       okno.addEventListener("click", e => { const b = e.target.closest("[data-widok-go]"); if (b) { okno.close(); ustaw(b.dataset.widokGo); } else if (e.target === okno || e.target.closest("[data-wi-x]")) okno.close(); });
       okno.addEventListener("close", () => skad?.isConnected && skad.focus({ preventScroll: true })); }
-    okno.innerHTML = `<div><header><h2 id="wiTytul">Co Cię interesuje?</h2><button type="button" class="icbtn" data-wi-x aria-label="Zamknij">${ic("x")}</button></header>${Object.entries(WIDOKI).map(([k, w]) => `<button type="button" class="wi-w" data-widok-go="${k}" aria-pressed="${k === id}">${ic(w.i)}<span><b>${w.n}</b><small>${w.o}</small></span>${k === id ? ic("check-circle") : ""}</button>`).join("")}<p>Widok układa zakładki, warstwy i skróty. Nic nie znika na stałe.</p></div>`;
-    const r = od === guzik && !app.isMobile() ? od.getBoundingClientRect() : null; okno.style.left = r ? Math.max(12, Math.min(innerWidth - 392, r.right - 380)) + "px" : ""; okno.style.top = r ? r.bottom + 8 + "px" : ""; okno.classList.toggle("wi-przy", !!r);
+    okno.innerHTML = `<div><header><h2 id="wiTytul">Co Cię interesuje?</h2><button type="button" class="icbtn" data-wi-x aria-label="Zamknij">${ic("x")}</button></header><div class="wi-siatka">${Object.keys(WIDOKI).filter(k => k !== "caly").map(k => kafel(k, `data-widok-go="${k}" aria-pressed="${k === id}"`)).join("")}</div><button type="button" class="wi-w" data-widok-go="caly" aria-pressed="${id === "caly"}">${kulka("caly")}<span><b>${WIDOKI.caly.n}</b><small>${WIDOKI.caly.o}</small></span>${ic("caret-right")}</button><p>Widok układa zakładki, warstwy i skróty. Nic nie znika na stałe. Obrazy: mapy atlasu © OpenStreetMap, zdjęcia lotnicze i plany GUGiK.</p></div>`;
+    const r = od === guzik && !app.isMobile() ? od.getBoundingClientRect() : null; okno.style.left = r ? Math.max(12, Math.min(innerWidth - 612, r.right - 600)) + "px" : ""; okno.style.top = r ? r.bottom + 8 + "px" : ""; okno.classList.toggle("wi-przy", !!r);
     okno.showModal(); okno.querySelector("[aria-pressed=true]")?.focus();
   }
 

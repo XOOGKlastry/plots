@@ -4,7 +4,7 @@ test("ciągły wstęp: wszystkie sekcje, scroll bez karuzeli, odrębna identyfik
  const css=read("mapapolski/wstep.css"),html=read("index.html"),sw=read("sw.js");
  assert.match(css,/#wstep\{[^}]*overflow-y:auto/);assert.match(css,/position:sticky/);assert.match(css,/prefers-reduced-motion/);
  assert.doesNotMatch(src,/touchstart|touchend|krok\(nr/);assert.match(src,/KROKI\.map\(chapter\)/);assert.match(src,/data-scroll="w-mapa"/);
- for(const f of ["wstep.js?v=15","wstep.css?v=5"]){assert.ok(html.includes(f));assert.ok(sw.includes("mapapolski/"+f));}
+ for(const f of ["wstep.js?v=16","wstep.css?v=5"]){assert.ok(html.includes(f));assert.ok(sw.includes("mapapolski/"+f));}
  assert.ok(sw.includes("mapapolski/asystent.svg"));
  const ids=[...src.matchAll(/\{ id:"([a-z]+)"/g)].map(m=>m[1]);assert.equal(ids.length,7);
  for(const id of ids)for(const f of [id,"tel-"+id])assert.ok(read("mapapolski/wstep/"+f+".webp").length>5000,f);
