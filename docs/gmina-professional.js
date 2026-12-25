@@ -1,4 +1,4 @@
-/* Polish Atlas: compact municipality cover, exact discovery links and comparable statistics. */
+/* Polish Atlas: exact discovery links and comparable statistics. */
 (function(root){
   "use strict";
   const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -13,29 +13,8 @@
   // Use only explicitly dated actual observations; same year must never silently become an unknown or newer value.
   function observations(metric){const known=new Map();for(const p of metric?.history || [])if(validYear(p.year)&&finite(p.value))known.set(p.year,p.value);if(validYear(metric?.year)&&finite(metric.value))known.set(metric.year,metric.value);return known;}
   function comparison(metrics){const series=metrics.map(observations),coverage=new Map();for(const m of series)for(const y of m.keys())coverage.set(y,(coverage.get(y)||0)+1);const years=[...coverage.keys()].sort((a,b)=>coverage.get(b)-coverage.get(a)||b-a);const year=years[0]??null;return {year,values:series.map(m=>year===null?null:m.get(year)??null),coverage:year===null?0:coverage.get(year)};}
-  function sparkline(points){const p=[...new Map(points.filter(x=>validYear(x.year)&&finite(x.value)).map(x=>[x.year,x.value]))].sort((a,b)=>a[0]-b[0]).slice(-11);if(p.length<3)return "";const [first,last]=[p[0][0],p.at(-1)[0]],min=Math.min(...p.map(x=>x[1])),max=Math.max(...p.map(x=>x[1]));const range=max-min;
-    const coords=p.map(([year,value])=>[(3+(year-first)/(last-first)*94).toFixed(2),(14-(range?(value-min)/range-.5:0)*20).toFixed(2)]);
-    // Break the line at missing years, no interpolation pretending there was a measurement.
-    const path=coords.map(([x,y],i)=>`${i&&p[i][0]===p[i-1][0]+1?"L":"M"}${x},${y}`).join(" ");
-    return `<span class="pro-spark" aria-label="Rzeczywiste dane: ${first}–${last}"><svg viewBox="0 0 100 28" aria-hidden="true"><path d="${path}"/>${coords.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7"/>`).join("")}</svg><small>${first}–${last}</small></span>`;
-  }
   function shapePaths(shapes){const list=shapes.filter(f=>f?.bbox?.length===4&&f.polygons?.length);if(!list.length)return new Map();const centers=list.map(f=>{const [a,b,c,d]=f.bbox;const cos=Math.cos((b+d)/2*Math.PI/180);return{f,cx:(a+c)/2,cy:(b+d)/2,cos,spanX:(c-a)*cos,spanY:d-b};});const scale=Math.min(108/(Math.max(...centers.map(x=>x.spanX))||1),72/(Math.max(...centers.map(x=>x.spanY))||1));return new Map(centers.map(({f,cx,cy,cos})=>[f.id,f.polygons.map(poly=>poly.map(ring=>ring.map(([x,y],i)=>`${i?"L":"M"}${(60+(x-cx)*cos*scale).toFixed(2)},${(42-(y-cy)*scale).toFixed(2)}`).join("")+"Z").join("")).join("")]));}
   function drawContours(el,units){if(!root.MunicipalityContext)return;root.MunicipalityContext.ready().then(shapes=>{if(!el.isConnected)return;const byId=new Map(shapes.map(x=>[x.id,x])),paths=shapePaths(units.map(g=>byId.get(g.k)));el.querySelectorAll("[data-pro-contour]").forEach(box=>{const p=paths.get(box.dataset.proContour);if(p)box.innerHTML=`<svg viewBox="0 0 120 84" aria-hidden="true"><path d="${p}" fill-rule="evenodd"/></svg>`;else box.textContent="Brak obrysu";});}).catch(()=>{if(el.isConnected)el.querySelectorAll("[data-pro-contour]").forEach(box=>box.textContent="Granice niedostępne");});}
-  const selectMetrics = (g,model) => {
-    const rural=String(g.k).endsWith("2");
-    const keys=["ludnosc",rural?"lesistosc_proc":"firmy_na_1000","saldo_migracji","przyrost_naturalny","bezrobocie_proc","powierzchnia","kanalizacja_proc"];
-    return keys.map(k=>model.definitions.find(d=>d.key===k)).filter(Boolean).map(d=>model.metric(g,d,null)).filter(m=>finite(m.value)).slice(0,3);
-  };
-  function metricHistory(g,m){const out=[...(m.history||[])];const s=root.GusClient?.series?.(m.key),i=s?.index?.get(g.k);if(i!==undefined)s.years.forEach((y,j)=>out.push({year:y,value:s.values[j]?.[i]}));if(validYear(m.year)&&finite(m.value))out.push({year:m.year,value:m.value});return out.filter(p=>!validYear(m.year)||p.year<=m.year);}
-  function hero(g,model){const names={ludnosc:"Mieszkańcy",lesistosc_proc:"Lesistość",firmy_na_1000:"Podmioty REGON",saldo_migracji:"Saldo migracji",przyrost_naturalny:"Przyrost naturalny",bezrobocie_proc:"Udział bezrobotnych",powierzchnia:"Powierzchnia",kanalizacja_proc:"Kanalizacja"};const metrics=selectMetrics(g,model);
-    const tiles=metrics.map(m=>`<button type="button" class="pro-metric" data-goto-ind="${esc(m.key)}"><b>${esc(names[m.key]||m.label)}</b><strong>${esc(model.formatValue(m,false))}</strong><span>${esc(m.unit||"")} · ${validYear(m.year)?m.year:"rok niepodany"}</span>${sparkline(metricHistory(g,m))}</button>`).join("");
-    return `<section class="pro-hero" aria-label="Gmina w pigułce"><div class="pro-cover" data-pro-cover><div class="pro-cover-fallback"><span data-pro-contour="${esc(g.k)}" class="pro-cover-contour">Wczytuję granice…</span><div class="pro-cover-crest">${root.MunicipalityCrests.render(g)}<img class="pro-ball" src="mapapolski/kulka.svg" alt="Maskotka Atlasu" width="64" height="64"></div><span class="pro-cover-kicker">© GUGiK PRG · obrys gminy</span></div></div><div class="pro-hero-body"><h2>Gmina w pigułce</h2><p class="pro-hero-note">Najważniejsze dane · wybierz wskaźnik, by czytać dalej.</p><div class="pro-metrics">${tiles||'<p class="pro-hero-note">Brak danych w tym zestawie.</p>'}</div><div class="pro-hero-actions"><button type="button" class="pro-action" data-pro-compare>Porównaj z inną gminą</button><a class="pro-action" href="https://xoogklastry.github.io/Miasta-pl/wyzwanie-znajomego.html?gmina=${esc(g.k)}" target="_top">Zagraj: rozpoznaj tę gminę</a></div></div></section>`;
-  }
-  function fillHero(el,g,photos){if(!el?.isConnected)return;const cover=el.querySelector("[data-pro-cover]");if(!cover||cover.querySelector(".pro-cover-photo"))return;const p=(photos||[]).find(galleryPhoto);if(!p)return;
-    const figure=document.createElement("figure");figure.className="pro-cover-photo";figure.hidden=true;
-    figure.innerHTML=`<img alt="${esc(caption(p))}" referrerpolicy="no-referrer" decoding="async"><figcaption>${photoCredit(p)}</figcaption>`;const img=figure.querySelector("img");
-    img.addEventListener("load",()=>{if(!cover.isConnected)return;figure.hidden=false;cover.querySelector(".pro-cover-fallback").hidden=true;},{once:true});img.addEventListener("error",()=>figure.remove(),{once:true});cover.append(figure);img.src=p.t;
-  }
   function compareTiles(units,region){return `<div class="pro-compare-identities">${units.map((u,i)=>`<article class="pro-compare-town${i===0?" me":""}"><div class="pro-compare-art"><span class="pro-compare-contour" data-pro-contour="${esc(u.k)}">Wczytuję granice…</span>${root.MunicipalityCrests.render(u)}</div><b>${esc(u.n)}</b><small>${esc(u.typ||"gmina")} · ${esc(region(u))}</small>${i?`<button type="button" data-cmp-del="${esc(u.k)}" aria-label="Usuń ${esc(u.n)}">Usuń ×</button>`:'<small>Wybrana gmina</small>'}</article>`).join("")}</div><p class="pro-compare-note">Rzeczywiste obrysy GUGiK PRG, północ u góry i wspólna skala poglądowa.</p>`;}
   /* Geographic context for a share card: same position, projection and scale for the target and surrounding PRG boundaries. */
   function contextPaths(shapes,id,w=950,h=550){const focus=shapes.find(f=>f.id===id);if(!focus)return null;const [a,b,c,d]=focus.bbox,cx=(a+c)/2,cy=(b+d)/2,cos=Math.cos(cy*Math.PI/180),scale=Math.min(w*.62/((c-a)*cos||1),h*.66/(d-b||1));if(!finite(scale)||scale<=0)return null;
@@ -57,6 +36,6 @@
     const blob=await new Promise(resolve=>c.toBlob(resolve,"image/png"));if(!blob)throw Error("Nie udało się utworzyć pliku");return blob;
   }
   async function downloadDiscovery(g,f,base){const blob=await discoveryPng(g,f,base),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`polski-atlas-${g.k}-${factKey(f)}.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
-  const api={factKey,factUrl,galleryPhoto,photoCredit,contextPaths,discoveryPng,downloadDiscovery,observations,comparison,sparkline,shapePaths,selectMetrics,hero,fillHero,compareTiles,drawContours};
+  const api={factKey,factUrl,galleryPhoto,photoCredit,contextPaths,discoveryPng,downloadDiscovery,observations,comparison,shapePaths,compareTiles,drawContours};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.GminaProfessional=api;
 })(typeof window!=="undefined"?window:globalThis);
