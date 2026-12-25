@@ -7,6 +7,7 @@ window.OPOWIESCI_DATY = {
   "chwila": {"updated":"2026-12-25T09:29:02.715Z","fingerprint":"2c9cbb1334d239edd2487d204ef487f13463e4254e8f9d56613690e5d3391e58"},
   "ciuchcie": {"updated":"2026-12-23T22:21:39+01:00","fingerprint":"c830767f64969f1a6a4184f6704a4f0c9741c1fd42c97a94b4487ebf47d9aa66"},
   "cmentarze": {"updated":"2026-12-23T17:27:49+01:00","fingerprint":"e7bde913d8e07da925a49be07ea8181274d4b8e8c608bdd545875be348a7b1e2"},
+  "cokoly": {"updated":"2026-12-25T17:34:57.262Z","fingerprint":"31fcdfb65d4dd9795a92e50f4c5985c5329614510eb50393495c817f088bcaed"},
   "czarne": {"updated":"2026-12-25T13:36:22.571Z","fingerprint":"49700338d7c4a486fa42239ab1214ce9386580a397e6527e7dcf571cc0b184ec"},
   "deszcz": {"updated":"2026-12-20T09:03:40+01:00","fingerprint":"968bada4f93172b44d2c0a826bd1f8a4797bdfb0ff225bb53162367b7669a49e"},
   "domy": {"updated":"2026-12-25T09:41:57+01:00","fingerprint":"a762e91115da0b40a4a446518bd15b09a89afc1b04f4d91222aa67f2d164ed25"},
