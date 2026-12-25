@@ -98,3 +98,11 @@ Quick tunnel (`*.trycloudflare.com`) jest tymczasowy. Stały hostname wymaga kon
 - Panel wewnętrzny `app.py` na `:5000` jest osobny.
 - Dane: `gisss.egib.dzialki` (~39 mln), EPSG:2180 → kafle 3857.
 - Bez sekretów w repozytorium.
+
+### Metryka opowieści
+Po dodaniu lub zmianie opowieści (treść, kroki, zdjęcia, okładka) uruchom
+`npm run stories:dates` przed testami i dołącz wygenerowany
+`docs/opowiesci-daty.js` do tego samego commita. Skrypt porównuje osobno definicję
+każdej opowieści i przypisane ilustracje, a nie datę całego pliku ani rok z mapy.
+Bez zmian nie przesuwa dat; istniejące daty zachowuje także przy płytkim klonie.
+Przy pierwszej pełnej indeksacji używaj historii Git zawierającej początki opowieści.

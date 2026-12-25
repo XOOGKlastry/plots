@@ -79,7 +79,7 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .op-menu h1{margin:0;font-size:32px;line-height:1.15;letter-spacing:-.02em}.op-menu h1+p{margin:6px 0 22px;color:#5f636c}
 .op-menu h2{margin:34px 0 12px;font-size:20px;letter-spacing:-.01em}.op-menu h2 small{margin-left:8px;font-size:13.5px;font-weight:500;color:#6b7078;letter-spacing:0}
 .op-dz{display:flex;flex-wrap:wrap;gap:8px;margin:0 -4px;padding:4px}.op-dz::-webkit-scrollbar{display:none}.op-dz button{flex:none;min-height:40px;padding:8px 15px;border:0;border-radius:999px;background:#eef2f4;color:#254B5D;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer;transition:background .15s}.op-dz button:hover{background:#dfe7eb}.op-dz button:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}.op-dz small{margin-left:3px;font-size:12px;font-weight:500;color:#5c7480}.op-menu h2{scroll-margin-top:14px}.op-menu [hidden]{display:none!important}
-.op-gora{display:flex;gap:10px;max-width:620px;margin:0 0 14px}.op-menu h1+p{margin-bottom:14px!important}.op-sz{flex:1;min-width:0;display:flex;align-items:center;gap:9px;height:48px;padding:0 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #dde3e6;color:#5f636c}.op-sz:focus-within{box-shadow:0 0 0 2.5px #306078}.op-sz .ic{width:20px;height:20px;flex:none}.op-sz input{flex:1;min-width:0;height:100%;border:0;outline:0!important;background:none;font:inherit;font-size:16px;color:#1c1c1e}
+.op-sort{display:flex;align-items:center;gap:8px;margin:0 0 16px;font-size:13px;font-weight:600;color:#254B5D}.op-sort select{min-width:0;font:inherit;min-height:44px;max-width:100%;padding:0 30px 0 12px;border:1px solid #dce4e8;border-radius:12px;background:#fff;color:#254B5D}.op-data{display:block;color:#69747a;font-size:11.5px;line-height:1.35;font-weight:500}.op-card .op-data{margin:2px 0 9px}.op-zoom3d{justify-self:start;display:inline-flex;align-items:center;gap:5px;border:1px solid #dce4e8;border-radius:10px;background:#f1f5f6;color:#254B5D;min-height:44px;padding:4px 10px;font:600 12px var(--ui,system-ui,sans-serif);cursor:pointer;margin:0 0 10px}.op-zoom3d .ic{width:16px;height:16px}.op-gora{display:flex;gap:10px;max-width:620px;margin:0 0 14px}.op-menu h1+p{margin-bottom:14px!important}.op-sz{flex:1;min-width:0;display:flex;align-items:center;gap:9px;height:48px;padding:0 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #dde3e6;color:#5f636c}.op-sz:focus-within{box-shadow:0 0 0 2.5px #306078}.op-sz .ic{width:20px;height:20px;flex:none}.op-sz input{flex:1;min-width:0;height:100%;border:0;outline:0!important;background:none;font:inherit;font-size:16px;color:#1c1c1e}
 .op-los{display:flex;align-items:center;gap:7px;height:48px;padding:0 16px;border:0;border-radius:14px;background:#306078;color:#fff;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}.op-los:hover{background:#254B5D}.op-los .ic{width:19px;height:19px}.op-ile{margin:0 0 6px;font-weight:600;color:#254B5D}.op-ile:empty{display:none}
 .op-szuka :is(.op-dz,.op-dalej,.op-roz,.op-k3:not(.op-wynik)){display:none}body:not(.no-anim) .op-menu.op-szuka:not([hidden]) .op-k2{animation:none}.op-tr{display:flex;align-items:center;gap:5px;font-weight:600;color:#254B5D!important}.op-tr .ic{width:14px;height:14px;flex:none}
 .op-dalej{display:flex;align-items:center;gap:14px;width:100%;max-width:620px;margin:0 0 16px;padding:0 14px 0 0;border:0;border-radius:16px;overflow:hidden;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:0 1px 3px rgba(20,30,60,.08),0 6px 20px rgba(20,30,60,.05)}.op-dalej img{width:112px;height:84px;flex:none;object-fit:cover}.op-dalej span{flex:1;min-width:0;padding:8px 0}.op-dalej b{display:block;font-size:16.5px;line-height:1.25}.op-dalej small{font-size:12.5px;font-weight:600;color:color-mix(in srgb,var(--oc) 82%,#000)}.op-dalej em{display:block;overflow:hidden;font-style:normal;font-size:13px;color:#5f636c;white-space:nowrap;text-overflow:ellipsis}.op-dalej>.ic{width:20px;height:20px;flex:none;color:#5f636c}
@@ -101,7 +101,7 @@ body.no-anim :is(.op-k2,.op-k3){transition:none}body:not(.no-anim) .op-menu:not(
   .op-tg{grid-template-columns:112px minmax(0,1fr)}.op-tg img{height:100%;min-height:150px}.op-tg>span{padding:12px 14px;gap:5px}.op-tg b{font-size:21px}.op-tg small{font-size:14px;line-height:1.35}.op-tg em{padding:8px 14px}
   .op-k2.duza{flex-direction:column}.op-k2.duza>img{width:100%;aspect-ratio:16/9;min-height:0}.op-g3{grid-template-columns:1fr 1fr}.op-k3{flex-direction:column;align-items:flex-start}
   body.op-menu-on:not(.dash-open) .mode-switch{display:flex}}
-@media (max-width:760px){.op-card{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:46dvh;max-height:none;border-radius:16px;transition:height .28s cubic-bezier(.2,.9,.3,1)}.op-card[data-w="duza"]{height:min(80dvh,calc(100dvh - 96px))}.op-card[data-w="mini"]{height:auto}.op-card[data-w="mini"] :is(.op-mjs,.op-sc>:not(.op-k):not(h2)){display:none}.op-card[data-w="mini"] .op-sc{flex:none;padding-bottom:10px}body.no-anim .op-card{transition:none}.op-uch{display:flex;flex:none;align-items:center;justify-content:center;width:100%;height:24px;padding:0;border:0;background:none;cursor:pointer;touch-action:none}.op-uch::before{content:"";width:44px;height:5px;border-radius:3px;background:#ced4da}.op-uch+.op-sc{padding-top:2px}.op-nav{padding:7px 12px 10px;gap:8px}.op-nav .op-mapa{display:flex;background:#f1f3f5;color:#1c1c1e;padding:10px 11px}.op-nav .op-prev{font-size:0;gap:0;padding:12px}.op-dots{max-width:88px}.op-card h2{font-size:20px}.op-sc{padding:14px 16px 6px}.op-t{font-size:15.5px;line-height:1.5}.op-foto{float:right;width:34%;margin:4px 0 6px 12px}.op-foto img{height:auto;aspect-ratio:1}.op-foto figcaption{font-size:10.5px;line-height:1.3}.op-sc::after{content:"";display:block;clear:both}.op-r{grid-template-columns:96px 1fr 56px;font-size:12.5px}}
+@media (max-width:760px){.op-card{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:46dvh;max-height:none;border-radius:16px;transition:height .28s cubic-bezier(.2,.9,.3,1)}.op-card[data-w="duza"]{height:min(80dvh,calc(100dvh - 96px))}.op-card[data-w="mini"]{height:auto}.op-card[data-w="mini"] :is(.op-mjs,.op-sc>:not(.op-k):not(h2):not(.op-zoom3d)){display:none}.op-card[data-w="mini"] .op-sc{flex:none;padding-bottom:10px}body.no-anim .op-card{transition:none}.op-uch{display:flex;flex:none;align-items:center;justify-content:center;width:100%;height:24px;padding:0;border:0;background:none;cursor:pointer;touch-action:none}.op-uch::before{content:"";width:44px;height:5px;border-radius:3px;background:#ced4da}.op-uch+.op-sc{padding-top:2px}.op-nav{padding:7px 12px 10px;gap:8px}.op-nav .op-mapa{display:flex;background:#f1f3f5;color:#1c1c1e;padding:10px 11px}.op-nav .op-prev{font-size:0;gap:0;padding:12px}.op-dots{max-width:88px}.op-card h2{font-size:20px}.op-sc{padding:14px 16px 6px}.op-t{font-size:15.5px;line-height:1.5}.op-foto{float:right;width:34%;margin:4px 0 6px 12px}.op-foto img{height:auto;aspect-ratio:1}.op-foto figcaption{font-size:10.5px;line-height:1.3}.op-sc::after{content:"";display:block;clear:both}.op-r{grid-template-columns:96px 1fr 56px;font-size:12.5px}}
 /* zdjęcia: na dużym ekranie mozaika nad tekstem, na telefonie rządek do przesuwania pod tekstem */
 .op-gal{display:flex;gap:8px;min-height:122px;overflow-x:auto;scrollbar-width:none;margin:4px 0 12px;overscroll-behavior-x:contain}.op-gal::-webkit-scrollbar{display:none}.op-card .op-kf{position:relative;float:none;flex:none;width:148px;margin:0}.op-card .op-kf img{width:100%;height:104px;aspect-ratio:auto;object-fit:cover;object-position:50% 35%;border-radius:12px}.op-card .op-kf figcaption{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10px}
 @media (min-width:1100px){:root{--op-w:clamp(500px,46vw,1080px)}body.a11y-big{--op-w:clamp(440px,40vw,940px)}
@@ -134,7 +134,7 @@ body.no-anim .op-moz img{transition:none!important}
   .op-sc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start}.op-sc::after{display:none}.op-sc>*{grid-column:1/-1;min-width:0}
   .op-card .op-k{font-size:11px;gap:6px;min-height:22px;align-self:end}.op-card .op-k .ic{width:15px;height:15px}.op-card h2{margin:2px 0 9px;font-size:20px;line-height:1.18;text-wrap:balance}
   .op-t{margin-bottom:11px;font-size:15px;line-height:1.5;color:#2b3036;text-wrap:pretty}
-  .op-sc.op-zf>:is(.op-k,h2){grid-column:1}.op-sc.op-zf>.op-k{grid-row:1}.op-sc.op-zf>h2{grid-row:2;align-self:start}
+  .op-sc.op-zf>:is(.op-k,h2){grid-column:1}.op-card[data-w="mini"] .op-sc.op-zf>:is(.op-k,h2){grid-column:1/-1}.op-sc.op-zf>.op-k{grid-row:1}.op-sc.op-zf>h2{grid-row:2;align-self:start}
   .op-sc.op-zf>.op-gl{display:contents}.op-sc.op-zf>.op-gl img{grid-column:2;grid-row:1/3;width:108px;height:84px!important;aspect-ratio:auto!important;margin:1px 0 10px 14px;border-radius:12px;align-self:start}
   .op-sc.op-zf>.op-gl figcaption{grid-column:1/-1;order:1;margin:0 0 4px;font-size:11px}.op-sc>.op-f2{order:2}.op-card .op-foto.op-f2 img{min-height:150px}.op-pk{left:8px;right:8px;bottom:calc(var(--op-h,50vh) + 14px);width:max-content;max-width:calc(100vw - 16px);padding:3px;border-radius:14px;transition:bottom .3s}.op-pk button{min-height:38px;padding:3px 10px 3px 3px;font-size:12.5px;gap:6px}.op-pk:has(button:nth-of-type(7)) button{min-height:34px;padding:3px 10px}.op-pk:has(button:nth-of-type(7)) button>i{display:none}.op-pk i{width:32px;height:32px}.op-sc>.op-src{order:3;margin-top:2px;font-size:11px}
   .op-wy{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}.op-sc>.op-wy{grid-column:1/-1}.op-wy button{min-height:38px;padding:6px 11px 6px 9px;gap:7px;font-size:13px;border-radius:999px}.op-wy u{display:none}.op-wy span{flex:none}.op-seg{margin-bottom:9px}.op-seg button{min-height:36px;padding:7px 6px;font-size:13px}
@@ -294,6 +294,18 @@ body.no-anim .op-r i u{transition:none}`;
   { const src = Object.fromEntries(["rekordy", "liczby"].map(id => [id, STORIES.splice(STORIES.findIndex(s => s.id === id), 1)[0]]));
     for (const tp of TOPICS) { const base = src[tp.from], steps = tp.t.map(t => base.steps.find(x => x.title === t)).filter(Boolean);
       STORIES.push({ id: tp.id, kind: base.kind, rec: true, title: tp.title, sub: tp.sub, icon: tp.icon, color: tp.color, steps }); } }
+
+  const storyDate = st => window.OPOWIESCI_DATY?.[st.id]?.updated || "";
+  const sortByDate = (list, order = "new") => [...list].sort((a,b) => {
+    const d = Date.parse(storyDate(a)), e = Date.parse(storyDate(b));
+    if (!Number.isFinite(d)) return Number.isFinite(e) ? 1 : a.title.localeCompare(b.title,"pl");
+    if (!Number.isFinite(e)) return -1;
+    return (order === "old" ? d-e : e-d) || a.title.localeCompare(b.title,"pl");
+  });
+  const dateHtml = st => {
+    const stamp=storyDate(st), d=new Date(stamp);
+    return Number.isFinite(d.getTime()) ? `<time class="op-data" datetime="${esc(stamp)}" title="Ostatnia zmiana treści lub ilustracji">Aktualizacja: ${d.toLocaleDateString("pl-PL",{timeZone:"Europe/Warsaw",day:"numeric",month:"long",year:"numeric"})}</time>` : "";
+  };
 
   /* ---------- dane ---------- */
   let ready = null;
@@ -478,11 +490,18 @@ body.no-anim .op-r i u{transition:none}`;
   }
   const setRec = fs => (obiekty = fs, map.getSource("op-rec"))?.setData({ type: "FeatureCollection", features: fs });
   /* Krok ze `skos` ogląda się z ukosa. Każdy inny lot i wyjście z opowieści prostują mapę, bo użytkownik sam jej nie wyprostuje. */
-  const flyTo = (b, z) => { const p = story?.steps[idx]?.k?.skos || 0, d = { duration: calm() ? 0 : 1600, essential: true }, w = padding(); widok = [b, z];
-    if (!p) { map.fitBounds(b, { padding: w, maxZoom: z, pitch: 0, bearing: 0, ...d }); return; }
-    /* fitBounds nie liczy pochylenia: z ukosa teren jest niższy, więc mieści się większe przybliżenie, a środek stawiamy sami w wolnej części ekranu */
-    const me = a => Math.asinh(Math.tan(a * Math.PI / 180)) / 6.28319, k = map.getContainer(), sz = k.clientWidth - (w.left || 0) - (w.right || 0), wy = k.clientHeight - (w.top || 0) - (w.bottom || 0), zo = Math.min(z, Math.log2(sz / 512 / ((b[1][0] - b[0][0]) / 360)), Math.log2(wy / 512 / ((me(b[1][1]) - me(b[0][1])) * .78)));
-    map.easeTo({ center: [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2], zoom: zo, pitch: p, bearing: -14, offset: [((w.left || 0) - (w.right || 0)) / 2, ((w.top || 0) - (w.bottom || 0)) / 2], ...d }); };
+  let bliskiModel = false, modelZwiniety = false;
+  const flyTo = (b, z) => {
+    const step = story?.steps[idx], p = step?.k?.skos || 0, d = { duration: calm() ? 0 : 1600, essential: true }, w = padding(); widok = [b, z];
+    if (!p) { map.fitBounds(b, { padding: w, retainPadding:false, maxZoom: z, pitch: 0, bearing: 0, ...d }); return; }
+    const api=window.OPOWIESCI_KAMERA, k=map.getContainer();
+    // Lokalny budynek: rzeczywisty zarys na obu pozycjach i cały ruch.
+    const model=[].concat(step.k.sym || []).map(s=>api?.movingBuilding?.(s)).find(Boolean);
+    const target=model || b, max=model ? Math.max(z,19.5) : z;
+    const pose=api?.pose?.(target,max,p,w,k.clientWidth,k.clientHeight,bliskiModel);
+    if(pose)map.easeTo({...pose,padding:{top:0,bottom:0,left:0,right:0},...d});
+    else map.fitBounds(target, { padding:w,retainPadding:false,maxZoom:max,pitch:0,bearing:0,...d });
+  };
   const prosto = () => { if (!map.getPitch()) return; map.once("moveend", () => { if (!story && map.getPitch()) map.jumpTo({ pitch: 0, bearing: 0 }); }); map.easeTo({ pitch: 0, bearing: 0, duration: calm() ? 0 : 500 }); };
 
   /* ---------- karta ---------- */
@@ -504,7 +523,7 @@ body.no-anim .op-r i u{transition:none}`;
   /* Długa opowieść ma rozdziały: spis jest otwarty na pierwszym kroku, a dalej otwiera go nazwa rozdziału nad tytułem. */
   const rozdzialy = st => st.steps.reduce((R, s, i) => { if (s.rozdz && s.rozdz !== R.at(-1)?.[0]) R.push([s.rozdz, i]); return R; }, []);
   const spisRozdz = st => { const R = rozdzialy(st); return R.length < 2 ? "" : `<nav class="op-roz" aria-label="Rozdziały" hidden>${R.map(([n, i], j) => `<button type="button" data-op-krok="${i}"${idx >= i && idx < (R[j + 1]?.[1] ?? 1e9) ? ' aria-current="true"' : ""}>${esc(n)}</button>`).join("")}</nav>`; };
-  const head = (st, step) => `<div class="op-k">${ic(st.icon)}${step.rozdz ? `<button type="button" class="op-spb" aria-expanded="false" aria-label="Spis rozdziałów"><span>${esc(step.rozdz)}</span>${ic("caret-down")}</button>` : `<span>${esc(st.title)} · ${idx + 1}/${st.steps.length}</span>`}${st.szczeg && !idx ? SZCZ : ""}<button type="button" class="op-back" data-op-close aria-label="Wróć do listy opowieści">${ic("caret-left")}Opowieści</button></div><h2 tabindex="-1">${esc(step.title)}</h2>`;
+  const head = (st, step) => `<div class="op-k">${ic(st.icon)}${step.rozdz ? `<button type="button" class="op-spb" aria-expanded="false" aria-label="Spis rozdziałów"><span>${esc(step.rozdz)}</span>${ic("caret-down")}</button>` : `<span>${esc(st.title)} · ${idx + 1}/${st.steps.length}</span>`}${st.szczeg && !idx ? SZCZ : ""}<button type="button" class="op-back" data-op-close aria-label="Wróć do listy opowieści">${ic("caret-left")}Opowieści</button></div><h2 tabindex="-1">${esc(step.title)}</h2>${dateHtml(st)}${step.k?.skos ? `<button type="button" class="op-zoom3d" aria-pressed="${bliskiModel}">${ic("magnifying-glass")}${bliskiModel ? "Cały kadr" : "Zbliż model 3D"}</button>` : ""}`;
   const legHtml = (sc, d) => sc ? `<div class="op-leg" aria-hidden="true">${sc.cols.map(c => `<i style="background:${c}"></i>`).join("")}</div><div class="op-legt"><span>${sc.lab[0]}</span><span>${esc(d?.label || "")}</span><span>${sc.lab[2]}</span></div>` : "";
   /* Rekord na mapie: obiekty z pliku (albo gminy), przelot na pierwszy z nich, opis z danych. */
   async function recStep(st, step) {
@@ -698,8 +717,8 @@ body.no-anim .op-r i u{transition:none}`;
     // Znak źródła należy do faktycznie wybranego podkładu, nie do tekstu opowieści.
     if (p?.loty) lotyOn(step, p, on); else { lotyOff(); window.PLOTS_PODKLAD_ZNAK?.story(jestStara ? d.stara : d.orto ? "orto" : null, {bbox:d.staraBB || undefined,point:p?.at}); } vis("op-zf", !!d.zabFill); vis("op-zab", !!(d.zab || d.zabFill));
     if (wariant == null || d.lot || blNowe) { if (d.view) flyTo(d.view, step.k?.zoom || 16); else flyTo(POLAND, 9); }
-    else if (p && d.view) { widok = [d.view, 16]; const z = map.cameraForBounds(d.view, { padding: padding(), maxZoom: 16 })?.zoom; // zmiana podkładu zostawia kadr, chyba że stara mapa nie ma już szczegółów
-      const zmin = on === "mapa" || on === "orto" || on === "nmt" ? null : 15.2; if (zmin && map.getZoom() > zmin) map.easeTo({ zoom: Math.min(z, zmin), center: kam, duration: calm() ? 0 : 500 }); }
+    else if (p && d.view) { widok = [d.view, step.k?.zoom || 16]; const z = map.cameraForBounds(d.view, { padding: padding(), maxZoom: 16 })?.zoom; // zmiana podkładu zostawia kadr, chyba że stara mapa nie ma już szczegółów
+      const zmin = on === "mapa" || on === "orto" || on === "nmt" ? null : 15.2; if (zmin && !step.k?.skos && map.getZoom() > zmin) map.easeTo({ zoom: Math.min(z, zmin), center: kam, duration: calm() ? 0 : 500 }); }
     const doRzezby = p && window.CIENIOWANIE && (p.loty ? p.lista.some(q => q.v === "nmt") : on === "nmt") ? `<button type="button" class="op-rz" data-op-rzezba>${ic("mountains")}<span><b>Oglądaj rzeźbę dalej</b><small>cała Polska, już bez opowieści</small></span>${ic("caret-right")}</button>` : "";
     return { html: d.html + legenda(d.leg) + doRzezby, src: d.src ? `Źródło: ${esc(d.src)}.` : "" };
   }
@@ -766,13 +785,13 @@ body.no-anim .op-r i u{transition:none}`;
   const nastepna = st => { const p = STORIES.filter(s => !!s.rec === !!st.rec); return p[p.indexOf(st) + 1] || null; };
   const PKEY = "plots.op", postepy = () => { try { return JSON.parse(localStorage.getItem(PKEY) || "{}"); } catch { return {}; } };
   function postep(id, n) { try { const p = postepy(); if ((p[id] || 0) < n || p._ !== id) { p[id] = Math.max(p[id] || 0, n); p._ = id; localStorage.setItem(PKEY, JSON.stringify(p)); } } catch { /* bez pamięci postępu */ } }
-  function go(i) { if (!story) return; if (i >= story.steps.length) { const n = nastepna(story); n ? start(n.id) : close(); return; } idx = Math.max(0, i); wariant = blisko = null; render(); }
+  function go(i) { if (!story) return; if (i >= story.steps.length) { const n = nastepna(story); n ? start(n.id) : close(); return; } idx = Math.max(0, i); bliskiModel=modelZwiniety=false; wariant = blisko = null; render(); }
   const lekka = id => !!STORIES.find(s => s.id === (ALIAS[id] || id))?.lekka;
   async function dane() { try { await load(); return true; } catch { app.toast?.("Dane gmin są chwilowo niedostępne"); close(); return false; } }
   async function start(id, step = 0) {
     if (!lekka(id)) { if (!Z.geo && !await dane()) return; if (!ui) return; } else if (!Z.geo) setTimeout(() => load().catch(() => {}), 4000);
     const st = STORIES.find(s => s.id === (ALIAS[id] || id)); if (!st) { close(); return; }
-    story = st; idx = Math.min(step, st.steps.length - 1); wariant = blisko = null;
+    story = st; idx = Math.min(step, st.steps.length - 1); bliskiModel=modelZwiniety=false; wariant = blisko = null;
     unlayers(); layers(st); if (st.kind !== "rec" && !st.steps[idx].draw) flyTo(POLAND, 9);
     render();
   }
@@ -859,7 +878,7 @@ body.no-anim .op-r i u{transition:none}`;
     // pastylka przepuszcza dotyk (da się na niej zacząć przewijanie), a stuknięcie w nią przewija tekst
     card.addEventListener("click", e => { const w = card.querySelector(".op-wie"), b = w.firstChild.getBoundingClientRect(); if (w.classList.contains("nie") || !e.clientX || e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) return;
       e.stopPropagation(); e.preventDefault(); const s = card.querySelector(".op-sc"); s.scrollBy({ top: s.clientHeight * .75, behavior: bezRuchu() ? "auto" : "smooth" }); }, true);
-    card.onclick = e => { if (punkty.wKarcie(e)) return; if (e.target.closest("[data-op-rzezba]")) { doRzezbyTerenu(); return; } const v = e.target.closest("[data-op-v]"); if (v) { if (v.getAttribute("aria-pressed") !== "true") { wariant = v.dataset.opV; render(); } } else if (e.target.closest(".op-mapa")) rozmiar(card.dataset.w === "mini" ? "pol" : "mini"); else if (e.target.closest(".op-uch")) rozmiar(card.dataset.w === "duza" ? "pol" : card.dataset.w === "mini" ? "pol" : "duza"); else if (e.target.closest(".op-next,.op-dziob")) app.isMobile() ? przewin(1) : go(idx + 1); else if (e.target.closest(".op-prev")) app.isMobile() ? przewin(-1) : go(idx - 1); else if (e.target.closest("[data-op-close]")) close(); };
+    card.onclick = e => { const zoom=e.target.closest(".op-zoom3d"); if(zoom && widok){bliskiModel=!bliskiModel;zoom.setAttribute("aria-pressed",bliskiModel);zoom.innerHTML=ic("magnifying-glass")+(bliskiModel?"Cały kadr":"Zbliż model 3D");if(app.isMobile() && bliskiModel && card.dataset.w!=="mini"){modelZwiniety=true;rozmiar("mini");}else if(!bliskiModel && modelZwiniety){modelZwiniety=false;rozmiar("pol");}else flyTo(...widok);return;} if (punkty.wKarcie(e)) return; if (e.target.closest("[data-op-rzezba]")) { doRzezbyTerenu(); return; } const v = e.target.closest("[data-op-v]"); if (v) { if (v.getAttribute("aria-pressed") !== "true") { wariant = v.dataset.opV; render(); } } else if (e.target.closest(".op-mapa")) rozmiar(card.dataset.w === "mini" ? "pol" : "mini"); else if (e.target.closest(".op-uch")) rozmiar(card.dataset.w === "duza" ? "pol" : card.dataset.w === "mini" ? "pol" : "duza"); else if (e.target.closest(".op-next,.op-dziob")) app.isMobile() ? przewin(1) : go(idx + 1); else if (e.target.closest(".op-prev")) app.isMobile() ? przewin(-1) : go(idx - 1); else if (e.target.closest("[data-op-close]")) close(); };
     { const u = card.querySelector(".op-uch"); let y0 = null; u.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; }, { passive: true });
       u.addEventListener("touchend", e => { if (y0 == null) return; const d = e.changedTouches[0].clientY - y0; y0 = null; if (Math.abs(d) < 24) return; e.preventDefault(); const S = ["mini", "pol", "duza"], i = S.indexOf(card.dataset.w); rozmiar(S[Math.max(0, Math.min(2, i + (d < 0 ? 1 : -1)))]); }); }
     gesty(card);
@@ -937,7 +956,8 @@ body.no-anim .op-r i u{transition:none}`;
   /* ---------- galeria ---------- */
   let box = null, zwin = 0;
   const fold = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l"), bezZn = t => String(t || "").replace(/<[^>]+>/g, " ");
-  let szuk = "", indeks = null;
+  let szuk = "", indeks = null, sortowanie = "new";
+  try { const v=localStorage.getItem("plots.op.sort"); if(["new","old","groups"].includes(v))sortowanie=v; } catch {}
   /* Szukanie: najpierw tytuł i opis opowieści, potem tytuł, miejsca i treść kroku. */
   const spis = () => indeks ||= new Map(STORIES.map(s => [s.id, { t: fold(s.title + " " + s.sub), k: s.steps.map(q => [fold(q.title), fold([q.k?.n, ...(q.k?.x || []).map(p => p[2]), ...(q.k?.z || []), bezZn(q.k?.t)].join(" "))]) }]));
   function trafienie(s, q) { const w = fold(q).split(/\s+/).filter(Boolean), ma = t => w.every(x => t.includes(x)), d = spis().get(s.id); if (!w.length || ma(d.t)) return { krok: -1 };
@@ -949,22 +969,36 @@ body.no-anim .op-r i u{transition:none}`;
     for (const h of box.querySelectorAll("h2")) h.hidden = jest && !h.nextElementSibling.querySelector(".op-wynik:not([hidden])");
     box.querySelector(".op-ile").textContent = jest ? (n ? `${n} ${pl(n, "opowieść", "opowieści", "opowieści")}` : "Nic takiego nie ma. Spróbuj krótszego słowa albo nazwy miasta.") : ""; }
   const losuj = () => { const pos = postepy(), w = STORIES.filter(s => !s.rec && !pos[s.id]), z = w.length ? w : STORIES.filter(s => !s.rec); open(z[Math.floor(Math.random() * z.length)].id); };
-  function dalej(pos) { const s = STORIES.find(x => x.id === pos._), n = s?.steps.length, p = pos[pos._]; if (!s || !p || p >= n || s.id === NA_GORZE) return "";
-    return `<button type="button" class="op-dalej" data-open-opowiesci="${s.id}" data-krok="${p}" style="--oc:${s.color}"><img src="img/opowiesci/${s.id}.webp?v=1" alt="" width="640" height="400" decoding="async" onerror="this.remove()"><span><small>Czytaj dalej</small><b>${esc(s.title)}</b><em>${esc(s.steps[p].title)}</em></span>${ic("caret-right")}</button>`; }
+  function dalej(pos) { const s = STORIES.find(x => x.id === pos._), n = s?.steps.length, p = pos[pos._]; if (!s || !p || p >= n || (s.id === NA_GORZE && sortowanie==="groups")) return "";
+    return `<button type="button" class="op-dalej" data-open-opowiesci="${s.id}" data-krok="${p}" style="--oc:${s.color}"><img src="img/opowiesci/${s.id}.webp?v=1" alt="" width="640" height="400" decoding="async" onerror="this.remove()"><span><small>Czytaj dalej</small><b>${esc(s.title)}</b><em>${esc(s.steps[p].title)}</em>${dateHtml(s)}</span>${ic("caret-right")}</button>`; }
   const kafel = (s, i, pos) => { const n = s.steps.length, p = Math.min(pos[s.id] || 0, n);
-    return `<button type="button" class="op-k2 op-wynik${i ? "" : " duza"}" data-open-opowiesci="${s.id}" style="--oc:${s.color};--i:${Math.min(i, 7)}"><img src="${s.okl?.[0] ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.okl[0].replace(/ /g, "_"))}?width=640" onerror="this.onerror=null;this.src='img/opowiesci/${s.id}.webp?v=1'` : `img/opowiesci/${s.id}.webp?v=1`}" alt="" width="640" height="400" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"><span>${s.szczeg ? SZCZ : ""}<b>${esc(s.title)}</b><small>${esc(s.sub)}</small><em>${p >= n ? `${ic("check-circle")}Przeczytane` : p ? `${p} z ${n}<u><i style="width:${p / n * 100}%"></i></u>` : `${n} ${pl(n, "krok", "kroki", "kroków")}`}</em>${s.okl ? `<i class="op-fk">${esc(s.okl[1])}</i>` : ""}</span></button>`; };
-  const maly = (attr, icon, t, sub, c) => `<button type="button" class="op-k3${/opowiesci/.test(attr) ? " op-wynik" : ""}" ${attr} style="--oc:${c}"><i>${ic(icon)}</i><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></button>`;
+    return `<button type="button" class="op-k2 op-wynik${i ? "" : " duza"}" data-open-opowiesci="${s.id}" style="--oc:${s.color};--i:${Math.min(i, 7)}"><img src="${s.okl?.[0] ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.okl[0].replace(/ /g, "_"))}?width=640" onerror="this.onerror=null;this.src='img/opowiesci/${s.id}.webp?v=1'` : `img/opowiesci/${s.id}.webp?v=1`}" alt="" width="640" height="400" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"><span>${s.szczeg ? SZCZ : ""}<b>${esc(s.title)}</b><small>${esc(s.sub)}</small>${dateHtml(s)}<em>${p >= n ? `${ic("check-circle")}Przeczytane` : p ? `${p} z ${n}<u><i style="width:${p / n * 100}%"></i></u>` : `${n} ${pl(n, "krok", "kroki", "kroków")}`}</em>${s.okl ? `<i class="op-fk">${esc(s.okl[1])}</i>` : ""}</span></button>`; };
+  const maly = (attr, icon, t, sub, c, st) => `<button type="button" class="op-k3${/opowiesci/.test(attr) ? " op-wynik" : ""}" ${attr} style="--oc:${c}"><i>${ic(icon)}</i><span><b>${esc(t)}</b><small>${esc(sub)}</small>${st ? dateHtml(st) : ""}</span></button>`;
   /* Najważniejsza publikacja: niski baner nad całą zakładką. Rozdziały są dopiero w opowieści, pod nazwą rozdziału. */
   const NA_GORZE = "tychy";
   function baner(pos) { const s = STORIES.find(x => x.id === NA_GORZE); if (!s) return ""; const n = s.steps.length, p = pos[s.id] || 0, d = p > 0 && p < n ? p : 0;
-    return `<section class="op-tyt" style="--oc:${s.color}"><button type="button" class="op-tg op-wynik" data-open-opowiesci="${s.id}"${d ? ` data-krok="${d}"` : ""}><img src="${commons(s.okl[0], 1280)}" onerror="this.onerror=null;this.src='img/opowiesci/${s.id}.webp?v=1'" alt="" width="1280" height="800" decoding="async" fetchpriority="high"><span><u>Najlepsza opowieść</u><b>${esc(s.title)}</b><small>${esc(s.sub)}</small><em>${d ? "Czytaj dalej" : "Czytaj"}${ic("caret-right")}</em><i class="op-fk">${esc(s.okl[1])}</i></span></button></section>`; }
+    return `<section class="op-tyt" style="--oc:${s.color}"><button type="button" class="op-tg op-wynik" data-open-opowiesci="${s.id}"${d ? ` data-krok="${d}"` : ""}><img src="${commons(s.okl[0], 1280)}" onerror="this.onerror=null;this.src='img/opowiesci/${s.id}.webp?v=1'" alt="" width="1280" height="800" decoding="async" fetchpriority="high"><span><u>Najlepsza opowieść</u><b>${esc(s.title)}</b><small>${esc(s.sub)}</small>${dateHtml(s)}<em>${d ? "Czytaj dalej" : "Czytaj"}${ic("caret-right")}</em><i class="op-fk">${esc(s.okl[1])}</i></span></button></section>`; }
   function menuHtml() { const pos = postepy(), ops = STORIES.filter(s => !s.rec); let i = 0;
-    return `<h1 tabindex="-1">Opowieści</h1><p>${ops.length} krótkich historii o Polsce opowiedzianych mapami.</p>${baner(pos)}
-      <div class="op-gora"><label class="op-sz">${ic("magnifying-glass")}<input type="search" placeholder="Miasto lub temat" aria-label="Szukaj w opowieściach" autocomplete="off" enterkeyhint="search"></label><button type="button" class="op-los">${ic("sparkle")}Wylosuj</button></div><p class="op-ile" role="status"></p>${dalej(pos)}
-      <nav class="op-dz" aria-label="Działy opowieści">${GRUPY.map(([g, t]) => `<button type="button" data-op-dz="${g}">${t} <small>${ops.filter(s => grupa(s) === g && s.id !== NA_GORZE).length}</small></button>`).join("")}</nav>
-      ${GRUPY.map(([g, t, d]) => `<h2 id="op-dz-${g}">${t}<small>${d}</small></h2><div class="op-g">${ops.filter(s => grupa(s) === g && s.id !== NA_GORZE).map(s => kafel(s, i++, pos)).join("")}</div>`).join("")}
-      <h2>Rekordy Polski<small>pokazane na mapie, krok po kroku</small></h2><div class="op-g3">${STORIES.filter(s => s.rec).map(s => maly(`data-open-opowiesci="${s.id}"`, s.icon, s.title, s.sub, s.color)).join("")}</div>
+    const groups=sortowanie==="groups", sorted=sortByDate(ops,sortowanie), records=sortByDate(STORIES.filter(s=>s.rec),sortowanie);
+    return `<h1 tabindex="-1">Opowieści</h1><p>${ops.length} krótkich historii o Polsce opowiedzianych mapami.</p>${groups ? baner(pos) : ""}
+      <div class="op-gora"><label class="op-sz">${ic("magnifying-glass")}<input type="search" placeholder="Miasto lub temat" aria-label="Szukaj w opowieściach" autocomplete="off" enterkeyhint="search"></label><button type="button" class="op-los">${ic("sparkle")}Wylosuj</button></div><label class="op-sort">Sortuj <select aria-label="Sortowanie opowieści"><option value="new"${sortowanie==="new"?" selected":""}>Ostatnio aktualizowane</option><option value="old"${sortowanie==="old"?" selected":""}>Najstarsze aktualizacje</option><option value="groups"${groups?" selected":""}>Według tematów</option></select></label><p class="op-ile" role="status"></p>${dalej(pos)}
+      ${groups ? `<nav class="op-dz" aria-label="Działy opowieści">${GRUPY.map(([g, t]) => `<button type="button" data-op-dz="${g}">${t} <small>${ops.filter(s => grupa(s) === g && s.id !== NA_GORZE).length}</small></button>`).join("")}</nav>
+      ${GRUPY.map(([g, t, d]) => `<h2 id="op-dz-${g}">${t}<small>${d}</small></h2><div class="op-g">${ops.filter(s => grupa(s) === g && s.id !== NA_GORZE).map(s => kafel(s, i++, pos)).join("")}</div>`).join("")}` : `<h2>${sortowanie==="old"?"Najstarsze aktualizacje":"Ostatnio aktualizowane"}</h2><div class="op-g">${sorted.map(s=>kafel(s,i++,pos)).join("")}</div>`}
+      <h2>Rekordy Polski<small>pokazane na mapie, krok po kroku</small></h2><div class="op-g3">${records.map(s => maly(`data-open-opowiesci="${s.id}"`, s.icon, s.title, s.sub, s.color,s)).join("")}</div>
       <h2>Listy i rankingi</h2><div class="op-g3">${[["pl", "list-bullets", "Wszystkie rekordy", "#495057", "budynki, ulice, granice, odludzia, przyroda"], ["n", "map-pin", "Skąd te nazwy", "#a61e4d", "znaczenie nazw miejscowości"], ["g", "sparkle", "Twoja gmina", "#087cfc", "rekordy wybranej gminy"]].map(([k, ik, t, c, d]) => maly(`data-rek-list="${k}"`, ik, t, d, c)).join("")}</div><aside data-atlas-slot="story-gallery" hidden></aside>`; }
+  function renderMenu() {
+    box.innerHTML=menuHtml();
+    const pole=box.querySelector(".op-sz input"); pole.value=szuk;
+    pole.addEventListener("input",()=>szukaj(pole.value));
+    pole.addEventListener("keydown",e=>{if(e.key==="Enter")pole.blur();});
+    box.querySelector(".op-los").addEventListener("click",losuj);
+    box.querySelector(".op-sort select").addEventListener("change",e=>{
+      sortowanie=e.target.value;
+      try{localStorage.setItem("plots.op.sort",sortowanie);}catch{}
+      renderMenu(); box.querySelector(".op-sort select").focus({preventScroll:true});
+    });
+    if(szuk)szukaj(szuk);else box.classList.remove("op-szuka");
+  }
   const schowajMenu = () => { if (!box || box.hidden) return; zwin = box.scrollTop; box.hidden = true; document.body.classList.remove("op-menu-on"); };
   const adres = () => { if (story && ui) { try { const u = new URL(location.href); u.searchParams.set("opowiesc", story.id); u.searchParams.set("krok", idx + 1); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ } return; }
     if (!box || box.hidden) { // po wyjściu na mapę cofnięta historia nie może zostawić w adresie galerii
@@ -977,7 +1011,7 @@ body.no-anim .op-r i u{transition:none}`;
     window.Prezentacja?.isOpen?.() && window.Prezentacja.close(true); window.Struktura?.isOpen?.() && window.Struktura.close(true);
     window.StatsMap?.isOpen?.() && window.StatsMap.close(); window.DistanceModule?.isOpen?.() && window.DistanceModule.close(); app.closeLayers?.();
     if (!box) { box = document.createElement("section"); box.className = "op-menu"; box.hidden = true; box.setAttribute("aria-label", "Opowieści"); document.body.append(box); }
-    if (box.hidden) { box.innerHTML = menuHtml(); const pole = box.querySelector(".op-sz input"); pole.value = szuk; pole.addEventListener("input", () => szukaj(pole.value)); pole.addEventListener("keydown", e => { if (e.key === "Enter") pole.blur(); }); box.querySelector(".op-los").addEventListener("click", losuj); if (szuk) szukaj(szuk); box.hidden = false; box.scrollTop = zwin; document.body.classList.add("op-menu-on"); box.querySelector("h1").focus({ preventScroll: true }); }
+    if (box.hidden) { renderMenu(); box.hidden = false; box.scrollTop = zwin; document.body.classList.add("op-menu-on"); box.querySelector("h1").focus({ preventScroll: true }); }
     window.PlotsState?.set({ tryb: "opowiesci" }, "opowiesci");
     window.UIHistory?.open("opmenu", () => leave(true));
     adres();
@@ -992,7 +1026,7 @@ body.no-anim .op-r i u{transition:none}`;
     window.PlotsState?.set({ tryb: "mapa" }, "opowiesci");
     try { const u = new URL(location.href); u.searchParams.delete("tryb"); history.replaceState(history.state, "", u); } catch { /* bez zmiany adresu */ }
   }
-  window.Opowiesci = { open, menu, leave, close, isOpen: () => document.body.classList.contains("op-open"), stories: () => STORIES.map(s => s.id), catalog: () => STORIES.map(s => {const entry=spis().get(s.id);return {id:s.id,title:s.title,sub:s.sub,steps:s.steps.map((q,i)=>({title:q.title,search:entry?.k[i]?.[1]||"",x:q.k?.x||null}))};}), go: i => go(i), krok: (id, i) => STORIES.find(s => s.id === id)?.steps[i], state: () => ({ story: story?.id, idx }) };
+  window.Opowiesci = { open, menu, leave, close, isOpen: () => document.body.classList.contains("op-open"), stories: () => STORIES.map(s => s.id), catalog: () => STORIES.map(s => {const entry=spis().get(s.id);return {id:s.id,title:s.title,sub:s.sub,updated:storyDate(s)||null,steps:s.steps.map((q,i)=>({title:q.title,search:entry?.k[i]?.[1]||"",x:q.k?.x||null}))};}), go: i => go(i), krok: (id, i) => STORIES.find(s => s.id === id)?.steps[i], state: () => ({ story: story?.id, idx }) };
   document.addEventListener("click", e => { const k = e.target.closest("[data-op-krok]"), s = e.target.closest(".op-spb"); if (k && story) { go(+k.dataset.opKrok); return; }
     if (s) { const n = s.closest(".op-sc").querySelector(".op-roz"), ma = n.hidden; n.hidden = !ma; s.setAttribute("aria-expanded", ma); if (ma) n.scrollIntoView({ block: "nearest", behavior: document.body.classList.contains("no-anim") ? "auto" : "smooth" }); } });
   document.addEventListener("click", e => { const d = e.target.closest("[data-op-dz]"); if (d) document.getElementById("op-dz-" + d.dataset.opDz)?.scrollIntoView({ behavior: document.body.classList.contains("no-anim") ? "auto" : "smooth" }); });

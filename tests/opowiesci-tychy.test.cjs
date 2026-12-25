@@ -1,10 +1,10 @@
-/* Tychy od A do Z: największa opowieść, zawsze na samej górze zakładki. */
+/* Tychy od A do Z: wyróżniona opowieść w widoku tematycznym. */
 const test = require("node:test"), assert = require("node:assert"), fs = require("fs"), path = require("path"), vm = require("vm");
 const docs = path.join(__dirname, "..", "docs"), czytaj = f => fs.readFileSync(path.join(docs, f), "utf8"), jest = f => fs.existsSync(path.join(docs, f)), src = czytaj("opowiesci-tychy.js"), O = czytaj("opowiesci.js");
 const w = {}; vm.runInNewContext(src, { window: w });
 const [S] = w.OPOWIESCI_TYCHY({ esc: String }, { seria: () => (title, k) => ({ title, k }), W: "wiki" }), FOTO = JSON.parse(czytaj("data/opowiesci/kolejne.json")).foto, GAL = JSON.parse(czytaj("data/opowiesci/gal/tychy.json"));
-test("Tychy stoją na samej górze, przed działami i „Czytaj dalej”", () => {
-  assert.match(O, /const NA_GORZE = "tychy"/); assert.match(O, /const KOLEJ = \["tychy"/); assert.match(O, /mapami\.<\/p>\$\{baner\(pos\)\}/); const B = O.slice(O.indexOf("function baner(pos)"), O.indexOf("</section>`; }")); assert.doesNotMatch(B, /op-roz|krok(i|ów)|Czytaj dalej,/, "baner bez rozdziałów i liczenia kroków"); assert.match(czytaj("side-modules.js"), /opowiesci-tychy\.js/);
+test("Tychy wyróżnione przed działami tylko przy sortowaniu tematycznym", () => {
+  assert.match(O, /const NA_GORZE = "tychy"/); assert.match(O, /const KOLEJ = \["tychy"/); assert.match(O, /mapami\.<\/p>\$\{groups \? baner\(pos\) : ""\}/); const B = O.slice(O.indexOf("function baner(pos)"), O.indexOf("</section>`; }")); assert.doesNotMatch(B, /op-roz|krok(i|ów)|Czytaj dalej,/, "baner bez rozdziałów i liczenia kroków"); assert.match(czytaj("side-modules.js"), /opowiesci-tychy\.js/);
   assert.equal(S.id, "tychy"); assert.ok(S.title.length <= 23); assert.ok(jest("img/opowiesci/tychy.webp")); assert.ok(!/"tychy"/.test(czytaj("opowiesci-szoste.js")));
 });
 test("kroki: rozdziały po kolei, krótkie teksty, punkty w Polsce, zdjęcia z autorem", () => {
