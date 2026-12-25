@@ -1,7 +1,7 @@
 // Warstwy z miejscami: dane pasują do kolorów, a opowieści z serii piątej wołają miejsca, które są w warstwach.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const D=path.join(__dirname,'../docs'),czytaj=f=>fs.readFileSync(path.join(D,f),'utf8');
-const w={};vm.runInNewContext(czytaj('warstwy-miejsca.js'),{window:w});const K=w.MIEJSCA.K,ids=Object.keys(K).filter(i=>i!=='rolnictwo'&&i!=='kapliczki'&&i!=='przejazdy');
+const w={};vm.runInNewContext(czytaj('warstwy-miejsca.js'),{window:w});const K=w.MIEJSCA.K,ids=Object.keys(K).filter(i=>i!=='rolnictwo'&&i!=='kapliczki'&&!['przejazdy','kominy','zaklady','brody'].includes(i));
 const dane=Object.fromEntries(ids.map(i=>[i,JSON.parse(czytaj(`data/miejsca/${i}.geojson`)).features]));
 test('każdy punkt leży w Polsce albo tuż przy granicy, ma nazwę i znany rodzaj',()=>{
   for(const i of ids){assert.ok(dane[i].length>20,i);for(const f of dane[i]){const p=f.properties,c=f.geometry.coordinates;assert.ok(p.n,i);if(p.k==="z")continue;assert.ok(K[i][p.k],`${i} ${p.n} ${p.k}`);for(const [x,y] of f.geometry.type==="Point"?[c]:c.flat())assert.ok(x>14&&x<24.4&&y>48.9&&y<55,`${i} ${p.n} ${x} ${y}`);if(p.it)assert.ok(p.il,`${i} ${p.n} bez licencji`);}}
@@ -24,6 +24,17 @@ test('przejazdy: zwarta tablica, kąt poniżej 60 stopni, znany rodzaj torów',(
   const d=JSON.parse(czytaj('data/miejsca/przejazdy.json'));assert.ok(d.p.length>3500&&d.linie<d.razem);
   for(const [x,y,kat,t] of d.p){assert.ok(x>14&&x<24.4&&y>48.9&&y<55,`${x} ${y}`);assert.ok(kat>=0&&kat<=60,kat);assert.ok("gwb".includes(t),t);}
   assert.equal(d.p.filter(q=>q[3]==='g').length,2312); // tę liczbę podaje opowieść „Pod ostrym kątem”
+});
+test('kominy, zakłady, promy i brody: zwarte tablice w granicach Polski',()=>{
+  const wPl=(x,y)=>assert.ok(x>14&&x<24.4&&y>48.9&&y<55,`${x} ${y}`);
+  const {n,p}=JSON.parse(czytaj('data/miejsca/kominy.json'));assert.ok(p.length>16000);
+  for(const [x,y,r,h,i] of p){wPl(x,y);assert.ok([0,1,2,3].includes(r));assert.ok(h>=0&&h<=360,h);assert.ok(i===-1||n[i],i);}
+  assert.equal(Math.max(...p.filter(q=>q[2]===0).map(q=>q[3])),306); // Jaworzno
+  const z=JSON.parse(czytaj('data/miejsca/zaklady.json'));assert.ok(z.length>4000);
+  for(const [x,y,k,a,nz,,,O] of z){wPl(x,y);assert.ok(K.zaklady[k],k);assert.ok(a>=5&&nz);for(const r of O){assert.ok(r.length>=6&&r.length%2===0);wPl(r[0]/1e5,r[1]/1e5);}}
+  const b=JSON.parse(czytaj('data/miejsca/brody.json'));for(const q of b){wPl(q[0],q[1]);assert.ok(q[2]>=0&&q[2]<=2);}
+  assert.equal(b.filter(q=>q[2]===0).length,2801); // liczba z opisu warstwy
+  for(const t of [n.join(' '),z.map(q=>q[4]).join(' ')])assert.doesNotMatch(t,/@|\+48/);
 });
 test('warstwy są w panelu i w pamięci podręcznej',()=>{
   const r=czytaj('layer-regroup.js');for(const i of Object.keys(K))assert.ok(r.includes(`"x-${i}"`),i);
