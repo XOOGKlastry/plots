@@ -587,6 +587,7 @@ window.OPOWIESCI_SYM = function (ctx) {
           f.push(L([m(z, z.tor, d1), m(z, z.tor + 180, d1)], { c: "#1c1c1e", w: 8, o: .55 * e }), L([m(z, z.tor, d1), m(z, z.tor + 180, d1)], { c: "#fff", w: 4, o: e }), L([m(z, z.tor + z.dr, d1 * e), m(z, z.tor + z.dr + 180, d1 * e)], { c: "#1c1c1e", w: 8, o: .55 }), L([m(z, z.tor + z.dr, d1 * e), m(z, z.tor + z.dr + 180, d1 * e)], { c: c(z.k), w: 4.5, o: 1 }), L(luk, { c: c(z.k), w: 6, o: 1 }), P(m(z, z.tor + z.dr / 2, z.k < 30 ? 40 : 30), { c: "#1c1c1e", r: 0, s: 0, o: 0, l: `${Math.round(z.k)}°`, lo: e })); }
         rys(f);
         if (i === byl) return; byl = i; if (!za) return; const w = innerWidth <= 760, dol = w ? Math.max(0, innerHeight - (host.closest?.(".op-card")?.getBoundingClientRect().top || innerHeight)) : 0, lewo = w ? 0 : host.closest?.(".op-card")?.getBoundingClientRect().right || 0; sledzi = true;
+        window.Opowiesci?.wycinek?.([z.x, z.y]); // pod żywe zdjęcie podkłada nasz wycinek tego przejazdu
         const cel = { center: [z.x, z.y], zoom: s.zoom || (w ? 17 : 17.4), pitch: 0, bearing: 0, padding: { top: w ? 40 : 90, bottom: dol, left: lewo, right: 0 } }; if (bezRuchu() || !map.flyTo) map.jumpTo(cel); else map.flyTo({ ...cel, duration: 1500, essential: true });
       }, t => { const z = Z[plan.stan(t).i]; return `<span><b>${esc(z.n)}, ${Math.round(z.k)}°.</b> ${esc(z.o)}</span>`; });
     },

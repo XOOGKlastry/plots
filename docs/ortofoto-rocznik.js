@@ -69,7 +69,11 @@
       canvas.width = canvas.height = SIZE;
       const ctx = canvas.getContext("2d",{willReadFrequently:true});
       ctx.drawImage(bitmap,0,0);
-      return ctx.getImageData(0,0,SIZE,SIZE).data;
+      const data = ctx.getImageData(0,0,SIZE,SIZE).data;
+      // Przy awarii usługa oddaje HTTP 200 i czysto biały obraz: to brak zdjęcia, nie zdjęcie.
+      let white = true; for (let k=0; k<data.length && white; k+=68) white = data[k+3]>=250 && data[k]>=253 && data[k+1]>=253 && data[k+2]>=253;
+      if (white) throw new Error("GUGiK returned a blank image");
+      return data;
     } finally { bitmap.close(); }
   }
   function patch(data,t) {
