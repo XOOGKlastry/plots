@@ -80,7 +80,7 @@
  const badge=document.createElement("img");badge.className="mk-dock-badge";badge.src=IMG;badge.alt="";badge.hidden=true;$("#layersFab").append(badge);
  function setDocked(v){docked=v;try{localStorage.setItem("mp.kamerdyner",v?"dock":"show");}catch{}sync();}
  const compact=()=>matchMedia("(max-width:767px)").matches;
- const excluded=()=>/\b(op-open|op-menu-on|dash-open|stats-open|distance-mode|pz-open|struct-open|herby-on|nazwy-on|biogaz-on|urz-open|transit-module)\b/.test(document.body.className);
+ const excluded=()=>/\b(op-open|op-menu-on|dash-open|stats-open|distance-mode|pz-open|struct-open|herby-on|nazwy-on|biogaz-on|energia-on|urz-open|transit-module)\b/.test(document.body.className);
  function sync(){
    const hidden=docked||excluded()||document.body.classList.contains("layers-open")||!!$("dialog[open]");
    el.hidden=hidden;badge.hidden=!docked||dockFlight;

@@ -24,5 +24,5 @@ test('każdy widok ma obraz i kulkę z oczami, a każdy skrót na start miniatur
  for(const id of ID){assert.ok(fs.statSync('docs/img/widok/'+id+'.webp').size<90000,id);assert.ok((read('img/widok/k-'+id+'.svg').match(/<ellipse/g)||[]).length>=4,'oczy '+id);}
  const skroty=js.split('\n').filter(l=>l.trim().startsWith('skroty:'));assert.equal(skroty.length,4);let n=0;
  for(const l of skroty)for(const m of l.matchAll(/, "([a-z]+)"\]/g)){n++;assert.ok(fs.statSync('docs/img/widok/t-'+m[1]+'.webp').size<16000,m[1]);}
- assert.equal(n,22);
+ assert.equal(n,23);
 });

@@ -29,7 +29,7 @@
   // dopóki użytkownik nie otworzy galerii, obiektu, warstwy z opowieścią albo profilu gminy.
   const stories=[
     ["opowiesci-nowe.js?v=10", "OPOWIESCI_NOWE"],
-    ["opowiesci-kolejne.js?v=8", "OPOWIESCI_KOLEJNE"],
+    ["opowiesci-kolejne.js?v=9", "OPOWIESCI_KOLEJNE"],
     ["opowiesci-trzecie.js?v=5", "OPOWIESCI_TRZECIE"],
     ["opowiesci-czwarte.js?v=10", "OPOWIESCI_CZWARTE"],
     ["opowiesci-piate.js?v=5", "OPOWIESCI_PIATE"],
@@ -62,14 +62,14 @@
     ["opowiesci-symulacje.js?v=26", "OPOWIESCI_SYM"],
     ["opowiesci-punkty.js?v=10", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=2", "OPOWIESCI_PODKLADY"],
-    ["opowiesci-daty.js?v=14", "OPOWIESCI_DATY"],
+    ["opowiesci-daty.js?v=15", "OPOWIESCI_DATY"],
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
   ];
   let storiesPending=null;
   function loadStories(){
     if(window.Opowiesci)return Promise.resolve(window.Opowiesci);
     if(!storiesPending)storiesPending=Promise.all(stories.map(([src,name])=>load(src,name)))
-      .then(()=>load("opowiesci.js?v=77","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
+      .then(()=>load("opowiesci.js?v=78","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
     return storiesPending;
   }
   window.AtlasLoadStories=loadStories;
@@ -100,6 +100,18 @@
     setTimeout(()=>biogaz({pt:v.length>1&&v.every(Number.isFinite)?v.slice(0,2):null,r:v[2],wroc:s?.story?s:null}),s?80:0);
   });
   if(q.has("biogaz")){const v=q.get("biogaz").split(",").map(Number),start=()=>biogaz({pt:v.length>1&&v.every(Number.isFinite)?v.slice(0,2):null,r:v[2]});
+    if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
+  // Planer energii gminy: przycisk [data-energia-plan="kod gminy"] albo adres ?energia=kod.kod,zużycie,słońce,wiatraki,biogaz,magazyn.
+  const energia=o=>load("energia-plan.js?v=1","EnergiaPlan").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie."));
+  window.AtlasEnergia=energia;
+  document.addEventListener("click",e=>{
+    const b=e.target.closest?.("[data-energia-plan]");if(!b)return;
+    const s=window.Opowiesci?.isOpen?.()?window.Opowiesci.state?.():null,adres=b.dataset.energiaPlan||"";
+    if(s)window.Opowiesci.leave?.();
+    const d=b.closest("dialog");if(d?.open)d.close();
+    setTimeout(()=>energia({adres,wroc:s?.story?s:null}),s?80:d?.open===false?250:0);
+  });
+  if(q.has("energia")){const start=()=>energia({adres:q.get("energia")});
     if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   const BUSY = /\b(stats-open|distance-mode|transit-module|layers-open)\b/;
   function sync() {

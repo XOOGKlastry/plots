@@ -89,7 +89,7 @@ window.OPOWIESCI_DATY = {
   "pomniki": {"updated":"2026-12-23T10:28:03+01:00","fingerprint":"203f046ad1cb321d8dcfe661c0a25f037e48d379421aa62258693ebfcdf284e6"},
   "posynagogach": {"updated":"2026-12-23T15:53:43+01:00","fingerprint":"13b874ae5ac91eec24f87b8a877ad22ef0d36a7d9f97558afda3d13a835acdcc"},
   "praca": {"updated":"2026-12-22T11:49:19+01:00","fingerprint":"42ddb2d5f45030497e226e78ee122b84a91e7384fd769386d77cee55f42c7a84"},
-  "prad": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"8729bb940d7c861d1e455a7bd062b984e259f764f09e714f1a8ac1cd6010d25b"},
+  "prad": {"updated":"2026-12-25T21:05:31.909Z","fingerprint":"bdbfe6e8d1ce97e895a3d8548820e87bd79eadfe4f4308b7a4e26d76da22810b"},
   "prawo": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"a29f4f84b3bc0e882d1df408ff0bba625a48a967a94eb01a04b14431462b7352"},
   "przejazdy": {"updated":"2026-12-25T13:36:22.571Z","fingerprint":"b64424baf5d65b791d240cbab11aef1b30409ec266e6fea4ebfc75052992b73b"},
   "przejscia": {"updated":"2026-12-21T22:27:09+01:00","fingerprint":"8c83286a029b3a9a3f439cafb646108f4936e153e9d07f10666a5a3e57ded881"},

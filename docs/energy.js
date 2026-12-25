@@ -93,7 +93,7 @@
   const panel = document.getElementById("energyLayers");
   if (!panel) return;
   panel.innerHTML = `<h3>Energetyka</h3>` + LAYERS.map(L => `<div class="layer-entry" data-keywords="${esc(L.kw)}"><label class="sw"><input type="checkbox" id="en-${L.id}"/><span></span><div>${esc(L.label)}<small>${esc(L.desc)}</small></div></label><div class="terr-legend-box" id="en-leg-${L.id}" hidden></div></div>`).join("") +
-    `<p class="source-note"><a href="oze.html">Arkusz: gdzie budować OZE</a> (ranking gmin pod wiatr, fotowoltaikę, biogazownie i spółdzielnie energetyczne)</p><p class="source-note muted">Źródła: Prezes URE, GDOŚ i RDOŚ, KOWR, GUGiK (BDOT10k), Rejestr Urbanistyczny, OpenStreetMap, bazamocy.pl.</p>`;
+    `<button type="button" class="bg-otworz" data-energia-plan>Otwórz planer energii gminy</button><p class="source-note"><a href="oze.html">Arkusz: gdzie budować OZE</a> (ranking gmin pod wiatr, fotowoltaikę, biogazownie i spółdzielnie energetyczne)</p><p class="source-note muted">Źródła: Prezes URE, GDOŚ i RDOŚ, KOWR, GUGiK (BDOT10k), Rejestr Urbanistyczny, OpenStreetMap, bazamocy.pl.</p>`;
 
   const firstSymbol = () => map.getStyle().layers.find(l => l.type === "symbol")?.id;
   function ensureSource() {

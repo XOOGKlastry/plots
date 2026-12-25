@@ -89,7 +89,7 @@
       const facts = [...T.facts(f), ...common(f)];
       return main + `<tr class="det"><td colspan="${5 + T.cols.length}"><div class="det-grid">${keys.map((c, i) => `<div><span>${esc(C[c][0])} <span class="muted small">${esc(C[c][1])}</span></span><b>${g.s[tab][i]}</b></div>`).join("")}</div>
         <div class="det-grid" style="margin-top:8px">${facts.map(([a, b]) => `<div><span class="muted">${esc(a)}</span><b>${b}</b></div>`).join("")}</div>
-        <p class="small"><a href="./?gmina=${g.k}">Otwórz gminę na mapie</a> · ${fmt(g.lud)} mieszkańców</p></td></tr>`;
+        <p class="small"><a href="./?energia=${g.k}">Zaplanuj energię tej gminy</a> · <a href="./?gmina=${g.k}">Otwórz gminę na mapie</a> · ${fmt(g.lud)} mieszkańców</p></td></tr>`;
     }).join("");
   }
   /* ---------- Miejsca inwestycji (data/oze-miejsca/*.json, nowe/oze_miejsca.py) ---------- */

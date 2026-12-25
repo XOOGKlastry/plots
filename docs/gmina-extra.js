@@ -460,7 +460,7 @@
     if (d.gpz_n) chip(d.gpz_n, pl(d.gpz_n, "stacja GPZ", "stacje GPZ", "stacji GPZ"));
     if (d.mag) chip(d.mag.length, pl(d.mag.length, "magazyn energii", "magazyny energii", "magazynów energii"));
     if (d.lad) chip(d.lad, pl(d.lad, "stacja ładowania", "stacje ładowania", "stacji ładowania"));
-    const parts = [];
+    const parts = [`<button type="button" class="bg-otworz" data-energia-plan="${g.k}">Zaplanuj energię tej gminy</button>`];
     if (d.ocena) {
       const L = [["wiatr", "Elektrownie wiatrowe"], ["pv", "Farmy fotowoltaiczne"], ["biogaz", "Biogazownie"], ["spoldzielnia", "Spółdzielnia energetyczna"]];
       const col = v => v >= 70 ? "#2e7d32" : v >= 45 ? "#b26a00" : "#c62828";
