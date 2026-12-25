@@ -17,6 +17,7 @@ window.MPWstep = (() => {
     { id:"opowiesci", k:"Opowieści", t:"Jak zmieniała się Polska", p:"Stare mapy, zdjęcia i animacje. Zobacz, jak powstawały miasta i zmieniały się granice.", a:"Opowieść o budowie Tychów na mapie z 1953 roku", z:"stara mapa: Archiwum Map Zachodniej Polski; zdjęcia: H. Adamczewska-Wejchert, K. Wejchert, Jak powstawało miasto, Tychy 1995", action:"opowiesci", cta:"Czytaj opowieści" },
     { id:"asystent", k:"Asystent", t:"Zapytaj zwykłym zdaniem", p:"„Ile osób mieszka w Tychach?” Asystent znajdzie dane, źródło i wykres.", a:"Asystent odpowiada, że w Tychach mieszka 120 081 osób", action:"kamerdyner", pyt:"Ile osób mieszka w Tychach?", cta:"Zapytaj o to" }
   ];
+  const WIDOKI = [["odkrywca","castle-turret","Odkrywca"],["energia","lightning","Analityk energii"],["wskazniki","chart-bar","Analiza wskaźników"],["dzialka","house-line","Działka i okolica"]];
   const GRY = [["gdzie","Gdzie to jest?"],["herb","Jaki to herb?"],["tablice","Tablice"],["wiecej","Więcej czy mniej?"]];
   // Reguły zgodne z KartyModel z gry Polski Atlas: The Game, edycja 2026.
   // Wagi są względnym znaczeniem ocen statystycznych, nie liczbą punktów za działanie.
@@ -112,6 +113,7 @@ window.MPWstep = (() => {
     warstwy:async()=>{const w=await doMapy();w?.PLOTS?.openLayers?.();},
     czteryfun:async()=>{const w=await doMapy();w?.HerbyMapa?.warstwa();},
     kamerdyner:async e=>{const q=e?.dataset?.pytanie||null,w=await doMapy();if(!w)return;for(let i=0;i<50&&!(w.AsystentMapy||w.Kamerdyner);i++)await new Promise(r=>setTimeout(r,100));(w.AsystentMapy||w.Kamerdyner)?.show(q);},
+    widok:async e=>{const k=e.dataset.widok;zamknij();const w=await gotowa();for(let i=0;i<50&&!w?.Widok;i++)await new Promise(r=>setTimeout(r,100));w?.Widok?.ustaw(k);},
     kropka:async()=>{const k=wybr?.[3];if(!k)return;const w=await doMapy();if(w){await w.PLOTS_GMINY.select(k,true);w.PLOTS_GMINY.openDetails();}}
   };
   const zrzut = (k,tel) => k.id==="asystent"
@@ -171,7 +173,8 @@ window.MPWstep = (() => {
     box.innerHTML=`<header class="w-top"><img class="w-logo" src="mapapolski/logo.svg?v=2" alt="polskiatlas.pl" width="320" height="48"><button type="button" class="pom" data-koniec>Pomiń</button></header>
     <main><section class="w-hero"><div class="w-hero-copy"><h1>Cała Polska na jednej mapie</h1><p class="w-lead">Działki, statystyki gmin i mapy historyczne. Bezpłatnie, bez konta.</p>
       <label class="w-szukaj">${ic("magnifying-glass")}<input class="w-pole" type="search" placeholder="Wpisz swoją gminę" aria-label="Wpisz nazwę gminy" autocomplete="off" spellcheck="false"></label><div class="w-lista" hidden></div>
-      <div class="w-actions"><button type="button" class="w-btn w-open-place" data-idz="kropka" hidden>Otwórz gminę</button><button type="button" class="w-btn" data-koniec>Otwórz mapę</button><button type="button" class="w-link" data-scroll="w-mapa">Poznaj funkcje ${ic("arrow-down")}</button></div><p class="w-selected" role="status"></p></div>
+      <div class="w-actions"><button type="button" class="w-btn w-open-place" data-idz="kropka" hidden>Otwórz gminę</button><button type="button" class="w-btn" data-koniec>Otwórz mapę</button><button type="button" class="w-link" data-scroll="w-mapa">Poznaj funkcje ${ic("arrow-down")}</button></div><p class="w-selected" role="status"></p>
+      <div class="w-widoki"><h2>Albo zacznij od tego, co Cię interesuje</h2><div>${WIDOKI.map(([k,i,n])=>`<button type="button" data-idz="widok" data-widok="${k}">${ic(i)}${n}</button>`).join("")}</div></div></div>
       <canvas role="img" aria-label="Mapa Polski z kropek, każda kropka to jedna gmina. To samo zrobisz, wpisując nazwę gminy w polu wyszukiwania."></canvas></section>
     <div class="w-uklad"><div class="w-chapters">${KROKI.map(chapter).join("")}</div><div class="w-scena" aria-hidden="true"><div>${KROKI.map(k=>zrzut(k)).join("")}</div><p class="w-zrodlo"></p></div></div>
     <section class="w-gra"><div><h2>Polski Atlas: The Game</h2><p>Sprawdź, ile wiesz o Polsce. Miasta, herby, rzeki i tablice rejestracyjne.</p><a class="w-btn" href="https://xoogklastry.github.io/Miasta-pl/" data-przejscie="#7DB36B">Zagraj</a></div><ul>${GRY.map(g=>`<li><img src="mapapolski/wstep/gra-${g[0]}.webp?v=1" loading="lazy" decoding="async" alt="Pytanie z gry: ${g[1]}" width="480" height="886"></li>`).join("")}</ul></section>

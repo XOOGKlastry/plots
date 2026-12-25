@@ -1,8 +1,9 @@
 (function () {
   "use strict";
   const app = window.PLOTS, map = app.map, esc = app.esc;
+  // Rysunki MPZP serwer GUGiK oddaje dopiero od skali około 1:4 500 (dalej puste obrazki), stąd mniejszy kafel: widać je od powiększenia 14,5.
   const services = [
-    { id: "mpzp", label: "MPZP", description: "Rysunki planów i strefy", url: "https://mapy.geoportal.gov.pl/wss/ext/KrajowaIntegracjaMiejscowychPlanowZagospodarowaniaPrzestrzennego", layers: "raster,wektor-str", query: "raster,wektor-str", date: "Usługi gmin / GUGiK" },
+    { id: "mpzp", label: "MPZP", description: "Rysunki planów i strefy", url: "https://mapy.geoportal.gov.pl/wss/ext/KrajowaIntegracjaMiejscowychPlanowZagospodarowaniaPrzestrzennego", layers: "raster,wektor-str", query: "raster,wektor-str", date: "Usługi gmin / GUGiK", minz: 14.5, kafel: 256 },
     { id: "pog", label: "Plany ogólne · uchwalone", description: "Strefy planistyczne", url: "https://mapy.geoportal.gov.pl/wss/ext/PlanyOgolneGmin", layers: "strefaPlanistyczna,aktPlanowaniaprzestrzennego", query: "strefaPlanistyczna,aktPlanowaniaprzestrzennego", date: "GUGiK · uchwalone POG" },
     { id: "pog-draft", label: "Plany ogólne · projekty", description: "Projekty, nie plany uchwalone", url: "https://mapy.geoportal.gov.pl/wss/ext/ProjektowanePlanyOgolneGmin", layers: "strefaPlanistyczna,obszarUzupelnieniaZabudowy", query: "strefaPlanistyczna,obszarUzupelnieniaZabudowy", date: "GUGiK · projektowane POG" }
   ];
@@ -16,11 +17,11 @@
     for (const s of services) {
       const id = "plan-source-" + s.id;
       app.registerOverlaySource(id);
-      map.addSource(id, { type: "raster", tiles: [s.url+"?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS="+s.layers+"&STYLES=&CRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=512&HEIGHT=512&FORMAT=image/png&TRANSPARENT=TRUE"], tileSize: 512, maxzoom: 20, attribution: "© GUGiK · " + s.label });
+      map.addSource(id, { type: "raster", tiles: [s.url+"?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS="+s.layers+"&STYLES=&CRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=512&HEIGHT=512&FORMAT=image/png&TRANSPARENT=TRUE"], tileSize: s.kafel || 512, maxzoom: 20, attribution: "© GUGiK · " + s.label });
       const checkbox = document.getElementById("plan-" + s.id);
       checkbox.checked = app.store.get("planning." + s.id, false);
-      map.addLayer({ id, type:"raster", source:id, minzoom: 9, layout:{visibility:checkbox.checked?"visible":"none"}, paint:{"raster-opacity":.72,"raster-fade-duration":100} });
-      checkbox.onchange=()=>{map.setLayoutProperty(id,"visibility",checkbox.checked?"visible":"none");app.store.set("planning."+s.id,checkbox.checked);document.getElementById("planningStatus").textContent=checkbox.checked?"Jeśli nie widzisz danych, przybliż mapę lub sprawdź zasięg publikacji gminy.":"";if(!active().length){inspect=false;document.getElementById("inspectPlans").setAttribute("aria-pressed","false");}};
+      map.addLayer({ id, type:"raster", source:id, minzoom: s.minz || 9, layout:{visibility:checkbox.checked?"visible":"none"}, paint:{"raster-opacity":.72,"raster-fade-duration":100} });
+      checkbox.onchange=()=>{map.setLayoutProperty(id,"visibility",checkbox.checked?"visible":"none");app.store.set("planning."+s.id,checkbox.checked);document.getElementById("planningStatus").textContent=checkbox.checked?"Jeśli nie widzisz danych, przybliż mapę lub sprawdź zasięg publikacji gminy.":"";if(checkbox.checked&&s.minz&&map.getZoom()<s.minz)app.toast("Przybliż mapę, aby zobaczyć rysunki planów");if(!active().length){inspect=false;document.getElementById("inspectPlans").setAttribute("aria-pressed","false");}};
     }
     count();
   }

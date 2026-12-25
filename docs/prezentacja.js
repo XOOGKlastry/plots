@@ -1212,7 +1212,7 @@ body.no-anim .pz-crest.me.focused .municipality-crest::after{animation:none}
     return [
       { id: "pow", name: "Powódź", tiles: T ? [T.flood("NZ.Fluvial")] : null, size: 512, minzoom: 8, op: .9, text: "Obszary, które zalewa woda przy powodzi raz na 10, 100 i 500 lat. Pomarańczowe dopiero po przerwaniu wału. Brak koloru oznacza brak zagrożenia na mapach ISOK.", src: "Wody Polskie, ISOK (mapy zagrożenia powodziowego)",
         chips: [{ t: "raz na 10 lat", c: FL[10] }, { t: "raz na 100 lat", c: FL[100] }, { t: "raz na 500 lat", c: FL[500] }, { t: "po przerwaniu wału", c: FL.wal }] },
-      { id: "osuw", name: "Osuwiska", tiles: [arc("geozagrozenia/sopo_obszary", "14,12")], size: 512, op: .9, text: "Osuwiska i tereny zagrożone ruchami masowymi z rejestru SOPO. Czysta mapa oznacza brak zarejestrowanych osuwisk.", src: "PIG-PIB, SOPO",
+      { id: "osuw", name: "Osuwiska", tiles: [arc("geozagrozenia/sopo_obszary", "14,13,12,8")], size: 512, op: .9, text: "Osuwiska i tereny zagrożone ruchami masowymi z rejestru SOPO. Czysta mapa oznacza brak zarejestrowanych osuwisk.", src: "PIG-PIB, SOPO",
         chips: [{ t: "osuwiska i tereny zagrożone", c: "#e8590c" }] },
       { id: "egms", name: "Ruchy terenu", tiles: [BASE + "/tiles/egms/{z}/{x}/{y}.png"], size: 256, maxzoom: 13, op: .9, text: "Pomiar satelitarny 2016–2020: czerwone miejsca osiadają, niebieskie się podnoszą. Bez koloru teren jest stabilny.", src: "Copernicus EGMS, PIG-PIB",
         chips: [{ t: "osiada > 10 mm/rok", c: "#b30000" }, { t: "osiada 3–10 mm", c: "#fc8d59" }, { t: "podnosi się", c: "#2171b5" }] },

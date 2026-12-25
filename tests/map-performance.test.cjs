@@ -34,14 +34,14 @@ test('IndicatorStore shares one country dataset and preserves actual region name
 function loader(search=''){
  const window={PLOTS:{map:{loaded:()=>false,once(){}},isMobile:()=>false,toast(){}}}, jobs=[],scripts=[],listeners={};
  const src=read('side-modules.js');const globals=new Map([...src.matchAll(/\["(opowiesci[^\"]+)"\s*,\s*"(\w+)"\]/g)].map(m=>[m[1],m[2]]));
- globals.set('opowiesci.js?v=76','Opowiesci');globals.set('dostepnosc.js?v=2','A11y');globals.set('struktura.js?v=19','Struktura');globals.set('prezentacja.js?v=25','Prezentacja');
+ globals.set('opowiesci.js?v=76','Opowiesci');globals.set('dostepnosc.js?v=2','A11y');globals.set('struktura.js?v=19','Struktura');globals.set('prezentacja.js?v=26','Prezentacja');
  const document={body:{append(el){if(el.src)scripts.push(el)},dataset:{},className:'',classList:{contains:()=>false}},createElement(){const ev={};return {setAttribute(){},addEventListener(n,f){ev[n]=f},remove(){},ev}},querySelector(){return null},addEventListener(n,f){listeners[n]=f}};
  const finish=(s,ok=true)=>{if(ok){window[globals.get(s.src)]={};s.ev.load();}else s.ev.error()};
  vm.runInNewContext(src,{window,document,URLSearchParams,location:{search},setTimeout:f=>{jobs.push(f)},addEventListener(){},MutationObserver:class{observe(){}}});
  return {window,jobs,scripts,finish,globals};
 }
 test('ordinary map never executes story bundle until needed; deep links, concurrent callers, failed dependency retries',async()=>{
- const l=loader();l.jobs.forEach(f=>f());assert.deepEqual(l.scripts.map(s=>s.src),['dostepnosc.js?v=2','struktura.js?v=19','prezentacja.js?v=25']);
+ const l=loader();l.jobs.forEach(f=>f());assert.deepEqual(l.scripts.map(s=>s.src),['dostepnosc.js?v=2','struktura.js?v=19','prezentacja.js?v=26']);
  l.scripts.forEach(s=>l.finish(s));const a=l.window.AtlasLoadStories(),b=l.window.AtlasLoadStories();assert.equal(a,b);
  const deps=l.scripts.slice(3);assert.equal(deps.length,36);assert.equal(l.scripts.some(s=>s.src==='opowiesci.js?v=76'),false);
  deps.forEach((s,i)=>l.finish(s,i!==0));await assert.rejects(a);const before=l.scripts.length;

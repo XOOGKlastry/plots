@@ -4,7 +4,9 @@
   const $ = (selector) => document.querySelector(selector);
   const app = window.PLOTS, model = window.GminyModel, esc = app.esc;
   const icon = (name) => `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
-  const categories = ["Przegląd", "O gminie", "Ludność", "Migracje", "Dojazdy", "Rodziny", "Finanse i firmy", "Warunki życia", "Handel", "Paczki", "Transport", "Zdrowie i służby", "Szkoły i rekreacja", "Turystyka", "Energia i ciepło", "Infrastruktura", "Planowanie", "Edukacja i kultura", "Środowisko", "Wybory", "Porównanie", "Źródła"];
+  const categories = ["Przegląd", "O gminie", "Ludność", "Migracje", "Dojazdy", "Rodziny", "Finanse i firmy", "Warunki życia", "Handel", "Paczki", "Transport", "Zdrowie i służby", "Szkoły i rekreacja", "Turystyka", "Energia i ciepło", "Infrastruktura", "Planowanie", "Edukacja i kultura", "Środowisko", "Wybory", "Porównanie", "Źródła"], CAT0 = [...categories];
+  // Widok serwisu (widok.js) stawia swoje działy zaraz za Przeglądem; pozostałe zostają w zwykłej kolejności.
+  document.addEventListener("plots:widok", () => { const w = (window.Widok?.dzialy() || []).filter(c => CAT0.includes(c)); categories.splice(0, categories.length, "Przegląd", ...w, ...CAT0.filter(c => c !== "Przegląd" && !w.includes(c))); if (selected && $("#gminaDialog").open) renderDetails({ keep: true }); });
   const dialog = $("#gminaDialog");
   let contextRevision=0;
   let indQuery = "", data = null, loading = null, selected = null, category = "Przegląd", pendingParcel = null, selectedYear = null, trackedGmina = null;

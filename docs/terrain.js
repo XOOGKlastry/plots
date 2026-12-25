@@ -74,8 +74,8 @@
         map.addLayer({ id: "terr-internet", type: "raster", source: "terr-internet", minzoom: 14, paint: { "raster-opacity": .9 } }, firstSymbol()); },
       ids: ["terr-internet"], legend: () => legendRow(["#2479ff", "#3cd7ff", "#d446f5", "#138708", "#a0cf3f", "#fff59d", "#ffffff"], ["w zasięgu", "sieć hurtowa", "zasięg teoretyczny", "planowana prywatnie", "planowana publicznie", "dofinansowana, niezrealizowana", "brak zasięgu"]) + `<small class="terr-unit">Budynki i adresy według zasięgu. Widoczne po przybliżeniu.</small>` },
     { id: "osuwiska", label: "Osuwiska", desc: "Osuwiska i tereny zagrożone (SOPO, PIG-PIB)", kw: "osuwiska sopo zagrożenia geologiczne skarpy",
-      add() { map.addSource("terr-osuwiska", { type: "raster", tiles: [arcExport("geozagrozenia/sopo_obszary", "14,12")], tileSize: 512, attribution: "PIG-PIB, SOPO" });
-        map.addLayer({ id: "terr-osuwiska", type: "raster", source: "terr-osuwiska", minzoom: 9, paint: { "raster-opacity": .85 } }, firstSymbol()); },
+      add() { map.addSource("terr-osuwiska", { type: "raster", tiles: [arcExport("geozagrozenia/sopo_obszary", "14,13,12,8")], tileSize: 512, attribution: "PIG-PIB, SOPO" });
+        map.addLayer({ id: "terr-osuwiska", type: "raster", source: "terr-osuwiska", minzoom: 9, paint: { "raster-opacity": .85, "raster-brightness-max": ["interpolate", ["linear"], ["zoom"], 11, .45, 11.6, 1] } }, firstSymbol()); },
       ids: ["terr-osuwiska"], legend: () => `<small class="terr-unit">Kolory jak w SOPO: osuwiska według aktywności i tereny zagrożone ruchami masowymi</small>` },
     { id: "gornicze", label: "Tereny górnicze i złoża", desc: "MIDAS, PIG-PIB", kw: "tereny górnicze złoża kopalnie węgiel kruszywo midas",
       add() { map.addSource("terr-gornicze", { type: "raster", tiles: [arcExport("midas", "0,2")], tileSize: 512, attribution: "PIG-PIB, MIDAS" });
