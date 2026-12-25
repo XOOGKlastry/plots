@@ -127,7 +127,7 @@ window.OPOWIESCI_DATY = {
   "tablice": {"updated":"2026-12-21T21:49:33+01:00","fingerprint":"e91e3b668ed08ef4fc0dc52537fa90131ffe370929f7bb01053f423990bf03b0"},
   "technika": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"30853c6db2b21f207571064cc0235a3900f816d4061ceb29139f829ecfb7ff0c"},
   "tramwaje": {"updated":"2026-12-25T02:33:17+01:00","fingerprint":"bd0ad8c46ebee3adbc2bc0a5c610d936df18aab32ab59864d6261afca7e58309"},
-  "tychy": {"updated":"2026-12-25T09:29:02.715Z","fingerprint":"1d0f1a96778dd5195fd81ab53817e4c80789ec106547bad8463140e725623ebf"},
+  "tychy": {"updated":"2026-12-24T02:31:49+01:00","fingerprint":"bfc40862c661e686cc5e79f49e8eeac5bf52a81e4a77b7e08e873eca435cb2b8"},
   "ucieczki": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"8b4c07a0f5ec53f9cc6953e7793397bb68545188e9e4af0cc41ef9a818fb08de"},
   "ulice": {"updated":"2026-12-20T00:45:48+01:00","fingerprint":"25501a57882fd9fc2aa090830962b1895f87687479d9c30a5fecb88db3904f32"},
   "unesco": {"updated":"2026-12-25T02:33:17+01:00","fingerprint":"4db9f7daac2e9362bdf65f920befb58d05b5f8dc9460c802e276337c57974c1a"},

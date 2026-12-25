@@ -42,7 +42,7 @@ function historic(commit) {
 }
 function worktree() {
   const read=f=>fs.existsSync(path.join(docs,f))?fs.readFileSync(path.join(docs,f),'utf8'):'';
-  const blob=f=>{if(!fs.existsSync(path.join(docs,f)))return '';const b=fs.readFileSync(path.join(docs,f));return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');};
+  const blob=f=>{if(!fs.existsSync(path.join(docs,f)))return '';let b=fs.readFileSync(path.join(docs,f));/* końce wierszy Windows w kopii roboczej to nie zmiana treści */if(f.endsWith('.json')&&b.includes(13))b=Buffer.from(b.toString('utf8').replace(/\r\n/g,'\n'));return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');};
   return new Map(catalogue(read,fs.readdirSync(docs)).map(s=>[s.id,revision(s,read,blob)]));
 }
 function generate() {

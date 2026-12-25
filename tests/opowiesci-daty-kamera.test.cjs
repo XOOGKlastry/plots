@@ -8,11 +8,11 @@ test('every real story has a valid independent editorial timestamp and up-to-dat
  const stories=worktree();
  assert.equal(Object.keys(meta).length,stories.size);
  for(const [id,fp] of stories){assert.ok(Number.isFinite(Date.parse(meta[id]?.updated)),id);assert.equal(meta[id].fingerprint,fp,id+' – uruchom npm run stories:dates');}
+ assert.equal(meta.domy.updated.slice(0,10),'2026-12-25');
+ assert.ok(Date.parse(meta.domy.updated)>Date.parse(meta.tychy.updated));
 });
 test('date sorting is global, handles equal dates and missing values, without modifying original editorial order',()=>{
  const src=read('opowiesci.js'),a=src.indexOf('  const storyDate ='),b=src.indexOf('  /* ---------- dane ---------- */');
- // stałe daty: prawdziwe zmieniają się przy każdej poprawce treści, a tu sprawdzamy samo sortowanie
- const stale={OPOWIESCI_DATY:{tychy:{updated:'2026-12-24T02:31:49+01:00'},domy:{updated:'2026-12-25T02:33:17+01:00'}}},win=stale;
  const context={window:win,esc:String};vm.runInNewContext(src.slice(a,b)+'\nwindow.sortByDate=sortByDate;window.dateHtml=dateHtml',context);
  const input=[{id:'tychy',title:'Tychy'},{id:'missing',title:'Brak'},{id:'domy',title:'Domy'}];
  assert.deepEqual(Array.from(win.sortByDate(input),s=>s.id),['domy','tychy','missing']);
