@@ -92,7 +92,7 @@
     if (busy) await busy;
     const from = P.get("tryb"); if (mode === from && mode !== "opowiesci" && (!VIEWS[mode] || active)) return;
     busy = (async () => {
-      if (mode === "opowiesci") { if (active) await transition(() => hide(), "out"); window.Opowiesci?.menu(); return; }
+      if (mode === "opowiesci") { if(!window.Opowiesci)app.toast("Wczytuję opowieści…"); try { await (window.Opowiesci || window.AtlasLoadStories?.()); if (!window.Opowiesci) throw Error(); } catch { app.toast("Nie udało się wczytać opowieści. Spróbuj ponownie."); return; } if (active) await transition(() => hide(), "out"); window.Opowiesci.menu(); return; }
       if (from === "opowiesci") window.Opowiesci?.leave();
       if (VIEWS[mode]) return open(VIEWS[mode]);
       if (active) await transition(() => hide(), "out");

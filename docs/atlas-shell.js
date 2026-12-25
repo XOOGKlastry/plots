@@ -36,7 +36,6 @@
   await closeProfile();
   if(window.HerbyMapa?.isOpen()){window.HerbyMapa.close(false);if(t==="mapa")return;}
   if(window.NazwyMapa?.isOpen()){window.NazwyMapa.close(false);if(t==="mapa")return;}
-  if(t==="opowiesci"&&!window.Opowiesci&&window.PLOTS){window.AtlasLoadStories?.();for(let i=0;i<60&&!window.Opowiesci;i++)await new Promise(r=>setTimeout(r,100));}
   if(window.Dashboard?.go)await window.Dashboard.go(t);
   else if(t==="mapa")window.PLOTS?.showGmina?.();
   sync();

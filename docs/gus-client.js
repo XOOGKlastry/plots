@@ -76,8 +76,10 @@
   function readCache(id){try{const v=JSON.parse(localStorage.getItem("plots.gus."+id)||"null");return v?.version===1&&v.values&&typeof v.at==="number"?v:null;}catch{return null;}}
   function saveCache(id,value){try{localStorage.setItem("plots.gus."+id,JSON.stringify(value));let ids=JSON.parse(localStorage.getItem("plots.gusRecent")||"[]");if(!Array.isArray(ids))ids=[];const next=[id,...ids.filter(x=>x!==id)];next.slice(20).forEach(x=>localStorage.removeItem("plots.gus."+x));localStorage.setItem("plots.gusRecent",JSON.stringify(next.slice(0,20)));}catch{/* Browsing without storage still works. */}}
   async function seed(g){await ready();const p=local.population.values[g.k];if(p)g._gus={...(g._gus||{}),ludnosc:{...p,source:"GUS BDL",variableId:72305,history:[p]}};}
-  async function enrich(g,force=false){
-    await seed(g);await energy().catch(e=>console.warn(e.message));
+  async function enrich(g,force=false,{includeEnergy=true}={}){
+    await seed(g);
+    // Karta na mapie potrzebuje danych jednej gminy; krajowe zestawy wskaźników wczytujemy przy pełnym profilu/statystykach.
+    if(includeEnergy)await energy().catch(e=>console.warn(e.message));
     const cached=memory.get(g.k)||readCache(g.k);
     if(cached){g._gus={...g._gus,...cached.values};g._gusFetched=cached.at;g._gusStatus="Zapisane dane GUS";}
     if(cached&&!force&&Date.now()-cached.at<7*86400000)return g;

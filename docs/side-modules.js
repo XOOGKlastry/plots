@@ -12,20 +12,76 @@
   /* Struktura gminy: przycisk w szybkich akcjach panelu i moduł ładowany osobno */
   const qa = document.querySelector(".quick-actions");
   if (false && qa) { const b = document.createElement("button"); b.type = "button"; b.dataset.openStruktura = ""; b.innerHTML = `<span>${ic("leaf")}</span>Struktura`; qa.append(b); }
-  const requested=new Set();const load = (src, has) => { if (!has()&&!requested.has(src)) { requested.add(src);const s = document.createElement("script"); s.src = src; s.async = false;s.addEventListener("error",()=>requested.delete(src),{once:true});document.body.append(s); } };
-  load("dostepnosc.js?v=2", () => window.A11y); // od razu: ustawienia dostępności (duży tekst, kontrast) bez mignięcia
-  // Szybszy start: większe moduły (struktura, prezentacja, opowieści) po starcie mapy, gdy przeglądarka ma wolną chwilę;
-  // link z ?pz= albo ?opowiesc= wczytuje je od razu
-  const later = () => { load("struktura.js?v=19", () => window.Struktura); load("prezentacja.js?v=25", () => window.Prezentacja); load("opowiesci-nowe.js?v=10", () => window.OPOWIESCI_NOWE); load("opowiesci-kolejne.js?v=8", () => window.OPOWIESCI_KOLEJNE); load("opowiesci-trzecie.js?v=5", () => window.OPOWIESCI_TRZECIE); load("opowiesci-czwarte.js?v=10", () => window.OPOWIESCI_CZWARTE); load("opowiesci-piate.js?v=5", () => window.OPOWIESCI_PIATE); load("opowiesci-szoste.js?v=5", () => window.OPOWIESCI_SZOSTE); load("opowiesci-siodme.js?v=4", () => window.OPOWIESCI_SIODME); load("opowiesci-osme.js?v=5", () => window.OPOWIESCI_OSME); load("opowiesci-dziewiate.js?v=3", () => window.OPOWIESCI_DZIEWIATE); load("opowiesci-dziesiate.js?v=9", () => window.OPOWIESCI_DZIESIATE); load("opowiesci-slask.js?v=3", () => window.OPOWIESCI_SLASK); load("opowiesci-slask2.js?v=3", () => window.OPOWIESCI_SLASK2); load("opowiesci-jedenaste.js?v=5", () => window.OPOWIESCI_JEDENASTE); load("opowiesci-dwunaste.js?v=9", () => window.OPOWIESCI_DWUNASTE); load("opowiesci-trzynaste.js?v=8", () => window.OPOWIESCI_TRZYNASTE); load("opowiesci-czternaste.js?v=2", () => window.OPOWIESCI_CZTERNASTE); load("opowiesci-pietnaste.js?v=1", () => window.OPOWIESCI_PIETNASTE); load("opowiesci-szesnaste.js?v=4", () => window.OPOWIESCI_SZESNASTE); load("opowiesci-siedemnaste.js?v=1", () => window.OPOWIESCI_SIEDEMNASTE); load("opowiesci-osiemnaste.js?v=2", () => window.OPOWIESCI_OSIEMNASTE); load("opowiesci-dziewietnaste.js?v=3", () => window.OPOWIESCI_DZIEWIETNASTE); load("opowiesci-dwudzieste.js?v=1", () => window.OPOWIESCI_DWUDZIESTE); load("opowiesci-tychy.js?v=2", () => window.OPOWIESCI_TYCHY); load("opowiesci-bryly.js?v=3", () => window.OPOWIESCI_BRYLY); load("opowiesci-czas.js?v=10", () => window.OPOWIESCI_CZAS); load("opowiesci-symulacje.js?v=19", () => window.OPOWIESCI_SYM); load("opowiesci-punkty.js?v=10", () => window.OPOWIESCI_PUNKTY); load("opowiesci-podklady.js?v=2", () => window.OPOWIESCI_PODKLADY); load("opowiesci.js?v=67", () => window.Opowiesci); };
-  window.AtlasLoadStories=later;
+  const requested=new Map();
+  function load(src, name){
+    if(window[name])return Promise.resolve(window[name]);
+    if(!requested.has(src))requested.set(src,new Promise((resolve,reject)=>{
+      const s=document.createElement("script");s.src=src;s.async=false;
+      s.addEventListener("load",()=>window[name]?resolve(window[name]):reject(Error("Brak modułu: "+name)),{once:true});
+      s.addEventListener("error",()=>{s.remove();reject(Error("Nie udało się wczytać: "+src));},{once:true});
+      document.body.append(s);
+    }).catch(e=>{requested.delete(src);throw e;}));
+    return requested.get(src);
+  }
+  load("dostepnosc.js?v=2", "A11y").catch(()=>{});
+  const presentation=()=>Promise.all([load("struktura.js?v=19","Struktura"),load("prezentacja.js?v=25","Prezentacja")]);
+  // Opowieści to duży, rosnący katalog. Nie pobieramy go na zwykłej mapie,
+  // dopóki użytkownik nie otworzy galerii, obiektu, warstwy z opowieścią albo profilu gminy.
+  const stories=[
+    ["opowiesci-nowe.js?v=10", "OPOWIESCI_NOWE"],
+    ["opowiesci-kolejne.js?v=8", "OPOWIESCI_KOLEJNE"],
+    ["opowiesci-trzecie.js?v=5", "OPOWIESCI_TRZECIE"],
+    ["opowiesci-czwarte.js?v=10", "OPOWIESCI_CZWARTE"],
+    ["opowiesci-piate.js?v=5", "OPOWIESCI_PIATE"],
+    ["opowiesci-szoste.js?v=5", "OPOWIESCI_SZOSTE"],
+    ["opowiesci-siodme.js?v=4", "OPOWIESCI_SIODME"],
+    ["opowiesci-osme.js?v=5", "OPOWIESCI_OSME"],
+    ["opowiesci-dziewiate.js?v=3", "OPOWIESCI_DZIEWIATE"],
+    ["opowiesci-dziesiate.js?v=9", "OPOWIESCI_DZIESIATE"],
+    ["opowiesci-slask.js?v=3", "OPOWIESCI_SLASK"],
+    ["opowiesci-slask2.js?v=3", "OPOWIESCI_SLASK2"],
+    ["opowiesci-jedenaste.js?v=5", "OPOWIESCI_JEDENASTE"],
+    ["opowiesci-dwunaste.js?v=9", "OPOWIESCI_DWUNASTE"],
+    ["opowiesci-trzynaste.js?v=8", "OPOWIESCI_TRZYNASTE"],
+    ["opowiesci-czternaste.js?v=2", "OPOWIESCI_CZTERNASTE"],
+    ["opowiesci-pietnaste.js?v=1", "OPOWIESCI_PIETNASTE"],
+    ["opowiesci-szesnaste.js?v=4", "OPOWIESCI_SZESNASTE"],
+    ["opowiesci-siedemnaste.js?v=1", "OPOWIESCI_SIEDEMNASTE"],
+    ["opowiesci-osiemnaste.js?v=2", "OPOWIESCI_OSIEMNASTE"],
+    ["opowiesci-dziewietnaste.js?v=3", "OPOWIESCI_DZIEWIETNASTE"],
+    ["opowiesci-dwudzieste.js?v=1", "OPOWIESCI_DWUDZIESTE"],
+    ["opowiesci-tychy.js?v=2", "OPOWIESCI_TYCHY"],
+    ["opowiesci-bryly.js?v=3", "OPOWIESCI_BRYLY"],
+    ["opowiesci-czas.js?v=10", "OPOWIESCI_CZAS"],
+    ["opowiesci-symulacje.js?v=19", "OPOWIESCI_SYM"],
+    ["opowiesci-punkty.js?v=10", "OPOWIESCI_PUNKTY"],
+    ["opowiesci-podklady.js?v=2", "OPOWIESCI_PODKLADY"],
+  ];
+  let storiesPending=null;
+  function loadStories(){
+    if(window.Opowiesci)return Promise.resolve(window.Opowiesci);
+    if(!storiesPending)storiesPending=Promise.all(stories.map(([src,name])=>load(src,name)))
+      .then(()=>load("opowiesci.js?v=67","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
+    return storiesPending;
+  }
+  window.AtlasLoadStories=loadStories;
   const q = new URLSearchParams(location.search);
-  if (q.has("pz") || q.has("opowiesc") || q.get("tryb") === "opowiesci" || q.has("struktura")) later();
-  else { let done = false; const go = () => { if (!done) { done = true; later(); } };
-    const idle = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 300));
-    if (app.map?.loaded?.()) idle(); else { app.map?.once?.("load", idle); setTimeout(go, 3500); }
-    // klik w przycisk modułu przed jego wczytaniem: wczytaj od razu i powtórz klik
-    document.addEventListener("click", e => { const b = e.target.closest("[data-open-prezentacja],[data-open-struktura],[data-open-opowiesci],[data-rek-list],[data-mode-go=opowiesci]"); if (!b || done) return;
-      e.preventDefault(); e.stopPropagation(); go(); const t0 = Date.now(), retry = () => { if (window.Prezentacja && window.Struktura && window.Opowiesci) b.click(); else if (Date.now() - t0 < 8000) setTimeout(retry, 100); }; retry(); }, true); }
+  if(q.has("opowiesc")||q.get("tryb")==="opowiesci")loadStories().catch(()=>app.toast("Nie udało się wczytać opowieści. Spróbuj ponownie."));
+  // Prezentacja i pokrycie terenu jak dotąd w tle, ale niezależnie od dużej kolekcji opowieści.
+  if(q.has("pz")||q.has("struktura"))presentation().catch(()=>{});
+  else{
+    const go=()=>presentation().catch(()=>{});
+    const idle=()=>window.requestIdleCallback?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300);
+    if(app.map?.loaded?.())idle();else{app.map?.once?.("load",idle);setTimeout(go,3500);}
+  }
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-open-prezentacja],[data-open-struktura],[data-open-opowiesci],[data-rek-list]");if(!b)return;
+    const story=b.matches("[data-open-opowiesci],[data-rek-list]"),name=story?"Opowiesci":b.matches("[data-open-prezentacja]")?"Prezentacja":"Struktura";
+    if(window[name])return;
+    e.preventDefault();e.stopPropagation();if(b.dataset.moduleLoading)return;b.dataset.moduleLoading="1";b.setAttribute("aria-busy","true");
+    (story?loadStories():presentation()).then(()=>{if(b.isConnected)b.click();}).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."))
+      .finally(()=>{delete b.dataset.moduleLoading;b.removeAttribute("aria-busy");});
+  },true);
   const BUSY = /\b(stats-open|distance-mode|transit-module|layers-open)\b/;
   function sync() {
     const b = document.body, folded = app.isMobile() ? /^(peek|hidden)$/.test(b.dataset.snap || "") : b.classList.contains("collapsed");

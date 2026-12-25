@@ -93,7 +93,9 @@
     const cats = R.categories(), steps = cats.length + 1; let step = 0;
     const alive = () => id === run && R.gmina() === g;
     progress("Wczytuję dane GUS…", 0);
-    for (let t = 0; t < 80 && !g._gusStatus && alive(); t++) await wait(250);
+    // Profil mapy ładuje dodatkowe dane krajowe na żądanie. Raport czeka na pełen zestaw, nie tylko status krótkiej karty.
+    if(R.ready)await R.ready();
+    else for (let t = 0; t < 80 && !g._gusStatus && alive(); t++) await wait(250);
     const parts = [], toc = [];
     try {
       for (const c of cats) {

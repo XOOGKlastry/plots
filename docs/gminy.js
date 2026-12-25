@@ -10,9 +10,15 @@
   let indQuery = "", data = null, loading = null, selected = null, category = "Przegląd", pendingParcel = null, selectedYear = null, trackedGmina = null;
   const categoryIcons={...Object.fromEntries(Object.entries(window.IndicatorIcons?.categories||{}).map(([k,v])=>[k,v.icon])),'Źródła':'file-text','O gminie':'sparkle','Wybory':'envelope','Porównanie':'chart-bar'};
   const categoryTone = name => ({"Ludność":"blue","Finanse i firmy":"purple","Warunki życia":"orange","Usługi":"pink","Migracje":"cyan","Dojazdy":"cyan","Rodziny":"purple","Handel":"pink","Paczki":"orange","Transport":"cyan","Zdrowie i służby":"orange","Szkoły i rekreacja":"pink","Turystyka":"green","Infrastruktura":"cyan","Energia i ciepło":"orange","Planowanie":"purple","Edukacja i kultura":"pink","Środowisko":"green"}[name] || "blue");
-  async function loadGus(g, force) {
-    await window.GusClient.enrich(g, force);
-    if(selected?.k===g.k){drawCard();if(dialog.open)renderDetails({keep:true});else spokojnie(()=>{if(selected===g)liczHl(g)?.catch(()=>{});});}
+  async function loadGus(g, force, full = force || dialog.open) {
+    await window.GusClient.enrich(g, force, { includeEnergy: full });
+    if(selected?.k===g.k){drawCard();if(dialog.open&&!fullLoads.has(g.k))renderDetails({keep:true});}
+  }
+  // Pełne dane potrzebne dopiero po wejściu do profilu, nie przy przesuwaniu mapy / zmianie kontekstu.
+  const fullLoads = new Map();
+  function fullProfile(g) {
+    if(!fullLoads.has(g.k))fullLoads.set(g.k,window.GusClient.enrich(g,false,{includeEnergy:true}).catch(e=>console.warn(e.message)).finally(()=>{fullLoads.delete(g.k);if(selected===g){drawCard();if(dialog.open)renderDetails({keep:true});}}));
+    return fullLoads.get(g.k);
   }
   function load() {
     if (data) return Promise.resolve(data);
@@ -54,7 +60,7 @@
     if (!selected) { chooser(); return; }
     if (trackedGmina !== selected.k) { trackedGmina = selected.k; window.Track?.("gmina_wybrana",{gmina:selected.n,teryt:selected.k,typ:selected.typ}); }
     selected._selectedYear = null;
-    const m = model.metrics(selected), pop = m.find((x) => x.key === "ludnosc"), area = m.find((x) => x.key === "powierzchnia");
+    const pop = model.metric(selected,model.definitions.find(x=>x.key==="ludnosc")), area = model.metric(selected,model.definitions.find(x=>x.key==="powierzchnia"));
     $("#gminaCard").innerHTML = `<button type="button" class="gmina-back" data-choose-gmina>${icon("back")}Zmień gminę</button><div class="gmina-head"><div><h2>${esc(selected.n)}${popTag(selected)}</h2><div class="gmina-type">${esc(selected.typ || "Gmina")} · ${esc(region(selected))}</div>${capitalNote(selected)}</div><div class="gmina-herb">${window.MunicipalityCrests.render(selected)}<a class="gmina-gra" data-gra target="_top" href="../Miasta-pl/encyklopedia.html#g${esc(selected.k)}" aria-label="Karta gminy ${esc(selected.n)} w grze Polski Atlas: The Game"><img src="mapapolski/kulka.svg" alt="" width="40" height="40"><span class="gg-dymek" aria-hidden="true">Karta gminy w grze</span></a></div></div><div class="gmina-stats"><div class="gmina-stat"><strong>${esc(model.formatValue(pop, false))}</strong><small>mieszkańców${pop.year ? " · " + pop.year : ""}</small></div><div class="gmina-stat"><strong>${esc(model.formatValue(area, false))}</strong><small>km²${area.year ? " · " + area.year : " · rok niepodany"}</small></div></div><button type="button" class="pz-promo" data-open-prezentacja><span class="pz-promo-ic">${Icons.svg("play")}</span><span><b>Obejrzyj prezentację gminy</b><small>mapa, zdjęcia, ciekawostki i liczby · ok. 4 min</small></span></button><button type="button" class="primary" data-gmina-details>Dane gminy ${icon("arrow")}</button><div class="gmina-more"><button type="button" class="gmina-report-link" data-open-struktura>${Icons.svg("leaf")}Pokrycie terenu</button><button type="button" class="gmina-report-link" data-gmina-report>${Icons.svg("file-text")}Raport PDF</button></div>`;
     document.dispatchEvent(new CustomEvent("plots:gmina",{detail:{id:selected.k}}));
   }
@@ -360,7 +366,7 @@
       const secs=grouped.length>1?grouped:[{label:category,items}];
       body=(EXTRA.includes(category)?'<div id="gminaProfileTop"></div>':'')+(category==="Turystyka"?'<div id="gminaTourPhotos"></div>':'')+secs.map((g,i)=>secHtml(g,i,secs.length>1)).join('');
     }
-    $("#gminaDetails").innerHTML = `<header class="data-heading"><div><div class="eyebrow">${esc(selected.typ)} · ${esc(region(selected))}${window.DawneWoj?.dawne[selected.k]?` · kiedyś stolica województwa ${esc(window.DawneWoj.dawne[selected.k][0])}`:""}</div><div class="municipality-title">${window.MunicipalityCrests.render(selected)}<h1 id="gminaDialogTitle">${esc(selected.n)}${popTag(selected)}</h1></div><p>TERYT ${esc(selected.k)} · ${esc(category)}</p></div></header>${["Przegląd","O gminie","Wybory","Porównanie"].includes(category)?"":`<div class="data-tools"><label>Rok <select id="dataYear" aria-label="Rok danych"><option value="">Najnowsze dostępne</option>${(window.GusClient.allYears?.()||window.GusClient.years()).map(y=>`<option value="${y}" ${selectedYear===y?"selected":""}>${y}</option>`).join("")}</select></label><button type="button" data-refresh-gus>Odśwież z GUS</button></div><p class="gus-status" role="status">${esc(selected._gusStatus || "Pobieranie wskaźników GUS…")}</p><details class="score-method"><summary>Jak czytać oceny i pozycje?</summary><p>Zielony: najlepsze 20%, szary: środkowe 60%, czerwony: najsłabsze 20%. Pozycja dotyczy gmin z dostępnym tym samym wskaźnikiem i rocznikiem. Remisy przekraczające próg pozostają szare. Dla bezrobocia, zgonów, obciążenia demograficznego i odpadów niższa wartość jest oceniana wyżej. Wielkości opisowe, np. ludność i powierzchnia, mają pozycję według wielkości, ale pozostają szare. Brak rocznika lub dostatecznego pokrycia oznacza brak oceny. Trend pokazuje zmianę względem poprzedniego roku, a nie zmianę pozycji.</p></details>`}${body}${category==="Przegląd"?'<aside data-atlas-slot="profile-bottom" hidden></aside>':""}${nextCard()}`;
+    $("#gminaDetails").innerHTML = `<header class="data-heading"><div><div class="eyebrow">${esc(selected.typ)} · ${esc(region(selected))}${window.DawneWoj?.dawne[selected.k]?` · kiedyś stolica województwa ${esc(window.DawneWoj.dawne[selected.k][0])}`:""}</div><div class="municipality-title">${window.MunicipalityCrests.render(selected)}<h1 id="gminaDialogTitle">${esc(selected.n)}${popTag(selected)}</h1></div><p>TERYT ${esc(selected.k)} · ${esc(category)}</p></div></header>${["Przegląd","O gminie","Wybory","Porównanie"].includes(category)?"":`<div class="data-tools"><label>Rok <select id="dataYear" aria-label="Rok danych"><option value="">Najnowsze dostępne</option>${(window.GusClient.allYears?.()||window.GusClient.years()).map(y=>`<option value="${y}" ${selectedYear===y?"selected":""}>${y}</option>`).join("")}</select></label><button type="button" data-refresh-gus>Odśwież z GUS</button></div><p class="gus-status" role="status">${esc(fullLoads.has(selected.k)&&!window.GusClient.energyInfo()?"Wczytuję pełny zestaw wskaźników…":selected._gusStatus || "Pobieranie wskaźników GUS…")}</p><details class="score-method"><summary>Jak czytać oceny i pozycje?</summary><p>Zielony: najlepsze 20%, szary: środkowe 60%, czerwony: najsłabsze 20%. Pozycja dotyczy gmin z dostępnym tym samym wskaźnikiem i rocznikiem. Remisy przekraczające próg pozostają szare. Dla bezrobocia, zgonów, obciążenia demograficznego i odpadów niższa wartość jest oceniana wyżej. Wielkości opisowe, np. ludność i powierzchnia, mają pozycję według wielkości, ale pozostają szare. Brak rocznika lub dostatecznego pokrycia oznacza brak oceny. Trend pokazuje zmianę względem poprzedniego roku, a nie zmianę pozycji.</p></details>`}${body}${category==="Przegląd"?'<aside data-atlas-slot="profile-bottom" hidden></aside>':""}${nextCard()}`;
     fillProfile(selected); if (category === "Porównanie") fillCompare(selected);
     if (category === "O gminie") fillStory(selected);
     if (category === "Przegląd") fillDyk(selected);
@@ -418,7 +424,6 @@
   function liczHl(g){const W=window.GminaWiki,key=hlKey(g);if(!W)return null;
     if(!hlCache.has(key))hlCache.set(key,W.standouts(model,data.gminy,g).then(h=>{hlCache.set(key,h);return h;},e=>{hlCache.delete(key);throw e;}));
     return Promise.resolve(hlCache.get(key));}
-  const spokojnie=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):setTimeout(f,1200);
   /* Overview: key numbers with national position, neighbours as buttons. */
   const rankCache=new Map();
   function nationalRank(def,value){
@@ -547,7 +552,7 @@
       const item=x=>`<li class="so-${x.tone}"><span class="so-ic">${window.IndicatorIcons.html(x.def)}</span><span class="so-body"><span class="so-verd">${x.judge.mark} ${x.judge.word}</span><strong>${esc(x.def.label)}</strong><span class="so-val"><b>${esc(model.formatValue({...x.def,value:x.v},false))} ${esc(x.def.unit||'')}</b></span><span class="so-place">${place(x)}</span>${x.tone==="neutral"?"":`<span class="so-why">Tu ${x.judge.why}.</span>`}</span><button type="button" class="stat-map-link" data-stat-map="${esc(x.def.key)}" aria-label="Pokaż ${esc(x.def.label)} na mapie Polski">${Icons.svg('poland')}</button></li>`;
       const groups=[["good","Na plus","thumbs-up"],["bad","Na minus","thumbs-down"],["neutral","Cechy gminy, bez oceny",""]].map(([t,l])=>[t,l,h.filter(x=>x.tone===t)]).filter(x=>x[2].length);
       el.innerHTML=h.length?`<section class="metric-section standouts"><h2>${Icons.svg('trend-up')}Czym się wyróżnia</h2>${groups.map(([t,l,L])=>`<h3 class="so-h so-h-${t}">${t==="good"?"✓":t==="bad"?"✕":"●"} ${l}<small>${L.length}</small></h3><ul class="so-list">${L.map(item).join('')}</ul>`).join('')}<p class="profile-note">Tylko wskaźniki, w których gmina jest w czołowym 1% gmin w Polsce. Ocena „dobrze” lub „źle” mówi, czy taka wartość jest korzystna dla mieszkańców. Cechy bez oceny to np. wyniki wyborów albo liczba zabytków.</p></section>`:'';if(keepTop)$("#gminaDetails").scrollTop=keepTop;};
-    const h0=hlCache.get(hlKey(g));if(Array.isArray(h0))drawHl(h0);else setTimeout(()=>liczHl(g)?.then(drawHl).catch(e=>console.warn(e)),350);
+    const h0=hlCache.get(hlKey(g));if(Array.isArray(h0))drawHl(h0);else if(!fullLoads.has(g.k)||window.GusClient.energyInfo())setTimeout(()=>liczHl(g)?.then(drawHl).catch(e=>console.warn(e)),350);
   }
   function failure(error) {
     console.warn("Municipality data:", error.message);
@@ -567,19 +572,18 @@
   async function initialize() {
     try {
       const rev = contextRevision; // select() z wyszukiwarki (np. ?q=TERYT z gry) mógł już wybrać gminę: nie nadpisuj jej zapamiętaną
-      await load();
-      await Promise.all([window.GusClient.ready().catch(()=>{}),townsReady]);
+      await Promise.all([load(),window.GusClient.ready().catch(()=>{}),townsReady]);
       if (rev !== contextRevision) return;
       const params = new URLSearchParams(location.search), qk = params.get("q"), initial = params.get("gmina") || (/^\d{7}$/.test(qk || "") ? qk : null) || app.store.get("gmina", null);
       if (pendingParcel) { const id = pendingParcel; pendingParcel = null; selected = data.gminy.find((g) => g.k === id) || null; drawCard(); }
       else if (initial && data.gminy.some((g) => g.k === initial)) { selected = data.gminy.find((g) => g.k === initial); drawCard(); if (params.has("gmina")) { app.showGmina(); /* link do gminy pokazuje ją na mapie, chyba że adres ma własny widok */ if (!["lon", "tryb", "opowiesc", "stat"].some(x => params.has(x))) Promise.resolve(window.MunicipalBoundaries?.select(initial, true)).then(ok => { if (!ok && rev === contextRevision && Number.isFinite(selected?.lon)) app.framePoint(selected.lon, selected.lat, 11); }).catch(() => {}); } }
       else chooser();
-      if(selected){await window.GusClient.seed(selected).catch(()=>{});drawCard();loadGus(selected,false).catch(()=>{});}
+      if(selected){const g=selected;await window.GusClient.seed(g).catch(()=>{});if(rev!==contextRevision)return;drawCard();loadGus(g,false).catch(()=>{});}
     } catch (error) { failure(error); }
   }
   window.PLOTS_GMINY = {
     select,
-    openDetails(replace=false,cat=null){if(!selected)return;if(cat&&categories.includes(cat))category=cat;window.Track?.("dane_gminy",{gmina:selected.n,teryt:selected.k,kategoria:category});renderDetails();syncUrl(true);if(dialog.open)return;dialog.showModal();showActiveCat();window.UIHistory?.open("gmina-details",()=>dialog.close(),replace);},
+    openDetails(replace=false,cat=null){if(!selected)return;if(cat&&categories.includes(cat))category=cat;window.Track?.("dane_gminy",{gmina:selected.n,teryt:selected.k,kategoria:category});fullProfile(selected);renderDetails();syncUrl(true);if(dialog.open)return;dialog.showModal();showActiveCat();window.UIHistory?.open("gmina-details",()=>dialog.close(),replace);},
     async setContext(id,message='') {
       const context=++contextRevision;await load();if(context!==contextRevision)return;const g=id?data.gminy.find(item=>item.k===id):null;
       const changed=selected?.k!==g?.k;selected=g||null;selectedYear=null;
@@ -589,9 +593,11 @@
     },
     current: () => selected?.k || null,
     /* For the PDF report: render one category into #gminaDetails and hand the element back. */
-    report: { gmina: () => selected, region: g => region(g), categories: () => categories.filter(c => c !== "O gminie"), category: () => category, icon: c => categoryIcons[c],
+    report: { ready: () => selected ? fullProfile(selected) : Promise.resolve(), gmina: () => selected, region: g => region(g), categories: () => categories.filter(c => c !== "O gminie"), category: () => category, icon: c => categoryIcons[c],
       render(c) { category = c; reportAll = true; try { renderDetails(); } finally { reportAll = false; } return $("#gminaDetails"); }, restore(c) { category = c; if (selected) renderDetails(); } },
     async all() { await load(); return data.gminy; },
+    // Statystyki i dashboard korzystają z tej samej kopii kraju (jedno pobranie i jedno JSON.parse).
+    dataset: load,
     async search(query) { await load(); return model.search(data.gminy, query).map((g) => ({ kind: "gmina", data: g, title: g.n, sub: `${g.typ || "Gmina"} · ${region(g)} · TERYT ${g.k}` })); }
   };
   $("#gminaCard").addEventListener("click", (e) => {

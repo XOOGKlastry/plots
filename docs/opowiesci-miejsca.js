@@ -18,7 +18,16 @@ window.OpowiesciMiejsca = (() => {
   const st = document.createElement("style"); st.textContent = css; document.head.append(st);
   /* Opowieści wczytują się po starcie mapy. Starsze kroki nie trzymają punktów w opisie, więc ich miejsca są w punkty.json (mapgen: punkty_opowiesci.js). */
   let gotowe = null;
-  const katalog = () => gotowe ||= new Promise((ok, nie) => { let n = 0; const p = () => { const k = window.Opowiesci?.catalog; if (k) Promise.resolve(fetch("data/opowiesci/punkty.json?v=1").then(r => r.ok ? r.json() : {}).catch(() => ({}))).then(P => ok(k().map(s => ({ ...s, steps: s.steps.map(q => ({ ...q, x: q.x || P[s.id]?.[q.title] || null })) })))); else if (n++ < 300) setTimeout(p, 200); else { gotowe = null; nie(new Error("brak opowieści")); } }; p(); });
+  const loaderReady = () => window.Opowiesci || window.AtlasLoadStories?.() || new Promise((resolve,reject)=>{
+    // Przy szybkim cache gmin dane mogą dojść przed wykonaniem odroczonego side-modules.js.
+    const t=setTimeout(()=>reject(Error("brak modułu opowieści")),5000);
+    document.addEventListener("DOMContentLoaded",()=>{clearTimeout(t);resolve(window.Opowiesci||window.AtlasLoadStories?.());},{once:true});
+  });
+  const katalog = () => gotowe ||= Promise.resolve().then(loaderReady).then(async module=>{
+    if(!module?.catalog)throw Error("brak opowieści");
+    const P=await fetch("data/opowiesci/punkty.json?v=1").then(r=>r.ok?r.json():{}).catch(()=>({}));
+    return module.catalog().map(s=>({...s,steps:s.steps.map(q=>({...q,x:q.x||P[s.id]?.[q.title]||null}))}));
+  }).catch(e=>{gotowe=null;throw e;});
   const jedenNaOpowiesc = L => { const m = new Map(); for (const q of L.sort((a, b) => b.w - a.w)) if (!m.has(q.id)) m.set(q.id, q); return [...m.values()]; };
   const wpis = (s, i, w) => ({ id: s.id, krok: i, tytul: s.steps[i]?.title || s.title, opowiesc: s.title, w });
   /* Krok pasuje do gminy, gdy ma w niej punkt albo jej nazwę w tytule. Sama wzmianka w tekście to za mało: Góra, Biała czy Dobra są wszędzie. */

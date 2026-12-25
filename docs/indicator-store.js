@@ -1,6 +1,6 @@
 /* Warstwa danych wskaźników dla Statystyk i Dashboardu: wartości wszystkich gmin dla wskaźnika i roku,
    miejsce w rankingu, percentyl oraz mediany szczebli (powiat, województwo, Polska) liczone jako mediana gmin.
-   Wyniki są trzymane w pamięci podręcznej (najwyżej 12 zestawów), liczone leniwie dopiero dla wskaźnika w użyciu. */
+   Wyniki są trzymane w pamięci podręcznej (najwyżej 60 zestawów), liczone leniwie dopiero dla wskaźnika w użyciu. */
 (function () {
   "use strict";
   const model = window.GminyModel;
@@ -9,17 +9,14 @@
 
   function load() {
     if (!ready) ready = (async () => {
-      const [list, raw] = await Promise.all([
-        window.PLOTS_GMINY.all(),
-        fetch("data/gminy.json").then(r => r.ok ? r.json() : {}).catch(() => ({}))
-      ]);
-      gminy = list; byK = new Map(list.map(g => [g.k, g]));
+      const raw = await window.PLOTS_GMINY.dataset();
+      gminy = raw.gminy; byK = new Map(gminy.map(g => [g.k, g]));
       names = { pow: new Map((raw.powiaty || []).map(x => [x.k, x.n])), woj: new Map((raw.wojewodztwa || []).map(x => [x.k, x.n])) };
     })().catch(e => { ready = null; throw e; });
     return ready;
   }
 
-  const median = a => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  const median = (a, sorted = false) => { if (!a.length) return null; const s = sorted ? a : a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
   /* Wartości gmin: Map(kod TERYT -> {value, year}). Bez roku każda gmina ma najnowszy dostępny rok. */
   function values(def, year = null) {
@@ -63,7 +60,7 @@
       for (const [kk, x] of e.values) { if (kk.startsWith(id)) pow.push(x.value); if (kk.startsWith(k.slice(0, 2))) woj.push(x.value); }
       e.levels.set(id, { powiat: { value: median(pow), n: pow.length, name: names?.pow.get(id) || "" }, wojewodztwo: { value: median(woj), n: woj.length, name: names?.woj.get(k.slice(0, 2)) || "" } });
     }
-    return { ...e.levels.get(id), polska: { value: median(e.sorted), n: e.sorted.length } };
+    return { ...e.levels.get(id), polska: { value: median(e.sorted, true), n: e.sorted.length } };
   }
 
   /* Pełna nazwa instytucji w podpisie źródła; nigdy nazwy tabel bazy danych. */

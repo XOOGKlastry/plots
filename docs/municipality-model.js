@@ -27,7 +27,20 @@
   const hits=features.filter(f=>lon>=f.bbox[0]&&lon<=f.bbox[2]&&lat>=f.bbox[1]&&lat<=f.bbox[3]&&contains([lon,lat],f));
   return hits.length===1?hits[0].id:null;
  }
+ // Stała siatka indeksuje prostokąty granic, nie zmienia geometrii PRG ani testu punktu w poligonie.
+ // Każda gmina trafia do wszystkich komórek przecinających jej bbox; wspólne granice nadal są rozstrzygane przez lookup.
+ function spatialIndex(features, step=0.25){
+  if(!Number.isFinite(step)||step<=0)throw Error('Nieprawidłowy rozmiar komórki');
+  const cells=new Map(),byId=new Map(),cell=v=>Math.floor(v/step),key=(x,y)=>x+':'+y;
+  for(const f of features){byId.set(f.id,f);const [x0,y0,x1,y1]=f.bbox;
+   for(let x=cell(x0);x<=cell(x1);x++)for(let y=cell(y0);y<=cell(y1);y++){
+    const k=key(x,y);let list=cells.get(k);if(!list)cells.set(k,list=[]);list.push(f);
+   }
+  }
+  function candidates(lon,lat){return Number.isFinite(lon)&&Number.isFinite(lat)?cells.get(key(cell(lon),cell(lat)))||[]:[];}
+  return {lookup:(lon,lat)=>lookup(candidates(lon,lat),lon,lat),shape:id=>byId.get(id)||null,candidates};
+ }
  function teryt(value){const raw=String(value||''),s=/^\d{6}_\d$/.test(raw)?raw.replace('_',''):raw;if(!/^\d{6}[1234589]$/.test(s))return null;return /[45]$/.test(s)?s.slice(0,6)+'3':/[89]$/.test(s)?s.slice(0,4)+'011':s;}
 
- const api={decode,inRing,contains,lookup,teryt};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.MunicipalityModel=api;
+ const api={decode,inRing,contains,lookup,spatialIndex,teryt};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.MunicipalityModel=api;
 })(typeof window!=='undefined'?window:globalThis);

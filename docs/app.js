@@ -117,7 +117,8 @@
     bmToggle.dataset.label = sat ? "Widok satelitarny" : "Widok mapy"; bmToggle.setAttribute("aria-label", "Przełącz na: " + bmToggle.dataset.label.toLowerCase()); bmToggle.title = "";
     bmToggle.querySelector("span").textContent = sat ? "Satelita" : "Mapa";
     const img = bmToggle.querySelector("img"), u = bmThumb(other); if (img.getAttribute("src") !== u) img.src = u;
-    document.querySelectorAll(".bm").forEach(el => { const b = BASEMAPS.find(x => x.id === el.dataset.id), i = el.querySelector("img"), t = b && bmThumb(b); if (i && t && i.getAttribute("src") !== t) i.src = t; });
+    // Miniatury schowane w panelu nie potrzebują kafli po każdym przesunięciu mapy.
+    if(!$("#layerPanel").hidden)document.querySelectorAll(".bm").forEach(el => { const b = BASEMAPS.find(x => x.id === el.dataset.id), i = el.querySelector("img"), t = b && bmThumb(b); if (i && t && i.getAttribute("src") !== t) i.src = t; });
   }
   function placeBmToggle() {
     const f = document.getElementById("layersFab")?.getBoundingClientRect(); if (!f || !f.width) return;
@@ -157,7 +158,7 @@
   let curTab = "gmina";
   function openLayers(legend) {
     window.PlaceUI?.closePalette();document.body.classList.add("layers-open");
-    window.UIHistory?.open("layers",closeLayers);$("#layerPanel").hidden = false; $("#layersFab").setAttribute("aria-expanded", "true");
+    window.UIHistory?.open("layers",closeLayers);$("#layerPanel").hidden = false; $("#layersFab").setAttribute("aria-expanded", "true"); syncBmToggle();
     if (legend) { window.LayerControls?.show("map");$("#legendDetails").open = true; const parent=$("#legendDetails").closest(".layer-section");if(parent)parent.open=true; $("#legendDetails").scrollIntoView({ block: "nearest" }); }
   }
   function closeLayers() { window.UIHistory?.dismiss("layers"); document.body.classList.remove("layers-open"); $("#layerPanel").hidden = true; $("#layersFab").setAttribute("aria-expanded", "false"); }

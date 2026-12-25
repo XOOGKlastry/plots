@@ -294,7 +294,7 @@
  }
  const delay=ms=>new Promise(r=>setTimeout(r,ms));
  async function storyActions(q,token){
-   for(let i=0;i<60&&!window.Opowiesci?.catalog;i++)await delay(100);
+   if(!window.Opowiesci?.catalog)await window.AtlasLoadStories?.().catch(()=>{});
    if(token!==seq)return;
    const cat=window.Opowiesci?.catalog?.()||[];
    const hits=M.storyHits(q.raw,cat);
@@ -329,7 +329,7 @@
    section("Opowieści związane z "+g.n);
    const area=document.createElement("div");area.className="mk-story-list";append(area);
    const status=document.createElement("small");status.className="mk-source";status.textContent="Szukam w treści opowieści…";area.append(status);
-   for(let i=0;i<100&&!window.Opowiesci?.catalog;i++)await delay(100);
+   if(!window.Opowiesci?.catalog)await window.AtlasLoadStories?.().catch(()=>{});
    if(token!==seq)return;
    if(!window.Opowiesci?.catalog){status.textContent="Katalog opowieści jeszcze się ładuje.";area.append(button("Spróbuj ponownie",()=>submit(g.n)));return;}
    const hits=M.placeStories(g,window.Opowiesci.catalog(),window.Asystent?.lemmaName);
