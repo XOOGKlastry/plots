@@ -55,21 +55,21 @@
       ["opowiesci-dwudziestetrzecie.js?v=2", "OPOWIESCI_DWUDZIESTETRZECIE"],
       ["opowiesci-dwudziesteczwarte.js?v=2", "OPOWIESCI_DWUDZIESTECZWARTE"],
       ["opowiesci-dwudziestepiate.js?v=1", "OPOWIESCI_DWUDZIESTEPIATE"],
-      ["opowiesci-dwudziesteszoste.js?v=3", "OPOWIESCI_DWUDZIESTESZOSTE"],
+      ["opowiesci-dwudziesteszoste.js?v=4", "OPOWIESCI_DWUDZIESTESZOSTE"],
     ["opowiesci-tychy.js?v=4", "OPOWIESCI_TYCHY"],
     ["opowiesci-bryly.js?v=4", "OPOWIESCI_BRYLY"],
     ["opowiesci-czas.js?v=11", "OPOWIESCI_CZAS"],
     ["opowiesci-symulacje.js?v=26", "OPOWIESCI_SYM"],
     ["opowiesci-punkty.js?v=10", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=2", "OPOWIESCI_PODKLADY"],
-    ["opowiesci-daty.js?v=12", "OPOWIESCI_DATY"],
+    ["opowiesci-daty.js?v=13", "OPOWIESCI_DATY"],
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
   ];
   let storiesPending=null;
   function loadStories(){
     if(window.Opowiesci)return Promise.resolve(window.Opowiesci);
     if(!storiesPending)storiesPending=Promise.all(stories.map(([src,name])=>load(src,name)))
-      .then(()=>load("opowiesci.js?v=76","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
+      .then(()=>load("opowiesci.js?v=77","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
     return storiesPending;
   }
   window.AtlasLoadStories=loadStories;
@@ -90,6 +90,17 @@
     (story?loadStories():presentation()).then(()=>{if(b.isConnected)b.click();}).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."))
       .finally(()=>{delete b.dataset.moduleLoading;b.removeAttribute("aria-busy");});
   },true);
+  // Planer biogazowni: wczytywany dopiero po kliknięciu przycisku [data-biogaz] albo z adresu ?biogaz=1 (?biogaz=lon,lat,promień).
+  const biogaz=o=>load("biogaz.js?v=1","Biogaz").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie."));
+  window.AtlasBiogaz=biogaz;
+  document.addEventListener("click",e=>{
+    const b=e.target.closest?.("[data-biogaz]");if(!b)return;
+    const v=(b.dataset.biogaz||"").split(",").map(Number),s=window.Opowiesci?.isOpen?.()?window.Opowiesci.state?.():null;
+    if(s)window.Opowiesci.leave?.();
+    setTimeout(()=>biogaz({pt:v.length>1&&v.every(Number.isFinite)?v.slice(0,2):null,r:v[2],wroc:s?.story?s:null}),s?80:0);
+  });
+  if(q.has("biogaz")){const v=q.get("biogaz").split(",").map(Number),start=()=>biogaz({pt:v.length>1&&v.every(Number.isFinite)?v.slice(0,2):null,r:v[2]});
+    if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   const BUSY = /\b(stats-open|distance-mode|transit-module|layers-open)\b/;
   function sync() {
     const b = document.body, folded = app.isMobile() ? /^(peek|hidden)$/.test(b.dataset.snap || "") : b.classList.contains("collapsed");

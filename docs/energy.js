@@ -156,7 +156,7 @@
     else if (l === "turbiny_plan") { title = "Planowana elektrownia wiatrowa"; body = row("Przedsięwzięcie", p.n) + row("Moc farmy", p.mw ? `${fmt(p.mw)} MW` : "") + row("Turbin w farmie", p.t) + row("Wysokość całkowita", p.h ? `${fmt(p.h, 0)} m` : "") + row("Decyzja środowiskowa", p.org); }
     else if (l === "pv") { title = "Farma fotowoltaiczna"; }
     else if (l === "woda") { title = "Elektrownia wodna"; }
-    else if (l === "biogaz") { title = "Biogazownia rolnicza"; body = row("Wytwórca", p.n) + row("Moc elektryczna", p.mw ? `${fmt(p.mw, 3)} MW` : ""); }
+    else if (l === "biogaz") { title = "Biogazownia rolnicza"; body = row("Wytwórca", p.n) + row("Moc elektryczna", p.mw ? `${fmt(p.mw, 3)} MW` : "") + `<p><button type="button" class="bg-otworz" data-biogaz>Otwórz planer biogazowni</button></p>`; }
     else if (l === "cieplownie") { title = p.r ? p.r.charAt(0).toUpperCase() + p.r.slice(1) : "Ciepłownia"; }
     else if (f.source === "energia-lad") { title = p.n || "Stacja ładowania samochodów"; body = row("Sieć", p.o) + row("Moc", p.w ? `do ${fmt(p.w)} kW` : "") + row("Złącza", p.z) + row(p.e === 1 ? "Stacje w tym miejscu" : "Stanowiska", p.i) + row("Dostęp", p.a) +
       (p.s ? `<p><b>Stacja czasowo wyłączona</b></p>` : "") + (p.e === 2 ? `<p>Punkt ze starszego wykazu. Rejestr EIPA już go nie pokazuje, więc stacja może nie działać.</p>` : p.e === 1 ? `<p>Ceny i to, czy stacja jest wolna, sprawdzisz w <a href="https://eipa.udt.gov.pl/" target="_blank" rel="noopener noreferrer">EIPA</a>.</p>` : `<p>Stację zaznaczyli użytkownicy OpenStreetMap. Nie ma jej w rejestrze EIPA.</p>`); }

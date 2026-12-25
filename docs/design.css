@@ -1384,3 +1384,5 @@ body :is(.pz-pin,.op-tip,.urz-pin-b,.pz-ref,.analysis-origin-marker span){font-f
 .dn-pas{height:4px;border-radius:2px;background:rgba(255,255,255,.3);margin-top:8px;overflow:hidden}.dn-pas i{display:block;height:100%;width:0;background:#fff}
 .dn-pauza,.dn-stop{position:absolute;top:10px;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:9px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}.dn-pauza{right:54px}.dn-stop{right:10px}.dn-pauza svg,.dn-stop svg{width:20px;height:20px}
 @media(max-width:767px){.dn-hud{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+.bg-otworz{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;margin:10px 0;padding:0 14px;border:0;border-radius:12px;background:#306078;color:#fff;font:650 14px var(--ui);cursor:pointer}.bg-otworz:hover{background:#254b5d}

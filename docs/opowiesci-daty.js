@@ -1,6 +1,7 @@
 /* Wygenerowane przez npm run stories:dates. Zmiany treści / ilustracji opowieści. */
 window.OPOWIESCI_DATY = {
   "biblioteki": {"updated":"2026-12-23T17:27:49+01:00","fingerprint":"ef954fedcf30c158721a455ef159566bde596dfd140efdd7931d9974c8c8512d"},
+  "biogaz": {"updated":"2026-12-25T20:42:30.569Z","fingerprint":"25210b2d9991c3625a676cc2ce488e6efbcbc2abe347ae37216498e72fec80ea"},
   "bitwy": {"updated":"2026-12-25T02:33:17+01:00","fingerprint":"bfa32dd57fcaf240c7a4caf819d731bb046e86e4e1370e8786e6b1259b249d4d"},
   "budynki": {"updated":"2026-12-21T12:36:32+01:00","fingerprint":"b5ceb1c0ed540910202aa75f065a152e6b038f73ff8b0ac5cb0e24177cd0828d"},
   "bunkry": {"updated":"2026-12-25T02:33:17+01:00","fingerprint":"0b6bcdedc36031d81ed1e6913535ca21ac47a533c5995a40951eb06e7e01eb47"},
