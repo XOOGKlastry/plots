@@ -7,8 +7,8 @@ window.NazwyMapa = (() => {
   const app = window.PLOTS, map = app?.map; if (!map) return null;
   const esc = app.esc, ic = n => window.Icons?.svg(n) || "", $ = q => box.querySelector(q), ID = "dawne-nazwy", W = "x-dawne-nazwy";
   const POLA = [["d", "Niemiecka", "#3d5a73", "Przed 1945 r."], ["w", "W 1945 r.", "#9a5b13", "Po wojnie"], ["n", "Dzisiejsza", "#8f1226", "Dziś"]];
-  /* Skąd wzięła się polska nazwa: o = od człowieka, t = ten sam sens, b = podobne brzmienie, i = zupełnie inna; brak = nie rozstrzygamy. */
-  const SKAD = [["o", "Od człowieka", "#8f1226"], ["t", "Przetłumaczona", "#2f7d4f"], ["b", "Podobne brzmienie", "#3f6fb0"], ["i", "Zupełnie inna", "#b0701a"]];
+  /* Skąd wzięła się polska nazwa: o = od człowieka, t = ten sam sens, c = ten sam sens tylko części nazwy, b = podobne brzmienie, i = zupełnie inna; brak = nie rozstrzygamy. */
+  const SKAD = [["o", "Od człowieka", "#8f1226"], ["t", "Przetłumaczona", "#2f7d4f"], ["c", "Częściowo ta sama", "#8a9a2b"], ["b", "Podobne brzmienie", "#3f6fb0"], ["i", "Zupełnie inna", "#b0701a"]];
   const css = `
 body.nazwy-on :is(#panel,.side-mods,#collapse,#search,#mpKamerdyner,.urz-pin,.urz-panel,.ext-chip,.distance-fab,.maplibregl-popup){display:none!important}
 .nm[hidden],.nm [hidden]{display:none!important}
@@ -76,7 +76,7 @@ html:not(.no-anim) .nm:not([hidden]){animation:nm .3s cubic-bezier(.2,1,.4,1)}@k
   function opisSkad(i, q) {
     const w = O?.o?.[i], rod = SKAD.find(x => x[0] === q[7]), h = O?.w?.[i], wiki = (t, n) => `<a href="https://pl.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(n)}</a>`; if (!O) return "";
     const sl = (O.s?.[i] || []).map(j => O.c[j]).map(([a, b]) => `${esc(a)} to ${esc(b)}`).join(", ");
-    const t = w ? esc(w[0]) : q[7] === "t" ? `To samo znaczenie: ${sl}.` : q[7] === "b" ? "Obie nazwy brzmią podobnie, więc jedna najpewniej powstała z drugiej." : q[7] === "i" ? "Polska nazwa nie przypomina niemieckiej ani brzmieniem, ani znaczeniem. Mogła wrócić z dawnych dokumentów albo powstać po wojnie." : "Z samych nazw nie da się tego rozstrzygnąć.";
+    const t = w ? esc(w[0]) : q[7] === "t" ? `To samo znaczenie: ${sl}.` : q[7] === "c" ? `Zgadza się część nazwy: ${sl}. Reszta jest inna.` : q[7] === "b" ? "Obie nazwy brzmią podobnie, więc jedna najpewniej powstała z drugiej." : q[7] === "i" ? "Porównanie samych nazw nie pokazuje podobieństwa w brzmieniu ani w znaczeniu. Nie sprawdził tego jeszcze językoznawca." : "Z samych nazw nie da się tego rozstrzygnąć.";
     const art = h === 1 ? q[2] : h; return `<div class="nm-sk"><b style="--c:${rod?.[2] || "#a7adb5"}"><i></i>${rod?.[1] || "Pochodzenie niepewne"}</b><p>${t}</p>${w?.[1] ? wiki(w[1], w[1].replace(/ \(.*/, "")) : ""}${art ? wiki(art, "Wikipedia: " + q[2]) : ""}</div>`;
   }
   function karta(i) {
@@ -123,7 +123,7 @@ html:not(.no-anim) .nm:not([hidden]){animation:nm .3s cubic-bezier(.2,1,.4,1)}@k
     kto = null; $(".nm-k").hidden = true; wys(); calosc(900);
     try { D = await window.ExtraLayers.data(ID); if (!S) S = { k: D.p.map(q => [q[2], q[3], q[6]].filter(Boolean).map(goly)), gm: new Map() }; } catch { return; }
     if (!on) return; pokazSkad(!!o.skad); wybierz(o.pole || pole); podklad();
-    if (!O) fetch("data/opowiesci/nazwy_skad.json?v=3").then(r => r.ok ? r.json() : null).then(x => { O = x; if (on && kto != null) karta(kto); }).catch(() => {});
+    if (!O) fetch("data/opowiesci/nazwy_skad.json?v=4").then(r => r.ok ? r.json() : null).then(x => { O = x; if (on && kto != null) karta(kto); }).catch(() => {});
     window.PLOTS_GMINY?.all?.().then(L => { S.gm = new Map(L.map(g => [g.k, g.n])); }).catch(() => {});
     window.Track?.("nazwy");
   }

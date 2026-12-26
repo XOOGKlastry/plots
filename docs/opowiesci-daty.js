@@ -181,7 +181,7 @@ window.OPOWIESCI_DATY = {
   "wynalazki": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"01c337c936fc8af7db7125450f058858f3ed85b55504a3b48a79c68646f70b5e"},
   "wyspy": {"updated":"2026-12-23T16:53:06+01:00","fingerprint":"3e196c9ee47b59dfe57fefa25b93437720a65bbabd5dee90069b78c9839f5737"},
   "zabory": {"updated":"2026-12-20T00:45:48+01:00","fingerprint":"bf1df7b5aa7aabe13ed3e14613ba5cf8286d687a1a9ba6921ef0dd96b0a12183"},
-  "zachod": {"updated":"2026-12-25T09:29:02.715Z","fingerprint":"9f934f0f4b9d338e9ab5a7a428df81f6ab758f44dafec38d31438a6cb0f23b6e"},
+  "zachod": {"updated":"2026-12-26T21:38:45.547Z","fingerprint":"dc876eeb5c1bba6d209f87bc436523c25d4ac7c11a3270ce5165fbf795f6f248"},
   "zakupy": {"updated":"2026-12-24T02:20:02+01:00","fingerprint":"9ee86200ee5315b16e7cdc66f952d89f0a4853b86cef98c4bd598399d8d00b61"},
   "zamki": {"updated":"2026-12-25T02:33:17+01:00","fingerprint":"6e17e5cc76f37856273b9f7d5cddf37cd8e43400d22cc091d58697c05a458ecf"},
   "zanikle": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"f10cc7fabacca7f68b951c39bdfe3019f818bafd023b354c2fcdd4010add24a8"},

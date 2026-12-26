@@ -50,10 +50,10 @@ test("mapa dawnych nazw: warstwa, trzy przyciski, wyszukiwarka, wejście z opowi
 });
 test("pochodzenie nazw: rodzaj przy miejscu, opis i hasło, od którego się wzięło", () => {
   const N = JSON.parse(czytaj("data/opowiesci/nazwy.json")).p, O = JSON.parse(czytaj("data/opowiesci/nazwy_skad.json")), m = czytaj("nazwy-mapa.js"), nr = n => N.findIndex(q => q[2] === n);
-  for (const q of N) assert.ok([undefined, "o", "t", "b", "i"].includes(q[7]), q[2]);
-  for (const [n, k] of [["Kętrzyn", "o"], ["Giżycko", "o"], ["Zielona Góra", "t"], ["Jelenia Góra", "t"], ["Wrocław", undefined]]) assert.equal(N[nr(n)][7], k ?? N[nr(n)][7], n);
+  for (const q of N) assert.ok([undefined, "o", "t", "c", "b", "i"].includes(q[7]), q[2]);
+  for (const [n, k] of [["Kętrzyn", "o"], ["Giżycko", "o"], ["Zielona Góra", "t"], ["Jelenia Góra", "t"], ["Żelazno", "t"], ["Nowaczyzna", "t"], ["Nowogrodziec", "t"], ["Stawiec", "c"], ["Wrocław", undefined]]) assert.equal(N[nr(n)][7], k ?? N[nr(n)][7], n);
   assert.equal(O.o[nr("Kętrzyn")][1], "Wojciech Kętrzyński"); assert.ok(Object.keys(O.w).length > 8000);
-  for (const [i, q] of N.entries()) { if (q[7] === "o") assert.ok(O.o[i]?.[0] && O.w[i], q[2]); if (q[7] === "t") assert.ok(O.o[i] || O.s[i]?.length && O.s[i].every(j => O.c[j]), q[2]); }
+  for (const [i, q] of N.entries()) { if (q[7] === "o") assert.ok(O.o[i]?.[0] && O.w[i], q[2]); if (q[7] === "t" || q[7] === "c") assert.ok(O.o[i] || O.s[i]?.length && O.s[i].every(j => O.c[j]), q[2]); }
   for (const [t] of Object.values(O.o)) { assert.ok(t.length < 190, t); assert.ok(!/—/.test(t), t); } assert.match(m, /Pochodzenie niepewne/); assert.match(m, /pl\.wikipedia\.org\/wiki\//);
 });
 test("opowieści przy miejscach: punkty, gminy i warstwy prowadzą do istniejących kroków", async () => {

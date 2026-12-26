@@ -133,8 +133,8 @@
     window.Track?.("raport_pdf_zapis", { gmina: g?.n, teryt: g?.k });
     setTimeout(() => window.print(), 50);
   }
-  const przez = (id, fn) => window.Dostep ? window.Dostep.wejdz(id, fn) : fn();
-  window.GminaReport = { open: () => przez("raport-gminy", open) };
+  const przez = (id, fn, o) => window.Dostep ? window.Dostep.wejdz(id, fn, o) : fn();
+  window.GminaReport = { open: () => przez("raport-gminy", open, { klucz: "gmina:" + (window.PLOTS_GMINY?.report?.gmina()?.k || ""), przyklad: async () => { await window.PLOTS_GMINY?.select?.("1002043"); window.PLOTS_GMINY?.openDetails(); open(); } }) };
 
   /* Parcel / address report: the place card as it is on screen (every section opened), a snapshot of the map and the sources. */
   const PLACE_STRIP = ".place-distance-action,.copy,.nav-apps,.navbtns,.nav-actions,.google-action,.terr-obw-slot:empty,.key-strip,.ios-chev,.lst,[data-near-more]";
@@ -207,5 +207,5 @@
     progress("Gotowe", 1); printBtn.disabled = false; dlg.classList.add("is-ready"); window.Track?.("raport_analizy");
   }
   window.ReportDoc = { open: openDoc };
-  window.PlaceReport = { open: () => przez("raport-dzialki", openPlace) };
+  window.PlaceReport = { open: () => przez("raport-dzialki", openPlace, { klucz: (p => p && Number.isFinite(+p.lon) ? `punkt:${(+p.lon).toFixed(5)},${(+p.lat).toFixed(5)}` : "")(app.currentPlace?.()) }) };
 })();
