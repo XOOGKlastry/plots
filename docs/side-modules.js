@@ -92,7 +92,7 @@
       .finally(()=>{delete b.dataset.moduleLoading;b.removeAttribute("aria-busy");});
   },true);
   // Planer biogazowni: wczytywany dopiero po kliknięciu przycisku [data-biogaz] albo z adresu ?biogaz=1 (?biogaz=lon,lat,promień).
-  const biogaz=o=>load("biogaz.js?v=2","Biogaz").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie."));
+  const biogaz=o=>load("biogaz.js?v=3","Biogaz").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie."));
   window.AtlasBiogaz=biogaz;
   document.addEventListener("click",e=>{
     const b=e.target.closest?.("[data-biogaz]");if(!b)return;
@@ -103,7 +103,7 @@
   if(q.has("biogaz")){const v=q.get("biogaz").split(",").map(Number),start=()=>biogaz({pt:v.length>1&&v.every(Number.isFinite)?v.slice(0,2):null,r:v[2]});
     if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Planer energii gminy: przycisk [data-energia-plan="kod gminy"] albo adres ?energia=kod.kod,zużycie,słońce,wiatraki,biogaz,magazyn.
-  const energia=o=>load("energia-plan.js?v=2","EnergiaPlan").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie."));
+  const energia=o=>load("energia-plan.js?v=3","EnergiaPlan").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie."));
   window.AtlasEnergia=energia;
   document.addEventListener("click",e=>{
     const b=e.target.closest?.("[data-energia-plan]");if(!b)return;

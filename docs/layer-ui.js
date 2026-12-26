@@ -17,7 +17,7 @@
   l.insertBefore(ic,l.querySelector('div'));
  });}
 
- function counts(){panel.querySelectorAll('.layer-section').forEach(d=>{const n=d.querySelectorAll('.layer-entry input[type=checkbox]:checked').length;d.querySelector('.group-count').textContent=n?n+' aktywne':'';});}
+ function counts(){panel.querySelectorAll('.layer-section').forEach(d=>{const n=d.querySelectorAll('.layer-entry input[type=checkbox]:checked:not(#lyrAnim,#lyrAdr,#lyrOrthoLabels)').length;d.classList.toggle('ma-wl',n>0);d.querySelector('.group-count').textContent=n?n+(n===1?' włączona':n%10>1&&n%10<5&&(n%100<12||n%100>14)?' włączone':' włączonych'):'';});}
  function setup(){
   if(panel.dataset.grouped||!document.getElementById('surPrices')||!document.getElementById('plan-mpzp'))return;
   panel.dataset.grouped='true';
@@ -34,7 +34,7 @@
   const prices=document.createElement('div');prices.id='priceLayers';prices.className='layer-group';services.after(prices);prices.append(priceEntry,legend);
   group(prices,'Ceny nieruchomości','buildings');
   const settings=document.createElement('div');settings.className='layer-settings';panel.querySelector('#noLayers').after(settings);
-  const cadastral=document.getElementById('cadastralLayers');cadastral.querySelector('h3').textContent='Nakładki';document.querySelector('#basemaps').after(cadastral);
+  const cadastral=document.getElementById('cadastralLayers');cadastral.querySelector('h3').textContent='Działki';document.querySelector('#bmBox').after(cadastral);
   // Ownership colours: always visible (a phone tap near its edge can snap to the parcel switch, which used to hide this row); switching colours on also turns parcels on.
   const dzToggle=document.getElementById('lyrDz'),colors=document.createElement('div');colors.className='layer-entry layer-sub';colors.dataset.keywords='własności własność kolory działek grupy rejestrowe';colors.innerHTML='<label class="sw"><input type="checkbox" id="lyrParcelColors"><span></span><div>Własności<small>Koloruje działki według grup rejestrowych</small></div></label>';dzToggle.closest('.layer-entry').after(colors);
   const legendBox=document.getElementById('legendDetails');if(legendBox){legendBox.open=false;colors.append(legendBox);}
@@ -42,10 +42,11 @@
   colorToggle.checked=PLOTS.store.get('parcelColors','outline')==='groups';colorToggle.onchange=()=>{if(colorToggle.checked&&!dzToggle.checked){dzToggle.checked=true;dzToggle.dispatchEvent(new Event('change',{bubbles:true}));}PLOTS.setParcelColors(colorToggle.checked?'groups':'outline');syncColors();};dzToggle.addEventListener('change',syncColors);document.addEventListener('plots:parcel-colors',e=>{colorToggle.checked=e.detail==='groups';syncColors();});syncColors();
   // One tap turns every overlay off (parcels, addresses, plans, terrain, services); names on imagery stay.
   const off=document.createElement('button');off.type='button';off.id='layersOff';off.className='layers-off';
-  document.querySelector('#basemaps').after(off);
+  document.querySelector('#bmBox').after(off); // map-polish.js przenosi go do nagłówka listy włączonych warstw
   const onBoxes=()=>[...panel.querySelectorAll('.layer-entry input[type=checkbox]:checked')].filter(i=>i.id!=='lyrParcelColors'&&i.id!=='lyrAdr'&&i.id!=='lyrAnim');
-  function syncOff(){const n=onBoxes().length;off.disabled=!n;off.innerHTML=`${Icons.svg('stack')}${n?`Wyłącz warstwy <b>${n}</b>`:'Warstwy wyłączone'}`;}
-  off.onclick=()=>{const c=document.getElementById('lyrParcelColors');if(c?.checked){c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}));}onBoxes().forEach(i=>{i.checked=false;i.dispatchEvent(new Event('change',{bubbles:true}));});syncOff();};
+  function syncOff(){const n=onBoxes().length;off.disabled=!n;off.textContent='Wyłącz wszystkie';}
+  // Ręczne wyłączanie z daleka zostawia działki: nie ma ich wtedy na liście włączonych. Prezentacja i struktura gminy klikają z kodu i gaszą wszystko.
+  off.onclick=e=>{const bezDzialek=e?.isTrusted&&PLOTS.map.getZoom()<13,c=document.getElementById('lyrParcelColors');if(c?.checked&&!bezDzialek){c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}));}onBoxes().filter(i=>!bezDzialek||i.id!=='lyrDz').forEach(i=>{i.checked=false;i.dispatchEvent(new Event('change',{bubbles:true}));});syncOff();};
   panel.addEventListener('change',()=>setTimeout(syncOff));syncOff();
   const range=document.querySelector('#cadastralLayers .range');if(range)settings.append(range);
   for(const el of [...panel.children])if(el.id==='legendDetails'||el.id==='installApp'||el.id==='jakToDziala'||el.matches('p.source-note'))settings.append(el);

@@ -26,6 +26,7 @@ body.nazwy-on :is(#panel,.side-mods,#collapse,#search,#mpKamerdyner,.urz-pin,.ur
 .nm-sk{margin-top:12px}.nm-sk b{display:flex;align-items:center;gap:8px;font-weight:650}.nm-sk p{margin:3px 0 0;color:#1b1e24;font-size:14.5px}.nm-sk a{display:inline-flex;align-items:center;min-height:32px;margin-right:16px;color:#254B5D;font-size:14px;font-weight:600}
 .nm-k{margin-top:14px;padding-top:14px;border-top:1px solid #e6e8ec}.nm-k dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:baseline;margin:0}.nm-k dt{color:#565b66;font-size:13.5px}.nm-k dd{margin:0;font-size:19px;font-weight:650;line-height:1.2;color:var(--c);overflow-wrap:anywhere}.nm-k .nm-d,.nm-w b i{font-family:"Grenze Gotisch",serif;font-weight:560;font-style:normal;font-size:1.12em}.nm-k .nm-d{font-size:22px}.nm-k dd s{text-decoration-thickness:1.5px;text-decoration-color:#c92a2a}.nm-k p{margin:8px 0 0;color:#565b66;font-size:14px}
 .nm-a{display:flex;gap:8px;margin-top:12px}.nm-a button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 10px;border:0;border-radius:13px;background:#eef1f3;font-weight:650;font-size:14.5px}.nm-a svg{width:18px;height:18px;fill:currentColor}.nm-a .nm-op{background:#306078;color:#fff}
+.nm.okn-zw .nm-k :is(.nm-sk,.nm-ops){display:none!important}
 .nm small{display:block;margin-top:12px;color:#6b7078;font-size:12px;line-height:1.4}
 @media(max-width:767px){.nm{left:8px;right:8px;top:auto;bottom:calc(70px + env(safe-area-inset-bottom,0px));width:auto;max-height:52dvh;padding:12px 14px;border-radius:18px}.nm h2{font-size:19px}.nm-g p,.nm small{display:none}.nm-g{align-items:center}.nm-x{margin:-4px -6px -4px 0}.nm-p{margin-top:8px}.nm-k{margin-top:10px;padding-top:10px}.nm-a{margin-top:10px}
  body.nazwy-on.layers-open .nm{display:none}body.nazwy-on :is(.fabs,.maplibregl-ctrl-top-right){display:none!important}
@@ -33,7 +34,7 @@ body.nazwy-on :is(#panel,.side-mods,#collapse,#search,#mpKamerdyner,.urz-pin,.ur
 html:not(.no-anim) .nm:not([hidden]){animation:nm .3s cubic-bezier(.2,1,.4,1)}@keyframes nm{from{opacity:0;transform:translateY(12px)}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.append(st);
   const goly = s => String(s).toLowerCase().replace(/ł/g, "l").replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  let box = null, on = false, pole = "d", kto = null, skad = false, tylko = "", O = null, D = null, S = null, bylo = null, wroc = null, schowane = [], t = 0;
+  let box = null, okno = null, on = false, pole = "d", kto = null, skad = false, tylko = "", O = null, D = null, S = null, bylo = null, wroc = null, schowane = [], t = 0;
 
   /* ---------- mapa ---------- */
   const kol = p => skad ? ["match", ["get", "k"], ...SKAD.flatMap(q => [q[0], q[2]]), "#a7adb5"] : p === "w" ? ["case", ["has", "w"], POLA[1][2], "#9fabb6"] : POLA.find(q => q[0] === p)[2];
@@ -102,7 +103,7 @@ html:not(.no-anim) .nm:not([hidden]){animation:nm .3s cubic-bezier(.2,1,.4,1)}@k
       <div class="nm-k" hidden aria-live="polite"></div>
       <div class="nm-a"><button type="button" class="nm-los">${ic("sparkle")}<span>Wylosuj miejsce</span></button><button type="button" class="nm-op" hidden>${ic("book-open")}Do opowieści</button></div>
       <small>Nazwy niemieckie i dzisiejsze: © autorzy OpenStreetMap. Nazwy z pierwszych miesięcy: polska Wikipedia. Tych ostatnich nie znamy dla wszystkich miejsc. Pochodzenie: polska Wikipedia, a gdzie milczy, porównanie obu nazw.</small>`;
-    document.body.append(box); const pole0 = $("input");
+    document.body.append(box); const pole0 = $("input"); okno = window.Okienko?.dodaj(box, $(".nm-x"), { karta: ".nm-k", po: v => { if (v) karta(null); wys(); } });
     pole0.addEventListener("input", () => szukaj(pole0.value)); pole0.addEventListener("keydown", e => { if (e.key === "Enter") { $(".nm-w button")?.click(); pole0.blur(); } });
     box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.openOpowiesci) close(false); else if (b.dataset.p) wybierz(b.dataset.p); else if (b.dataset.k) { const k = tylko === b.dataset.k ? "" : b.dataset.k; if (pole === "w") wybierz("n"); pokazSkad(true, k); if (k) { karta(null); calosc(700); } } else if (b.matches(".nm-r")) { if (!skad && pole !== "n") wybierz("n"); pokazSkad(!skad); } else if (b.dataset.i) { pole0.value = ""; szukaj(""); lec(+b.dataset.i); } else if (b.matches(".nm-x")) close(); else if (b.matches(".nm-los")) losuj();
@@ -112,7 +113,7 @@ html:not(.no-anim) .nm:not([hidden]){animation:nm .3s cubic-bezier(.2,1,.4,1)}@k
   const cb = () => document.getElementById("x-" + ID);
   async function open(o = {}) {
     if (on) return; on = true; if (!box) zbuduj(); if (window.HerbyMapa?.isOpen()) window.HerbyMapa.close(false);
-    bylo = { c: map.getCenter(), z: map.getZoom() }; wroc = o.wroc || null; $(".nm-op").hidden = !wroc; document.body.classList.add("nazwy-on"); box.hidden = false; $("input").value = ""; $(".nm-w").innerHTML = "";
+    bylo = { c: map.getCenter(), z: map.getZoom() }; wroc = o.wroc || null; $(".nm-op").hidden = !wroc; document.body.classList.add("nazwy-on"); box.hidden = false; okno?.ustaw(false); $("input").value = ""; $(".nm-w").innerHTML = "";
     window.UIHistory?.open("nazwy", () => close(true)); map.on("click", klik); map.on("mousemove", ruch); map.on("styledata", styl); addEventListener("keydown", klaw, true);
     const c = cb(); if (c && !c.checked) { c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); } app.store.set("extra." + ID, false); // widok nie wraca sam po odświeżeniu strony
     kto = null; $(".nm-k").hidden = true; wys(); calosc(900);

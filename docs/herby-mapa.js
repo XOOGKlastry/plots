@@ -9,7 +9,7 @@ window.HerbyMapa = (() => {
   const css = `
 body.herby-on :is(#panel,.side-mods,#layerPanel,#layersFab,.fabs,#collapse,#search,.mode-switch,.maplibregl-ctrl-top-right,.urz-pin,.urz-panel,.ext-chip,.bm-toggle,.distance-fab,.maplibregl-marker,.maplibregl-popup,.plots-podklad-znak){display:none!important}
 .hm[hidden]{display:none}
-.hm{position:fixed;z-index:30;left:calc(20px + env(safe-area-inset-left,0px));top:20px;width:372px;max-height:calc(100dvh - 40px);overflow:auto;box-sizing:border-box;padding:18px;border-radius:22px;background:#fff;color:#1b1e24;box-shadow:0 12px 40px rgba(20,30,60,.22);font:400 15px/1.45 inherit}
+.hm{position:fixed;z-index:30;left:calc(20px + env(safe-area-inset-left,0px));top:78px;width:372px;max-height:calc(100dvh - 98px);overflow:auto;box-sizing:border-box;padding:18px;border-radius:22px;background:#fff;color:#1b1e24;box-shadow:0 12px 40px rgba(20,30,60,.22);font:400 15px/1.45 inherit}
 .hm button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .hm-g{display:flex;align-items:flex-start;gap:10px}.hm-g>div{flex:1;min-width:0}.hm h2{margin:0;font-size:25px;line-height:1.12;letter-spacing:-.02em}.hm-g p{margin:4px 0 0;color:#565b66;font-size:14.5px}
 .hm-x{flex:none;width:44px;height:44px;margin:-6px -6px 0 0;border:0;border-radius:50%;background:#EFEEE6;display:grid;place-items:center}.hm-x svg{width:18px;height:18px;fill:currentColor}
@@ -24,19 +24,20 @@ body.herby-on :is(#panel,.side-mods,#layerPanel,#layersFab,.fabs,#collapse,#sear
 .hm-k .hm-h{grid-row:1/3;display:grid;place-items:center;height:118px}.hm-k .municipality-crest,.hm-k .municipality-crest a{display:grid;place-items:center;width:104px;height:118px;margin:0;position:static}.hm-k .municipality-crest img{width:auto;height:auto;max-width:104px;max-height:118px;object-fit:contain}.hm-k .municipality-crest svg{width:64px;height:64px;fill:#b9bec8}
 .hm-k h3{margin:0;align-self:end;font-size:21px;line-height:1.15;letter-spacing:-.01em}.hm-k p{margin:0;align-self:start;color:#565b66;font-size:14px}.hm-k button{grid-column:1/3;margin-top:8px}
 .hm small{display:block;margin-top:12px;color:#6b7078;font-size:12px;line-height:1.4}
-@media(max-width:767px){.hm{left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;max-height:64dvh;padding:14px}.hm h2{font-size:21px}.hm-g p{font-size:13.5px}.hm-b{margin-top:10px;gap:6px}.hm-b button{min-height:42px;font-size:13.5px}
+@media(max-width:767px){.hm{left:8px;right:8px;top:auto;bottom:calc(70px + env(safe-area-inset-bottom,0px));width:auto;max-height:56dvh;padding:14px}.hm h2{font-size:21px}.hm-g p{font-size:13.5px}.hm-b{margin-top:10px;gap:6px}.hm-b button{min-height:42px;font-size:13.5px}
  .hm-k{margin-top:10px;padding-top:10px;grid-template-columns:76px 1fr}.hm-k .hm-h{height:84px}.hm-k .municipality-crest,.hm-k .municipality-crest a{width:76px;height:84px}.hm-k .municipality-crest img{max-width:76px;max-height:84px}.hm-k h3{font-size:19px}
- body.herby-on :is(.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left){bottom:calc(var(--hm,300px) + 10px)}
+ body.herby-on :is(.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left){bottom:calc(var(--hm,300px) + 72px)}
  .hm[data-karta="1"] :is(.hm-g p,.hm-b,small){display:none}.hm small{margin-top:8px;font-size:11px}}
 @media(max-height:480px){.hm{top:8px;bottom:8px;right:auto;width:330px;max-height:none}}
+.hm h2:focus{outline:none}
 html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@keyframes hm{from{opacity:0;transform:translateY(14px)}}`;
   const WOJ = { "02": "dolnośląskie", "04": "kujawsko-pomorskie", "06": "lubelskie", "08": "lubuskie", 10: "łódzkie", 12: "małopolskie", 14: "mazowieckie", 16: "opolskie", 18: "podkarpackie", 20: "podlaskie", 22: "pomorskie", 24: "śląskie", 26: "świętokrzyskie", 28: "warmińsko-mazurskie", 30: "wielkopolskie", 32: "zachodniopomorskie" };
-  let box = null, on = false, kto = null, barwa = "", bylo = null, F = null, KLUCZE = null, grupy = {}, GM = null;
+  let box = null, okno = null, on = false, kto = null, barwa = "", bylo = null, F = null, KLUCZE = null, grupy = {}, GM = null;
   const st = document.createElement("style"); st.textContent = css; document.head.append(st);
 
   /* ---------- widok ---------- */
   const mobil = () => innerWidth < 768 && innerHeight > 480;
-  const margines = () => mobil() ? { top: 14, left: 8, right: 8, bottom: Math.min(innerHeight * .6, (box?.offsetHeight || 260) + 16) } : { top: 24, right: 24, bottom: 24, left: Math.min(412, innerWidth * .45) };
+  const margines = () => mobil() ? { top: 14, left: 8, right: 8, bottom: Math.min(innerHeight * .6, (box?.offsetHeight || 260) + 78) } : { top: 24, right: 24, bottom: 24, left: Math.min(412, innerWidth * .45) };
   const wys = () => document.body.style.setProperty("--hm", (box?.offsetHeight || 300) + "px");
   const cala = t => map.fitBounds(PL, { padding: margines(), duration: t });
   async function dane() {
@@ -84,7 +85,7 @@ html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@
       <div class="hm-k" hidden aria-live="polite"></div>
       <div class="hm-a"><button type="button" class="hm-los">${ic("sparkle")}Wylosuj herb</button><button type="button" class="hm-sh">${ic("share-network")}Udostępnij</button></div>
       <small>Herby: Wikimedia Commons, część ze stron gmin. Źródło otworzysz, dotykając herbu w karcie. Pola w romby to gminy, których herbu nie mamy.</small>`;
-    document.body.append(box);
+    document.body.append(box); okno = window.Okienko?.dodaj(box, $(".hm-x"), { karta: ".hm-k", po: v => { if (v) karta(null); wys(); } });
     box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.b !== undefined) wybierz(b.dataset.b); else if (b.matches(".hm-x")) close(); else if (b.matches(".hm-los")) losuj(); else if (b.matches(".hm-sh")) podziel();
       else if (b.matches(".hm-ot")) { const k = kto; close(false); window.PLOTS_GMINY?.select(k, true).then?.(() => window.PLOTS_GMINY.openDetails()); } });
@@ -92,7 +93,7 @@ html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@
   async function open() {
     if (on) return; on = true; if (!box) zbuduj();
     const cb = document.getElementById("x-herby"); bylo = { c: map.getCenter(), z: map.getZoom(), w: !!cb?.checked };
-    document.body.classList.add("herby-on"); box.hidden = false; kto = null; box.dataset.karta = ""; $(".hm-k").hidden = true; wybierz("");
+    document.body.classList.add("herby-on"); box.hidden = false; okno?.ustaw(false); kto = null; box.dataset.karta = ""; $(".hm-k").hidden = true; wybierz("");
     window.UIHistory?.open("herby", () => close(true)); map.on("click", klik); map.on("styledata", warstwy); addEventListener("keydown", klaw, true);
     if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event("change")); app.store.set("extra.herby", false); } // na czas widoku; po ponownym wejściu na stronę warstwa ma być taka jak przedtem
     wys(); cala(900); $("h2").tabIndex = -1; $("h2").focus({ preventScroll: true });

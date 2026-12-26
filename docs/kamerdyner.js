@@ -76,7 +76,7 @@
    }
  }
  const dock=document.createElement("button");dock.type="button";dock.className="mk-dock";dock.innerHTML=`<img src="${IMG}" alt=""><span><b>Asystent mapy</b><small>Zapytaj o warstwy, dane i opowieści</small></span>${svg("caret-right")}`;
- $("#basemaps")?.before(dock);
+ ($("#bmBox")||$("#basemaps"))?.before(dock);
  const badge=document.createElement("img");badge.className="mk-dock-badge";badge.src=IMG;badge.alt="";badge.hidden=true;$("#layersFab").append(badge);
  function setDocked(v){docked=v;try{localStorage.setItem("mp.kamerdyner",v?"dock":"show");}catch{}sync();}
  const compact=()=>matchMedia("(max-width:767px)").matches;
@@ -268,7 +268,7 @@
    if(/z lotu ptaka|ortofoto|ortofotomapa/.test(f)){
      message(q.source?"Zdjęcia z lotu ptaka pochodzą z usług ortofotomapy GUGiK. Rok widocznego zdjęcia zależy od miejsca i nalotu.":"Zdjęcie z lotu ptaka to podkład mapy. Możesz także szukać archiwalnych zdjęć w Starych mapach.");
      if(q.source)link("Geoportal GUGiK ↗","https://www.geoportal.gov.pl/");
-     append(button("Z lotu ptaka",async()=>{close();await app.setBasemap("gp-orto",true);app.openLayers();$("#basemaps")?.scrollIntoView({block:"center",behavior:"auto"});},"Rok i dostępność zależą od zdjęcia źródłowego."));
+     append(button("Z lotu ptaka",async()=>{close();await app.setBasemap("gp-orto",true);app.openLayers();const okno=$("#bmBox");if(okno)okno.open=true;okno?.scrollIntoView({block:"center",behavior:"auto"});},"Rok i dostępność zależą od zdjęcia źródłowego."));
      const hist=catalog.find(l=>l.id==="x-stare-mapy");if(hist)append(button("Stare mapy i loty archiwalne",()=>layerDetails(hist)));return;
    }
    if(!hits.length){message("Nie znalazłem takiej warstwy. Otwórz katalog albo spróbuj nazwać temat inaczej.");append(button("Otwórz Warstwy",()=>{close();app.openLayers();}));return;}

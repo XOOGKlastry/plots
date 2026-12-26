@@ -42,7 +42,7 @@ body.biogaz-on :is(#panel,.side-mods,#collapse,#search,#mpKamerdyner,.urz-pin,.u
  body.biogaz-on.layers-open .bg{display:none}body.biogaz-on :is(.fabs,.maplibregl-ctrl-top-right){display:none!important}}
 html:not(.no-anim):not(.bez-ruchu) .bg:not([hidden]){animation:bg .3s cubic-bezier(.2,1,.4,1)}@keyframes bg{from{opacity:0;transform:translateY(12px)}}`;
   document.head.append(Object.assign(document.createElement("style"), { textContent: css }));
-  let box = null, on = false, D = null, pt = null, R = 15, udz = 25, ha = 0, dom = 500, bylo = null, schowane = [], wynik = null, nr = 0, t = 0, pop = null, siatka = null, wroc = null, otw = new Set();
+  let box = null, okno = null, on = false, D = null, pt = null, R = 15, udz = 25, ha = 0, dom = 500, bylo = null, schowane = [], wynik = null, nr = 0, t = 0, pop = null, siatka = null, wroc = null, otw = new Set();
   const mobil = () => innerWidth < 768, ruch = () => document.documentElement.classList.contains("bez-ruchu") ? 0 : 900;
   const margines = () => mobil() ? { top: 112, left: 12, right: 12, bottom: (box?.offsetHeight || 300) + 84 } : { top: 30, right: 80, bottom: 30, left: 420 };
   const km = (a, b) => { const k = Math.cos((a[1] + b[1]) / 2 * Math.PI / 180); return Math.hypot((a[0] - b[0]) * 111.32 * k, (a[1] - b[1]) * 111.2); };
@@ -142,7 +142,7 @@ html:not(.no-anim):not(.bez-ruchu) .bg:not([hidden]){animation:bg .3s cubic-bezi
     box.classList.add("ma");
   }
   async function wskaz(c, lec = true) {
-    const n = ++nr; pt = c; pop?.remove(); try { await dane(); } catch { app.toast("Nie udało się wczytać danych planera. Spróbuj ponownie."); return; } if (n !== nr || !on) return;
+    const n = ++nr; pt = c; pop?.remove(); okno?.ustaw(false); try { await dane(); } catch { app.toast("Nie udało się wczytać danych planera. Spróbuj ponownie."); return; } if (n !== nr || !on) return;
     const blisko = (A, r) => { const o = []; for (const q of A) { if (Math.abs(q[1] - c[1]) * 111.2 > r) continue; const d = km(c, q); if (d <= r) { q.km = d; o.push(q); } } return o.sort((a, b) => a.km - b.km); }, z = blisko(D.z, R), ile = {}; for (const q of z) ile[q[2]] = (ile[q[2]] || 0) + 1;
     for (const q of D.i) q.km = km(c, q); const nb = [...D.i].sort((a, b) => a.km - b.km)[0]; let g = []; for (const r of [15, 40, 120]) if ((g = blisko(D.g, r)).length > 2) break;
     wynik = { z, ile, i: blisko(D.i, R), nb, g: g.slice(0, 3), zw: zwierzeta(c, R), tu: undefined, ha: null }; siatka = null;
@@ -163,7 +163,7 @@ html:not(.no-anim):not(.bez-ruchu) .bg:not([hidden]){animation:bg .3s cubic-bezi
     box.innerHTML = `<div class="bg-g"><div><h2></h2><p>Biogazownia zamienia nawóz i odpady w prąd i ciepło. Dotknij mapy tam, gdzie mogłaby stanąć, a zobaczysz, ile da i czy to dobre miejsce.</p></div><button type="button" class="bg-x" aria-label="Zamknij planer">${ic("x")}</button></div>
       <div class="bg-a"><span class="bg-e">Albo zobacz przykład</span><div class="bg-c0">${PRZ.map(([n], i) => `<button type="button" data-przyklad="${i}">${n}</button>`).join("")}</div><p class="bg-u">Zielone kropki na mapie to działające biogazownie.</p></div><div class="bg-w" aria-live="polite"></div>
       <details><summary>Skąd te liczby</summary><p>Zwierzęta: GUS, Powszechny Spis Rolny 2020. Gdy koło obejmuje część gminy, bierzemy taką samą część jej zwierząt.</p><p>Nawóz: 9 t obornika na sztukę bydła i 1,7 t gnojowicy na świnię rocznie, średnio dla stada, według tabeli 9 w rozporządzeniu z 31 stycznia 2023 r. (Dz.U. poz. 244). Duża ferma drobiu to ponad 40 tysięcy miejsc, liczymy 680 t rocznie.</p><p>Gaz z tony: obornik bydlęcy 45 m³, gnojowica świńska 28 m³, obornik kurzy 80 m³; hektar kukurydzy około 9500 m³ (FNR, Niemcy). Moc: 4,4 mln m³ biogazu rocznie na 1 MW, tak jak w połowie instalacji z rejestru KOWR.</p><p>Prąd dla ilu osób: biogazownia pracuje około 8000 godzin w roku, a jedna osoba zużywa w domu średnio 823 kWh rocznie (GUS, 2025). Ciężarówka zabiera 25 t.</p><p>Biogazownie: KOWR, rejestr z 21.12.2026. Fermy i zakłady: Europejska Agencja Środowiska (2024) i BDOT10k, GUGiK; część mogła już zniknąć. Stacje: © OpenStreetMap, wolna moc: Energa-Operator. Domy i pola: BDOT10k, w kratkach po około 100 m. Ochrona przyrody: GDOŚ. Plany ogólne: Rejestr Urbanistyczny.</p></details>`;
-    document.body.append(box);
+    document.body.append(box); okno = window.Okienko?.dodaj(box, $(".bg-x"));
     box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset, y = box.scrollTop, odswiez = () => { pokaz(); box.scrollTop = y; };
       if (b.matches(".bg-x")) close(); else if (d.r) { R = +d.r; b.parentNode.querySelectorAll("button").forEach(q => q.setAttribute("aria-pressed", q === b)); if (pt) wskaz(pt); } else if (d.udz) { udz = +d.udz; odswiez(); } else if (d.ha) { ha = +d.ha; odswiez(); } else if (d.dom) { dom = +d.dom; maluj(); odswiez(); }
       else if (d.przyklad) { R = 15; wskaz(PRZ[+d.przyklad][1]); } else if ("lepsze" in d) { const c = lepsze(); if (c) wskaz(c); else app.toast("W tym promieniu nie ma takiego miejsca. Zmniejsz odległość od domów albo zwiększ promień."); }
@@ -179,7 +179,7 @@ html:not(.no-anim):not(.bez-ruchu) .bg:not([hidden]){animation:bg .3s cubic-bezi
   async function open(o = {}) {
     if (on) { if (o.pt) wskaz(o.pt); return; } on = true; if (!box) zbuduj(); if (window.HerbyMapa?.isOpen()) window.HerbyMapa.close(false); window.NazwyMapa?.close(false); app.closeLayers?.();
     bylo = { c: map.getCenter(), z: map.getZoom() }; wroc = o.wroc || null; schowane = [...document.querySelectorAll("#layerPanel .layer-entry input[type=checkbox]:checked")].map(i => i.id).filter(i => i && !/^(lyr|poi)/.test(i)); for (const i of schowane) przelacz(i, false);
-    document.body.classList.add("biogaz-on"); box.hidden = false; box.classList.remove("ma"); pt = wynik = siatka = null; if (o.r && [5, 10, 15, 20, 30].includes(o.r)) R = o.r; otw.clear(); $("h2").textContent = "Co da biogazownia w tej okolicy?"; pokaz();
+    document.body.classList.add("biogaz-on"); box.hidden = false; okno?.ustaw(false); box.classList.remove("ma"); pt = wynik = siatka = null; if (o.r && [5, 10, 15, 20, 30].includes(o.r)) R = o.r; otw.clear(); $("h2").textContent = "Co da biogazownia w tej okolicy?"; pokaz();
     window.UIHistory?.open("biogaz", () => close(true)); map.on("click", klik); map.on("styledata", styl); addEventListener("keydown", klaw, true);
     if (o.pt) return wskaz(o.pt); if (map.getZoom() < 6 || o.wroc) map.fitBounds([[14.1, 49], [24.2, 54.9]], { padding: margines(), duration: ruch() });
     try { await dane(); warstwy(); } catch { app.toast("Nie udało się wczytać danych planera. Spróbuj ponownie."); }

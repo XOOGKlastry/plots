@@ -21,8 +21,8 @@
   const GP = "https://mapy.geoportal.gov.pl/wss/service";
   const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services";
   const BASEMAPS = [
-    { id: "map", name: "Jasna", style: "map-light.json", preview: "light", desc: "OpenFreeMap · styl Positron" },
-    { id: "dark", name: "Ciemna", style: "map-dark.json", preview: "dark", desc: "OpenFreeMap · styl Dark" },
+    { id: "map", name: "Jasna", style: "map-light.json", thumb: "img/widok/bm-jasna.webp", desc: "OpenFreeMap · styl Positron" },
+    { id: "dark", name: "Ciemna", style: "map-dark.json", thumb: "img/widok/bm-ciemna.webp", desc: "OpenFreeMap · styl Dark" },
     { id: "classic", name: "Klasyczna", url: `${ESRI}/World_Street_Map/MapServer/tile/{z}/{y}/{x}`, max: 19, attr: "© Esri", desc: "Esri · mapa uliczna" },
     { id: "gp-orto", name: "Z lotu ptaka", photo: true, desc: "GUGiK · ortofotomapa", url: `${GP}/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=EPSG:3857&TILEMATRIX=EPSG:3857:{z}&TILEROW={y}&TILECOL={x}`, max: 19, attr: "© GUGiK geoportal.gov.pl" },
   ];
@@ -111,7 +111,7 @@
   }
   /* Basemap switch like in Google Maps: a live thumbnail of the other basemap; hover shows its name, a click switches. */
   function bmThumb(b) {
-    if (!b.url) return null;
+    if (!b.url) return b.thumb || null;
     const c = map.getCenter(), z = Math.max(3, Math.min(17, Math.round(map.getZoom()) - 1)), n = 2 ** z, la = c.lat * Math.PI / 180;
     const x = Math.floor((c.lng + 180) / 360 * n), y = Math.floor((1 - Math.log(Math.tan(la) + 1 / Math.cos(la)) / Math.PI) / 2 * n);
     return b.url.replace("{z}", z).replace("{y}", y).replace("{x}", x);
@@ -123,7 +123,6 @@
   const otherBase = () => BASEMAPS.find(b => b.id === (bmId === "gp-orto" ? lastMapId : "gp-orto"));
   function thumb(el, b) {
     if (!el || !b) return;
-    el.dataset.preview = b.preview || "tile";
     const i = el.querySelector("img"), u = bmThumb(b);
     if (!i) return;
     if (u && i.getAttribute("src") !== u) i.src = u;
@@ -136,7 +135,9 @@
     bmToggle.querySelector("span").textContent = sat ? "Z lotu ptaka" : "Mapa";
     thumb(bmToggle, other);
     // Miniatury schowane w panelu nie potrzebują kafli po każdym przesunięciu mapy.
-    if(!$("#layerPanel").hidden)document.querySelectorAll(".bm[data-id]").forEach(el => thumb(el, BASEMAPS.find(x => x.id === el.dataset.id)));
+    if($("#layerPanel").hidden)return;
+    const teraz = BASEMAPS.find(b => b.id === bmId), okno = $("#bmBox summary"); $("#bmNow").textContent = teraz.name; thumb(okno, teraz); okno.querySelector("img").onerror = e => e.target.removeAttribute("src");
+    document.querySelectorAll(".bm[data-id]").forEach(el => thumb(el, BASEMAPS.find(x => x.id === el.dataset.id)));
   }
   function placeBmToggle() {
     const f = document.getElementById("layersFab")?.getBoundingClientRect(); if (!f || !f.width) return;
@@ -153,8 +154,7 @@
   BASEMAPS.forEach((b) => {
     const el = document.createElement("button");
     el.className = "bm"; el.dataset.id = b.id; el.type = "button"; el.setAttribute("aria-pressed", "false");
-    el.dataset.preview = b.preview || "tile";
-    el.innerHTML = `<span class="bm-preview" aria-hidden="true"><img class="bm-th" alt="" loading="lazy"><i></i></span><span class="bm-label"><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></span>`;
+    el.title = b.desc; el.innerHTML = `<img class="bm-th" alt="" loading="lazy"><b>${esc(b.name)}</b>`;
     el.querySelector("img").onerror = e => { e.target.removeAttribute("src"); };
     el.onclick = () => setBasemap(b.id);
     bmBox.appendChild(el);
@@ -528,8 +528,6 @@
     { const a = $("#lyrAdr"); a.checked = true; setVis(["adr-pt", "adr-lbl", "adr-hit"], true); a.closest(".layer-entry")?.setAttribute("hidden", ""); }  // punkty adresowe zawsze widoczne
     const o = $("#opac"); o.value = store.get("opac", 45); $("#opacValue").textContent = o.value + "%";
     o.oninput = () => { store.set("opac", +o.value);applyParcelColors(); $("#opacValue").textContent = o.value + "%"; };
-    const countLayers = () => { $("#layerCount").textContent = document.querySelectorAll("#layerPanel .layer-entry input[type=checkbox]:checked").length; };
-    $("#layerPanel").addEventListener("change", countLayers); countLayers();
 
     // tap: address point has priority, with a touch-friendly hit box
     let clickRevision=0;
