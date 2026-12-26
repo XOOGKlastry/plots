@@ -48,6 +48,16 @@ MOTIFS = {
     "miecze": ("Miecze", r"swords?|miecz(?:a|e|em|y|ów|ami)?"),
     "smoki": ("Smoki", r"dragons?|smok(?:a|i|iem|ów|ami)?"),
     "kozy": ("Kozy i kozły", r"goats?|billy goats?|koz(?:a|y|ę|ą|ie|łem|ła|ły|łów|łami)|kozioł"),
+    "barany": ("Barany i owce", r"rams?|sheep|lambs?|baran(?:a|y|em|ów|ami)?|owc(?:a|y|ę|ą|ami)|owiec"),
+    "byki": ("Byki, tury i bawoły", r"bulls?|aurochs|oxen|ox|buffalo(?:es)?|byk(?:a|i|iem|ów|ami)?|tur(?:a|y|em|ów|ami)?|baw(?:ół|oł(?:a|y|em|ów|ami))"),
+    "zubry": ("Żubry", r"wisents?|european bisons?|bisons?|żubr(?:a|y|em|ów|ami)?"),
+    "zbiki": ("Żbiki", r"wildcats?|wild cats?|żbik(?:a|i|iem|ów|ami)?"),
+    "koguty": ("Koguty", r"roosters?|cockerels?|cocks?|kogut(?:a|y|em|ów|ami)?"),
+    "pelikany": ("Pelikany", r"pelicans?|pelikan(?:a|y|em|ów|ami)?"),
+    "labedzie": ("Łabędzie", r"swans?|łabęd(?:ź|zia|zie|ziem|zi|ziami)"),
+    "mewy": ("Mewy", r"seagulls?|gulls?|mew(?:a|y|ę|ą|ie|ami)?"),
+    "kruki": ("Kruki", r"ravens?|kruk(?:a|i|iem|ów|ami)?"),
+
 
 }
 RULES = {k: re.compile(r"(?<![\w-])(?:" + pat + r")(?![\w-])", re.I) for k, (_, pat) in MOTIFS.items()}
@@ -215,6 +225,7 @@ OFFICIAL = {
     "2405032": (["wieze", "klosy"], "https://gieraltowice.pl/152/herb-gminy-gieraltowice.html"),
     "2408042": (["orly", "miecze"], "https://ornontowice.pl/gmina/symbole/herb-i-flaga-gminy/"),
     "2405021": (["wieze"], "https://www.pyskowice.pl/prezentacja-gminy/herb.html"),
+    "2005022": (["wieze", "zubry"], "https://cms-v2-files.idcom-jst.pl/sites/255/cms/szablony/8150/pliki/glos_bialowiezy_wrzesien_2023.pdf#page=1"),
 }
 
 def verified_visual(manifest: dict[str, Any]) -> dict[str, Any]:
@@ -333,7 +344,7 @@ def update_visual_only(base: dict[str, Any], manifest: dict[str, Any], ids: list
         if visual_tags: row["visualMotifs"]=sorted(visual_tags)
         if metadata: row["metadataMotifs"]=sorted(metadata)
         rows[k]=row
-    return {**base,"checked":checked,"entries":rows}
+    return {**base,"checked":checked,"motifs":{k:n for k,(n,_) in MOTIFS.items()},"entries":rows}
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)

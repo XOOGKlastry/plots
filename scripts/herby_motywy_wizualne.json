@@ -18,15 +18,23 @@
     "0203011": {
       "file": "POL Głogów COA.svg",
       "motifs": [
+        "byki",
+        "korony",
+        "kruki",
+        "krzyze",
+        "ksiezyc",
         "orly"
       ],
+      "reviewSource": "https://www.glogow.pl/urzad/index.php/symbole-miejskie",
       "sha256": "c409a32693de854935ad6fb200e82baa2f39be3c89a0900b3c0d2760c19e703c"
     },
     "0215011": {
       "file": "POL Oława COA.svg",
       "motifs": [
+        "koguty",
         "korony"
       ],
+      "reviewSource": "https://bip.um.olawa.pl/e%2Cpobierz%2Cget.html?id=13857#page=13",
       "sha256": "114301f56b687ae23a1e616afc0b7dbd8a7bdb8b1d8798251fdae81570db683d"
     },
     "0223083": {
@@ -75,6 +83,14 @@
         "wieze"
       ],
       "sha256": "f5fa7b3f80fda7dc160e8e3b2a58e7ba90f0300e6c66c05980aa252fb5caac4a"
+    },
+    "0410053": {
+      "file": "POL Szubin COA.svg",
+      "motifs": [
+        "pelikany"
+      ],
+      "reviewSource": "https://bip.szubin.pl/attachments/download/3222#page=9",
+      "sha256": "e4c53a6a575d92259fb103b0aa08290d64f1b790382b0aecca22a211ac668476"
     },
     "0414093": {
       "file": "POL Świecie COA.svg",
@@ -175,7 +191,8 @@
     "1005011": {
       "file": "Łowicz Coat of arms 2025.png",
       "motifs": [
-        "drzewa"
+        "drzewa",
+        "pelikany"
       ],
       "sha256": "7c95c0aabc819643689c7e3ccf501951541cdd14a429d670579abaa3d1c3db30"
     },
@@ -346,11 +363,21 @@
       ],
       "sha256": "cf0fda5f2991ac033843e6a298f90bc141ac13b0c301f19a09c97612961ac288"
     },
+    "1418043": {
+      "file": "POL Piaseczno COA.svg",
+      "motifs": [
+        "barany"
+      ],
+      "reviewSource": "https://piaseczno.eu/herb-gminy-piaseczno/",
+      "sha256": "8c8728fa75e09687771fdc99a2dd396f6393670c53607594ceecdd6b92dc0856"
+    },
     "1421021": {
       "file": "POL Pruszków COA.svg",
       "motifs": [
-        "wieze"
+        "wieze",
+        "zbiki"
       ],
+      "reviewSource": "https://bip.um.pruszkow.pl/artykul/522/4267/herb-barwy-pruszkowa",
       "sha256": "e2032a8923cd78db0feac3575412b997446b0bddbf0d648f0f412c2269a13601"
     },
     "1428011": {
@@ -503,6 +530,7 @@
     "2202011": {
       "file": "POL Chojnice COA.svg",
       "motifs": [
+        "byki",
         "kwiaty"
       ],
       "sha256": "9c27791e73b4783feb387810f076b778cd4990e73ca090a3a3e40e7ca8a0401f"
@@ -542,6 +570,15 @@
         "gryfy"
       ],
       "sha256": "e948fcba32753e8ad3596a9ef66604fcb7669c345f6c8a68d7216647fd256728"
+    },
+    "2264011": {
+      "file": "POL Sopot COA.svg",
+      "motifs": [
+        "mewy",
+        "ryby"
+      ],
+      "reviewSource": "https://edziennik.gdansk.uw.gov.pl/WDU_G/2025/2267/oryginal/akt.pdf#page=13",
+      "sha256": "545e39693fbb7df85971abb7668edfcdad489812a997c90696bcde90ed2c1510"
     },
     "2401011": {
       "file": "POL Będzin COA.svg",
@@ -840,12 +877,23 @@
       ],
       "sha256": "d4e13ac25b2eedb0fba5f111552424ab045144bd3debffa4abdf20fa6451d523"
     },
+    "3063011": {
+      "file": "POL Leszno COA.svg",
+      "motifs": [
+        "orly",
+        "zubry"
+      ],
+      "reviewSource": "https://bip.leszno.pl/attachments/download/23144#page=2",
+      "sha256": "89adb4c508b35bc44957e0d6e35f117d932c69be9fc0b7f9d095e870359ccc5a"
+    },
     "3208011": {
       "file": "POL Kołobrzeg COA.svg",
       "motifs": [
         "klucze",
+        "labedzie",
         "wieze"
       ],
+      "reviewSource": "https://i-kolobrzeg.pl/strona-3407-symbolika_miasta.html",
       "sha256": "6bfcdda7d54e4ea7545df288c8b19fdcf087aceb2be9030cb6fdf709f05b54dc"
     },
     "3214011": {

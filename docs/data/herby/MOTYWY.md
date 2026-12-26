@@ -3,13 +3,13 @@
 Widok istniejącego witraża PRG: [Herby gmin](https://xoogklastry.github.io/plots/?herby=1),
 zakładka **Motywy**. Barwy pozostają oddzielnym sposobem filtrowania.
 Polska jest wyświetlana na dotychczasowych granicach gmin i kaflach herbów;
-tematy nie zmieniają geometrii ani obrazów.
+tematy nie zmieniają geometrii ani obrazów. Galeria 32 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą bez zmian z istniejących pakietów WebP, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
 
 **Stan 26.12.2026:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych
 tytułów plików sprawdzonych w otwartym API Wikimedia Commons oraz 606
-kategorii lokalnych. 13 opisów urzędowych, 150 oględzin dokładnych plików
-wizerunków (114 z dodatnim oznaczeniem), 640 innych gmin oznaczonych z
-metadanych. Łącznie 767 gmin ma co najmniej jedno wskazanie; 1712 nie ma
+kategorii lokalnych. 14 opisów urzędowych, 150 oględzin dokładnych plików
+wizerunków (118 z dodatnim oznaczeniem), 639 innych gmin oznaczonych z
+metadanych. Łącznie 771 gmin ma co najmniej jedno wskazanie; 1708 nie ma
 wskazania (w tym 90 bez wizerunku, 41 lokalnych lub niezweryfikowanych
 znaków, 12 bez dostępnych metadanych). Liczby motywów nakładają się.
 

@@ -8,6 +8,21 @@
   "use strict";
   const evidenceStatuses=new Set(["tagged","official","visual"]);
   const NOTHING=["==",["get","k"],"-"];
+  // The grouping and emoji are UI cues; the data index and real preview determine membership.
+  const GROUPS=[
+    {id:"animals",label:"Zwierzęta",icon:"🐾",keys:["orly","gryfy","lwy","jelenie","konie","niedzwiedzie","kozy","barany","ryby","smoki","byki","zubry","zbiki","koguty","pelikany","labedzie","mewy","kruki"]},
+    {id:"symbols",label:"Symbole",icon:"👑",keys:["korony","krzyze","miecze","klucze","rogi"]},
+    {id:"nature",label:"Przyroda",icon:"🌿",keys:["drzewa","kwiaty","klosy","gwiazdy","ksiezyc","slonce"]},
+    {id:"objects",label:"Budowle i praca",icon:"🏰",keys:["wieze","mloty","statki"]}
+  ];
+  const EMOJI={orly:"🦅",gryfy:"🛡️",lwy:"🦁",jelenie:"🦌",konie:"🐎",niedzwiedzie:"🐻",kozy:"🐐",barany:"🐏",ryby:"🐟",smoki:"🐉",byki:"🐂",zubry:"🦬",zbiki:"🐈",koguty:"🐓",pelikany:"🐦",labedzie:"🦢",mewy:"🐦",kruki:"🐦‍⬛",korony:"👑",krzyze:"✝️",miecze:"⚔️",klucze:"🗝️",rogi:"📯",drzewa:"🌳",kwiaty:"🌸",klosy:"🌾",gwiazdy:"⭐",ksiezyc:"🌙",slonce:"☀️",wieze:"🏰",mloty:"⚒️",statki:"⛵"};
+  const animalKeys=new Set(GROUPS[0].keys);
+  const emoji=k=>EMOJI[k]||"🛡️";
+  function preview(doc,k,m){
+    const row=doc?.version===1&&doc.entries?.[k];
+    return row && m.entries.get(row.k)?.file===row.file && m.entries.get(row.k)?.motifs.includes(k) &&
+      typeof row.src==="string" && /^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(row.src) ? row : null;
+  }
   const inKeys=keys=>keys.length?["match",["get","k"],keys,true,false]:NOTHING;
   function index(doc, ids) {
     if (doc?.version!==1 || !doc.motifs || !doc.entries) throw Error("Nieobsługiwane dane motywów");
@@ -23,9 +38,10 @@
       else unknown.push(id);
     }
     const labels=new Map(Object.entries(doc.motifs));
-    return {checked:doc.checked,metadataChecked:doc.metadataChecked||doc.checked,method:doc.method,entries,labels,byMotif,known,unknown,missing,total:keys.length,
+    const animals=keys.filter(k=>entries.get(k).motifs.some(t=>animalKeys.has(t)));
+    return {checked:doc.checked,metadataChecked:doc.metadataChecked||doc.checked,method:doc.method,entries,labels,byMotif,known,unknown,missing,animals,total:keys.length,
       counts:{official:keys.filter(id=>entries.get(id).status==="official").length,metadata:keys.filter(id=>entries.get(id).status==="tagged").length,visual:keys.filter(id=>entries.get(id).status==="visual").length,visualReviewed:keys.filter(id=>entries.get(id).visualReviewed).length,available:keys.length-missing.length},
-      match(v){return v==="unknown"?unknown.slice():v==="known"?known.slice():v?byMotif.get(v)?.slice()||[]:keys.slice();},
+      match(v){return v==="unknown"?unknown.slice():v==="known"?known.slice():v==="animals"?animals.slice():v?byMotif.get(v)?.slice()||[]:keys.slice();},
       filters(v){
         if(!v)return {fade:NOTHING,unknown:NOTHING};
         const selected=new Set(this.match(v));
@@ -41,5 +57,5 @@
       return "https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(row.file.replaceAll(" ","_"));
     return "";
   }
-  return {index,source,inKeys,NOTHING};
+  return {index,source,inKeys,NOTHING,GROUPS,emoji,preview};
 });

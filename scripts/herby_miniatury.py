@@ -1,0 +1,38 @@
+"""Pack exact cached crest bytes for the motif selector; no generated shields."""
+from __future__ import annotations
+import base64
+import hashlib
+import json
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "docs/data"
+# Representative positively identified municipality per motif, checked visually.
+SAMPLES = {
+    "orly":"2410053","gryfy":"2214011","lwy":"1002011","jelenie":"0261011",
+    "konie":"1434011","niedzwiedzie":"3022053","kozy":"0663011","ryby":"2473011",
+    "smoki":"1262011","barany":"1418043","byki":"2202011","zubry":"3063011",
+    "zbiki":"1421021","koguty":"0215011","pelikany":"1005011","labedzie":"3208011",
+    "mewy":"2264011","kruki":"0203011","korony":"2261011","krzyze":"2861011",
+    "miecze":"2479011","klucze":"1402011","rogi":"2477011","wieze":"2209011",
+    "mloty":"2469011","statki":"1061011","drzewa":"0265011","kwiaty":"1607053",
+    "klosy":"2412013","gwiazdy":"1263011","ksiezyc":"1864011","slonce":"2601013",
+}
+def main() -> None:
+    manifest = json.loads((DATA/"municipality-crests.json").read_text(encoding="utf-8"))["entries"]
+    motifs = json.loads((DATA/"herby/motywy.json").read_text(encoding="utf-8"))
+    names = {g["k"]:g["n"] for g in json.loads((DATA/"gminy.json").read_text(encoding="utf-8"))["gminy"]}
+    out = {}
+    for motif,k in sorted(SAMPLES.items()):
+        row=motifs["entries"][k]; e=manifest[k]
+        if motif not in row.get("motifs",[]) or row.get("file")!=e["file"] or not e.get("pack"):
+            raise ValueError(f"unverified preview for {motif}: {k}")
+        with (DATA/e["pack"]).open("rb") as f:
+            f.seek(e["offset"]); b=f.read(e["length"])
+        if b[:4]!=b"RIFF" or b[8:12]!=b"WEBP": raise ValueError(f"invalid preview for {k}")
+        out[motif]={"k":k,"n":names[k],"file":e["file"],"sha256":hashlib.sha256(b).hexdigest(),
+                    "src":"data:image/webp;base64,"+base64.b64encode(b).decode("ascii")}
+    path=DATA/"herby/miniatury.json"
+    path.write_text(json.dumps({"version":1,"entries":out},ensure_ascii=False,separators=(",",":"),sort_keys=True)+"\n",encoding="utf-8")
+
+if __name__=="__main__":
+    main()

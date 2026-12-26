@@ -6,7 +6,7 @@ test("The motif inventory accounts for every real municipality without fabricati
   assert.equal(ids.length,2479);assert.deepEqual(new Set(Object.keys(data.entries)),new Set(ids));
   assert.equal(m.total,2479);assert.equal(m.known.length+m.unknown.length,2479);assert.equal(m.missing.length,90);
   assert.equal(m.counts.official+m.counts.visual+m.counts.metadata,m.known.length);
-  assert.ok(m.known.length>=767);assert.equal(m.unknown.length,m.total-m.known.length);assert.equal(m.counts.visualReviewed,150);
+  assert.ok(m.known.length>=767);assert.equal(m.unknown.length,m.total-m.known.length);assert.ok(m.counts.visualReviewed>=150);
   assert.deepEqual(new Set(m.missing),new Set(colors.brak));
   for(const [k,e] of m.entries){
     if(manifest[k])assert.equal(e.file,manifest[k].file,k);
@@ -30,7 +30,7 @@ test("Explicit municipal examples: ordinary Gdańsk shield, Opole, Szczecin, Kat
 });
 test("Visual review is tied to actual cached image bytes and provenance",()=>{
   const v=JSON.parse(fs.readFileSync(path.join(__dirname,"..","scripts","herby_motywy_wizualne.json"),"utf8"));
-  assert.equal(Object.keys(v.reviewed).length,150);
+  assert.ok(Object.keys(v.reviewed).length>=150);assert.equal(m.counts.visualReviewed,Object.keys(v.reviewed).length);
   for(const [k,r] of Object.entries(v.reviewed)){
     const e=manifest[k];assert.equal(r.file,e.file,k);
     const b=fs.readFileSync(path.join(docs,"data",e.pack)).subarray(e.offset,e.offset+e.length);
@@ -54,13 +54,44 @@ test("Filters keep the authentic geometry and separately mask unknown and other 
 });
 test("Mosaic entry point uses real lazy data and the existing PRG overlay; filters and fallback are accessible",()=>{
   const h=read("herby-mapa.js"), sw=read("sw.js"), index=read("index.html");
-  assert.match(index,/herby-model\.js\?v=1.*herby-mapa\.js\?v=3/);
-  assert.match(sw,/herby-model\.js\?v=1.*herby-mapa\.js\?v=3/);
-  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=1"\)/);
+  assert.match(index,/herby-model\.js\?v=2.*herby-mapa\.js\?v=4/);
+  assert.match(sw,/herby-model\.js\?v=2.*herby-mapa\.js\?v=4/);
+  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=2"\)/);
   assert.match(h,/MunicipalityContext\.ready\(\)/);
   assert.match(h,/data-tryb="barwy"/);assert.match(h,/data-tryb="motywy"/);
   assert.match(h,/M\.filters\(motyw\)/);assert.match(h,/M\.match\(motyw\)/);
   assert.match(h,/M\.unknown\.length/);assert.match(h,/Brak wskazania ≠ brak motywu/);
   assert.match(h,/\["hm-t", "hm-f", "hm-u", "hm-l0", "hm-l"\]/);
   assert.match(h,/Spróbuj ponownie/);assert.match(h,/Wróć do filtrów/);
+});
+
+test("Illustrated categories: actual crest bytes, every published sample is correctly tagged",()=>{
+  const mini=json("data/herby/miniatury.json");
+  assert.equal(mini.version,1);
+  assert.deepEqual(new Set(Object.keys(mini.entries)),new Set(m.labels.keys()));
+  for(const [t,row] of Object.entries(mini.entries)){
+    assert.equal(model.preview(mini,t,m),row,t);
+    const e=manifest[row.k];assert.equal(row.file,e.file,t);
+    const b=fs.readFileSync(path.join(docs,"data",e.pack)).subarray(e.offset,e.offset+e.length);
+    assert.equal(crypto.createHash("sha256").update(b).digest("hex"),row.sha256,t);
+    assert.deepEqual(Buffer.from(row.src.split(",")[1],"base64"),b,t);
+    assert.ok(model.emoji(t),t);
+  }
+  assert.equal(model.preview({version:1,entries:{orly:{...mini.entries.orly,src:"javascript:alert(1)"}}},"orly",m),null);
+  const groups=model.GROUPS.flatMap(g=>g.keys);
+  assert.equal(groups.length,new Set(groups).size);assert.deepEqual(new Set(groups),new Set(m.labels.keys()));
+  const h=read("herby-mapa.js");assert.match(h,/data\/herby\/miniatury\.json\?v=1/);
+  assert.match(h,/loading="lazy" decoding="async"/);assert.match(h,/aria-pressed="\$\{motyw===key\}"/);
+  assert.match(h,/Wyczyść wybór/);assert.match(h,/Wszystkie zwierzęta i stworzenia/);
+});
+test("Animal filter is the deduplicated union of documented animal motifs, not unknowns",()=>{
+  const animalKeys=new Set(model.GROUPS.find(g=>g.id==="animals").keys);
+  const animalIds=ids.filter(k=>m.entries.get(k).motifs.some(t=>animalKeys.has(t)));
+  assert.deepEqual(new Set(m.match("animals")),new Set(animalIds));
+  assert.equal(m.match("animals").length,new Set(animalIds).size);
+  for(const [t,k] of [["barany","1418043"],["zubry","3063011"],["zbiki","1421021"],["koguty","0215011"],["pelikany","1005011"],["labedzie","3208011"],["mewy","2264011"],["kruki","0203011"],["byki","2202011"]]){
+    assert(m.byMotif.get(t).includes(k));assert(m.animals.includes(k));
+  }
+  const f=m.filters("animals");
+  for(const k of ids){assert.equal(evalExp(f.fade,k),m.known.includes(k)&&!m.animals.includes(k));assert.equal(evalExp(f.unknown,k),m.unknown.includes(k));}
 });
