@@ -41,7 +41,7 @@ window.KINO_ZDJECIA = (() => {
   function stop() { gra = false; clearTimeout(zegar); karta?.querySelector(".kz-min")?.remove(); L = []; uklad(); }
   const css = document.createElement("style"); css.textContent = `
 .kz-kadr,.kz-min{display:none}
-html body.op-film .op-card.op-card.kz-ma{--kz-w:calc(var(--op-film-h)*1.5);width:min(calc(100% - 32px),calc(var(--kz-w) + 620px));padding-left:var(--kz-w)}
+html body.op-film .op-card.op-card.kz-ma{--kz-w:calc(var(--op-film-b,var(--op-film-h))*1.5);width:min(calc(100% - 32px),calc(var(--kz-w) + 620px));padding-left:var(--kz-w)}
 body.op-film .kz-ma .kz-kadr{display:block;position:absolute;left:0;top:0;bottom:0;width:var(--kz-w);margin:0;overflow:hidden;background:#dfe6e9}
 .kz-z{position:absolute;inset:0;overflow:hidden;animation:kz-wejdz .9s ease both}.kz-z img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%;cursor:zoom-in;animation:kz-ruch 9s ease-out both}
 .kz-cale::before{content:"";position:absolute;inset:-30px;background:var(--kz) center/cover;filter:blur(20px) brightness(.72)}.kz-cale img{position:relative;object-fit:contain;animation:none}
@@ -51,19 +51,21 @@ body.op-film .kz-ma .kz-kadr{display:block;position:absolute;left:0;top:0;bottom
 @keyframes kz-wejdz{from{opacity:0}}@keyframes kz-zejdz{to{opacity:0}}@keyframes kz-ruch{from{transform:scale(1.07)}}
 .bez-ruchu :is(.kz-z,.kz-z img){animation:none!important}@media(prefers-reduced-motion:reduce){.kz-z,.kz-z img{animation:none!important}}
 @media(min-width:761px){
- body.op-film:has(.kz-ma){--op-film-h:min(46dvh,520px)}
+ body.op-film:has(.kz-ma){--op-film-h:min(50dvh,540px)}
  html body.op-film .op-card.op-card:not(.kz-ma){width:min(760px,calc(100% - 32px))}
- html body.op-film .op-card .op-sc>.op-film-caption{display:none!important}html body.op-film .op-card .op-sc>.op-t{display:block!important;flex:none;order:-1;margin:2px 0 6px;font-size:15px;line-height:1.5}
+ html body.op-film .op-card .op-sc>.op-t{margin:2px 0 6px;font-size:15px;line-height:1.5}
  html body.op-film .op-card.kz-ma .op-sc{padding:18px 26px 8px}html body.op-film .op-card.kz-ma .op-sc>.op-t{font-size:16.5px;line-height:1.55;margin:6px 0 10px;color:#2b3f47}html body.op-film .op-card.kz-ma .op-nav{padding:8px 18px 14px}
  html body.op-film .op-card.kz-ma .op-sc>.kz-min{display:flex!important;gap:7px;margin:auto 0 4px;padding-top:10px;order:3;flex:none}
  .kz-min button{width:68px;height:48px;padding:0;border:0;border-radius:9px;overflow:hidden;background:#e3eaed;cursor:pointer;opacity:.72}.kz-min button img{display:block;width:100%;height:100%;object-fit:cover}.kz-min button:hover{opacity:1}.kz-min button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px var(--op-c,#306078)}
 }
-@media(min-width:761px) and (max-width:1100px){html body.op-film .op-card.op-card.kz-ma{--kz-w:min(44vw,calc(var(--op-film-h)*1.3))}}
+@media(min-width:761px) and (max-width:1180px) and (min-height:501px){body.op-film:has(.kz-ma){--op-film-h:min(57dvh,560px)}html body.op-film .op-card.kz-ma .op-nav{flex-wrap:wrap}html body.op-film .op-card.kz-ma .op-nav .op-film-czytaj{order:-4}html body.op-film .op-card.kz-ma .op-nav .op-film-mapa{order:-3}html body.op-film .op-card.kz-ma .op-nav :is(.op-film-czytaj,.op-film-mapa){flex:1 1 calc(50% - 8px)}}
+@media(min-width:761px) and (max-width:1100px){html body.op-film .op-card.op-card.kz-ma{--kz-w:min(44vw,calc(var(--op-film-b,var(--op-film-h))*1.3))}}
 @media(min-width:761px) and (max-height:500px){body.op-film:has(.kz-ma){--op-film-h:min(56dvh,230px)}html body.op-film .op-card.kz-ma .op-sc{padding:8px 14px 2px}html body.op-film .op-card.kz-ma .op-sc>.op-t{font-size:13px;line-height:1.4;margin:2px 0}html body.op-film .op-card.kz-ma .op-sc>.kz-min{display:none!important}html body.op-film .op-card.kz-ma .op-nav{padding:2px 8px 4px}.kz-kadr figcaption{font-size:10.5px;padding:4px 8px}}
 @media(max-width:760px){
- body.op-film:has(.kz-ma){--kz-h:min(23dvh,200px);--op-film-h:calc(var(--kz-h) + min(27dvh,222px))}
+ body.op-film:has(.kz-ma){--kz-h:min(21dvh,190px);--op-film-h:calc(var(--kz-h) + min(37dvh,296px))}
  html body.op-film .op-card.op-card.kz-ma{width:calc(100% - 16px);padding-left:0;padding-top:var(--kz-h)}body.op-film .kz-ma .kz-kadr{right:0;bottom:auto;width:auto;height:var(--kz-h)}
  .kz-kadr figcaption{padding:4px 10px 5px;font-size:10.5px;line-height:1.3}
-}`; document.head.append(css);
+}
+@media(max-width:760px) and (max-height:500px){body.op-film:has(.kz-ma){--op-film-h:min(58dvh,230px)}html body.op-film .op-card.op-card.kz-ma{padding-top:0;padding-left:34%}body.op-film .kz-ma .kz-kadr{right:auto;bottom:0;width:34%;height:auto}}`; document.head.append(css);
   return { start, stop, zatrzymaj };
 })();

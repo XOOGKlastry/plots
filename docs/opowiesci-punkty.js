@@ -22,7 +22,7 @@ window.OPOWIESCI_PUNKTY = function (ctx) {
 body:is(.op-open,.op-menu-on,.stats-open,.dash-open,.struct-open,.distance-mode,.transit-module,.layers-open) .op-powrot{display:none}
 body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@keyframes op-pw{from{opacity:0;transform:translate(-50%,14px)}}
 @media (max-width:1100px) and (min-width:768px){.op-powrot{left:calc(50% + 180px)}}
-@media (max-width:767px){.op-powrot{left:72px;right:72px;bottom:auto;top:calc(130px + env(safe-area-inset-top));transform:none;max-width:none;justify-content:space-between}body.op-powrot-on .ext-chip{top:calc(env(safe-area-inset-top) + 190px)}@keyframes op-pw{from{opacity:0;transform:translateY(-12px)}}
+@media (max-width:767px){.op-powrot{left:72px;right:72px;bottom:auto;top:calc(130px + env(safe-area-inset-top));transform:none;max-width:none;justify-content:space-between}body.op-powrot-on #mpKamerdyner .mk-ball{min-width:46px;width:46px;height:46px;padding:1px}body.op-powrot-on #mpKamerdyner .mk-launch-label{display:none}body.op-powrot-on .ext-chip{top:calc(env(safe-area-inset-top) + 190px)}@keyframes op-pw{from{opacity:0;transform:translateY(-12px)}}
   .op-mj{flex-wrap:nowrap;overflow-x:auto;padding:10px 16px 2px;scrollbar-width:none}.op-mj::-webkit-scrollbar{display:none}.op-mj button{flex:none}
   .op-place-dialog{margin:auto auto calc(10px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 20px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px))}.op-place-inner{padding:14px}.op-place-photo img{max-height:112px}.op-powrot .op-wr{font-size:12.5px}.op-powrot .op-wr>i{width:28px;height:28px}}`;
   document.head.append(css);
@@ -84,9 +84,9 @@ body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@ke
     return { c: w.geometry.coordinates.slice(0, 2), l: String(q.l || q._l || q.n || ""), t: q.t || "", q };
   }
   /* Karta: przyciski z nazwami miejsc i przejście do mapy. */
-  let cel = null, lista = [];
+  let cel = null, lista = [], krok = [];
   function akcje(feats) {
-    const m = [];
+    const m = []; krok = feats || [];
     const named = (feats || []).filter(f => f.geometry?.type === "Point" && !f.properties?.bp && (f.properties?.l || f.properties?._l));
     // Nie zasłaniaj ręcznie opisanych obiektów tysiącami punktów tła.
     for (const f of named.length ? named : (feats || [])) {
@@ -121,21 +121,37 @@ body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@ke
     return false; }
 
   /* ---------- na mapę i z powrotem ---------- */
-  let pas = null;
-  function bezPasa(historia = true) { if (!pas) return; pas.remove(); pas = null; document.body.classList.remove("op-powrot-on"); if (historia) window.UIHistory?.dismiss?.("oppowrot"); }
+  let pas = null, slad = null;
+  /* Krok z wieloma punktami: idą z czytelnikiem na zwykłą mapę i znikają razem z paskiem „Wróć do opowieści”. */
+  const SLAD = ["op-tam-t", "op-tam-p", "op-tam-l"];
+  function rysujSlad() {
+    if (!slad || !map.style?._loaded || map.getSource("op-tam")) return; const pkt = ["==", ["geometry-type"], "Point"], kol = ["coalesce", ["get", "c"], slad.c], napis = ["coalesce", ["get", "l"], ["get", "_l"], ""];
+    map.addSource("op-tam", { type: "geojson", data: { type: "FeatureCollection", features: slad.f } });
+    map.addLayer({ id: "op-tam-l", type: "line", source: "op-tam", filter: ["!", pkt], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": kol, "line-width": 2.5 } });
+    map.addLayer({ id: "op-tam-p", type: "circle", source: "op-tam", filter: ["all", pkt, ["!=", ["coalesce", ["get", "r"], 5], 0]], paint: { "circle-color": kol, "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 4, 12, 7], "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
+    map.addLayer({ id: "op-tam-t", type: "symbol", source: "op-tam", filter: ["all", pkt, ["!=", napis, ""]], layout: { "text-field": napis, "text-font": ["Barlow Semi Condensed Medium"], "text-size": 13, "text-max-width": 11, "text-variable-anchor": ["top", "bottom", "left", "right"], "text-radial-offset": .8, "text-optional": true }, paint: { "text-color": "#1c1c1e", "text-halo-color": "#fff", "text-halo-width": 1.8 } });
+  }
+  function bezSladu() { if (!slad) return; slad = null; map.off("styledata", rysujSlad); for (const i of SLAD) if (map.getLayer(i)) map.removeLayer(i); if (map.getSource("op-tam")) map.removeSource("op-tam"); }
+  function bezPasa(historia = true) { if (!pas) return; bezSladu(); pas.remove(); pas = null; document.body.classList.remove("op-powrot-on"); if (historia) window.UIHistory?.dismiss?.("oppowrot"); }
   async function naMape(m) {
-    if (!m || !valid(m.c)) return; const { story, idx } = stan(); if (!story) return; const w = { id: story.id, i: idx, t: story.title, c: story.color, n: nazwa(m) };
+    if (m && !valid(m.c)) return; const { story, idx, kino } = stan(); if (!story) return; const w = { id: story.id, i: idx, t: story.title, c: story.color, n: m ? nazwa(m) : story.steps[idx].title };
+    const zostaje = m ? [] : krok.filter(f => f.geometry && !f.properties?.bp).slice(0, 5000);
     zamknij(); wyjdz(); bezPasa();
     pas = document.createElement("div"); pas.className = "op-powrot"; pas.style.setProperty("--op-c", w.c);
     pas.innerHTML = `<button type="button" class="op-wr" aria-label="Wróć do opowieści: ${esc(w.t)}"><i>${ic("caret-left")}</i><span>Wróć do opowieści<small>${esc(w.n)}</small></span></button><button type="button" class="op-xx" aria-label="Zostań na mapie">×</button>`;
     document.body.append(pas); document.body.classList.add("op-powrot-on");
-    pas.querySelector(".op-wr").onclick = () => { bezPasa(); otworz(w.id, w.i); }; pas.querySelector(".op-xx").onclick = () => bezPasa();
-    window.UIHistory?.open("oppowrot", () => { if (!pas) return; bezPasa(false); setTimeout(() => otworz(w.id, w.i), 0); }); // wstecz w telefonie też wraca do opowieści
+    pas.querySelector(".op-wr").onclick = () => { bezPasa(); otworz(w.id, w.i, kino); }; pas.querySelector(".op-xx").onclick = () => bezPasa();
+    window.UIHistory?.open("oppowrot", () => { if (!pas) return; bezPasa(false); setTimeout(() => otworz(w.id, w.i, kino), 0); }); // wstecz w telefonie też wraca do opowieści
+    window.Track?.("opowiesc-mapa", { id: w.id }); if (!m) { if (zostaje.length) { slad = { f: zostaje, c: w.c || "#306078" }; map.on("styledata", rysujSlad); rysujSlad();
+      const P = zostaje.flatMap(f => f.geometry.type === "Point" ? [f.geometry.coordinates] : (f.geometry.coordinates || []).flat(9).reduce((o, v, i, t) => i % 2 ? o : (o.push([v, t[i + 1]]), o), [])).filter(valid);
+      if (P.length) app.frame?.([Math.min(...P.map(c => c[0])), Math.min(...P.map(c => c[1])), Math.max(...P.map(c => c[0])), Math.max(...P.map(c => c[1]))], 16); } return; } // krok bez jednego miejsca: zwykła mapa w tym samym kadrze
     // Nie otwieraj karty gminy ani poprzedniej działki i nie przelatuj do centrum miasta.
     const [lon, lat] = m.c; app.clearPlace?.(); map.stop(); map.jumpTo({ pitch: 0, bearing: 0 });
-    app.markPoint([lon, lat]); app.framePoint(lon, lat, 16); window.Track?.("opowiesc-mapa", { id: w.id });
+    app.markPoint([lon, lat]); app.framePoint(lon, lat, 16);
     const tenPas = pas;
     try { await window.MunicipalityContext.ready(); const k = window.MunicipalityContext.local(lon, lat); if (k && pas === tenPas) await window.PLOTS_GMINY?.setContext?.(k); } catch { /* sama mapa wystarczy */ }
   }
-  return { klik, trafiony, akcje, kregi, wKarcie, zamknij, otwarty: () => !!pop, bezPasa, pokaz, naMape };
+  /* kino ma jeden przycisk mapy: przy jednym miejscu prowadzi do niego, przy kilku albo żadnym zostawia widok z opowieści */
+  const naWidok = () => naMape(lista.length < 2 ? cel : null);
+  return { klik, trafiony, naWidok, akcje, kregi, wKarcie, zamknij, otwarty: () => !!pop, bezPasa, pokaz, naMape };
 };

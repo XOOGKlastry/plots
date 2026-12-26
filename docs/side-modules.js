@@ -62,18 +62,18 @@
     ["opowiesci-bryly.js?v=4", "OPOWIESCI_BRYLY"],
     ["opowiesci-czas.js?v=12", "OPOWIESCI_CZAS"],
     ["opowiesci-symulacje.js?v=28", "OPOWIESCI_SYM"],
-    ["opowiesci-punkty.js?v=11", "OPOWIESCI_PUNKTY"],
+    ["opowiesci-punkty.js?v=12", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=2", "OPOWIESCI_PODKLADY"],
     ["opowiesci-daty.js?v=23", "OPOWIESCI_DATY"],
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
-    ["kino-zdjecia.js?v=1", "KINO_ZDJECIA"],
+    ["kino-zdjecia.js?v=2", "KINO_ZDJECIA"],
     ["opinie.js?v=1", "Opinie"],
   ];
   let storiesPending=null;
   function loadStories(){
     if(window.Opowiesci)return Promise.resolve(window.Opowiesci);
     if(!storiesPending)storiesPending=Promise.all(stories.map(([src,name])=>load(src,name)))
-      .then(()=>load("opowiesci.js?v=86","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
+      .then(()=>load("opowiesci.js?v=87","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
     return storiesPending;
   }
   window.AtlasLoadStories=loadStories;
