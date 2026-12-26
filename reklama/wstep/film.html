@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Polski Atlas: film wprowadzający</title></head><body><script src="../silnik.js"></script><script>
+const {F,P,INK,KREM,PAL,cl,out,io,skok,nf,el,json,sciezka,topo,film,tekst,legenda}=R,[MX,MY,MW,MH]=F.map,CX=MX+MW/2,CY=MY+MH/2;
+const T={kropki:3.5,warstwy:7.4,nazwy:18.2,dawne:21.6,wsk:25.4,wykres:31.8,opow:36,koniec:41};
+const EKR="lokacje nazwiska nazwy kolej puszcze przyszlosc zabory zamki praca pogoda".split(" ");
+// lon, lat, nazwa dawna, dzisiejsza, strona podpisu
+const MIASTA=[[14.551,53.43,"Stettin","Szczecin",1],[15.577,54.176,"Kolberg","Kołobrzeg",1],[18.654,54.348,"Danzig","Gdańsk",1],[20.48,53.777,"Allenstein","Olsztyn",-1],[21.766,54.038,"Lötzen","Giżycko",1],[16.925,52.406,"Posen","Poznań",1],[17.033,51.109,"Breslau","Wrocław",1],[19.024,50.259,"Kattowitz","Katowice",1]];
+const WSK=[["ludnosc_zmiana_1995","Kto zyskał, kto stracił mieszkańców","Zmiana od 1995 r.",v=>"+"+nf(v)+"%","GUS, Bank Danych Lokalnych",[-20,-10,-3,3,15,40],["#8c510a","#bf812d","#dfc27d","#f1ede0","#a6dbc9","#4fae9b","#01665e"]],
+["kolej_sr_km","Daleko do pociągu","Średnia odległość miejscowości od stacji",v=>nf(v,1)+" km","© OpenStreetMap, obliczenia Polskiego Atlasu"],
+["nsp_wyzsze","Wyższe wykształcenie","Udział mieszkańców po studiach",v=>nf(v,1)+"%","GUS, Narodowy Spis Powszechny 2021"],
+["ceeb_stale_proc","Domy na węgiel i drewno","Udział domów ogrzewanych paliwem stałym",v=>nf(v)+"%","GUNB, Centralna Ewidencja Emisyjności Budynków"]];
+const LAS=["#dfe8d3","#c3d9b4","#9cc391","#6fa86f","#468a52","#2a6b3c","#17502a"];
+const WAR=[["Warstwa 1","Gminy","#E0CC98"],["Warstwa 2","Lasy","#dfe8d3"],["Warstwa 3","Kolej, której już nie ma","#efe6d6"],["Warstwa 4","Zamki i pałace","#e9d3cb"],["Warstwa 5","Granice zaborów","#eee"],["Warstwa 6","Parki narodowe","#306078"]],WT=1.3;
+
+async function dane(){
+ const [t,kr,w,ko,za,pa,zb,suf,pr,ce]=await Promise.all(["data/municipalities.topojson","mapapolski/kropki.json","data/wskazniki-inne.json","data/granice/kolej_dawna.geojson","data/zamki.geojson","data/opowiesci/parki.json","data/zabory.json","data/granice/nazwy_sufiksy.geojson","data/opowiesci/prognoza.json","data/gminy-centra.json"].map(json));
+ const {gm,kraj}=topo(t,"gminy1"),D={gm:gm.map(g=>({...g,p:sciezka(g.g)})),kraj:sciezka(kraj),kr,pr,ce};
+ const W=k=>{const v=w.variables.find(x=>x.key===k);return new Map(w.units.map((u,i)=>[u,v.values[0][i]]))};
+ const kwant=(m,n=7)=>{const s=D.gm.map(g=>m.get(g.k)).filter(v=>v!=null).sort((a,b)=>a-b);return Array.from({length:n-1},(_,i)=>s[Math.floor(s.length*(i+1)/n)])};
+ const plotno=f=>{const c=document.createElement("canvas");c.width=F.w*2;c.height=F.h*2;const x=c.getContext("2d");x.scale(2,2);f(x);return c};
+ const kart=(m,pr,pal)=>plotno(x=>{for(const g of D.gm){const v=m.get(g.k);x.fillStyle=x.strokeStyle=v==null?"#dcdcd6":pal[pr.filter(p=>v>=p).length];x.lineWidth=.7;x.fill(g.p);x.stroke(g.p)}});
+ D.wsk=WSK.map(([k,,,f,,p,pal])=>{const m=W(k),b=D.gm.filter(g=>m.get(g.k)!=null).reduce((a,g)=>m.get(g.k)>m.get(a.k)?g:a);return{c:kart(m,p||kwant(m),pal||PAL),n:b.n,v:f(m.get(b.k)),xy:P(...ce[b.k])}});
+ const ZK={pru:"#7ba7c9",zach:"#a9cbe2",ros:"#e2a67f",aus:"#8fc7a9"};
+ const siatka=(x,k,s=.4)=>{x.strokeStyle=k;x.lineWidth=s;D.gm.forEach(g=>x.stroke(g.p))},baza=(x,k)=>{x.fillStyle=k;x.fill(D.kraj)};
+ const mlas=W("pt_las_proc");
+ D.war=[x=>{baza(x,"#E0CC98");siatka(x,"#a98c49",.55)},x=>x.drawImage(kart(mlas,kwant(mlas),LAS),0,0,F.w,F.h),
+  x=>{baza(x,"#efe6d6");x.strokeStyle="#3a3f44";x.lineWidth=1.15;ko.features.filter(f=>f.properties.k==="d").forEach(f=>x.stroke(sciezka(f)))},
+  x=>{baza(x,"#ecd9d0");x.fillStyle="#a32638";za.features.forEach(f=>{const[a,b]=P(...f.geometry.coordinates);x.beginPath();x.arc(a,b,1.5,0,7);x.fill()})},
+  x=>{D.gm.forEach(g=>{x.fillStyle=x.strokeStyle=ZK[zb.gminy[g.k]?.[0]]||"#e8e6de";x.lineWidth=.7;x.fill(g.p);x.stroke(g.p)});siatka(x,"rgba(255,255,255,.55)",.3)},
+  x=>{baza(x,"#306078");siatka(x,"rgba(255,255,255,.13)",.4);x.fillStyle="#cfe39a";x.strokeStyle="#cfe39a";x.lineWidth=1.6;x.lineJoin="round";pa.features.forEach(f=>{const p=sciezka(f);x.fill(p);x.stroke(p)})}].map(plotno);
+ D.cien=WAR.map(([,,k])=>plotno(x=>{x.fillStyle=k==="#306078"?"#1d4254":"#9a8a66";x.fill(D.kraj)}));
+ D.suf=suf.features.filter(f=>f.properties.s==="ów"||f.properties.s==="owo").map(f=>({s:f.properties.s,xy:P(...f.geometry.coordinates),l:f.geometry.coordinates}));
+ D.zb=new Set(za.features.map(f=>f.properties.t));
+ return D;
+}
+const tlo=(c,D,k="#e9e6d9")=>{c.fillStyle=k;c.fill(D.kraj);c.strokeStyle="#cfcab7";c.lineWidth=.8;c.stroke(D.kraj)};
+const sceny=[
+ {od:T.kropki-.3,do:T.warstwy,start:D=>D.kr.map((k,i)=>{const [x,y]=P(k[0],k[1]),a=i*2.39996,r=Math.max(F.w,F.h)*(.62+.3*((i*7919)%997)/997);return{x,y,sx:CX+Math.cos(a)*r,sy:CY+Math.sin(a)*r,o:Math.hypot(x-CX,y-CY)/MW*1.1+((i*31)%97)/97*.35,c:["#306078","#306078","#5f8f86","#c9a94f"][i%4]}}),
+  rysuj(c,u,D,K){for(const k of K){const p=out((u-.35-k.o)/1.25);if(p<=0)continue;c.globalAlpha=p*p;c.fillStyle=k.c;c.beginPath();c.arc(k.sx+(k.x-k.sx)*p,k.sy+(k.y-k.sy)*p,2.05,0,7);c.fill()}c.globalAlpha=1}},
+ {od:T.warstwy,do:T.nazwy,rysuj(c,u,D){
+   // te same proporcje pochylenia co mapa Polski w znaku
+   const roz=io((u-WT*6)/.6)*(1-io((u-WT*6-1.35)/.55)),pl=io((u-WT*6-1.35)/.7),n=Math.min(5,Math.floor(u/WT)),gap=(F.nazwa==="poziom"?44:F.nazwa==="post"?38:54),m=(a,b)=>a+(b-a)*pl;
+   for(let i=0;i<=n;i++){const p=(u-i*WT)/.55;if(p<=0)continue;
+    const nad=Math.max(0,Math.min(5,u/WT-.35)-i),peek=Math.min(nad,5)*13*(1-pl);
+    const y=(1-out(p))*-F.h*.75+(p<1&&p>.62?Math.sin((p-.62)/.38*Math.PI)*5:0)+peek*(1-roz)+roz*((2.5-i)*gap+14);
+    for(let g=8*(1-pl);g>0;g-=1.6)rys(D.cien[i],y+g);rys(D.war[i],y)}
+   function rys(im,dy){c.save();c.translate(CX,CY+dy-(1-pl)*8);const s=F.nazwa==="poziom"?1.72:1.86;c.transform(m(.49*s,1),m(.06*s,0),m(-.108*s,0),m(.36*s,1),0,0);c.drawImage(im,-CX,-CY,F.w,F.h);c.restore()}}},
+ {od:T.nazwy,do:T.dawne,rysuj(c,u,D){tlo(c,D);const r=1.35;for(const s of D.suf){const w=s.s==="ów",p=(u-.25-(w?(s.l[1]-49)*.16:(54.8-s.l[1])*.16+.35))/.25;if(p<=0)continue;c.globalAlpha=.85*cl(p);c.fillStyle=w?"#d5531a":"#1f6fae";c.beginPath();c.arc(...s.xy,r*skok(p),0,7);c.fill()}c.globalAlpha=1;
+   const a=out((u-1.1)/.4);c.globalAlpha=a;const [x1,y1]=P(20.6,50.75),[x2,y2]=P(18.1,53.25);tekst(c,"-ów",x1,y1,MW*.115,{a:"center",c:"#b03d0c",w:800});tekst(c,"-owo",x2,y2,MW*.115,{a:"center",c:"#155a94",w:800});c.globalAlpha=1}},
+ {od:T.dawne,do:T.wsk,rysuj(c,u,D){tlo(c,D);c.strokeStyle="rgba(120,112,85,.16)";c.lineWidth=.4;D.gm.forEach(g=>c.stroke(g.p));
+   MIASTA.forEach(([lo,la,d,n,st],i)=>{const [x,y]=P(lo,la),p=skok((u-.2-i*.09)/.4),z=io((u-1.75-i*.11)/.4),r=MW*.044;if(p<=0)return;c.fillStyle=z>.5?"#c8313b":"#4a4034";c.beginPath();c.arc(x,y,4.6*Math.max(0,p),0,7);c.fill();
+    const o={a:st>0?"left":"right",ob:5},tx=x+st*9;c.globalAlpha=Math.min(1,Math.max(0,p))*(1-z);tekst(c,d,tx,y-z*9,r*1.28,{...o,f:"Gotyk",w:400,c:"#4a4034"});c.globalAlpha=z;tekst(c,n,tx,y+(1-z)*9,r*1.02,{...o,c:"#17303b",w:750});c.globalAlpha=1})}},
+ {od:T.wsk,do:T.wykres,rysuj(c,u,D){const li=Math.min(3,Math.floor(u/1.6));legenda(c,WSK[li][6]||PAL,li?"mniej":"ubyło",li?"więcej":"przybyło");D.wsk.forEach((w,i)=>{const s=u-i*1.6;if(s<0&&i)return;const p=i?io(s/.5):1;c.save();c.beginPath();c.rect(0,0,MX+MW*1.02*p+(p===1?99:0),F.h);c.clip();c.drawImage(w.c,0,0,F.w,F.h);c.restore();
+    if(s>.45&&(s<1.62||i===3)){const a=skok((s-.45)/.35),[x,y]=w.xy,st=x>CX?-1:1;c.strokeStyle="#fff";c.lineWidth=2.4;c.fillStyle="#e23b3b";c.beginPath();c.arc(x,y,6*Math.max(0,a),0,7);c.fill();c.stroke();c.globalAlpha=cl(a);
+     const r=MW*.036;c.font=`750 ${r}px PJ`;const t=w.n+"  "+w.v,b=c.measureText(t).width+22,h=r*2.1,bx=st>0?x+12:x-12-b;c.fillStyle="#17303b";c.beginPath();c.roundRect(bx,y-h/2,b,h,8);c.fill();tekst(c,t,bx+11,y+.5,r,{c:"#fff",ob:0,w:750});c.globalAlpha=1}})}},
+ {od:T.wykres,do:T.opow,start:D=>{const q=D.pr.pow,s=(k,n,c)=>({n,c,v:q[k][1].map(v=>(v/q[k][1][0]-1)*100)});const w=Object.keys(q);return[s(w.find(k=>q[k][0]==="wrocławski"),"pow. wrocławski","#01665e"),s("1261","Kraków","#1f6fae"),{n:"Polska",c:"#17303b",v:D.pr.pl.map(v=>(v/D.pr.pl[0]-1)*100)},s(w.find(k=>q[k][0]==="m.Jastrzębie-Zdrój"),"Jastrzębie-Zdrój","#c8313b")]},
+  rysuj(c,u,D,L){const x0=MX+34,x1=MX+MW*.66,y0=MY+18,y1=MY+MH-(F.nazwa==="pion"?50:30),X=r=>x0+(r-2023)/37*(x1-x0),Y=v=>y0+(80-v)/140*(y1-y0),r=MW*.031;
+   for(const g of[-40,-20,0,20,40,60]){c.strokeStyle=g?"#dedacb":"#8f8b7c";c.lineWidth=g?1:1.6;c.beginPath();c.moveTo(x0,Y(g));c.lineTo(x1,Y(g));c.stroke();tekst(c,(g>0?"+":"")+g+"%",x0-6,Y(g),r*.8,{a:"right",ob:0,w:500,c:"#5b6a71"})}
+   for(const l of[2023,2040,2060])tekst(c,String(l),X(l),y1+16,r*.86,{a:"center",ob:0,w:500,c:"#5b6a71"});
+   const pr=io((u-.3)/1.9),rok=2023+37*pr,LT=[2023,2030,2040,2050,2060];
+   for(const s of L){const w=t=>{let i=0;while(i<3&&t>LT[i+1])i++;return s.v[i]+(s.v[i+1]-s.v[i])*(t-LT[i])/(LT[i+1]-LT[i])};c.strokeStyle=s.c;c.lineWidth=s.n==="Polska"?5:3.6;c.lineJoin=c.lineCap="round";c.beginPath();LT.filter(t=>t<rok).forEach((t,i)=>i?c.lineTo(X(t),Y(w(t))):c.moveTo(X(t),Y(w(t))));c.lineTo(X(rok),Y(w(rok)));c.stroke();c.fillStyle=s.c;c.beginPath();c.arc(X(rok),Y(w(rok)),5.5,0,7);c.fill();
+    const v=w(rok);tekst(c,(v>0?"+":v<0?"−":"")+nf(Math.abs(v))+"%",X(rok)+12,Y(v)-(pr>.98?r*.62:0),r*1.35,{c:s.c,w:800});c.globalAlpha=cl((pr-.97)/.03);tekst(c,s.n,X(rok)+12,Y(v)+r*.72,r*.95,{c:s.c,w:600});c.globalAlpha=1}}},
+ {od:T.opow,do:T.koniec+.6,dom:1,async start(D,d){const po=F.nazwa==="poziom",sz=po?168:F.nazwa==="post"?156:170,h=sz*760/390,x0=po?425:5,y0=po?-10:F.map[1]-(F.nazwa==="post"?30:45),K=[];
+   Object.assign(d.style,{clipPath:`inset(${y0}px 0 0 0)`});const ob=[];
+   for(let k=0;k<3;k++){const kol=el("div",`position:absolute;left:${x0+k*(sz+10)}px;top:${y0}px;width:${sz}px`,d);for(let j=0;j<5;j++){const i=el("img",`display:block;width:${sz}px;height:${h}px;border-radius:15px;margin-bottom:11px;border:1px solid #d9d4c3`,kol);i.src=`ekrany/${EKR[(k*3+j*4+(k>1?1:0))%10]}.webp`;ob.push(i.decode())}K.push(kol)}await Promise.all(ob);return K},
+  rysuj(c,u,D,K){K.forEach((k,i)=>{const p=out((u-i*.1)/.9);k.style.transform=`translateY(${(1-p)*F.h*.8+(i===1?-330+u*52:-20-u*52)}px)`})}}
+];
+const ws=(i,o)=>({od:T.warstwy+i*WT,do:T.warstwy+(i+1)*WT,k:WAR[i][0],h:WAR[i][1],...o});
+const napisy=[
+ {od:T.kropki+.35,do:T.warstwy,h:"Cała Polska na jednej mapie",p:"2479 gmin, a o każdej można się czegoś dowiedzieć."},
+ ws(0,{p:"Od nich wszystko się zaczyna.",zr:"GUGiK, Państwowy Rejestr Granic"}),ws(1,{p:"Im ciemniej, tym więcej drzew.",zr:"GUGiK, BDOT10k"}),ws(2,{p:"Ponad 12 tysięcy kilometrów torów duchów.",zr:"© OpenStreetMap"}),
+ ws(3,{p:"Także te, po których została ruina.",zr:"NID, Wikidata, © OpenStreetMap"}),ws(4,{p:"Prusy, Rosja i Austria przed 1914 r.",zr:"OpenHistoricalMap"}),ws(5,{p:"Wszystkie 23.",zr:"GDOŚ"}),
+ {od:T.warstwy+6*WT,do:T.nazwy,h:"Złóż własną mapę",p:"Włączasz te warstwy, które cię ciekawią."},
+ {od:T.nazwy,do:T.dawne,h:"Kraków, ale Wejherowo",p:"Nazwy wsi i miast dzielą kraj na pół.",zr:"GUGiK, Państwowy Rejestr Nazw Geograficznych"},
+ {od:T.dawne,do:T.wsk,h:"Miasta pod dawnymi nazwami",p:"Sprawdź, jak nazywała się twoja miejscowość.",zr:"GUGiK, Państwowy Rejestr Nazw Geograficznych"},
+ ...WSK.map((w,i)=>({od:T.wsk+i*1.6,do:i===3?T.wykres:T.wsk+(i+1)*1.6,k:"Ponad 400 wskaźników",h:w[1],p:w[2],zr:w[4]})),
+ {od:T.wykres,do:T.opow,k:"Wykresy",h:"Kto urośnie, a kto się skurczy?",p:"Prognoza liczby mieszkańców do 2060 r.",zr:"GUS, prognoza ludności na lata 2023–2060"},
+ {od:T.opow,do:T.koniec+.5,h:"190 opowieści o Polsce",p:"Krótkie historie, każda na mapie."}];
+window.gotowe=film({czas:46,koniec:T.koniec,dane,sceny,napisy});
+</script></body></html>

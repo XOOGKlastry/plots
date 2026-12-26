@@ -1,0 +1,124 @@
+/* Wspólny silnik filmów reklamowych: układ formatów, mapa z danych atlasu, napisy oraz logo.
+   Logo na początku i końcu to oryginalna animacja z docs/mapapolski/przejscie.js (gra → mapa), tylko sterowana czasem filmu.
+   Klatka zależy wyłącznie od czasu: window.klatka(sekundy). Podgląd: ?format=pion|poziom|post&graj=1 */
+(function () {
+  "use strict";
+  const ADRES = "xoogklastry.github.io/plots"; // adres pod logo na końcu
+  const FMT = {
+    pion: { w: 540, h: 960, logo: [30, 62, 158], txt: [30, 108, 470], hs: 41, ps: 19, map: [20, 285, 480, 470], zr: [30, 772, 440, 10.5] },
+    poziom: { w: 960, h: 540, logo: [42, 36, 160], txt: [42, 118, 360], hs: 40, ps: 18.5, map: [430, 24, 500, 490], zr: [42, 498, 360, 10] },
+    post: { w: 540, h: 675, logo: [28, 26, 144], txt: [28, 66, 484], hs: 34, ps: 17, map: [40, 196, 460, 445], zr: [28, 650, 484, 10] }
+  };
+  const q = new URLSearchParams(location.search), F = FMT[q.get("format")] || FMT.pion, INK = "#17303b", KREM = "#F7F6EE", PAL = ["#f6fdb3", "#bce7aa", "#85cea8", "#54b3a6", "#1b989f", "#137b92", "#175e7e"];
+  F.nazwa = FMT[q.get("format")] ? q.get("format") : "pion";
+  const cl = x => Math.min(1, Math.max(0, x)), out = x => 1 - (1 - cl(x)) ** 4, io = x => { x = cl(x); return x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2; };
+  const skok = x => { x = cl(x); const c = 1.9; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; }; // z lekkim przestrzeleniem
+  const nf = (v, d = 0) => v.toLocaleString("pl-PL", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const el = (t, css, p) => { const e = document.createElement(t); if (css) e.style.cssText = css; (p || document.body).append(e); return e; };
+  const json = f => fetch("/docs/" + f).then(r => { if (!r.ok) throw Error(f); return r.json(); });
+
+  el("style", "", document.head).textContent = `
+@font-face{font-family:PJ;src:url(/docs/czcionki/plus-jakarta-sans.woff);font-weight:200 800}@font-face{font-family:Gotyk;src:url(/docs/czcionki/gotyk.woff)}
+*{box-sizing:border-box;margin:0}html,body{width:${F.w}px;height:${F.h}px;overflow:hidden;background:${KREM};color:${INK};font-family:PJ,sans-serif;font-variant-numeric:tabular-nums}
+canvas.sc{position:absolute;inset:0;width:${F.w}px;height:${F.h}px}
+.nap{position:absolute;left:${F.txt[0]}px;top:${F.txt[1]}px;width:${F.txt[2]}px;opacity:0}
+.nap small{display:block;font-size:${F.ps * .8}px;font-weight:700;color:#306078;margin-bottom:.35em}
+.nap h1{font-size:${F.hs}px;font-weight:750;letter-spacing:-.035em;line-height:1.07;text-wrap:balance}
+.nap p{font-size:${F.ps}px;font-weight:500;line-height:1.35;color:#4a5c65;margin-top:.55em;text-wrap:pretty}
+.zr{position:absolute;left:${F.zr[0]}px;top:${F.zr[1]}px;width:${F.zr[2]}px;font-size:${F.zr[3]}px;color:#5b6a71;opacity:0}`;
+
+  /* ---- mapa ---- */
+  const my = la => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)) * 180 / Math.PI;
+  function rzut([x, y, w, h], B = [14.12, 48.99, 24.16, 54.84]) {
+    const s = Math.min(w / (B[2] - B[0]), h / (my(B[3]) - my(B[1]))), ox = x + (w - s * (B[2] - B[0])) / 2, oy = y + (h - s * (my(B[3]) - my(B[1]))) / 2;
+    return (lo, la) => [ox + (lo - B[0]) * s, oy + (my(B[3]) - my(la)) * s];
+  }
+  const P = rzut(F.map);
+  function sciezka(geo, p = P) {
+    const r = new Path2D(), linia = (l, z) => { l.forEach((c, i) => { const [x, y] = p(c[0], c[1]); i ? r.lineTo(x, y) : r.moveTo(x, y); }); if (z) r.closePath(); };
+    const g = geo.geometry || geo, c = g.coordinates;
+    if (g.type === "Polygon") c.forEach(l => linia(l, 1)); else if (g.type === "MultiPolygon") c.forEach(w => w.forEach(l => linia(l, 1)));
+    else if (g.type === "LineString") linia(c); else if (g.type === "MultiLineString") c.forEach(l => linia(l));
+    return r;
+  }
+  function topo(t, ob) {
+    const { scale: s, translate: o } = t.transform, A = t.arcs.map(a => { let x = 0, y = 0; return a.map(([p, r]) => [(x += p) * s[0] + o[0], (y += r) * s[1] + o[1]]); });
+    const zszyj = r => r.flatMap((i, n) => { const a = i < 0 ? A[~i].slice().reverse() : A[i]; return n ? a.slice(1) : a; });
+    const ile = new Map(), G = t.objects[ob].geometries.filter(g => g.type);
+    const gm = G.map(g => ({ k: g.properties.k, n: g.properties.n, g: { type: "MultiPolygon", coordinates: (g.type === "Polygon" ? [g.arcs] : g.arcs).map(w => w.map(zszyj)) } }));
+    G.forEach(g => g.arcs.flat(3).forEach(i => { const k = i < 0 ? ~i : i; ile.set(k, (ile.get(k) || 0) + 1); }));
+    // granica kraju: łuki należące do jednej gminy, sklejone w pierścienie
+    const wolne = G.flatMap(g => g.arcs.flat(3)).filter(i => ile.get(i < 0 ? ~i : i) === 1).map(i => i < 0 ? A[~i].slice().reverse() : A[i]), kon = c => c.map(v => v.toFixed(6)).join(), od = new Map(wolne.map(a => [kon(a[0]), a])), pier = [];
+    while (od.size) { const [k0, a0] = od.entries().next().value; od.delete(k0); let r = a0.slice(), n; while ((n = od.get(kon(r[r.length - 1])))) { od.delete(kon(n[0])); r = r.concat(n.slice(1)); } pier.push([r]); }
+    return { gm, kraj: { type: "MultiPolygon", coordinates: pier } };
+  }
+
+  /* ---- logo ---- */
+  let PR, nr = 0;
+  async function wczytajLogo() {
+    let s = await (await fetch("/docs/mapapolski/przejscie.js")).text();
+    const zam = (a, b) => { if (!s.includes(a)) throw Error("przejscie.js się zmienił: " + a); s = s.replaceAll(a, b); };
+    zam("root.location.href=adres", "void 0"); zam("d.head.append(l)", "void 0"); zam("trwa=true;", ""); zam("url(mapapolski/", "url(/docs/mapapolski/");
+    zam("odslon();\n  root.Przejscie=api;", "root.Przejscie=Object.assign(api,{scenaMapy,zaslona,kolo,ruszaj,el,KREM});");
+    (0, eval)(s); PR = window.Przejscie;
+  }
+  const lap = z => { const a = z.getAnimations({ subtree: true }); a.forEach(x => x.pause()); return a; };
+  const naCzas = (a, ms) => a.forEach(x => { x.currentTime = Math.max(0, ms); });
+  /* gra → mapa: kulka toczy się od (x, y), rozpłaszcza w warstwę, spadają kolejne, wyskakuje nazwa */
+  function logo(od, x, y, odlotPo) {
+    PR.do("https://polskiatlas.pl/", { x, y }); const z1 = document.getElementById("pzPrzejscie"); z1.id = "";
+    // osobny identyfikator maski kulki: druga kulka nie może sięgać do maski z ukrytej pierwszej
+    const m = "pzPr" + ++nr; z1.innerHTML.includes("pzPr") && z1.querySelectorAll("#pzPr").forEach(e => { e.id = m; }); z1.querySelectorAll('[clip-path="url(#pzPr)"]').forEach(e => e.setAttribute("clip-path", `url(#${m})`));
+    const a1 = lap(z1);
+    const z2 = PR.zaslona(); z2.id = ""; const tlo = PR.el("inset:0;background:" + PR.KREM); z2.append(tlo);
+    const sc = PR.scenaMapy(z2, false); document.body.append(z2); sc.zagraj(() => { }); const a2 = lap(z2);
+    let a3 = [];
+    if (odlotPo) { // koło zbiega się do małego logo w rogu, a znak leci na jego miejsce
+      const r = maly.getBoundingClientRect(), o = PR.kolo(r.left + r.width / 2, r.top + r.height / 2, PR.KREM); z2.insertBefore(o, tlo); o.dataset.o = 1;
+      PR.ruszaj(o, [{ transform: "scale(1)" }, { transform: "scale(0)" }], { duration: 620, easing: "cubic-bezier(.65,0,.25,1)" }); sc.odlot({ e: maly, r }); a3 = lap(z2).filter(a => !a2.includes(a));
+    }
+    return t => {
+      const u = t - od, w = u >= .96, kon = odlotPo && u >= odlotPo + .62;
+      z1.style.display = u >= 0 && !w ? "" : "none"; z2.style.display = w && !kon ? "" : "none";
+      if (u >= 0 && !w) naCzas(a1, u * 1000);
+      if (w) { naCzas(a2, (u - .96) * 1000); naCzas(a3, (u - odlotPo) * 1000); tlo.style.display = odlotPo && u >= odlotPo ? "none" : ""; }
+    };
+  }
+  let maly;
+
+  /* ---- film ---- */
+  async function film({ czas, sceny, napisy, koniec, dane }) {
+    window.CZAS = czas;
+    await Promise.all([wczytajLogo(), ...["750 20px PJ", "500 20px PJ", "20px Gotyk"].map(f => document.fonts.load(f, "aąłöß"))]);
+    const D = await dane(), S = [];
+    for (const s of sceny) {
+      const c = el("canvas"); c.className = "sc"; c.width = F.w * 2; c.height = F.h * 2; const x = c.getContext("2d"); let dom = null;
+      if (s.dom) { dom = el("div", "position:absolute;inset:0;overflow:hidden"); }
+      const st = s.start ? await s.start(D, dom) : null; S.push({ ...s, c, x, dom, st });
+    }
+    const N = napisy.map(n => {
+      const e = el("div"); e.className = "nap"; if (n.k) el("small", "", e).textContent = n.k; if (n.h) el("h1", "", e).textContent = n.h; if (n.p) el("p", "", e).textContent = n.p;
+      const z = el("div"); z.className = "zr"; z.textContent = n.zr || ""; return { ...n, e, z };
+    });
+    maly = el("img", `position:absolute;left:${F.logo[0]}px;top:${F.logo[1]}px;width:${F.logo[2]}px`); maly.src = "/docs/mapapolski/logo.svg"; await maly.decode();
+    const L = [logo(0, F.w * .12, F.h * .84, 3.3), logo(koniec, F.map[0] + F.map[2] / 2, F.map[1] + F.map[3] / 2, 0)];
+    const ad = el("div", `position:absolute;z-index:2147483001;left:0;right:0;top:${F.h / 2 + (F.nazwa === "pion" ? 56 : 58)}px;text-align:center`);
+    ad.innerHTML = `<div style="font-size:${F.ps * 1.15}px;font-weight:600;color:#254B5D">Cała Polska na jednej mapie</div><div style="display:inline-block;margin-top:18px;background:#306078;color:#fff;font-weight:700;font-size:${F.ps * 1.02}px;padding:.55em .95em;border-radius:.5em">${ADRES}</div>`;
+    window.klatka = t => {
+      S.forEach(s => {
+        const a = Math.min(s.od ? cl((t - s.od) / .3) : 1, 1), wid = t >= s.od && t < s.do + .3 && t < koniec + .6; s.c.style.display = wid ? "" : "none"; if (s.dom) s.dom.style.display = wid ? "" : "none";
+        if (!wid) return; const o = Math.min(a, 1 - cl((t - s.do) / .3)); s.c.style.opacity = o; if (s.dom) s.dom.style.opacity = o;
+        s.x.setTransform(2, 0, 0, 2, 0, 0); s.x.clearRect(0, 0, F.w, F.h); s.rysuj(s.x, t - s.od, D, s.st, s.dom);
+      });
+      N.forEach(n => { const a = out((t - n.od) / .4), b = cl((n.do - t) / .16), o = t < n.od ? 0 : Math.min(a, b); n.e.style.opacity = n.z.style.opacity = o; n.e.style.transform = `translateY(${(1 - a) * 16}px)`; });
+      maly.style.visibility = t >= 3.3 + .6 && t < koniec + .5 ? "" : "hidden";
+      L.forEach(l => l(t));
+      const k = out((t - koniec - 2.75) / .5); ad.style.opacity = k; ad.style.transform = `translateY(${(1 - k) * 14}px)`;
+    };
+    klatka(+q.get("t") || 0);
+    if (q.get("graj")) { const s = performance.now(); (function n() { klatka((performance.now() - s) / 1000 % czas); requestAnimationFrame(n); })(); }
+  }
+  const tekst = (c, s, x, y, r, o = {}) => { c.font = `${o.w || 700} ${r}px ${o.f || "PJ"}`; c.textAlign = o.a || "left"; c.textBaseline = o.b || "middle"; c.letterSpacing = o.ls || "0px"; if (o.ob !== 0) { c.lineJoin = "round"; c.lineWidth = o.ob || r * .28; c.strokeStyle = o.obk || KREM; c.strokeText(s, x, y); } c.fillStyle = o.c || INK; c.fillText(s, x, y); c.letterSpacing = "0px"; };
+  const legenda = (c, pal, a, b) => { const r = F.zr[3] * 1.15, x = F.zr[0], y = F.zr[1] - 13; tekst(c, a, x, y, r, { ob: 4, w: 600 }); let z = x + c.measureText(a).width + 7; pal.forEach(k => { c.fillStyle = k; c.fillRect(z, y - 5, 15, 10); z += 15; }); tekst(c, b, z + 7, y, r, { ob: 4, w: 600 }); };
+  window.R = { legenda, F, P, INK, KREM, PAL, cl, out, io, skok, nf, el, json, rzut, sciezka, topo, film, tekst };
+})();

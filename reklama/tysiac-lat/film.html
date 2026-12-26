@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Tysiąc lat granic</title></head><body><script src="../silnik.js"></script><script src="/docs/opowiesci-dziewietnaste.js"></script><script>
+// Opowieść „Tysiąc lat granic” (?opowiesc=dzieje): kolory i nazwy państw z opowiesci-dziewietnaste.js, przynależność gmin z dzieje.json
+const {F,P,INK,KREM,cl,out,io,skok,nf,json,sciezka,topo,film,tekst}=R,DZ=window.OPOWIESCI_DZIEJE,[MX,MY,MW,MH]=F.map;
+const T={hak:3.5,czas:6.6,lata:28,koniec:33};
+// rok, podpis, wyjaśnienie, ile sekund
+const ROKI=[[966,"Chrzest Polski","Mieszko I rządzi głównie Wielkopolską i Mazowszem.",1.9],[1039,"Śląsk pod Czechami","Pomorze jest osobnym księstwem.",1.5],[1309,"Krzyżacy nad Bałtykiem","Zajmują Pomorze Gdańskie.",1.6],[1466,"Pomorze Gdańskie wraca","Po trzynastu latach wojny.",1.6],[1569,"Rzeczpospolita","Unia z Litwą w Lublinie.",1.5],[1772,"Pierwszy rozbiór","Ziemie zabierają Prusy, Rosja i Austria.",1.5],[1795,"Polska znika z mapy","Na 123 lata.",1.9],[1807,"Księstwo Warszawskie","Powstaje pod opieką Napoleona.",1.4],[1815,"Znowu trzy zabory","Prusy, Rosja i Austria dzielą kraj na nowo.",1.5],[1922,"Niepodległa","Granice po wojnach, powstaniach i plebiscytach.",1.8],[1939,"Wojna i okupacja","Kraj dzielą Niemcy i Związek Sowiecki.",1.7],[1945,"Nowe granice","Polska przesuwa się na zachód.",2.2]];
+const RUCH=.5;let suma=0;ROKI.forEach(r=>{r.od=suma;suma+=r[3]+.12});
+const rokW=u=>{let i=ROKI.length-1;while(i&&u<ROKI[i].od)i--;const p=i?io((u-ROKI[i].od)/RUCH):1;return{i,p,rok:i?Math.round(ROKI[i-1][0]+(ROKI[i][0]-ROKI[i-1][0])*p):966}};
+const PR=[[900,"#8f1226","ponad 900"],[700,"#c23b48","700–900"],[420,"#e07a72","420–700"],[300,"#efb09a","300–420"],[150,"#f6d5c3","150–300"],[0,"#c9d3dc","poniżej 150"]];
+async function dane(){const [t,d,ce]=await Promise.all(["data/municipalities.topojson","data/opowiesci/dzieje.json","data/gminy-centra.json"].map(json)),{gm,kraj}=topo(t,"gminy1");
+ return{d,ce,kraj:sciezka(kraj),gm:gm.map(g=>({...g,s:d.d[d.g[g.k]]||"",p:sciezka(g.g)})),ob:d.o.map(([r,c])=>[r,sciezka({type:"MultiPolygon",coordinates:c})])}}
+const gminy=(c,D,f)=>{const m=new Map();for(const g of D.gm){const k=f(g);if(!m.has(k))m.set(k,[]);m.get(k).push(g.p)}c.lineWidth=.7;for(const [k,l] of m){c.fillStyle=c.strokeStyle=k;for(const p of l){c.fill(p);c.stroke(p)}}
+ c.strokeStyle="rgba(255,255,255,.16)";c.lineWidth=.3;D.gm.forEach(g=>c.stroke(g.p));c.strokeStyle="#1c1c1e";c.lineWidth=1.5;c.lineJoin="round";c.stroke(D.kraj)};
+const miesz=(a,b,p)=>{if(a===b||p>=1)return b;if(p<=0)return a;const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return"rgb("+A.map((v,i)=>Math.round(v+(B[i]-v)*p)).join()+")"};
+const kol=(s,r)=>DZ.kto[DZ.kod(s,r)]?.c||"#dcdcd6";
+function etykiety(c,D,rok,a){const k=Object.keys(D.d.f).map(Number).filter(r=>r<=rok).pop(),r=MW*.036;c.save();c.globalAlpha=a;const E=D.d.f[k],zach=Math.min(...E.filter(e=>DZ.nazwa(e[0],rok)==="III Rzesza").map(e=>e[1]));for(const [q,lo,la] of E){if(DZ.nazwa(q,rok)==="III Rzesza"&&lo>zach)continue;const [x,y]=P(lo,la);if(x<MX-10||x>MX+MW+10||y<MY-6||y>MY+MH+6)continue;const n=DZ.nazwa(q,rok);if(!n)continue;const R=q==="P"?r*1.35:r;c.font=`750 ${R}px PJ`;const w=c.measureText(n).width/2+4;tekst(c,n,Math.min(F.w-6-w,Math.max((F.nazwa==="poziom"?410:6)+w,x)),y,R,{a:"center",w:750,ob:R*.3,obk:"rgba(255,255,255,.92)",c:q==="P"?"#8f1226":"#1c1c1e"})}c.restore()}
+const PRZ=[["3003011","Gniezno",1],["0264011","Wrocław",1],["3262011","Szczecin",1],["2862011","Olsztyn",1]];
+const sceny=[
+ {od:T.hak-.3,do:T.czas,rysuj(c,u,D){gminy(c,D,g=>"#d8434f");
+   // fala lat: gminy na chwilę zmieniają barwy na te sprzed wieków
+   const x0=MX+(u-.9)/1.9*MW*1.5-MW*.25;c.save();c.beginPath();c.rect(x0-MW*.16,0,MW*.16,F.h);c.clip();gminy(c,D,g=>kol(g.s,1815));c.restore()}},
+ {od:T.czas,do:T.lata,rysuj(c,u,D){const {i,p,rok}=rokW(u),r=ROKI[i][0],pr=i?ROKI[i-1][0]:r;
+   // zasięg państwa także poza dzisiejszą granicą
+   const pan=y=>(y>=1795&&y<1807)||(y>=1815&&y<1918)||(y>=1939&&y<1945)?null:D.ob.filter(o=>o[0]<=y).pop()?.[1];
+   c.save();c.beginPath();c.rect(F.nazwa==="poziom"?410:0,F.nazwa==="poziom"?0:MY-14,F.w,F.nazwa==="poziom"?F.h:MH+28);c.clip();const gr=c.createLinearGradient(0,F.nazwa==="poziom"?0:MY-14,0,F.nazwa==="poziom"?F.h:MY+MH+14);[[0,0],[.12,1],[.88,1],[1,0]].forEach(([q,a])=>gr.addColorStop(q,`rgba(216,67,79,${a})`));c.fillStyle=gr;const A=pan(pr),B=pan(r);if(A&&p<1){c.globalAlpha=.2*(1-p);c.fill(A)}if(B){c.globalAlpha=.2*p;c.fill(B)}c.restore();
+   gminy(c,D,g=>miesz(kol(g.s,pr),kol(g.s,r),p));etykiety(c,D,r,cl((u-ROKI[i].od-(i?.35:0))/.25)*cl(((ROKI[i+1]?.od??99)-u)/.12));
+   const [x,y,w]=F.txt,h=F.hs;tekst(c,String(rok),x-3,y+h*.95,h*2.15,{w:800,ob:0,c:"#8f1226",ls:"-3px"});
+   // oś czasu
+   const ox=x,ow=w-(F.nazwa==="pion"?0:10),oy=F.nazwa==="poziom"?y+h*5.4:y+h*2.05,X=q=>ox+(q-966)/(1945-966)*ow;c.fillStyle="#dcd7c6";c.beginPath();c.roundRect(ox,oy,ow,4,2);c.fill();c.fillStyle="#8f1226";c.beginPath();c.roundRect(ox,oy,Math.max(4,X(rok)-ox),4,2);c.fill();c.beginPath();c.arc(X(rok),oy+2,6,0,7);c.fill()}},
+ {od:T.lata,do:T.koniec+.6,rysuj(c,u,D){gminy(c,D,g=>PR.find(q=>DZ.lata(g.s,2026)>=q[0])[1]);
+   PRZ.forEach(([k,n],i)=>{const g=D.gm.find(g=>g.k===k),[x,y]=P(...D.ce[k]),a=skok((u-.6-i*.28)/.4);if(a<=0)return;const r=MW*.036,t=n+"  "+DZ.lata(g.s,2026)+" lat";c.globalAlpha=cl(a);c.fillStyle="#17303b";c.strokeStyle="#fff";c.lineWidth=2.2;c.beginPath();c.arc(x,y,5.5*Math.max(0,a),0,7);c.fill();c.stroke();c.font=`750 ${r}px PJ`;const b=c.measureText(t).width+20,h=r*2.05;c.fillStyle="#17303b";c.beginPath();c.roundRect(x+11,y-h/2,b,h,8);c.fill();tekst(c,t,x+21,y+.5,r,{c:"#fff",ob:0,w:750});c.globalAlpha=1});
+   const r=F.zr[3]*1.12;let x=F.zr[0],y=F.zr[1]-(F.nazwa==="poziom"?46:F.nazwa==="post"?9:10);PR.forEach(([,k,t],i)=>{c.font=`600 ${r}px PJ`;const w=c.measureText(t).width+22;if(F.nazwa==="poziom"&&i===3){x=F.zr[0];y+=18}c.fillStyle=k;c.fillRect(x,y-5,10,10);tekst(c,t,x+14,y,r,{ob:4,w:600});x+=w+3})}}
+];
+const Z="Granice: OpenHistoricalMap i Cliopatria (Seshat), przybliżone. Gminy dzisiejsze";
+const napisy=[{od:T.hak+.3,do:T.czas,h:"Kto rządził twoją gminą przez tysiąc lat?",p:"2479 gmin, rok po roku.",zr:Z},
+ ...ROKI.map((r,i)=>({od:T.czas+r.od+(i?.3:.1),do:T.czas+(ROKI[i+1]?.od??T.lata-T.czas),h:r[1],p:r[2],zr:Z,rok:1})),
+ {od:T.lata+.1,do:T.koniec+.5,h:"Ile lat w Polsce?",p:"W przybliżeniu, licząc od 966 r.",zr:Z}];
+window.gotowe=film({czas:38,koniec:T.koniec,dane,sceny,napisy}).then(()=>{
+ // podpisy lat stoją pod wielkim rokiem i osią
+ const s=document.createElement("style"),d=F.nazwa==="poziom"?F.hs*2.3:F.hs*2.45;s.textContent=`.nap.rok{margin-top:${d}px}.nap.rok h1{font-size:${F.hs*.72}px}.nap.rok p{margin-top:.25em;font-size:${F.ps*.95}px}`;document.head.append(s);
+ [...document.querySelectorAll(".nap")].slice(1,1+ROKI.length).forEach(e=>e.classList.add("rok"));klatka(0)});
+</script></body></html>
