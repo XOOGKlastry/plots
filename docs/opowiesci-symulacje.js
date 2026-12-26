@@ -50,6 +50,7 @@ window.OPOWIESCI_SYM = function (ctx) {
     auto: '<path d="M8 36l5-3 7-12h20l9 12 7 3v10H8zM23 24l-5 9h12v-9zM34 24v9h11l-6-9z" fill-rule="evenodd"/><circle cx="19" cy="46" r="6"/><circle cx="45" cy="46" r="6"/>',
     samolot: '<path d="M32 6c3 0 5 4 5 9v9l19 11v6l-19-6v11l6 5v4l-11-3-11 3v-4l6-5V35L8 41v-6l19-11v-9c0-5 2-9 5-9z"/>',
     rower: '<path d="M17 34a11 11 0 1 0 .01 0zm0 5a6 6 0 1 1-.01 0zM47 34a11 11 0 1 0 .01 0zm0 5a6 6 0 1 1-.01 0z" fill-rule="evenodd"/><path d="M17 45l9-18h15l6 18M26 27l8 18 7-18M22 22h8M39 20h6" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>',
+    wir: '<path d="M11 14h42M15 24h34M21 34h24M24 44h13M29 53h5" fill="none" stroke="#fff" stroke-width="5.500" stroke-linecap="round"/>',
     wirus: '<circle cx="32" cy="32" r="12"/><g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M32 12v40M12 32h40M18 18l28 28M46 18L18 46"/></g>' };
   const ikona = (n, c) => { const id = `op-s-${n}-${c}`; if (map.hasImage(id)) return id;
     const im = new Image(88, 88); im.onload = () => { if (map.hasImage(id)) return; const k = document.createElement("canvas"); k.width = k.height = 88; const x = k.getContext("2d"); x.drawImage(im, 0, 0, 88, 88); map.addImage(id, x.getImageData(0, 0, 88, 88), { pixelRatio: 2 }); };

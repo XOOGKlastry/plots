@@ -5,6 +5,7 @@ test("angielski: gotowe napisy, wzory i liczby", () => {
   for (const [pl, en] of [["14 miejsc do 30 km od: Kielce.", "14 places within 30 km of Kielce."], ["Zostaje 62,7 ha", "62.7 ha left"], ["26 grudnia 2026", "26 December 2026"], ["1 604 os./km²", "1,604 people/km²"], ["<b>36 642</b> mieszkańców", "<b>36,642</b> residents"], ["· Mieszkańcy:", "· Residents:"], ["5,9 km²", "5.9 km²"], ["1945 r.", "1945"], ["Źródło: GUS", "Source: GUS"], ["36 642", "36,642"], ["1 234 567,89", "1,234,567.89"]]) A.equal(c(pl), en);
   for (const s of ["Kielce", "dz. 1,2,3", "41 367 60 00", "2026"]) A.equal(c(s), null, s);
 });
+test("angielski: nieprzetłumaczony akapit zostaje po polsku w całości", () => { J.dodaj({ "{} osób.": "{1} people." }); A.equal(J.t("Tu był Kraków. Zaśpiewała pierwsza ze stu dwóch osób."), null); A.equal(J.t("120 osób."), "120 people."); });
 test("angielski: napis przetłumaczony drugi raz się nie zmienia", () => { for (const s of ["36 642", "1 604 os./km²", "5,9 km²", "miasto ma 12 500 mieszkańców", "1 234 567,89"]) { const w = J.t(s); A.ok([null, w].includes(J.t(w)), s + " → " + w + " → " + J.t(w)); } });
 test("angielski: słowniki są pełne, wstawki i znaczniki się zgadzają", () => {
   const ui = JSON.parse(fs.readFileSync(D + "data/en/ui.json", "utf8")); A.ok(Object.keys(ui).length > 5000);
