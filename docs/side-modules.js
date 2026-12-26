@@ -106,7 +106,7 @@
   if(q.has("biogaz")){const v=q.get("biogaz").split(",").map(Number),start=()=>biogaz({pt:v.length>1&&v.every(Number.isFinite)?v.slice(0,2):null,r:v[2]});
     if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Planer energii gminy: przycisk [data-energia-plan="kod gminy"] albo adres ?energia=kod.kod,zużycie,słońce,wiatraki,biogaz,magazyn.
-  const energia=o=>przez("planer-energii",()=>load("energia-plan.js?v=5","EnergiaPlan").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie.")));
+  const energia=o=>przez("planer-energii",()=>load("energia-plan.js?v=6","EnergiaPlan").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie.")));
   window.AtlasEnergia=energia;
   document.addEventListener("click",e=>{
     const b=e.target.closest?.("[data-energia-plan]");if(!b)return;
@@ -118,7 +118,7 @@
   if(q.has("energia")){const start=()=>energia({adres:q.get("energia")});
     if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Pomiary i analizy (punkt, obszar, odległość, profil terenu, cienie): przycisk [data-analiza] albo adres ?analiza=typ:lon,lat;lon,lat.
-  const analiza=o=>load("analiza-model.js?v=1","AnalizaModel").then(()=>load("analiza-dane.js?v=1","AnalizaDane")).then(()=>load("analiza.js?v=1","Analiza")).then(a=>a.open(o)).catch(()=>app.toast("Nie udało się wczytać narzędzia. Spróbuj ponownie."));
+  const analiza=o=>load("analiza-model.js?v=1","AnalizaModel").then(()=>load("analiza-dane.js?v=2","AnalizaDane")).then(()=>load("analiza.js?v=1","Analiza")).then(a=>a.open(o)).catch(()=>app.toast("Nie udało się wczytać narzędzia. Spróbuj ponownie."));
   window.AtlasAnaliza=analiza;
   document.addEventListener("click",e=>{
     const b=e.target.closest?.("[data-analiza]");if(!b)return;

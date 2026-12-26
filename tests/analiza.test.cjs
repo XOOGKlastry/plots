@@ -29,3 +29,7 @@ test("cień budynku ma dobrą długość i kierunek, a punkt za blokiem traci s�
 test("link do analizy wraca w tej samej postaci i odrzuca punkty spoza Polski", () => {
   const s = M.doAdresu("obszar", [[19.1, 51.1], [19.2, 51.1], [19.2, 51.2]]); assert.equal(s, "obszar:19.1,51.1;19.2,51.1;19.2,51.2"); assert.deepEqual(M.zAdresu(s).P.length, 3); assert.equal(M.zAdresu("cien:19,50@2026-06-21,720").extra, "2026-06-21,720"); assert.equal(M.zAdresu("punkt:2,48").P.length, 0); assert.equal(M.zAdresu("x"), null);
 });
+test("wiatrak w punkcie: plan ogólny i linia 110 kV są w uwagach, plan miejscowy w opisie", () => {
+  const d = require("node:fs").readFileSync(require("node:path").join(__dirname, "../docs/analiza-dane.js"), "utf8");
+  assert.match(d, /nie przewiduje tu wiatraków/); assert.match(d, /kv110\?\.m < 200/); assert.match(d, /tylko tam, gdzie pozwala na to plan miejscowy/); assert.match(d, /Projekt planu ogólnego/);
+});
