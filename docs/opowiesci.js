@@ -423,7 +423,7 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
   function rozmiar(w) { if (!ui) return; ui.card.dataset.w = w; ui.pk.style.setProperty("--op-h", (w === "duza" ? innerHeight * .9 : kartaH()) + "px"); const b = ui.card.querySelector(".op-mapa"), u = ui.card.querySelector(".op-uch"), m = w === "mini";
     b.innerHTML = ic(m ? "book-open" : "caret-down") + (m ? "Tekst" : "Zwiń"); b.setAttribute("aria-label", m ? "Pokaż tekst" : "Zwiń tekst i pokaż całą mapę"); setTimeout(wiecej, 320); u.setAttribute("aria-label", w === "duza" ? "Zmniejsz tekst" : "Powiększ tekst");
     if (w !== "duza" && widok) flyTo(widok[0], widok[1]); }
-  const filmPadding = (height, rect) => ({top:Math.round(Math.min(140, height * .23)),bottom:Math.round(Math.min(height * .47, height - (rect?.top || height * .66) + 12)),left:14,right:14});
+  const filmPadding = (height, rect) => ({top:Math.round(Math.min(140, height * .23)),bottom:Math.round(Math.min(height * .55, height - (rect?.top || height * .66) + 12)),left:14,right:14});
   const padding = () => film ? filmPadding(innerHeight,ui?.card.getBoundingClientRect()) : app.isMobile() ? { top: innerHeight > 640 ? 58 : 34, bottom: kartaH() + (ui?.pk && !ui.pk.hidden && ui.pk.dataset.compact !== "1" ? 66 : 26), left: 10, right: 10 } : { top: 30, bottom: ui?.pk && !ui.pk.hidden ? 95 : 30, left: Math.round(ui?.card.getBoundingClientRect().right || 476) + 24, right: 30 };
   const liniaZaborow = () => { if (!Z.zab?.granice) return; if (!map.getSource("op-zab")) map.addSource("op-zab", { type: "geojson", data: Z.zab.granice });
     if (!map.getLayer("op-zab")) map.addLayer({ id: "op-zab", type: "line", source: "op-zab", filter: ["==", ["get", "t"], "1914"], paint: { "line-color": "#1c1c1e", "line-width": 2.2, "line-dasharray": [2.5, 1.5] } }); };
@@ -596,6 +596,7 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
     if (!ui || film === !!on) return;
     film = !!on; document.body.classList.toggle("op-film", film); filmUrl(film); ui.filmExit.hidden = !film; ui.card.querySelector(".op-film-enter").setAttribute("aria-pressed", String(film));
     zwinPodklady(); syncPodklady(); punkty.zamknij(); if (tip) tip.hidden = true;
+    if (film) window.KINO_ZDJECIA?.start(ui.card); else window.KINO_ZDJECIA?.stop();
     if (film) {
       ui.card.classList.remove("op-ucz"); addEventListener("resize", filmResize); document.addEventListener("fullscreenchange", filmChange);
       if (focus) ui.filmExit.focus({preventScroll:true});
@@ -899,7 +900,7 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
       body = body.replace('<p class="op-t">', [].concat(step.k.sym).map(() => '<div class="op-sym"></div>').join("") + '<p class="op-t">');
     }
     ui.card.querySelector(".op-sc").innerHTML = head(st, step) + body + spisRozdz(st) + `<p class="op-src">${src}</p>`;
-    const sc=ui.card.querySelector(".op-sc"); ulozZdjecia(sc, gal, step.title); prepareFilmCaption(sc,st); ui.card.removeAttribute("aria-busy"); window.AsystentLektor?.render(ui.card,st.id+":"+idx);
+    const sc=ui.card.querySelector(".op-sc"); ulozZdjecia(sc, gal, step.title); prepareFilmCaption(sc,st); ui.card.removeAttribute("aria-busy"); if (film && window.KINO_ZDJECIA?.start(ui.card)) filmKadr(); window.AsystentLektor?.render(ui.card,st.id+":"+idx);
     if (!failed) sym?.start(st, step, ui.card.querySelectorAll(".op-sym"));
     ui.card.querySelector(".op-lo .op-sy")?.addEventListener("click", () => lotyStop()); if (LOTY.l.length) lotyOpis();
     { const d = ui.card.querySelector(".op-dots"); d.classList.toggle("duzo", st.steps.length > 16); d.innerHTML = st.steps.map((_, i) => `<i class="${i === idx ? "on" : i < idx ? "by" : ""}"></i>`).join(""); } // w długiej opowieści kropki zlewają się w pasek

@@ -105,7 +105,7 @@
       const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.ihPick) { other = { k: b.dataset.ihPick, n: b.dataset.n }; draw(box, def, k); }
       else if (b.hasAttribute("data-ih-clear")) { other = null; draw(box, def, k); }
-      else if (b.hasAttribute("data-ih-csv")) csv(def, k);
+      else if (b.hasAttribute("data-ih-csv")) window.Dostep ? window.Dostep.wejdz("dane-csv", () => csv(def, k)) : csv(def, k);
     });
   }
 

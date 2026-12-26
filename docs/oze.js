@@ -215,7 +215,7 @@
     // In the sites tab typing a gmina name loads its voivodeship file, so wait for a pause in typing.
     let qt; $("#q").addEventListener("input", () => { clearTimeout(qt); if (tab === "miejsca") qt = setTimeout(renderList, 250); else renderList(); });
     $("#reset").onclick = () => { store.set("w." + tab, D.wagi[tab]); renderWeights(); renderList(); };
-    $("#csv").onclick = csv;
+    $("#csv").onclick = () => window.Dostep ? window.Dostep.wejdz("dane-csv", csv) : csv();
     $("#th").onclick = e => { const th = e.target.closest("[data-s]"); if (!th) return; const c = th.dataset.s; sort = { c, dir: sort.c === c ? -sort.dir : (c === "n" ? 1 : -1) }; renderList(); };
     $("#tb").onclick = e => { if (e.target.closest("a")) return; const tr = e.target.closest("tr.main"); if (!tr) return; const k = tr.dataset.k; open.has(k) ? open.delete(k) : open.add(k); renderList(); };
     $("#method").innerHTML = `<b>Miejsca inwestycji.</b> Ocena miejsca (0–100) łączy: powierzchnię, zasób wiatru lub słońca w gminie, odległość do linii 110 kV i stacji GPZ, wolną moc najbliższej stacji z danymi operatora (Energa-Operator, PSE; tam, gdzie PGE, Tauron, Enea i Stoen nie publikują danych, liczona jest połowa punktów), stan planu ogólnego (uchwalony wyżej niż projekt), dla wiatru udział terenu poza lasem i pasem 200 m, dla fotowoltaiki karę za Naturę 2000. Szacunek: 1 MW fotowoltaiki na 1,4 ha, 1 turbina na 40 ha. Pokazane są miejsca od 3 ha (wiatr) i od 2 ha (fotowoltaika). Zgodności z planami miejscowymi (MPZP) nie da się sprawdzić dla całej Polski, bo Krajowa Integracja MPZP obejmuje tylko część gmin.<br/><br/>

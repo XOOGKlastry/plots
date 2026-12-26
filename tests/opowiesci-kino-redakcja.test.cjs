@@ -51,3 +51,9 @@ test('kadr kinowy ma rzeczywiste rezerwy nad Strażnikiem i kartą, pełne przes
 test('napis kinowy wykorzystuje tylko treść aktualnego kroku, obsługa błędu nie nalicza postępu',()=>{
  const f=cinemaFixture(),long='Początek rzeczywistej opowieści, '.repeat(20);assert.equal(f.filmCaption('  Prawdziwy  tekst  '),'Prawdziwy tekst');const cap=f.filmCaption(long);assert.ok(cap.endsWith('…'));assert.ok(cap.length<=165);assert.ok(long.startsWith(cap.slice(0,-1)));assert.equal(f.filmCaption(null),'');assert.match(src,/if \(!failed\) \{ postep\(st.id, idx \+ 1\)/);assert.match(src,/data-op-retry/);
 });
+test('kino pokazuje zdjęcia kroku: jeden duży kadr, podpis z autorem, stuknięcie zatrzymuje, wyjście sprząta',()=>{
+ const k=read('kino-zdjecia.js'),side=read('side-modules.js'),sw=read('sw.js');new vm.Script(k);
+ const v=side.match(/kino-zdjecia\.js\?v=\d+/)[0];assert.ok(sw.includes('"'+v+'"'));assert.ok(side.indexOf(v)<side.indexOf('load("opowiesci.js?v='));
+ assert.match(src,/if \(film\) window\.KINO_ZDJECIA\?\.start\(ui\.card\); else window\.KINO_ZDJECIA\?\.stop\(\)/);assert.match(src,/if \(film && window\.KINO_ZDJECIA\?\.start\(ui\.card\)\) filmKadr\(\)/);
+ assert.match(k,/figcaption"\)\.innerHTML = z\.pod/);assert.match(k,/im\.onclick = \(\) => \{ zatrzymaj\(\)/);assert.match(k,/L\.length < 2 \|\| spokoj\(\)/);assert.match(k,/prefers-reduced-motion/);assert.doesNotMatch(k,/progress|type="range"/);
+});

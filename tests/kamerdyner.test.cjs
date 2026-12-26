@@ -28,8 +28,8 @@ test("przykłady z wprowadzenia są obsługiwane, a wersje i pliki offline spój
  const intro=read("mapapolski/wstep.js"),html=read("index.html"),sw=read("sw.js");
  const qs=[...intro.matchAll(/pyt:"([^"]+)"/g)].map(m=>m[1]);assert.ok(qs.length>=1);assert.ok(qs.every(q=>!["unknown","place"].includes(M.parse(q).kind)));
  for(const src of ["kamerdyner-model.js?v=12","kamerdyner.js?v=14","kamerdyner.css?v=7","mapapolski/asystent-parser.js"]){assert.ok(html.includes(src));assert.ok(sw.includes(src));}
- assert.ok(read("index.html").includes("wstep.js?v=16"));assert.ok(sw.includes("mapapolski/wstep.js?v=16"));
- assert.ok(read("opowiesci.js").includes("catalog: () => STORIES.map"));assert.ok(read("side-modules.js").includes("opowiesci.js?v=83"));
+ assert.ok(read("index.html").includes("wstep.js?v=17"));assert.ok(sw.includes("mapapolski/wstep.js?v=17"));
+ assert.ok(read("opowiesci.js").includes("catalog: () => STORIES.map"));assert.ok(read("side-modules.js").includes("opowiesci.js?v=84"));
 });
 test("kamerdyner: realny handler wyboru warstwy, schowanie i ponowne otwarcie bez zmiany warstw",async()=>{
  const fs=require("node:fs"),vm=require("node:vm");

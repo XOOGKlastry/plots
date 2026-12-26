@@ -133,7 +133,8 @@
     window.Track?.("raport_pdf_zapis", { gmina: g?.n, teryt: g?.k });
     setTimeout(() => window.print(), 50);
   }
-  window.GminaReport = { open };
+  const przez = (id, fn) => window.Dostep ? window.Dostep.wejdz(id, fn) : fn();
+  window.GminaReport = { open: () => przez("raport-gminy", open) };
 
   /* Parcel / address report: the place card as it is on screen (every section opened), a snapshot of the map and the sources. */
   const PLACE_STRIP = ".place-distance-action,.copy,.navbtns,.nav-actions,.google-action,.terr-obw-slot:empty,.key-strip,.ios-chev,.lst,[data-near-more]";
@@ -193,5 +194,5 @@
       <footer class="rep-foot">Wygenerowano ${esc(today)} · ${link ? `<a href="${esc(link)}">${esc(link.replace("https://", ""))}</a>` : "xoogklastry.github.io/plots"}</footer>`;
     progress("Gotowe", 1); printBtn.disabled = false; dlg.classList.add("is-ready");
   }
-  window.PlaceReport = { open: openPlace };
+  window.PlaceReport = { open: () => przez("raport-dzialki", openPlace) };
 })();
