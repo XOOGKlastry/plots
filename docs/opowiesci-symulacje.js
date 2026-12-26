@@ -1,6 +1,6 @@
 /* Symulacje w opowieściach szczegółowych. Krok ma w opisie `sym`: jedną symulację albo listę.
    Na mapie: szlak (wędrówka z przystankami), miasto (bryły domów przybywają i płoną), rosnie (prawdziwe bloki wyrastają okres po okresie), osada (przenosiny), powodz, plan (dawny plan nałożony na teren), mapy (dawne mapy przenikają się w czasie), wiatraki (rosną i się kręcą), przesuw (budynek jedzie na nowe miejsce po dawnym zdjęciu lotniczym), dzieje (granice Polski i sąsiadów rok po roku, z flagami).
-   bryla (makieta 3D rośnie na mapie w prawdziwej wysokości), kronika (wydarzenia godzina po godzinie, strzałki, linia frontu, śnieg), semafor (telegraf optyczny), przejazd (kamera jedzie drogą), profil (przekrój wysokości w karcie i ten sam punkt na mapie), miara (śnieg przy drzwiach domu albo termometr, miasto po mieście), skosy (przejazdy kolejowe i ich prawdziwe kąty na zdjęciu lotniczym).
+   bryla (makieta 3D rośnie na mapie w prawdziwej wysokości), kronika (wydarzenia godzina po godzinie, strzałki, linia frontu, śnieg), semafor (telegraf optyczny), przejazd (kamera jedzie drogą), profil (przekrój wysokości w karcie i ten sam punkt na mapie), miara (śnieg przy drzwiach domu albo termometr, miasto po mieście), skosy (przejazdy kolejowe i ich prawdziwe kąty na zdjęciu lotniczym), klatki (ta sama mapa gmin w kilku odsłonach, np. kolejne projekty województw).
    W karcie: kadry (makieta wykonana według zdjęć, etap po etapie), quiz. Obrazy mają grać same: klikania w części i układanek nie dodajemy. Rysuje własne warstwy op-s-*, sprząta je stop(). Wszystko gra w pętli, kliknięcie zatrzymuje. Bez animacji pokazuje od razu stan końcowy. */
 window.OPOWIESCI_SYM = function (ctx) {
   "use strict"; const { map, ic, esc, json, bezRuchu, po, dawneKafle } = ctx;
@@ -95,7 +95,7 @@ window.OPOWIESCI_SYM = function (ctx) {
   /* ---------- odtwarzacz: animacja gra w pętli, kliknięcie obrazu, podpisu albo mapy zatrzymuje ją i puszcza dalej ---------- */
   const metaCzas = (q) => q && (Array.isArray(q) ? { rok: q[0], mina: q[1], konflikt: q[2] === true } : { rok: q });
   const etapCzas = (s, t) => { const q = [...(s.datyEtapow || [])].reverse().find(x => t >= x[0]); return q && { rok: q[1], mina: q[2], konflikt: q[3] === true }; };
-  const maCzas = q => !(window.PLOTS_PODKLAD_ZNAK && ["mapy","plan"].includes(q.typ)) && (q.typ === "miasto" || q.typ === "dzieje" || q.typ === "rosnie" || q.typ === "przeplyw" || q.typ === "schemat" || [q.datyEtapow, q.datyMap, q.datyKadrow, q.datyPrzystankow].some(Array.isArray));
+  const maCzas = q => !(window.PLOTS_PODKLAD_ZNAK && ["mapy","plan"].includes(q.typ)) && (q.typ === "miasto" || (q.typ === "klatki" && q.lata) || q.typ === "dzieje" || q.typ === "rosnie" || q.typ === "przeplyw" || q.typ === "schemat" || [q.datyEtapow, q.datyMap, q.datyKadrow, q.datyPrzystankow].some(Array.isArray));
   function odtwarzacz(host, s, klucz, czas, rysuj, opis, stoj, daneCzasu) {
     const myNr = nr, czasTu = s.straznik ? straznik : null;
     const aktualny = () => myNr === nr && host.isConnected;
@@ -597,6 +597,18 @@ window.OPOWIESCI_SYM = function (ctx) {
     kadry(host, s, klucz) {
       const n = s.kadry.length; host.insertAdjacentHTML("beforeend", `<div class="op-b3" role="img" aria-label="${esc(s.alt)}">${s.kadry.map(([u]) => `<img src="${plik(u)}?v=2" alt="" width="900" height="600" decoding="async">`).join("")}</div>`); const I = [...host.querySelectorAll(".op-b3 img")]; let b = -1;
       odtwarzacz(host, { zwloka: 900, postoj: 3200, ...s }, klucz, s.czas || (n - 1) * 3400, t => { const k = Math.min(n - 1, Math.floor(t * (n - 1) + .001)); if (k === b) return; b = k; I.forEach((x, i) => x.classList.toggle("op-kt", i <= k)); }, t => `<span>${s.kadry[Math.min(n - 1, Math.floor(t * (n - 1) + .001))][1]}</span>`, undefined, t => metaCzas(s.datyKadrow?.[Math.min(n - 1, Math.floor(t * (n - 1) + .001))]));
+    },
+    /* ---------- klatki: ta sama mapa gmin w kilku odsłonach. k: [[etykieta, opis, { ms, mina }], …]; lata: etykiety są datami (pokazuje je Strażnik czasu); fala: kolory zmieniają się też w trakcie sceny.
+       obraz(): obietnica { gminy: [kody], kolor(gmina, scena, q) → kolor, obiekty(scena, q) → [linie i punkty], etykieta(scena, q) → napis zamiast etykiety }. Dane liczy opowieść. ---------- */
+    async klatki(host, s, klucz) {
+      const my = nr, o = await s.obraz({ L, P }).catch(() => null); if (my !== nr || !host.isConnected || !o) return;
+      const K = s.k, plan = planScen(K.map(q => q[2]?.ms || s.ms || 3200)), ost = new Map(); let scena = -1;
+      const nap = e => String(o.etykieta?.(e.i, e.q) ?? K[e.i][0]);
+      odtwarzacz(host, s, klucz, plan.czas, t => { const { i, q } = plan.stan(t);
+        if ((i !== scena || s.fala) && map.getSource("op-g")) for (const g of o.gminy) { const c = o.kolor(g, i, q) || "#e9ecef"; if (ost.get(g) !== c) { map.setFeatureState({ source: "op-g", id: g }, { c }); ost.set(g, c); } }
+        if (i !== scena || o.ruch) rys(o.obiekty?.(i, q) || []); scena = i; },
+      t => { const e = plan.stan(t); return `<span><b>${esc(nap(e))}</b> ${esc(K[e.i][1])}</span>`; }, undefined,
+      t => { const e = plan.stan(t); return { rok: nap(e), mina: K[e.i][2]?.mina || s.mina || "curious" }; });
     },
     /* pytanie z odpowiedziami: odp [[przycisk, wynik], …] */
     quiz(host, s) { host.innerHTML = `<p class="op-so" aria-live="polite">${esc(s.py)}</p><div class="op-sb">${s.odp.map(([n], i) => `<button type="button" aria-pressed="false" data-o="${i}">${esc(n)}</button>`).join("")}</div>`;
