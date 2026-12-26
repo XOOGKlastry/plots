@@ -13,10 +13,10 @@ test("linie kolejowe: numery, stacje i odnośniki się zgadzają",()=>{
  for(const o of K.l)for(const [j,k] of o.s){assert.ok(K.s[j],o.r);assert.ok(k>=0&&k<=o.km+.2);}
  const z=K.l.find(o=>o.r==="99").s.map(([j])=>K.s[j][0]);assert.equal(z[0],"Chabówka");assert.equal(z.at(-1),"Zakopane");
 });
-test("warstwy: kolejność plików, łączenie, krój Drogowskaz, wyszukiwanie w panelu",()=>{
+test("warstwy: kolejność plików, łączenie, krój Tablice, wyszukiwanie w panelu",()=>{
  const h=R("index.html");assert.ok(h.indexOf("drogi-numery.js")>0&&h.indexOf("drogi-numery.js")<h.indexOf('src="extra-layers.js"'));assert.match(R("sw.js"),/drogi-numery\.js\?v=\d+/);
- const g=R("layer-regroup.js");assert.match(g,/COMBINE = new Set\([^)]*"x-numery", "x-linie"/);assert.match(R("app.js"),/Drogowskaz\)\(\?:%20/);
- for(const z of ["0-255","256-511","8192-8447"])assert.ok(fs.statSync(`docs/czcionki/Drogowskaz Medium/${z}.pbf`).size>100);assert.match(R("design.css"),/font-family:"Drogowskaz";/);
+ const g=R("layer-regroup.js");assert.match(g,/COMBINE = new Set\([^)]*"x-numery", "x-linie"/);assert.match(R("app.js"),/Tablice\)\(\?:%20/);
+ for(const z of ["0-255","256-511","8192-8447"])assert.ok(fs.statSync(`docs/czcionki/Tablice Medium/${z}.pbf`).size>100);assert.match(R("design.css"),/font-family:"Tablice";/);
  const w={};vm.runInNewContext(R("drogi-numery.js"),{window:w});const G=w.DROGI_NUMERY,o=D.find(q=>q.r==="A1");assert.ok(G.lin(o.g[0]).length>50);assert.equal(typeof G.pokazDroge,"function");
 });
 

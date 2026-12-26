@@ -1,0 +1,5 @@
+Tablice, wersja 1.0 (2026). Krój własny atlasu.
+
+Kształt i odstępy liter oraz cyfr pochodzą z rysunków w załączniku nr 1 do rozporządzenia w sprawie szczegółowych warunków technicznych dla znaków i sygnałów drogowych (Dz.U. 2019 poz. 2311, punkt 1.4.3 „Zestawienie liter i cyfr do kopiowania” i tabela 1.10). To materiał urzędowy, który nie jest przedmiotem prawa autorskiego (art. 4 pkt 2 ustawy o prawie autorskim i prawach pokrewnych).
+Znaki, których nie ma w załączniku (Q, X, q, x, przegłosy, cudzysłowy, pauzy, ukośnik), narysowano w tej samej konstrukcji.
+Nie użyto plików żadnej innej czcionki.

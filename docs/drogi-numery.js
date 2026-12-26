@@ -1,5 +1,5 @@
 /* Mapa drogowa i kolejowa: tabliczki z numerami jak na znakach, tablice z odległościami, schematy linii i przejazd trasą.
-   Dane: data/drogi/numery.json i data/kolej/linie.json (OpenStreetMap, mapgen/nowe/dwudziesteosme). Krój tablic: Drogowskaz (freeware). */
+   Dane: data/drogi/numery.json i data/kolej/linie.json (OpenStreetMap, mapgen/nowe/dwudziesteosme). Krój tablic: Tablice (własny, Dz.U. 2019 poz. 2311). */
 window.DROGI_NUMERY = (() => {
   "use strict";
   const KX = 111.32 * Math.cos(52 * Math.PI / 180), KY = 111.2;
@@ -67,7 +67,7 @@ window.DROGI_NUMERY = (() => {
   function obrazki(m) { for (const [id, [tlo, ob]] of Object.entries(OBR)) { if (m.hasImage(id)) continue; const w = 48, h = 40, c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"), pr = (q, r, f) => { x.fillStyle = f; x.beginPath(); x.roundRect(q, q, w - 2 * q, h - 2 * q, r); x.fill(); };
     pr(0, 9, id === "tab-W" ? "#111" : tlo); if (id === "tab-W") pr(2.5, 7, tlo); else if (ob !== tlo) { pr(2.5, 7, ob); pr(5, 5.5, tlo); }
     m.addImage(id, x.getImageData(0, 0, w, h), { pixelRatio: 2, stretchX: [[16, 32]], stretchY: [[14, 26]], content: [9, 8, 39, 32] }); } }
-  const ND = ["Drogowskaz Medium"], NB = ["Barlow Semi Condensed SemiBold"];
+  const ND = ["Tablice Medium"], NB = ["Barlow Semi Condensed SemiBold"];
   const tab = (id, s, filter, tlo, kol, op) => ({ id, type: "symbol", source: s, filter, noClick: true, ...(op.minzoom ? { minzoom: op.minzoom } : {}), layout: { "symbol-placement": "line", "symbol-spacing": op.co || 260, "text-field": ["get", "r"], "text-font": op.font || ND, "text-size": op.roz || 12.5, "icon-image": tlo, "icon-text-fit": "both", "icon-text-fit-padding": op.pad || [1, 3, 1, 3], "text-rotation-alignment": "viewport", "icon-rotation-alignment": "viewport", "text-pitch-alignment": "viewport", "text-padding": op.od || 14, "text-keep-upright": false, "symbol-sort-key": op.kl || 0 }, paint: { "text-color": kol } });
   const szer = (a, b, c) => ["interpolate", ["linear"], ["zoom"], 5, a, 9, b, 14, c];
   const widoczne = k => k.filter(q => stan[q]), wRodz = (...k) => ["in", ["get", "k"], ["literal", widoczne(k)]];

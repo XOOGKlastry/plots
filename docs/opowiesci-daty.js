@@ -85,7 +85,7 @@ window.OPOWIESCI_DATY = {
   "nazwy": {"updated":"2026-12-20T00:11:12+01:00","fingerprint":"a8a7fbf82292734dfe3ffeeda1111aa89d88efd48030fe03b57385206cc73b3c"},
   "neony": {"updated":"2026-12-23T17:27:49+01:00","fingerprint":"4e25de2a11fc602efa7ecc673c9b27142995b749490e54e6e6c36d9d625e678b"},
   "niezbudowane": {"updated":"2026-12-25T12:24:23.391Z","fingerprint":"619ab1e4d4d12f50ee10f4edfb3cc8e418569ebfac8c2ee7f49d67e2207a9e5e"},
-  "numery": {"updated":"2026-12-25T20:49:15.760Z","fingerprint":"160cb2012ea1151c6858cb71011e62361218b3be69681ceaf8e21f916fc5c9e4"},
+  "numery": {"updated":"2026-12-26T10:57:05.225Z","fingerprint":"2284706981c443ddc07ce8a5ccb7f4d625956f09ca7268ea793aadcd72b829f4"},
   "odludzia": {"updated":"2026-12-21T12:36:32+01:00","fingerprint":"9ee3062f232427e2aa9081ba279205c43c61507e7995653967ef2f5e4b37cd79"},
   "ogrody": {"updated":"2026-12-23T17:27:49+01:00","fingerprint":"aa1563415f21a62376f561d5fc51e844c947f1c5977da1f001b538a78ba63f27"},
   "oledrzy": {"updated":"2026-12-25T12:24:23.391Z","fingerprint":"d4b8967b1ed3c51412c59e58e65cf0def26a7223036f8a5060a8d600e01453ec"},
