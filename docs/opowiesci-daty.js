@@ -20,7 +20,7 @@ window.OPOWIESCI_DATY = {
   "dworce": {"updated":"2026-12-23T17:27:49+01:00","fingerprint":"bb79a5e61505df03617086a62bc27cce33323a62b5b4279499b39f85cdfa233b"},
   "dzieje": {"updated":"2026-12-24T14:31:44+01:00","fingerprint":"c77ba4672b7e28d5e95ffccc79cdd13a9240709c2b29d0fac9fc2a3bea80c769"},
   "dzika": {"updated":"2026-12-25T02:33:17+01:00","fingerprint":"15849629f658aceb26b55d6eb8ac5bba37dc14e89308ceaadc800460e66f4d74"},
-  "dziury": {"updated":"2026-12-26T00:27:13.518Z","fingerprint":"6da57389159dfb2e76b71eeaaa39f6c3ced9da517e3dc4dc123f1e2fe12cd2d1"},
+  "dziury": {"updated":"2026-12-26T00:35:24.887Z","fingerprint":"94d439c13793975341f70d1d2ba08ae2f1bd0b53b45e02b1754ed795e2e70bcd"},
   "fabryki": {"updated":"2026-12-21T22:27:09+01:00","fingerprint":"5cfb041fcb1883f8a8da96b9d96506dfff0f8531c31b20b4d4fcc99d1062939f"},
   "figurki": {"updated":"2026-12-23T17:27:49+01:00","fingerprint":"657a32600c50511c54f2a57011d1f2acf334066ab8dadd365aeb398519d4920e"},
   "gatunki": {"updated":"2026-12-22T15:44:47+01:00","fingerprint":"6b0b6d1b192ab86ef65531e0c4bf51b3dbf92b143b95f8a7b1cccbad6b0d20af"},
