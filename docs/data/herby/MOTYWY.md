@@ -66,3 +66,16 @@ kody TERYT wymagają ponownego zbadania i nie dziedziczą starych oznaczeń.
 Testy: `node --test tests/herby-motywy.test.cjs tests/herby-witraz.test.cjs`
 i pełne `npm test`. Dane heraldyczne nie używają nowej projekcji ani
 nowych granic; istniejące geometrie PRG i obrazy zachowują własne źródła.
+
+
+### Brakujące wizerunki
+
+26.12.2026 przejrzano katalog adresów urzędowych wszystkich 90 gmin
+bez przypisanego herbu oraz nazwy 3009 plików Commons zaczynających się
+od `POL gmina`. Oddzielono gminy wiejskie od miast o tej samej nazwie.
+W `braki.json` zapisano 10 datowanych ustaleń (projekty, procedury,
+znaki promocyjne i niepotwierdzone wzory), także linki do źródeł.
+Nie ustalono nowego wizerunku spełniającego jednocześnie wymogi
+aktualności, właściwej gminy i formalnego ustanowienia. Pozostałe braki
+nie są dowodem braku herbu. Ustalenie pokazuje się na karcie gminy
+bez wizerunku; generator nie przypisuje mu motywów.

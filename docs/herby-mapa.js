@@ -96,7 +96,7 @@ html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@
   }
   function loadMotifs() {
     if(M)return Promise.resolve(M);
-    if(!MP)MP=fetch("data/herby/motywy.json?v=3").then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
+    if(!MP)MP=fetch("data/herby/motywy.json?v=4").then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
       .then(d=>M=window.HerbyModel.index(d,[...KLUCZE.keys()])).catch(e=>{MP=null;throw e;});
     return MP;
   }
@@ -140,7 +140,7 @@ html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@
       if(r.status==="official")inf="Opis urzędowy";
       else if(r.status==="tagged")inf="Wskazania automatyczne z Commons";
       else if(r.status==="visual")inf=r.visualMotifs?.length===tags.length?"Oględziny wizerunku z Atlasu":"Oględziny wizerunku i metadane Commons";
-      else if(r.status==="no-image")inf="Nie mamy wizerunku herbu";
+      else if(r.status==="no-image")inf=r.missingReview?.note||"Nie mamy potwierdzonego wizerunku herbu.";
       else if(r.status==="local-or-unverified")inf="Znak lokalny lub niezweryfikowany; brak klasyfikacji";
       else inf=r.visualReviewed?"Wizerunek obejrzany, bez przypisanego motywu. Nie oznacza to braku symbolu.":"Nie oznaczono motywów. Nie oznacza to braku symbolu.";
       inf=`<div class="hm-tags">${tags.map(t=>`<span class="hm-tag"><span aria-hidden="true">${esc(window.HerbyModel.emoji(t))}</span> ${esc(M.labels.get(t))}</span>`).join("")}</div><div class="hm-ev">${esc(inf)}${src}</div>`;

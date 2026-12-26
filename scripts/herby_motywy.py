@@ -21,6 +21,14 @@ from typing import Any
 
 LOG = logging.getLogger("herby_motywy")
 ROOT = Path(__file__).resolve().parents[1]
+MISSING_REVIEWS = json.loads((ROOT / "docs/data/herby/braki.json").read_text(encoding="utf-8"))["entries"]
+
+def missing_row(k: str) -> dict[str, Any]:
+    """Keep dated source-based findings separate from a positive motif."""
+    review=MISSING_REVIEWS.get(k)
+    if not review: return {"status":"no-image"}
+    return {"status":"no-image","missingReview":review,"source":review["source"]}
+
 API = "https://commons.wikimedia.org/w/api.php"
 BATCH = 26
 WORKERS = 3
@@ -260,7 +268,7 @@ def classify(manifest: dict[str, Any], ids: list[str], files: dict[str, Any], pa
     for k in sorted(ids):
         e = manifest.get(k)
         if not e:
-            rows[k] = {"status": "no-image"}
+            rows[k] = missing_row(k)
             continue
         f = e["file"]
         if k in OFFICIAL:
@@ -326,7 +334,7 @@ def update_visual_only(base: dict[str, Any], manifest: dict[str, Any], ids: list
     rows={}
     for k in sorted(ids):
         e=manifest.get(k)
-        if not e: rows[k]={"status":"no-image"}; continue
+        if not e: rows[k]=missing_row(k); continue
         f=e["file"]
         if k in OFFICIAL:
             tags,source=OFFICIAL[k]

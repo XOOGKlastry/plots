@@ -54,9 +54,9 @@ test("Filters keep the authentic geometry and separately mask unknown and other 
 });
 test("Mosaic entry point uses real lazy data and the existing PRG overlay; filters and fallback are accessible",()=>{
   const h=read("herby-mapa.js"), sw=read("sw.js"), index=read("index.html");
-  assert.match(index,/herby-model\.js\?v=3.*herby-mapa\.js\?v=5/);
-  assert.match(sw,/herby-model\.js\?v=3.*herby-mapa\.js\?v=5/);
-  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=3"\)/);
+  assert.match(index,/herby-model\.js\?v=3.*herby-mapa\.js\?v=6/);
+  assert.match(sw,/herby-model\.js\?v=3.*herby-mapa\.js\?v=6/);
+  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=4"\)/);
   assert.match(h,/MunicipalityContext\.ready\(\)/);
   assert.match(h,/data-tryb="barwy"/);assert.match(h,/data-tryb="motywy"/);
   assert.match(h,/M\.filters\(motyw\)/);assert.match(h,/M\.match\(motyw\)/);
@@ -104,4 +104,12 @@ test("Separate visible unrecognized and missing-image options partition unknowns
   for(const k of missing){assert(!manifest[k]);assert(m.unknown.includes(k));}
   for(const v of ["unrecognized","missing"]){const sel=new Set(m.match(v)),f=m.filters(v);for(const k of ids)assert.equal(evalExp(f.fade,k)||evalExp(f.unknown,k),!sel.has(k),k);}
   const h=read("herby-mapa.js");assert.match(h,/data-m="unrecognized"[^>]*>❔ Nierozpoznane/);assert.match(h,/data-m="missing"[^>]*>◇ Brak wizerunku/);
+});
+
+
+test("Dated missing-image research is recorded on the right municipality, without a fabricated crest or motifs",()=>{
+  const missing=json("data/herby/braki.json");
+  for(const [k,r] of Object.entries(missing.entries)){
+    assert(m.missing.includes(k));assert(!manifest[k]);assert.deepEqual(m.entries.get(k).missingReview,r);assert.equal(m.entries.get(k).motifs.length,0);assert.equal(model.source(m.entries.get(k)),new URL(r.source).href);assert.match(r.date,/^\d{4}/);
+  }
 });
