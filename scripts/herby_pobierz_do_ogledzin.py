@@ -21,8 +21,8 @@ def main() -> None:
      return urllib.request.urlopen(urllib.request.Request(url,headers=ua),timeout=30)
     infos={}
     for j in range(0,len(ids),26):
-     names=[m[k]['file'] for k in ids[j:j+26]];args={'action':'query','format':'json','formatversion':'2','titles':'|'.join('File:'+f for f in names),'prop':'imageinfo','iilimit':'1','iiprop':'url|sha1|timestamp|extmetadata','iiextmetadatafilter':'LicenseShortName|LicenseUrl|Artist|Credit','iiurlwidth':'180','redirects':'1','maxlag':'5'}
-     with request('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(args)) as res: data=json.load(res)
+     names=[m[k]['file'] for k in ids[j:j+26]];params={'action':'query','format':'json','formatversion':'2','titles':'|'.join('File:'+f for f in names),'prop':'imageinfo','iilimit':'1','iiprop':'url|sha1|timestamp|extmetadata','iiextmetadatafilter':'LicenseShortName|LicenseUrl|Artist|Credit','iiurlwidth':'180','redirects':'1','maxlag':'5'}
+     with request('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(params)) as res: data=json.load(res)
      q=data['query']; aliases={normalize(v['from']):normalize(v['to']) for v in q.get('normalized',[])+q.get('redirects',[])};pages={normalize(v['title']):v for v in q['pages'] if v.get('imageinfo')}
      for k in ids[j:j+26]:
       title=normalize('File:'+m[k]['file']); seen=set()
