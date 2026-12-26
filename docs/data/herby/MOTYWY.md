@@ -7,11 +7,11 @@ tematy nie zmieniają geometrii ani obrazów. Galeria 64 motywów ma cztery grup
 
 **Stan 26.12.2026:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych
 tytułów plików sprawdzonych w otwartym API Wikimedia Commons oraz 606
-kategorii lokalnych. 14 opisów urzędowych, 851 oględzin dokładnych plików
-wizerunków (806 z dodatnim oznaczeniem), 639 innych gmin oznaczonych z
-metadanych. Łącznie 1459 gmin ma co najmniej jedno wskazanie; 1020 nie ma
+kategorii lokalnych. 14 opisów urzędowych, 921 oględzin dokładnych plików
+wizerunków (874 z dodatnim oznaczeniem), 639 innych gmin oznaczonych z
+metadanych. Łącznie 1527 gmin ma co najmniej jedno wskazanie; 952 nie ma
 wskazania (w tym 90 bez wizerunku, 41 lokalnych lub niezweryfikowanych
-znaków, 12 bez dostępnych metadanych). Liczby motywów nakładają się. Dwa jawne filtry rozróżniają 930 gmin z przypisanym, lecz dotąd nierozpoznanym wizerunkiem oraz 90 bez przypisanego wizerunku. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
+znaków, 12 bez dostępnych metadanych). Liczby motywów nakładają się. Dwa jawne filtry rozróżniają 862 gmin z przypisanym, lecz dotąd nierozpoznanym wizerunkiem oraz 90 bez przypisanego wizerunku. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
 
 To **nie jest pełny spis wszystkich godeł ani ręczna klasyfikacja
 wszystkich obrazów**. Brak wskazania nie oznacza braku symbolu.
@@ -99,3 +99,33 @@ pakietu, 45 już obejrzanych bez wspieranego motywu oraz 53 lokalne,
 niezweryfikowane lub z brakującymi metadanymi. Nie zgadujemy gatunków
 z nazwy miejscowości; „Pozostałe ptaki” jest osobnym motywem wizualnym,
 nie pełną sumą wszystkich ptaków.
+
+
+### Oględziny wizerunków dociąganych z Wikimedia Commons
+
+Po wyczerpaniu nieobejrzanych nierozpoznanych wizerunków lokalnych
+pobrano pierwsze 70 dokładnych plików z Commons, wskazanych przez
+manifest Atlasu i API `imageinfo`; 68 nowych dodatnich oznaczeń.
+Łącznie 1527 gmin oznaczono, 921 różnych obrazów obejrzano. 762
+nieoznaczone pliki bez lokalnego packa jeszcze czekają na oględziny.
+W `scripts/herby_motywy_zdalne/` znajdują się niewysyłane do przeglądarki
+archiwa źródłowe (aktualny tytuł, TERYT, numer strony Commons, sygnatura
+SHA-1 i data oryginału, adres źródła i miniatury, dane licencji i autora,
+SHA-256 pobranego pliku i bezstratnego WebP przygotowanego do oględzin).
+Generator weryfikuje tożsamość bieżącego pliku manifestu i hash dokładnego
+wizerunku oglądanego, a test sprawdza te bajty. Zmiana pliku w manifeście
+unieważnia obserwację; rewizje Commons wymagają okresowej ponownej kontroli.
+Wizerunki z oficjalnych lub niepotwierdzonych źródeł nie są automatycznie
+pobierane z przypadkowo dopasowanych wyników wyszukiwania.
+
+Kolejny zbiór do rzeczywistych oględzin (Python z Pillow):
+
+```sh
+python scripts/herby_pobierz_do_ogledzin.py --out ./herby-oględziny --limit 70
+```
+
+Skrypt nie przypisuje motywów i nie modyfikuje manifestu. Po przejrzeniu
+arkuszy kontaktowych należy zachować `evidence.json` w podzielonych
+archiwach pod `scripts/herby_motywy_zdalne/` (unikalny TERYT, exact file,
+SHA-256 oraz `kind: commons` w `reviewed`). Udokumentowane oznaczenia
+trafiają do `entries`; potem używa się tego samego generatora visual-only.

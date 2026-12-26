@@ -96,7 +96,7 @@ html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@
   }
   function loadMotifs() {
     if(M)return Promise.resolve(M);
-    if(!MP)MP=fetch("data/herby/motywy.json?v=5").then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
+    if(!MP)MP=fetch("data/herby/motywy.json?v=6").then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
       .then(d=>M=window.HerbyModel.index(d,[...KLUCZE.keys()])).catch(e=>{MP=null;throw e;});
     return MP;
   }

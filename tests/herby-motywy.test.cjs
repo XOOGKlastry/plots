@@ -31,9 +31,16 @@ test("Explicit municipal examples: ordinary Gdańsk shield, Opole, Szczecin, Kat
 test("Visual review is tied to actual cached image bytes and provenance",()=>{
   const v=JSON.parse(fs.readFileSync(path.join(__dirname,"..","scripts","herby_motywy_wizualne.json"),"utf8"));
   assert.ok(Object.keys(v.reviewed).length>=150);assert.equal(m.counts.visualReviewed,Object.keys(v.reviewed).length);
+  const remoteDir=path.join(__dirname,"..","scripts","herby_motywy_zdalne"), remote=new Map();
+  for(const name of fs.readdirSync(remoteDir).filter(x=>x.endsWith(".json"))){const doc=JSON.parse(fs.readFileSync(path.join(remoteDir,name),"utf8"));assert.equal(doc.version,1);for(const [k,r] of Object.entries(doc.entries)){assert(!remote.has(k),k);remote.set(k,r);}}
+  assert(remote.size>=70);
   for(const [k,r] of Object.entries(v.reviewed)){
     const e=manifest[k];assert.equal(r.file,e.file,k);
-    const b=fs.readFileSync(path.join(docs,"data",e.pack)).subarray(e.offset,e.offset+e.length);
+    let b;
+    if(r.kind==="commons"){
+      assert(!e.pack,k);const proof=remote.get(k);assert(proof,k);
+      assert.equal(proof.file,e.file,k);assert.equal(proof.sha256,r.sha256,k);assert.match(proof.originalSha1,/^[a-f0-9]{40}$/);assert.match(proof.source,/^https:\/\/commons\.wikimedia\.org\//);assert.match(proof.license,/^(Public domain|PD|CC0|CC BY|CC-BY|GFDL)/i);b=Buffer.from(proof.src,"base64");assert.equal(b.toString("ascii",8,12),"WEBP");
+    }else b=fs.readFileSync(path.join(docs,"data",e.pack)).subarray(e.offset,e.offset+e.length);
     assert.equal(crypto.createHash("sha256").update(b).digest("hex"),r.sha256,k);
     assert.equal(m.entries.get(k).visualReviewed,true,k);
     assert((v.entries[k]?.motifs||[]).every(t=>m.entries.get(k).motifs.includes(t)),k);
@@ -54,9 +61,9 @@ test("Filters keep the authentic geometry and separately mask unknown and other 
 });
 test("Mosaic entry point uses real lazy data and the existing PRG overlay; filters and fallback are accessible",()=>{
   const h=read("herby-mapa.js"), sw=read("sw.js"), index=read("index.html");
-  assert.match(index,/herby-model\.js\?v=4.*herby-mapa\.js\?v=7/);
-  assert.match(sw,/herby-model\.js\?v=4.*herby-mapa\.js\?v=7/);
-  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=5"\)/);
+  assert.match(index,/herby-model\.js\?v=4.*herby-mapa\.js\?v=8/);
+  assert.match(sw,/herby-model\.js\?v=4.*herby-mapa\.js\?v=8/);
+  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=6"\)/);
   assert.match(h,/MunicipalityContext\.ready\(\)/);
   assert.match(h,/data-tryb="barwy"/);assert.match(h,/data-tryb="motywy"/);
   assert.match(h,/M\.filters\(motyw\)/);assert.match(h,/M\.match\(motyw\)/);

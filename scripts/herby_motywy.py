@@ -7,6 +7,7 @@ failure is explicit, never equivalent to confirmed absence. Do not fetch images.
 from __future__ import annotations
 
 import argparse
+import base64
 import concurrent.futures
 import html
 import hashlib
@@ -275,12 +276,33 @@ def verified_visual(manifest: dict[str, Any]) -> dict[str, Any]:
     out={}
     snapshot=json.loads(path.read_text(encoding="utf-8"))
     positive=snapshot["entries"]
+    remote={}
+    for part in sorted((ROOT/"scripts/herby_motywy_zdalne").glob("*.json")):
+        doc=json.loads(part.read_text(encoding="utf-8"))
+        if doc.get("version")!=1 or set(remote).intersection(doc["entries"]):
+            raise ValueError(f"Invalid or duplicate remote evidence: {part.name}")
+        remote.update(doc["entries"])
     for k,row in snapshot.get("reviewed",positive).items():
         e=manifest.get(k, {})
-        if e.get("file") != row["file"] or not e.get("pack"): continue
-        with (ROOT/"docs/data"/e["pack"]).open("rb") as f:
-            f.seek(e["offset"])
-            payload=f.read(e["length"])
+        if e.get("file") != row["file"]: continue
+        if e.get("pack") and row.get("kind")!="commons":
+            with (ROOT/"docs/data"/e["pack"]).open("rb") as f:
+                f.seek(e["offset"])
+                payload=f.read(e["length"])
+        elif not e.get("pack") and row.get("kind")=="commons":
+            r=remote.get(k,{})
+            src=urllib.parse.urlsplit(r.get("source","")); thumb=urllib.parse.urlsplit(r.get("thumbUrl",""))
+            if (r.get("file")!=e["file"] or r.get("sha256")!=row["sha256"] or
+                not isinstance(r.get("pageid"),int) or r["pageid"]<=0 or
+                src.scheme!="https" or src.hostname!="commons.wikimedia.org" or
+                thumb.scheme!="https" or thumb.hostname not in {"upload.wikimedia.org","thumb.wikimedia.org"} or
+                not re.fullmatch(r"[a-f0-9]{40}",r.get("originalSha1","")) or not r.get("timestamp") or
+                not re.fullmatch(r"[a-f0-9]{64}",r.get("downloadSha256","")) or
+                not re.match(r"^(Public domain|PD|CC0|CC BY|CC-BY|GFDL)",r.get("license",""),re.I)):
+                LOG.warning("Invalid remote evidence for %s",k);continue
+            payload=base64.b64decode(r["src"],validate=True)
+            if payload[:4]!=b"RIFF" or payload[8:12]!=b"WEBP":continue
+        else: continue
         if hashlib.sha256(payload).hexdigest() == row["sha256"]: out[k]=positive.get(k,{"motifs":[]})
         else: LOG.warning("Visual observation invalidated for changed asset: %s", k)
     return out

@@ -1,6 +1,17 @@
 {
   "checked": "2026-12-26",
   "entries": {
+    "0201022": {
+      "file": "POL gmina Bolesławiec (powiat bolesławiecki) COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "drzewa",
+        "klosy",
+        "wieze"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Boles%C5%82awiec_(powiat_boles%C5%82awiecki)_COA.svg",
+      "sha256": "88cdcce26dd880e299f905e7587e7ea28869b8c2fd7b89917f9a93af85c85dff"
+    },
     "0202011": {
       "file": "POL Bielawa COA.svg",
       "motifs": [
@@ -176,6 +187,15 @@
       ],
       "sha256": "201fb2dd59d59c39c2a02ad51981ed55654b12d0b60e75097f037864af4b2b76"
     },
+    "0211022": {
+      "file": "POL gmina Lubin COA new.png",
+      "kind": "commons",
+      "motifs": [
+        "postacie"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Lubin_COA_new.png",
+      "sha256": "39d662cf5225291a621bb4de9896e09052c12f9b0c0071197ba1b1e392732a79"
+    },
     "0212023": {
       "file": "POL Lubomierz COA.svg",
       "motifs": [
@@ -261,6 +281,15 @@
       ],
       "sha256": "b06d4cabb4396b3bd861d59193f1e0393fcb103613fef8ba43c121ba9026b806"
     },
+    "0215042": {
+      "file": "POL gmina Oława COA.jpg",
+      "kind": "commons",
+      "motifs": [
+        "koguty"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_O%C5%82awa_COA.jpg",
+      "sha256": "118814b17d78cd37748e1047111b32c059d88199a8ad3783e25fd6d22a66e588"
+    },
     "0216013": {
       "file": "POL Chocianów COA.svg",
       "motifs": [
@@ -268,6 +297,15 @@
         "wieze"
       ],
       "sha256": "591b608f514e506c87b0199d1446aebb23b3a49b2ebb4b17923fa5e896e009c7"
+    },
+    "0216043": {
+      "file": "POL Polkowice COA old.svg",
+      "kind": "commons",
+      "motifs": [
+        "wieze"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_Polkowice_COA_old.svg",
+      "sha256": "6c7776c4a3f6b0b15537a90ad5014aafade6db37573eb04c706e09c2350bde28"
     },
     "0216053": {
       "file": "POL Przemków COA.svg",
@@ -343,6 +381,16 @@
         "drzewa"
       ],
       "sha256": "5b4145b4db2d3709ca00c6dfce747b53b0e44818da74e9c59c951a75e9f4b139"
+    },
+    "0220033": {
+      "file": "POL Trzebnica COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "glowy",
+        "klucze"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_Trzebnica_COA.svg",
+      "sha256": "95e5ecf848fec96f5adb7df7274e9293e415cf08d59e87277ce8a265caacc949"
     },
     "0221011": {
       "file": "POL Boguszów-Gorce COA.svg",
@@ -528,6 +576,16 @@
         "klosy"
       ],
       "sha256": "1a42e937f0c19e1b5483d633f99efa797cca1d7d28821590d980e92475c983c4"
+    },
+    "0403062": {
+      "file": "POL Osielsko COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "liscie",
+        "wieze"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_Osielsko_COA.svg",
+      "sha256": "21f8528f430f5554af2f1f189fc1becae020ce786b3b16f62c70137127854c40"
     },
     "0403083": {
       "file": "POL Solec Kujawski COA.svg",
@@ -770,6 +828,35 @@
         "miecze"
       ],
       "sha256": "da7dbb7aa258514f41c606a00eca9cb19ce73dab4e5daf69aaa3d7ad4f5666eb"
+    },
+    "0415042": {
+      "file": "POL gmina Lubicz COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "postacie"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Lubicz_COA.svg",
+      "sha256": "8c252d18ce2ea09ec1d1541c5f4844cfb6a78f90965071092b504cb3b3d24cb1"
+    },
+    "0415072": {
+      "file": "POL gmina Obrowo COA.png",
+      "kind": "commons",
+      "motifs": [
+        "liscie",
+        "strzaly"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Obrowo_COA.png",
+      "sha256": "f3391f69754848cc08cfe4fb995b36772061249b41b21fdcbf6b2a95a43ff399"
+    },
+    "0415092": {
+      "file": "POL gmina Zławieś Wielka COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "anioly",
+        "klosy"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Z%C5%82awie%C5%9B_Wielka_COA.svg",
+      "sha256": "4d34761aa4d4dbe46a0ef1a36f0eb4ae7d6e7e919dd7e8bbd84c76599a1f0f8d"
     },
     "0416063": {
       "file": "POL Tuchola COA.svg",
@@ -1085,6 +1172,45 @@
       ],
       "sha256": "cd0494ddf8f15d7e36e7d133339fe0a482ddb5061ea663613b076936c1442d61"
     },
+    "0609052": {
+      "file": "POL gmina Głusk COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "liscie"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_G%C5%82usk_COA.svg",
+      "sha256": "e58e55941cf1d934f403b32d2297549992d5cd1963ec354630a29a2e7bf6d2fa"
+    },
+    "0609082": {
+      "file": "POL gmina Konopnica (powiat lubelski) COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "kozy"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Konopnica_(powiat_lubelski)_COA.svg",
+      "sha256": "adc36bbee794646cf8b257c1eb896f56e630bd3e6208bb527c272f644de52dc0"
+    },
+    "0609112": {
+      "file": "POL gmina Niemce COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "fale",
+        "podkowy"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Niemce_COA.svg",
+      "sha256": "357c21bbffcd1c05b24884420285a82b59508e0b864e57661aa94a0b214483bf"
+    },
+    "0609142": {
+      "file": "POL gmina Wólka COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "klosy",
+        "kola",
+        "wieze"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_W%C3%B3lka_COA.svg",
+      "sha256": "28235a2e6018a13d634cc25795047678e07fe66de7fe6d2debf0f7a06f926a56"
+    },
     "0610033": {
       "file": "POL Łęczna COA.svg",
       "motifs": [
@@ -1121,6 +1247,15 @@
         "lwy"
       ],
       "sha256": "f241351720999fd85f45d6cb6c6add3d74067f7acdc5179642aae916279274f4"
+    },
+    "0612053": {
+      "file": "POL Opole Lubelskie COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "topory"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_Opole_Lubelskie_COA.svg",
+      "sha256": "bdbd2eb6903dd33c4e1de6f9761a2452edf34ee2a2a3f0d04a324bf52c1009b3"
     },
     "0612063": {
       "file": "POL Poniatowa COA.svg",
@@ -1928,6 +2063,17 @@
       ],
       "sha256": "9edda95da882656b2a6991f08caab622439edc2efcfd716bbab20ebbf00d3154"
     },
+    "1020092": {
+      "file": "POL gmina Zgierz COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "gwiazdy",
+        "jednorozce",
+        "korony"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Zgierz_COA.svg",
+      "sha256": "ce9d2e5f678fa19fa83ee7d401f8bc816a67088d0b0c29d8b6164c80c98037f2"
+    },
     "1021011": {
       "file": "POL Brzeziny COA.svg",
       "motifs": [
@@ -2015,12 +2161,62 @@
       ],
       "sha256": "58ae78c9e38a0aa931028dec6905f2e6cf0edf3ea5548563f6961a8196f8b50c"
     },
+    "1205042": {
+      "file": "POL gmina Gorlice COA new.svg",
+      "kind": "commons",
+      "motifs": [
+        "gryfy",
+        "miecze"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Gorlice_COA_new.svg",
+      "sha256": "a5a7c10f80dd75d20d74c2d5e9a135c3363465af812b4a72778e9ea9a3f3969c"
+    },
+    "1206012": {
+      "file": "POL gmina Czernichow COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "oko",
+        "statki"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Czernichow_COA.svg",
+      "sha256": "06887b8dc1e4ed013a942f29ce35556ddda1ea9801b9b2d607160cb510b74aee"
+    },
+    "1206052": {
+      "file": "POL gmina Kocmyrzów-Luborzyca COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "krzyze",
+        "litery"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Kocmyrz%C3%B3w-Luborzyca_COA.svg",
+      "sha256": "e034d6566a1a461e6d3beb56eebec37603ad928042980ec15c8210660ec89818"
+    },
     "1206063": {
       "file": "POL Krzeszowice COA.svg",
       "motifs": [
         "krzyze"
       ],
       "sha256": "0d7585dbf4a09035090f0b2034541dedba7c252107e5638e4ba84b515cb9b114"
+    },
+    "1206072": {
+      "file": "POL gmina Liszki COA new.svg",
+      "kind": "commons",
+      "motifs": [
+        "klucze",
+        "topory"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Liszki_COA_new.svg",
+      "sha256": "e1f3757cf6938b7a359f20c0212b7ee37c473af4aca81dd4dceebb4cc0eb412d"
+    },
+    "1206092": {
+      "file": "POL gmina Mogilany COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "krzyze",
+        "wieze"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Mogilany_COA.svg",
+      "sha256": "ebeca7725dacf241582d7ec10a1b26e066daceba5dac35123cefe63f64c3bb29"
     },
     "1206103": {
       "file": "POL gmina Skała COA.svg",
@@ -2044,6 +2240,15 @@
       ],
       "sha256": "f11ca20d266f674cc4ad9c8f618201f8091e0afb8218585363f5c797ecc80057"
     },
+    "1206152": {
+      "file": "POL gmina Wielka Wieś COA new.svg",
+      "kind": "commons",
+      "motifs": [
+        "postacie"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Wielka_Wie%C5%9B_COA_new.svg",
+      "sha256": "d9f2d67728777200ff91bcd35adf26afcc7c571e09ce61864a3e9d09c09dde59"
+    },
     "1207011": {
       "file": "POL Limanowa COA (2025–2026).svg",
       "motifs": [
@@ -2052,6 +2257,17 @@
         "topory"
       ],
       "sha256": "3aa4057b36338ebc3d17a1b2d96695487dd262eb3140ab0ce0359499295a4e17"
+    },
+    "1207072": {
+      "file": "POL gmina Limanowa COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "drzewa",
+        "gory",
+        "rogi"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Limanowa_COA.svg",
+      "sha256": "552d55b5063f5a1cce0215b876a215398e6f67eabf77b79b09a4de7e2657e992"
     },
     "1208012": {
       "file": "POL_gmina_Charsznica_COA.png",
@@ -2099,6 +2315,35 @@
       ],
       "sha256": "18aef89ea1a68c2f3b8c172cf561257f16ef9dc2a3e303f10835062737e94a02"
     },
+    "1210042": {
+      "file": "POL gmina Grybow COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "kola",
+        "korony",
+        "postacie"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Grybow_COA.svg",
+      "sha256": "1fb471bb7ebcdda998fe424a34e96cceba289dd694e7720ce3f9b559f631e7a7"
+    },
+    "1210062": {
+      "file": "POL Gmina Korzenna COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "drzewa"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_Gmina_Korzenna_COA.svg",
+      "sha256": "079016df7014f7e6ed740187f32ca3a84ca341189c5ca7cd32127339aa1b1875"
+    },
+    "1210092": {
+      "file": "POL gmina Łącko COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "postacie"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_%C5%81%C4%85cko_COA.svg",
+      "sha256": "4dc66b86b58ce5a10d99a8b2f513dffb2a82d3c1eea41cef3a64b91a97fe3792"
+    },
     "1210113": {
       "file": "POL Muszyna COA.svg",
       "motifs": [
@@ -2137,6 +2382,29 @@
         "krzyze"
       ],
       "sha256": "da5b966ffed4ab92b414cdaba2177c38180a22b90ade52c05e6b6996242b4e76"
+    },
+    "1211052": {
+      "file": "POL gmina Jabłonka COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "drzewa",
+        "fale",
+        "niedzwiedzie"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Jab%C5%82onka_COA.svg",
+      "sha256": "e764d9d3a07f9fd978352cc9e92b5d6d2d88b1051773e74d00e1087aa2f6b43d"
+    },
+    "1211092": {
+      "file": "POL gmina Nowy Targ COA.png",
+      "kind": "commons",
+      "motifs": [
+        "korony",
+        "krzyze",
+        "postacie",
+        "strzaly"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Nowy_Targ_COA.png",
+      "sha256": "e0f71405c5fa3f26825e3ecf521dafcef0767ad0de4cb8b9aff1e71530c1c9b2"
     },
     "1211123": {
       "file": "POL Rabka-Zdrój COA.svg",
@@ -2210,6 +2478,16 @@
       ],
       "sha256": "c1ea94054ed76b31dc5ad44a212578b3e33db1353e4e498cfb0c34e690729405"
     },
+    "1216032": {
+      "file": "POL gmina Lisia Góra COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "ksiezyc",
+        "lisy"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Lisia_G%C3%B3ra_COA.svg",
+      "sha256": "7236b654c9e507a25fd01da576ffff59aa03fb948f9399e12b72aab9056068c8"
+    },
     "1216133": {
       "file": "POL Wojnicz COA.svg",
       "motifs": [
@@ -2254,6 +2532,17 @@
         "krzyze"
       ],
       "sha256": "866652f1b370704a339cd92b321cd86cb454b6fb9476e8cfe939f6458e63df87"
+    },
+    "1219022": {
+      "file": "POL Gmina Gdów COA old.svg",
+      "kind": "commons",
+      "motifs": [
+        "fale",
+        "korony",
+        "litery"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_Gmina_Gd%C3%B3w_COA_old.svg",
+      "sha256": "74597108bf3b69e24bb569135231892c81b3c442fca0a570eded67c5f83e62c1"
     },
     "1219043": {
       "file": "POL Niepołomice COA.svg",
@@ -2438,12 +2727,44 @@
       ],
       "sha256": "e06842851e174e3a6916c6c73fd8b6c9445231dbdb0df9f377b0747befd3061f"
     },
+    "1408022": {
+      "file": "POL gmina Jabłonna (powiat legionowski) COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "krzyze",
+        "pastoraly"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Jab%C5%82onna_(powiat_legionowski)_COA.svg",
+      "sha256": "51fdf7b00da26ab496583744e8167708351fcdf7677e39ddb15c5af3559b0756"
+    },
+    "1408032": {
+      "file": "POL gmina Nieporęt COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "korony",
+        "litery",
+        "statki"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Niepor%C4%99t_COA.svg",
+      "sha256": "11e2a4f73328229266bd2dffea0e4b5e635617b636320b18c2ba1050085b3f50"
+    },
     "1408043": {
       "file": "POL Serock COA.svg",
       "motifs": [
         "krzyze"
       ],
       "sha256": "0816b90b3212b1740d152eb8988e392f0ce40e9fa27275657889030c06b3c967"
+    },
+    "1408052": {
+      "file": "POL gmina Wieliszew COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "fale",
+        "krzyze",
+        "wieze"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Wieliszew_COA.svg",
+      "sha256": "f31606d106537238658b35ddc6ebc7190dd7dcde21414933680239c1181efca3"
     },
     "1409012": {
       "file": "POL_gmina_Chotcza_COA.png",
@@ -2554,6 +2875,15 @@
       ],
       "sha256": "cf0fda5f2991ac033843e6a298f90bc141ac13b0c301f19a09c97612961ac288"
     },
+    "1414043": {
+      "file": "POL Nasielsk COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "lwy"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_Nasielsk_COA.svg",
+      "sha256": "43880755284c6a4b5e88289da6aa3095a62c86381cb8fa2ec3dffc31bcc2c9f4"
+    },
     "1414063": {
       "file": "POL Zakroczym COA.svg",
       "motifs": [
@@ -2624,6 +2954,15 @@
         "drzewa"
       ],
       "sha256": "d0e7361de4c3b03c1a2827c9d0d9d634832fb14b7b56f0dbc01eaa4f5bace3cd"
+    },
+    "1418032": {
+      "file": "POL gmina Lesznowola COA.png",
+      "kind": "commons",
+      "motifs": [
+        "postacie"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Lesznowola_COA.png",
+      "sha256": "18b728b4422729c02941d652566335332bc6e6efcce5aaa7b8c2e9553dcb4b16"
     },
     "1418043": {
       "file": "POL Piaseczno COA.svg",
@@ -2712,6 +3051,25 @@
       "reviewSource": "https://bip.um.pruszkow.pl/artykul/522/4267/herb-barwy-pruszkowa",
       "sha256": "e2032a8923cd78db0feac3575412b997446b0bddbf0d648f0f412c2269a13601"
     },
+    "1421042": {
+      "file": "POL gmina Michałowice (powiat pruszkowski) COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "drzewa",
+        "liscie"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Micha%C5%82owice_(powiat_pruszkowski)_COA.svg",
+      "sha256": "8c6459e7c4ecae3bdd0cd77dfbf2098ccb9ab30dc7af13b3c6a54f6720b9fc85"
+    },
+    "1421052": {
+      "file": "POL gmina Nadarzyn COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "liscie"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Nadarzyn_COA.svg",
+      "sha256": "f5514d3ff2d5b7b5882c0e0526718f44f2c8a9b2b8ff6e69f7f9d94ef5ef7a41"
+    },
     "1422011": {
       "file": "POL Przasnysz COA.svg",
       "motifs": [
@@ -2772,6 +3130,15 @@
       ],
       "sha256": "298c0b626392abdb33140b7a7581ee6c514afb62900ecbbbd23d6493522d6f85"
     },
+    "1425052": {
+      "file": "POL Jedlińsk COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "raki"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_Jedli%C5%84sk_COA.svg",
+      "sha256": "f9ed5856edf48d60b660e95788270b996b9286b72436a8115f58d5ef370281f1"
+    },
     "1425063": {
       "file": "POL_Jedlnia-Letnisko_COA.png",
       "motifs": [
@@ -2787,6 +3154,17 @@
         "postacie"
       ],
       "sha256": "43024223c76b958e114c17bd3bca76fe79a86fbb442a2053f893725fd758e477"
+    },
+    "1426082": {
+      "file": "POL gmina Siedlce COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "fale",
+        "niedzwiedzie",
+        "postacie"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Siedlce_COA.svg",
+      "sha256": "4fbacdcf5c381a3972fd7316227c95e36cc4531225ca2e0aa11162c30ae6b57c"
     },
     "1427011": {
       "file": "POL Sierpc COA.svg",
@@ -2845,6 +3223,25 @@
         "korony"
       ],
       "sha256": "6617c018806f766cd3460c7345e93016a6f18d1a135867e21471f971a56491fc"
+    },
+    "1432072": {
+      "file": "POL gmina Stare Babice COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "krzyze",
+        "podkowy"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Stare_Babice_COA.svg",
+      "sha256": "d0c378ef3e5fc597e4857abbc30ff6c35f36e50cca653023ee9a5b5b3425da72"
+    },
+    "1433053": {
+      "file": "POL Łochów COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "poroze"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_%C5%81och%C3%B3w_COA.svg",
+      "sha256": "4d6d6ba260885e2587e2b883ded74c98348d8c7ed4409b061bdf035e66bf89ca"
     },
     "1434011": {
       "file": "POL Kobyłka COA.svg",
@@ -3258,6 +3655,17 @@
       ],
       "sha256": "cf625aa4a1a748b3561d545044e6dfa920a8f8fb203a63aaef4a3f9700ddf471"
     },
+    "1803072": {
+      "file": "POL Żyraków COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "gwiazdy",
+        "klosy",
+        "ksiezyc"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_%C5%BByrak%C3%B3w_COA.svg",
+      "sha256": "678a79fda229956bab3f4bb4ac2e8a83ca41ea02e2957155bf20509a2d40266f"
+    },
     "1804011": {
       "file": "POL Jarosław COA alt.svg",
       "motifs": [
@@ -3319,6 +3727,17 @@
       ],
       "sha256": "3fb95d148f3e36b301867348e9349434f3b48f9a91d6ca0e9b731df7eadc93d9"
     },
+    "1808042": {
+      "file": "POL gmina Leżajsk COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "krzyze",
+        "liscie",
+        "poroze"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Le%C5%BCajsk_COA.svg",
+      "sha256": "59388676e824aa93c5b92eee49ab2f60ca25a5aced4b77d96b25fe99dafbf687"
+    },
     "1808053": {
       "file": "POL Nowa Sarzyna COA.svg",
       "motifs": [
@@ -3347,6 +3766,16 @@
         "strzaly"
       ],
       "sha256": "0acfe84d09e850572026834e40f8d424476a4937960484ed9f4e30493bb52a36"
+    },
+    "1810042": {
+      "file": "POL gmina Łańcut COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "gryfy",
+        "topory"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_%C5%81a%C5%84cut_COA.svg",
+      "sha256": "ae8e353f4ff4a61073b6d19b10ef7dffac5ca7381bc136a8788e7ab243a88793"
     },
     "1811011": {
       "file": "POL Mielec COA.svg",
@@ -3425,6 +3854,17 @@
       ],
       "sha256": "d13321a601e8d847029c3e0f85f5aafa5cc7ba4c71cc2787ff5fa5d1a183cbbe"
     },
+    "1814062": {
+      "file": "POL gmina Przeworsk COA.png",
+      "kind": "commons",
+      "motifs": [
+        "gwiazdy",
+        "krzyze",
+        "ksiezyc"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Przeworsk_COA.png",
+      "sha256": "3d76240d0b52e0f36e594da8709f301c906bb7bf403b4a6da0b12c4e72f0c55e"
+    },
     "1814073": {
       "file": "POL Sieniawa COA.svg",
       "motifs": [
@@ -3432,6 +3872,16 @@
         "ksiezyc"
       ],
       "sha256": "ba90784a9ff664a77ccaff0b3cb200ff62f84e1b7cf5236585881f276304e3a4"
+    },
+    "1815033": {
+      "file": "POL gmina Wielopole Skrzyńskie COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "krzyze",
+        "litery"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Wielopole_Skrzy%C5%84skie_COA.svg",
+      "sha256": "1f7a1c14226ed264e0590e829420519a5bc09c42f7e86b52615f92568a7282c2"
     },
     "1815043": {
       "file": "POL Sędziszów Małopolski COA.svg",
@@ -3628,6 +4078,15 @@
         "byki"
       ],
       "sha256": "dc914c9d33e460c01dabfa76d29fe36fe52bf3d12026d15e39e8c959b6189af5"
+    },
+    "2002052": {
+      "file": "POL gmina Juchnowiec Kościelny COA old.svg",
+      "kind": "commons",
+      "motifs": [
+        "strzaly"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Juchnowiec_Ko%C5%9Bcielny_COA_old.svg",
+      "sha256": "8c8a166aa8bfd1c5e4a45ca46a253808bb1c662684ae4e39a0d573bacc7c35f7"
     },
     "2002063": {
       "file": "POL Łapy COA.svg",
@@ -3962,12 +4421,31 @@
       ],
       "sha256": "cb3f0ee752027c445097b6b3db241da4352b03fba5f268790cd75209ac9107f8"
     },
+    "2204032": {
+      "file": "POL gmina Kolbudy COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "gwiazdy"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Kolbudy_COA.svg",
+      "sha256": "1d87afa16081f9eee9aea424e1a7300635888b7ca612ed73db4da582845b3d01"
+    },
     "2205012": {
       "file": "POL_gmina_Chmielno_COA.svg",
       "motifs": [
         "wieze"
       ],
       "sha256": "c9fda2bf15be65821b4bf341ce685d091f9aa3273525feeb5f8d733e302d05bf"
+    },
+    "2206042": {
+      "file": "POL gmina Kościerzyna COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "drzewa",
+        "niedzwiedzie"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Ko%C5%9Bcierzyna_COA.svg",
+      "sha256": "cd415cdddbfab8a5edb1ae5a024fe8606e79fe0ff5a566a2c349569569300434"
     },
     "2207043": {
       "file": "POL Prabuty COA.svg",
@@ -4021,6 +4499,15 @@
         "wieze"
       ],
       "sha256": "d4dcde6867fe1022bb2bc1fb2d11b24735ea63fe054a7adcf68ac41256b69253"
+    },
+    "2211072": {
+      "file": "POL gmina Puck COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "lwy"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Puck_COA.svg",
+      "sha256": "ffa370ff77388647b9a230102c497318d82525fda8f1c628466ef0b1e644049f"
     },
     "2212022": {
       "file": "POL_gmina_Damnica_COA.svg",
@@ -4087,6 +4574,16 @@
         "glowy"
       ],
       "sha256": "9d9fddf8a3085e7219c0459a53d5109a1ac58e5e92e2e299e235ad6bef9b10ae"
+    },
+    "2213122": {
+      "file": "POL gmina Starogard Gdański COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "klosy",
+        "korony"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Starogard_Gda%C5%84ski_COA.svg",
+      "sha256": "9b65a6bfd5461049300c7d166281062d453b8d41d3244b12708b55641607ca03"
     },
     "2214011": {
       "file": "POL Tczew COA.svg",
@@ -4188,6 +4685,26 @@
       ],
       "sha256": "f74e56a89847a4bf4654324c048d3f87042f39a428610f17433293e52dfd32c2"
     },
+    "2402052": {
+      "file": "Herb Jasienica.png",
+      "kind": "commons",
+      "motifs": [
+        "konie",
+        "postacie",
+        "smoki"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:Herb_Jasienica.png",
+      "sha256": "1f65fd60ea3465fb315d23a9578c22030dd0daa19ec90156c538a252e7bbffdc"
+    },
+    "2402082": {
+      "file": "POL gmina Porąbka COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "gwiazdy"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Por%C4%85bka_COA.svg",
+      "sha256": "b3027bd2c5746f281b71eccd203e5d5e32c02645d1bc8a31ac2ee9a6c36bd62a"
+    },
     "2402093": {
       "file": "POL Wilamowice COA.svg",
       "motifs": [
@@ -4249,6 +4766,15 @@
       ],
       "sha256": "7c196f4ffc0734a53a591897391e4bf31e8061a1aef179a192b7c9fe4dc41e2e"
     },
+    "2404112": {
+      "file": "POL gmina Mykanów COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "litery"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Mykan%C3%B3w_COA.svg",
+      "sha256": "7389d4ca26275629bdcecce0ee45b971071cfb83a1fa3f3f635fd882ad0b0452"
+    },
     "2405011": {
       "file": "POL Knurów COA.svg",
       "motifs": [
@@ -4265,6 +4791,16 @@
         "drzewa"
       ],
       "sha256": "1dac794887eea9085784f2a2a3eaa81d590b3d00fee720f94fa0514a95a31baa"
+    },
+    "2406092": {
+      "file": "POL gmina Wręczyca Wielka COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "fale",
+        "mloty"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Wr%C4%99czyca_Wielka_COA.svg",
+      "sha256": "93393bac52d54dc980ecdd1aa3e10d90d9dc4b7e299faa6ec00e4e7d7371bce8"
     },
     "2407011": {
       "file": "POL Lubliniec COA.svg",
@@ -4325,6 +4861,26 @@
         "topory"
       ],
       "sha256": "97f79073efc8898b6bda914676967bebbde5f5589b708aac366b8fb335cc8362"
+    },
+    "2413041": {
+      "file": "POL Tarnowskie Góry COA (vect).svg",
+      "kind": "commons",
+      "motifs": [
+        "mloty",
+        "orly"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_Tarnowskie_G%C3%B3ry_COA_(vect).svg",
+      "sha256": "947c922d80617b6b3d7889fc2ee01867ae2c7c100ef42bbf5684bcd1860d0fc5"
+    },
+    "2413092": {
+      "file": "POL gmina Zbrosławice COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "liscie",
+        "winogrona"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Zbros%C5%82awice_COA.svg",
+      "sha256": "87b57021e5c4da689cecb80d8515b9a166044c9ad003d454bacf9242b2f12252"
     },
     "2414011": {
       "file": "POL Bieruń COA.svg",
@@ -4568,6 +5124,15 @@
       ],
       "sha256": "f70ffdc2811c4e803cf7ca90ee1835dd2acf7d9cf3f6b774cab689e492720ee8"
     },
+    "2604062": {
+      "file": "POL gmina Górno COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "strzaly"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_G%C3%B3rno_COA.svg",
+      "sha256": "b0489c648e268a2789c25b61ce22904a6b118e1fa125541dd36a7875948243fd"
+    },
     "2604133": {
       "file": "POL Nowa Słupia COA.svg",
       "motifs": [
@@ -4575,6 +5140,18 @@
         "krzyze"
       ],
       "sha256": "0df12e3e7093167d2bdb1398dfa192dfbc47b1b7a00084271dabf579932dea16"
+    },
+    "2604143": {
+      "file": "POL gmina Piekoszów COA.gif",
+      "kind": "commons",
+      "motifs": [
+        "korony",
+        "krzyze",
+        "postacie",
+        "strzaly"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Piekosz%C3%B3w_COA.gif",
+      "sha256": "8bd270f1954779f1421fb4986705cb7d9ba9851246cf391274b3c92ebed515b8"
     },
     "2605023": {
       "file": "POL gmina Gowarczów COA.svg",
@@ -4915,6 +5492,16 @@
       ],
       "sha256": "1bc0b3c987f34027717e8c5307f76bbfa6cd160943b82304648bb2d26ee6cf03"
     },
+    "2814112": {
+      "file": "POL gmina Stawiguda COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "fale",
+        "slonce"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Stawiguda_COA.svg",
+      "sha256": "6aacd725d9235313275ca665a9e5f1de6b61dd502c0a95c1b36d3fc7a80efc12"
+    },
     "2815011": {
       "file": "POL Ostróda COA.svg",
       "motifs": [
@@ -4950,6 +5537,16 @@
         "postacie"
       ],
       "sha256": "9e69c9fb7a9459a986f2e9404ea8b65ee27e6ac6a4b7b705ce6725ac1af74980"
+    },
+    "2815092": {
+      "file": "POL gmina Ostróda COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "kwiaty",
+        "statki"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Ostr%C3%B3da_COA.svg",
+      "sha256": "cef47ba91303dc32e3ee8a4b35b34e8623fc07356ccf32be97b8924db74979f0"
     },
     "2816033": {
       "file": "POL Pisz COA.svg",
@@ -5060,6 +5657,15 @@
         "wieze"
       ],
       "sha256": "8038591662638d86dd09e28f4af333a866c672552b0e4872be1c02ce383ab46d"
+    },
+    "3003032": {
+      "file": "POL gmina Gniezno COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "pastoraly"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Gniezno_COA.svg",
+      "sha256": "00249f974096c467f39ce3d64e13a9ff8895716cc19b559f96dcc9ad231e9ace"
     },
     "3003053": {
       "file": "POL Kłecko COA.svg",
@@ -5261,6 +5867,17 @@
       ],
       "sha256": "947c2f5d4d245b106f00c1400e4514775d3d46ed87ecda5bf52730c1782985c0"
     },
+    "3011032": {
+      "file": "POL gmina Kościan COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "fale",
+        "klosy",
+        "podkowy"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Ko%C5%9Bcian_COA.svg",
+      "sha256": "874ec8e424ea295dddb2e725ec0d5ee1bf2c279f9eec867ef075a0319d25478e"
+    },
     "3011043": {
       "file": "POL Krzywiń COA.svg",
       "motifs": [
@@ -5288,6 +5905,16 @@
         "wieze"
       ],
       "sha256": "bd1d2e6407245590d867e3f6d172acaf26476336f9b4407ef50dc6b891f4ee6d"
+    },
+    "3012043": {
+      "file": "Krotoszyn herb.svg",
+      "kind": "commons",
+      "motifs": [
+        "gwiazdy",
+        "klucze"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:Krotoszyn_herb.svg",
+      "sha256": "a9a56150628df75f1faec2631e6c160d97402714f23e555dcfa5cccd914b521e"
     },
     "3012063": {
       "file": "POL Zduny COA.png",
@@ -5366,6 +5993,16 @@
         "wieze"
       ],
       "sha256": "357cb710073df135f6dc714bf9555667089a202af07a7cc177dca7e1e51003b9"
+    },
+    "3017042": {
+      "file": "POL gmina Ostrów Wielkopolski COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "byki",
+        "podkowy"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Ostr%C3%B3w_Wielkopolski_COA.svg",
+      "sha256": "6d6d4550d3ab176a662a1b2906e15bde72d792d12a6c1e910cfc05ac1f6d1c8b"
     },
     "3017063": {
       "file": "POL Raszków COA.svg",
@@ -5460,6 +6097,28 @@
       ],
       "sha256": "9f78e884b3c6d6d380e553e80ed6bcb026815f00f7484c682fb61fc8a51be36b"
     },
+    "3021052": {
+      "file": "POL gmina Dopiewo COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "drzewa",
+        "liscie",
+        "strzaly"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Dopiewo_COA.svg",
+      "sha256": "feacad2549d51635a200ef43a025a3cf2a2e6e6a804d03da2b2bc2b0e4e61eec"
+    },
+    "3021093": {
+      "file": "POL gmina Kórnik COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "litery",
+        "statki",
+        "wieze"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_K%C3%B3rnik_COA.svg",
+      "sha256": "a0f81d50f7daa62273418178b97391f3e17bfa22d58f470de35146d9db4ed4ca"
+    },
     "3021103": {
       "file": "POL Mosina COA.svg",
       "motifs": [
@@ -5491,6 +6150,15 @@
         "wieze"
       ],
       "sha256": "5582db499700910ff15164a90c56b1a772e61e98f997583c6d17783bca239dd4"
+    },
+    "3021172": {
+      "file": "POL gmina Tarnowo Podgórne COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "lwy"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Tarnowo_Podg%C3%B3rne_COA.svg",
+      "sha256": "beb09740a2c73a4e943eb08e9bb4d6114461861b90b9ca623fe1325f913565c9"
     },
     "3022013": {
       "file": "POL Bojanowo COA.svg",
@@ -5761,6 +6429,16 @@
         "wieze"
       ],
       "sha256": "4491927bc9bba83486aae936d0ce1634d5b002bb2aec354e8f63f50e1db99598"
+    },
+    "3204023": {
+      "file": "POL Goleniów COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "gwiazdy",
+        "ksiezyc"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_Goleni%C3%B3w_COA.svg",
+      "sha256": "ad6eeef83d8a75abe04514d1bb5c43151b80b371649fb607ead877ac25092eae"
     },
     "3204033": {
       "file": "POL Maszewo COA.svg",
@@ -6132,6 +6810,11 @@
   },
   "method": "Oględziny 150 wybranych rzeczywistych wizerunków (WebP z manifestu herbów), 114 z jednoznacznymi dodatnimi wskazaniami. Nieoznaczenie nie jest negacją.",
   "reviewed": {
+    "0201022": {
+      "file": "POL gmina Bolesławiec (powiat bolesławiecki) COA.svg",
+      "kind": "commons",
+      "sha256": "88cdcce26dd880e299f905e7587e7ea28869b8c2fd7b89917f9a93af85c85dff"
+    },
     "0202011": {
       "file": "POL Bielawa COA.svg",
       "sha256": "c67e10eb1a67eadcb94ee641d3ac70f7475f0a49b37e5d99aa02600396b62219"
@@ -6220,6 +6903,11 @@
       "file": "POL Świeradów-Zdrój COA.svg",
       "sha256": "201fb2dd59d59c39c2a02ad51981ed55654b12d0b60e75097f037864af4b2b76"
     },
+    "0211022": {
+      "file": "POL gmina Lubin COA new.png",
+      "kind": "commons",
+      "sha256": "39d662cf5225291a621bb4de9896e09052c12f9b0c0071197ba1b1e392732a79"
+    },
     "0212023": {
       "file": "POL Lubomierz COA.svg",
       "sha256": "f8baecd6955886427f43a344a50c7624913f8e6a0672fc1b19a91d07cfd342ac"
@@ -6268,9 +6956,19 @@
       "file": "POL_gmina_Domaniów_COA.svg",
       "sha256": "b06d4cabb4396b3bd861d59193f1e0393fcb103613fef8ba43c121ba9026b806"
     },
+    "0215042": {
+      "file": "POL gmina Oława COA.jpg",
+      "kind": "commons",
+      "sha256": "118814b17d78cd37748e1047111b32c059d88199a8ad3783e25fd6d22a66e588"
+    },
     "0216013": {
       "file": "POL Chocianów COA.svg",
       "sha256": "591b608f514e506c87b0199d1446aebb23b3a49b2ebb4b17923fa5e896e009c7"
+    },
+    "0216043": {
+      "file": "POL Polkowice COA old.svg",
+      "kind": "commons",
+      "sha256": "6c7776c4a3f6b0b15537a90ad5014aafade6db37573eb04c706e09c2350bde28"
     },
     "0216053": {
       "file": "POL Przemków COA.svg",
@@ -6311,6 +7009,11 @@
     "0220013": {
       "file": "POL Oborniki Śląskie COA.svg",
       "sha256": "5b4145b4db2d3709ca00c6dfce747b53b0e44818da74e9c59c951a75e9f4b139"
+    },
+    "0220033": {
+      "file": "POL Trzebnica COA.svg",
+      "kind": "commons",
+      "sha256": "95e5ecf848fec96f5adb7df7274e9293e415cf08d59e87277ce8a265caacc949"
     },
     "0221011": {
       "file": "POL Boguszów-Gorce COA.svg",
@@ -6415,6 +7118,11 @@
     "0402073": {
       "file": "POL Jabłonowo Pomorskie COA.svg",
       "sha256": "1a42e937f0c19e1b5483d633f99efa797cca1d7d28821590d980e92475c983c4"
+    },
+    "0403062": {
+      "file": "POL Osielsko COA.svg",
+      "kind": "commons",
+      "sha256": "21f8528f430f5554af2f1f189fc1becae020ce786b3b16f62c70137127854c40"
     },
     "0403083": {
       "file": "POL Solec Kujawski COA.svg",
@@ -6543,6 +7251,21 @@
     "0415022": {
       "file": "POL_gmina_Chełmża_COA.svg",
       "sha256": "da7dbb7aa258514f41c606a00eca9cb19ce73dab4e5daf69aaa3d7ad4f5666eb"
+    },
+    "0415042": {
+      "file": "POL gmina Lubicz COA.svg",
+      "kind": "commons",
+      "sha256": "8c252d18ce2ea09ec1d1541c5f4844cfb6a78f90965071092b504cb3b3d24cb1"
+    },
+    "0415072": {
+      "file": "POL gmina Obrowo COA.png",
+      "kind": "commons",
+      "sha256": "f3391f69754848cc08cfe4fb995b36772061249b41b21fdcbf6b2a95a43ff399"
+    },
+    "0415092": {
+      "file": "POL gmina Zławieś Wielka COA.svg",
+      "kind": "commons",
+      "sha256": "4d34761aa4d4dbe46a0ef1a36f0eb4ae7d6e7e919dd7e8bbd84c76599a1f0f8d"
     },
     "0416063": {
       "file": "POL Tuchola COA.svg",
@@ -6732,6 +7455,26 @@
       "file": "POL Bychawa COA.svg",
       "sha256": "cd0494ddf8f15d7e36e7d133339fe0a482ddb5061ea663613b076936c1442d61"
     },
+    "0609052": {
+      "file": "POL gmina Głusk COA.svg",
+      "kind": "commons",
+      "sha256": "e58e55941cf1d934f403b32d2297549992d5cd1963ec354630a29a2e7bf6d2fa"
+    },
+    "0609082": {
+      "file": "POL gmina Konopnica (powiat lubelski) COA.svg",
+      "kind": "commons",
+      "sha256": "adc36bbee794646cf8b257c1eb896f56e630bd3e6208bb527c272f644de52dc0"
+    },
+    "0609112": {
+      "file": "POL gmina Niemce COA.svg",
+      "kind": "commons",
+      "sha256": "357c21bbffcd1c05b24884420285a82b59508e0b864e57661aa94a0b214483bf"
+    },
+    "0609142": {
+      "file": "POL gmina Wólka COA.svg",
+      "kind": "commons",
+      "sha256": "28235a2e6018a13d634cc25795047678e07fe66de7fe6d2debf0f7a06f926a56"
+    },
     "0610012": {
       "file": "POL_gmina_Cyców_COA.png",
       "sha256": "ce4b3c283954cb3ac28d7eeff93d84d89d07103a41e49e0522e7cd822c2199f2"
@@ -6759,6 +7502,11 @@
     "0612023": {
       "file": "POL gmina Józefów nad Wisłą COA.svg",
       "sha256": "f241351720999fd85f45d6cb6c6add3d74067f7acdc5179642aae916279274f4"
+    },
+    "0612053": {
+      "file": "POL Opole Lubelskie COA.svg",
+      "kind": "commons",
+      "sha256": "bdbd2eb6903dd33c4e1de6f9761a2452edf34ee2a2a3f0d04a324bf52c1009b3"
     },
     "0612063": {
       "file": "POL Poniatowa COA.svg",
@@ -7208,6 +7956,11 @@
       "file": "POL Stryków COA.svg",
       "sha256": "9edda95da882656b2a6991f08caab622439edc2efcfd716bbab20ebbf00d3154"
     },
+    "1020092": {
+      "file": "POL gmina Zgierz COA.svg",
+      "kind": "commons",
+      "sha256": "ce9d2e5f678fa19fa83ee7d401f8bc816a67088d0b0c29d8b6164c80c98037f2"
+    },
     "1021011": {
       "file": "POL Brzeziny COA.svg",
       "sha256": "384a34992bb1fdfc49282ed4d6917cd4efa70c493289f3a2d1d0b58dca66d318"
@@ -7264,9 +8017,34 @@
       "file": "POL Bobowa COA.svg",
       "sha256": "58ae78c9e38a0aa931028dec6905f2e6cf0edf3ea5548563f6961a8196f8b50c"
     },
+    "1205042": {
+      "file": "POL gmina Gorlice COA new.svg",
+      "kind": "commons",
+      "sha256": "a5a7c10f80dd75d20d74c2d5e9a135c3363465af812b4a72778e9ea9a3f3969c"
+    },
+    "1206012": {
+      "file": "POL gmina Czernichow COA.svg",
+      "kind": "commons",
+      "sha256": "06887b8dc1e4ed013a942f29ce35556ddda1ea9801b9b2d607160cb510b74aee"
+    },
+    "1206052": {
+      "file": "POL gmina Kocmyrzów-Luborzyca COA.svg",
+      "kind": "commons",
+      "sha256": "e034d6566a1a461e6d3beb56eebec37603ad928042980ec15c8210660ec89818"
+    },
     "1206063": {
       "file": "POL Krzeszowice COA.svg",
       "sha256": "0d7585dbf4a09035090f0b2034541dedba7c252107e5638e4ba84b515cb9b114"
+    },
+    "1206072": {
+      "file": "POL gmina Liszki COA new.svg",
+      "kind": "commons",
+      "sha256": "e1f3757cf6938b7a359f20c0212b7ee37c473af4aca81dd4dceebb4cc0eb412d"
+    },
+    "1206092": {
+      "file": "POL gmina Mogilany COA.svg",
+      "kind": "commons",
+      "sha256": "ebeca7725dacf241582d7ec10a1b26e066daceba5dac35123cefe63f64c3bb29"
     },
     "1206103": {
       "file": "POL gmina Skała COA.svg",
@@ -7280,9 +8058,19 @@
       "file": "POL Świątniki Górne COA.svg",
       "sha256": "f11ca20d266f674cc4ad9c8f618201f8091e0afb8218585363f5c797ecc80057"
     },
+    "1206152": {
+      "file": "POL gmina Wielka Wieś COA new.svg",
+      "kind": "commons",
+      "sha256": "d9f2d67728777200ff91bcd35adf26afcc7c571e09ce61864a3e9d09c09dde59"
+    },
     "1207011": {
       "file": "POL Limanowa COA (2025–2026).svg",
       "sha256": "3aa4057b36338ebc3d17a1b2d96695487dd262eb3140ab0ce0359499295a4e17"
+    },
+    "1207072": {
+      "file": "POL gmina Limanowa COA.svg",
+      "kind": "commons",
+      "sha256": "552d55b5063f5a1cce0215b876a215398e6f67eabf77b79b09a4de7e2657e992"
     },
     "1208012": {
       "file": "POL_gmina_Charsznica_COA.png",
@@ -7308,6 +8096,21 @@
       "file": "POL Grybów COA.svg",
       "sha256": "18aef89ea1a68c2f3b8c172cf561257f16ef9dc2a3e303f10835062737e94a02"
     },
+    "1210042": {
+      "file": "POL gmina Grybow COA.svg",
+      "kind": "commons",
+      "sha256": "1fb471bb7ebcdda998fe424a34e96cceba289dd694e7720ce3f9b559f631e7a7"
+    },
+    "1210062": {
+      "file": "POL Gmina Korzenna COA.svg",
+      "kind": "commons",
+      "sha256": "079016df7014f7e6ed740187f32ca3a84ca341189c5ca7cd32127339aa1b1875"
+    },
+    "1210092": {
+      "file": "POL gmina Łącko COA.svg",
+      "kind": "commons",
+      "sha256": "4dc66b86b58ce5a10d99a8b2f513dffb2a82d3c1eea41cef3a64b91a97fe3792"
+    },
     "1210113": {
       "file": "POL Muszyna COA.svg",
       "sha256": "021b6e16dab7c657e002ff9b60708a9e3281f771e03be941d91431c86db6ea15"
@@ -7327,6 +8130,16 @@
     "1211023": {
       "file": "POL Szczawnica COA.svg",
       "sha256": "da5b966ffed4ab92b414cdaba2177c38180a22b90ade52c05e6b6996242b4e76"
+    },
+    "1211052": {
+      "file": "POL gmina Jabłonka COA.svg",
+      "kind": "commons",
+      "sha256": "e764d9d3a07f9fd978352cc9e92b5d6d2d88b1051773e74d00e1087aa2f6b43d"
+    },
+    "1211092": {
+      "file": "POL gmina Nowy Targ COA.png",
+      "kind": "commons",
+      "sha256": "e0f71405c5fa3f26825e3ecf521dafcef0767ad0de4cb8b9aff1e71530c1c9b2"
     },
     "1211123": {
       "file": "POL Rabka-Zdrój COA.svg",
@@ -7368,6 +8181,11 @@
       "file": "POL Jordanów COA.svg",
       "sha256": "c1ea94054ed76b31dc5ad44a212578b3e33db1353e4e498cfb0c34e690729405"
     },
+    "1216032": {
+      "file": "POL gmina Lisia Góra COA.svg",
+      "kind": "commons",
+      "sha256": "7236b654c9e507a25fd01da576ffff59aa03fb948f9399e12b72aab9056068c8"
+    },
     "1216053": {
       "file": "POL Radłów COA.svg",
       "sha256": "677ac98b46bba3a6810deed4cb4b8ac7c95f5e9e131540cf141a7df2a07a6680"
@@ -7395,6 +8213,11 @@
     "1218033": {
       "file": "POL Kalwaria Zebrzydowska COA.svg",
       "sha256": "866652f1b370704a339cd92b321cd86cb454b6fb9476e8cfe939f6458e63df87"
+    },
+    "1219022": {
+      "file": "POL Gmina Gdów COA old.svg",
+      "kind": "commons",
+      "sha256": "74597108bf3b69e24bb569135231892c81b3c442fca0a570eded67c5f83e62c1"
     },
     "1219043": {
       "file": "POL Niepołomice COA.svg",
@@ -7500,9 +8323,24 @@
       "file": "POL gmina Magnuszew COA.svg",
       "sha256": "e06842851e174e3a6916c6c73fd8b6c9445231dbdb0df9f377b0747befd3061f"
     },
+    "1408022": {
+      "file": "POL gmina Jabłonna (powiat legionowski) COA.svg",
+      "kind": "commons",
+      "sha256": "51fdf7b00da26ab496583744e8167708351fcdf7677e39ddb15c5af3559b0756"
+    },
+    "1408032": {
+      "file": "POL gmina Nieporęt COA.svg",
+      "kind": "commons",
+      "sha256": "11e2a4f73328229266bd2dffea0e4b5e635617b636320b18c2ba1050085b3f50"
+    },
     "1408043": {
       "file": "POL Serock COA.svg",
       "sha256": "0816b90b3212b1740d152eb8988e392f0ce40e9fa27275657889030c06b3c967"
+    },
+    "1408052": {
+      "file": "POL gmina Wieliszew COA.svg",
+      "kind": "commons",
+      "sha256": "f31606d106537238658b35ddc6ebc7190dd7dcde21414933680239c1181efca3"
     },
     "1409012": {
       "file": "POL_gmina_Chotcza_COA.png",
@@ -7568,6 +8406,11 @@
       "file": "POL Nowy Dwór Mazowiecki COA.svg",
       "sha256": "cf0fda5f2991ac033843e6a298f90bc141ac13b0c301f19a09c97612961ac288"
     },
+    "1414043": {
+      "file": "POL Nasielsk COA.svg",
+      "kind": "commons",
+      "sha256": "43880755284c6a4b5e88289da6aa3095a62c86381cb8fa2ec3dffc31bcc2c9f4"
+    },
     "1414063": {
       "file": "POL Zakroczym COA.svg",
       "sha256": "2cfe2d8054397143c7e3cc7baf898341e3d646f41a5c7e1578fefd6fcc365538"
@@ -7600,9 +8443,19 @@
       "file": "POL Osieck COA.svg",
       "sha256": "5d3a503fb349ea6e1b2051f9399cb72c0543685d4d69d2048462457e773628a7"
     },
+    "1417082": {
+      "file": "POL gmina Wiązowna COA.svg",
+      "kind": "commons",
+      "sha256": "610788c546044d8d99a564f0d060a8cd1e1d27a42e4b3f42e11d659bd8e87801"
+    },
     "1418023": {
       "file": "POL Konstancin-Jeziorna COA.svg",
       "sha256": "d0e7361de4c3b03c1a2827c9d0d9d634832fb14b7b56f0dbc01eaa4f5bace3cd"
+    },
+    "1418032": {
+      "file": "POL gmina Lesznowola COA.png",
+      "kind": "commons",
+      "sha256": "18b728b4422729c02941d652566335332bc6e6efcce5aaa7b8c2e9553dcb4b16"
     },
     "1418043": {
       "file": "POL Piaseczno COA.svg",
@@ -7656,6 +8509,16 @@
       "file": "POL Pruszków COA.svg",
       "sha256": "e2032a8923cd78db0feac3575412b997446b0bddbf0d648f0f412c2269a13601"
     },
+    "1421042": {
+      "file": "POL gmina Michałowice (powiat pruszkowski) COA.svg",
+      "kind": "commons",
+      "sha256": "8c6459e7c4ecae3bdd0cd77dfbf2098ccb9ab30dc7af13b3c6a54f6720b9fc85"
+    },
+    "1421052": {
+      "file": "POL gmina Nadarzyn COA.svg",
+      "kind": "commons",
+      "sha256": "f5514d3ff2d5b7b5882c0e0526718f44f2c8a9b2b8ff6e69f7f9d94ef5ef7a41"
+    },
     "1422011": {
       "file": "POL Przasnysz COA.svg",
       "sha256": "05ac128b1e3b11fefe53263e904c5617d45644444b21d55a069c2149fe8619de"
@@ -7692,6 +8555,11 @@
       "file": "POL Pionki COA.svg",
       "sha256": "298c0b626392abdb33140b7a7581ee6c514afb62900ecbbbd23d6493522d6f85"
     },
+    "1425052": {
+      "file": "POL Jedlińsk COA.svg",
+      "kind": "commons",
+      "sha256": "f9ed5856edf48d60b660e95788270b996b9286b72436a8115f58d5ef370281f1"
+    },
     "1425063": {
       "file": "POL_Jedlnia-Letnisko_COA.png",
       "sha256": "e57960306928b734557ba4e5faa953767dae121dd73ea059eaa3ea7c10518bf6"
@@ -7699,6 +8567,11 @@
     "1426053": {
       "file": "POL Mordy COA.svg",
       "sha256": "43024223c76b958e114c17bd3bca76fe79a86fbb442a2053f893725fd758e477"
+    },
+    "1426082": {
+      "file": "POL gmina Siedlce COA.svg",
+      "kind": "commons",
+      "sha256": "4fbacdcf5c381a3972fd7316227c95e36cc4531225ca2e0aa11162c30ae6b57c"
     },
     "1427011": {
       "file": "POL Sierpc COA.svg",
@@ -7739,6 +8612,16 @@
     "1432063": {
       "file": "POL Ożarów Mazowiecki COA.svg",
       "sha256": "0e4fbfd91a61e1f5390361c4c36c4b8bb597b350baff250eca42b8b996d7490c"
+    },
+    "1432072": {
+      "file": "POL gmina Stare Babice COA.svg",
+      "kind": "commons",
+      "sha256": "d0c378ef3e5fc597e4857abbc30ff6c35f36e50cca653023ee9a5b5b3425da72"
+    },
+    "1433053": {
+      "file": "POL Łochów COA.svg",
+      "kind": "commons",
+      "sha256": "4d6d6ba260885e2587e2b883ded74c98348d8c7ed4409b061bdf035e66bf89ca"
     },
     "1434011": {
       "file": "POL Kobyłka COA.svg",
@@ -7972,6 +8855,11 @@
       "file": "POL Pilzno COA.svg",
       "sha256": "cf625aa4a1a748b3561d545044e6dfa920a8f8fb203a63aaef4a3f9700ddf471"
     },
+    "1803072": {
+      "file": "POL Żyraków COA.svg",
+      "kind": "commons",
+      "sha256": "678a79fda229956bab3f4bb4ac2e8a83ca41ea02e2957155bf20509a2d40266f"
+    },
     "1804011": {
       "file": "POL Jarosław COA alt.svg",
       "sha256": "805cd6e8916d45b259d661d9549e62713a7f013075aacba4bd4ce953b4667718"
@@ -8008,6 +8896,11 @@
       "file": "POL Leżajsk COA.svg",
       "sha256": "3fb95d148f3e36b301867348e9349434f3b48f9a91d6ca0e9b731df7eadc93d9"
     },
+    "1808042": {
+      "file": "POL gmina Leżajsk COA.svg",
+      "kind": "commons",
+      "sha256": "59388676e824aa93c5b92eee49ab2f60ca25a5aced4b77d96b25fe99dafbf687"
+    },
     "1808053": {
       "file": "POL Nowa Sarzyna COA.svg",
       "sha256": "82c3ee49cc4335f4b075dfbfe79bdb8358c87c70f58c39332376b09991e6f3e1"
@@ -8023,6 +8916,11 @@
     "1809063": {
       "file": "POL Oleszyce COA.svg",
       "sha256": "0acfe84d09e850572026834e40f8d424476a4937960484ed9f4e30493bb52a36"
+    },
+    "1810042": {
+      "file": "POL gmina Łańcut COA.svg",
+      "kind": "commons",
+      "sha256": "ae8e353f4ff4a61073b6d19b10ef7dffac5ca7381bc136a8788e7ab243a88793"
     },
     "1811011": {
       "file": "POL Mielec COA.svg",
@@ -8064,9 +8962,19 @@
       "file": "POL Kańczuga COA.svg",
       "sha256": "d13321a601e8d847029c3e0f85f5aafa5cc7ba4c71cc2787ff5fa5d1a183cbbe"
     },
+    "1814062": {
+      "file": "POL gmina Przeworsk COA.png",
+      "kind": "commons",
+      "sha256": "3d76240d0b52e0f36e594da8709f301c906bb7bf403b4a6da0b12c4e72f0c55e"
+    },
     "1814073": {
       "file": "POL Sieniawa COA.svg",
       "sha256": "ba90784a9ff664a77ccaff0b3cb200ff62f84e1b7cf5236585881f276304e3a4"
+    },
+    "1815033": {
+      "file": "POL gmina Wielopole Skrzyńskie COA.svg",
+      "kind": "commons",
+      "sha256": "1f7a1c14226ed264e0590e829420519a5bc09c42f7e86b52615f92568a7282c2"
     },
     "1815043": {
       "file": "POL Sędziszów Małopolski COA.svg",
@@ -8175,6 +9083,11 @@
     "2002032": {
       "file": "POL_gmina_Dobrzyniewo_Duże_COA.svg",
       "sha256": "dc914c9d33e460c01dabfa76d29fe36fe52bf3d12026d15e39e8c959b6189af5"
+    },
+    "2002052": {
+      "file": "POL gmina Juchnowiec Kościelny COA old.svg",
+      "kind": "commons",
+      "sha256": "8c8a166aa8bfd1c5e4a45ca46a253808bb1c662684ae4e39a0d573bacc7c35f7"
     },
     "2002063": {
       "file": "POL Łapy COA.svg",
@@ -8356,9 +9269,19 @@
       "file": "POL_gmina_Cedry_Wielkie_COA.svg",
       "sha256": "cb3f0ee752027c445097b6b3db241da4352b03fba5f268790cd75209ac9107f8"
     },
+    "2204032": {
+      "file": "POL gmina Kolbudy COA.svg",
+      "kind": "commons",
+      "sha256": "1d87afa16081f9eee9aea424e1a7300635888b7ca612ed73db4da582845b3d01"
+    },
     "2205012": {
       "file": "POL_gmina_Chmielno_COA.svg",
       "sha256": "c9fda2bf15be65821b4bf341ce685d091f9aa3273525feeb5f8d733e302d05bf"
+    },
+    "2206042": {
+      "file": "POL gmina Kościerzyna COA.svg",
+      "kind": "commons",
+      "sha256": "cd415cdddbfab8a5edb1ae5a024fe8606e79fe0ff5a566a2c349569569300434"
     },
     "2207043": {
       "file": "POL Prabuty COA.svg",
@@ -8387,6 +9310,11 @@
     "2211043": {
       "file": "POL Władysławowo COA.svg",
       "sha256": "d4dcde6867fe1022bb2bc1fb2d11b24735ea63fe054a7adcf68ac41256b69253"
+    },
+    "2211072": {
+      "file": "POL gmina Puck COA.svg",
+      "kind": "commons",
+      "sha256": "ffa370ff77388647b9a230102c497318d82525fda8f1c628466ef0b1e644049f"
     },
     "2212022": {
       "file": "POL_gmina_Damnica_COA.svg",
@@ -8419,6 +9347,11 @@
     "2213093": {
       "file": "POL Skarszewy COA.svg",
       "sha256": "9d9fddf8a3085e7219c0459a53d5109a1ac58e5e92e2e299e235ad6bef9b10ae"
+    },
+    "2213122": {
+      "file": "POL gmina Starogard Gdański COA.svg",
+      "kind": "commons",
+      "sha256": "9b65a6bfd5461049300c7d166281062d453b8d41d3244b12708b55641607ca03"
     },
     "2214011": {
       "file": "POL Tczew COA.svg",
@@ -8476,6 +9409,16 @@
       "file": "POL_Gmina_Buczkowice_COA.svg",
       "sha256": "95e9c54b51101857441e160993550c07422f2baf8d829873fea9866795a2273d"
     },
+    "2402052": {
+      "file": "Herb Jasienica.png",
+      "kind": "commons",
+      "sha256": "1f65fd60ea3465fb315d23a9578c22030dd0daa19ec90156c538a252e7bbffdc"
+    },
+    "2402082": {
+      "file": "POL gmina Porąbka COA.svg",
+      "kind": "commons",
+      "sha256": "b3027bd2c5746f281b71eccd203e5d5e32c02645d1bc8a31ac2ee9a6c36bd62a"
+    },
     "2402093": {
       "file": "POL Wilamowice COA.svg",
       "sha256": "86af31a04eb3f922e2335214664e9646c865c8fe48a6502ed5688f6caa3970d4"
@@ -8512,6 +9455,11 @@
       "file": "POL Koniecpol COA.svg",
       "sha256": "7c196f4ffc0734a53a591897391e4bf31e8061a1aef179a192b7c9fe4dc41e2e"
     },
+    "2404112": {
+      "file": "POL gmina Mykanów COA.svg",
+      "kind": "commons",
+      "sha256": "7389d4ca26275629bdcecce0ee45b971071cfb83a1fa3f3f635fd882ad0b0452"
+    },
     "2405011": {
       "file": "POL Knurów COA.svg",
       "sha256": "affdf14bd65a388dbbcbf8b3774956e7180a03c30a8a67634e456f9d33ec120f"
@@ -8523,6 +9471,11 @@
     "2406013": {
       "file": "POL Kłobuck COA.svg",
       "sha256": "acbdf8ebfd0cffbaaca75bea95fcf43c3687597a5dacff2cc5d53e6a79be8ec0"
+    },
+    "2406092": {
+      "file": "POL gmina Wręczyca Wielka COA.svg",
+      "kind": "commons",
+      "sha256": "93393bac52d54dc980ecdd1aa3e10d90d9dc4b7e299faa6ec00e4e7d7371bce8"
     },
     "2407011": {
       "file": "POL Lubliniec COA.svg",
@@ -8544,6 +9497,11 @@
       "file": "Herb Żarek.svg",
       "sha256": "36bf0407bbe4a8e5270e4ad32f57f610a7c5cc30ae76bca54bb220153db7832a"
     },
+    "2410032": {
+      "file": "POL gmina Miedźna COA.svg",
+      "kind": "commons",
+      "sha256": "22723e7475ab885c86b527545554c85be95f2e19cbb0b43cd19d3cc6286ce38d"
+    },
     "2410053": {
       "file": "POL Pszczyna COA.svg",
       "sha256": "4e9f5c6956bde9a9a88ddf3d733a55c78a45040650bdeb4b68e1c2acbbc9411e"
@@ -8563,6 +9521,16 @@
     "2413021": {
       "file": "POL Miasteczko Śląskie COA.svg",
       "sha256": "fb813e56f9ec0ea6c42f84e4d503aaf4d05160d953f8c3920188677c90a03f4b"
+    },
+    "2413041": {
+      "file": "POL Tarnowskie Góry COA (vect).svg",
+      "kind": "commons",
+      "sha256": "947c922d80617b6b3d7889fc2ee01867ae2c7c100ef42bbf5684bcd1860d0fc5"
+    },
+    "2413092": {
+      "file": "POL gmina Zbrosławice COA.svg",
+      "kind": "commons",
+      "sha256": "87b57021e5c4da689cecb80d8515b9a166044c9ad003d454bacf9242b2f12252"
     },
     "2414011": {
       "file": "POL Bieruń COA.svg",
@@ -8700,9 +9668,19 @@
       "file": "POL Daleszyce COA.svg",
       "sha256": "f70ffdc2811c4e803cf7ca90ee1835dd2acf7d9cf3f6b774cab689e492720ee8"
     },
+    "2604062": {
+      "file": "POL gmina Górno COA.svg",
+      "kind": "commons",
+      "sha256": "b0489c648e268a2789c25b61ce22904a6b118e1fa125541dd36a7875948243fd"
+    },
     "2604133": {
       "file": "POL Nowa Słupia COA.svg",
       "sha256": "0df12e3e7093167d2bdb1398dfa192dfbc47b1b7a00084271dabf579932dea16"
+    },
+    "2604143": {
+      "file": "POL gmina Piekoszów COA.gif",
+      "kind": "commons",
+      "sha256": "8bd270f1954779f1421fb4986705cb7d9ba9851246cf391274b3c92ebed515b8"
     },
     "2605023": {
       "file": "POL gmina Gowarczów COA.svg",
@@ -8888,6 +9866,11 @@
       "file": "POL Olsztynek COA.svg",
       "sha256": "1bc0b3c987f34027717e8c5307f76bbfa6cd160943b82304648bb2d26ee6cf03"
     },
+    "2814112": {
+      "file": "POL gmina Stawiguda COA.svg",
+      "kind": "commons",
+      "sha256": "6aacd725d9235313275ca665a9e5f1de6b61dd502c0a95c1b36d3fc7a80efc12"
+    },
     "2815011": {
       "file": "POL Ostróda COA.svg",
       "sha256": "8e83a874fa5a09ed18babab1bdadc04d01fd5c60a2a7369f3695cb13c107f186"
@@ -8907,6 +9890,11 @@
     "2815083": {
       "file": "POL Morąg COA.svg",
       "sha256": "9e69c9fb7a9459a986f2e9404ea8b65ee27e6ac6a4b7b705ce6725ac1af74980"
+    },
+    "2815092": {
+      "file": "POL gmina Ostróda COA.svg",
+      "kind": "commons",
+      "sha256": "cef47ba91303dc32e3ee8a4b35b34e8623fc07356ccf32be97b8924db74979f0"
     },
     "2816033": {
       "file": "POL Pisz COA.svg",
@@ -8963,6 +9951,11 @@
     "3003023": {
       "file": "POL Czerniejewo COA.svg",
       "sha256": "8038591662638d86dd09e28f4af333a866c672552b0e4872be1c02ce383ab46d"
+    },
+    "3003032": {
+      "file": "POL gmina Gniezno COA.svg",
+      "kind": "commons",
+      "sha256": "00249f974096c467f39ce3d64e13a9ff8895716cc19b559f96dcc9ad231e9ace"
     },
     "3003053": {
       "file": "POL Kłecko COA.svg",
@@ -9076,6 +10069,11 @@
       "file": "POL Czempiń COA.svg",
       "sha256": "947c2f5d4d245b106f00c1400e4514775d3d46ed87ecda5bf52730c1782985c0"
     },
+    "3011032": {
+      "file": "POL gmina Kościan COA.svg",
+      "kind": "commons",
+      "sha256": "874ec8e424ea295dddb2e725ec0d5ee1bf2c279f9eec867ef075a0319d25478e"
+    },
     "3011043": {
       "file": "POL Krzywiń COA.svg",
       "sha256": "7c2a2316675c2663518ed5f862ee80fb800a2d5cafc4c2ff928ec84c9c0efc86"
@@ -9091,6 +10089,11 @@
     "3012023": {
       "file": "POL Kobylin COA.svg",
       "sha256": "bd1d2e6407245590d867e3f6d172acaf26476336f9b4407ef50dc6b891f4ee6d"
+    },
+    "3012043": {
+      "file": "Krotoszyn herb.svg",
+      "kind": "commons",
+      "sha256": "a9a56150628df75f1faec2631e6c160d97402714f23e555dcfa5cccd914b521e"
     },
     "3012063": {
       "file": "POL Zduny COA.png",
@@ -9135,6 +10138,11 @@
     "3017033": {
       "file": "POL Odolanów COA.svg",
       "sha256": "357cb710073df135f6dc714bf9555667089a202af07a7cc177dca7e1e51003b9"
+    },
+    "3017042": {
+      "file": "POL gmina Ostrów Wielkopolski COA.svg",
+      "kind": "commons",
+      "sha256": "6d6d4550d3ab176a662a1b2906e15bde72d792d12a6c1e910cfc05ac1f6d1c8b"
     },
     "3017063": {
       "file": "POL Raszków COA.svg",
@@ -9188,6 +10196,16 @@
       "file": "herb.png                ",
       "sha256": "9f78e884b3c6d6d380e553e80ed6bcb026815f00f7484c682fb61fc8a51be36b"
     },
+    "3021052": {
+      "file": "POL gmina Dopiewo COA.svg",
+      "kind": "commons",
+      "sha256": "feacad2549d51635a200ef43a025a3cf2a2e6e6a804d03da2b2bc2b0e4e61eec"
+    },
+    "3021093": {
+      "file": "POL gmina Kórnik COA.svg",
+      "kind": "commons",
+      "sha256": "a0f81d50f7daa62273418178b97391f3e17bfa22d58f470de35146d9db4ed4ca"
+    },
     "3021103": {
       "file": "POL Mosina COA.svg",
       "sha256": "98f95dcc1ed83503e05608bd02ce117ce9d1d9e4113a17e82ad772ac331aa5d6"
@@ -9203,6 +10221,11 @@
     "3021163": {
       "file": "POL Swarzędz COA.svg",
       "sha256": "5582db499700910ff15164a90c56b1a772e61e98f997583c6d17783bca239dd4"
+    },
+    "3021172": {
+      "file": "POL gmina Tarnowo Podgórne COA.svg",
+      "kind": "commons",
+      "sha256": "beb09740a2c73a4e943eb08e9bb4d6114461861b90b9ca623fe1325f913565c9"
     },
     "3022013": {
       "file": "POL Bojanowo COA.svg",
@@ -9347,6 +10370,11 @@
     "3203063": {
       "file": "POL Złocieniec COA.svg",
       "sha256": "4491927bc9bba83486aae936d0ce1634d5b002bb2aec354e8f63f50e1db99598"
+    },
+    "3204023": {
+      "file": "POL Goleniów COA.svg",
+      "kind": "commons",
+      "sha256": "ad6eeef83d8a75abe04514d1bb5c43151b80b371649fb607ead877ac25092eae"
     },
     "3204033": {
       "file": "POL Maszewo COA.svg",
