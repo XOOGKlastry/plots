@@ -101,7 +101,15 @@ window.Punkt = (function () {
     const cicho = p => p.catch(() => null), [las, gunb, en, ro, midas, osu, geo, ruchTerenu] = await Promise.all([cicho(okolica("lasy", 13, m, 3000)), cicho(okolica("gunb", 13, m, 500)), cicho(energia(m)), cicho(ruch(m)), pig("midas", m, "0,2"), pig("geozagrozenia/sopo_obszary", m, "14,12", 2), pig("geotermia/mpgn", m, "7"), egms(m)]), t = { egms: ruchTerenu };
     const L = najbl(las?.lasy, 3000); if (L) { const p = L.f.p; if (!L.d) t.las = { gatunek: p.gat, wiek: p.wiek == null ? null : String(p.wiek), funkcja: p.fun, nadlesnictwo: p.nadl }; t.las_najblizszy = { gatunek: p.gat, wiek: p.wiek, m: Math.round(L.d) }; }
     const od = new Date(); od.setFullYear(od.getFullYear() - 3); const prog = od.toISOString().slice(0, 10), byl = new Set();
-    t.pozwolenia = (gunb?.gunb || []).map(f => ({ typ: f.p.typ, kat: f.p.kat, zam: f.p.zam, opis: f.p.opis, data: f.p.data, m: Math.round(odl(f)) })).filter(p => { const k = [p.opis, p.data, p.m].join(); return p.m <= 500 && p.data >= prog && !byl.has(k) && byl.add(k); }).sort((a, b) => a.data < b.data ? 1 : -1).slice(0, 60);
+    // Nie utożsamiaj różnych wniosków o podobnym opisie z jedną inwestycją. Usuwamy tylko
+    // identyczne zapisy punktowe (kafle zawierają bufor); brak identyfikatora sprawy uniemożliwia liczenie inwestycji.
+    const docs = (gunb?.gunb || []).map(f => ({ typ: f.p.typ, kat: f.p.kat, zam: f.p.zam, opis: f.p.opis, data: String(f.p.data || "").match(/^\d{4}-\d{2}-\d{2}(?=$|T| )/)?.[0] || null, d: odl(f), xy: f.g?.[0]?.[0] })).filter(p => {
+      if (!Number.isFinite(p.d) || p.d > 500 || !p.data || p.data < prog) return false;
+      if (!p.xy || p.xy.length !== 2) return true;
+      const k = JSON.stringify([p.typ,p.kat,p.zam,p.opis,p.data,...p.xy.map(Math.round)]); return !byl.has(k) && byl.add(k);
+    }).sort((a,b) => b.data.localeCompare(a.data) || a.d-b.d);
+    t.pozwolenia = gunb == null ? null : docs.slice(0,60).map(({xy,d,...p}) => ({...p,m:Math.round(d)}));
+    t.pozwolenia_ogolem = gunb == null ? null : docs.length;
     const A = r => r.attributes || {}, z = (o, re) => { const k = Object.keys(o).find(q => re.test(q)); return k && o[k] !== "Null" ? o[k] : ""; };
     t.zloza = midas.filter(r => r.layerId === 0).slice(0, 3).map(r => ({ nazwa: z(A(r), /^Nazwa złoża/i), kopalina: z(A(r), /^Kopalina/i) }));
     t.tereny_gornicze = midas.filter(r => r.layerId === 2).slice(0, 3).map(r => ({ nazwa: z(A(r), /^Nazwa.*(teren|TG)/i) || z(A(r), /^Nazwa/i), kopalina: z(A(r), /kopalin/i) }));

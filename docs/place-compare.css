@@ -1,0 +1,35 @@
+/* Miejsce: two-point comparison, independent of the gmina profile. */
+.pcmp-toolbar{box-sizing:border-box;width:100%;margin:12px 0;padding:9px;border-radius:14px;border:1px solid #dfe8eb;background:#f4f8f8;display:grid;gap:6px;color:#294952}
+.pcmp-toolbar>small{font-size:11.5px;line-height:1.35;padding:0 6px}
+.pcmp-main{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:100%;border:0;border-radius:11px;padding:8px 12px;background:#306078;color:white;font:700 13.5px/1.3 var(--ui,system-ui);cursor:pointer}
+.pcmp-main .ic{width:19px;height:19px;flex:none}.pcmp-toolbar .pcmp-main .ic:last-child{margin-left:auto;width:15px;height:15px}
+.pcmp-saved{display:grid;grid-template-columns:27px minmax(0,1fr) 36px;gap:8px;align-items:center;padding:3px 4px}
+.pcmp-dot{width:26px;height:26px;display:inline-grid;place-items:center;flex:none;border-radius:8px;font:700 13px/1 var(--ui,system-ui);color:#fff}
+.pcmp-a{background:#306078}.pcmp-b{background:#a95a18}
+.pcmp-saved b{display:block;font-size:13px}.pcmp-saved small{display:block;font-size:11px;line-height:1.4;margin-top:3px;overflow-wrap:break-word}
+.pcmp-clear,.pcmp-x{display:grid;place-items:center;border:0;border-radius:11px;background:#edf2f2;color:#306078;width:36px;height:36px;cursor:pointer}.pcmp-clear .ic,.pcmp-x .ic{width:18px;height:18px}
+.pcmp-dialog{position:fixed;inset:0;box-sizing:border-box;width:min(760px,calc(100% - 24px));max-width:none;max-height:min(90dvh,900px);height:auto;padding:0;border:1px solid #dce5e7;border-radius:22px;background:#fafbf9;color:#23363b;overflow:hidden;font-family:var(--ui,system-ui);box-shadow:0 24px 75px rgba(20,40,44,.3)}
+.pcmp-dialog[open]{display:flex;flex-direction:column}.pcmp-dialog::backdrop{background:rgba(24,44,47,.48)}
+.pcmp-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid #e2e8e9;background:#fff;flex:none}
+.pcmp-header small{font-size:10px;font-weight:700;color:#57717b;letter-spacing:.085em}.pcmp-header h2{font-size:21px;letter-spacing:-.03em;margin:3px 0 0;line-height:1.2}
+.pcmp-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 18px}
+.pcmp-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.pcmp-points article{display:grid;align-content:start;gap:6px;min-width:0;padding:12px;background:#fff;border:1px solid #e1e9e9;border-radius:13px}
+.pcmp-points article>b{font-size:14px;line-height:1.35;overflow-wrap:break-word}.pcmp-points article>small{font-size:10.5px;color:#61757b;font-variant-numeric:tabular-nums}
+.pcmp-points article button{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;margin-top:3px;min-height:38px;border:0;border-radius:8px;background:#e8f0f3;color:#29566a;font:600 12px var(--ui,system-ui);cursor:pointer}
+.pcmp-points article .ic{width:16px;height:16px}.pcmp-note{font-size:11.5px;line-height:1.5;color:#586e77;margin:11px 1px 14px}
+.pcmp-group{box-sizing:border-box;margin-bottom:12px;padding:12px 13px;border:1px solid #dfe7e8;border-radius:14px;background:#fff}
+.pcmp-group h3{margin:0 0 4px;font-size:16px;line-height:1.25;color:#254650}.pcmp-source{font-size:10.5px;line-height:1.5;margin:0 0 8px;color:#60737a;overflow-wrap:break-word}
+.pcmp-group table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.pcmp-group thead th{padding:5px 4px;font-size:10.5px;color:#62757d;text-align:right}.pcmp-group thead th:first-child{text-align:left;width:39%}
+.pcmp-group thead .pcmp-dot{width:24px;height:24px;font-size:12px}
+.pcmp-group tbody tr{border-top:1px solid #edf0f0}.pcmp-group tbody th{font-weight:600;font-size:12px;line-height:1.35;text-align:left;padding:10px 4px 10px 0;overflow-wrap:break-word}
+.pcmp-group td{padding:10px 4px;text-align:right;vertical-align:middle;line-height:1.3}
+.pcmp-group td strong{display:block;font-size:16px;white-space:nowrap;letter-spacing:-.025em}.pcmp-group td small{display:block;font-size:10px;color:#5b7078}
+.pcmp-delta,.pcmp-missing,.pcmp-pending,.pcmp-text{display:block;font-size:10.5px;line-height:1.35;color:#62757d}
+.pcmp-delta{margin-top:4px;color:#8f4e1b}.pcmp-text{font-size:11px;color:#23363b;font-weight:600}
+.pcmp-dialog footer{flex:none;padding:10px 18px 12px;background:#fff;border-top:1px solid #e2e8e9}
+@media(max-width:480px){.pcmp-dialog{width:calc(100% - 16px);max-height:calc(100dvh - 24px);margin:auto;border-radius:18px}.pcmp-header{padding:12px}.pcmp-scroll{padding:11px}.pcmp-group{padding:10px}.pcmp-dialog footer{padding:10px 12px max(11px,env(safe-area-inset-bottom))}.pcmp-points article{padding:9px}.pcmp-group td strong{font-size:14px}.pcmp-group tbody th{font-size:11.5px}.pcmp-source{font-size:10.5px}}
+@media(max-width:340px){.pcmp-group td strong{font-size:12.5px}.pcmp-group thead th:first-child{width:37%}.pcmp-group td{padding-left:2px;padding-right:2px}}
+
+.report .pcmp-toolbar{display:none!important}

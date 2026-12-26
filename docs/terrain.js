@@ -132,11 +132,18 @@
       const get = (left = 3) => fetch(ISOK + "?" + q, { signal: AbortSignal.timeout(25000) }).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })
         .catch(e => { if (left <= 1) throw e; return new Promise(r => setTimeout(r, 1800)).then(() => get(left - 1)); });
       const p = get().then(j => {
+        // WMS can return exception JSON with HTTP 200; only an actual feature
+        // array can confirm an empty mapped result. Unexpected scenarios are
+        // unknown, not evidence that the point is outside mapped flood zones.
+        if (!j || !Array.isArray(j.features) || j.exceptions || j.error || (j.type && j.type !== "FeatureCollection")) throw Error("Nieprawidłowa odpowiedź MZP");
         let rp = 0, wal = false, sea = false;
-        for (const f of j.features || []) {
-          const pr = f.properties || {}, n = Math.round(+pr.loo_ql_returnperiod);
-          if (/zniszczeni/i.test(pr.loo_qualitativelikelihood || "")) { wal = true; continue; }
-          if (n > 0 && (!rp || n < rp)) { rp = n; sea = pr.hazardcategory === "seaWater"; }
+        for (const f of j.features) {
+          const pr = f?.properties;
+          if (!pr || typeof pr !== "object") throw Error("Brak atrybutów MZP");
+          if (/zniszczeni|uszkodzeni/i.test(pr.loo_qualitativelikelihood || "")) { wal = true; continue; }
+          const n = Number(pr.loo_ql_returnperiod);
+          if (![10, 100, 500].includes(n)) throw Error("Nieznany scenariusz MZP");
+          if (!rp || n < rp) { rp = n; sea = pr.hazardcategory === "seaWater"; }
         }
         return { ok: true, rp, wal: wal && !rp, sea };
       }).catch(() => { floodCache.delete(key); return { ok: false }; });
@@ -152,7 +159,7 @@
     if (f.rp && f.rp <= 100) return { tone: "bad", chip: "raz na 100 lat", title: "Średnie zagrożenie powodziowe", html: `<p>Powódź ${from} zdarza się tu średnio <b>raz na 100 lat</b> (1% w roku). To obszar szczególnego zagrożenia powodzią, zabudowa wymaga uzgodnień z Wodami Polskimi.</p>${src}` };
     if (f.rp) return { tone: "warn", chip: "raz na 500 lat", title: "Niskie zagrożenie powodziowe", html: `<p>Teren może zostać zalany przy powodzi ekstremalnej, średnio <b>raz na 500 lat</b> (0,2% w roku).</p>${src}` };
     if (f.wal) return { tone: "warn", chip: "teren za wałem", title: "Teren chroniony wałem", html: `<p>Poza zasięgiem zwykłej powodzi, ale <b>zalanie jest możliwe przy przerwaniu wału</b> przeciwpowodziowego.</p>${src}` };
-    return { tone: "good", chip: "poza zagrożeniem", title: "Poza obszarami zagrożenia powodzią", html: `<p>Miejsce leży poza obszarami zalewowymi wyznaczonymi na mapach zagrożenia powodziowego.</p>${src}` };
+    return { tone: "none", chip: "brak wskazania na mapach", title: "Brak wskazania na dostępnych mapach MZP", html: `<p>Usługa nie wskazała w tym punkcie scenariusza zalania na dostępnych mapach. To nie oznacza braku zagrożenia. <a href="https://wody.isok.gov.pl/imap_kzgw/?gpmap=gpMZP" target="_blank" rel="noopener noreferrer">Otwórz Hydroportal</a>.</p>${src}` };
   }
   /* Internet stacjonarny: klasy zasięgu z SIDUSIS (UKE) dla najbliższych adresów. */
   const NET = { 5: ["w zasięgu sieci", "good", "#2479ff"], 4: ["w zasięgu sieci hurtowej", "good", "#3cd7ff"], 3: ["zasięg teoretyczny", "info", "#d446f5"], 1: ["sieć planowana", "warn", "#138708"], 2: ["sieć planowana ze środków publicznych", "warn", "#a0cf3f"],
@@ -230,16 +237,15 @@
       res.push(out.pop());
     }
     if (t) {
-      if (t.pozwolenia?.length) {
-        // One project is often filed many times (changes of the permit, several parcels): count it once.
-        const uniq = new Map();
-        for (const p of t.pozwolenia) {
-          const k = (p.opis || p.zam || "").toLowerCase().replace(/\s+/g, " ").replace(/[^\p{L}\p{N} ]/gu, "").trim().slice(0, 140) || Math.random();
-          const u = uniq.get(k); if (!u) uniq.set(k, { ...p, n: 1 }); else { u.n++; if (p.m < u.m) u.m = p.m; if ((p.data || "") > (u.data || "")) u.data = p.data; }
-        }
-        const list = [...uniq.values()], g = {}; list.forEach(p => { const k = katName(p.kat); g[k] = (g[k] || 0) + 1; });
-        out.push(row("crane", `Nowe inwestycje do 500 m (3 lata)`, `<p>${Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span class="terr-chip"><b>${n}</b> ${esc(k)}</span>`).join("")}</p><ul class="terr-list">${list.slice(0, 5).map(p => `<li>${esc((p.opis || p.zam || "").replace(/\s+/g, " ").slice(0, 110))}<small>${esc(p.data || "")} · ${p.m} m · ${p.typ === "zgloszenie" ? "zgłoszenie" : "wniosek o pozwolenie"}${p.n > 1 ? ` · ${p.n} wnioski w tej sprawie` : ""}</small></li>`).join("")}</ul>${list.length > 5 ? `<small class="muted">i ${list.length - 5} kolejnych inwestycji, wszystkie po włączeniu warstwy</small>` : ""}`, "gunb"));
-      }
+      if (Array.isArray(t.pozwolenia)) {
+        const list = t.pozwolenia.slice().sort((a,b) => String(b.data||"").localeCompare(String(a.data||"")) || (+a.m||0)-(+b.m||0));
+        const type = p => { const t=String(p.typ||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g,"l"); return t.includes("zglosz") ? "Zgłoszenie" : /wniosek|pozwol/.test(t) ? "Wniosek o pozwolenie" : "Dokument RWDZ"; };
+        const by = new Map(), years = new Map(); for (const p of list){const k=type(p);by.set(k,(by.get(k)||0)+1);const y=String(p.data||"").slice(0,4);if(/^\d{4}$/.test(y))years.set(y,(years.get(y)||0)+1);}
+        const count=Number.isInteger(t.pozwolenia_ogolem)?t.pozwolenia_ogolem:list.length, limited=count>list.length||(!Number.isInteger(t.pozwolenia_ogolem)&&list.length>=60);
+        const items=rows=>rows.map(p=>`<li>${esc((p.opis||p.zam||katName(p.kat)).replace(/\s+/g," ").slice(0,160))}<small>${esc(p.data||"Brak daty")} · ${esc(p.m)} m · ${esc(type(p))} · ${esc(katName(p.kat))}</small></li>`).join("");
+        const summary=list.length?`<div class="pe-gunb-kpis">${[...by].map(([k,n])=>`<span><b>${n}</b> · ${esc(k)}</span>`).join("")}</div><p class="pe-gunb-year">${[...years].sort((a,b)=>b[0].localeCompare(a[0])).map(([k,n])=>`${k}: <b>${n}</b>`).join(" · ")}${limited?" · zestawienie do 60 pozycji":""}</p><ul class="terr-list">${items(list.slice(0,5))}</ul>${list.length>5?`<details class="pe-gunb-more"><summary>Pokaż kolejne pozycje (${list.length-5})</summary><ul class="terr-list">${items(list.slice(5))}</ul></details>`:""}`:`<p class="muted small">Brak pozycji w obecnym zbiorze w tym promieniu.</p>`;
+        out.push(row("crane", `Wnioski i zgłoszenia budowlane · 500 m`, `<p><b>${limited && count===list.length ? "Co najmniej " : ""}${count}</b> · liczba pozycji w zbiorze (ostatnie 3 lata).</p>${summary}<small class="muted">Źródło: GUNB, Rejestr wniosków, decyzji i zgłoszeń. Nie jest to liczba unikatowych inwestycji ani potwierdzenie wydania pozwolenia czy rozpoczęcia budowy. <a href="https://wyszukiwarka.gunb.gov.pl/" target="_blank" rel="noopener noreferrer">Sprawdź w RWDZ</a>.</small>`, "gunb"));
+      } else if (t.pozwolenia === null) out.push(row("crane", "Wnioski i zgłoszenia budowlane · 500 m", `<p class="muted small">Dane GUNB chwilowo niedostępne.</p>`, "gunb"));
       if (t.las) tail.push(row("tree", "Las w tym miejscu", `<p>${t.las.gatunek ? `Drzewostan: <b>${esc(gatName(t.las.gatunek))}</b>${t.las.wiek && t.las.wiek !== "0" ? `, ${esc(t.las.wiek)} lat` : ""}` : "Grunt leśny bez drzewostanu"}${t.las.funkcja ? `, las ${esc(FUN[t.las.funkcja] || t.las.funkcja.toLowerCase())}` : ""}.</p><small class="muted">${esc((t.las.nadlesnictwo || "").replace(/^BDL_\d+_\d+_/, "Nadleśnictwo ").replace(/_\d{4}$/, "").replace(/_/g, " ").toLowerCase().replace(/^n/, "N").replace(/ (\p{L})/gu, (m, c) => " " + c.toUpperCase()))}</small>`, "lasy"));
       else if (t.las_najblizszy) tail.push(row("tree", "Najbliższy las", `<p><b>${fmt(t.las_najblizszy.m)} m</b>, ${esc(gatName(t.las_najblizszy.gatunek))}${t.las_najblizszy.wiek ? `, ${t.las_najblizszy.wiek} lat` : ""}</p>`, "lasy", t.las_najblizszy.m));
       if (t.ruch) out.push(row("road-horizon", `Droga krajowa nr ${t.ruch.droga}`, `<p><b>${fmt(t.ruch.sdrr)}</b> pojazdów na dobę, ${fmt(t.ruch.m)} m stąd</p><small class="muted">${esc(t.ruch.odcinek || "")} · GDDKiA GPR ${t.ruch.rok}</small>`, "ruch", t.ruch.m));
@@ -400,7 +406,7 @@
     bindAges(end);
     obwodInto(place, end.querySelector(".terr-obw-slot"));
   }
-  window.PLOTS_TERRAIN = { loadInto, handleClick };
+  window.PLOTS_TERRAIN = { loadInto, handleClick, floodAt };
   // Every place card has the MPZP section (#placePlans): put „Teren i otoczenie” right after it.
   const P = window.PLOTS_PLANNING;
   if (P && P.loadInto) {

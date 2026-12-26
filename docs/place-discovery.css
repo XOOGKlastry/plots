@@ -1,0 +1,22 @@
+/* Place discoveries. Keep sections independent, lazy, and full-width on narrow cards. */
+.pd-section .pd-content{display:grid;gap:8px;min-width:0;width:100%;padding-bottom:10px}
+.pd-section .pd-note{margin:0;color:#52666e;font-size:12px;line-height:1.55;overflow-wrap:break-word}
+.pd-section .pd-action{display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;width:100%;border:0;border-radius:12px;background:#e6eff2;color:#254f60;font:inherit;font-weight:650;cursor:pointer;padding:9px 12px}
+.pd-section .pd-action:disabled{opacity:.55;cursor:progress}.pd-section .pd-action svg,.pd-section .pd-icon svg{width:20px;height:20px;flex:none}
+.pd-section .pd-result{display:grid;gap:9px;min-width:0}.pd-section .pd-result:empty{display:none}
+.pd-section .pd-list{display:grid;gap:7px}.pd-section .pd-item{display:flex;align-items:center;gap:9px;width:100%;min-height:68px;padding:9px 10px;background:#f7f9f8;border:1px solid #e3e8e7;border-radius:12px;color:#243b42;text-align:left;font:inherit;cursor:pointer}
+.pd-section .pd-icon{width:34px;height:34px;border-radius:10px;background:#e6eff2;color:#306078;display:grid;place-items:center;flex:none}
+.pd-section .pd-body{min-width:0;flex:1;display:grid;gap:3px}.pd-section .pd-body strong{font-size:13px;font-weight:700;line-height:1.3;overflow-wrap:break-word}.pd-section .pd-body small{font-size:11.5px;line-height:1.35;color:#52666e;overflow-wrap:break-word}.pd-section .pd-body .pd-credit{color:#697e83;font-size:10px}
+.pd-section .pd-distance{flex:none;display:grid;gap:3px;font-size:12px;text-align:right;font-weight:700;color:#254f60}.pd-section .pd-distance small{font-size:10px;font-weight:500;display:flex;align-items:center;gap:2px;justify-content:end}.pd-section .pd-distance svg{width:12px;height:12px}
+.pd-section .pd-stories:not(:empty){margin-top:5px}.pd-section .pd-stories .om-o{width:100%;min-width:0}
+.pd-section .pd-caption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#254f60;font-size:11.5px;font-weight:650;margin-bottom:7px}.pd-section .pd-caption span:last-child{text-align:right}
+.pd-section .pd-frame{position:relative;overflow:hidden;border-radius:12px;background:#edf2f2;aspect-ratio:1/1;--pd-swipe:50%;isolation:isolate;width:100%;max-width:400px;margin:auto}
+.pd-section .pd-frame img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.pd-section .pd-before{clip-path:inset(0 calc(100% - var(--pd-swipe)) 0 0)}
+.pd-section .pd-divider{position:absolute;left:var(--pd-swipe);height:100%;width:2px;top:0;background:#fff;box-shadow:0 0 3px #12282d;pointer-events:none;transform:translateX(-1px)}
+.pd-section .pd-pin{position:absolute;width:14px;height:14px;background:#306078;border:2px solid #fff;border-radius:50%;box-shadow:0 0 2px 1px #172a31;transform:translate(-50%,-50%);pointer-events:none}
+.pd-section .pd-slide{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:650;color:#254f60;margin:6px 0}.pd-section .pd-slide input{width:100%;min-height:44px;accent-color:#306078;margin:0;cursor:ew-resize}
+.pd-section button:focus-visible,.pd-section input:focus-visible{outline:2px solid #306078;outline-offset:2px}
+@media(max-width:360px){.pd-section .pd-item{gap:6px;padding:8px}.pd-section .pd-icon{width:28px;height:28px}.pd-section .pd-icon svg{width:17px;height:17px}.pd-section .pd-distance{font-size:11px}}
+
+/* Optional interactive discoveries are not report data. */
+.report .pd-section{display:none!important}
