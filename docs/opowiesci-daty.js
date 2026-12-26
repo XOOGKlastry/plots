@@ -114,7 +114,7 @@ window.OPOWIESCI_DATY = {
   "prezenty": {"updated":"2026-12-26T00:27:13.518Z","fingerprint":"3e337453abe3f9fd0793d2d48719ebbb60539d45971d2cd808b0fb2deb693d87"},
   "przejazdy": {"updated":"2026-12-26T16:02:46.993Z","fingerprint":"0ca28bd147d9f4012fb5a5b501fa6ff5bf26cc560101fa4f7be6aa7f38fdcb91"},
   "przejscia": {"updated":"2026-12-21T22:27:09+01:00","fingerprint":"8c83286a029b3a9a3f439cafb646108f4936e153e9d07f10666a5a3e57ded881"},
-  "przepasc": {"updated":"2026-12-26T10:03:04.430Z","fingerprint":"9bfd5355251e7f2ea84956e3ba29d0612e07e1868c82f9bbd9403bea6e317ae4"},
+  "przepasc": {"updated":"2026-12-26T23:13:39.429Z","fingerprint":"bee2e86be9b7f58f60813dcabbd85a9d412e928161c099fb5f939889ce1a5b08"},
   "przeprawa": {"updated":"2026-12-25T17:13:59.874Z","fingerprint":"eccd932b316cd77e0d7955598933ccc605ea872c2b321b0ac6300c5a3db4153c"},
   "przyszlosc": {"updated":"2026-12-20T00:11:12+01:00","fingerprint":"9df6cff6b3ae2b7c80ce2de20841e738cf811bbf89f170215f3b8f9d80bd9f5e"},
   "puszcze": {"updated":"2026-12-22T15:44:47+01:00","fingerprint":"4329507415edaaef0c5ca4cd76343691d50adaa03c150fff475a78338b91cfeb"},

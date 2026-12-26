@@ -1256,7 +1256,7 @@
     if (id === "projekty98") { f("x-pr98", PR98("i")); f("x-pr98-l", PR98("i")); f("x-pr98-lbl", PR98("lbl")); }
     if (id === "stolice") { f("x-stol", STOLF("i")); f("x-stol-l", STOLF("i")); f("x-stol-p", STOLP()); k("x-stol", stolKol()); }
     if (id === "pory-roku") { f("x-pory", PORF("a")); k("x-pory", porKol()); }
-    const L = LAYERS.find(q => q.id === id); L?.wybierz?.(); const e = document.querySelector(`select[onchange^="XWybor('${id}'"]`)?.parentElement; if (L && e) { e.innerHTML = L.legend(); L.legendInit?.(e); }
+    const L = LAYERS.find(q => q.id === id); L?.wybierz?.(); const e = document.querySelector(`select[onchange^="XWybor('${id}'"]`)?.parentElement; if (L && e) { e.innerHTML = L.legend(); L.legendInit?.(e); if (L.rank && raw[id]) renderRank(L, e, raw[id]); }
   };
   const KLM = [["t", "Średnia temperatura roku, °C", "°C", 1], ["dm", "Dni mroźne (max poniżej 0°C)", "dni", 0], ["dp", "Dni z przymrozkiem (min poniżej 0°C)", "dni", 0], ["ds", "Dni z mrozem od −10°C", "dni", 0], ["mn", "Najniższa temperatura 2015–2024, °C", "°C", 1], ["dg", "Dni gorące (max powyżej 25°C)", "dni", 0], ["du", "Dni upalne (max powyżej 30°C)", "dni", 0], ["tr", "Noce tropikalne (min powyżej 20°C)", "nocy", 1], ["mx", "Najwyższa temperatura 2015–2024, °C", "°C", 1], ["op", "Opad roczny, mm", "mm", 0], ["sn", "Dni z pokrywą śnieżną", "dni", 0], ["bu", "Dni z burzą", "dni", 0], ["mg", "Dni z mgłą", "dni", 0], ["gr", "Dni z gradem", "dni", 1], ["wi", "Dni z wiatrem od 10 m/s", "dni", 0], ["sl", "Usłonecznienie, godziny w roku", "h", 0]];
   const KLC = ["#2c7bb6", "#abd9e9", "#ffffbf", "#fdae61", "#d7191c"], KLB = ["#f1eef6", "#bdc9e1", "#74a9cf", "#2b8cbe", "#045a8d"];
