@@ -501,11 +501,15 @@ body.no-anim .dfun-card{animation:none}
 .gs-right b{display:block;font:700 15.5px/1.25 var(--ui,system-ui);color:#1c1c1e}
 .gs-right em{font:700 20px/1.2 var(--ui,system-ui);font-style:normal;color:#306078;font-variant-numeric:tabular-nums}
 .gs-right i{display:block;font:400 12.5px/1.35 var(--ui,system-ui);font-style:normal;color:#48484a;margin-top:2px}
-.gs-nav{position:sticky;top:0;z-index:3;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0;margin:0 0 4px;background:linear-gradient(rgb(241 241 245) 75%,rgb(241 241 245/0))}
+/* Tematy są osobnym, nieprzewijanym rzędem nad treścią, nie nakładką na karty. */
+.data-main{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.data-main>#gminaDetails{flex:1 1 0;min-height:0;min-width:0;overflow-y:auto}
+.gs-nav{position:relative;flex:0 0 auto;z-index:1;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;padding:7px 35px;margin:0;border-bottom:1px solid var(--line);background:var(--solid)}
+@media(max-width:767px){.data-shell:has(.gs-nav:not([hidden]))>.data-sidebar{padding-bottom:4px;border-bottom:0}.gs-nav{padding:5px 16px}.data-main{flex:1 1 0}.gs-nav button{min-height:36px}}
 .gs-nav::-webkit-scrollbar{display:none}
-.gs-nav button{flex:none;display:flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:7px 12px;background:#f2f2f7;color:#1c1c1e;font:600 13px/1 var(--ui,system-ui);cursor:pointer;transition:background .2s,transform .15s}
+.gs-nav button{flex:none;display:flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:7px 12px;background:#f2f2f7;color:#1c1c1e;font:600 13px/1 var(--ui,system-ui);cursor:pointer;white-space:nowrap;transition:background .2s,transform .15s}
 .gs-nav button:hover{background:#e5e5ea}.gs-nav button:active{transform:scale(.95)}.gs-nav .ic{width:15px;height:15px;color:#306078}
-.gs-sec{scroll-margin-top:60px;margin:6px 0 14px}
+.gs-sec{scroll-margin-top:8px;margin:6px 0 14px}
 .gs-nav button.on{background:#306078;color:#fff}.gs-nav button.on .ic{color:#fff}
 .gs-tl{list-style:none;margin:10px 0 4px;padding:0 0 6px;display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
 .gs-tl::-webkit-scrollbar{display:none}

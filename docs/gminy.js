@@ -242,14 +242,33 @@
       if (e.target.closest("[data-dyk-share]")) { shareFact(g, facts[dykPick.i]); return; }      const b = e.target.closest("[data-dyk-photo]"); if (b && W) W.openPhoto(photos, Number(b.dataset.dykPhoto), g.n);
     };
   }
-  async function fillStory(g) {
+  let cleanupStoryNavigation = null;
+  function storyNavElement() {
+    let nav = $("#gminaStoryNav");
+    if (!nav) { // Zgodność również ze starszym dokumentem z cache PWA.
+      const box = $("#gminaDetails"), wrap = document.createElement("div");
+      wrap.className = "data-main";
+      nav = document.createElement("nav"); nav.id = "gminaStoryNav"; nav.className = "gs-nav";
+      nav.setAttribute("aria-label", "Tematy o gminie"); nav.hidden = true;
+      box.before(wrap); wrap.append(nav, box);
+    }
+    return nav;
+  }
+  // Przewijamy wyłącznie treść profilu: pasek tematów nie jest częścią scrollportu.
+  function storyScrollTop(box, target, center = false) {
+    const rect = box.getBoundingClientRect(), item = target.getBoundingClientRect();
+    const inset = center ? Math.max(8, (box.clientHeight - item.height) / 2) : 8;
+    return Math.max(0, Math.min(box.scrollHeight - box.clientHeight, box.scrollTop + item.top - rect.top - inset));
+  }
+  async function fillStory(g, keepTop = 0) {
+    const story = $("#gminaStory");
     const W = window.GminaWiki, J = u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}));
     if (storyFacts === null) storyFacts = await J("data/gmina-fakty.json");
     if (gNames === null) gNames = await J("data/nazwy-gmin.json");
     if (oldNames === null) oldNames = await J("data/dawne-nazwy.json");
     if (cityRights === null) cityRights = await J("data/prawa-miejskie.json");
     const [gal, wiki, nks] = W ? await Promise.all([W.loadPhotos(g.k).catch(() => []), W.load(g.k).catch(() => null), W.neighbours ? W.neighbours(g.k).catch(() => []) : []]) : [[], null, []];
-    const el = $("#gminaStory"); if (!el || selected !== g || category !== "O gminie") return;
+    const el = $("#gminaStory"); if (!el || el !== story || selected !== g || category !== "O gminie") return;
     const facts = storyFacts?.gminy?.[g.k] || [], cap = p => p.c || p.f.replace(/\.[^.]+$/, "").replace(/_/g, " ");
     const wikiTitle = u => { try { const a = new URL(u); return a.hostname.endsWith("wikipedia.org") ? decodeURIComponent(a.pathname.split("/").pop()).replace(/_/g, " ") : a.hostname.replace(/^www\./, ""); } catch { return "Wikipedia"; } };
     const [photos, match] = factPhotos(facts, gal), fIdx = new Map(facts.map((f, i) => [f, i]));
@@ -315,16 +334,25 @@
     rights.forEach(([c, y]) => { if (y && !tl.some(t => t[0] === +y && /praw/i.test(t[2].t))) tl.push([+y, -1, { t: `Prawa miejskie: ${c}`, ic: "buildings" }]); });
     tl.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     if (tl.length >= 3) secs.unshift(["os", "Oś czasu", "clock-counter-clockwise", `<section class="gs-sec" id="gs-os"><h3 class="gs-h" style="--h:35">${Icons.svg("clock-counter-clockwise")}Oś czasu<small>${tl[0][0]}–${tl.at(-1)[0]}</small></h3><ol class="gs-tl">${tl.map(([y, i, f]) => `<li><button type="button"${i >= 0 ? ` data-gs-fact="${i}"` : " disabled"}><b>${y}</b><span>${Icons.svg(factIcon(f))}${esc(tlT(f.t))}</span></button></li>`).join("")}</ol></section>`]);
-    const nav = secs.length > 1 ? `<nav class="gs-nav" aria-label="Działy">${secs.map(([k, l, i]) => `<button type="button" data-gs-go="${k}">${Icons.svg(i)}${esc(l)}</button>`).join("")}</nav>` : "";
-    el.innerHTML = `${hero}${rightsHtml}${nav}${facts.length ? "" : `<p class="muted small">Ciekawostek o tej gminie jeszcze nie zebraliśmy.</p>`}${secs.map(s => s[3]).join("")}
+    const box = $("#gminaDetails"), navEl = storyNavElement();
+    const navLeft = navEl.dataset.gmina === g.k ? navEl.scrollLeft : 0;
+    navEl.dataset.gmina = g.k;
+    navEl.innerHTML = secs.length > 1 ? secs.map(([k, l, i]) => `<button type="button" data-gs-go="${k}" aria-controls="gs-${k}">${Icons.svg(i)}${esc(l)}</button>`).join("") : "";
+    navEl.hidden = secs.length < 2;
+    navEl.scrollLeft = navLeft;
+    el.innerHTML = `${hero}${rightsHtml}${facts.length ? "" : `<p class="muted small">Ciekawostek o tej gminie jeszcze nie zebraliśmy.</p>`}${secs.map(s => s[3]).join("")}
       ${photos.length ? `<p class="wiki-license">Zdjęcia: Wikimedia Commons, autorzy i licencje po powiększeniu.${books.length ? " Mapy i ryciny z książek: autor, tytuł i rok pod każdą." : ""}</p>` : ""}${facts.length ? `<p class="wiki-license">Ciekawostki z Wikipedii, stron urzędów gmin i opisów skrytek Opencaching, źródło przy każdej.</p>` : ""}`;
     const smooth = () => !(window.Motion?.on?.() ?? true) ? "auto" : "smooth";
     const show = x => { x?.classList.add("in"); x?.querySelectorAll(".gs-rv").forEach(y => y.classList.add("in")); return x; }; // bez pustych miejsc po skoku
-    el.onclick = e => { const go = e.target.closest("[data-gs-go]"); if (go) { show(el.querySelector("#gs-" + go.dataset.gsGo))?.scrollIntoView({ behavior: smooth(), block: "start" }); return; }
-      const kz = e.target.closest("[data-ks]"); if (kz && W) { W.openPhoto(books, Number(kz.dataset.ks), g.n); return; }
+    const scrollStory = (target, center = false) => { if (target?.isConnected) box.scrollTo({ top: storyScrollTop(box, target, center), behavior: smooth() }); };
+    navEl.onclick = e => { const go = e.target.closest("[data-gs-go]"); if (!go || !el.isConnected) return;
+      const section = show(el.querySelector("#gs-" + go.dataset.gsGo));
+      if (section) scrollStory(section.querySelector(".gs-h") || section);
+    };
+    el.onclick = e => { const kz = e.target.closest("[data-ks]"); if (kz && W) { W.openPhoto(books, Number(kz.dataset.ks), g.n); return; }
       const kg = e.target.closest("[data-ks-g]"); if (kg) { const k = kg.dataset.ksG; storyFocus = { k, i: storyFacts.gminy[k].findIndex(factBook), until: Date.now() + 5000 }; pendingTab = "o-gminie"; $("#gminaDetails").scrollTop = 0; select(k, false); return; }
       const nr = e.target.closest("[data-near]"); if (nr) { storyFocus = { k: nr.dataset.near, i: Number(nr.dataset.nearF), until: Date.now() + 5000 }; pendingTab = "o-gminie"; $("#gminaDetails").scrollTop = 0; select(nr.dataset.near, false); return; }
-      const tf = e.target.closest("[data-gs-fact]"); if (tf) { const a = show(el.querySelector("#gs-f" + tf.dataset.gsFact)); if (a) { a.scrollIntoView({ behavior: smooth(), block: "center" }); a.classList.remove("gs-flash"); void a.offsetWidth; a.classList.add("gs-flash"); } return; }
+      const tf = e.target.closest("[data-gs-fact]"); if (tf) { const a = show(el.querySelector("#gs-f" + tf.dataset.gsFact)); if (a) { scrollStory(a, true); a.classList.remove("gs-flash"); void a.offsetWidth; a.classList.add("gs-flash"); } return; }
       const xp=e.target.closest("[data-gs-export]");if(xp){saveDiscovery(xp,g,facts[Number(xp.dataset.gsExport)]);return;}
       const sh = e.target.closest("[data-gs-share]"); if (sh) { shareFact(g, facts[Number(sh.dataset.gsShare)]); return; }
       const b = e.target.closest("[data-photo]"); if (b && W) W.openPhoto(photos, Number(b.dataset.photo), g.n); };
@@ -337,15 +365,37 @@
     // (panel bywa rysowany drugi raz po wczytaniu danych GUS, dlatego cel obowiązuje przez kilka sekund)
     if(initialFact?.k===g.k){const i=facts.findIndex(f=>Pro.factKey(f)===initialFact.key);if(i>=0)storyFocus={k:g.k,i,until:Date.now()+15000};else app.toast("Ta ciekawostka mogła zostać zaktualizowana albo usunięta.");initialFact=null;}
     if (storyFocus?.k === g.k && Date.now() < storyFocus.until) { const a = show(el.querySelector("#gs-f" + storyFocus.i));
-      if (a) setTimeout(() => { if (!a.isConnected) return; a.scrollIntoView({ behavior: smooth(), block: "center" }); a.classList.remove("gs-flash"); void a.offsetWidth; a.classList.add("gs-flash"); }, 250); }
-    // pasek działów podświetla dział, który jest właśnie na ekranie
-    const navEl = el.querySelector(".gs-nav");
-    if (navEl && "IntersectionObserver" in window) {
-      const spy = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return;
-        const b = navEl.querySelector(`[data-gs-go="${x.target.id.slice(3)}"]`); if (!b || b.classList.contains("on")) return;
-        navEl.querySelectorAll(".on").forEach(o => o.classList.remove("on")); b.classList.add("on");
-        navEl.scrollTo({ left: b.offsetLeft - (navEl.clientWidth - b.offsetWidth) / 2, behavior: smooth() }); }), { root: $("#gminaDetails"), rootMargin: "-70px 0px -65% 0px" });
-      el.querySelectorAll(".gs-sec[id]").forEach(s => spy.observe(s));
+      if (a) setTimeout(() => { if (!a.isConnected) return; scrollStory(a, true); a.classList.remove("gs-flash"); void a.offsetWidth; a.classList.add("gs-flash"); }, 250); }
+    // Przy odświeżeniu danych GUS elementy powstają ponownie asynchronicznie.
+    if (keepTop && !(storyFocus?.k === g.k && Date.now() < storyFocus.until)) box.scrollTop = keepTop;
+    // Aktywny temat wynika z położenia nagłówków względem rzeczywistej krawędzi treści.
+    // Nie ma już sztucznego offsetu na pasek, bo ten zajmuje własny rząd.
+    if (!navEl.hidden) {
+      const sections = [...el.querySelectorAll(".gs-sec[id]")], buttons = [...navEl.querySelectorAll("[data-gs-go]")];
+      let raf = 0;
+      const update = () => {
+        raf = 0;
+        if (!el.isConnected || navEl.hidden) return;
+        const top = box.getBoundingClientRect().top + 20;
+        let active = sections[0];
+        for (const section of sections) {
+          if ((section.querySelector(".gs-h") || section).getBoundingClientRect().top <= top) active = section;
+          else break;
+        }
+        if (box.scrollTop > 0 && box.scrollHeight - box.scrollTop - box.clientHeight <= 2) active = sections.at(-1);
+        const button = active && buttons.find(b => b.dataset.gsGo === active.id.slice(3));
+        if (!button || button.classList.contains("on")) return;
+        for (const b of buttons) {
+          b.classList.toggle("on", b === button);
+          if (b === button) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+        }
+        navEl.scrollTo({ left: Math.max(0, button.offsetLeft - (navEl.clientWidth - button.offsetWidth) / 2), behavior: smooth() });
+      };
+      const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+      box.addEventListener("scroll", queue, { passive: true });
+      window.addEventListener("resize", queue, { passive: true });
+      cleanupStoryNavigation = () => { box.removeEventListener("scroll", queue); window.removeEventListener("resize", queue); if (raf) cancelAnimationFrame(raf); };
+      update();
     }
   }
   /* Lista działów przewija się bez drugiego paska; wygaszony brzeg pokazuje, że jest jej więcej. */
@@ -356,6 +406,11 @@
   function renderDetails(opts = {}) {
     if (!selected) return;
     const box = $("#gminaDetails"), keepTop = opts.keep ? box.scrollTop : 0, wikiOpen = opts.keep && !!box.querySelector(".wiki-card.open");
+    cleanupStoryNavigation?.(); cleanupStoryNavigation = null;
+    const storyNav = storyNavElement(); storyNav.onclick = null;
+    if (category !== "O gminie" || storyNav.dataset.gmina !== selected.k) {
+      storyNav.hidden = true; storyNav.innerHTML = ""; delete storyNav.dataset.gmina;
+    }
     selected._selectedYear = selectedYear;
     $("#dataCategories").innerHTML = categories.map((c) => `<button type="button" data-category="${esc(c)}" aria-current="${c === category}">${Icons.svg(categoryIcons[c])}<span>${esc(c)}</span></button>`).join("");
     $("#catAll small")?.remove();$("#catAll").insertAdjacentHTML("beforeend",`<small>${categories.indexOf(category)+1} z ${categories.length}</small>`);
@@ -380,7 +435,7 @@
     }
     $("#gminaDetails").innerHTML = `<header class="data-heading"><div><div class="eyebrow">${esc(selected.typ)} · ${esc(region(selected))}${window.DawneWoj?.dawne[selected.k]?` · kiedyś stolica województwa ${esc(window.DawneWoj.dawne[selected.k][0])}`:""}</div><div class="municipality-title">${window.MunicipalityCrests.render(selected)}<h1 id="gminaDialogTitle">${esc(selected.n)}${popTag(selected)}</h1></div><p>TERYT ${esc(selected.k)} · ${esc(category)}</p></div></header>${["Przegląd","O gminie","Wybory","Porównanie"].includes(category)?"":`<div class="data-tools"><label>Rok <select id="dataYear" aria-label="Rok danych"><option value="">Najnowsze dostępne</option>${(window.GusClient.allYears?.()||window.GusClient.years()).map(y=>`<option value="${y}" ${selectedYear===y?"selected":""}>${y}</option>`).join("")}</select></label><button type="button" data-refresh-gus>Odśwież z GUS</button></div><p class="gus-status" role="status">${esc(fullLoads.has(selected.k)&&!window.GusClient.energyInfo()?"Wczytuję pełny zestaw wskaźników…":selected._gusStatus || "Pobieranie wskaźników GUS…")}</p><details class="score-method"><summary>Jak czytać oceny i pozycje?</summary><p>Zielony: najlepsze 20%, szary: środkowe 60%, czerwony: najsłabsze 20%. Pozycja dotyczy gmin z dostępnym tym samym wskaźnikiem i rocznikiem. Remisy przekraczające próg pozostają szare. Dla bezrobocia, zgonów, obciążenia demograficznego i odpadów niższa wartość jest oceniana wyżej. Wielkości opisowe, np. ludność i powierzchnia, mają pozycję według wielkości, ale pozostają szare. Brak rocznika lub dostatecznego pokrycia oznacza brak oceny. Trend pokazuje zmianę względem poprzedniego roku, a nie zmianę pozycji.</p></details>`}${body}${category==="Przegląd"?'<aside data-atlas-slot="profile-bottom" hidden></aside>':""}${nextCard()}`;
     fillProfile(selected); if (category === "Porównanie") fillCompare(selected);
-    if (category === "O gminie") fillStory(selected);
+    if (category === "O gminie") fillStory(selected, keepTop);
     if (category === "Przegląd") fillDyk(selected);
     if (category === "Turystyka" && window.GminaWiki) { const g = selected; window.GminaWiki.loadPhotos(g.k).then(ph => { const el = $("#gminaTourPhotos"); if (!el || selected !== g) return; el.innerHTML = window.GminaWiki.galleryHtml(ph, g.n); el.onclick = e => { const b = e.target.closest("[data-photo]"); if (b) window.GminaWiki.openPhoto(ph, Number(b.dataset.photo), g.n); }; }).catch(() => {}); }
     if (category === "Przegląd") { fillCompendium(selected, wikiOpen, keepTop); if (indQuery) { $("#indSearch").value = indQuery; runIndicatorSearch(indQuery); } }
