@@ -4,7 +4,7 @@
    i „top” (gmina z najwyższą albo najniższą wartością i pierwsza piątka), podzielone na krótkie tematy.
    Wejście z zakładki „Opowieści” (data-mode-go="opowiesci"), po zamknięciu opowieści powrót do galerii.
    Kolory grup z palety Okabe-Ito (czytelne przy daltonizmie). Sterowanie: Dalej/Wstecz, strzałki, Esc.
-   Linki: ?tryb=opowiesci (galeria), ?opowiesc=zabory&krok=3, ?opowiesc=domy&krok=2&kino=1 (tryb kinowy bez żądania pełnego ekranu) */
+   Linki: ?tryb=opowiesci (galeria), ?opowiesc=zabory&krok=3, &graj=1 (kroki zmieniają się same); dawne &kino=1 otwiera ten sam widok */
 (function () {
   "use strict";
   const app = window.PLOTS; if (!app) return;
@@ -16,14 +16,13 @@
   css.textContent = `
 body.op-open #panel,body.op-open .side-mods,body.op-open #layerPanel,body.op-open #layersFab,body.op-open .fabs,body.op-open #collapse,body.op-open #search,body.op-open .mode-switch,body.op-open #statsPanel,
 body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-panel,body.op-open .ext-chip,body.op-open .bm-toggle,body.op-open .distance-fab,body.op-open .maplibregl-marker:not(.op-fm,.dn-jezdzi),body.op-open .maplibregl-popup{display:none!important}
-:root{--op-w:460px}.op-card{position:fixed;z-index:60;left:16px;top:16px;bottom:16px;width:var(--op-w);display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.16);font:15px/1.5 var(--ui,system-ui,sans-serif);color:#1c1c1e}
-.op-sc{flex:1;overflow:auto;padding:18px 20px 8px;scrollbar-width:thin;scrollbar-color:#cfd4da transparent}@media (max-width:760px){.op-sc{scrollbar-width:none}}
+:root{--op-w:460px}.op-card{box-sizing:border-box;position:fixed;z-index:60;left:16px;bottom:var(--op-dol);width:calc(var(--op-w)/var(--op-zoom,1));max-height:calc((100dvh - 92px - var(--op-top))/var(--op-zoom,1));display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:20px;box-shadow:0 14px 44px rgba(16,24,40,.24),0 0 0 1px rgba(16,24,40,.05);font:15px/1.5 var(--ui,system-ui,sans-serif);color:#1c1c1e}.op-card.op-zkadr{height:calc(min(100dvh - 92px - var(--op-top),900px)/var(--op-zoom,1))}
+.op-sc{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;padding:14px 22px 14px;scrollbar-width:thin;scrollbar-color:#cfd4da transparent}.op-sc.op-dlugi{mask-image:linear-gradient(#000 calc(100% - 58px),#0002)}.op-sc>*{flex:none;min-width:0}.op-sc>:is(.op-zoom3d,.op-retry){align-self:flex-start}.op-sc>.op-src{order:2}.op-sc>.op-data{order:3}.op-sc>.op-oc{order:4}@media (max-width:767px){.op-sc{scrollbar-width:none}}
 .op-k{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--op-c,#495057);text-transform:uppercase}
-.op-k .ic{width:18px;height:18px}.op-k span{flex:1}
-.op-back{border:0;background:#f1f3f5;border-radius:999px;height:34px;padding:0 12px 0 8px;display:flex;align-items:center;gap:4px;cursor:pointer;color:#1c1c1e;font:600 13px var(--ui,system-ui,sans-serif);text-transform:none;letter-spacing:0}.op-back .ic{width:16px;height:16px}
-.op-card h2{margin:8px 0 6px;font-size:23px;line-height:1.2;letter-spacing:-.015em}
+.op-k .ic{width:18px;height:18px}.op-k span{flex:1}.op-card .op-k{position:relative;min-height:24px;padding-right:96px}.op-card .op-k .as-lektor{position:absolute;right:0;top:-7px;min-height:34px;padding-block:2px}
+.op-card h2{margin:5px 0 9px;font-size:clamp(23px,1.85vw,32px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}.op-card h2:focus{outline:none}
 .op-fk{font-style:normal;font-size:10.5px;line-height:1.3;color:#6b7280}.op-foto{margin:2px 0 12px}.op-foto img{cursor:zoom-in;display:block;width:100%;height:210px;object-fit:cover;border-radius:12px;background:#eceef2}.op-foto figcaption{margin-top:4px;font-size:11.5px;color:#6b7280}.op-card .op-foto.op-f2{float:none;width:auto;margin:10px 0 4px}.op-card .op-foto.op-f2 img{height:auto;max-height:240px;aspect-ratio:auto;object-fit:contain;background:#f4f1ea}.op-foto a{color:inherit}
-.op-t{margin:0 0 14px;color:#343a40;font-size:16px;line-height:1.55}.op-t b{color:#1c1c1e}
+.op-t{margin:0 0 13px;color:#2b3036;font-size:clamp(16px,1.12vw,19px);line-height:1.58;text-wrap:pretty}.op-t b{color:#1c1c1e}
 .op-ch{margin:4px 0 12px}.op-ch h3{margin:0 0 8px;font-size:13px;color:#636366;font-weight:600}
 .op-r{display:grid;grid-template-columns:118px 1fr 62px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
 .op-r span{line-height:1.2}.op-r i{position:relative;display:block;height:16px;background:#f1f3f5;border-radius:4px}
@@ -38,13 +37,12 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .op-top li{display:flex;gap:8px;align-items:baseline;padding:6px 8px;border-radius:10px;font-size:13.5px;counter-increment:t}.op-top li:before{content:counter(t) ".";font-weight:700;color:#868e96;min-width:20px}
 .op-top li:first-child{background:#f1f3f5;font-weight:600}.op-top li span{flex:1}.op-top li small{color:#868e96;font-weight:400}.op-top li b{font-variant-numeric:tabular-nums}
 .op-rz{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 4px;padding:10px 14px;border:1px solid #dee2e6;border-radius:14px;background:#fff;color:#1c1c1e;font:inherit;text-align:left;cursor:pointer}.op-rz:hover{border-color:var(--op-c,#495057)}.op-rz span{flex:1;min-width:0}.op-rz b,.op-rz small{display:block}.op-rz small{color:#5c636a}.op-rz .ic{width:20px;height:20px;flex:none;color:var(--op-c,#495057)}
-.op-nav{display:flex;align-items:center;gap:10px;padding:10px 14px 14px;border-top:1px solid #f1f3f5}
-.op-nav button{border:0;border-radius:12px;padding:10px 14px;font:600 14px var(--ui,system-ui,sans-serif);cursor:pointer;display:flex;gap:6px;align-items:center}
-.op-nav .op-prev{background:#f1f3f5;color:#1c1c1e}.op-nav .op-next{background:var(--op-c,#1c1c1e);color:#fff;margin-left:auto}
-.op-nav button:disabled{opacity:.35;cursor:default}.op-nav .ic{width:16px;height:16px}.op-uch,.op-nav .op-mapa,.op-palec,.op-dziob{display:none}
-.op-wyj{position:fixed;z-index:46;top:calc(12px + env(safe-area-inset-top));right:12px;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 17px 0 13px;border:0;border-radius:999px;background:#fff;color:#1c1c1e;box-shadow:0 4px 16px rgba(16,24,40,.2);font:600 14px var(--ui,system-ui,sans-serif);cursor:pointer}.op-wyj .ic{width:17px;height:17px}.op-wyj:hover{background:#f1f3f5}
+.op-nav{flex:none;display:flex;align-items:center;gap:8px;padding:9px 16px 14px;background:#fff}.op-mjs:empty+.op-nav{border-top:1px solid #edf0f2}
+.op-nav button{border:0;border-radius:13px;min-height:46px;padding:0 15px;font:600 14px/1.2 var(--ui,system-ui,sans-serif);cursor:pointer;display:flex;gap:7px;align-items:center;background:#f0f3f4;color:#1c1c1e}.op-nav .ic{width:18px;height:18px;flex:none}.op-nav button:disabled{opacity:.35;cursor:default}
+.op-nav .op-prev{width:46px;padding:0;justify-content:center;font-size:0}.op-nav .op-gra[aria-pressed=true]{background:color-mix(in srgb,var(--op-c,#306078) 16%,#fff)}
+.op-nav .op-next{flex:1;min-width:0;padding:5px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;text-align:left;background:var(--op-c,#1c1c1e);color:#fff}.op-nd{grid-column:1;font-size:11.5px;opacity:.86}.op-nt{grid-column:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14.5px}.op-next .ic{grid-area:1/2/3/3;align-self:center}.op-uch,.op-nav :is(.op-mapa,.op-tam),.op-palec{display:none}
+.op-wyj{pointer-events:auto;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 17px 0 13px;border:0;border-radius:999px;background:#fff;color:#1c1c1e;box-shadow:0 4px 16px rgba(16,24,40,.2);font:600 14px var(--ui,system-ui,sans-serif);cursor:pointer}.op-wyj .ic{width:17px;height:17px}.op-wyj:hover{background:#f1f3f5}.op-wyj:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
 .op-wie{position:relative;z-index:2;flex:none;height:0}.op-wie button{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);display:flex;align-items:center;gap:5px;min-height:34px;padding:0 13px 0 15px;border:0;border-radius:999px;background:#fff;color:color-mix(in srgb,var(--op-c,#1c1c1e) 80%,#000);box-shadow:0 2px 12px rgba(16,24,40,.24);font:600 12.5px var(--ui,system-ui,sans-serif);white-space:nowrap;pointer-events:none;transition:opacity .2s}.op-wie button .ic{width:15px;height:15px;transform:rotate(90deg);animation:op-kiwa 1.7s ease-in-out infinite}.op-wie.nie button{opacity:0;pointer-events:none;visibility:hidden}@keyframes op-kiwa{50%{transform:translateY(3px) rotate(90deg)}}
-.op-dots{display:flex;gap:clamp(2px,.4vw,5px);flex:0 1 128px;min-width:0;justify-content:center}.op-dots i{flex:0 1 7px;min-width:3px;aspect-ratio:1;border-radius:50%;background:#dee2e6}.op-dots i.on{background:var(--op-c,#1c1c1e)}.op-dots.duzo{gap:0;border-radius:3px;overflow:hidden;align-self:center}.op-dots.duzo i{flex:1 1 0;min-width:0;height:5px;aspect-ratio:auto;border-radius:0}.op-dots.duzo i.by{background:var(--op-c,#1c1c1e)}
 .op-card .op-foto svg text{font-family:"Barlow Semi Condensed",var(--ui,system-ui,sans-serif)}
 .op-tip{position:fixed;z-index:62;pointer-events:none;background:#1c1c1e;color:#fff;font:600 14px/1.3 "Barlow Semi Condensed",var(--ui,system-ui,sans-serif);padding:6px 9px;border-radius:8px;white-space:nowrap}
 .op-card :focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
@@ -101,88 +99,57 @@ body.no-anim :is(.op-k2,.op-k3){transition:none}body:not(.no-anim) .op-menu:not(
   .op-tg{grid-template-columns:112px minmax(0,1fr)}.op-tg img{height:100%;min-height:150px}.op-tg>span{padding:12px 14px;gap:5px}.op-tg b{font-size:21px}.op-tg small{font-size:14px;line-height:1.35}.op-tg em{padding:8px 14px}
   .op-k2.duza{flex-direction:column}.op-k2.duza>img{width:100%;aspect-ratio:16/9;min-height:0}.op-g3{grid-template-columns:1fr 1fr}.op-k3{flex-direction:column;align-items:flex-start}
   body.op-menu-on:not(.dash-open) .mode-switch{display:flex}}
-@media (max-width:760px){.op-card{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:46dvh;max-height:none;border-radius:16px;transition:height .28s cubic-bezier(.2,.9,.3,1)}.op-card[data-w="duza"]{height:min(80dvh,calc(100dvh - 96px))}.op-card[data-w="mini"]{height:auto}.op-card[data-w="mini"] :is(.op-mjs,.op-sc>:not(.op-k):not(h2):not(.op-zoom3d)){display:none}.op-card[data-w="mini"] .op-sc{flex:none;padding-bottom:10px}body.no-anim .op-card{transition:none}.op-uch{display:flex;flex:none;align-items:center;justify-content:center;width:100%;height:24px;padding:0;border:0;background:none;cursor:pointer;touch-action:none}.op-uch::before{content:"";width:44px;height:5px;border-radius:3px;background:#ced4da}.op-uch+.op-sc{padding-top:2px}.op-nav{padding:7px 12px 10px;gap:8px}.op-nav .op-mapa{display:flex;background:#f1f3f5;color:#1c1c1e;padding:10px 11px}.op-nav .op-prev{font-size:0;gap:0;padding:12px}.op-dots{max-width:88px}.op-card h2{font-size:20px}.op-sc{padding:14px 16px 6px}.op-t{font-size:15.5px;line-height:1.5}.op-foto{float:right;width:34%;margin:4px 0 6px 12px}.op-foto img{height:auto;aspect-ratio:1}.op-foto figcaption{font-size:10.5px;line-height:1.3}.op-sc::after{content:"";display:block;clear:both}.op-r{grid-template-columns:96px 1fr 56px;font-size:12.5px}}
-/* zdjęcia: na dużym ekranie mozaika nad tekstem, na telefonie rządek do przesuwania pod tekstem */
-.op-gal{display:flex;gap:8px;min-height:122px;overflow-x:auto;scrollbar-width:none;margin:4px 0 12px;overscroll-behavior-x:contain}.op-gal::-webkit-scrollbar{display:none}.op-card .op-kf{position:relative;float:none;flex:none;width:148px;margin:0}.op-card .op-kf img{width:100%;height:104px;aspect-ratio:auto;object-fit:cover;object-position:50% 35%;border-radius:12px}.op-card .op-kf figcaption{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10px}
-@media (min-width:1100px){:root{--op-w:clamp(500px,46vw,1080px)}body.a11y-big{--op-w:clamp(440px,40vw,940px)}
-  .op-card .op-sc{padding:22px 30px 10px}.op-card h2{margin:12px 0 14px;font-size:clamp(28px,2.25vw,42px);line-height:1.12;letter-spacing:-.022em;text-wrap:balance}.op-card .op-t{max-width:64ch;margin:18px 0 14px;font-size:clamp(17.5px,1.12vw,21px);line-height:1.6;color:#2b3036;text-wrap:pretty}
-  .op-card .op-foto.op-gl img{height:clamp(230px,44vh,600px);border-radius:16px}
-  .op-moz{display:grid;gap:8px;height:clamp(240px,46vh,640px);grid-template-columns:1.75fr 1fr;grid-template-rows:1fr 1fr}.op-moz[data-n="1"]{grid-template-columns:1.35fr 1fr;grid-template-rows:1fr}.op-moz:is([data-n="3"],[data-n="4"]){grid-template-columns:1.5fr .8fr .8fr}.op-moz.pion{grid-template-columns:.95fr 1fr}.op-moz.pion:is([data-n="3"],[data-n="4"]){grid-template-columns:1.1fr .9fr .9fr}
-  .op-moz>.op-foto{position:relative;float:none!important;width:auto!important;margin:0!important;min-width:0;min-height:0;overflow:hidden;border-radius:14px}.op-moz>.op-gl{grid-row:1/-1}.op-moz[data-n="3"]>.op-kf:nth-child(2){grid-column:2/-1}
-  .op-card .op-moz>.op-foto img{width:100%;height:100%!important;max-height:none;aspect-ratio:auto!important;object-fit:cover!important;object-position:50% 35%;border-radius:0;transition:transform .5s cubic-bezier(.2,.9,.3,1)}.op-moz>.op-foto img:hover{transform:scale(1.03)}
-  .op-moz figcaption{position:absolute;inset:auto 0 0;margin:0!important;padding:22px 11px 8px;background:linear-gradient(transparent,rgba(12,16,22,.78));color:#fff!important;font-size:12px!important;line-height:1.3;white-space:normal!important;pointer-events:none}.op-moz figcaption a{pointer-events:auto;color:#e6e9ed}.op-moz>.op-kf figcaption{font-size:11px!important;padding:18px 9px 6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-  .op-sc:has(.op-sym,.op-lo) .op-moz{height:clamp(190px,30vh,420px)}.op-sc:has(.op-sym)>.op-foto.op-gl img{height:clamp(190px,30vh,420px)!important}.op-sc:has(.op-prf,.op-mia) .op-moz{height:clamp(150px,21vh,320px)}.op-sc:has(.op-prf,.op-mia)>.op-foto.op-gl img{height:clamp(150px,21vh,320px)!important}
-  .op-card .op-foto.op-f2 img{max-height:min(46vh,560px)}.op-card .op-mjs{padding-inline:18px!important}.op-card .op-nav{padding:12px 28px 18px}.op-card .op-nav button{padding:13px 22px;font-size:16px;border-radius:14px}.op-card .op-dots{flex-basis:220px}.op-card .op-src{font-size:12.5px}}
-body.no-anim .op-moz img{transition:none!important}
-.op-pas,.op-nt,.op-zas,.op-wyj.op-lista{display:none}.op-card .op-foto.op-szer{float:none;width:auto;margin:2px 0 12px}
-@media (max-width:760px){.op-card{overflow:hidden}.op-card[data-w="pol"]{height:50dvh}.op-sc{overscroll-behavior:contain;padding-bottom:20px;mask-image:linear-gradient(#000 calc(100% - 20px),transparent)}.op-uch,.op-pas,.op-mjs{position:relative;z-index:1;background:#fff}.op-pas{display:flex;flex:none;gap:3px;padding:0 16px 8px}.op-pas i{flex:1;height:3px;border-radius:2px;background:#e3e7ea;transition:background .25s}.op-pas i.on{background:var(--op-c,#1c1c1e)}
-  .op-nav{border-top:0;padding-top:5px;position:relative;background:#fff}.op-nav .op-dots,.op-nav .op-prev:disabled{display:none}.op-nav .op-prev{order:-2;min-width:44px;min-height:44px;justify-content:center}.op-nav .op-prev .ic{transform:rotate(90deg)}.op-nav .op-mapa{order:-1;min-height:44px}
-  .op-nav .op-next{flex:1;min-width:0;min-height:44px;margin:0;padding:6px 14px;gap:0 10px;display:grid;grid-template-columns:1fr auto;text-align:left;background:color-mix(in srgb,var(--op-c,#1c1c1e) 11%,#fff);color:#1c1c1e}
-  .op-nd{grid-column:1;font-size:11px;line-height:1.2;font-weight:600;color:color-mix(in srgb,var(--op-c,#1c1c1e) 80%,#000)}.op-nt{display:block;grid-column:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;line-height:1.25}
-  .op-next .ic{grid-area:1/2/3/3;align-self:center;transform:rotate(90deg);color:color-mix(in srgb,var(--op-c,#1c1c1e) 80%,#000)}
-  .op-next .ic{display:none}.op-nav{padding-bottom:2px}
-  .op-dziob{display:grid;flex:none;place-items:center;width:100%;height:30px;padding:0 0 4px;border:0;background:#fff;color:color-mix(in srgb,var(--op-c,#1c1c1e) 85%,#000);cursor:pointer;touch-action:none}.op-dziob svg{width:46px;height:17px;animation:op-dziob 1.7s ease-in-out infinite}@keyframes op-dziob{0%,100%{transform:translateY(-3px);opacity:.55}50%{transform:translateY(3px);opacity:1}}
-  .op-ucz .op-palec{display:grid;place-items:center;align-content:center;gap:8px;position:absolute;z-index:3;inset:auto 0 80px;height:150px;padding-top:46px;background:linear-gradient(transparent,#fff 42%);color:#1c1c1e;text-align:center;font:600 15.5px/1.35 var(--ui,system-ui,sans-serif);animation:op-pal 5.6s ease both;pointer-events:none}.op-palec i{display:none}.op-palec i::before{content:"";position:absolute;left:50%;top:6px;width:4px;height:84px;margin-left:-13px;border-radius:2px;background:linear-gradient(var(--op-c,#1c1c1e),transparent);opacity:.45}.op-palec svg{position:absolute;left:6px;top:50px;width:50px;height:50px;color:color-mix(in srgb,var(--op-c,#1c1c1e) 80%,#000);animation:op-reka 1.6s cubic-bezier(.4,0,.2,1) 3 both}.op-palec small{font-weight:400;font-size:13px;color:#5c636a}
-  .op-ucz .op-sc{animation:op-podskok 1.6s cubic-bezier(.4,0,.2,1) 3}}
-/* telefon: tekst na całą szerokość, małe zdjęcie obok tytułu, karta tak wysoka, jak treść (dopasuj) */
-@media (max-width:760px){.op-card[data-w="pol"]{height:var(--op-h,50dvh)}.op-wyj.op-lista{display:flex;right:auto;left:12px;padding:0 17px 0 11px}.op-card .op-back{display:none}
-  /* przeciąganie: szara zasłona gęstnieje, strzałka zapełnia się kolorem, gdy puszczenie zmieni krok */
-  .op-zas{display:grid;place-items:center;position:absolute;z-index:2;inset:0;background:#495057;opacity:0;pointer-events:none}.op-zas.wraca{transition:opacity .2s}
-  .op-zas i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;border:3px solid rgba(255,255,255,.75);color:#fff;transform:rotate(var(--r,0deg)) scale(var(--s,.7));transition:background .16s,border-color .16s}.op-zas .ic{width:30px;height:30px}
-  .op-zas.go i{background:var(--op-c,#1c1c1e);border-color:#fff}
-  .op-uch{height:20px}.op-pas{padding-bottom:9px}.op-uch+.op-pas+.op-sc{padding:0 18px 22px;mask-image:linear-gradient(#000 calc(100% - 12px),transparent)}.op-sc:has(+.op-wie.ma){mask-image:linear-gradient(#000 calc(100% - 30px),transparent)!important}
-  .op-sc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start}.op-sc::after{display:none}.op-sc>*{grid-column:1/-1;min-width:0}
-  .op-card .op-k{font-size:11px;gap:6px;min-height:22px;align-self:end}.op-card .op-k .ic{width:15px;height:15px}.op-card h2{margin:2px 0 9px;font-size:20px;line-height:1.18;text-wrap:balance}
-  .op-t{margin-bottom:11px;font-size:15px;line-height:1.5;color:#2b3036;text-wrap:pretty}
-  .op-sc.op-zf>:is(.op-k,h2){grid-column:1}.op-card[data-w="mini"] .op-sc.op-zf>:is(.op-k,h2){grid-column:1/-1}.op-sc.op-zf>.op-k{grid-row:1}.op-sc.op-zf>h2{grid-row:2;align-self:start}
-  .op-sc.op-zf>.op-gl{display:contents}.op-sc.op-zf>.op-gl img{grid-column:2;grid-row:1/3;width:108px;height:84px!important;aspect-ratio:auto!important;margin:1px 0 10px 14px;border-radius:12px;align-self:start}
-  .op-sc.op-zf>.op-gl figcaption{grid-column:1/-1;order:1;margin:0 0 4px;font-size:11px}.op-sc>.op-f2{order:2}.op-card .op-foto.op-f2 img{min-height:150px}.op-pk{left:8px;right:8px;bottom:calc(var(--op-h,50vh) + 14px);width:max-content;max-width:calc(100vw - 16px);padding:3px;border-radius:14px;transition:bottom .3s}.op-pk button{min-height:38px;padding:3px 10px 3px 3px;font-size:12.5px;gap:6px}.op-pk:has(button:nth-of-type(7)) button{min-height:34px;padding:3px 10px}.op-pk:has(button:nth-of-type(7)) button>i{display:none}.op-pk i{width:32px;height:32px}.op-sc>.op-src{order:3;margin-top:2px;font-size:11px}
-  .op-wy{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}.op-sc>.op-wy{grid-column:1/-1}.op-wy button{min-height:38px;padding:6px 11px 6px 9px;gap:7px;font-size:13px;border-radius:999px}.op-wy u{display:none}.op-wy span{flex:none}.op-seg{margin-bottom:9px}.op-seg button{min-height:36px;padding:7px 6px;font-size:13px}
-  .op-card .op-k span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-  .op-wie.ma{height:26px}.op-wie button{bottom:0;min-height:26px;padding:0 10px;background:none;box-shadow:none}.op-card[data-w="mini"] .op-wie{height:0}
-  .op-mj{padding:4px 18px 3px}.op-nav{padding-top:4px}.op-dziob{height:24px;padding-bottom:3px}.op-dziob svg{width:40px;height:14px}}
-@keyframes op-pal{0%{opacity:0}7%,90%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes op-reka{0%{transform:translateY(6px);opacity:0}18%{transform:none;opacity:1}70%{transform:translateY(-46px);opacity:1}100%{transform:translateY(-52px);opacity:0}}@keyframes op-podskok{18%{transform:none}70%{transform:translateY(-26px)}100%{transform:none}}
-body.no-anim :is(.op-dziob svg,.op-wie .ic,.op-palec svg,.op-sc){animation:none}
-@media (prefers-reduced-motion:reduce){:is(.op-dziob svg,.op-wie button .ic,.op-ucz .op-palec svg,.op-ucz .op-sc){animation:none}}
-body.no-anim .op-r i u{transition:none}
-/* Kino: wciąż ta sama mapa i te same animacje. Tylko układ czytania jest inny. */
-body:not(.op-film) :is(.op-film-kicker,.op-film-czytaj,.op-film-mapa){display:none!important}.op-film-enter{background:#e8eff1;color:#254b5d;min-width:44px;min-height:44px;justify-content:center;flex:none}.op-film-exit[hidden]{display:none!important}.op-film-exit{display:none}
-.op-film :is(.op-film-czytaj,.op-film-mapa):focus-visible,.op-film-enter:focus-visible,.op-film-exit:focus-visible{outline:3px solid #1c7ed6;outline-offset:3px}
-body.op-film{--op-film-h:min(34dvh,248px);--op-film-bottom:max(8px,env(safe-area-inset-bottom,0px));--op-film-top:max(12px,env(safe-area-inset-top,0px))}
-html[data-atlas-portal] body.op-film #map{inset:0!important}body.op-film #atlasChrome,body.op-film :is(.op-wyj,.op-pk,#mpKamerdyner,.op-uch,.op-wie,.op-dziob,.op-palec,.op-mapa,.op-film-enter){display:none!important}
-html[data-atlas-portal] body.op-film .op-card,body.op-film .op-card{position:fixed;inset:auto max(8px,env(safe-area-inset-right,0px)) var(--op-film-bottom) max(8px,env(safe-area-inset-left,0px));width:min(650px,calc(100% - 24px));height:var(--op-film-h);max-height:var(--op-film-h);margin:0 auto;border-radius:20px;box-shadow:0 10px 40px #172a3d4d;background:#fff;transition:none;overflow:hidden}
-body.op-film .op-card .op-sc{display:flex;flex-direction:column;flex:1;min-height:0;gap:3px;padding:10px 16px 3px;mask-image:none;overflow:auto;overscroll-behavior:contain}
-body.op-film:not(.op-czytaj) .op-mjs,body.op-film.op-czytaj .op-card .op-sc>:is(.op-k,.op-data,.op-moz,.op-foto,.op-gal,.op-roz),body.op-film:not(.op-czytaj) .op-card .op-sc>:not(:is(h2,.op-t,.op-film-kicker,.op-sym,.op-lo,.op-lg,.op-leg,.op-legt,.op-wy,.op-seg,.op-src,.op-zoom3d,.op-loading,.op-retry)){display:none!important}
-body.op-film .op-card .op-sc>h2{display:block;font-size:clamp(17px,2.4vw,25px);line-height:1.13;color:#24383e;margin:0 0 2px;letter-spacing:-.02em;overflow-wrap:anywhere;flex:none}
-body.op-film .op-card .op-sc>:is(.op-t,.op-film-kicker,.op-sym,.op-lo,.op-lg,.op-leg,.op-legt,.op-wy,.op-seg,.op-src,.op-zoom3d,.op-loading,.op-retry){display:block!important;flex:none;margin:0 0 3px}
-body.op-film .op-card .op-sc>:is(.op-lg,.op-leg,.op-legt,.op-wy,.op-seg){display:flex!important;flex-wrap:wrap}
-body.op-film .op-card .op-sc>.op-leg{flex-wrap:nowrap}
-body.op-film .op-card .op-sc>.op-src:empty{display:none!important}
-body.op-film .op-card .op-sc>.op-film-kicker{order:-4}
-body.op-film .op-card .op-sc>h2{order:-3}
-body.op-film .op-card .op-sc>:is(.op-sym,.op-lo){order:-2}
-body.op-film .op-card .op-sc>.op-t{order:-1;font-size:14px;line-height:1.45;color:#2b3f47}
-body.op-film .op-film-kicker{font-size:11px;font-weight:750;color:#254b5d;text-transform:uppercase;letter-spacing:.055em}
-body.op-film .op-card.op-ciasno .op-sc>.op-src{display:none!important}body.op-film .op-card.op-ucina .op-sc{mask-image:linear-gradient(#000 calc(100% - 26px),transparent);padding-bottom:22px}
-html body.op-film:not(.no-anim) .op-card.op-film-ruch.op-film-ruch{transition:height .28s cubic-bezier(.2,.9,.3,1)}
-body.op-film .op-nav :is(.op-film-czytaj,.op-film-mapa){flex:none;min-height:44px;padding:0 13px;justify-content:center;gap:7px;font-size:13.5px;color:#203e49;background:#f1f4f5;white-space:nowrap}.op-film .op-nav .op-film-mapa{background:color-mix(in srgb,var(--op-c,#306078) 11%,#fff)}.op-film .op-nav :is(.op-film-czytaj,.op-film-mapa) .ic{width:17px;height:17px;flex:none;transition:transform .2s}.op-film .op-nav .op-film-czytaj:not(.op-zw) .ic{transform:rotate(180deg)}
-body.op-film.op-czytaj .op-mjs:not(:empty){display:flex;flex-wrap:wrap;gap:6px;flex:none;max-height:142px;overflow-y:auto;padding:8px 14px!important;border-top:1px solid #e6eced}.op-film .op-mjs .op-mj{display:contents}.op-film .op-mjs .op-mj:has([data-op-mapa]){display:none}.op-film.op-czytaj .op-mjs:not(:has(.op-mj:not(:has([data-op-mapa])))){display:none!important}
-body.op-film .op-card .op-src{font-size:10px;color:#51616a;line-height:1.3}
-body.op-film .op-card .op-sy[aria-label="Zatrzymaj animację"] .op-sy-z:has(.ic)::before,.op-film .op-lo:not(.op-stoi) .op-sy-z:has(.ic)::before{content:"Ⅱ";font-weight:750}.op-film .op-card .op-sy[aria-label="Zatrzymaj animację"] .op-sy-z .ic,.op-film .op-lo:not(.op-stoi) .op-sy-z .ic{display:none}
-body.op-film .op-card .op-sy{min-height:32px;align-items:center;padding:0}.op-film .op-card .op-sy output{font-size:14px;line-height:1.25}.op-film .op-card .op-sy-z{opacity:1;transform:none;width:30px;height:30px}
-body.op-film .op-card .op-nav{padding:5px 10px 8px;gap:8px;min-height:52px;background:#fff;border-top:1px solid #e6eced;flex:none}.op-film .op-nav .op-prev{display:flex;min-width:44px;min-height:44px;justify-content:center;font-size:0}.op-film .op-nav .op-next{min-width:0;min-height:44px;flex:1;display:grid;grid-template-columns:1fr auto;gap:0 9px;margin:0;justify-content:start;padding:5px 12px;color:#203e49;background:#e8eff1;text-align:left}.op-film .op-nd{font-size:11px}.op-film .op-nt{display:block;font-size:13px;grid-column:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.op-film .op-next .ic{display:block;grid-column:2;grid-row:1/3;transform:none}.op-film .op-nav .op-dots,.op-film .op-pas{display:none}
-body.op-film .op-film-exit:not([hidden]){display:flex;position:fixed;z-index:85;top:var(--op-film-top);right:max(12px,env(safe-area-inset-right,0px));align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:14px;box-shadow:0 3px 15px #172a3d38;background:#fff;color:#254b5d;font:700 13px var(--ui,system-ui,sans-serif);cursor:pointer}.op-film-exit .ic{width:17px;height:17px}
-html[data-atlas-portal] body.op-film .op-czas,body.op-film .op-czas{left:max(12px,env(safe-area-inset-left,0px));top:var(--op-film-top);width:100px;transform:none}
-html[data-atlas-portal] body.op-open.op-film .plots-podklad-znak:not([hidden]){display:block!important}
-html[data-atlas-portal] body.op-film .plots-podklad-znak,body.op-film .plots-podklad-znak{top:calc(var(--op-film-top) + 52px);right:max(12px,env(safe-area-inset-right,0px));pointer-events:none}
-body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bottom:calc(var(--op-film-h) + var(--op-film-bottom) + 8px);transition:none}
-@media(max-width:760px){.op-film-enter{font-size:0!important;padding:10px!important;gap:0!important}.op-film-enter .ic{width:20px;height:20px}.op-film .op-nav .op-prev .ic{transform:none}.op-film .op-card .op-nav .op-next{font-size:13px}}
-@media(max-height:500px){body.op-film{--op-film-h:min(43dvh,212px)}body.op-film .op-czas{width:74px}.op-film .op-card .op-sc{padding-top:6px}.op-film .op-card .op-nav{min-height:48px;padding:2px 6px}body.op-film .op-card .op-sc>.op-t{font-size:12.5px}body.op-film .op-nav :is(.op-film-czytaj,.op-film-mapa) span{display:none}}
-@media(max-width:760px) and (min-height:501px){body.op-film{--op-film-h:min(42dvh,310px)}.op-film .op-card .op-nav{flex-wrap:wrap}.op-film .op-nav .op-film-czytaj{order:-4}.op-film .op-nav .op-film-mapa{order:-3}body.op-film .op-card .op-nav :is(.op-film-czytaj,.op-film-mapa){flex:1 1 calc(50% - 8px);padding:0 6px}body.op-film:not(.op-czytaj) .op-card .op-lo output{display:block;min-width:0;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html[data-atlas-portal] body.op-film.op-czytaj.op-czytaj :is(.op-czas,.plots-podklad-znak){visibility:hidden}}
+/* Opowieść wygląda jak prezentacja gminy i na każdym ekranie działa tak samo: mapa na całej powierzchni, u góry pasek postępu,
+   na mapie strzałki, a na karcie zdjęcie, tekst i przyciski. Na komputerze karta stoi z lewej, na telefonie na dole. */
+body.op-open{--op-dol:max(16px,env(safe-area-inset-bottom,0px));--op-top:env(safe-area-inset-top,0px);--atlas-top:0px;--atlas-bottom:0px;--st:var(--op-top)}
+body.a11y-big{--op-zoom:1.15}
+html[data-atlas-portal] body.op-open #map{inset:0}html body.op-open #atlasChrome{display:none}
+.op-belka{position:fixed;z-index:61;inset:0 0 auto;display:flex;flex-direction:column;gap:9px;padding:calc(8px + var(--op-top)) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,0));pointer-events:none}
+.op-pas{display:flex;gap:3px}.op-pas i{flex:1 1 0;height:4px;border-radius:2px;background:rgba(36,56,62,.24);overflow:hidden}.op-pas b{display:block;height:100%;border-radius:2px;background:var(--op-c,#306078)}
+.op-gr{display:flex;gap:8px}.op-gr .op-lista{margin-right:auto;padding:0 17px 0 11px}.op-gr .op-pelny{width:44px;padding:0;justify-content:center}
+.op-str{position:fixed;z-index:44;top:50%;width:52px;height:52px;margin-top:-26px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.95);color:#254b5d;box-shadow:0 4px 16px rgba(16,24,40,.26);cursor:pointer;touch-action:manipulation;transition:transform .15s}.op-str .ic{width:24px;height:24px}.op-str[hidden]{display:none}.op-str:hover{transform:scale(1.07)}.op-str:active{transform:scale(.93)}.op-str:focus-visible{outline:3px solid #1c7ed6;outline-offset:3px}
+.op-str.l{left:calc(var(--op-w) + 34px)}.op-str.p{right:max(18px,env(safe-area-inset-right,0px))}
+.op-str.puls::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #306078;pointer-events:none;animation:op-puls 1.9s ease-out 4 both}@keyframes op-puls{0%{transform:scale(1);opacity:.75}75%,100%{transform:scale(1.65);opacity:0}}
+.op-mjs{flex:none;display:flex;flex-wrap:wrap;gap:7px;padding:9px 16px 0;border-top:1px solid #edf0f2}.op-mjs:empty{display:none}
+.op-zas{display:grid;place-items:center;position:absolute;z-index:4;inset:0;background:#495057;opacity:0;pointer-events:none}.op-zas.wraca{transition:opacity .2s}
+.op-zas i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;border:3px solid rgba(255,255,255,.75);color:#fff;transform:rotate(var(--r,0deg)) scale(var(--s,.7));transition:background .16s,border-color .16s}.op-zas .ic{width:30px;height:30px}.op-zas.go i{background:var(--op-c,#1c1c1e);border-color:#fff}
+body:not(.no-anim) .op-card{animation:op-karta .45s cubic-bezier(.2,1.05,.3,1) backwards}@keyframes op-karta{from{transform:translateY(46px);opacity:0}}
+@media(min-width:1100px){:root{--op-w:clamp(420px,32vw,610px)}}
+@media(max-width:1099px){:root{--op-w:clamp(320px,42vw,430px)}.op-str.l{left:calc(var(--op-w) + 28px)}}
+/* telefon trzymany pionowo: karta na dole, uchwyt do powiększania i chowania tekstu */
+@media(max-width:767px) and (min-height:501px){
+  body.op-open{--op-dol:max(8px,env(safe-area-inset-bottom,0px))}
+  .op-belka{padding-inline:max(10px,env(safe-area-inset-right,0px))}.op-gr .op-pelny{display:none}
+  .op-card{left:8px;right:8px;width:auto;max-height:none;height:var(--op-h,56dvh);border-radius:18px;transition:height .28s cubic-bezier(.2,.9,.3,1)}.op-card.op-zkadr{height:var(--op-h,60dvh)}
+  .op-card[data-w="duza"]{height:calc((100dvh - 80px - var(--op-top))/var(--op-zoom,1))}.op-card[data-w="mini"]{height:auto}.op-card[data-w="mini"] :is(.ok-kadr,.op-mjs,.op-wie,.op-sc>:not(.op-k):not(h2):not(.op-zoom3d)){display:none}
+  .op-uch{position:relative;z-index:3;display:grid;place-items:center;flex:none;width:100%;height:20px;padding:0;border:0;background:none;cursor:pointer;touch-action:none}.op-uch::before{content:"";width:44px;height:5px;border-radius:3px;background:#ced4da}
+  .op-zkadr:not([data-w="mini"]) .op-uch{position:absolute;inset:0 0 auto;height:26px}.op-zkadr:not([data-w="mini"]) .op-uch::before{background:#fff;box-shadow:0 1px 5px rgba(16,24,40,.5)}
+  .op-card .op-sc{padding:11px 16px 12px}.op-card h2{margin:3px 0 7px;font-size:20px}.op-card .op-t{margin-bottom:10px;font-size:15px;line-height:1.5}.op-card .op-k{font-size:11px;min-height:22px;padding-right:58px}.op-card .op-k+h2{padding-right:56px}.op-card .op-k .as-lektor{min-height:44px}.op-card .op-k .ic{width:15px;height:15px}
+  .op-card:not(.op-zkadr) .op-sc{padding-top:2px}
+  .op-sc>.op-mjs{order:1;padding:2px 0 12px;border:0}.op-sc>.op-mjs [data-op-mapa]{display:none}.op-nav{padding:8px 12px 10px;gap:7px;border-top:1px solid #edf0f2}.op-nav .op-prev,.op-nav :is(.op-gra,.op-mapa,.op-tam) span{display:none}.op-nav :is(.op-gra,.op-mapa,.op-tam){display:flex;width:46px;padding:0;justify-content:center}.op-card[data-w="mini"] .op-mapa .ic{transform:rotate(180deg)}
+  .op-sc.op-dlugi{mask-image:linear-gradient(#000 calc(100% - 24px),#0002)}.op-wie.ma{height:26px}.op-wie button{bottom:0;min-height:26px;padding:0 10px;background:none;box-shadow:none}
+  .op-str{top:calc((100dvh - var(--op-h,56dvh) + 134px + var(--op-top))/2);width:46px;height:46px;margin-top:-23px}.op-str.l{left:10px}.op-str.p{right:10px}body:has(.op-card[data-w="duza"]) .op-str{display:none}html body.op-open:has(.op-card[data-w="duza"]) :is(.plots-podklad-znak[data-kind],.op-czas){display:none!important}
+  body.op-open :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bottom:calc(var(--op-h,56dvh) + var(--op-dol) + 4px)}body:has(.op-card[data-w="duza"]) :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){display:none}
+  @media(max-height:760px){.op-str{top:calc((100dvh - var(--op-h,56dvh) + 152px + var(--op-top))/2)}body.op-open .maplibregl-ctrl-scale{display:none}body.op-open .maplibregl-ctrl-bottom-right{right:56px}}
+  .op-ucz .op-palec{display:grid;place-items:center;align-content:end;position:absolute;z-index:3;inset:auto 0 0;height:190px;padding-bottom:14px;background:linear-gradient(transparent,#fff 46%);color:#1c1c1e;text-align:center;font:600 15.5px/1.35 var(--ui,system-ui,sans-serif);animation:op-pal 5.6s ease both;pointer-events:none}.op-palec svg{width:46px;height:46px;color:color-mix(in srgb,var(--op-c,#1c1c1e) 80%,#000);animation:op-reka 1.8s cubic-bezier(.4,0,.2,1) 3 both}.op-palec small{font-weight:400;font-size:13px;color:#5c636a}
+  .op-pk{left:8px;right:8px;bottom:calc(var(--op-h,56dvh) + 22px);width:max-content;max-width:calc(100vw - 16px);padding:3px;border-radius:14px;transition:bottom .3s}.op-pk button{min-height:38px;padding:3px 10px 3px 3px;font-size:12.5px;gap:6px}.op-pk:has(button:nth-of-type(7)) button{min-height:34px;padding:3px 10px}.op-pk:has(button:nth-of-type(7)) button>i{display:none}.op-pk i{width:32px;height:32px}
+  .op-r{grid-template-columns:96px 1fr 56px;font-size:12.5px}.op-wy{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}.op-wy button{min-height:38px;padding:6px 11px 6px 9px;gap:7px;font-size:13px;border-radius:999px}.op-wy u{display:none}.op-wy span{flex:none}.op-seg{margin-bottom:9px}.op-seg button{min-height:36px;padding:7px 6px;font-size:13px}
+}
+/* telefon trzymany poziomo i niskie okna: karta z boku, bez zbędnych odstępów */
+@media(min-width:768px) and (max-height:500px){.op-pk{bottom:28px;padding:3px;gap:2px}.op-pk button{min-height:40px;min-width:44px;padding:3px;font-size:0;gap:0;justify-content:center}.op-pk button[aria-pressed=true]{font-size:12px;gap:6px;padding-right:9px}.op-pk i{width:38px;height:34px}}
+@media(max-height:500px){
+  body.op-open{--op-dol:max(8px,env(safe-area-inset-bottom,0px))}:root{--op-w:clamp(300px,44vw,420px)}.op-belka{gap:5px;padding-top:calc(5px + var(--op-top));padding-bottom:6px}.op-gr .op-wyj{min-height:38px}.op-gr .op-pelny{display:none}
+  .op-card{left:max(10px,env(safe-area-inset-left,0px));max-height:calc((100dvh - 62px)/var(--op-zoom,1));border-radius:14px}.op-card.op-zkadr{height:calc((100dvh - 62px)/var(--op-zoom,1))}
+  .op-card .op-sc{padding:8px 14px 6px}.op-card h2{margin:2px 0 5px;font-size:18px}.op-card .op-t{font-size:14px;line-height:1.45}.op-mjs,.op-nav .op-prev{display:none}.op-nav{padding:6px 10px 8px}.op-nav button{min-height:40px}.op-nav :is(.op-gra,.op-tam) span{display:none}.op-nav :is(.op-gra,.op-tam){display:flex;width:44px;padding:0;justify-content:center}
+  .op-str{width:44px;height:44px;margin-top:-10px}
+}
+@keyframes op-pal{0%{opacity:0}7%,90%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes op-reka{0%{transform:translateX(26px);opacity:0}20%{opacity:1}75%{transform:translateX(-26px);opacity:1}100%{transform:translateX(-30px);opacity:0}}
+body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}body.no-anim :is(.op-card,.op-r i u,.op-str){transition:none}
+@media(prefers-reduced-motion:reduce){:is(.op-wie button .ic,.op-ucz .op-palec svg,.op-card,.op-str.puls::after){animation:none!important}}
 /* Redakcja: prawdziwe okładki i tematy, bez dekoracyjnych fikcyjnych map. */
 .op-editorial{margin:0 0 27px;padding:0;display:grid;gap:12px;color:#173b43}.op-editorial .op-ed-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.op-editorial .op-ed-head h2{margin:0;font-size:22px;letter-spacing:-.035em;color:#173b43}.op-editorial .op-ed-head span{font-size:11px;color:#50666e;font-weight:600;white-space:nowrap}.op-ed-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px}.op-ed-hero,.op-ed-card{background:#fff;text-align:left;font:inherit;color:#173b43;cursor:pointer;border:1px solid #dfe7ea;border-radius:18px;overflow:hidden;box-shadow:0 3px 16px #163c4b0d;min-width:0}.op-ed-hero{position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:0}.op-ed-hero>img{width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;background:#e4eeef}.op-ed-hero>span{display:flex;flex-direction:column;gap:6px;padding:17px 19px}.op-ed-kicker{color:#2e6474;font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.op-ed-hero b{font-size:25px;line-height:1.12;letter-spacing:-.025em}.op-ed-hero small{font-size:14px;line-height:1.45;color:#455960}.op-ed-hero .op-fk{font-style:normal}.op-ed-stack{display:grid;gap:10px;align-content:stretch}.op-ed-card{display:flex;align-items:center;gap:12px;padding:10px 13px;min-height:88px}.op-ed-card>i{background:#e7f0f2;border-radius:14px;color:#254b5d;width:49px;height:49px;display:grid;place-items:center;flex:none}.op-ed-card>i .ic{width:25px;height:25px}.op-ed-card>span{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}.op-ed-card b{font-size:16px;line-height:1.25;color:#254b5d;overflow-wrap:anywhere}.op-ed-card small{font-size:12px;color:#4e626a;line-height:1.35}.op-ed-card>.ic{width:17px;height:17px;flex:none}.op-ed-hero:hover,.op-ed-card:hover{border-color:#7ea4b2;box-shadow:0 6px 24px #163c4b19}.op-ed-date{font-size:10.5px;color:#596c72;line-height:1.35;font-weight:500;display:block}.op-menu.op-szuka .op-editorial{display:none}.op-ile:empty{display:none}.op-loading{font-size:14px;line-height:1.4;color:#51666e;padding:12px 0}.op-retry{border:1px solid #dce4e8;border-radius:10px;background:#e7eff2;color:#254b5d;min-height:44px;padding:9px 14px;font:650 13px var(--ui,system-ui,sans-serif);cursor:pointer}
 @media(max-width:760px){.op-ed-layout{grid-template-columns:minmax(0,1fr)}.op-editorial{gap:9px;margin-bottom:22px}.op-editorial .op-ed-head h2{font-size:19px}.op-ed-hero>img{aspect-ratio:16/7}.op-ed-hero>span{padding:12px 14px}.op-ed-hero b{font-size:22px}.op-ed-stack{gap:7px}.op-ed-card{min-height:70px;padding:8px 11px}.op-ed-card>i{width:43px;height:43px}.op-ed-card b{font-size:15px}}
-@media(prefers-reduced-motion:reduce){.op-ed-card,.op-ed-hero,.op-film .op-card{transition:none!important}}`;
+@media(prefers-reduced-motion:reduce){.op-ed-card,.op-ed-hero{transition:none!important}}`;
   document.head.append(css);
 
   /* ---------- grupy gmin ---------- */
@@ -422,13 +389,17 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
   }
   let podklad = null, tip = null;
   /* Telefon: wysokość karty liczy dopasuj(), punkty mieszczą się nad nią. Uchwyt i przycisk mapy zmieniają jej rozmiar. */
+  /* Karta leży na dole tylko na telefonie trzymanym pionowo; w każdym innym oknie stoi z lewej strony mapy. */
+  const WASKO = matchMedia("(max-width:767px) and (min-height:501px)"), dolem = () => WASKO.matches;
   const kartaH = () => { const c = ui?.card, w = c?.dataset.w; return w === "mini" ? c.offsetHeight : ui?.h || Math.round(innerHeight * .5); };
   let widok = null;
-  function rozmiar(w) { if (!ui) return; ui.card.dataset.w = w; ui.pk.style.setProperty("--op-h", (w === "duza" ? innerHeight * .9 : kartaH()) + "px"); const b = ui.card.querySelector(".op-mapa"), u = ui.card.querySelector(".op-uch"), m = w === "mini";
-    b.innerHTML = ic(m ? "book-open" : "caret-down") + (m ? "Tekst" : "Zwiń"); b.setAttribute("aria-label", m ? "Pokaż tekst" : "Zwiń tekst i pokaż całą mapę"); setTimeout(wiecej, 320); u.setAttribute("aria-label", w === "duza" ? "Zmniejsz tekst" : "Powiększ tekst");
+  function rozmiar(w) { if (!ui) return; ui.card.dataset.w = w; const b = ui.card.querySelector(".op-mapa"), u = ui.card.querySelector(".op-uch"), m = w === "mini";
+    b.innerHTML = ic("caret-down") + `<span>${m ? "Tekst" : "Zwiń"}</span>`; b.setAttribute("aria-label", m ? "Pokaż tekst" : "Zwiń tekst i pokaż całą mapę"); setTimeout(wiecej, 320); miara(); u.setAttribute("aria-label", w === "duza" ? "Zmniejsz tekst" : "Powiększ tekst");
     if (w !== "duza" && widok) flyTo(widok[0], widok[1]); }
-  const filmPadding = (height, rect) => ({top:Math.round(Math.min(140, height * .23)),bottom:Math.round(Math.min(height * .6, height - (rect?.top || height * .66) + 12)),left:14,right:14});
-  const padding = () => film ? filmPadding(innerHeight,ui?.card.getBoundingClientRect()) : app.isMobile() ? { top: innerHeight > 640 ? 58 : 34, bottom: kartaH() + (ui?.pk && !ui.pk.hidden && ui.pk.dataset.compact !== "1" ? 66 : 26), left: 10, right: 10 } : { top: 30, bottom: ui?.pk && !ui.pk.hidden ? 95 : 30, left: Math.round(ui?.card.getBoundingClientRect().right || 476) + 24, right: 30 };
+  const miara = () => { const h = dolem() && ui ? kartaH() : 0; h ? document.body.style.setProperty("--op-h", h + "px") : document.body.style.removeProperty("--op-h"); };
+  /* Miejsce zajęte przez kartę, górny pasek i strzałki: w tym, co zostaje, mapa ustawia kadr kroku. */
+  const padding = () => dolem() ? { top: innerHeight > 700 ? 88 : 72, bottom: kartaH() + (ui?.pk && !ui.pk.hidden && ui.pk.dataset.compact !== "1" ? 66 : 26), left: 24, right: 24 }
+    : { top: innerHeight > 500 ? 84 : 52, bottom: ui?.pk && !ui.pk.hidden ? 95 : 30, left: Math.round(ui?.card.getBoundingClientRect().right || 476) + (innerWidth > 1000 ? 86 : 30), right: innerWidth > 1000 ? 86 : 30 };
   const liniaZaborow = () => { if (!Z.zab?.granice) return; if (!map.getSource("op-zab")) map.addSource("op-zab", { type: "geojson", data: Z.zab.granice });
     if (!map.getLayer("op-zab")) map.addLayer({ id: "op-zab", type: "line", source: "op-zab", filter: ["==", ["get", "t"], "1914"], paint: { "line-color": "#1c1c1e", "line-width": 2.2, "line-dasharray": [2.5, 1.5] } }); };
   function layers(st) {
@@ -591,57 +562,29 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
 
   /* ---------- karta ---------- */
   let ui = null, story = null, idx = 0, rtok = 0, wariant = null, wizTip = null, obiekty = null, punktyGotowe = false;
-  let film = false, filmOwnFullscreen = false, filmNativeWanted=false, filmFrame = 0;
-  function filmUrl(on) { try { const u = new URL(location.href); if (on) u.searchParams.set("kino", "1"); else u.searchParams.delete("kino"); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ } }
-  function filmKadr() { cancelAnimationFrame(filmFrame); filmFrame = requestAnimationFrame(() => { filmFrame = 0; if (!ui) return; map.resize?.(); if (widok && story && ui.card.getAttribute?.("aria-busy")!=="true") flyTo(...widok); }); }
-  const filmResize = () => { if (film) { filmCzytaj(false); filmPrzyciski(); filmKadr(); } };
-  function filmChange() { if (film && filmNativeWanted && document.fullscreenElement === document.documentElement) filmOwnFullscreen = true; if (film && filmOwnFullscreen && !document.fullscreenElement) { filmOwnFullscreen = false; setFilm(false); } }
-  function setFilm(on, native = false, focus = true) {
-    if (!ui || film === !!on) return;
-    filmCzytaj(false); film = !!on; document.body.classList.toggle("op-film", film); filmUrl(film); ui.filmExit.hidden = !film; ui.card.querySelector(".op-film-enter").setAttribute("aria-pressed", String(film));
-    zwinPodklady(); syncPodklady(); punkty.zamknij(); if (tip) tip.hidden = true;
-    ui.card.querySelector(".op-sc").scrollTop = 0; // tekst przewinięty wcześniej chował tytuł pod kadrem
-    if (film) window.KINO_ZDJECIA?.start(ui.card); else window.KINO_ZDJECIA?.stop();
-    filmPrzyciski();
-    if (film) {
-      ui.card.classList.remove("op-ucz"); addEventListener("resize", filmResize); document.addEventListener("fullscreenchange", filmChange);
-      if (focus) ui.filmExit.focus({preventScroll:true});
-      // Native fullscreen is optional; a PWA or a browser without it still has a full-viewport map.
-      if (native && !document.fullscreenElement && document.documentElement.requestFullscreen) {
-        filmNativeWanted=true;try { Promise.resolve(document.documentElement.requestFullscreen()).then(() => { if (film) filmOwnFullscreen = document.fullscreenElement === document.documentElement; else if (document.fullscreenElement === document.documentElement) return document.exitFullscreen?.(); }).catch(() => {filmNativeWanted=false;}); } catch { filmNativeWanted=false; /* starszy WebView */ }
-      }
-    } else {
-      removeEventListener("resize",filmResize);document.removeEventListener("fullscreenchange",filmChange);
-      if (filmOwnFullscreen && document.fullscreenElement === document.documentElement) Promise.resolve(document.exitFullscreen?.()).catch(() => {});
-      filmOwnFullscreen = filmNativeWanted = false; if (focus) ui.card.querySelector(".op-film-enter").focus({preventScroll:true});
-      dopasuj();
-    }
-    filmKadr();
+  /* Pasek u góry: kreska to krok, a w długiej opowieści rozdział. Numer kreski, w której jesteśmy, potrzebny jest odtwarzaniu. */
+  const kreski = () => { const n = story.steps.length, R = rozdzialy(story); return n <= 24 ? story.steps.map((_, i) => [i, i + 1]) : R.length > 1 ? R.map(([, i], j) => [j ? i : 0, R[j + 1]?.[1] ?? n]) : [[0, n]]; };
+  const wKresce = ([a, b], i) => Math.max(0, Math.min(1, (i - a) / (b - a))) * 100 + "%";
+  function pasek() { ui.pas.style.setProperty("--op-c", story.color); ui.pas.innerHTML = kreski().map(k => `<i style="flex-grow:${k[1] - k[0]}"><b style="width:${wKresce(k, idx + 1)}"></b></i>`).join(""); }
+  function strzalki() { const [l, p] = ui.strz; l.hidden = !idx; p.hidden = idx >= story.steps.length - 1; p.classList.toggle("puls", !idx); }
+  /* Odtwarzanie jak w prezentacji gminy: krok zmienia się sam po czasie potrzebnym na przeczytanie. Długi tekst w połowie przewija się niżej,
+     włączony lektor zawsze kończy zdanie, a karta miejsca, zdjęcie i przesunięcie mapy zatrzymują. */
+  let gra = false, graT = 0, graA = null;
+  const czasKroku = () => Math.min(34000, 4500 + 48 * [...ui.card.querySelectorAll(".op-sc>:is(h2,.op-t,.op-top)")].reduce((n, e) => n + e.textContent.length, 0));
+  function graj(on) {
+    clearTimeout(graT); graA?.cancel(); graA = null; gra = !!on; if (!ui) return;
+    const b = ui.card.querySelector(".op-gra"); b.setAttribute("aria-pressed", String(gra)); b.setAttribute("aria-label", gra ? "Zatrzymaj odtwarzanie" : "Odtwarzaj opowieść"); b.innerHTML = ic(gra ? "pause" : "play") + `<span>${gra ? "Zatrzymaj" : "Odtwarzaj"}</span>`;
+    if (gra && story && idx >= story.steps.length - 1) { go(0); return; } if (gra) graDalej();
   }
-  function filmTytul(sc, st) {
-    const h=sc.querySelector("h2"); if(!h)return;
-    const k=document.createElement("span");k.className="op-film-kicker";k.textContent=`${st.title} · ${idx+1}/${st.steps.length}`;
-    h.before(k); // widać go tylko w kinie, tekst do czytania zostaje bez zmian
-  }
-  /* „Czytaj dalej” w kinie: karta rośnie w górę do wysokości treści i pokazuje cały tekst, miejsca, źródła i ocenę. Mapa zostaje na swoim miejscu,
-     a następny krok zaczyna się znowu od małej karty. */
-  let filmCzytam = false, filmUciety = false;
-  function filmCzytaj(on, ruch) {
-    if (filmCzytam === !!on || !ui || on && !film) return; filmCzytam = !!on;
-    const B = document.body, c = ui.card, s = c.querySelector(".op-sc"), ma = c.offsetHeight, uc = c.classList.contains("op-ucina"), w = (k, v) => v ? B.style.setProperty(k, v + "px") : B.style.removeProperty(k);
-    c.classList.toggle("op-film-ruch", !!ruch); B.classList.toggle("op-czytaj", filmCzytam); s.scrollTop = 0; if (filmCzytam) c.classList.remove("op-ciasno", "op-ucina");
-    if (filmCzytam) { w("--op-film-b", ma); const h = Math.round(Math.min(app.isMobile() ? innerHeight - 76 : innerHeight * .82, Math.max(ma, ma - s.clientHeight + s.scrollHeight + 2))); w("--op-film-h", h); filmUciety = uc; }
-    else { w("--op-film-h"); w("--op-film-b"); if (ruch) { c.classList.add("op-ciasno"); c.classList.toggle("op-ucina", filmUciety); } } // w trakcie ruchu karta nie ma jeszcze swojej wysokości, więc pamiętamy, czy tekst się mieścił
-    filmPrzyciski(ruch);
-  }
-  /* Ucięty tekst gaśnie nad przyciskami; w ciasnej karcie najpierw ustępuje źródło, które i tak widać po rozwinięciu. */
-  function filmPrzyciski(bezMiary) {
-    if (!ui || !film) return; const c = ui.card, s = c.querySelector(".op-sc"), b = c.querySelector(".op-film-czytaj"), pelno = () => s.scrollHeight > s.clientHeight + 3;
-    if (!filmCzytam && !bezMiary) { c.classList.remove("op-ciasno", "op-ucina"); if (pelno()) c.classList.add("op-ciasno"); if (pelno()) c.classList.add("op-ucina"); }
-    b.setAttribute("aria-expanded", String(filmCzytam)); b.classList.toggle("op-zw", filmCzytam); b.setAttribute("aria-label", filmCzytam ? "Zwiń tekst" : "Czytaj dalej, rozwiń tekst"); b.querySelector("span").textContent = filmCzytam ? "Zwiń" : c.classList.contains("op-ucina") ? "Czytaj dalej" : "Więcej";
+  function graDalej() {
+    clearTimeout(graT); graA?.cancel(); graA = null; if (!gra || !ui || !story || ui.card.getAttribute("aria-busy") === "true") return;
+    const ms = czasKroku(), nr = kreski().findIndex(([a, b]) => idx >= a && idx < b), k = kreski()[nr], b = ui.pas.children[nr]?.firstChild, s = ui.card.querySelector(".op-sc");
+    graA = b?.animate?.([{ width: wKresce(k, idx) }, { width: wKresce(k, idx + 1) }], { duration: ms, easing: "linear" }) || null;
+    const koniec = () => { if (!gra || !ui) return; if (document.hidden || window.AsystentLektor?.speaking?.() || document.querySelector("dialog[open]")) { graT = setTimeout(koniec, 700); return; } if (idx >= story.steps.length - 1) graj(false); else przewin(1, "X"); };
+    graT = setTimeout(() => { if (!gra || !ui) return; const n = dolTresci(s); if (n > 6) s.scrollBy({ top: n + 12, behavior: bezRuchu() ? "auto" : "smooth" }); graT = setTimeout(koniec, ms * .5); }, ms * .5);
   }
   /* Karty miejsc, „Zobacz na mapie” i „Wróć do opowieści” (opowiesci-punkty.js). */
-  const punkty = window.OPOWIESCI_PUNKTY({ app, map, esc, ic, calm, wszystkie: () => STORIES, stan: () => ({ story, idx, kino: film }), blisko: m => ui?.pk.miejsca?.find(x => x.l === m.l) || null, zbliz: m => zbliz(m), idz: i => go(i), otworz: (id, i, kino) => { if (kino) filmUrl(true); open(id, i); }, wyjdz: () => leave() });
+  const punkty = window.OPOWIESCI_PUNKTY({ app, map, esc, ic, calm, wszystkie: () => STORIES, stan: () => ({ story, idx }), blisko: m => ui?.pk.miejsca?.find(x => x.l === m.l) || null, zbliz: m => zbliz(m), idz: i => go(i), otworz: (id, i) => open(id, i), wyjdz: () => leave() });
   function chart(G, m, vals, step) {
     const ids = G.list.filter(([id]) => Number.isFinite(m[id]));
     if (!ids.length) return "";
@@ -657,7 +600,7 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
   /* Długa opowieść ma rozdziały: spis jest otwarty na pierwszym kroku, a dalej otwiera go nazwa rozdziału nad tytułem. */
   const rozdzialy = st => st.steps.reduce((R, s, i) => { if (s.rozdz && s.rozdz !== R.at(-1)?.[0]) R.push([s.rozdz, i]); return R; }, []);
   const spisRozdz = st => { const R = rozdzialy(st); return R.length < 2 ? "" : `<nav class="op-roz" aria-label="Rozdziały" hidden>${R.map(([n, i], j) => `<button type="button" data-op-krok="${i}"${idx >= i && idx < (R[j + 1]?.[1] ?? 1e9) ? ' aria-current="true"' : ""}>${esc(n)}</button>`).join("")}</nav>`; };
-  const head = (st, step) => `<div class="op-k">${ic(st.icon)}${step.rozdz ? `<button type="button" class="op-spb" aria-expanded="false" aria-label="Spis rozdziałów"><span>${esc(step.rozdz)}</span>${ic("caret-down")}</button>` : `<span>${esc(st.title)} · ${idx + 1}/${st.steps.length}</span>`}${st.szczeg && !idx ? SZCZ : ""}<button type="button" class="op-back" data-op-close aria-label="Wróć do listy opowieści">${ic("caret-left")}Opowieści</button></div><h2 tabindex="-1">${esc(step.title)}</h2>${dateHtml(st)}${step.k?.skos ? `<button type="button" class="op-zoom3d" aria-pressed="${bliskiModel}">${ic("magnifying-glass")}${bliskiModel ? "Cały kadr" : "Zbliż model 3D"}</button>` : ""}`;
+  const head = (st, step) => `<div class="op-k">${ic(st.icon)}${step.rozdz ? `<button type="button" class="op-spb" aria-expanded="false" aria-label="Spis rozdziałów"><span>${esc(step.rozdz)}</span>${ic("caret-down")}</button>` : `<span>${esc(st.title)} · ${idx + 1}/${st.steps.length}</span>`}${st.szczeg && !idx ? SZCZ : ""}</div><h2 tabindex="-1">${esc(step.title)}</h2>${dateHtml(st)}${step.k?.skos ? `<button type="button" class="op-zoom3d" aria-pressed="${bliskiModel}">${ic("magnifying-glass")}${bliskiModel ? "Cały kadr" : "Zbliż model 3D"}</button>` : ""}`;
   const legHtml = (sc, d) => sc ? `<div class="op-leg" aria-hidden="true">${sc.cols.map(c => `<i style="background:${c}"></i>`).join("")}</div><div class="op-legt"><span>${sc.lab[0]}</span><span>${esc(d?.label || "")}</span><span>${sc.lab[2]}</span></div>` : "";
   /* Rekord na mapie: obiekty z pliku (albo gminy), przelot na pierwszy z nich, opis z danych. */
   async function recStep(st, step) {
@@ -810,7 +753,7 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
     return true;
   }
   function wyborPodkladow() {
-    const e=ui?.pk;if(film||!e||e.hidden||e.dataset.compact!=="1")return;
+    const e=ui?.pk;if(!e||e.hidden||e.dataset.compact!=="1")return;
     if(e.dataset.open==="1"){zwinPodklady();return;}
     e.dataset.open="1";syncPodklady();
     const b=e.querySelector("[aria-pressed=true]");b?.scrollIntoView?.({block:"nearest"});
@@ -822,7 +765,7 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
     e.dataset.compact=compact?"1":"0";
     if(!compact)e.dataset.open="0";
     const on=e.querySelector("[data-op-v][aria-pressed=true]"),q=e.warianty?.lista?.find(x=>x.v===on?.dataset.opV);
-    api?.picker?.(compact&&!film?{label:q?.n||"Podkład",controls:e.id,open:e.dataset.open==="1",toggle:wyborPodkladow}:null);
+    api?.picker?.(compact?{label:q?.n||"Podkład",controls:e.id,open:e.dataset.open==="1",toggle:wyborPodkladow}:null);
   }
   const klikPozaPodkladami=e=>{if(ui?.pk.dataset.open==="1"&&!e.target.closest?.(".op-pk,.plots-podklad-znak"))zwinPodklady();};
   function pasekPodkladow(p, on, st) {
@@ -874,36 +817,28 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
     return { html: d.html.replace('<p class="op-t">', opisLotow + '<p class="op-t">') + legenda(d.leg) + doRzezby + cala, src: d.src ? `Źródło: ${esc(d.src)}.` : "" };
   }
   /* Dodatkowe zdjęcia kroków: data/opowiesci/gal/<id>.json, { tytuł kroku: [[plik Commons, autor, licencja, podpis], …] }. */
-  const galerie = new Map(), DUZY = matchMedia("(min-width:1100px)");
+  const galerie = new Map();
   const galeria = id => { if (!galerie.has(id)) galerie.set(id, fetch(`data/opowiesci/gal/${id}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}))); return galerie.get(id); };
   const commons = (f, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/ /g, "_"))}?width=${w}`;
-  const kafelek = ([f, a, l, o], tyt) => `<figure class="op-foto op-kf"><img src="${commons(f, 500)}" alt="${esc(o || tyt)}" tabindex="0" role="button" decoding="async" onerror="this.parentNode.remove()"><figcaption>${o ? esc(o) + (/\.$/.test(o) ? " " : ". ") : ""}<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, "_"))}" target="_blank" rel="noopener">Fot. ${esc(a)}, ${esc(l)}</a></figcaption></figure>`;
-  function ulozZdjecia(s, G, tyt) {
-    const f1 = s.querySelector(":scope>.op-foto:not(.op-f2):not(.op-szer)"), im = f1?.querySelector("img"); let K = (G || []).map(g => kafelek(g, tyt));
-    if (!DUZY.matches) { if (K.length) { const t = [...s.querySelectorAll(":scope>.op-t")].pop(); (t || s.lastElementChild).insertAdjacentHTML("afterend", `<div class="op-gal">${K.join("")}</div>`); } return; }
-    if (im) { im.src = im.src.replace(/width=640$/, "width=960"); const f2 = [...s.querySelectorAll(":scope>.op-f2")]; if (!K.length && !f2.length) return;
-      const m = document.createElement("div"); m.className = "op-moz"; f1.before(m); f1.classList.add("op-gl"); m.append(f1); f2.forEach(e => { e.classList.remove("op-f2"); e.classList.add("op-kf"); m.append(e); }); m.insertAdjacentHTML("beforeend", K.slice(0, 4 - Math.min(4, f2.length)).join(""));
-      const n = () => { m.dataset.n = Math.min(4, m.children.length - 1); }; n(); new MutationObserver(n).observe(m, { childList: true }); const p = () => m.classList.toggle("pion", im.naturalHeight > im.naturalWidth); im.complete ? p() : im.addEventListener("load", p, { once: true });
-    } else if (K.length && !s.querySelector(".op-foto")) { s.querySelector("h2").insertAdjacentHTML("afterend", `<div class="op-moz">${K.slice(0, 5).join("")}</div>`); const m = s.querySelector(".op-moz"); m.firstElementChild.classList.add("op-gl"); m.dataset.n = Math.min(4, m.children.length - 1); }
-    else if (K.length) s.querySelector(".op-foto").insertAdjacentHTML("afterend", `<div class="op-gal">${K.join("")}</div>`);
-  }
-  DUZY.addEventListener("change", () => { if (ui && story) render(); });
+  const kafelek = ([f, a, l, o], tyt) => `<figure class="op-foto op-kf"><img src="${commons(f, 500)}" alt="${esc(o || tyt)}" tabindex="0" role="button" loading="lazy" decoding="async"><figcaption>${o ? esc(o) + (/\.$/.test(o) ? " " : ". ") : ""}<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, "_"))}" target="_blank" rel="noopener">Fot. ${esc(a)}, ${esc(l)}</a></figcaption></figure>`;
+  /* Dodatkowe zdjęcia kroku dochodzą na końcu treści, skąd zabiera je kadr na karcie (opowiesci-kadr.js). */
+  const ulozZdjecia = (s, G, tyt) => G?.length && s.insertAdjacentHTML("beforeend", G.map(g => kafelek(g, tyt)).join(""));
   /* Następny krok przygotowuje się, gdy czytelnik czyta obecny: dane i zdjęcia są gotowe przed „Dalej”. */
   let zapasT = 0; const gotowe = new Set();
   function zapas(st, i) {
     clearTimeout(zapasT); zapasT = setTimeout(async () => { const step = st.steps[i], id = st.id + i; if (!step?.draw || story !== st || gotowe.has(id)) return; gotowe.add(id);
-      const h = await Promise.resolve(step.draw(step.v0)).then(d => d.html).catch(() => ""); for (const m of h.matchAll(/<img[^>]*?src="([^"]+)"/g)) { const im = new Image(); im.decoding = "async"; im.src = DUZY.matches ? m[1].replace(/&amp;/g, "&").replace(/width=640$/, "width=960") : m[1].replace(/&amp;/g, "&"); }
-      for (const g of ((await galeria(st.id))[step.title] || []).slice(0, 4)) { const im = new Image(); im.decoding = "async"; im.src = commons(g[0], 500); } }, 350);
+      const h = await Promise.resolve(step.draw(step.v0)).then(d => d.html).catch(() => ""); for (const m of h.matchAll(/<img[^>]*?src="([^"]+)"/g)) { const im = new Image(); im.decoding = "async"; im.src = window.OPOWIESCI_KADR.adres(m[1].replace(/&amp;/g, "&")); }
+      for (const g of ((await galeria(st.id))[step.title] || []).slice(0, 2)) { const im = new Image(); im.decoding = "async"; im.src = window.OPOWIESCI_KADR.adres(commons(g[0], 500)); } }, 350);
   }
   /* Czarne granice działek z podkładu zasłaniałyby rysunek. */
   function wizOff() { lotyOff(); window.DROGI_NUMERY?.ruch(null); window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-wyc", "op-maska", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); staraK = ""; for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
   async function render() {
-    filmCzytaj(false); const st = story, step = st.steps[idx], my = ++rtok; window.AsystentLektor?.prepare(st.id+":"+idx); if(ui.pk.dataset.compact==="1"){ui.pk.hidden=true;zwinPodklady();syncPodklady();} window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); punkty.zamknij(); obiekty = null; if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
-    punktyGotowe = false; map.getCanvas().style.cursor = ""; punkty.akcje([]); ui.card.querySelector(".op-mjs").innerHTML = "";
+    clearTimeout(graT); const st = story, step = st.steps[idx], my = ++rtok; window.AsystentLektor?.prepare(st.id+":"+idx); if(ui.pk.dataset.compact==="1"){ui.pk.hidden=true;zwinPodklady();syncPodklady();} window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); punkty.zamknij(); obiekty = null; if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
+    punktyGotowe = false; map.getCanvas().style.cursor = ""; punkty.akcje([]); ui.mjs.innerHTML = "";
     ui.card.style.setProperty("--op-c", st.color);
     let body = "", src = "", failed = false;
     ui.card.setAttribute("aria-busy","true");
-    if (st.kind === "rec" || step.draw) { const sc=ui.card.querySelector(".op-sc");sc.innerHTML=head(st,step)+'<p class="op-loading" role="status">Wczytuję mapę i treść…</p>';filmTytul(sc,st); }
+    if (st.kind === "rec" || step.draw) { const sc=ui.card.querySelector(".op-sc");sc.innerHTML=head(st,step)+'<p class="op-loading" role="status">Wczytuję mapę i treść…</p>' }
     const retryHtml='<p class="op-loading">Nie udało się wczytać danych. Sprawdź połączenie.</p><button class="op-retry" type="button" data-op-retry>Spróbuj ponownie</button>';
     if (!step.draw) { wizOff(); pasekPodkladow(null); }
     if (st.kind === "rec") { setRec([]); const r = await recStep(st, step).catch(() => ({html:retryHtml,src:"",failed:true})); if (!r || !ui || my !== rtok) return; body = r.html; failed=!!r.failed; src = r.src ? `Źródło: ${esc(r.src)}.` : ""; }
@@ -913,27 +848,25 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
       body = `<p class="op-t">${step.text(m)}</p>${step.groups ? legendG(G) : chart(G, m, vals, step)}${legHtml(sc, d)}`;
       src = `${d ? `Źródło: ${esc(d.source || "GUS, BDL")}. ` : ""}${st.zab ? "Granice 1914: OpenHistoricalMap. " : ""}${step.groups ? "" : "Mediana, czyli wartość typowej gminy w grupie."}${st.zab ? " Gminy przecięte granicą z 1914 r. (poniżej 80% w jednym państwie) pominięte." : ""}`; }
     const gal = step.draw ? (await galeria(st.id))[step.title] : null; if (!ui || my !== rtok) return;
-    { const rzad = punkty.akcje(obiekty); ui.card.querySelector(".op-mjs").innerHTML = (rzad || "") + (step.k?.mapaNazw ? `<div class="op-mj"><button type="button" class="op-namape" data-nazwy-mapa>${ic("map-trifold")}Przełączaj nazwy na mapie</button></div>` : "") + (step.k?.biogaz ? `<div class="op-mj"><button type="button" class="op-namape" data-biogaz="${step.k.biogaz}">${ic("map-trifold")}Otwórz planer biogazowni</button></div>` : "") + (step.k?.energia ? `<div class="op-mj"><button type="button" class="op-namape" data-energia-plan="${step.k.energia === 1 ? "" : step.k.energia}">${ic("map-trifold")}Otwórz planer energii gminy</button></div>` : ""); punktyGotowe = true; }
+    { const rzad = punkty.akcje(obiekty); ui.mjs.innerHTML = (rzad || "") + (step.k?.mapaNazw ? `<div class="op-mj"><button type="button" class="op-namape" data-nazwy-mapa>${ic("map-trifold")}Przełączaj nazwy na mapie</button></div>` : "") + (step.k?.biogaz ? `<div class="op-mj"><button type="button" class="op-namape" data-biogaz="${step.k.biogaz}">${ic("map-trifold")}Otwórz planer biogazowni</button></div>` : "") + (step.k?.energia ? `<div class="op-mj"><button type="button" class="op-namape" data-energia-plan="${step.k.energia === 1 ? "" : step.k.energia}">${ic("map-trifold")}Otwórz planer energii gminy</button></div>` : ""); punktyGotowe = true; }
     if (!step.draw && st.kind === "groups" && st.zab && map.getZoom() > 8) flyTo(POLAND, 9);
     // Starsze rozdziały mają własne miejsca na symulacje; pozostałym dodajemy jedno przed tekstem.
     if (step.k?.sym && !body.includes('class="op-sym"') && body.includes('<p class="op-t">') && sym) {
       body = body.replace('<p class="op-t">', [].concat(step.k.sym).map(() => '<div class="op-sym"></div>').join("") + '<p class="op-t">');
     }
-    ui.card.querySelector(".op-sc").innerHTML = head(st, step) + body + spisRozdz(st) + `<p class="op-src">${src}</p>` + (failed ? "" : window.Opinie?.rzad(st, idx) || "");
-    const sc=ui.card.querySelector(".op-sc"); ulozZdjecia(sc, gal, step.title); filmTytul(sc,st); ui.card.removeAttribute("aria-busy"); if (film && window.KINO_ZDJECIA?.start(ui.card)) filmKadr(); filmPrzyciski(); if (film) setTimeout(() => { if (my === rtok && !filmCzytam) filmPrzyciski(); }, 700); window.AsystentLektor?.render(ui.card,st.id+":"+idx);
+    ui.card.querySelector(".op-sc").innerHTML = head(st, step) + body.replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" ') + spisRozdz(st) + `<p class="op-src">${src}</p>` + (failed ? "" : window.Opinie?.rzad(st, idx) || "");
+    const sc=ui.card.querySelector(".op-sc"); ulozZdjecia(sc, gal, step.title); dolem() ? sc.append(ui.mjs) : ui.card.querySelector(".op-nav").before(ui.mjs); ui.card.removeAttribute("aria-busy"); window.OPOWIESCI_KADR.start(ui.card); window.AsystentLektor?.render(ui.card,st.id+":"+idx);
     if (!failed) sym?.start(st, step, ui.card.querySelectorAll(".op-sym"));
     ui.card.querySelector(".op-lo .op-sy")?.addEventListener("click", () => lotyStop()); if (LOTY.l.length) lotyOpis();
-    { const d = ui.card.querySelector(".op-dots"); d.classList.toggle("duzo", st.steps.length > 16); d.innerHTML = st.steps.map((_, i) => `<i class="${i === idx ? "on" : i < idx ? "by" : ""}"></i>`).join(""); } // w długiej opowieści kropki zlewają się w pasek
-    ui.card.querySelector(".op-pas").innerHTML = st.steps.map((_, i) => `<i class="${i <= idx ? "on" : ""}"></i>`).join("");
+    pasek(); strzalki();
     ui.card.querySelector(".op-prev").disabled = idx === 0;
     { const kon = idx === st.steps.length - 1, n = kon ? nastepna(st) : null; // na telefonie przycisk mówi, co będzie dalej
       ui.card.querySelector(".op-next").innerHTML = `<span class="op-nd">${kon ? (n ? "Następna" : "Zakończ") : "Dalej"}</span><span class="op-nt">${esc(kon ? (n ? n.title : "Wróć do opowieści") : st.steps[idx + 1].title)}</span>${ic("caret-right")}`; }
-    { const s = ui.card.querySelector(".op-sc"), f = s.querySelector(":scope>.op-foto:not(.op-f2):not(.op-szer)"); f?.classList.add("op-gl"); s.classList.toggle("op-zf", !!f); }
     dopasuj(true); wjedz(); requestAnimationFrame(wiecej); setTimeout(wiecej, 700); // zdjęcie potrafi wydłużyć treść
     if (blNowe) blNowe = false;
     else if (wariant == null) { punkty.kregi(); ui.card.querySelector(".op-sc").scrollTop = 0; ui.card.querySelector("h2")?.focus({ preventScroll: true }); }
-    if (!failed) { postep(st.id, idx + 1); zapas(st, idx + 1); }
-    try { const u = new URL(location.href); u.searchParams.set("opowiesc", st.id); u.searchParams.set("krok", idx + 1); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ }
+    if (failed) graj(false); else { postep(st.id, idx + 1); zapas(st, idx + 1); graDalej(); }
+    try { const u = new URL(location.href); u.searchParams.set("opowiesc", st.id); u.searchParams.set("krok", idx + 1); u.searchParams.delete("kino"); u.searchParams.delete("graj"); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ }
     window.Track?.("opowiesc", { id: st.id, krok: idx + 1 });
   }
   /* Po ostatnim kroku następna opowieść z tej samej półki (opowieści albo rekordy). */
@@ -950,10 +883,11 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
     unlayers(); layers(st); if (st.kind !== "rec" && !st.steps[idx].draw) flyTo(POLAND, 9);
     render();
   }
-  /* Telefon: opowieść przewija się palcem jak filmiki. W górę następny krok, w dół poprzedni, w bok też działa.
+  /* Ekran dotykowy: opowieść przewija się palcem jak filmiki. W bok albo w górę następny krok, w drugą stronę poprzedni.
      Treść jedzie za palcem. Dłuższy tekst najpierw przewija się zwyczajnie, krok zmienia dopiero kolejne pociągnięcie od jego końca. */
   let wjazd = 0;
   const bezRuchu = () => document.body.classList.contains("no-anim") || matchMedia("(prefers-reduced-motion:reduce)").matches;
+  WASKO.addEventListener("change", () => { if (ui && story) { ui.card.dataset.w = "pol"; render(); } }); // obrót telefonu przestawia kartę
   function przewin(d, os = "Y") {
     if (!ui || !story || (d < 0 && !idx)) return;
     const sc = ui.card.querySelector(".op-sc"), cel = idx + d;
@@ -967,23 +901,20 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
     const os = ui.card.dataset.os || "Y", d = wjazd; wjazd = 0; sc.style.transition = "none"; sc.style.transform = sc.style.opacity = "";
     sc.animate?.([{ transform: `translate${os}(${d * 38}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 280, easing: "cubic-bezier(.2,.9,.3,1)" });
   }
-  /* Telefon: karta ma tyle wysokości, ile potrzebuje treść (od 36% do 60% ekranu), a mapa ustawia się nad nią. */
+  /* Telefon: karta ze zdjęciem ma zawsze tę samą wysokość, więc między krokami nic nie skacze. Bez zdjęcia ma tyle, ile potrzebuje treść (od 36% do 60% ekranu). */
   function dopasuj(lot) {
-    if (film) return;
-    if (!ui || !story || !app.isMobile()) { if (ui) ui.h = 0; return; }
+    if (!ui || !story || !dolem()) { if (ui) { ui.h = 0; miara(); wiecej(); } return; }
     const c = ui.card, s = c.querySelector(".op-sc"), wie = c.querySelector(".op-wie"); wie.classList.remove("ma");
     const stala = [...c.children].reduce((n, e) => n + (e === s || getComputedStyle(e).position === "absolute" ? 0 : e.offsetHeight), 0);
-    const H = innerHeight, z = parseFloat(getComputedStyle(c).zoom) || 1, r = document.createRange(); r.selectNodeContents(s);
-    const tresc = (r.getBoundingClientRect().bottom - s.getBoundingClientRect().top) / z + s.scrollTop + 22;
-    const h = Math.round(Math.max(H * .36, Math.min(stala + tresc, Math.max(H * .6, Math.min(400, H - 190))))), bylo = ui.h || Math.round(H * .5);
-    wie.classList.toggle("ma", dolTresci(s) + s.getBoundingClientRect().height + s.scrollTop * z > (h - stala) * z + 6);
-    ui.h = h; c.style.setProperty("--op-h", h + "px"); ui.pk.style.setProperty("--op-h", kartaH() + "px");
+    const H = innerHeight, z = parseFloat(getComputedStyle(c).zoom) || 1, tresc = [...s.children].reduce((n, e) => Math.max(n, e.getBoundingClientRect().bottom), 0) / z - s.getBoundingClientRect().top / z + s.scrollTop + 14;
+    const h = Math.round(c.classList.contains("op-zkadr") ? H * .6 / Math.sqrt(z) : Math.max(H * .36, Math.min(stala + tresc, Math.max(H * .6, Math.min(400, H - 190))))), bylo = ui.h || Math.round(H * .6);
+    ui.h = h; miara(); wie.classList.toggle("ma", dolTresci(s) > 6);
     if (lot && widok && wariant == null && c.dataset.w === "pol" && Math.abs(h - bylo) > 8) flyTo(...widok);
   }
   /* „Czytaj dalej” nad dolnym brzegiem tekstu: widać je tylko wtedy, gdy niżej jest jeszcze coś do przeczytania. */
-  function wiecej() { const s = ui?.card.querySelector(".op-sc"); if (s) ui.card.querySelector(".op-wie").classList.toggle("nie", !story || ui.card.dataset.w === "mini" || dolTresci(s) < 6); }
+  function wiecej() { const s = ui?.card.querySelector(".op-sc"); if (!s) return; const nie = !story || ui.card.dataset.w === "mini" || dolTresci(s) < 6; ui.card.querySelector(".op-wie").classList.toggle("nie", nie); s.classList.toggle("op-dlugi", !nie); }
   /* ile treści (bez podpisu zdjęcia i źródła) jest jeszcze pod dolnym brzegiem */
-  const dolTresci = s => { const e = [...s.children].filter(x => !x.matches(".op-src,.op-gl,.op-oc")).sort((a, b) => b.offsetTop - a.offsetTop)[0]; return e ? e.getBoundingClientRect().bottom - s.getBoundingClientRect().bottom : 0; };
+  const dolTresci = s => { const e = [...s.children].filter(x => !x.matches(".op-src,.op-data,.op-oc,.op-wk,.op-mjs")).sort((a, b) => b.offsetTop - a.offsetTop)[0]; return e ? e.getBoundingClientRect().bottom - s.getBoundingClientRect().bottom : 0; };
   const dopasujSam = () => dopasuj();
   const PALEC = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 12.5V5.2a1.6 1.6 0 0 1 3.2 0v5.3m0-.6a1.5 1.5 0 0 1 3 0v1m0-.4a1.5 1.5 0 0 1 3 .1v.9m0-.2a1.3 1.3 0 0 1 2.6.2v3.3c0 3.7-2.4 6.2-6 6.2-2.9 0-4.4-1.2-5.7-3.3L5.3 14.8c-1-1.7 1-3 2.2-1.7L9 14.7"/></svg>`;
   const PROG = 56; // tyle trzeba przeciągnąć, żeby zmienić krok
@@ -996,26 +927,51 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
     const odslon = () => { zas.classList.add("wraca"); zas.style.opacity = "0"; };
     const puszcza = () => { sc.style.transition = "transform .22s cubic-bezier(.2,.9,.3,1),opacity .22s"; sc.style.transform = sc.style.opacity = ""; };
     card.addEventListener("touchstart", e => {
-      g = null; if (film || e.touches.length > 1 || wjazd || !story || !app.isMobile() || e.target.closest(".op-mj,.op-mjs,.op-uch")) return;
-      const t = e.touches[0]; g = { gal: !!e.target.closest(".op-gal"), x: t.clientX, y: t.clientY, t: Date.now(), os: "", d: 0, gora: sc.scrollTop <= 1, dol: sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2 };
+      g = null; if (e.touches.length > 1 || wjazd || !story || e.target.closest(".op-mjs,.op-uch,.ok-min")) return;
+      const t = e.touches[0]; g = { foto: window.OPOWIESCI_KADR.ile() > 1 && !!e.target.closest(".ok-kadr"), x: t.clientX, y: t.clientY, t: Date.now(), os: "", d: 0, gora: sc.scrollTop <= 1, dol: sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2 };
     }, { passive: true });
     card.addEventListener("touchmove", e => {
       if (!g) return; const t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
-      if (!g.os) { if (Math.hypot(dx, dy) < 8) return; g.os = Math.abs(dx) > Math.abs(dy) ? "X" : "Y"; if ((g.os === "X" && g.gal) || (g.os === "Y" && !(dy < 0 ? g.dol : g.gora))) { g = null; return; } }
+      if (!g.os) { if (Math.hypot(dx, dy) < 8) return; g.os = Math.abs(dx) > Math.abs(dy) ? "X" : "Y"; if (g.os === "Y" && !(dy < 0 ? g.dol : g.gora)) { g = null; if (gra) graj(false); return; } if (g.os === "Y") g.foto = false; }
       if (e.cancelable) e.preventDefault();
-      g.d = g.os === "X" ? dx : dy; const opor = g.d > 0 && !idx ? .18 : .6; // przed pierwszym krokiem nic nie ma
+      g.d = g.os === "X" ? dx : dy; if (g.foto) return; const opor = g.d > 0 && !idx ? .18 : .6; // przed pierwszym krokiem nic nie ma
       sc.style.transition = "none"; sc.style.transform = `translate${g.os}(${g.d * opor}px)`; zaslona(g.d > 0 && !idx ? 0 : g.d, g.os);
     }, { passive: false });
-    const koniec = e => { odslon(); if (!g?.os) { g = null; return; } const { d, t, os } = g; g = null; const szybko = Math.abs(d) > 24 && Date.now() - t < 260;
+    const koniec = e => { odslon(); if (!g?.os) { g = null; return; } const { d, t, os, foto } = g; g = null; if (foto) { if (e.type === "touchend" && Math.abs(d) > 30) window.OPOWIESCI_KADR.przesun(d < 0 ? 1 : -1); return; } const szybko = Math.abs(d) > 24 && Date.now() - t < 260;
       if (e.type === "touchend" && (Math.abs(d) > PROG || szybko) && !(d > 0 && !idx)) przewin(d < 0 ? 1 : -1, os); else puszcza(); };
     card.addEventListener("touchend", koniec, { passive: true }); card.addEventListener("touchcancel", koniec, { passive: true });
     try { if (!localStorage.getItem("plots.op.palec")) card.classList.add("op-ucz"); } catch { /* bez podpowiedzi */ }
   }
+  /* Kółko i gładzik nad kartą: najpierw przewijają tekst, a od jego brzegu następny ruch zmienia krok. Jeden ruch to jeden krok. */
+  function kolko(card) {
+    const sc = card.querySelector(".op-sc"); let ost = 0, suma = 0, skraj = false, juz = false;
+    card.addEventListener("wheel", e => {
+      if (!story || e.ctrlKey || e.target.closest(".op-mjs")) return; const bok = Math.abs(e.deltaX) > Math.abs(e.deltaY), d = bok ? e.deltaX : e.deltaY, teraz = performance.now(); if (!d) return;
+      if (teraz - ost > 180) { suma = 0; juz = false; skraj = bok || (d > 0 ? sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 3 : sc.scrollTop <= 1); } ost = teraz;
+      if (!skraj) { if (gra) graj(false); return; } e.preventDefault(); if (juz) return; suma += e.deltaMode ? d * 30 : d;
+      if (Math.abs(suma) < 50) return; juz = true; const r = suma > 0 ? 1 : -1; if (idx + r >= 0 && idx + r < story.steps.length) przewin(r, bok ? "X" : "Y");
+    }, { passive: false });
+  }
+  /* Strzałki klawiatury należą do opowieści, także po kliknięciu w mapę: na boki zmieniają krok, w górę i w dół najpierw przewijają tekst. Spacja odtwarza. */
+  function klawisze(e) {
+    if (!ui || !story || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.("input,select,textarea,.op-pk,.plots-podklad-znak") || document.querySelector("dialog[open]")) return;
+    const s = ui.card.querySelector(".op-sc"), dol = s.scrollTop + s.clientHeight >= s.scrollHeight - 3, k = e.key; let r = 0;
+    if (k === "ArrowRight" || k === "PageDown") r = 1; else if (k === "ArrowLeft" || k === "PageUp") r = -1;
+    else if (k === "ArrowDown" || k === "ArrowUp") { const d = k === "ArrowDown" ? 1 : -1; if (d > 0 ? !dol : s.scrollTop > 1) { s.scrollBy({ top: d * 90, behavior: bezRuchu() ? "auto" : "smooth" }); if (gra) graj(false); } else if (!e.repeat) r = d; }
+    else if (k === " " && !e.target.closest?.("button,a,[role=button]")) graj(!gra); else return;
+    e.preventDefault(); e.stopPropagation(); if (r && !(r > 0 && idx >= story.steps.length - 1)) przewin(r, k === "ArrowDown" || k === "ArrowUp" ? "Y" : "X");
+  }
   function shell() {
     const card = document.createElement("section"); card.className = "op-card"; card.setAttribute("aria-label", "Opowieść"); card.setAttribute("aria-live", "polite");
-    card.dataset.w = "pol"; card.innerHTML = `<button type="button" class="op-uch" aria-label="Powiększ tekst"></button><div class="op-pas" aria-hidden="true"></div><div class="op-sc"><p class="op-loading" role="status">Wczytuję opowieść…</p></div><div class="op-zas" aria-hidden="true"><i>${ic("caret-down")}</i></div><div class="op-wie nie" aria-hidden="true"><button type="button" tabindex="-1">Czytaj dalej${ic("caret-right")}</button></div><div class="op-palec" aria-hidden="true"><i>${PALEC}</i><span>Przesuń palcem w górę<br><small>a zobaczysz, co jest dalej</small></span></div><div class="op-mjs"></div><nav class="op-nav" aria-label="Kroki opowieści"><button type="button" class="op-prev" aria-label="Wstecz">${ic("caret-left")}Wstecz</button><div class="op-dots" aria-hidden="true"></div><button type="button" class="op-mapa" aria-label="Zwiń tekst i pokaż całą mapę">${ic("caret-down")}Zwiń</button><button type="button" class="op-film-enter" aria-label="Tryb kinowy — pełny ekran opowieści" aria-pressed="false" title="Tryb kinowy">${ic("film-strip")}Kino</button><button type="button" class="op-film-czytaj" aria-expanded="false">${ic("caret-down")}<span>Czytaj dalej</span></button><button type="button" class="op-film-mapa" aria-label="Zobacz na mapie">${ic("map-trifold")}<span>Zobacz na mapie</span></button><button type="button" class="op-next">Dalej${ic("caret-right")}</button></nav><button type="button" class="op-dziob" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 46 17"><path d="M4 4l19 9 19-9" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+    card.dataset.w = "pol"; card.innerHTML = `<button type="button" class="op-uch" aria-label="Powiększ tekst"></button><div class="op-sc"><p class="op-loading" role="status">Wczytuję opowieść…</p></div><div class="op-zas" aria-hidden="true"><i>${ic("caret-down")}</i></div><div class="op-wie nie" aria-hidden="true"><button type="button" tabindex="-1">Czytaj dalej${ic("caret-right")}</button></div><div class="op-palec" aria-hidden="true"><i>${PALEC}</i><span>Przesuń palcem w bok<br><small>żeby iść dalej albo wrócić</small></span></div><div class="op-mjs"></div><nav class="op-nav" aria-label="Kroki opowieści"><button type="button" class="op-prev" aria-label="Wstecz">${ic("caret-left")}</button><button type="button" class="op-gra" aria-pressed="false" aria-label="Odtwarzaj opowieść">${ic("play")}<span>Odtwarzaj</span></button><button type="button" class="op-tam" aria-label="Zobacz na mapie">${ic("map-trifold")}</button><button type="button" class="op-mapa" aria-label="Zwiń tekst i pokaż całą mapę">${ic("caret-down")}<span>Zwiń</span></button><button type="button" class="op-next">Dalej${ic("caret-right")}</button></nav>`;
+    window.OPOWIESCI_KADR.czekaj(card);
     const wyj = document.createElement("button"); wyj.type = "button"; wyj.className = "op-wyj"; wyj.setAttribute("aria-label", "Zamknij opowieść i wróć do mapy"); wyj.innerHTML = `${ic("x")}Do mapy`; wyj.onclick = () => leave();
     const lista = document.createElement("button"); lista.type = "button"; lista.className = "op-wyj op-lista"; lista.setAttribute("aria-label", "Wróć do listy opowieści"); lista.innerHTML = `${ic("caret-left")}Opowieści`; lista.onclick = () => close();
+    const gora = document.createElement("div"); gora.className = "op-belka"; gora.innerHTML = `<div class="op-pas" aria-hidden="true"></div><div class="op-gr"></div>`; const pas = gora.firstChild, rzad = gora.lastChild; rzad.append(lista);
+    if (document.fullscreenEnabled) { const p = document.createElement("button"); p.type = "button"; p.className = "op-wyj op-pelny"; p.innerHTML = ic("pelny-ekran"); p.onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }; rzad.append(p); }
+    rzad.append(wyj);
+    /* strzałki na mapie, jak w prezentacji gminy */
+    const strz = [["l", "caret-left", "Poprzedni krok", -1], ["p", "caret-right", "Następny krok", 1]].map(([k, i, n, d]) => { const b = document.createElement("button"); b.type = "button"; b.className = "op-str " + k; b.hidden = true; b.setAttribute("aria-label", n); b.innerHTML = ic(i); b.onclick = () => przewin(d, "X"); return b; });
     const pk = document.createElement("div"); pk.className = "op-pk"; pk.id="op-podklady";pk.hidden = true;pk.dataset.open="0"; pk.setAttribute("role", "group"); pk.setAttribute("aria-label", "Podkład mapy");
     pk.onclick = e => {
       if(e.target.closest(".op-pk-close")){zwinPodklady(true);return;}
@@ -1026,30 +982,28 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
       if(b.getAttribute("aria-pressed")!=="true"){wariant=b.dataset.opV;punkty.zamknij();render();}
       else window.PLOTS_PODKLAD_ZNAK?.pickerFocus?.();
     };
-    const filmExit=document.createElement("button");filmExit.type="button";filmExit.className="op-film-exit";filmExit.hidden=true;filmExit.setAttribute("aria-label","Zakończ tryb kinowy i wróć do czytania");filmExit.innerHTML=ic("x")+"Zakończ kino";filmExit.onclick=()=>setFilm(false);
-    document.body.append(card, lista, wyj, pk, filmExit);
-    ui = { card, wyj, lista, pk, filmExit };
+    document.body.append(gora, card, ...strz, pk);
+    ui = { card, gora, pas, strz, pk, mjs: card.querySelector(".op-mjs") }; pelnyEkran();
     document.addEventListener("pointerdown",klikPozaPodkladami,true);addEventListener("resize",syncPodklady,{passive:true});
-    card.addEventListener("load", e => { if (e.target.closest?.(".op-f2")) { dopasuj(); wiecej(); } }, true); // drugie zdjęcie zmienia wysokość treści
+    document.addEventListener("fullscreenchange", pelnyEkran); map.on("dragstart", przerwij);
     card.querySelector(".op-sc").addEventListener("scroll", wiecej, { passive: true }); addEventListener("resize", wiecej, { passive: true }); addEventListener("resize", dopasujSam, { passive: true });
     // pastylka przepuszcza dotyk (da się na niej zacząć przewijanie), a stuknięcie w nią przewija tekst
     card.addEventListener("click", e => { const w = card.querySelector(".op-wie"), b = w.firstChild.getBoundingClientRect(); if (w.classList.contains("nie") || !e.clientX || e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) return;
       e.stopPropagation(); e.preventDefault(); const s = card.querySelector(".op-sc"); s.scrollBy({ top: s.clientHeight * .75, behavior: bezRuchu() ? "auto" : "smooth" }); }, true);
-    card.onclick = e => { if(e.target.closest(".op-film-enter")){setFilm(true,true);return;} if(e.target.closest(".op-film-czytaj")){filmCzytaj(!filmCzytam,true);return;} if(e.target.closest(".op-film-mapa")){punkty.naWidok();return;} if(e.target.closest("[data-op-retry]")){render();return;} const his = e.target.closest("[data-op-historia]"); if (his) { open(his.dataset.opHistoria); return; } const zoom=e.target.closest(".op-zoom3d"); if(zoom && widok){bliskiModel=!bliskiModel;zoom.setAttribute("aria-pressed",bliskiModel);zoom.innerHTML=ic("magnifying-glass")+(bliskiModel?"Cały kadr":"Zbliż model 3D");if(!film && app.isMobile() && bliskiModel && card.dataset.w!=="mini"){modelZwiniety=true;rozmiar("mini");}else if(!bliskiModel && modelZwiniety){modelZwiniety=false;rozmiar("pol");}else flyTo(...widok);return;} if (punkty.wKarcie(e)) return; if (e.target.closest("[data-op-rzezba]")) { doRzezbyTerenu(); return; } const v = e.target.closest("[data-op-v]"); if (v) { if (v.getAttribute("aria-pressed") !== "true") { wariant = v.dataset.opV; render(); } } else if (e.target.closest(".op-mapa")) rozmiar(card.dataset.w === "mini" ? "pol" : "mini"); else if (e.target.closest(".op-uch")) rozmiar(card.dataset.w === "duza" ? "pol" : card.dataset.w === "mini" ? "pol" : "duza"); else if (e.target.closest(".op-next,.op-dziob")) app.isMobile() && !film ? przewin(1) : go(idx + 1); else if (e.target.closest(".op-prev")) app.isMobile() && !film ? przewin(-1) : go(idx - 1); else if (e.target.closest("[data-op-close]")) close(); };
+    card.onclick = e => { if (e.target.closest(".op-gra")) { graj(!gra); return; } if(e.target.closest("[data-op-retry]")){render();return;} const his = e.target.closest("[data-op-historia]"); if (his) { open(his.dataset.opHistoria); return; } const zoom=e.target.closest(".op-zoom3d"); if(zoom && widok){bliskiModel=!bliskiModel;zoom.setAttribute("aria-pressed",bliskiModel);zoom.innerHTML=ic("magnifying-glass")+(bliskiModel?"Cały kadr":"Zbliż model 3D");if(dolem() && bliskiModel && card.dataset.w!=="mini"){modelZwiniety=true;rozmiar("mini");}else if(!bliskiModel && modelZwiniety){modelZwiniety=false;rozmiar("pol");}else flyTo(...widok);return;} if (punkty.wKarcie(e)) { przerwij(); return; } if (e.target.closest("[data-op-rzezba]")) { doRzezbyTerenu(); return; } const v = e.target.closest("[data-op-v]"); if (v) { if (v.getAttribute("aria-pressed") !== "true") { wariant = v.dataset.opV; render(); } } else if (e.target.closest(".op-tam")) punkty.naWidok(); else if (e.target.closest(".op-mapa")) rozmiar(card.dataset.w === "mini" ? "pol" : "mini"); else if (e.target.closest(".op-uch")) rozmiar(card.dataset.w === "duza" ? "pol" : card.dataset.w === "mini" ? "pol" : "duza"); else if (e.target.closest(".op-next")) przewin(1, "X"); else if (e.target.closest(".op-prev")) przewin(-1, "X"); };
     { const u = card.querySelector(".op-uch"); let y0 = null; u.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; }, { passive: true });
       u.addEventListener("touchend", e => { if (y0 == null) return; const d = e.changedTouches[0].clientY - y0; y0 = null; if (Math.abs(d) < 24) return; e.preventDefault(); const S = ["mini", "pol", "duza"], i = S.indexOf(card.dataset.w); rozmiar(S[Math.max(0, Math.min(2, i + (d < 0 ? 1 : -1)))]); }); }
-    gesty(card);
+    gesty(card); kolko(card);
   }
+  const przerwij = () => { if (gra) graj(false); };
+  function pelnyEkran() { const b = ui?.gora.querySelector(".op-pelny"), on = !!document.fullscreenElement; if (b) { b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "Zamknij pełny ekran" : "Pełny ekran"); b.title = b.getAttribute("aria-label"); } }
   function onKey(e) {
     if (!ui || e.target.closest?.("input,select,textarea") || document.querySelector("dialog[open]")) return;
     if(e.key==="Escape"&&zwinPodklady(true)){e.preventDefault();return;}
     if(e.target.closest?.(".op-pk,.plots-podklad-znak")&&e.key!=="Escape")return;
     if (e.key === "Escape" && punkty.otwarty()) { e.preventDefault(); punkty.zamknij(); return; }
-    if (e.key === "Escape" && film) { e.preventDefault(); setFilm(false); return; }
     if (e.key === "Escape") { e.preventDefault(); close(); }
     else if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".op-foto img")) { e.preventDefault(); e.target.click(); }
-    else if (story && (e.key === "ArrowRight" || e.key === "PageDown")) { e.preventDefault(); go(idx + 1); }
-    else if (story && (e.key === "ArrowLeft" || e.key === "PageUp")) { e.preventDefault(); go(idx - 1); }
   }
   /* Aplikacja może podmienić styl podkładu (np. tuż po starcie z linku): wtedy warstwy opowieści wracają. */
   let rs = 0;
@@ -1072,7 +1026,7 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
     if (!story || !punktyGotowe) return;
     { const f = map.queryRenderedFeatures([[e.point.x - 8, e.point.y - 8], [e.point.x + 8, e.point.y + 8]], { layers: ["op-v-l", "op-v-f"].filter(i => map.getLayer(i)) }).find(f => f.properties.wv); // obiekt, który da się wybrać (granica z sąsiadem, rodzaj gleby)
       if (f && ui?.card.querySelector(`.op-wy [data-op-v="${f.properties.wv}"]`)) { if (tip) tip.hidden = true; if (wariant !== f.properties.wv) { wariant = f.properties.wv; render(); } return; } }
-    if (punkty.klik(e)) { if (tip) tip.hidden = true; } else { onMove(e); if (!tip || tip.hidden) sym?.klik(); } }
+    if (punkty.klik(e)) { przerwij(); if (tip) tip.hidden = true; } else { onMove(e); if (!tip || tip.hidden) sym?.klik(); } }
   async function open(id, step) {
     if (!id) return menu();
     punkty.bezPasa();
@@ -1084,7 +1038,7 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
     window.DistanceModule?.isOpen?.() && window.DistanceModule.close();
     schowajMenu(); window.PlotsState?.set({ tryb: "opowiesci" }, "opowiesci");
     document.body.classList.add("op-open"); window.PLOTS_PODKLAD_ZNAK?.enter(); window.UIHistory?.open("opowiesci", () => close(true));
-    shell(); if(new URLSearchParams(location.search).get("kino")==="1")setFilm(true,false,false);
+    map.resize?.(); shell(); // pasek portalu znika, więc mapa dostaje cały ekran, zanim policzy kadr
     /* Opowieść oznaczona „lekka” nie używa danych gmin (kilka MB), więc pokazuje się od razu, a dane dochodzą w tle. */
     if (!lekka(id) && !await dane()) return;
     if (!ui) return;
@@ -1092,7 +1046,7 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
     if (app.basemap() !== "map") { podklad = podklad || app.basemap(); await app.setBasemap("map", false); if (!ui) return; }
     if (!map.style?._loaded) await new Promise(r => { const f = () => { if (map.style?._loaded) { map.off("styledata", f); r(); } }; map.on("styledata", f); f(); });
     window.SoloMode?.refresh();
-    addEventListener("keydown", onKey); map.on("mousemove", onMove); map.on("click", onClick); map.on("styledata", restyle);
+    addEventListener("keydown", onKey); addEventListener("keydown", klawisze, true); map.on("mousemove", onMove); map.on("click", onClick); map.on("styledata", restyle);
     start(id, step || 0);
   }
   /* Zamknięcie wraca do galerii; przełącznik trybów (leave) zamyka bez powrotu. */
@@ -1103,10 +1057,10 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
     app.toast?.("Rzeźba terenu: przesuwaj i przybliżaj mapę. Wyłączysz ją w warstwach."); }
   function close(silent, back = true) {
     if (!document.body.classList.contains("op-open")) return;
-    if(film)setFilm(false,false,false);cancelAnimationFrame(filmFrame);filmFrame=0;
-    window.AsystentLektor?.stop(); document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); map.off("mousemove", onMove); map.off("click", onClick); map.off("styledata", restyle); punkty.zamknij(); map.getCanvas().style.cursor = ""; tip?.remove(); tip = null; ++rtok; sym?.stop(); window.PLOTS_PODKLAD_ZNAK?.leave();
+    graj(false); window.OPOWIESCI_KADR.stop(); map.off("dragstart", przerwij); document.removeEventListener("fullscreenchange", pelnyEkran); if (document.fullscreenElement === document.documentElement) document.exitFullscreen?.().catch?.(() => {});
+    window.AsystentLektor?.stop(); document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); removeEventListener("keydown", klawisze, true); map.off("mousemove", onMove); map.off("click", onClick); map.off("styledata", restyle); punkty.zamknij(); map.getCanvas().style.cursor = ""; tip?.remove(); tip = null; ++rtok; sym?.stop(); window.PLOTS_PODKLAD_ZNAK?.leave();
     unlayers();
-    ui?.card.remove(); ui?.wyj.remove(); ui?.lista.remove(); ui?.pk.remove(); ui?.filmExit.remove(); document.removeEventListener("pointerdown",klikPozaPodkladami,true);removeEventListener("resize",syncPodklady);removeEventListener("resize", wiecej); removeEventListener("resize", dopasujSam); ui = null; story = null; prosto(); widok=null; map.resize?.();
+    if (ui) for (const e of [ui.card, ui.gora, ui.pk, ...ui.strz]) e.remove(); document.body.style.removeProperty("--op-h"); document.removeEventListener("pointerdown",klikPozaPodkladami,true);removeEventListener("resize",syncPodklady);removeEventListener("resize", wiecej); removeEventListener("resize", dopasujSam); ui = null; story = null; prosto(); widok=null; map.resize?.();
     if (!silent) window.UIHistory?.dismiss?.("opowiesci");
     try { const u = new URL(location.href); u.searchParams.delete("opowiesc"); u.searchParams.delete("krok"); u.searchParams.delete("kino"); history.replaceState(history.state, "", u); } catch { /* bez zmiany adresu */ }
     if (back) menu();
@@ -1180,7 +1134,7 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
     if(szuk)szukaj(szuk);else box.classList.remove("op-szuka");
   }
   const schowajMenu = () => { if (!box || box.hidden) return; zwin = box.scrollTop; box.hidden = true; document.body.classList.remove("op-menu-on"); };
-  const adres = () => { if (story && ui) { try { const u = new URL(location.href); u.searchParams.set("opowiesc", story.id); u.searchParams.set("krok", idx + 1); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ } return; }
+  const adres = () => { if (story && ui) { try { const u = new URL(location.href); u.searchParams.set("opowiesc", story.id); u.searchParams.set("krok", idx + 1); u.searchParams.delete("kino"); u.searchParams.delete("graj"); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ } return; }
     if (!box || box.hidden) { // po wyjściu na mapę cofnięta historia nie może zostawić w adresie galerii
       if (!document.body.classList.contains("op-open") && window.PlotsState?.get("tryb") === "mapa") try { const u = new URL(location.href); if (u.searchParams.get("tryb") === "opowiesci" || u.searchParams.has("opowiesc")) { for (const p of ["tryb", "opowiesc", "krok", "kino"]) u.searchParams.delete(p); history.replaceState(history.state, "", u); } } catch { /* adres to tylko wygoda */ }
       return; } try { const u = new URL(location.href); u.searchParams.set("tryb", "opowiesci"); for (const p of ["opowiesc", "krok", "kino", "stat", "rok", "miara"]) u.searchParams.delete(p); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ } };
@@ -1206,7 +1160,7 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
     window.PlotsState?.set({ tryb: "mapa" }, "opowiesci");
     try { const u = new URL(location.href); u.searchParams.delete("tryb"); history.replaceState(history.state, "", u); } catch { /* bez zmiany adresu */ }
   }
-  window.Opowiesci = { wycinek: at => { const w = wyciety("orto", at); if (w && ui) podspod(w); }, open, menu, leave, close, isOpen: () => document.body.classList.contains("op-open"), stories: () => STORIES.map(s => s.id), catalog: () => STORIES.map(s => {const entry=spis().get(s.id);return {id:s.id,title:s.title,sub:s.sub,updated:storyDate(s)||null,steps:s.steps.map((q,i)=>({title:q.title,search:entry?.k[i]?.[1]||"",x:q.k?.x||null}))};}), go: i => go(i), krok: (id, i) => STORIES.find(s => s.id === id)?.steps[i], state: () => ({ story: story?.id, idx, kino:film }) };
+  window.Opowiesci = { wycinek: at => { const w = wyciety("orto", at); if (w && ui) podspod(w); }, open, menu, leave, close, isOpen: () => document.body.classList.contains("op-open"), stories: () => STORIES.map(s => s.id), catalog: () => STORIES.map(s => {const entry=spis().get(s.id);return {id:s.id,title:s.title,sub:s.sub,updated:storyDate(s)||null,steps:s.steps.map((q,i)=>({title:q.title,search:entry?.k[i]?.[1]||"",x:q.k?.x||null}))};}), go: i => go(i), krok: (id, i) => STORIES.find(s => s.id === id)?.steps[i], state: () => ({ story: story?.id, idx, gra }), graj };
   document.addEventListener("click", e => { const k = e.target.closest("[data-op-krok]"), s = e.target.closest(".op-spb"); if (k && story) { go(+k.dataset.opKrok); return; }
     if (s) { const n = s.closest(".op-sc").querySelector(".op-roz"), ma = n.hidden; n.hidden = !ma; s.setAttribute("aria-expanded", ma); if (ma) n.scrollIntoView({ block: "nearest", behavior: document.body.classList.contains("no-anim") ? "auto" : "smooth" }); } });
   document.addEventListener("click", e => { const d = e.target.closest("[data-op-dz]"); if (d) document.getElementById("op-dz-" + d.dataset.opDz)?.scrollIntoView({ behavior: document.body.classList.contains("no-anim") ? "auto" : "smooth" }); });
@@ -1214,5 +1168,5 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
     if (rl) { e.preventDefault(); window.Dashboard?.fun?.(rl.dataset.rekList); }
     else if (b) { e.preventDefault(); open(b.dataset.openOpowiesci || b.dataset.opPolec || null, +b.dataset.krok || 0); } });
   if (new URLSearchParams(location.search).get("tryb") === "opowiesci" && !new URLSearchParams(location.search).has("opowiesc")) menu();
-  const q = new URLSearchParams(location.search); if (q.has("opowiesc")) setTimeout(() => open(q.get("opowiesc") || null, Math.max(0, (+q.get("krok") || 1) - 1)), 600);
+  const q = new URLSearchParams(location.search); if (q.has("opowiesc")) setTimeout(() => open(q.get("opowiesc") || null, Math.max(0, (+q.get("krok") || 1) - 1)).then(() => q.get("graj") === "1" && graj(true)), 600);
 })();

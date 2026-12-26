@@ -30,10 +30,6 @@ html[data-atlas-portal] :is(.side-mods,.quick-actions){display:none!important}
 #mpLogo{display:none}
 html[data-atlas-portal] .dash,html[data-atlas-portal] .op-menu{inset:var(--atlas-top) 0 var(--atlas-bottom);padding-top:18px;padding-bottom:24px}
 html[data-atlas-portal] body.dash-open::before{display:none}
-html[data-atlas-portal] .op-card{top:calc(16px + var(--atlas-top));bottom:calc(16px + var(--atlas-bottom))}
-html[data-atlas-portal] .op-wyj,html[data-atlas-portal] .op-czas{top:calc(12px + var(--st))}
-html[data-atlas-portal] body.op-open .plots-podklad-znak{top:calc(65px + var(--st))}
-html[data-atlas-portal] .op-pk{bottom:calc(34px + var(--atlas-bottom))}
 html[data-atlas-portal] #gminaDialog[open]{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:var(--atlas-top) 0 var(--atlas-bottom);border-radius:0}
 html[data-atlas-portal] #gminaDialog[open] .data-shell{max-width:1450px;margin:auto;height:100%}
 html[data-atlas-portal] #gminaDialog[open] #atlasChrome{position:fixed}
@@ -66,12 +62,6 @@ html.ze-wstepem[data-atlas-portal] body::before{content:"";position:fixed;inset:
  #mpLogo img{display:block;width:120px;height:18px;max-width:none}
  #search:has(#q:focus) #mpLogo{width:0;margin:0;opacity:0;pointer-events:none}
  html[data-atlas-portal] .dash,html[data-atlas-portal] .op-menu{padding:calc(14px + var(--st)) 14px 22px}
- html[data-atlas-portal] .op-card{top:auto;bottom:calc(8px + var(--atlas-bottom));max-height:calc(var(--atlas-height) - 76px)}
- html[data-atlas-portal] .op-wyj{top:calc(12px + var(--st))}
- html[data-atlas-portal] .op-czas{top:calc(64px + var(--st))}
- html[data-atlas-portal] body:has(.op-card[data-w="duza"]) .op-czas{top:calc(10px + var(--st))}
- html[data-atlas-portal] .op-pk:not([data-compact="1"]){bottom:calc(var(--op-h,50vh) + var(--atlas-bottom) + 14px)}
- html[data-atlas-portal] .op-pk[data-compact="1"][data-open="1"]:not([hidden]){max-height:calc(var(--atlas-height) - 180px - var(--st))}
  html[data-atlas-portal] .stats-panel{max-height:calc(var(--atlas-height) - 100px)}
  html[data-atlas-portal] #gminaDialog[open]{padding-top:var(--st);padding-bottom:var(--atlas-bottom)}
  html[data-atlas-portal] .urz-panel{bottom:var(--atlas-bottom);max-height:calc(var(--atlas-height) - 74px)}

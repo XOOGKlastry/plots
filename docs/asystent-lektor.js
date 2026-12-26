@@ -55,7 +55,7 @@
      // W następnym kroku prepare() wcześniej zatrzymało poprzednie nagranie; audio wznawia się dopiero po renderze.
      else if(enabled&&changed&&current!==nextKey)speak();
    }
-   return {prepare,render,stop,supported:()=>supported};
+   return {prepare,render,stop,speaking:()=>playing,supported:()=>supported};
  }
  return {chunks,textOf,create};
 });

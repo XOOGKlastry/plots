@@ -16,7 +16,7 @@ function fixture({mobile=true}={}){
  const map={getLayer:x=>x==="op-v-k",queryRenderedFeatures:(bbox,opts)=>{queried=opts.layers;return f},project:c=>({x:c[0],y:c[1]}),stop:()=>calls.push(["stop"]),jumpTo:x=>calls.push(["flat",x.pitch,x.bearing]),style:{_loaded:true},src:{},on:(k,f)=>calls.push(["on",k]),off:(k,f)=>calls.push(["off",k]),getSource:k=>map.src[k],addSource:(k,v)=>map.src[k]=v,removeSource:k=>delete map.src[k],addLayer(){},removeLayer(){}};
  const document={body,head,createElement:t=>new E(t)},window={MunicipalityContext:{ready:async()=>{},local:()=> "0264011"},PLOTS_GMINY:{setContext:async k=>calls.push(["context",k])},GminaWiki:{loadPhotos(){throw Error("zabroniona galeria gminy")}},UIHistory:{open:(k,f)=>history[k]=f,dismiss:k=>delete history[k]}};
  vm.runInNewContext(src,{window,document,setTimeout:f=>f(),cancelAnimationFrame(){},requestAnimationFrame:()=>1});
- const ctl=window.OPOWIESCI_PUNKTY({app,map,esc,ic:x=>"<svg class=\"ic\" aria-label=\""+x+"\"></svg>",calm:()=>true,wszystkie:()=>[story],stan:()=>state,idz:i=>calls.push(["step",i]),otworz:(id,i,kino)=>calls.push(kino?["return",id,i,"kino"]:["return",id,i]),wyjdz:()=>{calls.push(["leave"]);state.story=null;ctl.zamknij()},blisko:()=>null});
+ const ctl=window.OPOWIESCI_PUNKTY({app,map,esc,ic:x=>"<svg class=\"ic\" aria-label=\""+x+"\"></svg>",calm:()=>true,wszystkie:()=>[story],stan:()=>state,idz:i=>calls.push(["step",i]),otworz:(id,i)=>calls.push(["return",id,i]),wyjdz:()=>{calls.push(["leave"]);state.story=null;ctl.zamknij()},blisko:()=>null});
  return {map,ctl,body,calls,history,state,story,features:v=>f=v,layers:()=>Array.from(queried),last:()=>body.children.at(-1),button:(selector,i)=>({target:{closest:s=>s===selector?{dataset:{opM:String(i)}}:null}})};
 }
 test("okrąg op-v-k na mapie otwiera kartę nad opowieścią; przycisk prowadzi w dokładny punkt i wraca do kroku",async()=>{
@@ -51,10 +51,10 @@ test("krok z jednym miejscem ma bezpośrednią nawigację, tło nie zastępuje o
  x.ctl.akcje([f]);assert.equal(x.ctl.wKarcie(x.button("[data-op-mapa]")),true);await new Promise(r=>setImmediate(r));assert.deepEqual(x.calls.find(y=>y[0]==="mark"),["mark",[18.99,50.12]]);
  const s=read("opowiesci.js");assert.match(s,/punktyGotowe = false;[\s\S]*?punkty\.akcje\(\[\]\)/);assert.match(s,/if \(!story \|\| !punktyGotowe\) return;/);assert.doesNotMatch(src,/GminaWiki\.loadPhotos|maplibregl\.Popup/);
 });
-test("z kina na mapę: jedno miejsce prowadzi w punkt, wiele idzie na mapę razem z czytelnikiem, powrót otwiera kino",async()=>{
- const x=fixture();x.state.kino=true;x.ctl.akcje([point([19,50],"A"),point([20,51],"B"),{geometry:{type:"LineString",coordinates:[[18.5,50.2],[19.5,50.4]]},properties:{}}]);
+test("na mapę: jedno miejsce prowadzi w punkt, wiele idzie na mapę razem z czytelnikiem, powrót otwiera ten sam krok",async()=>{
+ const x=fixture();x.ctl.akcje([point([19,50],"A"),point([20,51],"B"),{geometry:{type:"LineString",coordinates:[[18.5,50.2],[19.5,50.4]]},properties:{}}]);
  await x.ctl.naWidok();assert.equal(x.map.src["op-tam"].data.features.length,3);assert.deepEqual(x.calls.find(c=>c[0]==="box"),["box",[18.5,50,20,51],16]);assert.ok(!x.calls.some(c=>c[0]==="mark"));
- const p=x.last();assert.match(p.html,/Forteca nad Odrą/);p.querySelector(".op-wr").onclick();assert.equal(x.map.src["op-tam"],undefined);assert.ok(x.calls.some(c=>c[0]==="off"));assert.deepEqual(x.calls.at(-1),["return","wiezewody",0,"kino"]);
+ const p=x.last();assert.match(p.html,/Forteca nad Odrą/);p.querySelector(".op-wr").onclick();assert.equal(x.map.src["op-tam"],undefined);assert.ok(x.calls.some(c=>c[0]==="off"));assert.deepEqual(x.calls.at(-1),["return","wiezewody",0]);
  const y=fixture();y.ctl.akcje([point([19,50],"A")]);await y.ctl.naWidok();assert.deepEqual(y.calls.find(c=>c[0]==="mark"),["mark",[19,50]]);assert.equal(y.map.src["op-tam"],undefined);
  const z=fixture();z.ctl.akcje([]);await z.ctl.naWidok();assert.match(z.last().html,/Wróć do opowieści/);assert.ok(!z.calls.some(c=>c[0]==="box"));
 });

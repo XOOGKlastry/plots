@@ -65,8 +65,8 @@ test('podpowiedzi: palec, „Czytaj dalej”, wyjście do mapy, wstęp prezentac
   assert.match(czytaj('index.html'),/<div class="ds-top">.*?id="closeGmina".*?id="catAll"/);
   assert.match(czytaj('gmina-wiki.js'),/async function standouts/);
 });
-test('telefon: dzióbek na dole opowieści i karta gminy z widocznymi przyciskami',()=>{
-  assert.match(A,/class="op-dziob"/);assert.match(A,/closest\("\.op-next,\.op-dziob"\)/);
+test('telefon: „Dalej” na dole opowieści i karta gminy z widocznymi przyciskami',()=>{
+  assert.match(A,/class="op-next"/);assert.match(A,/closest\("\.op-next"\)\) przewin\(1, "X"\)/);
   assert.match(czytaj('app.js'),/querySelector\("\.gmina-more"\)/);
 });
 test('etykiety: własny krój Barlow, pliki glifów na miejscu, podkład bez zmian',()=>{
@@ -79,7 +79,7 @@ test('przeciąganie: szara zasłona bez napisów, strzałka pokazuje kierunek',(
   assert.match(A,/<div class="op-zas" aria-hidden="true"><i>\$\{ic\("caret-down"\)\}<\/i><\/div>/);assert.match(A,/zaslona\(g\.d > 0 && !idx \? 0 : g\.d, g\.os\)/);assert.match(A,/Math\.abs\(d\) > PROG \|\| szybko/);assert.match(A,/const koniec = e => \{ odslon\(\)/);
 });
 test('telefon: tekst na całą szerokość, karta dopasowana do treści, powrót do listy nad mapą',()=>{
-  assert.match(A,/function dopasuj\(/);assert.match(A,/--op-h/);assert.match(A,/op-wyj op-lista/);assert.match(A,/op-zf>\.op-gl\{display:contents\}/);
+  assert.match(A,/function dopasuj\(/);assert.match(A,/--op-h/);assert.match(A,/op-wyj op-lista/);assert.match(A,/dolem\(\) \? sc\.append\(ui\.mjs\)/);
 });
 test('klasy na <body> nie zderzają się z klasami części karty (znikała cała strona)',()=>{
   const P=czytaj('opowiesci-punkty.js'),body=[...(A+P).matchAll(/document\.body\.classList\.(?:add|toggle)\("([\w-]+)"/g)].map(m=>m[1]),czesci=new Set([...(A+P).matchAll(/class="([^"$]+)"/g)].flatMap(m=>m[1].split(' ')));

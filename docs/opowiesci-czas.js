@@ -78,15 +78,15 @@
   const radosne = new Set(["happy","delight","laugh","wink","relieved","proud",
     "eureka","zachwyt-spokojny","zadowolony","rozbawiony","usmiech-dumny","spokoj"]);
   const styl = `
-.op-czas{position:fixed;z-index:45;left:calc(var(--op-w,460px) + 32px);top:calc(12px + env(safe-area-inset-top,0px));width:112px;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(43,29,14,.18));user-select:none;line-height:0}
+.op-czas{position:fixed;z-index:45;left:calc(var(--op-w,460px) + 32px);top:calc(22px + env(safe-area-inset-top,0px));width:112px;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(43,29,14,.18));user-select:none;line-height:0}
 .op-czas svg{display:block;width:100%;height:auto;overflow:visible}
 .op-czas .year{font-family:"Barlow Semi Condensed",var(--ui,system-ui),sans-serif;font-weight:600}
 .op-czas[hidden],body:not(.op-open) .op-czas{display:none!important}
 .op-czas:is([data-ruch="1"],[data-spokojnie="1"])[data-mrug="1"] .eyes{transform-box:fill-box;transform-origin:center;animation:op-czas-mrug 6s ease infinite}
 @keyframes op-czas-mrug{0%,91%,95%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
-@media(max-width:760px){.op-czas{left:max(12px,env(safe-area-inset-left,0px));top:calc(64px + env(safe-area-inset-top,0px));width:100px}body:has(.op-card[data-w="duza"]) .op-czas{left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));width:82px}}
+@media(max-width:767px) and (min-height:501px){.op-czas{left:max(12px,env(safe-area-inset-left,0px));top:calc(72px + env(safe-area-inset-top,0px));width:100px}body:has(.op-card[data-w="duza"]) .op-czas{left:50%;transform:translateX(-50%);top:calc(18px + env(safe-area-inset-top,0px));width:82px}}
 @media(max-width:360px){body:has(.op-card[data-w="duza"]) .op-czas{width:68px}}
-@media(max-width:760px) and (max-height:440px){.op-czas{width:80px}}
+@media(max-height:500px){.op-czas{width:70px;top:calc(14px + env(safe-area-inset-top,0px))}}
 body.no-anim .op-czas .eyes{animation:none!important}
 @media(prefers-reduced-motion:reduce){.op-czas .eyes{animation:none!important}}
 `;

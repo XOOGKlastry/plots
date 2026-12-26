@@ -14,7 +14,7 @@ window.OPOWIESCI_PUNKTY = function (ctx) {
 .op-place-photo{margin:0}.op-place-photo img{width:100%;height:auto;max-height:140px;display:block;object-fit:contain;background:#f2f4f3;border-radius:12px}.op-place-photo figcaption{font-size:11px;color:#566a74;padding:5px 0}.op-place-photo a{color:inherit}
 .op-place-actions{display:grid;gap:7px}.op-place-actions button,.op-place-related button{display:flex;align-items:center;gap:9px;min-height:44px;padding:10px 12px;border:0;border-radius:13px;background:#eff3f3;color:#234b5b;text-align:left;font:650 14px/1.25 var(--ui,system-ui,sans-serif);cursor:pointer}.op-place-actions button .ic,.op-place-related button .ic{width:19px;height:19px;flex:none}.op-place-actions button.op-g1{background:color-mix(in srgb,var(--op-c) 72%,#142e3b);color:white}.op-place-actions button.op-g1 .ic:last-child{margin-left:auto}.op-place-related{display:grid;gap:5px}.op-place-related small{font-weight:700;color:#60737d}.op-place-dialog [hidden]{display:none!important}
 .op-place-dialog :focus-visible,.op-mj :focus-visible,.op-powrot :focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
-.op-mj{display:flex;flex-wrap:wrap;gap:7px;max-height:200px;overflow:auto;padding:12px 20px 4px;border-top:1px solid #eceef1}.op-mj button{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 12px 6px 9px;border:0;border-radius:999px;background:#f1f3f5;color:#1c1c1e;font:600 13px/1.1 var(--ui,system-ui,sans-serif);cursor:pointer;transition:background .15s}
+.op-mj{display:contents}.op-mjl{display:flex;flex-wrap:wrap;gap:7px;flex:1 1 100%;max-height:152px;overflow:auto}.op-mjl[hidden]{display:none}.op-mj [data-op-lista] .ic:last-child{transition:transform .2s}.op-mj [aria-expanded=true] .ic:last-child{transform:rotate(180deg)}.op-mj button{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 12px 6px 9px;border:0;border-radius:999px;background:#f1f3f5;color:#1c1c1e;font:600 13px/1.1 var(--ui,system-ui,sans-serif);cursor:pointer;transition:background .15s}
 .op-mj button:hover{background:#e6e9ed}.op-mj button .ic{width:16px;height:16px;flex:none;color:var(--op-c)}.op-mj .op-namape{background:color-mix(in srgb,var(--op-c) 13%,#fff)}.op-mj .op-namape:hover{background:color-mix(in srgb,var(--op-c) 22%,#fff)}
 .op-powrot{position:fixed;z-index:6;left:calc(50% + 150px);bottom:84px;transform:translateX(-50%);display:flex;align-items:stretch;max-width:min(400px,calc(100vw - 440px));border-radius:999px;background:#fff;box-shadow:0 8px 30px rgba(20,30,60,.26);overflow:hidden;font:600 14.5px/1.2 var(--ui,system-ui,sans-serif)}
 .op-powrot button{border:0;background:none;color:#1c1c1e;font:inherit;cursor:pointer;min-height:48px}.op-powrot .op-wr{display:flex;align-items:center;gap:9px;min-width:0;padding:0 6px 0 8px;text-align:left}.op-powrot .op-wr>i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--op-c);color:#fff}.op-powrot .op-wr .ic{width:17px;height:17px}
@@ -23,7 +23,6 @@ body:is(.op-open,.op-menu-on,.stats-open,.dash-open,.struct-open,.distance-mode,
 body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@keyframes op-pw{from{opacity:0;transform:translate(-50%,14px)}}
 @media (max-width:1100px) and (min-width:768px){.op-powrot{left:calc(50% + 180px)}}
 @media (max-width:767px){.op-powrot{left:72px;right:72px;bottom:auto;top:calc(130px + env(safe-area-inset-top));transform:none;max-width:none;justify-content:space-between}body.op-powrot-on #mpKamerdyner .mk-ball{min-width:46px;width:46px;height:46px;padding:1px}body.op-powrot-on #mpKamerdyner .mk-launch-label{display:none}body.op-powrot-on .ext-chip{top:calc(env(safe-area-inset-top) + 190px)}@keyframes op-pw{from{opacity:0;transform:translateY(-12px)}}
-  .op-mj{flex-wrap:nowrap;overflow-x:auto;padding:10px 16px 2px;scrollbar-width:none}.op-mj::-webkit-scrollbar{display:none}.op-mj button{flex:none}
   .op-place-dialog{margin:auto auto calc(10px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 20px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px))}.op-place-inner{padding:14px}.op-place-photo img{max-height:112px}.op-powrot .op-wr{font-size:12.5px}.op-powrot .op-wr>i{width:28px;height:28px}}`;
   document.head.append(css);
 
@@ -100,9 +99,9 @@ body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@ke
       let c = feats?.[0]?.geometry?.coordinates; while (Array.isArray(c?.[0])) c = c[Array.isArray(c[0][0]) ? 0 : c.length >> 1];
       if (valid(c)) cel = { c: c.slice(0, 2), l: feats[0].properties?._l || "" };
     }
-    if (!cel) return "";
-    const direct = m.length < 2 ? `<button type="button" class="op-namape" data-op-mapa aria-label="Zobacz na mapie: ${esc(nazwa(cel))}">${ic("map-trifold")}Zobacz na mapie</button>` : "";
-    return `<div class="op-mj" aria-label="Miejsca z tego kroku">${direct}${lista.map((x, i) => `<button type="button" data-op-m="${i}" aria-label="Miejsce: ${esc(x.l)}">${ic("map-pin")}${esc(x.l)}${ic("caret-right")}</button>`).join("")}${m.length > 14 ? `<button type="button" data-op-los>${ic("map-pin")}Wybierz punkt na mapie</button>` : ""}</div>`;
+    const direct = `<button type="button" class="op-namape" data-op-mapa aria-label="Zobacz na mapie${m.length < 2 && cel ? ": " + esc(nazwa(cel)) : ""}">${ic("map-trifold")}Zobacz na mapie</button>`;
+    const guziki = lista.map((x, i) => `<button type="button" data-op-m="${i}" aria-label="Miejsce: ${esc(x.l)}">${ic("map-pin")}${esc(x.l)}${ic("caret-right")}</button>`).join("");
+    return `<div class="op-mj" aria-label="Miejsca z tego kroku">${direct}${lista.length > 2 ? `<button type="button" data-op-lista aria-expanded="false">${ic("map-pin")}Miejsca (${lista.length})${ic("caret-down")}</button><span class="op-mjl" hidden>${guziki}</span>` : guziki}${m.length > 14 ? `<button type="button" data-op-los>${ic("map-pin")}Wybierz punkt na mapie</button>` : ""}</div>`;
   }
   /* Punkty z nazwą dają o sobie znać dwoma kręgami, żeby było wiadomo, że można ich dotknąć. */
   let puls = 0;
@@ -114,7 +113,8 @@ body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@ke
     puls = requestAnimationFrame(r);
   }
   function klik(e) { const m = trafiony(e.point, app.isMobile() ? 16 : 7); if (m) { return pokaz(m); } zamknij(); return false; }
-  function wKarcie(e) { const b = e.target.closest("[data-op-m]"); if (b) { const m = lista[+b.dataset.opM]; if (m) pokaz(m); return true; } if (e.target.closest("[data-op-mapa]")) { naMape(cel); return true; }
+  function wKarcie(e) { const b = e.target.closest("[data-op-m]"); if (b) { const m = lista[+b.dataset.opM]; if (m) pokaz(m); return true; } if (e.target.closest("[data-op-mapa]")) { naWidok(); return true; }
+    const roz = e.target.closest("[data-op-lista]"); if (roz) { const l = roz.nextElementSibling; l.hidden = !l.hidden; roz.setAttribute("aria-expanded", String(!l.hidden)); return true; }
     if (e.target.closest("[data-op-los]")) { app.toast?.("Dotknij dowolnego punktu na mapie"); return true; }
     const z = e.target.closest(".op-foto img"); if (z) { const I = [...z.closest(".op-sc").querySelectorAll(".op-foto img")]; // wszystkie zdjęcia kroku, od klikniętego
       window.GminaWiki?.openPhoto?.(I.map(q => { const a = q.closest("figure").querySelector("figcaption a"), [, au = "", li = ""] = a?.textContent.match(/^\S+\s(.*),\s([^,]*)$/) || []; return { f: q.alt, c: q.alt, t: q.src.replace(/width=\d+/, "width=1280"), a: au, l: li, u: a?.href || "" }; }), I.indexOf(z), z.alt); return true; }
@@ -134,14 +134,14 @@ body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@ke
   function bezSladu() { if (!slad) return; slad = null; map.off("styledata", rysujSlad); for (const i of SLAD) if (map.getLayer(i)) map.removeLayer(i); if (map.getSource("op-tam")) map.removeSource("op-tam"); }
   function bezPasa(historia = true) { if (!pas) return; bezSladu(); pas.remove(); pas = null; document.body.classList.remove("op-powrot-on"); if (historia) window.UIHistory?.dismiss?.("oppowrot"); }
   async function naMape(m) {
-    if (m && !valid(m.c)) return; const { story, idx, kino } = stan(); if (!story) return; const w = { id: story.id, i: idx, t: story.title, c: story.color, n: m ? nazwa(m) : story.steps[idx].title };
+    if (m && !valid(m.c)) return; const { story, idx } = stan(); if (!story) return; const w = { id: story.id, i: idx, t: story.title, c: story.color, n: m ? nazwa(m) : story.steps[idx].title };
     const zostaje = m ? [] : krok.filter(f => f.geometry && !f.properties?.bp).slice(0, 5000);
     zamknij(); wyjdz(); bezPasa();
     pas = document.createElement("div"); pas.className = "op-powrot"; pas.style.setProperty("--op-c", w.c);
     pas.innerHTML = `<button type="button" class="op-wr" aria-label="Wróć do opowieści: ${esc(w.t)}"><i>${ic("caret-left")}</i><span>Wróć do opowieści<small>${esc(w.n)}</small></span></button><button type="button" class="op-xx" aria-label="Zostań na mapie">×</button>`;
     document.body.append(pas); document.body.classList.add("op-powrot-on");
-    pas.querySelector(".op-wr").onclick = () => { bezPasa(); otworz(w.id, w.i, kino); }; pas.querySelector(".op-xx").onclick = () => bezPasa();
-    window.UIHistory?.open("oppowrot", () => { if (!pas) return; bezPasa(false); setTimeout(() => otworz(w.id, w.i, kino), 0); }); // wstecz w telefonie też wraca do opowieści
+    pas.querySelector(".op-wr").onclick = () => { bezPasa(); otworz(w.id, w.i); }; pas.querySelector(".op-xx").onclick = () => bezPasa();
+    window.UIHistory?.open("oppowrot", () => { if (!pas) return; bezPasa(false); setTimeout(() => otworz(w.id, w.i), 0); }); // wstecz w telefonie też wraca do opowieści
     window.Track?.("opowiesc-mapa", { id: w.id }); if (!m) { if (zostaje.length) { slad = { f: zostaje, c: w.c || "#306078" }; map.on("styledata", rysujSlad); rysujSlad();
       const P = zostaje.flatMap(f => f.geometry.type === "Point" ? [f.geometry.coordinates] : (f.geometry.coordinates || []).flat(9).reduce((o, v, i, t) => i % 2 ? o : (o.push([v, t[i + 1]]), o), [])).filter(valid);
       if (P.length) app.frame?.([Math.min(...P.map(c => c[0])), Math.min(...P.map(c => c[1])), Math.max(...P.map(c => c[0])), Math.max(...P.map(c => c[1]))], 16); } return; } // krok bez jednego miejsca: zwykła mapa w tym samym kadrze
@@ -151,7 +151,7 @@ body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@ke
     const tenPas = pas;
     try { await window.MunicipalityContext.ready(); const k = window.MunicipalityContext.local(lon, lat); if (k && pas === tenPas) await window.PLOTS_GMINY?.setContext?.(k); } catch { /* sama mapa wystarczy */ }
   }
-  /* kino ma jeden przycisk mapy: przy jednym miejscu prowadzi do niego, przy kilku albo żadnym zostawia widok z opowieści */
+  /* „Zobacz na mapie”: przy jednym miejscu prowadzi do niego, przy kilku albo żadnym zostawia widok z opowieści */
   const naWidok = () => naMape(lista.length < 2 ? cel : null);
   return { klik, trafiony, naWidok, akcje, kregi, wKarcie, zamknij, otwarty: () => !!pop, bezPasa, pokaz, naMape };
 };

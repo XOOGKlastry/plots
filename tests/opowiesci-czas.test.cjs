@@ -59,7 +59,7 @@ function fixture(reduced=false, badge=false) {
   const host={isConnected:true,insertAdjacentHTML(){},querySelector:k=>k===".op-sy"?button:null,querySelectorAll:()=>[],classList:{add(){},remove(){},toggle(k,b){b?cls.add(k):cls.delete(k)}}};
   const map={once(){},jumpTo(){},setPadding(){},getSource:id=>zr.get(id),addSource:(id,s)=>zr.set(id,{...s,setData(d){this.d=d;}}),removeSource:id=>zr.delete(id),getLayer:id=>wr.get(id),addLayer:l=>wr.set(l.id,l),removeLayer:id=>wr.delete(id),hasImage:()=>true,setPaintProperty:(...args)=>setPaint.push(args),setFeatureState(q,v){for(const x of Object.values(v))assert.ok(Number.isFinite(x)); models.set(q.id,v)},getZoom:()=>13};
   W.OPOWIESCI_CZAS=()=>clock;
-  vm.runInNewContext(read("opowiesci-symulacje.js"),{window:W,document:{createElement:()=>({}),head:{append(){}}},requestAnimationFrame:f=>(fns.set(++seq,f),seq),cancelAnimationFrame:n=>fns.delete(n),setTimeout:f=>{f();return 1},clearTimeout(){},innerWidth:1000,innerHeight:800});
+  vm.runInNewContext(read("opowiesci-symulacje.js"),{window:W,document:{createElement:()=>({}),head:{append(){}}},requestAnimationFrame:f=>(fns.set(++seq,f),seq),cancelAnimationFrame:n=>fns.delete(n),setTimeout:f=>{f();return 1},clearTimeout(){},matchMedia: () => ({ matches: false }), innerWidth: 1000,innerHeight:800});
   const sym=W.OPOWIESCI_SYM({map,ic:()=>"",esc:String,json:async u=>JSON.parse(read(u)),bezRuchu:()=>motion,po:()=>after++});
   const advance=ms=>{for(let end=now+ms;now<end;) { now+=40;const jobs=[...fns.values()];fns.clear();jobs.forEach(f=>f(now)); }};
   return {sym,host,ticks,seals,advance,setReduced:x=>motion=x,clock:()=>({active,playing,stopped,after}),setPaint,out,cls, layers:()=>wr.size, sources:()=>zr.size};
@@ -216,7 +216,7 @@ test("Kolejne daty Strażnika są związane z konkretnymi opowieściami i ich te
 test("miny kulki: każdy wpis trafia w istniejący rozdział, a rok zgadza się z podkładem",()=>{
   const window={MIEJSCA:{K:{}}},ctx={esc:String,json:async()=>null,Z:{}},H={seria:()=> (title,k)=>({title,k}),krok:(title,k)=>({title,k}),W:"wiki",dodatki:{}},S=[];
   for(const f of ["opowiesci-czas.js","opowiesci-podklady.js"])vm.runInNewContext(read(f),{window});
-  for(const f of fs.readdirSync(docs).filter(f=>/^opowiesci-(?!czas|podklady|symulacje|punkty|model|miejsca)/.test(f)&&f.endsWith(".js"))){
+  for(const f of fs.readdirSync(docs).filter(f=>/^opowiesci-(?!czas|podklady|symulacje|punkty|model|miejsca|kadr)/.test(f)&&f.endsWith(".js"))){
     const byly=new Set(Object.keys(window));vm.runInNewContext(read(f),{window,encodeURIComponent,Promise});
     const n=Object.keys(window).find(q=>!byly.has(q)&&typeof window[q]==="function");if(!n)continue;
     const l=window[n](ctx,H);S.push(...(Array.isArray(l)?l:l?.nowe||[]));
@@ -237,7 +237,7 @@ test("Strażnik w statycznym rozdziale mruga dyskretnie, a bezruch i zmiana krok
   const fakeWindow={OPOWIESCI_CZAS_KROK:w.OPOWIESCI_CZAS_KROK};
   let active=null, redukcja=false, stops=0;
   fakeWindow.OPOWIESCI_CZAS=()=>({pokaz:d=>active=d,stop:()=>{active=null;stops++;}});
-  vm.runInNewContext(read("opowiesci-symulacje.js"),{window:fakeWindow,document:{createElement:()=>({}),head:{append(){}}},requestAnimationFrame:()=>1,cancelAnimationFrame(){},clearTimeout(){},innerWidth:1000,innerHeight:800});
+  vm.runInNewContext(read("opowiesci-symulacje.js"),{window:fakeWindow,document:{createElement:()=>({}),head:{append(){}}},requestAnimationFrame:()=>1,cancelAnimationFrame(){},clearTimeout(){},matchMedia: () => ({ matches: false }), innerWidth: 1000,innerHeight:800});
   const map={getLayer:()=>null,getSource:()=>null};
   const sym=fakeWindow.OPOWIESCI_SYM({map,ic:()=>"",esc:String,json:async()=>null,bezRuchu:()=>redukcja});
   sym.start(st,k,[]);assert.equal(active.rok,data.rok);assert.equal(active.spokojnie,true);

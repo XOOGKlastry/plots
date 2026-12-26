@@ -3,7 +3,7 @@
    bryla (makieta 3D rośnie na mapie w prawdziwej wysokości), kronika (wydarzenia godzina po godzinie, strzałki, linia frontu, śnieg), semafor (telegraf optyczny), przejazd (kamera jedzie drogą), profil (przekrój wysokości w karcie i ten sam punkt na mapie), miara (śnieg przy drzwiach domu albo termometr, miasto po mieście), skosy (przejazdy kolejowe i ich prawdziwe kąty na zdjęciu lotniczym), klatki (ta sama mapa gmin w kilku odsłonach, np. kolejne projekty województw).
    W karcie: kadry (makieta wykonana według zdjęć, etap po etapie), quiz. Obrazy mają grać same: klikania w części i układanek nie dodajemy. Rysuje własne warstwy op-s-*, sprząta je stop(). Wszystko gra w pętli, kliknięcie zatrzymuje. Bez animacji pokazuje od razu stan końcowy. */
 window.OPOWIESCI_SYM = function (ctx) {
-  "use strict"; const { map, ic, esc, json, bezRuchu, po, dawneKafle } = ctx;
+  "use strict"; const { map, ic, esc, json, bezRuchu, po, dawneKafle } = ctx, dolem = () => matchMedia("(max-width:767px) and (min-height:501px)").matches; // karta na dole ekranu tylko na telefonie trzymanym pionowo
   const WAR = ["op-s-f", "op-s-l", "op-s-p", "op-s-t", "op-s-i", "op-s-fire", "op-s-smoke", "op-s-flash"], FC = f => ({ type: "FeatureCollection", features: f });
   const P = (c, p) => ({ type: "Feature", properties: p, geometry: { type: "Point", coordinates: c } }), L = (c, p) => ({ type: "Feature", properties: p, geometry: { type: "LineString", coordinates: c } });
   let raf = 0, zegar = 0, sledzi = false, nr = 0, klik = null, dod = [], znaczniki = []; const pamiec = new Map(), straznik = window.OPOWIESCI_CZAS?.(map);
@@ -312,7 +312,7 @@ window.OPOWIESCI_SYM = function (ctx) {
         st.forEach((x, i) => { cz.push([suma, suma += .55, x.i, x.i]); const n = st[i + 1]; if (n) { let d = 0; for (let k = x.i; k < n.i; k++) d += Math.hypot(w[k + 1][0] - w[k][0], w[k + 1][1] - w[k][1]); cz.push([suma, suma += .45 + Math.sqrt(d) * (s.tempo || .5), x.i, n.i]); } });
         return { ...r, w, st, cz: cz.map(([a, b, i, j]) => [a / suma, b / suma, i, j]), ik: ikona(r.ikona, r.c) }; });
       const gdzie = (r, t) => { const q = r.cz.find(x => t <= x[1]) || r.cz[r.cz.length - 1]; return q[2] + (q[3] - q[2]) * Math.min(1, (t - q[0]) / (q[1] - q[0] || 1)); };
-      let za1 = s.sledz && innerWidth <= 760; if (za1) map.once("dragstart", () => { za1 = false; });
+      let za1 = s.sledz && dolem(); if (za1) map.once("dragstart", () => { za1 = false; });
       const jedz = t => { if (!za1 || t === 0) return; const r = T[0], g = gdzie(r, t), a = Math.floor(g), b = r.w[Math.min(a + 1, r.w.length - 1)], c = [r.w[a][0] + (b[0] - r.w[a][0]) * (g - a), r.w[a][1] + (b[1] - r.w[a][1]) * (g - a)], dol = innerHeight - (host.closest(".op-card")?.getBoundingClientRect().top || innerHeight); sledzi = true; map.jumpTo({ center: c, zoom: s.sledz, padding: { top: 60, bottom: Math.max(0, dol), left: 0, right: 0 } }); };
       odtwarzacz(host, s, klucz, s.czas || 16000, t => { jedz(t); rys(T.flatMap(r => { const g = gdzie(r, t), a = Math.floor(g), n = r.w[Math.min(a + 1, r.w.length - 1)], x = [r.w[a][0] + (n[0] - r.w[a][0]) * (g - a), r.w[a][1] + (n[1] - r.w[a][1]) * (g - a)], za = [...r.w.slice(0, a + 1), x];
         return [L(r.w, { c: r.c, w: 2, o: .28 }), ...(za.length > 1 ? [L(za, { c: "#fff", w: 7, o: .85 }), L(za, { c: r.c, w: 4, o: .95 })] : []), ...r.st.map(q => P(q.p.slice(0, 2), { c: r.c, r: g >= q.i ? 5.5 : 4, s: 1.6, o: g >= q.i ? 1 : .45, ...(s.ma.has(q.p[2].trim()) || q.p[2].trim() !== q.p[2] || T.some(o => o !== r && T.indexOf(o) < T.indexOf(r) && o.st.some(y => y.p[2] === q.p[2])) ? {} : { ...podp(q.p[2].trim()), lo: g >= q.i ? 1 : .55 }) })), P(x, { ik: r.ik })]; })); },
@@ -565,7 +565,7 @@ window.OPOWIESCI_SYM = function (ctx) {
       let za = true; const pusc = e => { if (e.originalEvent) za = false; }; for (const z of ["dragstart", "zoomstart", "rotatestart"]) map.on(z, pusc); znaczniki.push({ remove() { for (const z of ["dragstart", "zoomstart", "rotatestart"]) map.off(z, pusc); } });
       odtwarzacz(host, s, klucz, s.czas || 26000, t => { const p = na(t), n = d.findLastIndex(x => x <= t * D), prz = [...R.slice(0, n + 1), p];
         rys([L(R, { c: "#fff", w: 7, o: .75 }), L(R, { c: s.c || "#c0392b", w: 3, o: .6 }), ...(prz.length > 1 ? [L(prz, { c: s.c || "#c0392b", w: 6, o: 1 })] : []), ...(s.pkt || []).map(([x, y, l]) => P([x, y], { c: "#1f2d3a", r: 5, s: 2, o: 1, ...podp(l), lo: 1 })), P(p, ik ? { ik, is: 1.15 } : { c: s.c || "#c0392b", r: 9, s: 3, o: 1 })]);
-        if (!za || t === 0 || bezRuchu()) return; const w = innerWidth <= 760, dol = w ? Math.max(0, innerHeight - (host.closest(".op-card")?.getBoundingClientRect().top || innerHeight)) : 0, lewo = w ? 0 : host.closest(".op-card")?.getBoundingClientRect().right || 0; sledzi = true;
+        if (!za || t === 0 || bezRuchu()) return; const w = dolem(), dol = w ? Math.max(0, innerHeight - (host.closest(".op-card")?.getBoundingClientRect().top || innerHeight)) : 0, lewo = w ? 0 : host.closest(".op-card")?.getBoundingClientRect().right || 0; sledzi = true;
         map.jumpTo({ center: p, bearing: s.pochyl === 0 ? 0 : kier(t), pitch: s.pochyl ?? 58, zoom: s.zoom || 14, padding: { top: w ? 40 : 120, bottom: dol, left: lewo, right: 0 } }); },
         t => `<span>${[...s.opis].reverse().find(q => t >= q[0])[1]}</span>`);
     },
@@ -586,7 +586,7 @@ window.OPOWIESCI_SYM = function (ctx) {
         if (e > 0) { const luk = Array.from({ length: 17 }, (_, j) => m(z, z.tor + z.dr * e * j / 16, 19)), d1 = 62;
           f.push(L([m(z, z.tor, d1), m(z, z.tor + 180, d1)], { c: "#1c1c1e", w: 8, o: .55 * e }), L([m(z, z.tor, d1), m(z, z.tor + 180, d1)], { c: "#fff", w: 4, o: e }), L([m(z, z.tor + z.dr, d1 * e), m(z, z.tor + z.dr + 180, d1 * e)], { c: "#1c1c1e", w: 8, o: .55 }), L([m(z, z.tor + z.dr, d1 * e), m(z, z.tor + z.dr + 180, d1 * e)], { c: c(z.k), w: 4.5, o: 1 }), L(luk, { c: c(z.k), w: 6, o: 1 }), P(m(z, z.tor + z.dr / 2, z.k < 30 ? 40 : 30), { c: "#1c1c1e", r: 0, s: 0, o: 0, l: `${Math.round(z.k)}°`, lo: e })); }
         rys(f);
-        if (i === byl) return; byl = i; if (!za) return; const w = innerWidth <= 760, dol = w ? Math.max(0, innerHeight - (host.closest?.(".op-card")?.getBoundingClientRect().top || innerHeight)) : 0, lewo = w ? 0 : host.closest?.(".op-card")?.getBoundingClientRect().right || 0; sledzi = true;
+        if (i === byl) return; byl = i; if (!za) return; const w = dolem(), dol = w ? Math.max(0, innerHeight - (host.closest?.(".op-card")?.getBoundingClientRect().top || innerHeight)) : 0, lewo = w ? 0 : host.closest?.(".op-card")?.getBoundingClientRect().right || 0; sledzi = true;
         window.Opowiesci?.wycinek?.([z.x, z.y]); // pod żywe zdjęcie podkłada nasz wycinek tego przejazdu
         const cel = { center: [z.x, z.y], zoom: s.zoom || (w ? 17 : 17.4), pitch: 0, bearing: 0, padding: { top: w ? 40 : 90, bottom: dol, left: lewo, right: 0 } }; if (bezRuchu() || !map.flyTo) map.jumpTo(cel); else map.flyTo({ ...cel, duration: 1500, essential: true });
       }, t => { const z = Z[plan.stan(t).i]; return `<span><b>${esc(z.n)}, ${Math.round(z.k)}°.</b> ${esc(z.o)}</span>`; });
