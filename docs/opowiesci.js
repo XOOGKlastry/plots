@@ -596,6 +596,7 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
     if (!ui || film === !!on) return;
     film = !!on; document.body.classList.toggle("op-film", film); filmUrl(film); ui.filmExit.hidden = !film; ui.card.querySelector(".op-film-enter").setAttribute("aria-pressed", String(film));
     zwinPodklady(); syncPodklady(); punkty.zamknij(); if (tip) tip.hidden = true;
+    ui.card.querySelector(".op-sc").scrollTop = 0; // tekst przewinięty wcześniej chował tytuł pod kadrem
     if (film) window.KINO_ZDJECIA?.start(ui.card); else window.KINO_ZDJECIA?.stop();
     if (film) {
       ui.card.classList.remove("op-ucz"); addEventListener("resize", filmResize); document.addEventListener("fullscreenchange", filmChange);
@@ -899,7 +900,7 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
     if (step.k?.sym && !body.includes('class="op-sym"') && body.includes('<p class="op-t">') && sym) {
       body = body.replace('<p class="op-t">', [].concat(step.k.sym).map(() => '<div class="op-sym"></div>').join("") + '<p class="op-t">');
     }
-    ui.card.querySelector(".op-sc").innerHTML = head(st, step) + body + spisRozdz(st) + `<p class="op-src">${src}</p>`;
+    ui.card.querySelector(".op-sc").innerHTML = head(st, step) + body + spisRozdz(st) + `<p class="op-src">${src}</p>` + (failed ? "" : window.Opinie?.rzad(st, idx) || "");
     const sc=ui.card.querySelector(".op-sc"); ulozZdjecia(sc, gal, step.title); prepareFilmCaption(sc,st); ui.card.removeAttribute("aria-busy"); if (film && window.KINO_ZDJECIA?.start(ui.card)) filmKadr(); window.AsystentLektor?.render(ui.card,st.id+":"+idx);
     if (!failed) sym?.start(st, step, ui.card.querySelectorAll(".op-sym"));
     ui.card.querySelector(".op-lo .op-sy")?.addEventListener("click", () => lotyStop()); if (LOTY.l.length) lotyOpis();
@@ -963,7 +964,7 @@ body.op-film :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bot
   /* „Czytaj dalej” nad dolnym brzegiem tekstu: widać je tylko wtedy, gdy niżej jest jeszcze coś do przeczytania. */
   function wiecej() { const s = ui?.card.querySelector(".op-sc"); if (s) ui.card.querySelector(".op-wie").classList.toggle("nie", !story || ui.card.dataset.w === "mini" || dolTresci(s) < 6); }
   /* ile treści (bez podpisu zdjęcia i źródła) jest jeszcze pod dolnym brzegiem */
-  const dolTresci = s => { const e = [...s.children].filter(x => !x.matches(".op-src,.op-gl")).sort((a, b) => b.offsetTop - a.offsetTop)[0]; return e ? e.getBoundingClientRect().bottom - s.getBoundingClientRect().bottom : 0; };
+  const dolTresci = s => { const e = [...s.children].filter(x => !x.matches(".op-src,.op-gl,.op-oc")).sort((a, b) => b.offsetTop - a.offsetTop)[0]; return e ? e.getBoundingClientRect().bottom - s.getBoundingClientRect().bottom : 0; };
   const dopasujSam = () => dopasuj();
   const PALEC = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 12.5V5.2a1.6 1.6 0 0 1 3.2 0v5.3m0-.6a1.5 1.5 0 0 1 3 0v1m0-.4a1.5 1.5 0 0 1 3 .1v.9m0-.2a1.3 1.3 0 0 1 2.6.2v3.3c0 3.7-2.4 6.2-6 6.2-2.9 0-4.4-1.2-5.7-3.3L5.3 14.8c-1-1.7 1-3 2.2-1.7L9 14.7"/></svg>`;
   const PROG = 56; // tyle trzeba przeciągnąć, żeby zmienić krok

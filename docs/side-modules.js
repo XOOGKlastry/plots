@@ -54,7 +54,7 @@
       ["opowiesci-dwudziestedrugie.js?v=3", "OPOWIESCI_DWUDZIESTEDRUGIE"],
       ["opowiesci-dwudziestetrzecie.js?v=2", "OPOWIESCI_DWUDZIESTETRZECIE"],
       ["opowiesci-dwudziesteczwarte.js?v=2", "OPOWIESCI_DWUDZIESTECZWARTE"],
-      ["opowiesci-dwudziestepiate.js?v=3", "OPOWIESCI_DWUDZIESTEPIATE"],
+      ["opowiesci-dwudziestepiate.js?v=4", "OPOWIESCI_DWUDZIESTEPIATE"],
       ["opowiesci-dwudziesteszoste.js?v=8", "OPOWIESCI_DWUDZIESTESZOSTE"],
       ["opowiesci-dwudziestedziewiate.js?v=2", "OPOWIESCI_DWUDZIESTEDZIEWIATE"],
       ["opowiesci-trzydzieste.js?v=4", "OPOWIESCI_TRZYDZIESTE"],
@@ -64,15 +64,16 @@
     ["opowiesci-symulacje.js?v=28", "OPOWIESCI_SYM"],
     ["opowiesci-punkty.js?v=11", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=2", "OPOWIESCI_PODKLADY"],
-    ["opowiesci-daty.js?v=22", "OPOWIESCI_DATY"],
+    ["opowiesci-daty.js?v=23", "OPOWIESCI_DATY"],
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
     ["kino-zdjecia.js?v=1", "KINO_ZDJECIA"],
+    ["opinie.js?v=1", "Opinie"],
   ];
   let storiesPending=null;
   function loadStories(){
     if(window.Opowiesci)return Promise.resolve(window.Opowiesci);
     if(!storiesPending)storiesPending=Promise.all(stories.map(([src,name])=>load(src,name)))
-      .then(()=>load("opowiesci.js?v=85","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
+      .then(()=>load("opowiesci.js?v=86","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
     return storiesPending;
   }
   window.AtlasLoadStories=loadStories;
@@ -117,8 +118,8 @@
   });
   if(q.has("energia")){const start=()=>energia({adres:q.get("energia")});
     if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
-  // Pomiary i analizy (punkt, obszar, odległość, profil terenu, cienie): przycisk [data-analiza] albo adres ?analiza=typ:lon,lat;lon,lat.
-  const analiza=o=>load("analiza-model.js?v=1","AnalizaModel").then(()=>load("analiza-dane.js?v=3","AnalizaDane")).then(()=>load("analiza.js?v=2","Analiza")).then(a=>a.open(o)).catch(()=>app.toast("Nie udało się wczytać narzędzia. Spróbuj ponownie."));
+  // Pomiary i analizy (punkt, obszar, bufory, odległość, profil terenu, cienie): przycisk [data-analiza] albo adres ?analiza=typ:lon,lat;lon,lat.
+  const analiza=o=>load("analiza-model.js?v=1","AnalizaModel").then(()=>Promise.all([load("analiza-dane.js?v=5","AnalizaDane"),load("strefy-model.js?v=1","StrefyModel"),load("strefy.js?v=1","Strefy")])).then(()=>load("analiza.js?v=4","Analiza")).then(a=>a.open(o)).catch(()=>app.toast("Nie udało się wczytać narzędzia. Spróbuj ponownie."));
   window.AtlasAnaliza=analiza;
   document.addEventListener("click",e=>{
     const b=e.target.closest?.("[data-analiza]");if(!b)return;

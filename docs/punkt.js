@@ -156,5 +156,5 @@ window.Punkt = (function () {
     if (k === "adres") return adres(q.get("q") || ""); if (k === "adres-punkt") return adresPunkt(m); if (k === "miejsce") return miejsce(q.getAll("q")); if (k === "gmina-granice") return granice(q.get("id"));
     return Promise.reject(Error("Tych danych nie ma w tym wydaniu atlasu."));
   }
-  return { api, zrodlo, struktura, okolica, ludnosc, energia, egms, ruch, adres, adresPunkt, dzialki: DZ, test: { mvt, warianty, przytnij, pole, odl } };
+  return { api, granice, zrodlo, struktura, okolica, ludnosc, energia, egms, ruch, adres, adresPunkt, dzialki: DZ, test: { mvt, warianty, przytnij, pole, odl } };
 })();
