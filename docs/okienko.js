@@ -8,7 +8,9 @@ window.Okienko = (() => {
 .okn-zw>:not(.okn-g):not(.okn-k),.okn-zw .okn-g p{display:none!important}
 .okn.okn-zw{width:auto;padding:10px 12px 10px 18px}.okn-zw .okn-g{align-items:center;margin:0;padding:0;cursor:pointer}.okn-zw .okn-g h2{font-size:18px}.okn-zw .okn-g button{margin:0}
 .okn-zw .okn-k{max-width:300px;margin-top:8px;padding-top:10px}
-@media(max-width:767px){.okn-z{margin:-4px 0}.okn-z svg{transform:none}.okn-zw .okn-z svg{transform:rotate(180deg)}.okn.okn-zw{padding:8px 10px 8px 16px}.okn-zw .okn-k{max-width:none}}
+@media(max-width:767px){.okn-z{margin:-4px 0}.okn-z svg{transform:none}.okn-zw .okn-z svg{transform:rotate(180deg)}.okn.okn-zw{padding:8px 10px 8px 16px}.okn-zw .okn-k{max-width:none}
+/* w tych trybach nie ma wyszukiwarki, więc przyciski mapy stoją na samej górze (miniatura podkładu ustawia się do nich sama) */
+body:is(.nazwy-on,.biogaz-on,.energia-on):not(.layers-open) #layersFab{top:calc(12px + var(--st,0px))}}
 html:not(.no-anim) .okn-z svg{transition:transform .22s}
 @media(prefers-reduced-motion:reduce){.okn-z svg{transition:none!important}}`;
   document.head.append(st);

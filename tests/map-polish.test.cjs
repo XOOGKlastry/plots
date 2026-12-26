@@ -58,3 +58,10 @@ test("okienka trybów mapy można zwinąć bez wyłączania trybu",()=>{
  // okno herbów nie chowa się pod górnym paskiem ani pod dolnym menu
  const h=read("herby-mapa.js");assert.match(h,/\.hm\{position:fixed;[^}]*top:78px/);assert.match(h,/bottom:calc\(70px \+ env/);
 });
+
+test("dawne nazwy: wybrane miejsce nie przewija okienka, a tytuł i przyciski zostają na wierzchu",()=>{
+ const m=read("nazwy-mapa.js"),o=read("okienko.js");
+ assert.match(m,/if \(mobil\(\)\) box\.scrollTop = 0; else if \(q\) e\.scrollIntoView/);
+ assert.match(m,/\.nm-g\{position:sticky;top:-12px/);assert.match(m,/\.nm\.ma \.nm-a\{position:sticky;bottom:-12px/);
+ assert.match(o,/body:is\(\.nazwy-on,\.biogaz-on,\.energia-on\):not\(\.layers-open\) #layersFab\{top:calc\(12px/);
+});

@@ -25,10 +25,12 @@ body.nazwy-on :is(#panel,.side-mods,#collapse,#search,#mpKamerdyner,.urz-pin,.ur
 .nm-l{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}.nm-l button{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 8px;border:0;border-radius:10px;background:none;text-align:left;font-size:13.5px;line-height:1.2}.nm-l button:is(:hover,:focus-visible){background:#eef1f3}.nm-l button[aria-pressed=true]{background:#e3e9ec;font-weight:650}.nm-l i,.nm-sk i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c)}
 .nm-sk{margin-top:12px}.nm-sk b{display:flex;align-items:center;gap:8px;font-weight:650}.nm-sk p{margin:3px 0 0;color:#1b1e24;font-size:14.5px}.nm-sk a{display:inline-flex;align-items:center;min-height:32px;margin-right:16px;color:#254B5D;font-size:14px;font-weight:600}
 .nm-k{margin-top:14px;padding-top:14px;border-top:1px solid #e6e8ec}.nm-k dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:baseline;margin:0}.nm-k dt{color:#565b66;font-size:13.5px}.nm-k dd{margin:0;font-size:19px;font-weight:650;line-height:1.2;color:var(--c);overflow-wrap:anywhere}.nm-k .nm-d,.nm-w b i{font-family:"Grenze Gotisch",serif;font-weight:560;font-style:normal;font-size:1.12em}.nm-k .nm-d{font-size:22px}.nm-k dd s{text-decoration-thickness:1.5px;text-decoration-color:#c92a2a}.nm-k p{margin:8px 0 0;color:#565b66;font-size:14px}
-.nm-a{display:flex;gap:8px;margin-top:12px}.nm-a button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 10px;border:0;border-radius:13px;background:#eef1f3;font-weight:650;font-size:14.5px}.nm-a svg{width:18px;height:18px;fill:currentColor}.nm-a .nm-op{background:#306078;color:#fff}
+.nm-a{display:flex;gap:8px;margin-top:12px}.nm-a button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 10px;border:0;border-radius:13px;background:#eef1f3;font-weight:650;font-size:14.5px}.nm-szu{display:none!important}.nm-los i{font-style:normal}@media(max-width:767px){.nm.ma .nm-los i{display:none}.nm.ma .nm-a{position:sticky;bottom:-12px;margin:4px -14px -12px;padding:8px 14px 12px;background:#fff}.nm.ma .nm-szu{display:flex!important}}.nm-a svg{width:18px;height:18px;fill:currentColor}.nm-a .nm-op{background:#306078;color:#fff}
 .nm.okn-zw .nm-k :is(.nm-sk,.nm-ops){display:none!important}
 .nm small{display:block;margin-top:12px;color:#6b7078;font-size:12px;line-height:1.4}
 @media(max-width:767px){.nm{left:8px;right:8px;top:auto;bottom:calc(70px + env(safe-area-inset-bottom,0px));width:auto;max-height:52dvh;padding:12px 14px;border-radius:18px}.nm h2{font-size:19px}.nm-g p,.nm small{display:none}.nm-g{align-items:center}.nm-x{margin:-4px -6px -4px 0}.nm-p{margin-top:8px}.nm-k{margin-top:10px;padding-top:10px}.nm-a{margin-top:10px}
+ .nm-g{position:sticky;top:-12px;z-index:1;margin:-12px -14px 0;padding:12px 14px 4px;background:#fff}.nm.ma{max-height:46dvh}.nm.ma :is(.nm-p,.nm-s,.nm-w,.nm-r,.nm-l){display:none}.nm.ma .nm-k{margin-top:0;padding-top:4px;border-top:0}
+ body.nazwy-on .maplibregl-ctrl-scale{display:none}
  body.nazwy-on.layers-open .nm{display:none}body.nazwy-on :is(.fabs,.maplibregl-ctrl-top-right){display:none!important}
  body.nazwy-on :is(.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left){bottom:calc(var(--nm,260px) + 74px - (100dvh - var(--nmm,782px)))}}
 html:not(.no-anim) .nm:not([hidden]){animation:nm .3s cubic-bezier(.2,1,.4,1)}@keyframes nm{from{opacity:0;transform:translateY(12px)}}`;
@@ -61,14 +63,14 @@ html:not(.no-anim) .nm:not([hidden]){animation:nm .3s cubic-bezier(.2,1,.4,1)}@k
   }
   const oddaj = () => { for (const [id, f] of schowane) if (map.getLayer(id)) map.setFilter(id, f); schowane = []; };
   const styl = () => { clearTimeout(t); t = setTimeout(() => { if (on) { podklad(); maluj(); } }, 250); };
-  const mobil = () => innerWidth < 768, margines = () => mobil() ? { top: 60, left: 14, right: 14, bottom: (box?.offsetHeight || 220) + 14 } : { top: 30, right: 80, bottom: 30, left: 400 };
+  const mobil = () => innerWidth < 768, margines = () => mobil() ? { top: 74, left: 14, right: 14, bottom: (box?.offsetHeight || 220) + 84 } : { top: 30, right: 80, bottom: 30, left: 400 };
   const wys = () => { document.body.style.setProperty("--nm", (box?.offsetHeight || 260) + "px"); document.body.style.setProperty("--nmm", map.getContainer().offsetHeight + "px"); };
   const calosc = ms => map.fitBounds([[14.1, 49.95], [22.9, 54.85]], { padding: margines(), duration: ms });
 
   /* ---------- panel ---------- */
   const gm = p => { const g = S?.gm?.get(D.g[p[5]]); return g ? `gmina ${g}` : ""; };
   function wybierz(p) { pole = p; if (p === "w" && skad) pokazSkad(false); box.querySelectorAll(".nm-p button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p)); maluj(); losNapis(); karta(kto); }
-  const losNapis = () => { $(".nm-los span").textContent = pole === "w" || (skad && tylko) ? "Inna taka nazwa" : "Wylosuj miejsce"; };
+  const losNapis = () => { $(".nm-los span").innerHTML = pole === "w" || (skad && tylko) ? "Inna taka nazwa" : "Wylosuj<i> miejsce</i>"; };
   function pokazSkad(v, k = "") { skad = v; tylko = v ? k : ""; const b = $(".nm-r"), l = $(".nm-l"); b.setAttribute("aria-expanded", v); l.hidden = !v; l.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.k === tylko)); losNapis(); maluj(); wys(); }
   /* „Linde to po niemiecku lipa”: znaczenie pokazujemy na słowach, które widać w obu nazwach */
   function opisSkad(i, q) {
@@ -81,7 +83,8 @@ html:not(.no-anim) .nm:not([hidden]){animation:nm .3s cubic-bezier(.2,1,.4,1)}@k
     kto = i; const e = $(".nm-k"), q = i == null ? null : D.p[i]; e.hidden = !q; if (map.getLayer(W + "-s")) map.setFilter(W + "-s", ["==", ["get", "i"], i ?? -1]);
     if (q) e.innerHTML = `<dl>${POLA.map(([p, , c, l]) => { const v = p === "d" ? q[3] : p === "w" ? q[6] : q[2]; return v ? `<dt>${l}</dt><dd class="nm-${p}" style="--c:${c}">${p === "n" || (p === "d" && v === q[2]) ? esc(v) : `<s>${esc(v)}</s>`}</dd>` : ""; }).join("")}</dl>${pole === "w" && !q[6] ? "<p>Nie znamy nazwy, której używano tu w pierwszych miesiącach.</p>" : gm(q) ? `<p>${esc(gm(q))}</p>` : ""}${opisSkad(i, q)}<section class="nm-ops" hidden></section>`;
     const OM = window.OpowiesciMiejsca; if (q && OM) Promise.all([q[7] === "o" ? OM.krok("zachod", "Kętrzyn od") : null, OM.punkt(q[0], q[1], q[4] < 2 ? 5 : 2.5)]).then(([o, L]) => { if (kto !== i) return; if (o) L = [o, ...L.filter(x => x.id !== o.id)]; L = L.filter(x => !(wroc && x.id === wroc.story && x.krok === wroc.idx)); OM.wstaw(e.querySelector(".nm-ops"), L, "W opowieściach", 2); wys(); }).catch(() => {});
-    wys(); e.scrollIntoView?.({ block: "nearest" });
+    /* telefon: przy wybranym miejscu zostaje tytuł i karta, a okienko nie przewija się samo */
+    box.classList.toggle("ma", !!q); if (mobil()) box.scrollTop = 0; else if (q) e.scrollIntoView?.({ block: "nearest" }); wys();
   }
   function lec(i, z) { const q = D.p[i]; if (skad && tylko && q[7] !== tylko) pokazSkad(true); karta(i); map.fitBounds([[q[0], q[1]], [q[0], q[1]]], { padding: margines(), maxZoom: z || Math.max(map.getZoom(), q[4] < 2 ? 9 : 10.5), duration: 1500 }); }
   function szukaj(v) {
@@ -101,12 +104,13 @@ html:not(.no-anim) .nm:not([hidden]){animation:nm .3s cubic-bezier(.2,1,.4,1)}@k
       <label class="nm-s">${ic("magnifying-glass")}<input type="search" placeholder="Np. Breslau albo Giżycko" aria-label="Szukaj miejscowości" autocomplete="off" enterkeyhint="search"></label><div class="nm-w"></div>
       <button type="button" class="nm-r" aria-expanded="false">${ic("signpost")}<span>Skąd się wzięły te nazwy?</span></button><div class="nm-l" role="group" aria-label="Pokaż tylko takie nazwy" hidden>${SKAD.map(([k, n, c]) => `<button type="button" data-k="${k}" aria-pressed="false" style="--c:${c}"><i></i>${n}</button>`).join("")}</div>
       <div class="nm-k" hidden aria-live="polite"></div>
-      <div class="nm-a"><button type="button" class="nm-los">${ic("sparkle")}<span>Wylosuj miejsce</span></button><button type="button" class="nm-op" hidden>${ic("book-open")}Do opowieści</button></div>
+      <div class="nm-a"><button type="button" class="nm-los">${ic("sparkle")}<span>Wylosuj<i> miejsce</i></span></button><button type="button" class="nm-szu">${ic("magnifying-glass")}Szukaj</button><button type="button" class="nm-op" hidden>${ic("book-open")}Do opowieści</button></div>
       <small>Nazwy niemieckie i dzisiejsze: © autorzy OpenStreetMap. Nazwy z pierwszych miesięcy: polska Wikipedia. Tych ostatnich nie znamy dla wszystkich miejsc. Pochodzenie: polska Wikipedia, a gdzie milczy, porównanie obu nazw.</small>`;
     document.body.append(box); const pole0 = $("input"); okno = window.Okienko?.dodaj(box, $(".nm-x"), { karta: ".nm-k", po: v => { if (v) karta(null); wys(); } });
     pole0.addEventListener("input", () => szukaj(pole0.value)); pole0.addEventListener("keydown", e => { if (e.key === "Enter") { $(".nm-w button")?.click(); pole0.blur(); } });
     box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.openOpowiesci) close(false); else if (b.dataset.p) wybierz(b.dataset.p); else if (b.dataset.k) { const k = tylko === b.dataset.k ? "" : b.dataset.k; if (pole === "w") wybierz("n"); pokazSkad(true, k); if (k) { karta(null); calosc(700); } } else if (b.matches(".nm-r")) { if (!skad && pole !== "n") wybierz("n"); pokazSkad(!skad); } else if (b.dataset.i) { pole0.value = ""; szukaj(""); lec(+b.dataset.i); } else if (b.matches(".nm-x")) close(); else if (b.matches(".nm-los")) losuj();
+      else if (b.matches(".nm-szu")) { karta(null); pole0.focus(); }
       else if (b.matches(".nm-op")) { const w = wroc; close(false); window.Opowiesci?.open(w.story, w.idx); } });
   }
   const klaw = e => { if (e.key === "Escape" && !document.body.classList.contains("layers-open")) { e.stopPropagation(); kto != null ? karta(null) : close(); } };
