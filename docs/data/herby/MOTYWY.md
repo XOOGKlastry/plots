@@ -7,11 +7,11 @@ tematy nie zmieniają geometrii ani obrazów. Galeria 64 motywów ma cztery grup
 
 **Stan 26.12.2026:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych
 tytułów plików sprawdzonych w otwartym API Wikimedia Commons oraz 606
-kategorii lokalnych. 14 opisów urzędowych, 921 oględzin dokładnych plików
-wizerunków (874 z dodatnim oznaczeniem), 639 innych gmin oznaczonych z
-metadanych. Łącznie 1527 gmin ma co najmniej jedno wskazanie; 952 nie ma
+kategorii lokalnych. 14 opisów urzędowych, 1021 oględzin dokładnych plików
+wizerunków (967 z dodatnim oznaczeniem), 639 innych gmin oznaczonych z
+metadanych. Łącznie 1620 gmin ma co najmniej jedno wskazanie; 859 nie ma
 wskazania (w tym 90 bez wizerunku, 41 lokalnych lub niezweryfikowanych
-znaków, 12 bez dostępnych metadanych). Liczby motywów nakładają się. Dwa jawne filtry rozróżniają 862 gmin z przypisanym, lecz dotąd nierozpoznanym wizerunkiem oraz 90 bez przypisanego wizerunku. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
+znaków, 12 bez dostępnych metadanych). Liczby motywów nakładają się. Dwa jawne filtry rozróżniają 769 gmin z przypisanym, lecz dotąd nierozpoznanym wizerunkiem oraz 90 bez przypisanego wizerunku. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
 
 To **nie jest pełny spis wszystkich godeł ani ręczna klasyfikacja
 wszystkich obrazów**. Brak wskazania nie oznacza braku symbolu.
@@ -129,3 +129,19 @@ arkuszy kontaktowych należy zachować `evidence.json` w podzielonych
 archiwach pod `scripts/herby_motywy_zdalne/` (unikalny TERYT, exact file,
 SHA-256 oraz `kind: commons` w `reviewed`). Udokumentowane oznaczenia
 trafiają do `entries`; potem używa się tego samego generatora visual-only.
+
+
+### Kolejna partia zdalna, 26.12.2026 (14:00)
+
+Pobrano i obejrzano następnych 100 dokładnych plików wskazanych przez
+manifest; dodano 93 nowe dodatnie wskazania. W 7 przypadkach nie
+przypisano motywów ze wspieranego słownika. 1620 gmin ma rozpoznany
+motyw, 1021 różnych wizerunków obejrzano, a 662 nierozpoznane wizerunki
+bez lokalnego pakietu nadal czekają na oględziny. Przykładowo [statut
+gminy Grudziądz](https://edzienniki.bydgoszcz.uw.gov.pl/WDU_C/2019/2127/akt.pdf#page=2)
+potwierdza lisa, sosnę i sadzonkę tytoniową ponad falą. W Kowali i
+Nowej Wsi Wielkiej są szable, nie miecze, a Stryszawa ma zakrzywione
+noże, więc nie przypisano im motywu miecza na podstawie podobieństwa.
+Uzupełniono także datowaną informację o postępowaniu nr 460 dotyczącym
+projektu herbu gminy Gzy ([BIP](https://uggzy.bip.org.pl/przetargi/index/id/4/type/2));
+nie stanowi ona dowodu uchwalenia wzoru.
