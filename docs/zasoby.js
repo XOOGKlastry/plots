@@ -307,25 +307,58 @@
       <p class="zas-big"><b>${ni(v.pvout)}</b> kWh z 1 kWp rocznie</p>${badge("pvout", "Więcej")}
       <div class="zas-chips"><span><b>ok. ${nf(v.pvout * 10 / 1000)} MWh</b> rocznie z instalacji 10 kWp</span><span><b>ok. ${ni(v.pvout)} MWh</b> rocznie z farmy 1 MW</span>${v.opta != null ? `<span><b>${Math.round(v.opta)}°</b> optymalne nachylenie paneli</span>` : ""}${v.ghi != null ? `<span><b>${ni(v.ghi)} kWh/m²</b> nasłonecznienie</span>` : ""}${v.temp != null ? `<span><b>${nf(v.temp)} °C</b> średnia temperatura</span>` : ""}</div></div>` : "";
     box.innerHTML = wind + sun + `<p class="source-note muted">Źródła: ${esc(m.zrodla.gwa)}; ${esc(m.zrodla.gsa)}. Wartości modelowe, średnie wieloletnie. Nie zastępują pomiarów wietrzności ani symulacji uzysku konkretnej instalacji.</p>`;
-    if (airBox) { airBox.innerHTML = airHtml(m, L, v); window.GiosNear?.(place, airBox); }
+    if (airBox && airBox.isConnected) {
+      // A new child per selection prevents late station responses entering another place.
+      airBox.innerHTML = airHtml(m, L, v);
+      const station = airBox.querySelector("[data-aq-station]");
+      if (station && window.GiosNear) window.GiosNear(place, station);
+    }
+  }
+  // The 36th highest day cannot assess the 2030 limit (18 exceedance days).
+  function airNorms(Lx) {
+    return (Lx.norms || []).filter(([n, t]) => Number.isFinite(n) && n > 0 && !(Lx.id === "pm10_36" && /2030/.test(t)));
   }
   function airStatus(Lx, val) {
-    const N = Lx.norms || [], cur = N.find(([, t]) => /obecna norma|^poziom docelowy$/.test(t)), eu = N.find(([, t]) => /2030/.test(t)), who = N.find(([, t]) => /WHO/.test(t));
-    if (cur && val > cur[0]) return ["bad", "przekroczenie normy"];
-    if (eu && val > eu[0]) return ["warn", "powyżej normy od 2030 r."];
-    if (who && val > who[0]) return ["mid", "w normie, powyżej zalecenia WHO"];
-    return ["ok", "w normie"];
+    const N = airNorms(Lx), cur = N.find(([, t]) => /obecna norma|^poziom docelowy$/.test(t)), eu = N.find(([, t]) => /2030/.test(t)), who = N.find(([, t]) => /WHO/.test(t));
+    if (cur && val > cur[0]) return ["bad", "Powyżej poziomu z 2025 r."];
+    if (eu && val > eu[0]) return ["warn", "Powyżej progu UE 2030"];
+    if (who && val > who[0]) return ["mid", "Powyżej zalecenia WHO"];
+    return cur ? ["ok", "Nie przekracza progu z 2025 r."] : ["none", "Brak porównywalnego progu"];
   }
+  const AQ_LABEL = {
+    pm25: ["PM2,5", "Pył drobny · średnia roczna"],
+    pm10: ["PM10", "Pył zawieszony · średnia roczna"],
+    pm10_36: ["PM10 · 36. doba", "36. najwyższa wartość dobowa"],
+    bap: ["Benzo(a)piren", "Średnia roczna"],
+    no2: ["NO₂", "Dwutlenek azotu · średnia roczna"],
+    o3_dni: ["Ozon", "Dni > 120 µg/m³ · średnia z 3 lat"],
+    arsen: ["Arsen", "Średnia roczna"]
+  };
   function airHtml(m, L, v) {
-    const rows = ["pm25", "pm10", "pm10_36", "bap", "no2", "o3_dni", "arsen"].filter(k => L[k] && v[k] != null);
-    if (!rows.length) return `<p class="muted small">Brak danych GIOŚ dla tego miejsca.</p>`;
-    const worst = rows.map(k => airStatus(L[k], v[k])[0]);
-    const head = worst.includes("bad") ? ["bad", "Przekroczona norma co najmniej jednego zanieczyszczenia"] : worst.includes("warn") ? ["warn", "W normie, ale nie spełni norm UE od 2030 r."] : ["ok", "Wszystkie normy dotrzymane"];
-    return `<div class="zas-block"><div class="zas-head"><span class="zas-ic" style="--c:${head[0] === "bad" ? "#e5513d" : head[0] === "warn" ? "#f59e3e" : "#34a383"}">${svg("cloud")}</span><div><b>${esc(head[1])}</b><small>modelowane stężenia, ocena GIOŚ 2025</small></div><button type="button" class="zas-map" data-zas-show="air">${svg("map-trifold")}Mapa</button></div>
-      <div class="aq-list">${rows.map(k => { const Lx = L[k], val = v[k], [cls, txt] = airStatus(Lx, val), maxN = Math.max(...Lx.norms.map(n => n[0])) * 1.3, scale = Math.max(maxN, val * 1.05);
-        return `<div class="aq-row"><div class="aq-top"><span>${esc(Lx.name)}</span><b>${fmtV(Lx, val)}</b></div><div class="aq-bar"><s class="aq-${cls}" style="width:${Math.min(100, val / scale * 100).toFixed(1)}%"></s>${Lx.norms.map(([n, t]) => `<em style="left:${(n / scale * 100).toFixed(1)}%" title="${esc(t)}"></em>`).join("")}</div><small><b class="aq-${cls}-t">${esc(txt)}</b> · ${Lx.norms.map(([n, t]) => `${nf(n, n % 1 ? 1 : 0)} ${esc(t)}`).join(", ")}</small></div>`; }).join("")}</div>
-      ${v.pm25 != null ? `<span class="zas-badge">PM2,5: wyżej niż na ${share(L.pm25, v.pm25)}% powierzchni Polski</span>` : ""}</div>
-      <p class="source-note muted">Źródło: ${esc(m.zrodla.gios)}. Normy: obecne poziomy dopuszczalne i docelowe, dyrektywa UE 2024/2881 (od 2030 r.), zalecenia WHO 2021. Model pokazuje tło, nie zastępuje pomiarów przy konkretnej ulicy.</p>`;
+    const rows = Object.keys(AQ_LABEL).filter(k => L[k] && Number.isFinite(v[k]) && v[k] >= 0);
+    if (!rows.length) return `<p class="muted small">Brak danych modelowych GIOŚ dla tego miejsca.</p>`;
+    const states = rows.map(k => airStatus(L[k], v[k])[0]);
+    const bad = states.filter(x => x === "bad").length, warn = states.filter(x => x === "warn").length;
+    const known = states.filter(x => x !== "none").length;
+    const head = bad ? ["bad", `${bad} z ${known} wskaźników powyżej progu z 2025 r.`] :
+      warn ? ["warn", `Niektóre wartości powyżej progów UE 2030`] :
+      states.includes("mid") ? ["mid", "Niektóre wartości powyżej zaleceń WHO"] :
+      known ? ["ok", "Dostępne wartości nie przekraczają progów z 2025 r."] : ["none", "Brak porównywalnych progów"];
+    const pmRank = v.pm25 != null && L.pm25?.pct?.length ? share(L.pm25, v.pm25) : null;
+    const method = `<details class="aq-method"><summary>Źródła i sposób interpretacji</summary><p>${esc(m.zrodla.gios)}. Model pokazuje tło w siatce około 1,5 km, a nie pomiar przy danej ulicy. Porównanie dotyczy tylko dostępnych wskaźników, nie jest oceną całej strefy ani bieżącym indeksem.</p><p>Progi dla oceny 2025 r., <a href="https://eur-lex.europa.eu/eli/dir/2024/2881/oj" target="_blank" rel="noopener noreferrer">dyrektywa UE 2024/2881</a> (2030) i zalecenia WHO 2021. Do oceny dobowego PM10 w 2030 r. potrzebna jest 19. najwyższa wartość dobowa, której nie ma w tym zbiorze.</p></details>`;
+    return `<div class="zas-block aq-model"><div class="aq-card-head"><span class="zas-ic" style="--c:#306078">${svg("cloud")}</span><div><b>Model w tym miejscu</b><small>Ocena GIOŚ · 2025</small></div><button type="button" class="zas-map" data-zas-show="air">${svg("map-trifold")}Mapa</button></div>
+      <div class="aq-summary aq-tone-${head[0]}"><span class="aq-kicker">Porównanie z progami</span><strong>${esc(head[1])}</strong><small>${rows.length} dostępnych z ${Object.keys(AQ_LABEL).length} wskaźników</small></div>
+      ${pmRank != null ? `<div class="aq-rank"><span>PM2,5 na tle Polski</span><strong>${pmRank}%</strong><small>Wartość wyższa lub równa modelowanym wartościom na ok. ${pmRank}% powierzchni Polski.</small></div>` : ""}
+      <div class="aq-list">${rows.map(k => {
+        const Lx = L[k], val = v[k], [cls, txt] = airStatus(Lx, val), norms = airNorms(Lx);
+        const scale = Math.max(1, ...norms.map(n => n[0] * 1.3), val * 1.05);
+        return `<div class="aq-row"><div class="aq-top"><div><strong>${esc(AQ_LABEL[k][0])}</strong><small>${esc(AQ_LABEL[k][1])}</small></div><b>${fmtV(Lx, val)}</b></div>
+          <div class="aq-bar" aria-hidden="true"><s class="aq-${cls}" style="width:${Math.min(100, val / scale * 100).toFixed(1)}%"></s>${norms.map(([n, t]) => `<em style="left:${(n / scale * 100).toFixed(1)}%" title="${esc(t)}"></em>`).join("")}</div>
+          <span class="aq-state aq-${cls}-t">${esc(txt)}</span>
+          <div class="aq-thresholds">${norms.map(([n, t]) => `<span>${esc(/WHO/.test(t) ? "WHO" : /2030/.test(t) ? "UE 2030" : "2025")}: <b>${nf(n, n % 1 ? 1 : 0)}</b></span>`).join("")}</div>
+          ${k === "pm10_36" ? '<small class="aq-note">Brak porównania dobowego z normą UE 2030 (inny wskaźnik).</small>' : ""}
+          </div>`; }).join("")}</div></div>
+      <div data-aq-station><p class="muted small">Wczytuję dane stacji GIOŚ…</p></div>${method}`;
   }
   document.getElementById("card")?.addEventListener("click", e => {
     const b = e.target.closest("[data-zas-show]"); if (!b) return;

@@ -293,7 +293,7 @@
   }
 
   /* ---------- GIOŚ stations ---------- */
-  const NORM = { pm25: [10, 20], pm10: [20, 40], pm10_36: [45, 50], no2: [20, 40], bap: [1, 1], arsen: [6, 6], o3_dni: [18, 25], so2: [20, 20] };
+  const NORM = { pm25: [10, 20], pm10: [20, 40], pm10_36: [50, 50], no2: [20, 40], bap: [1, 1], arsen: [6, 6], o3_dni: [18, 25], so2: [20, 20] };
   const PNAME = { pm25: "PM2,5", pm10: "PM10", pm10_36: "PM10, 36. doba", no2: "NO₂", bap: "benzo(a)piren", arsen: "arsen", o3_dni: "ozon, dni > 120", so2: "SO₂" };
   const PUNIT = { pm25: "µg/m³", pm10: "µg/m³", pm10_36: "µg/m³", no2: "µg/m³", bap: "ng/m³", arsen: "ng/m³", o3_dni: "dni", so2: "µg/m³" };
   const status = pom => { let s = Object.keys(pom).length ? 1 : 0; for (const [k, v] of Object.entries(pom)) { const n = NORM[k]; if (!n) continue; if (v > n[1]) s = Math.max(s, 3); else if (v > n[0]) s = Math.max(s, 2); } return s; };
@@ -1395,16 +1395,22 @@
 
   /* Nearest GIOŚ station in the air quality section of the place card. */
   window.GiosNear = async function (place, box) {
-    let d; try { d = await window.ExtraLayers.data("gios"); } catch (e) { return; }
+    let d; try { d = await window.ExtraLayers.data("gios"); } catch (e) {
+      if (box.isConnected) box.textContent = "Nie udało się wczytać stacji GIOŚ.";
+      return;
+    }
     if (!box.isConnected) return;
     const here = { lon: +place.lon, lat: +place.lat };
-    const best = d.stacje.map(s => [dist(here, s), s]).filter(x => Object.keys(x[1].pom).length).sort((a, b) => a[0] - b[0])[0];
-    if (!best) return;
-    const [m, s] = best, keys = Object.keys(PNAME).filter(k => s.pom[k] != null && s.mod[k] != null).slice(0, 4);
+    const best = d.stacje.map(s => [dist(here, s), s]).filter(x => Object.keys(PNAME).some(k => Number.isFinite(x[1].pom?.[k]))).sort((a, b) => a[0] - b[0])[0];
+    if (!best) { box.textContent = "Brak stacji z danymi za wybrany rok."; return; }
+    const [m, s] = best, keys = Object.keys(PNAME).filter(k => Number.isFinite(s.pom[k]));
     const dg = k => PUNIT[k] === "ng/m³" ? 2 : PUNIT[k] === "dni" ? 0 : 1;
-    box.insertAdjacentHTML("beforeend", `<div class="zas-block gs-near"><div class="zas-head"><span class="zas-ic" style="--c:#34a383">${svg("broadcast")}</span><div><b>Najbliższa stacja pomiarowa</b><small>${esc(s.n)} · ${fmtD(m)} stąd</small></div><button type="button" class="zas-map" data-gios-show="${s.id}">${svg("map-trifold")}Mapa</button></div>
-      ${keys.length ? `<div class="zas-chips">${keys.map(k => `<span>${esc(PNAME[k])}: <b>${fmt(s.pom[k], dg(k))}</b> pomiar, ${fmt(s.mod[k], dg(k))} model</span>`).join("")}</div>` : ""}
-      <p class="muted small">Średnie roczne ${d.rok} r. ${s.typ ? `Stacja ${esc(s.typ)}${s.obszar ? ", obszar " + esc(s.obszar) : ""}.` : ""} Model GIOŚ jest dopasowany do pomiarów, więc przy stacji obie wartości są zbliżone, a dalej od niej rośnie niepewność. ${link(`https://powietrze.gios.gov.pl/pjp/current/station_details/info/${s.id}`, "Bieżące pomiary")}</p></div>`);
+    const short = { pm10_36: "PM10 · 36. doba", o3_dni: "Ozon · dni > 120" };
+    box.innerHTML = `<div class="zas-block aq-station"><div class="aq-card-head"><span class="zas-ic" style="--c:#318478">${svg("broadcast")}</span><div><b>Najbliższa stacja z danymi</b><small>GIOŚ · ${esc(d.rok)}</small></div><button type="button" class="zas-map" data-gios-show="${Number(s.id)}">${svg("map-trifold")}Mapa</button></div>
+      <div class="aq-station-place"><strong>${esc(s.n)}</strong><span>${fmtD(m)} w linii prostej</span><small>${esc([s.typ ? "Stacja " + s.typ : "", s.obszar ? "obszar " + s.obszar : ""].filter(Boolean).join(" · "))}</small></div>
+      <table class="aq-station-table"><caption>Wartości dla lokalizacji stacji · ${esc(d.rok)}</caption><thead><tr><th scope="col">Wskaźnik</th><th scope="col">Pomiar</th><th scope="col">Model</th></tr></thead><tbody>${keys.map(k => `<tr><th scope="row">${esc(short[k] || PNAME[k])}<small>${esc(PUNIT[k])}</small></th><td><strong>${fmt(s.pom[k], dg(k))}</strong></td><td>${Number.isFinite(s.mod?.[k]) ? fmt(s.mod[k], dg(k)) : "–"}</td></tr>`).join("")}</tbody></table>
+      <p class="aq-station-note">Model i pomiar porównano w miejscu stacji, nie w wybranym punkcie. Dane roczne nie opisują powietrza w tej chwili.</p>
+      <a class="aq-live-link" href="https://powietrze.gios.gov.pl/pjp/current/station_details/info/${Number(s.id)}" target="_blank" rel="noopener noreferrer">Bieżące pomiary na stronie GIOŚ ${svg("arrow-up-right")}</a></div>`;
   };
   document.getElementById("card")?.addEventListener("click", e => {
     const b = e.target.closest("[data-gios-show]"); if (!b) return;
