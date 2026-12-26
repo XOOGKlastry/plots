@@ -1,11 +1,11 @@
 /* Mapa herbów: pełnoekranowy widok witraża z herbów gmin. Otwiera go przycisk w legendzie pierwszej warstwy grupy 4FUN.
-   Dotknięcie gminy pokazuje jej herb, przyciski wybierają główną barwę, a „Wylosuj” leci do przypadkowej gminy. Adres: ?herby=1.
-   Dane: data/herby/herby.pmtiles (warstwa „Herby gmin jak witraż”), data/herby/barwy.json (gminy według głównej barwy herbu). */
+   Dotknięcie gminy pokazuje jej herb, przyciski wybierają główną barwę lub udokumentowane motywy, a „Wylosuj” leci do przypadkowej gminy. Adres: ?herby=1.
+   Dane: data/herby/herby.pmtiles (warstwa „Herby gmin jak witraż”), data/herby/barwy.json (gminy według głównej barwy herbu), data/herby/motywy.json (udokumentowane motywy). */
 window.HerbyMapa = (() => {
   "use strict";
   const app = window.PLOTS, map = app?.map; if (!map) return null;
   const esc = app.esc, ic = n => window.Icons?.svg(n) || "", PL = [[14.05, 48.98], [24.2, 54.9]], $ = q => box.querySelector(q);
-  const BARWY = [["", "Wszystkie", "conic-gradient(#d3343f,#e9b92f,#2f9258,#2f74bd,#d3343f)"], ["c", "Czerwone", "#d3343f"], ["n", "Niebieskie", "#2f74bd"], ["z", "Zielone", "#2f9258"], ["y", "Żółte", "#e9b92f"]];
+  const BARWY = [["", "Wszystkie", "conic-gradient(#d3343f,#e9b92f,#2f9258,#2f74bd,#d3343f)"], ["c", "Czerwone", "#d3343f"], ["n", "Niebieskie", "#2f74bd"], ["z", "Zielone", "#2f9258"], ["y", "Żółte", "#e9b92f"], ["f", "Fioletowe", "#835996"], ["inne", "Inne", "#a9adae"]];
   const css = `
 body.herby-on :is(#panel,.side-mods,#layerPanel,#layersFab,.fabs,#collapse,#search,.mode-switch,.maplibregl-ctrl-top-right,.urz-pin,.urz-panel,.ext-chip,.bm-toggle,.distance-fab,.maplibregl-marker,.maplibregl-popup,.plots-podklad-znak){display:none!important}
 .hm[hidden]{display:none}
@@ -13,10 +13,29 @@ body.herby-on :is(#panel,.side-mods,#layerPanel,#layersFab,.fabs,#collapse,#sear
 .hm button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .hm-g{display:flex;align-items:flex-start;gap:10px}.hm-g>div{flex:1;min-width:0}.hm h2{margin:0;font-size:25px;line-height:1.12;letter-spacing:-.02em}.hm-g p{margin:4px 0 0;color:#565b66;font-size:14.5px}
 .hm-x{flex:none;width:44px;height:44px;margin:-6px -6px 0 0;border:0;border-radius:50%;background:#EFEEE6;display:grid;place-items:center}.hm-x svg{width:18px;height:18px;fill:currentColor}
-.hm-b{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:14px}
+.hm-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#edf0ef;border-radius:12px;margin-top:13px}
+.hm-tabs button{min-height:43px;border:0;border-radius:9px;background:transparent;font-weight:700;font-size:14px;color:#4f6269}
+.hm-tabs button[aria-pressed=true]{background:#fff;color:#254b5d;box-shadow:0 1px 4px #182f3920}
+.hm-mode[hidden],.hm-list[hidden],.hm-retry[hidden],.hm-mlegend[hidden]{display:none!important}
+.hm-b{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:10px}
 .hm-b button{grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 6px;border:1.5px solid #dcdfe5;border-radius:13px;background:#fff;font-size:14px;font-weight:600;white-space:nowrap}
-.hm-b button:nth-child(n+4){grid-column:span 3}.hm-b i{flex:none;width:15px;height:15px;border-radius:5px;background:var(--b)}
+.hm-b button:first-child{grid-column:span 2}.hm-b i{flex:none;width:15px;height:15px;border-radius:5px;background:var(--b)}
 .hm-b button[aria-pressed=true]{border-color:#306078;background:#E3EDF1;color:#254B5D}
+.hm-m{margin-top:12px}.hm-m label{display:block;color:#55616a;font-size:12px;font-weight:700;margin-bottom:4px}
+.hm-m select{width:100%;min-height:45px;padding:8px 11px;border:1px solid #c7d4da;background:#fff;border-radius:12px;font:inherit;font-weight:650;font-size:15px;color:#264657}
+.hm-quick{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:7px}
+.hm-quick button{min-height:40px;padding:5px;border:1px solid #d5dfe4;border-radius:10px;background:#fafcfc;font-size:13px;font-weight:650}
+.hm-quick button[aria-pressed=true]{border-color:#306078;background:#e3edf1;color:#254b5d}
+.hm-meta{margin:8px 0 0;font-size:12px;color:#52636d;line-height:1.35}.hm-meta strong{color:#254b5d}
+.hm-mlegend{display:grid;gap:3px;margin:8px 0 0;font-size:12px;color:#525d66}
+.hm-mlegend span{display:flex;align-items:center;gap:7px}.hm-mlegend i{width:12px;height:12px;flex:none;border-radius:3px;border:1px solid #919c9d;background:var(--lg)}
+.hm-list{margin-top:8px}.hm-list summary{cursor:pointer;color:#28576c;font-weight:650;font-size:13px;padding:5px 0}.hm-listitems{display:flex;flex-direction:column;max-height:150px;overflow:auto;gap:3px}
+.hm-listitems button{background:#f1f5f6;border:0;border-radius:8px;text-align:left;padding:7px 10px;min-height:39px;font-size:13px}
+.hm-listitems button:hover,.hm-listitems button:focus-visible{background:#dcebf0}
+.hm-retry{min-height:44px;background:#f0f3f5;border:1px solid #cad7df;border-radius:10px;width:100%;font-weight:650;margin-top:8px}
+.hm-tags{grid-column:1/3;display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
+.hm-tag{background:#e8f0f3;color:#254b5d;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:700}
+.hm-ev{grid-column:1/3;font-size:12px;color:#54636b;line-height:1.35}.hm-ev a{color:#28576c;font-weight:650}
 .hm-a{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
 .hm-a button,.hm-k button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;border-radius:13px;background:#EFEEE6;font-weight:650;font-size:15px}
 .hm-a button svg,.hm-k button svg{width:19px;height:19px;fill:currentColor}.hm-a .hm-los,.hm-k .hm-ot{background:#306078;color:#fff}.hm-a .hm-los:hover,.hm-k .hm-ot:hover{background:#254B5D}
@@ -27,12 +46,12 @@ body.herby-on :is(#panel,.side-mods,#layerPanel,#layersFab,.fabs,#collapse,#sear
 @media(max-width:767px){.hm{left:8px;right:8px;top:auto;bottom:calc(70px + env(safe-area-inset-bottom,0px));width:auto;max-height:56dvh;padding:14px}.hm h2{font-size:21px}.hm-g p{font-size:13.5px}.hm-b{margin-top:10px;gap:6px}.hm-b button{min-height:42px;font-size:13.5px}
  .hm-k{margin-top:10px;padding-top:10px;grid-template-columns:76px 1fr}.hm-k .hm-h{height:84px}.hm-k .municipality-crest,.hm-k .municipality-crest a{width:76px;height:84px}.hm-k .municipality-crest img{max-width:76px;max-height:84px}.hm-k h3{font-size:19px}
  body.herby-on :is(.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left){bottom:calc(var(--hm,300px) + 72px)}
- .hm[data-karta="1"] :is(.hm-g p,.hm-b,small){display:none}.hm small{margin-top:8px;font-size:11px}}
+ .hm[data-karta="1"] :is(.hm-g p,.hm-tabs,.hm-mode,small){display:none}.hm small{margin-top:8px;font-size:11px}}
 @media(max-height:480px){.hm{top:8px;bottom:8px;right:auto;width:330px;max-height:none}}
 .hm h2:focus{outline:none}
 html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@keyframes hm{from{opacity:0;transform:translateY(14px)}}`;
   const WOJ = { "02": "dolnośląskie", "04": "kujawsko-pomorskie", "06": "lubelskie", "08": "lubuskie", 10: "łódzkie", 12: "małopolskie", 14: "mazowieckie", 16: "opolskie", 18: "podkarpackie", 20: "podlaskie", 22: "pomorskie", 24: "śląskie", 26: "świętokrzyskie", 28: "warmińsko-mazurskie", 30: "wielkopolskie", 32: "zachodniopomorskie" };
-  let box = null, okno = null, on = false, kto = null, barwa = "", bylo = null, F = null, KLUCZE = null, grupy = {}, GM = null;
+  let box = null, okno = null, on = false, kto = null, barwa = "", motyw = "", tryb = "barwy", bylo = null, F = null, KLUCZE = null, grupy = {}, GM = null, M = null, MP = null, DP = null;
   const st = document.createElement("style"); st.textContent = css; document.head.append(st);
 
   /* ---------- widok ---------- */
@@ -40,10 +59,32 @@ html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@
   const margines = () => mobil() ? { top: 14, left: 8, right: 8, bottom: Math.min(innerHeight * .6, (box?.offsetHeight || 260) + 78) } : { top: 24, right: 24, bottom: 24, left: Math.min(412, innerWidth * .45) };
   const wys = () => document.body.style.setProperty("--hm", (box?.offsetHeight || 300) + "px");
   const cala = t => map.fitBounds(PL, { padding: margines(), duration: t });
-  async function dane() {
-    if (!KLUCZE) { grupy = await fetch("data/herby/barwy.json").then(r => { if (!r.ok) throw Error(r.status); return r.json(); }); KLUCZE = new Map(); for (const b in grupy) for (const k of grupy[b]) KLUCZE.set(k, b); }
-    if (!GM) GM = new Map((await window.PLOTS_GMINY.all()).map(g => [g.k, g]));
-    if (!F) F = (await window.MunicipalityContext.ready()).map(f => ({ type: "Feature", properties: { k: f.id, b: KLUCZE.get(f.id) || "" }, bbox: f.bbox, geometry: { type: "MultiPolygon", coordinates: f.polygons } }));
+  function dane() {
+    if(!DP)DP=(async()=>{
+      if (!KLUCZE) { grupy = await fetch("data/herby/barwy.json").then(r => { if (!r.ok) throw Error(r.status); return r.json(); }); KLUCZE = new Map(); for (const b in grupy) for (const k of grupy[b]) KLUCZE.set(k, b); }
+      if (!GM) GM = new Map((await window.PLOTS_GMINY.all()).map(g => [g.k, g]));
+      if (!F) F = (await window.MunicipalityContext.ready()).map(f => ({ type: "Feature", properties: { k: f.id, b: KLUCZE.get(f.id) || "" }, bbox: f.bbox, geometry: { type: "MultiPolygon", coordinates: f.polygons } }));
+    })().catch(e=>{DP=null;throw e;});
+    return DP;
+  }
+  function loadMotifs() {
+    if(M)return Promise.resolve(M);
+    if(!MP)MP=fetch("data/herby/motywy.json?v=1").then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
+      .then(d=>M=window.HerbyModel.index(d,[...KLUCZE.keys()])).catch(e=>{MP=null;throw e;});
+    return MP;
+  }
+  async function motywyDane() {
+    if(!box)return;
+    const retry=$(".hm-retry");
+    retry.hidden=true;
+    $(".hm-meta").textContent="Wczytuję indeks motywów…";
+    try {
+      await dane();
+      await loadMotifs();
+      if(on){ aktualizujMotywy(); if(kto)karta(kto); warstwy(); wys(); }
+    } catch {
+      if(on){$(".hm-meta").textContent="Nie udało się wczytać motywów. Barwy nadal działają.";retry.hidden=false;wys();}
+    }
   }
   function warstwy() {
     if (!on || !F || !map.getLayer("x-herby")) return;
@@ -51,24 +92,74 @@ html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@
     if (!map.getLayer("hm-t")) { map.addLayer({ id: "hm-t", type: "background", paint: { "background-color": "#FBFAF5", "background-opacity": ["interpolate", ["linear"], ["zoom"], 11, 1, 13, 0] } }); map.moveLayer("x-herby"); if (map.getLayer("x-herby-cz")) map.moveLayer("x-herby-cz"); }
     if (!map.getSource("hm-g")) map.addSource("hm-g", { type: "geojson", data: { type: "FeatureCollection", features: F } });
     if (!map.getLayer("hm-f")) map.addLayer({ id: "hm-f", type: "fill", source: "hm-g", paint: { "fill-color": "#FBFAF5", "fill-opacity": .86, "fill-antialias": false } });
+    if (!map.getLayer("hm-u")) map.addLayer({ id: "hm-u", type: "fill", source: "hm-g", paint: { "fill-color": "#bdcbd3", "fill-opacity": .88, "fill-antialias": false }, filter: ["==", ["get", "k"], "-"] });
     if (!map.getLayer("hm-l0")) map.addLayer({ id: "hm-l0", type: "line", source: "hm-g", layout: { "line-join": "round" }, paint: { "line-color": "#fff", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 4, 9, 8] } });
     if (!map.getLayer("hm-l")) map.addLayer({ id: "hm-l", type: "line", source: "hm-g", layout: { "line-join": "round" }, paint: { "line-color": "#1b1e24", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1.8, 9, 3.6] } });
-    map.setFilter("hm-f", barwa ? ["!=", ["get", "b"], barwa] : ["==", ["get", "k"], "-"]);
-    for (const l of ["hm-l0", "hm-l"]) map.setFilter(l, ["==", ["get", "k"], kto || "-"]);
+    const none=["==",["get","k"],"-"], filters=tryb==="motywy"&&M?M.filters(motyw):null;
+    const ustaw=(l,f)=>{if(JSON.stringify(map.getFilter(l))!==JSON.stringify(f))map.setFilter(l,f);};
+    ustaw("hm-f", filters?filters.fade:tryb==="barwy"&&barwa?["!=", ["get", "b"], barwa]:none);
+    ustaw("hm-u", filters?filters.unknown:none);
+    for (const l of ["hm-l0", "hm-l"]) ustaw(l, ["==", ["get", "k"], kto || "-"]);
   }
-  const sprzataj = () => { for (const l of ["hm-t", "hm-f", "hm-l0", "hm-l"]) if (map.getLayer(l)) map.removeLayer(l); if (map.getSource("hm-g")) map.removeSource("hm-g"); };
+  const sprzataj = () => { for (const l of ["hm-t", "hm-f", "hm-u", "hm-l0", "hm-l"]) if (map.getLayer(l)) map.removeLayer(l); if (map.getSource("hm-g")) map.removeSource("hm-g"); };
   /* po wyjściu warstwa włączona w Warstwach wraca pod napisy podkładu */
   const oddaj = () => { const s = map.getStyle()?.layers.find(l => l.type === "symbol" && l.id !== "x-herby-cz")?.id; for (const l of ["x-herby", "x-herby-cz"]) if (s && map.getLayer(l)) map.moveLayer(l, s); };
   const gmina = k => GM?.get(k) || null;
   function karta(k) {
     kto = k; box.dataset.karta = k ? "1" : ""; const e = $(".hm-k"), g = k && gmina(k); e.hidden = !g; warstwy(); wys(); if (!g) return;
-    e.innerHTML = `<div class="hm-h">${window.MunicipalityCrests?.render({ k, n: g.n }) || ""}</div><h3>${esc(g.n)}</h3><p>${esc([g.typ, WOJ[k.slice(0, 2)]].filter(Boolean).join(", "))}${KLUCZE?.get(k) === "brak" ? ". Nie mamy herbu tej gminy." : ""}</p><button type="button" class="hm-ot">${ic("buildings")}Otwórz gminę</button>`; wys();
+    const r=M?.entries.get(k), tags=r?.motifs||[], href=window.HerbyModel?.source(r), src=href?` <a href="${esc(href)}" target="_blank" rel="noopener noreferrer">Źródło ↗</a>`:"";
+    let inf="";
+    if(r){
+      if(r.status==="official")inf="Opis urzędowy";
+      else if(r.status==="tagged")inf="Wskazania automatyczne z Commons";
+      else if(r.status==="visual")inf=r.visualMotifs?.length===tags.length?"Oględziny wizerunku z Atlasu":"Oględziny wizerunku i metadane Commons";
+      else if(r.status==="no-image")inf="Nie mamy wizerunku herbu";
+      else if(r.status==="local-or-unverified")inf="Znak lokalny lub niezweryfikowany; brak klasyfikacji";
+      else inf=r.visualReviewed?"Wizerunek obejrzany, bez przypisanego motywu. Nie oznacza to braku symbolu.":"Nie oznaczono motywów. Nie oznacza to braku symbolu.";
+      inf=`<div class="hm-tags">${tags.map(t=>`<span class="hm-tag">${esc(M.labels.get(t))}</span>`).join("")}</div><div class="hm-ev">${esc(inf)}${src}</div>`;
+    }
+    e.innerHTML = `<div class="hm-h">${window.MunicipalityCrests?.render({ k, n: g.n }) || ""}</div><h3>${esc(g.n)}</h3><p>${esc([g.typ, WOJ[k.slice(0, 2)]].filter(Boolean).join(", "))}${KLUCZE?.get(k) === "brak" ? ". Nie mamy herbu tej gminy." : ""}</p>${inf}<button type="button" class="hm-ot">${ic("buildings")}Otwórz gminę</button><button type="button" class="hm-wroc">${ic("funnel")}Wróć do filtrów</button>`; wys();
   }
   function wybierz(b) { barwa = b; box.querySelectorAll(".hm-b button").forEach(x => x.setAttribute("aria-pressed", x.dataset.b === b)); warstwy(); }
+  function ustawTryb(v) {
+    tryb=v; box.querySelectorAll(".hm-tabs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.tryb===v));
+    $(".hm-barwy").hidden=v!=="barwy"; $(".hm-m").hidden=v!=="motywy";
+    if(v==="motywy"){ if(M)aktualizujMotywy(); else motywyDane(); }
+    warstwy();wys();
+  }
+  function wybierzMotyw(v) {
+    if(!M)return;
+    motyw=M.labels.has(v)||v==="known"||v==="unknown"?v:"";
+    aktualizujMotywy();warstwy();wys();
+  }
+  function aktualizujMotywy() {
+    if(!M)return;
+    const select=$(".hm-select"), num=n=>n.toLocaleString("pl-PL"), n=M.match(motyw).length;
+    const opts=[["","Wszystkie",M.total],...Array.from(M.labels,([k,v])=>[k,v,M.byMotif.get(k).length]),["known","Z oznaczonym motywem",M.known.length],["unknown","Bez oznaczonego motywu",M.unknown.length]];
+    select.innerHTML=opts.map(([k,v,c])=>`<option value="${esc(k)}">${esc(v)} · ${num(c)}</option>`).join("");select.value=motyw;select.disabled=false;
+    for(const x of box.querySelectorAll(".hm-quick button")){x.disabled=false;x.setAttribute("aria-pressed",String(x.dataset.m===motyw));x.textContent=M.labels.get(x.dataset.m)+" · "+num(M.byMotif.get(x.dataset.m).length);}
+    $(".hm-meta").innerHTML=`<strong>${num(n)} / ${num(M.total)} gmin</strong>${motyw?" w tym widoku":""}. Oznaczone: ${num(M.known.length)} (${num(M.counts.official)} opisów urzędowych, ${num(M.counts.visual)} z oględzin, ${num(M.counts.metadata)} z metadanych). Brak oznaczenia: ${num(M.unknown.length)}, w tym ${num(M.missing.length)} bez herbu. Obejrzano ${num(M.counts.visualReviewed)} obrazów. Indeks: ${esc(M.checked)}; Commons: ${esc(M.metadataChecked)}.`;
+    $(".hm-mlegend").hidden=!motyw;
+    const detail=$(".hm-list");detail.hidden=!motyw;detail.open=false;$(".hm-listitems").replaceChildren();
+    $(".hm-list summary").textContent="Gminy w widoku ("+num(n)+")";
+  }
+  function pokazListe(){
+    if(!M||!motyw)return;
+    const el=$(".hm-listitems"); if(el.childElementCount)return;
+    const frag=document.createDocumentFragment(), sorted=M.match(motyw).map(k=>[k,gmina(k)]).filter(x=>x[1]).sort((a,b)=>a[1].n.localeCompare(b[1].n,"pl")||a[0].localeCompare(b[0]));
+    for(const [k,g] of sorted){const b=document.createElement("button");b.type="button";b.dataset.k=k;b.textContent=g.n+" · "+WOJ[k.slice(0,2)];frag.append(b);}
+    el.append(frag);
+  }
+  function zbliz(k) {
+    const f=F?.find(x=>x.properties.k===k);if(!f)return;
+    karta(k);const [a,b,c,d]=f.bbox;map.fitBounds([[a,b],[c,d]],{padding:margines(),maxZoom:9.6,duration:1600});
+  }
   function losuj() {
-    if (!KLUCZE) return; const L = [...KLUCZE].filter(([k, b]) => k !== kto && b !== "brak" && b !== "inne" && (!barwa || b === barwa)).map(x => x[0]), k = L[Math.floor(Math.random() * L.length)], f = F?.find(x => x.properties.k === k); if (!f) return;
-    karta(k); const [a, b, c, d] = f.bbox;
-    map.fitBounds([[a, b], [c, d]], { padding: margines(), maxZoom: 9.6, duration: 1600 });
+    if (!KLUCZE) return;
+    if(tryb==="motywy"&&!M){app.toast("Poczekaj na wczytanie motywów");return;}
+    const L=tryb==="motywy"&&M?M.match(motyw).filter(k=>k!==kto&&KLUCZE.get(k)!=="brak"):
+      [...KLUCZE].filter(([k,b])=>k!==kto&&b!=="brak"&&(!barwa?b!=="inne":b===barwa)).map(x=>x[0]);
+    if(!L.length){app.toast("Nie ma innych herbów w tym widoku");return;}zbliz(L[Math.floor(Math.random()*L.length)]);
   }
   const klik = e => { const k = window.MunicipalityContext?.local?.(e.lngLat.lng, e.lngLat.lat); karta(k && k !== kto ? k : null); };
   const klaw = e => { if (e.key === "Escape") { e.stopPropagation(); kto ? karta(null) : close(); } };
@@ -81,23 +172,37 @@ html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@
   function zbuduj() {
     box = document.createElement("section"); box.className = "hm"; box.hidden = true; box.setAttribute("aria-label", "Mapa herbów gmin");
     box.innerHTML = `<div class="hm-g"><div><h2>Herby gmin</h2><p>Polska jak witraż. Dotknij gminy, a zobaczysz jej herb.</p></div><button type="button" class="hm-x" aria-label="Zamknij mapę herbów">${ic("x")}</button></div>
-      <div class="hm-b" role="group" aria-label="Główna barwa herbu">${BARWY.map(([b, n, c]) => `<button type="button" data-b="${b}" aria-pressed="${!b}" style="--b:${c}"><i></i>${n}</button>`).join("")}</div>
+      <div class="hm-tabs" role="group" aria-label="Sposób filtrowania herbów"><button type="button" data-tryb="barwy" aria-pressed="true">Barwy</button><button type="button" data-tryb="motywy" aria-pressed="false">Motywy</button></div>
+      <div class="hm-mode hm-barwy"><div class="hm-b" role="group" aria-label="Główna barwa herbu">${BARWY.map(([b, n, c]) => `<button type="button" data-b="${b}" aria-pressed="${!b}" style="--b:${c}"><i></i>${n}</button>`).join("")}</div></div>
+      <div class="hm-mode hm-m" hidden><label for="hm-select">Motyw heraldyczny</label><select class="hm-select" id="hm-select" disabled><option>Wczytuję…</option></select>
+        <div class="hm-quick" role="group" aria-label="Najczęściej szukane motywy">${[["krzyze","Krzyże"],["orly","Orły"],["gryfy","Gryfy"],["korony","Korony"]].map(([k,v])=>`<button type="button" data-m="${k}" aria-pressed="false" disabled>${v}</button>`).join("")}</div>
+        <div class="hm-meta" aria-live="polite"></div><button type="button" class="hm-retry" hidden>Spróbuj ponownie</button>
+        <div class="hm-mlegend" hidden><span><i style="--lg:conic-gradient(#d3343f,#e9b92f,#2f9258,#2f74bd,#d3343f)"></i>Wybrana grupa (pełny kolor)</span><span><i style="--lg:#fbfaf5"></i>Pozostałe oznaczone</span><span><i style="--lg:#bdcbd3"></i>Brak oznaczenia / brak herbu</span></div>
+        <details class="hm-list" hidden><summary>Gminy w widoku</summary><div class="hm-listitems"></div></details><small>To indeks dodatnich wskazań z opisów urzędowych, oględzin wybranych obrazów i metadanych dokładnych plików Commons, nie ręczny przegląd wszystkich obrazów. Jeden herb może mieć kilka motywów. Brak wskazania ≠ brak motywu.</small>
+      </div>
       <div class="hm-k" hidden aria-live="polite"></div>
       <div class="hm-a"><button type="button" class="hm-los">${ic("sparkle")}Wylosuj herb</button><button type="button" class="hm-sh">${ic("share-network")}Udostępnij</button></div>
       <small>Herby: Wikimedia Commons, część ze stron gmin. Źródło otworzysz, dotykając herbu w karcie. Pola w romby to gminy, których herbu nie mamy.</small>`;
     document.body.append(box); okno = window.Okienko?.dodaj(box, $(".hm-x"), { karta: ".hm-k", po: v => { if (v) karta(null); wys(); } });
+    $(".hm-select").addEventListener("change",e=>wybierzMotyw(e.target.value));
+    $(".hm-list").addEventListener("toggle",e=>{if(e.target.open)pokazListe();wys();});
     box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-      if (b.dataset.b !== undefined) wybierz(b.dataset.b); else if (b.matches(".hm-x")) close(); else if (b.matches(".hm-los")) losuj(); else if (b.matches(".hm-sh")) podziel();
+      if (b.dataset.tryb) ustawTryb(b.dataset.tryb);
+      else if (b.dataset.m !== undefined) wybierzMotyw(b.dataset.m);
+      else if (b.dataset.k) zbliz(b.dataset.k);
+      else if (b.matches(".hm-retry")) motywyDane();
+      else if (b.matches(".hm-wroc")) karta(null);
+      else if (b.dataset.b !== undefined) wybierz(b.dataset.b); else if (b.matches(".hm-x")) close(); else if (b.matches(".hm-los")) losuj(); else if (b.matches(".hm-sh")) podziel();
       else if (b.matches(".hm-ot")) { const k = kto; close(false); window.PLOTS_GMINY?.select(k, true).then?.(() => window.PLOTS_GMINY.openDetails()); } });
   }
   async function open() {
     if (on) return; on = true; if (!box) zbuduj();
     const cb = document.getElementById("x-herby"); bylo = { c: map.getCenter(), z: map.getZoom(), w: !!cb?.checked };
-    document.body.classList.add("herby-on"); box.hidden = false; okno?.ustaw(false); kto = null; box.dataset.karta = ""; $(".hm-k").hidden = true; wybierz("");
+    document.body.classList.add("herby-on"); box.hidden = false; okno?.ustaw(false); kto = null; box.dataset.karta = ""; $(".hm-k").hidden = true; motyw=""; ustawTryb("barwy"); wybierz("");
     window.UIHistory?.open("herby", () => close(true)); map.on("click", klik); map.on("styledata", warstwy); addEventListener("keydown", klaw, true);
     if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event("change")); app.store.set("extra.herby", false); } // na czas widoku; po ponownym wejściu na stronę warstwa ma być taka jak przedtem
     wys(); cala(900); $("h2").tabIndex = -1; $("h2").focus({ preventScroll: true });
-    try { await dane(); warstwy(); } catch { app.toast("Nie udało się wczytać barw herbów"); }
+    try { await dane(); warstwy(); loadMotifs().then(()=>{if(on&&kto)karta(kto);}).catch(()=>{}); } catch { app.toast("Nie udało się wczytać barw herbów"); }
   }
   function close(cofnij = true) {
     if (!on) return; on = false; window.UIHistory?.dismiss("herby"); document.body.classList.remove("herby-on"); box.hidden = true;

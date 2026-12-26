@@ -1,0 +1,377 @@
+"""Build the Atlas's evidence-only heraldic motif index (Python 3.11+).
+
+Queries the exact Commons filenames already assigned to TERYT codes, not a town
+name search. API metadata is cached to allow deterministic reclassification;
+failure is explicit, never equivalent to confirmed absence. Do not fetch images.
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import html
+import hashlib
+import json
+import logging
+import re
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+LOG = logging.getLogger("herby_motywy")
+ROOT = Path(__file__).resolve().parents[1]
+API = "https://commons.wikimedia.org/w/api.php"
+BATCH = 26
+WORKERS = 3
+MOTIFS = {
+    "krzyze": ("Krzyże", r"cross(?:es)?|krzyż(?:e|a|u|em|y|ów|ami|ach|om)?"),
+    "orly": ("Orły", r"(?:demi[- ]|double[- ]headed[- ])?eagles?|or(?:zeł|ł(?:a|y|em|om|ami|ów|ach)?|l(?:e|ę|im|ego|emu))"),
+    "gryfy": ("Gryfy", r"griff(?:in|on)s?|gryphons?|gryf(?:a|y|em|ów|ami|ach|om)?"),
+    "korony": ("Korony", r"crowns?|crowned|koron(?:a|y|ę|ą|ie|ami|ach|om|owana|owany|owane|owanym|owanego|owanych|owaną)?"),
+    "lwy": ("Lwy", r"lions?|lionesses?|lew|lwa|lwy|lwem|lwów|lwami|lwom|lwie"),
+    "wieze": ("Wieże i zamki", r"towers?|castles?|fortresses|fortress|wież(?:a|e|y|ę|ą|ami|ach|om)?|zam(?:ek|ku|ki|ków|kiem|kami)"),
+    "drzewa": ("Drzewa", r"trees?|oaks?|pines?|firs?|spruces?|birches|birch|lindens?|willows?|drzew(?:o|a|em|om|ami|ach)?|dąb|dęb(?:u|y|em|ów|ami)|sosn(?:a|y|ę|ą|ie)|lip(?:a|y|ę|ą|ie)"),
+    "gwiazdy": ("Gwiazdy", r"stars?|mullets?|estoiles?|gwiazd(?:a|y|ę|ą|ami|ach|om)?"),
+    "ryby": ("Ryby", r"fish(?:es)?|carps?|pikes?|trouts?|salmons?|ryb(?:a|y|ę|ą|ami|ach|om)?|karp(?:ia|ie|iem|i)?|szczupak(?:a|i|iem)?"),
+    "jelenie": ("Jelenie", r"deer|stags?|harts?|jeleni(?:e|a|em|om|ami|ach)?|jeleń"),
+    "konie": ("Konie", r"horses?|stallions?|koń|koni(?:a|e|em|om|ami|ach)?"),
+    "klucze": ("Klucze", r"keys?|klucz(?:e|a|em|y|ami|ach|om|ów)?"),
+    "klosy": ("Kłosy i zboża", r"ears of (?:wheat|rye|barley|oats)|wheat ears?|wheat|rye|sheaves|sheaf|kłos(?:y|a|em|ów|ami|ach|om)?|snop(?:y|a|em|ów|ami)?"),
+    "kwiaty": ("Kwiaty", r"roses?|flowers?|lilies|lily|fleurs[- ]de[- ]lis|fleur[- ]de[- ]lis|róż(?:a|e|y|ę|ą|ami|ach|om)?|kwiat(?:y|a|em|ów|ami|ach|om)?|lili(?:a|e|i|ę|ą|ami|ach|om)"),
+    "mloty": ("Młoty i koła zębate", r"hammers?|cogwheels?|gear wheels?|cog wheels?|młot(?:y|a|em|ów|ami|ach|om)?|koł(?:o|a|em) zębat(?:e|ych|ym|ego)"),
+    "rogi": ("Rogi myśliwskie", r"hunting horns?|bugle horns?|post horns?|rog(?:i|u|iem|ów|ami)? myśliwsk(?:i|ie|iego|im|ich)|róg myśliwski|trąb(?:a|y|ę|ą) myśliwsk(?:a|iej|ie|ą)"),
+    "statki": ("Statki i łodzie", r"ships?|boats?|sailing ships?|galleys?|stat(?:ek|ku|ki|ków|kiem|kami)|okrę(?:t|tu|ty|tów|tem)|ł(?:ódź|odzie|odzią|odzi)"),
+    "niedzwiedzie": ("Niedźwiedzie", r"bears?|niedźwied(?:ź|zia|zie|ziem|zi|ziami)"),
+    "ksiezyc": ("Półksiężyce", r"crescents?|półksiężyc(?:a|e|em|ów|ami)?"),
+    "slonce": ("Słońca", r"suns?|słońc(?:e|a|u|em|ami)?"),
+    "miecze": ("Miecze", r"swords?|miecz(?:a|e|em|y|ów|ami)?"),
+    "smoki": ("Smoki", r"dragons?|smok(?:a|i|iem|ów|ami)?"),
+    "kozy": ("Kozy i kozły", r"goats?|billy goats?|koz(?:a|y|ę|ą|ie|łem|ła|ły|łów|łami)|kozioł"),
+
+}
+RULES = {k: re.compile(r"(?<![\w-])(?:" + pat + r")(?![\w-])", re.I) for k, (_, pat) in MOTIFS.items()}
+# A coat group or location name is not a charge. There must be a charge-specific
+# category, by heraldic wording, a tincture, or an exact charge noun phrase.
+IGNORE = re.compile(r"^(?:coats? of arms (?:of|from|by|in)|herbs? of|herby (?:gmin|miast|powiat)|flag|file|svg|valid|invalid|unspec|pd |cc-|gfdl|license|self-published|media |poland|polish |wikimedia|symbol|arms of)", re.I)
+HERALDIC = re.compile(r"\bherald(?:ry|ic)\b|\b(?:gules|azure|argent|sable|vert|purpure|tenné|or in heraldry|proper|rampant|passant|displayed|couped|erased|naiant|salient|cabossed|statant|sejant|regardant|issuant|crowned|bottony|pat(?:t|é)ée|potent|moline|fitchy)\b|^coats? of arms with\b|^or [an ]|\bherald(?:ycz\w*|yce|yki)", re.I)
+CHARGE_START = re.compile(r"^(?:(?:double[- ]headed|demi|crowned|latin|greek|maltese|patriarchal|calvary|orthodox|three|two|one|five|four|six|eight|seven)[- ]+)*", re.I)
+# Shield motifs in a qualifying description, NOT generic 'Coat of arms of X',
+# dates or long municipal histories. Do not mine article introductions.
+BLAZON = re.compile(r"\b(?:blazon|blazonowanie|herb przedstawia|herb gminy przedstawia|w (?:polu|tarczy)(?: herbowej)?|na (?:tarczy|polu)(?: herbowej)?|godłem (?:herbu|gminy) jest|coat of arms (?:shows|depicts|features|displays)|shield (?:shows|depicts|features|displays)|(?:azure|gules|argent|sable|vert|purpure),? (?:a|an|two|three|on|per|with)\b)", re.I)
+EXCLUDE_TEXT = re.compile(r"\b(?:historic|historical|former|old coat|greater coat|previous|dawny|dawnego|historyczny|poprzedni|nie zawiera|brak|bez|without|does not|not an?\b)\b", re.I)
+
+def clean(value: str) -> str:
+    """Strip HTML and canonicalize spacing without incorporating markup."""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", value))).strip()
+
+def categories(doc: dict[str, Any]) -> list[str]:
+    return [c["title"].removeprefix("Category:") for c in doc.get("categories", [])]
+
+def request(params: dict[str, str]) -> dict[str, Any]:
+    """Fetch one public API batch, respecting retry delays."""
+    params = {"action": "query", "format": "json", "formatversion": "2", "maxlag": "5", **params}
+    url = API + "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={"User-Agent": "PolskiAtlasHeraldry/1.0 (https://github.com/XOOGKlastry/plots; public heraldry metadata; three concurrent workers)"})
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=40) as f:
+                out = json.load(f)
+            if "error" in out:
+                raise RuntimeError(str(out["error"]))
+            return out
+        except (OSError, ValueError, RuntimeError) as err:
+            if i == 2:
+                raise RuntimeError(f"Commons request failed: {err}") from err
+            time.sleep(2 * (i + 1))
+    raise AssertionError("unreachable")
+
+def fetch_chunk(files: list[str], parent: bool = False) -> dict[str, dict[str, Any]]:
+    """Get exact pages and normalize/resolve redirects, including continuation."""
+    pre = "Category:" if parent else "File:"
+    params = {"titles": "|".join(pre + s for s in files), "prop": "categories|categoryinfo" if parent else "categories|imageinfo",
+              "cllimit": "max", "redirects": "1"}
+    if not parent:
+        params.update(iiprop="extmetadata", iiextmetadatafilter="ImageDescription")
+    pages: dict[str, dict[str, Any]] = {}
+    aliases: dict[str, str] = {}
+    seen = set()
+    for _ in range(20):
+        data = request(params)
+        q = data.get("query", {})
+        for d in q.get("normalized", []) + q.get("redirects", []):
+            aliases[d["from"]] = d["to"]
+        for page in q.get("pages", []):
+            title = page["title"]
+            if title not in pages:
+                pages[title] = page
+            else:
+                pages[title].setdefault("categories", []).extend(page.get("categories", []))
+        cont = data.get("continue")
+        if not cont:
+            break
+        sig = json.dumps(cont, sort_keys=True)
+        if sig in seen:
+            raise RuntimeError("repeated Commons continuation")
+        seen.add(sig)
+        params.update(cont)
+    else:
+        raise RuntimeError("too many Commons continuation pages")
+    out = {}
+    for name in files:
+        title = pre + name
+        title = title.replace("_", " ")
+        for _ in range(8):
+            if title not in aliases:
+                break
+            nxt = aliases[title]
+            if nxt == title:
+                break
+            title = nxt
+        page = pages.get(title)
+        if not page or page.get("missing") or "invalid" in page:
+            out[name] = {"status": "missing"}
+            continue
+        d = {"status": "ok", "title": title, "categories": sorted(set(categories(page)))}
+        if parent:
+            d["categoryinfo"] = page.get("categoryinfo", {})
+        else:
+            d["description"] = clean((page.get("imageinfo") or [{}])[0].get("extmetadata", {}).get("ImageDescription", {}).get("value", "") if isinstance((page.get("imageinfo") or [{}])[0].get("extmetadata", {}), dict) else "")
+        out[name] = d
+    return out
+
+def load_cache(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+def save_cache(path: Path, cache: dict[str, Any]) -> None:
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(cache, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+    temp.replace(path)
+
+def fetch_all(names: list[str], path: Path, parent: bool = False) -> dict[str, Any]:
+    cache = load_cache(path)
+    todo = [n for n in names if n not in cache or cache[n].get("status") == "error"]
+    LOG.info("%s: %d names, %d cached, %d left", "categories" if parent else "files", len(names), len(names) - len(todo), len(todo))
+    chunks = [todo[i:i+BATCH] for i in range(0, len(todo), BATCH)]
+    if not chunks:
+        return cache
+    with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as ex:
+        futures = {ex.submit(fetch_chunk, c, parent): c for c in chunks}
+        for i, future in enumerate(concurrent.futures.as_completed(futures), 1):
+            c = futures[future]
+            try:
+                cache.update(future.result())
+            except RuntimeError as err:
+                LOG.warning("Batch failed: %s (%d names)", err, len(c))
+                cache.update({n: {"status": "error"} for n in c})
+            save_cache(path, cache)
+            if i % 5 == 0 or i == len(chunks):
+                LOG.info("%s %d/%d batches", "categories" if parent else "files", i, len(chunks))
+    return cache
+
+def motif_matches(text: str) -> set[str]:
+    # 'crossed' is not a cross: token boundary ensures it is not matched.
+    text = re.sub(r"\bcrown of thorns\b|\bkoron[aąy] cierniow\w*\b", "", text, flags=re.I)
+    return {k for k, pat in RULES.items() if pat.search(text)}
+
+def category_tags(category: str) -> set[str]:
+    if IGNORE.search(category):
+        return set()
+    # Commons charge categories such as 'Cross bottony or', 'Griffins gules'
+    # and 'Or a lion gules' can lack the word 'heraldry'. Require heraldic
+    # grammar or a charge at the beginning of a short charge-like category.
+    tags = motif_matches(category)
+    if not tags:
+        return set()
+    if HERALDIC.search(category):
+        return tags
+    if re.search(r"\b(?:or|argent|gules|azure|sable|vert|purpure|cendrée)$", category, re.I):
+        return tags
+    return set()
+
+def description_tags(description: str) -> set[str]:
+    # Only explicit short blazon language in the exact file's description.
+    # A town name like Orły/Gryfino is never itself evidence of a motif.
+    if not description or len(description) > 1600 or EXCLUDE_TEXT.search(description):
+        return set()
+    m = BLAZON.search(description)
+    if not m:
+        return set()
+    return motif_matches(description[m.start():])
+
+# Official description verified separately by the Atlas root; these only refer
+# to the current municipal shield, not historical or greater coats of arms.
+OFFICIAL = {
+    "2261011": (["krzyze", "korony"], "https://media.gdansk.pl/komunikaty/670172/wiwat-gdansk"),
+    "3262011": (["gryfy", "korony"], "https://bip.um.szczecin.pl/UMSzczecinBIP/files/C6A5C88F67114416BC23475310C6DE38/Statut%20Miasta%20-%20Za%C5%82%C4%85cznik%20nr%205.pdf#page=1"),
+    "1661011": (["orly", "krzyze"], "https://www.opole.pl/sites/default/files/field_header_image/Serwisy%20miejskie%20logo/Herb%20i%20logo%20Opola/Ksiega%20Znaku%20Herb%20Miasta%20Opola%20Przebojowe.pdf#page=4"),
+    "2469011": (["mloty"], "https://katowice.eu/czas-wolny/o-miescie/symbole-miasta"),
+    "2477011": (["rogi"], "https://umtychy.pl/media/get/10016936#page=17"),
+    "2411022": (["drzewa"], "https://www.kornowac.pl/nasza-gmina/herb.html"),
+    "2405042": (["konie"], "https://pilchowice.pl/historia-herbu/"),
+    "2415052": (["orly"], "https://www.godow.pl/o-gminie/herb-i-flaga-logo"),
+    "2415011": (["krzyze", "wieze"], "https://www.pszow.pl/strona-4215-herb.html"),
+    "2417032": (["krzyze", "korony", "drzewa"], "https://gilowice.pl/nasza-gmina/herb-gminy"),
+    "2405032": (["wieze", "klosy"], "https://gieraltowice.pl/152/herb-gminy-gieraltowice.html"),
+    "2408042": (["orly", "miecze"], "https://ornontowice.pl/gmina/symbole/herb-i-flaga-gminy/"),
+    "2405021": (["wieze"], "https://www.pyskowice.pl/prezentacja-gminy/herb.html"),
+}
+
+def verified_visual(manifest: dict[str, Any]) -> dict[str, Any]:
+    """Bind observations to the actual exact cached asset bytes."""
+    path=ROOT/"scripts/herby_motywy_wizualne.json"
+    if not path.exists(): return {}
+    out={}
+    snapshot=json.loads(path.read_text(encoding="utf-8"))
+    positive=snapshot["entries"]
+    for k,row in snapshot.get("reviewed",positive).items():
+        e=manifest.get(k, {})
+        if e.get("file") != row["file"] or not e.get("pack"): continue
+        with (ROOT/"docs/data"/e["pack"]).open("rb") as f:
+            f.seek(e["offset"])
+            payload=f.read(e["length"])
+        if hashlib.sha256(payload).hexdigest() == row["sha256"]: out[k]=positive.get(k,{"motifs":[]})
+        else: LOG.warning("Visual observation invalidated for changed asset: %s", k)
+    return out
+
+def classify(manifest: dict[str, Any], ids: list[str], files: dict[str, Any], parents: dict[str, Any], checked: str) -> dict[str, Any]:
+    """Positive evidence only; unclassified is not motif absence."""
+    rows = {}
+    visual=verified_visual(manifest)
+    for k in sorted(ids):
+        e = manifest.get(k)
+        if not e:
+            rows[k] = {"status": "no-image"}
+            continue
+        f = e["file"]
+        if k in OFFICIAL:
+            tags, source = OFFICIAL[k]
+            rows[k] = {"status": "official", "motifs": sorted(tags), "source": source, "file": f}
+            continue
+        vtags=set(visual.get(k,{}).get("motifs",[]))
+        if e.get("plik") or re.search(r"nieoficjalny|logo gminy|nie potwierdziliśmy uchwały", e.get("note", ""), re.I) or re.search(r"\b(?:flag|flaga)\b", f, re.I):
+            rows[k] = {"status": "local-or-unverified", "file": f}
+            if e.get("source","").startswith("https://"): rows[k]["source"]=e["source"]
+            continue
+        info = files.get(f, {"status": "error"})
+        if info["status"] != "ok":
+            rows[k] = {"status": info["status"], "file": f}
+            if e.get("source","").startswith("https://"): rows[k]["source"]=e["source"]
+            continue
+        metadata_tags = set()
+        evidence = set()
+        if vtags: evidence.add("oględziny wizerunku")
+        evidence_categories = set()
+        for c in info["categories"]:
+            found = category_tags(c)
+            if found:
+                metadata_tags.update(found)
+                evidence.add("kategoria pliku")
+                evidence_categories.add(c)
+            # A local group can include historical or larger variants: only
+            # inherit its categories when it has exactly one file/zero subcats.
+            p = parents.get(c, {})
+            ci = p.get("categoryinfo", {})
+            if p.get("status") == "ok" and ci.get("files") == 1 and ci.get("subcats") == 0:
+                inherited = set().union(*(category_tags(x) for x in p.get("categories", [])))
+                if inherited:
+                    metadata_tags.update(inherited)
+                    evidence.add("jednoplikowa kategoria nadrzędna")
+                    evidence_categories.update(x for x in p.get("categories", []) if category_tags(x))
+        text_tags = description_tags(info.get("description", ""))
+        if text_tags:
+            metadata_tags.update(text_tags)
+            evidence.add("opis pliku")
+        tags=metadata_tags|vtags
+        rows[k] = {"status": "visual" if vtags else "tagged" if tags else "unclassified", "file": f}
+        if k in visual: rows[k]["visualReviewed"]=True
+        if tags:
+            rows[k].update(motifs=sorted(tags), evidence=sorted(evidence))
+            if vtags: rows[k]["visualMotifs"]=sorted(vtags)
+            if metadata_tags: rows[k]["metadataMotifs"]=sorted(metadata_tags)
+            if evidence_categories: rows[k]["categories"]=sorted(evidence_categories)
+    return {"version": 1, "checked": checked, "metadataChecked":checked, "method": "Dodatnie wskazania: oficjalne opisy, oględziny wybranych obrazów oraz automatyczne dopasowanie motywów do kategorii i krótkich opisów tych samych plików Wikimedia Commons. Brak wskazania nie oznacza braku symbolu.",
+            "motifs": {k: n for k, (n, _) in MOTIFS.items()}, "entries": rows}
+
+def update_visual_only(base: dict[str, Any], manifest: dict[str, Any], ids: list[str], checked: str) -> dict[str, Any]:
+    """Merge a review batch with the existing published positive evidence.
+
+    No new source requests; preserve direct metadata tags/categories for the
+    exact same current file. A changed image hash invalidates only visual
+    observations; a changed file or TERYT does not inherit anyone else's tags.
+    """
+    if base.get("version")!=1 or "metadataChecked" not in base:
+        raise ValueError("Expected the current published metadata snapshot")
+    old=base["entries"]
+    visual=verified_visual(manifest)
+    rows={}
+    for k in sorted(ids):
+        e=manifest.get(k)
+        if not e: rows[k]={"status":"no-image"}; continue
+        f=e["file"]
+        if k in OFFICIAL:
+            tags,source=OFFICIAL[k]
+            rows[k]={"status":"official","motifs":sorted(tags),"source":source,"file":f}
+            continue
+        row=dict(old.get(k,{}))
+        if row.get("file")!=f:
+            rows[k]={"status":"unclassified","file":f}
+            continue
+        if row.get("status") in {"local-or-unverified","missing","error"}:
+            rows[k]=row
+            continue
+        metadata=set(row.get("metadataMotifs",[]))
+        visual_tags=set(visual.get(k,{}).get("motifs",[]))
+        tags=metadata|visual_tags
+        evidence=set(row.get("evidence",[]))-{"oględziny wizerunku"}
+        if visual_tags: evidence.add("oględziny wizerunku")
+        row["status"]="visual" if visual_tags else "tagged" if metadata else "unclassified"
+        for field in ("motifs","evidence","visualReviewed","visualMotifs","metadataMotifs"):
+            row.pop(field,None)
+        if k in visual: row["visualReviewed"]=True
+        if tags: row.update(motifs=sorted(tags), evidence=sorted(evidence))
+        if visual_tags: row["visualMotifs"]=sorted(visual_tags)
+        if metadata: row["metadataMotifs"]=sorted(metadata)
+        rows[k]=row
+    return {**base,"checked":checked,"entries":rows}
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--cache-dir", type=Path)
+    ap.add_argument("--visual-only", action="store_true", help="merge new visual observations with the published evidence without API requests")
+    ap.add_argument("--checked", required=True, help="date of metadata snapshot, YYYY-MM-DD")
+    ap.add_argument("--no-fetch", action="store_true", help="rebuild solely from cached responses")
+    ap.add_argument("--allow-partial", action="store_true", help="explicitly publish a partial metadata snapshot if requests failed")
+    args = ap.parse_args()
+    manifest = json.loads((ROOT / "docs/data/municipality-crests.json").read_text(encoding="utf-8"))["entries"]
+    groups = json.loads((ROOT / "docs/data/herby/barwy.json").read_text(encoding="utf-8"))
+    ids = sorted(k for group in groups.values() for k in group)
+    assert len(ids) == len(set(ids)) and set(manifest).issubset(ids)
+    result = ROOT / "docs/data/herby/motywy.json"
+    if args.visual_only:
+        if not result.exists(): raise ValueError("No previous published index")
+        out=update_visual_only(json.loads(result.read_text(encoding="utf-8")),manifest,ids,args.checked)
+    else:
+        if args.cache_dir is None: ap.error("--cache-dir is required unless --visual-only")
+        args.cache_dir.mkdir(parents=True, exist_ok=True)
+        names = sorted({e["file"] for e in manifest.values() if not e.get("plik")})
+        p1, p2 = args.cache_dir/"files.json", args.cache_dir/"parents.json"
+        files = load_cache(p1) if args.no_fetch else fetch_all(names, p1)
+        # Exact place categories only; no aggregate geography or recursion.
+        names2 = sorted({c for info in files.values() if info["status"] == "ok" for c in info["categories"]
+                         if c.startswith("Coats of arms of ") and not re.search(r"Voivodeship|Poland|cities|villages|gminas|counties|districts|former|historical", c)})
+        parents = load_cache(p2) if args.no_fetch else fetch_all(names2, p2, True)
+        if not args.allow_partial and (any(files.get(n,{}).get("status") not in {"ok","missing"} for n in names)
+                or any(parents.get(n,{}).get("status") not in {"ok","missing"} for n in names2)):
+            raise RuntimeError("Incomplete metadata snapshot: retry failed requests or explicitly use --allow-partial")
+        out=classify(manifest,ids,files,parents,args.checked)
+    temp = result.with_suffix(".tmp")
+    temp.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
+    temp.replace(result)
+    from collections import Counter
+    LOG.info("Gminas %d; states %s", len(ids), dict(Counter(e["status"] for e in out["entries"].values())))
+    LOG.info("Motifs %s", dict(Counter(t for e in out["entries"].values() for t in e.get("motifs", []))))
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    main()

@@ -1,0 +1,45 @@
+/* Motifs are positive evidence from the exact crest files, not a census of
+   every heraldic detail. A missing tag must never become a negative claim. */
+(function(root,factory){
+  const api=factory();
+  if (typeof module==="object" && module.exports) module.exports=api;
+  else root.HerbyModel=api;
+})(typeof window!=="undefined"?window:globalThis,function(){
+  "use strict";
+  const evidenceStatuses=new Set(["tagged","official","visual"]);
+  const NOTHING=["==",["get","k"],"-"];
+  const inKeys=keys=>keys.length?["match",["get","k"],keys,true,false]:NOTHING;
+  function index(doc, ids) {
+    if (doc?.version!==1 || !doc.motifs || !doc.entries) throw Error("Nieobsługiwane dane motywów");
+    const keys=[...new Set(ids)], entries=new Map(), byMotif=new Map(Object.keys(doc.motifs).map(k=>[k,[]])), known=[], unknown=[], missing=[];
+    for (const id of keys) {
+      const row=doc.entries[id] || {status:"unclassified"};
+      if (!row || typeof row.status!=="string") throw Error("Brak rekordu "+id);
+      const tags=Array.isArray(row.motifs)?[...new Set(row.motifs)]:[];
+      if (tags.some(t=>!byMotif.has(t)) || (tags.length&&!evidenceStatuses.has(row.status))) throw Error("Niepoprawne motywy "+id);
+      entries.set(id,{...row,motifs:tags});
+      if(row.status==="no-image") missing.push(id);
+      if(tags.length){known.push(id); for(const t of tags)byMotif.get(t).push(id);}
+      else unknown.push(id);
+    }
+    const labels=new Map(Object.entries(doc.motifs));
+    return {checked:doc.checked,metadataChecked:doc.metadataChecked||doc.checked,method:doc.method,entries,labels,byMotif,known,unknown,missing,total:keys.length,
+      counts:{official:keys.filter(id=>entries.get(id).status==="official").length,metadata:keys.filter(id=>entries.get(id).status==="tagged").length,visual:keys.filter(id=>entries.get(id).status==="visual").length,visualReviewed:keys.filter(id=>entries.get(id).visualReviewed).length,available:keys.length-missing.length},
+      match(v){return v==="unknown"?unknown.slice():v==="known"?known.slice():v?byMotif.get(v)?.slice()||[]:keys.slice();},
+      filters(v){
+        if(!v)return {fade:NOTHING,unknown:NOTHING};
+        const selected=new Set(this.match(v));
+        return {fade:inKeys(known.filter(k=>!selected.has(k))),unknown:inKeys(unknown.filter(k=>!selected.has(k)))};
+      }
+    };
+  }
+  function source(row) {
+    if(typeof row?.source==="string") {
+      try {const u=new URL(row.source);if(u.protocol==="https:")return u.href;} catch(_){}
+    }
+    if(typeof row?.file==="string"&&row.file!=="ze strony gminy"&&["tagged","unclassified","visual","official"].includes(row.status))
+      return "https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(row.file.replaceAll(" ","_"));
+    return "";
+  }
+  return {index,source,inKeys,NOTHING};
+});
