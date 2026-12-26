@@ -12,6 +12,7 @@
 #wstep p{font-size:16px;line-height:1.6;color:#41525b}
 
 #wstep .w-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(var(--bok),env(safe-area-inset-right)) 12px max(var(--bok),env(safe-area-inset-left));padding-top:calc(12px + env(safe-area-inset-top));background:#fff;border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+#wstep .w-top .jez{margin-left:auto}
 #wstep .w-top.zjechane{border-color:#e3e8ea;box-shadow:0 2px 12px #16242b06}
 #wstep .w-logo{display:block;width:min(224px,52vw);height:auto}
 #wstep .pom{min-height:44px;padding:8px 4px;border:0;background:none;font-size:16px;font-weight:600;color:#306078}

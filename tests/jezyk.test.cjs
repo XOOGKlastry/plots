@@ -15,3 +15,8 @@ test("angielski: słowniki są pełne, wstawki i znaczniki się zgadzają", () =
 test("angielski: strony mają przełącznik, a polska wersja nie wczytuje słownika", () => {
   const s = fs.readFileSync(D + "index.html", "utf8"), j = fs.readFileSync(D + "jezyk.js", "utf8"); A.ok((s.match(/data-jezyk/g) || []).length >= 2); A.match(j, /if \(!en\) \{[^\n]*return \{ en, t: s => s/); for (const f of ["index.html", "oze.html", "katalog.html", "dostepnosc.html"]) A.match(fs.readFileSync(D + f, "utf8"), /src="jezyk\.js\?v=\d+"/);
 });
+test("przełącznik języka: ma flagi, a pasek wyszukiwania nie chowa go przed końcem kliknięcia", () => {
+  const css = fs.readFileSync(D + "atlas-shell.css", "utf8"), j = fs.readFileSync(D + "jezyk.js", "utf8"), w = fs.readFileSync(D + "mapapolski/wstep.js", "utf8");
+  A.match(css, /\.jez::before\{[^}]*data:image\/svg\+xml/); A.match(css, /\.jez\[data-jezyk=pl\]::before/); A.doesNotMatch(css, /#search:focus-within \.jez/); A.match(css, /#search:has\(#q:focus\) \.jez\{display:none\}/);
+  A.match(j, /zmien\(en \? "pl" : "en"\)/); A.match(w, /window\.Jezyk\?\.przyciski\?\.\(\)/);
+});

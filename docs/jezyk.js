@@ -32,9 +32,9 @@ globalThis.Jezyk = (() => {
   const u = new URL(location.href), p = u.searchParams.get("lang"); if (p === "en" || p === "pl") j = p; const en = j === "en", zapisz = v => { try { localStorage.setItem(KEY, v); } catch { /* jw. */ } }; if (p) zapisz(j);
   if (en ? p !== "en" : p) { if (en) u.searchParams.set("lang", "en"); else u.searchParams.delete("lang"); history.replaceState(history.state, "", u); }
   function zmien(v) { zapisz(v); const a = new URL(location.href); if (v === "en") a.searchParams.set("lang", "en"); else a.searchParams.delete("lang"); a.href === location.href ? location.reload() : location.replace(a); }
-  document.addEventListener("click", e => { const b = e.target.closest?.("[data-jezyk]"); if (b) { e.preventDefault(); zmien(b.dataset.jezyk); } });
+  document.addEventListener("click", e => { const b = e.target.closest?.("[data-jezyk]"); if (b) { e.preventDefault(); zmien(en ? "pl" : "en"); } });
   const przyciski = () => document.querySelectorAll("[data-jezyk]").forEach(b => { const v = en ? "pl" : "en"; b.dataset.jezyk = v; b.textContent = v.toUpperCase(); b.lang = v; b.setAttribute("aria-label", en ? "Wersja polska" : "English version"); b.title = en ? "Polski" : "English"; });
-  if (!en) { document.addEventListener("DOMContentLoaded", przyciski); return { en, t: s => s, czysty: s => s, opowiesc: async () => {}, zmien, szukaj: s => s }; }
+  if (!en) { document.addEventListener("DOMContentLoaded", przyciski); return { en, t: s => s, czysty: s => s, opowiesc: async () => {}, zmien, przyciski, szukaj: s => s }; }
 
   /* ---------- angielski ---------- */
   document.documentElement.lang = "en"; const st = document.createElement("style"); st.textContent = "html.en-czeka body{visibility:hidden}"; document.head.append(st); document.documentElement.classList.add("en-czeka"); if (u.searchParams.has("braki")) brak = new Map();
@@ -54,5 +54,5 @@ globalThis.Jezyk = (() => {
   const fakty = new Map(), odswiez = () => { zrob = new WeakMap(); element(document.body); };
   document.addEventListener("plots:gmina", e => { const k = String(e.detail?.id || "").slice(0, 4); if (!/^\d{4}$/.test(k) || fakty.has(k)) return; fakty.set(k, gotowe.then(() => plik(`f/${k}.json`)).then(o => { if (Object.keys(o).length) { dodaj(o); odswiez(); } })); });
   /* szukaj: polski tekst z dopisanym angielskim, dla wyszukiwarek w panelach */
-  return { en, t: s => t(s) ?? s, czysty: s => (t(s) ?? String(s)).replaceAll(ZN, ""), opowiesc, zmien, gotowe, szukaj: s => { const w = t(s); return w ? `${s} ${w}` : s; }, braki: () => brak && [...brak].sort((a, b) => b[1] - a[1]) };
+  return { en, t: s => t(s) ?? s, czysty: s => (t(s) ?? String(s)).replaceAll(ZN, ""), opowiesc, zmien, przyciski, gotowe, szukaj: s => { const w = t(s); return w ? `${s} ${w}` : s; }, braki: () => brak && [...brak].sort((a, b) => b[1] - a[1]) };
 })();
