@@ -59,7 +59,7 @@ window.OpowiesciMiejsca = (() => {
   let nr = 0;
   document.addEventListener("plots:gmina", async e => {
     const id = e.detail?.id, moj = ++nr, karta = document.getElementById("gminaCard"); if (!id || !karta) return;
-    try { const g = (await window.PLOTS_GMINY.all()).find(x => x.k === id), L = await gmina(g); if (moj !== nr) return; karta.querySelector(".om")?.remove(); if (!L.length) return; const d = document.createElement("section"); karta.append(d); wstaw(d, L, "W opowieściach", 2); } catch { /* bez opowieści karta działa dalej */ }
+    try { const g = (await window.PLOTS_GMINY.all()).find(x => x.k === id), L = await gmina(g); if (moj !== nr) return; karta.querySelector(".om")?.remove(); if (!L.length) return; const d = document.createElement("section"); karta.append(d); wstaw(d, L, "W opowieściach", 2); if (Number.isFinite(+g.lon) && window.OpowiesciOkolica) { const b = document.createElement("button"); b.type = "button"; b.className = "om-w"; b.textContent = "Opowieści z okolicy"; b.onclick = () => { window.Opowiesci.menu(); window.OpowiesciOkolica.pokaz(document.querySelector(".op-menu"), { lon: +g.lon, lat: +g.lat, n: g.n }); }; d.append(b); } } catch { /* bez opowieści karta działa dalej */ }
   });
   /* panel warstw: pod włączoną warstwą opowieść na ten sam temat */
   async function przyWarstwie(i) {
@@ -69,5 +69,5 @@ window.OpowiesciMiejsca = (() => {
   document.getElementById("layerPanel")?.addEventListener("change", e => { if (e.target.matches?.("input[type=checkbox][id]")) przyWarstwie(e.target); });
   /* karta obiektu: opowieść o tym miejscu, a gdy jej nie ma, o całej warstwie */
   async function obiekt(el, lon, lat, id) { try { const L = await punkt(lon, lat), q = await warstwa("x-" + id), W = q ? [L.find(x => x.id === q.id) || q, ...L.filter(x => x.id !== q.id)] : L; /* najpierw opowieść o tej warstwie, potem o miejscu */ wstaw(el, W, L.length ? "O tym w opowieściach" : "Opowieść na ten temat", 2); } catch { /* jw. */ } }
-  return { gmina, punkt, krok, warstwa, wstaw, obiekt, gminaZ, WARSTWY };
+  return { katalog, gmina, punkt, krok, warstwa, wstaw, obiekt, gminaZ, WARSTWY };
 })();

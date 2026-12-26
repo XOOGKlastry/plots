@@ -4,7 +4,7 @@ const fs = require('node:fs'), path = require('node:path'), vm = require('node:v
 const { execFileSync } = require('node:child_process'), { createHash } = require('node:crypto');
 const root = path.join(__dirname, '..'), docs = path.join(root, 'docs');
 const git = (...args) => execFileSync('git', args, {cwd:root, encoding:'utf8', maxBuffer:64*1024*1024});
-const defs = /^opowiesci-(?!(?:bryly|czas|symulacje|punkty|podklady|miejsca|daty|kamera|kadr)\.js$)[a-z0-9-]+\.js$/;
+const defs = /^opowiesci-(?!(?:bryly|czas|symulacje|punkty|podklady|miejsca|daty|kamera|kadr|okolica|udostepnij)\.js$)[a-z0-9-]+\.js$/;
 const hash = a => createHash('sha256').update(a).digest('hex');
 const serialize = v => JSON.stringify(v, (_, x) => typeof x === 'function' ? x.toString() : x);
 function catalogue(read, names) {

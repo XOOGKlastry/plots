@@ -216,7 +216,7 @@ test("Kolejne daty Strażnika są związane z konkretnymi opowieściami i ich te
 test("miny kulki: każdy wpis trafia w istniejący rozdział, a rok zgadza się z podkładem",()=>{
   const window={MIEJSCA:{K:{}}},ctx={esc:String,json:async()=>null,Z:{}},H={seria:()=> (title,k)=>({title,k}),krok:(title,k)=>({title,k}),W:"wiki",dodatki:{}},S=[];
   for(const f of ["opowiesci-czas.js","opowiesci-podklady.js"])vm.runInNewContext(read(f),{window});
-  for(const f of fs.readdirSync(docs).filter(f=>/^opowiesci-(?!czas|podklady|symulacje|punkty|model|miejsca|kadr)/.test(f)&&f.endsWith(".js"))){
+  for(const f of fs.readdirSync(docs).filter(f=>/^opowiesci-(?!czas|podklady|symulacje|punkty|model|miejsca|kadr|okolica|udostepnij)/.test(f)&&f.endsWith(".js"))){
     const byly=new Set(Object.keys(window));vm.runInNewContext(read(f),{window,encodeURIComponent,Promise});
     const n=Object.keys(window).find(q=>!byly.has(q)&&typeof window[q]==="function");if(!n)continue;
     const l=window[n](ctx,H);S.push(...(Array.isArray(l)?l:l?.nowe||[]));
