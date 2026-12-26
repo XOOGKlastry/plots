@@ -108,7 +108,7 @@ canvas.sc{position:absolute;inset:0;width:${F.w}px;height:${F.h}px}
       S.forEach(s => {
         const a = Math.min(s.od ? cl((t - s.od) / .3) : 1, 1), wid = t >= s.od && t < s.do + .3 && t < koniec + .6; s.c.style.display = wid ? "" : "none"; if (s.dom) s.dom.style.display = wid ? "" : "none";
         if (!wid) return; const o = Math.min(a, 1 - cl((t - s.do) / .3)); s.c.style.opacity = o; if (s.dom) s.dom.style.opacity = o;
-        s.x.setTransform(2, 0, 0, 2, 0, 0); s.x.clearRect(0, 0, F.w, F.h); s.rysuj(s.x, t - s.od, D, s.st, s.dom);
+        { const n = N.find(n => s.od + .6 >= n.od && s.od + .6 < n.do); F.dol = n ? n.e.offsetTop + n.e.offsetHeight : F.txt[1]; } /* dolny brzeg podpisu sceny */ s.x.setTransform(2, 0, 0, 2, 0, 0); s.x.clearRect(0, 0, F.w, F.h); s.rysuj(s.x, t - s.od, D, s.st, s.dom);
       });
       N.forEach(n => { const a = out((t - n.od) / .4), b = cl((n.do - t) / .16), o = t < n.od ? 0 : Math.min(a, b); n.e.style.opacity = n.z.style.opacity = o; n.e.style.transform = `translateY(${(1 - a) * 16}px)`; });
       maly.style.visibility = t >= 3.3 + .6 && t < koniec + .5 ? "" : "hidden";
@@ -120,5 +120,17 @@ canvas.sc{position:absolute;inset:0;width:${F.w}px;height:${F.h}px}
   }
   const tekst = (c, s, x, y, r, o = {}) => { c.font = `${o.w || 700} ${r}px ${o.f || "PJ"}`; c.textAlign = o.a || "left"; c.textBaseline = o.b || "middle"; c.letterSpacing = o.ls || "0px"; if (o.ob !== 0) { c.lineJoin = "round"; c.lineWidth = o.ob || r * .28; c.strokeStyle = o.obk || KREM; c.strokeText(s, x, y); } c.fillStyle = o.c || INK; c.fillText(s, x, y); c.letterSpacing = "0px"; };
   const legenda = (c, pal, a, b) => { const r = F.zr[3] * 1.15, x = F.zr[0], y = F.zr[1] - 13; tekst(c, a, x, y, r, { ob: 4, w: 600 }); let z = x + c.measureText(a).width + 7; pal.forEach(k => { c.fillStyle = k; c.fillRect(z, y - 5, 15, 10); z += 15; }); tekst(c, b, z + 7, y, r, { ob: 4, w: 600 }); };
-  window.R = { legenda, F, P, INK, KREM, PAL, cl, out, io, skok, nf, el, json, rzut, sciezka, topo, film, tekst };
+  /* wspólne klocki map */
+  async function mapa(p = P) { // gminy jako gotowe kształty i środki na ekranie
+    const [t, ce] = await Promise.all(["data/municipalities.topojson", "data/gminy-centra.json"].map(json)), { gm, kraj } = topo(t, "gminy1");
+    return { ce, geo: kraj, kraj: sciezka(kraj, p), gm: gm.map(g => ({ k: g.k, n: g.n, p: sciezka(g.g, p), ll: ce[g.k], xy: ce[g.k] && p(...ce[g.k]) })) };
+  }
+  const maluj = (c, D, f) => { const m = new Map(); for (const g of D.gm) { const k = f(g); if (!k) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(g.p); } c.lineWidth = .7; for (const [k, l] of m) { c.fillStyle = c.strokeStyle = k; for (const p of l) { c.fill(p); c.stroke(p); } } };
+  const kontur = (c, D, k = "#1c1c1e", w = 1.5) => { c.strokeStyle = k; c.lineWidth = w; c.lineJoin = "round"; c.stroke(D.kraj); };
+  const plakietka = (c, s, x, y, r, o = {}) => { c.font = `${o.w || 750} ${r}px ${o.f || "PJ"}`; const w = c.measureText(s).width + r * 1.3, h = r * 2.05, X = o.a === "left" ? x : o.a === "right" ? x - w : x - w / 2; c.fillStyle = o.tlo || INK; c.beginPath(); c.roundRect(X, y - h / 2, w, h, o.rr ?? r * .55); c.fill(); if (o.br) { c.strokeStyle = o.br; c.lineWidth = o.bw || 1.5; c.stroke(); } tekst(c, s, X + r * .65, y + r * .04, r, { c: o.c || "#fff", ob: 0, w: o.w || 750, f: o.f }); return [X, w, h]; };
+  // miękkie krawędzie okna mapy (na płótnie musi być wtedy sama mapa)
+  const zanik = (c, [x, y, w, h], m = 16) => { c.save(); c.globalCompositeOperation = "destination-in"; const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, "#0000"); g.addColorStop(m / h, "#000"); g.addColorStop(1 - m / h, "#000"); g.addColorStop(1, "#0000"); c.fillStyle = g; c.fillRect(x, y, w, h); c.beginPath(); c.rect(0, 0, F.w, F.h); c.rect(x, y, w, h); c.restore(); };
+  const OKNO = { pion: [0, 272, 540, 494], poziom: [410, 0, 550, 540], post: [0, 188, 540, 456] }[F.nazwa];
+  const lin = r => { const o = []; let x = 0, y = 0; for (let i = 0; i < r.length; i += 2) o.push([(x += r[i]) / 1e5, (y += r[i + 1]) / 1e5]); return o; };
+  window.R = { mapa, maluj, kontur, plakietka, zanik, OKNO, lin, legenda, F, P, INK, KREM, PAL, cl, out, io, skok, nf, el, json, rzut, sciezka, topo, film, tekst };
 })();

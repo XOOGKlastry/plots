@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Dawne nazwy miejscowości</title></head><body><script src="../silnik.js"></script><script>
+// Warstwa „Dawne nazwy” (?nazwy=1): nazwy.json i nazwy_skad.json
+const {F,P,INK,KREM,cl,out,io,skok,nf,json,mapa,maluj,kontur,film,tekst,plakietka}=R,[MX,MY,MW,MH]=F.map;
+const T={hak:3.5,trzy:7.6,slowa:16.4,ludzie:23,koniec:28.6},KOL=["#3d5a73","#9a5b13","#8f1226"];
+const MIASTA=["Gorzów Wielkopolski","Szczecinek","Wałbrzych","Giżycko","Kwidzyn","Kamienna Góra","Żary","Białogard","Kluczbork"];
+const SLOWA=[["Hirschberg","Jelenia Góra",[["Hirsch","jeleń"],["Berg","góra"]]],["Grünberg","Zielona Góra",[["grün","zielony"],["Berg","góra"]]],["Kohlfurt","Węgliniec",[["Kohle","węgiel"]]]];
+const LUDZIE=[["Giżycko","Gustaw Gizewiusz","pastor, obrońca polszczyzny"],["Kętrzyn","Wojciech Kętrzyński","historyk"],["Mrągowo","Krzysztof Celestyn Mrongowiusz","pastor i językoznawca"]];
+async function dane(){const [D,n]=await Promise.all([mapa(),json("data/opowiesci/nazwy.json"),document.fonts.load("20px Tab","aąłö")]);const pk=n.p.map(p=>({xy:P(p[0],p[1]),n:p[2],d:p[3],r:p[4],w:p[6],s:p[7]}));return{...D,pk,m:MIASTA.map(m=>pk.find(p=>p.n===m)),l:LUDZIE.map(l=>pk.find(p=>p.n===l[0]))}}
+document.head.append(Object.assign(document.createElement("style"),{textContent:'@font-face{font-family:Tab;src:url(/docs/czcionki/tablice.woff)}'}));
+const tlo=(c,D)=>{maluj(c,D,()=>"#e9e5d6");kontur(c,D,"#8d9794",1.2)};
+const kropki=(c,D,ile,a=1,r=1.05)=>{c.globalAlpha=a;c.fillStyle="#3d5a73";for(let i=0;i<ile;i++){const [x,y]=D.pk[i].xy;c.beginPath();c.arc(x,y,r,0,7);c.fill()}c.globalAlpha=1};
+const krotka=s=>s.replace(/ (an der|in|im) .*/,"").replace(" Wielkopolski"," Wlkp.");
+const GDZIE={"Gorzów Wielkopolski":[8,-12],"Szczecinek":[2,14],"Wałbrzych":[-6,-12],"Giżycko":[-26,-14],"Kwidzyn":[12,-14],"Kamienna Góra":[-18,14],"Żary":[10,-13],"Białogard":[8,-14],"Kluczbork":[22,-12]};
+const zmien=(c,A,B,p,x,y,r,o)=>{const s=p<.5?A:B,k=Math.abs(1-2*cl(p));c.save();c.translate(x,y);c.scale(1,Math.max(.03,k));tekst(c,s[0],0,0,r*(s[2]||1),{a:"center",w:750,f:s[3],c:s[1],ob:r*.3,obk:"#fffdf6",...o});c.restore()};
+const sceny=[{od:T.hak-.3,do:T.trzy,rysuj(c,u,D){tlo(c,D);const n=Math.round(D.pk.length*io((u-.3)/2));kropki(c,D,n);
+   const N=["Wrocław","Szczecin","Gdańsk","Olsztyn","Ełk","Gliwice","Słupsk","Koszalin"];N.forEach((q,i)=>{const p=D.pk.find(z=>z.n===q),a=out((u-1.1-i*.17)/.35);if(!p||a<=0)return;c.globalAlpha=a;const r=MW*(i<4?.062:.046);c.font=`${r}px Gotyk`;const w=c.measureText(krotka(p.d)).width/2+5;tekst(c,krotka(p.d),Math.max(MX+w-14,Math.min(MX+MW+14-w,p.xy[0])),p.xy[1]-9,r,{a:"center",w:400,f:"Gotyk",c:"#243f55",ob:r*.2});c.globalAlpha=1})}},
+ {od:T.trzy,do:T.slowa,rysuj(c,u,D){tlo(c,D);kropki(c,D,D.pk.length,.28,.9);const e=u<2.7?0:u<5.6?1:2,od=[0,2.7,5.6][e];
+   D.m.forEach((m,i)=>{const [dx,dy]=GDZIE[m.n],k=MW/480,[x,y]=[m.xy[0]+dx*k,m.xy[1]+dy*k],r=MW*.041,A=[[krotka(m.d),KOL[0],1.12,"Gotyk"],[m.w,KOL[1]],[krotka(m.n),KOL[2]]];c.fillStyle=KOL[e];c.beginPath();c.arc(...m.xy,3.4,0,7);c.fill();
+    const p=e?cl((u-od-i*.09)/.42):1;c.globalAlpha=e?1:out((u-.1-i*.06)/.3);zmien(c,A[Math.max(0,e-1)],A[e],p,x,y,r)
+    c.globalAlpha=1});
+   const [x,y]=F.txt,h=F.hs,S=[["Do 1945 r.","po niemiecku"],["1945 r.","pierwsze polskie nazwy"],["Dziś","nazwy urzędowe"]],a=out((u-od)/.35),yy=F.dol+h*(F.nazwa==="poziom"?1.1:.72);c.globalAlpha=a;tekst(c,S[e][0],x,yy,h*1.1,{ob:0,w:800,c:KOL[e],ls:"-1.5px"});const w=c.measureText(S[e][0]).width;F.nazwa==="poziom"?tekst(c,S[e][1],x,yy+h*.95,h*.55,{ob:0,w:600,c:"#4a5c65"}):tekst(c,S[e][1],x+w+4,yy+h*.12,h*.5,{ob:0,w:600,c:"#4a5c65"});c.globalAlpha=1}},
+ {od:T.slowa,do:T.ludzie,rysuj(c,u){const po=F.nazwa==="poziom",W=Math.min(MW,470),x=MX+(MW-W)/2,H=MH/3-10;SLOWA.forEach(([d,n,s],i)=>{const v=u-.25-i*1.55,a=out(v/.4),y=MY+i*(H+15)+(1-a)*20;if(a<=0)return;c.globalAlpha=a;
+   c.fillStyle="#fffdf6";c.beginPath();c.roundRect(x,y,W,H,14);c.fill();c.strokeStyle="#ddd7c4";c.lineWidth=1;c.stroke();
+   const r=H*.27;tekst(c,d,x+18,y+H*.3,r,{f:"Gotyk",w:400,ob:0,c:KOL[0]});c.globalAlpha=a*out((v-.45)/.35);s.forEach(([q,t],j)=>{tekst(c,`${q} = ${t}`,x+18,y+H*(s.length>1?.6:.7)+j*H*.21,H*.135,{ob:0,w:600,c:"#4a5c65"})});
+   const b=skok((v-.85)/.45);if(b>0){c.globalAlpha=a*cl(b*2);const tw=W*.5,th=H*.5,X=x+W-tw/2-16,Y=y+H*.52;c.save();c.translate(X,Y);c.scale(b,b);c.fillStyle="#0b7a4b";c.beginPath();c.roundRect(-tw/2,-th/2,tw,th,7);c.fill();c.strokeStyle="#fff";c.lineWidth=2;c.beginPath();c.roundRect(-tw/2+4,-th/2+4,tw-8,th-8,4);c.stroke();tekst(c,n,0,1,th*.42,{a:"center",f:"Tab",w:400,ob:0,c:"#fff"});c.restore()}c.globalAlpha=1})}},
+ {od:T.ludzie,do:T.koniec+.6,rysuj(c,u,D){const W=Math.min(MW,470),x=MX+(MW-W)/2,H=MH/3-10;LUDZIE.forEach(([n,k,o],i)=>{const m=D.l[i],v=u-.2-i*1.1,a=out(v/.4),y=MY+i*(H+15)+(1-a)*20;if(a<=0)return;c.globalAlpha=a;c.fillStyle="#fffdf6";c.beginPath();c.roundRect(x,y,W,H,14);c.fill();c.strokeStyle="#ddd7c4";c.lineWidth=1;c.stroke();
+   tekst(c,n,x+18,y+H*.27,H*.25,{ob:0,w:800,c:KOL[2],ls:"-.5px"});const w=c.measureText(n).width;tekst(c,krotka(m.d),x+W-18,y+H*.27,H*.2,{a:"right",ob:0,f:"Gotyk",w:400,c:KOL[0]});c.globalAlpha=a*out((v-.35)/.35);tekst(c,k,x+18,y+H*.58,H*.155,{ob:0,w:700});tekst(c,o,x+18,y+H*.79,H*.125,{ob:0,w:500,c:"#4a5c65"});c.globalAlpha=1})}}];
+const Z="Nazwy: © autorzy OpenStreetMap i polska Wikipedia";
+window.gotowe=film({czas:33.6,koniec:T.koniec,dane,sceny,napisy:[
+ {od:T.hak+.2,do:T.trzy-.1,h:"Jak nazywała się twoja miejscowość?",p:"10 340 dawnych nazw na jednej mapie.",zr:Z},
+ {od:T.trzy+.1,do:T.slowa-.1,h:"Trzy nazwy, jedno miasto",zr:Z},{od:T.slowa+.1,do:T.ludzie-.1,h:"Część nazw po prostu przetłumaczono",p:"Słowo po słowie.",zr:Z},{od:T.ludzie+.1,do:T.koniec+.5,h:"A te miasta mają imiona po ludziach",p:"Wszystkie trzy leżą na Mazurach.",zr:Z}]});
+</script></body></html>

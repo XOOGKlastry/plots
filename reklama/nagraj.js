@@ -1,4 +1,4 @@
-// node reklama/nagraj.js film <wstep|tysiac-lat|zabory> <pion|poziom|post>   → <folder>/gotowe/<folder>-<format>.mp4
+// node reklama/nagraj.js film <folder> <pion|poziom|post>   → <folder>/gotowe/<folder>-<format>.mp4
 // node reklama/nagraj.js klatki <folder> <format> <gdzie> <s> [<s>…]          → pojedyncze klatki PNG
 // Wymaga playwright i ffmpeg.
 const {chromium}=require("playwright"),{spawn}=require("child_process"),http=require("http"),fs=require("fs"),path=require("path");

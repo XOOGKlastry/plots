@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Gdzie mieszkamy</title></head><body><script src="../silnik.js"></script><script>
+// Mieszkańcy w sześciokątach. hexy.json policzył skrypt licz.js tą samą metodą co prezentacja gminy w atlasie: ludzie z obwodu spisowego rozłożeni na jego budynki mieszkalne
+const {F,INK,KREM,cl,out,io,skok,nf,json,topo,film,tekst,plakietka,OKNO,zanik}=R,po=F.nazwa==="poziom",r3=Math.sqrt(3),[OX,OY,OW,OH]=OKNO;
+const T={kraj:3.5,pol:10.4,miasta:16.6,koniec:27.4},KM=3.6,GEST=[[10000,"#6b2104"],[4000,"#a63603"],[1500,"#e6550d"],[500,"#fd8d3c"],[150,"#fdae6b"],[50,"#fdd0a2"],[0,"#fff0dc"]];
+const kol=d=>GEST.find(g=>d>=g[0])[1],ciem=(h,k)=>"#"+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*k).toString(16).padStart(2,"0")).join("");GEST.forEach(g=>{g[2]=ciem(g[1],.72);g[3]=ciem(g[1],.86)});
+const GM=[[19000,"#4a1503"],[13000,"#7f2a04"],[8000,"#b84309"],[4000,"#e8701a"],[1500,"#fd9d52"],[500,"#fdc692"],[0,"#fdebd3"]];GM.forEach(g=>{g[2]=ciem(g[1],.7);g[3]=ciem(g[1],.85)});
+const XY=(lo,la)=>[(lo-19)*111.32*Math.cos(la*Math.PI/180),(la-52)*111.2];// km, odwzorowanie równopowierzchniowe
+const MIASTA=[["Warszawa",4e3],["Kraków"],["Górny Śląsk"]];
+async function dane(){const [t,h]=await Promise.all([json("data/municipalities.topojson"),fetch("hexy.json").then(r=>r.json())]),{gm,kraj}=topo(t,"gminy1");const ks=g=>{const p=new Path2D();g.coordinates.forEach(w=>w.forEach(l=>{l.forEach((q,i)=>{const [x,y]=XY(...q);i?p.lineTo(x,-y):p.moveTo(x,-y)});p.closePath()}));return p};
+ const pola=(L,s,S=GEST)=>{const a=2.598*s*s;return L.map(([q,r,v])=>({x:s*(r3*q+r3/2*r),y:s*1.5*r,v,g:S.find(g=>v/a>=g[0])})).sort((a,b)=>b.y-a.y)};
+ const gr=new Path2D();gm.forEach(g=>gr.addPath(ks(g.g)));
+ return{kraj:ks(kraj),gr,h,K:pola(h.kraj,h.s),P:h.pol.map(([q,r])=>[h.s1*(r3*q+r3/2*r),h.s1*1.5*r]),M:MIASTA.map(([n])=>{const m=h.m[n],[a,b]=XY(m.B[0],m.B[1]),[c,d]=XY(m.B[2],m.B[3]),H=pola(m.h,h.sm,GM);return{n,H,x:(a+c)/2,y:(b+d)/2,w:Math.min(c-a,30),top:H.filter(o=>o.x>a&&o.x<c&&o.y>b&&o.y<d).reduce((a,b)=>b.v>a.v?b:a)}})}}
+// widok: środek w km, skala px/km, pochylenie k (1 = z góry), wysokość słupa w px
+const W=(cx,cy,sk,k,dy)=>({p:(x,y)=>[OX+OW/2+(x-cx)*sk,OY+OH/2+dy-(y-cy)*sk*k],sk,k,cx,cy,dy});
+const podloze=(c,V,p,f)=>{c.save();c.transform(V.sk,0,0,V.sk*V.k,...V.p(0,0));f(p);c.restore()};
+function slupy(c,V,L,s,wys,a=1){const r=s*.96*V.sk,dx=r*r3/2,d1=r*.5*V.k,d2=r*V.k;for(const o of L){const [x,y]=V.p(o.x,o.y);if(x<OX-20||x>OX+OW+20||y<OY-10||y>OY+OH+140)continue;const h=wys(o),g=o.g,Y=y-h;
+  if(h>.6){c.fillStyle=g[2];c.beginPath();c.moveTo(x-dx,Y+d1);c.lineTo(x,Y+d2);c.lineTo(x,y+d2);c.lineTo(x-dx,y+d1);c.fill();c.fillStyle=g[3];c.beginPath();c.moveTo(x+dx,Y+d1);c.lineTo(x,Y+d2);c.lineTo(x,y+d2);c.lineTo(x+dx,y+d1);c.fill()}
+  c.fillStyle=g[1];c.beginPath();c.moveTo(x,Y-d2);c.lineTo(x+dx,Y-d1);c.lineTo(x+dx,Y+d1);c.lineTo(x,Y+d2);c.lineTo(x-dx,Y+d1);c.lineTo(x-dx,Y-d1);c.fill()}}
+const SK=Math.min((OW-(po?40:44))/692,(OH-30)/655);
+const leg=(c,S=GEST)=>{const r=F.zr[3]*1.1,x=F.zr[0],y=F.zr[1]-(po?14:F.nazwa==="pion"?7:8);tekst(c,"rzadko",x,y,r,{ob:4,w:600});let z=x+c.measureText("rzadko").width+7;[...S].reverse().forEach(g=>{c.fillStyle=g[1];c.fillRect(z,y-5,15,10);z+=15});tekst(c,"gęsto",z+7,y,r,{ob:4,w:600})};
+const MI=[["Warszawa",21.0,52.23],["Kraków",19.95,50.06],["Łódź",19.46,51.77],["Wrocław",17.03,51.11],["Poznań",16.92,52.4],["Gdańsk",18.62,54.37],["Szczecin",14.55,53.43],["Białystok",23.16,53.13],["Lublin",22.56,51.24]];
+const MX=250000,WY=po?190:170;
+const sceny=[{od:T.kraj-.3,do:T.pol,rysuj(c,u,D){const p=io((u-1.7)/1.7),V=W(5,-9,SK,1-.42*p,42*p);podloze(c,V,D.kraj,q=>{c.fillStyle="#f1ede0";c.fill(q);c.strokeStyle="#b7b29f";c.lineWidth=1.2/V.sk;c.stroke(q)});
+   const n=out((u-.3)/1.1);c.save();c.beginPath();c.rect(OX,OY+OH*(1-n)-(n>=1?300:0),OW,OH*n+(n>=1?600:0));c.clip();slupy(c,V,D.K,D.h.s,o=>o.v/MX*WY*p);c.restore();
+   const h=v=>v/MX*WY,a=i=>out((u-3.5-i*.2)/.35);MI.forEach(([n,lo,la],i)=>{const [X,Y]=XY(lo,la),t=D.K.filter(o=>Math.hypot(o.x-X,o.y-Y)<22).reduce((a,b)=>b.v>a.v?b:a),[x,y]=V.p(t.x,t.y),q=a(i),r=po?13.5:14;if(q<=0)return;c.globalAlpha=q;tekst(c,n,x,y-h(t.v)-r*.9,r,{a:"center",w:750,ob:5,obk:"#fffdf6"});c.globalAlpha=1});leg(c)}},
+ {od:T.pol,do:T.miasta,rysuj(c,u,D){const V=W(5,-9,SK,1,0);podloze(c,V,D.kraj,q=>{c.fillStyle="#e9e5d6";c.fill(q);c.strokeStyle="#a5a897";c.lineWidth=1.2/V.sk;c.stroke(q)});const n=Math.round(D.P.length*io((u-.4)/2.2)),r=D.h.s1*V.sk*1.15;c.fillStyle="#d8434f";for(let i=0;i<n;i++){const [x,y]=V.p(...D.P[i]);c.fillRect(x-r,y-r,2*r,2*r)}
+   const R1=F.hs*1.45,x=F.txt[0],y=F.dol+R1*(po?.95:.6),a=out((u-1.2)/.5);c.globalAlpha=a;const s=nf(D.h.polowaProc*Math.min(1,.3+.7*cl((u-1.2)/1)),1)+"%";tekst(c,s,x,y,R1,{ob:0,w:800,c:"#d8434f",ls:"-2px"});const w=c.measureText(s).width;po?tekst(c,"powierzchni kraju",x,y+R1*.8,F.ps*1.2,{ob:0,w:650,c:"#4a5c65"}):tekst(c,"powierzchni kraju",x+w+6,y+R1*.12,F.ps*1.2,{ob:0,w:650,c:"#4a5c65"});c.globalAlpha=1;
+   const b=out((u-3.2)/.45);if(b>0){c.globalAlpha=b;const t="Na co trzecim km² nie mieszka nikt.";po?tekst(c,t,x,y+R1*1.55,F.ps*1.02,{ob:0,w:600}):plakietka(c,t,F.w/2,OY+OH-(F.nazwa==="pion"?14:12),F.ps*.88);c.globalAlpha=1}}},
+ {od:T.miasta,do:T.koniec+.6,rysuj(c,u,D){const i=Math.min(2,Math.floor(u/KM)),v=u-i*KM,m=D.M[i],p=io((v-.15)/1.1),sk=OW/m.w*1.02,V=W(m.x,m.y,sk*(1+.012*v),.62,30);c.save();c.beginPath();c.rect(...OKNO);c.clip();c.globalAlpha=out(v/.3);
+   podloze(c,V,D.gr,q=>{c.fillStyle="#f1ede0";c.fillRect(-900,-900,1800,1800);c.strokeStyle="#c9c3ae";c.lineWidth=1/V.sk;c.stroke(q)});const wy=o=>o.v/6400*74*p;slupy(c,V,m.H,D.h.sm,wy);c.globalAlpha=1;c.restore();zanik(c,OKNO,po?1:18);
+   const [x,y]=V.p(m.top.x,m.top.y),a=skok((v-1.2)/.4),Y=y-wy(m.top);if(a>0){c.globalAlpha=cl(a);const l=26*a;c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(x,Y-2);c.lineTo(x,Y-l);c.stroke();const t=nf(m.top.v)+" osób",r=po?15:16;c.font=`750 ${r}px PJ`;const w=c.measureText(t).width/2+12;plakietka(c,t,Math.max(OX+w+4,Math.min(OX+OW-w-4,x)),Y-l-10,r);c.globalAlpha=1}
+   const R1=F.hs*1.2;tekst(c,m.n,F.txt[0],F.dol+R1*(po?.95:.62),R1,{ob:0,w:800,c:"#a63603",ls:"-1.5px"});leg(c,GM)}}];
+const Z="GUS, spis 2021, i GUGiK, budynki. Obliczenia: Polski Atlas";
+window.gotowe=film({czas:32.4,koniec:T.koniec,dane,sceny,napisy:[{od:T.kraj+.2,do:T.pol-.1,h:"Gdzie naprawdę mieszkamy?",p:"Im wyższy słup, tym więcej ludzi.",zr:Z},{od:T.pol+.1,do:T.miasta-.1,h:"Tu mieszka połowa Polski",zr:Z},{od:T.miasta+.1,do:T.koniec+.5,h:"Najludniejsze pole",p:"Jeden sześciokąt ma 23 hektary.",zr:Z}]});
+</script></body></html>

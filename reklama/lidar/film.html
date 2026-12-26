@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Co widzi lidar</title></head><body><script src="../silnik.js"></script><script>
+// Opowieści „Co widzi lidar” i „Rzeźba pod lasem” (?opowiesc=lidar, ?opowiesc=rzezba): te same wycinki zdjęć i modelu terenu z docs/img/podklady
+const {F,INK,KREM,cl,out,io,skok,nf,json,film,tekst,plakietka,zanik,OKNO}=R,po=F.nazwa==="poziom",[OX,OY,OW,OH]=OKNO;
+const OD=3.5,KR=4.9,MIEJ=[["21.7480,54.0321","Co kryje ten las?","Pruska twierdza","Twierdza Boyen w Giżycku. Z ziemi widać mury i drzewa, z góry gwiazdę.","Giżycko",1.25,.56,.46],["21.9801,51.3207","A tutaj?","Wąwozy jak żyłki liścia","Okolice Kazimierza Dolnego. Deszcz i koła wozów wyryły je w miękkim lessie.","Kazimierz Dolny",1.05],["15.7633,51.0561","Tylko pola i las?","Wulkan","Ostrzyca na Dolnym Śląsku. Został twardy bazalt z wnętrza komina.","Ostrzyca",1.15],["17.3777,52.5272","Co jest na tej wyspie?","Gród Mieszka I","Ostrów Lednicki. Równy pierścień to dawny wał.","Ostrów Lednicki",1.75,.585,.47]];
+const JAK=OD+KR*4,KON=JAK+5.4;
+const obraz=async s=>{const i=new Image();i.src=s;await i.decode();return i};
+async function dane(){const w=(await json("data/podklady/wycinki.json")),q=w.w||w;return{m:await Promise.all(MIEJ.map(async m=>({o:await obraz(`/docs/img/podklady/${q["orto|"+m[0]][0]}.webp`),n:await obraz(`/docs/img/podklady/${q["nmt|"+m[0]][0]}.webp`)})))}}
+const kadr=(c,i,z,fx=.5,fy=.5)=>{const s=Math.max(OW/i.naturalWidth,OH/i.naturalHeight)*z,w=i.naturalWidth*s,h=i.naturalHeight*s;c.imageSmoothingQuality="high";c.drawImage(i,Math.min(OX,Math.max(OX+OW-w,OX+OW/2-fx*w)),Math.min(OY,Math.max(OY+OH-h,OY+OH/2-fy*h)),w,h)};
+const samolot=(c,x,y,s)=>{c.save();c.translate(x,y);c.scale(s,s);c.fillStyle="#fff";c.strokeStyle=INK;c.lineWidth=1.4;c.lineJoin="round";c.beginPath();c.moveTo(17,0);c.quadraticCurveTo(15,-3,9,-3);c.lineTo(3,-3);c.lineTo(-3,-17);c.lineTo(-7,-17);c.lineTo(-4,-3);c.lineTo(-12,-2.4);c.lineTo(-15,-7);c.lineTo(-18,-7);c.lineTo(-16,0);c.lineTo(-18,7);c.lineTo(-15,7);c.lineTo(-12,2.4);c.lineTo(-4,3);c.lineTo(-7,17);c.lineTo(-3,17);c.lineTo(3,3);c.lineTo(9,3);c.quadraticCurveTo(15,3,17,0);c.closePath();c.fill();c.stroke();c.restore()};
+const T1=1.5,T2=1.35;// kiedy rusza samolot i jak długo leci
+const sceny=[...MIEJ.map((m,i)=>({od:OD+i*KR-(i?0:.3),do:OD+(i+1)*KR,rysuj(c,u,D){const v=u-(i?0:.3),z=m[5]*(1+.018*v),p=io((v-T1)/T2),x=OX-30+(OW+60)*p,q=D.m[i];kadr(c,q.o,z,m[6],m[7]);
+   if(p>0){c.save();c.beginPath();c.rect(OX,OY,x-OX,OH);c.clip();kadr(c,q.n,z,m[6],m[7]);c.restore()}
+   if(p>0&&p<1){const g=c.createLinearGradient(x-70,0,x+4,0);g.addColorStop(0,"rgba(255,70,70,0)");g.addColorStop(1,"rgba(255,70,70,.5)");c.fillStyle=g;c.fillRect(Math.max(OX,x-70),OY,x-Math.max(OX,x-70),OH);c.fillStyle="#ff4646";c.fillRect(x-1.2,OY,2.4,OH);for(let k=0;k<34;k++){const yy=OY+((k*137.5+Math.floor(v*30)*61)%OH);c.fillStyle="rgba(255,235,235,.95)";c.beginPath();c.arc(x,yy,1.7,0,7);c.fill()}samolot(c,x,OY+OH*.5,1.25)}
+   zanik(c,OKNO,po?1:14)}})),
+ {od:JAK,do:KON+.6,rysuj(c,u){// przekrój: samolot, impulsy, drzewa i goła ziemia
+   const [x0,y0,w,h]=F.map,g=x=>y0+h*.8+Math.sin(x/w*7+.6)*h*.035-Math.exp(-(((x-w*.56)/(w*.1))**2))*h*.1+Math.exp(-(((x-w*.4)/(w*.045))**2))*h*.07;c.save();c.beginPath();c.roundRect(x0,y0,w,h,18);c.clip();const n=c.createLinearGradient(0,y0,0,y0+h);n.addColorStop(0,"#bfdcea");n.addColorStop(1,"#eef4ee");c.fillStyle=n;c.fillRect(x0,y0,w,h);
+   const px=x0+w*(-.08+1.16*cl((u-.2)/3.7)),py=y0+h*.13;
+   const dr=cl((u-3.4)/.8);for(let i=0;i<17;i++){const X=w*(.03+i*.06),Y=g(X),H=h*(.17+.05*Math.sin(i*2.7)),f=1-dr*.88;c.globalAlpha=f;c.fillStyle="#7a5a3c";c.fillRect(x0+X-2,Y-H*.45,4,H*.45);c.fillStyle=i%2?"#4d8a4e":"#5f9d57";c.beginPath();c.ellipse(x0+X,Y-H*.66,w*.034,H*.42,0,0,7);c.fill()}c.globalAlpha=1;
+   c.fillStyle="#b99a6b";c.beginPath();c.moveTo(x0,y0+h);for(let X=0;X<=w;X+=3)c.lineTo(x0+X,g(X));c.lineTo(x0+w,y0+h);c.fill();
+   // impulsy: część wraca od koron, część dochodzi do ziemi
+   for(let k=0;k<46;k++){const X=w*(k+.5)/46,t=(px-x0-X)/w*3.2;if(t<=0)continue;const ziemia=k%3!==1,Y=ziemia?g(X):g(X)-h*(.15+.05*Math.sin(k)),d=Math.min(1,t/.35);if(t<.5){c.strokeStyle="rgba(255,70,70,"+(.75*(1-t/.5))+")";c.lineWidth=1.3;c.beginPath();c.moveTo(x0+X+(1-d)*0,py);c.lineTo(x0+X,py+(Y-py)*d);c.stroke()}if(d>=1){c.globalAlpha=ziemia?1:1-dr;c.fillStyle=ziemia?"#d8202c":"#2f7d4f";c.beginPath();c.arc(x0+X,Y,2.6,0,7);c.fill();c.globalAlpha=1}}
+   samolot(c,px,py,1.3);c.restore()}}];
+const Z="Zdjęcia lotnicze i model terenu z lidaru: GUGiK";
+const N=[];MIEJ.forEach((m,i)=>{const o=OD+i*KR;N.push({od:o+.12,do:o+T1+T2*.55,h:m[1],p:"Zwykłe zdjęcie z lotu ptaka.",zr:Z},{od:o+T1+T2*.62,do:o+KR-.08,h:m[2],p:m[3],zr:Z})});
+window.gotowe=film({czas:KON+5,koniec:KON,dane,sceny,napisy:[...N,{od:JAK+.12,do:KON+.5,h:"Tak działa lidar",p:"Samolot wysyła impulsy światła. Część przechodzi między liśćmi i mierzy samą ziemię.",zr:"Rysunek poglądowy"}]});
+</script></body></html>

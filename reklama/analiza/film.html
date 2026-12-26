@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Gdzie pada cień</title></head><body><script src="../silnik.js"></script><script src="/docs/analiza-model.js"></script><script>
+// Tryb analizy: cienie liczy ten sam kod co w atlasie (docs/analiza-model.js), budynki w krakow.json to wycinek OpenStreetMap
+const {F,INK,KREM,cl,out,io,skok,nf,json,el,film,tekst,plakietka,zanik,OKNO}=R,M=window.AnalizaModel,po=F.nazwa==="poziom",[MX,MY,MW,MH]=F.map;
+const T={dzien:3.5,rok:11.8,tryby:18.2,koniec:24},m0={lon:19.9378,lat:50.0614},WYS=82,CX=OKNO[0]+OKNO[2]/2,CY=OKNO[1]+OKNO[3]/2,PX=OKNO[2]/(po?560:600);
+const KY=110;// środek kadru na północ od Rynku, żeby zmieścił się zimowy cień wieży
+const X=x=>CX+(x-20)*PX,Y=y=>CY-(y-KY)*PX;
+const warstwa=()=>{const c=document.createElement("canvas");c.width=F.w*2;c.height=F.h*2;const x=c.getContext("2d");x.scale(2,2);return[c,x]};
+async function dane(){const k=(await fetch("krakow.json").then(r=>r.json())).o,[t,c]=warstwa(),[d,e]=warstwa(),[s,z]=warstwa(),rys=(c,g,zam)=>{c.beginPath();g.forEach(L=>{L.forEach((q,i)=>c[i?"lineTo":"moveTo"](X(q[0]),Y(q[1])));zam&&c.closePath()})};
+ c.fillStyle="#efeadb";c.fillRect(...OKNO);for(const o of k)if(o.t==="z"||o.t==="w"){rys(c,o.g,1);c.fillStyle=o.t==="w"?"#a9cfe0":"#cfe0b0";c.fill("evenodd")}
+ c.lineCap=c.lineJoin="round";c.strokeStyle="#fbf9f1";for(const o of k)if(o.t==="d"&&!/rail|transit/.test(o.c)){rys(c,o.g);c.lineWidth=(/path|service|track/.test(o.c)?3:/minor/.test(o.c)?7:11)*PX;c.stroke()}
+ const B=k.filter(o=>o.t==="b"&&!o.d).map(o=>{let a=1/0,b=1/0,u=-1/0,v=-1/0;o.g[0].forEach(([x,y])=>{a=Math.min(a,x);b=Math.min(b,y);u=Math.max(u,x);v=Math.max(v,y)});return{g:o.g.map(L=>L.length&&L[0].join()!==L.at(-1).join()?[...L,L[0]]:L),h:o.h,x:(a+u)/2,y:(b+v)/2}}).filter(b=>Math.abs(b.x-20)<OKNO[2]/PX/2+320&&Math.abs(b.y-KY)<OKNO[3]/PX/2+320);
+ for(const b of B){rys(e,b.g,1);const q=cl((b.h-8)/40);e.fillStyle=`rgb(${Math.round(233-q*30)},${Math.round(196-q*70)},${Math.round(160-q*70)})`;e.fill("evenodd");e.strokeStyle="rgba(120,72,48,.45)";e.lineWidth=.6;e.stroke()}
+ const w=B.reduce((a,b)=>b.h>a.h?b:a);return{t,d,s,z,B,w}}
+const wid=OKNO[2]/PX/2+30;
+function plan(c,D,d,q,nap){const t=M.chwila(d,q),s=M.slonce(t,m0);c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(D.t,0,0);c.restore();
+ if(s.w>0){D.z.save();D.z.setTransform(1,0,0,1,0,0);D.z.clearRect(0,0,F.w*2,F.h*2);D.z.restore();D.z.fillStyle="#26364f";M.rysuj(D.z,D.B,s,X,Y,wid+KY);c.save();c.globalAlpha=.46;c.setTransform(1,0,0,1,0,0);c.drawImage(D.s,0,0);c.restore()}
+ c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(D.d,0,0);c.restore();
+ // barwa światła: noc, świt, dzień
+ const n=cl((6-s.w)/9);if(n){c.fillStyle=`rgba(${s.w>0?"214,120,60":"30,42,86"},${n*(s.w>0?.26:.5)})`;c.fillRect(...OKNO)}zanik(c,OKNO,po?1:16);return s}
+const zegar=(c,s,pod)=>{const x=F.txt[0],h=F.hs,r=h*(po?1.6:1.5),y=F.dol+r*(po?.85:.56);tekst(c,s,x-2,y,r,{ob:0,w:800,c:"#8f1226",ls:"-2px"});const w=c.measureText(s).width;po?tekst(c,pod,x,y+h*1.25,h*.5,{ob:0,w:600,c:"#4a5c65"}):tekst(c,pod,x+w+4,y+h*.2,h*.46,{ob:0,w:600,c:"#4a5c65"})};
+const g2=q=>`${Math.floor(q/60)}:${String(Math.floor(q%60)).padStart(2,"0")}`,MI=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
+const TR=[["Odległość","Zmierz trasę",0],["Profil","Zobacz, gdzie pod górę",1],["Punkt","Co jest wokół adresu",2],["Obszar","Policz, co jest w środku",3],["Bufory","Znajdź wolne miejsca",4],["Cienie","Ile słońca ma dom",5]];
+const ikona=(c,n,x,y,r)=>{c.save();c.translate(x,y);c.strokeStyle=c.fillStyle="#306078";c.lineWidth=r*.16;c.lineJoin=c.lineCap="round";const l=(...p)=>{c.beginPath();p.forEach((q,i)=>c[i?"lineTo":"moveTo"](q[0]*r,q[1]*r));c.stroke()},k=(a,b,s,f)=>{c.beginPath();c.arc(a*r,b*r,s*r,0,7);f?c.fill():c.stroke()};
+ if(n===0){l([-.7,.6],[.7,-.6]);k(-.75,.65,.2,1);k(.75,-.65,.2,1)}if(n===1){l([-1,.7],[-.35,-.5],[.05,.15],[.45,-.35],[1,.7],[-1,.7])}if(n===2){k(0,-.25,.55);l([-.42,.12],[0,.95],[.42,.12]);k(0,-.25,.17,1)}if(n===3)l([-.8,-.4],[.1,-.85],[.85,-.1],[.45,.8],[-.6,.65],[-.8,-.4]);if(n===4){k(0,0,.28,1);k(0,0,.62);c.setLineDash([r*.25,r*.25]);k(0,0,.98)}if(n===5){k(-.35,-.5,.28,1);c.strokeRect(-.05*r,-.35*r,.55*r,1.05*r);c.globalAlpha=.35;c.beginPath();c.moveTo(.5*r,.7*r);c.lineTo(1.1*r,.95*r);c.lineTo(.4*r,.95*r);c.lineTo(-.05*r,.7*r);c.fill()}c.restore()};
+const sceny=[{od:T.dzien-.3,do:T.rok,rysuj(c,u,D){const q=275+(1256-275)*cl((u-.6)/7.2);plan(c,D,"2026-06-21",q);zegar(c,g2(q),"21 czerwca")}},
+ {od:T.rok,do:T.tryby,rysuj(c,u,D){const i=Math.round(183*io((u-1)/3)),d=new Date(Date.UTC(2026,5,21+i)).toISOString().slice(0,10),z=M.dzienny(d,m0),s=plan(c,D,d,z.poludnie),L=WYS/Math.tan(s.w*Math.PI/180),a=s.az*Math.PI/180,w=D.w,e=[w.x-Math.sin(a)*L,w.y-Math.cos(a)*L];
+   zegar(c,`${+d.slice(8)} ${MI[+d.slice(5,7)-1]}`,"w południe");
+   c.strokeStyle="#d8434f";c.lineWidth=3;c.lineCap="round";c.beginPath();c.moveTo(X(w.x),Y(w.y));c.lineTo(X(e[0]),Y(e[1]));c.stroke();[[w.x,w.y],e].forEach(p=>{c.fillStyle="#d8434f";c.strokeStyle="#fff";c.lineWidth=2;c.beginPath();c.arc(X(p[0]),Y(p[1]),5,0,7);c.fill();c.stroke()});plakietka(c,`cień wieży: ${nf(Math.round(L))} m`,X(e[0])+(po?14:12),Y(e[1])-2,po?15:16,{a:"left",tlo:"#d8434f"})}},
+ {od:T.tryby,do:T.koniec+.6,rysuj(c,u){const g=12,W=(MW-g)/2,H=(MH-2*g)/3;TR.forEach(([n,o,i])=>{const a=out((u-.2-i*.3)/.45);if(a<=0)return;const x=MX+i%2*(W+g),y=MY+(i>>1)*(H+g)+(1-a)*18;c.globalAlpha=a;c.fillStyle="#fffdf6";c.beginPath();c.roundRect(x,y,W,H,16);c.fill();c.strokeStyle="#ddd7c4";c.lineWidth=1;c.stroke();ikona(c,i,x+40,y+H*.29,H*.15);tekst(c,n,x+16,y+H*.62,W*.095,{ob:0,w:800});tekst(c,o,x+16,y+H*.82,W*.066,{ob:0,w:500,c:"#4a5c65"});c.globalAlpha=1})}}];
+const Z="Budynki: © autorzy OpenStreetMap. Cienie: obliczenia Polskiego Atlasu, płaski teren";
+window.gotowe=film({czas:29,koniec:T.koniec,dane,sceny,napisy:[{od:T.dzien+.2,do:T.rok-.1,h:"Gdzie pada cień?",p:"",zr:"Kraków, Rynek Główny. "+Z},{od:T.rok+.1,do:T.tryby-.1,h:"Zimą cień rośnie",zr:"Kraków, wieża mariacka, 82 m. "+Z},{od:T.tryby+.1,do:T.koniec+.5,h:"Sześć narzędzi w trybie analizy",p:"Odległość i profil są bezpłatne.",zr:"Tryb analizy w Polskim Atlasie"}]});
+</script></body></html>

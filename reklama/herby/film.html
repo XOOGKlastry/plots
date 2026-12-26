@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Polska jak witraż</title></head><body><script src="../silnik.js"></script><script>
+// Warstwa „Herby gmin jak witraż” (?herby=1). polska.webp i okolica.webp to wycinki z docs/data/herby/herby.pmtiles
+const {F,P,KREM,cl,out,io,nf,el,json,rzut,mapa,maluj,kontur,zanik,OKNO,film,tekst}=R,BP=[14.12,48.99,24.16,54.84],BO=[18.3,49.75,20.3,50.95];
+const T={hak:3.5,barwy:9.6,motywy:15.6,koniec:22.6};
+const BARWY=[["c","Czerwone","#d3343f"],["n","Niebieskie","#2f74bd"],["z","Zielone","#2f9258"],["y","Żółte","#b98a08"]],MOT=[["orly","Orły","#8f1226"],["gryfy","Gryfy","#8f1226"],["ryby","Ryby","#306078"],["lwy","Lwy","#b0701a"]];
+const obraz=async s=>{const i=new Image();i.src=s;await i.decode();return i};
+async function dane(){const [D,b,m,pol,ok]=await Promise.all([mapa(),json("data/herby/barwy.json"),json("data/herby/motywy.json"),obraz("polska.webp"),obraz("okolica.webp")]);
+ const Z=(k,l)=>{const s=new Set(l);return{k,n:l.length,s}};return{...D,pol,ok,b:BARWY.map(q=>Z(q,b[q[0]])),m:MOT.map(q=>Z(q,Object.entries(m.entries).filter(e=>e[1].motifs?.includes(q[0])).map(e=>e[0])))}}
+const wstaw=(c,i,B,p,a=1)=>{const [x,y]=p(B[0],B[3]),[X,Y]=p(B[2],B[1]);c.globalAlpha=a;c.imageSmoothingQuality="high";c.drawImage(i,x,y,X-x,Y-y);c.globalAlpha=1};
+const wybor=(c,u,D,L,kr)=>{const i=Math.min(L.length-1,Math.floor(u/kr)),v=u-i*kr,q=L[i];wstaw(c,D.pol,BP,P);const m=out(v/.35);c.globalAlpha=1;
+ maluj(c,D,g=>q.s.has(g.k)?null:"#ece9dc");if(m<1){const w=L[i-1];c.globalAlpha=1-m;if(w){c.save();const s=new Path2D();D.gm.forEach(g=>w.s.has(g.k)&&s.addPath(g.p));c.clip(s);wstaw(c,D.pol,BP,P,1-m);c.restore()}else wstaw(c,D.pol,BP,P,1-m);c.globalAlpha=1}
+ c.strokeStyle=q.k[2];c.lineWidth=1.1;D.gm.forEach(g=>q.s.has(g.k)&&c.stroke(g.p));kontur(c,D,"#6d7a7e",1);
+ const [x]=F.txt,h=F.hs,yy=F.dol+h*(F.nazwa==="poziom"?1.1:.72);tekst(c,q.k[1],x,yy,h*1.25,{ob:0,w:800,c:q.k[2],ls:"-1.5px"});const w=c.measureText(q.k[1]).width;tekst(c,nf(Math.round(q.n*out(v/.6))),x+w+h*.35-4,yy,h*1.25,{ob:0,w:500,c:"#17303b",ls:"-1px"})};
+const sceny=[{od:T.hak-.3,do:T.barwy,rysuj(c,u,D){
+  // odjazd: od okolic Śląska i Krakowa do całego kraju
+  const p=io((u-1.1)/3.9),g=(a,b)=>a*(b/a)**p,z=g(4.1,1),[cx,cy]=P(19.3,50.35),[mx,my]=[OKNO[0]+OKNO[2]/2,OKNO[1]+OKNO[3]/2],k=(z-1)/3.1,dx=(mx-cx)*k,dy=(my-cy)*k;
+  const Q=(lo,la)=>{const [x,y]=P(lo,la);return[cx+(x-cx)*z+dx+u*3*k,cy+(y-cy)*z+dy]};
+  c.save();c.beginPath();c.rect(...OKNO);c.clip();wstaw(c,D.pol,BP,Q);if(z>1.5)wstaw(c,D.ok,BO,Q,cl((z-1.5)/.8));c.restore();zanik(c,OKNO)}},
+ {od:T.barwy,do:T.motywy,rysuj(c,u,D){wybor(c,u,D,D.b,1.5)}},
+ {od:T.motywy,do:T.koniec+.6,rysuj(c,u,D){wybor(c,u,D,D.m,1.7)}}];
+const Z="Herby: Wikimedia Commons i strony gmin. Granice gmin: GUGiK";
+window.gotowe=film({czas:27.6,koniec:T.koniec,dane,sceny,napisy:[
+ {od:T.hak+.2,do:T.barwy-.1,h:"Polska jak witraż",p:"Każda gmina wypełniona swoim herbem i jego barwami.",zr:Z},
+ {od:T.barwy+.1,do:T.motywy-.1,h:"Jakiej barwy jest twój herb?",zr:Z},{od:T.motywy+.1,do:T.koniec+.5,h:"Co na nich znaleźliśmy?",zr:Z}]});
+</script></body></html>
