@@ -1272,6 +1272,7 @@
   LAYERS.push(...(window.MIEJSCA?.warstwy({ legendRow, note, link, esc, map }) || []));
   LAYERS.push(...(window.DROGI_NUMERY?.warstwy({ legendRow, esc, map }) || []));
   LAYERS.push(...(window.WARSTWY_GRUPA?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
+  LAYERS.push(...(window.WARSTWY_ODKRYCIA?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
   LAYERS.push(...(window.URZEDOWE?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
   window.ExtraLayers = { LAYERS, legendRow, note, row, link, fmt, compare: cmpQuick, comparisonActive: () => !!cmp };
 
