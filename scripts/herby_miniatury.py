@@ -18,6 +18,32 @@ SAMPLES = {
     "klosy":"2412013","gwiazdy":"1263011","ksiezyc":"1864011","slonce":"2601013",
     "dziki":"0610033","bobry":"1434113","jednorozce":"2803043","wrony":"3024083",
     "anioly":"1206123","podkowy":"2002063","topory":"2801011","kola":"3009011",
+    "wilki":"0208103",
+    "lisy":"3212012",
+    "psy":"0810043",
+    "ptaki":"3209042",
+    "raki":"0612012",
+    "pszczoly":"0402062",
+    "weze":"0618022",
+    "postacie":"0224013",
+    "litery":"0620043",
+    "strzaly":"1007052",
+    "liscie":"1004043",
+    "fale":"2203072",
+    "gory":"0807053",
+    "serca":"0208051",
+    "dzwony":"2201012",
+    "kotwice":"3204073",
+    "mlyny":"0601042",
+    "poroze":"0812023",
+    "muszle":"1015013",
+    "glowy":"2470011",
+    "oko":"1434093",
+    "mitry":"1418063",
+    "pastoraly":"0405022",
+    "winogrona":"3031023",
+
+
 }
 def main() -> None:
     manifest = json.loads((DATA/"municipality-crests.json").read_text(encoding="utf-8"))["entries"]

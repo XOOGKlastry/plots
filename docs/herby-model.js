@@ -10,12 +10,12 @@
   const NOTHING=["==",["get","k"],"-"];
   // The grouping and emoji are UI cues; the data index and real preview determine membership.
   const GROUPS=[
-    {id:"animals",label:"Zwierzęta",icon:"🐾",keys:["orly","gryfy","lwy","jelenie","konie","niedzwiedzie","kozy","barany","ryby","smoki","byki","zubry","zbiki","koguty","pelikany","labedzie","mewy","kruki","dziki","bobry","jednorozce","wrony"]},
-    {id:"symbols",label:"Symbole",icon:"👑",keys:["korony","krzyze","miecze","klucze","rogi","anioly","podkowy"]},
-    {id:"nature",label:"Przyroda",icon:"🌿",keys:["drzewa","kwiaty","klosy","gwiazdy","ksiezyc","slonce"]},
-    {id:"objects",label:"Budowle i praca",icon:"🏰",keys:["wieze","mloty","statki","topory","kola"]}
+    {id:"animals",label:"Zwierzęta",icon:"🐾",keys:["orly","gryfy","lwy","jelenie","konie","niedzwiedzie","kozy","barany","ryby","smoki","byki","zubry","zbiki","koguty","pelikany","labedzie","mewy","kruki","dziki","bobry","jednorozce","wrony","wilki","lisy","psy","ptaki","raki","pszczoly","weze","poroze"]},
+    {id:"symbols",label:"Symbole",icon:"👑",keys:["korony","krzyze","miecze","klucze","rogi","anioly","podkowy","postacie","litery","strzaly","serca","glowy","oko","mitry","pastoraly"]},
+    {id:"nature",label:"Przyroda",icon:"🌿",keys:["drzewa","kwiaty","klosy","gwiazdy","ksiezyc","slonce","liscie","fale","gory","muszle","winogrona"]},
+    {id:"objects",label:"Budowle i praca",icon:"🏰",keys:["wieze","mloty","statki","topory","kola","dzwony","kotwice","mlyny"]}
   ];
-  const EMOJI={orly:"🦅",gryfy:"🛡️",lwy:"🦁",jelenie:"🦌",konie:"🐎",niedzwiedzie:"🐻",kozy:"🐐",barany:"🐏",ryby:"🐟",smoki:"🐉",byki:"🐂",zubry:"🦬",zbiki:"🐈",koguty:"🐓",pelikany:"🐦",labedzie:"🦢",mewy:"🐦",kruki:"🐦‍⬛",dziki:"🐗",bobry:"🦫",jednorozce:"🦄",wrony:"🐦‍⬛",anioly:"👼",podkowy:"🧲",topory:"🪓",kola:"🛞",korony:"👑",krzyze:"✝️",miecze:"⚔️",klucze:"🗝️",rogi:"📯",drzewa:"🌳",kwiaty:"🌸",klosy:"🌾",gwiazdy:"⭐",ksiezyc:"🌙",slonce:"☀️",wieze:"🏰",mloty:"⚒️",statki:"⛵"};
+  const EMOJI={glowy:"👤",oko:"👁️",mitry:"⛪",pastoraly:"🪄",winogrona:"🍇",wilki:"🐺",lisy:"🦊",psy:"🐕",ptaki:"🐦",raki:"🦞",pszczoly:"🐝",weze:"🐍",postacie:"🧑",litery:"🔤",strzaly:"🏹",liscie:"🍃",fale:"🌊",gory:"⛰️",serca:"❤️",dzwony:"🔔",kotwice:"⚓",mlyny:"🌬️",poroze:"🦌",muszle:"🐚",orly:"🦅",gryfy:"🛡️",lwy:"🦁",jelenie:"🦌",konie:"🐎",niedzwiedzie:"🐻",kozy:"🐐",barany:"🐏",ryby:"🐟",smoki:"🐉",byki:"🐂",zubry:"🦬",zbiki:"🐈",koguty:"🐓",pelikany:"🐦",labedzie:"🦢",mewy:"🐦",kruki:"🐦‍⬛",dziki:"🐗",bobry:"🦫",jednorozce:"🦄",wrony:"🐦‍⬛",anioly:"👼",podkowy:"🧲",topory:"🪓",kola:"🛞",korony:"👑",krzyze:"✝️",miecze:"⚔️",klucze:"🗝️",rogi:"📯",drzewa:"🌳",kwiaty:"🌸",klosy:"🌾",gwiazdy:"⭐",ksiezyc:"🌙",slonce:"☀️",wieze:"🏰",mloty:"⚒️",statki:"⛵"};
   const animalKeys=new Set(GROUPS[0].keys);
   const emoji=k=>EMOJI[k]||"🛡️";
   function preview(doc,k,m){

@@ -54,9 +54,9 @@ test("Filters keep the authentic geometry and separately mask unknown and other 
 });
 test("Mosaic entry point uses real lazy data and the existing PRG overlay; filters and fallback are accessible",()=>{
   const h=read("herby-mapa.js"), sw=read("sw.js"), index=read("index.html");
-  assert.match(index,/herby-model\.js\?v=3.*herby-mapa\.js\?v=6/);
-  assert.match(sw,/herby-model\.js\?v=3.*herby-mapa\.js\?v=6/);
-  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=4"\)/);
+  assert.match(index,/herby-model\.js\?v=4.*herby-mapa\.js\?v=7/);
+  assert.match(sw,/herby-model\.js\?v=4.*herby-mapa\.js\?v=7/);
+  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=5"\)/);
   assert.match(h,/MunicipalityContext\.ready\(\)/);
   assert.match(h,/data-tryb="barwy"/);assert.match(h,/data-tryb="motywy"/);
   assert.match(h,/M\.filters\(motyw\)/);assert.match(h,/M\.match\(motyw\)/);
@@ -80,7 +80,7 @@ test("Illustrated categories: actual crest bytes, every published sample is corr
   assert.equal(model.preview({version:1,entries:{orly:{...mini.entries.orly,src:"javascript:alert(1)"}}},"orly",m),null);
   const groups=model.GROUPS.flatMap(g=>g.keys);
   assert.equal(groups.length,new Set(groups).size);assert.deepEqual(new Set(groups),new Set(m.labels.keys()));
-  const h=read("herby-mapa.js");assert.match(h,/data\/herby\/miniatury\.json\?v=2/);
+  const h=read("herby-mapa.js");assert.match(h,/data\/herby\/miniatury\.json\?v=3/);
   assert.match(h,/loading="lazy" decoding="async"/);assert.match(h,/aria-pressed="\$\{motyw===key\}"/);
   assert.match(h,/Wyczyść wybór/);assert.match(h,/Wszystkie zwierzęta i stworzenia/);
 });
@@ -112,4 +112,12 @@ test("Dated missing-image research is recorded on the right municipality, withou
   for(const [k,r] of Object.entries(missing.entries)){
     assert(m.missing.includes(k));assert(!manifest[k]);assert.deepEqual(m.entries.get(k).missingReview,r);assert.equal(m.entries.get(k).motifs.length,0);assert.equal(model.source(m.entries.get(k)),new URL(r.source).href);assert.match(r.date,/^\d{4}/);
   }
+});
+
+
+test("New visual motifs link to exact assets and distinguish actual leaves from heart shapes",()=>{
+  const examples={wilki:"0208103",lisy:"3212012",psy:"0810043",raki:"0612012",pszczoly:"0402062",weze:"0618022",liscie:"2408011",mlyny:"0601042",dzwony:"2201012",oko:"1434093",glowy:"2470011"};
+  for(const [motif,k] of Object.entries(examples))assert(m.entries.get(k).motifs.includes(motif),motif+":"+k);
+  assert(!m.entries.get("2408011").motifs.includes("serca"));
+  assert(m.counts.visualReviewed>=851);assert(m.known.length>=1459);assert(m.labels.size>=64);
 });
