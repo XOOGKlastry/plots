@@ -114,7 +114,7 @@
     fab.classList.toggle("ap-swieci",!!n);const opis=n?`Warstwy mapy, włączone: ${n}`:"Warstwy mapy";if(fab.getAttribute("aria-label")!==opis)fab.setAttribute("aria-label",opis);
     if(panel.hidden)return;
     naMiejsce();if(terrain.getAttribute("aria-pressed")!==String(!!t?.checked))terrain.setAttribute("aria-pressed",String(!!t?.checked));
-    const porown=window.ExtraLayers?.comparisonActive?.()?"Zakończ porównanie":"Porównaj suwakiem", pb=compare.querySelector("b");if(pb.textContent!==porown)pb.textContent=porown;
+    const porown=window.ExtraLayers?.comparisonActive?.()?"Zakończ porównanie":"Porównaj suwakiem", pb=compare.querySelector("b");if(pb.dataset.pl!==porown){pb.dataset.pl=porown;pb.textContent=porown;}
     if(sekcja.hidden!==!n)sekcja.hidden=!n;renderList();
     if(dotyk&&(performance.now()-dotyk.t>900||!dotyk.el.isConnected))dotyk=null;
     if(dotyk){const o=dotyk.el.getBoundingClientRect().top-dotyk.y;if(Math.abs(o)>1)panel.scrollTop+=o;}

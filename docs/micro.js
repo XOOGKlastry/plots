@@ -211,7 +211,7 @@
   }
 
   /* ---------- 4. szkielet i jego połysk, który odsłania treść ---------- */
-  const WAIT = /^\s*(Wczytuję|Sprawdzam|Pobieram|Ładuję)(\s|…)/;
+  const WAIT = /^\s*(Wczytuję|Sprawdzam|Pobieram|Ładuję|Loading|Checking|Fetching)(\s|…)/;
   function skeleton(p) {
     if (p.classList.contains("sk") || p.childElementCount || !WAIT.test(p.textContent)) return;
     const t = p.textContent; p.classList.add("sk"); p.setAttribute("role", "status");

@@ -22,6 +22,7 @@
   /* Number count-up: the first number in the element's first text node runs from 0 to its value. */
   const NUM = /([+−-]?)(\d{1,3}(?:[\s ]\d{3})+|\d+)(,\d+)?/;
   function countUp(el) {
+    if (window.Jezyk?.en) return; // po angielsku przecinek dzieli tysiące, liczby pokazują się od razu
     const node = [...el.childNodes].find(n => n.nodeType === 3 && NUM.test(n.textContent));
     if (!node) return;
     const text = node.textContent, m = text.match(NUM), digits = m[3] ? m[3].length - 1 : 0;

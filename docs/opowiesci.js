@@ -798,6 +798,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
       if (!dawna && p.era && !p.era.today && p.era.to < new Date().getFullYear()-2 && (on==="mapa"||on==="orto")) d.src = `${d.src || ""}; współczesny podkład pokazuje położenie, nie stan z epoki`; }
     pasekPodkladow(p, on, st);
     wizLayers(); wizTip = d.tip || null; obiekty = d.feats || [];
+    if (window.Jezyk?.en) for (const f of d.feats || []) for (const k of ["l", "t"]) if (typeof f.properties[k] === "string") f.properties[k] = f.properties[k].split(/(<[^>]*>)/).map(x => x[0] === "<" ? x : window.Jezyk.czysty(x)).join("");
     map.getSource("op-v").setData({ type: "FeatureCollection", features: d.feats || [] }); window.DROGI_NUMERY?.ruch(step.k?.jedzie);
     if (map.getSource("op-g")) { map.removeFeatureState({ source: "op-g" }); if (d.fill) for (const f of Z.geo.features) { const c = d.fill(f.properties.k); if (c) map.setFeatureState({ source: "op-g", id: f.properties.k }, { c }); }
       const me = window.PLOTS_GMINY?.current?.(); if (d.fill && me) map.setFeatureState({ source: "op-g", id: me }, { sel: true }); }
@@ -833,7 +834,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
   /* Czarne granice działek z podkładu zasłaniałyby rysunek. */
   function wizOff() { lotyOff(); window.DROGI_NUMERY?.ruch(null); window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-wyc", "op-maska", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); staraK = ""; for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
   async function render() {
-    clearTimeout(graT); const st = story, step = st.steps[idx], my = ++rtok; window.AsystentLektor?.prepare(st.id+":"+idx); if(ui.pk.dataset.compact==="1"){ui.pk.hidden=true;zwinPodklady();syncPodklady();} window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); punkty.zamknij(); obiekty = null; if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
+    clearTimeout(graT); const st = story, step = st.steps[idx], my = ++rtok; if (window.Jezyk?.en) { await window.Jezyk.opowiesc(st.id); if (!ui || my !== rtok) return; } window.AsystentLektor?.prepare(st.id+":"+idx); if(ui.pk.dataset.compact==="1"){ui.pk.hidden=true;zwinPodklady();syncPodklady();} window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); punkty.zamknij(); obiekty = null; if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
     punktyGotowe = false; map.getCanvas().style.cursor = ""; punkty.akcje([]); ui.mjs.innerHTML = "";
     ui.card.style.setProperty("--op-c", st.color);
     let body = "", src = "", failed = false;
@@ -1162,10 +1163,10 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     try { const u = new URL(location.href); u.searchParams.delete("tryb"); history.replaceState(history.state, "", u); } catch { /* bez zmiany adresu */ }
   }
   /* Sam tekst i pierwsze zdjęcie kroku, dla listy opowieści z okolicy. */
-  async function tresc(id, i) {
+  async function tresc(id, i) { await window.Jezyk?.opowiesc(id); const T = s => window.Jezyk ? window.Jezyk.czysty(s) : s;
     const q = STORIES.find(s => s.id === id)?.steps[i]; if (!q?.draw) return null; const d = document.createElement("template"); d.innerHTML = (await q.draw(q.v0)).html;
     const im = d.content.querySelector(".op-foto img"), g = im ? null : (await galeria(id))[q.title]?.[0];
-    return { tekst: d.content.querySelector(".op-t")?.textContent.trim() || "", img: im ? im.getAttribute("src") : g ? commons(g[0], 500) : "", alt: im?.alt || g?.[3] || "", podpis: im?.closest("figure")?.querySelector("figcaption")?.innerHTML || (g ? `Fot. ${esc(g[1])}, ${esc(g[2])}` : "") };
+    return { tekst: T(d.content.querySelector(".op-t")?.textContent.trim() || ""), img: im ? im.getAttribute("src") : g ? commons(g[0], 500) : "", alt: im?.alt || g?.[3] || "", podpis: im?.closest("figure")?.querySelector("figcaption")?.innerHTML || (g ? `Fot. ${esc(g[1])}, ${esc(g[2])}` : "") };
   }
   window.Opowiesci = { wycinek: at => { const w = wyciety("orto", at); if (w && ui) podspod(w); }, open, menu, leave, close, isOpen: () => document.body.classList.contains("op-open"), stories: () => STORIES.map(s => s.id), catalog: () => STORIES.map(s => {const entry=spis().get(s.id);return {id:s.id,title:s.title,sub:s.sub,updated:storyDate(s)||null,steps:s.steps.map((q,i)=>({title:q.title,search:entry?.k[i]?.[1]||"",x:q.k?.x||null}))};}), go: i => go(i), krok: (id, i) => STORIES.find(s => s.id === id)?.steps[i], tresc, state: () => ({ story: story?.id, idx, gra }), graj };
   document.addEventListener("click", e => { const k = e.target.closest("[data-op-krok]"), s = e.target.closest(".op-spb"); if (k && story) { go(+k.dataset.opKrok); return; }

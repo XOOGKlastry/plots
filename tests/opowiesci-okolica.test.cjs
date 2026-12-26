@@ -11,6 +11,6 @@ test("dwa zdania: skróty i inicjały ich nie dzielą, a przy kilku miastach wyg
   assert.equal(O.zdaniaO("Są małe muzea. W Łowiczu jest muzeum guzików. W Kielcach jest muzeum zabawek.", ["Kielce"]), "Są małe muzea. W Kielcach jest muzeum zabawek.");
 });
 test("udostępnianie: krok ma przycisk, a każda opowieść stronę z podglądem", () => {
-  const { catalogue } = require("../scripts/opowiesci-daty.cjs"), S = catalogue(czytaj, fs.readdirSync(D)), u = czytaj("opowiesci-udostepnij.js"); assert.match(czytaj("opowiesci.js"), /OpowiesciUdostepnij\?\.guzik\(\)/); assert.match(u, /`o\/\$\{id\}\.html`/); assert.doesNotMatch(u + czytaj("opowiesci-okolica.js"), /—|pushState/);
+  const { catalogue } = require("../scripts/opowiesci-daty.cjs"), S = catalogue(czytaj, fs.readdirSync(D)), u = czytaj("opowiesci-udostepnij.js"); assert.match(czytaj("opowiesci.js"), /OpowiesciUdostepnij\?\.guzik\(\)/); assert.match(u, /"en\/" : ""\}o\/\$\{id\}\.html`/); assert.doesNotMatch(u + czytaj("opowiesci-okolica.js"), /—|pushState/);
   for (const s of S) { const f = path.join(D, "o", s.id + ".html"); assert.ok(fs.existsSync(f), s.id); const h = fs.readFileSync(f, "utf8"); assert.doesNotMatch(h, /og:url/); if (!fs.existsSync(path.join(D, "img/opowiesci", s.id + ".webp"))) { assert.match(h, /og:image" content="https/); continue; } assert.match(h, new RegExp(`og:image" content="https?://[^"]+/img/og/${s.id}\\.jpg"`)); assert.ok(fs.existsSync(path.join(D, "img/og", s.id + ".jpg")), s.id); }
 });

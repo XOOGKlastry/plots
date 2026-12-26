@@ -69,13 +69,13 @@
     ["opowiesci-kadr.js?v=1", "OPOWIESCI_KADR"],
     ["opinie.js?v=1", "Opinie"],
     ["opowiesci-okolica.js?v=1", "OpowiesciOkolica"],
-    ["opowiesci-udostepnij.js?v=1", "OpowiesciUdostepnij"],
+    ["opowiesci-udostepnij.js?v=2", "OpowiesciUdostepnij"],
   ];
   let storiesPending=null;
   function loadStories(){
     if(window.Opowiesci)return Promise.resolve(window.Opowiesci);
     if(!storiesPending)storiesPending=Promise.all(stories.map(([src,name])=>load(src,name)))
-      .then(()=>load("opowiesci.js?v=89","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
+      .then(()=>load("opowiesci.js?v=90","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
     return storiesPending;
   }
   window.AtlasLoadStories=loadStories;

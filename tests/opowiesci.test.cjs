@@ -35,7 +35,7 @@ test('punkty opowieści: zdjęcia, przejście na mapę i powrót',()=>{
 });
 test('wstęp portalu: raz, z pominięciem i bez przeszkadzania odnośnikom do gmin',()=>{
   const h=czytaj('index.html'),w=czytaj('mapapolski/wstep.js'),sw=czytaj('sw.js'),v=h.match(/wstep\.js\?v=\d+/)[0];
-  assert.ok(sw.includes('mapapolski/'+v));assert.match(h,/!u\.search && !u\.hash && !localStorage/);assert.match(w,/Pomiń/);
+  assert.ok(sw.includes('mapapolski/'+v));assert.match(h,/\[\.\.\.u\.searchParams\.keys\(\)\]\.every\(k=>k==="lang"\) && !u\.hash && !localStorage/);assert.match(w,/Pomiń/);
   assert.equal(JSON.parse(czytaj('mapapolski/kropki.json')).length,2479);
 });
 

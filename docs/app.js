@@ -521,6 +521,8 @@
   };
 
   /* ---------- Layers ---------- */
+  /* po angielsku: nazwy krajów, województw, wód i stolicy z podkładu; miasta zostają po polsku */
+  if (window.Jezyk?.en) { const N = ["coalesce", ["get", "name:en"], ["get", "name:pl"], ["get", "name"]], W = ["match", ["get", "name:pl"], ...Object.entries({ dolnośląskie: "Lower Silesia", "kujawsko-pomorskie": "Kuyavia-Pomerania", lubelskie: "Lublin Province", lubuskie: "Lubusz", łódzkie: "Łódź Province", małopolskie: "Lesser Poland", mazowieckie: "Mazovia", opolskie: "Opole Province", podkarpackie: "Subcarpathia", podlaskie: "Podlasie", pomorskie: "Pomerania", śląskie: "Silesia", świętokrzyskie: "Świętokrzyskie", "warmińsko-mazurskie": "Warmia-Masuria", wielkopolskie: "Greater Poland", zachodniopomorskie: "West Pomerania" }).flatMap(([k, v]) => ["województwo " + k, v]), N]; map.on("styledata", () => { for (const id of ["label_country_1", "label_country_2", "label_country_3", "label_state", "label_city_capital", "water_name_point_label", "water_name_line_label", "waterway_line_label"].flatMap(i => [i, "ortho-" + i])) if (map.getLayer(id) && JSON.stringify(map.getLayoutProperty(id, "text-field")) !== JSON.stringify(id.endsWith("label_state") ? W : N)) map.setLayoutProperty(id, "text-field", id.endsWith("label_state") ? W : N); }); }
   map.on("load", () => {
     if (DZ) { map.addSource("dzialki", { type: "vector", tiles: [BASE + "/tiles/{z}/{x}/{y}.pbf"], minzoom: MINZ, maxzoom: 16 });
     const op = parcelColors==='groups'?store.get("opac", 45) / 100:.025;
