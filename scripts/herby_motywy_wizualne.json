@@ -28,6 +28,133 @@
       "reviewSource": "https://www.glogow.pl/urzad/index.php/symbole-miejskie",
       "sha256": "c409a32693de854935ad6fb200e82baa2f39be3c89a0900b3c0d2760c19e703c"
     },
+    "0204013": {
+      "file": "POL Góra COA.svg",
+      "motifs": [
+        "korony",
+        "wieze"
+      ],
+      "sha256": "95a3e6bbe1bf1a40071288aee19fa8da2854dd7b37621ae18a3c892087f2d89c"
+    },
+    "0205011": {
+      "file": "POL Jawor COA.svg",
+      "motifs": [
+        "konie",
+        "smoki"
+      ],
+      "sha256": "1a37e0f2cd0194bafadff2d8abaa56943c8a9612549daed7803c427bad57889f"
+    },
+    "0205023": {
+      "file": "POL Bolków COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "ksiezyc",
+        "ryby",
+        "slonce",
+        "wieze"
+      ],
+      "sha256": "6f7b3a967a35d61beabbcc3aaf4dc81e6ce8c8cb229f20c1f103a780d7e201ce"
+    },
+    "0207011": {
+      "file": "POL Kamienna Góra COA new.svg",
+      "motifs": [
+        "gwiazdy",
+        "wieze"
+      ],
+      "sha256": "eea64cb0e1e57b3b7201ea0f2b602e2ed5cd6eef69acb3de2fd8c4e653ad41a4"
+    },
+    "0207033": {
+      "file": "POL Lubawka COA.svg",
+      "motifs": [
+        "drzewa",
+        "ryby",
+        "wieze"
+      ],
+      "sha256": "c5ffde8c8aba34c5af2bd0d1bf3fd79defbb78d4c3610f1f45ec9869f3f310cd"
+    },
+    "0208021": {
+      "file": "POL Kłodzko COA 1.svg",
+      "motifs": [
+        "lwy"
+      ],
+      "sha256": "1196d6afad54d27057ef69498b41007a1d263375db3d69f454e37f16ae8e0470"
+    },
+    "0208041": {
+      "file": "POL Nowa Ruda COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "e086cbadc54d896958c10ce90d6e1c3778b1a532d60907b756eabf5fa033f3a1"
+    },
+    "0208063": {
+      "file": "POL Bystrzyca Kłodzka alt COA.svg",
+      "motifs": [
+        "korony",
+        "lwy"
+      ],
+      "sha256": "336cf707159ca880a04bdd5fb55f78f2c17d216d8e14fe05fc0863ad3f2f7186"
+    },
+    "0208123": {
+      "file": "POL Radków COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "5fd5fd83923ace437224477b8d54a1a55aaffe698f8e5d18e5ff0de8f0e77f30"
+    },
+    "0208143": {
+      "file": "POL Szczytna COA.svg",
+      "motifs": [
+        "drzewa",
+        "kwiaty"
+      ],
+      "sha256": "606e282ce50c6126499157eaf7dc17793358758e14879e34d16494b882b28caf"
+    },
+    "0212033": {
+      "file": "POL Lwówek Śląski COA.svg",
+      "motifs": [
+        "lwy",
+        "orly"
+      ],
+      "sha256": "f6a816592cfebfbfd9e14eba3da128e21a961c21b951fadbf1c3d7a39e82d584"
+    },
+    "0212043": {
+      "file": "POL Mirsk COA.svg",
+      "motifs": [
+        "kwiaty"
+      ],
+      "sha256": "42c1068cd8e6d946c33b06c7f01062f7b72548f94e1756762a994aa1b1467160"
+    },
+    "0213033": {
+      "file": "POL Milicz COA.svg",
+      "motifs": [
+        "konie",
+        "smoki"
+      ],
+      "sha256": "f0cd2270ff9c687edde995cb8ec28eb6eb260ee603b29699164f75a35a8d6cd2"
+    },
+    "0214023": {
+      "file": "POL Bierutów COA.svg",
+      "motifs": [
+        "gwiazdy"
+      ],
+      "sha256": "46e3ad9704aa980496a31b1e20e354684e7c2684aeaded32c8302a49d3ec539d"
+    },
+    "0214032": {
+      "file": "POL_gmina_Dobroszyce_COA.svg",
+      "motifs": [
+        "orly",
+        "wieze"
+      ],
+      "sha256": "ef670e4cd2184471680f692b5720fa31459ab1a9ef898b1aa7d59cbd2131d822"
+    },
+    "0214083": {
+      "file": "POL Twardogóra COA.svg",
+      "motifs": [
+        "drzewa",
+        "wieze"
+      ],
+      "sha256": "ed883ac153723c63be9da099cdac6b60f8bc131a6001552d51a432b8392540ae"
+    },
     "0215011": {
       "file": "POL Oława COA.svg",
       "motifs": [
@@ -37,6 +164,74 @@
       "reviewSource": "https://bip.um.olawa.pl/e%2Cpobierz%2Cget.html?id=13857#page=13",
       "sha256": "114301f56b687ae23a1e616afc0b7dbd8a7bdb8b1d8798251fdae81570db683d"
     },
+    "0216013": {
+      "file": "POL Chocianów COA.svg",
+      "motifs": [
+        "kola",
+        "wieze"
+      ],
+      "sha256": "591b608f514e506c87b0199d1446aebb23b3a49b2ebb4b17923fa5e896e009c7"
+    },
+    "0216053": {
+      "file": "POL Przemków COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "ddc5856869078e8e69db7393a61a0b1bd9c5beedbc83fdd0ae9cd7205f47e524"
+    },
+    "0217043": {
+      "file": "POL Strzelin COA.svg",
+      "motifs": [
+        "anioly"
+      ],
+      "sha256": "b71df662035085e70f88aff7fb518a745ccc9afc725bab1a6eb7f036752524ec"
+    },
+    "0219021": {
+      "file": "POL Świebodzice COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "ksiezyc",
+        "wieze"
+      ],
+      "sha256": "0912951d3b6d7f82b99a093038b04510654ef1f5f4e80960dfcacd8bc0fe7eaf"
+    },
+    "0219043": {
+      "file": "POL Jaworzyna Śląska alt COA.svg",
+      "motifs": [
+        "kola"
+      ],
+      "sha256": "230775a6094be0384f779e8fe9c06b97b882e5da6d0dcbb20f0c56c6099bb626"
+    },
+    "0219063": {
+      "file": "POL Strzegom COA.svg",
+      "motifs": [
+        "klucze",
+        "miecze",
+        "wieze"
+      ],
+      "sha256": "1324e5c5e219f3a1dd61a9f0caf6f58a6186e00817fc31e5174af2ee79ab1f19"
+    },
+    "0219083": {
+      "file": "POL Żarów COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "ec5ade208789490553d70611f82649a5a7deba583944f79b96513194dd254f11"
+    },
+    "0220013": {
+      "file": "POL Oborniki Śląskie COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "5b4145b4db2d3709ca00c6dfce747b53b0e44818da74e9c59c951a75e9f4b139"
+    },
+    "0222033": {
+      "file": "POL Wołów COA.svg",
+      "motifs": [
+        "byki"
+      ],
+      "sha256": "b220ec0e180b5fd127d2d338f6ede8517601de5db6fe433a061e14c883de9a80"
+    },
     "0223083": {
       "file": "POL Siechnice COA.svg",
       "motifs": [
@@ -44,6 +239,39 @@
         "krzyze"
       ],
       "sha256": "2a9a0cb6d020f31af1200d8f2e271ebe027b1e68810d728a57b5fbc6bc42b027"
+    },
+    "0224063": {
+      "file": "POL Ziębice COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "kola",
+        "krzyze",
+        "ksiezyc",
+        "orly",
+        "wieze"
+      ],
+      "sha256": "30fbdec3a0d073387ef4c907cc70335354890508c5cc5e1d850ae5c658b01090"
+    },
+    "0225043": {
+      "file": "POL Pieńsk COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "090369070c0eacf32840fd5999742161cdf69c6b739cf4da689d94b6251c2270"
+    },
+    "0225063": {
+      "file": "POL Węgliniec COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "5cb3e81d674966db079c1c14a88cceb24b5170a5ff0f03e55b231ea7e9a0d6e0"
+    },
+    "0226043": {
+      "file": "POL Świerzawa COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "3e014f9560f091e274e2833210ed335505d9341b929678b8b59af67ab88d856e"
     },
     "0261011": {
       "file": "POL Jelenia Góra COA 1.svg",
@@ -68,6 +296,41 @@
       ],
       "sha256": "08e7030f55bb46e50f19bb45600fbeb05dd01559581c80bb6385916e846904ab"
     },
+    "0401011": {
+      "file": "POL Aleksandrów Kujawski COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "ac13e2914b6dd8b6fa7e19ea6a6fda27662b66ae53b96bc8bb25f81f0f88e6aa"
+    },
+    "0401042": {
+      "file": "POL_gmina_Aleksandrów_Kujawski_COA.svg",
+      "motifs": [
+        "byki"
+      ],
+      "sha256": "74ceadeab4ffd987eaed7181f96e13f8817b7dc7b5c0f303aa706482e7cb8bdd"
+    },
+    "0402073": {
+      "file": "POL Jabłonowo Pomorskie COA.svg",
+      "motifs": [
+        "klosy"
+      ],
+      "sha256": "1a42e937f0c19e1b5483d633f99efa797cca1d7d28821590d980e92475c983c4"
+    },
+    "0403083": {
+      "file": "POL Solec Kujawski COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "c271c1ec029c812290ed6236a0bb6824d1f32b34e3a65ce5cfbbdaa772d2c561"
+    },
+    "0404011": {
+      "file": "POL Chełmno COA.svg",
+      "motifs": [
+        "korony"
+      ],
+      "sha256": "7cd6c29d55372eeb58278b34f11736afff126b6b5cce2dab56ad5d9a8bfbb069"
+    },
     "0407011": {
       "file": "POL Inowrocław COA.svg",
       "motifs": [
@@ -76,6 +339,64 @@
         "wieze"
       ],
       "sha256": "68a3f2122b49552cf15d25c4fd1244aaca6e6c2ae6523104cbe0981dd0a80d3b"
+    },
+    "0407063": {
+      "file": "POL Kruszwica COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "01e5d7ee761d3f6509d9082ef8aed29ba06ff48af343788995ea7b8dd42e9cca"
+    },
+    "0408011": {
+      "file": "POL Lipno COA.svg",
+      "motifs": [
+        "drzewa",
+        "wieze"
+      ],
+      "sha256": "157982af26de8bc700f6fdaeaa500e9ba2b8377187a33d69395d5511976b74b0"
+    },
+    "0408043": {
+      "file": "POL Dobrzyń nad Wisłą COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "cc0341ad255e0449299efea173707be5c143c3c9a74383a04482e53e50102e42"
+    },
+    "0408073": {
+      "file": "POL Skępe COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "a517fe1fbba364d29f99acbacad627ff25e19bd70dc2ce270d6db7b6f97296c4"
+    },
+    "0409033": {
+      "file": "POL Mogilno COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "7d18113202d3a7a87d81fa8954b7d734a848f4680beb213314844f1f52fd1477"
+    },
+    "0409043": {
+      "file": "POL Strzelno COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "394941d7e8672d18d27324c8ff898c43f85417c9876406e0d8120f6045a7675a"
+    },
+    "0410013": {
+      "file": "POL Kcynia COA.svg",
+      "motifs": [
+        "korony",
+        "orly"
+      ],
+      "sha256": "83ad9bbb7c9f85b5938cf22d25db30db8aace47d654b54cfe82c39a0ed6b26ce"
+    },
+    "0410023": {
+      "file": "POL Mrocza COA.svg",
+      "motifs": [
+        "barany"
+      ],
+      "sha256": "788ceb0b5d0b560794213602f19772ec79dee8f7c9b20e8dd3f6bb401e102b75"
     },
     "0410033": {
       "file": "POL Nakło nad Notecią COA.svg",
@@ -92,12 +413,94 @@
       "reviewSource": "https://bip.szubin.pl/attachments/download/3222#page=9",
       "sha256": "e4c53a6a575d92259fb103b0aa08290d64f1b790382b0aecca22a211ac668476"
     },
+    "0414063": {
+      "file": "POL Nowe COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "d808028883d38a9a990863ccc51ba5576802378f3ce3a40bdc93bacd773cec77"
+    },
+    "0414083": {
+      "file": "POL Pruszcz COA.svg",
+      "motifs": [
+        "miecze",
+        "podkowy"
+      ],
+      "sha256": "85a98b0cf01d7a041a012edb59ecf00b445abfb7dfd4cd0ccc45cf361d312524"
+    },
     "0414093": {
       "file": "POL Świecie COA.svg",
       "motifs": [
         "ksiezyc"
       ],
       "sha256": "93e9eca0158138c34356a08a559700aa90cb06b4fb5e2ffef1647b44898dfb7d"
+    },
+    "0415011": {
+      "file": "POL Chełmża COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "be0f782f986b749d74965856f56f8024b4bd4bc0f4ab32580524706e94ed3c8c"
+    },
+    "0415022": {
+      "file": "POL_gmina_Chełmża_COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "krzyze",
+        "miecze"
+      ],
+      "sha256": "da7dbb7aa258514f41c606a00eca9cb19ce73dab4e5daf69aaa3d7ad4f5666eb"
+    },
+    "0416063": {
+      "file": "POL Tuchola COA.svg",
+      "motifs": [
+        "korony",
+        "krzyze"
+      ],
+      "sha256": "279ca5f10ceffc945c726d5444f3f4331d6b2f8f4f59a9e8a33fe8fa3fa9e038"
+    },
+    "0417011": {
+      "file": "POL Wąbrzeźno COA.svg",
+      "motifs": [
+        "orly"
+      ],
+      "sha256": "9552c2b7c1777bf8f71652481b43594d17a549d1f9f054316c365cc52e302973"
+    },
+    "0418083": {
+      "file": "POL Izbica Kujawska COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "111e435bbb35dd8f80e9e97c8c2b7325333c7762a46959a1a0177f93416e92b4"
+    },
+    "0418123": {
+      "file": "POL Lubraniec COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "9adfed3f076ca55d69fa921810d24632afda84797abc766e0e4f3db75d1d52a3"
+    },
+    "0419013": {
+      "file": "POL Barcin COA.svg",
+      "motifs": [
+        "kwiaty"
+      ],
+      "sha256": "84024d78e1a10e41e63481aeee959327974fe95605d7c8365971d2235c59da84"
+    },
+    "0419033": {
+      "file": "POL Janowiec Wielkopolski COA.svg",
+      "motifs": [
+        "miecze"
+      ],
+      "sha256": "04fc6c85823d952a36af51ee4a02f4caa36decbbf4cf6b1cf7fc195c5bc78fee"
+    },
+    "0419063": {
+      "file": "POL Żnin COA.svg",
+      "motifs": [
+        "krzyze",
+        "wieze"
+      ],
+      "sha256": "0db4a08b76ac2fa19294ad0b949dc7ceb496065bbf87e2b588613ea8746c3c2f"
     },
     "0461011": {
       "file": "POL Bydgoszcz COA.svg",
@@ -127,6 +530,59 @@
       ],
       "sha256": "eaf00aa7041affe9c183a76a27f360da3e79f2730ecfe06ebecd244479fec893"
     },
+    "0601032": {
+      "file": "POL_gmina_Biała_Podlaska_COA.svg",
+      "motifs": [
+        "miecze"
+      ],
+      "sha256": "1960aafcc4b0f4e3ee4a5e28e16f0acfe9e2c20ce807b616107f73a92e9033a7"
+    },
+    "0602011": {
+      "file": "POL Biłgoraj COA.svg",
+      "motifs": [
+        "labedzie"
+      ],
+      "sha256": "102ead3a62bccc6df9ecb70c887e1befc22615db45a912c65374b4e693f72cae"
+    },
+    "0606043": {
+      "file": "POL Izbica COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "86e0951f0d53a5a534c6f3a8bd5d1b91ba289574e5776a3a679b8fb52a869050"
+    },
+    "0607083": {
+      "file": "POL Urzędów COA.svg",
+      "motifs": [
+        "barany",
+        "krzyze"
+      ],
+      "sha256": "0dc662db40d72ed69d4c8fb162d58d53ab2f1c80eeb502d404b1a4d57711911e"
+    },
+    "0608011": {
+      "file": "POL Lubartów COA.svg",
+      "motifs": [
+        "konie",
+        "lwy",
+        "miecze"
+      ],
+      "sha256": "33f72eba0e6664ea25765b6b2fe5b5b4d8ed108cef019fb4193524ee04cdc8c9"
+    },
+    "0609033": {
+      "file": "POL Bychawa COA.svg",
+      "motifs": [
+        "krzyze",
+        "podkowy"
+      ],
+      "sha256": "cd0494ddf8f15d7e36e7d133339fe0a482ddb5061ea663613b076936c1442d61"
+    },
+    "0610033": {
+      "file": "POL Łęczna COA.svg",
+      "motifs": [
+        "dziki"
+      ],
+      "sha256": "ee0e8cc19187cb9fd4fff68a1fe05bb43327ce63ce1747f35d01b90e6549e66c"
+    },
     "0611011": {
       "file": "POL Łuków COA.svg",
       "motifs": [
@@ -134,6 +590,20 @@
         "niedzwiedzie"
       ],
       "sha256": "9ffd362557dffd6b4ff553b148f09e1c6e3c7075e14f97ac455f9ad9a6f8b037"
+    },
+    "0612063": {
+      "file": "POL Poniatowa COA.svg",
+      "motifs": [
+        "byki"
+      ],
+      "sha256": "f729ce8be95316912da03b94e176eab736fd48960958e6f3c14342b7c71f3e63"
+    },
+    "0613043": {
+      "file": "POL Parczew COA.svg",
+      "motifs": [
+        "jelenie"
+      ],
+      "sha256": "fefe092b4f830c584e4de22b47e07bb5a44f08754aceb1d81c218effcbe3111e"
     },
     "0614011": {
       "file": "Pulawy herb nowy.svg",
@@ -143,6 +613,27 @@
         "miecze"
       ],
       "sha256": "d91915198ff81edfcbdd059ea4a3795e61dbcb6e23b01b90f1c1b4adc43cfc31"
+    },
+    "0614063": {
+      "file": "Herb Kurowa.png",
+      "motifs": [
+        "koguty"
+      ],
+      "sha256": "7658a644466b81925d82e49563b5c1a9b5f676c1d140af14dc5f76c507648804"
+    },
+    "0614083": {
+      "file": "POL Nałęczów COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "659436c34e5dec009950976830377af80a8878b476e8c7e3c0f9478677b5eb3a"
+    },
+    "0617033": {
+      "file": "POL Piaski COA.svg",
+      "motifs": [
+        "rogi"
+      ],
+      "sha256": "49d17173a9ed394d3f60c92f2004b6aa2a258d6e8fdff7dd35374397ee44b589"
     },
     "0661011": {
       "file": "POL Biała Podlaska COA.svg",
@@ -159,6 +650,21 @@
       ],
       "sha256": "1e32a171f7fd4b84c2f926576d6a02ab5ef203e3e176a8fcb2689c901d9ea768"
     },
+    "0801022": {
+      "file": "herb.png",
+      "motifs": [
+        "mloty"
+      ],
+      "sha256": "ee7c3609a7726af4a7e473d2c312720a764ba49d6b86a002be56a7d40d0fdfd7"
+    },
+    "0802011": {
+      "file": "POL Gubin COA.svg",
+      "motifs": [
+        "korony",
+        "wieze"
+      ],
+      "sha256": "75a583a6d448c63a8b2f697c0c220d46eede8653575f957aa643931e3c28e317"
+    },
     "0804011": {
       "file": "POL Nowa Sól COA.svg",
       "motifs": [
@@ -167,12 +673,82 @@
       ],
       "sha256": "849f84343b054e49558e0bbe21852e63adf35503de3038694d9e404baf9584cc"
     },
+    "0804043": {
+      "file": "POL Kożuchów COA.svg",
+      "motifs": [
+        "krzyze",
+        "wieze"
+      ],
+      "sha256": "94ab4acf87ef83c03b788156a2d247dd988c40c062b78a5f5e189d4584beaa53"
+    },
+    "0804073": {
+      "file": "POL Otyń COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "ef1a47b4c5843cee92908a6dfef3e2d02675d3d63b7bfacc54c2ec73062bfbc1"
+    },
+    "0805043": {
+      "file": "POL Rzepin COA.svg",
+      "motifs": [
+        "jelenie"
+      ],
+      "sha256": "52774ebff2711b3542dc06d0766e96d14d1d838c9b79f50c9c523971019336b9"
+    },
+    "0805053": {
+      "file": "POL Słubice COA.svg",
+      "motifs": [
+        "koguty",
+        "wieze"
+      ],
+      "sha256": "3c770c3c505ae639e19de0e1a50f35c7e9b9bc2b782879f28f4829427f811d39"
+    },
+    "0807043": {
+      "file": "POL Sulęcin COA.svg",
+      "motifs": [
+        "barany",
+        "krzyze"
+      ],
+      "sha256": "ec4dcb6aa483e11750ce57df73a765b0555204d9ebe7ee6007b17650c71448f0"
+    },
+    "0809033": {
+      "file": "POL Czerwieńsk COA.svg",
+      "motifs": [
+        "korony",
+        "wieze"
+      ],
+      "sha256": "e6f62d88af37cd70d49de58b2bf42e530e24c2532ae0a45c0c04f35846af7e2b"
+    },
+    "0809053": {
+      "file": "POL Nowogród Bobrzański COA.svg",
+      "motifs": [
+        "krzyze",
+        "wieze"
+      ],
+      "sha256": "b2832fb52b435069dc735e52e9b1b79551a8e64691add7025eae53c928b2eab6"
+    },
     "0811021": {
       "file": "POL Żary COA.svg",
       "motifs": [
         "jelenie"
       ],
       "sha256": "d94b66afebeff1a751dca4196ab5b972ce3be5fcdfeac16135f576a7c20c71bb"
+    },
+    "0811063": {
+      "file": "POL Lubsko COA.svg",
+      "motifs": [
+        "lwy",
+        "wieze"
+      ],
+      "sha256": "d775fa6c8ea0f71b7a7d0337570e555254c9b2ecb8e2a4447735d7fef9a1ce7d"
+    },
+    "0812013": {
+      "file": "POL Sława COA.svg",
+      "motifs": [
+        "kwiaty",
+        "wieze"
+      ],
+      "sha256": "899e6dd9a78fc4d7b9e5379357138d620cee39394aeb37eeed755d76e01d4e0e"
     },
     "1001011": {
       "file": "POL Bełchatów COA.svg",
@@ -181,12 +757,27 @@
       ],
       "sha256": "427717b6292279bb5db586eaf64e1abe38408cb0b1b36d97a9f86aa250332cfa"
     },
+    "1001022": {
+      "file": "POL_gmina_Bełchatów_COA.svg",
+      "motifs": [
+        "klosy",
+        "kwiaty"
+      ],
+      "sha256": "f3f194ce9ddc5e2b614093ab40d67b50f890ad285b42f5091243993594f7c503"
+    },
     "1002011": {
       "file": "POL Kutno COA 1.svg",
       "motifs": [
         "lwy"
       ],
       "sha256": "ffb7e9e03cf5ef81191bb82abbebc648b796053249d39dad7229c9d51027758b"
+    },
+    "1002113": {
+      "file": "POL Żychlin COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "334ef3f227ce854e7259954c7b000beb4197fa2c15c6b283fddfa89a84eef49b"
     },
     "1005011": {
       "file": "Łowicz Coat of arms 2025.png",
@@ -196,12 +787,94 @@
       ],
       "sha256": "7c95c0aabc819643689c7e3ccf501951541cdd14a429d670579abaa3d1c3db30"
     },
+    "1006032": {
+      "file": "POL_gmina_Brójce_COA.svg",
+      "motifs": [
+        "klosy",
+        "krzyze",
+        "wieze"
+      ],
+      "sha256": "e791af0805165077ec1ec742762b357f8155153ba8e73c06d225bb726a14958c"
+    },
+    "1006073": {
+      "file": "POL Koluszki COA.svg",
+      "motifs": [
+        "klosy"
+      ],
+      "sha256": "b3c77a7e727edeb1934965dca96c81e4371147a8a620f6441f7210c5eb652612"
+    },
+    "1006113": {
+      "file": "POL Tuszyn COA.svg",
+      "motifs": [
+        "korony",
+        "orly"
+      ],
+      "sha256": "1fc5aa7497774d4840e9ff0d58ec17e326845dceaa4225277b2aaeb634e4bccc"
+    },
+    "1007023": {
+      "file": "POL Drzewica COA.svg",
+      "motifs": [
+        "korony"
+      ],
+      "sha256": "4a05deab6632135556862a89a45405fd76ba45303b990a670d6a002fd39a515d"
+    },
+    "1008011": {
+      "file": "POL Konstantynów Łódzki COA.svg",
+      "motifs": [
+        "ksiezyc",
+        "miecze"
+      ],
+      "sha256": "2e3477cba0d28f708c1b8f62fe06874db5c1d08b6b1c6e93f11d04fde1593c03"
+    },
     "1008021": {
       "file": "POL Pabianice COA.svg",
       "motifs": [
         "korony"
       ],
       "sha256": "06edcc697a711317f9e9165c820a1ae81388e989e38f88dde94e02312cf75040"
+    },
+    "1008042": {
+      "file": "POL_gmina_Dobroń_COA.svg",
+      "motifs": [
+        "drzewa",
+        "klosy"
+      ],
+      "sha256": "1f7e5090ecad342213a939dfd1350ace7edeae99100941c493d7e3e043d72f84"
+    },
+    "1009013": {
+      "file": "POL Działoszyn COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "9adcc484be28ecb0c35228438d5ddd7795562d6bbd20b447ced52dae41627b18"
+    },
+    "1009043": {
+      "file": "POL Pajęczno COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "c7d23edac64040a164cc7d48b4361cbc80dab468d22aec374a32e7a884f94f35"
+    },
+    "1010083": {
+      "file": "POL gmina Rozprza COA 2011.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "98e7a1881b4526355a13d9367dc5d20cf5610c19a49f5293191ed4f27fc22956"
+    },
+    "1010093": {
+      "file": "POL Sulejów COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "cfd70137d649864c4f1a5af5417b171debf0c55423ba3af8e1ed2044aae50923"
+    },
+    "1011033": {
+      "file": "POL Poddębice COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "3102ac0d831ad8c829bf58ac62439d11084369cb8e6e7ee883713ac38d929d0e"
     },
     "1012011": {
       "file": "POL Radomsko COA.svg",
@@ -210,6 +883,20 @@
         "wieze"
       ],
       "sha256": "e8733e1c1da5ecc51eb9b92cea41ff33db9faeeae802241284c2e72bf03accbd"
+    },
+    "1013011": {
+      "file": "POL Rawa Mazowiecka COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "8bb76379be9e0a21cdb2afe196cd1618a2c792eb15025fc6c436ade3a3e3d0f8"
+    },
+    "1013023": {
+      "file": "POL Biała Rawska COA.svg",
+      "motifs": [
+        "podkowy"
+      ],
+      "sha256": "453484d9c75047023f53a9fa222c51cd6aa4018f6183c4c940853fc3979e1c89"
     },
     "1014011": {
       "file": "POL Sieradz COA.svg",
@@ -234,6 +921,14 @@
       ],
       "sha256": "0bec774a0612c3b33805a7de5768032a4a49259d67f02c3e2a3bd0c41696a50f"
     },
+    "1018073": {
+      "file": "POL Wieruszów COA.svg",
+      "motifs": [
+        "kozy",
+        "wieze"
+      ],
+      "sha256": "db8fc13168ecf1235fdaae166ff5f0a6802715b00941c207b692192d284f1458"
+    },
     "1019011": {
       "file": "POL Zduńska Wola COA.svg",
       "motifs": [
@@ -243,6 +938,13 @@
       ],
       "sha256": "edb97707e47de4e320c8966fec8ebb1296fbbaf0a8dbaa23c01cbf6f059a7d1a"
     },
+    "1019023": {
+      "file": "POL Szadek COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "90c73f9947a34a4e491b13c5d27ad84c042a3aff7b7a9f871be1215ba76103a2"
+    },
     "1020031": {
       "file": "POL Zgierz COA.svg",
       "motifs": [
@@ -250,6 +952,21 @@
         "wieze"
       ],
       "sha256": "24bae8c3cf5a777c5ecfdf5f1cb33a2231afa1412e6a730158a0a2b3802a7d85"
+    },
+    "1020083": {
+      "file": "POL Stryków COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "ksiezyc"
+      ],
+      "sha256": "9edda95da882656b2a6991f08caab622439edc2efcfd716bbab20ebbf00d3154"
+    },
+    "1021011": {
+      "file": "POL Brzeziny COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "384a34992bb1fdfc49282ed4d6917cd4efa70c493289f3a2d1d0b58dca66d318"
     },
     "1061011": {
       "file": "POL Łódź COA.svg",
@@ -266,12 +983,87 @@
       ],
       "sha256": "baa8aaa08520b017bf3dcebb3a2c0f0cf833a977b1f047d73d816f04442b9e5f"
     },
+    "1202033": {
+      "file": "POL Czchów COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "c7f19970c7cf7bb59b95db111b61dd45f07ebdc88bb4aa77c9451aac728e415a"
+    },
+    "1203013": {
+      "file": "POL Alwernia COA.svg",
+      "motifs": [
+        "drzewa",
+        "wieze"
+      ],
+      "sha256": "db2df0b3eb16cbd796f2ebec44451738517bfd51685e88f2e342415df5d5f1b0"
+    },
+    "1203022": {
+      "file": "POL_gmina_Babice_COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "7415301fe73de4ffa371dedad241358591ecf63c0186a9a88f7b63266b0684ba"
+    },
+    "1205011": {
+      "file": "POL Gorlice COA.svg",
+      "motifs": [
+        "lwy"
+      ],
+      "sha256": "6a8af2d8d89b6759f8a42b7ce7c50a5b892c9c84b2df70a6b5fb369bc21acaf5"
+    },
+    "1205033": {
+      "file": "POL Bobowa COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "58ae78c9e38a0aa931028dec6905f2e6cf0edf3ea5548563f6961a8196f8b50c"
+    },
     "1206063": {
       "file": "POL Krzeszowice COA.svg",
       "motifs": [
         "krzyze"
       ],
       "sha256": "0d7585dbf4a09035090f0b2034541dedba7c252107e5638e4ba84b515cb9b114"
+    },
+    "1206103": {
+      "file": "POL gmina Skała COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "ce65a73019e3e78735d5744fc9e44ebb0a99c374cc37c15537107b3e4400c1cb"
+    },
+    "1206123": {
+      "file": "POL Słomniki COA.svg",
+      "motifs": [
+        "anioly"
+      ],
+      "sha256": "b835bd99bf4608b934b2b555bad35f273184a47fe1f71e35176df96b955b7a68"
+    },
+    "1206143": {
+      "file": "POL Świątniki Górne COA.svg",
+      "motifs": [
+        "klucze",
+        "wieze"
+      ],
+      "sha256": "f11ca20d266f674cc4ad9c8f618201f8091e0afb8218585363f5c797ecc80057"
+    },
+    "1207011": {
+      "file": "POL Limanowa COA (2025–2026).svg",
+      "motifs": [
+        "drzewa",
+        "rogi",
+        "topory"
+      ],
+      "sha256": "3aa4057b36338ebc3d17a1b2d96695487dd262eb3140ab0ce0359499295a4e17"
+    },
+    "1208012": {
+      "file": "POL_gmina_Charsznica_COA.png",
+      "motifs": [
+        "krzyze",
+        "topory"
+      ],
+      "sha256": "939f28239fe2b7a32764e94de59dcf8c842cf4966c6bdee12354feb6416998fa"
     },
     "1209033": {
       "file": "POL Myślenice COA.svg",
@@ -280,12 +1072,87 @@
       ],
       "sha256": "9f9142665a66e4b65221392a62c83ec119e8acfc10cd449f9f2dca806f4f0f2c"
     },
+    "1209073": {
+      "file": "POL Sułkowice COA new.svg",
+      "motifs": [
+        "korony",
+        "orly",
+        "podkowy"
+      ],
+      "sha256": "271113166e3b2510aa4a9cc5d428d261463c443f1e593c53c7393dc2dc09a60a"
+    },
+    "1210133": {
+      "file": "POL Piwniczna-Zdrój COA.svg",
+      "motifs": [
+        "barany",
+        "krzyze"
+      ],
+      "sha256": "8e455b42b53a69816b24bb3d9612430a82bac7a246c56f27e725ce35245b78c2"
+    },
+    "1210163": {
+      "file": "POL Stary Sącz COA.svg",
+      "motifs": [
+        "kwiaty"
+      ],
+      "sha256": "58ca2d04fdefebbc2928cb60715fee396b3207fed44394cc27976ace04ce5909"
+    },
+    "1211123": {
+      "file": "POL Rabka-Zdrój COA.svg",
+      "motifs": [
+        "slonce"
+      ],
+      "sha256": "75aca117ab364f55c5555a3b4f32cc4183c795a5a828a03870d77374bf2174cb"
+    },
+    "1212011": {
+      "file": "POL Bukowno COA2.svg",
+      "motifs": [
+        "mloty"
+      ],
+      "sha256": "5c4369464d5cf6401d5293c24538bd65d3f6d8b574656702c35126f186660e23"
+    },
     "1212053": {
       "file": "POL Olkusz COA.svg",
       "motifs": [
         "wieze"
       ],
       "sha256": "e528bd813a62ccfafba2d8418cbc9437442ab46c7a31dcd2575f74e9b93641d3"
+    },
+    "1212073": {
+      "file": "POL Wolbrom COA.svg",
+      "motifs": [
+        "korony"
+      ],
+      "sha256": "4887093b222d6ff1d900e42f3243953248edeca599662b33a586b7500425be22"
+    },
+    "1213093": {
+      "file": "Herb Zator.jpg",
+      "motifs": [
+        "miecze"
+      ],
+      "sha256": "c8013f264c75042cb653ee7701438707c78a58fc8b9e9c9a8cc5f32a8a7ed4a3"
+    },
+    "1216153": {
+      "file": "POL Żabno COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "ksiezyc"
+      ],
+      "sha256": "0cc621470add8fce916c8dc5ad6ad0e170ee02b00fca5d64465668b5037161dc"
+    },
+    "1217022": {
+      "file": "POL_gmina_Biały_Dunajec_COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "ryby"
+      ],
+      "sha256": "6c380c070e324f036b41b4cd4be48f0567a20fc3d656b489d49b58dfb664989c"
+    },
+    "1218033": {
+      "file": "POL Kalwaria Zebrzydowska COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "866652f1b370704a339cd92b321cd86cb454b6fb9476e8cfe939f6458e63df87"
     },
     "1219043": {
       "file": "POL Niepołomice COA.svg",
@@ -320,12 +1187,49 @@
       ],
       "sha256": "b9089bda20a8b969f85365c6231efac6049c522959e615efc4bfaf004d8872e2"
     },
+    "1401013": {
+      "file": "POL Białobrzegi COA.svg",
+      "motifs": [
+        "korony"
+      ],
+      "sha256": "cd9037d568c3d59c4e4aa9d9e1af08640bcc3d7474a230c24ad6f12fc7297fea"
+    },
     "1402011": {
       "file": "POL Ciechanów COA.svg",
       "motifs": [
         "klucze"
       ],
       "sha256": "93357d5dddd11024fabcda2b8e55ae8a4000e3a548a6bad7a04ea7249d4606b2"
+    },
+    "1402022": {
+      "file": "POL_gmina_Ciechanów_COA.svg",
+      "motifs": [
+        "klosy",
+        "klucze"
+      ],
+      "sha256": "bd0250c469aaa02eecae39438c8225ad4fb1a0b6a52790278d09f6d2ab20dca1"
+    },
+    "1403143": {
+      "file": "POL Żelechów COA.svg",
+      "motifs": [
+        "labedzie"
+      ],
+      "sha256": "58c4b4b22f190afb0fe3a10e956a6bb28ca813179e646623d455d29fdefbb58b"
+    },
+    "1404011": {
+      "file": "POL Gostynin COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "b9df7b13b1140d40071b0b3393cdf2e2dfec37787e51ccde138cf56d9ec984e5"
+    },
+    "1405011": {
+      "file": "POL Milanówek COA.svg",
+      "motifs": [
+        "krzyze",
+        "podkowy"
+      ],
+      "sha256": "92d36ec5cf4a9ead74e6d503ff9355546333c923623d94300db198bd4c71f48d"
     },
     "1406053": {
       "file": "POL Grójec COA.svg",
@@ -334,12 +1238,40 @@
       ],
       "sha256": "81633acae70d08239fb396bf6b20b1062f898a434ebff01fab63091bfe8ff2f7"
     },
+    "1406073": {
+      "file": "POL Mogielnica COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "0f356d8dbf41791ce3d0f514fd258f0264897c19b375c0f4666b7285db81df27"
+    },
+    "1406113": {
+      "file": "POL Warka COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "70e39c02a9dc91e12548b5506f0eb56670f04c7e457b94b4786a7a0d4f462bd3"
+    },
     "1407053": {
       "file": "POL Kozienice COA.svg",
       "motifs": [
         "jelenie"
       ],
       "sha256": "0435af10ba52ecd139d5f30c81ebb85b42fa8a9d38987e19b7296d8924d5fe40"
+    },
+    "1408043": {
+      "file": "POL Serock COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "0816b90b3212b1740d152eb8988e392f0ce40e9fa27275657889030c06b3c967"
+    },
+    "1409033": {
+      "file": "POL Lipsko COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "8ca8707e9b55208879f484a247cc7e9b666a0200bd4699ec4102c4b39792cd0a"
     },
     "1412011": {
       "file": "POL Mińsk Mazowiecki COA.svg",
@@ -348,6 +1280,13 @@
         "ksiezyc"
       ],
       "sha256": "c730b9499b7c98a1c2aae0058f5f4cd100080ee276fcb9b81ccf5a9c416ae372"
+    },
+    "1412073": {
+      "file": "POL Halinów COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "773d54297e41aaaa9f0f5175f977ccd84b51fd99541b7311028325ef9979e224"
     },
     "1413011": {
       "file": "POL Mława COA.svg",
@@ -363,6 +1302,44 @@
       ],
       "sha256": "cf0fda5f2991ac033843e6a298f90bc141ac13b0c301f19a09c97612961ac288"
     },
+    "1415072": {
+      "file": "POL_gmina_Łyse_COA.png",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "e3c4216f3bdfb47d0a432c09494861ac21b8bb153cf9e5a648ea96acb59f074d"
+    },
+    "1416011": {
+      "file": "POL Ostrów Mazowiecka COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "krzyze",
+        "ksiezyc"
+      ],
+      "sha256": "8009d7b7006fe1db53b3f2ac2d78b95f6a8a6954f10b7ae011b12a4ea5d7a917"
+    },
+    "1417011": {
+      "file": "POL Józefów Mazowiecki COA.svg",
+      "motifs": [
+        "drzewa",
+        "slonce"
+      ],
+      "sha256": "838763614b8c3753e93dd13621b60926903db3297d6a7100974130016237fe69"
+    },
+    "1417032": {
+      "file": "POL_gmina_Celestynów_COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "0b0eb0b91118a1d6260e73dddd971293f90eeeda19a8c4ba4cd864c34cb2d06d"
+    },
+    "1418023": {
+      "file": "POL Konstancin-Jeziorna COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "d0e7361de4c3b03c1a2827c9d0d9d634832fb14b7b56f0dbc01eaa4f5bace3cd"
+    },
     "1418043": {
       "file": "POL Piaseczno COA.svg",
       "motifs": [
@@ -370,6 +1347,34 @@
       ],
       "reviewSource": "https://piaseczno.eu/herb-gminy-piaseczno/",
       "sha256": "8c8728fa75e09687771fdc99a2dd396f6393670c53607594ceecdd6b92dc0856"
+    },
+    "1419053": {
+      "file": "POL Drobin COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "a9747f2d97edba53ceb3058486e41f2fb37d53236026100f3f2740a6ded4743b"
+    },
+    "1419063": {
+      "file": "POL Gąbin COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "13c8383758748a42522d0ed5e0c65c0a213244a184a05ef79f3d41173f67a74f"
+    },
+    "1420011": {
+      "file": "POL Płońsk COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "814d893df333932fd805213824efd97584ff06696983154a9fdd6e8d7688da40"
+    },
+    "1420043": {
+      "file": "POL gmina Czerwińsk nad Wisłą COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "9aa5f64a43b1a739a4722c897b7e46389d4e3045277be4ddce339f0f59801cac"
     },
     "1421021": {
       "file": "POL Pruszków COA.svg",
@@ -380,7 +1385,59 @@
       "reviewSource": "https://bip.um.pruszkow.pl/artykul/522/4267/herb-barwy-pruszkowa",
       "sha256": "e2032a8923cd78db0feac3575412b997446b0bddbf0d648f0f412c2269a13601"
     },
+    "1422011": {
+      "file": "POL Przasnysz COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "05ac128b1e3b11fefe53263e904c5617d45644444b21d55a069c2149fe8619de"
+    },
+    "1422023": {
+      "file": "POL Chorzele alt COA.svg",
+      "motifs": [
+        "drzewa",
+        "rogi"
+      ],
+      "sha256": "89703572d49f7c6e34d95a9aeebff4bf2d1698b9d807c6e2205fa723ba9ed9d0"
+    },
+    "1423063": {
+      "file": "POL Przysucha COA.svg",
+      "motifs": [
+        "korony",
+        "niedzwiedzie"
+      ],
+      "sha256": "a096862d9683373f0640ca52750c7f082812afc1d787f6375610c90dc9f7334f"
+    },
+    "1425011": {
+      "file": "POL Pionki COA.svg",
+      "motifs": [
+        "jelenie"
+      ],
+      "sha256": "298c0b626392abdb33140b7a7581ee6c514afb62900ecbbbd23d6493522d6f85"
+    },
+    "1425063": {
+      "file": "POL_Jedlnia-Letnisko_COA.png",
+      "motifs": [
+        "rogi"
+      ],
+      "sha256": "e57960306928b734557ba4e5faa953767dae121dd73ea059eaa3ea7c10518bf6"
+    },
+    "1427011": {
+      "file": "POL Sierpc COA.svg",
+      "motifs": [
+        "krzyze",
+        "wieze"
+      ],
+      "sha256": "2c0b6d93849a26fc88a8f5e4949a4537010b26b829f35866d9b788a272bca00a"
+    },
     "1428011": {
+      "file": "POL Sochaczew COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "3471f1368049a3152eb7463c1ad002c32166111eb0f3d0bd9261603be1a9ac5a"
+    },
+    "1428072": {
       "file": "POL Sochaczew COA.svg",
       "motifs": [
         "wieze"
@@ -409,6 +1466,20 @@
       ],
       "sha256": "f211f5b1789cbb7412ca117db8b51cce925becae578484d7ba18f3c0cb4278a9"
     },
+    "1434041": {
+      "file": "POL Zielonka COA.svg",
+      "motifs": [
+        "orly"
+      ],
+      "sha256": "48f39987a61140b013ece3c55111e000268401499bbd0bec72548f0a2d4dd77d"
+    },
+    "1434113": {
+      "file": "POL Tłuszcz COA.svg",
+      "motifs": [
+        "bobry"
+      ],
+      "sha256": "eb33256285b049a090b7fae11ca813700233cbd2a59394c8c750b44fa75829c5"
+    },
     "1434123": {
       "file": "POL Wołomin COA 1.svg",
       "motifs": [
@@ -416,6 +1487,36 @@
         "orly"
       ],
       "sha256": "6a102be7f609f2eaa9d62b503dce93ca758ba320272ad326d6270cda2fa8f512"
+    },
+    "1435022": {
+      "file": "POL_gmina_Długosidło_COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "32f24e62150bf41fc0d1c83bf444c21dbf1846747076201e24949ddbcc046987"
+    },
+    "1436053": {
+      "file": "POL Zwoleń COA.svg",
+      "motifs": [
+        "korony"
+      ],
+      "sha256": "9cd2aed823e8238740bf7c22233701f120974c435f298eee469aa1dd99391edb"
+    },
+    "1437063": {
+      "file": "POL Żuromin COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "ksiezyc",
+        "kwiaty"
+      ],
+      "sha256": "f3a26b774a068a53816df08733ebbe9cab3206ce7e83b6c3cced91d9e74c9825"
+    },
+    "1438023": {
+      "file": "Mszczonów herb.jpg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "c99655ec2cc1d068c76fef22257378c34323936b5a06a19e8588c87ab4550e49"
     },
     "1462011": {
       "file": "POL Płock COA incorrect.svg",
@@ -451,12 +1552,50 @@
       ],
       "sha256": "88ae4d454e1bbbe59016f8bcc802692347ba558e4904c88df01c19f01e1e7238"
     },
+    "1601043": {
+      "file": "POL Lewin Brzeski COA.svg",
+      "motifs": [
+        "lwy"
+      ],
+      "sha256": "dad863020461322fd0d6637a81d68221b8495f3ae8591659b5f95bedb0f455dd"
+    },
+    "1602033": {
+      "file": "POL Głubczyce COA.svg",
+      "motifs": [
+        "anioly",
+        "lwy"
+      ],
+      "sha256": "f05cf1234ade1cd21e1aa387986a42a98d112d9ee6f3f566b64cd0bf44c663d9"
+    },
+    "1602043": {
+      "file": "POL Kietrz COA.svg",
+      "motifs": [
+        "lwy"
+      ],
+      "sha256": "efc25a64fb7aed63a7f5f078bf0fad452c9f4e2fee8760dacebf68c4fbfd5e97"
+    },
     "1603011": {
       "file": "POL Kędzierzyn-Koźle COA.svg",
       "motifs": [
         "kozy"
       ],
       "sha256": "54ddf703efe8cba70ed2f6a333729374ecba229214ef7db1d50d8b31fe7b9ae7"
+    },
+    "1603022": {
+      "file": "POL_Gmina_Bierawa_CoA.svg",
+      "motifs": [
+        "gwiazdy",
+        "klosy",
+        "topory"
+      ],
+      "sha256": "3f5b8a2d0f7afdc60906dc029835b17d6e8855e1af3c21c53375226d0ae7691e"
+    },
+    "1604013": {
+      "file": "POL Byczyna COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "720dc77e10ebdb841381325e586172eb6d6820f6f0d74ed0c880029360cc7da5"
     },
     "1604023": {
       "file": "POL Kluczbork COA.svg",
@@ -466,12 +1605,66 @@
       ],
       "sha256": "f124cc198e7dc0ebc35623bc0e8c0d3156fc8a6d7ec8966b2829358c92340f8a"
     },
+    "1604043": {
+      "file": "POL Wołczyn COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "ksiezyc",
+        "wieze"
+      ],
+      "sha256": "8ac808234b9674207b714e911a941fc3a3a777925d2b2bfaf3481ad84fa08c6f"
+    },
+    "1605013": {
+      "file": "POL Gogolin COA.svg",
+      "motifs": [
+        "klosy",
+        "wieze"
+      ],
+      "sha256": "cdfebd05108b213e98d7ae195776aa1d6ced3a32177bf13c2e49abba7038525b"
+    },
+    "1605023": {
+      "file": "POL Krapkowice COA.svg",
+      "motifs": [
+        "kola",
+        "orly"
+      ],
+      "sha256": "2f2d73804b47b8beb2cd2cbba1cb83e8387a9a68efdd0a742c434e94c230a254"
+    },
+    "1605033": {
+      "file": "POL Gmina Strzeleczki COA.svg",
+      "motifs": [
+        "drzewa",
+        "gwiazdy"
+      ],
+      "sha256": "e7349f3807017f920b9c947862e58b1fdce3250cbcf276b4659b4a643fb34a24"
+    },
+    "1605053": {
+      "file": "POL Zdzieszowice COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "ecbc013b9d2cebdb88a440aeee6c2b01ba1af59869ba36c396cbd4713d4cb8d1"
+    },
     "1606023": {
       "file": "POL Namysłów COA.svg",
       "motifs": [
         "gwiazdy"
       ],
       "sha256": "234b78852fefec75233b29cfa229a2f87731f0f4842f12f20da369e5861cd4be"
+    },
+    "1607013": {
+      "file": "POL Głuchołazy COA.svg",
+      "motifs": [
+        "kozy"
+      ],
+      "sha256": "2d4fd9041a44b024be974feed97c60c02773d782020d6afc8ba7de78903ca16e"
+    },
+    "1607033": {
+      "file": "Herb Korfantowa.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "2456e97e0723d51c0228c9c8fc24c8da00164b8e78a45c890f9b824e1ebaa0c7"
     },
     "1607053": {
       "file": "POL Nysa COA.svg",
@@ -480,12 +1673,108 @@
       ],
       "sha256": "8d96de51d6c9a6d849f8294cce857da53d134793a4d526b8b3de88bd0f207b7b"
     },
+    "1607063": {
+      "file": "POL Otmuchów COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "f78947ebe6eaeaeaa799b532e5da0da1725af2b78da20fab6cfc2e6805397365"
+    },
+    "1608013": {
+      "file": "Dobrodzien arms.png",
+      "motifs": [
+        "kwiaty",
+        "orly"
+      ],
+      "sha256": "cb02dc549e6f9ba711b6812146bec4b7725c2863d32b5d5e0682f4ca6ddbf080"
+    },
+    "1608033": {
+      "file": "POL Olesno COA.svg",
+      "motifs": [
+        "kwiaty",
+        "orly"
+      ],
+      "sha256": "3b374e6dfb4f5596153bc41a6c828b4c2162fb58ed9f5fce028882a0d0d12015"
+    },
+    "1608043": {
+      "file": "POL Praszka COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "5f39dd527770eafc73689f9f97142754368d8c9788e2908055b6984777d5f80c"
+    },
+    "1609032": {
+      "file": "POL_gmina_Dobrzeń_Wielki_COA.svg",
+      "motifs": [
+        "klosy"
+      ],
+      "sha256": "1f661f6e6281a727e050f49d0f2defa07f2b2aaae68ac0d85dbcf5006fec55e9"
+    },
+    "1609073": {
+      "file": "POL Niemodlin COA.svg",
+      "motifs": [
+        "orly"
+      ],
+      "sha256": "6cd9067fb0f03f89745c63f6e2d66ddd701d42f7682bc8fbffabd85d026b0b5f"
+    },
+    "1609103": {
+      "file": "POL Prószków COA.svg",
+      "motifs": [
+        "jelenie",
+        "podkowy"
+      ],
+      "sha256": "af1ec9169cbd1c09a0c078aa6f8557bae9612ebf7031a026ca81e5691636ae8e"
+    },
+    "1610013": {
+      "file": "POL Biała COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "404cc5d9e9bb52c882df2b5de9562b489ec916f7246f8cd5d3b72d2fef048af8"
+    },
+    "1610043": {
+      "file": "POL Prudnik COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "c7a30b09d4c99f2ab8dac7e780926d43356ea80c9bb737bc63b4d3b370a7182c"
+    },
+    "1611043": {
+      "file": "POL Leśnica COA.svg",
+      "motifs": [
+        "orly"
+      ],
+      "sha256": "6b8ae0f130e9fde179d96c38c1b2b5e43bf68fc68c421fdad028133d93c0d425"
+    },
     "1611053": {
       "file": "POL Strzelce Opolskie COA.svg",
       "motifs": [
         "orly"
       ],
       "sha256": "c729635f4b99e16cf973d61f543c4643486402240ab3e267a0c31b8efda1da38"
+    },
+    "1611073": {
+      "file": "POL Zawadzkie COA.svg",
+      "motifs": [
+        "kola",
+        "orly"
+      ],
+      "sha256": "c92deb512e831729c9d9df9c39737a1bddc50437d05fba3d5936e5a122780407"
+    },
+    "1801083": {
+      "file": "POL Ustrzyki Dolne COA.svg",
+      "motifs": [
+        "miecze"
+      ],
+      "sha256": "abcc567fea2462e8d1934a2ea78c96f04c2162a28ff6dcb0a4215d9b5328322e"
+    },
+    "1803063": {
+      "file": "POL Pilzno COA.svg",
+      "motifs": [
+        "korony",
+        "kwiaty"
+      ],
+      "sha256": "cf625aa4a1a748b3561d545044e6dfa920a8f8fb203a63aaef4a3f9700ddf471"
     },
     "1804011": {
       "file": "POL Jarosław COA alt.svg",
@@ -495,6 +1784,126 @@
       ],
       "sha256": "805cd6e8916d45b259d661d9549e62713a7f013075aacba4bd4ce953b4667718"
     },
+    "1805053": {
+      "file": "POL gmina Kołaczyce COA.svg",
+      "motifs": [
+        "klucze",
+        "miecze"
+      ],
+      "sha256": "a6b3cbfc1777d46a350c9046336a0687349a09fe677c20f5a0cba2671a5759a5"
+    },
+    "1807023": {
+      "file": "POL Dukla COA.svg",
+      "motifs": [
+        "rogi"
+      ],
+      "sha256": "bc2b51f202253499c9834d7022a2cd2f8efe31b68a128057bdf0c8a5024d0b4a"
+    },
+    "1807033": {
+      "file": "POL Iwonicz-Zdrój COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "36d0ae5a84230731fd3615869916079e6e2ab1618ee80c2afe6907c179c5fcb6"
+    },
+    "1807043": {
+      "file": "POL Jedlicze COA old.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "1ecc02bd5deec4b323fee4410306ffce89067d4ed5fd7d93a0b559bca701d6ec"
+    },
+    "1807083": {
+      "file": "POL Rymanów COA.svg",
+      "motifs": [
+        "topory"
+      ],
+      "sha256": "cfca229c071ded140259919ec76e41e7e3429992cdb958c6ce8b8e780df62bc3"
+    },
+    "1808011": {
+      "file": "POL Leżajsk COA.svg",
+      "motifs": [
+        "krzyze",
+        "rogi"
+      ],
+      "sha256": "3fb95d148f3e36b301867348e9349434f3b48f9a91d6ca0e9b731df7eadc93d9"
+    },
+    "1808053": {
+      "file": "POL Nowa Sarzyna COA.svg",
+      "motifs": [
+        "kwiaty"
+      ],
+      "sha256": "82c3ee49cc4335f4b075dfbfe79bdb8358c87c70f58c39332376b09991e6f3e1"
+    },
+    "1811073": {
+      "file": "POL gmina Przeclaw COA.svg",
+      "motifs": [
+        "krzyze",
+        "podkowy"
+      ],
+      "sha256": "27b43b53129a91a24733b47ac2521b39ea89126b2040d1c37a9321d9f501c5dd"
+    },
+    "1811083": {
+      "file": "POL Radomyśl Wielki COA.svg",
+      "motifs": [
+        "korony",
+        "lwy"
+      ],
+      "sha256": "fdd4c91c0267de64faa085b656387c186474aea8c9bf467d606a85b5ec1dad2b"
+    },
+    "1812053": {
+      "file": "POL gmina Nisko COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "bba292aa67deb1f830c057356a598937d5a02c8e2eb6a841d674920cee811420"
+    },
+    "1812073": {
+      "file": "POL Ulanów COA.svg",
+      "motifs": [
+        "krzyze",
+        "podkowy"
+      ],
+      "sha256": "e35a7dea2309bcb8bc829863e374548f7a7857a529b70af67197a63c2245ad81"
+    },
+    "1814011": {
+      "file": "POL Przeworsk COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "ksiezyc"
+      ],
+      "sha256": "2c69704bcd15c8d47d8dc6d16306ece8be6d009f987039dfdf8b8dfbcb4dd21c"
+    },
+    "1814053": {
+      "file": "POL Kańczuga COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "ksiezyc"
+      ],
+      "sha256": "d13321a601e8d847029c3e0f85f5aafa5cc7ba4c71cc2787ff5fa5d1a183cbbe"
+    },
+    "1816113": {
+      "file": "POL Sokołów Małopolski COA.svg",
+      "motifs": [
+        "drzewa",
+        "orly"
+      ],
+      "sha256": "42193d99ae6ff0a683021d72f685df773bbb22a7d137cb574a23acbdcd76cf04"
+    },
+    "1816122": {
+      "file": "POL_gmina_Świlcza_COA.svg",
+      "motifs": [
+        "miecze"
+      ],
+      "sha256": "0f16e7e5c1f3af4ec4dcaf70b9ce44e50d4c7c8ca82a42c7bfdb9ec00917afa4"
+    },
+    "1816143": {
+      "file": "POL Tyczyn COA.svg",
+      "motifs": [
+        "miecze"
+      ],
+      "sha256": "3563a61e57fd0fbb7ea3bb662ab938d6bc70267436a3a3f715a6be7fb29e738e"
+    },
     "1817011": {
       "file": "POL Sanok COA.svg",
       "motifs": [
@@ -502,6 +1911,44 @@
         "orly"
       ],
       "sha256": "741183fa0df3d23341151f49f9b3dd75caf6796235daf43f662e975b3beae68b"
+    },
+    "1818022": {
+      "file": "Gmina_Bojanow.jpg",
+      "motifs": [
+        "korony",
+        "rogi"
+      ],
+      "sha256": "d96be88c5d6b7efad1e1d420015bd52083337b9bcc9794f0a628d3039f18a00a"
+    },
+    "1819012": {
+      "file": "POL_gmina_Czudec_COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "046a875ac77f9852a873f3cf836bd343fde413887ff03c7ff331ff9859a6d497"
+    },
+    "1819043": {
+      "file": "POL Strzyżów COA.svg",
+      "motifs": [
+        "anioly",
+        "miecze",
+        "smoki"
+      ],
+      "sha256": "d517b8506839f6936f936ccb91eae513741471d1b32e25418bc264815e5a2cf8"
+    },
+    "1820013": {
+      "file": "POL Baranów Sandomierski COA.svg",
+      "motifs": [
+        "byki"
+      ],
+      "sha256": "425a98667f547016682fff636cc26aac5f20b32fd2cf111b3bfc0f5bc00cb375"
+    },
+    "1821033": {
+      "file": "POL Lesko COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "46c87cd2a6334bee73e1e2e5a3b1d3659f164ace8dc067b76d5b460a635ea5a0"
     },
     "1862011": {
       "file": "POL Przemyśl COA.svg",
@@ -520,12 +1967,131 @@
       ],
       "sha256": "6791bf2af1b41fb42335ae690aba1138f1a287b55cbe6ac15bf809664803ecbd"
     },
+    "2002013": {
+      "file": "POL Choroszcz COA.svg",
+      "motifs": [
+        "korony"
+      ],
+      "sha256": "9891ee66f6b180f11ab082c3093024394b1d13ded7ab360c145a3820ca0f15c9"
+    },
+    "2002023": {
+      "file": "POL Czarna Białostocka COA.svg",
+      "motifs": [
+        "drzewa",
+        "mloty"
+      ],
+      "sha256": "beb672f16ca2a98aba894ecf3d3dfacf0dd249ea0a09b903430df9c76cf6117b"
+    },
+    "2002032": {
+      "file": "POL_gmina_Dobrzyniewo_Duże_COA.svg",
+      "motifs": [
+        "byki"
+      ],
+      "sha256": "dc914c9d33e460c01dabfa76d29fe36fe52bf3d12026d15e39e8c959b6189af5"
+    },
+    "2002063": {
+      "file": "POL Łapy COA.svg",
+      "motifs": [
+        "krzyze",
+        "podkowy"
+      ],
+      "sha256": "9f41b7f88a600e7bf406624c4680279ba62d2a0d7842a4ad20ada85c2d181598"
+    },
+    "2002093": {
+      "file": "POL Supraśl COA.svg",
+      "motifs": [
+        "anioly"
+      ],
+      "sha256": "6b039317dd4e0a3a7b7159eb72d89482f32cdca5781f52a32352e0ed1e24707f"
+    },
+    "2003011": {
+      "file": "POL Bielsk Podlaski COA.svg",
+      "motifs": [
+        "byki"
+      ],
+      "sha256": "abecd998c6ecd56d1048e0b90c729346a448a923966f9a1d8bc52af72248c93d"
+    },
+    "2005011": {
+      "file": "POL Hajnówka COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "1f5bb45cbb75b73445be2e13c5a291928c3f1c49f829a71664e10b8b59d67161"
+    },
+    "2006011": {
+      "file": "POL Kolno COA.svg",
+      "motifs": [
+        "krzyze",
+        "wieze"
+      ],
+      "sha256": "312a585491eff4e72400b86a25f87b59b3fcfdc6b93e26aa5848a3e343bb88ea"
+    },
+    "2008063": {
+      "file": "POL Mońki COA.svg",
+      "motifs": [
+        "kwiaty"
+      ],
+      "sha256": "76533d75278e0f4d55ddce9c7ecfc0022c8fef071ea47355bbc18a5422bad5a3"
+    },
+    "2010011": {
+      "file": "POL Siemiatycze COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "krzyze",
+        "ksiezyc"
+      ],
+      "sha256": "8ddedc7330d50b41908c3f9966e06a9692692cdd22d68a11ed4310b51eb01452"
+    },
+    "2011013": {
+      "file": "POL Dąbrowa Białostocka COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "06592bf9393008e1f8e6467db1ee5df1941c7b09057cabcbfc2916e7f1b17811"
+    },
+    "2011083": {
+      "file": "POL Sokółka COA.svg",
+      "motifs": [
+        "zubry"
+      ],
+      "sha256": "6508b95fec51f3a522380d7b7194acedfe381483a2b4b07fe33c2f7b872cde7b"
+    },
+    "2013011": {
+      "file": "POL Wysokie Mazowieckie COA.svg",
+      "motifs": [
+        "labedzie"
+      ],
+      "sha256": "fbc1c015bb319da2b062d0a105bc825b9c115f610b0e89d624ccff498d3730c9"
+    },
+    "2013023": {
+      "file": "Ciechanowiec herb.svg",
+      "motifs": [
+        "gwiazdy",
+        "klucze"
+      ],
+      "sha256": "215c0470830001c6b1b9e6a21bba118b0f5603473e4dcca9cb606a0f2232f2f6"
+    },
+    "2014011": {
+      "file": "POL Zambrów COA.svg",
+      "motifs": [
+        "zubry"
+      ],
+      "sha256": "1ffda4055f14742e263f6b5479ca5aad930fcd44e0688c63afcebc1d9ed663ef"
+    },
     "2062011": {
       "file": "POL Łomża COA.svg",
       "motifs": [
         "jelenie"
       ],
       "sha256": "b9031935b55bd69e486ef9746e07973f8386aefc4dd827f806331d6ffa4b8597"
+    },
+    "2201023": {
+      "file": "POL Bytów COA.svg",
+      "motifs": [
+        "krzyze",
+        "wieze"
+      ],
+      "sha256": "202a6df3f77ec481d01e7f4b2348c6b28548b3e4b1676bb761c50eb3b3d9b21e"
     },
     "2202011": {
       "file": "POL Chojnice COA.svg",
@@ -534,6 +2100,66 @@
         "kwiaty"
       ],
       "sha256": "9c27791e73b4783feb387810f076b778cd4990e73ca090a3a3e40e7ca8a0401f"
+    },
+    "2202032": {
+      "file": "POL_gmina_Chojnice_COA.svg",
+      "motifs": [
+        "byki"
+      ],
+      "sha256": "67adcfdd31d39fd2c0fd2782ee7762b40b8974db90f76a7fa38631a67a2f8452"
+    },
+    "2202043": {
+      "file": "POL Czersk COA.svg",
+      "motifs": [
+        "drzewa",
+        "kola"
+      ],
+      "sha256": "a1085766b9a5a2edceb6aae78d3e0a2bb6320e652e74bb09d7df89c03e467344"
+    },
+    "2203011": {
+      "file": "POL Człuchów COA.svg",
+      "motifs": [
+        "byki"
+      ],
+      "sha256": "8600ce73c7d8c52e59ff9049f93edb90b42655dd89c05280b53776d31e6c7f75"
+    },
+    "2203032": {
+      "file": "POL_gmina_Człuchów_COA.svg",
+      "motifs": [
+        "byki",
+        "krzyze"
+      ],
+      "sha256": "0dc5c765c363c348faa3d7b3763b0fe258ceb1e7246a8fb15277b199740b98a2"
+    },
+    "2203043": {
+      "file": "POL Debrzno COA.svg",
+      "motifs": [
+        "dziki"
+      ],
+      "sha256": "42cf96bad3507c095a2f1caedb1a46d4b709ae3906d924438b1d8f511dac6796"
+    },
+    "2204022": {
+      "file": "POL_gmina_Cedry_Wielkie_COA.svg",
+      "motifs": [
+        "klosy",
+        "korony",
+        "krzyze"
+      ],
+      "sha256": "cb3f0ee752027c445097b6b3db241da4352b03fba5f268790cd75209ac9107f8"
+    },
+    "2205012": {
+      "file": "POL_gmina_Chmielno_COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "c9fda2bf15be65821b4bf341ce685d091f9aa3273525feeb5f8d733e302d05bf"
+    },
+    "2207043": {
+      "file": "POL Prabuty COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "b74667c61ad99a1bd96062cb37ce286aae2b5a2d1f9f4e098fda1f5a79371a87"
     },
     "2208011": {
       "file": "POL Lębork COA.svg",
@@ -550,12 +2176,59 @@
       ],
       "sha256": "11c1b2e73b2c16e0aa22ca30b996fd2b9a8f593552b022869c34d3d16c6cf79d"
     },
+    "2210023": {
+      "file": "POL Nowy Dwór Gdański COA.svg",
+      "motifs": [
+        "krzyze",
+        "kwiaty",
+        "wieze"
+      ],
+      "sha256": "f7d4a9a7ab227a6d0cbf81cf1386283e688280b1e0fdb82e7c890a4ca31aa9ad"
+    },
+    "2211043": {
+      "file": "POL Władysławowo COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "d4dcde6867fe1022bb2bc1fb2d11b24735ea63fe054a7adcf68ac41256b69253"
+    },
+    "2212053": {
+      "file": "POL Kępice COA.svg",
+      "motifs": [
+        "gryfy",
+        "mloty"
+      ],
+      "sha256": "8688d6548688dcb0b05c072a7e14ada91c1fe9eca6d77a1208a30d1f6782c1ff"
+    },
+    "2212063": {
+      "file": "POL gmina Kobylnica COA.svg",
+      "motifs": [
+        "klosy",
+        "konie",
+        "ryby"
+      ],
+      "sha256": "3ca04ed34aaee3899844fc0aa83b3697857f8a0e6e5cb550004d362c86333e10"
+    },
+    "2212082": {
+      "file": "POL_gmina_Redzikowo_COA.png",
+      "motifs": [
+        "kola"
+      ],
+      "sha256": "f5dedeab04abbb5bd0c9916c7a328209cbc232093395f1c6af758d69adb1174c"
+    },
     "2214011": {
       "file": "POL Tczew COA.svg",
       "motifs": [
         "gryfy"
       ],
       "sha256": "89a44949346eb886eb78f4524504e9eddccdbfbec4942bab4174a25c0d0e6e0b"
+    },
+    "2214043": {
+      "file": "POL Pelplin COA.svg",
+      "motifs": [
+        "klosy"
+      ],
+      "sha256": "8adb0dc07b9eb6850afb669adeccd1b656708045118b062292a5606b84ef2957"
     },
     "2215011": {
       "file": "POL Reda COA.svg",
@@ -595,6 +2268,22 @@
       ],
       "sha256": "52eb0e2b3c3be1909cced1a5365935fad3f10e379f7e866af1d71dca33fba9ee"
     },
+    "2401031": {
+      "file": "POL Wojkowice COA.svg",
+      "motifs": [
+        "kola",
+        "miecze"
+      ],
+      "sha256": "fbba8fad91d774198bff57aa231653429116b8a790cf687dbcbd1cc42be18879"
+    },
+    "2402022": {
+      "file": "POL_gmina_Bestwina_COA.svg",
+      "motifs": [
+        "klosy",
+        "ryby"
+      ],
+      "sha256": "f74e56a89847a4bf4654324c048d3f87042f39a428610f17433293e52dfd32c2"
+    },
     "2403011": {
       "file": "POL Cieszyn COA.svg",
       "motifs": [
@@ -603,6 +2292,21 @@
       ],
       "sha256": "3820647f0b43ab649d09148f3e653d0005d98caf2da30935e953f6f0869af7d4"
     },
+    "2403021": {
+      "file": "POL Ustroń COA.svg",
+      "motifs": [
+        "slonce"
+      ],
+      "sha256": "bc43c98464f7744909e1c9e4ee0b7ddb7f1c21efc9910b8109afb0e39fd69ade"
+    },
+    "2403052": {
+      "file": "POL_gmina_Chybie_COA.svg",
+      "motifs": [
+        "drzewa",
+        "ryby"
+      ],
+      "sha256": "6f61553a6de550eb83eb49dc7b504324238867315aee08017b9ddc121e72b469"
+    },
     "2403103": {
       "file": "POL Skoczów COA.svg",
       "motifs": [
@@ -610,6 +2314,21 @@
         "wieze"
       ],
       "sha256": "0acba3db8946f96c95ab9e2f8abe842c859a54bc607decdb85b8c67be7102667"
+    },
+    "2404013": {
+      "file": "POL Blachownia COA.svg",
+      "motifs": [
+        "statki"
+      ],
+      "sha256": "6757db96286b8afc07cb5c3d67ec26b9d2140e66b2c57ef9b99abbb6a28a85aa"
+    },
+    "2404063": {
+      "file": "POL Koniecpol COA.svg",
+      "motifs": [
+        "podkowy",
+        "wieze"
+      ],
+      "sha256": "7c196f4ffc0734a53a591897391e4bf31e8061a1aef179a192b7c9fe4dc41e2e"
     },
     "2405011": {
       "file": "POL Knurów COA.svg",
@@ -620,6 +2339,35 @@
         "orly"
       ],
       "sha256": "affdf14bd65a388dbbcbf8b3774956e7180a03c30a8a67634e456f9d33ec120f"
+    },
+    "2405063": {
+      "file": "POL Sośnicowice COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "1dac794887eea9085784f2a2a3eaa81d590b3d00fee720f94fa0514a95a31baa"
+    },
+    "2407011": {
+      "file": "POL Lubliniec COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "orly"
+      ],
+      "sha256": "36bfaa623c8ec0107d7b47dc2754da538e557941acc21064aee034ae9e85e1d3"
+    },
+    "2408031": {
+      "file": "POL Orzesze COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "c1581a485b3151f529643a76f54200d042d77088ae569b6908dea056136f7a91"
+    },
+    "2409053": {
+      "file": "Herb Żarek.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "36bf0407bbe4a8e5270e4ad32f57f610a7c5cc30ae76bca54bb220153db7832a"
     },
     "2410053": {
       "file": "POL Pszczyna COA.svg",
@@ -644,6 +2392,35 @@
       ],
       "sha256": "96d67e707f51d66fbd4a20634ee1f9a08056d8c1b7738d10a2cc6c05a16aeed2"
     },
+    "2413011": {
+      "file": "POL Kalety COA.svg",
+      "motifs": [
+        "topory"
+      ],
+      "sha256": "97f79073efc8898b6bda914676967bebbde5f5589b708aac366b8fb335cc8362"
+    },
+    "2414011": {
+      "file": "POL Bieruń COA.svg",
+      "motifs": [
+        "jelenie",
+        "labedzie"
+      ],
+      "sha256": "31d7e13f26231e21125c2014efd1ae1205ca1524eb79b9a2dd6e608d16b94450"
+    },
+    "2414031": {
+      "file": "POL Lędziny COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "074cdb7a51d4168debf921929ee8f64f6f9c5d48f7dddcd1c8d7b9f755d3dae3"
+    },
+    "2414042": {
+      "file": "POL_gmina_Bojszowy_COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "aabbfb4d67750e23dd1e624707593940e7e7e5bc45667588bf58d69da04f9f1e"
+    },
     "2415041": {
       "file": "POL Wodzisław Śląski COA.svg",
       "motifs": [
@@ -651,12 +2428,29 @@
       ],
       "sha256": "1f7ec606d8d4b26d5017ca51f330f59e696c1263353e4fadd4a36656b311ae02"
     },
+    "2416011": {
+      "file": "POL Poręba COA.svg",
+      "motifs": [
+        "mloty",
+        "wieze"
+      ],
+      "sha256": "e90dbb9bff03f022518058421666bff1b2aa352ba3640129c9534ea7af095cb1"
+    },
     "2416021": {
       "file": "POL Zawiercie COA.svg",
       "motifs": [
         "wieze"
       ],
       "sha256": "3cde2ef68a5534c132b4f795c7659adac69ecf55c118b9b421cbdc28f4b40a58"
+    },
+    "2416073": {
+      "file": "POL Pilica COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "krzyze",
+        "podkowy"
+      ],
+      "sha256": "4027d912b022891a73eea816cf054bdcd9f77c63dfd8d6da15d8ba6447aa50a6"
     },
     "2461011": {
       "file": "POL Bielsko-Biała COA.svg",
@@ -765,6 +2559,52 @@
       ],
       "sha256": "4fda730fd30723338a8f969da29e5ff15b401dd7d9590bf6935e7470c078aba6"
     },
+    "2604023": {
+      "file": "POL Bodzentyn COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "f78e8502f54ff55188505a46b60117688bc9f5527abbc17457b3c7e344b2fc87"
+    },
+    "2604033": {
+      "file": "POL Chęciny COA.svg",
+      "motifs": [
+        "klucze",
+        "wieze"
+      ],
+      "sha256": "d1083208b21c6d05e2b8db17246672a96fae70fab6f05815eb4dcd2188cfe20a"
+    },
+    "2604053": {
+      "file": "POL Daleszyce COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "f70ffdc2811c4e803cf7ca90ee1835dd2acf7d9cf3f6b774cab689e492720ee8"
+    },
+    "2604133": {
+      "file": "POL Nowa Słupia COA.svg",
+      "motifs": [
+        "jelenie",
+        "krzyze"
+      ],
+      "sha256": "0df12e3e7093167d2bdb1398dfa192dfbc47b1b7a00084271dabf579932dea16"
+    },
+    "2606043": {
+      "file": "POL Opatów COA.svg",
+      "motifs": [
+        "korony",
+        "wieze"
+      ],
+      "sha256": "7c0e0f150b1d54db09e2c4ca711dea8e41cd8f3ad0401d2779970bccfbddd189"
+    },
+    "2606053": {
+      "file": "POL Ożarów COA.svg",
+      "motifs": [
+        "korony",
+        "niedzwiedzie"
+      ],
+      "sha256": "42a2aa8fa35915b4bb110042733342341567b2f34c8b0ddd78004d40099e0b9b"
+    },
     "2607011": {
       "file": "POL Ostrowiec Świętokrzyski COA.svg",
       "motifs": [
@@ -774,6 +2614,66 @@
       ],
       "sha256": "0a97c386a64eea638ca680d4c30eb3dd5426482451fef27888cf3a7252d8822f"
     },
+    "2609011": {
+      "file": "POL Sandomierz COA.svg",
+      "motifs": [
+        "korony",
+        "orly"
+      ],
+      "sha256": "ee49a72aab899f043de3ea32a52923d54af524af3f50a12ce71b556514ca6daf"
+    },
+    "2610053": {
+      "file": "POL Suchedniów COA.svg",
+      "motifs": [
+        "miecze"
+      ],
+      "sha256": "e54e39659dd5f19d40b284433d76e6a26b0e780330aac822f155447274929f74"
+    },
+    "2612073": {
+      "file": "Staszow herb.svg",
+      "motifs": [
+        "statki"
+      ],
+      "sha256": "036f364d5601547d95d19a9863efae7914d45cd7597256e7d4369b99b72543ed"
+    },
+    "2613063": {
+      "file": "POL gmina Włoszczowa COA.svg",
+      "motifs": [
+        "korony",
+        "orly",
+        "wieze"
+      ],
+      "sha256": "3b36f5984755ea3085f38777240fef80fbb285bfdd30def4f50002e993969b9d"
+    },
+    "2801011": {
+      "file": "POL Bartoszyce City COA.svg",
+      "motifs": [
+        "topory"
+      ],
+      "sha256": "abbbfcbb9c7c424f1b5945324dfd619c21b24e3b0974e6c8028b62588353f2f6"
+    },
+    "2803011": {
+      "file": "POL Działdowo COA.svg",
+      "motifs": [
+        "miecze"
+      ],
+      "sha256": "46dc01362d1914c4a797ad4caab154305efc3f558ef2949af48d63ec97156473"
+    },
+    "2803043": {
+      "file": "POL Lidzbark Welski COA.svg",
+      "motifs": [
+        "jednorozce"
+      ],
+      "sha256": "b4c41fcb2e8e21e0614575f82d83212bd189fad353aa5384e2f9b78452fe51e3"
+    },
+    "2804073": {
+      "file": "POL Pasłęk COA.svg",
+      "motifs": [
+        "konie",
+        "miecze"
+      ],
+      "sha256": "bcac53ec1edf28b1bcefc3e8f367880c8475d58491bcbb36603bc6012ec85d2c"
+    },
     "2805011": {
       "file": "POL Ełk COA.svg",
       "motifs": [
@@ -781,6 +2681,78 @@
         "jelenie"
       ],
       "sha256": "eb0d27a26fdb8b033a048fe1a8be17b4d4c3b575ea8dbdc9237cb5890a203770"
+    },
+    "2807021": {
+      "file": "POL Lubawa COA.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "91c512e9c771d0bf35f27afeb8e0d43dffc8cc80129f747673196672f8779d44"
+    },
+    "2807063": {
+      "file": "POL Susz COA.svg",
+      "motifs": [
+        "kwiaty"
+      ],
+      "sha256": "14348567db3e58d7ded4c80c17d1807e2f4280b4993e13f57c0f5fce592ac48a"
+    },
+    "2808043": {
+      "file": "POL Korsze COA.svg",
+      "motifs": [
+        "klosy",
+        "kola"
+      ],
+      "sha256": "6a3699fb489935da3438569b634ab02f997af383204cfc6fa18ad2530147b152"
+    },
+    "2809011": {
+      "file": "POL Lidzbark Warmiński COA.svg",
+      "motifs": [
+        "barany"
+      ],
+      "sha256": "f412f28483f74ab88baa8ce7f1113b92f412679808f9fb380e04f0183ca2ac52"
+    },
+    "2811043": {
+      "file": "POL Nidzica COA.svg",
+      "motifs": [
+        "miecze"
+      ],
+      "sha256": "ce4e7523b35b49265d22df8deea4d458b3fa57e7d02961635ce9fa67d3657135"
+    },
+    "2812011": {
+      "file": "POL Nowe Miasto Lubawskie COA.svg",
+      "motifs": [
+        "kwiaty",
+        "lwy"
+      ],
+      "sha256": "50f711cbdf190be772749fd35ca5d2e4df02ede1dc7c979b39fe039c8298dd91"
+    },
+    "2814013": {
+      "file": "POL Barczewo COA.svg",
+      "motifs": [
+        "anioly"
+      ],
+      "sha256": "ebaf415d1cf4638baae5debe492c46e6cfe6542f986e0d57dc22662668a09360"
+    },
+    "2814023": {
+      "file": "POL Biskupiec COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "43afa99433681eb7ce9386e2cfd7d61ac5ac23c1fdacb177b8fd37df26037dbd"
+    },
+    "2814063": {
+      "file": "POL Jeziorany COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "a3a8b31012c5e39935f730fe2a0d1712967bbd6dc582c1f0e442bbbe853914b0"
+    },
+    "2814093": {
+      "file": "POL Olsztynek COA.svg",
+      "motifs": [
+        "klucze"
+      ],
+      "sha256": "1bc0b3c987f34027717e8c5307f76bbfa6cd160943b82304648bb2d26ee6cf03"
     },
     "2815011": {
       "file": "POL Ostróda COA.svg",
@@ -790,12 +2762,77 @@
       ],
       "sha256": "8e83a874fa5a09ed18babab1bdadc04d01fd5c60a2a7369f3695cb13c107f186"
     },
+    "2816043": {
+      "file": "POL Ruciane-Nida COA.svg",
+      "motifs": [
+        "drzewa",
+        "statki"
+      ],
+      "sha256": "2fbcb1864b31ad4218ed4d830d7fbf84cc8a507898bf0c376200a0fee4df8288"
+    },
     "2861011": {
       "file": "POL Elbląg COA.svg",
       "motifs": [
         "krzyze"
       ],
       "sha256": "c41b07624a8c326a5015d2c52a3a9c8c1331d838fce054ad6535065d099a78b0"
+    },
+    "3001011": {
+      "file": "POL Chodzież COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "c5e73916b4e56dc740c5614c82b55059e5d021ff69ecb3246b1218ce306954a5"
+    },
+    "3001053": {
+      "file": "POL Szamocin COA.svg",
+      "motifs": [
+        "korony",
+        "krzyze",
+        "ryby"
+      ],
+      "sha256": "47b18f0d68a6b2ec0180c9087cdfe08294d9c2bd61bef7277163282bfe1316b8"
+    },
+    "3002011": {
+      "file": "POL Czarnków COA.svg",
+      "motifs": [
+        "korony"
+      ],
+      "sha256": "19f4a3d56aad8cdb8ce8d486cc53497d7909aaedc71aed837bc337fcdb14629a"
+    },
+    "3002073": {
+      "file": "POL Trzcianka COA.svg",
+      "motifs": [
+        "byki",
+        "korony"
+      ],
+      "sha256": "02ffcca168032d29a3576ab2dc9a854e5304c04b2947deaf35d728343ee9d861"
+    },
+    "3003023": {
+      "file": "POL Czerniejewo COA.svg",
+      "motifs": [
+        "pelikany",
+        "wieze"
+      ],
+      "sha256": "8038591662638d86dd09e28f4af333a866c672552b0e4872be1c02ce383ab46d"
+    },
+    "3003053": {
+      "file": "POL Kłecko COA.svg",
+      "motifs": [
+        "orly"
+      ],
+      "sha256": "0f68f1c79e6f6afe05a6986ae07f255eddab8f8c4fc4499499c5aaf32cbed974"
+    },
+    "3004013": {
+      "file": "POL Borek Wielkopolski COA.svg",
+      "motifs": [
+        "krzyze",
+        "kwiaty",
+        "podkowy",
+        "statki",
+        "wieze"
+      ],
+      "sha256": "2c7a7a3afe1eff4956327409acfb8bbe7ab2f1319c72490f937a6e11f3d2afc2"
     },
     "3004023": {
       "file": "POL Gostyń COA.svg",
@@ -804,12 +2841,187 @@
       ],
       "sha256": "517955e3c74b3fb12344b114a1016e2cb16080062d32c6acda55dcea440fb5b6"
     },
+    "3004073": {
+      "file": "POL Poniec COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "wieze"
+      ],
+      "sha256": "e64d808239427ea46ae26be9835a3390352f69c7b71437b10caaa643dfed8c50"
+    },
     "3006023": {
       "file": "POL Jarocin COA.svg",
       "motifs": [
         "wieze"
       ],
       "sha256": "0e0f774f01c52d6f4dcf90cc91abe03e9e168d117717f458048d0d0204196854"
+    },
+    "3006043": {
+      "file": "POL Żerków COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "statki"
+      ],
+      "sha256": "3a1e2ac138e4dc2fcf59f6dc0038b858bb0bee840b4d64e2998f93a75bda640a"
+    },
+    "3007053": {
+      "file": "POL Koźminek COA.svg",
+      "motifs": [
+        "gryfy",
+        "wieze"
+      ],
+      "sha256": "3e1bef2fa04df5f80822539003522b9b889f43c4b0921d09e971236f78a0b113"
+    },
+    "3007083": {
+      "file": "POL gmina Opatówek COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "e937fb7e2f7a2db3d1e0c4ab2bb4eef03b2574b802ad0668be0f749e2b1df792"
+    },
+    "3008033": {
+      "file": "POL Kępno COA.svg",
+      "motifs": [
+        "labedzie"
+      ],
+      "reviewSource": "https://www.kepno.pl/herb-logo-i-barwy-miasta.html",
+      "sha256": "628dc17fa7bdad9476d38c0d1007001811018be21950e2ce986fd67b191e0a1e"
+    },
+    "3009011": {
+      "file": "POL Koło COA.svg",
+      "motifs": [
+        "kola",
+        "wieze"
+      ],
+      "sha256": "8ee55d9aea507a14637294c20c96b14eb08a4601f39b7ad87623e483ec41f00c"
+    },
+    "3009063": {
+      "file": "POL Kłodawa COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "3e5ef00efb299428260bd16a8a636f14d3b91fecb37b786e6bc7e7343c9def65"
+    },
+    "3010013": {
+      "file": "POL Golina COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "da6e69aeab7ad688eadccf88157a85254b44953771d99ed326364773a60e4097"
+    },
+    "3010103": {
+      "file": "POL Sompolno COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "00540f91cb415088bd565a7a3d7d0d88c682ec8b1f477814949c24e4cd2ff29f"
+    },
+    "3011011": {
+      "file": "POL Kościan COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "4a9e3df7c271d217ef5df52a92199318a96c9a332dbe5a57f18369f64bffc811"
+    },
+    "3011043": {
+      "file": "POL Krzywiń COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "7c2a2316675c2663518ed5f862ee80fb800a2d5cafc4c2ff928ec84c9c0efc86"
+    },
+    "3011053": {
+      "file": "POL Śmigiel COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "ce206d2d34b07c7eeeb052a22541a6e23775dab8526cd87a7688d052cf570867"
+    },
+    "3012023": {
+      "file": "POL Kobylin COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "bd1d2e6407245590d867e3f6d172acaf26476336f9b4407ef50dc6b891f4ee6d"
+    },
+    "3013043": {
+      "file": "POL Rydzyna COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "e74a53e84844a02e6ae1e3cd12443879dbecde73dadb482a66e22186b332386a"
+    },
+    "3014033": {
+      "file": "POL gmina Międzychód COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "7dae3f01c00a23e03fc1a8b97702d7239a98c25682b3b609ddf41c7b0627cdf3"
+    },
+    "3014043": {
+      "file": "POL Sieraków COA.svg",
+      "motifs": [
+        "jelenie"
+      ],
+      "sha256": "348efe4dbae8e142971deb79f92143aa5eb0c450923341bcada03817f0aacbab"
+    },
+    "3015023": {
+      "file": "POL Lwówek COA 1.svg",
+      "motifs": [
+        "lwy"
+      ],
+      "sha256": "1be87277fb1ef167c2bab3861780641a1b239c8eb044bc140ee4d95cd5b1a58f"
+    },
+    "3015063": {
+      "file": "POL Zbąszyń COA.svg",
+      "motifs": [
+        "labedzie"
+      ],
+      "sha256": "6a28e2294a7f07629700b59a54a5d64cb102ec2cb6d6a2a9f14482059657468f"
+    },
+    "3017023": {
+      "file": "POL Nowe Skalmierzyce COA.svg",
+      "motifs": [
+        "klucze",
+        "krzyze"
+      ],
+      "sha256": "93cec194597d5d004de2e9b3778372f6ca12becad10de1006ac1a8a894f42400"
+    },
+    "3017033": {
+      "file": "POL Odolanów COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "357cb710073df135f6dc714bf9555667089a202af07a7cc177dca7e1e51003b9"
+    },
+    "3017063": {
+      "file": "POL Raszków COA.svg",
+      "motifs": [
+        "gwiazdy",
+        "wieze"
+      ],
+      "sha256": "0ba186940da93cbd18b64ba5f4c98f46bd90275c8e15136d867b04a3590e4810"
+    },
+    "3018033": {
+      "file": "POL Grabów nad Prosną COA.svg",
+      "motifs": [
+        "pelikany"
+      ],
+      "sha256": "4061473a52a752fbba4aca62b8065b4eca5ab75b4f87cc393cc7e6f91157f2cc"
+    },
+    "3019043": {
+      "file": "POL Łobżenica COA.svg",
+      "motifs": [
+        "dziki"
+      ],
+      "sha256": "97371bbae41bfb4defe941fdcaa0654cb930d536cd740fd5c184df63bb0c2b97"
+    },
+    "3020033": {
+      "file": "POL Dobrzyca COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "af7425613186217fdfcf679f84d9f9c03a0e8a4618c646f8f7b26b1f6eaa12ba"
     },
     "3020063": {
       "file": "POL Pleszew COA.svg",
@@ -826,6 +3038,22 @@
       ],
       "sha256": "98f95dcc1ed83503e05608bd02ce117ce9d1d9e4113a17e82ad772ac331aa5d6"
     },
+    "3021123": {
+      "file": "POL Pobiedziska COA.svg",
+      "motifs": [
+        "orly"
+      ],
+      "sha256": "46ccaa4e0b78f5456fddffe2d1c118968c05894fd7c02165a3e53914e2fe1f2a"
+    },
+    "3021143": {
+      "file": "POL Stęszew COA.svg",
+      "motifs": [
+        "korony",
+        "krzyze",
+        "lwy"
+      ],
+      "sha256": "6af2d7f5da00847ec01ca758142c91b9477648c1cf4fb81efa267ded1ff3b4c9"
+    },
     "3021163": {
       "file": "POL Swarzędz COA.svg",
       "motifs": [
@@ -834,12 +3062,56 @@
       ],
       "sha256": "5582db499700910ff15164a90c56b1a772e61e98f997583c6d17783bca239dd4"
     },
+    "3022013": {
+      "file": "POL Bojanowo COA.svg",
+      "motifs": [
+        "barany",
+        "drzewa"
+      ],
+      "sha256": "010280dd52e970d8ae6f0bcd4ba5f59d623e62a664c5021456f967ca039d80e2"
+    },
+    "3022023": {
+      "file": "POL Jutrosin COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "915b3222f665da960b5707c2a7ac453c7ae4921f7646ba256770db4994710717"
+    },
+    "3022033": {
+      "file": "POL Miejska Górka COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "a4ffa379429cad88acd2b57f8c2eaead648aedb404e2ff10e4cac1cf8a7806e2"
+    },
     "3022053": {
       "file": "POL Rawicz COA.svg",
       "motifs": [
         "niedzwiedzie"
       ],
       "sha256": "9e229b19cef6a2b78ae644b9029d8db13187e616ceb2c4644d683b042c90c3e4"
+    },
+    "3023011": {
+      "file": "POL Słupca COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "233b29f6d806e9ff2c7b4446c4c5bb7bec9ef086dd66d5d109b1897cecdbe74f"
+    },
+    "3023083": {
+      "file": "POL Zagórów COA.svg",
+      "motifs": [
+        "kwiaty"
+      ],
+      "sha256": "d797e5510379b8c2b252a007bf61bc1fa4bd2f3aea9bfd840a31fa8e3bdf9ba3"
+    },
+    "3024022": {
+      "file": "POL_gmina_Duszniki_COA.svg",
+      "motifs": [
+        "klosy",
+        "orly"
+      ],
+      "sha256": "16681b9b63b5a3fee2b0398506456e4b7e440e5159878bacf28f9b88258d5d6b"
     },
     "3024073": {
       "file": "POL Szamotuły COA.svg",
@@ -848,12 +3120,41 @@
       ],
       "sha256": "b219c778aaee02cec02835cb477c1b421a57dd242acfdfc2a5b735fadeb3e3ef"
     },
+    "3024083": {
+      "file": "POL Wronki COA.svg",
+      "motifs": [
+        "wrony"
+      ],
+      "sha256": "2b44601148a913afd41e27bc8310e11e160c404f932d10baadaf588f1d81b181"
+    },
+    "3025053": {
+      "file": "POL gmina Zaniemyśl COA.jpg",
+      "motifs": [
+        "kwiaty",
+        "lwy"
+      ],
+      "sha256": "7750b720ce55674ed6291e99e6c27e2efb8a6a584e78efaff7a950587896f01a"
+    },
+    "3026033": {
+      "file": "POL Książ Wielkopolski COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "39891b40945d9e0ba8f9548e6fc301cdb3018ae2fd3d57bf3f0cfefad8452b04"
+    },
     "3026043": {
       "file": "POL Śrem COA.svg",
       "motifs": [
         "wieze"
       ],
       "sha256": "6aa4935398c2deea384e45658e28eade4f4a08f5a425a1cf5c3573bd24430b7c"
+    },
+    "3027011": {
+      "file": "POL Turek COA.svg",
+      "motifs": [
+        "byki"
+      ],
+      "sha256": "36751a8a75445c36fbe7b34a8ef2766486f48c4c855c8a12af58f4a391c5764f"
     },
     "3028011": {
       "file": "POL Wągrowiec COA 1.svg",
@@ -862,12 +3163,41 @@
       ],
       "sha256": "3c0a196dc275a8517e493058a1351873be03ba5a3f991f0e0db3904fd7f351d7"
     },
+    "3028033": {
+      "file": "POL Gołańcz COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "f22995428747a8bf84738019c45b68c521caa2a9fb26f09df46a9469d0289bc9"
+    },
     "3029033": {
       "file": "POL Wolsztyn COA.svg",
       "motifs": [
         "korony"
       ],
       "sha256": "9bf1c3b297894dd2236a945cfec39720400600a2e45c8b2d59791c034ae13118"
+    },
+    "3030023": {
+      "file": "POL Miłosław COA.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "aec6dabcecee486f2eff7d8cd00f8d1ebeb7ed85e2585dcaf91dbcc9dd70b98f"
+    },
+    "3031011": {
+      "file": "POL Złotów COA.svg",
+      "motifs": [
+        "drzewa",
+        "jelenie"
+      ],
+      "sha256": "0e90c91dd24a873780791ec75942928ebd5a52f6269a91a7dd4a04ee9e976e03"
+    },
+    "3031033": {
+      "file": "POL Krajenka COA.svg",
+      "motifs": [
+        "topory"
+      ],
+      "sha256": "1f2a64bc5b3fb17c5f2696401350251308288c03a18a825c08acf017475e094f"
     },
     "3061011": {
       "file": "POL Kalisz COA.svg",
@@ -877,6 +3207,13 @@
       ],
       "sha256": "d4e13ac25b2eedb0fba5f111552424ab045144bd3debffa4abdf20fa6451d523"
     },
+    "3062011": {
+      "file": "POL Konin COA.svg",
+      "motifs": [
+        "konie"
+      ],
+      "sha256": "91d09456e6d2a4ba4b0232dacb422c45e2da846799b35f5c356a3380a8c00088"
+    },
     "3063011": {
       "file": "POL Leszno COA.svg",
       "motifs": [
@@ -885,6 +3222,69 @@
       ],
       "reviewSource": "https://bip.leszno.pl/attachments/download/23144#page=2",
       "sha256": "89adb4c508b35bc44957e0d6e35f117d932c69be9fc0b7f9d095e870359ccc5a"
+    },
+    "3202053": {
+      "file": "POL Pełczyce COA.svg",
+      "motifs": [
+        "drzewa",
+        "niedzwiedzie"
+      ],
+      "sha256": "d91171c6a98e6a7287da7e7beb52d5a692569682d643e22f059f036ecc85801f"
+    },
+    "3203013": {
+      "file": "POL Czaplinek COA 1.svg",
+      "motifs": [
+        "wieze"
+      ],
+      "sha256": "52d36153ab424c7945da73c43fe2d37d1b1b539f63fa4962a46c0aa1eb923feb"
+    },
+    "3203063": {
+      "file": "POL Złocieniec COA.svg",
+      "motifs": [
+        "orly",
+        "wieze"
+      ],
+      "sha256": "4491927bc9bba83486aae936d0ce1634d5b002bb2aec354e8f63f50e1db99598"
+    },
+    "3204033": {
+      "file": "POL Maszewo COA.svg",
+      "motifs": [
+        "lwy",
+        "wieze"
+      ],
+      "sha256": "332311bd2b05c520cffde0475607e845afdaa1af866e6dd144fdd17847ec0b58"
+    },
+    "3204043": {
+      "file": "POL Nowogard COA.svg",
+      "motifs": [
+        "kwiaty",
+        "lwy",
+        "wieze"
+      ],
+      "sha256": "68fe5a1c38b0f6388eb18d07f8dec89aa111075da4faa4d4a1ac7fd4d7db048d"
+    },
+    "3205023": {
+      "file": "POL Gryfice COA.svg",
+      "motifs": [
+        "gryfy"
+      ],
+      "sha256": "e8f03a364fa1591abe97d9f644c1c46ae19ae56a3208b9eb324045fce54218bd"
+    },
+    "3206033": {
+      "file": "POL Chojna COA.svg",
+      "motifs": [
+        "korony"
+      ],
+      "sha256": "61e9626fc9a8307cb51dffa5addad2ca8d497e73ca1ffbef5e3d59e799c0b731"
+    },
+    "3207063": {
+      "file": "POL Wolin COA.svg",
+      "motifs": [
+        "gryfy",
+        "gwiazdy",
+        "kwiaty"
+      ],
+      "sha256": "518b8ead56b0a968d92890ebdaeb5f4e64a110ed09cc8bd3bb57e3d6cd4cbfdf"
     },
     "3208011": {
       "file": "POL Kołobrzeg COA.svg",
@@ -896,12 +3296,82 @@
       "reviewSource": "https://i-kolobrzeg.pl/strona-3407-symbolika_miasta.html",
       "sha256": "6bfcdda7d54e4ea7545df288c8b19fdcf087aceb2be9030cb6fdf709f05b54dc"
     },
+    "3208042": {
+      "file": "POL_gmina_Kołobrzeg_COA.svg",
+      "motifs": [
+        "slonce"
+      ],
+      "sha256": "ea7f1e3e14e05983c05cc77d9bb2145fb7d5d9b3bbf56feeceac427572e93dc9"
+    },
+    "3209012": {
+      "file": "POL_gmina_Będzino_COA.svg",
+      "motifs": [
+        "byki",
+        "klosy"
+      ],
+      "sha256": "04df1af2daddcaec5056ecb50b604238ecc4cf7211923b848fd127be5c46d2e9"
+    },
+    "3209033": {
+      "file": "POL Bobolice COA.svg",
+      "motifs": [
+        "barany",
+        "krzyze"
+      ],
+      "sha256": "f472783dcec5da9cef3bd53bab29bf16173b69a1de4b4bedc638e0c3b3139f74"
+    },
+    "3210033": {
+      "file": "POL Dębno COA 1.svg",
+      "motifs": [
+        "korony",
+        "lwy",
+        "wieze"
+      ],
+      "sha256": "43cb3185935277ad0dcddbe5125e80b00a34466a3238bc2c94b80c44d00753c3"
+    },
+    "3212053": {
+      "file": "POL Pyrzyce COA 1.svg",
+      "motifs": [
+        "gryfy",
+        "kwiaty",
+        "wieze"
+      ],
+      "sha256": "badd3595dc6b8f53f36801eae0c77237293633c72fe1d280c9e234695cc0a6e0"
+    },
     "3214011": {
       "file": "POL Stargard COA.svg",
       "motifs": [
         "gryfy"
       ],
       "sha256": "f8688c5d940a079ca96d73dbbae078002eb88f73e35f663b85b36f45fe4c152d"
+    },
+    "3214062": {
+      "file": "POL_gmina_Kobylanka_COA.svg",
+      "motifs": [
+        "drzewa",
+        "ryby"
+      ],
+      "sha256": "15cd6f6129ea2cfd885d9ec22968992fa04b3bebe037f1b6426e6065fab19125"
+    },
+    "3214102": {
+      "file": "POL_gmina_Stargard_COA.svg",
+      "motifs": [
+        "krzyze"
+      ],
+      "sha256": "1b9994bfa01ff8fdec2b29b9550c42f3cbf98307b77f5aed1c0ae7553e4ac329"
+    },
+    "3217052": {
+      "file": "POL_gmina_Wałcz_COA.svg",
+      "motifs": [
+        "klosy"
+      ],
+      "sha256": "7d59e37399008b49a000423781dc964dff1606c4c46af440ef8b43a4faf8b25b"
+    },
+    "3218043": {
+      "file": "POL Resko COA 1.svg",
+      "motifs": [
+        "drzewa"
+      ],
+      "sha256": "4e1ae30be6b963a83c4081c352bbbc29ee6faa1d9364ac0b3eab2c842c3288dc"
     },
     "3261011": {
       "file": "POL Koszalin COA.svg",
@@ -927,17 +3397,153 @@
       "file": "POL Głogów COA.svg",
       "sha256": "c409a32693de854935ad6fb200e82baa2f39be3c89a0900b3c0d2760c19e703c"
     },
+    "0204013": {
+      "file": "POL Góra COA.svg",
+      "sha256": "95a3e6bbe1bf1a40071288aee19fa8da2854dd7b37621ae18a3c892087f2d89c"
+    },
+    "0205011": {
+      "file": "POL Jawor COA.svg",
+      "sha256": "1a37e0f2cd0194bafadff2d8abaa56943c8a9612549daed7803c427bad57889f"
+    },
+    "0205023": {
+      "file": "POL Bolków COA.svg",
+      "sha256": "6f7b3a967a35d61beabbcc3aaf4dc81e6ce8c8cb229f20c1f103a780d7e201ce"
+    },
+    "0207011": {
+      "file": "POL Kamienna Góra COA new.svg",
+      "sha256": "eea64cb0e1e57b3b7201ea0f2b602e2ed5cd6eef69acb3de2fd8c4e653ad41a4"
+    },
+    "0207033": {
+      "file": "POL Lubawka COA.svg",
+      "sha256": "c5ffde8c8aba34c5af2bd0d1bf3fd79defbb78d4c3610f1f45ec9869f3f310cd"
+    },
+    "0208021": {
+      "file": "POL Kłodzko COA 1.svg",
+      "sha256": "1196d6afad54d27057ef69498b41007a1d263375db3d69f454e37f16ae8e0470"
+    },
+    "0208031": {
+      "file": "POL Kudowa-Zdrój COA.svg",
+      "sha256": "38bfb2b3d122ce3f091754cd2473a70bec21bb5b3e94a788a25e90cb343528b9"
+    },
+    "0208041": {
+      "file": "POL Nowa Ruda COA.svg",
+      "sha256": "e086cbadc54d896958c10ce90d6e1c3778b1a532d60907b756eabf5fa033f3a1"
+    },
+    "0208063": {
+      "file": "POL Bystrzyca Kłodzka alt COA.svg",
+      "sha256": "336cf707159ca880a04bdd5fb55f78f2c17d216d8e14fe05fc0863ad3f2f7186"
+    },
+    "0208123": {
+      "file": "POL Radków COA.svg",
+      "sha256": "5fd5fd83923ace437224477b8d54a1a55aaffe698f8e5d18e5ff0de8f0e77f30"
+    },
+    "0208143": {
+      "file": "POL Szczytna COA.svg",
+      "sha256": "606e282ce50c6126499157eaf7dc17793358758e14879e34d16494b882b28caf"
+    },
+    "0209073": {
+      "file": "POL Prochowice COA.svg",
+      "sha256": "cb4a700b6fb2d40170534fe608c90ec66352b7e16bdcba715ecfa93e101cedc3"
+    },
+    "0212033": {
+      "file": "POL Lwówek Śląski COA.svg",
+      "sha256": "f6a816592cfebfbfd9e14eba3da128e21a961c21b951fadbf1c3d7a39e82d584"
+    },
+    "0212043": {
+      "file": "POL Mirsk COA.svg",
+      "sha256": "42c1068cd8e6d946c33b06c7f01062f7b72548f94e1756762a994aa1b1467160"
+    },
+    "0213033": {
+      "file": "POL Milicz COA.svg",
+      "sha256": "f0cd2270ff9c687edde995cb8ec28eb6eb260ee603b29699164f75a35a8d6cd2"
+    },
     "0214011": {
       "file": "Herb Miasta Oleśnica.gif",
       "sha256": "15731c28724c7f3f900ea8634267adf3ed86dad79b802c4332f68d974c59094d"
+    },
+    "0214023": {
+      "file": "POL Bierutów COA.svg",
+      "sha256": "46e3ad9704aa980496a31b1e20e354684e7c2684aeaded32c8302a49d3ec539d"
+    },
+    "0214032": {
+      "file": "POL_gmina_Dobroszyce_COA.svg",
+      "sha256": "ef670e4cd2184471680f692b5720fa31459ab1a9ef898b1aa7d59cbd2131d822"
+    },
+    "0214083": {
+      "file": "POL Twardogóra COA.svg",
+      "sha256": "ed883ac153723c63be9da099cdac6b60f8bc131a6001552d51a432b8392540ae"
     },
     "0215011": {
       "file": "POL Oława COA.svg",
       "sha256": "114301f56b687ae23a1e616afc0b7dbd8a7bdb8b1d8798251fdae81570db683d"
     },
+    "0216013": {
+      "file": "POL Chocianów COA.svg",
+      "sha256": "591b608f514e506c87b0199d1446aebb23b3a49b2ebb4b17923fa5e896e009c7"
+    },
+    "0216053": {
+      "file": "POL Przemków COA.svg",
+      "sha256": "ddc5856869078e8e69db7393a61a0b1bd9c5beedbc83fdd0ae9cd7205f47e524"
+    },
+    "0217043": {
+      "file": "POL Strzelin COA.svg",
+      "sha256": "b71df662035085e70f88aff7fb518a745ccc9afc725bab1a6eb7f036752524ec"
+    },
+    "0219021": {
+      "file": "POL Świebodzice COA.svg",
+      "sha256": "0912951d3b6d7f82b99a093038b04510654ef1f5f4e80960dfcacd8bc0fe7eaf"
+    },
+    "0219043": {
+      "file": "POL Jaworzyna Śląska alt COA.svg",
+      "sha256": "230775a6094be0384f779e8fe9c06b97b882e5da6d0dcbb20f0c56c6099bb626"
+    },
+    "0219063": {
+      "file": "POL Strzegom COA.svg",
+      "sha256": "1324e5c5e219f3a1dd61a9f0caf6f58a6186e00817fc31e5174af2ee79ab1f19"
+    },
+    "0219083": {
+      "file": "POL Żarów COA.svg",
+      "sha256": "ec5ade208789490553d70611f82649a5a7deba583944f79b96513194dd254f11"
+    },
+    "0220013": {
+      "file": "POL Oborniki Śląskie COA.svg",
+      "sha256": "5b4145b4db2d3709ca00c6dfce747b53b0e44818da74e9c59c951a75e9f4b139"
+    },
+    "0221011": {
+      "file": "POL Boguszów-Gorce COA.svg",
+      "sha256": "0b9d0745898fe831c73f7c659365329a58612325fb49130574d402454b9e53b7"
+    },
+    "0221053": {
+      "file": "POL Głuszyca COA.svg",
+      "sha256": "4136a6f24cb121ed51b6d6cdb30eba07b7f7a6a44f958cb1a2cd95a010191ab6"
+    },
+    "0222033": {
+      "file": "POL Wołów COA.svg",
+      "sha256": "b220ec0e180b5fd127d2d338f6ede8517601de5db6fe433a061e14c883de9a80"
+    },
+    "0223073": {
+      "file": "POL gmina Sobotka COA.svg",
+      "sha256": "df3bad4f7b2cb8b4b9b2c3449124978385faba025e5bc8ae8de3627e23746b6f"
+    },
     "0223083": {
       "file": "POL Siechnice COA.svg",
       "sha256": "2a9a0cb6d020f31af1200d8f2e271ebe027b1e68810d728a57b5fbc6bc42b027"
+    },
+    "0224063": {
+      "file": "POL Ziębice COA.svg",
+      "sha256": "30fbdec3a0d073387ef4c907cc70335354890508c5cc5e1d850ae5c658b01090"
+    },
+    "0225043": {
+      "file": "POL Pieńsk COA.svg",
+      "sha256": "090369070c0eacf32840fd5999742161cdf69c6b739cf4da689d94b6251c2270"
+    },
+    "0225063": {
+      "file": "POL Węgliniec COA.svg",
+      "sha256": "5cb3e81d674966db079c1c14a88cceb24b5170a5ff0f03e55b231ea7e9a0d6e0"
+    },
+    "0226043": {
+      "file": "POL Świerzawa COA.svg",
+      "sha256": "3e014f9560f091e274e2833210ed335505d9341b929678b8b59af67ab88d856e"
     },
     "0261011": {
       "file": "POL Jelenia Góra COA 1.svg",
@@ -951,13 +3557,77 @@
       "file": "POL Wałbrzych COA.svg",
       "sha256": "08e7030f55bb46e50f19bb45600fbeb05dd01559581c80bb6385916e846904ab"
     },
+    "0401011": {
+      "file": "POL Aleksandrów Kujawski COA.svg",
+      "sha256": "ac13e2914b6dd8b6fa7e19ea6a6fda27662b66ae53b96bc8bb25f81f0f88e6aa"
+    },
+    "0401021": {
+      "file": "POL Ciechocinek COA.svg",
+      "sha256": "2de0b80b59d5747e972a296eacafa60d32d064702df3ceeb210beb3a57046d05"
+    },
+    "0401042": {
+      "file": "POL_gmina_Aleksandrów_Kujawski_COA.svg",
+      "sha256": "74ceadeab4ffd987eaed7181f96e13f8817b7dc7b5c0f303aa706482e7cb8bdd"
+    },
     "0402011": {
       "file": "POL Brodnica COA.svg",
       "sha256": "cc5d793800cda7fce324fd6bb408ab11a84b21ecb17142121191fd2fe03c9365"
     },
+    "0402073": {
+      "file": "POL Jabłonowo Pomorskie COA.svg",
+      "sha256": "1a42e937f0c19e1b5483d633f99efa797cca1d7d28821590d980e92475c983c4"
+    },
+    "0403083": {
+      "file": "POL Solec Kujawski COA.svg",
+      "sha256": "c271c1ec029c812290ed6236a0bb6824d1f32b34e3a65ce5cfbbdaa772d2c561"
+    },
+    "0404011": {
+      "file": "POL Chełmno COA.svg",
+      "sha256": "7cd6c29d55372eeb58278b34f11736afff126b6b5cce2dab56ad5d9a8bfbb069"
+    },
+    "0405011": {
+      "file": "POL Golub-Dobrzyń COA.svg",
+      "sha256": "d188d4341d40c5b264867bdff9d3c64aa724f6097ef44eb58753794bf6d8dcfb"
+    },
+    "0406033": {
+      "file": "POL Łasin COA.svg",
+      "sha256": "4eaf044d7ddc35c3a04bfa21b47b9ec5556b4f90fd2cb4f3a4c285b4a5135915"
+    },
     "0407011": {
       "file": "POL Inowrocław COA.svg",
       "sha256": "68a3f2122b49552cf15d25c4fd1244aaca6e6c2ae6523104cbe0981dd0a80d3b"
+    },
+    "0407063": {
+      "file": "POL Kruszwica COA.svg",
+      "sha256": "01e5d7ee761d3f6509d9082ef8aed29ba06ff48af343788995ea7b8dd42e9cca"
+    },
+    "0408011": {
+      "file": "POL Lipno COA.svg",
+      "sha256": "157982af26de8bc700f6fdaeaa500e9ba2b8377187a33d69395d5511976b74b0"
+    },
+    "0408043": {
+      "file": "POL Dobrzyń nad Wisłą COA.svg",
+      "sha256": "cc0341ad255e0449299efea173707be5c143c3c9a74383a04482e53e50102e42"
+    },
+    "0408073": {
+      "file": "POL Skępe COA.svg",
+      "sha256": "a517fe1fbba364d29f99acbacad627ff25e19bd70dc2ce270d6db7b6f97296c4"
+    },
+    "0409033": {
+      "file": "POL Mogilno COA.svg",
+      "sha256": "7d18113202d3a7a87d81fa8954b7d734a848f4680beb213314844f1f52fd1477"
+    },
+    "0409043": {
+      "file": "POL Strzelno COA.svg",
+      "sha256": "394941d7e8672d18d27324c8ff898c43f85417c9876406e0d8120f6045a7675a"
+    },
+    "0410013": {
+      "file": "POL Kcynia COA.svg",
+      "sha256": "83ad9bbb7c9f85b5938cf22d25db30db8aace47d654b54cfe82c39a0ed6b26ce"
+    },
+    "0410023": {
+      "file": "POL Mrocza COA.svg",
+      "sha256": "788ceb0b5d0b560794213602f19772ec79dee8f7c9b20e8dd3f6bb401e102b75"
     },
     "0410033": {
       "file": "POL Nakło nad Notecią COA.svg",
@@ -967,9 +3637,65 @@
       "file": "POL Szubin COA.svg",
       "sha256": "e4c53a6a575d92259fb103b0aa08290d64f1b790382b0aecca22a211ac668476"
     },
+    "0413023": {
+      "file": "POL Sępólno Krajeńskie COA.svg",
+      "sha256": "13171f48647832b102ff28e105eed88ba36d75f94f51ff68ce65a1220343cfd4"
+    },
+    "0414063": {
+      "file": "POL Nowe COA.svg",
+      "sha256": "d808028883d38a9a990863ccc51ba5576802378f3ce3a40bdc93bacd773cec77"
+    },
+    "0414083": {
+      "file": "POL Pruszcz COA.svg",
+      "sha256": "85a98b0cf01d7a041a012edb59ecf00b445abfb7dfd4cd0ccc45cf361d312524"
+    },
     "0414093": {
       "file": "POL Świecie COA.svg",
       "sha256": "93e9eca0158138c34356a08a559700aa90cb06b4fb5e2ffef1647b44898dfb7d"
+    },
+    "0415011": {
+      "file": "POL Chełmża COA.svg",
+      "sha256": "be0f782f986b749d74965856f56f8024b4bd4bc0f4ab32580524706e94ed3c8c"
+    },
+    "0415022": {
+      "file": "POL_gmina_Chełmża_COA.svg",
+      "sha256": "da7dbb7aa258514f41c606a00eca9cb19ce73dab4e5daf69aaa3d7ad4f5666eb"
+    },
+    "0416063": {
+      "file": "POL Tuchola COA.svg",
+      "sha256": "279ca5f10ceffc945c726d5444f3f4331d6b2f8f4f59a9e8a33fe8fa3fa9e038"
+    },
+    "0417011": {
+      "file": "POL Wąbrzeźno COA.svg",
+      "sha256": "9552c2b7c1777bf8f71652481b43594d17a549d1f9f054316c365cc52e302973"
+    },
+    "0418052": {
+      "file": "POL_gmina_Choceń_COA.jpg",
+      "sha256": "ba803c9b236a6829d427cd2e03a6c2a6939ff4c16f97fbc6a66e6316c12fb226"
+    },
+    "0418083": {
+      "file": "POL Izbica Kujawska COA.svg",
+      "sha256": "111e435bbb35dd8f80e9e97c8c2b7325333c7762a46959a1a0177f93416e92b4"
+    },
+    "0418123": {
+      "file": "POL Lubraniec COA.svg",
+      "sha256": "9adfed3f076ca55d69fa921810d24632afda84797abc766e0e4f3db75d1d52a3"
+    },
+    "0419013": {
+      "file": "POL Barcin COA.svg",
+      "sha256": "84024d78e1a10e41e63481aeee959327974fe95605d7c8365971d2235c59da84"
+    },
+    "0419033": {
+      "file": "POL Janowiec Wielkopolski COA.svg",
+      "sha256": "04fc6c85823d952a36af51ee4a02f4caa36decbbf4cf6b1cf7fc195c5bc78fee"
+    },
+    "0419043": {
+      "file": "POL Łabiszyn COA.svg",
+      "sha256": "2e22dacbda3eed291ba8bcd8600cf00482c4c65117f300c7663d6fba80dc5821"
+    },
+    "0419063": {
+      "file": "POL Żnin COA.svg",
+      "sha256": "0db4a08b76ac2fa19294ad0b949dc7ceb496065bbf87e2b588613ea8746c3c2f"
     },
     "0461011": {
       "file": "POL Bydgoszcz COA.svg",
@@ -987,21 +3713,97 @@
       "file": "POL Włocławek COA.svg",
       "sha256": "eaf00aa7041affe9c183a76a27f360da3e79f2730ecfe06ebecd244479fec893"
     },
+    "0601032": {
+      "file": "POL_gmina_Biała_Podlaska_COA.svg",
+      "sha256": "1960aafcc4b0f4e3ee4a5e28e16f0acfe9e2c20ce807b616107f73a92e9033a7"
+    },
+    "0602011": {
+      "file": "POL Biłgoraj COA.svg",
+      "sha256": "102ead3a62bccc6df9ecb70c887e1befc22615db45a912c65374b4e693f72cae"
+    },
+    "0605053": {
+      "file": "POL Janów Lubelski COA.svg",
+      "sha256": "93ea503d23de33d187bec9f3fe186af0ac3a8a0c9597f71df19a5c154db37235"
+    },
+    "0606043": {
+      "file": "POL Izbica COA.svg",
+      "sha256": "86e0951f0d53a5a534c6f3a8bd5d1b91ba289574e5776a3a679b8fb52a869050"
+    },
     "0607011": {
       "file": "POL Kraśnik COA.svg",
       "sha256": "b958def2d1905f36318b3f3df44e6a782ace3890587e820a69d8e7452c016a4d"
+    },
+    "0607023": {
+      "file": "POL Annopol COA.svg",
+      "sha256": "6aada46a8900eca08d48ccce02836913300f96f63538955577761061b666156b"
+    },
+    "0607083": {
+      "file": "POL Urzędów COA.svg",
+      "sha256": "0dc662db40d72ed69d4c8fb162d58d53ab2f1c80eeb502d404b1a4d57711911e"
+    },
+    "0608011": {
+      "file": "POL Lubartów COA.svg",
+      "sha256": "33f72eba0e6664ea25765b6b2fe5b5b4d8ed108cef019fb4193524ee04cdc8c9"
+    },
+    "0609033": {
+      "file": "POL Bychawa COA.svg",
+      "sha256": "cd0494ddf8f15d7e36e7d133339fe0a482ddb5061ea663613b076936c1442d61"
+    },
+    "0610012": {
+      "file": "POL_gmina_Cyców_COA.png",
+      "sha256": "ce4b3c283954cb3ac28d7eeff93d84d89d07103a41e49e0522e7cd822c2199f2"
+    },
+    "0610033": {
+      "file": "POL Łęczna COA.svg",
+      "sha256": "ee0e8cc19187cb9fd4fff68a1fe05bb43327ce63ce1747f35d01b90e6549e66c"
     },
     "0611011": {
       "file": "POL Łuków COA.svg",
       "sha256": "9ffd362557dffd6b4ff553b148f09e1c6e3c7075e14f97ac455f9ad9a6f8b037"
     },
+    "0612063": {
+      "file": "POL Poniatowa COA.svg",
+      "sha256": "f729ce8be95316912da03b94e176eab736fd48960958e6f3c14342b7c71f3e63"
+    },
+    "0613043": {
+      "file": "POL Parczew COA.svg",
+      "sha256": "fefe092b4f830c584e4de22b47e07bb5a44f08754aceb1d81c218effcbe3111e"
+    },
     "0614011": {
       "file": "Pulawy herb nowy.svg",
       "sha256": "d91915198ff81edfcbdd059ea4a3795e61dbcb6e23b01b90f1c1b4adc43cfc31"
     },
+    "0614053": {
+      "file": "POL gmina Końskowola COA.svg",
+      "sha256": "1bde5ae332faca3e1c37a441597c14475de3e7c24ba670d7bb546e2690638522"
+    },
+    "0614063": {
+      "file": "Herb Kurowa.png",
+      "sha256": "7658a644466b81925d82e49563b5c1a9b5f676c1d140af14dc5f76c507648804"
+    },
+    "0614083": {
+      "file": "POL Nałęczów COA.svg",
+      "sha256": "659436c34e5dec009950976830377af80a8878b476e8c7e3c0f9478677b5eb3a"
+    },
     "0617011": {
       "file": "POL Świdnik COA.svg",
       "sha256": "ad12688c4a08381b150c5b19584e9d53424044634e27a039a704a4b8c8f6a399"
+    },
+    "0617033": {
+      "file": "POL Piaski COA.svg",
+      "sha256": "49d17173a9ed394d3f60c92f2004b6aa2a258d6e8fdff7dd35374397ee44b589"
+    },
+    "0618011": {
+      "file": "POL Tomaszów Lubelski COA 1.svg",
+      "sha256": "58c592d9decb688e498cedf4a45533aa4304603cba9417a1c5853cd028c3f8d7"
+    },
+    "0618112": {
+      "file": "POL_gmina_Tomaszów_Lubelski_COA.png",
+      "sha256": "29b3861da5ef02ed526e460b5f66e2cf2607c00b45cf69eac28d557b9321587f"
+    },
+    "0620133": {
+      "file": "POL Szczebrzeszyn COA.svg",
+      "sha256": "69609b5875280984f209d635340c71a2649638277f3cd3478dff720b495fe423"
     },
     "0661011": {
       "file": "POL Biała Podlaska COA.svg",
@@ -1015,21 +3817,81 @@
       "file": "POL Zamość COA.svg",
       "sha256": "3c4fa83b0ecb73906b796bfb7528061ebb015fd17e085a9a084a6d05d725f10b"
     },
+    "0801022": {
+      "file": "herb.png",
+      "sha256": "ee7c3609a7726af4a7e473d2c312720a764ba49d6b86a002be56a7d40d0fdfd7"
+    },
+    "0801073": {
+      "file": "POL Witnica COA.svg",
+      "sha256": "afe27c68a50fc96c166e980d535b34c8b0c5fadfcaef3d2fd9273b41131caf73"
+    },
+    "0802011": {
+      "file": "POL Gubin COA.svg",
+      "sha256": "75a583a6d448c63a8b2f697c0c220d46eede8653575f957aa643931e3c28e317"
+    },
     "0804011": {
       "file": "POL Nowa Sól COA.svg",
       "sha256": "849f84343b054e49558e0bbe21852e63adf35503de3038694d9e404baf9584cc"
+    },
+    "0804043": {
+      "file": "POL Kożuchów COA.svg",
+      "sha256": "94ab4acf87ef83c03b788156a2d247dd988c40c062b78a5f5e189d4584beaa53"
+    },
+    "0804073": {
+      "file": "POL Otyń COA.svg",
+      "sha256": "ef1a47b4c5843cee92908a6dfef3e2d02675d3d63b7bfacc54c2ec73062bfbc1"
+    },
+    "0805043": {
+      "file": "POL Rzepin COA.svg",
+      "sha256": "52774ebff2711b3542dc06d0766e96d14d1d838c9b79f50c9c523971019336b9"
+    },
+    "0805053": {
+      "file": "POL Słubice COA.svg",
+      "sha256": "3c770c3c505ae639e19de0e1a50f35c7e9b9bc2b782879f28f4829427f811d39"
+    },
+    "0806043": {
+      "file": "POL Strzelce Krajeńskie COA.svg",
+      "sha256": "c16302652d9af08a83978eea030dd6933d6645d71e699dacf7d9b4535f4e5fd4"
+    },
+    "0807043": {
+      "file": "POL Sulęcin COA.svg",
+      "sha256": "ec4dcb6aa483e11750ce57df73a765b0555204d9ebe7ee6007b17650c71448f0"
+    },
+    "0809033": {
+      "file": "POL Czerwieńsk COA.svg",
+      "sha256": "e6f62d88af37cd70d49de58b2bf42e530e24c2532ae0a45c0c04f35846af7e2b"
+    },
+    "0809053": {
+      "file": "POL Nowogród Bobrzański COA.svg",
+      "sha256": "b2832fb52b435069dc735e52e9b1b79551a8e64691add7025eae53c928b2eab6"
     },
     "0811021": {
       "file": "POL Żary COA.svg",
       "sha256": "d94b66afebeff1a751dca4196ab5b972ce3be5fcdfeac16135f576a7c20c71bb"
     },
+    "0811063": {
+      "file": "POL Lubsko COA.svg",
+      "sha256": "d775fa6c8ea0f71b7a7d0337570e555254c9b2ecb8e2a4447735d7fef9a1ce7d"
+    },
+    "0812013": {
+      "file": "POL Sława COA.svg",
+      "sha256": "899e6dd9a78fc4d7b9e5379357138d620cee39394aeb37eeed755d76e01d4e0e"
+    },
     "1001011": {
       "file": "POL Bełchatów COA.svg",
       "sha256": "427717b6292279bb5db586eaf64e1abe38408cb0b1b36d97a9f86aa250332cfa"
     },
+    "1001022": {
+      "file": "POL_gmina_Bełchatów_COA.svg",
+      "sha256": "f3f194ce9ddc5e2b614093ab40d67b50f890ad285b42f5091243993594f7c503"
+    },
     "1002011": {
       "file": "POL Kutno COA 1.svg",
       "sha256": "ffb7e9e03cf5ef81191bb82abbebc648b796053249d39dad7229c9d51027758b"
+    },
+    "1002113": {
+      "file": "POL Żychlin COA.svg",
+      "sha256": "334ef3f227ce854e7259954c7b000beb4197fa2c15c6b283fddfa89a84eef49b"
     },
     "1003023": {
       "file": "POL-Łask-COA-2025.png",
@@ -1039,17 +3901,73 @@
       "file": "Łowicz Coat of arms 2025.png",
       "sha256": "7c95c0aabc819643689c7e3ccf501951541cdd14a429d670579abaa3d1c3db30"
     },
+    "1006032": {
+      "file": "POL_gmina_Brójce_COA.svg",
+      "sha256": "e791af0805165077ec1ec742762b357f8155153ba8e73c06d225bb726a14958c"
+    },
+    "1006073": {
+      "file": "POL Koluszki COA.svg",
+      "sha256": "b3c77a7e727edeb1934965dca96c81e4371147a8a620f6441f7210c5eb652612"
+    },
+    "1006103": {
+      "file": "POL Rzgów COA.svg",
+      "sha256": "05260f7056baa59c933a9eeb0429c2e0daada27afeef1a2a65806a4ee59c909a"
+    },
+    "1006113": {
+      "file": "POL Tuszyn COA.svg",
+      "sha256": "1fc5aa7497774d4840e9ff0d58ec17e326845dceaa4225277b2aaeb634e4bccc"
+    },
+    "1007023": {
+      "file": "POL Drzewica COA.svg",
+      "sha256": "4a05deab6632135556862a89a45405fd76ba45303b990a670d6a002fd39a515d"
+    },
     "1007043": {
       "file": "POL Opoczno COA.svg",
       "sha256": "552175e7637632520e4565c38fd502782fa81258c23b1fdc48500615baf5b160"
+    },
+    "1008011": {
+      "file": "POL Konstantynów Łódzki COA.svg",
+      "sha256": "2e3477cba0d28f708c1b8f62fe06874db5c1d08b6b1c6e93f11d04fde1593c03"
     },
     "1008021": {
       "file": "POL Pabianice COA.svg",
       "sha256": "06edcc697a711317f9e9165c820a1ae81388e989e38f88dde94e02312cf75040"
     },
+    "1008042": {
+      "file": "POL_gmina_Dobroń_COA.svg",
+      "sha256": "1f7e5090ecad342213a939dfd1350ace7edeae99100941c493d7e3e043d72f84"
+    },
+    "1009013": {
+      "file": "POL Działoszyn COA.svg",
+      "sha256": "9adcc484be28ecb0c35228438d5ddd7795562d6bbd20b447ced52dae41627b18"
+    },
+    "1009043": {
+      "file": "POL Pajęczno COA.svg",
+      "sha256": "c7d23edac64040a164cc7d48b4361cbc80dab468d22aec374a32e7a884f94f35"
+    },
+    "1010083": {
+      "file": "POL gmina Rozprza COA 2011.svg",
+      "sha256": "98e7a1881b4526355a13d9367dc5d20cf5610c19a49f5293191ed4f27fc22956"
+    },
+    "1010093": {
+      "file": "POL Sulejów COA.svg",
+      "sha256": "cfd70137d649864c4f1a5af5417b171debf0c55423ba3af8e1ed2044aae50923"
+    },
+    "1011033": {
+      "file": "POL Poddębice COA.svg",
+      "sha256": "3102ac0d831ad8c829bf58ac62439d11084369cb8e6e7ee883713ac38d929d0e"
+    },
     "1012011": {
       "file": "POL Radomsko COA.svg",
       "sha256": "e8733e1c1da5ecc51eb9b92cea41ff33db9faeeae802241284c2e72bf03accbd"
+    },
+    "1013011": {
+      "file": "POL Rawa Mazowiecka COA.svg",
+      "sha256": "8bb76379be9e0a21cdb2afe196cd1618a2c792eb15025fc6c436ade3a3e3d0f8"
+    },
+    "1013023": {
+      "file": "POL Biała Rawska COA.svg",
+      "sha256": "453484d9c75047023f53a9fa222c51cd6aa4018f6183c4c940853fc3979e1c89"
     },
     "1014011": {
       "file": "POL Sieradz COA.svg",
@@ -1063,9 +3981,25 @@
       "file": "POL Wieluń COA.svg",
       "sha256": "0bec774a0612c3b33805a7de5768032a4a49259d67f02c3e2a3bd0c41696a50f"
     },
+    "1018073": {
+      "file": "POL Wieruszów COA.svg",
+      "sha256": "db8fc13168ecf1235fdaae166ff5f0a6802715b00941c207b692192d284f1458"
+    },
     "1019011": {
       "file": "POL Zduńska Wola COA.svg",
       "sha256": "edb97707e47de4e320c8966fec8ebb1296fbbaf0a8dbaa23c01cbf6f059a7d1a"
+    },
+    "1019023": {
+      "file": "POL Szadek COA.svg",
+      "sha256": "90c73f9947a34a4e491b13c5d27ad84c042a3aff7b7a9f871be1215ba76103a2"
+    },
+    "1020011": {
+      "file": "POL Głowno COA.svg",
+      "sha256": "67f73998dc65b8dadf3d36514e7029d1a38624ebafbebb9fa684446808c122cc"
+    },
+    "1020021": {
+      "file": "POL Ozorków COA.svg",
+      "sha256": "6ed4c4834906ce98b70284cc2affaada7101eef8ee00749bd850d0e09525c44d"
     },
     "1020031": {
       "file": "POL Zgierz COA.svg",
@@ -1074,6 +4008,14 @@
     "1020043": {
       "file": "POL Aleksandrów Łódzki COA.svg",
       "sha256": "f3a44a00f37469014724138fe0e16e5774319327824293afd02dc217fa5311f2"
+    },
+    "1020083": {
+      "file": "POL Stryków COA.svg",
+      "sha256": "9edda95da882656b2a6991f08caab622439edc2efcfd716bbab20ebbf00d3154"
+    },
+    "1021011": {
+      "file": "POL Brzeziny COA.svg",
+      "sha256": "384a34992bb1fdfc49282ed4d6917cd4efa70c493289f3a2d1d0b58dca66d318"
     },
     "1061011": {
       "file": "POL Łódź COA.svg",
@@ -1087,25 +4029,145 @@
       "file": "Herb Bochni.svg",
       "sha256": "76d5d717d4c69472618d3fd10aa106d1bfec273508ce4665a770c9bf1f9a7b88"
     },
+    "1201063": {
+      "file": "POL Nowy Wiśnicz COA.svg",
+      "sha256": "50da4ebe69748262a8d96f457a30306226028faf2e6f410904b7b6985e17a832"
+    },
+    "1202033": {
+      "file": "POL Czchów COA.svg",
+      "sha256": "c7f19970c7cf7bb59b95db111b61dd45f07ebdc88bb4aa77c9451aac728e415a"
+    },
+    "1203013": {
+      "file": "POL Alwernia COA.svg",
+      "sha256": "db2df0b3eb16cbd796f2ebec44451738517bfd51685e88f2e342415df5d5f1b0"
+    },
+    "1203022": {
+      "file": "POL_gmina_Babice_COA.svg",
+      "sha256": "7415301fe73de4ffa371dedad241358591ecf63c0186a9a88f7b63266b0684ba"
+    },
+    "1204073": {
+      "file": "POL Szczucin COA.svg",
+      "sha256": "1c550a611bff970083f009a85de90f1ba467a7c2998de34c6950eb274ff6e8f4"
+    },
+    "1205011": {
+      "file": "POL Gorlice COA.svg",
+      "sha256": "6a8af2d8d89b6759f8a42b7ce7c50a5b892c9c84b2df70a6b5fb369bc21acaf5"
+    },
+    "1205023": {
+      "file": "POL Biecz COA.svg",
+      "sha256": "cfa27fce0e39a1b6940e7a250fb676fff50e2238cb63283980ac4664c6e08f6a"
+    },
+    "1205033": {
+      "file": "POL Bobowa COA.svg",
+      "sha256": "58ae78c9e38a0aa931028dec6905f2e6cf0edf3ea5548563f6961a8196f8b50c"
+    },
     "1206063": {
       "file": "POL Krzeszowice COA.svg",
       "sha256": "0d7585dbf4a09035090f0b2034541dedba7c252107e5638e4ba84b515cb9b114"
+    },
+    "1206103": {
+      "file": "POL gmina Skała COA.svg",
+      "sha256": "ce65a73019e3e78735d5744fc9e44ebb0a99c374cc37c15537107b3e4400c1cb"
+    },
+    "1206123": {
+      "file": "POL Słomniki COA.svg",
+      "sha256": "b835bd99bf4608b934b2b555bad35f273184a47fe1f71e35176df96b955b7a68"
+    },
+    "1206143": {
+      "file": "POL Świątniki Górne COA.svg",
+      "sha256": "f11ca20d266f674cc4ad9c8f618201f8091e0afb8218585363f5c797ecc80057"
+    },
+    "1207011": {
+      "file": "POL Limanowa COA (2025–2026).svg",
+      "sha256": "3aa4057b36338ebc3d17a1b2d96695487dd262eb3140ab0ce0359499295a4e17"
+    },
+    "1208012": {
+      "file": "POL_gmina_Charsznica_COA.png",
+      "sha256": "939f28239fe2b7a32764e94de59dcf8c842cf4966c6bdee12354feb6416998fa"
+    },
+    "1209013": {
+      "file": "POL Dobczyce COA.svg",
+      "sha256": "d37a95ba7842b8b6ab3f6066606cd781f01bbd833ed3f5d7a60c2b7b2b4766eb"
     },
     "1209033": {
       "file": "POL Myślenice COA.svg",
       "sha256": "9f9142665a66e4b65221392a62c83ec119e8acfc10cd449f9f2dca806f4f0f2c"
     },
+    "1209073": {
+      "file": "POL Sułkowice COA new.svg",
+      "sha256": "271113166e3b2510aa4a9cc5d428d261463c443f1e593c53c7393dc2dc09a60a"
+    },
+    "1210113": {
+      "file": "POL Muszyna COA.svg",
+      "sha256": "021b6e16dab7c657e002ff9b60708a9e3281f771e03be941d91431c86db6ea15"
+    },
+    "1210133": {
+      "file": "POL Piwniczna-Zdrój COA.svg",
+      "sha256": "8e455b42b53a69816b24bb3d9612430a82bac7a246c56f27e725ce35245b78c2"
+    },
+    "1210163": {
+      "file": "POL Stary Sącz COA.svg",
+      "sha256": "58ca2d04fdefebbc2928cb60715fee396b3207fed44394cc27976ace04ce5909"
+    },
     "1211011": {
       "file": "POL Nowy Targ COA.svg",
       "sha256": "ac7b01d5f610ad2901d74cfb07ae2993251ec65457f05dafad2d27af35808093"
+    },
+    "1211123": {
+      "file": "POL Rabka-Zdrój COA.svg",
+      "sha256": "75aca117ab364f55c5555a3b4f32cc4183c795a5a828a03870d77374bf2174cb"
+    },
+    "1212011": {
+      "file": "POL Bukowno COA2.svg",
+      "sha256": "5c4369464d5cf6401d5293c24538bd65d3f6d8b574656702c35126f186660e23"
     },
     "1212053": {
       "file": "POL Olkusz COA.svg",
       "sha256": "e528bd813a62ccfafba2d8418cbc9437442ab46c7a31dcd2575f74e9b93641d3"
     },
+    "1212073": {
+      "file": "POL Wolbrom COA.svg",
+      "sha256": "4887093b222d6ff1d900e42f3243953248edeca599662b33a586b7500425be22"
+    },
+    "1213033": {
+      "file": "POL Chełmek COA.svg",
+      "sha256": "edfc1edb11dd16080afd28a40dc99c46a5a493aa9017aa2b73666e22e3d1fa9d"
+    },
+    "1213093": {
+      "file": "Herb Zator.jpg",
+      "sha256": "c8013f264c75042cb653ee7701438707c78a58fc8b9e9c9a8cc5f32a8a7ed4a3"
+    },
+    "1214053": {
+      "file": "POL Proszowice COA.svg",
+      "sha256": "e99d2d3b2ed171074e1098e8226628fd86e3d833bfe16347a01f829e19c5c14b"
+    },
+    "1216053": {
+      "file": "POL Radłów COA.svg",
+      "sha256": "677ac98b46bba3a6810deed4cb4b8ac7c95f5e9e131540cf141a7df2a07a6680"
+    },
+    "1216133": {
+      "file": "POL Wojnicz COA.svg",
+      "sha256": "ee03239357e83d38af4e443863a41929b0421b8c0a926c1cdc1fa4cfc7c97be2"
+    },
+    "1216153": {
+      "file": "POL Żabno COA.svg",
+      "sha256": "0cc621470add8fce916c8dc5ad6ad0e170ee02b00fca5d64465668b5037161dc"
+    },
+    "1217022": {
+      "file": "POL_gmina_Biały_Dunajec_COA.svg",
+      "sha256": "6c380c070e324f036b41b4cd4be48f0567a20fc3d656b489d49b58dfb664989c"
+    },
+    "1217032": {
+      "file": "POL_gmina_Bukowina_Tatrzańska_COA.svg",
+      "sha256": "5507b041cb09ec84cd738398f09fe82b8e967e45a6ff68ff108b3ae1d7f2b7bf"
+    },
     "1218013": {
       "file": "POL Andrychów COA.svg",
       "sha256": "2a27c913cbf0185b11add465c46e52ff41cac31e4772d4676004be2848f68566"
+    },
+    "1218033": {
+      "file": "POL Kalwaria Zebrzydowska COA.svg",
+      "sha256": "866652f1b370704a339cd92b321cd86cb454b6fb9476e8cfe939f6458e63df87"
     },
     "1219043": {
       "file": "POL Niepołomice COA.svg",
@@ -1123,25 +4185,85 @@
       "file": "POL Tarnów COA.svg",
       "sha256": "b9089bda20a8b969f85365c6231efac6049c522959e615efc4bfaf004d8872e2"
     },
+    "1401013": {
+      "file": "POL Białobrzegi COA.svg",
+      "sha256": "cd9037d568c3d59c4e4aa9d9e1af08640bcc3d7474a230c24ad6f12fc7297fea"
+    },
     "1402011": {
       "file": "POL Ciechanów COA.svg",
       "sha256": "93357d5dddd11024fabcda2b8e55ae8a4000e3a548a6bad7a04ea7249d4606b2"
+    },
+    "1402022": {
+      "file": "POL_gmina_Ciechanów_COA.svg",
+      "sha256": "bd0250c469aaa02eecae39438c8225ad4fb1a0b6a52790278d09f6d2ab20dca1"
+    },
+    "1402033": {
+      "file": "POL Glinojeck COA.svg",
+      "sha256": "b08eeb00aa7de9725e4ccb9b9f01e360ca2ecf7ba325bc85a112f85b72eba89b"
+    },
+    "1403011": {
+      "file": "POL Garwolin COA.svg",
+      "sha256": "573662f32053e9429b7ea46c6073d4df1ee1b461b1746cf97185f5e111c1731e"
+    },
+    "1403143": {
+      "file": "POL Żelechów COA.svg",
+      "sha256": "58c4b4b22f190afb0fe3a10e956a6bb28ca813179e646623d455d29fdefbb58b"
+    },
+    "1404011": {
+      "file": "POL Gostynin COA.svg",
+      "sha256": "b9df7b13b1140d40071b0b3393cdf2e2dfec37787e51ccde138cf56d9ec984e5"
+    },
+    "1405011": {
+      "file": "POL Milanówek COA.svg",
+      "sha256": "92d36ec5cf4a9ead74e6d503ff9355546333c923623d94300db198bd4c71f48d"
     },
     "1405043": {
       "file": "POL Grodzisk Mazowiecki COA.svg",
       "sha256": "5369d571cc3190c3401ab1d5f75247fe4c47fb8426d2835195b616cbc1645bd1"
     },
+    "1406032": {
+      "file": "POL_gmina_Chynów_COA.svg",
+      "sha256": "48ceb4f9477dba5e0cd3cf9158c8021a4a6ec7426784b5164e561deb8ff4b0eb"
+    },
     "1406053": {
       "file": "POL Grójec COA.svg",
       "sha256": "81633acae70d08239fb396bf6b20b1062f898a434ebff01fab63091bfe8ff2f7"
+    },
+    "1406073": {
+      "file": "POL Mogielnica COA.svg",
+      "sha256": "0f356d8dbf41791ce3d0f514fd258f0264897c19b375c0f4666b7285db81df27"
+    },
+    "1406113": {
+      "file": "POL Warka COA.svg",
+      "sha256": "70e39c02a9dc91e12548b5506f0eb56670f04c7e457b94b4786a7a0d4f462bd3"
     },
     "1407053": {
       "file": "POL Kozienice COA.svg",
       "sha256": "0435af10ba52ecd139d5f30c81ebb85b42fa8a9d38987e19b7296d8924d5fe40"
     },
+    "1408043": {
+      "file": "POL Serock COA.svg",
+      "sha256": "0816b90b3212b1740d152eb8988e392f0ce40e9fa27275657889030c06b3c967"
+    },
+    "1409033": {
+      "file": "POL Lipsko COA.svg",
+      "sha256": "8ca8707e9b55208879f484a247cc7e9b666a0200bd4699ec4102c4b39792cd0a"
+    },
+    "1411011": {
+      "file": "POL Maków Mazowiecki COA.svg",
+      "sha256": "b79863fdb88dadc4ca39d8d4ed449c83a120c53f2bedc2b727dadd419f40af54"
+    },
     "1412011": {
       "file": "POL Mińsk Mazowiecki COA.svg",
       "sha256": "c730b9499b7c98a1c2aae0058f5f4cd100080ee276fcb9b81ccf5a9c416ae372"
+    },
+    "1412073": {
+      "file": "POL Halinów COA.svg",
+      "sha256": "773d54297e41aaaa9f0f5175f977ccd84b51fd99541b7311028325ef9979e224"
+    },
+    "1412123": {
+      "file": "POL gmina Mrozy COA.svg",
+      "sha256": "30676e7a9dfe6a51e5ad8b4f2da2d86403a2b72471c3b467aa80057c632605e2"
     },
     "1413011": {
       "file": "POL Mława COA.svg",
@@ -1151,17 +4273,109 @@
       "file": "POL Nowy Dwór Mazowiecki COA.svg",
       "sha256": "cf0fda5f2991ac033843e6a298f90bc141ac13b0c301f19a09c97612961ac288"
     },
+    "1415072": {
+      "file": "POL_gmina_Łyse_COA.png",
+      "sha256": "e3c4216f3bdfb47d0a432c09494861ac21b8bb153cf9e5a648ea96acb59f074d"
+    },
+    "1416011": {
+      "file": "POL Ostrów Mazowiecka COA.svg",
+      "sha256": "8009d7b7006fe1db53b3f2ac2d78b95f6a8a6954f10b7ae011b12a4ea5d7a917"
+    },
+    "1417011": {
+      "file": "POL Józefów Mazowiecki COA.svg",
+      "sha256": "838763614b8c3753e93dd13621b60926903db3297d6a7100974130016237fe69"
+    },
+    "1417032": {
+      "file": "POL_gmina_Celestynów_COA.svg",
+      "sha256": "0b0eb0b91118a1d6260e73dddd971293f90eeeda19a8c4ba4cd864c34cb2d06d"
+    },
+    "1418023": {
+      "file": "POL Konstancin-Jeziorna COA.svg",
+      "sha256": "d0e7361de4c3b03c1a2827c9d0d9d634832fb14b7b56f0dbc01eaa4f5bace3cd"
+    },
     "1418043": {
       "file": "POL Piaseczno COA.svg",
       "sha256": "8c8728fa75e09687771fdc99a2dd396f6393670c53607594ceecdd6b92dc0856"
+    },
+    "1418063": {
+      "file": "POL Tarczyn COA.svg",
+      "sha256": "bbac2096935657f69e43bf5b73e5514407947d8e4db81f0668b0642a819fea2b"
+    },
+    "1419012": {
+      "file": "POL_gmina_Bielsk_COA.svg",
+      "sha256": "92627a1752c4602cee612dd9397ebce6a28915f229da58a4749a5e8fffeeb108"
+    },
+    "1419023": {
+      "file": "POL Bodzanów COA.svg",
+      "sha256": "c7cea1f56923330bcd7751485620e3ab872971a23f3302b45b5c373b272b3dc3"
+    },
+    "1419053": {
+      "file": "POL Drobin COA.svg",
+      "sha256": "a9747f2d97edba53ceb3058486e41f2fb37d53236026100f3f2740a6ded4743b"
+    },
+    "1419063": {
+      "file": "POL Gąbin COA.svg",
+      "sha256": "13c8383758748a42522d0ed5e0c65c0a213244a184a05ef79f3d41173f67a74f"
+    },
+    "1420011": {
+      "file": "POL Płońsk COA.svg",
+      "sha256": "814d893df333932fd805213824efd97584ff06696983154a9fdd6e8d7688da40"
+    },
+    "1420043": {
+      "file": "POL gmina Czerwińsk nad Wisłą COA.svg",
+      "sha256": "9aa5f64a43b1a739a4722c897b7e46389d4e3045277be4ddce339f0f59801cac"
+    },
+    "1421011": {
+      "file": "POL Piastów COA 1.svg",
+      "sha256": "cc4d9ecaa4d32497ff02b8267dcfaef7f5b72f4534d965c640d7151c836cfbbf"
     },
     "1421021": {
       "file": "POL Pruszków COA.svg",
       "sha256": "e2032a8923cd78db0feac3575412b997446b0bddbf0d648f0f412c2269a13601"
     },
+    "1422011": {
+      "file": "POL Przasnysz COA.svg",
+      "sha256": "05ac128b1e3b11fefe53263e904c5617d45644444b21d55a069c2149fe8619de"
+    },
+    "1422023": {
+      "file": "POL Chorzele alt COA.svg",
+      "sha256": "89703572d49f7c6e34d95a9aeebff4bf2d1698b9d807c6e2205fa723ba9ed9d0"
+    },
+    "1423063": {
+      "file": "POL Przysucha COA.svg",
+      "sha256": "a096862d9683373f0640ca52750c7f082812afc1d787f6375610c90dc9f7334f"
+    },
+    "1425011": {
+      "file": "POL Pionki COA.svg",
+      "sha256": "298c0b626392abdb33140b7a7581ee6c514afb62900ecbbbd23d6493522d6f85"
+    },
+    "1425063": {
+      "file": "POL_Jedlnia-Letnisko_COA.png",
+      "sha256": "e57960306928b734557ba4e5faa953767dae121dd73ea059eaa3ea7c10518bf6"
+    },
+    "1427011": {
+      "file": "POL Sierpc COA.svg",
+      "sha256": "2c0b6d93849a26fc88a8f5e4949a4537010b26b829f35866d9b788a272bca00a"
+    },
     "1428011": {
       "file": "POL Sochaczew COA.svg",
       "sha256": "3471f1368049a3152eb7463c1ad002c32166111eb0f3d0bd9261603be1a9ac5a"
+    },
+    "1428072": {
+      "file": "POL Sochaczew COA.svg",
+      "sha256": "3471f1368049a3152eb7463c1ad002c32166111eb0f3d0bd9261603be1a9ac5a"
+    },
+    "1429011": {
+      "file": "POL Sokołów Podlaski COA.svg",
+      "sha256": "5f36fcffe9ca8b595574a679256b4404637c08826037cad6e79d7192b3ca0f0d"
+    },
+    "1430053": {
+      "file": "POL Szydłowiec COA.svg",
+      "sha256": "b3c7beb66a326488726878a72814c46b4e5aa9047ed4a90e32131f35c6cec82c"
+    },
+    "1432013": {
+      "file": "POL Błonie COA.svg",
+      "sha256": "f7a40b3e05adf5f997319bc2206a1d51d042f8174f52bf4fbbf3056f322067bf"
     },
     "1432053": {
       "file": "POL Łomianki COA.svg",
@@ -1179,21 +4393,49 @@
       "file": "POL Ząbki COA.svg",
       "sha256": "f211f5b1789cbb7412ca117db8b51cce925becae578484d7ba18f3c0cb4278a9"
     },
+    "1434041": {
+      "file": "POL Zielonka COA.svg",
+      "sha256": "48f39987a61140b013ece3c55111e000268401499bbd0bec72548f0a2d4dd77d"
+    },
+    "1434052": {
+      "file": "POL_gmina_Dąbrówka_COA.svg",
+      "sha256": "d29d4f741c359a021a78fa6c38318990cb691b719d210c5a9b59fafe6ec2aaa6"
+    },
     "1434093": {
       "file": "POL Radzymin COA.svg",
       "sha256": "756f1a52a90f0f43f8045c66d05924f78efe21fe92574d6f304d220177f04649"
+    },
+    "1434113": {
+      "file": "POL Tłuszcz COA.svg",
+      "sha256": "eb33256285b049a090b7fae11ca813700233cbd2a59394c8c750b44fa75829c5"
     },
     "1434123": {
       "file": "POL Wołomin COA 1.svg",
       "sha256": "6a102be7f609f2eaa9d62b503dce93ca758ba320272ad326d6270cda2fa8f512"
     },
+    "1435022": {
+      "file": "POL_gmina_Długosidło_COA.svg",
+      "sha256": "32f24e62150bf41fc0d1c83bf444c21dbf1846747076201e24949ddbcc046987"
+    },
     "1435053": {
       "file": "POL Wyszków COA.svg",
       "sha256": "f6666a8ee4f2744b9a4d46117611c8ff42b34cb271c6d5bf28d1aa94b4fa990d"
     },
+    "1436053": {
+      "file": "POL Zwoleń COA.svg",
+      "sha256": "9cd2aed823e8238740bf7c22233701f120974c435f298eee469aa1dd99391edb"
+    },
+    "1437063": {
+      "file": "POL Żuromin COA.svg",
+      "sha256": "f3a26b774a068a53816df08733ebbe9cab3206ce7e83b6c3cced91d9e74c9825"
+    },
     "1438011": {
       "file": "POL Żyrardów COA.svg",
       "sha256": "577c4727bc99ac47d1a850ef53e113523ce66d4409cf448b884dec2f55390aab"
+    },
+    "1438023": {
+      "file": "Mszczonów herb.jpg",
+      "sha256": "c99655ec2cc1d068c76fef22257378c34323936b5a06a19e8588c87ab4550e49"
     },
     "1462011": {
       "file": "POL Płock COA incorrect.svg",
@@ -1215,37 +4457,233 @@
       "file": "POL Brzeg COA.svg",
       "sha256": "c9ac4c7b5ca7e8f4d39b48e669e01ef80ae27580e383208bbc626544563c6414"
     },
+    "1601043": {
+      "file": "POL Lewin Brzeski COA.svg",
+      "sha256": "dad863020461322fd0d6637a81d68221b8495f3ae8591659b5f95bedb0f455dd"
+    },
+    "1602033": {
+      "file": "POL Głubczyce COA.svg",
+      "sha256": "f05cf1234ade1cd21e1aa387986a42a98d112d9ee6f3f566b64cd0bf44c663d9"
+    },
+    "1602043": {
+      "file": "POL Kietrz COA.svg",
+      "sha256": "efc25a64fb7aed63a7f5f078bf0fad452c9f4e2fee8760dacebf68c4fbfd5e97"
+    },
     "1603011": {
       "file": "POL Kędzierzyn-Koźle COA.svg",
       "sha256": "54ddf703efe8cba70ed2f6a333729374ecba229214ef7db1d50d8b31fe7b9ae7"
+    },
+    "1603022": {
+      "file": "POL_Gmina_Bierawa_CoA.svg",
+      "sha256": "3f5b8a2d0f7afdc60906dc029835b17d6e8855e1af3c21c53375226d0ae7691e"
+    },
+    "1604013": {
+      "file": "POL Byczyna COA.svg",
+      "sha256": "720dc77e10ebdb841381325e586172eb6d6820f6f0d74ed0c880029360cc7da5"
     },
     "1604023": {
       "file": "POL Kluczbork COA.svg",
       "sha256": "f124cc198e7dc0ebc35623bc0e8c0d3156fc8a6d7ec8966b2829358c92340f8a"
     },
+    "1604043": {
+      "file": "POL Wołczyn COA.svg",
+      "sha256": "8ac808234b9674207b714e911a941fc3a3a777925d2b2bfaf3481ad84fa08c6f"
+    },
+    "1605013": {
+      "file": "POL Gogolin COA.svg",
+      "sha256": "cdfebd05108b213e98d7ae195776aa1d6ced3a32177bf13c2e49abba7038525b"
+    },
+    "1605023": {
+      "file": "POL Krapkowice COA.svg",
+      "sha256": "2f2d73804b47b8beb2cd2cbba1cb83e8387a9a68efdd0a742c434e94c230a254"
+    },
+    "1605033": {
+      "file": "POL Gmina Strzeleczki COA.svg",
+      "sha256": "e7349f3807017f920b9c947862e58b1fdce3250cbcf276b4659b4a643fb34a24"
+    },
+    "1605053": {
+      "file": "POL Zdzieszowice COA.svg",
+      "sha256": "ecbc013b9d2cebdb88a440aeee6c2b01ba1af59869ba36c396cbd4713d4cb8d1"
+    },
     "1606023": {
       "file": "POL Namysłów COA.svg",
       "sha256": "234b78852fefec75233b29cfa229a2f87731f0f4842f12f20da369e5861cd4be"
+    },
+    "1607013": {
+      "file": "POL Głuchołazy COA.svg",
+      "sha256": "2d4fd9041a44b024be974feed97c60c02773d782020d6afc8ba7de78903ca16e"
+    },
+    "1607033": {
+      "file": "Herb Korfantowa.svg",
+      "sha256": "2456e97e0723d51c0228c9c8fc24c8da00164b8e78a45c890f9b824e1ebaa0c7"
     },
     "1607053": {
       "file": "POL Nysa COA.svg",
       "sha256": "8d96de51d6c9a6d849f8294cce857da53d134793a4d526b8b3de88bd0f207b7b"
     },
+    "1607063": {
+      "file": "POL Otmuchów COA.svg",
+      "sha256": "f78947ebe6eaeaeaa799b532e5da0da1725af2b78da20fab6cfc2e6805397365"
+    },
+    "1608013": {
+      "file": "Dobrodzien arms.png",
+      "sha256": "cb02dc549e6f9ba711b6812146bec4b7725c2863d32b5d5e0682f4ca6ddbf080"
+    },
+    "1608033": {
+      "file": "POL Olesno COA.svg",
+      "sha256": "3b374e6dfb4f5596153bc41a6c828b4c2162fb58ed9f5fce028882a0d0d12015"
+    },
+    "1608043": {
+      "file": "POL Praszka COA.svg",
+      "sha256": "5f39dd527770eafc73689f9f97142754368d8c9788e2908055b6984777d5f80c"
+    },
+    "1609032": {
+      "file": "POL_gmina_Dobrzeń_Wielki_COA.svg",
+      "sha256": "1f661f6e6281a727e050f49d0f2defa07f2b2aaae68ac0d85dbcf5006fec55e9"
+    },
+    "1609073": {
+      "file": "POL Niemodlin COA.svg",
+      "sha256": "6cd9067fb0f03f89745c63f6e2d66ddd701d42f7682bc8fbffabd85d026b0b5f"
+    },
+    "1609103": {
+      "file": "POL Prószków COA.svg",
+      "sha256": "af1ec9169cbd1c09a0c078aa6f8557bae9612ebf7031a026ca81e5691636ae8e"
+    },
+    "1610013": {
+      "file": "POL Biała COA.svg",
+      "sha256": "404cc5d9e9bb52c882df2b5de9562b489ec916f7246f8cd5d3b72d2fef048af8"
+    },
+    "1610023": {
+      "file": "POL Głogówek COA.svg",
+      "sha256": "01d0336a6be3064ec0411937db394a4430c4cf4c20ac26cebf8f323e5505ee5b"
+    },
+    "1610043": {
+      "file": "POL Prudnik COA.svg",
+      "sha256": "c7a30b09d4c99f2ab8dac7e780926d43356ea80c9bb737bc63b4d3b370a7182c"
+    },
+    "1611043": {
+      "file": "POL Leśnica COA.svg",
+      "sha256": "6b8ae0f130e9fde179d96c38c1b2b5e43bf68fc68c421fdad028133d93c0d425"
+    },
     "1611053": {
       "file": "POL Strzelce Opolskie COA.svg",
       "sha256": "c729635f4b99e16cf973d61f543c4643486402240ab3e267a0c31b8efda1da38"
+    },
+    "1611073": {
+      "file": "POL Zawadzkie COA.svg",
+      "sha256": "c92deb512e831729c9d9df9c39737a1bddc50437d05fba3d5936e5a122780407"
+    },
+    "1801083": {
+      "file": "POL Ustrzyki Dolne COA.svg",
+      "sha256": "abcc567fea2462e8d1934a2ea78c96f04c2162a28ff6dcb0a4215d9b5328322e"
     },
     "1802013": {
       "file": "POL Brzozów COA.svg",
       "sha256": "5ed2c0852b5424c9a2574b70102f9ab04df570fe78413d5d5c01e5d0a232e4f5"
     },
+    "1803063": {
+      "file": "POL Pilzno COA.svg",
+      "sha256": "cf625aa4a1a748b3561d545044e6dfa920a8f8fb203a63aaef4a3f9700ddf471"
+    },
     "1804011": {
       "file": "POL Jarosław COA alt.svg",
       "sha256": "805cd6e8916d45b259d661d9549e62713a7f013075aacba4bd4ce953b4667718"
     },
+    "1805053": {
+      "file": "POL gmina Kołaczyce COA.svg",
+      "sha256": "a6b3cbfc1777d46a350c9046336a0687349a09fe677c20f5a0cba2671a5759a5"
+    },
+    "1807012": {
+      "file": "POL_gmina_Chorkówka.svg",
+      "sha256": "0429425df05e0d4ea24ab9825d6e755db6abec76cefe09bcdfa2fbc3da73d445"
+    },
+    "1807023": {
+      "file": "POL Dukla COA.svg",
+      "sha256": "bc2b51f202253499c9834d7022a2cd2f8efe31b68a128057bdf0c8a5024d0b4a"
+    },
+    "1807033": {
+      "file": "POL Iwonicz-Zdrój COA.svg",
+      "sha256": "36d0ae5a84230731fd3615869916079e6e2ab1618ee80c2afe6907c179c5fcb6"
+    },
+    "1807043": {
+      "file": "POL Jedlicze COA old.svg",
+      "sha256": "1ecc02bd5deec4b323fee4410306ffce89067d4ed5fd7d93a0b559bca701d6ec"
+    },
+    "1807083": {
+      "file": "POL Rymanów COA.svg",
+      "sha256": "cfca229c071ded140259919ec76e41e7e3429992cdb958c6ce8b8e780df62bc3"
+    },
+    "1808011": {
+      "file": "POL Leżajsk COA.svg",
+      "sha256": "3fb95d148f3e36b301867348e9349434f3b48f9a91d6ca0e9b731df7eadc93d9"
+    },
+    "1808053": {
+      "file": "POL Nowa Sarzyna COA.svg",
+      "sha256": "82c3ee49cc4335f4b075dfbfe79bdb8358c87c70f58c39332376b09991e6f3e1"
+    },
+    "1809011": {
+      "file": "POL Lubaczów COA.svg",
+      "sha256": "21f3ba6bff46ff240b39bc98b363ece8e94237a60c6f400fd7f29a7e027248bf"
+    },
+    "1809053": {
+      "file": "POL Narol COA.svg",
+      "sha256": "15b5c505989c8f4496da7947af2a991f6ba19bf71cf600b5aa80ed5f7081230d"
+    },
     "1811011": {
       "file": "POL Mielec COA.svg",
       "sha256": "ed3e2592ea58e34f55f49d6eb1ce7eac6a30130228a6b50fe4495a28639e523f"
+    },
+    "1811073": {
+      "file": "POL gmina Przeclaw COA.svg",
+      "sha256": "27b43b53129a91a24733b47ac2521b39ea89126b2040d1c37a9321d9f501c5dd"
+    },
+    "1811083": {
+      "file": "POL Radomyśl Wielki COA.svg",
+      "sha256": "fdd4c91c0267de64faa085b656387c186474aea8c9bf467d606a85b5ec1dad2b"
+    },
+    "1812053": {
+      "file": "POL gmina Nisko COA.svg",
+      "sha256": "bba292aa67deb1f830c057356a598937d5a02c8e2eb6a841d674920cee811420"
+    },
+    "1812073": {
+      "file": "POL Ulanów COA.svg",
+      "sha256": "e35a7dea2309bcb8bc829863e374548f7a7857a529b70af67197a63c2245ad81"
+    },
+    "1813023": {
+      "file": "POL Dubiecko COA.svg",
+      "sha256": "384cd3d0c461c840dd3e264645fb9d2a2b91e6a426867c1bf2d5dac4b8786413"
+    },
+    "1814011": {
+      "file": "POL Przeworsk COA.svg",
+      "sha256": "2c69704bcd15c8d47d8dc6d16306ece8be6d009f987039dfdf8b8dfbcb4dd21c"
+    },
+    "1814053": {
+      "file": "POL Kańczuga COA.svg",
+      "sha256": "d13321a601e8d847029c3e0f85f5aafa5cc7ba4c71cc2787ff5fa5d1a183cbbe"
+    },
+    "1815043": {
+      "file": "POL Sędziszów Małopolski COA.svg",
+      "sha256": "9a33331f6f80e934d9dbd2cd82b1cc2f83ff26d659730890a62ee50761db6e66"
+    },
+    "1816033": {
+      "file": "POL Boguchwała COA.svg",
+      "sha256": "b89b1a15ac323e6978b20485c94104778d01056b15b0255a46faa8bb29614dfc"
+    },
+    "1816063": {
+      "file": "POL Głogów Małopolski COA.svg",
+      "sha256": "5df06dd043ca12a50e5b305c4ab7eb95cd9222215bc20dc105a6d9af80a278ca"
+    },
+    "1816113": {
+      "file": "POL Sokołów Małopolski COA.svg",
+      "sha256": "42193d99ae6ff0a683021d72f685df773bbb22a7d137cb574a23acbdcd76cf04"
+    },
+    "1816122": {
+      "file": "POL_gmina_Świlcza_COA.svg",
+      "sha256": "0f16e7e5c1f3af4ec4dcaf70b9ce44e50d4c7c8ca82a42c7bfdb9ec00917afa4"
+    },
+    "1816143": {
+      "file": "POL Tyczyn COA.svg",
+      "sha256": "3563a61e57fd0fbb7ea3bb662ab938d6bc70267436a3a3f715a6be7fb29e738e"
     },
     "1817011": {
       "file": "POL Sanok COA.svg",
@@ -1255,6 +4693,30 @@
       "file": "POL Stalowa Wola COA.svg",
       "sha256": "378ea2fa0900d927753e7c8a68820c779c7959420f20dae5a24abbed33f294ea"
     },
+    "1818022": {
+      "file": "Gmina_Bojanow.jpg",
+      "sha256": "d96be88c5d6b7efad1e1d420015bd52083337b9bcc9794f0a628d3039f18a00a"
+    },
+    "1818053": {
+      "file": "POL Zaklików COA.svg",
+      "sha256": "06e1de7f1b71b0ab2c50a67f14680f59c7fd5aa617618772aa3502fc5b75b293"
+    },
+    "1819012": {
+      "file": "POL_gmina_Czudec_COA.svg",
+      "sha256": "046a875ac77f9852a873f3cf836bd343fde413887ff03c7ff331ff9859a6d497"
+    },
+    "1819043": {
+      "file": "POL Strzyżów COA.svg",
+      "sha256": "d517b8506839f6936f936ccb91eae513741471d1b32e25418bc264815e5a2cf8"
+    },
+    "1820013": {
+      "file": "POL Baranów Sandomierski COA.svg",
+      "sha256": "425a98667f547016682fff636cc26aac5f20b32fd2cf111b3bfc0f5bc00cb375"
+    },
+    "1821033": {
+      "file": "POL Lesko COA.svg",
+      "sha256": "46c87cd2a6334bee73e1e2e5a3b1d3659f164ace8dc067b76d5b460a635ea5a0"
+    },
     "1862011": {
       "file": "POL Przemyśl COA.svg",
       "sha256": "2c0042fb6d29be52c84a5db9aceccfe6c980d3644c423043ceee1d3344a88dda"
@@ -1263,17 +4725,121 @@
       "file": "POL Tarnobrzeg COA.svg",
       "sha256": "6791bf2af1b41fb42335ae690aba1138f1a287b55cbe6ac15bf809664803ecbd"
     },
+    "2002013": {
+      "file": "POL Choroszcz COA.svg",
+      "sha256": "9891ee66f6b180f11ab082c3093024394b1d13ded7ab360c145a3820ca0f15c9"
+    },
+    "2002023": {
+      "file": "POL Czarna Białostocka COA.svg",
+      "sha256": "beb672f16ca2a98aba894ecf3d3dfacf0dd249ea0a09b903430df9c76cf6117b"
+    },
+    "2002032": {
+      "file": "POL_gmina_Dobrzyniewo_Duże_COA.svg",
+      "sha256": "dc914c9d33e460c01dabfa76d29fe36fe52bf3d12026d15e39e8c959b6189af5"
+    },
+    "2002063": {
+      "file": "POL Łapy COA.svg",
+      "sha256": "9f41b7f88a600e7bf406624c4680279ba62d2a0d7842a4ad20ada85c2d181598"
+    },
+    "2002093": {
+      "file": "POL Supraśl COA.svg",
+      "sha256": "6b039317dd4e0a3a7b7159eb72d89482f32cdca5781f52a32352e0ed1e24707f"
+    },
+    "2002133": {
+      "file": "POL Wasilków COA.svg",
+      "sha256": "2d12a6ad114a2043f58d72df3173aa0f212f89809f1934e87bc1c5dc07415fe5"
+    },
+    "2003011": {
+      "file": "POL Bielsk Podlaski COA.svg",
+      "sha256": "abecd998c6ecd56d1048e0b90c729346a448a923966f9a1d8bc52af72248c93d"
+    },
+    "2004011": {
+      "file": "POL Grajewo COA.svg",
+      "sha256": "0aabc4ad93e3942375fff25ae1ed590f4944c64b7718a303d40fa88b4728f5f3"
+    },
+    "2005011": {
+      "file": "POL Hajnówka COA.svg",
+      "sha256": "1f5bb45cbb75b73445be2e13c5a291928c3f1c49f829a71664e10b8b59d67161"
+    },
+    "2006011": {
+      "file": "POL Kolno COA.svg",
+      "sha256": "312a585491eff4e72400b86a25f87b59b3fcfdc6b93e26aa5848a3e343bb88ea"
+    },
+    "2008063": {
+      "file": "POL Mońki COA.svg",
+      "sha256": "76533d75278e0f4d55ddce9c7ecfc0022c8fef071ea47355bbc18a5422bad5a3"
+    },
+    "2010011": {
+      "file": "POL Siemiatycze COA.svg",
+      "sha256": "8ddedc7330d50b41908c3f9966e06a9692692cdd22d68a11ed4310b51eb01452"
+    },
+    "2011013": {
+      "file": "POL Dąbrowa Białostocka COA.svg",
+      "sha256": "06592bf9393008e1f8e6467db1ee5df1941c7b09057cabcbfc2916e7f1b17811"
+    },
+    "2011083": {
+      "file": "POL Sokółka COA.svg",
+      "sha256": "6508b95fec51f3a522380d7b7194acedfe381483a2b4b07fe33c2f7b872cde7b"
+    },
+    "2013011": {
+      "file": "POL Wysokie Mazowieckie COA.svg",
+      "sha256": "fbc1c015bb319da2b062d0a105bc825b9c115f610b0e89d624ccff498d3730c9"
+    },
+    "2013023": {
+      "file": "Ciechanowiec herb.svg",
+      "sha256": "215c0470830001c6b1b9e6a21bba118b0f5603473e4dcca9cb606a0f2232f2f6"
+    },
+    "2014011": {
+      "file": "POL Zambrów COA.svg",
+      "sha256": "1ffda4055f14742e263f6b5479ca5aad930fcd44e0688c63afcebc1d9ed663ef"
+    },
     "2062011": {
       "file": "POL Łomża COA.svg",
       "sha256": "b9031935b55bd69e486ef9746e07973f8386aefc4dd827f806331d6ffa4b8597"
+    },
+    "2201023": {
+      "file": "POL Bytów COA.svg",
+      "sha256": "202a6df3f77ec481d01e7f4b2348c6b28548b3e4b1676bb761c50eb3b3d9b21e"
     },
     "2202011": {
       "file": "POL Chojnice COA.svg",
       "sha256": "9c27791e73b4783feb387810f076b778cd4990e73ca090a3a3e40e7ca8a0401f"
     },
+    "2202032": {
+      "file": "POL_gmina_Chojnice_COA.svg",
+      "sha256": "67adcfdd31d39fd2c0fd2782ee7762b40b8974db90f76a7fa38631a67a2f8452"
+    },
+    "2202043": {
+      "file": "POL Czersk COA.svg",
+      "sha256": "a1085766b9a5a2edceb6aae78d3e0a2bb6320e652e74bb09d7df89c03e467344"
+    },
+    "2203011": {
+      "file": "POL Człuchów COA.svg",
+      "sha256": "8600ce73c7d8c52e59ff9049f93edb90b42655dd89c05280b53776d31e6c7f75"
+    },
+    "2203032": {
+      "file": "POL_gmina_Człuchów_COA.svg",
+      "sha256": "0dc5c765c363c348faa3d7b3763b0fe258ceb1e7246a8fb15277b199740b98a2"
+    },
+    "2203043": {
+      "file": "POL Debrzno COA.svg",
+      "sha256": "42cf96bad3507c095a2f1caedb1a46d4b709ae3906d924438b1d8f511dac6796"
+    },
     "2204011": {
       "file": "POL Pruszcz Gdański COA new.png",
       "sha256": "3ae2ee0a87fad131f65a849df989191f8b21d64f9fba6be0081880c76b1b06e0"
+    },
+    "2204022": {
+      "file": "POL_gmina_Cedry_Wielkie_COA.svg",
+      "sha256": "cb3f0ee752027c445097b6b3db241da4352b03fba5f268790cd75209ac9107f8"
+    },
+    "2205012": {
+      "file": "POL_gmina_Chmielno_COA.svg",
+      "sha256": "c9fda2bf15be65821b4bf341ce685d091f9aa3273525feeb5f8d733e302d05bf"
+    },
+    "2207043": {
+      "file": "POL Prabuty COA.svg",
+      "sha256": "b74667c61ad99a1bd96062cb37ce286aae2b5a2d1f9f4e098fda1f5a79371a87"
     },
     "2208011": {
       "file": "POL Lębork COA.svg",
@@ -1283,9 +4849,41 @@
       "file": "POL Malbork COA.svg",
       "sha256": "11c1b2e73b2c16e0aa22ca30b996fd2b9a8f593552b022869c34d3d16c6cf79d"
     },
+    "2209073": {
+      "file": "POL Nowy Staw COA.svg",
+      "sha256": "b1f3ad3ef3be7ee18d2c5786032881b1ecb36b6b1b89c9416d7a992b991389eb"
+    },
+    "2210023": {
+      "file": "POL Nowy Dwór Gdański COA.svg",
+      "sha256": "f7d4a9a7ab227a6d0cbf81cf1386283e688280b1e0fdb82e7c890a4ca31aa9ad"
+    },
+    "2211043": {
+      "file": "POL Władysławowo COA.svg",
+      "sha256": "d4dcde6867fe1022bb2bc1fb2d11b24735ea63fe054a7adcf68ac41256b69253"
+    },
+    "2212053": {
+      "file": "POL Kępice COA.svg",
+      "sha256": "8688d6548688dcb0b05c072a7e14ada91c1fe9eca6d77a1208a30d1f6782c1ff"
+    },
+    "2212063": {
+      "file": "POL gmina Kobylnica COA.svg",
+      "sha256": "3ca04ed34aaee3899844fc0aa83b3697857f8a0e6e5cb550004d362c86333e10"
+    },
+    "2212082": {
+      "file": "POL_gmina_Redzikowo_COA.png",
+      "sha256": "f5dedeab04abbb5bd0c9916c7a328209cbc232093395f1c6af758d69adb1174c"
+    },
+    "2213093": {
+      "file": "POL Skarszewy COA.svg",
+      "sha256": "9d9fddf8a3085e7219c0459a53d5109a1ac58e5e92e2e299e235ad6bef9b10ae"
+    },
     "2214011": {
       "file": "POL Tczew COA.svg",
       "sha256": "89a44949346eb886eb78f4524504e9eddccdbfbec4942bab4174a25c0d0e6e0b"
+    },
+    "2214043": {
+      "file": "POL Pelplin COA.svg",
+      "sha256": "8adb0dc07b9eb6850afb669adeccd1b656708045118b062292a5606b84ef2957"
     },
     "2215011": {
       "file": "POL Reda COA.svg",
@@ -1294,6 +4892,10 @@
     "2215021": {
       "file": "POL Rumia COA.svg",
       "sha256": "9397ede943e009b1ddb3b6ef977aba8cf12a0a44f81833aa8dd9df919eb68134"
+    },
+    "2216053": {
+      "file": "POL Sztum COA.svg",
+      "sha256": "f2738322cde75a3f834ba0fb7988377a3e1e04c64d7e07c7b5a67e4464d36a3f"
     },
     "2263011": {
       "file": "POL Słupsk COA.svg",
@@ -1311,21 +4913,81 @@
       "file": "POL Czeladź COA.svg",
       "sha256": "52eb0e2b3c3be1909cced1a5365935fad3f10e379f7e866af1d71dca33fba9ee"
     },
+    "2401031": {
+      "file": "POL Wojkowice COA.svg",
+      "sha256": "fbba8fad91d774198bff57aa231653429116b8a790cf687dbcbd1cc42be18879"
+    },
+    "2402022": {
+      "file": "POL_gmina_Bestwina_COA.svg",
+      "sha256": "f74e56a89847a4bf4654324c048d3f87042f39a428610f17433293e52dfd32c2"
+    },
+    "2402032": {
+      "file": "POL_Gmina_Buczkowice_COA.svg",
+      "sha256": "95e9c54b51101857441e160993550c07422f2baf8d829873fea9866795a2273d"
+    },
+    "2402093": {
+      "file": "POL Wilamowice COA.svg",
+      "sha256": "86af31a04eb3f922e2335214664e9646c865c8fe48a6502ed5688f6caa3970d4"
+    },
     "2403011": {
       "file": "POL Cieszyn COA.svg",
       "sha256": "3820647f0b43ab649d09148f3e653d0005d98caf2da30935e953f6f0869af7d4"
+    },
+    "2403021": {
+      "file": "POL Ustroń COA.svg",
+      "sha256": "bc43c98464f7744909e1c9e4ee0b7ddb7f1c21efc9910b8109afb0e39fd69ade"
+    },
+    "2403031": {
+      "file": "POL Wisła COA.svg",
+      "sha256": "be6f022966dae591bcedd28ca4747c4d08481f731359f170b76c2424392a89e2"
+    },
+    "2403052": {
+      "file": "POL_gmina_Chybie_COA.svg",
+      "sha256": "6f61553a6de550eb83eb49dc7b504324238867315aee08017b9ddc121e72b469"
     },
     "2403103": {
       "file": "POL Skoczów COA.svg",
       "sha256": "0acba3db8946f96c95ab9e2f8abe842c859a54bc607decdb85b8c67be7102667"
     },
+    "2404013": {
+      "file": "POL Blachownia COA.svg",
+      "sha256": "6757db96286b8afc07cb5c3d67ec26b9d2140e66b2c57ef9b99abbb6a28a85aa"
+    },
+    "2404063": {
+      "file": "POL Koniecpol COA.svg",
+      "sha256": "7c196f4ffc0734a53a591897391e4bf31e8061a1aef179a192b7c9fe4dc41e2e"
+    },
     "2405011": {
       "file": "POL Knurów COA.svg",
       "sha256": "affdf14bd65a388dbbcbf8b3774956e7180a03c30a8a67634e456f9d33ec120f"
     },
+    "2405063": {
+      "file": "POL Sośnicowice COA.svg",
+      "sha256": "1dac794887eea9085784f2a2a3eaa81d590b3d00fee720f94fa0514a95a31baa"
+    },
+    "2406013": {
+      "file": "POL Kłobuck COA.svg",
+      "sha256": "acbdf8ebfd0cffbaaca75bea95fcf43c3687597a5dacff2cc5d53e6a79be8ec0"
+    },
+    "2407011": {
+      "file": "POL Lubliniec COA.svg",
+      "sha256": "36bfaa623c8ec0107d7b47dc2754da538e557941acc21064aee034ae9e85e1d3"
+    },
+    "2408011": {
+      "file": "POL Łaziska Górne COA.svg",
+      "sha256": "6b97918f597a709f096180fab18b3df60e7f4dfb5611d727811df9af7f195705"
+    },
     "2408021": {
       "file": "POL Mikołów COA.svg",
       "sha256": "5941dabcbefdd458b84d6ed4c437613da0ec9bf15d059e94d544319b18c188b7"
+    },
+    "2408031": {
+      "file": "POL Orzesze COA.svg",
+      "sha256": "c1581a485b3151f529643a76f54200d042d77088ae569b6908dea056136f7a91"
+    },
+    "2409053": {
+      "file": "Herb Żarek.svg",
+      "sha256": "36bf0407bbe4a8e5270e4ad32f57f610a7c5cc30ae76bca54bb220153db7832a"
     },
     "2410053": {
       "file": "POL Pszczyna COA.svg",
@@ -1339,13 +5001,49 @@
       "file": "POL Czerwionka-Leszczyny COA.svg",
       "sha256": "96d67e707f51d66fbd4a20634ee1f9a08056d8c1b7738d10a2cc6c05a16aeed2"
     },
+    "2413011": {
+      "file": "POL Kalety COA.svg",
+      "sha256": "97f79073efc8898b6bda914676967bebbde5f5589b708aac366b8fb335cc8362"
+    },
+    "2413021": {
+      "file": "POL Miasteczko Śląskie COA.svg",
+      "sha256": "fb813e56f9ec0ea6c42f84e4d503aaf4d05160d953f8c3920188677c90a03f4b"
+    },
+    "2414011": {
+      "file": "POL Bieruń COA.svg",
+      "sha256": "31d7e13f26231e21125c2014efd1ae1205ca1524eb79b9a2dd6e608d16b94450"
+    },
+    "2414031": {
+      "file": "POL Lędziny COA.svg",
+      "sha256": "074cdb7a51d4168debf921929ee8f64f6f9c5d48f7dddcd1c8d7b9f755d3dae3"
+    },
+    "2414042": {
+      "file": "POL_gmina_Bojszowy_COA.svg",
+      "sha256": "aabbfb4d67750e23dd1e624707593940e7e7e5bc45667588bf58d69da04f9f1e"
+    },
+    "2415031": {
+      "file": "POL Rydułtowy COA.svg",
+      "sha256": "c5a324c62dff300297917f336641daa82ad7bd202f24367cee7c1c0487b993c0"
+    },
     "2415041": {
       "file": "POL Wodzisław Śląski COA.svg",
       "sha256": "1f7ec606d8d4b26d5017ca51f330f59e696c1263353e4fadd4a36656b311ae02"
     },
+    "2416011": {
+      "file": "POL Poręba COA.svg",
+      "sha256": "e90dbb9bff03f022518058421666bff1b2aa352ba3640129c9534ea7af095cb1"
+    },
     "2416021": {
       "file": "POL Zawiercie COA.svg",
       "sha256": "3cde2ef68a5534c132b4f795c7659adac69ecf55c118b9b421cbdc28f4b40a58"
+    },
+    "2416053": {
+      "file": "POL Łazy COA.svg",
+      "sha256": "285a85135475b330a49e5ab464f32d2ff730f742322303a04d6c68cc7855a265"
+    },
+    "2416073": {
+      "file": "POL Pilica COA.svg",
+      "sha256": "4027d912b022891a73eea816cf054bdcd9f77c63dfd8d6da15d8ba6447aa50a6"
     },
     "2461011": {
       "file": "POL Bielsko-Biała COA.svg",
@@ -1411,17 +5109,89 @@
       "file": "POL Jędrzejów COA.svg",
       "sha256": "2cf53900a76e200f61eae9e751034a0f59fa4a74671947da8134e5e57f05f9f9"
     },
+    "2604023": {
+      "file": "POL Bodzentyn COA.svg",
+      "sha256": "f78e8502f54ff55188505a46b60117688bc9f5527abbc17457b3c7e344b2fc87"
+    },
+    "2604033": {
+      "file": "POL Chęciny COA.svg",
+      "sha256": "d1083208b21c6d05e2b8db17246672a96fae70fab6f05815eb4dcd2188cfe20a"
+    },
+    "2604043": {
+      "file": "POL Chmielnik COA.svg",
+      "sha256": "7c36890ee598e30ddb816ba5d8f938cd872b29abb43e8da4268bbd39ff122766"
+    },
+    "2604053": {
+      "file": "POL Daleszyce COA.svg",
+      "sha256": "f70ffdc2811c4e803cf7ca90ee1835dd2acf7d9cf3f6b774cab689e492720ee8"
+    },
+    "2604133": {
+      "file": "POL Nowa Słupia COA.svg",
+      "sha256": "0df12e3e7093167d2bdb1398dfa192dfbc47b1b7a00084271dabf579932dea16"
+    },
     "2605033": {
       "file": "POL Konskie COA PioM.svg",
       "sha256": "b81da93aceb195e2e3187280e8bd48e90b8f9e4ab5f1b19792dee65c9e987d3d"
+    },
+    "2605083": {
+      "file": "POL Stąporków COA.svg",
+      "sha256": "83b5ba09c0d45153cb7391dc9ba64939c3b78623242bc9139ddb38d54217c50c"
+    },
+    "2606043": {
+      "file": "POL Opatów COA.svg",
+      "sha256": "7c0e0f150b1d54db09e2c4ca711dea8e41cd8f3ad0401d2779970bccfbddd189"
+    },
+    "2606053": {
+      "file": "POL Ożarów COA.svg",
+      "sha256": "42a2aa8fa35915b4bb110042733342341567b2f34c8b0ddd78004d40099e0b9b"
     },
     "2607011": {
       "file": "POL Ostrowiec Świętokrzyski COA.svg",
       "sha256": "0a97c386a64eea638ca680d4c30eb3dd5426482451fef27888cf3a7252d8822f"
     },
+    "2608043": {
+      "file": "POL Pińczów COA.svg",
+      "sha256": "4b5f1ca2d981977ced04a4198ed5367fa6b627b66cc385c2e99162a4ce3b922a"
+    },
+    "2609011": {
+      "file": "POL Sandomierz COA.svg",
+      "sha256": "ee49a72aab899f043de3ea32a52923d54af524af3f50a12ce71b556514ca6daf"
+    },
     "2610011": {
       "file": "POL Skarżysko-Kamienna COA.svg",
       "sha256": "ddfaed733639fa0789c3ba40bedd5a18a6431fac7b0307344990ec44f960ac88"
+    },
+    "2610053": {
+      "file": "POL Suchedniów COA.svg",
+      "sha256": "e54e39659dd5f19d40b284433d76e6a26b0e780330aac822f155447274929f74"
+    },
+    "2612013": {
+      "file": "POL gmina Bogoria COA.svg",
+      "sha256": "5ce3363a512d7385201cdc7635e3b627c44356183a049beda52909a59c064a7a"
+    },
+    "2612073": {
+      "file": "Staszow herb.svg",
+      "sha256": "036f364d5601547d95d19a9863efae7914d45cd7597256e7d4369b99b72543ed"
+    },
+    "2613063": {
+      "file": "POL gmina Włoszczowa COA.svg",
+      "sha256": "3b36f5984755ea3085f38777240fef80fbb285bfdd30def4f50002e993969b9d"
+    },
+    "2801011": {
+      "file": "POL Bartoszyce City COA.svg",
+      "sha256": "abbbfcbb9c7c424f1b5945324dfd619c21b24e3b0974e6c8028b62588353f2f6"
+    },
+    "2803011": {
+      "file": "POL Działdowo COA.svg",
+      "sha256": "46dc01362d1914c4a797ad4caab154305efc3f558ef2949af48d63ec97156473"
+    },
+    "2803043": {
+      "file": "POL Lidzbark Welski COA.svg",
+      "sha256": "b4c41fcb2e8e21e0614575f82d83212bd189fad353aa5384e2f9b78452fe51e3"
+    },
+    "2804073": {
+      "file": "POL Pasłęk COA.svg",
+      "sha256": "bcac53ec1edf28b1bcefc3e8f367880c8475d58491bcbb36603bc6012ec85d2c"
     },
     "2805011": {
       "file": "POL Ełk COA.svg",
@@ -1431,13 +5201,61 @@
       "file": "POL Iława COA.svg",
       "sha256": "1c64dad05a2668d243c4e55100595d687914364389071620e625033fe032d1e0"
     },
+    "2807021": {
+      "file": "POL Lubawa COA.svg",
+      "sha256": "91c512e9c771d0bf35f27afeb8e0d43dffc8cc80129f747673196672f8779d44"
+    },
+    "2807063": {
+      "file": "POL Susz COA.svg",
+      "sha256": "14348567db3e58d7ded4c80c17d1807e2f4280b4993e13f57c0f5fce592ac48a"
+    },
+    "2808043": {
+      "file": "POL Korsze COA.svg",
+      "sha256": "6a3699fb489935da3438569b634ab02f997af383204cfc6fa18ad2530147b152"
+    },
+    "2809011": {
+      "file": "POL Lidzbark Warmiński COA.svg",
+      "sha256": "f412f28483f74ab88baa8ce7f1113b92f412679808f9fb380e04f0183ca2ac52"
+    },
+    "2811043": {
+      "file": "POL Nidzica COA.svg",
+      "sha256": "ce4e7523b35b49265d22df8deea4d458b3fa57e7d02961635ce9fa67d3657135"
+    },
+    "2812011": {
+      "file": "POL Nowe Miasto Lubawskie COA.svg",
+      "sha256": "50f711cbdf190be772749fd35ca5d2e4df02ede1dc7c979b39fe039c8298dd91"
+    },
+    "2814013": {
+      "file": "POL Barczewo COA.svg",
+      "sha256": "ebaf415d1cf4638baae5debe492c46e6cfe6542f986e0d57dc22662668a09360"
+    },
+    "2814023": {
+      "file": "POL Biskupiec COA.svg",
+      "sha256": "43afa99433681eb7ce9386e2cfd7d61ac5ac23c1fdacb177b8fd37df26037dbd"
+    },
+    "2814063": {
+      "file": "POL Jeziorany COA.svg",
+      "sha256": "a3a8b31012c5e39935f730fe2a0d1712967bbd6dc582c1f0e442bbbe853914b0"
+    },
+    "2814093": {
+      "file": "POL Olsztynek COA.svg",
+      "sha256": "1bc0b3c987f34027717e8c5307f76bbfa6cd160943b82304648bb2d26ee6cf03"
+    },
     "2815011": {
       "file": "POL Ostróda COA.svg",
       "sha256": "8e83a874fa5a09ed18babab1bdadc04d01fd5c60a2a7369f3695cb13c107f186"
     },
+    "2815083": {
+      "file": "POL Morąg COA.svg",
+      "sha256": "9e69c9fb7a9459a986f2e9404ea8b65ee27e6ac6a4b7b705ce6725ac1af74980"
+    },
     "2816033": {
       "file": "POL Pisz COA.svg",
       "sha256": "befeadd6bb5cc4fe6eceb7693da9272c3767587ea3f2ea46b0ac243416a97120"
+    },
+    "2816043": {
+      "file": "POL Ruciane-Nida COA.svg",
+      "sha256": "2fbcb1864b31ad4218ed4d830d7fbf84cc8a507898bf0c376200a0fee4df8288"
     },
     "2861011": {
       "file": "POL Elbląg COA.svg",
@@ -1447,17 +5265,185 @@
       "file": "POL Olsztyn COA.svg",
       "sha256": "08b24df7013c47c8625813d690d768d1a0920e1271df3162cbda0a8007b3fa48"
     },
+    "3001011": {
+      "file": "POL Chodzież COA.svg",
+      "sha256": "c5e73916b4e56dc740c5614c82b55059e5d021ff69ecb3246b1218ce306954a5"
+    },
+    "3001053": {
+      "file": "POL Szamocin COA.svg",
+      "sha256": "47b18f0d68a6b2ec0180c9087cdfe08294d9c2bd61bef7277163282bfe1316b8"
+    },
+    "3002011": {
+      "file": "POL Czarnków COA.svg",
+      "sha256": "19f4a3d56aad8cdb8ce8d486cc53497d7909aaedc71aed837bc337fcdb14629a"
+    },
+    "3002043": {
+      "file": "POL Krzyż Wielkopolski COA.svg",
+      "sha256": "facaf70aa9db61381b9574a008f1a61812bb0db1e27b074c78b8d3316b3233c2"
+    },
+    "3002073": {
+      "file": "POL Trzcianka COA.svg",
+      "sha256": "02ffcca168032d29a3576ab2dc9a854e5304c04b2947deaf35d728343ee9d861"
+    },
+    "3003023": {
+      "file": "POL Czerniejewo COA.svg",
+      "sha256": "8038591662638d86dd09e28f4af333a866c672552b0e4872be1c02ce383ab46d"
+    },
+    "3003053": {
+      "file": "POL Kłecko COA.svg",
+      "sha256": "0f68f1c79e6f6afe05a6986ae07f255eddab8f8c4fc4499499c5aaf32cbed974"
+    },
+    "3003103": {
+      "file": "POL Witkowo COA.svg",
+      "sha256": "976695460cbfca4f96f387bd140b9e051faa69e44f95206466bb0fa17809792a"
+    },
+    "3004013": {
+      "file": "POL Borek Wielkopolski COA.svg",
+      "sha256": "2c7a7a3afe1eff4956327409acfb8bbe7ab2f1319c72490f937a6e11f3d2afc2"
+    },
     "3004023": {
       "file": "POL Gostyń COA.svg",
       "sha256": "517955e3c74b3fb12344b114a1016e2cb16080062d32c6acda55dcea440fb5b6"
+    },
+    "3004033": {
+      "file": "POL Krobia COA.svg",
+      "sha256": "9820a2104e9f93f8deed9729bcba0e301870737ff46d2201e62bc8fb4b20038f"
+    },
+    "3004073": {
+      "file": "POL Poniec COA.svg",
+      "sha256": "e64d808239427ea46ae26be9835a3390352f69c7b71437b10caaa643dfed8c50"
+    },
+    "3005023": {
+      "file": "POL Grodzisk Wielkopolski COA.svg",
+      "sha256": "4eb11c23dda65cb138fb2b702f2edabb6e76fb3ccc5e644f6784af848e15c80e"
+    },
+    "3006013": {
+      "file": "POL Jaraczewo COA.svg",
+      "sha256": "501c05542d71b6e7e0e2f993cc0e557b1f0161e2151174b487a4313f6e726e27"
     },
     "3006023": {
       "file": "POL Jarocin COA.svg",
       "sha256": "0e0f774f01c52d6f4dcf90cc91abe03e9e168d117717f458048d0d0204196854"
     },
+    "3006043": {
+      "file": "POL Żerków COA.svg",
+      "sha256": "3a1e2ac138e4dc2fcf59f6dc0038b858bb0bee840b4d64e2998f93a75bda640a"
+    },
+    "3007053": {
+      "file": "POL Koźminek COA.svg",
+      "sha256": "3e1bef2fa04df5f80822539003522b9b889f43c4b0921d09e971236f78a0b113"
+    },
+    "3007083": {
+      "file": "POL gmina Opatówek COA.svg",
+      "sha256": "e937fb7e2f7a2db3d1e0c4ab2bb4eef03b2574b802ad0668be0f749e2b1df792"
+    },
+    "3008033": {
+      "file": "POL Kępno COA.svg",
+      "sha256": "628dc17fa7bdad9476d38c0d1007001811018be21950e2ce986fd67b191e0a1e"
+    },
+    "3009011": {
+      "file": "POL Koło COA.svg",
+      "sha256": "8ee55d9aea507a14637294c20c96b14eb08a4601f39b7ad87623e483ec41f00c"
+    },
+    "3009063": {
+      "file": "POL Kłodawa COA.svg",
+      "sha256": "3e5ef00efb299428260bd16a8a636f14d3b91fecb37b786e6bc7e7343c9def65"
+    },
+    "3010013": {
+      "file": "POL Golina COA.svg",
+      "sha256": "da6e69aeab7ad688eadccf88157a85254b44953771d99ed326364773a60e4097"
+    },
+    "3010073": {
+      "file": "POL Rychwał COA.png",
+      "sha256": "09f4ac8791eee91bcbf4b530c80f3b9707cbe296993bd9386e3fc03fec996330"
+    },
+    "3010103": {
+      "file": "POL Sompolno COA.svg",
+      "sha256": "00540f91cb415088bd565a7a3d7d0d88c682ec8b1f477814949c24e4cd2ff29f"
+    },
+    "3010123": {
+      "file": "POL Ślesin COA.svg",
+      "sha256": "8679c9a7fe1e9f9f3535bf790b35ac7ea678cf113caead35f51ba8849e739bc4"
+    },
+    "3011011": {
+      "file": "POL Kościan COA.svg",
+      "sha256": "4a9e3df7c271d217ef5df52a92199318a96c9a332dbe5a57f18369f64bffc811"
+    },
+    "3011023": {
+      "file": "POL Czempiń COA.svg",
+      "sha256": "947c2f5d4d245b106f00c1400e4514775d3d46ed87ecda5bf52730c1782985c0"
+    },
+    "3011043": {
+      "file": "POL Krzywiń COA.svg",
+      "sha256": "7c2a2316675c2663518ed5f862ee80fb800a2d5cafc4c2ff928ec84c9c0efc86"
+    },
+    "3011053": {
+      "file": "POL Śmigiel COA.svg",
+      "sha256": "ce206d2d34b07c7eeeb052a22541a6e23775dab8526cd87a7688d052cf570867"
+    },
+    "3012023": {
+      "file": "POL Kobylin COA.svg",
+      "sha256": "bd1d2e6407245590d867e3f6d172acaf26476336f9b4407ef50dc6b891f4ee6d"
+    },
+    "3012063": {
+      "file": "POL Zduny COA.png",
+      "sha256": "43fcf967aad8ecdd0e31b4e9a4b72a1f448ad8068051224fd7d5b2cb039c94ed"
+    },
+    "3013043": {
+      "file": "POL Rydzyna COA.svg",
+      "sha256": "e74a53e84844a02e6ae1e3cd12443879dbecde73dadb482a66e22186b332386a"
+    },
+    "3013072": {
+      "file": "POL_gmina_Włoszakowice_COA.svg",
+      "sha256": "09e2f39656c38f6a5145cd1b101885528f87f5eea5044d2f69e99bf5b5b949e0"
+    },
+    "3014033": {
+      "file": "POL gmina Międzychód COA.svg",
+      "sha256": "7dae3f01c00a23e03fc1a8b97702d7239a98c25682b3b609ddf41c7b0627cdf3"
+    },
+    "3014043": {
+      "file": "POL Sieraków COA.svg",
+      "sha256": "348efe4dbae8e142971deb79f92143aa5eb0c450923341bcada03817f0aacbab"
+    },
+    "3015023": {
+      "file": "POL Lwówek COA 1.svg",
+      "sha256": "1be87277fb1ef167c2bab3861780641a1b239c8eb044bc140ee4d95cd5b1a58f"
+    },
     "3015043": {
       "file": "POL Nowy Tomyśl COA.svg",
       "sha256": "a424fe885b4680aeedf4a8ea4f95d9f57a5b13732723c6db1c1a8f226375ffd8"
+    },
+    "3015063": {
+      "file": "POL Zbąszyń COA.svg",
+      "sha256": "6a28e2294a7f07629700b59a54a5d64cb102ec2cb6d6a2a9f14482059657468f"
+    },
+    "3017023": {
+      "file": "POL Nowe Skalmierzyce COA.svg",
+      "sha256": "93cec194597d5d004de2e9b3778372f6ca12becad10de1006ac1a8a894f42400"
+    },
+    "3017033": {
+      "file": "POL Odolanów COA.svg",
+      "sha256": "357cb710073df135f6dc714bf9555667089a202af07a7cc177dca7e1e51003b9"
+    },
+    "3017063": {
+      "file": "POL Raszków COA.svg",
+      "sha256": "0ba186940da93cbd18b64ba5f4c98f46bd90275c8e15136d867b04a3590e4810"
+    },
+    "3018033": {
+      "file": "POL Grabów nad Prosną COA.svg",
+      "sha256": "4061473a52a752fbba4aca62b8065b4eca5ab75b4f87cc393cc7e6f91157f2cc"
+    },
+    "3019033": {
+      "file": "POL gmina Kaczory COA 1.svg",
+      "sha256": "54572e9e25123af1774902203f792bcd01b99ea7e2c77fc52f681a9bfe5ec272"
+    },
+    "3019043": {
+      "file": "POL Łobżenica COA.svg",
+      "sha256": "97371bbae41bfb4defe941fdcaa0654cb930d536cd740fd5c184df63bb0c2b97"
+    },
+    "3020033": {
+      "file": "POL Dobrzyca COA.svg",
+      "sha256": "af7425613186217fdfcf679f84d9f9c03a0e8a4618c646f8f7b26b1f6eaa12ba"
     },
     "3020063": {
       "file": "POL Pleszew COA.svg",
@@ -1471,45 +5457,209 @@
       "file": "POL Mosina COA.svg",
       "sha256": "98f95dcc1ed83503e05608bd02ce117ce9d1d9e4113a17e82ad772ac331aa5d6"
     },
+    "3021123": {
+      "file": "POL Pobiedziska COA.svg",
+      "sha256": "46ccaa4e0b78f5456fddffe2d1c118968c05894fd7c02165a3e53914e2fe1f2a"
+    },
+    "3021143": {
+      "file": "POL Stęszew COA.svg",
+      "sha256": "6af2d7f5da00847ec01ca758142c91b9477648c1cf4fb81efa267ded1ff3b4c9"
+    },
     "3021163": {
       "file": "POL Swarzędz COA.svg",
       "sha256": "5582db499700910ff15164a90c56b1a772e61e98f997583c6d17783bca239dd4"
+    },
+    "3022013": {
+      "file": "POL Bojanowo COA.svg",
+      "sha256": "010280dd52e970d8ae6f0bcd4ba5f59d623e62a664c5021456f967ca039d80e2"
+    },
+    "3022023": {
+      "file": "POL Jutrosin COA.svg",
+      "sha256": "915b3222f665da960b5707c2a7ac453c7ae4921f7646ba256770db4994710717"
+    },
+    "3022033": {
+      "file": "POL Miejska Górka COA.svg",
+      "sha256": "a4ffa379429cad88acd2b57f8c2eaead648aedb404e2ff10e4cac1cf8a7806e2"
     },
     "3022053": {
       "file": "POL Rawicz COA.svg",
       "sha256": "9e229b19cef6a2b78ae644b9029d8db13187e616ceb2c4644d683b042c90c3e4"
     },
+    "3023011": {
+      "file": "POL Słupca COA.svg",
+      "sha256": "233b29f6d806e9ff2c7b4446c4c5bb7bec9ef086dd66d5d109b1897cecdbe74f"
+    },
+    "3023083": {
+      "file": "POL Zagórów COA.svg",
+      "sha256": "d797e5510379b8c2b252a007bf61bc1fa4bd2f3aea9bfd840a31fa8e3bdf9ba3"
+    },
+    "3024022": {
+      "file": "POL_gmina_Duszniki_COA.svg",
+      "sha256": "16681b9b63b5a3fee2b0398506456e4b7e440e5159878bacf28f9b88258d5d6b"
+    },
     "3024073": {
       "file": "POL Szamotuły COA.svg",
       "sha256": "b219c778aaee02cec02835cb477c1b421a57dd242acfdfc2a5b735fadeb3e3ef"
+    },
+    "3024083": {
+      "file": "POL Wronki COA.svg",
+      "sha256": "2b44601148a913afd41e27bc8310e11e160c404f932d10baadaf588f1d81b181"
+    },
+    "3025053": {
+      "file": "POL gmina Zaniemyśl COA.jpg",
+      "sha256": "7750b720ce55674ed6291e99e6c27e2efb8a6a584e78efaff7a950587896f01a"
+    },
+    "3026033": {
+      "file": "POL Książ Wielkopolski COA.svg",
+      "sha256": "39891b40945d9e0ba8f9548e6fc301cdb3018ae2fd3d57bf3f0cfefad8452b04"
     },
     "3026043": {
       "file": "POL Śrem COA.svg",
       "sha256": "6aa4935398c2deea384e45658e28eade4f4a08f5a425a1cf5c3573bd24430b7c"
     },
+    "3027011": {
+      "file": "POL Turek COA.svg",
+      "sha256": "36751a8a75445c36fbe7b34a8ef2766486f48c4c855c8a12af58f4a391c5764f"
+    },
+    "3027073": {
+      "file": "POL Tuliszków COA.svg",
+      "sha256": "8c81d3ec9ccf4c2c21c79b18335806e62c48c9455588b3da03b2eb850ec9d005"
+    },
     "3028011": {
       "file": "POL Wągrowiec COA 1.svg",
       "sha256": "3c0a196dc275a8517e493058a1351873be03ba5a3f991f0e0db3904fd7f351d7"
+    },
+    "3028033": {
+      "file": "POL Gołańcz COA.svg",
+      "sha256": "f22995428747a8bf84738019c45b68c521caa2a9fb26f09df46a9469d0289bc9"
     },
     "3029033": {
       "file": "POL Wolsztyn COA.svg",
       "sha256": "9bf1c3b297894dd2236a945cfec39720400600a2e45c8b2d59791c034ae13118"
     },
+    "3030023": {
+      "file": "POL Miłosław COA.svg",
+      "sha256": "aec6dabcecee486f2eff7d8cd00f8d1ebeb7ed85e2585dcaf91dbcc9dd70b98f"
+    },
+    "3030033": {
+      "file": "POL Nekla COA.svg",
+      "sha256": "a0bb2ca046d6ef09407304513e962d60cb910a78a4b4b83278a331bca05f9bbe"
+    },
+    "3031011": {
+      "file": "POL Złotów COA.svg",
+      "sha256": "0e90c91dd24a873780791ec75942928ebd5a52f6269a91a7dd4a04ee9e976e03"
+    },
+    "3031023": {
+      "file": "POL Jastrowie COA.svg",
+      "sha256": "fee28a1b023c8e53c41bf1c8933d38ca66e576bccbd30163c9cedc03f1864bf5"
+    },
+    "3031033": {
+      "file": "POL Krajenka COA.svg",
+      "sha256": "1f2a64bc5b3fb17c5f2696401350251308288c03a18a825c08acf017475e094f"
+    },
     "3061011": {
       "file": "POL Kalisz COA.svg",
       "sha256": "d4e13ac25b2eedb0fba5f111552424ab045144bd3debffa4abdf20fa6451d523"
+    },
+    "3062011": {
+      "file": "POL Konin COA.svg",
+      "sha256": "91d09456e6d2a4ba4b0232dacb422c45e2da846799b35f5c356a3380a8c00088"
     },
     "3063011": {
       "file": "POL Leszno COA.svg",
       "sha256": "89adb4c508b35bc44957e0d6e35f117d932c69be9fc0b7f9d095e870359ccc5a"
     },
+    "3201033": {
+      "file": "POL Karlino COA.svg",
+      "sha256": "f41905f97535228a0dffbb97f83d3c8e630e3fc8df42552d043fd56191cca80f"
+    },
+    "3202053": {
+      "file": "POL Pełczyce COA.svg",
+      "sha256": "d91171c6a98e6a7287da7e7beb52d5a692569682d643e22f059f036ecc85801f"
+    },
+    "3203013": {
+      "file": "POL Czaplinek COA 1.svg",
+      "sha256": "52d36153ab424c7945da73c43fe2d37d1b1b539f63fa4962a46c0aa1eb923feb"
+    },
+    "3203063": {
+      "file": "POL Złocieniec COA.svg",
+      "sha256": "4491927bc9bba83486aae936d0ce1634d5b002bb2aec354e8f63f50e1db99598"
+    },
+    "3204033": {
+      "file": "POL Maszewo COA.svg",
+      "sha256": "332311bd2b05c520cffde0475607e845afdaa1af866e6dd144fdd17847ec0b58"
+    },
+    "3204043": {
+      "file": "POL Nowogard COA.svg",
+      "sha256": "68fe5a1c38b0f6388eb18d07f8dec89aa111075da4faa4d4a1ac7fd4d7db048d"
+    },
+    "3205023": {
+      "file": "POL Gryfice COA.svg",
+      "sha256": "e8f03a364fa1591abe97d9f644c1c46ae19ae56a3208b9eb324045fce54218bd"
+    },
+    "3206033": {
+      "file": "POL Chojna COA.svg",
+      "sha256": "61e9626fc9a8307cb51dffa5addad2ca8d497e73ca1ffbef5e3d59e799c0b731"
+    },
+    "3207033": {
+      "file": "POL Kamień Pomorski COA.svg",
+      "sha256": "9bee89b7df2b32eba9427e94e37a0ed33fc5c0f5e54476a0f70421c2ba9b9be6"
+    },
+    "3207063": {
+      "file": "POL Wolin COA.svg",
+      "sha256": "518b8ead56b0a968d92890ebdaeb5f4e64a110ed09cc8bd3bb57e3d6cd4cbfdf"
+    },
     "3208011": {
       "file": "POL Kołobrzeg COA.svg",
       "sha256": "6bfcdda7d54e4ea7545df288c8b19fdcf087aceb2be9030cb6fdf709f05b54dc"
     },
+    "3208042": {
+      "file": "POL_gmina_Kołobrzeg_COA.svg",
+      "sha256": "ea7f1e3e14e05983c05cc77d9bb2145fb7d5d9b3bbf56feeceac427572e93dc9"
+    },
+    "3209012": {
+      "file": "POL_gmina_Będzino_COA.svg",
+      "sha256": "04df1af2daddcaec5056ecb50b604238ecc4cf7211923b848fd127be5c46d2e9"
+    },
+    "3209033": {
+      "file": "POL Bobolice COA.svg",
+      "sha256": "f472783dcec5da9cef3bd53bab29bf16173b69a1de4b4bedc638e0c3b3139f74"
+    },
+    "3210033": {
+      "file": "POL Dębno COA 1.svg",
+      "sha256": "43cb3185935277ad0dcddbe5125e80b00a34466a3238bc2c94b80c44d00753c3"
+    },
+    "3212053": {
+      "file": "POL Pyrzyce COA 1.svg",
+      "sha256": "badd3595dc6b8f53f36801eae0c77237293633c72fe1d280c9e234695cc0a6e0"
+    },
     "3214011": {
       "file": "POL Stargard COA.svg",
       "sha256": "f8688c5d940a079ca96d73dbbae078002eb88f73e35f663b85b36f45fe4c152d"
+    },
+    "3214062": {
+      "file": "POL_gmina_Kobylanka_COA.svg",
+      "sha256": "15cd6f6129ea2cfd885d9ec22968992fa04b3bebe037f1b6426e6065fab19125"
+    },
+    "3214102": {
+      "file": "POL_gmina_Stargard_COA.svg",
+      "sha256": "1b9994bfa01ff8fdec2b29b9550c42f3cbf98307b77f5aed1c0ae7553e4ac329"
+    },
+    "3216033": {
+      "file": "POL Połczyn-Zdrój COA.svg",
+      "sha256": "7ed7ffca0647e2c1902d3a6c94c76096effd27a14cf1919a68292c92145659ac"
+    },
+    "3217052": {
+      "file": "POL_gmina_Wałcz_COA.svg",
+      "sha256": "7d59e37399008b49a000423781dc964dff1606c4c46af440ef8b43a4faf8b25b"
+    },
+    "3218023": {
+      "file": "POL Łobez COA.svg",
+      "sha256": "44e169850ca2d449b2a3d3772313d3d3b112cd7ca0715dc084605df562fad652"
+    },
+    "3218043": {
+      "file": "POL Resko COA 1.svg",
+      "sha256": "4e1ae30be6b963a83c4081c352bbbc29ee6faa1d9364ac0b3eab2c842c3288dc"
     },
     "3261011": {
       "file": "POL Koszalin COA.svg",

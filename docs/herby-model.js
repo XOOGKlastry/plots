@@ -10,12 +10,12 @@
   const NOTHING=["==",["get","k"],"-"];
   // The grouping and emoji are UI cues; the data index and real preview determine membership.
   const GROUPS=[
-    {id:"animals",label:"Zwierzęta",icon:"🐾",keys:["orly","gryfy","lwy","jelenie","konie","niedzwiedzie","kozy","barany","ryby","smoki","byki","zubry","zbiki","koguty","pelikany","labedzie","mewy","kruki"]},
-    {id:"symbols",label:"Symbole",icon:"👑",keys:["korony","krzyze","miecze","klucze","rogi"]},
+    {id:"animals",label:"Zwierzęta",icon:"🐾",keys:["orly","gryfy","lwy","jelenie","konie","niedzwiedzie","kozy","barany","ryby","smoki","byki","zubry","zbiki","koguty","pelikany","labedzie","mewy","kruki","dziki","bobry","jednorozce","wrony"]},
+    {id:"symbols",label:"Symbole",icon:"👑",keys:["korony","krzyze","miecze","klucze","rogi","anioly","podkowy"]},
     {id:"nature",label:"Przyroda",icon:"🌿",keys:["drzewa","kwiaty","klosy","gwiazdy","ksiezyc","slonce"]},
-    {id:"objects",label:"Budowle i praca",icon:"🏰",keys:["wieze","mloty","statki"]}
+    {id:"objects",label:"Budowle i praca",icon:"🏰",keys:["wieze","mloty","statki","topory","kola"]}
   ];
-  const EMOJI={orly:"🦅",gryfy:"🛡️",lwy:"🦁",jelenie:"🦌",konie:"🐎",niedzwiedzie:"🐻",kozy:"🐐",barany:"🐏",ryby:"🐟",smoki:"🐉",byki:"🐂",zubry:"🦬",zbiki:"🐈",koguty:"🐓",pelikany:"🐦",labedzie:"🦢",mewy:"🐦",kruki:"🐦‍⬛",korony:"👑",krzyze:"✝️",miecze:"⚔️",klucze:"🗝️",rogi:"📯",drzewa:"🌳",kwiaty:"🌸",klosy:"🌾",gwiazdy:"⭐",ksiezyc:"🌙",slonce:"☀️",wieze:"🏰",mloty:"⚒️",statki:"⛵"};
+  const EMOJI={orly:"🦅",gryfy:"🛡️",lwy:"🦁",jelenie:"🦌",konie:"🐎",niedzwiedzie:"🐻",kozy:"🐐",barany:"🐏",ryby:"🐟",smoki:"🐉",byki:"🐂",zubry:"🦬",zbiki:"🐈",koguty:"🐓",pelikany:"🐦",labedzie:"🦢",mewy:"🐦",kruki:"🐦‍⬛",dziki:"🐗",bobry:"🦫",jednorozce:"🦄",wrony:"🐦‍⬛",anioly:"👼",podkowy:"🧲",topory:"🪓",kola:"🛞",korony:"👑",krzyze:"✝️",miecze:"⚔️",klucze:"🗝️",rogi:"📯",drzewa:"🌳",kwiaty:"🌸",klosy:"🌾",gwiazdy:"⭐",ksiezyc:"🌙",slonce:"☀️",wieze:"🏰",mloty:"⚒️",statki:"⛵"};
   const animalKeys=new Set(GROUPS[0].keys);
   const emoji=k=>EMOJI[k]||"🛡️";
   function preview(doc,k,m){
@@ -38,10 +38,11 @@
       else unknown.push(id);
     }
     const labels=new Map(Object.entries(doc.motifs));
+    const unrecognized=unknown.filter(k=>entries.get(k).status!=="no-image");
     const animals=keys.filter(k=>entries.get(k).motifs.some(t=>animalKeys.has(t)));
-    return {checked:doc.checked,metadataChecked:doc.metadataChecked||doc.checked,method:doc.method,entries,labels,byMotif,known,unknown,missing,animals,total:keys.length,
+    return {checked:doc.checked,metadataChecked:doc.metadataChecked||doc.checked,method:doc.method,entries,labels,byMotif,known,unknown,unrecognized,missing,animals,total:keys.length,
       counts:{official:keys.filter(id=>entries.get(id).status==="official").length,metadata:keys.filter(id=>entries.get(id).status==="tagged").length,visual:keys.filter(id=>entries.get(id).status==="visual").length,visualReviewed:keys.filter(id=>entries.get(id).visualReviewed).length,available:keys.length-missing.length},
-      match(v){return v==="unknown"?unknown.slice():v==="known"?known.slice():v==="animals"?animals.slice():v?byMotif.get(v)?.slice()||[]:keys.slice();},
+      match(v){return v==="unknown"?unknown.slice():v==="unrecognized"?unrecognized.slice():v==="missing"?missing.slice():v==="known"?known.slice():v==="animals"?animals.slice():v?byMotif.get(v)?.slice()||[]:keys.slice();},
       filters(v){
         if(!v)return {fade:NOTHING,unknown:NOTHING};
         const selected=new Set(this.match(v));

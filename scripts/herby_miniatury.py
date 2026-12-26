@@ -16,6 +16,8 @@ SAMPLES = {
     "miecze":"2479011","klucze":"1402011","rogi":"2477011","wieze":"2209011",
     "mloty":"2469011","statki":"1061011","drzewa":"0265011","kwiaty":"1607053",
     "klosy":"2412013","gwiazdy":"1263011","ksiezyc":"1864011","slonce":"2601013",
+    "dziki":"0610033","bobry":"1434113","jednorozce":"2803043","wrony":"3024083",
+    "anioly":"1206123","podkowy":"2002063","topory":"2801011","kola":"3009011",
 }
 def main() -> None:
     manifest = json.loads((DATA/"municipality-crests.json").read_text(encoding="utf-8"))["entries"]

@@ -57,6 +57,14 @@ MOTIFS = {
     "labedzie": ("Łabędzie", r"swans?|łabęd(?:ź|zia|zie|ziem|zi|ziami)"),
     "mewy": ("Mewy", r"seagulls?|gulls?|mew(?:a|y|ę|ą|ie|ami)?"),
     "kruki": ("Kruki", r"ravens?|kruk(?:a|i|iem|ów|ami)?"),
+    "dziki": ("Dziki", r"wild boars?|boars?|dzik(?:a|i|iem|ów|ami)?"),
+    "bobry": ("Bobry", r"beavers?|bóbr|bobr(?:a|y|em|ów|ami)"),
+    "jednorozce": ("Jednorożce", r"unicorns?|jednoroż(?:ec|ca|ce|cem|ców|cami)"),
+    "wrony": ("Wrony", r"crows?|wron(?:a|y|ę|ą|ie|ami)"),
+    "anioly": ("Anioły", r"angels?|anioł(?:a|y|em|ów|ami)?"),
+    "podkowy": ("Podkowy", r"horseshoes?|podkow(?:a|y|ę|ą|ie|ami)"),
+    "topory": ("Topory", r"axes|battle axes?|axe|top(?:ór|or(?:a|y|em|ów|ami))"),
+    "kola": ("Koła", r"wheels?|koł(?:o|a|em|ami)"),
 
 
 }

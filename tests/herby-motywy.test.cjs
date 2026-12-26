@@ -54,9 +54,9 @@ test("Filters keep the authentic geometry and separately mask unknown and other 
 });
 test("Mosaic entry point uses real lazy data and the existing PRG overlay; filters and fallback are accessible",()=>{
   const h=read("herby-mapa.js"), sw=read("sw.js"), index=read("index.html");
-  assert.match(index,/herby-model\.js\?v=2.*herby-mapa\.js\?v=4/);
-  assert.match(sw,/herby-model\.js\?v=2.*herby-mapa\.js\?v=4/);
-  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=2"\)/);
+  assert.match(index,/herby-model\.js\?v=3.*herby-mapa\.js\?v=5/);
+  assert.match(sw,/herby-model\.js\?v=3.*herby-mapa\.js\?v=5/);
+  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=3"\)/);
   assert.match(h,/MunicipalityContext\.ready\(\)/);
   assert.match(h,/data-tryb="barwy"/);assert.match(h,/data-tryb="motywy"/);
   assert.match(h,/M\.filters\(motyw\)/);assert.match(h,/M\.match\(motyw\)/);
@@ -80,7 +80,7 @@ test("Illustrated categories: actual crest bytes, every published sample is corr
   assert.equal(model.preview({version:1,entries:{orly:{...mini.entries.orly,src:"javascript:alert(1)"}}},"orly",m),null);
   const groups=model.GROUPS.flatMap(g=>g.keys);
   assert.equal(groups.length,new Set(groups).size);assert.deepEqual(new Set(groups),new Set(m.labels.keys()));
-  const h=read("herby-mapa.js");assert.match(h,/data\/herby\/miniatury\.json\?v=1/);
+  const h=read("herby-mapa.js");assert.match(h,/data\/herby\/miniatury\.json\?v=2/);
   assert.match(h,/loading="lazy" decoding="async"/);assert.match(h,/aria-pressed="\$\{motyw===key\}"/);
   assert.match(h,/Wyczyść wybór/);assert.match(h,/Wszystkie zwierzęta i stworzenia/);
 });
@@ -94,4 +94,14 @@ test("Animal filter is the deduplicated union of documented animal motifs, not u
   }
   const f=m.filters("animals");
   for(const k of ids){assert.equal(evalExp(f.fade,k),m.known.includes(k)&&!m.animals.includes(k));assert.equal(evalExp(f.unknown,k),m.unknown.includes(k));}
+});
+
+test("Separate visible unrecognized and missing-image options partition unknowns",()=>{
+  const available=new Set(m.match("unrecognized")), missing=new Set(m.match("missing"));
+  assert.equal(available.size+missing.size,m.unknown.length);
+  assert.equal(missing.size,m.missing.length);
+  for(const k of available){assert(!missing.has(k));assert(m.unknown.includes(k));assert(manifest[k]);}
+  for(const k of missing){assert(!manifest[k]);assert(m.unknown.includes(k));}
+  for(const v of ["unrecognized","missing"]){const sel=new Set(m.match(v)),f=m.filters(v);for(const k of ids)assert.equal(evalExp(f.fade,k)||evalExp(f.unknown,k),!sel.has(k),k);}
+  const h=read("herby-mapa.js");assert.match(h,/data-m="unrecognized"[^>]*>❔ Nierozpoznane/);assert.match(h,/data-m="missing"[^>]*>◇ Brak wizerunku/);
 });

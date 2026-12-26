@@ -23,6 +23,7 @@ body.herby-on :is(#panel,.side-mods,#layerPanel,#layersFab,.fabs,#collapse,#sear
 .hm-b button[aria-pressed=true]{border-color:#306078;background:#E3EDF1;color:#254B5D}
 .hm-m{margin-top:12px}.hm-m label{display:block;color:#55616a;font-size:12px;font-weight:700;margin-bottom:4px}
 .hm-m select{width:100%;min-height:45px;padding:8px 11px;border:1px solid #c7d4da;background:#fff;border-radius:12px;font:inherit;font-weight:650;font-size:15px;color:#264657}
+.hm-status-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px 0 0}.hm-status-filters button{min-height:44px;background:#f0f3f5;border:1px solid #ccd7dc;border-radius:11px;padding:5px 8px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.15;font-size:12px;font-weight:700;color:#254b5d}.hm-status-filters button small{margin:2px 0 0;font-size:11px;color:#51636d}.hm-status-filters button[aria-pressed=true]{background:#e1eff0;border-color:#306078;box-shadow:inset 0 0 0 1px #306078}.hm-status-filters button[hidden]{display:none}.hm-status-filters button:focus-visible{outline:2px solid #265d72;outline-offset:1px}.hm-method{margin-top:5px;font-size:11px;color:#52636d}.hm-method summary{cursor:pointer;color:#28576c}.hm-method small{margin-top:4px}
 .hm-groups{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
 .hm-groups button{min-height:36px;border:1px solid #d4dfdf;border-radius:999px;background:#f7faf9;padding:5px 10px;font-size:12px;font-weight:700;white-space:nowrap;line-height:1.15}
 .hm-groups button[aria-pressed=true]{background:#e2eef0;border-color:#306078;color:#254b5d}
@@ -89,13 +90,13 @@ html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@
   }
   function loadThumbnails() {
     if(MT)return Promise.resolve(MT);
-    if(!MTP)MTP=fetch("data/herby/miniatury.json?v=1").then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
+    if(!MTP)MTP=fetch("data/herby/miniatury.json?v=2").then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
       .then(v=>{MT=v;return MT;}).catch(()=>{MTP=null;return null;});
     return MTP;
   }
   function loadMotifs() {
     if(M)return Promise.resolve(M);
-    if(!MP)MP=fetch("data/herby/motywy.json?v=2").then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
+    if(!MP)MP=fetch("data/herby/motywy.json?v=3").then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
       .then(d=>M=window.HerbyModel.index(d,[...KLUCZE.keys()])).catch(e=>{MP=null;throw e;});
     return MP;
   }
@@ -148,14 +149,14 @@ html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@
   }
   function wybierz(b) { barwa = b; box.querySelectorAll(".hm-b button").forEach(x => x.setAttribute("aria-pressed", x.dataset.b === b)); warstwy(); }
   function ustawTryb(v) {
-    tryb=v; box.querySelectorAll(".hm-tabs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.tryb===v));
+    tryb=v; if(v!=="motywy")$(".hm-los span").textContent="Wylosuj herb"; box.querySelectorAll(".hm-tabs button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.tryb===v));
     $(".hm-barwy").hidden=v!=="barwy"; $(".hm-m").hidden=v!=="motywy";
     if(v==="motywy"){ if(M){aktualizujMotywy();loadThumbnails().then(()=>{if(on&&tryb==="motywy")pokazGalerie();});} else motywyDane(); }
     warstwy();wys();
   }
   function wybierzMotyw(v) {
     if(!M)return;
-    motyw=M.labels.has(v)||v==="known"||v==="unknown"||v==="animals"?v:"";
+    motyw=M.labels.has(v)||["known","unknown","unrecognized","missing","animals"].includes(v)?v:"";
     if(motyw==="animals")galeria="animals";
     else if(M.labels.has(motyw)&&galeria!=="all"){const group=window.HerbyModel.GROUPS.find(g=>g.keys.includes(motyw));if(group)galeria=group.id;}
     aktualizujMotywy();warstwy();wys();
@@ -177,11 +178,13 @@ html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@
   function aktualizujMotywy() {
     if(!M)return;
     const select=$(".hm-select"), num=n=>n.toLocaleString("pl-PL"), n=M.match(motyw).length;
-    const opts=[["","Wszystkie",M.total],["animals","🐾 Wszystkie zwierzęta i stworzenia",M.animals.length],...Array.from(M.labels,([k,v])=>[k,window.HerbyModel.emoji(k)+" "+v,M.byMotif.get(k).length]),["known","Z oznaczonym motywem",M.known.length],["unknown","Bez oznaczonego motywu",M.unknown.length]];
+    const opts=[["","Wszystkie",M.total],["unrecognized","❔ Nierozpoznane (z herbem)",M.unrecognized.length],["missing","Brak wizerunku",M.missing.length],["animals","🐾 Wszystkie zwierzęta i stworzenia",M.animals.length],...Array.from(M.labels,([k,v])=>[k,window.HerbyModel.emoji(k)+" "+v,M.byMotif.get(k).length]),["known","Z oznaczonym motywem",M.known.length]];
     select.innerHTML=opts.map(([k,v,c])=>`<option value="${esc(k)}">${esc(v)} · ${num(c)}</option>`).join("");select.value=motyw;select.disabled=false;
+    for(const b of box.querySelectorAll(".hm-status-filters button")){b.hidden=false;b.setAttribute("aria-pressed",String(motyw===b.dataset.m));b.querySelector("small").textContent=num(M.match(b.dataset.m).length)+" gmin";}
     pokazGalerie();
-    $(".hm-meta").innerHTML=`<strong>${num(n)} / ${num(M.total)} gmin</strong>${motyw?" w tym widoku":""}. Oznaczone: ${num(M.known.length)} (${num(M.counts.official)} opisów urzędowych, ${num(M.counts.visual)} z oględzin, ${num(M.counts.metadata)} z metadanych). Brak oznaczenia: ${num(M.unknown.length)}, w tym ${num(M.missing.length)} bez herbu. Obejrzano ${num(M.counts.visualReviewed)} obrazów. Indeks: ${esc(M.checked)}; Commons: ${esc(M.metadataChecked)}.`;
+    $(".hm-meta").innerHTML=`<strong>${num(n)} / ${num(M.total)} gmin</strong>${motyw?" w tym widoku":""}. Rozpoznane: <strong>${num(M.known.length)}</strong> · obejrzane obrazy: ${num(M.counts.visualReviewed)}. <details class="hm-method"><summary>Jak rozpoznajemy herby?</summary><small>Oznaczenia: ${num(M.counts.official)} urzędowe, ${num(M.counts.visual)} wizualne, ${num(M.counts.metadata)} z metadanych. Bez oznaczenia: ${num(M.unknown.length)}. Indeks: ${esc(M.checked)}; Commons: ${esc(M.metadataChecked)}. Brak wskazania ≠ brak motywu. Jeden herb może mieć kilka motywów.</small></details>`;
     $(".hm-mlegend").hidden=!motyw;
+    $(".hm-los span").textContent=motyw==="missing"?"Wylosuj gminę":"Wylosuj herb";
     const detail=$(".hm-list");detail.hidden=!motyw;detail.open=false;$(".hm-listitems").replaceChildren();
     $(".hm-list summary").textContent="Gminy w widoku ("+num(n)+")";
   }
@@ -199,7 +202,7 @@ html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@
   function losuj() {
     if (!KLUCZE) return;
     if(tryb==="motywy"&&!M){app.toast("Poczekaj na wczytanie motywów");return;}
-    const L=tryb==="motywy"&&M?M.match(motyw).filter(k=>k!==kto&&KLUCZE.get(k)!=="brak"):
+    const L=tryb==="motywy"&&M?M.match(motyw).filter(k=>k!==kto&&(motyw==="missing"||KLUCZE.get(k)!=="brak")):
       [...KLUCZE].filter(([k,b])=>k!==kto&&b!=="brak"&&(!barwa?b!=="inne":b===barwa)).map(x=>x[0]);
     if(!L.length){app.toast("Nie ma innych herbów w tym widoku");return;}zbliz(L[Math.floor(Math.random()*L.length)]);
   }
@@ -217,15 +220,16 @@ html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@
       <div class="hm-tabs" role="group" aria-label="Sposób filtrowania herbów"><button type="button" data-tryb="barwy" aria-pressed="true">Barwy</button><button type="button" data-tryb="motywy" aria-pressed="false">Motywy</button></div>
       <div class="hm-mode hm-barwy"><div class="hm-b" role="group" aria-label="Główna barwa herbu">${BARWY.map(([b, n, c]) => `<button type="button" data-b="${b}" aria-pressed="${!b}" style="--b:${c}"><i></i>${n}</button>`).join("")}</div></div>
       <div class="hm-mode hm-m" hidden><label for="hm-select">Motyw heraldyczny</label><select class="hm-select" id="hm-select" disabled><option>Wczytuję…</option></select>
+        <div class="hm-status-filters" role="group" aria-label="Stan rozpoznania"><button type="button" data-m="unrecognized" aria-pressed="false" hidden>❔ Nierozpoznane<small></small></button><button type="button" data-m="missing" aria-pressed="false" hidden>◇ Brak wizerunku<small></small></button></div>
         <div class="hm-groups" role="group" aria-label="Grupy motywów">${[...window.HerbyModel.GROUPS,{id:"all",label:"Wszystkie",icon:"🛡️"}].map(g=>`<button type="button" data-group="${g.id}" aria-pressed="${g.id==="animals"}"><span aria-hidden="true">${g.icon}</span> ${g.label}</button>`).join("")}</div>
         <div class="hm-choice"><span>Zwierzęta</span><button type="button" data-m="" hidden>Wyczyść wybór</button></div>
         <div class="hm-quick" role="group" aria-label="Ilustrowane motywy heraldyczne"></div>
         <div class="hm-meta" aria-live="polite"></div><button type="button" class="hm-retry" hidden>Spróbuj ponownie</button>
-        <div class="hm-mlegend" hidden><span><i style="--lg:conic-gradient(#d3343f,#e9b92f,#2f9258,#2f74bd,#d3343f)"></i>Wybrana grupa (pełny kolor)</span><span><i style="--lg:#fbfaf5"></i>Pozostałe oznaczone</span><span><i style="--lg:#bdcbd3"></i>Brak oznaczenia / brak herbu</span></div>
-        <details class="hm-list" hidden><summary>Gminy w widoku</summary><div class="hm-listitems"></div></details><small>To indeks dodatnich wskazań z opisów urzędowych, oględzin wybranych obrazów i metadanych dokładnych plików Commons, nie ręczny przegląd wszystkich obrazów. Jeden herb może mieć kilka motywów. Brak wskazania ≠ brak motywu.</small>
+        <div class="hm-mlegend" hidden><span><i style="--lg:conic-gradient(#d3343f,#e9b92f,#2f9258,#2f74bd,#d3343f)"></i>Wybrana grupa (pełny kolor)</span><span><i style="--lg:#fbfaf5"></i>Pozostałe oznaczone</span><span><i style="--lg:#bdcbd3"></i>Inne nierozpoznane / bez obrazu</span></div>
+        <details class="hm-list" hidden><summary>Gminy w widoku</summary><div class="hm-listitems"></div></details>
       </div>
       <div class="hm-k" hidden aria-live="polite"></div>
-      <div class="hm-a"><button type="button" class="hm-los">${ic("sparkle")}Wylosuj herb</button><button type="button" class="hm-sh">${ic("share-network")}Udostępnij</button></div>
+      <div class="hm-a"><button type="button" class="hm-los">${ic("sparkle")}<span>Wylosuj herb</span></button><button type="button" class="hm-sh">${ic("share-network")}Udostępnij</button></div>
       <small>Herby: Wikimedia Commons, część ze stron gmin. Źródło otworzysz, dotykając herbu w karcie. Pola w romby to gminy, których herbu nie mamy.</small>`;
     document.body.append(box); okno = window.Okienko?.dodaj(box, $(".hm-x"), { karta: ".hm-k", po: v => { if (v) karta(null); wys(); } });
     $(".hm-select").addEventListener("change",e=>wybierzMotyw(e.target.value));

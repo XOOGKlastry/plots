@@ -3,15 +3,15 @@
 Widok istniejącego witraża PRG: [Herby gmin](https://xoogklastry.github.io/plots/?herby=1),
 zakładka **Motywy**. Barwy pozostają oddzielnym sposobem filtrowania.
 Polska jest wyświetlana na dotychczasowych granicach gmin i kaflach herbów;
-tematy nie zmieniają geometrii ani obrazów. Galeria 32 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą bez zmian z istniejących pakietów WebP, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
+tematy nie zmieniają geometrii ani obrazów. Galeria 40 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą bez zmian z istniejących pakietów WebP, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
 
 **Stan 26.12.2026:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych
 tytułów plików sprawdzonych w otwartym API Wikimedia Commons oraz 606
-kategorii lokalnych. 14 opisów urzędowych, 150 oględzin dokładnych plików
-wizerunków (118 z dodatnim oznaczeniem), 639 innych gmin oznaczonych z
-metadanych. Łącznie 771 gmin ma co najmniej jedno wskazanie; 1708 nie ma
+kategorii lokalnych. 14 opisów urzędowych, 570 oględzin dokładnych plików
+wizerunków (447 z dodatnim oznaczeniem), 639 innych gmin oznaczonych z
+metadanych. Łącznie 1100 gmin ma co najmniej jedno wskazanie; 1379 nie ma
 wskazania (w tym 90 bez wizerunku, 41 lokalnych lub niezweryfikowanych
-znaków, 12 bez dostępnych metadanych). Liczby motywów nakładają się.
+znaków, 12 bez dostępnych metadanych). Liczby motywów nakładają się. Dwa jawne filtry rozróżniają 1289 gmin z przypisanym, lecz dotąd nierozpoznanym wizerunkiem oraz 90 bez przypisanego wizerunku. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
 
 To **nie jest pełny spis wszystkich godeł ani ręczna klasyfikacja
 wszystkich obrazów**. Brak wskazania nie oznacza braku symbolu.
