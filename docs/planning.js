@@ -63,7 +63,7 @@
     for(const t of String(sym||"").toUpperCase().match(/[A-ZŁ]+/g)||[]){const u=USE[t]||(t.length===3?USE[t.slice(0,2)]:null);if(u&&!out.includes(u))out.push(u);}
     return out;
   }
-  const SKIP=/^(fid|gid|id|objectid|ogcfid|uuid|gmlid|shape|geom|geometry|thegeom|lokalnyid|wersjaid|przestrzennazw|organizationid|identyfikator|nrporzadk|gdbid|idpg|aktualny)/;
+  const SKIP=/^(fid|gid|id|objectid|ogcfid|uuid|gmlid|shape|geom|geometry|thegeom|lokalnyid|wersjaid|przestrzennazw|organizationid|identyfikator|nrporzadk|gdb|idpg|aktualny|powm$|globalid|stlength|starea)/;
   function readRecords(doc){
     const recs=[];
     for(const table of doc.querySelectorAll("table")){
@@ -77,8 +77,8 @@
   }
   const pick=(rec,test,ok=()=>true)=>{for(const [k,v] of rec){if(test(nk(k))&&ok(v))return v;}return "";};
   function summarize(rec){
-    const symbol=pick(rec,n=>/^(symbol|symb|oznaczenie|symbolwplanie|symbolterenu|oznaczenieterenu|przeznaczeniesymbol|funkcjasymbol|ozn)$/.test(n),v=>v.length<=14);
-    let opis=pick(rec,n=>/^(przeznaczenie|opisoznac|opisprzeznaczenia|przeznaczeniepodstawowe|przeznaczenieterenu|funkcjapodstawowaopis|opissymbolu|nazwastrefy|profilpodstawowy)$/.test(n),v=>v.length>3);
+    const symbol=pick(rec,n=>/^(symbol|symb|oznaczenie|symbolwplanie|symbolterenu|oznaczenieterenu|przeznaczeniesymbol|funkcjasymbol|ozn|sygnplan)$/.test(n),v=>v.length<=14);
+    let opis=pick(rec,n=>/^(przeznaczenie|opisoznac|opisprzeznaczenia|przeznaczeniepodstawowe|przeznaczenieterenu|funkcjapodstawowaopis|opissymbolu|nazwastrefy|profilpodstawowy|ternazwa|przeplan)$/.test(n),v=>v.length>3);
     if(!opis)opis=pick(rec,n=>n.includes("przeznacz")&&!n.includes("symbol"),v=>v.length>3);
     const used=decodeSymbol(symbol||pick(rec,n=>/^(funkcjapodstawowa|rodzajoznaczenia)$/.test(n),v=>v.length<=14));
     const nazwa=pick(rec,n=>/^(nazwaplanu|nazwampzp|tytul|nazwa|name|nazwaskrocona)$/.test(n),v=>v.length>3);

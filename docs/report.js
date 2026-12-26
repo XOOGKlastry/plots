@@ -137,7 +137,7 @@
   window.GminaReport = { open: () => przez("raport-gminy", open) };
 
   /* Parcel / address report: the place card as it is on screen (every section opened), a snapshot of the map and the sources. */
-  const PLACE_STRIP = ".place-distance-action,.copy,.navbtns,.nav-actions,.google-action,.terr-obw-slot:empty,.key-strip,.ios-chev,.lst,[data-near-more]";
+  const PLACE_STRIP = ".place-distance-action,.copy,.nav-apps,.navbtns,.nav-actions,.google-action,.terr-obw-slot:empty,.key-strip,.ios-chev,.lst,[data-near-more]";
   /* Landscape crop of the map around the place (on a phone the sheet covers the lower half of the canvas). */
   function snapshot(pl) {
     return new Promise(res => {
@@ -177,8 +177,8 @@
     out.querySelectorAll(PLACE_STRIP + ",.near-hint").forEach(e => e.remove());
     out.querySelectorAll(".rep-btn").forEach(e => { if (/^(Pokaż|Ukryj)/.test(txt(e))) e.remove(); });
     out.querySelectorAll(".near-row.on").forEach(e => e.classList.remove("on"));
-    const head = out.querySelector(".phead"), name = txt(head?.querySelector("h2")) || "Wskazane miejsce", code = txt(head?.querySelector("code"));
-    head?.remove();
+    const adr = out.querySelector(":scope > .idrow"), head = adr || out.querySelector(".phead"), name = txt(head?.querySelector(adr ? "code" : "h2")) || "Wskazane miejsce", code = adr ? "" : txt(head?.querySelector("code"));
+    head?.remove(); out.querySelector(":scope > .kicker")?.remove();
     const srcEls = [...out.querySelectorAll(".source-note")].filter(e => /^Źródł/.test(txt(e)));
     const notes = [...new Set(srcEls.map(txt))]; srcEls.forEach(e => e.remove());
     const pl = app.currentPlace?.() || {};

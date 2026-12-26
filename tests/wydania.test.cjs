@@ -39,6 +39,7 @@ test('czytnik kafla i geometria punktu: przycięcie, pole i odległość',()=>{
 test('paczka pod własną domenę: nowe adresy, brak serwera działek, duże pliki z magazynu, stare linki przekierowane',()=>{
  const A='https://polskiatlas.pl',c=zamien('config.js',read('config.js'),A);assert.match(c,/WYDANIE: "atlas"/);assert.match(c,/TILES_URL: ""/);assert.doesNotMatch(c,/trycloudflare|wydania z działkami/i);
  vm.runInNewContext(c,{window:{}});assert.match(c,/KAFLE_URL: "https/);
+ const k=zamien('config.js',read('config.js'),A,{},'https://mapy.polskiatlas.pl');assert.match(k,/STARE_URL: "https:\/\/mapy\.polskiatlas\.pl\/stare"/);assert.match(k,/KAFLE_URL: "https:\/\/mapy\.polskiatlas\.pl\/kafle"/);assert.doesNotMatch(k,/https:\/\/pub-[0-9a-f]+\.r2/);
  for(const f of ['index.html','robots.txt','sitemap.xml','report.js','herby-mapa.js','dostepnosc.html','katalog.html','g/2477011.html']){const t=zamien(f,read(f),A);assert.doesNotMatch(t,/github\.io\/plots/,f);assert.match(t,/polskiatlas\.pl/,f);}
  assert.match(zamien('index.html',read('index.html'),A),/rel="canonical" href="https:\/\/polskiatlas\.pl\/"/);assert.equal(JSON.parse(zamien('manifest.webmanifest',read('manifest.webmanifest'),A)).id,'/');
  assert.match(zamien('index.html',read('mapapolski/wstep.js'),A),/xoogklastry\.github\.io\/Miasta-pl/);

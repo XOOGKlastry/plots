@@ -1,4 +1,5 @@
-/* Składa wydanie Polskiego Atlasu pod własną domenę: node scripts/buduj-atlas.cjs [--adres https://polskiatlas.pl] [--do dist/polskiatlas]
+/* Składa wydanie Polskiego Atlasu pod własną domenę: node scripts/buduj-atlas.cjs [--adres https://polskiatlas.pl] [--mapy https://mapy.polskiatlas.pl] [--do dist/polskiatlas]
+   --mapy to własna domena magazynu kafli; bez niej zostaje adres z config.js.
    Bierze docs/, zostawia tylko wydanie „atlas” (bez działek i bez naszego serwera), podmienia adres serwisu w stronach, mapie witryny i linkach.
    Bez żadnych pakietów, żeby ten sam plik działał u nas i w Cloudflare Pages (polecenie: node scripts/buduj-atlas.cjs, folder: dist/polskiatlas).
    Dwa duże pliki PMTiles czytane kawałkami idą z magazynu kafli. Nazwa ma skrót treści, więc po zmianie pliku trzeba go wysłać od nowa:
@@ -12,10 +13,11 @@ const TEKST = /\.(html|js|css|xml|txt|webmanifest|svg)$/;
 const LIMIT_PLIKOW = 20000, LIMIT_MB = 25;
 
 /* podmiana w jednym pliku; duze: { "data/x.pmtiles": pełny adres } */
-function zamien(plik, t, adres, duze = {}) {
+function zamien(plik, t, adres, duze = {}, mapy = "") {
   const bez = adres.replace(/^https?:\/\//, "");
   t = t.split(STARY).join(adres).split("xoogklastry.github.io/plots").join(bez);
   for (const [f, u] of Object.entries(duze)) t = t.split('"' + f).join('"' + u);
+  if (mapy) t = t.replace(/https:\/\/pub-[0-9a-f]+\.r2\.dev/g, mapy);
   if (plik === "manifest.webmanifest") t = t.replace(/"id"\s*:\s*"[^"]*"/, '"id":"/"');
   if (plik === "config.js") t = t.replace(/TILES_URL:\s*"[^"]*"/, 'WYDANIE: "atlas",\n  TILES_URL: ""').replace(/^\s*\/\/ (Serwer wydania|Lokalnie bez tunelu)[^\n]*\n/gm, "");
   return t;
@@ -29,8 +31,8 @@ const skrot = f => crypto.createHash("sha1").update(fs.readFileSync(f)).digest("
 const nazwaDuzego = f => path.basename(f, ".pmtiles") + "-" + skrot(path.join(DOCS, f)) + ".pmtiles";
 const spis = (d, p = "") => fs.readdirSync(path.join(d, p), { withFileTypes: true }).flatMap(e => { const f = p ? p + "/" + e.name : e.name; return e.isDirectory() ? spis(d, f) : [f]; });
 
-async function buduj({ adres, cel }) {
-  const kafle = /KAFLE_URL:\s*"([^"]+)"/.exec(fs.readFileSync(path.join(DOCS, "config.js"), "utf8"))[1], duze = {}, uwagi = [];
+async function buduj({ adres, mapy, cel }) {
+  const kafle = /KAFLE_URL:\s*"([^"]+)"/.exec(zamien("", fs.readFileSync(path.join(DOCS, "config.js"), "utf8"), adres, {}, mapy))[1], duze = {}, uwagi = [];
   for (const f of DUZE) {
     const u = kafle + "/" + nazwaDuzego(f), ok = await fetch(u, { method: "HEAD" }).then(r => r.ok, () => false);
     duze[f] = ok ? u : STARY + "/" + f; if (!ok) uwagi.push(`${f}: brak w magazynie kafli (${path.basename(u)}), mapa weźmie go z GitHuba`);
@@ -41,7 +43,7 @@ async function buduj({ adres, cel }) {
   for (const f of pliki) {
     const z = path.join(DOCS, f), c = path.join(cel, f), s = fs.statSync(z); mb += s.size / 1e6;
     if (s.size > LIMIT_MB * 1048576) throw new Error(`${f} ma ponad ${LIMIT_MB} MB, Cloudflare Pages go nie przyjmie`);
-    if (TEKST.test(f)) { const a = fs.readFileSync(z, "utf8"), b = zamien(f, a, adres, duze); if (a !== b) zm++; fs.writeFileSync(c, b); continue; }
+    if (TEKST.test(f)) { const a = fs.readFileSync(z, "utf8"), b = zamien(f, a, adres, duze, mapy); if (a !== b) zm++; fs.writeFileSync(c, b); continue; }
     const t = fs.existsSync(c) ? fs.statSync(c) : null; if (t && t.size === s.size && t.mtimeMs >= s.mtimeMs) continue; // już skopiowany
     fs.copyFileSync(z, c);
   }
@@ -53,6 +55,6 @@ module.exports = { zamien, DODATKI, DUZE, STARY };
 if (require.main === module) {
   const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i > 0 ? process.argv[i + 1] : d; }, mag = arg("magazyn");
   if (mag) { fs.mkdirSync(mag, { recursive: true }); for (const f of DUZE) { const n = nazwaDuzego(f); fs.copyFileSync(path.join(DOCS, f), path.join(mag, n)); console.log(n); } }
-  else buduj({ adres: arg("adres", "https://polskiatlas.pl").replace(/\/+$/, ""), cel: path.resolve(arg("do", path.join(__dirname, "..", "dist", "polskiatlas"))) })
+  else buduj({ adres: arg("adres", "https://polskiatlas.pl").replace(/\/+$/, ""), mapy: arg("mapy", "").replace(/\/+$/, ""), cel: path.resolve(arg("do", path.join(__dirname, "..", "dist", "polskiatlas"))) })
     .then(r => { console.log(`Gotowe: ${r.pliki} plików, ${r.mb} MB, zmienione adresy w ${r.zmienione} plikach.`); r.uwagi.forEach(u => console.log("Uwaga: " + u)); }, e => { console.error(String(e.message || e)); process.exit(1); });
 }
