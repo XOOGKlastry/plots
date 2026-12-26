@@ -26,5 +26,5 @@ const sceny=[{od:T.swit-.3,do:T.rok,rysuj(c,u,D){const m=D.pw-22+(D.ow+34-D.pw)*
  {od:T.fakt,do:T.koniec+.6,rysuj(c,u,D){const z=u<2.3?0:1,i=z?183:0,sr=dl(D,i,52);maluj(c,D,g=>g.ll&&ROZ(Math.round(dl(D,i,g.ll[1])-sr)));kontur(c,D,"#1c1c1e",1.3);
    c.globalAlpha=out((u-(z?2.3:.2))/.35);zegar(c,z?"21 grudnia":"21 czerwca");punkt(c,JG,"Jastrzębia Góra",gm(D.JG[z]),1);punkt(c,OP,"Opołonek",gm(D.OP[z]),-1);c.globalAlpha=1}}];
 const Z="Obliczenia: Polski Atlas. Granice gmin: GUGiK";
-window.gotowe=film({czas:30.4,koniec:T.koniec,dane,sceny,napisy:[{od:T.swit+.2,do:T.rok-.1,h:"Gdzie najpierw wstaje słońce?",zr:Z},{od:T.rok+.1,do:T.fakt-.1,h:"Jak długi jest dzień?",zr:Z},{od:T.fakt+.1,do:T.fakt+2.25,h:"Latem wygrywa północ",zr:Z},{od:T.fakt+2.35,do:T.koniec+.5,h:"Zimą wygrywa południe",zr:Z}]});
+window.gotowe=film({czas:30.4,koniec:T.koniec,wlacz:{id:"dzien",sciezka:["Warstwy","OZE i klimat","Godziny słońca"],haslo:"Włącz warstwę „Godziny słońca”",palec:.9,y:60},dane,sceny,napisy:[{od:T.swit+.2,do:T.rok-.1,h:"Gdzie najpierw wstaje słońce?",zr:Z},{od:T.rok+.1,do:T.fakt-.1,h:"Jak długi jest dzień?",zr:Z},{od:T.fakt+.1,do:T.fakt+2.25,h:"Latem wygrywa północ",zr:Z},{od:T.fakt+2.35,do:T.koniec+.5,h:"Zimą wygrywa południe",zr:Z}]});
 </script></body></html>

@@ -75,5 +75,5 @@ const napisy=[
  ...WSK.map((w,i)=>({od:T.wsk+i*1.6,do:i===3?T.wykres:T.wsk+(i+1)*1.6,k:"Ponad 400 wskaźników",h:w[1],p:w[2],zr:w[4]})),
  {od:T.wykres,do:T.opow,k:"Wykresy",h:"Kto urośnie, a kto się skurczy?",p:"Prognoza liczby mieszkańców do 2060 r.",zr:"GUS, prognoza ludności na lata 2023–2060"},
  {od:T.opow,do:T.koniec+.5,h:"190 opowieści o Polsce",p:"Krótkie historie, każda na mapie."}];
-window.gotowe=film({czas:46,koniec:T.koniec,dane,sceny,napisy});
+window.gotowe=film({czas:46,koniec:T.koniec,wlacz:{id:"wstep",sciezka:["Mapa","Warstwy"],haslo:"Włącz warstwy i sprawdź swoją gminę",h:"Włącz, co cię ciekawi",y:120},dane,sceny,napisy});
 </script></body></html>

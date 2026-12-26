@@ -87,7 +87,30 @@ canvas.sc{position:absolute;inset:0;width:${F.w}px;height:${F.h}px}
   let maly;
 
   /* ---- film ---- */
-  async function film({ czas, sceny, napisy, koniec, dane }) {
+  /* scena „włącz to w atlasie”: ekrany z wlacz/ (przed dotknięciem i po), wspólna dla wszystkich filmów */
+  const WL = 5.4;
+  const wlaczScena = (od, w) => {
+    const post = F.nazwa === "post", po = F.nazwa === "poziom", W = post ? 420 : 470, H = po ? 500 : post ? 444 : 478, X = F.map[0] + (F.map[2] - W) / 2, Y = po ? 20 : F.map[1] - 4, sk = W / 390, wid = H / sk;
+    return { od, do: od + WL + .6, async start() {
+      const o = async i => { const g = new Image(); g.src = `../wlacz/${w.id}-${i}.webp`; await g.decode(); return g; }, [a, b, m] = await Promise.all([o(1), o(2), fetch("../wlacz/miejsca.json").then(r => r.json())]); return { a, b, m: m[w.id] };
+    }, rysuj(c, u, D, { a, b, m }) {
+      const ekr = (i, y, dx = 0) => { const k = i.naturalWidth / 390; c.drawImage(i, 0, y * k, 390 * k, wid * k, X + dx, Y, W, H); }, y1 = Math.max(0, Math.min(760 - wid, m[1] + m[3] / 2 - wid * .5)), T = 1.75;
+      c.save(); c.shadowColor = "rgba(23,48,59,.22)"; c.shadowBlur = 26; c.shadowOffsetY = 8; c.fillStyle = "#fff"; c.beginPath(); c.roundRect(X, Y, W, H, 20); c.fill(); c.restore();
+      c.save(); c.beginPath(); c.roundRect(X, Y, W, H, 20); c.clip(); ekr(a, y1);
+      const r = [X + m[0] * sk, Y + (m[1] - y1) * sk, m[2] * sk, m[3] * sk], g = out((u - .55) / .4);
+      if (g > 0) { c.globalAlpha = g; c.fillStyle = "rgba(23,48,59,.34)"; c.beginPath(); c.rect(X, Y, W, H); c.roundRect(r[0] - 6, r[1] - 6, r[2] + 12, r[3] + 12, 14); c.fill("evenodd"); c.strokeStyle = "#d8434f"; c.lineWidth = 3.5; c.beginPath(); c.roundRect(r[0] - 6, r[1] - 6, r[2] + 12, r[3] + 12, 14); c.stroke(); c.globalAlpha = 1; }
+      const v = (u - 1.15) / .75, tx = r[0] + r[2] * (w.palec ?? .5), ty = r[1] + r[3] / 2;
+      if (v > 0 && v < 1) { c.globalAlpha = v < .4 ? out(v / .4) : 1 - cl((v - .8) / .2); c.fillStyle = "rgba(216,67,79,.3)"; c.beginPath(); c.arc(tx, ty, 16 + (v > .45 ? (v - .45) * 46 : 0), 0, 7); c.fill(); c.fillStyle = "#d8434f"; c.beginPath(); c.arc(tx, ty, 9.5, 0, 7); c.fill(); c.globalAlpha = 1; }
+      if (u > T) ekr(b, Math.min(760 - wid, w.y ?? 0), (1 - out((u - T) / .45)) * W);
+      c.restore();
+    } };
+  };
+  async function film({ czas, sceny, napisy, koniec, dane, wlacz }) {
+    if (wlacz) { // dotychczasowa treść kończy się w dawnym „koniec”, potem scena z atlasu i dopiero logo
+      const k = koniec, utnij = o => ({ ...o, do: Math.min(o.do, k - .05) });
+      sceny = [...sceny.map(utnij), wlaczScena(k, wlacz)]; koniec += WL; czas += WL; window.ZMIANA = k - .4;
+      napisy = [...napisy.map(utnij), { od: k + .12, do: koniec + .5, h: wlacz.h || "Włącz to w atlasie", p: wlacz.sciezka.join(" › "), zr: "Ekrany z Polskiego Atlasu" }];
+    }
     window.CZAS = czas; window.KONIEC = koniec;
     await Promise.all([wczytajLogo(), ...["750 20px PJ", "500 20px PJ", "20px Gotyk"].map(f => document.fonts.load(f, "aąłöß"))]);
     const D = await dane(), S = [];
@@ -103,7 +126,7 @@ canvas.sc{position:absolute;inset:0;width:${F.w}px;height:${F.h}px}
     maly = el("img", `position:absolute;left:${F.logo[0]}px;top:${F.logo[1]}px;width:${F.logo[2]}px`); maly.src = "/docs/mapapolski/logo.svg"; await maly.decode();
     const L = [logo(0, F.w * .12, F.h * .84, 3.3), logo(koniec, F.map[0] + F.map[2] / 2, F.map[1] + F.map[3] / 2, 0)];
     const ad = el("div", `position:absolute;z-index:2147483001;left:0;right:0;top:${F.h / 2 + (F.nazwa === "pion" ? 56 : 58)}px;text-align:center`);
-    ad.innerHTML = `<div style="font-size:${F.ps * 1.15}px;font-weight:600;color:#254B5D">Cała Polska na jednej mapie</div><div style="display:inline-block;margin-top:18px;background:#306078;color:#fff;font-weight:700;font-size:${F.ps * 1.02}px;padding:.55em .95em;border-radius:.5em">Wejdź na ${ADRES}</div>`;
+    ad.innerHTML = `<div style="font-size:${F.ps * 1.15}px;font-weight:600;color:#254B5D">${wlacz?.haslo || "Cała Polska na jednej mapie"}</div><div style="display:inline-block;margin-top:18px;background:#306078;color:#fff;font-weight:700;font-size:${F.ps * 1.02}px;padding:.55em .95em;border-radius:.5em">Wejdź na ${ADRES}</div>`;
     window.klatka = t => {
       S.forEach(s => {
         const a = Math.min(s.od ? cl((t - s.od) / .3) : 1, 1), wid = t >= s.od && t < s.do + .3 && t < koniec + .6; s.c.style.display = wid ? "" : "none"; if (s.dom) s.dom.style.display = wid ? "" : "none";

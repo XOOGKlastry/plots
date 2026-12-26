@@ -22,5 +22,5 @@ const sceny=[...MIEJ.map((m,i)=>({od:OD+i*KR-(i?0:.3),do:OD+(i+1)*KR,rysuj(c,u,D
    samolot(c,px,py,1.3);c.restore()}}];
 const Z="Zdjęcia lotnicze i model terenu z lidaru: GUGiK";
 const N=[];MIEJ.forEach((m,i)=>{const o=OD+i*KR;N.push({od:o+.12,do:o+T1+T2*.55,h:m[1],p:"Zwykłe zdjęcie z lotu ptaka.",zr:Z},{od:o+T1+T2*.62,do:o+KR-.08,h:m[2],p:m[3],zr:Z})});
-window.gotowe=film({czas:KON+5,koniec:KON,dane,sceny,napisy:[...N,{od:JAK+.12,do:KON+.5,h:"Tak działa lidar",p:"Samolot wysyła impulsy światła. Część przechodzi między liśćmi i mierzy samą ziemię.",zr:"Rysunek poglądowy"}]});
+window.gotowe=film({czas:KON+5,koniec:KON,wlacz:{id:"lidar",sciezka:["Opowieści","Co widzi lidar"],haslo:"Otwórz opowieść „Co widzi lidar”",h:"Zobacz to w atlasie"},dane,sceny,napisy:[...N,{od:JAK+.12,do:KON+.5,h:"Tak działa lidar",p:"Samolot wysyła impulsy światła. Część przechodzi między liśćmi i mierzy samą ziemię.",zr:"Rysunek poglądowy"}]});
 </script></body></html>

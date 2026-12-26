@@ -35,7 +35,7 @@ const Z="Granice: OpenHistoricalMap i Cliopatria (Seshat), przybliżone. Gminy d
 const napisy=[{od:T.hak+.3,do:T.czas,h:"Kto rządził twoją gminą przez tysiąc lat?",p:"2479 gmin, rok po roku.",zr:Z},
  ...ROKI.map((r,i)=>({od:T.czas+r.od+(i?.3:.1),do:T.czas+(ROKI[i+1]?.od??T.lata-T.czas),h:r[1],p:r[2],zr:Z,rok:1})),
  {od:T.lata+.1,do:T.koniec+.5,h:"Ile lat w Polsce?",p:"W przybliżeniu, licząc od 966 r.",zr:Z}];
-window.gotowe=film({czas:38,koniec:T.koniec,dane,sceny,napisy}).then(()=>{
+window.gotowe=film({czas:38,koniec:T.koniec,wlacz:{id:"tysiac-lat",sciezka:["Opowieści","Tysiąc lat granic"],haslo:"Otwórz opowieść „Tysiąc lat granic”",h:"Zobacz to w atlasie"},dane,sceny,napisy}).then(()=>{
  // podpisy lat stoją pod wielkim rokiem i osią
  const s=document.createElement("style"),d=F.nazwa==="poziom"?F.hs*2.3:F.hs*2.45;s.textContent=`.nap.rok{margin-top:${d}px}.nap.rok h1{font-size:${F.hs*.72}px}.nap.rok p{margin-top:.25em;font-size:${F.ps*.95}px}`;document.head.append(s);
  [...document.querySelectorAll(".nap")].slice(1,1+ROKI.length).forEach(e=>e.classList.add("rok"));klatka(0)});

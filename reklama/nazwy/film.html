@@ -26,7 +26,7 @@ const sceny=[{od:T.hak-.3,do:T.trzy,rysuj(c,u,D){tlo(c,D);const n=Math.round(D.p
  {od:T.ludzie,do:T.koniec+.6,rysuj(c,u,D){const W=Math.min(MW,470),x=MX+(MW-W)/2,H=MH/3-10;LUDZIE.forEach(([n,k,o],i)=>{const m=D.l[i],v=u-.2-i*1.1,a=out(v/.4),y=MY+i*(H+15)+(1-a)*20;if(a<=0)return;c.globalAlpha=a;c.fillStyle="#fffdf6";c.beginPath();c.roundRect(x,y,W,H,14);c.fill();c.strokeStyle="#ddd7c4";c.lineWidth=1;c.stroke();
    tekst(c,n,x+18,y+H*.27,H*.25,{ob:0,w:800,c:KOL[2],ls:"-.5px"});const w=c.measureText(n).width;tekst(c,krotka(m.d),x+W-18,y+H*.27,H*.2,{a:"right",ob:0,f:"Gotyk",w:400,c:KOL[0]});c.globalAlpha=a*out((v-.35)/.35);tekst(c,k,x+18,y+H*.58,H*.155,{ob:0,w:700});tekst(c,o,x+18,y+H*.79,H*.125,{ob:0,w:500,c:"#4a5c65"});c.globalAlpha=1})}}];
 const Z="Nazwy: © autorzy OpenStreetMap i polska Wikipedia";
-window.gotowe=film({czas:33.6,koniec:T.koniec,dane,sceny,napisy:[
+window.gotowe=film({czas:33.6,koniec:T.koniec,wlacz:{id:"nazwy",sciezka:["Warstwy","4FUN","Dawne nazwy miejscowości"],haslo:"Włącz warstwę „Dawne nazwy miejscowości”",palec:.9},dane,sceny,napisy:[
  {od:T.hak+.2,do:T.trzy-.1,h:"Jak nazywała się twoja miejscowość?",p:"10 340 dawnych nazw na jednej mapie.",zr:Z},
  {od:T.trzy+.1,do:T.slowa-.1,h:"Trzy nazwy, jedno miasto",zr:Z},{od:T.slowa+.1,do:T.ludzie-.1,h:"Część nazw po prostu przetłumaczono",p:"Słowo po słowie.",zr:Z},{od:T.ludzie+.1,do:T.koniec+.5,h:"A te miasta mają imiona po ludziach",p:"Wszystkie trzy leżą na Mazurach.",zr:Z}]});
 </script></body></html>
