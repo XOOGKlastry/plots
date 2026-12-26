@@ -113,3 +113,4 @@ Przy pierwszej pełnej indeksacji używaj historii Git zawierającej początki o
 - **Działki** (`/dzialki/`, czyli `?wydanie=dzialki`): pełna mapa działek i adresów z własnego serwera (`TILES_URL`).
 - Wybór wydania robi `docs/wydanie.js`. Pod własną domenę atlas składa `node scripts/buduj-atlas.cjs` (wynik w `dist/polskiatlas`, bez działek, z nowymi adresami).
 - Po zmianie plików `herby.pmtiles` albo `zabytki.pmtiles`: `node scripts/buduj-atlas.cjs --magazyn <folder>` i `mapgen/r2_wyslij.sh <folder> kafle`.
+- Usługi, budynki i ceny w okolicy miejsca (`docs/data/otoczenie`) pakuje `scripts/otoczenie_pakuj.py`; czyta je `SurroundingsModel.plik()`.

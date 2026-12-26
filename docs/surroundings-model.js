@@ -8,5 +8,11 @@
   }
   function parsePrices(buffer,grid,origin,minCount=5){const v=view(buffer);if(buffer.byteLength<4)throw Error("Niepełny nagłówek RCN");const n=v.getUint32(0,true);if(n>100000||buffer.byteLength<4+8*n)throw Error("Niepełny zbiór RCN");const out=[];for(let i=0;i<n;i++){const offset=4+8*i,ix=v.getUint16(offset,true),iy=v.getUint16(offset+2,true),median=v.getUint16(offset+4,true)*10,count=v.getUint16(offset+6,true);if(count<minCount||median===0)continue;const x=origin[0]+ix*grid.dlon,y=origin[1]+iy*grid.dlat;out.push({x,y,dx:grid.dlon,dy:grid.dlat,median,count});}return out;}
   function passes(code,mode,threshold){const metres=distance(code);return mode==='all'?true:metres!==null&&(mode==='near'?metres<=threshold:metres>=threshold);}
-  const api={distance,parsePoi,parseBuildings,parsePrices,passes};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.SurroundingsModel=api;
+  /* Dane otoczenia leżą obok strony w data/otoczenie (robi je scripts/otoczenie_pakuj.py). plik() przyjmuje ścieżkę jednego kafla,
+     np. poi/apteka/t/9_1.bin, a pobiera paczkę sąsiednich kafli: punkty po 2 × 2, nazwy po 4 × 4. */
+  const BAZA="data/otoczenie/",paczki=new Map();
+  function paczka(u){if(!paczki.has(u)){const p=fetch(BAZA+u+"?v=1",{signal:AbortSignal.timeout?.(20000)}).then(r=>{if(!r.ok)throw Error("Nie udało się pobrać danych otoczenia");return u.endsWith(".json")?r.json():r.arrayBuffer();});paczki.set(u,p);p.catch(()=>paczki.delete(u));while(paczki.size>48)paczki.delete(paczki.keys().next().value);}return paczki.get(u);}
+  function kafelZPaczki(buffer,x,y){const v=view(buffer),n=v.getUint32(0,true);for(let i=0,o=4+8*n;i<n;i++){const h=4+8*i,dl=v.getUint32(h+4,true);if(v.getUint16(h,true)===x&&v.getUint16(h+2,true)===y)return buffer.slice(o,o+dl);o+=dl;}return new ArrayBuffer(0);}
+  async function plik(sciezka){const m=/^poi\/([^/]+)\/([tn])\/(\d+)_(\d+)\.(bin|json)$/.exec(sciezka);if(!m)return paczka(sciezka);const x=+m[3],y=+m[4],q=m[2]==="t"?2:4,d=await paczka(`poi/${m[1]}/${m[2]}${Math.floor(x/q)}_${Math.floor(y/q)}.${m[5]}`);return m[2]==="n"?d[x+"_"+y]||[]:kafelZPaczki(d,x,y);}
+  const api={plik,kafelZPaczki,distance,parsePoi,parseBuildings,parsePrices,passes};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.SurroundingsModel=api;
 })(typeof window!=="undefined"?window:globalThis);

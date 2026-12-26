@@ -21,9 +21,8 @@
   // limit czasu: zawieszony serwer nie blokuje startu prezentacji
   const json = u => fetch(u, { signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(r => r.ok ? r.json() : null).catch(() => null);
   const memo = new Map(), cached = u => { if (!memo.has(u)) memo.set(u, json(u)); return memo.get(u); };
-  const JD = "https://xoogklastry.github.io/jakdaleko/";
   const timeout = ms => (AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined);
-  const bin = u => { const k = "bin:" + u; if (!memo.has(k)) memo.set(k, fetch(JD + u, { signal: timeout(20000) }).then(r => r.ok ? r.arrayBuffer() : null).catch(() => { memo.delete(k); return null; })); return memo.get(k); };
+  const bin = u => { const k = "bin:" + u; if (!memo.has(k)) memo.set(k, window.SurroundingsModel.plik(u).catch(() => { memo.delete(k); return null; })); return memo.get(k); };
   const pl = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return n === 1 ? a : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c; };
   const cnt = (n, a, b, c) => `${nf(n)} ${pl(n, a, b, c)}`;
   const PIG = "https://cbdgmapa.pgi.gov.pl/arcgis/rest/services";
@@ -1282,7 +1281,7 @@ body.no-anim .pz-crest.me.focused .municipality-crest::after{animation:none}
 
   /* Drogi (BDOT10k, z API Struktury) z numerami, tory (OpenStreetMap z podkładu), stacje kolejowe i przystanki autobusowe z nazwami. */
   const RDC = [[[0, 1, 2], "autostrady i ekspresowe", "#d62828", 5], [[3], "drogi główne", "#f08c3a", 4], [[4], "drogi zbiorcze", "#e8b10f", 3], [[5, 6], "drogi lokalne i dojazdowe", "#868e96", 1.8]]; // drogi wewnętrzne pomijane (prośba użytkownika)
-  const jdj = u => cached(JD + u);
+  const jdj = u => window.SurroundingsModel.plik(u).catch(() => null);
   S.drogi = { key: "drogi", label: "Drogi i kolej", sub: "Drogi, tory, stacje i przystanki", icon: "bus", color: "#495057", dur: 15000, async prep() {
     const [st, cfg] = await Promise.all([strukt(), cached("data/surroundings.json")]), M = window.SurroundingsModel;
     const roads = st?.dr?.features?.length ? st.dr : null, rkm = st?.km || {};

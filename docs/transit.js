@@ -7,7 +7,6 @@
   const app = window.PLOTS, map = app.map, esc = app.esc;
   const BASE = (window.PLOTS_CONFIG && window.PLOTS_CONFIG.transitUrl) || "data/transit/";
   const WALK = 1.3, DETOUR = 1.25, TRANSFER_M = 400, CHANGE_S = 60, EGRESS_S = 1200, CELL = 200, INF = 0x7fffffff;
-  const POI_BASE = "https://xoogklastry.github.io/jakdaleko/";
   const R = 6378137, RAD = Math.PI / 180;
   const PALETTE = ["#1a9641", "#73c264", "#c4e687", "#fee08b", "#fdae61", "#f46d43", "#d53e4f", "#9e0142", "#5e4fa2"];
   const DAY_KEYS = ["rob", "sob", "nie"], DAY_LABEL = { rob: "Roboczy", sob: "Sobota", nie: "Niedziela" };
@@ -197,7 +196,7 @@
   async function poiPoints(id, box) {
     sur = sur || await fetch("data/surroundings.json").then(r => r.json());
     const net = sur.networks.find(n => n.id === id), model = window.SurroundingsModel; if (!net || !model) return [];
-    const bin = path => { if (!poiCache.has(path)) poiCache.set(path, fetch(POI_BASE + path).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)); return poiCache.get(path); };
+    const bin = path => { if (!poiCache.has(path)) poiCache.set(path, model.plik(path).catch(() => null)); return poiCache.get(path); };
     if (!net.ptiles) { const b = await bin(`poi/${id}/all.bin`); return b ? model.parsePoi(b) : []; }
     const out = [];
     for (let x = Math.floor((box[0][0] - sur.origin[0]) / sur.tile); x <= Math.floor((box[1][0] - sur.origin[0]) / sur.tile); x++)

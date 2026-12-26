@@ -1,13 +1,13 @@
 (function(){
   "use strict";
   const app=window.PLOTS,map=app.map,esc=app.esc,model=window.SurroundingsModel;
-  const DATA="https://xoogklastry.github.io/jakdaleko/",container=document.getElementById("surroundingsLayers");
-  const cache=new Map(),pending=new Map();let config=null,configError=null,revision=0,priceRevision=0,selectionRevision=0,timer=null;
+  const container=document.getElementById("surroundingsLayers");
+  let config=null,configError=null,revision=0,priceRevision=0,selectionRevision=0,timer=null;
   const state={network:app.store.get("surroundings.network","poz"),poi:app.store.get("surroundings.poi",false),prices:app.store.get("surroundings.prices",false)};
   // "Usługi i miejsca na mapie": every point of the distance module, any categories at once, without opening the module.
   const all={on:app.store.get("poiAll.on",false),sel:app.store.get("poiAll.sel",null),rev:0,timer:null};
   const collection=features=>({type:"FeatureCollection",features});
-  async function binary(path){if(cache.has(path))return cache.get(path);if(!pending.has(path))pending.set(path,fetch(DATA+path,{signal:AbortSignal.timeout(20000)}).then(r=>{if(!r.ok)throw Error("Nie udało się pobrać danych otoczenia");return r.arrayBuffer();}).then(b=>{cache.set(path,b);while(cache.size>32)cache.delete(cache.keys().next().value);return b;}).finally(()=>pending.delete(path)));return pending.get(path);}
+  const binary=path=>model.plik(path);
   const net=()=>config.networks.find(n=>n.id===state.network);
   function tiles(bounds){const keys=[];for(let x=Math.floor((bounds.getWest()-config.origin[0])/config.tile);x<=Math.floor((bounds.getEast()-config.origin[0])/config.tile);x++)for(let y=Math.floor((bounds.getSouth()-config.origin[1])/config.tile);y<=Math.floor((bounds.getNorth()-config.origin[1])/config.tile);y++){if(keys.length>9)return [];keys.push(x+"_"+y);}return keys;}
   function inView(p,b){return p.lon>=b.getWest()&&p.lon<=b.getEast()&&p.lat>=b.getSouth()&&p.lat<=b.getNorth();}
@@ -98,7 +98,7 @@
         const entry=n.ptiles?n.ptiles[key]:null;if(n.ptiles&&!entry)return [];
         const pts=n.ptiles?model.parsePoi(await binary(`poi/${n.id}/t/${key}.bin`),entry[1]):model.parsePoi(await binary(`poi/${n.id}/all.bin`));
         const path=n.ptiles?`poi/${n.id}/n/${key}.json`:`poi/${n.id}/names.json`;
-        const names=await fetch(DATA+path,{signal:AbortSignal.timeout(15000)}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+        const names=await model.plik(path).catch(()=>[]);
         return pts.map(p=>{const name=typeof names[p.index]==="string"?names[p.index]:"";return {...p,name,f:fold(name+" "+n.label),n,tile:n.ptiles?key:""};});
       }catch(e){return [];}}));
       return parts.flat();
@@ -158,7 +158,7 @@
     res.addEventListener("click",e=>{const b=e.target.closest("[data-hit]");if(b){const p=hits[+b.dataset.hit];if(p)show(p.n,p);}});
   }
   const namesCache=new Map();
-  async function nameFor(properties){const n=config.networks.find(n=>n.id===properties.network),tile=properties.tile,path=tile?`poi/${n.id}/n/${tile}.json`:`poi/${n.id}/names.json`;try{if(!namesCache.has(path))namesCache.set(path,fetch(DATA+path,{signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw Error();return r.json();}).catch(e=>{namesCache.delete(path);throw e;}));const names=await namesCache.get(path);while(namesCache.size>24)namesCache.delete(namesCache.keys().next().value);return typeof names[properties.index]==="string"?names[properties.index]:n.label;}catch{return n.label;}}
+  async function nameFor(properties){const n=config.networks.find(n=>n.id===properties.network),tile=properties.tile,path=tile?`poi/${n.id}/n/${tile}.json`:`poi/${n.id}/names.json`;try{if(!namesCache.has(path))namesCache.set(path,model.plik(path).catch(e=>{namesCache.delete(path);throw e;}));const names=await namesCache.get(path);while(namesCache.size>24)namesCache.delete(namesCache.keys().next().value);return typeof names[properties.index]==="string"?names[properties.index]:n.label;}catch{return n.label;}}
   const readyResolvers=[];
   function metres(a,b){const R=6371008.8,r=Math.PI/180,dlat=(b.lat-a.lat)*r,dlon=(b.lon-a.lon)*r,q=Math.sin(dlat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dlon/2)**2;return R*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q));}
   /* Nearest point of each network to (lon,lat), straight line. Looks in the point's own tile first and only reads the 8 neighbours

@@ -24,7 +24,7 @@
     return requested.get(src);
   }
   load("dostepnosc.js?v=2", "A11y").catch(()=>{});
-  const presentation=()=>Promise.all([load("struktura.js?v=20","Struktura"),load("prezentacja.js?v=27","Prezentacja")]);
+  const presentation=()=>Promise.all([load("struktura.js?v=20","Struktura"),load("prezentacja.js?v=28","Prezentacja")]);
   // Opowieści to duży, rosnący katalog. Nie pobieramy go na zwykłej mapie,
   // dopóki użytkownik nie otworzy galerii, obiektu, warstwy z opowieścią albo profilu gminy.
   const stories=[
