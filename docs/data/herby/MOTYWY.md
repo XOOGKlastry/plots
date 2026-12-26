@@ -7,11 +7,11 @@ tematy nie zmieniają geometrii ani obrazów. Galeria 64 motywów ma cztery grup
 
 **Stan 26.12.2026:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych
 tytułów plików sprawdzonych w otwartym API Wikimedia Commons oraz 606
-kategorii lokalnych. 14 opisów urzędowych, 1021 oględzin dokładnych plików
-wizerunków (967 z dodatnim oznaczeniem), 639 innych gmin oznaczonych z
-metadanych. Łącznie 1620 gmin ma co najmniej jedno wskazanie; 859 nie ma
+kategorii lokalnych. 14 opisów urzędowych, 1121 oględzin dokładnych plików
+wizerunków (1061 z dodatnim oznaczeniem), 639 innych gmin oznaczonych z
+metadanych. Łącznie 1714 gmin ma co najmniej jedno wskazanie; 765 nie ma
 wskazania (w tym 90 bez wizerunku, 41 lokalnych lub niezweryfikowanych
-znaków, 12 bez dostępnych metadanych). Liczby motywów nakładają się. Dwa jawne filtry rozróżniają 769 gmin z przypisanym, lecz dotąd nierozpoznanym wizerunkiem oraz 90 bez przypisanego wizerunku. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
+znaków, 12 bez dostępnych metadanych). Liczby motywów nakładają się. Dwa jawne filtry rozróżniają 675 gmin z przypisanym, lecz dotąd nierozpoznanym wizerunkiem oraz 90 bez przypisanego wizerunku. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
 
 To **nie jest pełny spis wszystkich godeł ani ręczna klasyfikacja
 wszystkich obrazów**. Brak wskazania nie oznacza braku symbolu.
@@ -145,3 +145,13 @@ noże, więc nie przypisano im motywu miecza na podstawie podobieństwa.
 Uzupełniono także datowaną informację o postępowaniu nr 460 dotyczącym
 projektu herbu gminy Gzy ([BIP](https://uggzy.bip.org.pl/przetargi/index/id/4/type/2));
 nie stanowi ona dowodu uchwalenia wzoru.
+
+### Trzecia partia zdalna, 26.12.2026 (18:00)
+
+Pobrano dokładnie 100 wskazanych w manifeście wizerunków z Commons i obejrzano trzy arkusze kontaktowe. Dodano 94 gminy z dodatnim wskazaniem, a 6 pozostawiono bez tagu. Łącznie 1714 gmin oznaczonych, 1121 obejrzanych wizerunków; 562 dotąd nieobejrzanych i nieoznaczonych wizerunków zdalnych bez pakietu, 60 obejrzanych bez dodatniego tagu, 53 pliki lokalne/niezweryfikowane lub brak metadanych, 90 bez przypisanego pliku. Zasięg: 64 motywy; brak wskazania nie oznacza braku symbolu.
+
+Zweryfikowano m.in. [jabłoń i krzyże gminy Jabłonna](https://www.jablonna.lubelskie.pl/gmina/informacje-o-gminie/herb-gminy.html), [trąby myśliwskie (nie wąż) Sieprawa](https://samorzad.gov.pl/web/gmina-siepraw/informacje-o-gminie), [żubra i podkowę gminy Zambrów](https://fs.siteor.com/ugzambrow/article_attachments/attachments/260297/original/Uchwa%C5%82a.268.XXV.21.pdf?1638181897=#page=1), [pelikana gminy Łowicz](https://gminalowicz.pl/herb-i-znaki-gminy/) i [lwa Gardei](https://www.gardeja.pl/asp/pl_start.asp?menu=8&strona=1&sub=3&typ=14). Trawniki mają szable, nie miecze, zgodnie z [opisem gminy](https://trawniki.pl/gmina/).
+
+**Pliki do oddzielnej aktualizacji manifestu i mapy:** Santok (0801062) – plik starego herbu, [nowe symbole](https://santok.pl/asp/nowe-symbole-gminy-santok%2C1%2Cartykul%2C1%2C4557) z 2023 r.; Pomiechówek (1414052) – przypisane logo zamiast [herbu ustanowionego w 2013 r.](https://biparch.pomiechowek.pl/index.php?cmd=zawartosc&id=5212&opt=pokaz); Władysławów (3027092) – dawny herb z 2001 r. zamiast [wzoru ustanowionego w 2022 r.](https://edziennik.poznan.uw.gov.pl/legalact/2022/9201/). Nie nadano im motywów ze starych lub promocyjnych grafik. Podgórzyn (0206082): okrągły znak z muflonem pozostawiono bez klasyfikacji do rozstrzygnięcia relacji z [identyfikacją promocyjną](https://podgorzyn.pl/gmina-podgorzyn/logo-gminy-podgorzyn.html). Strzyżewice przedstawiają krokwie, a nie odrębną literę; w Zgorzelcu jest gród łużycki z bramą, nie wieża. To nie są braki pliku. Nie zmieniano manifestu, barw ani kafli w tej partii.
+
+Dopisano trzy datowane ustalenia w `braki.json` (Dywity, Gietrzwałd, Kotuń): źródła urzędowe opisują istniejące znaki jako logo. Wizerunki pozostają nieprzypisane do czasu potwierdzenia formalnego herbu.
