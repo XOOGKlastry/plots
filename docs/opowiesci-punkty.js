@@ -87,10 +87,10 @@ body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@ke
   let cel = null, lista = [];
   function akcje(feats) {
     const m = [];
-    const named = (feats || []).filter(f => f.geometry?.type === "Point" && (f.properties?.l || f.properties?._l));
+    const named = (feats || []).filter(f => f.geometry?.type === "Point" && !f.properties?.bp && (f.properties?.l || f.properties?._l));
     // Nie zasłaniaj ręcznie opisanych obiektów tysiącami punktów tła.
     for (const f of named.length ? named : (feats || [])) {
-      const q = f.properties || {}, l = q.l || q._l || q.n;
+      const q = f.properties || {}, l = q.l || q._l || q.n; if (q.bp) continue; // sam podpis linii albo stacji, bez przycisku
       if (f.geometry?.type !== "Point" || !valid(f.geometry.coordinates) || !l) continue;
       const c = f.geometry.coordinates.slice(0, 2);
       if (!m.some(x => x.l === String(l) && km(x.c, c) < .001)) m.push({ c, l: String(l), t: q.t || "", q });
