@@ -1,5 +1,5 @@
 <!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Katalog danych · Plots</title><meta name="description" content="Zbiory danych aplikacji Plots: źródła, licencje i aktualność.">
+<title>Katalog danych · Polski Atlas</title><meta name="description" content="Zbiory danych Polskiego Atlasu: źródła, licencje i aktualność.">
 <link rel="alternate" type="application/ld+json" href="data/katalog.jsonld">
 <style>
 :root{color-scheme:light;--ink:#1c1c1e;--mute:#6e6e73;--line:#e5e5ea;--bg:#f2f2f7;--card:#fff;--acc:#0a84ff}
@@ -126,8 +126,8 @@ code{font-size:12.5px;background:var(--bg);padding:2px 6px;border-radius:6px;ove
 <dt>Pliki</dt><dd><a href="data/przesyl/inwestycje.geojson">inwestycje.geojson</a></dd>
 </dl></article>
 <p class="note">Dane z OpenStreetMap: © współtwórcy OpenStreetMap, licencja ODbL. Nie publikujemy danych osobowych z rejestrów (wnioskodawców, inwestorów, projektantów).</p>
-</main><script src="config.js"></script><script>
-(function(){var q=new URLSearchParams(location.search).get("tiles"),b=(q||(window.PLOTS_CONFIG||{}).TILES_URL||"").replace(/\/$/,"");if(!b)return;
+</main><script src="config.js"></script><script src="wydanie.js?v=1"></script><script>
+(function(){var q=new URLSearchParams(location.search).get("tiles"),b=window.WYDANIE==="dzialki"?(q||(window.PLOTS_CONFIG||{}).TILES_URL||"").replace(/\/$/,""):"";if(!b){var w=document.getElementById("wms");if(w){if(w.previousElementSibling&&w.previousElementSibling.tagName==="H3")w.previousElementSibling.remove();w.remove();}return;}
 document.querySelectorAll("[data-wms]").forEach(function(e){e.textContent=b+e.getAttribute("data-wms")});
 document.querySelectorAll("[data-wms-cap]").forEach(function(e){e.href=b+e.getAttribute("data-wms-cap")+"?SERVICE=WMS&REQUEST=GetCapabilities";e.target="_blank";e.rel="noopener"});})();
 </script></body></html>

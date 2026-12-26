@@ -1,5 +1,5 @@
 /* Rejestr narzędzi atlasu i poziom dostępu do każdego z nich. Dziś wszystkie są otwarte dla wszystkich.
-   Mapa, działki, warstwy, profil gminy, wykresy, opowieści i gra nie przechodzą przez rejestr: nie da się ich tu zamknąć.
+   Mapa, warstwy, profil gminy, wykresy, opowieści i gra nie przechodzą przez rejestr: nie da się ich tu zamknąć.
    Każde narzędzie z listy ma jedno wejście: Dostep.wejdz("planer-energii", () => otworz()). Moduł kont, gdy powstanie,
    ustawia poziom czytelnika przez Dostep.poziom("konto") i swoje okno logowania w Dostep.logowanie.
    To tylko porządek w interfejsie. Dane, które mają być naprawdę zamknięte, musi wydawać serwer po sprawdzeniu konta. */
@@ -10,7 +10,7 @@ window.Dostep = (() => {
     "planer-energii": { n: "Planer energii gminy", p: "plan", o: "Słońce, wiatr, biogaz i magazyn policzone godzina po godzinie dla wybranej gminy." },
     "planer-biogazu": { n: "Planer biogazowni", p: "plan", o: "Substraty z okolicy, wielkość instalacji i miejsca z dobrym dojazdem." },
     "ranking-oze": { n: "Ranking gmin pod OZE", p: "plan", o: "Oceny wszystkich gmin i lista konkretnych miejsc pod instalacje." },
-    "raport-dzialki": { n: "Raport PDF działki", p: "konto", o: "Dane działki, plan, zagrożenia i odległości w jednym dokumencie." },
+    "raport-dzialki": { n: window.WYDANIE === "dzialki" ? "Raport PDF działki" : "Raport PDF miejsca", p: "konto", o: "Adres, plan, zagrożenia i odległości w jednym dokumencie." },
     "raport-gminy": { n: "Raport PDF gminy", p: "konto", o: "Wszystkie dane gminy z wykresami i źródłami, gotowe do druku." },
     "dane-csv": { n: "Dane do arkusza", p: "konto", o: "Lata i wskaźniki w pliku CSV." },
     "prezentacja": { n: "Prezentacja gminy", p: "otwarte", o: "Gmina opowiedziana na mapie, na spotkanie albo sesję rady." }

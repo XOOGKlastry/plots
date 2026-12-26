@@ -34,12 +34,12 @@
   const prices=document.createElement('div');prices.id='priceLayers';prices.className='layer-group';services.after(prices);prices.append(priceEntry,legend);
   group(prices,'Ceny nieruchomości','buildings');
   const settings=document.createElement('div');settings.className='layer-settings';panel.querySelector('#noLayers').after(settings);
-  const cadastral=document.getElementById('cadastralLayers');cadastral.querySelector('h3').textContent='Działki';document.querySelector('#bmBox').after(cadastral);
+  const cadastral=document.getElementById('cadastralLayers'),dz=window.WYDANIE==='dzialki';if(!dz){cadastral.remove();document.getElementById('legendDetails')?.remove();}else{cadastral.querySelector('h3').textContent='Działki';document.querySelector('#bmBox').after(cadastral);
   // Ownership colours: always visible (a phone tap near its edge can snap to the parcel switch, which used to hide this row); switching colours on also turns parcels on.
   const dzToggle=document.getElementById('lyrDz'),colors=document.createElement('div');colors.className='layer-entry layer-sub';colors.dataset.keywords='własności własność kolory działek grupy rejestrowe';colors.innerHTML='<label class="sw"><input type="checkbox" id="lyrParcelColors"><span></span><div>Własności<small>Koloruje działki według grup rejestrowych</small></div></label>';dzToggle.closest('.layer-entry').after(colors);
   const legendBox=document.getElementById('legendDetails');if(legendBox){legendBox.open=false;colors.append(legendBox);}
   const colorToggle=colors.querySelector('input');function syncColors(){colors.hidden=false;if(legendBox)legendBox.hidden=!colorToggle.checked;}
-  colorToggle.checked=PLOTS.store.get('parcelColors','outline')==='groups';colorToggle.onchange=()=>{if(colorToggle.checked&&!dzToggle.checked){dzToggle.checked=true;dzToggle.dispatchEvent(new Event('change',{bubbles:true}));}PLOTS.setParcelColors(colorToggle.checked?'groups':'outline');syncColors();};dzToggle.addEventListener('change',syncColors);document.addEventListener('plots:parcel-colors',e=>{colorToggle.checked=e.detail==='groups';syncColors();});syncColors();
+  colorToggle.checked=PLOTS.store.get('parcelColors','outline')==='groups';colorToggle.onchange=()=>{if(colorToggle.checked&&!dzToggle.checked){dzToggle.checked=true;dzToggle.dispatchEvent(new Event('change',{bubbles:true}));}PLOTS.setParcelColors(colorToggle.checked?'groups':'outline');syncColors();};dzToggle.addEventListener('change',syncColors);document.addEventListener('plots:parcel-colors',e=>{colorToggle.checked=e.detail==='groups';syncColors();});syncColors();}
   // One tap turns every overlay off (parcels, addresses, plans, terrain, services); names on imagery stay.
   const off=document.createElement('button');off.type='button';off.id='layersOff';off.className='layers-off';
   document.querySelector('#bmBox').after(off); // map-polish.js przenosi go do nagłówka listy włączonych warstw

@@ -65,7 +65,7 @@ html:not(.no-anim):not(.bez-ruchu) .bg:not([hidden]){animation:bg .3s cubic-bezi
   /* ---------- siatka terenu ---------- */
   const SW = 1024 * 256, px = ([lo, la]) => { const s = Math.sin(la * Math.PI / 180); return [(lo + 180) / 360 * SW, (.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * SW]; }, ll = (x, y) => [x / SW * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * y / SW))) * 180 / Math.PI];
   const kaf = new Map();
-  const kafel = (x, y) => { const k = x + "-" + y; if (!kaf.has(k)) kaf.set(k, fetch(`data/biogaz/kafle/${k}.webp?v=2`).then(r => r.ok ? r.blob() : null).then(b => b && createImageBitmap(b, { colorSpaceConversion: "none", premultiplyAlpha: "none" })).catch(() => { kaf.delete(k); return null; })); return kaf.get(k); };
+  const kafel = (x, y) => { const k = x + "-" + y; if (!kaf.has(k)) kaf.set(k, fetch(`data/biogaz/kafle/${k}.webp?v=3`).then(r => r.ok ? r.blob() : null).then(b => b && createImageBitmap(b, { colorSpaceConversion: "none", premultiplyAlpha: "none" })).catch(() => { kaf.delete(k); return null; })); return kaf.get(k); };
   async function teren(c, r) {
     const [cx, cy] = px(c), pr = r * 1000 / (40075016.7 * Math.cos(c[1] * Math.PI / 180) / SW), x0 = Math.floor(cx - pr) - 2, y0 = Math.floor(cy - pr) - 2, w = Math.ceil(2 * pr) + 5;
     const cv = Object.assign(document.createElement("canvas"), { width: w, height: w }), g = cv.getContext("2d", { willReadFrequently: true }); g.fillStyle = "#808080"; g.fillRect(0, 0, w, w); const Z = [];

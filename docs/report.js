@@ -155,11 +155,11 @@
       map.triggerRepaint();
     });
   }
-  const map = app.map;
+  const map = app.map, DZ = window.WYDANIE === "dzialki", CO = DZ ? "działki" : "miejsca";
   async function openPlace() {
     const card = document.getElementById("card"); if (!card || card.classList.contains("empty")) return;
     ensure(); kind = "place"; const id = ++run;
-    dlg.querySelector("#repKind").textContent = "Raport działki";
+    dlg.querySelector("#repKind").textContent = "Raport " + CO;
     doc.innerHTML = ""; printBtn.disabled = true; dlg.classList.remove("is-ready");
     if (!dlg.open) { dlg.showModal(); window.UIHistory?.open("raport", () => dlg.close()); }
     window.Track?.("raport_dzialki");
@@ -186,10 +186,10 @@
     const ll = Number.isFinite(+pl.lat) ? `${(+pl.lat).toFixed(5)}, ${(+pl.lon).toFixed(5)}` : "";
     const link = Number.isFinite(+pl.lat) ? `https://xoogklastry.github.io/plots/?lon=${(+pl.lon).toFixed(5)}&lat=${(+pl.lat).toFixed(5)}&z=17` : "";
     placeTitle = `Raport ${name}${code ? " " + code : ""}`;
-    doc.innerHTML = `<header class="rep-cover rep-place-cover"><div><small>Raport działki</small><h1>${esc(name)}</h1>${code ? `<p>Identyfikator ${esc(code)}</p>` : ""}${ll ? `<p>Współrzędne ${esc(ll)} (WGS84)</p>` : ""}<p>Stan danych na ${esc(today)}</p></div></header>
-      ${img ? `<figure class="rep-map"><img src="${img}" alt="Widok mapy"><figcaption>Widok mapy z aplikacji w chwili tworzenia raportu. Podkład: Esri, OpenStreetMap; działki: EGiB (GUGiK).</figcaption></figure>` : ""}
+    doc.innerHTML = `<header class="rep-cover rep-place-cover"><div><small>Raport ${CO}</small><h1>${esc(name)}</h1>${code ? `<p>Identyfikator ${esc(code)}</p>` : ""}${ll ? `<p>Współrzędne ${esc(ll)} (WGS84)</p>` : ""}<p>Stan danych na ${esc(today)}</p></div></header>
+      ${img ? `<figure class="rep-map"><img src="${img}" alt="Widok mapy"><figcaption>Widok mapy z aplikacji w chwili tworzenia raportu. Podkład: Esri, OpenStreetMap${DZ ? "; działki: EGiB (GUGiK)" : ""}.</figcaption></figure>` : ""}
       <section class="rep-sec rep-place data-content">${out.innerHTML}</section>
-      <section class="rep-sec"><h1 class="rep-h">${svg("books")}Źródła danych</h1><ul class="rep-src"><li>Działki i adresy: ewidencja gruntów i budynków (EGiB) oraz Państwowy Rejestr Granic i adresów (PRG), GUGiK.</li>${notes.map(n => `<li>${esc(n.replace(/^Źródła?:\s*/, ""))}</li>`).join("")}</ul>
+      <section class="rep-sec"><h1 class="rep-h">${svg("books")}Źródła danych</h1><ul class="rep-src"><li>${DZ ? "Działki i adresy: ewidencja gruntów i budynków (EGiB) oraz Państwowy" : "Adresy: Państwowy"} Rejestr Granic i adresów (PRG), GUGiK.</li>${notes.map(n => `<li>${esc(n.replace(/^Źródła?:\s*/, ""))}</li>`).join("")}</ul>
       <p class="rep-note">Raport ma charakter informacyjny i nie zastępuje wypisu z rejestru gruntów, wypisu i wyrysu z planu miejscowego ani warunków przyłączenia.</p></section>
       <footer class="rep-foot">Wygenerowano ${esc(today)} · ${link ? `<a href="${esc(link)}">${esc(link.replace("https://", ""))}</a>` : "xoogklastry.github.io/plots"}</footer>`;
     progress("Gotowe", 1); printBtn.disabled = false; dlg.classList.add("is-ready");

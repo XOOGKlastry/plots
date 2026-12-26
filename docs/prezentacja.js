@@ -12,7 +12,7 @@
 (function () {
   "use strict";
   const app = window.PLOTS; if (!app) return;
-  const map = app.map, esc = app.esc, BASE = app.base;
+  const map = app.map, esc = app.esc;
   // „ogranicz ruch” z systemu albo wyłączone animacje w aplikacji (Warstwy → Animacje, ustawienia dostępności); liczone przy każdym otwarciu
   const calmNow = () => !(window.Motion?.on?.() ?? true) || (() => { try { return localStorage.getItem("plots.anim") === "0"; } catch { return false; } })();
   let calm = calmNow();
@@ -1214,11 +1214,11 @@ body.no-anim .pz-crest.me.focused .municipality-crest::after{animation:none}
         chips: [{ t: "raz na 10 lat", c: FL[10] }, { t: "raz na 100 lat", c: FL[100] }, { t: "raz na 500 lat", c: FL[500] }, { t: "po przerwaniu wału", c: FL.wal }] },
       { id: "osuw", name: "Osuwiska", tiles: [arc("geozagrozenia/sopo_obszary", "14,13,12,8")], size: 512, op: .9, text: "Osuwiska i tereny zagrożone ruchami masowymi z rejestru SOPO. Czysta mapa oznacza brak zarejestrowanych osuwisk.", src: "PIG-PIB, SOPO",
         chips: [{ t: "osuwiska i tereny zagrożone", c: "#e8590c" }] },
-      { id: "egms", name: "Ruchy terenu", tiles: [BASE + "/tiles/egms/{z}/{x}/{y}.png"], size: 256, maxzoom: 13, op: .9, text: "Pomiar satelitarny 2016–2020: czerwone miejsca osiadają, niebieskie się podnoszą. Bez koloru teren jest stabilny.", src: "Copernicus EGMS, PIG-PIB",
+      { id: "egms", name: "Ruchy terenu", kafle: "egms", op: .9, text: "Pomiar satelitarny 2016–2020: czerwone miejsca osiadają, niebieskie się podnoszą. Bez koloru teren jest stabilny.", src: "Copernicus EGMS, PIG-PIB",
         chips: [{ t: "osiada > 10 mm/rok", c: "#b30000" }, { t: "osiada 3–10 mm", c: "#fc8d59" }, { t: "podnosi się", c: "#2171b5" }] },
       { id: "gorn", name: "Tereny górnicze i złoża", tiles: [arc("midas", "0,2")], size: 512, op: .8, text: "Udokumentowane złoża kopalin i tereny górnicze, na których kopalnia może wpływać na powierzchnię.", src: "PIG-PIB, MIDAS",
         chips: [{ t: "złoża i tereny górnicze", c: "#b08968" }] }
-    ].filter(l => l.tiles); };
+    ].filter(l => l.tiles || l.kafle); };
   S.zagrozenia = { key: "zagrozenia", label: "Zagrożenia", sub: "Powódź, osuwiska, ruchy terenu, górnictwo", icon: "warning", color: "#e8590c", dur: 16000, async prep() { return RAST.length ? true : false; }, async play() {
     ease(camFor(gBounds(), { pitch: 0, bearing: 0 }), 1000); paint("pz-veil", "fill-opacity", .55);
     const tk = token; await Promise.all(RAST.map(l => idle("pz-z-" + l.id, 4000))); if (tk !== token || !ui) return;
@@ -1250,7 +1250,7 @@ body.no-anim .pz-crest.me.focused .municipality-crest::after{animation:none}
 
   /* Struktura terenu z BDOT10k (to samo API co moduł Struktura): grupy klas po kolei, od największej. */
   let stP = null;
-  const strukt = () => stP || (stP = fetch(BASE + "/api/struktura/" + G.k + "?v=4", { signal: timeout(30000) }).then(r => r.ok ? r.json() : null).catch(() => null));
+  const strukt = () => stP || (stP = window.Punkt.struktura(G.k).catch(() => null));
   const STC = { las: "#5b9a6e", krz: "#94c4a3", traw: "#c6de9f", orne: "#e3cf8c", dzial: "#cdbf82", cm: "#8fa39a", zjed: "#e3ad90", zwiel: "#c97c64", zusl: "#bb8db3", zprz: "#9b8faa", zpoz: "#c2bdb6", kom: "#a9a9b3", niez: "#ddd3c1", woda: "#86b8e0" };
   const STN = { orne: "uprawy", dzial: "ogródki działkowe", traw: "łąki i pastwiska", las: "lasy", krz: "zadrzewienia i krzewy", woda: "wody", zjed: "domy jednorodzinne", zwiel: "bloki", zusl: "usługi i handel", zprz: "przemysł", zpoz: "pozostała zabudowa", cm: "cmentarze", kom: "drogi, place i tory", niez: "nieużytki" };
   const STG = [["Pola uprawne", ["orne", "dzial"], "#e3cf8c"], ["Łąki i pastwiska", ["traw"], "#c6de9f"], ["Lasy i zadrzewienia", ["las", "krz"], "#5b9a6e"], ["Wody", ["woda"], "#86b8e0"],
@@ -1477,14 +1477,14 @@ body.no-anim .pz-crest.me.focused .municipality-crest::after{animation:none}
     addLyr({ id: "pz-line-halo", type: "line", source: "pz-line", layout: { "line-join": "round" }, paint: { "line-color": "#fff", "line-width": 6, "line-opacity": .85 } }, "pz-nb", "global");
     addLyr({ id: "pz-line", type: "line", source: "pz-line", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-width": 3, "line-gradient": ["step", ["line-progress"], BLUE, .0001, "rgba(28,126,214,0)"] } }, "pz-nb", "global");
     // kafle spisu, energii, OZE i rastry zagrożeń wczytują się teraz, w widoku całej gminy
-    addSrc("pz-spis", { type: "vector", tiles: [BASE + "/tiles/spis/{z}/{x}/{y}.pbf"], minzoom: 8, maxzoom: 14, attribution: "GUS, NSP 2021" }, "global");
-    addSrc("pz-en", { type: "vector", tiles: [BASE + "/tiles/energia/{z}/{x}/{y}.pbf"], minzoom: 5, maxzoom: 14, attribution: "URE, GDOŚ, KOWR, © OpenStreetMap" }, "global");
-    addSrc("pz-oze", { type: "vector", tiles: [BASE + "/tiles/oze/{z}/{x}/{y}.pbf"], minzoom: 7, maxzoom: 14, attribution: "GUGiK (BDOT10k)" }, "global");
+    addSrc("pz-spis", window.Punkt.zrodlo("spis", "GUS, NSP 2021"), "global");
+    addSrc("pz-en", window.Punkt.zrodlo("energia", "URE, GDOŚ, KOWR, © OpenStreetMap"), "global");
+    addSrc("pz-oze", window.Punkt.zrodlo("oze", "GUGiK (BDOT10k)"), "global");
     addLyr({ id: "pz-pre-spis", type: "fill", source: "pz-spis", "source-layer": "spis", paint: { "fill-opacity": 0 } }, "pz-mask", "global");
     addLyr({ id: "pz-pre-en", type: "line", source: "pz-en", "source-layer": "wn", paint: { "line-opacity": 0 } }, "pz-mask", "global");
     addLyr({ id: "pz-pre-oze", type: "circle", source: "pz-oze", "source-layer": "odb", paint: { "circle-opacity": 0, "circle-stroke-opacity": 0 } }, "pz-mask", "global");
     RAST = rasterDefs();
-    for (const l of RAST) { addSrc("pz-z-" + l.id, { type: "raster", tiles: l.tiles, tileSize: l.size, ...(l.maxzoom ? { maxzoom: l.maxzoom } : {}), ...(l.minzoom ? { minzoom: l.minzoom } : {}), attribution: l.src }, "global");
+    for (const l of RAST) { addSrc("pz-z-" + l.id, l.kafle ? window.Punkt.zrodlo(l.kafle, l.src) : { type: "raster", tiles: l.tiles, tileSize: l.size, ...(l.maxzoom ? { maxzoom: l.maxzoom } : {}), ...(l.minzoom ? { minzoom: l.minzoom } : {}), attribution: l.src }, "global");
       addLyr({ id: "pz-z-" + l.id, type: "raster", source: "pz-z-" + l.id, paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: calm ? 0 : 700 }, "raster-fade-duration": 0 } }, "pz-mask", "global"); }
     for (const id of ["pz-mask", "pz-in", "pz-line", "pz-nb", "pz-nb-p", "pz-place", "pz-spis", "pz-en", "pz-oze"]) app.registerOverlaySource?.(id);
     map.jumpTo(camFor(gBounds()));

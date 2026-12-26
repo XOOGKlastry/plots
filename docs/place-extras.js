@@ -1,5 +1,5 @@
 /* Place card extras: "Co jest blisko" (nearest shop, school, stop, pharmacy… straight-line distance, tap shows the link on the map)
-   and the "Raport PDF działki" button. Hooks the planning loader like terrain.js, so it runs for parcels and addresses. */
+   and the "Raport PDF miejsca" button (in the parcel edition: działki). Hooks the planning loader like terrain.js, so it runs for parcels and addresses. */
 (function () {
   "use strict";
   const app = window.PLOTS, map = app && app.map, esc = app && app.esc, svg = n => window.Icons.svg(n);
@@ -74,7 +74,7 @@
       box = document.getElementById("placeNear");
     }
     if (!card.querySelector("[data-place-report]")) {
-      const btn = `<button type="button" class="place-distance-action place-report-action" data-place-report>${svg("file-text")}Raport PDF działki${svg("caret-right")}</button>`;
+      const btn = `<button type="button" class="place-distance-action place-report-action" data-place-report>${svg("file-text")}Raport PDF ${window.WYDANIE === "dzialki" ? "działki" : "miejsca"}${svg("caret-right")}</button>`;
       const firstAction = card.querySelector(".place-distance-action");
       if (firstAction) firstAction.insertAdjacentHTML("beforebegin", btn); else card.insertAdjacentHTML("beforeend", btn);
     }

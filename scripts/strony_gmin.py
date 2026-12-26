@@ -120,7 +120,7 @@ def page(g):
     wk = wiki.get(k) or {}
     facts = fakty.get(k) or []
     ph = next((x for x in foto.get(k, []) if x.get("t") and not re.search(r"herb|coa|map|locat", x.get("f", ""), re.I)), None)
-    desc = f"{n} ({g.get('typ', 'gmina')}, {region}): {nf(pop)} mieszkańców, {nf(area, 1)} km². Mapa działek, ludność, ceny mieszkań, OZE, zabytki i ciekawostki."
+    desc = f"{n} ({g.get('typ', 'gmina')}, {region}): {nf(pop)} mieszkańców, {nf(area, 1)} km². Ludność, ceny mieszkań, OZE, zabytki i ciekawostki."
     title = f"{n}: {g.get('typ', 'gmina')}, {'miasto na prawach powiatu' if mnpp else 'powiat ' + p} | dane, mapa i ciekawostki"
     kpi = [("Mieszkańcy", nf(pop), g.get("ludnosc_rok")), ("Powierzchnia", nf(area, 1) + " km²", None), ("Gęstość zaludnienia", nf(gest) + " os./km²" if gest else None, None),
            ("Saldo migracji", (nf(g["saldo_migracji"], 1) + " na 1000 os.") if g.get("saldo_migracji") is not None else None, None),

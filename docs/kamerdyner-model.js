@@ -35,7 +35,7 @@
   ["terr-powodz",/powodz|zalew|podtop|zaleje|wyleje|teren zalewowy/],
   ["terr-lasy",/\blasy\b|\blasy panstwowe|drzewostan/],["terr-osuwiska",/osuwisk|osuwa sie/],["x-susza",/susza|suszy/],
   ["plan-mpzp",/mpzp|plan miejscow|plan zagospodarowania|czy moge (?:tu |tutaj )?(?:budowac|wybudowac|postawic)|co moge wybudowac/],
-  ["plan-pog",/plan ogolny/],["lyrDz",/granice dzialek|ewidencj\w* grunt|dzialk\w* ewidencyjn|numery dzialek/],
+  ["plan-pog",/plan ogolny/],["lyrDz",/granice dzialek|ewidencj\w* grunt|dzialk\w* ewidencyjn|numery dzialek/],["plan-granice",/granice dzialek|ewidencj\w* grunt|dzialk\w* ewidencyjn|numery dzialek/],
   ["lyrAdr",/punkty adres|numery adres|adresy na mapie/],
   ["x-stare-mapy",/stare mapy|stara mape|mapy historycz|mapa historycz|przedwojenn\w* map|archiwaln\w* map|wig\b/],
   ["x-zabory",/granice zabor|mapa zabor|zabor\w* na mapie/],

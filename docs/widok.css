@@ -3,8 +3,8 @@ html[data-widok=odkrywca] #atlasNav :is([data-t=statystyki],[data-t=dashboard]):
 html[data-widok=energia] #atlasNav [data-t=opowiesci]:not([aria-pressed=true]),
 html[data-widok=samorzad] #atlasNav [data-t=opowiesci]:not([aria-pressed=true]),
 html[data-widok=gmina] #atlasNav [data-t=statystyki]:not([aria-pressed=true]),
-html[data-widok=dzialka] #atlasNav :is([data-t=statystyki],[data-t=dashboard],[data-t=opowiesci]):not([aria-pressed=true]),
-html:is([data-widok=energia],[data-widok=samorzad],[data-widok=dzialka]) #atlasNav .gra{display:none!important}
+html[data-widok=dom] #atlasNav :is([data-t=statystyki],[data-t=dashboard],[data-t=opowiesci]):not([aria-pressed=true]),
+html:is([data-widok=energia],[data-widok=samorzad],[data-widok=dom]) #atlasNav .gra{display:none!important}
 #atlasNav .wi-btn{margin-left:auto;border:1.5px solid #cfdbe0;padding:7px 11px;min-height:40px;color:#254b5d}
 #atlasNav .wi-btn .kr{display:none}#atlasNav .wi-btn svg:last-child{width:14px;height:14px}
 #atlasNav .wi-btn~.jak{margin-left:0}
@@ -79,3 +79,6 @@ html:is([data-widok=energia],[data-widok=samorzad],[data-widok=dzialka]) #atlasN
 @media(max-height:760px) and (min-width:901px){#wstep .w-widoki{margin-top:20px}#wstep .w-widoki span img:first-child{aspect-ratio:16/9}}
 @media(max-width:767px){body[data-snap=full] #mpKamerdyner:not(:has(.mk-panel:not([hidden]))){visibility:hidden}}
 .wi-start:has(+#gminaCard){margin-top:0;margin-bottom:22px}
+/* wydanie z działkami: napis przy logo i zdanie w panelu warstw (wydanie.js) */
+.wyd-znak{margin-left:-2px;padding-left:12px;border-left:1.5px solid #cfdbe0;color:#306078;font:650 15px/1.3 var(--ui)}.wyd-info{margin:0 0 10px;font-size:13px;line-height:1.45;color:#4c5a61}.wyd-info a{color:#306078;font-weight:650}
+@media(max-width:1180px){.wyd-znak{display:none}}

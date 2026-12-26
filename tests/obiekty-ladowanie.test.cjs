@@ -13,6 +13,6 @@ test("radia i ciężarówki: jedenaście radioodbiorników ze zdjęciem i dziewi
   assert.equal(P.find(p => p.g && p.m === "Dzierżoniów").g, 11); assert.equal(P.find(p => p.g && p.m === "Starachowice").g, P.filter(p => String(p.z).endsWith(", Starachowice")).length);
   assert.match(czytaj("opowiesci-trzynaste.js"), /na imię Słupcio/);
 });
-test("karta: zakładka nazywa się Obiekt albo Działka, a przyciski podziałów łamią się w wiersze", () => {
-  assert.match(czytaj("app.js"), /obiekt\?"Obiekt":"Działka"/); assert.match(czytaj("service-places.js"), /data-obiekt-dzialka/); assert.match(czytaj("design.css"), /\.zab-chips\{display:flex;flex-wrap:wrap/); assert.doesNotMatch(czytaj("design.css"), /\.zab-chips\{[^}]*overflow-x/);
+test("karta: zakładka nazywa się Obiekt, Miejsce albo Działka, a przyciski podziałów łamią się w wiersze", () => {
+  assert.match(czytaj("app.js"), /miejsce=DZ\?"Działka":"Miejsce"/); assert.match(czytaj("app.js"), /obiekt\?"Obiekt":miejsce/); assert.match(czytaj("service-places.js"), /data-obiekt-dzialka/); assert.match(czytaj("design.css"), /\.zab-chips\{display:flex;flex-wrap:wrap/); assert.doesNotMatch(czytaj("design.css"), /\.zab-chips\{[^}]*overflow-x/);
 });

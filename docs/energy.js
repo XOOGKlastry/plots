@@ -3,7 +3,7 @@
    Stuknięcie w obiekt otwiera krótką kartę z nazwą, mocą i źródłem. */
 (function () {
   "use strict";
-  const app = window.PLOTS, map = app.map, esc = app.esc, BASE = app.base;
+  const app = window.PLOTS, map = app.map, esc = app.esc;
   const SRC = "energia";
   const KV = { 400: "#7f0000", 220: "#c62828", 110: "#ef5350" };
   const SOURCES = {
@@ -97,8 +97,8 @@
 
   const firstSymbol = () => map.getStyle().layers.find(l => l.type === "symbol")?.id;
   function ensureSource() {
-    if (!map.getSource(SRC)) { map.addSource(SRC, { type: "vector", tiles: [BASE + "/tiles/energia/{z}/{x}/{y}.pbf"], minzoom: 5, maxzoom: 14, attribution: "URE, GDOŚ, KOWR, UDT, GUGiK, © OpenStreetMap" }); app.registerOverlaySource?.(SRC); }
-    if (!map.getSource(OZE)) { map.addSource(OZE, { type: "vector", tiles: [BASE + "/tiles/oze/{z}/{x}/{y}.pbf"], minzoom: 7, maxzoom: 14, attribution: "GUGiK, GDOŚ, Rejestr Urbanistyczny" }); app.registerOverlaySource?.(OZE); }
+    if (!map.getSource(SRC)) { map.addSource(SRC, window.Punkt.zrodlo("energia", "URE, GDOŚ, KOWR, UDT, GUGiK, © OpenStreetMap")); app.registerOverlaySource?.(SRC); }
+    if (!map.getSource(OZE)) { map.addSource(OZE, window.Punkt.zrodlo("oze", "GUGiK, GDOŚ, Rejestr Urbanistyczny")); app.registerOverlaySource?.(OZE); }
     if (!map.getSource("energia-moce")) map.addSource("energia-moce", { type: "geojson", data: "data/gpz-moce.geojson", attribution: "Energa-Operator, PSE, © OpenStreetMap" });
     if (!map.getSource("energia-wpoz")) map.addSource("energia-wpoz", { type: "geojson", data: "data/energia/wiatr_pozwolenia.geojson", attribution: "GUNB (RWDZ)" });
     if (!map.getSource("energia-lad")) map.addSource("energia-lad", { type: "geojson", data: "data/ladowanie.geojson", attribution: "UDT (EIPA), © OpenStreetMap" });
@@ -171,7 +171,7 @@
         row("Plan ogólny", (p.u ? "uchwalony" : "w trakcie uchwalania") + (p.o ? `, strefa ${p.o}` : "")) + row("Rodzaj strefy", p.st) +
         row("Powierzchnia", `${fmt(p.ha)} ha` + (!p.pv && p.k1 != null ? `, w tym ${fmt(p.k1)} ha bez zastrzeżeń` : "")) +
         row("Orientacyjnie", p.pv ? `do ${fmt(p.szac)} MW` : `${fmt(p.szac, 0)} ${p.szac == 1 ? "turbina" : p.szac < 5 ? "turbiny" : "turbin"}`) +
-        row("Linia 110 kV", p.kv != null ? `${fmt(p.kv / 1000)} km` : "") + row("Najbliższa stacja GPZ", p.gm != null ? `${(p.gpz || "").replace(/^[„"]|[”"]$/g, "") || "bez nazwy"}, ${fmt(p.gm / 1000)} km` : "") +
+        row("Linia 110 kV", p.kv != null ? `${fmt(p.kv / 1000)} km` : "") + row("Najbliższa stacja GPZ", p.gm != null ? `${(p.gpz || "").replace(/[„”"]/g, "") || "bez nazwy"}, ${fmt(p.gm / 1000)} km` : "") +
         row("Wolna moc u operatora", p.mn ? `${fmt(p.mv, 0)} MW (${p.mn})` : "brak danych operatora") + row("Najbliższy dom", p.bm != null ? `${fmt(p.bm, 0)} m` : "") +
         row("Ochrona przyrody", (p.ochr || "").split(",").filter(Boolean).map(x => OCH[x] || x).join(", ") || "poza obszarami chronionymi") +
         `<p class="muted small">Plan ogólny dopuszcza tu tę technologię, ale inwestycję musi jeszcze umożliwić plan miejscowy, decyzja środowiskowa i warunki przyłączenia. ${p.pv ? "Grunty klas I–III mają dodatkowe ograniczenia." : "Założono turbinę 200 m, 700 m od domów, 100 m od Lasów Państwowych, 500 m od rzek i 300 m od strumieni."} Szacunek: ${p.pv ? "1 MW na 1,4 ha" : "1 turbina na 40 ha"}.</p>` +

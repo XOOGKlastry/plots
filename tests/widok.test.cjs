@@ -1,10 +1,10 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const read=f=>fs.readFileSync('docs/'+f,'utf8'),js=read('widok.js'),css=read('widok.css'),html=read('index.html'),sw=read('sw.js');
-const ID=['odkrywca','gmina','dzialka','energia','samorzad'];
+const ID=['odkrywca','gmina','dom','energia','samorzad'];
 test('widoki są te same w module, na ekranie startowym i w nagłówku strony; domyślnie cały serwis',()=>{
  const w=read('mapapolski/wstep.js');
  for(const id of ID){assert.match(js,new RegExp('\\n    '+id+': \\{ n: "'));assert.ok(w.includes('["'+id+'",'),id);}
- assert.match(html,/caly\|odkrywca\|gmina\|dzialka\|energia\|samorzad/);assert.match(html,/v===\"wskazniki\"\?\"samorzad\"/);assert.match(js,/DAWNE = \{ wskazniki: \"samorzad\" \}/);assert.match(html,/wi\.test\(wb\)\?wb:"caly"/);assert.match(js,/caly: \{ n: "Cały serwis"/);
+ assert.match(html,/caly\|odkrywca\|gmina\|dom\|energia\|samorzad/);assert.match(html,/v===\"wskazniki\"\?\"samorzad\"/);assert.match(js,/DAWNE = \{ wskazniki: \"samorzad\", dzialka: \"dom\" \}/);assert.match(html,/wi\.test\(wb\)\?wb:"caly"/);assert.match(js,/caly: \{ n: "Cały serwis"/);
 });
 test('działy warstw i działy gminy z widoków istnieją',()=>{
  const grupy=read('layer-regroup.js')+read('index.html')+read('planning.js')+read('extra-layers.js')+read('layer-ui.js'),dzialy=read('gminy.js').match(/const categories = \[([\s\S]*?)\]/)[1];

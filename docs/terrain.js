@@ -3,7 +3,7 @@
    ruch na drogach krajowych (GDDKiA GPR 2025). Warstwy w panelu i sekcja „Teren i otoczenie” w karcie miejsca. */
 (function () {
   "use strict";
-  const app = window.PLOTS, map = app.map, esc = app.esc, BASE = app.base;
+  const app = window.PLOTS, map = app.map, esc = app.esc, BASE = app.base, DZ = window.WYDANIE === "dzialki";
   const PIG = "https://cbdgmapa.pgi.gov.pl/arcgis/rest/services";
   const arcExport = (svc, layers) => `${PIG}/${svc}/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&dpi=96&format=png32&transparent=true&layers=show:${layers}&f=image`;
   const GAT = { SO: ["sosna", "#e3b94f"], "ŚW": ["świerk", "#2f6b3a"], JD: ["jodła", "#3f8f6a"], MD: ["modrzew", "#9bbf4a"], DG: ["daglezja", "#5a8f3c"],
@@ -42,26 +42,25 @@
 
   const LAYERS = [
     { id: "spis", label: "Mieszkańcy (Spis 2021)", desc: "Obwody spisowe GUS: gęstość, seniorzy, dzieci", kw: "ludność mieszkańcy spis gus gęstość seniorzy dzieci wiek",
-      add() { map.addSource("terr-spis", { type: "vector", tiles: [BASE + "/tiles/spis/{z}/{x}/{y}.pbf"], minzoom: 8, maxzoom: 14, attribution: "GUS, NSP 2021" });
+      add() { map.addSource("terr-spis", window.Punkt.zrodlo("spis", "GUS, NSP 2021"));
         map.addLayer({ id: "terr-spis", type: "fill", source: "terr-spis", "source-layer": "spis", paint: { "fill-color": stepExpr(spisMode), "fill-opacity": .62, "fill-outline-color": "rgba(80,60,40,.25)" } }, firstSymbol());
         map.addLayer({ id: "terr-spis-lbl", type: "symbol", source: "terr-spis", "source-layer": "spis_pkt", minzoom: 13.5,
           layout: { "text-field": ["to-string", ["get", "lud"]], "text-size": 11, "text-font": ["Barlow Semi Condensed Medium"], "symbol-placement": "point", "text-allow-overlap": false },
           paint: { "text-color": "#3a2a1a", "text-halo-color": "rgba(255,255,255,.9)", "text-halo-width": 1.4 } });
-        if (!map.getSource("terr-spis-sel")) map.addSource("terr-spis-sel", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-        map.addLayer({ id: "terr-spis-sel", type: "line", source: "terr-spis-sel", paint: { "line-color": "#1c1c1e", "line-width": 2.4 } }); },
+        map.addLayer({ id: "terr-spis-sel", type: "line", source: "terr-spis", "source-layer": "spis", filter: ["==", ["get", "id"], "-"], paint: { "line-color": "#1c1c1e", "line-width": 2.4 } }); },
       ids: ["terr-spis", "terr-spis-lbl", "terr-spis-sel"], legend: spisLegend },
     { id: "gunb", label: "Nowe inwestycje", desc: "Pozwolenia na budowę i zgłoszenia od 2021 r. (GUNB)", kw: "pozwolenia na budowę inwestycje gunb zgłoszenia budowy deweloper",
-      add() { map.addSource("terr-gunb", { type: "vector", tiles: [BASE + "/tiles/gunb/{z}/{x}/{y}.pbf"], minzoom: 12, maxzoom: 16, attribution: "GUNB, RWDZ" });
+      add() { map.addSource("terr-gunb", window.Punkt.zrodlo("gunb", "GUNB, RWDZ"));
         addGunbImages();
         map.addLayer({ id: "terr-gunb", type: "symbol", source: "terr-gunb", "source-layer": "gunb", layout: { "icon-image": gunbKey, "icon-size": ["interpolate", ["linear"], ["zoom"], 12, .5, 14, .75, 17, 1], "icon-allow-overlap": ["step", ["zoom"], false, 15, true], "icon-padding": 0 } }); },
-      ids: ["terr-gunb"], legend: () => `<div class="terr-legend">${GUNB.map(([, col, glyph, lab]) => `<span><img class="terr-sq" src="${sqUrl(col, glyph)}" alt="">${esc(lab)}</span>`).join("")}</div>` + `<small class="terr-unit">Widoczne po przybliżeniu. Punkt to środek działki z wniosku.</small>` },
+      ids: ["terr-gunb"], legend: () => `<div class="terr-legend">${GUNB.map(([, col, glyph, lab]) => `<span><img class="terr-sq" src="${sqUrl(col, glyph)}" alt="">${esc(lab)}</span>`).join("")}</div>` + `<small class="terr-unit">Widoczne po przybliżeniu. Punkt to środek terenu z wniosku.</small>` },
     { id: "egms", label: "Ruchy terenu", desc: "Osiadanie i wypiętrzanie 2016–2020 (Copernicus EGMS)", kw: "osiadanie ruchy terenu szkody górnicze egms satelita",
-      add() { map.addSource("terr-egms", { type: "raster", tiles: [BASE + "/tiles/egms/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 13, attribution: "Copernicus EGMS · PIG-PIB" });
+      add() { map.addSource("terr-egms", window.Punkt.zrodlo("egms", "Copernicus EGMS · PIG-PIB"));
         map.addLayer({ id: "terr-egms", type: "raster", source: "terr-egms", paint: { "raster-opacity": .8 } }, firstSymbol()); },
       ids: ["terr-egms"], legend: () => legendRow(["#7f0000", "#b30000", "#d7301f", "#fc8d59", "#fdcc8a", "#9ecae1", "#2171b5"], ["< −20", "−20…−10", "−10…−5", "−5…−3", "−3…−2", "+2…+3", "> +3"]) + `<small class="terr-unit">mm na rok, ruch pionowy; bez koloru = stabilnie</small>` },
     { id: "lasy", label: "Lasy: gatunki drzew", desc: "Drzewostany z Banku Danych o Lasach", kw: "lasy drzewostany gatunki drzew sosna dąb bdl lasy państwowe wiek",
       add() { const m = ["match", ["get", "gat"]]; for (const [k, [, c]] of Object.entries(GAT)) if (c) m.push(k, c); m.push("#8bc34a");
-        map.addSource("terr-lasy", { type: "vector", tiles: [BASE + "/tiles/lasy/{z}/{x}/{y}.pbf"], minzoom: 11, maxzoom: 15, attribution: "Bank Danych o Lasach" });
+        map.addSource("terr-lasy", window.Punkt.zrodlo("lasy", "Bank Danych o Lasach"));
         map.addLayer({ id: "terr-lasy", type: "fill", source: "terr-lasy", "source-layer": "lasy", paint: { "fill-color": m, "fill-opacity": .6, "fill-outline-color": "rgba(30,60,30,.35)" } }, firstSymbol()); },
       ids: ["terr-lasy"], legend: () => legendRow(["SO", "ŚW", "DB", "BK", "BRZ", "OL", "JD", "MD"].map(k => GAT[k][1]), ["SO", "ŚW", "DB", "BK", "BRZ", "OL", "JD", "MD"].map(k => GAT[k][0])) + `<small class="terr-unit">Dominujący gatunek drzewostanu; widoczne po przybliżeniu</small>` },
     { id: "powodz", label: "Zagrożenie powodziowe", desc: "Obszary zalewowe z map Wód Polskich (ISOK)", kw: "powódź zalewowe zagrożenie powodziowe isok wody polskie rzeka wał zalanie",
@@ -257,8 +256,8 @@
   /* Grid distances, the plan's renewable zone and whether a wind turbine may stand here. */
   const km = m => m >= 1000 ? `${(m / 1000).toLocaleString("pl-PL", { maximumFractionDigits: m >= 10000 ? 0 : 1 })} km` : `${fmt(m)} m`;
   const WHY = { bud700: "do 700 m od budynku mieszkalnego", pn: "w parku narodowym lub do 2 km od niego (10H)", rez: "w rezerwacie przyrody lub do 500 m od niego", pk: "w parku krajobrazowym",
-    n2k: "na obszarze Natura 2000", nn: "przy linii 220 lub 400 kV (pas 480 m)", las: "w lesie", pgl100: "do 100 m od gruntów Lasów Państwowych", rzeka: "do 500 m od rzeki", potok: "do 300 m od strumienia lub potoku", woda: "na wodach powierzchniowych", las200: "do 200 m od lasu", staw: "do 200 m od jeziora lub stawu", uzytek: "w użytku ekologicznym", zpk: "w zespole przyrodniczo-krajobrazowym" };
-  const TWARDE = ["las", "pgl100", "rzeka", "potok", "woda"]; // nasze zasady ostrożniejsze niż ustawa, zob. warstwa „Obszary dla elektrowni wiatrowych”
+    n2k: "na obszarze Natura 2000", nn: "przy linii 220 lub 400 kV (pas 480 m)", las: "w lesie", pgl100: "do 100 m od gruntów Lasów Państwowych", rzeka: "do 500 m od rzeki", potok: "do 300 m od strumienia lub potoku", woda: "na wodach powierzchniowych", las200: "do 200 m od lasu", staw: "do 200 m od jeziora lub stawu", chron: "w parku, rezerwacie albo na obszarze Natura 2000 lub tuż przy ich granicy", blisko: "do 200 m stąd jest las, jezioro albo staw", skraj: "na skraju obszaru wykluczonego", uzytek: "w użytku ekologicznym", zpk: "w zespole przyrodniczo-krajobrazowym" };
+  const TWARDE = ["las", "pgl100", "rzeka", "potok", "woda", "skraj"]; // nasze zasady ostrożniejsze niż ustawa, zob. warstwa „Obszary dla elektrowni wiatrowych”
   const enBtn = (layer, label) => `<button type="button" class="terr-map" data-en-layer="${layer}">${window.Icons.svg("map-trifold")}<span>${label}</span></button>`;
   function energyRows(e) {
     const out = [], chips = [];
@@ -324,10 +323,7 @@
       ${top(o.ps, "Więcej seniorów", "Mniej seniorów")}${top(o.pd, "Więcej dzieci i młodzieży", "Mniej dzieci i młodzieży")}
       <small class="muted">Obwód statystyczny ${esc(o.nr || o.id)} · GUS, Narodowy Spis Powszechny 2021</small></div>`;
   }
-  function showSel(geom) {
-    const src = map.getSource("terr-spis-sel");
-    if (src) src.setData(geom ? { type: "Feature", geometry: geom, properties: {} } : { type: "FeatureCollection", features: [] });
-  }
+  function showSel(id) { if (map.getLayer("terr-spis-sel")) map.setFilter("terr-spis-sel", ["==", ["get", "id"], id ?? "-"]); }
   const spisOn = () => !!map.getLayer("terr-spis") && map.getLayoutProperty("terr-spis", "visibility") !== "none";
   let obwSeq = 0;
   async function gminaName(k) {
@@ -342,7 +338,7 @@
     if (my !== obwSeq || !el.isConnected) return;
     el.innerHTML = bare ? obwodHTML(r) : row("users-three", "Obwód spisowy (Spis 2021)", obwodHTML(r), "spis");
     bindAges(el);
-    if (spisOn()) showSel(r.obwod.geom);
+    if (spisOn()) showSel(r.obwod.id);
   }
   // Below the parcel zoom a tap on the census layer opens the district card.
   function handleClick(e) {
@@ -354,8 +350,8 @@
     return true;
   }
 
-  /* „Najważniejsze”: trzy odpowiedzi na górze karty miejsca (plan, powódź, internet). Stuknięcie przewija do szczegółów. */
-  const KEYS = [["plan", "map-trifold", "Plan miejscowy"], ["powodz", "waves", "Powódź"], ["net", "wifi-high", "Internet"]];
+  /* „Najważniejsze”: trzy odpowiedzi na górze karty miejsca (plan, powódź i internet; bez własnego serwera zamiast internetu mieszkańcy w okolicy). Stuknięcie przewija do szczegółów. */
+  const KEYS = [["plan", "map-trifold", "Plan miejscowy"], ["powodz", "waves", "Powódź"], DZ ? ["net", "wifi-high", "Internet"] : ["lud", "users-three", "Mieszkańcy do 1 km"]];
   let keyPlace = null;
   function keyStrip(sec, place) {
     keyPlace = place;
@@ -365,7 +361,7 @@
     strip.innerHTML = KEYS.map(([k, icon, label]) => `<button type="button" class="key-chip wait" data-key="${k}">${window.Icons.svg(icon)}<span><small>${label}</small><b>sprawdzam…</b></span></button>`).join("");
     strip.onclick = e => {
       const b = e.target.closest("[data-key]"); if (!b) return;
-      const target = b.dataset.key === "plan" ? document.getElementById("placePlans") : document.querySelector(`#placeTerrain [data-slot="${b.dataset.key}"]`);
+      const target = b.dataset.key === "plan" ? document.getElementById("placePlans") : document.querySelector(`#placeTerrain [data-slot="${b.dataset.key === "lud" ? "tail" : b.dataset.key}"]`);
       const det = target?.closest("details"); if (det) det.open = true;
       target?.scrollIntoView({ behavior: window.Motion?.on() ? "smooth" : "auto", block: "start" });
     };
@@ -390,9 +386,11 @@
     cardPlace = place; const my = ++seq; el.innerHTML = `<div data-slot="powodz"><p class="muted small">Sprawdzam zagrożenie powodziowe…</p></div><div data-slot="rest"><p class="muted small">Wczytuję dane o terenie…</p></div><div data-slot="net"></div><div data-slot="tail"></div>`;
     const q = `?lon=${place.lon}&lat=${place.lat}`, live = () => my === seq && el.isConnected;
     floodAt(place).then(f => { if (live()) fillSlot(el, "powodz", place, floodView(f), "waves"); });
-    app.api("/api/internet" + q).catch(() => null).then(r => { if (live()) fillSlot(el, "net", place, netView(r), "wifi-high"); });
+    if (DZ) app.api("/api/internet" + q).catch(() => null).then(r => { if (live()) fillSlot(el, "net", place, netView(r), "wifi-high"); });
     const [t, l] = await Promise.all([app.api("/api/teren" + q).catch(() => null), app.api("/api/ludnosc" + q).catch(() => null)]);
     if (!live()) return;
+    if (!DZ) { setKey("lud", place, l?.r?.["1000"] ? { tone: "info", text: fmt(l.r["1000"].lud) } : { tone: "none", text: "brak danych" });
+      el.querySelector('[data-slot="net"]').innerHTML = `<p class="source-note muted">Zasięg internetu stacjonarnego pod adresem pokazuje <a href="https://internet.gov.pl/map/" target="_blank" rel="noopener noreferrer">internet.gov.pl</a> (UKE).</p>`; }
     const rest = el.querySelector('[data-slot="rest"]');
     const [main, res, forest] = render(t, l), end = el.querySelector('[data-slot="tail"]');
     rest.innerHTML = main;

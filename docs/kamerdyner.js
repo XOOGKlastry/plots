@@ -443,7 +443,7 @@
    message("Wybierz wskaźnik do porównania.");for(const d of ds)append(button(d.label,()=>go(d),d.unit));
  }
  async function placeActions(q,token){
-   if(!q.place){message("Wpisz nazwę miejsca, adres lub identyfikator działki.");return;}
+   if(!q.place){message("Wpisz nazwę miejsca albo adres.");return;}
    const list=await G().all();if(token!==seq)return;
    const hit=M.locate(q.place,list,window.Asystent?.lemmaName);
    if(hit.multiple){message("Podaj jedną gminę albo poproś o porównanie.");return;}

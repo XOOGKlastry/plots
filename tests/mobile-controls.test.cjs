@@ -8,7 +8,7 @@ test("wyszukiwarka mieści wyniki nad klawiaturą i ignoruje odpowiedź z poprze
  q.focus=()=>{document.activeElement=q;q.handlers.focus?.()};q.blur=()=>{document.activeElement=null;q.handlers.blur?.()};
  const viewport={offsetTop:0,height:316,addEventListener(k,f){events[k]=f}};
  let pending={};const w={visualViewport:viewport,addEventListener(k,f){events[k]=f},PLOTS_GMINY:{search(s){return new Promise(resolve=>pending[s]=resolve)},select(k){calls.push(k)}}};
- const context={window:w,document,innerHeight:740,addEventListener(){},$:s=>({"#q":q,"#sugg":sugg,"#qClear":clear,"#search":form}[s]),esc:s=>s,api:async()=>({wyniki:[]}),setTimeout,clearTimeout,Promise};
+ const context={DZ:false,window:w,document,innerHeight:740,addEventListener(){},$:s=>({"#q":q,"#sugg":sugg,"#qClear":clear,"#search":form}[s]),esc:s=>s,api:async()=>({wyniki:[]}),setTimeout,clearTimeout,Promise};
  vm.runInNewContext(source+"\nwindow._suggest=suggest;",context);
  const first=w._suggest("Tychy"),second=w._suggest("Goczałkowice");
  pending["Goczałkowice"]([{title:"Goczałkowice-Zdrój",kind:"gmina",data:{k:"2410012"}}]);await second;

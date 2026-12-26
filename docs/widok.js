@@ -1,8 +1,8 @@
-/* Widok serwisu: ten sam atlas ułożony pod to, po co ktoś przyszedł: zwiedza, sprawdza swoją gminę, ogląda działkę, planuje energię
+/* Widok serwisu: ten sam atlas ułożony pod to, po co ktoś przyszedł: zwiedza, sprawdza swoją gminę, sprawdza dom i okolicę, planuje energię
    albo pracuje w urzędzie i porównuje dane. Widok zmienia kolejność i liczbę zakładek, działy warstw, kolejność działów gminy i skróty.
    Skróty dzielą się na zadania (mapa i dane) i narzędzia (planery, raporty). Narzędzia przechodzą przez rejestr dostep.js.
    Niczego nie wyłącza na dobre: szukanie warstw obejmuje wszystko, linki działają, a zakładka otwarta z linku pokazuje się na pasku.
-   Wybór jest w przeglądarce (mp.widok); link: ?widok=odkrywca|gmina|dzialka|energia|samorzad|caly (dawne „wskazniki” to dziś „samorzad”).
+   Wybór jest w przeglądarce (mp.widok); link: ?widok=odkrywca|gmina|dom|energia|samorzad|caly (dawne „wskazniki” to dziś „samorzad”, a „dzialka” to „dom”).
    Ukrywanie zakładek jest w widok.css, po atrybucie <html data-widok>, ustawianym już w nagłówku strony, żeby pasek nie mrugał. */
 (function () {
   "use strict";
@@ -16,9 +16,10 @@
   const planer = () => { app.closeLayers?.(); window.AtlasEnergia?.({ adres: G()?.current?.() || "" }); }, biogaz = () => { app.closeLayers?.(); window.AtlasBiogaz?.(); };
   const raport = () => poGminie(() => { G().openDetails(); window.GminaReport?.open(); }, "raport"), prezentacja = () => poGminie(() => $("#gminaCard [data-open-prezentacja]")?.click(), "prezentację");
   const arkusz = k => () => { const f = "oze.html" + (k ? "?k=" + k : ""), idz = () => { location.href = f; }; window.Dostep ? window.Dostep.wejdz("ranking-oze", idz) : idz(); };
+  const DZ = window.WYDANIE === "dzialki"; // wydanie z działkami (wydanie.js)
   const N = { planer: ["solar-panel", "Planer energii gminy", "czy starczy jej własnego prądu", planer, "planer", "planer-energii"], biogaz: ["pitchfork", "Planer biogazowni", "obornik, zakłady i dobre pola", biogaz, "biogaz", "planer-biogazu"],
     ranking: ["chart-bar", "Ranking gmin pod OZE", "arkusz z ocenami i miejscami", arkusz(), "ranking", "ranking-oze"], raport: ["file-text", "Raport PDF gminy", "dane, wykresy i źródła do druku", raport, "raport", "raport-gminy"],
-    prez: ["play", "Prezentacja gminy", "na spotkanie albo sesję rady", prezentacja, "prezentacja", "prezentacja"], dz: ["file-text", "Raport PDF działki", "w karcie wybranej działki", () => { szukajAdresu(); app.toast("Wybierz działkę albo adres. Raport PDF jest w jej karcie."); }, "raport", "raport-dzialki"] };
+    prez: ["play", "Prezentacja gminy", "na spotkanie albo sesję rady", prezentacja, "prezentacja", "prezentacja"], dz: ["file-text", `Raport PDF ${DZ ? "działki" : "miejsca"}`, "adres, plan i zagrożenia do druku", () => { szukajAdresu(); app.toast("Wybierz adres albo punkt na mapie. Raport PDF jest na jego karcie."); }, "raport", "raport-dzialki"] };
   const WIDOKI = {
     caly: { n: "Cały serwis", i: "stack", o: "Wszystkie mapy, dane i opowieści" },
     odkrywca: { n: "Zwiedzam Polskę", i: "castle-turret", o: "Opowieści, zamki, stare mapy i niezwykłe miejsca",
@@ -31,14 +32,14 @@
       tabs: ["profil", "mapa", "dashboard", "opowiesci"], dzialy: ["O gminie", "Ludność", "Warunki życia", "Szkoły i rekreacja", "Zdrowie i służby", "Środowisko", "Transport"], wsk: "ludnosc",
       grupy: ["Ludzie i okolica", "Powietrze", "Miasta i wsie", "Kultura i nauka", "Sport, imprezy i noclegi", "Drogi i kolej", "Historia", "Zagrożenia"],
       start: async () => { await idz("mapa"); szukajGminy(); },
-      skroty: [["crosshair", "Pokaż, gdzie jestem", "gmina i działka pod stopami", () => { app.closeLayers?.(); $("#locate")?.click(); }, "adres"], ["wind", "Czym oddychamy", "pył w powietrzu w całej Polsce", warstwa("zas-air"), "powietrze"], ["users", "Kto się tu urodził", "znane osoby z okolicy", warstwa("x-urodzeni"), "urodzeni"], ["money", "Ceny mieszkań", "z aktów notarialnych", warstwa("surPrices"), "ceny"]],
+      skroty: [["crosshair", "Pokaż, gdzie jestem", "gmina i miejsce pod stopami", () => { app.closeLayers?.(); $("#locate")?.click(); }, "adres"], ["wind", "Czym oddychamy", "pył w powietrzu w całej Polsce", warstwa("zas-air"), "powietrze"], ["users", "Kto się tu urodził", "znane osoby z okolicy", warstwa("x-urodzeni"), "urodzeni"], ["money", "Ceny mieszkań", "z aktów notarialnych", warstwa("surPrices"), "ceny"]],
       gmina: [["sparkle", "Ciekawostki", "zdjęcia, historia i rekordy", dzial("O gminie")], ["users", "Ludzie", "ilu nas jest i w jakim wieku", dzial("Ludność")], ["graduation-cap", "Szkoły i rekreacja", "szkoły, przedszkola, boiska", dzial("Szkoły i rekreacja")], ["leaf", "Środowisko", "powietrze, lasy i woda", dzial("Środowisko")], ["scroll", "Stara mapa tego miejsca", "włącz na mapie", warstwa("x-stare-mapy")]],
       narzedzia: [], narzGminy: [N.prez, N.raport] },
-    dzialka: { n: "Dom i działka", i: "house-line", o: "Granice, plany, zagrożenia i ceny",
+    dom: { n: "Dom i okolica", i: "house-line", o: "Plany, zagrożenia, ceny i sąsiedztwo",
       tabs: ["mapa", "profil"], dzialy: ["Planowanie", "Infrastruktura", "Środowisko", "Transport"],
       grupy: ["Planowanie przestrzenne", "Zagrożenia", "Ludzie i okolica", "Przyroda i grunt", "Woda", "Powietrze", "Drogi i kolej"],
       start: async () => { await idz("mapa"); if (!app.isMobile()) szukajAdresu(); else pokazSkroty(); },
-      skroty: [["map-pin", "Znajdź adres albo działkę", "granice i dane z ewidencji", szukajAdresu, "adres"], ["map-trifold", "Plany miejscowe", "co wolno zbudować", zBliska("plan-mpzp", 15.2, 18.9969, 50.1145, "Tychy"), "plan"], ["waves", "Zagrożenie powodzią", "obszary z map urzędowych", zBliska("terr-powodz", 14.3, 17.09, 51.1, "Odra we Wrocławiu"), "powodz"], ["money", "Ceny mieszkań", "z aktów notarialnych", warstwa("surPrices"), "ceny"], ["warning", "Osuwiska", "i tereny zagrożone", zBliska("terr-osuwiska", 12.6, 20.65, 49.69, "Beskid Wyspowy"), "osuwiska"]],
+      skroty: [["map-pin", DZ ? "Znajdź adres albo działkę" : "Sprawdź swój adres", DZ ? "granice i dane z ewidencji" : "plan, powódź i sąsiedztwo", szukajAdresu, "adres"], ["map-trifold", "Plany miejscowe", "co wolno zbudować", zBliska("plan-mpzp", 15.2, 18.9969, 50.1145, "Tychy"), "plan"], ["waves", "Zagrożenie powodzią", "obszary z map urzędowych", zBliska("terr-powodz", 14.3, 17.09, 51.1, "Odra we Wrocławiu"), "powodz"], ["money", "Ceny mieszkań", "z aktów notarialnych", warstwa("surPrices"), "ceny"], ["warning", "Osuwiska", "i tereny zagrożone", zBliska("terr-osuwiska", 12.6, 20.65, 49.69, "Beskid Wyspowy"), "osuwiska"]],
       gmina: [["map-trifold", "Planowanie", "plany w tej gminie", dzial("Planowanie")], ["map-trifold", "Plan miejscowy na mapie", "włącz warstwę", zBliska("plan-mpzp", 15.2)], ["waves", "Zagrożenie powodzią", "włącz warstwę", zBliska("terr-powodz", 14.3)]],
       narzedzia: [N.dz], narzGminy: [N.dz] },
     energia: { n: "Energia", narzNajpierw: true, i: "lightning", o: "Sieci, wolne moce, wiatr, słońce i biogaz",
@@ -56,7 +57,7 @@
       gmina: [["arrows-left-right", "Porównanie", "ta gmina i podobne", dzial("Porównanie")], ["chart-bar", "Wykresy", "na tle sąsiadów i Polski", () => idz("dashboard")], ["coins", "Finanse i firmy", "dochody, wydatki, podatki", dzial("Finanse i firmy")], ["poland", "Na tle Polski", "mapa i ranking wskaźnika", () => polska(P()?.get("wskaznik") || "saldo_migracji")]],
       narzedzia: [N.raport, N.prez, N.planer], narzGminy: [N.raport, N.prez, N.planer] }
   };
-  const DAWNE = { wskazniki: "samorzad" }, ktory = k => { k = DAWNE[k] || k; return WIDOKI[k] ? k : null; };
+  const DAWNE = { wskazniki: "samorzad", dzialka: "dom" }, ktory = k => { k = DAWNE[k] || k; return WIDOKI[k] ? k : null; };
   /* Obraz widoku i kulka w przebraniu: img/widok (mapy z atlasu i ortofotomapa GUGiK). */
   const obraz = k => `img/widok/${k}.webp?v=2`, kulka = k => `<img class="wi-ku" src="${k === "caly" ? "mapapolski/kulka.svg" : `img/widok/k-${k}.svg?v=2`}" alt="" width="40" height="47" decoding="async">`;
   const KAFLE = Object.keys(WIDOKI).filter(k => k !== "caly");

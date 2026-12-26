@@ -101,7 +101,7 @@ html:not(.no-anim):not(.bez-ruchu) .ep:not([hidden]){animation:ep .3s cubic-bezi
 
   /* ---------- teren: siatka planera biogazowni (czerwony kanał: bity 0-2 odległość od domu, 3 ochrona, 4 pole, 128 poza Polską; zielony kanał: wiatr 2 bez zastrzeżeń, 1 wymaga badań, 0 wykluczony, sprawdzane dla środka kratki) ---------- */
   const SW = 1024 * 256, px = ([lo, la]) => { const s = Math.sin(la * Math.PI / 180); return [(lo + 180) / 360 * SW, (.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * SW]; }, ll = (x, y) => [x / SW * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * y / SW))) * 180 / Math.PI];
-  const kaf = new Map(), kafel = (x, y) => { const k = x + "-" + y; if (!kaf.has(k)) kaf.set(k, fetch(`data/biogaz/kafle/${k}.webp?v=2`).then(r => r.ok ? r.blob() : null).then(b => b && createImageBitmap(b, { colorSpaceConversion: "none", premultiplyAlpha: "none" })).catch(() => { kaf.delete(k); return null; })); return kaf.get(k); };
+  const kaf = new Map(), kafel = (x, y) => { const k = x + "-" + y; if (!kaf.has(k)) kaf.set(k, fetch(`data/biogaz/kafle/${k}.webp?v=3`).then(r => r.ok ? r.blob() : null).then(b => b && createImageBitmap(b, { colorSpaceConversion: "none", premultiplyAlpha: "none" })).catch(() => { kaf.delete(k); return null; })); return kaf.get(k); };
   const obrys = q => D.k.get(D.g[q][0])?.polygons || [], ramka = Q => { let a = 99, b = 99, c = 0, d = 0; for (const q of Q) for (const p of obrys(q)) for (const [x, y] of p[0]) { if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > d) d = y; } return [a, b, c, d]; };
   async function teren() {
     const [a, b, c, d] = ramka(W), [x1, y1] = px([a, d]), [x2, y2] = px([c, b]), x0 = Math.floor(x1) - 1, y0 = Math.floor(y1) - 1, w = Math.ceil(x2) - x0 + 2, h = Math.ceil(y2) - y0 + 2;

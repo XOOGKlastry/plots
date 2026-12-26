@@ -1,7 +1,7 @@
 /* Struktura gminy: pokrycie terenu BDOT10k jednej gminy w 3D (bryły do obracania), karta z wykresem i przełącznikami klas,
    drogi od razu narysowane, numery dróg krajowych, wojewódzkich i autostrad. Tryb wyłączny: zamyka Polskę, Wykresy i inne moduły,
    a przejście do innego trybu zamyka strukturę.
-   Dane: /api/struktura/<teryt> (server/public_api.py), liczone raz na gminę i trzymane na dysku serwera. */
+   Dane: jeden plik struktura.pmtiles w magazynie kafli (mapgen/nowe/kafle/struktura.py, to samo liczenie co /api/struktura w server/public_api.py). */
 (function () {
   "use strict";
   const app = window.PLOTS; if (!app) return;
@@ -246,9 +246,8 @@ body.struct-open .urz-pin,body.struct-open .urz-panel,body.struct-open .urz-view
     document.body.classList.add("struct-open"); window.UIHistory?.open("struktura", () => close(true));
     const g = (await window.PLOTS_GMINY.all?.())?.find(x => x.k === t); shell(g?.n || "Gmina");
     try {
-      const r = await fetch(app.base + "/api/struktura/" + t + "?v=4", { signal: AbortSignal.timeout(130000) }); if (!r.ok) throw Error(r.status);
-      data = await r.json(); if (!document.body.classList.contains("struct-open")) return;
-    } catch (e) { if (sheet) sheet.querySelector(".st-body").innerHTML = `<div class="st-load">Serwer nie odpowiada. Spróbuj za chwilę.</div>`; return; }
+      data = await window.Punkt.struktura(t); if (!document.body.classList.contains("struct-open")) return;
+    } catch (e) { if (sheet) sheet.querySelector(".st-body").innerHTML = `<div class="st-load">Nie udało się wczytać danych. Spróbuj za chwilę.</div>`; return; }
     on = Object.fromEntries(C.map(c => [c[0], !!data.ha?.[c[0]]])); roadsOn = true; is3d = true;
     const [w, s, e, n] = data.bbox; scale = Math.max(.5, Math.min(4, Math.hypot((e - w) * 68, (n - s) * 111) / 18));
     if (!map.style?._loaded) await new Promise(r => { const f = () => { if (map.style?._loaded) { map.off("styledata", f); r(); } }; map.on("styledata", f); f(); });

@@ -4,7 +4,8 @@
   const $ = (s) => document.querySelector(s);
   const params = new URLSearchParams(location.search);
   const CFG = window.PLOTS_CONFIG || {};
-  const BASE = (params.get("tiles") || CFG.TILES_URL || "http://127.0.0.1:5001").replace(/\/$/, "");
+  const DZ = window.WYDANIE === "dzialki"; // wydanie z działkami ma własny serwer, atlas nie (wydanie.js, punkt.js)
+  const BASE = !DZ ? "" : (params.get("tiles") || CFG.TILES_URL || "http://127.0.0.1:5001").replace(/\/$/, "");
   const MINZ = +(params.get("minzoom") || CFG.MIN_ZOOM || 13);
   const ADR_MINZ = +(CFG.ADR_MIN_ZOOM || 16);
   window.PLOTS_CFG_MINZ = MINZ;
@@ -292,7 +293,7 @@
   }
   function updStatus() {
     const z = map.getZoom();
-    $("#adrZoomHint").textContent = z < ADR_MINZ ? "Widoczne przy większym przybliżeniu" : "Widoczne w tym przybliżeniu";
+    if (DZ) $("#adrZoomHint").textContent = z < ADR_MINZ ? "Widoczne przy większym przybliżeniu" : "Widoczne w tym przybliżeniu";
   }
 
   /* ---------- Cards ---------- */
@@ -338,17 +339,17 @@
     return `<div class="kicker"><i style="background:#d81b60;border-radius:50%"></i>Punkt adresowy</div>
       <div class="idrow"><code style="font-family:var(--ui);font-weight:700;font-size:17px;word-break:normal">${esc(adrText(p))}</code>${copyBtn(adrText(p))}</div>
       ${navButtons(p)}
-      <details class="place-section" open><summary>${Icons.svg('ruler')}Działka pod adresem</summary><div id="adrParcel"><p class="muted small">Wczytuję działkę…</p></div></details><details class="place-section"><summary>${Icons.svg('map-trifold')}MPZP i plany ogólne</summary><div id="placePlans"></div></details><button type="button" class="place-distance-action" data-open-distance>${Icons.svg('person-simple-walk')}Otwórz moduł odległości${Icons.svg('caret-right')}</button><button type="button" class="place-distance-action" data-open-transit>${Icons.svg('bus')}Komunikacja publiczna: czas dojazdu${Icons.svg('caret-right')}</button>`;
+      ${DZ?`<details class="place-section" open><summary>${Icons.svg('ruler')}Działka pod adresem</summary><div id="adrParcel"><p class="muted small">Wczytuję działkę…</p></div></details>`:""}<details class="place-section"${DZ?"":" open"}><summary>${Icons.svg('map-trifold')}MPZP i plany ogólne</summary><div id="placePlans"></div></details><button type="button" class="place-distance-action" data-open-distance>${Icons.svg('person-simple-walk')}Otwórz moduł odległości${Icons.svg('caret-right')}</button><button type="button" class="place-distance-action" data-open-transit>${Icons.svg('bus')}Komunikacja publiczna: czas dojazdu${Icons.svg('caret-right')}</button>`;
   }
   const card = $("#card");
   function clearPlace(){addressRequest++;selectedParcelId=null;currentPlace=null;highlight(null);if(selMarker){selMarker.remove();selMarker=null;}card.innerHTML='<div class="emptymsg"><h1>Wybierz miejsce</h1><p>Wskaż punkt na mapie lub użyj wyszukiwarki.</p></div>';card.classList.add("empty");document.dispatchEvent(new Event("plots:selection"));snap("hidden");document.body.classList.add("collapsed");}
-  /* Karta sklepu, szkoły itp. to „Obiekt”, karta działki i adresu to „Działka”. */
-  function nameTab(obiekt){document.querySelectorAll('[data-tab="info"]').forEach(b=>{const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);for(let n;(n=w.nextNode());)if(/^\s*(Działka|Obiekt)\s*$/.test(n.data))n.data=obiekt?"Obiekt":"Działka";});}
+  /* Karta sklepu, szkoły itp. to „Obiekt”, karta działki i adresu to „Działka”, a w atlasie „Miejsce”. */
+  function nameTab(obiekt){const miejsce=DZ?"Działka":"Miejsce";document.querySelectorAll('[data-tab="info"]').forEach(b=>{const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);for(let n;(n=w.nextNode());)if(/^\s*(Działka|Obiekt|Miejsce)\s*$/.test(n.data))n.data=obiekt?"Obiekt":miejsce;});}
   function showCard(html) {
     const distanceOpen=window.DistanceModule?.isOpen();if(distanceOpen)window.DistanceModule.close({history:false});window.UIHistory?.open("place",clearPlace,distanceOpen);
     closeLayers();
     document.dispatchEvent(new Event("plots:selection"));
-    card.classList.remove("empty"); card.innerHTML = html;card.classList.remove("card-enter");void card.offsetWidth;card.classList.add("card-enter"); nameTab(!/parcel-register|adrParcel|Wskazane miejsce|>Planowanie<|>Obwód spisowy</.test(html)); tab("info");
+    card.classList.remove("empty"); card.innerHTML = html;card.classList.remove("card-enter");void card.offsetWidth;card.classList.add("card-enter"); nameTab(!/parcel-register|adrParcel|placePlans|Wskazane miejsce|>Planowanie<|>Obwód spisowy</.test(html)); tab("info");
     if (isMobile()) snap("half");
     else document.body.classList.remove("collapsed");
   }
@@ -368,7 +369,7 @@
   let mapFocused=false;
   function applyParcelColors(){if(map.getLayer('dz-fill')){map.setPaintProperty('dz-fill','fill-color',parcelColors==='groups'?matchExpr:'#8da1b5');map.setPaintProperty('dz-fill','fill-opacity',parcelColors==='groups'?(mapFocused?Math.min(store.get('opac',45)/100,.09):store.get('opac',45)/100):.025);}}
   function focusMap(active){mapFocused=active;applyParcelColors();}
-  function setDistanceMode(on){document.body.classList.toggle('distance-mode',on);for(const [ids,checked]of [[['dz-fill','dz-line','dz-sel'],$('#lyrDz').checked],[['adr-pt','adr-lbl','adr-hit'],$('#lyrAdr').checked]])ids.forEach(id=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',checked&&(!on||id.startsWith('adr-'))?'visible':'none');});if(!on)snap(panel.dataset.snap||'half');document.dispatchEvent(new CustomEvent('plots:mode',{detail:on?'distance':'place'}));}
+  function setDistanceMode(on){document.body.classList.toggle('distance-mode',on);if(DZ)for(const [ids,checked]of [[['dz-fill','dz-line','dz-sel'],$('#lyrDz').checked],[['adr-pt','adr-lbl','adr-hit'],$('#lyrAdr').checked]])ids.forEach(id=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',checked&&(!on||id.startsWith('adr-'))?'visible':'none');});if(!on)snap(panel.dataset.snap||'half');document.dispatchEvent(new CustomEvent('plots:mode',{detail:on?'distance':'place'}));}
 
   document.addEventListener('plots:selection',()=>focusMap(false));
   let currentPlace=null;
@@ -377,6 +378,7 @@
 
   /* ---------- API ---------- */
   async function api(path,options={}) {
+    const zPunktu = window.Punkt?.api(path); if (zPunktu) return zPunktu;
     const r = await fetch(BASE + path, { signal: AbortSignal.timeout(12000),...options });
     if (!r.ok) {const detail=await r.json().catch(()=>({}));const error=new Error(detail.error||(r.status === 404 ? "Nie znaleziono" : "Błąd API " + r.status));error.status=r.status;throw error;}
     return r.json();
@@ -401,6 +403,7 @@
     document.dispatchEvent(new CustomEvent("plots:address", {detail:p}));
     window.PLOTS_PLANNING?.loadInto({lon,lat},document.getElementById("placePlans"));
     framePoint(lon,lat);
+    if (!DZ) return;
     try {
       const d = await fetchAt(lon, lat);
       if (requestId !== addressRequest) return;
@@ -411,6 +414,14 @@
       if (box) box.innerHTML = `<h4 style="margin-top:22px">Działka pod adresem</h4>` + parcelCard(d,true);
     } catch (e) {const box=$("#adrParcel");if(box)box.innerHTML='<p class="muted small">Brak działki w tym punkcie.</p>';}
   }
+  /* Atlas: karta wskazanego punktu. Nazwę daje najbliższy punkt adresowy GUGiK, resztę plany i „Teren i otoczenie”. */
+  function showPlace(point){
+    if(window.DistanceModule?.isOpen()){window.DistanceModule.setOrigin({...point,label:"Wskazane miejsce"});return;}
+    const requestId=++addressRequest;selectedParcelId=null;currentPlace=point;mark([point.lon,point.lat]);
+    showCard(`<div class="phead"><div><h2>Wskazane miejsce</h2><p class="muted small" data-przy>${point.lat.toFixed(5)}, ${point.lon.toFixed(5)}</p></div></div>${navButtons({lat:point.lat,lon:point.lon,adres:"Wskazane miejsce"})}<details class="place-section" open><summary>${Icons.svg('map-trifold')}MPZP i plany ogólne</summary><div id="placePlans"></div></details><button type="button" class="place-distance-action" data-open-distance>${Icons.svg('person-simple-walk')}Otwórz moduł odległości${Icons.svg('caret-right')}</button><button type="button" class="place-distance-action" data-open-transit>${Icons.svg('bus')}Komunikacja publiczna: czas dojazdu${Icons.svg('caret-right')}</button>`);
+    document.dispatchEvent(new CustomEvent('plots:point',{detail:point}));window.PLOTS_PLANNING?.loadInto(point,document.getElementById('placePlans'));
+    api(`/api/adres-punkt?lon=${point.lon}&lat=${point.lat}`).then(a=>{const h=card.querySelector(".phead h2"),p=card.querySelector("[data-przy]");if(requestId!==addressRequest||!a?.address||!h||!p)return;if(a.m<=40){h.textContent=a.address;p.textContent=a.m>5?`Najbliższy adres, ${a.m} m od wskazanego punktu`:"Punkt adresowy";}else p.textContent=`Najbliższy adres: ${a.address}, ${a.m} m stąd`;}).catch(()=>{});
+  }
   function showParcelFull(d) {
     selectParcel(d);
     if (d.bbox) frame([...d.bbox[0],...d.bbox[1]],18);
@@ -418,7 +429,7 @@
 
   /* ---------- Search ---------- */
   const q = $("#q"), sugg = $("#sugg"), qClear = $("#qClear");
-  const isId = (s) => /^\d{6}_\d\.\d{4}\./.test(s) || (/_/.test(s) && /\./.test(s) && !/\s/.test(s));
+  const isId = (s) => DZ && (/^\d{6}_\d\.\d{4}\./.test(s) || (/_/.test(s) && /\./.test(s) && !/\s/.test(s)));
   let items = [], active = -1, seq = 0, deb, blurTimer;
   const searchForm = $("#search");
   function sizeSuggestions(){
@@ -494,6 +505,7 @@
       document.dispatchEvent(new CustomEvent("plots:point",{detail:{lon,lat}}));
       framePoint(lon,lat,17);
       toast(arr[0].display_name.split(",").slice(0, 3).join(","));
+      if(!DZ){showPlace({lon,lat});return;}
       try { const d=await fetchAt(lon,lat);if(requestId===seq)selectParcel(d); } catch (er) {}
     } catch (err) { if(requestId===seq)toast(err.message || String(err)); }
   });
@@ -509,7 +521,7 @@
 
   /* ---------- Layers ---------- */
   map.on("load", () => {
-    map.addSource("dzialki", { type: "vector", tiles: [BASE + "/tiles/{z}/{x}/{y}.pbf"], minzoom: MINZ, maxzoom: 16 });
+    if (DZ) { map.addSource("dzialki", { type: "vector", tiles: [BASE + "/tiles/{z}/{x}/{y}.pbf"], minzoom: MINZ, maxzoom: 16 });
     const op = parcelColors==='groups'?store.get("opac", 45) / 100:.025;
     map.addLayer({ id: "dz-fill", type: "fill", source: "dzialki", "source-layer": "dzialki", paint: { "fill-color": parcelColors==='groups'?matchExpr:'#8da1b5', "fill-opacity": op } });
     map.addLayer({ id: "dz-line", type: "line", source: "dzialki", "source-layer": "dzialki", paint: { "line-color": "#1b1e24", "line-width": ["interpolate", ["linear"], ["zoom"], 13, 0.3, 18, 1.2], "line-opacity": 0.75 } });
@@ -519,15 +531,15 @@
     map.addLayer({id:"adr-hit",type:"circle",source:"adresy","source-layer":"adresy",minzoom:ADR_MINZ,paint:{"circle-radius":18,"circle-opacity":.001}});
     map.addLayer({ id: "adr-lbl", type: "symbol", source: "adresy", "source-layer": "adresy", minzoom: 17,
       layout: { "text-field": ["coalesce", ["get", "numer"], ""], "text-font": ["Barlow Semi Condensed Medium"], "text-size": ["interpolate", ["linear"], ["zoom"], 17, 12, 19, 15], "text-offset": [0, -1.1], "text-anchor": "bottom" },
-      paint: { "text-color": "#16497b", "text-halo-color": "#fff", "text-halo-width": 2.5 } });
+      paint: { "text-color": "#16497b", "text-halo-color": "#fff", "text-halo-width": 2.5 } }); }
     setBasemap(bmId, false);
 
     const setVis = (ids, on) => ids.forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none"));
     const bind = (el, key, ids, def) => { el.checked = store.get(key, def); setVis(ids, el.checked); el.onchange = () => { store.set(key, el.checked); setVis(ids, el.checked); }; };
-    bind($("#lyrDz"), "dz", ["dz-fill", "dz-line", "dz-sel"], true);
+    if (DZ) { bind($("#lyrDz"), "dz", ["dz-fill", "dz-line", "dz-sel"], true);
     { const a = $("#lyrAdr"); a.checked = true; setVis(["adr-pt", "adr-lbl", "adr-hit"], true); a.closest(".layer-entry")?.setAttribute("hidden", ""); }  // punkty adresowe zawsze widoczne
     const o = $("#opac"); o.value = store.get("opac", 45); $("#opacValue").textContent = o.value + "%";
-    o.oninput = () => { store.set("opac", +o.value);applyParcelColors(); $("#opacValue").textContent = o.value + "%"; };
+    o.oninput = () => { store.set("opac", +o.value);applyParcelColors(); $("#opacValue").textContent = o.value + "%"; }; }
 
     // tap: address point has priority, with a touch-friendly hit box
     let clickRevision=0;
@@ -552,6 +564,7 @@
         return;
       }
       if (window.PLOTS_SURROUNDINGS?.handleClick(e)) return;
+      if (!DZ) { showPlace(point); return; }
       const f = map.queryRenderedFeatures(e.point, { layers: ["dz-fill"] });
       if (f.length) {
         addressRequest++;
@@ -564,7 +577,7 @@
         try{const d=await fetchAt(point.lon,point.lat);if(click===clickRevision)selectParcel(d,point);}catch{if(click!==clickRevision)return;showCard(`<div class="phead"><h2>Wskazane miejsce</h2></div><p class="muted small">${point.lat.toFixed(5)}, ${point.lon.toFixed(5)} · Brak działki w źródle.</p>${navButtons({lat:point.lat,lon:point.lon,adres:"Wskazane miejsce"})}<details class="place-section" open><summary>${Icons.svg('map-trifold')}MPZP i plany ogólne</summary><div id="placePlans"></div></details><button class="place-distance-action" data-open-distance>${Icons.svg('person-simple-walk')}Moduł odległości</button>`);document.dispatchEvent(new CustomEvent('plots:point',{detail:point}));window.PLOTS_PLANNING?.loadInto(point,document.getElementById('placePlans'));}
       }
     });
-    if (matchMedia("(hover:hover)").matches) {
+    if (DZ && matchMedia("(hover:hover)").matches) {
       map.on("mousemove", (e) => {
         const h = map.queryRenderedFeatures(e.point, { layers: ["adr-hit", "adr-lbl", "dz-fill"].filter((l) => map.getLayer(l)) });
         map.getCanvas().style.cursor = h.length ? "pointer" : "";
@@ -600,7 +613,7 @@
     clearTimeout(retryTimer); retryTimer = setTimeout(() => { if (Date.now() - lastRetry > 8000) retryTiles(); }, 2500);
   });
   map.on("sourcedata", (e) => { if (e.sourceId === "dzialki" && e.isSourceLoaded && e.tile) { tileErrors = 0; try { sessionStorage.removeItem("plots.tunnelReload"); } catch {} } });
-  window.PLOTS = { map, basemap: () => bmId, setBasemap, base: BASE, store, esc, toast, tab, snap, isMobile, padding, openLayers, closeLayers, showAddress, navButtons, markPoint:mark, currentTab:()=>curTab, focusMap, api, frame, framePoint, setDistanceMode, clearPlace, parcelAt:async(lon,lat)=>selectParcel(await fetchAt(lon,lat),{lon,lat}), addressAt, currentPlace:()=>currentPlace, setCurrentPlace:p=>{currentPlace=p;}, setParcelColors(mode){parcelColors=mode;store.set('parcelColors',mode);applyParcelColors();document.dispatchEvent(new CustomEvent('plots:parcel-colors',{detail:mode}));},
+  window.PLOTS = { map, basemap: () => bmId, setBasemap, base: BASE, store, esc, toast, tab, snap, isMobile, padding, openLayers, closeLayers, showAddress, navButtons, markPoint:mark, currentTab:()=>curTab, focusMap, api, frame, framePoint, setDistanceMode, clearPlace, parcelAt:async(lon,lat)=>!DZ?showPlace({lon,lat}):selectParcel(await fetchAt(lon,lat),{lon,lat}), addressAt, currentPlace:()=>currentPlace, setCurrentPlace:p=>{currentPlace=p;}, setParcelColors(mode){parcelColors=mode;store.set('parcelColors',mode);applyParcelColors();document.dispatchEvent(new CustomEvent('plots:parcel-colors',{detail:mode}));},
     registerOverlaySource(id) { overlaySourceIds.add(id); },
     showInfo(html) { showCard(html); },
     showGmina() { tab("gmina"); document.body.classList.remove("collapsed"); if (isMobile()) snap("half"); } };

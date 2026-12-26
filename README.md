@@ -106,3 +106,10 @@ Po dodaniu lub zmianie opowieści (treść, kroki, zdjęcia, okładka) uruchom
 każdej opowieści i przypisane ilustracje, a nie datę całego pliku ani rok z mapy.
 Bez zmian nie przesuwa dat; istniejące daty zachowuje także przy płytkim klonie.
 Przy pierwszej pełnej indeksacji używaj historii Git zawierającej początki opowieści.
+
+## Dwa wydania z jednego kodu
+
+- **Polski Atlas** (domyślnie): mapa, statystyki, opowieści i planery. Nie używa serwera działek: kafle warstw są w magazynie (`KAFLE_URL`), a adresy, granice gmin i plany miejscowe pochodzą prosto z usług GUGiK (`docs/punkt.js`).
+- **Działki** (`/dzialki/`, czyli `?wydanie=dzialki`): pełna mapa działek i adresów z własnego serwera (`TILES_URL`).
+- Wybór wydania robi `docs/wydanie.js`. Pod własną domenę atlas składa `node scripts/buduj-atlas.cjs` (wynik w `dist/polskiatlas`, bez działek, z nowymi adresami).
+- Po zmianie plików `herby.pmtiles` albo `zabytki.pmtiles`: `node scripts/buduj-atlas.cjs --magazyn <folder>` i `mapgen/r2_wyslij.sh <folder> kafle`.

@@ -51,12 +51,13 @@
     if (!names) names = new Map((await getJson("../data/gminy.json")).gminy.map(g => [A.fold(g.n), g.n]));
     return names;
   }
-  /* serwer Plots (baza gisss): adresy z PRG, miejscowości z PRNG */
+  /* adresy i miejscowości: usługa GUGiK (../punkt.js), a w wydaniu z działkami nasz serwer */
   const BASE = (new URLSearchParams(location.search).get("tiles") || window.PLOTS_CONFIG?.TILES_URL || "http://127.0.0.1:5001").replace(/\/$/, "");
   async function api(path) {
+    const zPunktu = window.Punkt?.api(path); if (zPunktu) return zPunktu;
     let r;
     try { r = await fetch(BASE + path, { signal: AbortSignal.timeout(20000) }); }
-    catch { throw new Stop("Serwer z danymi Plots nie odpowiada. Sprawdź, czy działa serwer i tunel."); }
+    catch { throw new Stop("Serwer z danymi nie odpowiada. Spróbuj za chwilę."); }
     if (!r.ok) { const e = new Stop("Serwer z danymi odpowiedział błędem " + r.status + "."); e.status = r.status; throw e; }
     return r.json();
   }

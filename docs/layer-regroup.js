@@ -24,7 +24,7 @@
     ["Przygoda", "warning", "adv-section", ["x-urbex", "x-bunkry", "x-zanikle", "x-odludzia"]]
   ];
   /* Warstwy, które można łączyć z innymi. Pozostałe włączają się pojedynczo: nowa wyłącza poprzednią. */
-  const COMBINE = new Set(["plan-mpzp", "plan-pog", "plan-pog-draft", "lyrDz", "lyrParcelColors", "lyrAdr", "lyrOrthoLabels", "lyrAnim", "en-wn", "en-sn", "en-moce", "x-przesyl", "poiAll", "x-numery", "x-linie"]);
+  const COMBINE = new Set(["plan-mpzp", "plan-pog", "plan-pog-draft", "plan-granice", "lyrDz", "lyrParcelColors", "lyrAdr", "lyrOrthoLabels", "lyrAnim", "en-wn", "en-sn", "en-moce", "x-przesyl", "poiAll", "x-numery", "x-linie"]);
   const solo = i => i && i.type === "checkbox" && i.id && !COMBINE.has(i.id) && i.closest("#layerPanel .layer-entry") && !i.closest("#poiCats");
   function exclusive() {
     const panel = document.getElementById("layerPanel"); if (!panel || panel.dataset.solo) return; panel.dataset.solo = "1";

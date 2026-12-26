@@ -9,7 +9,7 @@ window.MPWstep = (() => {
   const pamietaj = () => { try { localStorage.setItem("mp.wstep", "1"); } catch { /* bez pamięci pokaże się jeszcze raz */ } };
   const ic = n => `<svg viewBox="0 0 256 256" aria-hidden="true"><use href="icons/phosphor.svg#${n}"/></svg>`;
   const KROKI = [
-    { id:"mapa", k:"Mapa", t:"Adres albo działka", p:"Granice działek, plan miejscowy, zagrożenie powodzią i zdjęcia lotnicze z różnych lat.", a:"Działka w Tychach i panel z jej danymi", action:"adres", cta:"Szukaj na mapie" },
+    { id:"mapa", k:"Mapa", t:"Sprawdź swój adres", p:"Plan miejscowy, zagrożenie powodzią, ceny mieszkań i zdjęcia lotnicze z różnych lat.", a:"Adres w Tychach i panel z planem miejscowym i zagrożeniem powodzią", action:"adres", cta:"Szukaj na mapie" },
     { id:"warstwy", k:"Warstwy", t:"Ponad sto warstw", p:"Kolej, zabytki, lasy, ceny mieszkań. W 4FUN znajdziesz herby, krasnale i niezwykłe nazwy.", a:"Mapa Polski z herbami gmin i otwarty panel warstw", z:"herby: Wikimedia Commons", action:"warstwy", cta:"Włącz warstwy" },
     { id:"profil", k:"Profil gminy", t:"Wszystko o Twojej gminie", p:"Ludność, budżet, szkoły, zdjęcia i ciekawostki. Dane z rocznikami i pozycją w Polsce.", a:"Profil Tychów z liczbą mieszkańców, powierzchnią i dochodami", action:"gmina", cta:"Wybierz gminę" },
     { id:"polska", k:"Polska", t:"Polska w liczbach", p:"Porównuj gminy: lesistość, bezrobocie, migracje i inne wskaźniki.", a:"Mapa lesistości gmin w Polsce", action:"polska", cta:"Pokaż mapę Polski" },
@@ -17,7 +17,7 @@ window.MPWstep = (() => {
     { id:"opowiesci", k:"Opowieści", t:"Jak zmieniała się Polska", p:"Stare mapy, zdjęcia i animacje. Zobacz, jak powstawały miasta i zmieniały się granice.", a:"Opowieść o budowie Tychów na mapie z 1953 roku", z:"stara mapa: Archiwum Map Zachodniej Polski; zdjęcia: H. Adamczewska-Wejchert, K. Wejchert, Jak powstawało miasto, Tychy 1995", action:"opowiesci", cta:"Czytaj opowieści" },
     { id:"asystent", k:"Asystent", t:"Zapytaj zwykłym zdaniem", p:"„Ile osób mieszka w Tychach?” Asystent znajdzie dane, źródło i wykres.", a:"Asystent odpowiada, że w Tychach mieszka 120 081 osób", action:"kamerdyner", pyt:"Ile osób mieszka w Tychach?", cta:"Zapytaj o to" }
   ];
-  const WIDOKI = [["odkrywca","Zwiedzam Polskę"],["gmina","Moja gmina"],["dzialka","Dom i działka"],["energia","Energia"],["samorzad","Samorząd i dane"],["caly","Cały serwis"]];
+  const WIDOKI = [["odkrywca","Zwiedzam Polskę"],["gmina","Moja gmina"],["dom","Dom i okolica"],["energia","Energia"],["samorzad","Samorząd i dane"],["caly","Cały serwis"]];
   const GRY = [["gdzie","Gdzie to jest?"],["herb","Jaki to herb?"],["tablice","Tablice"],["wiecej","Więcej czy mniej?"]];
   // Reguły zgodne z KartyModel z gry Polski Atlas: The Game, edycja 2026.
   // Wagi są względnym znaczeniem ocen statystycznych, nie liczbą punktów za działanie.
@@ -118,7 +118,7 @@ window.MPWstep = (() => {
   };
   const zrzut = (k,tel) => k.id==="asystent"
     ? `<img class="w-asystent-znak${tel?' w-foto':''}" src="mapapolski/asystent.svg?v=4" loading="lazy" alt="${tel?'Znak Asystenta Polskiego Atlasu':''}" width="360" height="360">`
-    : `<img${tel?' class="w-foto"':""} src="mapapolski/wstep/${tel?"tel-":""}${k.id}.webp?v=2" loading="lazy" decoding="async" alt="${tel?k.a:""}" width="${tel?780:1440}" height="${tel?1000:1080}">`;
+    : `<img${tel?' class="w-foto"':""} src="mapapolski/wstep/${tel?"tel-":""}${k.id}.webp?v=3" loading="lazy" decoding="async" alt="${tel?k.a:""}" width="${tel?780:1440}" height="${tel?1000:1080}">`;
   const zrodlo = k => k.id==="asystent"?"Asystent Polskiego Atlasu · otwórz, by wypróbować":"Mapa: © OpenStreetMap, GUGiK"+(k.z?"; "+k.z:"");
   function chapter(k,i){
     return `<section class="w-chapter" id="w-${k.id}" data-i="${i}" aria-labelledby="w-h-${k.id}"><p class="w-gdzie">${k.k}</p><h2 id="w-h-${k.id}">${k.t}</h2><p>${k.p}</p><button type="button" class="w-action" data-idz="${k.action}"${k.pyt?` data-pytanie="${k.pyt}"`:""}>${k.cta}${ic("arrow-right")}</button>${zrzut(k,true)}<p class="w-zr">${zrodlo(k)}</p></section>`;
@@ -171,7 +171,7 @@ window.MPWstep = (() => {
     if(box)return;bylo=document.activeElement;wybr=null;t0=0;
     box=document.createElement("section");box.id="wstep";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","Poznaj Polski Atlas");
     box.innerHTML=`<header class="w-top"><img class="w-logo" src="mapapolski/logo.svg?v=2" alt="polskiatlas.pl" width="320" height="48"><button type="button" class="pom" data-koniec>Pomiń</button></header>
-    <main><section class="w-hero"><div class="w-hero-copy"><h1>Cała Polska na jednej mapie</h1><p class="w-lead">Działki, statystyki gmin i mapy historyczne. Bezpłatnie, bez konta.</p>
+    <main><section class="w-hero"><div class="w-hero-copy"><h1>Cała Polska na jednej mapie</h1><p class="w-lead">Statystyki gmin, mapy historyczne i opowieści. Bezpłatnie, bez konta.</p>
       <label class="w-szukaj">${ic("magnifying-glass")}<input class="w-pole" type="search" placeholder="Wpisz swoją gminę" aria-label="Wpisz nazwę gminy" autocomplete="off" spellcheck="false"></label><div class="w-lista" hidden></div>
       <div class="w-actions"><button type="button" class="w-btn w-open-place" data-idz="kropka" hidden>Otwórz gminę</button><button type="button" class="w-btn" data-koniec>Otwórz mapę</button><button type="button" class="w-link" data-scroll="w-mapa">Poznaj funkcje ${ic("arrow-down")}</button></div><p class="w-selected" role="status"></p>
       <div class="w-widoki"><h2>Albo zacznij od tego, co Cię interesuje</h2><div>${WIDOKI.map(([k,n])=>`<button type="button" data-idz="widok" data-widok="${k}"><span><img src="img/widok/${k}.webp?v=2" alt="" width="320" height="180" decoding="async"><img src="${k==="caly"?"mapapolski/kulka.svg":`img/widok/k-${k}.svg?v=2`}" alt="" width="40" height="47" decoding="async"></span>${n}</button>`).join("")}</div></div></div>
