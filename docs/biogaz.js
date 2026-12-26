@@ -52,7 +52,7 @@ html:not(.no-anim):not(.bez-ruchu) .bg:not([hidden]){animation:bg .3s cubic-bezi
   /* ---------- dane ---------- */
   const js = n => fetch(`data/biogaz/${n}.json?v=1`).then(r => { if (!r.ok) throw Error(n); return r.json(); });
   let czek = null;
-  const dane = () => czek ||= Promise.all([js("instalacje"), js("zrodla"), js("poglowie"), js("gpz"), window.MunicipalityContext.ready(), fetch("data/energia-plan/gminy.json?v=1").then(r => r.json()).catch(() => ({ g: [] }))]).then(([i, z, p, g, k, n]) => (D = { n: new Map(n.g.map(q => [q[0], q[1]])), i: i.p, stan: i.stan, z, p, g, k: new Map(k.map(f => [f.id, f])), pow: new Map() })).catch(e => { czek = null; throw e; });
+  const dane = () => czek ||= Promise.all([js("instalacje"), js("zrodla"), js("poglowie"), js("gpz"), window.MunicipalityContext.ready(), fetch("data/energia-plan/gminy.json?v=2").then(r => r.json()).catch(() => ({ g: [] }))]).then(([i, z, p, g, k, n]) => (D = { n: new Map(n.g.map(q => [q[0], q[1]])), i: i.p, stan: i.stan, z, p, g, k: new Map(k.map(f => [f.id, f])), pow: new Map() })).catch(e => { czek = null; throw e; });
   /* powierzchnia gminy w km2 z jej granic */
   const pow = id => { if (D.pow.has(id)) return D.pow.get(id); let s = 0; for (const p of D.k.get(id)?.polygons || []) p.forEach((r, n) => { let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] * r[i][1] - r[i][0] * r[j][1]); const y = r[0][1]; s += (n ? -1 : 1) * Math.abs(a / 2) * 111.32 * Math.cos(y * Math.PI / 180) * 111.2; }); D.pow.set(id, s); return s; };
   /* zwierzęta w kole: pogłowie gminy razy część jej powierzchni, która leży w kole */
@@ -65,7 +65,7 @@ html:not(.no-anim):not(.bez-ruchu) .bg:not([hidden]){animation:bg .3s cubic-bezi
   /* ---------- siatka terenu ---------- */
   const SW = 1024 * 256, px = ([lo, la]) => { const s = Math.sin(la * Math.PI / 180); return [(lo + 180) / 360 * SW, (.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * SW]; }, ll = (x, y) => [x / SW * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * y / SW))) * 180 / Math.PI];
   const kaf = new Map();
-  const kafel = (x, y) => { const k = x + "-" + y; if (!kaf.has(k)) kaf.set(k, fetch(`data/biogaz/kafle/${k}.webp?v=1`).then(r => r.ok ? r.blob() : null).then(b => b && createImageBitmap(b, { colorSpaceConversion: "none", premultiplyAlpha: "none" })).catch(() => { kaf.delete(k); return null; })); return kaf.get(k); };
+  const kafel = (x, y) => { const k = x + "-" + y; if (!kaf.has(k)) kaf.set(k, fetch(`data/biogaz/kafle/${k}.webp?v=2`).then(r => r.ok ? r.blob() : null).then(b => b && createImageBitmap(b, { colorSpaceConversion: "none", premultiplyAlpha: "none" })).catch(() => { kaf.delete(k); return null; })); return kaf.get(k); };
   async function teren(c, r) {
     const [cx, cy] = px(c), pr = r * 1000 / (40075016.7 * Math.cos(c[1] * Math.PI / 180) / SW), x0 = Math.floor(cx - pr) - 2, y0 = Math.floor(cy - pr) - 2, w = Math.ceil(2 * pr) + 5;
     const cv = Object.assign(document.createElement("canvas"), { width: w, height: w }), g = cv.getContext("2d", { willReadFrequently: true }); g.fillStyle = "#808080"; g.fillRect(0, 0, w, w); const Z = [];

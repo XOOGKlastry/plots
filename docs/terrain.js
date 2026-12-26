@@ -257,7 +257,8 @@
   /* Grid distances, the plan's renewable zone and whether a wind turbine may stand here. */
   const km = m => m >= 1000 ? `${(m / 1000).toLocaleString("pl-PL", { maximumFractionDigits: m >= 10000 ? 0 : 1 })} km` : `${fmt(m)} m`;
   const WHY = { bud700: "do 700 m od budynku mieszkalnego", pn: "w parku narodowym lub do 2 km od niego (10H)", rez: "w rezerwacie przyrody lub do 500 m od niego", pk: "w parku krajobrazowym",
-    n2k: "na obszarze Natura 2000", nn: "przy linii 220 lub 400 kV (pas 480 m)", las200: "w lesie lub do 200 m od lasu", woda: "na wodach powierzchniowych", uzytek: "w użytku ekologicznym", zpk: "w zespole przyrodniczo-krajobrazowym" };
+    n2k: "na obszarze Natura 2000", nn: "przy linii 220 lub 400 kV (pas 480 m)", las: "w lesie", pgl100: "do 100 m od gruntów Lasów Państwowych", rzeka: "do 500 m od rzeki", potok: "do 300 m od strumienia lub potoku", woda: "na wodach powierzchniowych", las200: "do 200 m od lasu", staw: "do 200 m od jeziora lub stawu", uzytek: "w użytku ekologicznym", zpk: "w zespole przyrodniczo-krajobrazowym" };
+  const TWARDE = ["las", "pgl100", "rzeka", "potok", "woda"]; // nasze zasady ostrożniejsze niż ustawa, zob. warstwa „Obszary dla elektrowni wiatrowych”
   const enBtn = (layer, label) => `<button type="button" class="terr-map" data-en-layer="${layer}">${window.Icons.svg("map-trifold")}<span>${label}</span></button>`;
   function energyRows(e) {
     const out = [], chips = [];
@@ -269,8 +270,8 @@
     if (chips.length) out.push(row("lightning", "Sieć elektroenergetyczna", `<p>${chips.join("")}</p><small class="muted">Odległości w linii prostej. Linie i GPZ: OpenStreetMap 2023, sieć SN: BDOT10k, ładowarki: EIPA (UDT).</small><p>${enBtn("wn", "Pokaż sieć")}</p>`));
     if (e.pog_oze) { const z = e.pog_oze, oze = [z.pv && "elektrownie słoneczne", z.biogaz && "biogazownie", z.wiatr && "elektrownie wiatrowe"].filter(Boolean);
       out.push(row("solar-panel", "Plan ogólny dopuszcza OZE", `<p>Strefa <b>${esc(z.ozn || "")}</b> ${esc(z.strefa || "")}${oze.length ? `: ${esc(oze.join(", "))}` : ""}.</p><small class="muted">Plan ogólny gminy ${esc(z.gmina || "")} ${z.status === "uchwalony" ? "uchwalony" : "w trakcie uchwalania"}. Rejestr Urbanistyczny.</small>`)); }
-    if (e.wiatr) { const w = e.wiatr, u = w.ustawa.map(z => WHY[z]).filter(Boolean), g = w.wytyczne.map(z => WHY[z]).filter(Boolean);
-      const txt = u.length ? `<p>Elektrownia wiatrowa <b>niedozwolona</b>: ${esc(u.join(", "))}.</p>` : g.length ? `<p>Według ustawy <b>dopuszczalna</b>, ale ${esc(g.join(", "))}, co według wytycznych środowiskowych wymaga ostrożności.</p>` : `<p>Miejsce <b>poza strefami zakazu</b> z ustawy wiatrakowej i poza lasami oraz wodami.</p>`;
+    if (e.wiatr) { const w = e.wiatr, u = w.ustawa.map(z => WHY[z]).filter(Boolean), t = w.wytyczne.filter(z => TWARDE.includes(z)), g = (t.length ? t : w.wytyczne).map(z => WHY[z]).filter(Boolean);
+      const txt = u.length ? `<p>Elektrownia wiatrowa <b>niedozwolona</b>: ${esc(u.join(", "))}.</p>` : t.length ? `<p>Ustawa jej nie zabrania, ale miejsce <b>odradzamy</b>: ${esc(g.join(", "))}.</p>` : g.length ? `<p>Ustawa <b>dopuszcza</b>, ale ${esc(g.join(", "))}. Potrzebne są dokładniejsze badania ptaków i nietoperzy.</p>` : `<p>Miejsce <b>bez zastrzeżeń</b>: poza strefami zakazu z ustawy wiatrakowej, z dala od lasów, rzek i strumieni.</p>`;
       out.push(row("wind", "Elektrownia wiatrowa", txt + (w.ochk ? `<p class="small">Obszar chronionego krajobrazu: sprawdź zakazy w uchwale sejmiku.</p>` : "") + `<small class="muted">Ustawa o inwestycjach w zakresie elektrowni wiatrowych (Dz.U. 2024 poz. 317), turbina 200 m, 700 m od budynków mieszkalnych. Rozstrzyga plan miejscowy.</small><p>${enBtn("wdost", "Pokaż obszary")}</p>`)); }
     return out.join("");
   }

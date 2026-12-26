@@ -490,9 +490,9 @@
         `<small class="muted">OpenStreetMap, stan 2023. Długość linii liczona po trasach, linie wielotorowe mogą być liczone kilka razy.</small>`);
     }
     if (d.wiatr && d.wiatr[0]) {
-      const [gm, ust, wyt, ochk] = d.wiatr, pc = v => fmt(v / gm * 100, v / gm < .1 ? 1 : 0);
-      parts.push(sub("Miejsce na elektrownie wiatrowe", "wdost") + `<p>Poza strefami zakazu z ustawy wiatrakowej: <b>${fmt(ust)} ha</b> (${pc(ust)}% gminy). Po wyłączeniu lasów z pasem 200 m, wód, użytków ekologicznych i zespołów przyrodniczo-krajobrazowych: <b>${fmt(wyt)} ha</b> (${pc(wyt)}%).${ochk ? ` Z tego ${fmt(ochk)} ha w obszarze chronionego krajobrazu.` : ""}</p>` +
-        `<small class="muted">Obliczenia na podstawie ustawy o inwestycjach w zakresie elektrowni wiatrowych (Dz.U. 2024 poz. 317): 700 m od budynków mieszkalnych, zakaz w parkach narodowych (z pasem 10H), rezerwatach (z pasem 500 m), parkach krajobrazowych i obszarach Natura 2000, pas 480 m od linii 220 i 400 kV. Turbina 200 m. Dane: BDOT10k (GUGiK), CRFOP (GDOŚ). Bez skrawków poniżej 1 ha.</small>`);
+      const [gm, ust, wyt, ochk, las = 0, pgl = 0, woda = 0, tw = wyt] = d.wiatr, pc = v => fmt(v / gm * 100, v / gm < .1 ? 1 : 0);
+      parts.push(sub("Miejsce na elektrownie wiatrowe", "wdost") + `<p>Poza strefami zakazu z ustawy wiatrakowej: <b>${fmt(ust)} ha</b> (${pc(ust)}% gminy). Las zabiera z tego ${fmt(las)} ha, pas 100 m od Lasów Państwowych ${fmt(pgl)} ha, a rzeki i strumienie ${fmt(woda)} ha. Zostaje <b>${fmt(tw)} ha</b> (${pc(tw)}%), w tym <b>${fmt(wyt)} ha</b> bez żadnych zastrzeżeń.${ochk ? ` Z tego ${fmt(ochk)} ha w obszarze chronionego krajobrazu.` : ""}</p>` +
+        `<small class="muted">Obliczenia na podstawie ustawy o inwestycjach w zakresie elektrowni wiatrowych (Dz.U. 2024 poz. 317): 700 m od budynków mieszkalnych, zakaz w parkach narodowych (z pasem 10H), rezerwatach (z pasem 500 m), parkach krajobrazowych i obszarach Natura 2000, pas 480 m od linii 220 i 400 kV. Turbina 200 m. Ostrożniej niż w ustawie: poza każdym lasem, 100 m od Lasów Państwowych, 500 m od rzek i 300 m od strumieni. Bez zastrzeżeń znaczy też ponad 200 m od lasów i jezior (wytyczne EUROBATS). Dane: BDOT10k (GUGiK), Bank Danych o Lasach, CRFOP (GDOŚ). Bez skrawków poniżej 1 ha.</small>`);
     }
     if (d.odb) {
       const e = Object.entries(d.odb).sort((a, b) => b[1] - a[1]), n = e.reduce((a, x) => a + x[1], 0);

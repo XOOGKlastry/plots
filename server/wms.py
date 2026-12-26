@@ -27,7 +27,7 @@ LAYERS = {
                   WHERE geom && ST_Transform(ST_MakeEnvelope(%(x0)s,%(y0)s,%(x1)s,%(y1)s,%(srid)s),2180)""",
         "style": lambda _: {"pt": (17, 24, 39, 255), "fill": (255, 255, 255, 255), "r": 4}},
     "wiatr_dostepnosc": {
-        "title": "Obszary dostępne dla elektrowni wiatrowych", "abstract": "Obliczenia własne: obszar poza wyłączeniami ustawy o inwestycjach w elektrownie wiatrowe (t.j. Dz.U. 2024 poz. 317), kolor ciemnozielony: także poza strefami z wytycznych środowiskowych, kolor oliwkowy: dopuszczalne według ustawy, ale w strefie wytycznych (las z pasem 200 m, wody, użytki ekologiczne, zespoły przyrodniczo-krajobrazowe). Dane: BDOT10k, GDOŚ, PSE.",
+        "title": "Obszary dostępne dla elektrowni wiatrowych", "abstract": "Obliczenia własne: obszar poza wyłączeniami ustawy o inwestycjach w elektrownie wiatrowe (t.j. Dz.U. 2024 poz. 317), kolor ciemnozielony: bez zastrzeżeń, kolor oliwkowy: do 200 m od lasu, jeziora lub stawu albo w użytku ekologicznym lub zespole przyrodniczo-krajobrazowym. Odjęto też każdy las, pas 100 m od gruntów Lasów Państwowych, 500 m od rzek i 300 m od strumieni. Dane: BDOT10k, Bank Danych o Lasach, GDOŚ, PSE.",
         "attr": "Obliczenia własne na danych GUGiK (BDOT10k) i GDOŚ", "lic": "https://creativecommons.org/licenses/by/4.0/deed.pl",
         "sql": """SELECT ST_AsBinary(ST_Transform(ST_SimplifyPreserveTopology(geom, %(tol)s), %(srid)s)), klasa FROM wiatr_dostepnosc.dostepne
                   WHERE geom && ST_Transform(ST_MakeEnvelope(%(x0)s,%(y0)s,%(x1)s,%(y1)s,%(srid)s),2180)""",
