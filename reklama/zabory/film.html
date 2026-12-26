@@ -1,52 +1,16 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Zabory wciąż widać</title><style>
-@font-face{font-family:PJ;src:url(/docs/czcionki/plus-jakarta-sans.woff);font-weight:200 800}
-*{box-sizing:border-box;margin:0}
-body{position:relative;overflow:hidden;width:100vw;height:100vh;background:rgb(240,238,232);color:#14262f;font-family:PJ,sans-serif;font-variant-numeric:tabular-nums}
-.mapa{position:absolute}.mapa img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tekst{position:absolute;opacity:0}
-h1{font-weight:750;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
-.pod{color:#4a5c65;font-weight:500;line-height:1.35}
-.sl{display:grid;align-items:center}.sl i{display:block;height:100%;border-radius:.2em;transform-origin:left}
-.sl b{font-weight:750;text-align:right;white-space:nowrap}
-.zr{position:absolute;color:#56666e;opacity:0}
-.leg{display:flex;align-items:center;gap:.6em;font-size:1.25em;margin-bottom:.35em;color:#14262f}.leg i{width:11em;height:.7em;border-radius:.2em;background:linear-gradient(90deg,#f6fdb3 0 14.3%,#bce7aa 0 28.6%,#85cea8 0 42.9%,#54b3a6 0 57.1%,#1b989f 0 71.4%,#137b92 0 85.7%,#175e7e 0)}
-.znak{display:flex;align-items:center;font-weight:500;letter-spacing:-.03em;color:#254b5d}.znak b{font-weight:750}
-.adres{display:inline-block;background:#306078;color:#fff;font-weight:700;border-radius:.45em;padding:.5em .8em;letter-spacing:-.01em}
-</style></head><body><div class="mapa" id="mapa"></div><script>
-// Klatka zależy tylko od czasu: window.klatka(sekundy). Podgląd w przeglądarce: ?format=pion|poziom|post&graj=1
-const F={
- pion:{map:[70,815,880],txt:[70,190,880],h:88,p:38,s:35,zr:[70,745,940,20]},
- poziom:{map:[860,30,1040],txt:[90,250,760],h:84,p:36,s:31,zr:[90,955,740,20]},
- post:{map:[165,560,750],txt:[60,55,960],h:68,p:32,s:30,zr:[60,1265,960,20]}};
-const G=[["dawny zabór pruski","#0072b2"],["ziemie zachodnie i północne","#56b4e9"],["dawny zabór rosyjski","#d55e00"],["dawny zabór austriacki","#009e73"]];
-const Z="Mediana gmin. Granice z 1914 r.: OpenHistoricalMap";
-const SC=[
- {od:0,mapa:1,h:"Zaborów nie ma od ponad stu lat",p:"A w danych gmin wciąż je widać.",zr:"Granice z 1914 r.: OpenHistoricalMap"},
- {od:3.6,mapa:2,h:"Ile hektarów ma gospodarstwo?",v:[16.4,22.2,8.2,4],d:1,j:" ha",zr:"GUS, Powszechny Spis Rolny 2020. "+Z},
- {od:8,mapa:3,h:"Ilu mieszkańców ma gaz z sieci?",v:[33.6,27.5,3.8,77.8],d:1,j:"%",zr:"GUS, Bank Danych Lokalnych. "+Z},
- {od:12.4,mapa:4,h:"A wodę z wodociągu?",v:[97.4,96.5,92.5,82.8],d:1,j:"%",zr:"GUS, Bank Danych Lokalnych. "+Z},
- {od:16.4,mapa:1,koniec:1,h:"A jak jest w twojej gminie?",p:"Mapy, dane i 190 opowieści o Polsce. Bezpłatnie, bez konta.",zr:"Granice z 1914 r.: OpenHistoricalMap"}];
-window.CZAS=20;
-const q=new URLSearchParams(location.search),f=F[q.get("format")]||F.pion,$=(t,c,p)=>{const e=document.createElement(t);if(c)e.className=c;(p||document.body).append(e);return e};
-const M=document.getElementById("mapa");Object.assign(M.style,{left:f.map[0]+"px",top:f.map[1]+"px",width:f.map[2]+"px",height:f.map[2]*.96+"px"});
-for(const s of SC){
- s.img=$("img","",M);s.img.src="mapy/"+s.mapa+".webp";
- const t=s.t=$("div","tekst");Object.assign(t.style,{left:f.txt[0]+"px",top:f.txt[1]+"px",width:f.txt[2]+"px"});
- if(s.koniec){const z=$("div","znak",t);z.style.cssText=`font-size:${f.p*1.25}px;gap:.35em;margin-bottom:.8em`;z.innerHTML='<img src="znak.svg" style="height:1.4em">';const w=$("span","",z);w.innerHTML="polski<b>atlas</b>"}
- const h=$("h1","",t);h.textContent=s.h;h.style.fontSize=f.h+"px";
- if(s.p){const p=$("p","pod",t);p.textContent=s.p;p.style.cssText=`font-size:${f.p}px;margin-top:.7em`}
- if(s.koniec){const a=$("div","adres",t);a.textContent="xoogklastry.github.io/plots";a.style.cssText=`font-size:${f.p}px;margin-top:1em`}
- if(s.v){const b=$("div","",t);b.style.cssText=`margin-top:${f.h*.5}px;font-size:${f.s}px`;const mx=Math.max(...s.v);
-  s.sl=s.v.map((v,i)=>{const r=$("div","sl",b);r.style.cssText="grid-template-columns:14.6em 1fr 3.9em;gap:.5em;height:1.25em;margin-bottom:.42em";$("span","",r).textContent=G[i][0];const k=$("i","",r);k.style.background=G[i][1];k.style.width=v/mx*100+"%";return[k,$("b","",r),v]})}
- s.z=$("div","zr");if(s.v){const l=$("div","leg",s.z);l.innerHTML="mniej<i></i>więcej"}$("div","",s.z).textContent=s.zr;Object.assign(s.z.style,{left:f.zr[0]+"px",top:f.zr[1]+"px",width:f.zr[2]+"px",fontSize:f.zr[3]+"px"});
-}
-const c=x=>Math.min(1,Math.max(0,x)),o=x=>1-(1-c(x))**4,io=x=>{x=c(x);return x<.5?4*x**3:1-(2-2*x)**3/2};
-window.klatka=t=>{SC.forEach((s,i)=>{const u=t-s.od,k=SC[i+1]?SC[i+1].od-t:9;
- const w=i?io(u/.9):1;s.img.style.clipPath=`inset(0 ${100-w*100}% 0 0)`;
- const a=i?o((u-.2)/.45):1,b=c((k+.05)/.25);s.t.style.opacity=Math.min(a,b);s.t.style.transform=`translateY(${(1-a)*26}px)`;s.z.style.opacity=Math.min(a,b);
- s.sl?.forEach(([e,n,v],j)=>{const g=o((u-.6-j*.12)/.9);e.style.transform=`scaleX(${g})`;n.textContent=(v*g).toLocaleString("pl-PL",{minimumFractionDigits:s.d,maximumFractionDigits:s.d})+s.j})});
- M.style.transform=`scale(${1+.025*t/CZAS})`};
-klatka(+q.get("t")||0);
-window.gotowe=Promise.all([document.fonts.load("700 20px PJ"),...[...document.images].map(i=>i.decode())]);
-if(q.get("graj")){const s=performance.now();(function n(){klatka((performance.now()-s)/1000%CZAS);requestAnimationFrame(n)})()}
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Zabory wciąż widać</title></head><body><script src="../silnik.js"></script><script>
+// Opowieść „Zabory wciąż widać” (?opowiesc=zabory), kroki 1–4; mapy w mapy/
+const {F,INK,PAL,cl,out,io,film,tekst,legenda}=R,po=F.nazwa==="poziom",B=F.nazwa==="post"?[70,232,400,384]:F.nazwa==="poziom"?[430,34,490,470]:[30,300,480,461];
+const G=[["zabór pruski","#0072b2"],["ziemie zach. i płn.","#56b4e9"],["zabór rosyjski","#d55e00"],["zabór austriacki","#009e73"]],ZM="Mediana gmin. Granice z 1914 r.: OpenHistoricalMap";
+const T=[3.5,7.4,12,16.6,21],KON=24.4,DANE=[null,{v:[16.4,22.2,8.2,4],j:" ha"},{v:[33.6,27.5,3.8,77.8],j:"%"},{v:[97.4,96.5,92.5,82.8],j:"%"},null];
+const obraz=async s=>{const i=new Image();i.src=s;await i.decode();// jasnoszare tło obrazka → białe, żeby przy mnożeniu zniknęło
+ const c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext("2d");x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height),a=d.data;for(let k=0;k<a.length;k+=4){a[k]*=255/236;a[k+1]*=255/235;a[k+2]*=255/228}x.putImageData(d,0,0);return c};
+const dane=()=>Promise.all([1,2,3,4].map(i=>obraz(`mapy/${i}.webp`)));
+const wst=(c,i,p=1)=>{const h=B[2]*i.height/i.width;c.save();c.beginPath();c.rect(B[0],B[1],B[2]*p,h);c.clip();c.fillStyle=R.KREM;c.fillRect(B[0],B[1],B[2],h);c.globalCompositeOperation="multiply";c.drawImage(i,B[0],B[1],B[2],h);c.restore()};
+const sceny=[{od:T[0]-.3,do:KON+.6,rysuj(c,u,D){const t=u+T[0]-.3;let n=T.length-1;while(n&&t<T[n])n--;const m=k=>D[k===4?0:k],p=n?io((t-T[n])/.9):1;
+  if(p<1)wst(c,m(n-1));wst(c,m(n),p)}},
+ ...DANE.flatMap((d,i)=>d?[{od:T[i]+.1,do:T[i+1]-.2,rysuj(c,u){const [x,,w]=F.txt,r=F.ps*(po?.95:.8),h=r*(po?1.75:1.36),y0=F.dol+r*(po?1.9:1.1),mx=Math.max(...d.v),x1=x+r*9.2,W=x+w-r*4.3-x1-(po?14:0);
+  d.v.forEach((v,k)=>{const g=out((u-.4-k*.12)/.9),y=y0+k*h;tekst(c,G[k][0],x,y,r,{ob:0,w:550,c:"#33464f"});c.fillStyle=G[k][1];c.beginPath();c.roundRect(x1,y-r*.5,Math.max(1,W*v/mx*g),r,3);c.fill();tekst(c,(v*g).toLocaleString("pl-PL",{minimumFractionDigits:1,maximumFractionDigits:1})+d.j,x+w-(po?14:0),y,r,{a:"right",ob:0,w:750})});legenda(c,PAL,"mniej","więcej")}}]:[])];
+const g="GUS, Bank Danych Lokalnych. "+ZM,Zr=["Granice z 1914 r.: OpenHistoricalMap","GUS, Powszechny Spis Rolny 2020. "+ZM,g,g,"Granice z 1914 r.: OpenHistoricalMap"],H=["Zaborów nie ma od ponad stu lat","Ile hektarów ma gospodarstwo?","Ilu mieszkańców ma gaz z sieci?","A wodę z wodociągu?","A jak jest w twojej gminie?"];
+window.gotowe=film({czas:KON+5,koniec:KON,dane,sceny,napisy:H.map((h,i)=>({od:T[i]+(i?.1:.2),do:(T[i+1]||KON+.6)-.1,h,p:i?i===4?"Mapy, dane i 190 opowieści. Bezpłatnie, bez konta.":"":"A w danych gmin wciąż je widać.",zr:Zr[i]}))});
 </script></body></html>

@@ -3,7 +3,7 @@
    Klatka zależy wyłącznie od czasu: window.klatka(sekundy). Podgląd: ?format=pion|poziom|post&graj=1 */
 (function () {
   "use strict";
-  const ADRES = "xoogklastry.github.io/plots"; // adres pod logo na końcu
+  const ADRES = "polskiatlas.pl"; // adres pod logo na końcu
   const FMT = {
     pion: { w: 540, h: 960, logo: [30, 62, 158], txt: [30, 108, 470], hs: 41, ps: 19, map: [20, 285, 480, 470], zr: [30, 772, 440, 10.5] },
     poziom: { w: 960, h: 540, logo: [42, 36, 160], txt: [42, 118, 360], hs: 40, ps: 18.5, map: [430, 24, 500, 490], zr: [42, 498, 360, 10] },
@@ -88,7 +88,7 @@ canvas.sc{position:absolute;inset:0;width:${F.w}px;height:${F.h}px}
 
   /* ---- film ---- */
   async function film({ czas, sceny, napisy, koniec, dane }) {
-    window.CZAS = czas;
+    window.CZAS = czas; window.KONIEC = koniec;
     await Promise.all([wczytajLogo(), ...["750 20px PJ", "500 20px PJ", "20px Gotyk"].map(f => document.fonts.load(f, "aąłöß"))]);
     const D = await dane(), S = [];
     for (const s of sceny) {
@@ -103,7 +103,7 @@ canvas.sc{position:absolute;inset:0;width:${F.w}px;height:${F.h}px}
     maly = el("img", `position:absolute;left:${F.logo[0]}px;top:${F.logo[1]}px;width:${F.logo[2]}px`); maly.src = "/docs/mapapolski/logo.svg"; await maly.decode();
     const L = [logo(0, F.w * .12, F.h * .84, 3.3), logo(koniec, F.map[0] + F.map[2] / 2, F.map[1] + F.map[3] / 2, 0)];
     const ad = el("div", `position:absolute;z-index:2147483001;left:0;right:0;top:${F.h / 2 + (F.nazwa === "pion" ? 56 : 58)}px;text-align:center`);
-    ad.innerHTML = `<div style="font-size:${F.ps * 1.15}px;font-weight:600;color:#254B5D">Cała Polska na jednej mapie</div><div style="display:inline-block;margin-top:18px;background:#306078;color:#fff;font-weight:700;font-size:${F.ps * 1.02}px;padding:.55em .95em;border-radius:.5em">${ADRES}</div>`;
+    ad.innerHTML = `<div style="font-size:${F.ps * 1.15}px;font-weight:600;color:#254B5D">Cała Polska na jednej mapie</div><div style="display:inline-block;margin-top:18px;background:#306078;color:#fff;font-weight:700;font-size:${F.ps * 1.02}px;padding:.55em .95em;border-radius:.5em">Wejdź na ${ADRES}</div>`;
     window.klatka = t => {
       S.forEach(s => {
         const a = Math.min(s.od ? cl((t - s.od) / .3) : 1, 1), wid = t >= s.od && t < s.do + .3 && t < koniec + .6; s.c.style.display = wid ? "" : "none"; if (s.dom) s.dom.style.display = wid ? "" : "none";
