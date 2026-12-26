@@ -117,6 +117,17 @@
   });
   if(q.has("energia")){const start=()=>energia({adres:q.get("energia")});
     if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
+  // Pomiary i analizy (punkt, obszar, odległość, profil terenu, cienie): przycisk [data-analiza] albo adres ?analiza=typ:lon,lat;lon,lat.
+  const analiza=o=>load("analiza-model.js?v=1","AnalizaModel").then(()=>load("analiza-dane.js?v=1","AnalizaDane")).then(()=>load("analiza.js?v=1","Analiza")).then(a=>a.open(o)).catch(()=>app.toast("Nie udało się wczytać narzędzia. Spróbuj ponownie."));
+  window.AtlasAnaliza=analiza;
+  document.addEventListener("click",e=>{
+    const b=e.target.closest?.("[data-analiza]");if(!b)return;
+    const s=window.Opowiesci?.isOpen?.(),a=b.dataset.analiza||"";if(s)window.Opowiesci.leave?.();
+    const d=b.closest("dialog");if(d?.open)d.close();
+    setTimeout(()=>analiza(a.includes(":")?{adres:a}:{tryb:a}),s?80:d?.open===false?250:0);
+  });
+  if(q.has("analiza")){const start=()=>analiza({adres:q.get("analiza")});
+    if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   const BUSY = /\b(stats-open|distance-mode|transit-module|layers-open)\b/;
   function sync() {
     const b = document.body, folded = app.isMobile() ? /^(peek|hidden)$/.test(b.dataset.snap || "") : b.classList.contains("collapsed");

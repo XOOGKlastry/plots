@@ -258,6 +258,7 @@
   const WHY = { bud700: "do 700 m od budynku mieszkalnego", pn: "w parku narodowym lub do 2 km od niego (10H)", rez: "w rezerwacie przyrody lub do 500 m od niego", pk: "w parku krajobrazowym",
     n2k: "na obszarze Natura 2000", nn: "przy linii 220 lub 400 kV (pas 480 m)", las: "w lesie", pgl100: "do 100 m od gruntów Lasów Państwowych", rzeka: "do 500 m od rzeki", potok: "do 300 m od strumienia lub potoku", woda: "na wodach powierzchniowych", las200: "do 200 m od lasu", staw: "do 200 m od jeziora lub stawu", chron: "w parku, rezerwacie albo na obszarze Natura 2000 lub tuż przy ich granicy", blisko: "do 200 m stąd jest las, jezioro albo staw", skraj: "na skraju obszaru wykluczonego", uzytek: "w użytku ekologicznym", zpk: "w zespole przyrodniczo-krajobrazowym" };
   const TWARDE = ["las", "pgl100", "rzeka", "potok", "woda", "skraj"]; // nasze zasady ostrożniejsze niż ustawa, zob. warstwa „Obszary dla elektrowni wiatrowych”
+  window.TerenInfo = { WHY, TWARDE, powodz: floodAt }; // dla analizy punktu i obszaru (analiza-dane.js)
   const enBtn = (layer, label) => `<button type="button" class="terr-map" data-en-layer="${layer}">${window.Icons.svg("map-trifold")}<span>${label}</span></button>`;
   function energyRows(e) {
     const out = [], chips = [];

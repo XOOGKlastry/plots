@@ -15,9 +15,10 @@
   const warstwa = (...ids) => () => wlacz(ids), zBliska = (i, z, lon, lat, txt) => () => wlacz([i], z, lon, lat, txt), mapaPolski = k => () => polska(k), dzial = d => () => G()?.openDetails(false, d), opowiesc = (id, k) => ({ op: id, k }), link = f => ({ href: f });
   const planer = () => { app.closeLayers?.(); window.AtlasEnergia?.({ adres: G()?.current?.() || "" }); }, biogaz = () => { app.closeLayers?.(); window.AtlasBiogaz?.(); };
   const raport = () => poGminie(() => { G().openDetails(); window.GminaReport?.open(); }, "raport"), prezentacja = () => poGminie(() => $("#gminaCard [data-open-prezentacja]")?.click(), "prezentację");
+  const analiza = () => { app.closeLayers?.(); window.AtlasAnaliza?.({ tryb: "punkt" }); };
   const arkusz = k => () => { const f = "oze.html" + (k ? "?k=" + k : ""), idz = () => { location.href = f; }; window.Dostep ? window.Dostep.wejdz("ranking-oze", idz) : idz(); };
   const DZ = window.WYDANIE === "dzialki"; // wydanie z działkami (wydanie.js)
-  const N = { planer: ["solar-panel", "Planer energii gminy", "czy starczy jej własnego prądu", planer, "planer", "planer-energii"], biogaz: ["pitchfork", "Planer biogazowni", "obornik, zakłady i dobre pola", biogaz, "biogaz", "planer-biogazu"],
+  const N = { planer: ["solar-panel", "Planer energii gminy", "czy starczy jej własnego prądu", planer, "planer", "planer-energii"], biogaz: ["pitchfork", "Planer biogazowni", "obornik, zakłady i dobre pola", biogaz, "biogaz", "planer-biogazu"], an: ["ruler", "Pomiary i analizy", "teren, energia, cienie, odległości", analiza, "analiza", "analiza-terenu"],
     ranking: ["chart-bar", "Ranking gmin pod OZE", "arkusz z ocenami i miejscami", arkusz(), "ranking", "ranking-oze"], raport: ["file-text", "Raport PDF gminy", "dane, wykresy i źródła do druku", raport, "raport", "raport-gminy"],
     prez: ["play", "Prezentacja gminy", "na spotkanie albo sesję rady", prezentacja, "prezentacja", "prezentacja"], dz: ["file-text", `Raport PDF ${DZ ? "działki" : "miejsca"}`, "adres, plan i zagrożenia do druku", () => { szukajAdresu(); app.toast("Wybierz adres albo punkt na mapie. Raport PDF jest na jego karcie."); }, "raport", "raport-dzialki"] };
   const WIDOKI = {
@@ -41,21 +42,21 @@
       start: async () => { await idz("mapa"); if (!app.isMobile()) szukajAdresu(); else pokazSkroty(); },
       skroty: [["map-pin", DZ ? "Znajdź adres albo działkę" : "Sprawdź swój adres", DZ ? "granice i dane z ewidencji" : "plan, powódź i sąsiedztwo", szukajAdresu, "adres"], ["map-trifold", "Plany miejscowe", "co wolno zbudować", zBliska("plan-mpzp", 15.2, 18.9969, 50.1145, "Tychy"), "plan"], ["waves", "Zagrożenie powodzią", "obszary z map urzędowych", zBliska("terr-powodz", 14.3, 17.09, 51.1, "Odra we Wrocławiu"), "powodz"], ["money", "Ceny mieszkań", "z aktów notarialnych", warstwa("surPrices"), "ceny"], ["warning", "Osuwiska", "i tereny zagrożone", zBliska("terr-osuwiska", 12.6, 20.65, 49.69, "Beskid Wyspowy"), "osuwiska"]],
       gmina: [["map-trifold", "Planowanie", "plany w tej gminie", dzial("Planowanie")], ["map-trifold", "Plan miejscowy na mapie", "włącz warstwę", zBliska("plan-mpzp", 15.2)], ["waves", "Zagrożenie powodzią", "włącz warstwę", zBliska("terr-powodz", 14.3)]],
-      narzedzia: [N.dz], narzGminy: [N.dz] },
+      narzedzia: [N.an, N.dz], narzGminy: [N.an, N.dz] },
     energia: { n: "Energia", narzNajpierw: true, i: "lightning", o: "Sieci, wolne moce, wiatr, słońce i biogaz",
       tabs: ["mapa", "statystyki", "dashboard", "profil"], dzialy: ["Energia i ciepło", "Infrastruktura", "Planowanie", "Środowisko"], wsk: "turbiny_100km2",
       grupy: ["Energetyka", "OZE i klimat", "Planowanie przestrzenne", "Powietrze"],
       start: async () => { await idz("mapa"); wlacz(["en-wn", "en-moce"]); pokazSkroty(); },
       skroty: [["plug", "Wolne moce przyłączeniowe", "przy głównych punktach zasilania", warstwa("en-wn", "en-moce"), "moce"], ["pinwheel", "Miejsca pod wiatraki i fotowoltaikę", "wskazane tereny z odległością do sieci", zBliska("en-miejsca", 9.5, 18.3, 52.3, "okolice Konina"), "miejsca"], ["map-trifold", "Strefy OZE w planach ogólnych", "gdzie gminy je przewidują", zBliska("en-pog", 10.8, 16.95, 51.6, "okolice Rawicza"), "pog"], ["poland", "Wiatraki w gminach", "ile działa na 100 km²", mapaPolski("turbiny_100km2"), "wiatraki"], ["book-open", "Skąd się bierze prąd", "opowieść", opowiesc("prad"), "prad"]],
       gmina: [["lightning", "Energia i ciepło", "wskaźniki tej gminy", dzial("Energia i ciepło")], ["plug", "Wolne moce w okolicy", "włącz na mapie", warstwa("en-wn", "en-moce")], ["map-trifold", "Plany w gminie", "ile terenu obejmują", dzial("Planowanie")]],
-      narzedzia: [N.planer, N.biogaz, N.ranking], narzGminy: [N.planer, N.biogaz, ["chart-bar", "Ocena pod OZE", "arkusz dla tej gminy", k => arkusz(k), "ranking", "ranking-oze"]] },
+      narzedzia: [N.an, N.planer, N.biogaz, N.ranking], narzGminy: [N.an, N.planer, N.biogaz, ["chart-bar", "Ocena pod OZE", "arkusz dla tej gminy", k => arkusz(k), "ranking", "ranking-oze"]] },
     samorzad: { n: "Samorząd i dane", i: "chart-bar", o: "Gmina na tle sąsiadów, rankingi i wykresy",
       tabs: ["statystyki", "dashboard", "profil", "mapa"], dzialy: ["Ludność", "Migracje", "Finanse i firmy", "Warunki życia", "Planowanie", "Porównanie"], wsk: "saldo_migracji",
       grupy: ["Ludzie i okolica", "Planowanie przestrzenne", "Zagrożenia", "Powietrze", "Miasta i wsie"],
       start: () => polska(P()?.get("wskaznik") || "saldo_migracji"),
       skroty: [["arrows-left-right", "Kto zyskuje mieszkańców", "saldo migracji w gminach", mapaPolski("saldo_migracji"), "saldo"], ["coins", "Dochody na mieszkańca", "mapa i ranking", mapaPolski("dochod_na_mieszk"), "dochod"], ["briefcase", "Bezrobocie", "mapa i ranking", mapaPolski("bezrobocie_proc"), "bezrobocie"], ["calendar-dots", "Gdzie Polska się starzeje", "seniorzy na 100 dzieci", mapaPolski("indeks_starosci"), "starosc"], ["chart-bar", "Wykresy", "gmina, sąsiedzi, województwo, Polska", () => idz("dashboard"), "wykresy"]],
       gmina: [["arrows-left-right", "Porównanie", "ta gmina i podobne", dzial("Porównanie")], ["chart-bar", "Wykresy", "na tle sąsiadów i Polski", () => idz("dashboard")], ["coins", "Finanse i firmy", "dochody, wydatki, podatki", dzial("Finanse i firmy")], ["poland", "Na tle Polski", "mapa i ranking wskaźnika", () => polska(P()?.get("wskaznik") || "saldo_migracji")]],
-      narzedzia: [N.raport, N.prez, N.planer], narzGminy: [N.raport, N.prez, N.planer] }
+      narzedzia: [N.raport, N.prez, N.planer, N.an], narzGminy: [N.raport, N.prez, N.planer, N.an] }
   };
   const DAWNE = { wskazniki: "samorzad", dzialka: "dom" }, ktory = k => { k = DAWNE[k] || k; return WIDOKI[k] ? k : null; };
   /* Obraz widoku i kulka w przebraniu: img/widok (mapy z atlasu i ortofotomapa GUGiK). */

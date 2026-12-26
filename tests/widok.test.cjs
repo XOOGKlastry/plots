@@ -45,7 +45,7 @@ test('podgląd ?dostep=podglad pokazuje okno, wpuszcza po potwierdzeniu i kończ
  okno().onclick({target:{closest:()=>({dataset:{do:'wejdz'}})}});assert.equal(b,1);assert.ok(D.moze('planer-energii'));D.poziom('plan');assert.ok(D.moze('planer-biogazu'));assert.ok(rejestr('?dostep=koniec',pam).D.moze('ranking-oze'));
 });
 test('każde narzędzie ma jedno wejście przez rejestr, a opowieści i mapa go nie potrzebują',()=>{
- const wejscia={'planer-energii':'side-modules.js','planer-biogazu':'side-modules.js','ranking-oze':'widok.js','raport-dzialki':'report.js','raport-gminy':'report.js','dane-csv':'ind-history.js'};
+ const wejscia={'planer-energii':'side-modules.js','planer-biogazu':'side-modules.js','analiza-terenu':'analiza.js','ranking-oze':'widok.js','raport-dzialki':'report.js','raport-gminy':'report.js','dane-csv':'ind-history.js'};
  for(const [id,f] of Object.entries(wejscia))assert.ok(read(f).includes('"'+id+'"'),id);assert.ok(read('oze.js').includes('wejdz("dane-csv"'));assert.ok(read('oze.html').includes('dostep.js?v='));
  for(const f of ['opowiesci.js','app.js','gminy.js','extra-layers.js','kino-zdjecia.js'])assert.doesNotMatch(read(f),/Dostep/,f);
  const v=html.match(/dostep\.js\?v=\d+/)[0];assert.ok(sw.includes('"'+v+'"'));assert.ok(html.indexOf('src="dostep.js')<html.indexOf('src="widok.js'));

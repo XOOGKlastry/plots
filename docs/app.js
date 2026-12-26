@@ -143,6 +143,7 @@
   function placeBmToggle() {
     const f = document.getElementById("layersFab")?.getBoundingClientRect(); if (!f || !f.width) return;
     Object.assign(bmToggle.style, { top: f.top + "px", right: (innerWidth - f.left + 8) + "px", width: f.height + "px", height: f.height + "px" });
+    Object.assign($("#analizaFab").style, { top: f.top + "px", right: (innerWidth - f.left + 16 + f.height) + "px", height: f.height + "px" }); // „Zmierz” stoi obok miniatury podkładu
     window.PLOTS_PODKLAD_ZNAK?.placeToolbar?.();
   }
   let bmThumbTimer = 0;
@@ -544,7 +545,7 @@
     // tap: address point has priority, with a touch-friendly hit box
     let clickRevision=0;
     map.on("click", async (e) => {
-      if(document.body.classList.contains("op-open")||document.body.classList.contains("herby-on")||document.body.classList.contains("nazwy-on")||document.body.classList.contains("biogaz-on")||document.body.classList.contains("energia-on"))return; // w opowieści klik należy do jej punktów, nie do gmin i działek
+      if(document.body.classList.contains("op-open")||document.body.classList.contains("herby-on")||document.body.classList.contains("nazwy-on")||document.body.classList.contains("biogaz-on")||document.body.classList.contains("energia-on")||document.body.classList.contains("analiza-on"))return; // w opowieści klik należy do jej punktów, nie do gmin i działek
       const click=++clickRevision;
       if(window.DistanceModule?.handleClick(e))return;
       if(window.PLOTS_TERRAIN?.handleClick(e))return;

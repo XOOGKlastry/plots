@@ -12,7 +12,7 @@ window.Punkt = (function () {
   let prot = false;
   const zrodlo = (n, attribution) => { if (!prot && window.pmtiles) { try { maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile); } catch { /* już dodany */ } prot = true; }
     return { type: n === "egms" ? "raster" : "vector", ...(n === "egms" ? { tileSize: 256 } : {}), url: `pmtiles://${KAFLE}/${n}.pmtiles`, attribution }; };
-  const arch = new Map(), plik = n => { if (!arch.has(n)) arch.set(n, new pmtiles.PMTiles(`${KAFLE}/${n}.pmtiles`)); return arch.get(n); };
+  const LOKALNE = { zabytki: "data/zabytki/zabytki.pmtiles" }, arch = new Map(), plik = n => { if (!arch.has(n)) arch.set(n, new pmtiles.PMTiles(LOKALNE[n] ? new URL(LOKALNE[n], document.baseURI).href : `${KAFLE}/${n}.pmtiles`)); return arch.get(n); };
   /* czytnik kafla wektorowego (MVT): { warstwa: [{ p, t, g }] }, g to lista linii w jednostkach kafla */
   function mvt(b) {
     let p = 0; const td = new TextDecoder(), dv = new DataView(b.buffer, b.byteOffset, b.byteLength), W = {};
@@ -31,8 +31,10 @@ window.Punkt = (function () {
     });
     return W;
   }
+  /* "osm": kafle podkładu OpenFreeMap (budynki z wysokością, drogi, pokrycie terenu); adres wydania podaje ich spis */
+  let spisOsm = null; const osm = (z, x, y) => (spisOsm ||= js("https://tiles.openfreemap.org/planet").then(j => j.tiles[0]).catch(e => { spisOsm = null; throw e; })).then(u => fetch(u.replace("{z}", z).replace("{x}", x).replace("{y}", y), { signal: AbortSignal.timeout(20000) })).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(data => ({ data }));
   const kaf = new Map();
-  function kafel(n, z, x, y) { const k = `${n}/${z}/${x}/${y}`; if (!kaf.has(k)) { if (kaf.size > 160) kaf.delete(kaf.keys().next().value); kaf.set(k, plik(n).getZxy(z, x, y).then(r => r?.data ? mvt(new Uint8Array(r.data)) : {}).catch(e => { kaf.delete(k); throw e; })); } return kaf.get(k); }
+  function kafel(n, z, x, y) { const k = `${n}/${z}/${x}/${y}`; if (!kaf.has(k)) { if (kaf.size > 160) kaf.delete(kaf.keys().next().value); kaf.set(k, (n === "osm" ? osm(z, x, y) : plik(n).getZxy(z, x, y)).then(r => r?.data ? mvt(new Uint8Array(r.data)) : {}).catch(e => { kaf.delete(k); throw e; })); } return kaf.get(k); }
   /* Obiekty z kafli w promieniu r metrów od miejsca, ze współrzędnymi w metrach od niego. */
   async function okolica(n, z, m, r) {
     const N = 2 ** z, la = m.lat * Math.PI / 180, wx = (m.lon + 180) / 360 * N, wy = (1 - Math.asinh(Math.tan(la)) / Math.PI) / 2 * N, s = OBWOD * Math.cos(la) / N, d = r / s, T = [];
@@ -154,5 +156,5 @@ window.Punkt = (function () {
     if (k === "adres") return adres(q.get("q") || ""); if (k === "adres-punkt") return adresPunkt(m); if (k === "miejsce") return miejsce(q.getAll("q")); if (k === "gmina-granice") return granice(q.get("id"));
     return Promise.reject(Error("Tych danych nie ma w tym wydaniu atlasu."));
   }
-  return { api, zrodlo, struktura, dzialki: DZ, test: { mvt, warianty, przytnij, pole, odl } };
+  return { api, zrodlo, struktura, okolica, ludnosc, energia, egms, ruch, adres, adresPunkt, dzialki: DZ, test: { mvt, warianty, przytnij, pole, odl } };
 })();

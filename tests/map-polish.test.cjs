@@ -53,7 +53,7 @@ test("podkład to jedno okienko w panelu, a włączone warstwy świecą się w p
 test("okienka trybów mapy można zwinąć bez wyłączania trybu",()=>{
  const html=read("index.html"),o=read("okienko.js");
  assert.ok(html.indexOf("okienko.js")>0&&html.indexOf("okienko.js")<html.indexOf("nazwy-mapa.js")&&html.indexOf("okienko.js")<html.indexOf("herby-mapa.js"));assert.match(read("sw.js"),/okienko\.js\?v=\d+/);
- for(const f of ["nazwy-mapa.js","herby-mapa.js","biogaz.js","energia-plan.js"]){const s=read(f);assert.match(s,/Okienko\?\.dodaj\(box, \$\("\.\w\w-x"\)/,f);assert.match(s,/okno\?\.ustaw\(false\)/,f);}
+ for(const f of ["nazwy-mapa.js","herby-mapa.js","biogaz.js","energia-plan.js","analiza.js"]){const s=read(f);assert.match(s,/Okienko\?\.dodaj\(box, \$\("\.\w\w-x"\)/,f);assert.match(s,/okno\?\.ustaw\(false\)/,f);}
  assert.match(o,/"Rozwiń okienko" : "Zwiń okienko"/);assert.doesNotMatch(o,/close\(/);
  // okno herbów nie chowa się pod górnym paskiem ani pod dolnym menu
  const h=read("herby-mapa.js");assert.match(h,/\.hm\{position:fixed;[^}]*top:78px/);assert.match(h,/bottom:calc\(70px \+ env/);
@@ -63,5 +63,5 @@ test("dawne nazwy: wybrane miejsce nie przewija okienka, a tytuł i przyciski zo
  const m=read("nazwy-mapa.js"),o=read("okienko.js");
  assert.match(m,/if \(mobil\(\)\) box\.scrollTop = 0; else if \(q\) e\.scrollIntoView/);
  assert.match(m,/\.nm-g\{position:sticky;top:-12px/);assert.match(m,/\.nm\.ma \.nm-a\{position:sticky;bottom:-12px/);
- assert.match(o,/body:is\(\.nazwy-on,\.biogaz-on,\.energia-on\):not\(\.layers-open\) #layersFab\{top:calc\(12px/);
+ assert.match(o,/body:is\(\.nazwy-on,\.biogaz-on,\.energia-on,\.analiza-on\):not\(\.layers-open\) #layersFab\{top:calc\(12px/);
 });

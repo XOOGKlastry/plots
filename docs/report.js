@@ -194,5 +194,18 @@
       <footer class="rep-foot">Wygenerowano ${esc(today)} · ${link ? `<a href="${esc(link)}">${esc(link.replace("https://", ""))}</a>` : "xoogklastry.github.io/plots"}</footer>`;
     progress("Gotowe", 1); printBtn.disabled = false; dlg.classList.add("is-ready");
   }
+  /* Dokument z gotową treścią, np. analiza punktu albo obszaru: { rodzaj, tytul, pod, m, html, zrodla, link, plik }. */
+  async function openDoc(o) {
+    ensure(); kind = "place"; placeTitle = o.plik; const id = ++run; dlg.querySelector("#repKind").textContent = o.rodzaj; doc.innerHTML = ""; printBtn.disabled = true; dlg.classList.remove("is-ready");
+    if (!dlg.open) { dlg.showModal(); window.UIHistory?.open("raport", () => dlg.close()); }
+    progress("Zapisuję widok mapy…", .5); await new Promise(r => { const t = setTimeout(r, 5000); map.once("idle", () => { clearTimeout(t); r(); }); map.triggerRepaint(); }); const img = await snapshot(o.m); if (id !== run) return;
+    const today = new Date().toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" }), adres = o.link.replace(/^https?:\/\//, "");
+    doc.innerHTML = `<header class="rep-cover rep-place-cover"><div><small>${esc(o.rodzaj)}</small><h1>${esc(o.tytul)}</h1><p>${esc(o.pod)}</p><p>Stan danych na ${esc(today)}</p></div></header>
+      ${img ? `<figure class="rep-map"><img src="${img}" alt="Widok mapy"><figcaption>Podkład: Esri, © OpenStreetMap.</figcaption></figure>` : ""}<div class="rep-doc">${o.html}</div>
+      <div class="rep-doc"><h1 class="rep-h">${svg("books")}Źródła danych</h1><ul class="rep-src">${o.zrodla.map(z => `<li>${esc(z)}</li>`).join("")}</ul><p class="rep-note">Dokument ma charakter informacyjny. Nie zastępuje wypisu i wyrysu z planu miejscowego, mapy do celów projektowych ani warunków przyłączenia.</p></div>
+      <footer class="rep-foot">Wygenerowano ${esc(today)} · <a href="${esc(o.link)}">${esc(adres.length > 90 ? adres.slice(0, 88) + "…" : adres)}</a></footer>`;
+    progress("Gotowe", 1); printBtn.disabled = false; dlg.classList.add("is-ready"); window.Track?.("raport_analizy");
+  }
+  window.ReportDoc = { open: openDoc };
   window.PlaceReport = { open: () => przez("raport-dzialki", openPlace) };
 })();

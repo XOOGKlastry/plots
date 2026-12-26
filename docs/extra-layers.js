@@ -1256,7 +1256,7 @@
     if (id === "projekty98") { f("x-pr98", PR98("i")); f("x-pr98-l", PR98("i")); f("x-pr98-lbl", PR98("lbl")); }
     if (id === "stolice") { f("x-stol", STOLF("i")); f("x-stol-l", STOLF("i")); f("x-stol-p", STOLP()); k("x-stol", stolKol()); }
     if (id === "pory-roku") { f("x-pory", PORF("a")); k("x-pory", porKol()); }
-    const L = LAYERS.find(q => q.id === id); L?.wybierz?.(); const e = document.querySelector(`select[onchange^="XWybor('${id}'"]`)?.parentElement; if (L && e) e.innerHTML = L.legend();
+    const L = LAYERS.find(q => q.id === id); L?.wybierz?.(); const e = document.querySelector(`select[onchange^="XWybor('${id}'"]`)?.parentElement; if (L && e) { e.innerHTML = L.legend(); L.legendInit?.(e); }
   };
   const KLM = [["t", "Średnia temperatura roku, °C", "°C", 1], ["dm", "Dni mroźne (max poniżej 0°C)", "dni", 0], ["dp", "Dni z przymrozkiem (min poniżej 0°C)", "dni", 0], ["ds", "Dni z mrozem od −10°C", "dni", 0], ["mn", "Najniższa temperatura 2015–2024, °C", "°C", 1], ["dg", "Dni gorące (max powyżej 25°C)", "dni", 0], ["du", "Dni upalne (max powyżej 30°C)", "dni", 0], ["tr", "Noce tropikalne (min powyżej 20°C)", "nocy", 1], ["mx", "Najwyższa temperatura 2015–2024, °C", "°C", 1], ["op", "Opad roczny, mm", "mm", 0], ["sn", "Dni z pokrywą śnieżną", "dni", 0], ["bu", "Dni z burzą", "dni", 0], ["mg", "Dni z mgłą", "dni", 0], ["gr", "Dni z gradem", "dni", 1], ["wi", "Dni z wiatrem od 10 m/s", "dni", 0], ["sl", "Usłonecznienie, godziny w roku", "h", 0]];
   const KLC = ["#2c7bb6", "#abd9e9", "#ffffbf", "#fdae61", "#d7191c"], KLB = ["#f1eef6", "#bdc9e1", "#74a9cf", "#2b8cbe", "#045a8d"];
@@ -1272,6 +1272,7 @@
   LAYERS.push(...(window.MIEJSCA?.warstwy({ legendRow, note, link, esc, map }) || []));
   LAYERS.push(...(window.DROGI_NUMERY?.warstwy({ legendRow, esc, map }) || []));
   LAYERS.push(...(window.WARSTWY_GRUPA?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
+  LAYERS.push(...(window.URZEDOWE?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
   window.ExtraLayers = { LAYERS, legendRow, note, row, link, fmt, compare: cmpQuick, comparisonActive: () => !!cmp };
 
   /* ---------- engine ---------- */
@@ -1371,6 +1372,18 @@
       ${c.blisko ? "" : app.navButtons({ lat, lon, adres: c.title || L.label })}<section id="omObiekt" hidden></section></div>`); window.OpowiesciMiejsca?.obiekt(document.getElementById("omObiekt"), lon, lat, L.id); // blisko: punkt przybliżony, więc bez odnośników do map
     return true;
   }
+  let bezPytania = false, pytanie = 0;
+  async function zapytaj(L, [lon, lat], ev) {
+    const nr = ++pytanie;
+    const karta = (t, b) => `<div class="phead"><h2>${esc(t)}</h2></div><div class="en-card" data-pyt>${b}<p><small class="muted">Źródło: ${esc(L.src || L.attr || "")}</small></p><button type="button" class="place-distance-action" data-analiza="punkt:${lon.toFixed(5)},${lat.toFixed(5)}">${svg("chart-bar")}Pełna analiza tego miejsca${svg("caret-right")}</button><section id="omObiekt" hidden></section></div>`;
+    if (!L.punkty) app.showInfo(karta(L.label, "<p role=\"status\">Sprawdzam to miejsce…</p>")); const e = document.querySelector("[data-pyt]"); let c;
+    try { c = await L.pytaj([lon, lat]);
+      /* warstwa ze znakami: palec trafił obok znaku, więc zachowujemy się jak zwykła mapa */
+      if (!c && L.punkty) { if (nr === pytanie) { bezPytania = true; try { map.fire("click", { point: ev.point, lngLat: ev.lngLat, originalEvent: ev.originalEvent }); } finally { bezPytania = false; } } return; }
+      c = c || { title: "Tu nic nie ma", body: `<p>Warstwa „${esc(L.label)}” nie ma w tym miejscu żadnego wpisu.</p>` }; } catch (x) { c = { title: L.label, body: "<p>Serwer urzędu teraz nie odpowiada. Spróbuj za chwilę.</p>" }; }
+    if (L.punkty ? nr !== pytanie : !e?.isConnected) return; /* w tym czasie otwarto coś innego */
+    app.showInfo(karta(c.title, c.body)); window.OpowiesciMiejsca?.obiekt(document.getElementById("omObiekt"), lon, lat, L.id);
+  }
   function handleClick(e) {
     const vis = id => map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== "none";
     const r = window.matchMedia("(max-width: 760px)").matches ? 14 : 8;
@@ -1387,6 +1400,9 @@
       const pick = hits.map(f => { const g = f.geometry, c = g.type === "Point" ? g.coordinates : [e.lngLat.lng, e.lngLat.lat], q = map.project(c); return [g.type === "Point" ? Math.hypot(q.x - e.point.x, q.y - e.point.y) : r, f, c]; }) /* punkt pod palcem wygrywa z linią, na której leży */.sort((a, b) => a[0] - b[0])[0];
       if (card(L, pick[1], pick[2])) return true;
     }
+    /* warstwa rysowana przez serwer urzędu: o to, co jest pod palcem, pytamy ten serwer */
+    const U = LAYERS.find(L => L.pytaj && added.has(L.id) && map.getZoom() >= (L.minz || 0) - .5 && vis("x-" + L.id));
+    if (U && !bezPytania) { zapytaj(U, [e.lngLat.lng, e.lngLat.lat], e); return true; }
     return false;
   }
   window.ExtraLayers.handleClick = handleClick;

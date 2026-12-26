@@ -13,7 +13,7 @@
   const panel = document.getElementById("planningLayers");
   panel.innerHTML = `<h3>Planowanie przestrzenne</h3>${warstwy.map(s=>`<div class="layer-entry" data-keywords="planowanie ${esc(s.label)}${s.query?" mpzp pog zagospodarowanie":" działki ewidencja geoportal"}"><label class="sw"><input type="checkbox" id="plan-${s.id}" data-plan="${s.id}"/><span></span><div>${esc(s.label)}<small>${esc(s.description)}</small></div></label></div>`).join("")}<button type="button" id="inspectPlans" class="secondary-action" aria-pressed="false">Wskaż plan na mapie</button><p class="source-note muted">Zasięg zależy od publikacji gmin. Projekty są oddzielone od uchwalonych planów. <a href="https://rejestr-urbanistyczny.gov.pl/published" target="_blank" rel="noopener noreferrer">Rejestr Urbanistyczny</a></p><p id="planningStatus" class="source-note muted" role="status"></p>`;
   let inspect = false, request = 0;
-  window.PLOTS_PLANNING = { inspecting: () => inspect, inspectPoint: e => identify(e,true), loadInto };
+  window.PLOTS_PLANNING = { inspecting: () => inspect, inspectPoint: e => identify(e,true), loadInto, queryPoint };
   function count() { panel.dispatchEvent(new Event("change", { bubbles: true })); }
   function active() { return services.filter(s=>document.getElementById("plan-"+s.id).checked); }
   function initialize() {

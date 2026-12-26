@@ -27,7 +27,7 @@
   window.Micro?.from?.(e.clientX,e.clientY);
   if(t==="profil"){
    if(profile?.open)return;
-   if(window.HerbyMapa?.isOpen())window.HerbyMapa.close(false);window.NazwyMapa?.close(false);window.Biogaz?.close(false);window.EnergiaPlan?.close(false);
+   if(window.HerbyMapa?.isOpen())window.HerbyMapa.close(false);window.NazwyMapa?.close(false);window.Biogaz?.close(false);window.EnergiaPlan?.close(false);window.Analiza?.close();
    if(window.PLOTS_GMINY?.current())return window.PLOTS_GMINY.openDetails();
    await window.Dashboard?.go?.("mapa");
    window.PLOTS?.showGmina?.();document.querySelector("#gminaCard input")?.focus();return;
@@ -38,6 +38,7 @@
   if(window.NazwyMapa?.isOpen()){window.NazwyMapa.close(false);if(t==="mapa")return;}
   if(window.Biogaz?.isOpen()){window.Biogaz.close(false);if(t==="mapa")return;}
   if(window.EnergiaPlan?.isOpen()){window.EnergiaPlan.close(false);if(t==="mapa")return;}
+  if(window.Analiza?.isOpen()){window.Analiza.close();if(t==="mapa")return;}
   if(window.Dashboard?.go)await window.Dashboard.go(t);
   else if(t==="mapa")window.PLOTS?.showGmina?.();
   sync();

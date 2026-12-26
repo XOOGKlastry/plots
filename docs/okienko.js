@@ -10,7 +10,7 @@ window.Okienko = (() => {
 .okn-zw .okn-k{max-width:300px;margin-top:8px;padding-top:10px}
 @media(max-width:767px){.okn-z{margin:-4px 0}.okn-z svg{transform:none}.okn-zw .okn-z svg{transform:rotate(180deg)}.okn.okn-zw{padding:8px 10px 8px 16px}.okn-zw .okn-k{max-width:none}
 /* w tych trybach nie ma wyszukiwarki, więc przyciski mapy stoją na samej górze (miniatura podkładu ustawia się do nich sama) */
-body:is(.nazwy-on,.biogaz-on,.energia-on):not(.layers-open) #layersFab{top:calc(12px + var(--st,0px))}}
+body:is(.nazwy-on,.biogaz-on,.energia-on,.analiza-on):not(.layers-open) #layersFab{top:calc(12px + var(--st,0px))}}
 html:not(.no-anim) .okn-z svg{transition:transform .22s}
 @media(prefers-reduced-motion:reduce){.okn-z svg{transition:none!important}}`;
   document.head.append(st);

@@ -9,6 +9,7 @@ window.Dostep = (() => {
   const NARZEDZIA = {
     "planer-energii": { n: "Planer energii gminy", p: "plan", o: "Słońce, wiatr, biogaz i magazyn policzone godzina po godzinie dla wybranej gminy." },
     "planer-biogazu": { n: "Planer biogazowni", p: "plan", o: "Substraty z okolicy, wielkość instalacji i miejsca z dobrym dojazdem." },
+    "analiza-terenu": { n: "Analiza miejsca i obszaru", p: "plan", o: "Plan, teren, sieci, zagrożenia, przyroda i energia dla punktu albo zaznaczonego obszaru." },
     "ranking-oze": { n: "Ranking gmin pod OZE", p: "plan", o: "Oceny wszystkich gmin i lista konkretnych miejsc pod instalacje." },
     "raport-dzialki": { n: window.WYDANIE === "dzialki" ? "Raport PDF działki" : "Raport PDF miejsca", p: "konto", o: "Adres, plan, zagrożenia i odległości w jednym dokumencie." },
     "raport-gminy": { n: "Raport PDF gminy", p: "konto", o: "Wszystkie dane gminy z wykresami i źródłami, gotowe do druku." },
