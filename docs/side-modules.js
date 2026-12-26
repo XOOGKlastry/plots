@@ -118,7 +118,7 @@
   if(q.has("energia")){const start=()=>energia({adres:q.get("energia")});
     if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Pomiary i analizy (punkt, obszar, odległość, profil terenu, cienie): przycisk [data-analiza] albo adres ?analiza=typ:lon,lat;lon,lat.
-  const analiza=o=>load("analiza-model.js?v=1","AnalizaModel").then(()=>load("analiza-dane.js?v=2","AnalizaDane")).then(()=>load("analiza.js?v=1","Analiza")).then(a=>a.open(o)).catch(()=>app.toast("Nie udało się wczytać narzędzia. Spróbuj ponownie."));
+  const analiza=o=>load("analiza-model.js?v=1","AnalizaModel").then(()=>load("analiza-dane.js?v=3","AnalizaDane")).then(()=>load("analiza.js?v=2","Analiza")).then(a=>a.open(o)).catch(()=>app.toast("Nie udało się wczytać narzędzia. Spróbuj ponownie."));
   window.AtlasAnaliza=analiza;
   document.addEventListener("click",e=>{
     const b=e.target.closest?.("[data-analiza]");if(!b)return;

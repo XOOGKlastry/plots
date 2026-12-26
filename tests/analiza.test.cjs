@@ -33,3 +33,7 @@ test("wiatrak w punkcie: plan ogólny i linia 110 kV są w uwagach, plan miejsco
   const d = require("node:fs").readFileSync(require("node:path").join(__dirname, "../docs/analiza-dane.js"), "utf8");
   assert.match(d, /nie przewiduje tu wiatraków/); assert.match(d, /kv110\?\.m < 200/); assert.match(d, /tylko tam, gdzie pozwala na to plan miejscowy/); assert.match(d, /Projekt planu ogólnego/);
 });
+test("raport analizy drukuje się w dwóch kolumnach, a układ telefonu nie wchodzi do druku", () => {
+  const d = require("node:fs").readFileSync(require("node:path").join(__dirname, "../docs/analiza.js"), "utf8");
+  assert.match(d, /\.an-rps\{columns:2/); assert.match(d, /@media screen and \(max-width:767px\)/); assert.doesNotMatch(d, /@media\(max-width:767px\)/);
+});
