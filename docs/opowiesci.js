@@ -686,6 +686,15 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     const t = setTimeout(() => resolve(fallback),ms);
     Promise.resolve(task).then(result => { clearTimeout(t); resolve(result); }, () => { clearTimeout(t); resolve(fallback); });
   });
+  /* Archiwalne loty z Geoportalu dochodzą w tle: tekst, zdjęcie i pasek nigdy na nie nie czekają. Odpowiedź zostaje w pamięci,
+     więc zmiana podkładu ani powrót do kroku nie pytają drugi raz. Pusta (awaria) nie zostaje, żeby można było spróbować znowu. */
+  const LOTY_CZAS = 4000, lotyMiejsc = new Map();
+  function lotyMiejsca(klucz, pytaj) {
+    let q = lotyMiejsc.get(klucz); if (q) return q;
+    q = { od: performance.now(), wynik: null }; lotyMiejsc.set(klucz, q); if (lotyMiejsc.size > 96) lotyMiejsc.delete(lotyMiejsc.keys().next().value);
+    q.task = Promise.resolve().then(pytaj).catch(() => []).then(r => { if (!r.length) lotyMiejsc.delete(klucz); return q.wynik = r; });
+    return q;
+  }
   async function podklady(st, step, d) {
     if (step.bezPodkladu || d?.bezPodkladu || wlasny(step, d) === "inny") return null; // krok ma własny przełącznik
     let m = step.k?.wybor ? null : miejsce(step, d); // k.wybor: kilka miejsc obok siebie, najpierw „Z bliska”
@@ -700,6 +709,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     const dodaj = q => { if (!l.some(a => a.v === q.v || (a.rok === q.rok && a.v.startsWith("orto:") === q.v.startsWith("orto:")))) l.push(q); };
     for (const k in zas || {}) { if (step.k?.bez === k || wyciete[`${k}|${(+m.at[0]).toFixed(4)},${(+m.at[1]).toFixed(4)}`] === 0) continue; /* 0: sprawdzone, że arkusz jest tu pusty */ const o = zas[k][y]?.find(q => q[0] <= x && q[1] >= x); if (o && Number.isInteger(o[2])) dodaj({ v: k, n: String(o[2]), rok: o[2], stara: 1 }); }
     if (w && w[1] !== "topo") dodaj({ v: w[1], n: w[1].startsWith("orto:") ? "Lot " + w[2] : String(w[2]), rok: w[2], im: w[0], stara: 1, km: w[4], wat: wyciety(w[1], w[3]) ? w[3] : null });
+    let loty = null, arkusze = [];
     if (model && era && !era.today) {
       // Zweryfikowane dodatkowe arkusze dla epoki, np. 1953/1956/1965,
       // zamiast poprzestawać na ogólnopolskiej mozaice 1885.
@@ -710,29 +720,27 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
       // Archiwalne loty dobieramy tylko według jawnych ramki/roku oraz
       // dostępnego piksela WMS; przy błędzie nadal mamy lokalne archiwa.
       const ortoAPI = window.PLOTS_ORTOFOTO_ROCZNIK, point = {lng:m.at[0],lat:m.at[1],z:16};
-      const archive = async () => {
-        if (!ortoAPI || era.to < 1990 || era.from >= new Date().getFullYear()-1) return [];
+      const znane = new Set(l.map(a => a.v)), archive = async () => {
         const years = await ortoAPI.years(point,16);
-        const choices = years.map(rok => ({v:"orto:"+rok,n:"Lot "+rok,rok,stara:1,km:1.6})).filter(q => !l.some(a=>a.v===q.v)).sort((a,b)=>model.compare(a,b,era)).slice(0,3);
+        const choices = years.map(rok => ({v:"orto:"+rok,n:"Lot "+rok,rok,stara:1,km:1.6})).filter(q => !znane.has(q.v)).sort((a,b)=>model.compare(a,b,era)).slice(0,3);
         return (await Promise.all(choices.map(async q => ["coverage","confirmed"].includes((await ortoAPI.getArchive(point,q.rok)).status) ? q : null))).filter(Boolean);
       };
-      const [maps, flights] = await Promise.all([
-        Promise.all(shows.map(q => zLimitem(kafelIstnieje(q,m.at),3400,false).then(ok=>ok?q:null))),
-        zLimitem(archive(),4000,[])
-      ]);
-      for (const q of [...maps,...flights].filter(Boolean)) dodaj(q);
+      if (ortoAPI && era.to >= 1990 && era.from < new Date().getFullYear()-1) loty = lotyMiejsca([st.id, step.title, m.at, era.from, era.to].join("|"), archive);
+      arkusze = (await Promise.all(shows.map(q => zLimitem(kafelIstnieje(q,m.at),3400,false).then(ok=>ok?q:null)))).filter(Boolean);
     }
+    for (const q of [...arkusze, ...(loty?.wynik || [])]) dodaj(q);
     { const v = step.k?.pk; if (v && !l.some(q => q.v === v) && dawna(v) && /_\d{4}$/.test(v)) { const rok = +(step.k.pkn || v.slice(-4)) || +v.slice(-4), i = l.findIndex(q => q.stara && q.rok === rok); if (i >= 0) l.splice(i, 1); l.push({ v, n: step.k.pkn || v.slice(-4), rok, stara: 1, kmo: step.k.pkm }); } } // dawny arkusz wskazany przez krok zastępuje mniej dokładny z tego samego roku
     const dawne = l.filter(q => q.stara).sort((a,b) => a.rok-b.rok);
     const lista = [l[0], l[1], ...dawne, { v: "topo", n: "Topograficzna" }]; if (window.CIENIOWANIE) lista.splice(2, 0, { v: "nmt", n: "Rzeźba", km: Math.max(.6, Math.min(m.km || 2, 12)) });
     const ownAnimation = [].concat(step.k?.sym || []).some(q => ["mapy","plan","miasto","rosnie","bryla","przejazd","kronika","profil","miara"].includes(q.typ));
     const start = model?.pick(lista,era,{pk:step.k?.pk,fields:wlasny(step,d)==="pola",preferPhoto:!!(step.k?.orto || step.v0==="orto" || step.k?.pk==="orto" || blisko),ownAnimation}) || lista.find(q=>q.v===step.k?.pk)?.v || (step.v0==="orto"||blisko?"orto":lista[0].v);
-    return { ...m, lista, start, era };
+    return { ...m, lista, start, era, krok: st.id + "|" + step.title, czeka: loty && !loty.wynik ? loty : null };
   }
   /* Własny przełącznik kroku: samo zdjęcie z lotu ptaka albo pola zastępuje pasek podkładów, inne wybory (lata, gatunki) zostają w karcie. */
   const wlasny = (step, d) => { if (step.k) return ""; const v = [...(d?.html || "").matchAll(/data-op-v="([^"]*)"/g)].map(x => x[1]); return !v.length ? "" : v.every(x => x === "orto" || x === "mapa") ? "orto" : v.every(x => x === "orto" || x === "pola") ? "pola" : "inny"; };
   const opisPodkladu = q => q.v === "pola" ? "Pola w kolorach" : q.v === "mapa" ? "Dzisiejsza mapa" : q.v === "orto" ? "Dzisiejsze zdjęcie z lotu ptaka" : q.v === "nmt" ? "Rzeźba terenu z lidaru" : q.v.startsWith("waw:") ? `Zdjęcie lotnicze z ${q.v.slice(4)} r.` : q.v === "topo" ? "Mapa topograficzna z końca XX w." : q.v.startsWith("plan") ? `Dawny plan: ${q.n}` : q.v.startsWith("orto:") ? `Zdjęcie lotnicze z ${q.rok} r.` : `Mapa z ${q.rok} r.`;
-  const podkladHtml = (p, on) => p.wybor ? `<b>Z bliska</b>${p.wybor.map((m, i) => `<button type="button" data-op-bl="${i}" aria-label="Zobacz z bliska: ${esc(m.l)}"><i><img data-pk="orto" data-at="${m.c}" alt=""></i>${esc(m.l)}</button>`).join("")}` : `<div class="op-pk-head"><b>Podkład mapy</b><button type="button" class="op-pk-close" aria-label="Zamknij wybór podkładu">×</button></div>${p.wroc ? `<button type="button" data-op-bl="-1" aria-label="Wróć do wszystkich miejsc"><i>${ic("caret-left")}</i>Wszystkie</button>` : ""}${p.lista.map(q => `<button type="button" data-op-v="${q.v}" aria-pressed="${q.v === on}" aria-label="${esc(opisPodkladu(q))}"><i>${q.v === "mapa" || q.v === "pola" ? ic("map-trifold") : `<img data-pk="${q.v}" alt=""${q.im ? ` src="img/wycinki/${q.im}.webp"` : ""}>`}</i>${esc(q.n)}</button>`).join("")}`;
+  const podkladGuzik = (q, on) => `<button type="button" data-op-v="${q.v}" aria-pressed="${q.v === on}" aria-label="${esc(opisPodkladu(q))}"><i>${q.v === "mapa" || q.v === "pola" ? ic("map-trifold") : `<img data-pk="${q.v}" alt=""${q.im ? ` src="img/wycinki/${q.im}.webp"` : ""}>`}</i>${esc(q.n)}</button>`;
+  const podkladHtml = (p, on) => p.wybor ? `<b>Z bliska</b>${p.wybor.map((m, i) => `<button type="button" data-op-bl="${i}" aria-label="Zobacz z bliska: ${esc(m.l)}"><i><img data-pk="orto" data-at="${m.c}" alt=""></i>${esc(m.l)}</button>`).join("")}` : `<div class="op-pk-head"><b>Podkład mapy</b><button type="button" class="op-pk-close" aria-label="Zamknij wybór podkładu">×</button></div>${p.wroc ? `<button type="button" data-op-bl="-1" aria-label="Wróć do wszystkich miejsc"><i>${ic("caret-left")}</i>Wszystkie</button>` : ""}${p.lista.map(q => podkladGuzik(q, on)).join("")}`;
   /* Miniatury to kafelki tych samych map, więc zawsze pokazują opisywane miejsce. */
   const miniatury = new Map(), archiwa = new Map();
   async function miniatura(v, at) {
@@ -768,8 +776,16 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     api?.picker?.(compact?{label:q?.n||"Podkład",controls:e.id,open:e.dataset.open==="1",toggle:wyborPodkladow}:null);
   }
   const klikPozaPodkladami=e=>{if(ui?.pk.dataset.open==="1"&&!e.target.closest?.(".op-pk,.plots-podklad-znak"))zwinPodklady();};
+  /* Podkłady, które doszły później, wchodzą na swoje miejsce w pasku: stare przyciski, ich miniatury i otwarta lista zostają. */
+  function dolozPodklady(p, on, st) {
+    const e = ui?.pk, B = [...e?.querySelectorAll("[data-op-v]") || []], sa = new Set(B.map(b => b.dataset.opV));
+    if (!B.length || !p.krok || e.warianty?.krok !== p.krok || String(e.warianty.at) !== String(p.at) || !e.warianty.wroc !== !p.wroc || [...sa].some(v => !p.lista.some(q => q.v === v))) return;
+    let po = null; for (const q of [...p.lista].reverse()) { const b = B.find(b => b.dataset.opV === q.v); if (b) { po = b; continue; } if (po) po.insertAdjacentHTML("beforebegin", podkladGuzik(q, on)); else B.at(-1).insertAdjacentHTML("afterend", podkladGuzik(q, on)); po = e.querySelector(`[data-op-v="${q.v}"]`); }
+    e.dataset.id = idPaska(p, st); wstawMiniatury(p.at);
+  }
+  const idPaska = (p, st) => p ? st.id + p.at + p.lista.map(q => q.v) + (p.wybor ? p.wybor.map(m => m.l) : "") + !!p.wroc : "";
   function pasekPodkladow(p, on, st) {
-    const e = ui?.pk; if (!e) return; const id = p ? st.id + p.at + p.lista.map(q => q.v) + (p.wybor ? p.wybor.map(m => m.l) : "") + !!p.wroc : "";
+    const e = ui?.pk; if (!e) return; const id = idPaska(p, st);
     if (e.dataset.id !== id) { e.scrollLeft=0;e.dataset.open="0"; } e.miejsca=p?.wybor;e.warianty=p;
     e.hidden=!p;if(!p){e.dataset.id="";e.dataset.open="0";syncPodklady();return;}
     e.style.setProperty("--op-c",st.color);
@@ -780,10 +796,10 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
   function wstawMiniatury(at) { for (const im of ui?.pk.querySelectorAll("[data-pk]:not([src])") || []) miniatura(im.dataset.pk, im.dataset.at ? im.dataset.at.split(",").map(Number) : at).then(u => { if (u) im.src = u; }).catch(() => {}); }
   const legenda = l => l?.length ? `<ul class="op-lg">${l.map(([c, t]) => `<li><i style="background:${c}"></i>${esc(t)}</li>`).join("")}</ul>` : "";
   /* Krok z gotowego zbioru: kolory gmin, obiekty, podkład i widok; ponowne rysowanie z innym wariantem (rok, zdjęcie lotnicze) zostawia mapę w miejscu. */
-  async function wizStep(st, step, my) {
+  async function wizStep(st, step, my, doszly) {
     const kam = map.getCenter(), wst = step.k ? await podklady(st, step) : null, wyb = wst ? (wst.lista.some(q => q.v === wariant) ? wariant : wst.start) : null;
     let d = { ...await step.draw(wst ? (wyb === "mapa" ? "mapa" : step.k.orto ? "orto" : "mapa") : wariant ?? step.v0) }; if (!ui || my !== rtok) return null;
-    let p = wst, on = wyb; if (!p && (p = await podklady(st, step, d))) on = p.lista.some(q => q.v === wariant) ? wariant : p.start; if (!ui || my !== rtok) return null;
+    let p = wst, on = wyb; if (!p && (p = await podklady(st, step, d))) p.dane = { ...d }, on = p.lista.some(q => q.v === wariant) ? wariant : p.start; if (!ui || my !== rtok) return null;
     if (p?.wybor) on = null;
     else if (p?.loty) { const [x, y] = p.at, km = p.km; d.orto = false; d.stara = null; d.view = [[x - km / 136, y - km * .4 / 111], [x + km / 136, y + km * .4 / 111]]; d.feats = (d.feats || []).map(f => f.geometry.type === "Point" && f.properties.l ? { ...f, properties: { ...f.properties, r: step.k.znak ? 5 : 0, big: 1 } } : f); d.src = `${d.src || ""}; ${p.lista.some(q => q.v.startsWith("waw:")) ? "zdjęcia lotnicze: m.st. Warszawa, GUGiK" : p.lista.some(q => dawna(q.v)) ? "dawne mapy: Archiwum Map Zachodniej Polski; GUGiK, ortofotomapa" : "GUGiK, numeryczny model terenu i ortofotomapa"}`; }
     else if (p) { const q = p.lista.find(x => x.v === on), dawna = on !== "mapa" && on !== "orto" && on !== "pola", km = dawna ? on === "nmt" ? q.km : q.kmo ? q.kmo : Math.max(q.km || 0, on === "topo" ? 1.6 : 2.4, Math.min(p.km * 1.6, 30)) : p.km;
@@ -796,7 +812,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
       d.html = d.html.replace(/<div class="op-seg"[\s\S]*?<\/div>/, "");
       if (dawna) d.src = `${d.src || ""}; ${on === "nmt" ? "GUGiK, numeryczny model terenu" : /^(topo|orto)/.test(on) ? "GUGiK" : "stara mapa: Archiwum Map Zachodniej Polski"}`; else if (d.orto && !/ortofoto/.test(d.src || "")) d.src = `${d.src || ""}; GUGiK, ortofotomapa`;
       if (!dawna && p.era && !p.era.today && p.era.to < new Date().getFullYear()-2 && (on==="mapa"||on==="orto")) d.src = `${d.src || ""}; współczesny podkład pokazuje położenie, nie stan z epoki`; }
-    pasekPodkladow(p, on, st);
+    if (doszly) dolozPodklady(p, on, st); pasekPodkladow(p, on, st);
     wizLayers(); wizTip = d.tip || null; obiekty = d.feats || [];
     if (window.Jezyk?.en) for (const f of d.feats || []) for (const k of ["l", "t"]) if (typeof f.properties[k] === "string") f.properties[k] = f.properties[k].split(/(<[^>]*>)/).map(x => x[0] === "<" ? x : window.Jezyk.czysty(x)).join("");
     map.getSource("op-v").setData({ type: "FeatureCollection", features: d.feats || [] }); window.DROGI_NUMERY?.ruch(step.k?.jedzie);
@@ -809,13 +825,37 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     storyLabelTone(!!d.orto || (jestStara && aerialLabelBase(d.stara)));
     // Znak źródła należy do faktycznie wybranego podkładu, nie do tekstu opowieści.
     if (p?.loty) lotyOn(step, p, on); else { lotyOff(); window.PLOTS_PODKLAD_ZNAK?.story(jestStara ? d.stara : d.orto ? "orto" : null, {bbox:d.staraBB || undefined,point:p?.at}); } vis("op-zf", !!d.zabFill); vis("op-zab", !!(d.zab || d.zabFill));
-    if (wariant == null || d.lot || blNowe) { if (d.view) flyTo(d.view, step.k?.zoom || 16); else flyTo(POLAND, 9); }
+    if (doszly && animacjaMapy(step)) { /* kadr prowadzi animacja */ }
+    else if (wariant == null || d.lot || blNowe) { if (d.view) flyTo(d.view, step.k?.zoom || 16); else flyTo(POLAND, 9); }
     else if (p && d.view) { widok = [d.view, step.k?.zoom || 16]; const z = map.cameraForBounds(d.view, { padding: padding(), maxZoom: 16 })?.zoom; // zmiana podkładu zostawia kadr, chyba że stara mapa nie ma już szczegółów
       const zmin = on === "mapa" || on === "orto" || on === "nmt" ? null : 15.2; if (zmin && !step.k?.skos && map.getZoom() > zmin) map.easeTo({ zoom: Math.min(z, zmin), center: kam, duration: calm() ? 0 : 500 }); }
     const opisLotow = p?.loty && step.k.dzis ? `<div class="op-lo${calm() ? " op-stoi" : ""}"><button type="button" class="op-sy" aria-label="Zatrzymaj albo puść zmianę map"><output aria-live="off"></output><i class="op-sy-z" aria-hidden="true">${ic("play")}</i></button></div>` : "";
     const doRzezby = p && window.CIENIOWANIE && (p.loty ? p.lista.some(q => q.v === "nmt") : on === "nmt") ? `<button type="button" class="op-rz" data-op-rzezba>${ic("mountains")}<span><b>Oglądaj rzeźbę dalej</b><small>cała Polska, już bez opowieści</small></span>${ic("caret-right")}</button>` : "";
     const cala = step.k?.cala ? `<button type="button" class="op-rz" data-op-historia="${esc(step.k.cala[0])}">${ic("book-open")}<span><b>${esc(step.k.cala[1])}</b><small>${esc(step.k.cala[2])}</small></span>${ic("caret-right")}</button>` : ""; // k.cala: [id, tytuł, podpis] odsyła do osobnej opowieści o tym miejscu
-    return { html: d.html.replace('<p class="op-t">', opisLotow + '<p class="op-t">') + legenda(d.leg) + doRzezby + cala, src: d.src ? `Źródło: ${esc(d.src)}.` : "" };
+    return { html: d.html.replace('<p class="op-t">', opisLotow + '<p class="op-t">') + legenda(d.leg) + doRzezby + cala, src: d.src ? `Źródło: ${esc(d.src)}.` : "", p, on };
+  }
+  const animacjaMapy = step => [].concat(step.k?.sym || []).some(q => !["schemat", "kadry", "quiz"].includes(q.typ));
+  /* Źródło lotu dopisze się później, więc wiersz od razu dostaje na nie miejsce. */
+  function miejsceNaZrodlo() { const e = ui.card.querySelector(".op-sc>.op-src"); if (!e) return; const h = e.innerHTML, a = e.offsetHeight; e.insertAdjacentText("beforeend", "; GUGiK"); e.style.minHeight = Math.max(a, e.offsetHeight) + "px"; e.innerHTML = h; }
+  /* Archiwalne loty przyszły, gdy krok już stoi. Zawsze trafiają do paska. Podkładem startowym zostają na tych samych zasadach co dotąd (odpowiedź
+     do LOTY_CZAS), ale tylko wtedy, gdy czytelnik nie wybrał podkładu, nie ruszył mapy i właśnie nie wybiera. W karcie zmienia się tylko wiersz źródła. */
+  const RUCH = ["movestart", "mousedown", "touchstart", "wheel"]; let mapaRuszona = false; const ruszyl = e => { if (e.type !== "movestart" || e.originalEvent) mapaRuszona = true; };
+  function dolaczLoty(st, step, my, { p, on }) {
+    if (!p?.czeka) return; const q = p.czeka, zrodlo = ui.card.querySelector(".op-sc>.op-src"), aktualny = () => ui && my === rtok && story === st;
+    q.task.then(async loty => {
+      if (!aktualny() || !loty.length) return; const naCzas = performance.now() - q.od <= LOTY_CZAS;
+      const nowe = await podklady(st, step, p.dane); if (!aktualny() || !nowe?.lista.length) return;
+      const wybiera = ui.pk.dataset.open === "1" || ui.pk.matches(":hover") || ui.pk.contains(document.activeElement);
+      if (naCzas && nowe.start !== on && wariant == null && !mapaRuszona && !wybiera && !document.querySelector("dialog[open]")) {
+        const pod = ["op-orto", "op-wyc"].filter(k => map.getLayer(k) && map.getLayoutProperty(k, "visibility") !== "none"), r = await wizStep(st, step, my, true); if (!r || !aktualny()) return;
+        if (zrodlo?.isConnected) zrodlo.innerHTML = r.src;
+        if (!pod.length || wyciety(r.on, r.p.at)) return; // dzisiejsze zdjęcie zostaje pod lotem, aż lot się wczyta, więc mapa nie mruga
+        for (const k of pod) vis(k, true);
+        const zdejmij = () => { map.off("sourcedata", kafel); clearTimeout(t); if (aktualny()) for (const k of pod) vis(k, false); }, kafel = e => { if (e.sourceId === "op-stara" && e.tile && map.isSourceLoaded("op-stara")) { map.off("sourcedata", kafel); clearTimeout(t); t = setTimeout(zdejmij, 250); } };
+        let t = setTimeout(zdejmij, 8000); map.on("sourcedata", kafel); return;
+      }
+      dolozPodklady(nowe, on, st); pasekPodkladow(nowe, on, st);
+    }).catch(() => {});
   }
   /* Dodatkowe zdjęcia kroków: data/opowiesci/gal/<id>.json, { tytuł kroku: [[plik Commons, autor, licencja, podpis], …] }. */
   const galerie = new Map();
@@ -837,14 +877,15 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     clearTimeout(graT); const st = story, step = st.steps[idx], my = ++rtok; if (window.Jezyk?.en) { await window.Jezyk.opowiesc(st.id); if (!ui || my !== rtok) return; } window.AsystentLektor?.prepare(st.id+":"+idx); if(ui.pk.dataset.compact==="1"){ui.pk.hidden=true;zwinPodklady();syncPodklady();} window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); punkty.zamknij(); obiekty = null; if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
     punktyGotowe = false; map.getCanvas().style.cursor = ""; punkty.akcje([]); ui.mjs.innerHTML = "";
     ui.card.style.setProperty("--op-c", st.color);
-    let body = "", src = "", failed = false;
+    let body = "", src = "", failed = false, wiz = null;
+    if (wariant == null) mapaRuszona = false;
     ui.card.setAttribute("aria-busy","true");
     if (st.kind === "rec" || step.draw) { const sc=ui.card.querySelector(".op-sc");sc.innerHTML=head(st,step)+'<p class="op-loading" role="status">Wczytuję mapę i treść…</p>' }
     const retryHtml='<p class="op-loading">Nie udało się wczytać danych. Sprawdź połączenie.</p><button class="op-retry" type="button" data-op-retry>Spróbuj ponownie</button>';
     if (!step.draw) { wizOff(); pasekPodkladow(null); }
     if (st.kind === "rec") { setRec([]); const r = await recStep(st, step).catch(() => ({html:retryHtml,src:"",failed:true})); if (!r || !ui || my !== rtok) return; body = r.html; failed=!!r.failed; src = r.src ? `Źródło: ${esc(r.src)}.` : ""; }
     else if (st.kind === "top") { const r = topStep(st, step); body = r.html; src = r.src ? `Źródło: ${esc(r.src)}.` : ""; }
-    else if (step.draw) { const r = await wizStep(st, step, my).catch(() => { if(ui && my===rtok)pasekPodkladow(null);return ({ html: retryHtml, src: "", failed:true });}); if (!r || !ui || my !== rtok) return; body = r.html; src = r.src; failed=!!r.failed; }
+    else if (step.draw) { const r = await wizStep(st, step, my).catch(() => { if(ui && my===rtok)pasekPodkladow(null);return ({ html: retryHtml, src: "", failed:true });}); if (!r || !ui || my !== rtok) return; body = r.html; src = r.src; failed=!!r.failed; wiz = r; }
     else { const G = GROUPS[st.groups], { vals, sc } = paintMap(step, st), m = vals ? medians(G, vals) : {}, d = step.key ? Z.defs.get(step.key) : null;
       body = `<p class="op-t">${step.text(m)}</p>${step.groups ? legendG(G) : chart(G, m, vals, step)}${legHtml(sc, d)}`;
       src = `${d ? `Źródło: ${esc(d.source || "GUS, BDL")}. ` : ""}${st.zab ? "Granice 1914: OpenHistoricalMap. " : ""}${step.groups ? "" : "Mediana, czyli wartość typowej gminy w grupie."}${st.zab ? " Gminy przecięte granicą z 1914 r. (poniżej 80% w jednym państwie) pominięte." : ""}`; }
@@ -856,6 +897,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
       body = body.replace('<p class="op-t">', [].concat(step.k.sym).map(() => '<div class="op-sym"></div>').join("") + '<p class="op-t">');
     }
     ui.card.querySelector(".op-sc").innerHTML = head(st, step) + body.replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" ') + spisRozdz(st) + `<p class="op-src">${src}</p>` + (failed ? "" : (window.Opinie?.rzad(st, idx) || "").replace(/<\/div>$/, (window.OpowiesciUdostepnij?.guzik() || "") + "</div>"));
+    if (wiz?.p?.czeka) miejsceNaZrodlo();
     const sc=ui.card.querySelector(".op-sc"); ulozZdjecia(sc, gal, step.title); dolem() ? sc.append(ui.mjs) : ui.card.querySelector(".op-nav").before(ui.mjs); ui.card.removeAttribute("aria-busy"); window.OPOWIESCI_KADR.start(ui.card); window.AsystentLektor?.render(ui.card,st.id+":"+idx);
     if (!failed) sym?.start(st, step, ui.card.querySelectorAll(".op-sym"));
     ui.card.querySelector(".op-lo .op-sy")?.addEventListener("click", () => lotyStop()); if (LOTY.l.length) lotyOpis();
@@ -866,6 +908,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     dopasuj(true); wjedz(); requestAnimationFrame(wiecej); setTimeout(wiecej, 700); // zdjęcie potrafi wydłużyć treść
     if (blNowe) blNowe = false;
     else if (wariant == null) { punkty.kregi(); ui.card.querySelector(".op-sc").scrollTop = 0; ui.card.querySelector("h2")?.focus({ preventScroll: true }); }
+    if (wiz && !failed) dolaczLoty(st, step, my, wiz);
     if (failed) graj(false); else { postep(st.id, idx + 1); zapas(st, idx + 1); graDalej(); }
     try { const u = new URL(location.href); u.searchParams.set("opowiesc", st.id); u.searchParams.set("krok", idx + 1); u.searchParams.delete("kino"); u.searchParams.delete("graj"); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ }
     window.Track?.("opowiesc", { id: st.id, krok: idx + 1 });
@@ -981,12 +1024,12 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
       zwinPodklady();
       if(LOTY.l.length){LOTY.stoi=true;ui.card.querySelector(".op-lo")?.classList.add("op-stoi");clearTimeout(LOTY.t);wariant=b.dataset.opV;lotyPokaz(wariant);return;}
       if(b.getAttribute("aria-pressed")!=="true"){wariant=b.dataset.opV;punkty.zamknij();render();}
-      else window.PLOTS_PODKLAD_ZNAK?.pickerFocus?.();
+      else{wariant??=b.dataset.opV;window.PLOTS_PODKLAD_ZNAK?.pickerFocus?.();} // potwierdzony wybór też jest wyborem
     };
     document.body.append(gora, card, ...strz, pk);
     ui = { card, gora, pas, strz, pk, mjs: card.querySelector(".op-mjs") }; pelnyEkran();
     document.addEventListener("pointerdown",klikPozaPodkladami,true);addEventListener("resize",syncPodklady,{passive:true});
-    document.addEventListener("fullscreenchange", pelnyEkran); map.on("dragstart", przerwij);
+    document.addEventListener("fullscreenchange", pelnyEkran); map.on("dragstart", przerwij); for (const t of RUCH) map.on(t, ruszyl);
     card.querySelector(".op-sc").addEventListener("scroll", wiecej, { passive: true }); addEventListener("resize", wiecej, { passive: true }); addEventListener("resize", dopasujSam, { passive: true });
     // pastylka przepuszcza dotyk (da się na niej zacząć przewijanie), a stuknięcie w nią przewija tekst
     card.addEventListener("click", e => { const w = card.querySelector(".op-wie"), b = w.firstChild.getBoundingClientRect(); if (w.classList.contains("nie") || !e.clientX || e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) return;
@@ -1058,7 +1101,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     app.toast?.("Rzeźba terenu: przesuwaj i przybliżaj mapę. Wyłączysz ją w warstwach."); }
   function close(silent, back = true) {
     if (!document.body.classList.contains("op-open")) return;
-    graj(false); window.OPOWIESCI_KADR.stop(); map.off("dragstart", przerwij); document.removeEventListener("fullscreenchange", pelnyEkran); if (document.fullscreenElement === document.documentElement) document.exitFullscreen?.().catch?.(() => {});
+    graj(false); window.OPOWIESCI_KADR.stop(); map.off("dragstart", przerwij); for (const t of RUCH) map.off(t, ruszyl); document.removeEventListener("fullscreenchange", pelnyEkran); if (document.fullscreenElement === document.documentElement) document.exitFullscreen?.().catch?.(() => {});
     window.AsystentLektor?.stop(); document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); removeEventListener("keydown", klawisze, true); map.off("mousemove", onMove); map.off("click", onClick); map.off("styledata", restyle); punkty.zamknij(); map.getCanvas().style.cursor = ""; tip?.remove(); tip = null; ++rtok; sym?.stop(); window.PLOTS_PODKLAD_ZNAK?.leave();
     unlayers();
     if (ui) for (const e of [ui.card, ui.gora, ui.pk, ...ui.strz]) e.remove(); document.body.style.removeProperty("--op-h"); document.removeEventListener("pointerdown",klikPozaPodkladami,true);removeEventListener("resize",syncPodklady);removeEventListener("resize", wiecej); removeEventListener("resize", dopasujSam); ui = null; story = null; prosto(); widok=null; map.resize?.();

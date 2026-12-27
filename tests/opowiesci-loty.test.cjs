@@ -1,0 +1,46 @@
+/* Archiwalne loty dochodzą w tle: krok nie czeka na Geoportal, a wybór czytelnika zostaje. */
+const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
+const docs=path.join(__dirname,"..","docs"),read=n=>fs.readFileSync(path.join(docs,n),"utf8"),src=read("opowiesci.js");
+const kawalek=(a,b)=>{const i=src.indexOf(a),j=src.indexOf(b,i);assert.ok(i>=0&&j>i,a);return src.slice(i,j)};
+const chwila=(ms=0)=>new Promise(r=>setTimeout(r,ms)),st={id:"proba",color:"#000"},krok={title:"Krok",k:{at:[19,50.1],km:1,orto:1,t:"W 2011 r. sprawdzono drogę."}};
+function dobor(lata){
+  let pytan=0;const window={PLOTS_ORTOFOTO_ROCZNIK:{years:()=>{pytan++;return lata()},getArchive:async(p,rok)=>({status:rok===2013?"no-coverage":"coverage"})}};
+  vm.runInNewContext(read("opowiesci-podklady.js"),{window});
+  const ctx=vm.createContext({window,performance,setTimeout,clearTimeout,Date,Math,Number,geojson:async()=>({}),wyciety:()=>null,dawna:()=>true,kafelIstnieje:async()=>false});
+  vm.runInContext("let blisko=null,wyciete={};const WYCIETE='a',ZASIEG='b',WYCINKI='c',INDEX_MAP='d';"+kawalek("  const wezel = ","  /* Miejsca kroku, do których")+kawalek("  const zLimitem = ","  const opisPodkladu")+"window.t={podklady,lotyMiejsc};",ctx);
+  return {...window.t,pytan:()=>pytan};
+}
+test("milczący Geoportal nie wstrzymuje podkładów kroku",async()=>{
+  const {podklady}=dobor(()=>new Promise(()=>{})),t=performance.now(),p=await podklady(st,krok);
+  assert.ok(performance.now()-t<300);assert.equal(p.start,"orto");assert.ok(p.czeka);assert.deepEqual(p.lista.map(q=>q.v).join(),"mapa,orto,topo");
+});
+test("loty trafiają do listy według dotychczasowych zasad, a pytanie idzie raz na krok",async()=>{
+  const d=dobor(async()=>[1997,2009,2012,2013,2021]),p=await d.podklady(st,krok);await p.czeka.task;
+  const q=await d.podklady(st,krok);assert.equal(q.czeka,null);assert.equal(q.lista.map(x=>x.v).join(),"mapa,orto,orto:2009,orto:2012,topo");assert.equal(q.start,"orto:2012");assert.equal(d.pytan(),1);
+});
+test("po awarii Geoportalu następne wejście pyta znowu; krok sprzed lotów nie pyta wcale",async()=>{
+  const d=dobor(async()=>{throw Error("503")}),p=await d.podklady(st,krok);await p.czeka.task;assert.equal(d.lotyMiejsc.size,0);await d.podklady(st,krok);await chwila();assert.equal(d.pytan(),2);
+  const dawny=await d.podklady(st,{title:"Dawno",k:{...krok.k,t:"W 1890 r. zbudowano most."}});assert.equal(dawny.czeka,null);assert.equal(d.pytan(),2);
+});
+function dolacz(o={}){
+  const zapis=[],zrodlo={isConnected:true,innerHTML:"Źródło: stare."},pk={dataset:{open:o.lista?"1":"0"},matches:()=>false,contains:()=>false};
+  const ctx=vm.createContext({LOTY_CZAS:+src.match(/LOTY_CZAS = (\d+)/)[1],performance:{now:()=>o.po||900},setTimeout:()=>1,clearTimeout(){},document:{querySelector:()=>null,activeElement:null},ui:{pk,card:{querySelector:()=>zrodlo}},rtok:1,story:st,wariant:o.wariant??null,
+    map:{getLayer:()=>0,on(){},off(){}},vis(){},wyciety:()=>null,podklady:async()=>({krok:"k",at:[19,50],lista:[{v:"orto"},{v:"orto:2012"}],start:"orto:2012"}),
+    dolozPodklady:p=>zapis.push("dołożone "+p.lista.length),pasekPodkladow:(p,on)=>zapis.push("pasek "+on),wizStep:async(a,b,c,doszly)=>{zapis.push("mapa "+doszly);return {src:"Źródło: nowe.",on:"orto:2012",p:{at:[19,50]}}}});
+  vm.runInContext(kawalek("  const RUCH = ","  /* Dodatkowe zdjęcia kroków")+(o.ruszona?"ruszyl({type:'movestart',originalEvent:{}});":"ruszyl({type:'movestart'});")+"this.dolaczLoty=dolaczLoty;",ctx);
+  ctx.dolaczLoty(st,krok,o.my||1,{on:o.wariant||"orto",p:{czeka:{od:0,task:Promise.resolve(o.loty||[{v:"orto:2012"}])}}});
+  return chwila(5).then(()=>({zapis,src:zrodlo.innerHTML}));
+}
+test("lot zostaje podkładem startowym, gdy czytelnik nic nie ruszał; w karcie zmienia się tylko źródło",async()=>assert.deepEqual(await dolacz(),{zapis:["mapa true"],src:"Źródło: nowe."}));
+test("wybrany podkład, ruszona mapa, otwarta lista i spóźniona odpowiedź: przybywa tylko przycisków",async()=>{
+  for(const o of [{wariant:"mapa"},{ruszona:1},{lista:1},{po:4600}])assert.deepEqual(await dolacz(o),{zapis:["dołożone 2","pasek "+(o.wariant||"orto")],src:"Źródło: stare."},JSON.stringify(o));
+  assert.deepEqual((await dolacz({my:7})).zapis,[],"krok już zmieniony");assert.deepEqual((await dolacz({loty:[]})).zapis,[],"brak lotów");
+});
+test("nowe przyciski wchodzą między stare, a stare zostają na miejscu",()=>{
+  const B=[],guzik=(v,stary)=>({dataset:{opV:v},stary,insertAdjacentHTML(gdzie,h){B.splice(B.indexOf(this)+(gdzie==="afterend"),0,guzik(h))}});for(const v of ["mapa","orto","nmt","topo"])B.push(guzik(v,1));
+  let min=0;const e={dataset:{},warianty:{krok:"k",at:[19,50]},querySelectorAll:()=>[...B],querySelector:s=>B.find(b=>s.includes(`"${b.dataset.opV}"`))},ctx=vm.createContext({ui:{pk:e},podkladGuzik:q=>q.v,wstawMiniatury:()=>min++});
+  vm.runInContext(kawalek("  function dolozPodklady(","  function pasekPodkladow(")+"this.f=dolozPodklady;",ctx);
+  const p={krok:"k",at:[19,50],lista:["mapa","orto","nmt","orto:2009","orto:2012","topo"].map(v=>({v}))};ctx.f(p,"orto",st);
+  assert.equal(B.map(b=>b.dataset.opV).join(),"mapa,orto,nmt,orto:2009,orto:2012,topo");assert.equal(B.filter(b=>b.stary).length,4);assert.equal(min,1);
+  ctx.f({...p,krok:"inny",lista:[...p.lista,{v:"x"}]},"orto",st);assert.equal(B.length,6,"pasek innego kroku nie jest doklejany");
+});
