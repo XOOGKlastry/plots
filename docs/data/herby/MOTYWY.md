@@ -3,15 +3,15 @@
 Widok istniejącego witraża PRG: [Herby gmin](https://xoogklastry.github.io/plots/?herby=1),
 zakładka **Motywy**. Barwy pozostają oddzielnym sposobem filtrowania.
 Polska jest wyświetlana na dotychczasowych granicach gmin i kaflach herbów;
-tematy nie zmieniają geometrii ani obrazów. Galeria 64 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą bez zmian z istniejących pakietów WebP, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
+tematy nie zmieniają geometrii ani obrazów. Galeria 78 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą z istniejących pakietów WebP lub z dokładnych zapisanych i zweryfikowanych obrazów Commons, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
 
 **Stan 27.12.2026:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych
 tytułów plików sprawdzonych w otwartym API Wikimedia Commons oraz 606
-kategorii lokalnych. 14 opisów urzędowych, 1221 oględzin dokładnych plików
-wizerunków (1154 z dodatnim oznaczeniem), 639 innych gmin oznaczonych z
-metadanych. Łącznie 1807 gmin ma co najmniej jedno wskazanie; 672 nie ma
+kategorii lokalnych. 14 opisów urzędowych, 1322 oględzin dokładnych plików
+wizerunków (1282 z dodatnim oznaczeniem), 639 innych gmin oznaczonych z
+metadanych. Łącznie 1935 gmin ma co najmniej jedno wskazanie; 544 nie ma
 wskazania (w tym 90 bez wizerunku, 41 lokalnych lub niezweryfikowanych
-znaków, 12 bez dostępnych metadanych). Liczby motywów nakładają się. Dwa jawne filtry rozróżniają 582 gmin z przypisanym, lecz dotąd nierozpoznanym wizerunkiem oraz 90 bez przypisanego wizerunku. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
+znaków, 12 bez dostępnych metadanych). Liczby motywów nakładają się. Dwa jawne filtry rozróżniają 454 gmin z przypisanym, lecz dotąd nierozpoznanym wizerunkiem oraz 90 bez przypisanego wizerunku. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
 
 To **nie jest pełny spis wszystkich godeł ani ręczna klasyfikacja
 wszystkich obrazów**. Brak wskazania nie oznacza braku symbolu.
@@ -199,3 +199,33 @@ motywów starej grafice Łagiewnik. Dodano trzy datowane ustalenia
 o brakujących wizerunkach w Zbójnie, Grabówce i Szczawie (łącznie 16).
 Pozytywna opinia Komisji Heraldycznej dla projektu Zbójna z grudnia 2026
 nie jest jeszcze ustanowieniem herbu.
+
+
+### Piąta partia zdalna i rozszerzenie słownika, 27.12.2026 (11:30)
+
+Na prośbę użytkownika sprawdzono konkretny [plik Nowej Brzeźnicy](https://commons.wikimedia.org/wiki/File:POL_gmina_Nowa_Brze%C5%BAnica_COA.svg):
+trzy baszty oraz obronny mur z bramą, co potwierdza także używany
+w dokumentacji [wizerunek](https://ekspress-bus.pl/wp-content/uploads/2024/03/DWORSZOWICE-KOSCIELNE.pdf#page=1).
+Dodano ją do „Wież i zamków” oraz osobnego motywu „Mury, bramy i fortyfikacje”.
+Obejrzano 101 nowych dokładnych wizerunków (w tym ten jeden celowany)
+i ponownie 67 wcześniej nieoznaczonych obrazów. 128 nowych gmin ma
+co najmniej jedno wskazanie; łącznie 1935 oznaczonych, 1322 odrębne
+obrazy obejrzane (1282 z dodatnim motywem), 40 obejrzanych bez motywu,
+361 nieobejrzanych nieoznaczonych zdalnych bez pakietu, 53 pliki
+lokalne/niezweryfikowane lub brak metadanych i 90 bez wizerunku.
+
+Dodano 14 odrębnych kategorii z rzeczywistymi miniaturami: mury/bramy,
+dłonie, szable, włócznie i kopie, hełmy/kapelusze, narzędzia rolnicze,
+łosie, nietoperze, pasy/belki/szachownice, wiązane chusty, chmiel,
+wiewiórki, żółwie i delfiny. Przykłady z urzędowych opisów:
+[Piątnica – nietoperz i fort](https://bip.gminapiatnica.pl/herb-gminy),
+[Wasilków – głowa łosia](https://edziennik.bialystok.uw.gov.pl/WDU_B/2017/3688/oryginal/akt.pdf#page=1),
+[Przyłęk – żółw i koło młyńskie](https://edziennik.mazowieckie.pl/WDU_W/2013/2015/oryginal/akt.pdf#page=1),
+[Orońsko – jednorożec i delfin](https://bip.oronsko.pl/?bip=1&bsc=N&cid=36),
+[Łask – korab z lwimi głowami](https://bip.lask.pl/6353/uchwala-nr-xix2182025-rady-miejskiej-w-lasku-z-dnia-28-08-2025-w-sprawie-ustanowienia-herbu-flagi-flagi-pionowej-flagi-stolikowejpieczeci-gminy-lask-oraz-zasad-ich-uzywania.html),
+[Rydułtowy – skrzyżowane grabie](https://rydultowy.pl/strona-4264-insygnia_miejskie.html)
+i [Nielisz – włócznie](https://edziennik.lublin.uw.gov.pl/WDU_L/2016/956/oryginal/akt.pdf#page=1).
+Szabli nie utożsamiano z mieczem. „Pasy” oznaczają celowy motyw
+geometryczny, nie zwykłe podzielenie pola tarczy na kolory.
+Miniatury z Commons przechowywane są jako zweryfikowane WebP z tych
+samych archiwów dowodowych; nie wygenerowano nowej grafiki.

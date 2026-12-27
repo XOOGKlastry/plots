@@ -100,6 +100,22 @@ MOTIFS = {
     "winogrona": ("Winogrona", r"grapes?|bunch(?:es)? of grapes|wine grapes|winogron(?:o|a|u|em|ami)?|kiś(?:ć|ci) winogron"),
 
 
+    "mury": ("Mury, bramy i fortyfikacje", r"city walls?|fortified gates?|fortifications?|forts?|mur(?:y|ów|em) obronn(?:e|ych|ym)|bram(?:a|y|ę|ą) (?:miejsk|zamkow)(?:a|ie|ą|iej)|fort(?:y|u|em|ów)?"),
+    "dlonie": ("Dłonie i ręce", r"human hands?|hands? in heraldry|dło(?:ń|ni(?:e|ą|ami)?)|ręk(?:a|i|ę|ą)"),
+    "szable": ("Szable", r"sabres?|sabers?|szabl(?:a|e|i|ą|ami)|szabel"),
+    "kopie": ("Włócznie i kopie", r"spears?|lances?|włóczni(?:a|e|ą|ami)|kopi(?:a|e|ą|ami)"),
+    "helmy": ("Hełmy i kapelusze", r"helmets?|hats? in heraldry|hełm(?:y|u|em|ów|ami)?|kapelusz(?:e|a|em|y|ami)?|kłobuk(?:a|i|iem)?"),
+    "narzedzia_rolnicze": ("Kosy, grabie i narzędzia rolnicze", r"scythes?|rakes?|ploughshares?|plowshares?|ploughs?|plows?|kos(?:a|y|ę|ą)|grabi(?:e|ami)|pług(?:a|i|iem|ów|ami)?|cep(?:a|y|em|ami)?"),
+    "losie": ("Łosie", r"moose|elk|łoś|łosi(?:a|e|em|ami|ów)"),
+    "nietoperze": ("Nietoperze", r"bats? in heraldry|bats? (?:sable|displayed)|nietoperz(?:e|a|em|y|ami)?"),
+    "pasy": ("Pasy, belki i szachownice", r"(?:fesses?|bars?) (?:argent|gules|azure|sable|vert|or)|chequy|checky|szachownic(?:a|y|ę|ą)|pas(?:y|em)? heraldyczn(?:y|e|ym)|belk(?:a|i|ę|ą) heraldyczn(?:a|ie|ą)"),
+    "chusty": ("Wiązane chusty", r"knotted (?:cloths?|scarves?)|nałęcz|związana chusta|wiązana chusta"),
+    "chmiel": ("Chmiel", r"hop cones?|hops? in heraldry|szyszki chmielu|chmiel(?:u|em)?"),
+    "wiewiorki": ("Wiewiórki", r"squirrels?|wiewiórk(?:a|i|ę|ą|ami)"),
+    "zolwie": ("Żółwie", r"turtles?|tortoises?|żółw(?:ia|ie|iem|i|iami)?"),
+    "delfiny": ("Delfiny", r"dolphins?|delfin(?:a|y|em|ów|ami)?"),
+
+
 }
 RULES = {k: re.compile(r"(?<![\w-])(?:" + pat + r")(?![\w-])", re.I) for k, (_, pat) in MOTIFS.items()}
 # A coat group or location name is not a charge. There must be a charge-specific

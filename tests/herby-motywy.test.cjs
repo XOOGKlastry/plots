@@ -61,9 +61,9 @@ test("Filters keep the authentic geometry and separately mask unknown and other 
 });
 test("Mosaic entry point uses real lazy data and the existing PRG overlay; filters and fallback are accessible",()=>{
   const h=read("herby-mapa.js"), sw=read("sw.js"), index=read("index.html");
-  assert.match(index,/herby-model\.js\?v=4.*herby-mapa\.js\?v=8/);
-  assert.match(sw,/herby-model\.js\?v=4.*herby-mapa\.js\?v=8/);
-  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=6"\)/);
+  assert.match(index,/herby-model\.js\?v=5.*herby-mapa\.js\?v=9/);
+  assert.match(sw,/herby-model\.js\?v=5.*herby-mapa\.js\?v=9/);
+  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=7"\)/);
   assert.match(h,/MunicipalityContext\.ready\(\)/);
   assert.match(h,/data-tryb="barwy"/);assert.match(h,/data-tryb="motywy"/);
   assert.match(h,/M\.filters\(motyw\)/);assert.match(h,/M\.match\(motyw\)/);
@@ -79,7 +79,16 @@ test("Illustrated categories: actual crest bytes, every published sample is corr
   for(const [t,row] of Object.entries(mini.entries)){
     assert.equal(model.preview(mini,t,m),row,t);
     const e=manifest[row.k];assert.equal(row.file,e.file,t);
-    const b=fs.readFileSync(path.join(docs,"data",e.pack)).subarray(e.offset,e.offset+e.length);
+    let b;
+    if(e.pack) b=fs.readFileSync(path.join(docs,"data",e.pack)).subarray(e.offset,e.offset+e.length);
+    else {
+      const dir=path.join(__dirname,"..","scripts","herby_motywy_zdalne");
+      const proofs=fs.readdirSync(dir).filter(x=>x.endsWith(".json")).map(x=>JSON.parse(fs.readFileSync(path.join(dir,x),"utf8")).entries[row.k]).filter(Boolean);
+      assert.equal(proofs.length,1,t);const proof=proofs[0];
+      assert.equal(proof.file,e.file,t);assert.equal(proof.sha256,row.sha256,t);
+      assert.equal(m.entries.get(row.k).visualReviewed,true,t);
+      b=Buffer.from(proof.src,"base64");
+    }
     assert.equal(crypto.createHash("sha256").update(b).digest("hex"),row.sha256,t);
     assert.deepEqual(Buffer.from(row.src.split(",")[1],"base64"),b,t);
     assert.ok(model.emoji(t),t);
@@ -87,7 +96,7 @@ test("Illustrated categories: actual crest bytes, every published sample is corr
   assert.equal(model.preview({version:1,entries:{orly:{...mini.entries.orly,src:"javascript:alert(1)"}}},"orly",m),null);
   const groups=model.GROUPS.flatMap(g=>g.keys);
   assert.equal(groups.length,new Set(groups).size);assert.deepEqual(new Set(groups),new Set(m.labels.keys()));
-  const h=read("herby-mapa.js");assert.match(h,/data\/herby\/miniatury\.json\?v=3/);
+  const h=read("herby-mapa.js");assert.match(h,/data\/herby\/miniatury\.json\?v=4/);
   assert.match(h,/loading="lazy" decoding="async"/);assert.match(h,/aria-pressed="\$\{motyw===key\}"/);
   assert.match(h,/Wyczyść wybór/);assert.match(h,/Wszystkie zwierzęta i stworzenia/);
 });
@@ -128,3 +137,11 @@ test("New visual motifs link to exact assets and distinguish actual leaves from 
   assert(!m.entries.get("2408011").motifs.includes("serca"));
   assert(m.counts.visualReviewed>=851);assert(m.known.length>=1459);assert(m.labels.size>=64);
 });
+
+ test("Direct review: Nowa Brzeźnica and distinct new heraldic motifs",()=>{
+ const examples={mury:"1009032",dlonie:"0402011",szable:"0610012",kopie:"0620072",helmy:"2408021",narzedzia_rolnicze:"2415031",losie:"2002133",nietoperze:"2007052",pasy:"1435053",chusty:"1423043",chmiel:"2604043",wiewiorki:"0416042",zolwie:"1436032",delfiny:"1430042"};
+ for(const [motif,k] of Object.entries(examples))assert(m.byMotif.get(motif).includes(k),motif+":"+k);
+ assert(m.byMotif.get("wieze").includes("1009032"));assert(!m.byMotif.get("miecze").includes("0610012"));
+ for(const k of ["2002133","2007052","0416042","1436032","1430042"])assert(m.animals.includes(k));
+ assert.equal(m.labels.size,78);
+ });
