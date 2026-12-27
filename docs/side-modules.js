@@ -69,7 +69,7 @@
     ["opowiesci-daty.js?v=27", "OPOWIESCI_DATY"],
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
     ["opowiesci-kadr.js?v=1", "OPOWIESCI_KADR"],
-    ["opinie.js?v=1", "Opinie"],
+    ["opinie.js?v=2", "Opinie"],
     ["opowiesci-okolica.js?v=1", "OpowiesciOkolica"],
     ["opowiesci-udostepnij.js?v=2", "OpowiesciUdostepnij"],
   ];
@@ -77,7 +77,7 @@
   function loadStories(){
     if(window.Opowiesci)return Promise.resolve(window.Opowiesci);
     if(!storiesPending)storiesPending=Promise.all(stories.map(([src,name])=>load(src,name)))
-      .then(()=>load("opowiesci.js?v=92","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
+      .then(()=>load("opowiesci.js?v=93","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
     return storiesPending;
   }
   window.AtlasLoadStories=loadStories;
@@ -98,6 +98,10 @@
     (story?loadStories():presentation()).then(()=>{if(b.isConnected)b.click();}).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."))
       .finally(()=>{delete b.dataset.moduleLoading;b.removeAttribute("aria-busy");});
   },true);
+  // Formularz kontaktu: przycisk [data-kontakt] gdziekolwiek w serwisie albo adres ?kontakt=1.
+  const kontakt=()=>load("opinie.js?v=2","Opinie").then(o=>o.kontakt()).catch(()=>app.toast("Nie udało się wczytać formularza. Spróbuj ponownie."));
+  document.addEventListener("click",e=>{const b=e.target.closest?.("[data-kontakt]");if(b){e.preventDefault();kontakt();}});
+  if(q.get("kontakt")==="1")kontakt();
   // Planer biogazowni: wczytywany dopiero po kliknięciu przycisku [data-biogaz] albo z adresu ?biogaz=1 (?biogaz=lon,lat,promień).
   const przez=(id,fn)=>window.Dostep?window.Dostep.wejdz(id,fn):fn(); // rejestr narzędzi (dostep.js)
   const biogaz=o=>przez("planer-biogazu",()=>load("biogaz.js?v=5","Biogaz").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie.")));

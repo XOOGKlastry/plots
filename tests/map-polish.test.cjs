@@ -63,5 +63,5 @@ test("dawne nazwy: wybrane miejsce nie przewija okienka, a tytuł i przyciski zo
  const m=read("nazwy-mapa.js"),o=read("okienko.js");
  assert.match(m,/if \(mobil\(\)\) box\.scrollTop = 0; else if \(q\) e\.scrollIntoView/);
  assert.match(m,/\.nm-g\{position:sticky;top:-12px/);assert.match(m,/\.nm\.ma \.nm-a\{position:sticky;bottom:-12px/);
- assert.match(o,/body:is\(\.nazwy-on,\.biogaz-on,\.energia-on,\.analiza-on\):not\(\.layers-open\) #layersFab\{top:calc\(12px/);
+ assert.match(o,/body:is\(\.nazwy-on,\.biogaz-on,\.energia-on,\.analiza-on,\.por-on\):not\(\.layers-open\) #layersFab\{top:calc\(12px/);
 });

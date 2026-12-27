@@ -72,6 +72,9 @@ function generate() {
   for(const id of remaining) dates[id]=boundary;
   const data=Object.fromEntries([...current].sort(([a],[b])=>a.localeCompare(b)).map(([id,fingerprint])=>[id,{updated:dates[id],fingerprint}]));
   fs.writeFileSync(output,'/* Wygenerowane przez npm run stories:dates. Zmiany treści / ilustracji opowieści. */\nwindow.OPOWIESCI_DATY = '+'{\n'+Object.entries(data).map(([id,v])=>'  '+JSON.stringify(id)+': '+JSON.stringify(v)).join(',\n')+'\n};\n');
+  // Tytuły dla strony z opiniami (opinie.html): bez wczytywania całej kolekcji.
+  const czytaj=f=>fs.existsSync(path.join(docs,f))?fs.readFileSync(path.join(docs,f),'utf8'):'';
+  fs.writeFileSync(path.join(docs,'data/opowiesci-tytuly.json'),JSON.stringify(Object.fromEntries(catalogue(czytaj,fs.readdirSync(docs)).map(s=>[s.id,s.title]).sort(([x],[y])=>x.localeCompare(y))))+'\n');
   console.log(Object.keys(data).length+' opowieści i tematów, '+Object.keys(dates).length+' dat');
 }
 if(require.main===module)generate();

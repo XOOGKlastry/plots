@@ -100,6 +100,14 @@
     if (href) card.append(icon("arrow", "ap-arrow"));
     section.append(card); return section;
   }
+  /* „Napisz do nas” otwiera formularz (opinie.js przez side-modules.js). Skrót do panelu widzi tylko przeglądarka z zapisanym kluczem administratora. */
+  function renderContact() {
+    const section = el("section", "ap-section"), b = el("button", "ap-contact"); b.type = "button"; b.dataset.kontakt = "";
+    b.append(el("strong", "", "Napisz do nas"), el("small", "", "Pytanie, pomysł albo błąd na mapie"), icon("arrow", "ap-arrow")); section.append(b);
+    let klucz = null; try { klucz = root.localStorage?.getItem("admin-klucz"); } catch { /* bez pamięci nie ma skrótu */ }
+    if (klucz) { const a = el("a", "ap-source", "Opinie i wiadomości (panel)"); a.href = "opinie.html"; section.append(a); }
+    return section;
+  }
   function projectInfo() {
     const content = el("div", "ap-info");
     content.append(el("p", "ap-eyebrow", "Niezależny projekt geograficzny"), el("h2", "", "Cześć, jestem Dawid."));
@@ -124,7 +132,7 @@
     top.append(el("span", "ap-wordmark", "polskiatlas.pl"));
     const close = el("button", "ap-close", "×"); close.type = "button"; close.setAttribute("aria-label", "Zamknij informacje o projekcie");
     close.addEventListener("click", () => dialog.close()); top.append(close);
-    const body = el("div", "ap-body"); body.append(projectInfo(), renderSocial(), renderCoffee());
+    const body = el("div", "ap-body"); body.append(projectInfo(), renderContact(), renderSocial(), renderCoffee());
     dialog.append(top, body);
     dialog.addEventListener("keydown", e => { if (e.key === "Escape" || e.key === "Tab") e.stopPropagation(); });
     dialog.addEventListener("close", () => {

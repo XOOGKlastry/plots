@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pl"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/><meta name="color-scheme" content="light"/><meta name="theme-color" content="#ffffff"/>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml"><title>Opinie i wiadomości · Polski Atlas</title>
+<style>
+:root{--a:#306078;--t:#22343b;--m:#5a6670;--l:#dfe6e8}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:var(--t);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px}a{color:var(--a);text-underline-offset:3px}
+h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 4px}h2{font-size:20px;margin:28px 0 10px}
+.wst{margin:0 0 16px;color:var(--m)}[hidden]{display:none!important}
+.sumy{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.sumy li{padding:12px 14px;border-radius:14px;background:#fff}.sumy b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}.sumy span{font-size:14px;color:var(--m)}
+.wyb{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--l);border-radius:12px;background:#fff;color:var(--t);font:inherit;font-weight:600;cursor:pointer}button:hover{background:#eef4f6}
+button[aria-pressed=true],button.gl{background:var(--a);border-color:var(--a);color:#fff}
+article{margin:0 0 10px;padding:14px 16px;border-radius:14px;background:#fff}article.stare{opacity:.7}
+article header{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:14px;color:var(--m)}article header b{font-size:16px;color:var(--t)}
+article p{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.akc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.akc button{min-height:40px;padding:6px 14px;font-size:15px}.lnk{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}
+table{width:100%;border-collapse:collapse;border-radius:14px;overflow:hidden;background:#fff;font-variant-numeric:tabular-nums}th,td{padding:10px 12px;border-bottom:1px solid var(--l);text-align:left;vertical-align:top}th{font-size:14px;color:var(--m);font-weight:600}td:not(:first-child),th:not(:first-child){text-align:right;white-space:nowrap}
+form{max-width:420px;padding:18px;border-radius:16px;background:#fff}label{display:block;font-weight:600}input{display:block;width:100%;min-height:46px;margin:6px 0 12px;padding:8px 12px;border:1px solid #b9c6cb;border-radius:12px;font:inherit}
+.blad{color:#a3251c}.pusto{padding:18px;border-radius:14px;background:#fff;color:var(--m)}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+@media(max-width:560px){h1{font-size:24px}th,td{padding:9px 8px;font-size:14.5px}.sumy{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+<a href="./">Wróć do mapy</a>
+<h1>Opinie i wiadomości</h1>
+<p class="wst">Wszystko, co czytelnicy wysłali z Polskiego Atlasu.</p>
+<form id="wejscie" hidden><label>Klucz administratora<input id="klucz" type="password" autocomplete="off" required></label><button class="gl" type="submit">Pokaż</button><p class="wst" style="margin:12px 0 0">Ten sam klucz otwiera panel gry. Zostaje tylko w tej przeglądarce.</p></form>
+<p id="stan" role="status"></p>
+<div id="tresc" hidden></div>
+</main><script src="opinie-panel.js?v=1"></script></body></html>

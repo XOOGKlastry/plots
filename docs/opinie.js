@@ -1,6 +1,8 @@
 /* Opinie o opowieściach: łapka w górę albo w dół i „Zgłoś błąd” przy każdym kroku, a po ostatnim kroku ocena od 1 do 5 i komentarz.
    Łapki i oceny to same liczniki: serwer dostaje nazwę opowieści i numer kroku, bez żadnego znaku, kto kliknął. Wybór czytelnika pamięta tylko jego przeglądarka.
-   Komentarz i adres e-mail (nieobowiązkowy) wysyłamy dopiero po „Wyślij”. Odczyt: panel gry, zakładki „Zgłoszenia” i „Ruch”. */
+   Przy łapkach i na kartach opowieści widać sumy głosów (funkcja atlas_opinie zwraca same liczby); gdy ich nie ma, nic się nie pokazuje.
+   Komentarz i adres e-mail (nieobowiązkowy) wysyłamy dopiero po „Wyślij”. „Napisz do nas” (Opinie.kontakt) idzie tą samą drogą.
+   Odczyt: opinie.html (kluczem administratora), a także panel gry, zakładki „Zgłoszenia” i „Ruch”. */
 window.Opinie = (() => {
   "use strict";
   const SERWER = "https://dhzjqxhoiaroauimoepq.supabase.co/rest/v1/rpc/", KLUCZ = "sb_publishable_tfncaLD_9cjaDGmOZAbeaw_zyE4TX04"; // jawny klucz strony, ten sam co w grze
@@ -10,6 +12,7 @@ window.Opinie = (() => {
   const licznik = (co, id, nr, tytul) => `pa.${co}:${id}${nr ? `:${nr}.${slug(tytul)}` : ""}`.slice(0, 48).replace(/[-.:]+$/, "");
   const GW = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
   const css = `.op-oc{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:8px 0 0 -8px}.op-oc button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:40px;min-height:40px;padding:0 9px;border:0;border-radius:12px;background:none;color:#5a6670;font:600 13px var(--ui,system-ui,sans-serif);cursor:pointer;touch-action:manipulation}.op-oc button:hover{background:#eef1f3;color:#254b5d}.op-oc button svg{width:20px;height:20px;flex:none}.op-oc [data-oc=blad]{margin-left:auto}.op-oc [data-oc=blad] svg{width:17px;height:17px}
+.op-oc .oc-n{font-variant-numeric:tabular-nums}.op-oc .oc-n:empty,.oc-sr:empty{display:none}.oc-sr{font-weight:500;font-size:13px;color:#5a6670}.op-ocn{display:inline-flex;align-items:center;gap:4px;font:600 12.5px/1.3 var(--ui,system-ui,sans-serif);color:#4c5a61;font-variant-numeric:tabular-nums}.op-ocn svg{width:15px;height:15px;flex:none}.op-ocn span{display:inline-flex;align-items:center;gap:4px;margin-right:9px}.op-ocn .oc-g1 svg{color:#d99a00;fill:currentColor}
 .op-oc [aria-pressed=true]{background:#e4ebee;color:#254b5d}.op-oc button:focus-visible,.oc-okno :is(button,input,textarea):focus-visible{outline:3px solid #30607866;outline-offset:1px}body:not(.no-anim) .op-oc .oc-pop svg{animation:oc-pop .32s cubic-bezier(.2,1.6,.4,1)}@keyframes oc-pop{from{transform:scale(.6)}}@media(prefers-reduced-motion:reduce){.op-oc .oc-pop svg{animation:none!important}}
 .oc-gw{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;width:100%;margin:0 0 2px;padding:6px 0 6px 8px;font:650 14.5px var(--ui,system-ui,sans-serif);color:#1b1e24}.oc-gw>div{display:flex;margin-left:-6px}.oc-gw button{min-width:40px;width:40px;min-height:40px;padding:0;border:0;background:none;color:#8a949b;cursor:pointer;display:grid;place-items:center}.oc-gw button:hover{background:none}.oc-gw svg{width:27px!important;height:27px!important;fill:none}.oc-gw .na{color:#d99a00}.oc-gw .na svg{fill:currentColor}
 .oc-okno{width:440px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);box-sizing:border-box;padding:20px;border:0;border-radius:20px;background:#fff;color:#1b1e24;box-shadow:0 18px 60px #14203c40;font:15px/1.45 var(--ui,system-ui,sans-serif);overflow:auto}.oc-okno::backdrop{background:#14203c55}.oc-okno .oc-g{display:flex;align-items:center;gap:10px}.oc-okno h2{flex:1;margin:0;font-size:22px;line-height:1.2;letter-spacing:-.01em}.oc-x{display:grid;place-items:center;width:44px;height:44px;margin:-8px -8px -8px 0;border:0;border-radius:50%;background:#eef1f3;cursor:pointer}.oc-x svg{width:18px;height:18px}
@@ -31,36 +34,85 @@ window.Opinie = (() => {
   }
   addEventListener("pagehide", policz); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") policz(); });
 
+  /* ---------- sumy głosów wszystkich czytelników ---------- */
+  const PAM_L = "plots.opinie.suma", MIN_OCEN = 3; let suma = null, pobieram = null; // średnią pokazujemy od trzech ocen
+  /* {nazwa licznika: liczba} → { id: { k: [{ nr, t, tak, nie }], tak, nie, n, s } } */
+  function uloz(d) {
+    const O = {}, daj = id => O[id] ||= { k: [], tak: 0, nie: 0, n: 0, s: 0 };
+    for (const [z, ile] of Object.entries(d || {})) {
+      const n = Math.max(0, Math.round(+ile) || 0); if (!n) continue; let m = /^pa\.(tak|nie):([a-z0-9-]+):(\d+)(?:\.(.*))?$/.exec(z);
+      if (m) { const o = daj(m[2]), t = m[4] || ""; let k = o.k.find(q => q.nr === +m[3] && (q.t.startsWith(t) || t.startsWith(q.t))); if (!k) o.k.push(k = { nr: +m[3], t, tak: 0, nie: 0 }); if (t.length > k.t.length) k.t = t; k[m[1]] += n; o[m[1]] += n; continue; }
+      m = /^pa\.ocena([1-5]):([a-z0-9-]+)$/.exec(z); if (m) { const o = daj(m[2]); o.n += n; o.s += n * m[1]; }
+    }
+    return O;
+  }
+  /* w bazie nazwa jest obcięta, a numer mógł się zmienić po dopisaniu kroku: liczy się tytuł, numer tylko gdy tytułu brak */
+  const glosy = (id, nr, tytul) => { const w = { tak: 0, nie: 0 }, sl = slug(tytul); for (const k of suma?.o[id]?.k || []) if (k.t ? k.t === sl || (k.t.length > 11 && sl.startsWith(k.t)) : k.nr === nr) { w.tak += k.tak; w.nie += k.nie; } return w; };
+  /* suma z serwera obejmuje głos czytelnika, jeśli był wysłany przed jej pobraniem; późniejszą zmianę dodajemy sami */
+  function przyKroku() { const k = `${teraz.id}|${slug(teraz.krok)}`, g = glosy(teraz.id, teraz.nr, teraz.krok), ja = stan().g[k]?.[0] || 0, byl = suma?.g[k] || 0; for (const [n, v] of [["tak", 1], ["nie", -1]]) g[n] = Math.max(ja === v ? 1 : 0, g[n] + (ja === v) - (byl === v)); return g; }
+  function przyOpowiesci(id) { const o = suma?.o[id] || { n: 0, s: 0, tak: 0, nie: 0 }, ja = stan().o[id]?.[0] || 0, byl = suma?.oc[id] || 0, n = Math.max(ja ? 1 : 0, o.n + !!ja - !!byl), s = o.s + ja - byl; return { tak: o.tak, nie: o.nie, n, sr: n ? Math.min(5, Math.max(1, s / n)) : 0 }; }
+  const lp = (n, a, b, c) => n === 1 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? b : c, sr1 = x => x.toLocaleString("pl-PL", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  function sumy() {
+    if (suma) return Promise.resolve(suma); if (pobieram) return pobieram;
+    try { const p = JSON.parse(sessionStorage.getItem(PAM_L) || "null"); if (p && Date.now() - p.t < 6e5) { suma = { o: uloz(p.d), g: p.g, oc: p.oc }; return Promise.resolve(suma); } } catch { /* pobierzemy */ }
+    if (navigator.webdriver && !window.OPINIE_TEST) return Promise.resolve(null);
+    const S = stan(), g = {}, oc = {}; for (const k in S.g) if (S.g[k][1]) g[k] = S.g[k][1]; for (const k in S.o) if (S.o[k][1]) oc[k] = S.o[k][1];
+    return pobieram = fetch(SERWER + "atlas_opinie", { headers: { apikey: KLUCZ } }).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => { suma = { o: uloz(d), g, oc }; try { sessionStorage.setItem(PAM_L, JSON.stringify({ t: Date.now(), d, g, oc })); } catch { /* tylko w pamięci */ } return suma; }).catch(() => null);
+  }
+  const srednia = id => { const o = przyOpowiesci(id); return o.n >= MIN_OCEN ? `średnia ${sr1(o.sr)} · ${o.n} ${lp(o.n, "ocena", "oceny", "ocen")}` : ""; };
+  function wpisz() { // liczby przy pokazanym kroku i na widocznych kartach
+    if (teraz && suma) { const g = przyKroku(); for (const [k, n] of [["1", g.tak], ["-1", g.nie]]) for (const b of document.querySelectorAll(`.op-oc [data-oc="${k}"] .oc-n`)) b.textContent = n ? n.toLocaleString("pl-PL") : ""; for (const b of document.querySelectorAll(".oc-sr")) b.textContent = srednia(teraz.id); }
+    if (suma) for (const e of document.querySelectorAll("[data-oc-id]")) e.outerHTML = znaczek(e.dataset.ocId);
+  }
+  /* na karcie opowieści: średnia ocena i liczba łapek w górę */
+  function znaczek(id) {
+    if (!suma) return `<span class="op-ocn" data-oc-id="${esc(id)}" hidden></span>`; const o = przyOpowiesci(id), T = [];
+    if (o.n >= MIN_OCEN) T.push(`<span class="oc-g1" title="Średnia ocena">${GW}${sr1(o.sr)} (${o.n})</span>`); if (o.tak) T.push(`<span title="Łapki w górę">${ic("kciuk-gora")}${o.tak.toLocaleString("pl-PL")}</span>`); return T.length ? `<span class="op-ocn">${T.join("")}</span>` : "";
+  }
+  /* kolejność „Najlepiej oceniane”: średnia ściągnięta do 4, żeby jedna piątka nie wygrywała ze stu ocenami; łapki rozstrzygają resztę */
+  const wynik = id => { const o = przyOpowiesci(id); return o.n || o.tak || o.nie ? (4 * 5 + o.sr * o.n) / (5 + o.n) + (o.tak - o.nie) / (o.tak + o.nie + 10) : null; };
+
   const gwiazdki = n => `<div role="group" aria-label="Ocena od 1 do 5">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-oc="gw" data-n="${i}" class="${i <= n ? "na" : ""}" aria-pressed="${i === n}" aria-label="${i} z 5">${GW}</button>`).join("")}</div>`;
   /* wiersz pod tekstem kroku */
   function rzad(o, idx) {
-    if (!document.getElementById("ocStyl")) document.head.append(Object.assign(document.createElement("style"), { id: "ocStyl", textContent: css }));
-    const k = o.steps[idx]; teraz = { id: o.id, tytul: o.title, nr: idx + 1, krok: k.title, kon: idx === o.steps.length - 1 }; const v = stan().g[`${o.id}|${slug(k.title)}`]?.[0] || 0, n = stan().o[o.id]?.[0] || 0;
-    return `<div class="op-oc">${teraz.kon ? `<div class="oc-gw"><span>Oceń opowieść</span>${gwiazdki(n)}</div>` : ""}<button type="button" data-oc="1" aria-pressed="${v === 1}" aria-label="Podoba mi się ten krok" title="Podoba mi się">${ic("kciuk-gora")}</button><button type="button" data-oc="-1" aria-pressed="${v === -1}" aria-label="Nie podoba mi się ten krok" title="Nie podoba mi się">${ic("kciuk-dol")}</button><button type="button" data-oc="blad">${ic("flag")}<span>${v === -1 ? "Co poprawić?" : "Zgłoś błąd"}</span></button></div>`;
+    styl();
+    const k = o.steps[idx]; teraz = { id: o.id, tytul: o.title, nr: idx + 1, krok: k.title, kon: idx === o.steps.length - 1 }; const v = stan().g[`${o.id}|${slug(k.title)}`]?.[0] || 0, n = stan().o[o.id]?.[0] || 0, g = suma ? przyKroku() : { tak: 0, nie: 0 }, lb = x => `<span class="oc-n">${x ? x.toLocaleString("pl-PL") : ""}</span>`; if (!suma) sumy().then(x => x && wpisz());
+    return `<div class="op-oc">${teraz.kon ? `<div class="oc-gw"><span>Oceń opowieść</span>${gwiazdki(n)}<small class="oc-sr">${srednia(o.id)}</small></div>` : ""}<button type="button" data-oc="1" aria-pressed="${v === 1}" aria-label="Podoba mi się ten krok" title="Podoba mi się">${ic("kciuk-gora")}${lb(g.tak)}</button><button type="button" data-oc="-1" aria-pressed="${v === -1}" aria-label="Nie podoba mi się ten krok" title="Nie podoba mi się">${ic("kciuk-dol")}${lb(g.nie)}</button><button type="button" data-oc="blad">${ic("flag")}<span>${v === -1 ? "Co poprawić?" : "Zgłoś błąd"}</span></button></div>`;
   }
   function lapka(b, v) {
     const S = stan(), k = `${teraz.id}|${slug(teraz.krok)}`, w = S.g[k] ||= [0, 0, teraz.nr, teraz.krok]; w[0] = w[0] === v ? 0 : v; w[2] = teraz.nr; w[3] = teraz.krok; zapisz(); odloz();
-    for (const e of b.parentElement.querySelectorAll("[data-oc='1'],[data-oc='-1']")) { e.setAttribute("aria-pressed", +e.dataset.oc === w[0]); e.classList.toggle("oc-pop", e === b && !!w[0]); } const o = b.parentElement.querySelector("[data-oc=blad] span"); if (o) o.textContent = w[0] === -1 ? "Co poprawić?" : "Zgłoś błąd"; window.Track?.("opowiesc_lapka", { id: teraz.id, krok: teraz.nr, v: w[0] });
+    for (const e of b.parentElement.querySelectorAll("[data-oc='1'],[data-oc='-1']")) { e.setAttribute("aria-pressed", +e.dataset.oc === w[0]); e.classList.toggle("oc-pop", e === b && !!w[0]); } const o = b.parentElement.querySelector("[data-oc=blad] span"); if (o) o.textContent = w[0] === -1 ? "Co poprawić?" : "Zgłoś błąd"; wpisz(); window.Track?.("opowiesc_lapka", { id: teraz.id, krok: teraz.nr, v: w[0] });
   }
-  function ocena(n) { const S = stan(), w = S.o[teraz.id] ||= [0, 0]; w[0] = n; zapisz(); odloz(); for (const e of document.querySelectorAll(".oc-gw button")) { e.classList.toggle("na", +e.dataset.n <= n); e.setAttribute("aria-pressed", +e.dataset.n === n); } window.Track?.("opowiesc_ocena", { id: teraz.id, n }); }
+  function ocena(n) { const S = stan(), w = S.o[teraz.id] ||= [0, 0]; w[0] = n; zapisz(); odloz(); for (const e of document.querySelectorAll(".oc-gw button")) { e.classList.toggle("na", +e.dataset.n <= n); e.setAttribute("aria-pressed", +e.dataset.n === n); } wpisz(); window.Track?.("opowiesc_ocena", { id: teraz.id, n }); }
 
-  function otworz(typ) {
-    const m = { ...teraz, typ }, kl = `${typ}|${m.id}|${typ === "blad" ? m.nr : ""}`, bl = typ === "blad"; if (!okno) { okno = document.createElement("dialog"); okno.className = "oc-okno"; okno.setAttribute("aria-labelledby", "ocT"); document.body.append(okno); okno.addEventListener("close", () => window.UIHistory?.dismiss("opinia")); okno.addEventListener("click", e => { if (e.target === okno || e.target.closest(".oc-x,[data-oc-koniec]")) okno.close(); }); }
-    okno.innerHTML = `<form novalidate><div class="oc-g"><h2 id="ocT">${bl ? "Zgłoś błąd" : "Dziękujemy za ocenę"}</h2><button type="button" class="oc-x" aria-label="Zamknij">${ic("x")}</button></div><p>${bl ? `${esc(m.tytul)}, krok „${esc(m.krok)}”` : esc(m.tytul)}</p>${bl ? "" : `<div class="oc-gw">${gwiazdki(stan().o[m.id]?.[0] || 0)}</div>`}
-      <label>${bl ? "Co jest nie tak?" : "Chcesz coś dodać?"}<textarea name="t" rows="4" maxlength="600" placeholder="${bl ? "Na przykład zła data, złe miejsce albo podpis zdjęcia" : "Co było ciekawe, a czego zabrakło?"}">${esc(szkic[kl] || "")}</textarea></label>
-      <label>Twój e-mail <small>(nieobowiązkowo)</small><input type="email" name="e" autocomplete="email" inputmode="email" maxlength="120" value="${esc(szkic.e || "")}"></label><p class="oc-m">Podaj go, jeśli chcesz odpowiedź. Do niczego innego go nie użyjemy.</p><p class="oc-e" role="alert" hidden></p><button class="oc-w">Wyślij</button></form>`;
+  const TEKST = {
+    blad: ["Zgłoś błąd", "Co jest nie tak?", "Na przykład zła data, złe miejsce albo podpis zdjęcia", "Napisz, co jest nie tak.", "Sprawdzimy to miejsce.", "Wróć do opowieści"],
+    ocena: ["Dziękujemy za ocenę", "Chcesz coś dodać?", "Co było ciekawe, a czego zabrakło?", "Napisz kilka słów albo zamknij okno. Ocena już jest zapisana.", "Komentarz dotarł.", "Wróć do opowieści"],
+    kontakt: ["Napisz do nas", "Wiadomość", "Pomysł na opowieść albo warstwę, pytanie, błąd na mapie", "Napisz kilka słów.", "Wiadomość dotarła.", "Zamknij"]
+  };
+  /* co czytelnik ma na ekranie: pomaga zrozumieć zdanie „tu jest zła granica” */
+  function miejsce() { try { const u = new URL(location.href), c = window.PLOTS?.map?.getCenter?.(); for (const k of ["lang", "braki"]) u.searchParams.delete(k); return { adres: u.href.slice(0, 600), mapa: c ? `${c.lat.toFixed(4)}, ${c.lng.toFixed(4)}, przybliżenie ${window.PLOTS.map.getZoom().toFixed(1)}` : null, tryb: window.PlotsState?.get?.("tryb") || "mapa" }; } catch { return { adres: "" }; } }
+  const styl = () => { if (!document.getElementById("ocStyl")) document.head.append(Object.assign(document.createElement("style"), { id: "ocStyl", textContent: css })); };
+  function otworz(typ) { styl();
+    const kon = typ === "kontakt", m = kon ? { id: "", nr: 0, krok: "", tytul: "" } : { ...teraz, typ }, kl = `${typ}|${m.id}|${typ === "blad" ? m.nr : ""}`, bl = typ === "blad", [TY, PY, PH, PUSTO, DOTARLO, WROC] = TEKST[typ], MAX = kon ? 2000 : 600; if (!okno) { okno = document.createElement("dialog"); okno.className = "oc-okno"; okno.setAttribute("aria-labelledby", "ocT"); document.body.append(okno); okno.addEventListener("close", () => window.UIHistory?.dismiss("opinia")); okno.addEventListener("click", e => { if (e.target === okno || e.target.closest(".oc-x,[data-oc-koniec]")) okno.close(); }); }
+    okno.innerHTML = `<form novalidate><div class="oc-g"><h2 id="ocT">${TY}</h2><button type="button" class="oc-x" aria-label="Zamknij">${ic("x")}</button></div>${kon ? "" : `<p>${bl ? `${esc(m.tytul)}, krok „${esc(m.krok)}”` : esc(m.tytul)}</p>`}${bl || kon ? "" : `<div class="oc-gw">${gwiazdki(stan().o[m.id]?.[0] || 0)}</div>`}
+      <label>${PY}<textarea name="t" rows="${kon ? 5 : 4}" maxlength="${MAX}" placeholder="${PH}">${esc(szkic[kl] || "")}</textarea></label>
+      <label>Twój e-mail <small>(nieobowiązkowo)</small><input type="email" name="e" autocomplete="email" inputmode="email" maxlength="120" value="${esc(szkic.e || "")}"></label><p class="oc-m">Podaj go, jeśli chcesz odpowiedź. Do niczego innego go nie użyjemy.${kon ? " Do wiadomości dołączymy adres strony, na której jesteś." : ""}</p><p class="oc-e" role="alert" hidden></p><button class="oc-w">Wyślij</button></form>`;
     const f = okno.querySelector("form"), blad = s => { const e = okno.querySelector(".oc-e"); e.textContent = s; e.hidden = !s; }; f.t.oninput = () => { szkic[kl] = f.t.value; blad(""); }; f.e.oninput = () => { szkic.e = f.e.value; blad(""); };
     f.onsubmit = async e => {
-      e.preventDefault(); const tx = f.t.value.trim(), em = f.e.value.trim(), b = f.querySelector(".oc-w"); if (!tx) { blad(bl ? "Napisz, co jest nie tak." : "Napisz kilka słów albo zamknij okno. Ocena już jest zapisana."); return f.t.focus(); } if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { blad("Ten adres e-mail wygląda na niepełny."); return f.e.focus(); }
+      e.preventDefault(); const tx = f.t.value.trim(), em = f.e.value.trim(), b = f.querySelector(".oc-w"); if (!tx) { blad(PUSTO); return f.t.focus(); } if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { blad("Ten adres e-mail wygląda na niepełny."); return f.e.focus(); }
       b.disabled = true; b.textContent = "Wysyłam…"; const oc = stan().o[m.id]?.[0] || 0, u = `${location.href.split(/[?#]/)[0]}?opowiesc=${m.id}&krok=${m.nr}`;
       try {
-        const r = await wyslij("zglos_pytanie", { p_device: null, p_token: null, p_gra: "polskiatlas", p_typ: bl ? "blad" : "ocena", p_pytanie: `${m.tytul}, krok ${m.nr}: ${m.krok}`.slice(0, 400), p_poprawna: "", p_powod: bl ? "Błąd w opowieści" : oc ? `Ocena ${oc} z 5` : "Komentarz do opowieści", p_uwagi: tx.slice(0, 600), p_kontekst: { opowiesc: m.id, krok: m.nr, adres: u, email: em || null, ocena: bl ? null : oc || null, ekran: `${innerWidth}×${innerHeight}` }, p_strona: `opowiesc/${m.id}`.slice(0, 80) });
-        if (!r.ok) { const j = await r.json().catch(() => null); throw Error(j?.code === "P0001" ? j.message : ""); } delete szkic[kl]; window.Track?.("opowiesc_opinia", { id: m.id, typ });
-        okno.innerHTML = `<div class="oc-g"><h2 id="ocT">Dziękujemy</h2><button type="button" class="oc-x" aria-label="Zamknij">${ic("x")}</button></div><p role="status">${bl ? "Sprawdzimy to miejsce." : "Komentarz dotarł."}${em ? " Jeśli będzie trzeba, odpiszemy na podany adres." : ""}</p><button type="button" class="oc-w" data-oc-koniec>Wróć do opowieści</button>`; okno.querySelector(".oc-w").focus();
+        /* serwer przyjmuje 600 znaków uwag, dłuższa wiadomość idzie w całości w kontekście */
+        const r = await wyslij("zglos_pytanie", kon ? { p_device: null, p_token: null, p_gra: "polskiatlas", p_typ: "kontakt", p_pytanie: "Wiadomość ze strony", p_poprawna: "", p_powod: "Wiadomość", p_uwagi: tx.slice(0, 600), p_kontekst: { ...miejsce(), email: em || null, ...(tx.length > 600 ? { tresc: tx } : {}), jezyk: document.documentElement.lang || "pl", ekran: `${innerWidth}×${innerHeight}` }, p_strona: "kontakt" }
+          : { p_device: null, p_token: null, p_gra: "polskiatlas", p_typ: bl ? "blad" : "ocena", p_pytanie: `${m.tytul}, krok ${m.nr}: ${m.krok}`.slice(0, 400), p_poprawna: "", p_powod: bl ? "Błąd w opowieści" : oc ? `Ocena ${oc} z 5` : "Komentarz do opowieści", p_uwagi: tx.slice(0, 600), p_kontekst: { opowiesc: m.id, krok: m.nr, adres: u, email: em || null, ocena: bl ? null : oc || null, ekran: `${innerWidth}×${innerHeight}` }, p_strona: `opowiesc/${m.id}`.slice(0, 80) });
+        if (!r.ok) { const j = await r.json().catch(() => null); throw Error(j?.code === "P0001" ? j.message : ""); } delete szkic[kl]; window.Track?.(kon ? "kontakt" : "opowiesc_opinia", { id: m.id, typ });
+        okno.innerHTML = `<div class="oc-g"><h2 id="ocT">Dziękujemy</h2><button type="button" class="oc-x" aria-label="Zamknij">${ic("x")}</button></div><p role="status">${DOTARLO}${em ? " Jeśli będzie trzeba, odpiszemy na podany adres." : ""}</p><button type="button" class="oc-w" data-oc-koniec>${WROC}</button>`; okno.querySelector(".oc-w").focus();
       } catch (x) { b.disabled = false; b.textContent = "Wyślij"; blad(x.message && !/fetch|network|load/i.test(x.message) ? x.message : "Nie udało się wysłać. Sprawdź połączenie i spróbuj ponownie."); }
     };
-    if (!okno.open) { okno.showModal(); window.UIHistory?.open("opinia", () => okno.close()); } if (!matchMedia("(pointer:coarse)").matches) f.t.focus(); // na telefonie klawiatura wyskakuje dopiero po stuknięciu
+    if (!okno.open) { okno.inert = false; okno.showModal(); window.UIHistory?.open("opinia", () => okno.close()); } if (!matchMedia("(pointer:coarse)").matches) f.t.focus(); // na telefonie klawiatura wyskakuje dopiero po stuknięciu
   }
   document.addEventListener("click", e => { const b = e.target.closest?.("[data-oc]"); if (!b || !teraz) return; e.stopPropagation(); const c = b.dataset.oc; if (c === "blad") otworz("blad"); else if (c === "gw") { ocena(+b.dataset.n); if (!b.closest(".oc-okno")) otworz("ocena"); } else lapka(b, +c); });
-  return { rzad, licznik, slug };
+  const kontakt = () => otworz("kontakt");
+  return { rzad, licznik, slug, kontakt, sumy, liczby: () => !!suma, znaczek, wynik, wpisz, uloz };
 })();

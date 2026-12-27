@@ -75,7 +75,7 @@
     }
     if (!card.querySelector("[data-place-report]")) {
       const btn = `<button type="button" class="place-distance-action place-report-action" data-place-report>${svg("file-text")}Raport PDF ${window.WYDANIE === "dzialki" ? "działki" : "miejsca"}${svg("caret-right")}</button>`;
-      const an = `<button type="button" class="place-distance-action" data-analiza="punkt:${(+place.lon).toFixed(5)},${(+place.lat).toFixed(5)}">${svg("chart-bar")}Pełna analiza tego miejsca${svg("caret-right")}</button>`;
+      const an = `<button type="button" class="place-distance-action" data-analiza="punkt:${(+place.lon).toFixed(5)},${(+place.lat).toFixed(5)}">${svg("chart-bar")}Pełna analiza tego miejsca${svg("caret-right")}</button>` + (window.WYDANIE === "dzialki" ? "" : `<button type="button" class="place-distance-action" data-porownaj="${(+place.lon).toFixed(5)},${(+place.lat).toFixed(5)}">${svg("arrows-left-right")}Porównaj z innym miejscem${svg("caret-right")}</button>`);
       const firstAction = card.querySelector(".place-distance-action");
       if (firstAction) firstAction.insertAdjacentHTML("beforebegin", an + btn); else card.insertAdjacentHTML("beforeend", an + btn);
     }

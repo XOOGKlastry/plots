@@ -666,6 +666,8 @@
     report: { ready: () => selected ? fullProfile(selected) : Promise.resolve(), gmina: () => selected, region: g => region(g), categories: () => categories.filter(c => c !== "O gminie"), category: () => category, icon: c => categoryIcons[c],
       render(c) { category = c; reportAll = true; try { renderDetails(); } finally { reportAll = false; } return $("#gminaDetails"); }, restore(c) { category = c; if (selected) renderDetails(); } },
     async all() { await load(); return data.gminy; },
+    // Porównanie miejsc (place-compare.js) otwiera „Porównanie” od razu z drugą gminą.
+    compareWith(k) { if (selected && k !== selected.k && data?.gminy.some(g => g.k === k)) { compareFor = selected.k; comparePicks = [k]; } },
     // Statystyki i dashboard korzystają z tej samej kopii kraju (jedno pobranie i jedno JSON.parse).
     dataset: load,
     async search(query) { await load(); return model.search(data.gminy, query).map((g) => ({ kind: "gmina", data: g, title: g.n, sub: `${g.typ || "Gmina"} · ${region(g)} · TERYT ${g.k}` })); }

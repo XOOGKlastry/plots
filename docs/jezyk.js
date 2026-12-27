@@ -4,7 +4,7 @@
    Zmiana języka przeładowuje stronę, więc żaden moduł nie musi o tym wiedzieć. Tekst rysowany na płótnie i podpisy na mapie tłumaczą się wprost: Jezyk.czysty("…"). */
 globalThis.Jezyk = (() => {
   "use strict";
-  const WER = "17a80fd3", KEY = "mp.jezyk", LICZ = /(?<![\p{L}\d.,])(?:\d{1,3}(?: \d{3})+(?!\d| \d\d?(?!\d))|\d+)(?:,\d+)?(?![\d,])/gu, LIN = /^(B|I|EM|STRONG|U|SUP|SUB|BR)$/, ATR = ["aria-label", "title", "placeholder", "alt", "data-label"];
+  const WER = "4c8a562e", KEY = "mp.jezyk", LICZ = /(?<![\p{L}\d.,])(?:\d{1,3}(?: \d{3})+(?!\d| \d\d?(?!\d))|\d+)(?:,\d+)?(?![\d,])/gu, LIN = /^(B|I|EM|STRONG|U|SUP|SUB|BR)$/, ATR = ["aria-label", "title", "placeholder", "alt", "data-label"];
   const norm = s => s.replace(/\u00ad/g, "").replace(/[\s\u00a0\u202f\u2009]+/g, " ").trim(), re = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   /* 1 234,5 → 1,234.5; po przecinku tysięcy stoi niewidoczny znak ZN, żeby ten sam napis przetłumaczony drugi raz nie zmienił się w ułamek */
   const ZN = "\u2060", liczba = s => { const [a, b] = s.split(","); return a.replace(/ /g, "," + ZN) + (b ? "." + b : ""); }, liczby = s => s.replace(LICZ, liczba).replace(/(\d) r\.$/, "$1");
@@ -40,10 +40,10 @@ globalThis.Jezyk = (() => {
   document.documentElement.lang = "en"; const st = document.createElement("style"); st.textContent = "html.en-czeka body{visibility:hidden}"; document.head.append(st); document.documentElement.classList.add("en-czeka"); if (u.searchParams.has("braki")) brak = new Map();
   let zrob = new WeakMap(); const POMIN = "script,style,textarea,code,pre,[translate=no],[data-jezyk]";
   function tekst(n) { const v = n.data; if (zrob.get(n) === v || !/[\p{L}\d]/u.test(v)) return; const w = t(v); if (w === null) return zrob.set(n, v); const r = /^\s*/.exec(v)[0] + w + (/\S(\s*)$/.exec(v)?.[1] || ""); zrob.set(n, r); if (r !== v) n.data = r; }
-  function atrybut(e, a) { const v = e.getAttribute(a); if (!v || e.closest(POMIN)) return; const w = t(v); if (w !== null && w !== v) e.setAttribute(a, w); }
+  function atrybut(e, a) { const v = e.getAttribute(a); if (!v || (e.tagName === "TEXTAREA" ? e.parentElement : e)?.closest(POMIN)) return; const w = t(v); if (w !== null && w !== v) e.setAttribute(a, w); }
   /* akapit z pogrubieniami tłumaczy się w całości, bo szyk zdania jest inny */
   function calosc(e) { const C = e.children; if (!C.length || C.length > 40) return false; for (const c of C) if (!LIN.test(c.tagName) || c.attributes.length || c.children.length) return false; const h = norm(e.innerHTML.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")); if (!/<\/|<br/.test(h)) return false; const w = D.has(h) ? D.get(h) : h.length < 1500 ? t(h, 1) : null; if (w === null || w === h || (!D.has(h) && /[ąćęłńóśźż]/.test(w) && w.length > h.length * .98)) return false; e.innerHTML = w.replace(/&(?!\w+;)/g, "&amp;"); for (const x of e.childNodes) if (x.nodeType === 3) zrob.set(x, x.data); return true; }
-  function element(e) { if (e.matches(POMIN)) return; for (const a of ATR) if (e.hasAttribute(a)) atrybut(e, a); if (e.firstElementChild && calosc(e)) return; for (const c of [...e.childNodes]) if (c.nodeType === 3) tekst(c); else if (c.nodeType === 1) element(c); }
+  function element(e) { if (e.matches(POMIN)) { if (e.tagName === "TEXTAREA") atrybut(e, "placeholder"); return; } for (const a of ATR) if (e.hasAttribute(a)) atrybut(e, a); if (e.firstElementChild && calosc(e)) return; for (const c of [...e.childNodes]) if (c.nodeType === 3) tekst(c); else if (c.nodeType === 1) element(c); }
   const wezel = n => { if (n.nodeType === 3) { const r = n.parentElement; if (r && !r.closest(POMIN)) { if (LIN.test(r.tagName) || r.firstElementChild) { if (r.firstElementChild && calosc(r)) return; } tekst(n); } } else if (n.nodeType === 1 && !n.closest(POMIN)) element(n); };
   const ob = new MutationObserver(R => { const byly = new Set(); for (const m of R) { if (m.type === "characterData") wezel(m.target); else if (m.type === "attributes") atrybut(m.target, m.attributeName); else for (const n of m.addedNodes) if (n.isConnected && !byly.has(n)) { byly.add(n); wezel(n); } } });
   const plik = f => fetch(new URL(f + "?v=" + WER, baza)).then(r => r.ok ? r.json() : {}).catch(() => ({})), pokaz = () => document.documentElement.classList.remove("en-czeka"), zegar = setTimeout(pokaz, 5000);
