@@ -3,9 +3,9 @@
 Widok istniejącego witraża PRG: [Herby gmin](https://xoogklastry.github.io/plots/?herby=1),
 zakładka **Motywy**. Barwy pozostają oddzielnym sposobem filtrowania.
 Polska jest wyświetlana na dotychczasowych granicach gmin i kaflach herbów;
-tematy nie zmieniają geometrii ani obrazów. Galeria 97 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą z istniejących pakietów WebP lub z dokładnych zapisanych i zweryfikowanych obrazów Commons, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
+tematy nie zmieniają geometrii ani obrazów. Galeria 101 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą z istniejących pakietów WebP lub z dokładnych zapisanych i zweryfikowanych obrazów Commons, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
 
-**Stan 27.12.2026 po partii 14:00:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 15 opisów urzędowych, 1391 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii przypisane do konkretnych TERYT. 347 gmin ma dodatnie wskazania z tych opisów. Łącznie 2315 gmin z co najmniej jednym wskazaniem, 164 bez wskazania: 74 z przypisanym wizerunkiem (22 nieoznaczonych obejrzanych, 40 lokalnych lub niezweryfikowanych znaków, 12 bez dostępnych metadanych) oraz 90 bez wizerunku. Wyczerpano kolejkę nieobejrzanych, nieoznaczonych dokładnych plików Commons dostępnych w manifeście; pozostają rozbieżności, brak metadanych, lokalne znaki i dalsze oględziny obrazów oznaczonych źródłowo. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
+**Stan 27.12.2026 po partii 18:00:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych wcześniej w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 33 przypadki z urzędowym źródłem (w tym 18 również obejrzanych i zweryfikowanych sumą kontrolną), 1507 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii dopasowane do TERYT; 347 gmin z dodatnimi wskazaniami z opisów Wikipedii. Łącznie 2333 gmin z co najmniej jednym udokumentowanym motywem (94,1%); 146 bez wskazania: 56 z przypisanym wizerunkiem (15 obejrzanych bez oznaczenia, 39 lokalnych lub niezweryfikowanych znaków, 2 bez dostępnych metadanych) oraz 90 bez wizerunku. Po tej partii pozostało 826 źródłowo oznaczonych, ale nieobejrzanych obrazów: 250 z wydzielonych pakietów, 576 Commons. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
 
 To **nie jest pełny spis wszystkich godeł ani ręczna klasyfikacja
 wszystkich obrazów**. Brak wskazania nie oznacza braku symbolu.
@@ -165,7 +165,7 @@ klasyfikacji. Nie zmieniano samych obrazów, barw, offsetów ani kafli.
 - Tyrawa Wołoska (1817062): plik do 2020 r.; [wzór z uchwały z 2020 r.](https://edziennik.rzeszow.uw.gov.pl/WDU_R/2020/3434/akt.pdf) ma koło, krzyż i gwiazdy. Siedem dzwon koła to segmenty obręczy ([WSJP](https://wsjp.pl/haslo/podglad/109462/dzwono/5260929/kola)), nie dzwony.
 - Wielowieś (2405082): dawny wzór, [uchwała z 2013 r.](https://dzienniki.slask.eu/WDU_S/2013/6779/akt.pdf) opisuje kosę; nie utożsamiać jej z toporem.
 - Jedlicze (1807043), Bełżyce (0609013), Płock (1462011): stare lub niepoprawne grafiki z offsetami w pakietach; porównać z [uchwałą Jedlicza](https://g.infor.pl/p/_dane/akty_pdf/U78/2014/165/2332.pdf#page=1), [symbolami Bełżyc](https://belzyce.pl/gmina/symbole-gminy-belzyce.html) i [statutem Płocka, zał. 3](https://dane.plock.eu/bip/dane/uchwaly/l/820.pdf). Nowy plik nie może dziedziczyć starych offsetów.
-- Łagiewniki (0202062): [wzór z 2021 r.](https://www.lagiewniki.pl/sites/default/files/2021-03/Gazeta%20%C5%81agiewnicka%202021.01%20%2805%29.pdf#page=1) z łagwią i kłosami. Radwanice (0216062): [uchwała z 2021 r.](https://edzienniki.duw.pl/WDU_D/2021/1493/akt.pdf#page=4) z bukiem i pastorałem. Zachowano dawne dowody do czasu podmiany.
+- Łagiewniki (0202062): [wzór z 2021 r., załącznik nr 1](https://edzienniki.duw.pl/WDU_D/2021/1121/akt.pdf#page=2) zawiera samą złotą łagiew; kłosy należą wyłącznie do dawnego wzoru. Radwanice (0216062): [uchwała z 2021 r.](https://edzienniki.duw.pl/WDU_D/2021/1493/akt.pdf#page=4) z bukiem i pastorałem. Zachowano dawne dowody do czasu podmiany.
 
 W przypadku Santoka porównanie [urzędowego wizerunku z raportu 2023](https://santok.biuletyn.net/fls/bip_pliki/2024_06/BIPF61B2B3048BC99Z/RAPORT_O_STANIE_GMINY_2023.pdf#page=179)
 ma pierwszeństwo przed niejednoznacznymi metadanymi Commons. Nie przypisujemy
@@ -292,7 +292,7 @@ nie z przeniesienia opisu innej grafiki. 9 istotnie odmiennych:
 Radwanice, Płużnica, Gniewoszów, Krzywcza, Tyrawa Wołoska, Wyszki,
 Łękawica, Solec-Zdrój, Wijewo. Pozostawiono bez nowych motywów do
 weryfikacji podmiany plików, barw i kafli.
-Dodatkowo wiejska gmina Rejowiec Fabryczny (0603082) ma w manifeście
+W partii 14:00 stwierdzono, że wiejska gmina Rejowiec Fabryczny (0603082) miała w manifeście
 **mapę lokalizacyjną zamiast herbu**. [Statut urzędu](https://gminarejowiecfabr.pl/statut.html)
 i [raport 2024](https://gminarejowiecfabr.pl/images/2025/12062025/RAPORT_O_STANIE_GMINY_2024-2.pdf#page=1)
 potwierdzają złoty kielich i srebrną okszę. Nie oznaczono mapy jako herbu;
@@ -301,5 +301,56 @@ podmienić także w czeka.json, zgodnie z pełną integracją rzeczywistego
 wizerunku. Kuźnica (2011052) ma stary, niepotwierdzony wizerunek
 z żubrem i kowalem, który nie odpowiada symbolice [uchwały 2018](https://edziennik.bialystok.uw.gov.pl/WDU_B/2018/757/akt.pdf).
 Krempna i Koszarawa wymagają potwierdzenia aktualnego formalnego znaku.
-Łagiewniki, Santok, Pomiechówek, Wielowieś, Władysławów i Oleśnica
-nadal wymagają sprawdzenia aktualnego wizerunku zamiast liczenia starej grafiki.
+W partii 14:00 Łagiewniki, Santok, Pomiechówek, Wielowieś, Władysławów i Oleśnica wymagały sprawdzenia aktualnego wizerunku zamiast liczenia starej grafiki; Santok i Władysławów podmieniono o 18:00.
+
+
+### Partia 27.12, 18:00 – korekta siedmiu błędnych lub dawnych wizerunków
+
+Zweryfikowano rzeczywiste pliki Commons i wzory w dokumentach urzędowych. Siedem
+jednostek znajduje się w `czeka.json` (nie w wypalonych kaflach); w każdej
+zaktualizowano właściwy wpis TERYT w manifeście, ścieżkę dociągania mapy oraz
+właściwą barwę dominującą. Położenie i rozmiar geograficzny pozostawiono.
+Poprzednie pliki oraz dowody zachowano w `scripts/herby_motywy_historia/20261227-podmiany.json`;
+nie są już używane przez generator bieżących motywów. Wszystkie siedem
+bieżących plików ma dokładne dane Commons (public domain); testy sieciowe
+potwierdziły HTTP 200 oraz CORS dla obu adresów używanych przez dociąganie
+(120px i oryginał). Nie przebudowywano PMTiles.
+
+| TERYT | Gmina | Potwierdzony aktualny wzór |
+|---|---|---|
+| 0603082 | Rejowiec Fabryczny, wiejska | [statut](https://gminarejowiecfabr.pl/statut.html) – oksza i kielich zamiast mapki lokalizacyjnej |
+| 0609122 | Strzyżewice | [uchwała 2022 poz. 4449](https://edziennik.lublin.uw.gov.pl/WDU_L/2022/4449/akt.pdf) – Abdank nad falą, nie dawny Abdank bez fali |
+| 0801062 | Santok | [urzędowe uzasadnienie](https://www.santok.pl/asp/pliki/11_agnieszkaw/uzasadnienie_heraldyczno-historyczne_projektow_symboli_gminy_santok_wersja_ostateczna.pdf#page=10) – srebrny gród, koronowany orzeł, klucz, fale na czerwonym polu |
+| 2417072 | Łękawica | [urzędowe insygnia i odrębne logo](https://lekawica.com.pl/uploaded/IMG_0001.jpg) – tarcza z kościołem, słońcem, rzeką i polami zamiast okrągłego logo |
+| 2601052 | Solec-Zdrój | [uchwała 2018 poz. 1432](https://edziennik.kielce.uw.gov.pl/WDU_T/2018/1432/akt.pdf) – Jastrzębiec i fontanna na błękitnym polu |
+| 3013062 | Wijewo | [uchwała 29.09.2026 poz. 7347](https://edziennik.poznan.uw.gov.pl/WDU_P/2026/7347/akt.pdf#page=3) – dwa skrzydła orłów, błękitna krzywaśń pastorału z welonem; nie wcześniejsza szachownica z barankiem |
+| 3027092 | Władysławów | [uchwała 2022 poz. 9201](https://edziennik.poznan.uw.gov.pl/WDU_P/2022/9201/akt.pdf) – złoty lew, podkowa, krzyż i strzała zamiast dawnej szachownicy |
+
+Dodatkowo obejrzano 105 kolejnych dokładnych plików WebP z istniejących
+pakietów, wcześniej sklasyfikowanych tylko tekstowo, oraz potwierdzono
+10 brakujących metadanych poprzez rzeczywiste zapisane obrazy i ich
+urzędowe źródła: Kolsko (konie, fale, kolczyk), Daszyna (krzyż i kotwica),
+Bochnia wiejska, Borzęcin, Chełmiec, Baboszewo, Dzikowiec, Liniewo, Cewice,
+Bartoszyce wiejskie. Zagnańsk: dokładny Commons plik „Gmina zagnansk
+flaga.png” faktycznie przedstawia tarczę z dębem, a nie flagę; potwierdzony
+w [BIP gminy](https://zagnansk.biuletyn.net/?bip=1&bsc=N&cid=1070).
+Nowe kategorie: kielichy, fontanny, skrzydła, pierścienie i kolczyki; ich
+przykłady to Rejowiec Fabryczny, Solec-Zdrój, Wijewo i Kolsko. Janikowo:
+dwa kominy, a nie wieże (por. [publikacja urzędu](https://janikowo.com.pl/wiadomosci/11573/publikacje-dotyczace-historii-gminy-janikowo.pdf#page=1)).
+Zapis `verifiedOfficial` wiąże ręcznie porównaną grafikę, jej SHA-256
+oraz jawne urzędowe źródło; nie dziedziczy wskazań starego pliku.
+
+Przejrzano również 25 problematycznych obrazów lokalnych lub pakietowych.
+Nie uznano logo za herb. [Powiat bydgoski](https://powiat.bydgoski.pl/promocja.html)
+wprost wskazuje niezatwierdzony herb Sicienka. Godzianów ma znak ustanowiony
+jako logo heraldyczne uchwałą XXV/169/13, co potwierdza [opracowanie naukowe](https://repozytorium.uni.lodz.pl/bitstream/handle/11089/26210/Marek_Adamczewski_179_210.pdf?isAllowed=y&sequence=1#page=2),
+nie nadano mu tagów mimo opisu na stronie gminy. Obraz Poświętnego
+(1007062, opoczyński) pochodzi z gminy o tej samej nazwie w powiecie
+wołomińskim; [opracowanie dla powiatu opoczyńskiego](https://konskie.org.pl/2026/02/16/o-heraldyce-samorzadowej-powiatu-opoczynskiego-w-iii-rp/)
+w lutym 2026 wskazywało brak herbu. Stara Kornica – znak promocyjny,
+brak potwierdzenia ustanowienia herbu w [przewodniku województwa](https://www.mazowieckieobserwatorium.pl/przewodniki/pdf/przewodnik-losicki.pdf#page=69).
+Nadal nie wolno przypisywać współczesnych motywów dawnej grafice
+Łagiewnik: [załącznik do uchwały 2021 poz. 1121](https://edzienniki.duw.pl/WDU_D/2021/1121/akt.pdf#page=2)
+potwierdza złotą łagiew bez kłosów. Obraz tej gminy nie znajduje się w
+`czeka.json`, więc potrzebna jest spójna wymiana wypalonych kafli;
+podmiana wyłącznie w profilu byłaby niespójna.

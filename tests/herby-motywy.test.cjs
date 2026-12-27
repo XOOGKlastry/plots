@@ -61,9 +61,9 @@ test("Filters keep the authentic geometry and separately mask unknown and other 
 });
 test("Mosaic entry point uses real lazy data and the existing PRG overlay; filters and fallback are accessible",()=>{
   const h=read("herby-mapa.js"), sw=read("sw.js"), index=read("index.html");
-  assert.match(index,/herby-model\.js\?v=7.*herby-mapa\.js\?v=11/);
-  assert.match(sw,/herby-model\.js\?v=7.*herby-mapa\.js\?v=11/);
-  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=9"\)/);
+  assert.match(index,/herby-model\.js\?v=8.*herby-mapa\.js\?v=12/);
+  assert.match(sw,/herby-model\.js\?v=8.*herby-mapa\.js\?v=12/);
+  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=10"\)/);
   assert.match(h,/MunicipalityContext\.ready\(\)/);
   assert.match(h,/data-tryb="barwy"/);assert.match(h,/data-tryb="motywy"/);
   assert.match(h,/M\.filters\(motyw\)/);assert.match(h,/M\.match\(motyw\)/);
@@ -96,7 +96,7 @@ test("Illustrated categories: actual crest bytes, every published sample is corr
   assert.equal(model.preview({version:1,entries:{orly:{...mini.entries.orly,src:"javascript:alert(1)"}}},"orly",m),null);
   const groups=model.GROUPS.flatMap(g=>g.keys);
   assert.equal(groups.length,new Set(groups).size);assert.deepEqual(new Set(groups),new Set(m.labels.keys()));
-  const h=read("herby-mapa.js");assert.match(h,/data\/herby\/miniatury\.json\?v=6/);
+  const h=read("herby-mapa.js");assert.match(h,/data\/herby\/miniatury\.json\?v=7/);
   assert.match(h,/loading="lazy" decoding="async"/);assert.match(h,/aria-pressed="\$\{motyw===key\}"/);
   assert.match(h,/Wyczyść wybór/);assert.match(h,/Wszystkie zwierzęta i stworzenia/);
 });
@@ -143,7 +143,7 @@ test("New visual motifs link to exact assets and distinguish actual leaves from 
  for(const [motif,k] of Object.entries(examples))assert(m.byMotif.get(motif).includes(k),motif+":"+k);
  assert(m.byMotif.get("wieze").includes("1009032"));assert(!m.byMotif.get("miecze").includes("0610012"));
  for(const k of ["2002133","2007052","0416042","1436032","1430042"])assert(m.animals.includes(k));
- assert.equal(m.labels.size,97);
+ assert.equal(m.labels.size,101);
  });
 
 test("Wikipedia: source revision, exact file, distinct source type and ambiguous names",()=>{
@@ -174,7 +174,7 @@ test("Wikipedia: source revision, exact file, distinct source type and ambiguous
 });
 
 test("Reviewed remaining Commons queue, true local coat, and precise new motifs",()=>{
-  assert.equal(m.labels.size,97);
+  assert.equal(m.labels.size,101);
   assert.equal(m.entries.get("0210062").status,"official");
   assert(m.entries.get("0210062").motifs.includes("drzewa"));
   assert(m.entries.get("0206082").motifs.includes("barany"));
@@ -184,9 +184,40 @@ test("Reviewed remaining Commons queue, true local coat, and precise new motifs"
   assert(m.entries.get("1609123").motifs.includes("cegly"));
   assert(m.entries.get("0207042").motifs.includes("pastoraly"));
   assert(m.entries.get("0206092").motifs.includes("mury"));
-  for (const k of ["0216062","0603082","1407032","1817062","2003082","3013062"]){
+  for (const k of ["0216062","1407032","1817062","2003082"]){
     assert(m.entries.get(k).visualReviewed);
     assert(!m.entries.get(k).motifs.length);
   }
   assert.equal([...m.entries].filter(([k,r])=>r.status==="unclassified"&&!r.visualReviewed&&manifest[k]&&!manifest[k].pack&&!manifest[k].plik).length,0);
+});
+
+test("Aktualne herby spoza kafli: manifest, ścieżka Commons, źródło, barwa i dawne dowody",()=>{
+  const changes={"0603082":["topory","kielichy"],"0609122":["lekawice","fale"],"0801062":["orly","mury","klucze","fale"],"2417072":["koscioly","slonce","fale"],"2601052":["podkowy","krzyze","fontanny"],"3013062":["skrzydla","pastoraly","chusty"],"3027092":["lwy","podkowy","krzyze","strzaly"]};
+  const old=JSON.parse(fs.readFileSync(path.join(__dirname,"..","scripts","herby_motywy_historia","20261227-podmiany.json"),"utf8"));
+  const czeka=new Map(json("data/herby/czeka.json").map(r=>[r[0],r]));
+  assert.deepEqual(new Set(Object.keys(old.entries)),new Set(Object.keys(changes)));
+  for(const [k,tags] of Object.entries(changes)){
+    const row=m.entries.get(k),e=manifest[k],f=czeka.get(k),past=old.entries[k];
+    assert.equal(row.status,"official",k);assert(row.visualReviewed,k);assert(tags.every(t=>row.motifs.includes(t)),k);
+    assert.equal(row.file,e.file,k);assert.equal(row.source,e.source,k);assert(!e.pack,k);assert(!e.plik,k);assert.notEqual(e.file,past.oldManifest.file,k);
+    assert.deepEqual(f.slice(0,4),past.oldCzeka.slice(0,4),k);
+    const n=e.file.replaceAll(" ","_"),hash=crypto.createHash("md5").update(n,"utf8").digest("hex");
+    assert.equal(decodeURIComponent(f[4]),hash[0]+"/"+hash.slice(0,2)+"/"+n,k);
+    const oldBytes=Buffer.from(past.oldEvidence.src,"base64");
+    assert.equal(crypto.createHash("sha256").update(oldBytes).digest("hex"),past.oldReview.sha256,k);
+  }
+  assert(colors.n.includes("2601052")&&colors.n.includes("3027092"));assert(colors.c.includes("0801062")&&colors.c.includes("0609122"));
+  assert.equal(m.entries.get("0202062").status,"unclassified"); // still baked old graphic
+  assert(!m.entries.get("1007062").motifs.length); // wrong same-name municipality
+  assert(!m.entries.get("1015032").motifs.length); // heraldic logo, not formal crest
+  assert(m.entries.get("2604192").motifs.includes("drzewa")); // actual tree shield, despite filename
+});
+test("Urzędowe źródła i dokładne bajty pakietów działają bez metadanych Commons",()=>{
+  const cases=["0804032","1004022","1201022","1202012","1210022","1420032","1806062","2206052","2208032","2801032"];
+  for(const k of cases){
+    const row=m.entries.get(k);assert.equal(row.status,"official",k);assert(row.visualReviewed,k);assert(manifest[k].pack,k);assert(row.motifs.length,k);assert.match(row.source,/^https:\/\//);
+  }
+  assert(m.entries.get("0804032").motifs.includes("pierscienie"));
+  assert(m.entries.get("2208032").motifs.includes("gryfy"));
+  assert(!m.entries.get("1410062").motifs.length); // Stara Kornica, sign used without confirmed legal coat
 });

@@ -78,6 +78,10 @@ SAMPLES = {
     "plomienie":"1432063",
 
     "cegly":"1609123",
+    "kielichy":"0603082",
+    "fontanny":"2601052",
+    "skrzydla":"3013062",
+    "pierscienie":"0804032",
 
 
 }

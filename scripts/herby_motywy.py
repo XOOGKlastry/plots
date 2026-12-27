@@ -138,6 +138,11 @@ MOTIFS = {
 
     "cegly": ("Cegły i kamienie budowlane", r"bricks? in heraldry|cegł(?:a|y|ę|ą|ami)|cegieł"),
 
+    "kielichy": ("Kielichy i puchary", r"chalices? in heraldry|goblets? in heraldry|kielich(?:a|y|em|u|ami|ów)?|puchar(?:y|em|u|ów)?"),
+    "fontanny": ("Fontanny i zdroje", r"fountains? in heraldry|fontann(?:a|y|ę|ą|ami)|zdrój herbowy"),
+    "skrzydla": ("Skrzydła", r"wings? in heraldry|skrzydł(?:o|a|em|ami|ami|u) (?:orła|orle|srebrne|złote)"),
+    "pierscienie": ("Pierścienie i kolczyki", r"rings? in heraldry|earrings? in heraldry|pierście(?:ń|nie|nia|ni)|kolczyk(?:i|iem|ów)?"),
+
 }
 RULES = {k: re.compile(r"(?<![\w-])(?:" + pat + r")(?![\w-])", re.I) for k, (_, pat) in MOTIFS.items()}
 # A coat group or location name is not a charge. There must be a charge-specific
@@ -342,9 +347,27 @@ def verified_visual(manifest: dict[str, Any]) -> dict[str, Any]:
             payload=base64.b64decode(r["src"],validate=True)
             if payload[:4]!=b"RIFF" or payload[8:12]!=b"WEBP":continue
         else: continue
-        if hashlib.sha256(payload).hexdigest() == row["sha256"]: out[k]=positive.get(k,{"motifs":[]})
+        if hashlib.sha256(payload).hexdigest() == row["sha256"]:
+            found = positive.get(k)
+            if found and any(found.get(field) != row.get(field) for field in ("file", "sha256", "kind")):
+                raise ValueError(f"Positive observation does not match reviewed image: {k}")
+            out[k] = found or {"motifs": []}
         else: LOG.warning("Visual observation invalidated for changed asset: %s", k)
     return out
+
+def official_visual_row(k: str, file: str, visual: dict[str, Any]) -> dict[str, Any] | None:
+    """A manually reviewed exact image plus a current municipal/official source."""
+    proof = visual.get(k, {})
+    if not proof.get("verifiedOfficial"):
+        return None
+    tags = sorted(set(proof.get("motifs", [])))
+    source = proof.get("reviewSource", "")
+    url = urllib.parse.urlsplit(source)
+    if not tags or not set(tags).issubset(MOTIFS) or url.scheme != "https" or not url.hostname:
+        raise ValueError(f"Invalid official visual review: {k}")
+    return {"status": "official", "motifs": tags, "source": source, "file": file,
+            "visualReviewed": True, "visualMotifs": tags}
+
 
 def merge_wikipedia(rows: dict[str, Any], manifest: dict[str, Any]) -> dict[str, Any]:
     """Bind reviewed article motifs to exactly the same assigned crest file and TERYT.
@@ -398,6 +421,10 @@ def classify(manifest: dict[str, Any], ids: list[str], files: dict[str, Any], pa
             rows[k] = missing_row(k)
             continue
         f = e["file"]
+        supported = official_visual_row(k, f, visual)
+        if supported:
+            rows[k] = supported
+            continue
         if k in OFFICIAL:
             tags, source = OFFICIAL[k]
             rows[k] = {"status": "official", "motifs": sorted(tags), "source": source, "file": f}
@@ -463,6 +490,10 @@ def update_visual_only(base: dict[str, Any], manifest: dict[str, Any], ids: list
         e=manifest.get(k)
         if not e: rows[k]=missing_row(k); continue
         f=e["file"]
+        supported=official_visual_row(k, f, visual)
+        if supported:
+            rows[k]=supported
+            continue
         if k in OFFICIAL:
             tags,source=OFFICIAL[k]
             rows[k]={"status":"official","motifs":sorted(tags),"source":source,"file":f}
