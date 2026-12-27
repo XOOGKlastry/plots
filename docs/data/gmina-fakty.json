@@ -124146,7 +124146,20 @@
     "auto": 1
    }
   ],
-  "2610032": [],
+  "2610032": [
+   {
+    "ic": "users-three",
+    "t": "Kiszenie kapusty na scenie",
+    "o": "Koło gospodyń „Łącznianie” działa od 1961 r., a w 1966 r. z jego inicjatywy powstało we wsi przedszkole. Od lat 80. jego zespół przedstawiał dawne zwyczaje: świętokrzyskie wesele, pranie, żniwa i kiszenie kapusty.",
+    "src": "https://www.laczna.pl/2016-09-06-06-55-23/kola-gospodyn-wiejskich/kgw-lacznianie"
+   },
+   {
+    "ic": "church",
+    "t": "Kościół z czerwonego piaskowca",
+    "o": "Kościół Świętych Szymona i Judy Tadeusza w Łącznej pochodzi z 1912 r. Zbudowano go z czerwonego piaskowca na planie krzyża. Okna i portal nawiązują do stylu romańskiego, a wieżyczki do gotyku.",
+    "src": "https://pl.wikipedia.org/wiki/%C5%81%C4%85czna_(wojew%C3%B3dztwo_%C5%9Bwi%C4%99tokrzyskie)"
+   }
+  ],
   "2817032": [
    {
     "ic": "clock-counter-clockwise",

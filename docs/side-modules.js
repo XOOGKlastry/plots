@@ -66,15 +66,16 @@
       ["opowiesci-trzydziestepierwsze.js?v=1", "OPOWIESCI_TRZYDZIESTEPIERWSZE"],
       ["opowiesci-trzydziestedrugie.js?v=1", "OPOWIESCI_TRZYDZIESTEDRUGIE"],
       ["opowiesci-trzydziestetrzecie.js?v=1", "OPOWIESCI_TRZYDZIESTETRZECIE"],
+      ["opowiesci-trzydziesteczwarte.js?v=1", "OPOWIESCI_TRZYDZIESTECZWARTE"],
     ["opowiesci-tychy.js?v=4", "OPOWIESCI_TYCHY"],
     ["opowiesci-bryly.js?v=4", "OPOWIESCI_BRYLY"],
     ["opowiesci-czas.js?v=13", "OPOWIESCI_CZAS"],
     ["opowiesci-symulacje.js?v=30", "OPOWIESCI_SYM"],
     ["opowiesci-punkty.js?v=13", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=2", "OPOWIESCI_PODKLADY"],
-    ["opowiesci-daty.js?v=30", "OPOWIESCI_DATY"],
+    ["opowiesci-daty.js?v=31", "OPOWIESCI_DATY"],
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
-    ["opowiesci-kadr.js?v=1", "OPOWIESCI_KADR"],
+    ["opowiesci-kadr.js?v=2", "OPOWIESCI_KADR"],
     ["opinie.js?v=2", "Opinie"],
     ["opowiesci-okolica.js?v=1", "OpowiesciOkolica"],
     ["opowiesci-udostepnij.js?v=2", "OpowiesciUdostepnij"],
@@ -83,7 +84,7 @@
   function loadStories(){
     if(window.Opowiesci)return Promise.resolve(window.Opowiesci);
     if(!storiesPending)storiesPending=Promise.all(stories.map(([src,name])=>load(src,name)))
-      .then(()=>load("opowiesci.js?v=99","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
+      .then(()=>load("opowiesci.js?v=100","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
     return storiesPending;
   }
   window.AtlasLoadStories=loadStories;

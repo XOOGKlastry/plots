@@ -5,7 +5,7 @@
 window.OPOWIESCI_KADR = (() => {
   "use strict";
   const CO = 6500, DUZO = matchMedia("(min-width:768px)");
-  let karta = null, kadr = null, L = [], nr = 0, zegar = 0, stoi = false;
+  let karta = null, kadr = null, L = [], nr = 0, zegar = 0, stoi = false, jest = false, stareT = 0;
   const spokoj = () => document.documentElement.classList.contains("bez-ruchu") || matchMedia("(prefers-reduced-motion: reduce)").matches || (() => { try { return localStorage.getItem("plots.anim") === "0"; } catch { return false; } })();
   /* Adres w wielkości kadru; tak samo pyta o zdjęcia przygotowanie następnego kroku, więc nic nie pobiera się dwa razy. */
   const adres = u => u.replace(/([?&]width=)(?:500|640|960)\b/, "$1" + (DUZO.matches ? 960 : 640));
@@ -15,7 +15,7 @@ window.OPOWIESCI_KADR = (() => {
   function pokaz(i, od) {
     if (!kadr || !L.length) return; nr = (i + L.length) % L.length; const z = L[nr], my = nr, lista = L;
     const nowe = document.createElement("div"); nowe.className = "ok-z"; const im = new Image(); im.decoding = "async"; im.alt = z.alt; im.tabIndex = 0; im.setAttribute("role", "button");
-    im.onload = () => { if (L !== lista || nr !== my) return; const p = im.naturalWidth / im.naturalHeight; if (p < 1.05 || p > 2.3) { nowe.classList.add("ok-cale"); nowe.style.setProperty("--ok", `url("${im.src.replace(/"/g, "%22")}")`); }
+    im.onload = () => { if (L !== lista || nr !== my) return; jest = true; const p = im.naturalWidth / im.naturalHeight; if (p < 1.05 || p > 2.3) { nowe.classList.add("ok-cale"); nowe.style.setProperty("--ok", `url("${im.src.replace(/"/g, "%22")}")`); }
       const stare = [...kadr.querySelectorAll(".ok-z")]; kadr.prepend(nowe); stare.forEach(e => { e.classList.add("ok-znika"); setTimeout(() => e.remove(), spokoj() ? 0 : 900); });
       kadr.querySelector("figcaption").innerHTML = z.pod; kadr.classList.remove("ok-czeka"); znacz(); if (!od) dalej(); };
     im.onerror = () => { if (L !== lista) return; L = L.filter(q => q !== z); if (L.length) { miniatury(); pokaz(my, od); } else uklad(); };
@@ -35,12 +35,14 @@ window.OPOWIESCI_KADR = (() => {
   const pusty = card => { if (kadr?.parentNode === card) return; kadr = document.createElement("figure"); kadr.className = "ok-kadr ok-czeka"; kadr.setAttribute("aria-live", "off"); kadr.innerHTML = '<span class="ok-nr" hidden></span><figcaption></figcaption>'; card.prepend(kadr); };
   /* Miejsce na zdjęcie od pierwszej chwili, żeby karta nie zmieniała wysokości po wczytaniu. */
   function czekaj(card) { karta = card; pusty(card); card.classList.add("op-zkadr"); }
+  /* Zdjęcie z poprzedniego kroku nie może stać z nowym tekstem: gdy nowe wczytuje się długo, zostaje puste miejsce. */
+  function schowajStare() { clearTimeout(stareT); jest = false; stareT = setTimeout(() => { if (jest || !kadr) return; kadr.querySelectorAll(".ok-z").forEach(e => e.remove()); kadr.classList.add("ok-czeka"); }, 600); }
   function start(card) {
     karta = card; stoi = false; clearTimeout(zegar); L = zbierz(card.querySelector(".op-sc")); nr = 0;
-    if (L.length) pusty(card); uklad(); if (L.length) { miniatury(); pokaz(0); }
+    if (L.length) pusty(card); uklad(); if (L.length) { miniatury(); schowajStare(); pokaz(0); }
   }
   function przesun(d) { if (L.length < 2) return false; zatrzymaj(); pokaz(nr + d, true); return true; }
-  function stop() { clearTimeout(zegar); L = []; karta = kadr = null; }
+  function stop() { clearTimeout(zegar); clearTimeout(stareT); L = []; karta = kadr = null; }
   const css = document.createElement("style"); css.textContent = `
 .ok-kadr,.ok-min{display:none}.op-sc .op-wk{display:none!important}
 .op-zkadr .ok-kadr{display:block;position:relative;flex:none;height:min(calc(var(--op-w)*.64),38%);margin:0;overflow:hidden;background:#dfe6e9}
