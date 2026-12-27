@@ -17,8 +17,14 @@ SRC="${1:?folder z .pmtiles}"; PRE="${2:-stare}"
 EP="https://${R2_ACCOUNT}.r2.cloudflarestorage.com/${R2_BUCKET}"
 SIG=(--aws-sigv4 "aws:amz:auto:s3" --user "${R2_KEY}:${R2_SECRET}")
 cd "$SRC"; n=0; skip=0; LIMIT_MB="${LIMIT_MB:-9800}"
-LISTA=$(curl -sf "${SIG[@]}" "$EP?list-type=2&max-keys=1000") || { echo "BŁĄD: nie mogę odczytać zawartości bucketu"; exit 1; }
-if grep -q "<IsTruncated>true" <<< "$LISTA"; then echo "BŁĄD: ponad 1000 plików w buckecie, nie policzę miejsca"; exit 1; fi
+# spis przychodzi po 1000 plików; wycinków podkładów (r2_obrazy.py) jest ponad 2000
+LISTA=""; TOK=""
+while :; do
+  STR=$(curl -sf "${SIG[@]}" "$EP?${TOK:+continuation-token=$TOK&}list-type=2&max-keys=1000") || { echo "BŁĄD: nie mogę odczytać zawartości bucketu"; exit 1; }
+  LISTA+="$STR"; grep -q "<IsTruncated>true" <<< "$STR" || break
+  TOK=$(sed -nE 's/.*<NextContinuationToken>([^<]*)<.*/\1/p' <<< "$STR" | sed 's/%/%25/g; s/+/%2B/g; s/\//%2F/g; s/=/%3D/g')
+  [ -n "$TOK" ] || { echo "BŁĄD: niepełny spis bucketu"; exit 1; }
+done
 ZDALNE=$(sed 's/<Contents>/\n/g' <<< "$LISTA" | sed -nE 's/.*<Key>([^<]*)<\/Key>.*<Size>([0-9]+)<\/Size>.*/\2 \1/p')
 PO=$( { echo "$ZDALNE"; find . -name "*.pmtiles" | while IFS= read -r f; do echo "$(stat -c %s "$f") ${PRE:+$PRE/}${f#./}"; done; } | awk 'NF{s=$1; sub(/^[0-9]+ /,""); r[$0]=s} END{for(k in r)t+=r[k]; printf "%d", t/1000000}')
 echo "miejsce: teraz $(awk '{t+=$1} END{printf "%d", t/1000000}' <<< "$ZDALNE") MB, po wysyłce $PO MB, limit $LIMIT_MB MB"

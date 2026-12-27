@@ -446,10 +446,14 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     const wez = async () => { const r = await fetch(q.url.slice(6), { signal }); if (!r.ok) throw Error("GUGiK HTTP " + r.status); return { data: await r.arrayBuffer() }; };
     try { return await wez(); } catch (e) { if (!signal.aborted) await new Promise(r => setTimeout(r, 1200)); if (signal.aborted) throw e; return wez(); }
   }); return "lot://" + u; };
-  /* Własne wycinki podkładów dla miejsc z opowieści, żeby krok nie zależał od cudzych serwerów: „klucz|lon,lat” → [plik, zachód, południe, wschód, północ, 1 gdy sięga poza granicę albo na morze].
+  /* Własne wycinki podkładów dla miejsc z opowieści, żeby krok nie zależał od cudzych serwerów: „klucz|lon,lat” → [plik, zachód, południe, wschód, północ, 1 gdy sięga poza granicę albo na morze, skrót treści].
+     Obrazki leżą w magazynie obok kafli (wysyła je mapgen/r2_obrazy.py), na stronie są tylko miniatury. Skrót w adresie pozwala trzymać plik w przeglądarce, a zmieniony obrazek i tak wczyta się od nowa.
      Robi je mapgen/nowe/podklady: dawne zdjęcia z arkuszy GUGiK, Warszawa z serwera miasta, dawne mapy z naszych plików. Bez wpisu podkład idzie z sieci jak dotąd. */
-  const WYCIETE = "data/podklady/wycinki.json"; let wyciete = {};
-  const wyciety = (v, at) => { const q = at && wyciete[`${v}|${(+at[0]).toFixed(4)},${(+at[1]).toFixed(4)}`]; return q ? { u: `img/podklady/${q[0]}.webp`, m: `img/podklady/m/${q[0]}.webp`, c: [[q[1], q[4]], [q[3], q[4]], [q[3], q[2]], [q[1], q[2]]], brzeg: q[5] } : null; };
+  const WYCIETE = "data/podklady/wycinki.json"; let wyciete = {}, wycGotowe = false;
+  const wycUrl = q => { if (!wycGotowe) { wycGotowe = true; maplibregl.addProtocol("wyc", async (r, { signal }) => { for (let i = 0; ; i++) { // magazyn przy dużym ruchu potrafi odmówić (429), więc są dwie powtórki
+    try { const o = await fetch(`${window.PLOTS_CONFIG?.KAFLE_URL || ""}/podklady/${r.url.slice(6)}`, { signal }); if (o.ok) return { data: await o.arrayBuffer() }; throw Error("wycinek HTTP " + o.status); }
+    catch (e) { if (signal.aborted || i > 1) throw e; await new Promise(k => setTimeout(k, 900 * (i + 1))); if (signal.aborted) throw e; } } }); } return `wyc://${q[0]}.webp?${q[6]}`; };
+  const wyciety = (v, at) => { const q = at && wyciete[`${v}|${(+at[0]).toFixed(4)},${(+at[1]).toFixed(4)}`]; return q ? { u: wycUrl(q), m: `img/podklady/m/${q[0]}.webp`, c: [[q[1], q[4]], [q[3], q[4]], [q[3], q[2]], [q[1], q[2]]], brzeg: q[5] } : null; };
   const zWycinka = w => ({ type: "image", url: w.u, coordinates: w.c });
   /* Wycinek leży pod żywymi kaflami: widać go od razu, a kafle z sieci tylko dokładają szczegóły i okolicę. */
   function podspod(w) {
