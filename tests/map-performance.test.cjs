@@ -44,7 +44,9 @@ test('ordinary map never executes story bundle until needed; deep links, concurr
  const l=loader();l.jobs.forEach(f=>f());assert.deepEqual(l.scripts.map(s=>s.src),['dostepnosc.js?v=2','struktura.js?v=20','prezentacja.js?v=28']);
  l.scripts.forEach(s=>l.finish(s));const a=l.window.AtlasLoadStories(),b=l.window.AtlasLoadStories();assert.equal(a,b);
  const deps=l.scripts.slice(3);assert.equal(deps.length,45);assert.equal(l.scripts.some(s=>s.src==='opowiesci.js?v=94'),false);
- deps.forEach((s,i)=>l.finish(s,i!==0));await assert.rejects(a);const before=l.scripts.length;
+ /* chwilowa odmowa jednego pliku: ponowna próba bez błędu dla czytelnika; trwała odmowa: trzy próby i dopiero błąd */
+ deps.forEach((s,i)=>l.finish(s,i>1));const ponow=()=>{const n=l.scripts.length;l.jobs.splice(-2).forEach(f=>f());return l.scripts.slice(n)};
+ let P=ponow();assert.deepEqual(P.map(s=>s.src),[deps[0].src,deps[1].src]);l.finish(P[0],false);l.finish(P[1]);l.jobs.pop()();assert.equal(l.scripts.at(-1).src,deps[0].src);const zadan=l.jobs.length;l.finish(l.scripts.at(-1),false);assert.equal(l.jobs.length,zadan,'najwyżej dwie ponowne próby');await assert.rejects(a);const before=l.scripts.length;
  const c=l.window.AtlasLoadStories();assert.equal(l.scripts.length,before+1);l.finish(l.scripts.at(-1));await new Promise(r=>setImmediate(r));assert.equal(l.scripts.at(-1).src,'opowiesci.js?v=94');l.finish(l.scripts.at(-1));assert.equal(await c,l.window.Opowiesci);
  const direct=loader('?opowiesc=tychy&krok=2');assert.equal(direct.scripts.filter(s=>s.src.startsWith('opowiesci-')).length,44);
  const sw=read('sw.js');for(const src of l.globals.keys())if(src.startsWith('opowiesci'))assert.ok(sw.includes('"'+src+'"'),src);

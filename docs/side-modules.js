@@ -15,11 +15,16 @@
   const requested=new Map();
   function load(src, name){
     if(window[name])return Promise.resolve(window[name]);
+    // Serwer czasem chwilowo odmawia jednego pliku. Dwie ponowne próby wystarczą, żeby opowieść nie została na „Wczytuję…”.
     if(!requested.has(src))requested.set(src,new Promise((resolve,reject)=>{
-      const s=document.createElement("script");s.src=src;s.async=false;
-      s.addEventListener("load",()=>window[name]?resolve(window[name]):reject(Error("Brak modułu: "+name)),{once:true});
-      s.addEventListener("error",()=>{s.remove();reject(Error("Nie udało się wczytać: "+src));},{once:true});
-      document.body.append(s);
+      let proby=0;
+      const wstaw=()=>{
+        const s=document.createElement("script");s.src=src;s.async=false;
+        s.addEventListener("load",()=>window[name]?resolve(window[name]):reject(Error("Brak modułu: "+name)),{once:true});
+        s.addEventListener("error",()=>{s.remove();if(proby++<2)setTimeout(wstaw,700*proby);else reject(Error("Nie udało się wczytać: "+src));},{once:true});
+        document.body.append(s);
+      };
+      wstaw();
     }).catch(e=>{requested.delete(src);throw e;}));
     return requested.get(src);
   }
