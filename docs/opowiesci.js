@@ -441,6 +441,11 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
   /* Usługa dawnych lotów oddaje czysto biały obraz, gdy piksel kafla ma około 19 m (kafel 512 px z z12) albo więcej. Lot bez własnego wycinka
      pokazujemy więc dopiero od kafli z13, a kadr schodzi co najmniej do LOT_ZOOM. Krok o szerszym kadrze niż LOT_KM zostaje przy swoim podkładzie. */
   const LOT_KAFEL = 13, LOT_ZOOM = 12.6, LOT_KM = 4, lotZUslugi = (v, at) => String(v).startsWith("orto:") && !wyciety(v, at);
+  /* Geoportal potrafi zerwać pojedyncze połączenie, a mapa nie pyta o taki kafel drugi raz i zostaje dziura. Kafel lotu ma jedną powtórkę po chwili. */
+  const zPowtorka = u => { maplibregl.addProtocol("lot", async (q, { signal }) => {
+    const wez = async () => { const r = await fetch(q.url.slice(6), { signal }); if (!r.ok) throw Error("GUGiK HTTP " + r.status); return { data: await r.arrayBuffer() }; };
+    try { return await wez(); } catch (e) { if (!signal.aborted) await new Promise(r => setTimeout(r, 1200)); if (signal.aborted) throw e; return wez(); }
+  }); return "lot://" + u; };
   /* Własne wycinki podkładów dla miejsc z opowieści, żeby krok nie zależał od cudzych serwerów: „klucz|lon,lat” → [plik, zachód, południe, wschód, północ, 1 gdy sięga poza granicę albo na morze].
      Robi je mapgen/nowe/podklady: dawne zdjęcia z arkuszy GUGiK, Warszawa z serwera miasta, dawne mapy z naszych plików. Bez wpisu podkład idzie z sieci jak dotąd. */
   const WYCIETE = "data/podklady/wycinki.json"; let wyciete = {};
@@ -462,7 +467,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     if (staraK !== key || !map.getLayer("op-stara")) {
       if (map.getLayer("op-stara")) map.removeLayer("op-stara"); if (map.getSource("op-stara")) map.removeSource("op-stara");
       try { maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile); } catch (e) {}
-      map.addSource("op-stara", rzezba ? CIENIOWANIE.zrodlo() : { type: "raster", tiles: [staraUrl(key, u)], tileSize: wms ? 512 : 256, ...(wms ? { minzoom: key === "topo" ? 11 : LOT_KAFEL, maxzoom: 17 } : { maxzoom: starZ(key) }), ...(bb ? { bounds: bb } : {}), attribution: wms ? "© GUGiK" : "Archiwum Map Zachodniej Polski" });
+      map.addSource("op-stara", rzezba ? CIENIOWANIE.zrodlo() : { type: "raster", tiles: [wms && key !== "topo" ? zPowtorka(staraUrl(key, u)) : staraUrl(key, u)], tileSize: wms ? 512 : 256, ...(wms ? { minzoom: key === "topo" ? 11 : LOT_KAFEL, maxzoom: 17 } : { maxzoom: starZ(key) }), ...(bb ? { bounds: bb } : {}), attribution: wms ? "© GUGiK" : "Archiwum Map Zachodniej Polski" });
       map.addLayer({ id: "op-stara", type: "raster", source: "op-stara", paint: { "raster-fade-duration": 200 } }, map.getLayer("op-v-f") ? "op-v-f" : undefined); staraK = key; }
     vis("op-stara", true); return true;
   }

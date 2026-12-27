@@ -57,3 +57,8 @@ test("nowe przyciski wchodzą między stare, a stare zostają na miejscu",()=>{
 test("spisy podkładów i galeria ruszają razem z danymi kroku",()=>{
   const r=kawalek("  async function render() {","  /* Po ostatnim kroku następna");const i=r.indexOf("[WYCIETE, ZASIEG, WYCINKI, INDEX_MAP]");assert.ok(i>0&&i<r.indexOf("await wizStep("));assert.ok(r.indexOf("galeria(st.id)")<r.indexOf("await wizStep("));
 });
+test("zerwany kafel lotu ma jedną powtórkę, a porzucony żadnej",async()=>{
+  const proba=async(bledy,porzuc)=>{const Z=[],stop=new AbortController();let f;const c=vm.createContext({maplibregl:{addProtocol:(n,x)=>{f=x}},Error,setTimeout:x=>{if(porzuc)stop.abort();x()},fetch:async u=>{Z.push(u);if(Z.length<=bledy)throw TypeError("Failed to fetch");return {ok:true,arrayBuffer:async()=>"obraz"}}});
+    vm.runInContext(kawalek("  const zPowtorka = ","  /* Własne wycinki podkładów")+"this.u=zPowtorka('https://x/?a=1');",c);assert.equal(c.u,"lot://https://x/?a=1");const w=await f({url:c.u},stop).then(r=>r.data,()=>"błąd");assert.ok(Z.every(u=>u==="https://x/?a=1"));return w+Z.length};
+  assert.equal(await proba(0),"obraz1");assert.equal(await proba(1),"obraz2");assert.equal(await proba(9),"błąd2");assert.equal(await proba(1,true),"błąd1");
+});

@@ -5,9 +5,10 @@ const crc=b=>{let c=~0;for(const x of b){c^=x;for(let k=0;k<8;k++)c=c>>>1^(c&1?0
 const png=(n,szary)=>{const h=Buffer.alloc(13);h.writeUInt32BE(n,0);h.writeUInt32BE(n,4);h[8]=8;const px=Buffer.alloc((n+1)*n,szary);for(let y=0;y<n;y++)px[y*(n+1)]=0;return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),ch('IHDR',h),ch('IDAT',zlib.deflateSync(px)),ch('IEND',Buffer.alloc(0))])};
 const BIALY=png(512,255),KAFEL=png(256,150),DUZY=png(512,110),RAMKI=[2003,2009,2012,2015,2018,2021].map(y=>`<h3>warstwa: <b>Ramki</b></h3><table><tr><th>Godło</th><td>M-34</td></tr><tr><th>Czy wypełniony</th><td>TAK</td></tr><tr><th>Rok</th><td>${y}</td></tr><tr><th>Aktualność</th><td>${y}-05-05</td></tr></table>`).join('');
 async function strona(b,telefon,opoznienie){
-  const c=await b.newContext({serviceWorkers:'block',viewport:telefon?{width:360,height:657}:{width:1440,height:860},isMobile:telefon,hasTouch:telefon}),p=await c.newPage(),bledy=[],biale=[];p.on('pageerror',e=>bledy.push(String(e)));
+  const c=await b.newContext({serviceWorkers:'block',viewport:telefon?{width:360,height:657}:{width:1440,height:860},isMobile:telefon,hasTouch:telefon}),p=await c.newPage(),bledy=[],biale=[],zerwane=new Map();p.on('pageerror',e=>bledy.push(String(e)));
   await c.route('**/*',async r=>{const u=new URL(r.request().url()),q=u.searchParams;
-    if(u.host==='mapy.geoportal.gov.pl'){const B=(q.get('BBOX')||'').split(',').map(Number),pusty=!!q.get('TIME')&&(B[2]-B[0])/q.get('WIDTH')>15;if(pusty)biale.push(u.search);await W(opoznienie);return r.fulfill(q.get('REQUEST')==='GetFeatureInfo'?{body:RAMKI,contentType:'text/html',headers:cors}:{body:pusty?BIALY:q.get('WIDTH')==='512'?DUZY:KAFEL,contentType:'image/png',headers:cors}).catch(()=>{})}
+    if(u.host==='mapy.geoportal.gov.pl'){const B=(q.get('BBOX')||'').split(',').map(Number),pusty=!!q.get('TIME')&&(B[2]-B[0])/q.get('WIDTH')>15;if(pusty)biale.push(u.search);await W(opoznienie);if(q.get('TIME')&&q.get('WIDTH')==='512'){const n=zerwane.get(u.search)||0;zerwane.set(u.search,n+1);if(!n&&zerwane.size%3===1)return r.abort('connectionclosed').catch(()=>{})} // co trzeci kafel lotu pada za pierwszym razem
+      return r.fulfill(q.get('REQUEST')==='GetFeatureInfo'?{body:RAMKI,contentType:'text/html',headers:cors}:{body:pusty?BIALY:q.get('WIDTH')==='512'?DUZY:KAFEL,contentType:'image/png',headers:cors}).catch(()=>{})}
     if(u.host!=='xoogklastry.github.io')return /unpkg|jsdelivr|cdnjs|openfreemap|r2\.dev/.test(u.host)?r.continue():r.abort();
     let f=decodeURIComponent(u.pathname.slice(7))||'index.html';if(f.endsWith('/'))f+='index.html';return fs.existsSync(D+f)?r.fulfill({path:D+f}):r.fulfill({status:404,body:''})});
   await p.addInitScript(()=>{window.__C={};const f=()=>{const k=document.querySelector('.op-card .op-sc');if(k){if(k.querySelector('.op-loading')){__C.od??=performance.now();__C.do=0}else if(k.querySelector('.op-t'))__C.do||=performance.now()}requestAnimationFrame(f)};f()});
@@ -15,7 +16,7 @@ async function strona(b,telefon,opoznienie){
   const pasek=()=>p.evaluate(()=>({v:[...document.querySelectorAll('.op-pk [data-op-v]')].map(b=>b.dataset.opV),on:document.querySelector('.op-pk [aria-pressed=true]')?.dataset.opV}));
   const karta=()=>p.evaluate(()=>JSON.stringify([...document.querySelectorAll('.op-card,.op-card .op-sc>*,.op-card .op-mjs,.op-card .op-nav,.op-card button')].map(e=>{const r=e.getBoundingClientRect();return [e.className||e.tagName,Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)]})));
   const loty=()=>p.waitForFunction(()=>document.querySelector('.op-pk [data-op-v^="orto:"]'),null,{timeout:20000});
-  return {p,bledy,biale,krok,pasek,karta,loty,koniec:()=>c.close()};
+  return {p,bledy,biale,zerwane,krok,pasek,karta,loty,koniec:()=>c.close()};
 }
 const probuj=(b,telefon)=>{
   const co=telefon?'telefon':'komputer',powoli=async()=>{ // odpowiedź po 6 s: tekst od razu, podkład startowy zostaje, loty dochodzą do listy
@@ -33,7 +34,8 @@ const probuj=(b,telefon)=>{
     const s=await strona(b,telefon,300);await s.krok('widoki',5);await s.loty();await W(2500);assert.equal((await s.pasek()).on,'mapa',co+': szeroki kadr');if(telefon)await s.p.locator('.plots-podklad-znak').click();await s.p.locator('.op-pk [data-op-v^="orto:"]').last().click();await s.p.waitForFunction(()=>__C.do);await W(3500);
     const z=await s.p.evaluate(()=>[PLOTS.map.getZoom(),PLOTS.map.getLayoutProperty('op-stara','visibility'),PLOTS.map.getSource('op-stara').minzoom]);assert.ok(z[0]>=12.5&&z[1]==='visible',co+': '+z);assert.match((await s.pasek()).on,/^orto:/);
     if(!telefon)await s.p.mouse.move(900,300); // kursor nad paskiem znaczy, że czytelnik właśnie wybiera
-    for(const [id,n] of [['czarne',2],['dubidze',56]]){await s.krok(id,n);await s.loty();await W(3500);assert.match((await s.pasek()).on,/^orto:/,co+' '+id);const y=await s.p.evaluate(()=>PLOTS.map.getZoom());assert.ok(y>=12.5,`${co} ${id} ${n}: zoom ${y}`)}
+    for(const [id,n] of [['czarne',2],['dubidze',56]]){await s.krok(id,n);await s.loty();await W(3500);assert.match((await s.pasek()).on,/^orto:/,co+' '+id);const y=await s.p.evaluate(()=>PLOTS.map.getZoom());assert.ok(y>=12.5,`${co} ${id} ${n}: zoom ${y}`);await s.p.waitForFunction(()=>{const T=Object.values(PLOTS.map.style.sourceCaches['op-stara']._tiles);return T.length&&T.every(t=>t.state==='loaded')},null,{timeout:8000}).catch(()=>assert.fail(co+' '+id+': dziura w locie'))}
+    assert.ok([...s.zerwane.values()].some(n=>n===2));assert.ok([...s.zerwane.values()].every(n=>n<=2));
     assert.deepEqual(s.biale,[],co+': pytanie o biały kafel');assert.deepEqual(s.bledy,[]);await s.koniec()};
   return {powoli,reszta:()=>Promise.all([wCzasie(),skala()]).then(()=>console.log(co,'w porządku'))};
 };
