@@ -182,6 +182,12 @@ window.OPOWIESCI_SYM = function (ctx) {
       ${potem(1, '<path d="M0 60H249V104H56L34 60Z" fill="#e6f1f6"/><path d="M0 48L34 48L62 116L0 118Z" fill="#8d9a55"/><path d="M250 44h20v62h-20Z" fill="#7a4a24"/><path d="M272 113H352m-9-5 9 5-9 5" stroke="#bfe3f5" stroke-width="3" fill="none"/>' + karp(196, 108, .62) + karp(222, 110, .62) + karp(164, 109, .62) + napis(150, 86, "woda odpływa rurą", 13))}
       ${potem(2, '<path d="M64 70H248V98H64Z" fill="#e6f1f6"/><path d="M150 72Q190 128 244 72" fill="none" stroke="#33474f" stroke-width="2.4"/><path d="M158 82L236 82M166 92H228M176 101H218M170 78L206 112M190 76L222 104M224 78L188 112M204 76L172 102" stroke="#33474f" stroke-width="1"/>' + napis(104, 90, "teraz sieć", 13, 'font-weight="700"'))}
       ${napis(180, 141, "Schemat, bez skali", 10.5, 'style="fill:#fff"')}`, s.alt); }
+    if (s.rodzaj === "tysiaclatka") { const okna = (x, y, n, w = 16) => Array.from({ length: n }, (_, i) => `<rect x="${x + i * (w + 4)}" y="${y}" width="${w}" height="15" rx="1" fill="#bfe0ef" stroke="#7d99a8"/>`).join(""); return ramka(`
+      <rect width="360" height="148" fill="#e6f1f6"/><path d="M0 122H360V148H0Z" fill="#9db58a"/>
+      ${grupa(0, '<path d="M18 40H200V122H18Z" fill="#f2ead8" stroke="#b9aa88"/><path d="M14 36H204V42H14Z" fill="#8f9aa0"/>' + okna(26, 50, 8) + okna(26, 74, 8) + okna(26, 98, 8) + napis(109, 27, "klasy", 13, 'font-weight="700"'))}
+      ${potem(1, '<path d="M200 92H256V122H200Z" fill="#e4d6b8" stroke="#b9aa88"/><path d="M198 88H258V93H198Z" fill="#8f9aa0"/><path d="M220 102h16v20h-16Z" fill="#2f6690"/>' + napis(228, 80, "łącznik", 12))}
+      ${potem(2, '<path d="M256 58H342V122H256Z" fill="#f2ead8" stroke="#b9aa88"/><path d="M252 54H346V60H252Z" fill="#8f9aa0"/>' + okna(264, 68, 4, 14) + '<path d="M264 92h70v3h-70Z" fill="#d6c8a6"/>' + napis(299, 44, "sala gimnastyczna", 12, 'font-weight="700"'))}
+      ${napis(180, 141, "Rysunek poglądowy", 10.5, 'style="fill:#fff"')}`, s.alt); }
     if (s.rodzaj === "delta") return ramka(`
       <rect width="360" height="148" fill="#e1eadc"/><path d="M0 0H360V33Q270 27 180 33T0 33Z" fill="#c5e1ee"/>
       ${napis(180, 19, "Zatoka Gdańska", 12, 'font-weight="700"')}
