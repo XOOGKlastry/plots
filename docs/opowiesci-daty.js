@@ -130,7 +130,7 @@ window.OPOWIESCI_DATY = {
   "reczne": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"c13e3bd2fa6c955f9d0011e45117d217c1afb3e9fc83c23b592672fa01536f4d"},
   "rolnictwo": {"updated":"2026-12-21T22:27:09+01:00","fingerprint":"69fc14da8cbcd7a5b4d6029b484c2773e000fdee6316dc5c658c906010f60b2c"},
   "ronda": {"updated":"2026-12-27T03:48:02.701Z","fingerprint":"f011fbbb299f46e4ff5ad5ac6c3cddfde7a1f1f1e0ee778beaa95f4348a8f4b5"},
-  "rowery": {"updated":"2026-12-21T23:22:23+01:00","fingerprint":"0c1b9e21eaf7c273bb5e8a22783fec64810abf17b96474a2be15cb69605f1853"},
+  "rowery": {"updated":"2026-12-27T10:56:28.745Z","fingerprint":"4e12b9cf28091b7fd2ee65b1edf45f5d814a055db094cdb150b175e3e0910a0f"},
   "rowne": {"updated":"2026-12-26T00:27:13.518Z","fingerprint":"c63ee6bcbd7c17195b329f4da941404f44c6a396c5101b476e679e9d644fd6fe"},
   "ruch": {"updated":"2026-12-22T08:58:17+01:00","fingerprint":"9d687ff8a57c91fe3e5af8f8bc949e915b064d15ddcafe30eeecba4ded25951a"},
   "ruiny": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"adbbdc08727a54d1a60e92a2f482afd8bd1f629e8b6fb1f3fdc496b55a0eeef7"},

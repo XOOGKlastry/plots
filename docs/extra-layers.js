@@ -1256,7 +1256,7 @@
     if (id === "projekty98") { f("x-pr98", PR98("i")); f("x-pr98-l", PR98("i")); f("x-pr98-lbl", PR98("lbl")); }
     if (id === "stolice") { f("x-stol", STOLF("i")); f("x-stol-l", STOLF("i")); f("x-stol-p", STOLP()); k("x-stol", stolKol()); }
     if (id === "pory-roku") { f("x-pory", PORF("a")); k("x-pory", porKol()); }
-    const L = LAYERS.find(q => q.id === id); L?.wybierz?.(); const e = document.querySelector(`select[onchange^="XWybor('${id}'"]`)?.parentElement; if (L && e) { e.innerHTML = L.legend(); L.legendInit?.(e); if (L.rank && raw[id]) renderRank(L, e, raw[id]); }
+    const L = LAYERS.find(q => q.id === id); L?.wybierz?.(); const e = document.querySelector(`select[onchange^="XWybor('${id}'"]`)?.parentElement; if (L && e) { e.innerHTML = L.legend(); L.legendInit?.(e); if (L.rank && (raw[id] || L.vtiles && sideData[id])) renderRank(L, e, raw[id] || sideData[id]); }
   };
   const KLM = [["t", "Średnia temperatura roku, °C", "°C", 1], ["dm", "Dni mroźne (max poniżej 0°C)", "dni", 0], ["dp", "Dni z przymrozkiem (min poniżej 0°C)", "dni", 0], ["ds", "Dni z mrozem od −10°C", "dni", 0], ["mn", "Najniższa temperatura 2015–2024, °C", "°C", 1], ["dg", "Dni gorące (max powyżej 25°C)", "dni", 0], ["du", "Dni upalne (max powyżej 30°C)", "dni", 0], ["tr", "Noce tropikalne (min powyżej 20°C)", "nocy", 1], ["mx", "Najwyższa temperatura 2015–2024, °C", "°C", 1], ["op", "Opad roczny, mm", "mm", 0], ["sn", "Dni z pokrywą śnieżną", "dni", 0], ["bu", "Dni z burzą", "dni", 0], ["mg", "Dni z mgłą", "dni", 0], ["gr", "Dni z gradem", "dni", 1], ["wi", "Dni z wiatrem od 10 m/s", "dni", 0], ["sl", "Usłonecznienie, godziny w roku", "h", 0]];
   const KLC = ["#2c7bb6", "#abd9e9", "#ffffbf", "#fdae61", "#d7191c"], KLB = ["#f1eef6", "#bdc9e1", "#74a9cf", "#2b8cbe", "#045a8d"];
@@ -1273,6 +1273,7 @@
   LAYERS.push(...(window.DROGI_NUMERY?.warstwy({ legendRow, esc, map }) || []));
   LAYERS.push(...(window.WARSTWY_GRUPA?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
   LAYERS.push(...(window.WARSTWY_ODKRYCIA?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
+  LAYERS.push(...(window.WARSTWY_TURYSTYKA?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
   LAYERS.push(...(window.URZEDOWE?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
   window.ExtraLayers = { LAYERS, legendRow, note, row, link, fmt, compare: cmpQuick, comparisonActive: () => !!cmp };
 
@@ -1305,7 +1306,7 @@
       list.style.setProperty("--c", s.c || "#7048e8");
       list.innerHTML = s.items.map((r, k) => `<li data-k="${k}"><span class="fr-n">${k + 1}</span><span class="fr-t">${esc(r[0])}${r[4] ? `<small>${esc(r[4])}</small>` : ""}</span><span class="fr-v">${typeof r[1] === "number" ? fmt(r[1], Math.abs(r[1]) < 10 && r[1] % 1 ? 1 : 0) : esc(r[1] ?? "")}${r[2] ? " " + esc(r[2]) : ""}</span><i style="width:${Math.max(4, 100 * Math.abs(r[1] || 0) / mx)}%"></i></li>`).join("");
       list.onclick = e => { const li = e.target.closest("li"); if (!li) return; const r = s.items[+li.dataset.k]; if (!r[3]) return;
-        list.querySelectorAll("li.on").forEach(x => x.classList.remove("on")); li.classList.add("on");
+        list.querySelectorAll("li.on").forEach(x => x.classList.remove("on")); li.classList.add("on"); if (r[6]) { r[6](); return; } /* wpis sam wie, co pokazać (cały szlak) */
         const gid = window.MunicipalityContext?.local?.(r[3][0], r[3][1]);
         /* rankingi gmin: jak kliknięcie gminy na mapie (granica, sąsiedzi, panel); pozostałe: przelot i granica gminy w tle */
         if (L.gmina && gid) { window.PLOTS_GMINY.select(gid, true); return; }
@@ -1323,7 +1324,7 @@
       let d = null;
       if (!L.tiles && !L.vtiles && !L.rtiles) { try { d = await load(L); } catch (e) { app.toast("Nie udało się wczytać warstwy"); return; } }
       raw[L.id] = d;
-      if (L.side) fetch(L.side).then(r => r.ok ? r.json() : null).then(x => { sideData[L.id] = x; }).catch(() => {});
+      if (L.side) fetch(L.side).then(r => r.ok ? r.json() : null).then(x => { sideData[L.id] = x; rankZBoku(L); }).catch(() => {});
       if (L.side2) fetch(L.side2[1]).then(r => r.ok ? r.json() : null).then(x => { sideData[L.side2[0]] = x; }).catch(() => {});
       const src = "x-" + L.id;
       for (let i = 0; i < 100 && !styleReady(); i++) await new Promise(r => setTimeout(r, 150));  /* styl mapy może się jeszcze przeładowywać (zmiana podkładu) */
@@ -1337,9 +1338,11 @@
     { const cb = document.getElementById("x-" + L.id); if (cb) on = cb.checked; }  /* stan mógł się zmienić w czasie wczytywania */
     for (const spec of L.layers("x-" + L.id)) if (map.getLayer(spec.id)) map.setLayoutProperty(spec.id, "visibility", on ? "visible" : "none");
     if (on && leg && L.legendInit) L.legendInit(leg);
-    if (on && leg && L.rank && raw[L.id]) renderRank(L, leg, raw[L.id]);
+    if (on && leg && L.rank && raw[L.id]) renderRank(L, leg, raw[L.id]); else if (on) rankZBoku(L);
     L.onToggle?.(on);
   }
+  /* warstwy z kafli nie mają danych w pamięci: ranking powstaje z listy wczytanej obok */
+  function rankZBoku(L) { const leg = document.getElementById("x-leg-" + L.id); if (L.vtiles && L.rank && sideData[L.id] && leg && !leg.hidden) renderRank(L, leg, sideData[L.id]); }
   function mount() {
     const boxes = {};
     const ORDER = ["dawne-nazwy", "nazwy-msc", "ksztalty", "proste", "odludzia", "wysokosci", "enklawy", "rekordy-granic", "ulice-dl", "urzad-daleko"], ord = L => { const i = ORDER.indexOf(L.id); return i < 0 ? 99 : i; };
