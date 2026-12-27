@@ -4,7 +4,7 @@
    Zmiana języka przeładowuje stronę, więc żaden moduł nie musi o tym wiedzieć. Tekst rysowany na płótnie i podpisy na mapie tłumaczą się wprost: Jezyk.czysty("…"). */
 globalThis.Jezyk = (() => {
   "use strict";
-  const WER = "db4e0aaa", KEY = "mp.jezyk", LICZ = /(?<![\p{L}\d.,])(?:\d{1,3}(?: \d{3})+(?!\d| \d\d?(?!\d))|\d+)(?:,\d+)?(?![\d,])/gu, LIN = /^(B|I|EM|STRONG|U|SUP|SUB|BR)$/, ATR = ["aria-label", "title", "placeholder", "alt", "data-label"];
+  const WER = "13f41c94", KEY = "mp.jezyk", LICZ = /(?<![\p{L}\d.,])(?:\d{1,3}(?: \d{3})+(?!\d| \d\d?(?!\d))|\d+)(?:,\d+)?(?![\d,])/gu, LIN = /^(B|I|EM|STRONG|U|SUP|SUB|BR)$/, ATR = ["aria-label", "title", "placeholder", "alt", "data-label"];
   const norm = s => s.replace(/\u00ad/g, "").replace(/[\s\u00a0\u202f\u2009]+/g, " ").trim(), re = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   /* 1 234,5 → 1,234.5; po przecinku tysięcy stoi niewidoczny znak ZN, żeby ten sam napis przetłumaczony drugi raz nie zmienił się w ułamek */
   const ZN = "\u2060", liczba = s => { const [a, b] = s.split(","); return a.replace(/ /g, "," + ZN) + (b ? "." + b : ""); }, liczby = s => s.replace(LICZ, liczba).replace(/(\d) r\.$/, "$1");
@@ -12,7 +12,7 @@ globalThis.Jezyk = (() => {
   function dodaj(o) { pam.clear(); for (const k in o) { o[k] = o[k].replace(/(\d),(?=\d{3}(?!\d))/g, "$1," + ZN); D.set(k, o[k]); if (k.includes("{}")) { const w = (k.replace(/<[^>]+>/g, " ").split("{}").join(" ").match(/\p{L}{2,}/gu) || []).sort((a, b) => b.length - a.length)[0]; if (!w) continue; const q = { k, e: o[k], n: k.replace(/\{\}/g, "").length }; if (IX.has(w)) IX.get(w).push(q); else IX.set(w, [q]); } } }
   const wzor = q => q.r ||= new RegExp("^" + q.k.split("{}").map((c, i, A) => re(c).replace(/^ /, i ? " ?" : " ").replace(/ $/, i < A.length - 1 ? " ?" : " ")).join("(.*?)") + "$", "u");
   const wstaw = (e, W) => { let i = 0; return e.replace(/\{(\d*)\}|#/g, (m, n) => W[n ? n - 1 : i++] ?? ""); };
-  const ZDANIA = /\p{L}[.!?…] +\p{Lu}/u; // wstawka z kilku nieprzetłumaczonych zdań to nie wstawka: lepiej zostawić całość po polsku
+  const ZDANIA = /\p{L}{2}[.!?…] +\p{Lu}/u; // wstawka z kilku nieprzetłumaczonych zdań to nie wstawka: lepiej zostawić całość po polsku
   const OGON = /^(z|ze|na|w|we|do|od|po|za|przy|nad|pod|dla|bez|przez|o|i|oraz|się|jest|są|był|była|było|który|która|które) \S/u; // „Rok {}” nie pasuje do „Rok po polsku”: zostałaby połowa zdania
   /* zwraca angielski tekst albo null, gdy nie ma czego zmieniać */
   function t(s, g = 0) {
