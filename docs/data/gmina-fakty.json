@@ -2693,6 +2693,14 @@
     "o": "Strategiczną częścią planu miała być przebudowa od 1827 roku zakładów w Białogonie w fabrykę kierowaną przez specjalistów brytyjskich i produkującą nowoczesne maszyny dla modernizującego się przemysłu.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9G83",
     "auto": 2
+   },
+   {
+    "ic": "map-pin",
+    "t": "Środek Kielc na Zaścianku",
+    "o": "Geodezyjny środek Kielc wypada przy ulicy Zaścianek 24, w punkcie 50°51′39,5″N 20°36′32″E.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/3557530807897608/",
+    "zr": "fb"
    }
   ],
   "1261011": [
@@ -2814,6 +2822,14 @@
     "o": "Kościół św Bartłomieja na Ludwinowie Niewielki barokowy kościółek wzniesiono w 1694 roku z fundacji sekretarza króla Jana III Sobieskiego - Ludwika Grabiańskiego.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP4D14",
     "auto": 2
+   },
+   {
+    "ic": "broadcast",
+    "t": "Antena, która mierzy ruch Europy",
+    "o": "Na dachu budynku C-4 AGH od grudnia 2002 roku działa stacja satelitarna KRAW, włączona do europejskiej sieci pomiarowej. Pokazuje, że Kraków razem z płytą euroazjatycką przesuwa się o niecałe 26 mm rocznie.",
+    "kat": "gospodarka",
+    "src": "https://www.facebook.com/groups/mapawka/posts/4549186058732073/",
+    "zr": "fb"
    }
   ],
   "1061011": [
@@ -4127,6 +4143,22 @@
     "o": "Dygat był wnukiem powstańca 1863 roku Ludwika Dygata i synem architekta Antoniego Dygata. Studiował architekturę i filozofię. Współpracował z pismami: \"Kuźnica\", \"Twórczość\", \"Przegląd Kulturalny\".",
     "src": "https://opencaching.pl/viewcache.php?wp=OP802G",
     "auto": 2
+   },
+   {
+    "ic": "ruler",
+    "t": "Słup Lindleya z 1883 roku",
+    "o": "W studzience przy placu Unii Lubelskiej zachował się granitowy słup z 1883 roku. Wyznaczał koniec odcinka długości 2766,08 m, od którego zaczęto pomiary dokładnej mapy Warszawy.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/groups/mapawka/posts/4621687894815222/",
+    "zr": "fb"
+   },
+   {
+    "ic": "road-horizon",
+    "t": "Wał Miedzeszyński, 15 km ulicy",
+    "o": "Najdłuższą ulicą Warszawy jest Wał Miedzeszyński, który ciągnie się wzdłuż Wisły przez około 15 km.",
+    "kat": "transport",
+    "src": "https://www.facebook.com/groups/mapawka/posts/2348493302134704/",
+    "zr": "fb"
    }
   ],
   "0862011": [
@@ -37507,6 +37539,14 @@
      "c": "Gomunice",
      "w": 1
     }
+   },
+   {
+    "ic": "train",
+    "t": "Stacja Kamieńsk w Gomunicach",
+    "o": "Gomunice wyrosły przy Kolei Warszawsko-Wiedeńskiej, budowanej tu od 1846 roku. Tutejsza stacja nosiła nazwę sąsiedniego Kamieńska.",
+    "kat": "transport",
+    "src": "https://gomunice.pl/gmina/o-gminie/historia-i-tradycje/historia-gminy",
+    "zr": "www"
    }
   ],
   "1002022": [
@@ -37683,6 +37723,14 @@
      "c": "Kudrowice",
      "w": 1
     }
+   },
+   {
+    "ic": "map-pin",
+    "t": "Środek województwa łódzkiego",
+    "o": "W wiejskiej gminie Pabianice wypada środek ciężkości obszaru województwa łódzkiego. To nasze obliczenie z urzędowych granic.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "1018052": [
@@ -37908,6 +37956,14 @@
      "c": "Skotniki",
      "w": 1
     }
+   },
+   {
+    "ic": "scroll",
+    "t": "Dąbrowa dla cystersów",
+    "o": "Dąbrowę nad Czarną książę Kazimierz Sprawiedliwy podarował cystersom w 1176 roku.",
+    "kat": "historia",
+    "src": "https://www.gmina-aleksandrow.pl/asp/historia-miejscowosci,87",
+    "zr": "www"
    }
   ],
   "1005032": [
@@ -37916,6 +37972,14 @@
     "t": "Siedziba ze zmienioną nazwą",
     "o": "Siedziba gminy do 30 grudnia 1999 roku nosiła nazwę Chąśno Drugie.",
     "src": "https://pl.wikipedia.org/wiki/Chąśno_(gmina)"
+   },
+   {
+    "ic": "palette",
+    "t": "Moda złakowska",
+    "o": "Od 1930 roku w okolicach Złakowa rozkwitła zielono-błękitna odmiana stroju łowickiego, zwana modą złakowską. Obok niej istniała moda błędowska, żółto-pomarańczowa.",
+    "kat": "kultura",
+    "src": "https://gminachasno.pl/index.php/historia/",
+    "zr": "www"
    }
   ],
   "1020062": [
@@ -38301,6 +38365,14 @@
      "c": "Kościół Wszystkich Świętych w Bełdowie",
      "w": 1
     }
+   },
+   {
+    "ic": "map-pin",
+    "t": "Wieś Rąbień AB",
+    "o": "Jedna z miejscowości gminy ma w urzędowej nazwie dwie litery naraz: Rąbień AB.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/2773363419647688/",
+    "zr": "fb"
    }
   ],
   "1019011": [
@@ -39953,6 +40025,14 @@
     "t": "Kościół św. Bartłomieja",
     "o": "W dawnej wsi królewskiej stoi zabytkowy kościół św. Bartłomieja z I połowy XIX wieku.",
     "src": "https://pl.wikipedia.org/wiki/Dobryszyce"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "97 metrów od reszty gminy",
+    "o": "Borowa i Huta Brudzka to osobny kawałek gminy Dobryszyce o powierzchni 5 km². Od reszty gminy dzieli go w najwęższym miejscu tylko 97 m.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "1001032": [
@@ -40279,6 +40359,14 @@
      "c": "Mniszków",
      "w": 1
     }
+   },
+   {
+    "ic": "road-horizon",
+    "t": "Antiqua via z 1237 roku",
+    "o": "Przez dzisiejszą gminę Mniszków biegła droga z Sulejowa do Żarnowa. Dokument z 1237 roku nazywa ją „antiqua via”, czyli starą drogą.",
+    "kat": "transport",
+    "src": "https://mniszkow.pl/strona-2565-historia.html",
+    "zr": "www"
    }
   ],
   "1002072": [
@@ -40569,6 +40657,14 @@
     "o": "W roku 1344 Kazimierz Wielki przy okazji wyznaczenia dróg dla kupców cudzoziemskich ustanawia w Rozprzy celną komorę królewską.",
     "src": "https://pl.wikipedia.org/wiki/Rozprza",
     "auto": 1
+   },
+   {
+    "ic": "map-pin",
+    "t": "Pomnik środka Rozprzy",
+    "o": "Przy boisku na ulicy Sportowej stoi pomnik geodezyjnego środka Rozprzy. Wyliczony punkt leży 119 m dalej.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/4518460381804641/",
+    "zr": "fb"
    }
   ],
   "1012122": [
@@ -40577,6 +40673,14 @@
     "t": "Gmina w lasach",
     "o": "Lasy zajmują 43% powierzchni gminy, a jej siedzibą jest miasto Radomsko, za II RP zwane Stobiecko Miejskie.",
     "src": "https://pl.wikipedia.org/wiki/Radomsko_(gmina_wiejska)"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Gmina rozcięta przez Radomsko",
+    "o": "Wiejska gmina Radomsko składa się z dwóch rozdzielonych części. Mniejsza, z Kietlinem, Płoszowem i Okrajszowem, ma 16 km².",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "1009013": [
@@ -41678,6 +41782,14 @@
     "o": "W 1883 r. wdowa po Adolfie, Aleksandra z Łabęckich wystawiła Krzyżanówek na licytację, na której zakupiła go jej córka Maria z Zaleskich Suchorzewska.",
     "src": "https://pl.wikipedia.org/wiki/Krzy%C5%BCan%C3%B3wek",
     "auto": 1
+   },
+   {
+    "ic": "map-pin",
+    "t": "Siemieniczki, środek Polski",
+    "o": "Siemieniczki w gminie Krzyżanów to jeden z kilku wyliczonych środków Polski. Wypada tam środek kraju w granicach administracyjnych.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/3522402978077058/",
+    "zr": "fb"
    }
   ],
   "1009082": [
@@ -42596,6 +42708,22 @@
     "t": "Parma i Placencja",
     "o": "W gminie Łowicz leżą wsie o włoskich nazwach: Parma i Placencja.",
     "src": "https://pl.wikipedia.org/wiki/Łowicz_(gmina_wiejska)"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Popów i Zabostów osobno",
+    "o": "Wiejska gmina Łowicz ma dwie części. W mniejszej, liczącej 18 km², leżą Popów, Strzelcew i oba Zabostowy.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
+   },
+   {
+    "ic": "student",
+    "t": "Zjazd nauczycieli w Pilaszkowie",
+    "o": "W 1905 roku w Pilaszkowie odbył się tajny zjazd nauczycieli ludowych, od którego Związek Nauczycielstwa Polskiego liczy swoją historię.",
+    "kat": "historia",
+    "src": "https://gminalowicz.pl/o-gminie-lowicz/",
+    "zr": "www"
    }
   ],
   "1021043": [
@@ -44131,6 +44259,14 @@
     "o": "Na środku placu stał przez wieki stał budynek Ratusza, który został rozebrany w 1784 roku.",
     "src": "https://opencaching.pl/viewcache.php?wp=OPA8FP",
     "auto": 2
+   },
+   {
+    "ic": "map-pin",
+    "t": "Środek Wieliczki daleko od rynku",
+    "o": "Geodezyjny środek miasta Wieliczka leży 1180 m na północny zachód od rynku. W sąsiedniej Skawinie wypada w samym centrum.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/4644177725899572/",
+    "zr": "fb"
    }
   ],
   "1203013": [
@@ -46030,6 +46166,14 @@
      "c": "Mędrzechów",
      "w": 1
     }
+   },
+   {
+    "ic": "scroll",
+    "t": "Grądy w rachunkach Jagiełły",
+    "o": "Najstarszą znaną wsią gminy Mędrzechów są Grądy. W 1388 roku zapisano je w rachunkach dworu Władysława Jagiełły i królowej Jadwigi.",
+    "kat": "historia",
+    "src": "https://medrzechow.net/index.php/historia",
+    "zr": "www"
    }
   ],
   "1207011": [
@@ -46656,6 +46800,14 @@
     "src": "https://opencaching.pl/viewcache.php?wp=OP9QMQ",
     "auto": 2,
     "rw": 1
+   },
+   {
+    "ic": "map-pin",
+    "t": "Pomnik środka Tarnowa",
+    "o": "Na zieleńcu przy ulicy Brandstaettera stoi pomnik geodezyjnego środka Tarnowa. Geodeci wyznaczyli ten punkt w 2023 roku, na dwudziestolecie swojego koła.",
+    "kat": "kultura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/4532108873773125/",
+    "zr": "fb"
    }
   ],
   "1207021": [
@@ -46849,6 +47001,14 @@
     "o": "Kościół pod wezwaniem Świętych Apostołów Szymona i Judy Tadeusza został wybudowany w 1364 roku przez króla Kazimierza Wielkiego.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9FC6",
     "auto": 2
+   },
+   {
+    "ic": "map-pin",
+    "t": "Środek Skawiny w samym centrum",
+    "o": "Geodezyjny środek miasta Skawina wypada w jej centrum. W Wieliczce taki sam punkt leży ponad kilometr od rynku.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/4644177725899572/",
+    "zr": "fb"
    }
   ],
   "1216013": [
@@ -47215,6 +47375,22 @@
     "t": "Pałac Larischów",
     "o": "Pierwszy pałac w Osieku wzniósł pod koniec XVIII wieku Karol Wacław Larisch w stylu klasycystycznym.",
     "src": "https://pl.wikipedia.org/wiki/Osiek_(powiat_oświęcimski)"
+   },
+   {
+    "ic": "users",
+    "t": "Goście pałacu w Osieku",
+    "o": "W Osieku bywali Józef Piłsudski (1915), Józef Haller (1919) i prezydent Ignacy Mościcki (1929), a przez lata przyjeżdżał też malarz Julian Fałat.",
+    "kat": "ludzie",
+    "src": "https://osiek.pl/historia/",
+    "zr": "www"
+   },
+   {
+    "ic": "cross",
+    "t": "Nagrobek rycerza w Głębowicach",
+    "o": "W Głębowicach zachował się nagrobek Jakuba Gierałtowskiego, zmarłego w 1564 roku.",
+    "kat": "zabytki",
+    "src": "https://osiek.pl/historia/",
+    "zr": "www"
    }
   ],
   "1201042": [
@@ -47567,6 +47743,14 @@
      "c": "Park wiejski w Zielonkach",
      "ok": true
     }
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Granica zaborów widoczna w polach",
+    "o": "Dawną granicę między Austrią a Rosją do dziś widać w Zielonkach w układzie pól. Pokazuje to mapa z 1890 roku nałożona na współczesne zdjęcie lotnicze.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/groups/mapawka/posts/3420388641611826/",
+    "zr": "fb"
    }
   ],
   "1216162": [
@@ -48917,6 +49101,14 @@
      "c": "Sułoszowa",
      "w": 1
     }
+   },
+   {
+    "ic": "house",
+    "t": "Wieś z jednej długiej ulicy",
+    "o": "Sułoszowa to łańcuchówka: domy stoją wzdłuż jednej drogi ciągnącej się przez kilka kilometrów, a za każdym z nich biegnie wąski pas pola.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/groups/mapawka/posts/2546929635624402/",
+    "zr": "fb"
    }
   ],
   "1202042": [
@@ -49744,6 +49936,14 @@
     "o": "Nazwa pochodziła od utworzonej w 1870 roku Tabuli Krajowej, czyli nowej austriackiej hipoteki dla dóbr szlacheckich.",
     "src": "https://greboszow.pl/historia.html",
     "auto": 1
+   },
+   {
+    "ic": "plant",
+    "t": "Gmina prawie bez lasu",
+    "o": "Na zestawieniu z Krajowej Mapy Drzew gmina Gręboszów ma lesistość 0 procent, tak jak Gronowo Elbląskie. To druga skrajność wobec Cisnej, gdzie las zajmuje 88 procent.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/3093042391013121/",
+    "zr": "fb"
    }
   ],
   "1219022": [
@@ -50777,6 +50977,14 @@
      "c": "Bolesław",
      "w": 1
     }
+   },
+   {
+    "ic": "shield",
+    "t": "Figura na 500-lecie Grunwaldu",
+    "o": "W Bolesławiu stoi figura ustawiona dla uczczenia pięćsetnej rocznicy bitwy pod Grunwaldem. Wyrzeźbił ją Wojciech Samek z Bochni.",
+    "kat": "zabytki",
+    "src": "https://boleslaw.com.pl/index.php?option=com_content&view=category&layout=blog&id=19&Itemid=116",
+    "zr": "www"
    }
   ],
   "1219012": [
@@ -50946,6 +51154,14 @@
     "o": "W roku 1530 w Grabiu płacono pobór z 1 łanu, karczmy i młyna dorocznego o jednym kole.",
     "src": "https://lapanow.pl/gmina-2/informacje-o-gminie/historia-solectw/grabie/",
     "auto": 1
+   },
+   {
+    "ic": "map-pin",
+    "t": "Środek Małopolski",
+    "o": "W gminie Łapanów wypada środek ciężkości obszaru województwa małopolskiego. To nasze obliczenie z urzędowych granic.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "1216082": [
@@ -53886,6 +54102,14 @@
     "t": "Szachulcowy kościół w Krzyżowicach",
     "o": "Kościół w Krzyżowicach, wspominany od 1376 roku jako kaplica, ma wieżę dobudowaną w 1580 roku.",
     "src": "https://pl.wikipedia.org/wiki/Krzyżowice_(powiat_brzeski)"
+   },
+   {
+    "ic": "stamp",
+    "t": "Pół miasta, pół wsi",
+    "o": "W 1615 roku górna część Michałowa została miastem, a dolna pozostała wsią. Jarmarki odbywały się tu do 1880 roku.",
+    "kat": "historia",
+    "src": "https://samorzad.gov.pl/web/gmina-olszanka/historia",
+    "zr": "www"
    }
   ],
   "1610043": [
@@ -55652,6 +55876,14 @@
     "t": "Drukarnia z 1668 roku",
     "o": "Już w 1668 r. otwarto w młodym mieście drukarnię.",
     "src": "https://pl.wikipedia.org/wiki/Brzeg_Dolny"
+   },
+   {
+    "ic": "stamp",
+    "t": "Osiem lat bez praw miejskich",
+    "o": "Brzeg Dolny stracił prawa miejskie w 1946 roku i odzyskał je w 1954.",
+    "kat": "historia",
+    "src": "https://brzegdolny.pl/historia-i-zabytki.html",
+    "zr": "www"
    }
   ],
   "0212013": [
@@ -55929,6 +56161,14 @@
     "o": "Legenda raczej średnio prawdziwa, bo krzyż pokutny stawiał zwykle zabójca w ramach kary za popełnioną zbrodnię. Ale uznajmy, że było jak było.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9W1E",
     "auto": 2
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Ruszowice osobno",
+    "o": "Wieś Ruszowice należy do wiejskiej gminy Głogów, ale tworzy osobny kawałek o powierzchni 6 km², który nie styka się z resztą.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "0221072": [
@@ -56408,6 +56648,22 @@
      "c": "Wądroże Wielkie",
      "w": 1
     }
+   },
+   {
+    "ic": "map-pin",
+    "t": "Środek Dolnego Śląska",
+    "o": "W gminie Wądroże Wielkie wypada środek ciężkości obszaru województwa dolnośląskiego. To nasze obliczenie z urzędowych granic.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
+   },
+   {
+    "ic": "coins",
+    "t": "Złoto spod Wądroża",
+    "o": "W XIV wieku koło Wądroża Wielkiego była wielka kopalnia złota. Źródła podają, że w 1343 roku pracowało tu 15 tysięcy górników, a około 1370 roku szyby zalała woda.",
+    "kat": "historia",
+    "src": "http://www.wadrozewielkie.pl/nasza-gmina/historia/",
+    "zr": "www"
    }
   ],
   "0219032": [
@@ -56979,6 +57235,14 @@
     "t": "Węzeł kolejowy",
     "o": "W latach 1844-1846 osadę wybrano na rozgałęzienie kolei z Wrocławia w stronę Berlina i Drezna, co odmieniło jej losy.",
     "src": "https://pl.wikipedia.org/wiki/Węgliniec"
+   },
+   {
+    "ic": "ruler",
+    "t": "Najbardziej prostokątne miasto",
+    "o": "Granice miasta Węgliniec wypełniają 89 procent opisanego na nich prostokąta, najwięcej ze wszystkich miast w Polsce. Drugie są Ząbki z wynikiem 81 procent. To nasze obliczenie z urzędowych granic.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "0262011": [
@@ -57241,6 +57505,14 @@
      "c": "Siekierczyn",
      "w": 1
     }
+   },
+   {
+    "ic": "bell",
+    "t": "Dzwon z 1579 roku w Rudzicy",
+    "o": "W kościele św. Katarzyny Aleksandryjskiej w Rudzicy wisi dzwon odlany w 1579 roku, ozdobiony sceną ukrzyżowania i postaciami ewangelistów.",
+    "kat": "zabytki",
+    "src": "https://siekierczyn.pl/atrakcje/1065/strona/1/kosciol-pw-sw-katarzyny-aleksandryjskiej-w-rudzicy",
+    "zr": "www"
    }
   ],
   "0214011": [
@@ -57464,6 +57736,14 @@
      "c": "Ciepłowody",
      "w": 1
     }
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Rycerz bez głowy z Ciepłowodów",
+    "o": "W burzliwe noce obok XVII-wiecznego młyna wodnego w Ciepłowodach ma błąkać się duch rycerza bez głowy.",
+    "kat": "legenda",
+    "src": "https://cieplowody.pl/asp/o-gminie,9",
+    "zr": "www"
    }
   ],
   "0212053": [
@@ -58870,6 +59150,14 @@
     "o": "W 1833 roku powstała w Leśnej pierwsza fabryka wyrabiająca katun. W latach pięćdziesiątych XIX wieku zakład przejęli pochodzący ze Śląska bracia Wollerowie.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9EYZ",
     "auto": 2
+   },
+   {
+    "ic": "coins",
+    "t": "Złotniki Lubańskie, miasto uchodźców",
+    "o": "Złotniki Lubańskie wyrosły w XVII wieku przy kopalni złota rodu Nostitzów, a w 1672 roku elektor saski dał prawa targowe osadzie wygnanych braci czeskich. Po dawnym mieście został szeroki rynek z ruiną ratusza pośrodku.",
+    "kat": "historia",
+    "src": "https://en.wikipedia.org/wiki/Z%C5%82otniki_Luba%C5%84skie",
+    "zr": "www"
    }
   ],
   "0214073": [
@@ -61651,6 +61939,14 @@
     "o": "W 1898 wzniesiono drugi schron piechoty, tym razem o konstrukcji betonowej, który mógł pomieścić 165 żołnierzy.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP4D28",
     "auto": 2
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Gmina po dwóch stronach miasta",
+    "o": "Grudziądz rozcina wiejską gminę o tej samej nazwie na dwie części. Mniejsza, z Mokrem i Wielkim Wełczem, ma 57 km².",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "0404032": [
@@ -62343,6 +62639,14 @@
     "o": "Gmina Sosnówka do 1954 roku nazywała się gmina Romanów, a w 1795 roku trafiła pod zabór austriacki w cyrkule bialskim.",
     "src": "https://pl.wikipedia.org/wiki/Sosnówka_(gmina)",
     "kat": "historia"
+   },
+   {
+    "ic": "book-open",
+    "t": "Romanów Kraszewskich",
+    "o": "Majątek w Romanowie kupili w 1801 roku Malscy, dziadkowie pisarza Józefa Ignacego Kraszewskiego. Jego brat Kajetan urządził w pałacu obserwatorium astronomiczne.",
+    "kat": "ludzie",
+    "src": "https://www.sosnowka.pl/asp/,11",
+    "zr": "www"
    }
   ],
   "0601172": [
@@ -62541,6 +62845,14 @@
      "c": "Ruda-Huta",
      "w": 1
     }
+   },
+   {
+    "ic": "tree",
+    "t": "Dąb Bolko w Hniszowie",
+    "o": "Dąb Bolko w Hniszowie ma, według gminy, ponad tysiąc lat.",
+    "kat": "natura",
+    "src": "https://ruda-huta.pl/dla-turysty/trasy-turystyczne-gminy-ruda-huta/",
+    "zr": "www"
    }
   ],
   "0603042": [
@@ -63339,6 +63651,14 @@
     "o": "Jedynym zachowanym zabytkiem miasta jest dwór z parkiem, zbudowany przez rodzinę Morawskich po 1876 roku.",
     "src": "https://pl.wikipedia.org/wiki/Rejowiec_Fabryczny",
     "kat": "zabytki"
+   },
+   {
+    "ic": "buildings",
+    "t": "Dwa urzędy pod jednym adresem",
+    "o": "Urząd Miasta i urząd wiejskiej gminy Rejowiec Fabryczny mają ten sam adres, ulicę Lubelską 16. Takich par, w których miasto i otaczająca je gmina wiejska noszą tę samą nazwę, jest w Polsce ponad 140.",
+    "kat": "historia",
+    "src": "https://www.kartografia-ekstremalna.pl/p/kto-odwazy-sie-zlikwidowac-mae-gminy",
+    "zr": "www"
    }
   ],
   "0604022": [
@@ -64017,6 +64337,14 @@
     "o": "Cała gmina Warlubie leży w Rezerwacie Biosfery Bory Tucholskie, a na jej terenie jest pięć rezerwatów przyrody.",
     "src": "https://pl.wikipedia.org/wiki/Warlubie (gmina)",
     "kat": "natura"
+   },
+   {
+    "ic": "tree",
+    "t": "Dąb Jan Kazimierz",
+    "o": "W gminie Warlubie rośnie dąb Jan Kazimierz, który ma ponad 700 lat. Z Warlubia do Bąkowa prowadzi aleja dębowa.",
+    "kat": "natura",
+    "src": "https://warlubie.pl/cms/2249/dla-turystow",
+    "zr": "www"
    }
   ],
   "0416022": [
@@ -64586,6 +64914,14 @@
      "c": "Michów",
      "w": 1
     }
+   },
+   {
+    "ic": "stamp",
+    "t": "Topór w lilii Michowa",
+    "o": "Michów dostał prawa miejskie w 1745 roku. Jego herb łączy topór z lilią, a dewiza „plectit et aedificat” znaczy „karze i buduje”.",
+    "kat": "historia",
+    "src": "https://gminamichow.pl/historia-i-zabytki/",
+    "zr": "www"
    }
   ],
   "0608112": [
@@ -64818,6 +65154,14 @@
     "o": "W 1870 roku Rossosz stracił prawa miejskie i został wiejską gminą w granicach dawnego miasta. Gminę reaktywowano dopiero 1 stycznia 1984 roku.",
     "src": "https://pl.wikipedia.org/wiki/Gmina_Rossosz",
     "kat": "historia"
+   },
+   {
+    "ic": "cross",
+    "t": "Krzyż na półksiężycu w Rossoszu",
+    "o": "Kapliczkę z 1849 roku w Rossoszu wieńczy krzyż osadzony na półksiężycu.",
+    "kat": "zabytki",
+    "src": "https://rossosz.pl/wcag/index.php/gmina/historia/zabytki",
+    "zr": "www"
    }
   ],
   "0616011": [
@@ -65170,6 +65514,22 @@
      "c": "Milejów-Osada",
      "w": 1
     }
+   },
+   {
+    "ic": "map-pin",
+    "t": "Starościce, środek Lubelszczyzny",
+    "o": "W Starościcach w gminie Milejów wypada geodezyjny środek województwa lubelskiego. W 2028 roku, ogłoszonym Rokiem Polskiej Geodezji, geodeci chcą tam postawić słup z różą wiatrów.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/4599141623736516/",
+    "zr": "fb"
+   },
+   {
+    "ic": "stamp",
+    "t": "Milejów zostaje miastem",
+    "o": "Od 1 stycznia 2027 roku Milejów ma status miasta, nadany rozporządzeniem rządu z 29 lipca 2026 roku. Nigdy wcześniej nie miał praw miejskich.",
+    "kat": "historia",
+    "src": "https://www.dziennikustaw.gov.pl/D2026000102301.pdf",
+    "zr": "www"
    }
   ],
   "0610062": [
@@ -65334,6 +65694,14 @@
     "o": "W centrum miasta leży 25-hektarowy park Zdrojowy ze stawem, pałacem Małachowskich, Starymi Łazienkami, Werandkami i Domkiem Gotyckim.",
     "src": "https://pl.wikipedia.org/wiki/Nałęczów",
     "kat": "zabytki"
+   },
+   {
+    "ic": "train",
+    "t": "Stacja Nałęczów poza Nałęczowem",
+    "o": "Stacja Nałęczów nie leży w uzdrowisku, tylko kilka kilometrów dalej, w Drzewcach-Kolonii.",
+    "kat": "transport",
+    "src": "https://www.facebook.com/groups/mapawka/posts/2887118918272137/",
+    "zr": "fb"
    }
   ],
   "0607052": [
@@ -65343,6 +65711,14 @@
     "o": "Pierwsze wzmianki o parafii w Stróży pochodzą z 1325 roku. Kościół miał zapewne charakter obronny, a osada pełniła funkcje strażnicze, co zawiera jej nazwa.",
     "src": "https://pl.wikipedia.org/wiki/Stróża_(województwo_lubelskie)",
     "kat": "historia"
+   },
+   {
+    "ic": "shield",
+    "t": "Bitwy pod Kraśnikiem",
+    "o": "W latach 1914 i 1915 na ziemiach gminy starły się w dwóch bitwach kraśnickich armie austro-węgierska i rosyjska. Wcześniej, 17 lipca 1863 roku, pod Stróżą walczyli powstańcy styczniowi.",
+    "kat": "historia",
+    "src": "https://gminakrasnik.pl/urzad-gminy/historia-gminy/",
+    "zr": "www"
    }
   ],
   "0609062": [
@@ -65587,6 +65963,14 @@
     "o": "Filipa Nerii w Kąkolewnicy Wschodniej, ze świątynią zbudowaną w 1870 roku, kaplica z 1906 roku, bramą- dzwonnicą z II poł.",
     "src": "https://kakolewnica.pl/cms/9110/historia_gminy",
     "auto": 1
+   },
+   {
+    "ic": "map-pin",
+    "t": "Turów, środek II Rzeczypospolitej",
+    "o": "Na podmokłych łąkach wsi Turów wypada geodezyjny środek Polski w granicach z lat 1922-1938. Po przyłączeniu Zaolzia punkt przesunął się o 900 m na południe, ale został w tej samej wsi.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/groups/mapawka/posts/4594913404159338/",
+    "zr": "fb"
    }
   ],
   "0616062": [
@@ -65620,6 +66004,14 @@
     "o": "Pożar w 1955 roku praktycznie doszczętnie zniszczył Ułęż. Ocalał m.in. budynek parnika przy posesji numer 132.",
     "src": "https://pl.wikipedia.org/wiki/Ułęż",
     "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Drążgów był miastem",
+    "o": "Drążgów miał prawa miejskie od 1544 do 1820 roku. W środku wsi do dziś widać ślad dawnego rynku.",
+    "kat": "historia",
+    "src": "https://gminaulez.eu/?page_id=812",
+    "zr": "www"
    }
   ],
   "0617052": [
@@ -65815,6 +66207,14 @@
      "c": "Trzebieszów",
      "w": 1
     }
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Złota noga Kraski",
+    "o": "Według legendy giermek Kraska stracił nogę, ratując króla w bitwie z Jaćwingami. Dostał za to ziemię i nogę odlaną ze złota, a od jego imienia wzięły nazwę Krasusy.",
+    "kat": "legenda",
+    "src": "https://www.trzebieszow.gmina.pl/solectwa-2/wolka-konopna/",
+    "zr": "www"
    }
   ],
   "0613043": [
@@ -66093,6 +66493,14 @@
      "c": "Zakrzówek",
      "w": 1
     }
+   },
+   {
+    "ic": "synagogue",
+    "t": "Modlitewnia od właściciela cukrowni",
+    "o": "W 1902 roku na posiadłości Sachsa, właściciela cukrowni w Zakrzówku, powstał dom modlitwy dla Żydów. Cztery lata później stanęła we wsi także cerkiew.",
+    "kat": "historia",
+    "src": "https://zakrzowek.pl/historia-i-zabytki",
+    "zr": "www"
    }
   ],
   "0620142": [
@@ -66484,6 +66892,14 @@
      "c": "Puchaczów",
      "w": 1
     }
+   },
+   {
+    "ic": "book-open",
+    "t": "Dwór Lacherta w Ciechankach",
+    "o": "Dwór w Ciechankach przebudował w modernistycznym stylu architekt Lachert, który sam w nim zamieszkał. Po wojnie mieścił się tu dom pracy twórczej literatów.",
+    "kat": "kultura",
+    "src": "https://www.puchaczow.pl/asp/o-gminie,529",
+    "zr": "www"
    }
   ],
   "0611082": [
@@ -66529,6 +66945,14 @@
      "c": "Łaziska",
      "w": 1
     }
+   },
+   {
+    "ic": "waves",
+    "t": "Kępa Solecka w innym województwie",
+    "o": "Od 1975 do 1998 roku Kępa Solecka i Kępa Gostecka, choć leżą na prawym brzegu Wisły, należały do województwa radomskiego zza rzeki. Granicę poprowadzono starą, zarastającą odnogą Wisły, około 5 km od głównego nurtu.",
+    "kat": "historia",
+    "src": "https://czasopisma.uni.lodz.pl/studiageogr/article/view/18520",
+    "zr": "www"
    }
   ],
   "0603102": [
@@ -66586,6 +67010,14 @@
      "c": "Izbica",
      "w": 1
     }
+   },
+   {
+    "ic": "synagogue",
+    "t": "Miasto założone dla Żydów",
+    "o": "W 1750 roku król August III pozwolił Antoniemu Granowskiemu założyć w Izbicy miasto dla Żydów. Cztery lata później dostało ono prawo do jarmarków.",
+    "kat": "historia",
+    "src": "https://www.gminaizbica.pl/historia-gminy/",
+    "zr": "www"
    }
   ],
   "0611011": [
@@ -67440,6 +67872,14 @@
     "o": "Na terenie gminy leży kilka rezerwatów, między innymi Jezioro Orchowe i Trzy Jeziora, chroniące fragment Polesia.",
     "src": "https://pl.wikipedia.org/wiki/Włodawa_(gmina_wiejska)",
     "kat": "natura"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Gmina w dwóch kawałkach",
+    "o": "Wiejska gmina Włodawa składa się z rozdzielonych części. Na północ od miasta leży oderwany kawałek o powierzchni 105 km² z Różanką, Stawkami i Korolówką, jeden z największych takich w kraju.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "0620122": [
@@ -67549,6 +67989,14 @@
      "c": "Głusk",
      "w": 1
     }
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Nowiny osobno",
+    "o": "Wieś Nowiny należy do gminy Głusk, ale leży w osobnym kawałku o powierzchni 1,4 km², zaledwie 100 m od reszty gminy.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "0609072": [
@@ -68318,6 +68766,14 @@
     "o": "W Papowie Biskupim stoją ruiny zamku krzyżackiego z 1288 roku oraz kościół parafialny z ok. 1300 roku.",
     "src": "https://pl.wikipedia.org/wiki/Papowo_Biskupie_(gmina)",
     "kat": "zabytki"
+   },
+   {
+    "ic": "flame",
+    "t": "Zamek spalony na rozkaz króla",
+    "o": "Podczas wojny trzynastoletniej król Kazimierz Jagiellończyk kazał Toruniowi zniszczyć zamek w Papowie Biskupim. Spłonął on prawdopodobnie w 1458 roku.",
+    "kat": "historia",
+    "src": "https://www.papowobiskupie.pl/asp/,12",
+    "zr": "www"
    }
   ],
   "0402102": [
@@ -68578,6 +69034,14 @@
     "o": "W Górsku stoi dawny kościół ewangelicki z lat 1661-1687, dziś rzymskokatolicki.",
     "src": "https://pl.wikipedia.org/wiki/Zławieś_Wielka_(gmina)",
     "kat": "zabytki"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Środek kujawsko-pomorskiego",
+    "o": "W gminie Zławieś Wielka, między Toruniem a Bydgoszczą, wypada środek ciężkości obszaru województwa kujawsko-pomorskiego. To nasze obliczenie z urzędowych granic.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "0410013": [
@@ -68839,6 +69303,14 @@
     "o": "W gminie Choceń zachowało się wiele zespołów dworskich i folwarcznych, m.in. w Jarantowicach (dwór z lat 1914-1915), Kuźnicach i Olganowie.",
     "src": "https://pl.wikipedia.org/wiki/Choceń_(gmina)",
     "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto od 1 stycznia 2027 roku",
+    "o": "Choceń dostanie status miasta 1 stycznia 2027 roku, na mocy rozporządzenia rządu z 29 lipca 2026 roku. Będzie miastem po raz pierwszy w dziejach.",
+    "kat": "historia",
+    "src": "https://www.dziennikustaw.gov.pl/D2026000102301.pdf",
+    "zr": "www"
    }
   ],
   "0408032": [
@@ -69343,6 +69815,14 @@
     "o": "W 1870 roku do gminy Piotrków przyłączono pozbawiony praw miejskich Radziejów, który w 1919 roku odzyskał prawa miejskie i został z gminy wyłączony.",
     "src": "https://pl.wikipedia.org/wiki/Radziejów_(gmina_wiejska)",
     "kat": "historia"
+   },
+   {
+    "ic": "shield",
+    "t": "Kopiec w Płowcach",
+    "o": "W 1931 roku, na sześćsetlecie bitwy z Krzyżakami, w Płowcach usypano 20-metrowy kopiec. Rozebrano go w czasie II wojny światowej, a pomnik stanął tu w 1961 roku.",
+    "kat": "historia",
+    "src": "https://www.ugradziejow.pl/kat/26/historia-gminy",
+    "zr": "www"
    }
   ],
   "1020052": [
@@ -69521,6 +70001,14 @@
      "c": "Białopole",
      "w": 1
     }
+   },
+   {
+    "ic": "church",
+    "t": "Kaplica, która stała się cerkwią",
+    "o": "Kaplicę w Kurmanowie zbudował w 1790 roku Michał Wydżga. W 1831 roku zamieniono ją na cerkiew greckokatolicką.",
+    "kat": "zabytki",
+    "src": "https://bialopole.eu/zabytki/",
+    "zr": "www"
    }
   ],
   "0603132": [
@@ -69984,6 +70472,14 @@
     "o": "Oficjalną siedzibą gminy są Dzierzkowice, ale taka miejscowość nie istnieje, a urząd mieści się w Terpentynie.",
     "src": "https://pl.wikipedia.org/wiki/Dzierzkowice_(gmina)",
     "kat": "legenda"
+   },
+   {
+    "ic": "crown",
+    "t": "Dwaj królowie w Dzierzkowicach",
+    "o": "W Dzierzkowicach zatrzymywali się dwaj królowie: 8 czerwca 1502 roku Aleksander Jagiellończyk, a 26 maja 1507 roku jego brat Zygmunt Stary.",
+    "kat": "historia",
+    "src": "https://www.dzierzkowice.pl/article/historia?l=2",
+    "zr": "www"
    }
   ],
   "0607072": [
@@ -70048,6 +70544,14 @@
     "o": "W gminie Żmudź znajduje się największy zbiornik retencyjny Dębowy Las o powierzchni 27 ha, z polem namiotowym i plażą.",
     "src": "https://pl.wikipedia.org/wiki/Gmina_Żmudź",
     "kat": "natura"
+   },
+   {
+    "ic": "plant",
+    "t": "Len złocisty pod Żmudzią",
+    "o": "W gminie Żmudź jest najbogatsze w Polsce stanowisko lnu złocistego, rzadkiej rośliny o żółtych kwiatach.",
+    "kat": "natura",
+    "src": "https://www.zmudz.gmina.pl/index.php/features/five-menu-styles/przyroda",
+    "zr": "www"
    }
   ],
   "0609092": [
@@ -70152,6 +70656,22 @@
      "c": "Łomazy",
      "w": 1
     }
+   },
+   {
+    "ic": "bell",
+    "t": "Dzwon, który ważył 25 pudów",
+    "o": "Dzwon z Łomaz, ważący 25 pudów, czyli około 410 kg, wywieziono w 1915 roku w głąb Rosji. Wrócił w 1923 roku, a odnalazł się podobno w Kobryniu.",
+    "kat": "historia",
+    "src": "http://lomazy.pl/historia/",
+    "zr": "www"
+   },
+   {
+    "ic": "clock-counter-clockwise",
+    "t": "Mizar z grobem z 1772 roku",
+    "o": "Na tatarskim cmentarzu w gminie Łomazy zachowało się ponad 300 kamieni nagrobnych. Najstarszy pochodzi z 1772 roku.",
+    "kat": "zabytki",
+    "src": "http://lomazy.pl/solectwa/",
+    "zr": "www"
    }
   ],
   "0606112": [
@@ -70298,6 +70818,14 @@
     "o": "W gminie leży rezerwat Roskosz, chroniący torfowiska węglanowe i ostoję rzadkich ptaków.",
     "src": "https://pl.wikipedia.org/wiki/Kamień_(gmina_w_województwie_lubelskim)",
     "kat": "natura"
+   },
+   {
+    "ic": "house",
+    "t": "Rudolfin na cześć syna",
+    "o": "Wieś Rudolfin założył w 1874 roku Wilhelm Kamenz i nazwał ją na cześć swojego syna Rudolfa.",
+    "kat": "historia",
+    "src": "https://kamien.gmina.pl/o-gminie/dzieje-miejscowosci/",
+    "zr": "www"
    }
   ],
   "0603082": [
@@ -70369,6 +70897,14 @@
      "c": "Pałac Potockich w Radzyniu Podlaskim",
      "w": 1
     }
+   },
+   {
+    "ic": "house",
+    "t": "Białka, letni dom księżnej Sapieżyny",
+    "o": "Od 1799 do 1831 roku Białka była letnią rezydencją księżnej Anny Sapieżyny.",
+    "kat": "ludzie",
+    "src": "https://radzynpodlaski.pl/miejscowosci-w-gminie/bialka/",
+    "zr": "www"
    }
   ],
   "0619072": [
@@ -70431,6 +70967,14 @@
      "c": "Bitwa pod Żyrzynem",
      "w": 1
     }
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Skrzynia w jeziorze Piskory",
+    "o": "Legenda głosi, że część rubli z rosyjskiego konwoju, rozbitego przez powstańców pod Żyrzynem w 1863 roku, leży w skrzyni na dnie jeziora Piskory.",
+    "kat": "legenda",
+    "src": "https://zyrzyn.pl/zyrzyn/gmina-zyrzyn/historia-gminy-zyrzyn/",
+    "zr": "www"
    }
   ],
   "0418113": [
@@ -70545,6 +71089,14 @@
     "o": "W gminie stoją kościoły z przełomu XIII i XIV wieku, m.in. w Gostkowie, Papowie Toruńskim i Świerczynkach.",
     "src": "https://pl.wikipedia.org/wiki/Łysomice (gmina)",
     "kat": "zabytki"
+   },
+   {
+    "ic": "church",
+    "t": "Pieta ze Świerczynek",
+    "o": "W kościele w Świerczynkach zachowała się pieta z około 1370-1380 roku. Wisi tam też dzwon z 1774 roku.",
+    "kat": "zabytki",
+    "src": "https://www.lysomice.pl/197,zabytki",
+    "zr": "www"
    }
   ],
   "0404072": [
@@ -70595,6 +71147,22 @@
     "o": "Gmina Lubanie powstała w 1867 roku, a potem była reaktywowana w 1973 i ponownie w 1982 roku.",
     "src": "https://pl.wikipedia.org/wiki/Lubanie (gmina)",
     "kat": "historia"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Kawałek gminy przy Włocławku",
+    "o": "Gmina Lubanie ma oderwaną część o powierzchni 7 km² między Włocławkiem a gminą Brześć Kujawski.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
+   },
+   {
+    "ic": "scroll",
+    "t": "Lubanie w testamencie z 1259 roku",
+    "o": "Najstarszy zapis o Lubaniu pochodzi z 1259 roku, z testamentu możnowładcy Boguszy.",
+    "kat": "historia",
+    "src": "https://lubanie.com/historia-i-zabytki/",
+    "zr": "www"
    }
   ],
   "0416052": [
@@ -70857,6 +71425,14 @@
     "o": "W gminie są rezerwaty Ostrów Panieński i Łęgi na Ostrowiu Panieńskim chroniące las łęgowy.",
     "src": "https://pl.wikipedia.org/wiki/Chełmno (gmina wiejska)",
     "kat": "natura"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Gmina w trzech kawałkach",
+    "o": "Wiejska gmina Chełmno składa się z trzech osobnych części, które nie stykają się ze sobą. Jedną z nich tworzy sama wieś Osnowo.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "0407042": [
@@ -70866,6 +71442,14 @@
     "o": "W gminie stoi wiele zespołów dworskich i pałacowych z parkami, m.in. w Cieślinie, Czystem, Kłopocie i Łojewie.",
     "src": "https://pl.wikipedia.org/wiki/Inowrocław (gmina wiejska)",
     "kat": "zabytki"
+   },
+   {
+    "ic": "shield",
+    "t": "Tupadły od poległych",
+    "o": "Nazwę wsi Tupadły tłumaczy się pamięcią o żołnierzach króla Jana Kazimierza, którzy polegli tu w czasie rokoszu Lubomirskiego.",
+    "kat": "legenda",
+    "src": "https://gminainowroclaw.pl/strona/historia",
+    "zr": "www"
    }
   ],
   "0410023": [
@@ -71323,6 +71907,14 @@
     "o": "Ciekawą budowlą znajdującą się w Radoszynie jest klasycystyczny po-ewangelicki kościół. Zbudowany został w 1802 roku, ceglany, salowy, zamknięty od wschodu trójbocznie.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP666E",
     "auto": 2
+   },
+   {
+    "ic": "map-pin",
+    "t": "Środek województwa lubuskiego",
+    "o": "W gminie Skąpe wypada środek ciężkości obszaru województwa lubuskiego. To nasze obliczenie z urzędowych granic.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "0808022": [
@@ -74220,6 +74812,14 @@
     "o": "Lewa oficyna dworu w Żelazowej Woli, gdzie urodził się Chopin, według najnowszych badań nie miała nawet drewnianych podłóg, tylko klepisko.",
     "src": "https://pl.wikipedia.org/wiki/Żelazowa_Wola",
     "kat": "historia"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Gmina rozcięta przez miasto",
+    "o": "Wiejska gmina Sochaczew ma dwie rozdzielone części. Mniejsza, z Gawłowem i Karwowem, liczy 31 km².",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "1428082": [
@@ -74811,6 +75411,14 @@
     "o": "Nazwa pochodzi prawdopodobnie od imienia miejscowego karczmarza Celestyna albo córki właściciela majątku Radzin, Celestyny Polakiewiczówny.",
     "src": "https://pl.wikipedia.org/wiki/Celestynów_(gmina)",
     "kat": "legend"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Zabieżki, wyspa Warszawy",
+    "o": "Od 1975 do 1998 roku wieś Zabieżki należała do województwa warszawskiego, choć ze wszystkich stron otaczało ją województwo siedleckie.",
+    "kat": "historia",
+    "src": "https://pl.wikipedia.org/wiki/Zabie%C5%BCki",
+    "zr": "www"
    }
   ],
   "1437022": [
@@ -76673,6 +77281,14 @@
     "o": "W latach 1429 i 1459 wzmiankowany jest w źródłach zamek należący do książąt głogowskich.",
     "src": "https://bip.bobrowice.pl/system/pobierz.php?plik=PROGRAM_OPIEKI_NAD_ZABYTKAMI_2024-2027.pdf&id=ccda47ece182f6f650645693593a65e2&stats=true",
     "auto": 1
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto przez 136 lat",
+    "o": "Bobrowice miały prawa miejskie od 1809 do 1945 roku. Dziś są wsią, choć pierwszy raz wspomniano o nich już w 1329 roku.",
+    "kat": "historia",
+    "src": "https://bobrowice.pl/turystyka/poznaj-bobrowice/",
+    "zr": "www"
    }
   ],
   "0803032": [
@@ -77491,6 +78107,22 @@
      "c": "Deszczno",
      "w": 1
     }
+   },
+   {
+    "ic": "scroll",
+    "t": "Desna z 1316 roku",
+    "o": "Najstarsza wzmianka o Deszcznie to dokument margrabiego Jana z 26 czerwca 1316 roku, w którym wieś nazywa się Desna.",
+    "kat": "historia",
+    "src": "https://deszczno.pl/strona/menu/48_historia_gminy",
+    "zr": "www"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Kręgle z duchami",
+    "o": "Legenda z Deszczna opowiada o chłopcu dzwonniku, który do północy grał z duchami w kręgle z ludzkich czaszek. Po jedną zabraną kość przyszła do niego sama Śmierć.",
+    "kat": "legenda",
+    "src": "https://deszczno.pl/strona/menu/30_szlaki_turystyczne",
+    "zr": "www"
    }
   ],
   "0804052": [
@@ -78352,6 +78984,14 @@
     "o": "W latach 1946–1951 na terenie gminy działał oddział podziemia niepodległościowego Jana Kmiołka ps. Wir.",
     "src": "https://pl.wikipedia.org/wiki/Obryte_(gmina)",
     "kat": "historia"
+   },
+   {
+    "ic": "users",
+    "t": "Kurpie w Puszczy Białej",
+    "o": "Między 1730 a 1790 rokiem biskupi płoccy osadzali w Puszczy Białej Kurpiów z Puszczy Zielonej. Wieś Tocznabiel powstała w 1771 roku.",
+    "kat": "historia",
+    "src": "https://www.obryte.pl/gmina/historia-puszczy-bialej",
+    "zr": "www"
    }
   ],
   "1424052": [
@@ -82751,6 +83391,14 @@
      "c": "Krześlin",
      "w": 1
     }
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Suche żebra",
+    "o": "Legenda mówi, że po wielkiej bitwie poległych i konie pochowano w płytkich dołach. Po latach z ziemi zaczęły wystawać żebra i stąd nazwa Suchożebry.",
+    "kat": "legenda",
+    "src": "https://suchozebry.pl/gmina/historia/",
+    "zr": "www"
    }
   ],
   "1411092": [
@@ -82992,6 +83640,14 @@
      "c": "Rybno",
      "w": 1
     }
+   },
+   {
+    "ic": "shield",
+    "t": "1586 żołnierzy znad Bzury",
+    "o": "Na cmentarzu w Rybnie spoczywa 1586 żołnierzy armii „Poznań” i „Pomorze”, poległych nad Bzurą między 16 a 20 września 1939 roku.",
+    "kat": "historia",
+    "src": "https://gminarybno.com/o-gminie/historia",
+    "zr": "www"
    }
   ],
   "1416043": [
@@ -85092,6 +85748,14 @@
      "c": "Sobienie-Jeziory",
      "w": 1
     }
+   },
+   {
+    "ic": "synagogue",
+    "t": "Macewy z podłogi",
+    "o": "W Sobieniach-Jeziorach odzyskano żydowskie nagrobki z lat 1868-1940, które leżały napisami do ziemi jako posadzka. Dzięki temu prawie na połowie z nich przetrwały kolory.",
+    "kat": "zabytki",
+    "src": "http://www.sobieniejeziory.pl/asp/zabytki,45",
+    "zr": "www"
    }
   ],
   "1417052": [
@@ -85154,6 +85818,14 @@
      "c": "Radzanów",
      "w": 1
     }
+   },
+   {
+    "ic": "synagogue",
+    "t": "Synagoga budowana 29 lat",
+    "o": "Synagogę w Radzanowie wznoszono od 1875 do 1904 roku.",
+    "kat": "zabytki",
+    "src": "https://www.radzanow.com/asp/pl_start.asp?typ=14&sub=112&menu=126&strona=1",
+    "zr": "www"
    }
   ],
   "1401022": [
@@ -85209,6 +85881,14 @@
      "c": "Grabów nad Wisłą",
      "w": 1
     }
+   },
+   {
+    "ic": "book-open",
+    "t": "Dzierżawca Jan Kochanowski",
+    "o": "W 1577 roku dzierżawcą Przyłęka był poeta Jan Kochanowski.",
+    "kat": "ludzie",
+    "src": "https://przylek.pl/art-95-historia.html",
+    "zr": "www"
    }
   ],
   "1402022": [
@@ -85273,6 +85953,14 @@
      "c": "Stara Błotnica",
      "w": 1
     }
+   },
+   {
+    "ic": "scroll",
+    "t": "Błotnica sprzedana w 1237 roku",
+    "o": "W 1237 roku Bogusza z Błotnicy sprzedał wieś bożogrobcom z Miechowa. W XIV wieku tutejsza parafia liczyła 400 osób i była największa w okolicy.",
+    "kat": "historia",
+    "src": "https://starablotnica.pl/o-gminie/historia/",
+    "zr": "www"
    }
   ],
   "1407012": [
@@ -85292,6 +85980,14 @@
      "c": "Garbatka-Letnisko",
      "w": 1
     }
+   },
+   {
+    "ic": "cross",
+    "t": "Figura choleryczna w Bąkowcu",
+    "o": "Na cmentarzu cholerycznym w Bąkowcu stoi kapliczka z 1874 roku z czaszką i skrzyżowanymi piszczelami. Postawili ją mieszkańcy dwóch wsi w podzięce za koniec cholery z 1873 roku.",
+    "kat": "zabytki",
+    "src": "https://www.garbatkaletnisko.pl/zabytki/",
+    "zr": "www"
    }
   ],
   "1426012": [
@@ -85508,6 +86204,14 @@
      "c": "Godzisz",
      "w": 1
     }
+   },
+   {
+    "ic": "paw-print",
+    "t": "Sobolew od soboli",
+    "o": "Nazwę Sobolew wywodzi się od soboli, na które dawniej tu polowano. Miejscowa legenda wiąże wieś z Andrzejem Ciołkiem.",
+    "kat": "legenda",
+    "src": "https://www.sobolew.pl/informacje-o-gminie/",
+    "zr": "www"
    }
   ],
   "1403122": [
@@ -85886,6 +86590,14 @@
     "o": "Mieszkańcy wsi czerpali dochody głównie z pracy w lesie. Nad Osławą działał młyn wodny, a na wzgórku w widłach potoków stała cerkiew z 1841 r. Po wysiedleniach w czas akcji Wisła wieś przestała istnieć.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8C8J",
     "auto": 2
+   },
+   {
+    "ic": "church",
+    "t": "Komańcza: msze bez przerwy",
+    "o": "Według geografa Marka Barwińskiego Komańcza była jedyną wsią Beskidu Niskiego, w której po II wojnie światowej bez przerwy odprawiano msze greckokatolickie.",
+    "kat": "kultura",
+    "src": "https://czasopisma.uni.lodz.pl/studiageogr/article/view/5107",
+    "zr": "www"
    }
   ],
   "1805092": [
@@ -85919,6 +86631,14 @@
     "o": "Piotr Sułowski, dziedzic Skołyszyna w XVI wieku i poseł na sejm, uczestniczył w uchwaleniu Unii Lubelskiej 1 lipca 1569 r.",
     "src": "https://pl.wikipedia.org/wiki/Skołyszyn",
     "kat": "ludzie"
+   },
+   {
+    "ic": "tree",
+    "t": "Siepietnica, wieś bartników",
+    "o": "Nazwa Siepietnicy pochodzi od świepietników, czyli bartników wybierających miód z naturalnych dziupli leśnych pszczół. Najstarsze zapisy nazwy zna dokument z 1275 roku, który powtarza tekst z około 1125 roku.",
+    "kat": "historia",
+    "src": "https://czasopisma.uni.lodz.pl/fgsoe/article/view/1206",
+    "zr": "www"
    }
   ],
   "1812012": [
@@ -86042,6 +86762,14 @@
     "o": "Gmina Cisna jest najmniej ludną gminą wiejską w województwie podkarpackim i graniczy ze Słowacją. Przed wojną Cisna była znanym letniskiem.",
     "src": "https://pl.wikipedia.org/wiki/Cisna_(gmina)",
     "kat": "natura"
+   },
+   {
+    "ic": "tree",
+    "t": "Najbardziej leśna gmina",
+    "o": "Według Krajowej Mapy Drzew lasy zajmują 88,3 procent gminy Cisna, najwięcej w Polsce.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/3093042391013121/",
+    "zr": "fb"
    }
   ],
   "1801052": [
@@ -86483,6 +87211,14 @@
     "o": "W 1889 r. w pełkińskim pałacu na stałe zamieszkał książę Witold Czartoryski, a w 1895 r. dobudowano do niego południowe, tzw. parkowe skrzydło.",
     "src": "https://pl.wikipedia.org/wiki/Pełkinie",
     "kat": "ludzie"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Gmina rozdzielona miastem",
+    "o": "Wiejska gmina Jarosław składa się z dwóch rozdzielonych części. Mniejsza ma 44 km² i leży prawie 5 km od większej.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "1813092": [
@@ -86577,6 +87313,14 @@
     "o": "W 1939 r. powstał wielosekcyjny klub sportowy PZL Mielec, późniejsza Stal Mielec. Piłka nożna i siatkówka były jego pierwszymi sekcjami.",
     "src": "https://pl.wikipedia.org/wiki/Mielec",
     "kat": "sport"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Łuże, kawałek Mielca za miastem",
+    "o": "Osiedle Łuże należy do Mielca, choć leży około 3,5 km od reszty miasta. Ta oderwana część ma nieco ponad 1 km².",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/2659316504385714/",
+    "zr": "fb"
    }
   ],
   "1810062": [
@@ -86596,6 +87340,14 @@
      "c": "Rakszawa",
      "w": 1
     }
+   },
+   {
+    "ic": "house",
+    "t": "Julin, szwajcarski pałac Potockich",
+    "o": "Drewniany pałac myśliwski w Julinie zbudował Alfred Potocki, właściciel Łańcuta. Zespół w stylu tyrolsko-szwajcarskim ukończono w 1880 roku i jest to jedyny taki na Podkarpaciu.",
+    "kat": "zabytki",
+    "src": "https://rakszawa.pl/sprawy-urzedowe-i-druki/dzialalnosc-gospodarcza-/dla-inwestorow-/o-gminie",
+    "zr": "www"
    }
   ],
   "1811042": [
@@ -86875,6 +87627,14 @@
     "o": "W Zabratówce urodził się Emil Wąsacz, minister skarbu państwa w rządzie Jerzego Buzka.",
     "src": "https://pl.wikipedia.org/wiki/Zabratówka",
     "kat": "ludzie"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Środek Podkarpacia",
+    "o": "W gminie Chmielnik, a nie w sąsiednim Rzeszowie, wypada środek ciężkości obszaru województwa podkarpackiego. To nasze obliczenie z urzędowych granic.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "1819052": [
@@ -87933,6 +88693,22 @@
      "c": "Płoniawy-Bramura",
      "w": 1
     }
+   },
+   {
+    "ic": "student",
+    "t": "Maria Skłodowska w Szczukach",
+    "o": "Od 1886 roku Maria Skłodowska pracowała jako guwernantka w dworze w Szczukach. W 1967 roku odsłonięto tu tablicę na jej cześć.",
+    "kat": "ludzie",
+    "src": "https://ploniawy-bramura.pl/nazwy-miejscowosci.html",
+    "zr": "www"
+   },
+   {
+    "ic": "cooking-pot",
+    "t": "Wieś książęcych kucharzy",
+    "o": "Chodkowo-Kuchny zawdzięcza drugi człon nazwy kucharzom z dworu książęcego, którzy dawniej tu mieszkali.",
+    "kat": "historia",
+    "src": "https://ploniawy-bramura.pl/nazwy-miejscowosci.html",
+    "zr": "www"
    }
   ],
   "1405032": [
@@ -88025,6 +88801,14 @@
      "c": "Żabia Wola",
      "w": 1
     }
+   },
+   {
+    "ic": "palette",
+    "t": "Grób Chełmońskiego w Żelechowie",
+    "o": "Na cmentarzu w Żelechowie w gminie Żabia Wola leży malarz Józef Chełmoński, autor „Babiego lata” i „Bocianów”.",
+    "kat": "ludzie",
+    "src": "https://www.zabiawola.pl/963,historia",
+    "zr": "www"
    }
   ],
   "1412043": [
@@ -88548,6 +89332,14 @@
      "c": "Bitwa w Lasach Królewskich",
      "w": 1
     }
+   },
+   {
+    "ic": "scroll",
+    "t": "Krzynowłoga od księcia Bolesława",
+    "o": "W 1439 roku książę Bolesław IV nadał ziemię w Krzynowłodze Janowi Łosiowi. Wtedy powstała tu parafia.",
+    "kat": "historia",
+    "src": "https://krzynowlogamala.pl/erb,29",
+    "zr": "www"
    }
   ],
   "1425011": [
@@ -89486,6 +90278,22 @@
      "c": "Jasieniec",
      "w": 1
     }
+   },
+   {
+    "ic": "factory",
+    "t": "Cukrownia Czersk z 1867 roku",
+    "o": "W 1867 roku w Jasieńcu ruszyła cukrownia Czersk.",
+    "kat": "gospodarka",
+    "src": "https://jasieniec.pl/cms/4038/o_gminie",
+    "zr": "www"
+   },
+   {
+    "ic": "shield",
+    "t": "Bitwa pod Gołębiowem",
+    "o": "18 maja 1863 roku pod Gołębiowem walczył z Rosjanami oddział powstańczy majora Władysława Grabowskiego.",
+    "kat": "historia",
+    "src": "https://jasieniec.pl/cms/4038/o_gminie",
+    "zr": "www"
    }
   ],
   "1406073": [
@@ -90612,6 +91420,14 @@
      "c": "Repki",
      "w": 1
     }
+   },
+   {
+    "ic": "map-pin",
+    "t": "Skrzeszew E bez reszty alfabetu",
+    "o": "W gminie Repki leży wieś Skrzeszew E. Skrzeszewa A, B, C ani D na mapie nie ma.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/2773363419647688/",
+    "zr": "fb"
    }
   ],
   "1429042": [
@@ -90682,6 +91498,14 @@
     "o": "Nazwa wsi Laski wywodzi się od leszczyny, która inaczej nazywana jest laską. Wieś powstała na wyciętym lesie przy dworze Daszewskich w XVIII wieku.",
     "src": "https://pl.wikipedia.org/wiki/Laski_(powiat_warszawski_zachodni)",
     "kat": "historia"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Izabelin B i C",
+    "o": "W gminie są wsie Izabelin B i Izabelin C, ale nie ma wsi Izabelin A.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/2773363419647688/",
+    "zr": "fb"
    }
   ],
   "1432063": [
@@ -91051,6 +91875,14 @@
      "c": "Policzna",
      "w": 1
     }
+   },
+   {
+    "ic": "book-open",
+    "t": "Ostatnia droga Kochanowskiego",
+    "o": "W 1610 roku szczątki rodziny Kochanowskich, w tym poety Jana, przeniesiono z Policzny do Zwolenia.",
+    "kat": "historia",
+    "src": "https://policzna.ugm.pl/o-gminie-policzna/historia/",
+    "zr": "www"
    }
   ],
   "1434052": [
@@ -91274,6 +92106,14 @@
      "c": "Brańszczyk",
      "w": 1
     }
+   },
+   {
+    "ic": "waves",
+    "t": "Szlak z Morza Czarnego na Bałtyk",
+    "o": "Bugiem koło Brańszczyka prowadził dawny szlak handlowy znad Morza Czarnego nad Bałtyk. W Tuchlinie archeolodzy znaleźli cmentarzysko.",
+    "kat": "transport",
+    "src": "https://samorzad.gov.pl/web/gmina-branszczyk/historia",
+    "zr": "www"
    }
   ],
   "1435032": [
@@ -91704,6 +92544,14 @@
      "c": "Bielsk",
      "w": 1
     }
+   },
+   {
+    "ic": "hospital",
+    "t": "Szpital z przywilejem króla",
+    "o": "Król Aleksander wydał w 1501 roku przywilej na szpital w Bielsku, a w 1524 roku Zygmunt Stary nadał mu włókę ziemi.",
+    "kat": "historia",
+    "src": "https://bielsk.pl/cms/4969",
+    "zr": "www"
    }
   ],
   "1419053": [
@@ -93391,6 +94239,14 @@
     "o": "Kościół jakich jest niewiele, bo mały i drewniany, a co najważniejsze zabytkowy bo zbudowany w 1776 r. z fundacji Anieli Załuskiej.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8KFE",
     "auto": 2
+   },
+   {
+    "ic": "stamp",
+    "t": "Seroczyn, dawne miasto",
+    "o": "Seroczyn w gminie Wodynie dostał prawa miejskie w 1548 roku. Dziś jest wsią.",
+    "kat": "historia",
+    "src": "https://www.wodynie.eu/strefa-turysty/historia-gminy/",
+    "zr": "www"
    }
   ],
   "1420122": [
@@ -93945,6 +94801,14 @@
     "o": "W latach 1952-1955 wzniesiono tu cementownię Przyjaźń na bazie lokalnych kopalni wapienia i radzieckiej technologii.",
     "src": "https://pl.wikipedia.org/wiki/Wierzbica_(powiat_radomski)",
     "kat": "gospodarka"
+   },
+   {
+    "ic": "ruler",
+    "t": "Trójkątny rynek w Wierzbicy",
+    "o": "Wierzbica straciła prawa miejskie w 1870 roku, ale zachowała niezwykły układ dawnego miasta z rynkiem w kształcie trójkąta.",
+    "kat": "historia",
+    "src": "https://samorzad.gov.pl/web/maz-wierzbica/historia-gminy-wierzbica",
+    "zr": "www"
    }
   ],
   "1413032": [
@@ -93973,6 +94837,14 @@
      "c": "Strzegowo",
      "w": 1
     }
+   },
+   {
+    "ic": "tree",
+    "t": "Dęby Kazimierza Wielkiego",
+    "o": "Dwa okazałe dęby przy kościele w Strzegowie zasadził według legendy sam król Kazimierz Wielki.",
+    "kat": "legenda",
+    "src": "https://strzegowo.pl/atrakcje/691",
+    "zr": "www"
    }
   ],
   "1413092": [
@@ -93992,6 +94864,14 @@
      "c": "Wieczfnia Kościelna",
      "w": 1
     }
+   },
+   {
+    "ic": "scroll",
+    "t": "Weczwna z 1349 roku",
+    "o": "Wieczfnię Kościelną zapisano po raz pierwszy w 1349 roku jako Weczwna. Około 1435 roku książę mazowiecki przeniósł ją na prawo niemieckie.",
+    "kat": "historia",
+    "src": "https://wieczfniakoscielna.pl/cms/2855/historia-gminy",
+    "zr": "www"
    }
   ],
   "1414032": [
@@ -94037,6 +94917,14 @@
      "c": "Rzeczniów",
      "w": 1
     }
+   },
+   {
+    "ic": "church",
+    "t": "Kościół w Grabowcu z 1626 roku",
+    "o": "Kościół św. Mikołaja w Grabowcu ufundował w 1626 roku Mikołaj Skarszewski, kasztelan sandomierski. Konsekrowano go trzy lata później.",
+    "kat": "zabytki",
+    "src": "https://rzeczniow.pl/dla-turysty/zabytki/",
+    "zr": "www"
    }
   ],
   "1430053": [
@@ -94728,6 +95616,14 @@
     "src": "https://opencaching.pl/viewcache.php?wp=OP8ZN4",
     "auto": 2,
     "rw": 1
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Hłomcza jako Świerczewo",
+    "o": "W 1977 roku Hłomczę przemianowano na Świerczewo na cześć generała Karola Świerczewskiego. Zmiana wywołała protesty przewodników górskich i pisarzy, a dawna nazwa wróciła w 1981 roku.",
+    "kat": "historia",
+    "src": "https://bibliotekanauki.pl/articles/2015595",
+    "zr": "www"
    }
   ],
   "1821033": [
@@ -96563,6 +97459,14 @@
     "o": "W 1845 roku Czech Jan Klominek założył w Trzcinicy największy w regionie browar parowy. Jego piwo znano w całej Polsce, a browar działał do 1936 roku.",
     "src": "https://pl.wikipedia.org/wiki/Trzcinica_(województwo_podkarpackie)",
     "kat": "gospodarka"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Szebnie po drugiej stronie",
+    "o": "Szebnie, Bierówka i Niepla należą do wiejskiej gminy Jasło, choć ich kawałek o powierzchni 39 km² nie styka się z resztą gminy.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "1807052": [
@@ -96639,6 +97543,14 @@
      "c": "Krzeszów",
      "w": 1
     }
+   },
+   {
+    "ic": "drop",
+    "t": "Kapliczka na kamieniu młyńskim",
+    "o": "Przy źródełku na Komanowej Górze w Krzeszowie stoi kapliczka z lipca 1867 roku, ustawiona na kamieniu młyńskim.",
+    "kat": "zabytki",
+    "src": "https://krzeszow.pl/atrakcje/311",
+    "zr": "www"
    }
   ],
   "1815052": [
@@ -96665,6 +97577,14 @@
     "o": "W Wielką Sobotę o północy strażacy chodzą po domach, bijąc w zabytkowy turecki bęben, który według legendy pozostawił tu Jan III Sobieski.",
     "src": "https://pl.wikipedia.org/wiki/Wielopole_Skrzyńskie",
     "kat": "legenda"
+   },
+   {
+    "ic": "stamp",
+    "t": "Wielopole znów miastem",
+    "o": "Wielopole Skrzyńskie, dawne miasto, odzyskuje status miasta 1 stycznia 2027 roku. Zdecydowało o tym rozporządzenie rządu z 29 lipca 2026 roku.",
+    "kat": "historia",
+    "src": "https://www.dziennikustaw.gov.pl/D2026000102301.pdf",
+    "zr": "www"
    }
   ],
   "1804092": [
@@ -96809,6 +97729,14 @@
     "o": "W barokowym kościele Trójcy najcenniejszą pamiątką jest XV-wieczna płaskorzeźba w drewnie lipowym ze szkoły Wita Stwosza.",
     "src": "https://pl.wikipedia.org/wiki/Zaklików",
     "kat": "zabytki"
+   },
+   {
+    "ic": "stamp",
+    "t": "Zaklików na surowym korzeniu",
+    "o": "W czerwcu 1565 roku Stanisław Zaklika dostał od Zygmunta Augusta zgodę na miasto w szczerym polu, czyli „na surowym korzeniu”. W herbie Zaklików ma jego Topór.",
+    "kat": "historia",
+    "src": "https://www.zaklikow.pl/asp/o-gminie,3",
+    "zr": "www"
    }
   ],
   "1820022": [
@@ -96825,6 +97753,14 @@
     "o": "W dniach 12–13 czerwca 1809 roku pod Wrzawami książę Józef Poniatowski walczył z przeważającą armią austriacką i musiał się cofnąć za San.",
     "src": "https://pl.wikipedia.org/wiki/Gorzyce_(powiat_tarnobrzeski)",
     "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Gorzyce zostają miastem",
+    "o": "Rozporządzenie rządu z 29 lipca 2026 roku nadało Gorzycom status miasta od 1 stycznia 2027 roku. Nigdy wcześniej nie były miastem.",
+    "kat": "historia",
+    "src": "https://www.dziennikustaw.gov.pl/D2026000102301.pdf",
+    "zr": "www"
    }
   ],
   "1821052": [
@@ -96884,6 +97820,14 @@
     "o": "W Korniaktowie Północnym stoją porośnięte sosnami wydmy polodowcowe, zwane Wałami Chmielnickiego od legendy z czasów walk polsko-kozackich.",
     "src": "https://pl.wikipedia.org/wiki/Korniaktów_Północny",
     "kat": "legenda"
+   },
+   {
+    "ic": "flame",
+    "t": "Opaleniska po najazdach",
+    "o": "Nazwa wsi Opaleniska ma być pamiątką po pożarach z czasów najazdów tatarskich.",
+    "kat": "historia",
+    "src": "https://www.gmina-bialobrzegi.pl/o-gminie/historia-gminy/okres-staropolski/",
+    "zr": "www"
    }
   ],
   "1815012": [
@@ -97786,6 +98730,14 @@
     "o": "Pod niektórymi domami przy rynku przetrwały XVI-wieczne piwnice do przechowywania wina. Jaśliska były miastem na szlaku handlowym na Węgry.",
     "src": "https://pl.wikipedia.org/wiki/Ja%C5%9Bliska",
     "kat": "historia"
+   },
+   {
+    "ic": "flag",
+    "t": "Jedyna nowa gmina w kraju",
+    "o": "Gmina Jaśliska powstała 1 stycznia 2010 roku, po trzeciej próbie oddzielenia się od Dukli. W latach 2002-2014 była jedyną nową gminą w całej Polsce.",
+    "kat": "historia",
+    "src": "https://bibliotekanauki.pl/articles/616842",
+    "zr": "www"
    }
   ],
   "1818042": [
@@ -97852,6 +98804,14 @@
     "o": "Jak głosi jedna z legend, kapliczkę wybudowano w tym miejscu na pamiątkę ukazania się Matki Boskiej jednemu z mieszkańców Rabego - Feciowi Dziule.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP840X",
     "auto": 2
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Rabe przemianowane na Karolów",
+    "o": "Wiosną 1977 roku wieś Rabe koło Baligrodu urzędowo stała się Karolowem, od imienia generała Świerczewskiego. Pod koniec roku zmieniono jeszcze 120 nazw w południowo-wschodniej Polsce, a dawne przywrócono w 1981 roku.",
+    "kat": "historia",
+    "src": "https://bibliotekanauki.pl/articles/2015595",
+    "zr": "www"
    }
   ],
   "1808022": [
@@ -98200,6 +99160,14 @@
     "o": "W 1618 r. w Puszczy Witonowskiej, należącej wcześniej do Waleriana Mieleckiego, powstały młyny zbożowy i foluszowy.",
     "src": "https://gminamielec.bip.gov.pl/fobjects/download/1909832/gminny-program-opieki-nad-zabytkami-gminy-mielec-na-lata-2025-2028.html",
     "auto": 1
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Trześń i Szydłowiec osobno",
+    "o": "Trześń i Szydłowiec leżą w oderwanym kawałku wiejskiej gminy Mielec, który ma 47 km² i nie styka się z jej resztą.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "1811022": [
@@ -98268,6 +99236,14 @@
     "o": "Pojawiły się problemy, wymagane było wzmocnienie fundamentów. W sumie budowa trwała 22 lata (1864-1886). Kościół jest zbudowany w stylu neogotyckim, wzorowany na Kościele Mariackim w Krakowie. Ma 62 m długości i 25 m szerokości.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP3D70",
     "auto": 2
+   },
+   {
+    "ic": "stamp",
+    "t": "Żołynia wraca do miast",
+    "o": "Żołynia była miastem w XVIII wieku, a status miasta odzyskuje 1 stycznia 2027 roku na mocy rozporządzenia rządu z 29 lipca 2026 roku.",
+    "kat": "historia",
+    "src": "https://www.dziennikustaw.gov.pl/D2026000102301.pdf",
+    "zr": "www"
    }
   ],
   "1814011": [
@@ -98440,6 +99416,14 @@
      "c": "Pawłosiów",
      "w": 1
     }
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Bitwa lotnicza nad Pawłosiowem",
+    "o": "We wrześniu 1939 roku nad Pawłosiowem rozegrała się bitwa powietrzna. Gmina przypomina o niej co roku w Święto Lotników.",
+    "kat": "historia",
+    "src": "http://www.gminapawlosiow.pl/",
+    "zr": "www"
    }
   ],
   "1813102": [
@@ -98531,6 +99515,14 @@
      "c": "Straszęcin",
      "w": 1
     }
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Grodzisko w Woli Wielkiej",
+    "o": "W Woli Wielkiej zachowało się grodzisko o średnicy 25 m, wysokie na 8-9 m i otoczone fosą szeroką na 5 m.",
+    "kat": "zabytki",
+    "src": "https://gminazyrakow.pl/category/zabytki-gminy-zyrakow/",
+    "zr": "www"
    }
   ],
   "1818032": [
@@ -98609,6 +99601,14 @@
      "c": "Grębów",
      "w": 1
     }
+   },
+   {
+    "ic": "scroll",
+    "t": "Młyn z przywileju Łokietka",
+    "o": "W 1329 roku król Władysław Łokietek wydał przywilej na młyn w Grębowie.",
+    "kat": "historia",
+    "src": "https://www.grebow.com.pl/historia",
+    "zr": "www"
    }
   ],
   "1821042": [
@@ -99161,6 +100161,14 @@
      "c": "Suraż",
      "w": 1
     }
+   },
+   {
+    "ic": "church",
+    "t": "Pounickie kaplice w Zawykach",
+    "o": "W Zawykach zachowały się kaplice pounickie z XVIII wieku, a na terenie gminy są też kurhany.",
+    "kat": "zabytki",
+    "src": "https://suraz.pl/asp/historia-gminy,300",
+    "zr": "www"
    }
   ],
   "2003021": [
@@ -99519,6 +100527,14 @@
     "o": "Wkrótce po założeniu miasta powstało w Filipowie gimnazjum, które w 1585 roku zatwierdził Stefan Batory. Filipów ma odzyskać prawa miejskie 1 stycznia 2027 roku.",
     "src": "https://pl.wikipedia.org/wiki/Filipów",
     "kat": "historia"
+   },
+   {
+    "ic": "stamp",
+    "t": "Filipów znów miastem",
+    "o": "Filipów stracił prawa miejskie w XIX wieku. Status miasta wraca do niego 1 stycznia 2027 roku na mocy rozporządzenia rządu z 29 lipca 2026 roku.",
+    "kat": "historia",
+    "src": "https://www.dziennikustaw.gov.pl/D2026000102301.pdf",
+    "zr": "www"
    }
   ],
   "2002042": [
@@ -99668,6 +100684,14 @@
      "c": "Boćki",
      "w": 1
     }
+   },
+   {
+    "ic": "church",
+    "t": "Tabernakulum z 67 plakietami",
+    "o": "W Boćkach jest tabernakulum ozdobione 67 plakietami. Miasto założył tu w 1509 roku Jan Sapieha.",
+    "kat": "zabytki",
+    "src": "https://gminabocki.pl/?page_id=107",
+    "zr": "www"
    }
   ],
   "2004062": [
@@ -99733,6 +100757,14 @@
     "o": "Sokoły założyli w XIV wieku bracia Sokołowie, protoplaści rodu Sokołowskich herbu Gozdawa. Pierwsze wzmianki pisane pochodzą z 1446 roku.",
     "src": "https://pl.wikipedia.org/wiki/Sokoły_(powiat_wysokomazowiecki)",
     "kat": "legenda"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto dwa razy skreślone",
+    "o": "Sokoły straciły prawa miejskie w 1870 roku, odzyskały je w 1915 i miały do 1950 roku.",
+    "kat": "historia",
+    "src": "https://www.sokoly.pl/index.php/gmina/historia/13-rys-historyczny",
+    "zr": "www"
    }
   ],
   "2203043": [
@@ -99917,6 +100949,14 @@
     "o": "Następne źródła dotyczące kościoła pojawiają się dopiero w 1570 roku, kiedy to stwierdzono, że kościół w Wielkim Kacku podlega parafii w Chwaszczynie.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9963",
     "auto": 2
+   },
+   {
+    "ic": "waves",
+    "t": "Dwie trzecie miasta pod wodą",
+    "o": "W granicach administracyjnych Gdynia ma około 391 km², ale na lądzie tylko 135 km². Resztę zajmuje Zatoka Gdańska i to w niej wypada geodezyjny środek miasta.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/3108939256090101/",
+    "zr": "fb"
    }
   ],
   "2211011": [
@@ -100128,6 +101168,14 @@
      "c": "Linia",
      "w": 1
     }
+   },
+   {
+    "ic": "drop",
+    "t": "Smażyno od pragnienia",
+    "o": "Smażyno zapisano w 1407 roku jako Smasin. Nazwę wywodzi się od kaszubskiego słowa „smaga”, czyli pragnienie.",
+    "kat": "historia",
+    "src": "https://www.gminalinia.com.pl/gmina-linia/solectwa/solectwo-smazyno/",
+    "zr": "www"
    }
   ],
   "2208032": [
@@ -100208,6 +101256,14 @@
      "c": "Sulęczyno",
      "w": 1
     }
+   },
+   {
+    "ic": "house",
+    "t": "Dwór przegrany w karty",
+    "o": "Dwór w Sulęczynie pochodzi z 1704 roku. W 1893 roku został sprzedany, podobno za długi karciane właściciela.",
+    "kat": "historia",
+    "src": "https://suleczyno.pl/strona-733-historia_gminy.html",
+    "zr": "www"
    }
   ],
   "2201042": [
@@ -100354,6 +101410,22 @@
     "o": "W Krynicy Morskiej jest jedyna w Polsce ulica nazwana od audycji telewizyjnej: ulica Teleexpressu.",
     "src": "https://pl.wikipedia.org/wiki/Krynica_Morska",
     "kat": "kultura"
+   },
+   {
+    "ic": "ruler",
+    "t": "Prosta granica przez Zalew",
+    "o": "Granica Krynicy Morskiej z Tolkmickiem biegnie przez Zalew Wiślany jedną prostą linią długości prawie 10,5 km.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/3035935283390499/",
+    "zr": "fb"
+   },
+   {
+    "ic": "users",
+    "t": "Rok bez narodzin",
+    "o": "W 2025 roku w gminie Krynica Morska nie urodziło się ani jedno dziecko. Takiego wyniku nie miała żadna inna gmina w Polsce.",
+    "kat": "ludzie",
+    "src": "https://bdl.stat.gov.pl/bdl/start",
+    "zr": "www"
    }
   ],
   "2207043": [
@@ -100373,6 +101445,14 @@
      "c": "Prabuty",
      "w": 1
     }
+   },
+   {
+    "ic": "flame",
+    "t": "Prabuty spalone przez Jagiełłę",
+    "o": "W 1414 roku, podczas wojny z Krzyżakami, wojska Władysława Jagiełły spaliły Prabuty.",
+    "kat": "historia",
+    "src": "https://www.prabuty.pl/historia-prabut/",
+    "zr": "www"
    }
   ],
   "2204011": [
@@ -100425,6 +101505,14 @@
      "c": "Lębork",
      "w": 1
     }
+   },
+   {
+    "ic": "crown",
+    "t": "Lębork w posagu królewny",
+    "o": "W 1490 roku Lębork przeszedł w ręce księcia pomorskiego Bogusława X jako posag jego żony, córki króla Kazimierza Jagiellończyka.",
+    "kat": "historia",
+    "src": "https://www.lebork.pl/wszystko-o-leborku/historia/",
+    "zr": "www"
    }
   ],
   "2213122": [
@@ -100444,6 +101532,22 @@
      "c": "Bogdan Wenta",
      "w": 1
     }
+   },
+   {
+    "ic": "users-three",
+    "t": "Marsz z Klonówki",
+    "o": "W lutym 1846 roku 160 chłopów z Klonówki i okolic ruszyło na pruski garnizon w Starogardzie. Nieudane powstanie przygotował Florian Ceynowa.",
+    "kat": "historia",
+    "src": "https://ugstarogard.pl/cms/12996/z_kart_historii",
+    "zr": "www"
+   },
+   {
+    "ic": "bank",
+    "t": "Muzeum słowiańskich bogów",
+    "o": "W Owidzu działa Muzeum Mitologii Słowiańskiej, poświęcone dawnym bogom i wierzeniom Słowian.",
+    "kat": "kultura",
+    "src": "https://ugstarogard.pl/atrakcje/821/strona/1/szlaki-turystyczne",
+    "zr": "www"
    }
   ],
   "2214062": [
@@ -100491,6 +101595,14 @@
      "c": "Stara Kiszewa",
      "w": 1
     }
+   },
+   {
+    "ic": "hammer",
+    "t": "Kuźnia etnografa Treichla",
+    "o": "Kuźnia z XIX wieku w Starej Kiszewie ma do dziś miech, palenisko i stare narzędzia. Stoi obok dawnego majątku etnografa Alexandra Treichla (1837-1901).",
+    "kat": "zabytki",
+    "src": "https://starakiszewa.pl/atrakcje/485/strona/1/zabytkowa-kuznia",
+    "zr": "www"
    }
   ],
   "2209032": [
@@ -100555,6 +101667,22 @@
      "c": "Wdzydze",
      "w": 1
     }
+   },
+   {
+    "ic": "map-pin",
+    "t": "Środek województwa pomorskiego",
+    "o": "W wiejskiej gminie Kościerzyna wypada środek ciężkości obszaru województwa pomorskiego. To nasze obliczenie z urzędowych granic.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
+   },
+   {
+    "ic": "cross",
+    "t": "Diabelski Kamień z krzyżem",
+    "o": "W Owśnicach leży głaz narzutowy zwany Diabelskim Kamieniem, na którym w 1940 roku ustawiono krzyż. Według lokalnego spisu zabytków to jedyny taki na Pomorzu.",
+    "kat": "zabytki",
+    "src": "https://koscierzyna.pl/zabytki-nieruchome/",
+    "zr": "www"
    }
   ],
   "2213013": [
@@ -100963,6 +102091,22 @@
      "c": "Mątowy Wielkie",
      "w": 1
     }
+   },
+   {
+    "ic": "church",
+    "t": "Malowane ossarium w Bystrzu",
+    "o": "W Bystrzu stoi maleńkie ossarium, czyli skład dawnych kości, o wymiarach 224 na 242 cm. W środku zachowały się malowidła.",
+    "kat": "zabytki",
+    "src": "https://www.miloradz.malbork.pl/strona-79-zabytki.html",
+    "zr": "www"
+   },
+   {
+    "ic": "bell",
+    "t": "Dzwon sprzed Grunwaldu",
+    "o": "Dzwon w Starej Kościelnicy odlano około 1400 roku, jeszcze przed bitwą pod Grunwaldem.",
+    "kat": "zabytki",
+    "src": "https://www.miloradz.malbork.pl/strona-79-zabytki.html",
+    "zr": "www"
    }
   ],
   "2210032": [
@@ -101376,6 +102520,14 @@
     "o": "Ks. Hieronim Gołębiowski (1845-1918), wieloletni proboszcz Jastarni, napisał książkę „Obrazki rybackie z Półwyspu Helu”.",
     "src": "https://www.jastarnia.pl/poznaj_historie_naszego_miasta.html",
     "auto": 1
+   },
+   {
+    "ic": "waves",
+    "t": "Gmina prawie cała w morzu",
+    "o": "Około 95 procent powierzchni gminy Jastarnia w jej granicach administracyjnych to wody Bałtyku i Zatoki Puckiej.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/3108939256090101/",
+    "zr": "fb"
    }
   ],
   "2202052": [
@@ -101506,6 +102658,14 @@
      "c": "Lipusz",
      "w": 1
     }
+   },
+   {
+    "ic": "factory",
+    "t": "Szklana Huta",
+    "o": "Nazwa Szklanej Huty pod Lipuszem nie kłamie: huta szkła działała tu do 1911 roku.",
+    "kat": "gospodarka",
+    "src": "https://www.lipusz.pl/asp/,90",
+    "zr": "www"
    }
   ],
   "2215052": [
@@ -101900,6 +103060,14 @@
      "c": "Bobowo",
      "w": 1
     }
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Kazanie świętego Wojciecha",
+    "o": "Według legendy na najwyższym wzniesieniu Bobowa, gdzie dziś stoi kościół, nauczał święty Wojciech w drodze do pogańskich Prusów.",
+    "kat": "legenda",
+    "src": "https://bobowo.pl/solectwo-bobowo/",
+    "zr": "www"
    }
   ],
   "2213072": [
@@ -101919,6 +103087,14 @@
      "c": "Szlachta",
      "w": 1
     }
+   },
+   {
+    "ic": "airplane-tilt",
+    "t": "Zrzutkowie z „Wołgi”",
+    "o": "W styczniu i lutym 1945 roku w Szlachcie ukrywała się grupa zrzutków „Wołga”, która nadawała stąd przez radio, choć w szkole kwaterowali Niemcy. Wymusiła też uwolnienie Polaków więzionych w cegielni.",
+    "kat": "historia",
+    "src": "https://gminaosieczna.eu/asp/solectwo-szlachta,60",
+    "zr": "www"
    }
   ],
   "2206011": [
@@ -102142,6 +103318,14 @@
      "c": "Siderka",
      "w": 1
     }
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Sidra, miasto z bastejami",
+    "o": "Sidra dostała prawa miejskie w 1566 roku. Stała tu warowna rezydencja z bastejami, czyli niskimi basztami na działa.",
+    "kat": "historia",
+    "src": "https://gmina-sidra.pl/o-gminie.html",
+    "zr": "www"
    }
   ],
   "2011083": [
@@ -102771,6 +103955,14 @@
     "o": "Rezerwat obejmuje dwa pagórki morenowe: Duże Uszeście, stanowiące największe wzniesienie w rejonie Mielnika, oraz Małe Uszeście.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9U5Z",
     "auto": 2
+   },
+   {
+    "ic": "stamp",
+    "t": "Mielnik znów miastem",
+    "o": "Mielnik, dawny gród nad Bugiem, który przestał być miastem w 1934 roku, odzyskuje status miasta 1 stycznia 2027 roku na mocy rozporządzenia rządu z 29 lipca 2026 roku.",
+    "kat": "historia",
+    "src": "https://www.dziennikustaw.gov.pl/D2026000102301.pdf",
+    "zr": "www"
    }
   ],
   "2002112": [
@@ -103114,6 +104306,14 @@
      "c": "Rutki-Kossaki",
      "w": 1
     }
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto na pół wieku",
+    "o": "Rutki-Kossaki dostały prawa miejskie w 1760 roku staraniem chorążego wiskiego Stanisława Opackiego. Miastem były tylko do około 1810 roku.",
+    "kat": "historia",
+    "src": "https://gminarutki.pl/aktualnosci/konsultacje-w-sprawie-nadania-miejscowosci-rutki-kossaki-statusu-miasta.html",
+    "zr": "www"
    }
   ],
   "2002073": [
@@ -104366,6 +105566,14 @@
     "o": "W Bilwinowie znajduje się cmentarzysko jaćwieskie z V-VI wieku n.e., a podobne są też w Osinkach, Prudziszkach i Żywej Wodzie. Jaćwingów wyniszczył w 1283 roku Zakon Krzyżacki.",
     "src": "https://pl.wikipedia.org/wiki/Bilwinowo",
     "kat": "historia"
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Skarby w okrągłym bagienku",
+    "o": "W lesie koło Zaboryszek jest okrągłe bagienko, w którym według legendy zatopiono skarby i powstańczą broń. Na pobliskiej Górze Gerlacha leży dawny właściciel majątku.",
+    "kat": "legenda",
+    "src": "https://www.szypliszki.pl/asp/,26",
+    "zr": "www"
    }
   ],
   "2005052": [
@@ -104538,6 +105746,14 @@
     "o": "Wiszowate to zaścianek szlachecki rodziny Wiszowatych herbu Awdaniec, założony przed 1424 rokiem. Do dziś mieszka tu ród o tej nazwie.",
     "src": "https://pl.wikipedia.org/wiki/Wiszowate",
     "kat": "ludzie"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto z 1524 roku",
+    "o": "24 czerwca 1524 roku Grabowo dostało chełmińskie prawo miejskie. Dziś jest wsią.",
+    "kat": "historia",
+    "src": "http://www.grabowo.pl/asp/,23",
+    "zr": "www"
    }
   ],
   "2001043": [
@@ -105102,6 +106318,14 @@
      "c": "Stary Targ",
      "w": 1
     }
+   },
+   {
+    "ic": "mountains",
+    "t": "Góra Szubienic i Góra Czarownic",
+    "o": "Najwyższe wzgórze ziemi sztumskiej (105,2 m), koło Starego Targu, nazywano Galgenberg, czyli Góra Szubienic. Na północ od wsi jest jeszcze Góra Czarownic.",
+    "kat": "legenda",
+    "src": "https://www.gminastarytarg.pl/index.php/dla-turysty",
+    "zr": "www"
    }
   ],
   "2207022": [
@@ -105402,6 +106626,14 @@
      "c": "Koczała",
      "w": 1
     }
+   },
+   {
+    "ic": "lightning",
+    "t": "Dwa razy spalony od pioruna",
+    "o": "Kościół w Koczale dwukrotnie spłonął od uderzenia pioruna, w 1695 i 1891 roku. Obecny zbudowano w latach 1901-1902.",
+    "kat": "zabytki",
+    "src": "https://koczala.pl/szlaki-rowerowe/",
+    "zr": "www"
    }
   ],
   "2205052": [
@@ -106813,6 +108045,14 @@
     "o": "W 1538 roku Wartembork, dzisiejsze Barczewo, odwiedził Mikołaj Kopernik jako przedstawiciel kapituły warmińskiej.",
     "src": "https://pl.wikipedia.org/wiki/Barczewo",
     "kat": "ludzie"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Środek Warmii i Mazur",
+    "o": "W gminie Barczewo wypada środek ciężkości obszaru województwa warmińsko-mazurskiego. To nasze obliczenie z urzędowych granic.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "2801043": [
@@ -107346,6 +108586,14 @@
     "o": "Po sekularyzacji państwa krzyżackiego w 1525 roku (przekształconego później w świeckie Prusy Książęce), młyn zyskał status książęcego (w 1529 roku). Zaczęto wówczas wydzierżawiać go kolejnym użytkownikom.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP8GJJ",
     "auto": 2
+   },
+   {
+    "ic": "clock-counter-clockwise",
+    "t": "Miasto znowu od 1984 roku",
+    "o": "Młynary dostały prawa miejskie w 1329 roku. W 1945 roku miasto zniszczono w 70 procentach i straciło prawa, a odzyskało je 1 stycznia 1984 roku.",
+    "kat": "historia",
+    "src": "https://encyklopedia.warmia.mazury.pl/wiki/M%C5%82ynary",
+    "zr": "www"
    }
   ],
   "2803011": [
@@ -107629,6 +108877,14 @@
      "c": "Miłakowo",
      "w": 1
     }
+   },
+   {
+    "ic": "drop",
+    "t": "Wukśniki, 68 metrów głębi",
+    "o": "Jezioro Wukśniki w gminie Miłakowo ma 68 m głębokości i jest najgłębszym jeziorem Pojezierza Mazurskiego. Nie wpada do niego żaden większy dopływ.",
+    "kat": "natura",
+    "src": "https://encyklopedia.warmia.mazury.pl/wiki/Natura_2000_Jezioro_Wuk%C5%9Bniki",
+    "zr": "www"
    }
   ],
   "2805011": [
@@ -107744,6 +109000,14 @@
     "o": "Z wieży rozciągał się malowniczy widok na jezioro. Piwnica budowli, której sklepienie wyłożone było muszlami, stała się w 1813 roku, po śmierci Johanna Milthalera jego mauzoleum.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9PWD",
     "auto": 2
+   },
+   {
+    "ic": "waves",
+    "t": "36 milionów rybek z Węgorzewa",
+    "o": "W 1922 roku w Węgorzewie założono największe w Niemczech stawy hodowlane. Co roku wylęgało się w nich 36 milionów szczupaków i sielaw.",
+    "kat": "gospodarka",
+    "src": "https://encyklopedia.warmia.mazury.pl/wiki/W%C4%99gorzewo",
+    "zr": "www"
    }
   ],
   "2809022": [
@@ -107824,6 +109088,14 @@
     "o": "Rychliki założono w 1310 roku jako Reichenbach, co znaczy bogaty potok. W XVII wieku nabożeństwa odprawiano tu także po polsku.",
     "src": "https://pl.wikipedia.org/wiki/Rychliki",
     "kat": "historia"
+   },
+   {
+    "ic": "crane",
+    "t": "Obelisk twórcy kanału",
+    "o": "W Buczyńcu stoi obelisk odsłonięty 15 lipca 1872 roku na cześć Georga Steenkego, który zaprojektował Kanał Elbląski z pochylniami.",
+    "kat": "ludzie",
+    "src": "https://rychliki.pl/pomniki-i-miejsca-pamieci-na-terenie-gminy-rychliki/",
+    "zr": "www"
    }
   ],
   "2804052": [
@@ -108009,6 +109281,14 @@
     "o": "Ruiny Kościoła - Fiszewo Kościół katolicki w Fiszewie został zbudowany w latach 1380-1400.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9DU8",
     "auto": 2
+   },
+   {
+    "ic": "plant",
+    "t": "Żuławy prawie bez lasu",
+    "o": "Na zestawieniu z Krajowej Mapy Drzew gmina Gronowo Elbląskie ma lesistość 0 procent, najmniej w Polsce obok Gręboszowa w Małopolsce.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/3093042391013121/",
+    "zr": "fb"
    }
   ],
   "2814072": [
@@ -108028,6 +109308,14 @@
      "c": "Węgajty",
      "w": 1
     }
+   },
+   {
+    "ic": "crown",
+    "t": "Napoleon w Jonkowie",
+    "o": "4 lutego 1807 roku Napoleon zatrzymał się w domu parafialnym w Jonkowie.",
+    "kat": "historia",
+    "src": "https://jonkowo.pl/turysta/historia",
+    "zr": "www"
    }
   ],
   "2810011": [
@@ -108348,6 +109636,14 @@
     "o": "Z polecenia cesarza w 1905 roku powstała w Kadynach manufaktura majoliki, która robiła prezenty dla rodziny cesarskiej i dyplomatów.",
     "src": "https://pl.wikipedia.org/wiki/Kadyny",
     "kat": "gospodarka"
+   },
+   {
+    "ic": "ruler",
+    "t": "10,5 km granicy jak od linijki",
+    "o": "Tolkmicko graniczy z Krynicą Morską na środku Zalewu Wiślanego. Wspólna granica to jeden prosty odcinek długości prawie 10,5 km.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/3035935283390499/",
+    "zr": "fb"
    }
   ],
   "2804042": [
@@ -108367,6 +109663,14 @@
      "c": "Markusy",
      "w": 1
     }
+   },
+   {
+    "ic": "bridge",
+    "t": "Most zwodzony na Tinie",
+    "o": "Przez rzekę Tinę w gminie Markusy przerzucono w 1895 roku most zwodzony o długości 39,2 m.",
+    "kat": "zabytki",
+    "src": "https://markusy.pl/index.php/turystyka/",
+    "zr": "www"
    }
   ],
   "2808062": [
@@ -108887,6 +110191,14 @@
      "c": "Góra Dylewska",
      "w": 1
     }
+   },
+   {
+    "ic": "shield",
+    "t": "Artylerzysta Sobieskiego z Kroplewa",
+    "o": "Z Kroplewa pochodził Daniel Braun (1664-1737), komisarz artylerii króla Jana III Sobieskiego.",
+    "kat": "ludzie",
+    "src": "https://www.gminaostroda.pl/gmina-historia",
+    "zr": "www"
    }
   ],
   "2806102": [
@@ -109912,6 +111224,14 @@
      "c": "Klasztor sercanów w Stopnicy",
      "w": 1
     }
+   },
+   {
+    "ic": "map-trifold",
+    "t": "48 metrów od reszty gminy",
+    "o": "Bosowice i Zaborze leżą w oderwanym kawałku gminy Stopnica o powierzchni 11 km². Od reszty gminy dzieli je w najwęższym miejscu zaledwie 48 m.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "2601013": [
@@ -110550,6 +111870,14 @@
     "o": "W 1287 roku podczas trzeciego najazdu mongolskiego pod Łagowem rozegrała się bitwa.",
     "src": "https://pl.wikipedia.org/wiki/Łagów_(województwo_świętokrzyskie)",
     "kat": "historia"
+   },
+   {
+    "ic": "mountains",
+    "t": "Jaskinia Zbójecka",
+    "o": "W Wąwozie Dule koło Łagowa jest Jaskinia Zbójecka o długości około 200 m.",
+    "kat": "natura",
+    "src": "https://www.lagowgmina.pl/asp/o-gminie,21",
+    "zr": "www"
    }
   ],
   "2604092": [
@@ -110839,6 +112167,14 @@
      "c": "Oksa",
      "w": 1
     }
+   },
+   {
+    "ic": "church",
+    "t": "Kościół, który był zborem",
+    "o": "Kościół w Oksie zbudowano jako zbór kalwiński, ukończony w 1570 roku.",
+    "kat": "zabytki",
+    "src": "https://www.oksa.pl/turystyka",
+    "zr": "www"
    }
   ],
   "2601022": [
@@ -110939,6 +112275,14 @@
     "src": "https://opencaching.pl/viewcache.php?wp=OPA2RB",
     "auto": 2,
     "rw": 1
+   },
+   {
+    "ic": "map-pin",
+    "t": "Borków, środek Świętokrzyskiego",
+    "o": "W Borkowie w gminie Daleszyce wypada geodezyjny środek województwa świętokrzyskiego.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/4553744351609577/",
+    "zr": "fb"
    }
   ],
   "2602072": [
@@ -111063,6 +112407,14 @@
      "c": "Tarłów",
      "w": 1
     }
+   },
+   {
+    "ic": "stamp",
+    "t": "Tarłów, 20 lat bez podatków",
+    "o": "24 czerwca 1550 roku Andrzej Tarło dostał od Zygmunta Augusta zgodę na założenie miasta. Osadnicy byli przez 20 lat zwolnieni z podatków i w 1589 roku stało tu już 76 domów.",
+    "kat": "historia",
+    "src": "https://tarlow.pl/historia-gminy.html",
+    "zr": "www"
    }
   ],
   "2611053": [
@@ -111350,6 +112702,14 @@
      "c": "Moskorzew",
      "w": 1
     }
+   },
+   {
+    "ic": "coins",
+    "t": "Dziewięciu dziedziców z Lubachowych",
+    "o": "W 1497 roku dziewięciu właścicielom Lubachowych groziła utrata majątku, bo nie stawili się na wyprawę mołdawską króla.",
+    "kat": "historia",
+    "src": "https://moskorzew.pl/historia-lubachowy/",
+    "zr": "www"
    }
   ],
   "2604153": [
@@ -111535,6 +112895,22 @@
     "o": "Połączony z fortyfikacjami miejskimi zamek znajduje się na wysokiej skarpie, którą opływa rzeka Psarka. 19 czerwca 1410 roku na zamku przebywał Władysław Jagiełło, który powracał z jednej ze swych pielgrzymek na Święty Krzyż.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP81L0",
     "auto": 2
+   },
+   {
+    "ic": "mountains",
+    "t": "Piramida na Łysicy",
+    "o": "W 1828 roku na Łysicy stanęła kamienna piramida astronoma Franciszka Armińskiego, jeden z najstarszych znaków geodezyjnych w Polsce. Zniszczono ją w 1830 i odbudowano w 1834 roku, a dziś zostało po niej rumowisko koło krzyża.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/groups/mapawka/posts/4054128968237787/",
+    "zr": "fb"
+   },
+   {
+    "ic": "mountains",
+    "t": "Skała Agaty, prawdziwy szczyt",
+    "o": "Najwyższym punktem Gór Świętokrzyskich nie jest wierzchołek Łysicy z krzyżem (613,31 m), tylko pobliska Skała Agaty, wyższa o 65 cm.",
+    "kat": "natura",
+    "src": "https://www.facebook.com/groups/mapawka/posts/4054128968237787/",
+    "zr": "fb"
    }
   ],
   "2609093": [
@@ -111684,6 +113060,22 @@
      "c": "Oleśnica",
      "w": 1
     }
+   },
+   {
+    "ic": "tree",
+    "t": "Brzoza ciemna Grażyna",
+    "o": "W obrębie Brody rośnie brzoza ciemna nazwana Grażyną, jedyne drzewo tego gatunku w województwie świętokrzyskim.",
+    "kat": "natura",
+    "src": "https://gminaolesnica.pl/ciekawostki-przyrodnicze/",
+    "zr": "www"
+   },
+   {
+    "ic": "book-open",
+    "t": "Autor pierwszych zasad ortografii",
+    "o": "Z Oleśnicą gmina łączy Stanisława Zaborowskiego, autora pierwszego drukowanego traktatu o polskiej ortografii. Proponował w nim znaki przy literach, z których wyrosły dzisiejsze kreski i kropki.",
+    "kat": "ludzie",
+    "src": "https://gminaolesnica.pl/kultura/",
+    "zr": "www"
    }
   ],
   "2602023": [
@@ -111736,6 +113128,14 @@
      "c": "Kazimierza Wielka",
      "w": 1
     }
+   },
+   {
+    "ic": "factory",
+    "t": "Cukrownia Łubieńskich",
+    "o": "W 1845 roku Kazimierz Łubieński założył w Kazimierzy Wielkiej cukrownię, przy której wyrosło późniejsze miasto.",
+    "kat": "gospodarka",
+    "src": "http://kazimierzawielka.pl/asp/,21",
+    "zr": "www"
    }
   ],
   "2607011": [
@@ -111835,6 +113235,14 @@
      "c": "Stradów",
      "w": 1
     }
+   },
+   {
+    "ic": "users",
+    "t": "Pierwszy wójt z 1856 roku",
+    "o": "Pierwszym wójtem Czarnocina został w 1856 roku Juliusz Slaski.",
+    "kat": "ludzie",
+    "src": "https://czarnocin.com.pl/gmina/o-gminie/",
+    "zr": "www"
    }
   ],
   "2605043": [
@@ -111854,6 +113262,14 @@
      "c": "Radoszyce",
      "w": 1
     }
+   },
+   {
+    "ic": "shield",
+    "t": "Tu skończyła się insurekcja",
+    "o": "16 listopada 1794 roku pod Radoszycami skapitulowały ostatnie oddziały powstania kościuszkowskiego.",
+    "kat": "historia",
+    "src": "https://radoszyce.pl/asp/historia,79",
+    "zr": "www"
    }
   ],
   "2604143": [
@@ -112002,6 +113418,14 @@
     "t": "Krzyż na Włoszczówce",
     "o": "Na Włoszczówce, części Włoszczowy, przy ulicy Partyzantów stoi zabytkowy krzyż z 1902 roku.",
     "src": "https://wloszczowa.pl/aktualnosci/wloszczowa-rozpoczal-sie-remont-zabytkowego-krzyza-przy-ul-partyzantow.html"
+   },
+   {
+    "ic": "train",
+    "t": "Stacja Czarnca w Kuzkach",
+    "o": "Stacja kolejowa Czarnca nie leży w Czarncy, tylko we wsi Kuzki.",
+    "kat": "transport",
+    "src": "https://www.facebook.com/groups/mapawka/posts/2887118918272137/",
+    "zr": "fb"
    }
   ],
   "3028043": [
@@ -112365,6 +113789,14 @@
     "o": "W 1085 roku książę Władysław Herman kazał zbudować w Kłodawie kościół św. Idziego w podziękowaniu za narodziny syna Bolesława.",
     "src": "https://pl.wikipedia.org/wiki/Kłodawa",
     "kat": "historia"
+   },
+   {
+    "ic": "clock-counter-clockwise",
+    "t": "55 lat bez praw miejskich",
+    "o": "Kłodawa straciła prawa miejskie 31 maja 1870 roku na mocy ukazu carskiego, a miastem jest znowu od 1925 roku.",
+    "kat": "historia",
+    "src": "https://krajopis.pl/gmina/klodawa-kolski/",
+    "zr": "www"
    }
   ],
   "3010032": [
@@ -114965,6 +116397,14 @@
      "c": "Czermin",
      "w": 1
     }
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Lato Modrzejewskiej w Żegocinie",
+    "o": "Latem 1869 roku w Żegocinie gościła aktorka Helena Modrzejewska.",
+    "kat": "ludzie",
+    "src": "https://czermin.wlkp.pl/o-gminie/sciezka-rowerowa/",
+    "zr": "www"
    }
   ],
   "3023032": [
@@ -116747,6 +118187,14 @@
      "c": "Milcz",
      "w": 1
     }
+   },
+   {
+    "ic": "mountains",
+    "t": "Gontyniec, góra ze świątynią",
+    "o": "Najwyższe wzgórze okolicy, Gontyniec (192 m), zawdzięcza nazwę legendzie o pogańskiej świątyni, czyli gontynie.",
+    "kat": "legenda",
+    "src": "https://samorzad.gov.pl/web/gmina-chodziez/turystyka",
+    "zr": "www"
    }
   ],
   "3003011": [
@@ -117226,6 +118674,14 @@
      "c": "Sobótka",
      "w": 1
     }
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Gmina rozcięta na części",
+    "o": "Wiejska gmina Ostrów Wielkopolski nie jest jednym kawałkiem. Oderwana część z Gorzycami Wielkimi, Daniszynem i Lamkami ma 76 km².",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "3018052": [
@@ -117971,6 +119427,14 @@
     "o": "Administrator majątku brudzewskiego Józef Kiszkurno był trzykrotnym mistrzem świata w strzelaniu do rzutków.",
     "src": "https://pl.wikipedia.org/wiki/Brudzew_(powiat_turecki)",
     "kat": "sport"
+   },
+   {
+    "ic": "storefront",
+    "t": "Rękawiczki z dworu",
+    "o": "We dworze w Brudzewie działała kiedyś mała fabryka rękawiczek. Prawa miejskie miejscowość straciła w 1870 roku.",
+    "kat": "gospodarka",
+    "src": "https://brudzew.pl/historia-brudzewa/",
+    "zr": "www"
    }
   ],
   "3007112": [
@@ -117990,6 +119454,14 @@
      "c": "Żelazków",
      "w": 1
     }
+   },
+   {
+    "ic": "coins",
+    "t": "Wieś złotników",
+    "o": "Złotniki w gminie Żelazków były osadą, której mieszkańcy pracowali jako złotnicy na potrzeby władcy. Zapisano je w 1388 roku.",
+    "kat": "historia",
+    "src": "https://www.zelazkow.pl/?page_id=6277",
+    "zr": "www"
    }
   ],
   "3008022": [
@@ -118335,6 +119807,14 @@
      "c": "Tylkowo",
      "w": 1
     }
+   },
+   {
+    "ic": "stamp",
+    "t": "Pół wieku bez praw miejskich",
+    "o": "Pasym stracił prawa miejskie w 1946 roku, a odzyskał je 1 stycznia 1997 roku.",
+    "kat": "historia",
+    "src": "https://pasym.pl/aktualnosci-22-kultura.html",
+    "zr": "www"
    }
   ],
   "2807073": [
@@ -118451,6 +119931,14 @@
      "c": "Ignalin",
      "w": 1
     }
+   },
+   {
+    "ic": "shield",
+    "t": "Tysiąc schronów pod Lidzbarkiem",
+    "o": "W latach 1932-1937 Niemcy zbudowali wokół Lidzbarka Warmińskiego Trójkąt Lidzbarski, linię umocnień z ponad tysiącem schronów.",
+    "kat": "historia",
+    "src": "https://gminalidzbark.com/atrakcje-turystyczne/sciezki-piesze/",
+    "zr": "www"
    }
   ],
   "2817062": [
@@ -118531,6 +120019,14 @@
      "c": "Tłokowo",
      "w": 1
     }
+   },
+   {
+    "ic": "fire-truck",
+    "t": "Strażacy w zamkowej wieży",
+    "o": "Zamek w Jezioranach spłonął w 1783 roku. W ruinach jego wieży urządzono remizę miejscowej straży, założonej w 1899 roku.",
+    "kat": "zabytki",
+    "src": "https://jeziorany.com.pl/category/tablice-turystyczne/",
+    "zr": "www"
    }
   ],
   "2809042": [
@@ -118736,6 +120232,14 @@
      "c": "Stanclewo",
      "w": 1
     }
+   },
+   {
+    "ic": "student",
+    "t": "Polska szkoła w Stanclewie",
+    "o": "W Stanclewie w 1920 roku, a potem od 1930 do 1939 roku, działała jedyna polska szkoła w powiecie reszelskim. Przypomina o niej tablica na budynku.",
+    "kat": "historia",
+    "src": "https://biskupiec.pl/dla-turysty/atrakcje-gminy/",
+    "zr": "www"
    }
   ],
   "2803043": [
@@ -120009,6 +121513,14 @@
     "o": "Nazwa Mroczenia pochodzi od mrocznych borów wśród trzęsawisk, w których żyły wilki chwytane w wilcze doły. Według legendy w pobliżu zatopiono skarb nieznanego żołnierza, którego koń nie uniósł już pieniędzy.",
     "src": "https://pl.wikipedia.org/wiki/Mroczeń",
     "kat": "legenda"
+   },
+   {
+    "ic": "stamp",
+    "t": "Miasto do 1907 roku",
+    "o": "Baranów stracił prawa miejskie dopiero w 1907 roku, decyzją władz pruskich.",
+    "kat": "historia",
+    "src": "https://www.baranow.pl/gmina/historia",
+    "zr": "www"
    }
   ],
   "3012052": [
@@ -120575,6 +122087,14 @@
     "o": "Krzęcin prawdopodobnie już w 1238 roku został nadany templariuszom przez księcia wielkopolskiego Władysława Odonica.",
     "src": "https://pl.wikipedia.org/wiki/Krzęcin_(województwo_zachodniopomorskie)",
     "kat": "historia"
+   },
+   {
+    "ic": "shield",
+    "t": "Bitwa pod Granowem",
+    "o": "3 sierpnia 1627 roku pod Granowem rozegrała się bitwa wojny trzydziestoletniej.",
+    "kat": "historia",
+    "src": "https://krzecin.pl/artykul/historia-ktora-wciaz-odkrywa-swoje-tajemnice",
+    "zr": "www"
    }
   ],
   "3217043": [
@@ -120803,6 +122323,14 @@
      "c": "Ińsko",
      "w": 1
     }
+   },
+   {
+    "ic": "paw-print",
+    "t": "Rak na uwięzi",
+    "o": "Według legendy w Ińsku przywiązano kiedyś do drzewa ogromnego raka, a miejsce to pokazywano gościom. Raki z tutejszego jeziora były znane na całym Pomorzu.",
+    "kat": "legenda",
+    "src": "https://insko.pl/historia.html",
+    "zr": "www"
    }
   ],
   "3204043": [
@@ -121022,6 +122550,14 @@
     "o": "Istnieją od 1834 roku, gdy papiernię w Koszalinie uruchomił kupiec Fryderyk Schlutius. W pierwszych latach fabryka produkowała papier czerpany, a następnie papier bezdrzewny.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP6C7B",
     "auto": 2
+   },
+   {
+    "ic": "flag",
+    "t": "Dawna stolica województwa",
+    "o": "W latach 1950-1975 Polska miała 17 województw. Koszalin jako jedyna z ich stolic nie jest dziś siedzibą województwa.",
+    "kat": "historia",
+    "src": "https://www.facebook.com/groups/mapawka/posts/2648717195445645/",
+    "zr": "fb"
    }
   ],
   "3202033": [
@@ -121207,6 +122743,14 @@
     "o": "W gminie Manowo nad rzeką Radew leży rezerwat archeologiczny Kręgi Kamienne.",
     "src": "https://pl.wikipedia.org/wiki/Manowo_(gmina)",
     "kat": "zabytki"
+   },
+   {
+    "ic": "house",
+    "t": "Bonin, gniazdo Boninów",
+    "o": "Bonin w gminie Manowo był gniazdem rodu von Bonin, od którego wsi wziął nazwisko.",
+    "kat": "ludzie",
+    "src": "https://manowo.pl/strona/historia-i-herb",
+    "zr": "www"
    }
   ],
   "3202063": [
@@ -121273,6 +122817,22 @@
     "o": "Wieża widokowa w Cedyni została zbudowana w 1895 roku jako pomnik ku pamięci poległych mieszkańców miasta w wojnach Prus z Danią, Austrią i Francją.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP9JPU",
     "auto": 2
+   },
+   {
+    "ic": "house",
+    "t": "Osinów Dolny na wyspie",
+    "o": "Osinów Dolny wzmiankowano w 1299 roku jako campus Wutzeno. Przed regulacją Odry wieś leżała na wyspie wśród rozlewisk, a z lądem łączyła ją grobla.",
+    "kat": "historia",
+    "src": "http://www.pomeranica.pl/wiki/Osin%C3%B3w_Dolny",
+    "zr": "www"
+   },
+   {
+    "ic": "map-pin",
+    "t": "Najdalej na zachód",
+    "o": "Cedynia jest najdalej na zachód położonym miastem Polski.",
+    "kat": "natura",
+    "src": "http://www.pomeranica.pl/wiki/Cedynia",
+    "zr": "www"
    }
   ],
   "3216033": [
@@ -121508,6 +123068,14 @@
      "c": "Wierzchowo",
      "w": 1
     }
+   },
+   {
+    "ic": "tree",
+    "t": "Leśnicy margrabiego w Będlinie",
+    "o": "W 1608 roku margrabia brandenburski Jan ustanowił w Będlinie Zarząd Królewskich Lasów.",
+    "kat": "historia",
+    "src": "https://wierzchowo.pl/historia-gminy.html",
+    "zr": "www"
    }
   ],
   "3205072": [
@@ -122026,6 +123594,14 @@
     "o": "Kościół w Grzędzicach ma unikatowe polichromie z XV wieku, najstarsze na Pomorzu Zachodnim.",
     "src": "https://pl.wikipedia.org/wiki/Stargard_(gmina_wiejska)",
     "kat": "zabytki"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Oderwane Koszewo",
+    "o": "Koszewo, Skalin i Wierzchląd należą do wiejskiej gminy Stargard, ale leżą w osobnym kawałku o powierzchni 56 km², bez styku z resztą gminy.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "3211043": [
@@ -122243,6 +123819,14 @@
     "o": "Podobnie jak falochron wschodni wybudowany w latach 1818 - 1823. Wieńczy go stawa \"Młyny\". Stawa \"Młyny\" to znak nawigacyjny u wejścia do portu zbudowany w ramach modernizacji systemu nawigacyjnego w latach 1873-1874.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP18CA",
     "auto": 2
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Miasto na 44 wyspach",
+    "o": "Świnoujście leży na Wolinie, Uznamie i 42 mniejszych wyspach. Z tych mniejszych stałych mieszkańców ma tylko Karsibór.",
+    "kat": "natura",
+    "src": "https://czasopisma.uni.lodz.pl/fgsoe/article/view/21188",
+    "zr": "www"
    }
   ],
   "3205032": [
@@ -122452,6 +124036,14 @@
      "c": "Strzekęcino",
      "w": 1
     }
+   },
+   {
+    "ic": "lightning",
+    "t": "Elektrownia Hajka w lesie",
+    "o": "W lesie, 3 km od Niedalina, na przełomie 1911 i 1912 roku zbudowano na Radwi elektrownię wodną Hajka.",
+    "kat": "gospodarka",
+    "src": "https://swieszyno.pl/solectwo-niedalino/",
+    "zr": "www"
    }
   ],
   "3211033": [
@@ -122905,6 +124497,14 @@
     "o": "W rezerwacie Cisy Rokickie w Puszczy Goleniowskiej rośnie najliczniejsza w Polsce populacja cisa pospolitego, ponad 5000 okazów.",
     "src": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Cisy_Rokickie",
     "kat": "natura"
+   },
+   {
+    "ic": "church",
+    "t": "Ryglowy kościół w Dzisnej",
+    "o": "Ryglowy kościół w Dzisnej, wspomniany w 1595 roku, należy do najcenniejszych drewnianych zabytków Pomorza Zachodniego.",
+    "kat": "zabytki",
+    "src": "https://przybiernow.pl/o-gminie/zabytki-gminy-przybiernow",
+    "zr": "www"
    }
   ],
   "3203033": [
@@ -122983,6 +124583,14 @@
      "c": "Wałcz",
      "w": 1
     }
+   },
+   {
+    "ic": "tree",
+    "t": "Dąb Piastowski powalony w 1902 roku",
+    "o": "Dąb Piastowski w Wałczu miał ponad 800 lat i 743 cm w obwodzie. Wichura powaliła go 9 stycznia 1902 roku.",
+    "kat": "natura",
+    "src": "https://www.walcz.pl/szlaki-turystyczne/270-szlak-legend-waleckich",
+    "zr": "www"
    }
   ],
   "3203063": [
@@ -123092,6 +124700,14 @@
      "c": "Banie",
      "w": 1
     }
+   },
+   {
+    "ic": "mask-happy",
+    "t": "Banie, dawna Korona",
+    "o": "Legenda mówi, że Banie nazywały się kiedyś Korona, a nazwę zmieniono dopiero po zdobyciu miasta przez Brandenburczyków.",
+    "kat": "legenda",
+    "src": "https://banie.pl/strona/historia-ban",
+    "zr": "www"
    }
   ],
   "3209063": [
@@ -123431,6 +125047,14 @@
      "c": "Podwilcze",
      "w": 1
     }
+   },
+   {
+    "ic": "lightning",
+    "t": "Podwodna elektrownia w Rościnie",
+    "o": "W Rościnie na Parsęcie działa elektrownia, którą gmina reklamuje jako podwodną. W Żelimuszy jest za to jedna z największych w Europie plantacji borówki amerykańskiej.",
+    "kat": "gospodarka",
+    "src": "https://www.gmina-bialogard.pl/strona/prezentacja-gminy/560-walory-krajobrazowe-przyroda-zabytki",
+    "zr": "www"
    }
   ],
   "3201043": [
@@ -123617,6 +125241,22 @@
      "c": "Biały Bór",
      "w": 1
     }
+   },
+   {
+    "ic": "stamp",
+    "t": "Dziewczyna na pieczęci",
+    "o": "Najstarsza znana pieczęć Białego Boru, z 1394 roku, pokazuje dziewczynę w wianku i z kwiatem w ręce. Kobieca postać jest w herbie miasta do dziś, ale nie wiadomo, kim była.",
+    "kat": "historia",
+    "src": "https://bialybor.com.pl/strona/historia",
+    "zr": "www"
+   },
+   {
+    "ic": "paw-print",
+    "t": "70 par czapli w Kazimierzu",
+    "o": "W parku leśnym koło wsi Kazimierz gniazduje około 70 par czapli siwych.",
+    "kat": "natura",
+    "src": "https://bialybor.com.pl/strona/szlaki-turystyczne",
+    "zr": "www"
    }
   ],
   "1002062": [
@@ -123626,6 +125266,14 @@
     "o": "Na uroczystość przybyło wielu pielgrzymów. Legenda cudownego ocalenia Według miejscowych opowieści, w trakcie powstania styczniowego w plebanii kościelnej w Głogowcu schronił się oddział powstańczy, ścigany przez pluton Kozaków.",
     "src": "https://opencaching.pl/viewcache.php?wp=OPA1CA",
     "auto": 2
+   },
+   {
+    "ic": "map-pin",
+    "t": "Nowa Wieś, środek całej Polski",
+    "o": "W Nowej Wsi koło Kutna w 2018 roku oznaczono geodezyjny środek Polski liczony dla całego terytorium, razem z wodami morskimi.",
+    "kat": "natura",
+    "src": "https://dzieje.pl/rozmaitosci/lodzkie-oznaczono-nowy-geodezyjny-srodek-polski-w-nowej-wsi",
+    "zr": "www"
    }
   ],
   "1415092": [
@@ -124135,6 +125783,14 @@
     "o": "We wsi znajduje się zabytkowy kościół filialny pw. Andrzeja z 1722 roku.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP887G",
     "auto": 2
+   },
+   {
+    "ic": "castle-turret",
+    "t": "Wilcze Gniazdo Sydonii",
+    "o": "W Strzmielach, w zamku zwanym Wilczym Gniazdem, urodziła się w 1548 roku Sydonia von Borcke, stracona później jako czarownica.",
+    "kat": "ludzie",
+    "src": "https://radowomale.pl/szlaki-turystyczne.html",
+    "zr": "www"
    }
   ],
   "1804052": [
@@ -124818,6 +126474,14 @@
     "o": "Pierwszą fabrykę fajansu w Kole założył w 1842 roku kupiec Józef Freudenreich. Ręcznie malowane naczynia powstają tu do dziś.",
     "src": "https://pl.wikipedia.org/wiki/Koło_(miasto)",
     "kat": "gospodarka"
+   },
+   {
+    "ic": "map-trifold",
+    "t": "Lubiny i Dzierawy osobno",
+    "o": "Lubiny, Borki i Dzierawy leżą w kawałku wiejskiej gminy Koło o powierzchni 19 km², który nie styka się z resztą.",
+    "kat": "natura",
+    "src": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "zr": "www"
    }
   ],
   "3216042": [
