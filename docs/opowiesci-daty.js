@@ -24,7 +24,7 @@ window.OPOWIESCI_DATY = {
   "czarne": {"updated":"2026-12-26T16:02:46.993Z","fingerprint":"24e2294811d670ade47ac3f3f4cab47f99e1c62258ebcc31a8375f579a5f16e8"},
   "dalekie": {"updated":"2026-12-27T03:48:02.701Z","fingerprint":"03f3f47ca3f12562a6ff94ef99483a0c9a546a260fbc18311449888fa03556c5"},
   "deszcz": {"updated":"2026-12-20T09:03:40+01:00","fingerprint":"968bada4f93172b44d2c0a826bd1f8a4797bdfb0ff225bb53162367b7669a49e"},
-  "diabel": {"updated":"2026-12-27T23:39:11.674Z","fingerprint":"32610605d9597eab4e581247ee3cbcf97304af055c690f0e4d8c9a7db22814db"},
+  "diabel": {"updated":"2026-12-27T23:56:40.924Z","fingerprint":"0fa33a127e1e4fb6d6fd2414511e190d1eb74005c2e48786f7e6919255af1734"},
   "domkipradu": {"updated":"2026-12-27T17:47:18.924Z","fingerprint":"adb788c64f85173d97d331e5dcb8404d442ff5d03496cba4d7789d56861f70af"},
   "domy": {"updated":"2026-12-25T09:41:57+01:00","fingerprint":"a762e91115da0b40a4a446518bd15b09a89afc1b04f4d91222aa67f2d164ed25"},
   "drogi": {"updated":"2026-12-07T10:01:28+01:00","fingerprint":"1d0ebd895c84e75a4f513bab69abdc38f6fd9d8e5fa9043b84a40a7f093e02f1"},
