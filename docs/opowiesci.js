@@ -649,12 +649,13 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
   const sym = window.OPOWIESCI_SYM?.({ map, dawneKafle, ic, esc, json: u => geojson(u), bezRuchu: () => bezRuchu(), po: () => { dopasuj(); wiecej(); } });
   const vis = (id, on) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
   /* Widok z ukosa sięga za granicę, gdzie ortofotomapa ma czarne kafle. Zasłania je jasna plama wzdłuż dokładnej granicy; od morza zostaje otwarta. */
-  let maskaDane = null, maskaChce = false;
-  const maska = async on => { maskaChce = on; if (!on || map.getLayer("op-maska")) return vis("op-maska", on);
+  let maskaDane = null, maskaChce = false; // rzeźba terenu poza Polską jest czarna, więc maska leży wtedy nad nią
+  const maskaNad = () => { if (map.getLayer("op-stara") && map.getLayer("op-v-f")) map.moveLayer("op-maska", "op-v-f"); };
+  const maska = async on => { maskaChce = on; if (!on || map.getLayer("op-maska")) { if (on) maskaNad(); return vis("op-maska", on); }
     maskaDane ??= fetch("data/opowiesci/granica_panstwa.json").then(r => r.json()).then(j => { const L = Object.fromEntries(j.features.map(f => [f.properties.k, f.geometry.coordinates])), w = [...L.cz, ...L.sk, ...L.ua, ...L.by, ...L.lt, ...L.ru, [19.6435, 57], [14.2261, 57], ...L.de]; w.push(w[0]);
       return { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [[[0, 42], [40, 42], [40, 62], [0, 62], [0, 42]], w] } }; }).catch(() => (maskaDane = null));
     const g = await maskaDane; if (!g || !maskaChce || !map.getLayer("op-orto") || map.getSource("op-maska")) return;
-    const po = map.getStyle().layers, i = po.findIndex(l => l.id === "op-orto"); map.addSource("op-maska", { type: "geojson", data: g, tolerance: .05 }); map.addLayer({ id: "op-maska", type: "fill", source: "op-maska", paint: { "fill-color": "#e7ebe4", "fill-antialias": false } }, po[i + 1]?.id); };
+    const po = map.getStyle().layers, i = po.findIndex(l => l.id === "op-orto"); map.addSource("op-maska", { type: "geojson", data: g, tolerance: .05 }); map.addLayer({ id: "op-maska", type: "fill", source: "op-maska", paint: { "fill-color": "#e7ebe4", "fill-antialias": false } }, po[i + 1]?.id); maskaNad(); };
   /* Podkład kroku o jednym miejscu: dzisiejsza mapa, zdjęcie z lotu ptaka i dawne mapy tej okolicy. Gdzie mamy starą mapę, wczytuje się od razu.
      data/opowiesci/stare_zasieg.json: wydanie → wiersz kafli z13 → [od, do, rok]; wycinki.json: dodatkowo dawne zdjęcia lotnicze
      „opowieść|tytuł kroku” → [obrazek, klucz dla stara(), rok, środek, szerokość kadru w km] */
@@ -829,7 +830,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     if (map.getSource("op-g")) { map.removeFeatureState({ source: "op-g" }); if (d.fill) for (const f of Z.geo.features) { const c = d.fill(f.properties.k); if (c) map.setFeatureState({ source: "op-g", id: f.properties.k }, { c }); }
       const me = window.PLOTS_GMINY?.current?.(); if (d.fill && me) map.setFeatureState({ source: "op-g", id: me }, { sel: true }); }
     if (d.zab || d.zabFill) liniaZaborow();
-    vis("op-fill", !!d.fill); vis("op-line", !!d.fill); vis("op-sel", !!d.fill); vis("op-orto", !!d.orto); maska(!!d.orto && !!(step.k?.skos || step.k?.teren || step.k?.maska)); const wAt = p?.lista?.find(q => q.v === d.stara)?.wat || p?.at, jestStara = stara(d.stara, d.staraBB, wAt), wOrto = !p?.loty && d.orto && wyciety("orto", p?.at);
+    vis("op-fill", !!d.fill); vis("op-line", !!d.fill); vis("op-sel", !!d.fill); vis("op-orto", !!d.orto); const wAt = p?.lista?.find(q => q.v === d.stara)?.wat || p?.at, jestStara = stara(d.stara, d.staraBB, wAt); maska(d.stara === "nmt" || !!d.orto && !!(step.k?.skos || step.k?.teren || step.k?.maska)); const wOrto = !p?.loty && d.orto && wyciety("orto", p?.at);
     podspod(p?.loty ? null : wOrto || (jestStara && wyciety(d.stara, wAt)) || null); if (wOrto?.brzeg) vis("op-orto", false); // przy granicy i nad morzem żywe kafle są czarne, wycinek ma tam przezroczystość
     else if (wOrto) zyweOrto(p.at).then(ok => { if (!ok && ui && my === rtok) vis("op-orto", false); });
     storyLabelTone(!!d.orto || (jestStara && aerialLabelBase(d.stara)));

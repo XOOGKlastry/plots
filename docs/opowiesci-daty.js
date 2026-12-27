@@ -35,7 +35,7 @@ window.OPOWIESCI_DATY = {
   "fabryki": {"updated":"2026-12-21T22:27:09+01:00","fingerprint":"5cfb041fcb1883f8a8da96b9d96506dfff0f8531c31b20b4d4fcc99d1062939f"},
   "figurki": {"updated":"2026-12-23T17:27:49+01:00","fingerprint":"657a32600c50511c54f2a57011d1f2acf334066ab8dadd365aeb398519d4920e"},
   "gatunki": {"updated":"2026-12-22T15:44:47+01:00","fingerprint":"6b0b6d1b192ab86ef65531e0c4bf51b3dbf92b143b95f8a7b1cccbad6b0d20af"},
-  "gazowe": {"updated":"2026-12-27T11:20:04.322Z","fingerprint":"bc386a72bfa7616dca482fd2c3c86ce6fbb9bcfd8515d394f195d3506bd9d0bc"},
+  "gazowe": {"updated":"2026-12-27T13:35:03.245Z","fingerprint":"dce1bba806b666f7474b2af5cd7882391b8d00d56c182c7bbad2d1acf3745e4e"},
   "gieldy": {"updated":"2026-12-25T21:45:10.516Z","fingerprint":"4357aad1c611f2e9b3d47660cfe93b613d25cc73f1605432ef81da654f789dd8"},
   "gleby": {"updated":"2026-12-22T15:44:47+01:00","fingerprint":"fed83f0201fa578fc9666b5bef3b11a9d9aeffb73e2fbb52cc2d761bdf7e0aa1"},
   "goraca": {"updated":"2026-12-27T11:20:04.322Z","fingerprint":"53ef95f3b7f5c998c4923337d8ac5b5bf38742bc5e4ba425168c5f966ca66b1a"},

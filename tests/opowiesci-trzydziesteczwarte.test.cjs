@@ -40,3 +40,6 @@ test("szlaki Tatr mają pięć znanych kolorów i leżą w Polsce", () => {
   for (const [c, o, l] of [...d.tatry, ...d.babia]) { assert.ok("rbgyk".includes(c), c); assert.ok(Number.isInteger(o)); assert.ok(l.length > 1 && l.every(p => p[0] > 19.4 && p[0] < 20.4 && p[1] > 49.1 && p[1] < 49.7)); }
 });
 test("zdjęcie z poprzedniego kroku znika, gdy nowe wczytuje się długo", () => assert.match(fs.readFileSync(path.join(docs, "opowiesci-kadr.js"), "utf8"), /schowajStare\(\); pokaz\(0\)/));
+test("rzeźba terenu za granicą jest zasłonięta: usługa oddaje tam czarne kafle", () => {
+  const s = fs.readFileSync(path.join(docs, "opowiesci.js"), "utf8"); assert.match(s, /maska\(d\.stara === "nmt" \|\|/); assert.match(s, /moveLayer\("op-maska", "op-v-f"\)/);
+});
