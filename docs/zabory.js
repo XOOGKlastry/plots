@@ -1,6 +1,7 @@
 /* Podziały na mapie Polski: czy wskaźnik „widać” zaborami, podziałem na miasta i wsie, miastami wojewódzkimi (obecnymi i dawnymi) albo małymi miastami.
    Dane: data/zabory.json (gmina -> zabór wg granic OpenHistoricalMap; generator mapgen/zabory/zabory.py), dawne-woj.js (siedziby województw),
    typ gminy i ludność z karty gminy.
+   To druga zakładka panelu „Polska”: na górze zabory (zdanie, mediany, kolory na mapie, wskaźniki, w których je najlepiej widać), pod spodem inne podziały.
    Miary na rangach: dla podziału na kilka grup epsilon² Kruskala-Wallisa (jaka część różnic między gminami przypada na różnice między grupami),
    dla jednej grupy (np. 18 miast wojewódzkich) prawdopodobieństwo, że gmina z grupy ma wyższą wartość niż gmina spoza niej (AUC). */
 (function () {
@@ -12,7 +13,8 @@
   const COLOR = { ros: "#c92a2a", pru: "#1c4fa1", aus: "#e8a317" };
   const MULTI = [0.15, 0.06], BIN = [0.7, 0.5]; // strong / weak: epsilon², |2·AUC − 1|
   const DW = window.DawneWoj || { dawne: {}, obecne: [] };
-  let data = null, last = null, ranking = null, sel = null, overlay = null, rankFactor = null, sets = null;
+  let data = null, last = null, sel = null, overlay = null, rankFactor = "typ", sets = null, tlo = "w", ile = 8;
+  const ranking = {}, liczy = {}, panel = $("#statsPanel"), ZP = "zakladka", naZaborach = () => panel?.dataset.zak === "zab";
   const load = () => data || (data = fetch("data/zabory.json").then(r => r.ok ? r.json() : null).catch(() => null));
 
   const TYP = { "gmina miejska": "m", "gmina miejsko-wiejska": "mw", "gmina wiejska": "w" };
@@ -109,6 +111,8 @@
       map.addSource("zabory-labels", { type: "geojson", data: { type: "FeatureCollection", features: Object.entries(pos).map(([z, c]) => ({ type: "Feature", properties: { t: "Zabór " + NAME[z] }, geometry: { type: "Point", coordinates: c } })) } });
     }
     const font = ["Barlow Semi Condensed Medium"];
+    if (!map.getSource("zabory-obszary")) map.addSource("zabory-obszary", { type: "geojson", data: d.obszary });
+    if (!map.getLayer("zabory-tlo")) map.addLayer({ id: "zabory-tlo", type: "fill", source: "zabory-obszary", filter: ["has", "z"], paint: { "fill-color": ["match", ["get", "z"], "ros", COLOR.ros, "pru", COLOR.pru, COLOR.aus], "fill-opacity": 0.72 } });
     if (!map.getLayer("zabory-case")) map.addLayer({ id: "zabory-case", type: "line", source: "zabory-lines", filter: ["==", ["get", "t"], "1914"], paint: { "line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 4.5, 9, 8], "line-opacity": 0.9 } });
     if (!map.getLayer("zabory-1939")) map.addLayer({ id: "zabory-1939", type: "line", source: "zabory-lines", filter: ["==", ["get", "t"], "1939"], paint: { "line-color": "#111318", "line-opacity": 0.75, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1.3, 9, 2.2], "line-dasharray": [2, 1.6] } });
     if (!map.getLayer("zabory-line")) map.addLayer({ id: "zabory-line", type: "line", source: "zabory-lines", filter: ["==", ["get", "t"], "1914"], paint: { "line-color": "#111318", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 2.2, 9, 4] } });
@@ -124,13 +128,13 @@
     map.setFilter("podzial-case", filter); map.setFilter("podzial-line", filter);
   }
   function hideAll() {
-    for (const id of ["zabory-case", "zabory-1939", "zabory-line", "zabory-label", "podzial-case", "podzial-line"]) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "none");
+    for (const id of ["zabory-tlo", "zabory-case", "zabory-1939", "zabory-line", "zabory-label", "podzial-case", "podzial-line"]) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "none");
   }
   async function setOverlay(id) {
     overlay = id; hideAll(); if (!id) return;
     if (id === "zab") {
       const d = await load(); if (!d) { app.toast("Dane zaborów są chwilowo niedostępne"); return; }
-      zabLayers(d); for (const l of ["zabory-case", "zabory-1939", "zabory-line", "zabory-label"]) map.setLayoutProperty(l, "visibility", "visible");
+      zabLayers(d); if (overlay !== "zab") return; for (const l of ["zabory-tlo", "zabory-case", "zabory-1939", "zabory-line", "zabory-label"]) if (map.getLayer(l)) map.setLayoutProperty(l, "visibility", l !== "zabory-tlo" || tlo === "z" ? "visible" : "none");
       return;
     }
     const f = FACTORS.find(x => x.id === id);
@@ -149,29 +153,30 @@
     if (sets.male.has(k)) bits.push("małe miasto");
     return `<p class="zab-sel">${esc(g.n)}: ${esc(bits.join(", ") || g.typ || "")}.</p>`;
   }
+  /* Pogoda, słońce i gleby układają się same: różnica między zaborami nic tu nie mówi o historii. */
+  const PRZYRODA = /^(slonce_|imgw_|pory_|ghi|pvout|wiatr|susza_|lasy_|geotermia|wysok|spadek)/;
+  const wiersz = (def, m, f) => `<li><button type="button" data-zab-show="${esc(def.key)}" data-zab-sf="${f.id}"${last?.def.key === def.key ? ' aria-current="true"' : ""}><span>${esc(def.label)}<small>${esc(def.category)}</small></span><b>${esc(say(f, m))}</b></button></li>`;
   async function render(detail) {
     last = detail;
-    const box = $("#statsZabory"); if (!box) return;
-    if (detail.def.cat) { box.innerHTML = ""; if (overlay) setOverlay(null); return; }
-    const d = await load(); if (!d || last !== detail) { if (!d) box.innerHTML = ""; return; }
-    groups();
-    const Z = d.gminy, R = ranked(detail.values), def = detail.def;
-    const size = sizeDriven(R), res = FACTORS.map(f => ({ f, m: measure(f, R, Z, size) })).filter(x => x.m);
-    const best = res.filter(x => x.m.level === "strong").sort((a, b) => b.m.norm - a.m.norm)[0];
-    const verdict = !res.length ? "Za mało gmin z danymi, żeby to ocenić." : best
-      ? `<b>${esc(best.f.verdict)}</b>: ${best.f.kind === "multi" ? `przypada na nie ${Math.round(best.m.e * 100)}% różnic między gminami` : `${best.m.auc >= 0.5 ? "mają wyższe wartości" : "mają niższe wartości"} niż ${Math.round((best.m.auc >= 0.5 ? best.m.auc : 1 - best.m.auc) * 100)}% gmin podobnej wielkości`}.`
-      : "Żaden z podziałów nie odróżnia tu wyraźnie gmin.";
-    const bar = x => `<em><s style="width:${Math.min(100, x.m.norm * 100).toFixed(0)}%"></s></em>`;
+    const box = $("#statsZabory"); if (!box || !naZaborach()) return;
+    const d = await load(); if (last !== detail || !naZaborach()) return;
+    if (!d) { box.innerHTML = `<p class="zab-src">Dane zaborów są chwilowo niedostępne. Spróbuj za chwilę.</p>`; return; }
+    groups(); if (!overlay) setOverlay("zab");
+    const Z = d.gminy, def = detail.def, kat = !!def.cat, otw = box.querySelector(".zab-inne")?.open;
+    const R = kat ? [] : ranked(detail.values), size = !kat && sizeDriven(R), res = kat ? [] : FACTORS.map(f => ({ f, m: measure(f, R, Z, size) })).filter(x => x.m), zb = res.find(x => x.f.id === "zab"), inne = res.filter(x => x.f.id !== "zab");
+    const zdanie = kat ? ["Tu nie ma czego mierzyć", "Ta mapa pokazuje komitety, a nie liczby. Wybierz wskaźnik z listy niżej."] : PRZYRODA.test(def.key) ? ["To sprawa przyrody, nie zaborów", "Słońce, pogoda i gleby różnią się między częściami kraju same z siebie. Wybierz niżej wskaźnik, który zależał od ludzi."] : !zb ? ["Za mało danych", "Ten wskaźnik zna zbyt mało gmin, żeby porównać zabory."] :
+      [{ strong: "Tu zabory widać wyraźnie", weak: "Tu zabory widać słabo", none: "Tu zaborów prawie nie widać" }[zb.m.level], `Dawna granica odpowiada za ${Math.round(zb.m.e * 100)}% różnic między gminami. Niżej typowa gmina w każdej części kraju.`];
     const lvl = { strong: "wyraźnie", weak: "słabo", none: "prawie wcale", size: "nie oceniam" };
-    const row = x => {
-      const open = sel === x.f.id;
-      return `<li class="zab-f is-${x.m.level}${open ? " is-open" : ""}"><button type="button" data-zab-f="${x.f.id}" aria-expanded="${open}"${x.m.level === "size" ? " disabled" : ""} class="${best === x && overlay !== x.f.id ? "is-suggested" : ""}"><span>${esc(x.f.name)}<small>${lvl[x.m.level]} · ${esc(say(x.f, x.m))}</small></span>${bar(x)}<i>${overlay === x.f.id ? "Ukryj" : "Pokaż"}</i></button>${open ? detailHtml(x, detail, Z) : ""}</li>`;
-    };
-    box.innerHTML = `<div class="zab-head${best ? " is-strong" : ""}">${icon(best?.f.id === "zab" || !best ? "zabory" : "buildings", "zab-ic")}<div><b>Co widać na tej mapie?</b><p>${verdict}</p></div></div>
-      <ol class="zab-fs">${res.map(row).join("")}</ol>${selLine(detail.selectedId, Z)}
-      <button type="button" class="zab-more" data-zab-rank>${icon("chart-bar")}Gdzie najbardziej widać te podziały?</button><div id="zabRank"></div>
-      <p class="zab-src">Pasek: siła podziału (pełny = wyraźnie). Dla zaborów i typów gmin to część różnic między gminami, którą wyjaśnia podział; dla miast to, jak często miasto z grupy ma wyższą (albo niższą) wartość niż gmina podobnej wielkości (wskaźniki zależne głównie od liczby mieszkańców pomijam). Zabory wg granic z 1914 r. (<a href="https://www.openhistoricalmap.org/" target="_blank" rel="noopener noreferrer">OpenHistoricalMap</a>), linia przerywana: granica polsko-niemiecka 1922–1939. Dawne stolice: podział z 1975 r.</p>`;
-    if (ranking) drawRank();
+    const row = x => { const open = sel === x.f.id && overlay === sel;
+      return `<li class="zab-f is-${x.m.level}${open ? " is-open" : ""}"><button type="button" data-zab-f="${x.f.id}" aria-expanded="${open}"${x.m.level === "size" ? " disabled" : ""}><span>${esc(x.f.name)}<small>${lvl[x.m.level]} · ${esc(say(x.f, x.m))}</small></span><em><s style="width:${Math.min(100, x.m.norm * 100).toFixed(0)}%"></s></em><i>${open ? "Ukryj" : "Pokaż"}</i></button>${open ? detailHtml(x, detail, Z) : ""}</li>`; };
+    box.innerHTML = `<div class="zab-head${zb?.m.level === "strong" ? " is-strong" : ""}">${icon("zabory", "zab-ic")}<div><b>${zdanie[0]}</b><p>${zdanie[1]}</p></div></div>
+      ${zb ? detailHtml(zb, detail, Z) : ""}${selLine(detail.selectedId, Z)}
+      <div class="stats-seg zab-tlo" role="group" aria-label="Kolory na mapie"><button type="button" data-zab-tlo="w" aria-pressed="${tlo === "w"}">Kolory wskaźnika</button><button type="button" data-zab-tlo="z" aria-pressed="${tlo === "z"}">Kolory zaborów</button></div>
+      <h3 class="zab-h">Gdzie zabory widać najlepiej</h3><div id="zabTop"></div>
+      <button type="button" class="zab-more" data-zab-op>${icon("book-open")}Przeczytaj opowieść „Zabory wciąż widać”</button>
+      <details class="zab-inne"${otw || sel && sel !== "zab" ? " open" : ""}><summary>Inne podziały Polski</summary>${inne.length ? `<ol class="zab-fs">${inne.map(row).join("")}</ol>` : ""}<h3 class="zab-h">Gdzie je najlepiej widać</h3><div id="zabRank"></div></details>
+      <p class="zab-src">Liczby przy kolorach to mediany: połowa gmin ma więcej, połowa mniej. Granice z 1914 r. według <a href="https://www.openhistoricalmap.org/" target="_blank" rel="noopener noreferrer">OpenHistoricalMap</a>, linia przerywana to granica polsko-niemiecka z lat 1922–1939. Miasta porównujemy z gminami podobnej wielkości, a dawne stolice to podział z 1975 r.</p>`;
+    drawTop(); if (box.querySelector(".zab-inne").open) drawRank();
   }
   function detailHtml(x, detail, Z) {
     const M = medians(detail.values, x.f, Z), def = detail.def;
@@ -182,40 +187,55 @@
     return `<ol class="zab-med" aria-label="Mediana wskaźnika w grupach">${rows.map(li).join("")}</ol>`;
   }
 
-  /* All indicators ranked by each factor; computed once, on demand. */
-  async function buildRank() {
-    const d = await load(); if (!d) return;
-    groups();
-    const out = [], list = window.StatsMap.defs().filter(x => !x.cat);
-    for (let i = 0; i < list.length; i++) {
-      const R = ranked(window.StatsMap.series(list[i])), size = sizeDriven(R);
-      out.push([list[i], Object.fromEntries(FACTORS.map(f => [f.id, measure(f, R, d.gminy, size)]))]);
-      if (i % 30 === 29) await new Promise(r => setTimeout(r));
+  /* Wszystkie wskaźniki ustawione według siły jednego podziału; liczone raz, na żądanie, porcjami, żeby strona nie stanęła. */
+  const buildRank = fid => liczy[fid] || (liczy[fid] = (async () => {
+    const d = await load(); if (!d) { delete liczy[fid]; return null; }
+    groups(); const f = FACTORS.find(x => x.id === fid), out = []; let t0 = performance.now();
+    for (const def of window.StatsMap.defs().filter(x => !x.cat && !(fid === "zab" && PRZYRODA.test(x.key)))) {
+      const R = ranked(window.StatsMap.series(def)), m = measure(f, R, d.gminy, f.kind === "bin" && sizeDriven(R));
+      if (m && m.level !== "size") out.push([def, m]);
+      if (performance.now() - t0 > 24) { await new Promise(r => setTimeout(r)); t0 = performance.now(); }
     }
-    ranking = out;
+    return ranking[fid] = out.sort((a, b) => b[1].norm - a[1].norm);
+  })());
+  async function drawTop() {
+    const el = $("#zabTop"); if (!el) return; const f = FACTORS[0];
+    if (!ranking.zab) { el.innerHTML = `<p class="zab-src" role="status">Sprawdzam wszystkie wskaźniki…</p>`; await buildRank("zab"); if (!el.isConnected) return; }
+    const W = ranking.zab || [], ile1 = {}, L = ile > 8 ? W : W.filter(([d]) => { const g = d.key.split("_")[0]; return (ile1[g] = (ile1[g] || 0) + 1) <= 2; }); el.innerHTML = `<ol class="zab-rank">${L.slice(0, ile).map(([d, m]) => wiersz(d, m, f)).join("")}</ol>${L.length > ile && ile < 40 ? `<button type="button" class="zab-more" data-zab-wiecej>Pokaż więcej</button>` : ""}`;
   }
-  function drawRank() {
-    const el = $("#zabRank"); if (!el || !ranking) return;
-    const fid = rankFactor || sel || "zab", f = FACTORS.find(x => x.id === fid);
-    const list = ranking.filter(r => r[1][fid] && r[1][fid].level !== "size").sort((a, b) => b[1][fid].norm - a[1][fid].norm);
-    const strong = list.filter(r => r[1][fid].level === "strong").length;
-    el.innerHTML = `<div class="zab-chips">${FACTORS.map(x => `<button type="button" data-zab-rf="${x.id}" aria-pressed="${x.id === fid}">${esc(x.name)}</button>`).join("")}</div>
-      <p class="zab-src">${f.verdict}: ${strong} z ${list.length} wskaźników. Kliknij, aby zobaczyć mapę.</p>
-      <ol class="zab-rank">${list.slice(0, 15).map(([def, m]) => `<li><button type="button" data-zab-show="${esc(def.key)}" data-zab-sf="${fid}"><span>${esc(def.label)}<small>${esc(def.category)}</small></span><b>${esc(say(f, m[fid]))}</b></button></li>`).join("")}</ol>`;
+  async function drawRank() {
+    const el = $("#zabRank"); if (!el) return; const f = FACTORS.find(x => x.id === rankFactor);
+    const chips = `<div class="zab-chips">${FACTORS.slice(1).map(x => `<button type="button" data-zab-rf="${x.id}" aria-pressed="${x.id === rankFactor}">${esc(x.name)}</button>`).join("")}</div>`;
+    if (!ranking[f.id]) { el.innerHTML = chips + `<p class="zab-src" role="status">Sprawdzam wszystkie wskaźniki…</p>`; await buildRank(f.id); if (!el.isConnected || rankFactor !== f.id) return; }
+    el.innerHTML = chips + `<ol class="zab-rank">${(ranking[f.id] || []).slice(0, 10).map(([d, m]) => wiersz(d, m, f)).join("")}</ol>`;
   }
 
+  /* --- zakładka --- */
+  function adres(on) { try { const u = new URL(location.href); on ? u.searchParams.set(ZP, "zabory") : u.searchParams.delete(ZP); history.replaceState(history.state, "", u); } catch { /* adres to tylko ułatwienie */ } }
+  async function zakladka(id) {
+    if (!panel || panel.dataset.zak === id) return; panel.dataset.zak = id;
+    panel.querySelectorAll("[data-stab]").forEach(b => { const j = b.dataset.stab === id; b.setAttribute("aria-selected", String(j)); b.tabIndex = j ? 0 : -1; });
+    sel = null; adres(id === "zab"); panel.scrollTop = 0; await setOverlay(id === "zab" ? "zab" : null); if (last) render(last);
+  }
+  async function open() { app.closeLayers?.(); if (!window.StatsMap.isOpen()) await window.Dashboard?.go("statystyki"); await zakladka("zab"); if (app.isMobile?.() && document.body.classList.contains("stats-mini")) $("#statsHandle")?.click(); }
+  if (new URLSearchParams(location.search).get(ZP) === "zabory") { let raz = 0; document.addEventListener("stats:render", () => { if (!raz++) zakladka("zab"); }); }
+  panel?.querySelector(".stats-tabs")?.addEventListener("keydown", e => { if (!/^Arrow(Left|Right)$/.test(e.key)) return; e.preventDefault(); const b = panel.querySelector('[data-stab][aria-selected="false"]'); zakladka(b.dataset.stab); b.focus(); });
+
   document.addEventListener("stats:render", e => render(e.detail));
-  document.addEventListener("stats:close", () => { overlay = null; hideAll(); });
+  document.addEventListener("stats:close", () => { overlay = null; hideAll(); if (naZaborach()) adres(false); });
+  document.addEventListener("plots:basemap", () => { if (overlay) setTimeout(() => setOverlay(overlay), 300); });
+  document.addEventListener("toggle", e => { if (e.target.matches?.(".zab-inne") && e.target.open) drawRank(); }, true);
   document.addEventListener("click", async e => {
+    const zk = e.target.closest("[data-stab]"); if (zk) return zakladka(zk.dataset.stab);
+    if (e.target.closest("[data-zabory]")) return open();
+    const tb = e.target.closest("[data-zab-tlo]"); if (tb) { tlo = tb.dataset.zabTlo; sel = null; panel.dataset.tlo = tlo; await setOverlay("zab"); if (last) render(last); return; }
+    if (e.target.closest("[data-zab-op]")) { try { (await (window.Opowiesci || window.AtlasLoadStories())).open("zabory"); } catch { app.toast("Opowieść nie wczytała się. Spróbuj jeszcze raz."); } return; }
+    if (e.target.closest("[data-zab-wiecej]")) { ile += 16; return drawTop(); }
     const fb = e.target.closest("[data-zab-f]");
-    if (fb) { const id = fb.dataset.zabF; const off = sel === id && overlay === id; sel = off ? null : id; await setOverlay(off ? null : id); if (last) render(last); return; }
+    if (fb) { const id = fb.dataset.zabF, off = sel === id && overlay === id; sel = off ? null : id; await setOverlay(off ? "zab" : id); if (last) render(last); return; }
     const rf = e.target.closest("[data-zab-rf]"); if (rf) { rankFactor = rf.dataset.zabRf; drawRank(); return; }
-    if (e.target.closest("[data-zab-rank]")) {
-      const el = $("#zabRank"); if (!ranking) { el.innerHTML = `<p class="zab-src">Liczę dla wszystkich wskaźników…</p>`; await buildRank(); }
-      drawRank(); return;
-    }
     const b = e.target.closest("[data-zab-show]");
-    if (b) { sel = b.dataset.zabSf; await setOverlay(sel); window.StatsMap.open(b.dataset.zabShow, { keepView: true }); }
+    if (b) { sel = b.dataset.zabSf === "zab" ? null : b.dataset.zabSf; tlo = panel.dataset.tlo = "w"; await setOverlay(sel || "zab"); window.StatsMap.open(b.dataset.zabShow, { keepView: true }); }
   });
-  window.Zabory = { toggle: v => setOverlay(v === false ? null : "zab"), measure };
+  window.Zabory = { toggle: v => setOverlay(v === false ? null : "zab"), measure, open, zakladka };
 })();

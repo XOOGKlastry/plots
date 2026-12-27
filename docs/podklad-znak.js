@@ -302,6 +302,6 @@ body.pz-open .plots-podklad-znak[data-mode="toolbar"],body.struct-open .plots-po
     picker(o){picker=storyMode&&o&&typeof o.toggle==="function"?o:null;refresh();},
     pickerFocus(){if(storyMode&&picker&&!box?.hidden)box?.focus?.({preventScroll:true});},
     camera(p,z){if(p&&Number.isFinite(p.lng)&&Number.isFinite(p.lat)){point=[p.lng,p.lat];zoom=z;refresh();}},
-    placeToolbar,toolbarLayout,toolbarFor,resolve,thumbnail,svgFor
+    placeToolbar,toolbarLayout,toolbarFor,resolve,thumbnail,svgFor,katalog:catalogPromise
   };
 })();

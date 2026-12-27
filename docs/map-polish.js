@@ -41,12 +41,12 @@
 
   /* ---------- podkład: rzeźba terenu i porównanie w tym samym okienku ---------- */
   const tools=node("div","ap-map-tools");
-  tools.innerHTML=`<button type="button" class="ap-terrain" aria-pressed="false"><img src="img/podklady/m/nmt-00dffad.webp" alt="" loading="lazy" decoding="async"><b>Rzeźba terenu</b></button><button type="button" class="ap-compare"><span class="ap-split" aria-hidden="true"></span><b>Porównaj suwakiem</b></button>`;
+  tools.innerHTML=`<button type="button" class="ap-terrain" aria-pressed="false"><img src="img/podklady/m/nmt-00dffad.webp" alt="" loading="lazy" decoding="async"><b>Rzeźba terenu</b></button><button type="button" class="ap-compare"><span class="ap-split" aria-hidden="true"></span><b>Dwie mapy obok siebie</b></button>`;
   box.querySelector(".bm-in").append(tools);
   const terrain=tools.querySelector(".ap-terrain"), compare=tools.querySelector(".ap-compare");
-  terrain.title="Cieniowanie z lidaru, GUGiK";compare.title="Mapa topograficzna obok zdjęcia z lotu ptaka";
+  terrain.title="Cieniowanie z lidaru, GUGiK";compare.title="Dawna mapa, zdjęcie albo rzeźba terenu, z linią do przesuwania";
   terrain.onclick=async()=>{const cb=document.getElementById("x-cieniowanie");if(!cb){app.toast("Warstwy terenu jeszcze się wczytują.");return;}const on=!cb.checked;if(on && app.basemap()!=="map")await app.setBasemap("map");if(cb.checked!==on){cb.checked=on;cb.dispatchEvent(new Event("change",{bubbles:true}));}};
-  compare.onclick=()=>typeof window.ExtraLayers?.compare==="function"?window.ExtraLayers.compare():app.toast("Porównanie jeszcze się wczytuje.");
+  compare.onclick=()=>window.AtlasDwieMapy?window.AtlasDwieMapy():app.toast("Porównanie jeszcze się wczytuje.");
 
   /* ---------- lista włączonych warstw ---------- */
   const sekcja=node("section","ap-active");sekcja.id="mapActive";sekcja.hidden=true;sekcja.setAttribute("aria-label","Włączone na mapie");
@@ -114,7 +114,6 @@
     fab.classList.toggle("ap-swieci",!!n);const opis=n?`Warstwy mapy, włączone: ${n}`:"Warstwy mapy";if(fab.getAttribute("aria-label")!==opis)fab.setAttribute("aria-label",opis);
     if(panel.hidden)return;
     naMiejsce();if(terrain.getAttribute("aria-pressed")!==String(!!t?.checked))terrain.setAttribute("aria-pressed",String(!!t?.checked));
-    const porown=window.ExtraLayers?.comparisonActive?.()?"Zakończ porównanie":"Porównaj suwakiem", pb=compare.querySelector("b");if(pb.dataset.pl!==porown){pb.dataset.pl=porown;pb.textContent=porown;}
     if(sekcja.hidden!==!n)sekcja.hidden=!n;renderList();
     if(dotyk&&(performance.now()-dotyk.t>900||!dotyk.el.isConnected))dotyk=null;
     if(dotyk){const o=dotyk.el.getBoundingClientRect().top-dotyk.y;if(Math.abs(o)>1)panel.scrollTop+=o;}

@@ -48,7 +48,7 @@
     ["opowiesci-jedenaste.js?v=5", "OPOWIESCI_JEDENASTE"],
     ["opowiesci-dwunaste.js?v=10", "OPOWIESCI_DWUNASTE"],
     ["opowiesci-trzynaste.js?v=8", "OPOWIESCI_TRZYNASTE"],
-    ["opowiesci-czternaste.js?v=2", "OPOWIESCI_CZTERNASTE"],
+    ["opowiesci-czternaste.js?v=7", "OPOWIESCI_CZTERNASTE"],
     ["opowiesci-pietnaste.js?v=1", "OPOWIESCI_PIETNASTE"],
     ["opowiesci-szesnaste.js?v=4", "OPOWIESCI_SZESNASTE"],
     ["opowiesci-siedemnaste.js?v=1", "OPOWIESCI_SIEDEMNASTE"],
@@ -73,7 +73,7 @@
     ["opowiesci-symulacje.js?v=30", "OPOWIESCI_SYM"],
     ["opowiesci-punkty.js?v=13", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=2", "OPOWIESCI_PODKLADY"],
-    ["opowiesci-daty.js?v=32", "OPOWIESCI_DATY"],
+    ["opowiesci-daty.js?v=34", "OPOWIESCI_DATY"],
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
     ["opowiesci-kadr.js?v=2", "OPOWIESCI_KADR"],
     ["opinie.js?v=2", "Opinie"],
@@ -132,6 +132,12 @@
     setTimeout(()=>energia({adres,wroc:s?.story?s:null}),s?80:d?.open===false?250:0);
   });
   if(q.has("energia")){const start=()=>energia({adres:q.get("energia")});
+    if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
+  // Dwie mapy obok siebie z linią do przesuwania: panel warstw albo adres ?suwak=lewa,prawa.
+  const styl=href=>new Promise(r=>{if(document.querySelector(`link[href="${href}"]`))return r();const l=document.createElement("link");l.rel="stylesheet";l.href=href;l.onload=l.onerror=()=>r();document.head.append(l);});
+  const dwie=o=>Promise.all([load("dwie-mapy.js?v=1","DwieMapy"),styl("dwie-mapy.css?v=1")]).then(([d])=>d.open(o)).catch(()=>app.toast("Nie udało się wczytać porównania map. Spróbuj ponownie."));
+  window.AtlasDwieMapy=dwie;
+  if(q.has("suwak")){const [l,r]=q.get("suwak").split(","),start=()=>dwie({...(l?{l}:{}),...(r?{r}:{})});
     if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Pomiary i analizy (punkt, obszar, bufory, odległość, profil terenu, cienie): przycisk [data-analiza] albo adres ?analiza=typ:lon,lat;lon,lat.
   const analiza=o=>load("analiza-model.js?v=1","AnalizaModel").then(()=>Promise.all([load("analiza-dane.js?v=6","AnalizaDane"),load("strefy-model.js?v=1","StrefyModel"),load("strefy.js?v=2","Strefy")])).then(()=>load("analiza.js?v=5","Analiza")).then(a=>a.open(o)).catch(()=>app.toast("Nie udało się wczytać narzędzia. Spróbuj ponownie."));

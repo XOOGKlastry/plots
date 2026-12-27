@@ -92,7 +92,7 @@
   /* stare mapy z Cloudflare R2: jeden plik PMTiles na wydanie (mapgen/xyz2pmtiles.py); bez adresu działają kafle z data/stare */
   const STARE_R2 = (() => { try { const q = new URLSearchParams(location.search).get("stare"); const u = (q || (window.PLOTS_CONFIG || {}).STARE_URL || "").replace(/\/$/, "");
     if (u && window.pmtiles && window.maplibregl) { maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile); return u; } } catch (e) {} return ""; })();
-  let stPI = null; fetch(new URL("data/stare/p/index.json", location.href)).then(r => r.json()).then(j => { stPI = j; refreshLegend(); }).catch(() => { stPI = {}; });
+  let stPI = null; const stGotowe = fetch(new URL("data/stare/p/index.json", location.href)).then(r => r.json()).then(j => { stPI = j; refreshLegend(); }).catch(() => { stPI = {}; });
   const pSer = k => k.replace(/_\d+$/, ""), pYr = k => k.match(/\d+$/)[0], pRok = k => k === "plwig100_1935" ? "1928–1939" : pYr(k); // mozaika z wydań z kilku lat
   const TOPO_E = { 92: "lata 1990–2000", bdot: "dziś (BDOT10k)" };
   const vSplit = v => v.split(":");
@@ -109,7 +109,7 @@
     if (STARE_R2) return `pmtiles://${((window.PLOTS_CONFIG || {}).STARE_INNE || {})[x] || STARE_R2}/${rel}.pmtiles/{z}/{x}/{y}`;
     return new URL(`data/stare/${rel}/{z}/{x}/{y}.webp`, location.href).href.replace(/%7B/g, "{").replace(/%7D/g, "}"); };
   let stA = (() => { try { const v = app.store.get("stare.v", "mtb"); return STARE[vSplit(v)[0]] ? v : "mtb"; } catch (e) { return "mtb"; } })();
-  let stOp = 1, stYears = null, stProbe = "", stProbing = false, cmp = null, cmpB = "now";
+  let stOp = 1, stYears = null, stProbe = "", stProbing = false;
   const stT = () => vSplit(stA)[0];
   const STARE_BB = () => vOpt(stA).bb || STARE.mtb.bb;
   /* which yearly ortophoto flights exist at the map centre: one 8×8 px request per year, identical images = the same flight */
@@ -121,7 +121,7 @@
     if (key === stProbe || stProbing) return;
     stProbe = key;
     try { const hit = JSON.parse(localStorage.getItem("plots.ortoYears") || "{}")[key]; if (hit) { stYears = hit; stFail = false; afterYears(); return; } } catch (e) {}
-    stProbing = true; stDone = 0; stFail = false; refreshLegend();
+    stProbing = true; stDone = 0; stFail = false; refreshLegend(); document.dispatchEvent(new CustomEvent("plots:lata"));
     const [x, y] = merc(c.lng, c.lat), bb = [x - 100, y - 100, x + 100, y + 100].map(Math.round).join(",");
     const Y1 = new Date().getFullYear(), ys = []; for (let i = 1995; i <= Y1; i++) ys.push(i);
     const cv = document.createElement("canvas"); cv.width = cv.height = 32; const cx = cv.getContext("2d", { willReadFrequently: true });
@@ -136,7 +136,7 @@
         let any = false, h = 0; for (let i = 0; i < d.length; i++) { if (i % 4 === 3 && d[i]) any = true; h = (h * 31 + d[i]) | 0; }
         res[yr - 1995] = { yr, any, h };
       } catch (e) { lost++; res[yr - 1995] = { yr, lost: true }; } finally { clearTimeout(t); }
-      stDone++; const h = document.querySelector("#x-leg-stare-mapy [data-st-prog]"); if (h) h.textContent = `${stDone} z ${ys.length}`;
+      stDone++; const h = document.querySelector("#x-leg-stare-mapy [data-st-prog]"); if (h) h.textContent = `${stDone} z ${ys.length}`; document.dispatchEvent(new CustomEvent("plots:lata"));
     };
     // four at a time, so the map tiles from the same server are not starved
     await Promise.all([0, 1, 2, 3].map(async () => { while (next < ys.length) await one(ys[next++]); }));
@@ -149,15 +149,14 @@
     afterYears();
   }
   function afterYears() {
-    const cur = +vSplit(stA)[1];
-    if (stT() === "orto" && stYears.length && !stYears.includes(cur)) setA("orto:" + stYears.reduce((m, y) => Math.abs(y - cur) < Math.abs(m - cur) ? y : m, stYears[0]));
+    const cur = +vSplit(stA)[1]; document.dispatchEvent(new CustomEvent("plots:lata"));
+    if (document.getElementById("x-stare-mapy")?.checked && stT() === "orto" && stYears.length && !stYears.includes(cur)) setA("orto:" + stYears.reduce((m, y) => Math.abs(y - cur) < Math.abs(m - cur) ? y : m, stYears[0]));
     else refreshLegend();
   }
   const stOpHtml = () => `<div class="st-op"><div class="st-op-head"><span>Przezroczystość starej mapy</span><output data-sto-out>${Math.round((1 - stOp) * 100)}%</output></div>` +
     `<input type="range" min="0" max="100" step="5" value="${Math.round((1 - stOp) * 100)}" data-sto aria-label="Przezroczystość starej mapy"></div>`;
   const yearsHtml = (cur, attr) => stProbing ? `<p class="st-hint st-load-h">Sprawdzam, z jakich lat są zdjęcia w tym miejscu (<span data-st-prog>${stDone} z ${new Date().getFullYear() - 1994}</span>). Serwer GUGiK bywa wolny.</p>` : map.getZoom() < 11 ? `<p class="st-hint">Przybliż mapę, żeby sprawdzić lata zdjęć w tym miejscu.</p>` :
     stYears && !stYears.length ? `<p class="st-hint">Brak zdjęć archiwalnych w tym miejscu.</p>` : stYears ? (stFail ? `<p class="st-hint">Serwer GUGiK nie odpowiedział na czas, więc nie wiadomo, z których lat są zdjęcia w tym miejscu. Pokazuję wszystkie lata, niektóre mogą być puste.</p>` : "") + `<div class="st-years" role="group" aria-label="Rok zdjęcia">${stYears.map(y => `<button type="button" ${attr}="${y}" aria-pressed="${y === +cur}">${y}</button>`).join("")}</div>` : "";
-  const cmpOpts = () => { const o = ["now", ...(stYears || []).map(y => "orto:" + y), "topo:92", "topo:bdot", ...(stT() === "waw" ? Object.keys(WAW_E).map(k => "waw:" + k) : []), "mtb", "wig", ...Object.keys(stPI || {}).map(k => "p:" + k)].filter(v => v !== stA); if (!o.includes(cmpB)) o.unshift(cmpB); return o; };
 
   /* editions grouped by the country that made them; each edition says for which area it exists */
   const FLAG = (c, h = "") => `<svg class="st-flag" viewBox="0 0 30 20" aria-hidden="true">${c.map((col, i) => `<rect y="${i * 20 / c.length}" width="30" height="${20 / c.length + .2}" fill="${col}"/>`).join("")}${h}</svg>`;
@@ -187,15 +186,14 @@
     (t === "p" ? (!stPI ? `<p class="st-hint">Wczytuję listę wydań…</p>` : pListHtml()) : "") +
     (t === "p" ? `<p class="small">Pokaż na mapie: <a href="#" data-stgo="18.99,50.12">Tychy</a> · <a href="#" data-stgo="19.15,51.1">Dubidze</a> · <a href="#" data-stgo="18.85,50.2" data-stz="10">Górny Śląsk</a></p>` : "") +
     `<p class="st-status" data-st-status></p>` + stOpHtml() +
-    `<div class="st-cmp-box"><button type="button" class="st-cmp-btn" data-cmp aria-pressed="${!!cmp}">${cmp ? "Zakończ porównanie" : "Porównaj z inną mapą (suwak na mapie)"}</button>` +
-    (cmp ? `<label class="st-lbl" for="st-cmpb">Po prawej stronie linii</label><select id="st-cmpb" data-cmpb>${cmpOpts().map(v => `<option value="${v}"${v === cmpB ? " selected" : ""}>${esc(vName(v))}</option>`).join("")}</select><p class="st-hint">Po lewej: ${esc(vName(stA))}. Przeciągnij pionową linię na mapie.</p>` : "") + `</div>` +
+    `<div class="st-cmp-box"><button type="button" class="st-cmp-btn" data-cmp>Postaw obok inną mapę</button></div>` +
     note(`${S.d}. Źródło: ${S.src}.`) + (S.bb ? `<p class="small"><a href="#" data-st-go>Pokaż arkusze na mapie</a></p>` : ""); };
   function stSeal() {
     const z = map.getZoom(), c = map.getCenter(), S = vOpt(stA);
     const on = document.getElementById("x-stare-mapy")?.checked && map.getLayer("x-stare") &&
       map.getLayoutProperty("x-stare","visibility") !== "none" && stOp > .02 && z >= S.minz &&
       (!S.bb || (c.lng >= S.bb[0] && c.lng <= S.bb[2] && c.lat >= S.bb[1] && c.lat <= S.bb[3]));
-    window.PLOTS_PODKLAD_ZNAK?.history(cmp ? "__compare" : on ? stA : null, {bbox:S.bb});
+    window.PLOTS_PODKLAD_ZNAK?.history(document.body.classList.contains("dwie-on") ? "__compare" : on ? stA : null, {bbox:S.bb});
   }
   function stStatus() {
     stSeal();
@@ -209,88 +207,18 @@
   let stHooked = false;
   const hookStatus = () => { if (stHooked) return; stHooked = true; let raf = 0; const kick = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; stStatus(); }); };
     map.on("sourcedata", kick); map.on("idle", kick); map.on("moveend", kick); map.on("styledata", kick);
-    let tm = 0; map.on("moveend", () => { clearTimeout(tm); tm = setTimeout(() => { if (document.getElementById("x-stare-mapy")?.checked && (stT() === "orto" || cmp)) probeYears(); }, 500); }); };
+    let tm = 0; map.on("moveend", () => { clearTimeout(tm); tm = setTimeout(() => { if (document.getElementById("x-stare-mapy")?.checked && stT() === "orto") probeYears(); }, 500); }); };
   function refreshLegend() { const box = document.getElementById("x-leg-stare-mapy"); if (!box || box.hidden) return; box.innerHTML = stLegend(); STL().legendInit(box); }
   const STL = () => window.ExtraLayers.LAYERS.find(x => x.id === "stare-mapy");
   function setA(v) {
-    stA = v; window.PLOTS_PODKLAD_ZNAK?.history(cmp ? "__compare" : null); try { app.store.set("stare.v", v); } catch (e) {}
+    stA = v; window.PLOTS_PODKLAD_ZNAK?.history(null); try { app.store.set("stare.v", v); } catch (e) {}
     if (map.getLayer("x-stare")) map.removeLayer("x-stare"); if (map.getSource("x-stare-mapy")) map.removeSource("x-stare-mapy");
     added.delete("stare-mapy"); apply(STL(), true);
-    if (cmp && cmpB === stA) { cmpB = stA === "now" ? "topo:bdot" : "now"; cmpSetB(); }
-    if (cmp) cmpLabels();
   }
-  /* swipe comparison: a second, non-interactive map on top of the main one, clipped to the right of the line; the main map keeps the left view */
-  function cmpOpen() {
-    if (cmp) return;
-    const host = map.getContainer(), wrap = document.createElement("div"); wrap.className = "st-cmp";
-    wrap.innerHTML = `<div class="st-cmp-map" aria-hidden="true"></div><div class="st-cmp-line"><button type="button" class="st-cmp-h" role="slider" aria-label="Położenie suwaka porównania map" aria-valuemin="15" aria-valuemax="85" aria-valuenow="50"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="st-cmp-tag st-cmp-l"></span><span class="st-cmp-tag st-cmp-r"></span></div>`;
-    host.insertBefore(wrap, host.querySelector(".maplibregl-control-container"));
-    // Drugą instancję uruchamiaj wyłącznie po świadomym włączeniu porównania, z ograniczoną gęstością pikseli.
-    let m2;
-    try {
-      m2 = new maplibregl.Map({ container: wrap.querySelector(".st-cmp-map"), style: { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#f2f2f2" } }] },
-        interactive: false, attributionControl: false, fadeDuration: 0, pixelRatio: Math.min(1.5, window.devicePixelRatio || 1), refreshExpiredTiles: false, center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() });
-    } catch (e) { wrap.remove(); app.toast("Nie udało się uruchomić porównania. Przeglądarka potrzebuje drugiego kontekstu WebGL."); return; }
-    let frame = 0;
-    const sync = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; if (cmp?.m2 !== m2) return; m2.jumpTo({ center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() }); }); };
-    const resize = () => { m2.resize(); sync(); };
-    map.on("move", sync); map.on("resize", resize); map.on("moveend", cmpLabels);
-    cmp = { wrap, m2, sync, resize, cancel: () => cancelAnimationFrame(frame), x: .5, failed: false };
-    document.body.classList.add("st-compare-open"); stSeal();
-    const modeObserver = new MutationObserver(() => { if (cmp?.m2===m2 && document.body.matches(".op-open,.op-menu-on,.stats-open,.dash-open,.struct-open,.pz-open,.herby-on,.urz-open")) { cmpClose(); refreshLegend(); } });
-    modeObserver.observe(document.body,{attributes:true,attributeFilter:["class"]});
-    cmp.modeObserver=modeObserver;
-    if (vSplit(stA)[0] === "orto" && stYears?.length) cmpB = "orto:" + stYears[stYears.length - 1]; else if (cmpB === stA) cmpB = "now";
-    if (cmpB === stA) cmpB = "topo:bdot";
-    m2.on("load", () => { if (cmp?.m2 === m2) cmpSetB(); });
-    m2.on("error", e => { if (cmp?.m2 !== m2 || e.sourceId !== "b") return; cmp.failed = true; cmpLabels(); });
-    const h = wrap.querySelector(".st-cmp-line"), slider = h.querySelector(".st-cmp-h");
-    h.addEventListener("pointerdown", e => { if (!cmp) return; e.preventDefault(); slider.focus({preventScroll:true}); h.setPointerCapture(e.pointerId); const mv = ev => { if (!cmp) return; const r = host.getBoundingClientRect(); cmp.x = Math.min(.85, Math.max(.15, (ev.clientX - r.left) / r.width)); cmpPos(); };
-      const up = () => { h.removeEventListener("pointermove", mv); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up); };
-      h.addEventListener("pointermove", mv); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up); });
-    slider.addEventListener("keydown", e => { if (!cmp || !["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return; e.preventDefault(); e.stopPropagation(); cmp.x = e.key === "Home" ? .15 : e.key === "End" ? .85 : Math.min(.85, Math.max(.15, cmp.x + (e.key === "ArrowLeft" ? -.05 : .05))); cmpPos(); });
-    cmpPos(); cmpLabels(); probeYears();
-    let chip = document.getElementById("stCmpChip");
-    if (!chip) { chip = document.createElement("div"); chip.id = "stCmpChip"; chip.className = "ext-chip"; document.body.appendChild(chip); }
-    chip.innerHTML = `<button type="button" class="ext-back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Zakończ porównanie</button><button type="button" class="st-cmp-settings">Wydania</button>`;
-    chip.hidden = false; chip.querySelector(".ext-back").onclick = () => { cmpClose(); refreshLegend(); };
-    chip.querySelector(".st-cmp-settings").onclick = () => { app.openLayers(); const row = document.getElementById("x-stare-mapy")?.closest(".layer-entry"), sec = row?.closest(".layer-section"); if (sec) sec.open = true; row?.scrollIntoView({block:"start"}); };
-    document.querySelectorAll("dialog[open]").forEach(d => d.close());
-    if (app.isMobile?.()) app.snap?.("peek");
-    if (!document.getElementById("layerPanel")?.hidden) document.querySelector("[data-close-layers]")?.click();
-    setTimeout(() => { if (cmp?.m2 === m2) window.UIHistory?.open("stcmp", () => { cmpClose(); refreshLegend(); }); }, 0);
-  }
-  function cmpPos() { if (!cmp) return; const p = (cmp.x * 100).toFixed(2) + "%"; cmp.wrap.querySelector(".st-cmp-map").style.clipPath = `inset(0 0 0 ${p})`; cmp.wrap.querySelector(".st-cmp-line").style.left = p; const h = cmp.wrap.querySelector(".st-cmp-h"); h.setAttribute("aria-valuenow", Math.round(cmp.x * 100)); h.setAttribute("aria-valuetext", `Lewa mapa ${Math.round(cmp.x*100)}%, prawa ${Math.round((1-cmp.x)*100)}%`); }
-  const shortSource = v => { const t = vSplit(v)[0]; return t === "waw" ? "Urząd m.st. Warszawy" : ["now","orto","topo"].includes(t) ? "GUGiK" : "AMZP i archiwa"; };
-  function cmpLabels() {
-    if (!cmp) return;
-    const z = map.getZoom(), c = map.getCenter();
-    for (const [which,v] of [["l",stA],["r",cmpB]]) {
-      const o = vOpt(v), label = cmp.wrap.querySelector(".st-cmp-" + which), name = vName(v);
-      const outside = z < (o.minz || 0) || (o.bb && !(c.lng >= o.bb[0] && c.lng <= o.bb[2] && c.lat >= o.bb[1] && c.lat <= o.bb[3]));
-      const state = outside ? " · poza zasięgiem" : which === "r" && cmp.failed ? " · błąd części kafli" : "";
-      label.textContent = ""; const strong = document.createElement("strong"), small = document.createElement("small");
-      strong.textContent = (which === "l" ? "◀ " : "▶ ") + name; small.textContent = shortSource(v) + state; label.append(strong,small);
-      label.title = `Wybrane wydanie: ${name}. Źródło: ${o.src || shortSource(v)}${state}. Dostępność kafli zależy od pokrycia.`;
-    }
-  }
-  function cmpSetB() {
-    if (!cmp) return; const m2 = cmp.m2; if (!m2.isStyleLoaded()) return;
-    cmp.failed = false;
-    if (m2.getLayer("b")) m2.removeLayer("b"); if (m2.getSource("b")) m2.removeSource("b");
-    const o = vOpt(cmpB);
-    m2.addSource("b", { type: "raster", tiles: [vUrl(cmpB)], tileSize: 256, minzoom: o.minz || 0, maxzoom: o.maxz || 19, attribution: o.src || shortSource(cmpB), ...(o.bb ? { bounds: o.bb } : {}) });
-    m2.addLayer({ id: "b", type: "raster", source: "b", paint: { "raster-fade-duration": 0 } });
-    cmpLabels();
-  }
-  function cmpClose() { const ch = document.getElementById("stCmpChip"); if (ch) ch.hidden = true; document.body.classList.remove("st-compare-open"); if (!cmp) return; map.off("move", cmp.sync); map.off("resize", cmp.resize); map.off("moveend", cmpLabels); cmp.cancel(); cmp.modeObserver?.disconnect(); window.UIHistory?.dismiss("stcmp"); try { cmp.m2.remove(); } catch (e) {} cmp.wrap.remove(); cmp = null; stSeal(); }
-  // Szybki, prawdziwy przykład: dzisiejsza mapa topograficzna BDOT10k i aktualne zdjęcie GUGiK.
-  function cmpQuick() {
-    if (cmp) { cmpClose(); refreshLegend(); return; }
-    const cb = document.getElementById("x-stare-mapy"); if (!cb) return;
-    if (!cb.checked) { stA = "topo:bdot"; stOp = 1; cmpB = "now"; app.store.set("stare.v", stA); cb.checked = true; cb.dispatchEvent(new Event("change",{bubbles:true})); }
-    cmpOpen(); refreshLegend();
-  }
+  /* Porównanie suwakiem jest w dwie-mapy.js; tu tylko wspólna lista wydań, adresy kafli i lata zdjęć. */
+  const wydania = { url: vUrl, opt: vOpt, nazwa: vName, warszawa: WAW_E, serie: P_N, ser: pSer, rok: pRok, indeks: () => stPI, gotowe: stGotowe, wybrane: () => stA, sprawdz: () => probeYears(), znak: () => stSeal(),
+    lata: () => ({ lata: stYears, trwa: stProbing, ile: stDone, razem: new Date().getFullYear() - 1994, blad: stFail }) };
+  const porownaj = o => window.AtlasDwieMapy?.(o);
 
   /* ---------- GIOŚ stations ---------- */
   const NORM = { pm25: [10, 20], pm10: [20, 40], pm10_36: [50, 50], no2: [20, 40], bap: [1, 1], arsen: [6, 6], o3_dni: [18, 25], so2: [20, 20] };
@@ -1155,7 +1083,7 @@
       icon: ["map-trifold", "#8d6e3f"], tiles: () => vUrl(stA), get minz() { return vOpt(stA).minz; }, get maxz() { return vOpt(stA).maxz; }, get bounds() { return vOpt(stA).bb; }, get attr() { return vOpt(stA).src; },
       layers: s => [{ id: "x-stare", type: "raster", source: s, paint: { "raster-opacity": stOp, "raster-fade-duration": 0 } }],
       legend: stLegend,
-      onToggle: on => { hookStatus(); if (!on) { cmpClose(); window.PLOTS_PODKLAD_ZNAK?.history(null); return; } stSeal();
+      onToggle: on => { hookStatus(); if (!on) { window.PLOTS_PODKLAD_ZNAK?.history(null); return; } stSeal();
         const S = vOpt(stA), c = map.getCenter();
         if (S.bb && (map.getZoom() < S.minz || !(c.lng > S.bb[0] && c.lng < S.bb[2] && c.lat > S.bb[1] && c.lat < S.bb[3]))) map.fitBounds([[S.bb[0], S.bb[1]], [S.bb[2], S.bb[3]]], { padding: 30 });
         else if (map.getZoom() < S.minz) map.easeTo({ zoom: S.minz });
@@ -1171,8 +1099,7 @@
         const op = box.querySelector("[data-sto]");
         if (op) { const paint = () => op.style.setProperty("--v", op.value + "%"); paint();
           op.oninput = () => { stOp = 1 - op.value / 100; box.querySelector("[data-sto-out]").textContent = op.value + "%"; paint(); if (map.getLayer("x-stare")) map.setPaintProperty("x-stare", "raster-opacity", stOp); stSeal(); }; }
-        const cb = box.querySelector("[data-cmp]"); if (cb) cb.onclick = () => { if (cmp) cmpClose(); else cmpOpen(); refreshLegend(); };
-        const sel = box.querySelector("[data-cmpb]"); if (sel) sel.onchange = () => { cmpB = sel.value; cmpSetB(); };
+        const cb = box.querySelector("[data-cmp]"); if (cb) cb.onclick = () => porownaj({ l: stA });
         const go = box.querySelector("[data-st-go]"); if (go) go.onclick = e => { e.preventDefault(); const bb = STARE_BB(); map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: 30 }); };
         stStatus();
       } },
@@ -1275,7 +1202,7 @@
   LAYERS.push(...(window.WARSTWY_ODKRYCIA?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
   LAYERS.push(...(window.WARSTWY_TURYSTYKA?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
   LAYERS.push(...(window.URZEDOWE?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
-  window.ExtraLayers = { LAYERS, legendRow, note, row, link, fmt, compare: cmpQuick, comparisonActive: () => !!cmp };
+  window.ExtraLayers = { LAYERS, legendRow, note, row, link, fmt, compare: porownaj, wydania };
 
   /* ---------- engine ---------- */
   const cache = {};

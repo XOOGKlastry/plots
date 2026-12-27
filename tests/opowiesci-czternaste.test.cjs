@@ -11,11 +11,18 @@ test("seria czternasta: trzy opowieści z okładkami, krótkimi tytułami i wła
   assert.ok(!/—/.test(src)); assert.match(czytaj("side-modules.js"), /opowiesci-czternaste\.js/);
 });
 test("seria czternasta: punkty w Polsce, zdjęcia z autorem, każdy krok ze źródłem", async () => {
-  const foto = JSON.parse(czytaj("data/opowiesci/kolejne.json")).foto; for (const k of new Set(src.match(/"s14_\w+"/g).map(x => x.slice(1, -1)))) assert.ok(foto[k]?.[1] && foto[k][2], k);
+  const foto = JSON.parse(czytaj("data/opowiesci/kolejne.json")).foto; for (const k of new Set(src.match(/"s(14|36)_\w+"/g).map(x => x.slice(1, -1)))) assert.ok(foto[k]?.[1] && foto[k][2], k);
   for (const s of L) for (const k of s.steps) { const d = await k.draw(); assert.ok(d.feats.length, k.title); assert.ok(k.k.s, k.title); assert.ok(k.k.t.length < 420, k.title); if (k.k.dod) assert.ok(d.feats.length > 60, k.title); for (const f of d.feats) { const [x, y] = f.geometry.coordinates; assert.ok(x > 14 && x < 24.2 && y > 49 && y < 55, k.title); } }
 });
 test("warstwy wież i szlaków: rodzaje, liczba punktów, bez telefonów i e-maili", () => {
-  for (const [f, n, rodz] of [["wieze", 150, "kmz"], ["szlaki", 400, "cdjkortw"]]) { const t = czytaj(`data/miejsca/${f}.geojson`), d = JSON.parse(t).features; assert.ok(d.length >= n, f); assert.equal([...new Set(d.map(q => q.properties.k))].sort().join(""), rodz); assert.ok(d.every(q => q.properties.n || q.properties.t)); assert.ok(!/[\w.]+@[\w-]+\.\w/.test(t), f + ": e-mail"); assert.ok(!/\btel\.? ?\d|\+48/.test(t), f + ": telefon"); }
+  for (const [f, n, rodz] of [["wieze", 1400, "kmrsxz"], ["szlaki", 400, "cdjkortw"]]) { const t = czytaj(`data/miejsca/${f}.geojson`), d = JSON.parse(t).features; assert.ok(d.length >= n, f); assert.equal([...new Set(d.map(q => q.properties.k))].sort().join(""), rodz); assert.ok(d.every(q => q.properties.n || q.properties.t)); assert.ok(!/[\w.]+@[\w-]+\.\w/.test(t), f + ": e-mail"); assert.ok(!/\btel\.? ?\d|\+48/.test(t), f + ": telefon"); }
+});
+test("wieże ciśnień: cała Polska, każda gmina kraju ma swoje województwo na mapie, a Tychy mają wieżę przy Asnyka", () => {
+  const d = JSON.parse(czytaj("data/miejsca/wieze.geojson")).features, w = d.filter(q => q.properties.n === "Tychy"); assert.ok(w.some(q => /Asnyka/.test(q.properties.a || "")));
+  for (const [x, y] of [[14.5, 53.4], [18.6, 54.3], [23.1, 53.1], [22.5, 51.2], [21.9, 50], [19.9, 50], [15.5, 51.9]]) assert.ok(d.some(q => Math.hypot(q.geometry.coordinates[0] - x, q.geometry.coordinates[1] - y) < .5), `${x},${y}`);
+  assert.ok(d.every(q => !q.properties.it || q.properties.ia && q.properties.il)); assert.ok(d.filter(q => q.properties.okolo).every(q => /wiezecisnien\.eu/.test(q.properties.u || "") || q.properties.w || q.properties.it || q.properties.t));
+  const W = czytaj("warstwy-miejsca.js"); assert.doesNotMatch(W, /160 wież|tylko województwo dolnośląskie/);
+  const k = L.find(s => s.id === "wiezewody").steps; assert.ok(k.length >= 16); assert.ok(k.some(s => /osiedlu A/.test(s.title)));
 });
 test("kluby: Chrobry Głogów raz, w I lidze, a jego druga drużyna w karcie", () => {
   const d = JSON.parse(czytaj("data/miejsca/pilka.geojson")).features.map(q => q.properties), c = d.filter(p => p.n === "Chrobry Głogów"); assert.equal(c.length, 1); assert.equal(c[0].k, "2"); assert.match(c[0].d2, /IV liga/); assert.ok(d.filter(p => p.ds).length > 80);

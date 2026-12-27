@@ -47,13 +47,6 @@
 .layer-entry.ap-tu{box-shadow:0 0 0 2px #306078!important;border-radius:12px}
 #layersFab b{min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#2f8552;color:#fff;font-size:11.5px;font-weight:700;box-shadow:0 0 0 3px #2f9e5b33,0 0 10px #2f9e5b88}
 #layersFab b[hidden]{display:none!important}
-.st-cmp-h{pointer-events:auto!important;cursor:ew-resize}
-.st-cmp-tag{white-space:normal!important;line-height:1.2;overflow-wrap:anywhere;padding:7px 8px;max-width:min(36vw,225px);width:max-content;top:calc(46% + 28px);pointer-events:none}
-.st-cmp-tag strong,.st-cmp-tag small{display:block;font-weight:700;font-size:11px}
-.st-cmp-tag small{font-size:9.5px;color:#53656e;font-weight:500;margin-top:3px}
-#stCmpChip{gap:5px}
-#stCmpChip .st-cmp-settings{display:block;width:auto;height:auto;padding:10px 12px;border-radius:12px;background:#fff;color:#306078;font-weight:650;box-shadow:0 2px 8px #0002}
-@media(max-width:767px){.st-cmp-tag{max-width:35vw;font-size:10px}.st-cmp-h{width:44px;height:44px}}
-@media(max-width:380px){#basemaps .bm b{font-size:10.5px}#stCmpChip .ext-back{font-size:11px;padding:9px}}
+@media(max-width:380px){#basemaps .bm b{font-size:10.5px}}
 body.no-anim :is(.bm-box .ic,.ap-name svg){transition:none!important}
 @media(prefers-reduced-motion:reduce){.bm-box .ic,.ap-name svg{transition:none!important}}

@@ -30,16 +30,12 @@ test("every curated layer thumbnail is an existing Atlas image, vector basemaps 
  const src=read("app.js");for(const f of ["map-light.json","map-dark.json"]){assert.ok(src.includes(f));const style=JSON.parse(read("styles/"+f));assert.equal(style.version,8);assert.ok(style.sources.openmaptiles);}
  assert.match(src,/id: "classic".*World_Street_Map/);assert.match(src,/if \(b.photo\)/);
 });
-test("swipe is real existing historical/ortho sources and allocates its second map only on demand; keyboard/cleanup",()=>{
- const s=read("extra-layers.js");
- assert.match(s,/function cmpOpen\(\)[\s\S]*?new maplibregl.Map/);
- assert.match(s,/function cmpQuick\(\)[\s\S]*?stA = "topo:bdot".*cmpB = "now"/);
- assert.match(s,/clipPath = `inset\(0 0 0 \$\{p\}\)`/);
- assert.match(s,/role="slider" aria-label="Położenie suwaka porównania map"/);
- assert.match(s,/"ArrowLeft","ArrowRight","Home","End"/);
- assert.match(s,/m2\.addSource\("b", \{ type: "raster", tiles: \[vUrl\(cmpB\)\]/);
- const close=s.match(/function cmpClose\(\) \{([^\n]+)\}/)?.[1];assert.ok(close.includes('map.off("move"')&&close.includes('map.off("resize"')&&close.includes('cmp.m2.remove()')&&close.includes('cmp.wrap.remove()'));
- assert.match(s,/label\.title = `Wybrane wydanie/);
+test("dwie mapy obok siebie: obie strony mają ten sam wybór, a druga mapa powstaje dopiero na życzenie",()=>{
+ const s=read("dwie-mapy.js"),x=read("extra-layers.js"),l=read("side-modules.js"),h=read("index.html");
+ assert.match(s,/new maplibregl\.Map/);assert.match(l,/AtlasDwieMapy/);assert.match(l,/dwie-mapy\.js\?v=\d+/);assert.doesNotMatch(h,/dwie-mapy/);assert.doesNotMatch(x,/cmpOpen|cmpQuick/);
+ assert.match(s,/clipPath/);assert.match(s,/role="slider"/);for(const k of ["ArrowLeft","ArrowRight","Home","End"])assert.ok(s.includes(k),k);
+ for(const n of ["Zdjęcie z lotu ptaka","Mapa topograficzna","Rzeźba terenu","Dawne mapy","Zdjęcia z lotu ptaka według lat"])assert.ok(s.includes(n),n);
+ assert.match(s,/Po lewej/);assert.match(s,/Po prawej/);assert.match(s,/\.remove\(\)/);assert.ok(!/—/.test(s));
 });
 
 test("podkład to jedno okienko w panelu, a włączone warstwy świecą się w panelu, nie nad mapą",()=>{
