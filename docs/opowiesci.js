@@ -268,7 +268,6 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
       { key: "msc_wsie", dir: 1, title: "Najwięcej wsi", u: "wsi" },
       { key: "msc_czesci", dir: 1, title: "Najwięcej przysiółków i części wsi", u: "nazwanych części miejscowości" },
       { key: "sol_liczba", dir: 1, title: "Najwięcej sołectw", u: "sołectw" },
-      { key: "dz_szerokosc", dir: -1, title: "Najwęższe pola", u: "m szerokości" },
       { key: "nid_rejestr_100km2", dir: 1, title: "Najgęściej od zabytków", u: "zabytków rejestrowych na 100 km²" },
       { key: "zamki_liczba", dir: 1, title: "Najwięcej zamków", u: "zamków i ruin" }] }
   ];
@@ -281,7 +280,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     { id: "granice", from: "rekordy", title: "Granice i sąsiedzi", sub: "Granica krótsza niż samochód i gmina z największą liczbą sąsiadów", icon: "arrows-left-right", color: "#e8590c", t: ["Najdłuższa granica dwóch gmin", "Najkrótsza granica dwóch gmin", "Najwięcej sąsiadów", "Gminy z jednym sąsiadem"] },
     { id: "ludzie", from: "liczby", title: "Ludzie", sub: "Najmłodsza i najstarsza gmina, najwięcej kobiet, najrzadziej zaludniona", icon: "users-three", color: "#1971c2", t: ["Najmłodsza gmina", "Najstarsza gmina", "Najwięcej kobiet", "Najwięcej mężczyzn", "Najszybciej rośnie", "Najrzadziej zaludniona"] },
     { id: "sklepy", from: "liczby", title: "Sklepy i turyści", sub: "Gdzie najwięcej Żabek, turystów i zabytków", icon: "storefront", color: "#0b7285", t: ["Najwięcej Żabek na mieszkańca", "Najbardziej turystyczna gmina", "Najgęściej od zabytków", "Najwięcej zamków"] },
-    { id: "wsieliczby", from: "liczby", title: "Wsie i miejscowości", sub: "Gminy z największą liczbą miejscowości, wsi, sołectw i najwęższymi polami", icon: "map-pin", color: "#c2703d", t: ["Najwięcej miejscowości", "Najwięcej wsi", "Najwięcej przysiółków i części wsi", "Najwięcej sołectw", "Najwęższe pola"] },
+    { id: "wsieliczby", from: "liczby", title: "Wsie i miejscowości", sub: "Gminy z największą liczbą miejscowości, wsi, przysiółków i sołectw", icon: "map-pin", color: "#c2703d", t: ["Najwięcej miejscowości", "Najwięcej wsi", "Najwięcej przysiółków i części wsi", "Najwięcej sołectw"] },
     { id: "natura", from: "liczby", title: "Lasy, wiatr i słońce", sub: "Najbardziej leśna gmina, najwięcej wiatraków i słońca", icon: "wind", color: "#5c940d", t: ["Najbardziej leśna", "Najwięcej wiatraków", "Najwięcej słońca dla fotowoltaiki"] }
   ];
   /* Opowieści z gotowych zbiorów (opowiesci-nowe.js) stoją przed rekordami. */

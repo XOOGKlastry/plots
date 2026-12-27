@@ -201,7 +201,7 @@ window.OPOWIESCI_DATY = {
   "wojewodztwa": {"updated":"2026-12-26T00:27:13.518Z","fingerprint":"d497eb778de27b78942a9c01f8143c675a04bdd8307e9d07bbea9fb1f5316578"},
   "wrzesien": {"updated":"2026-12-25T12:27:57.143Z","fingerprint":"ced3fa98e9bba1bb2b81f7dca34eca4551f5e154ca62c3001698add9dbddcf22"},
   "wsie": {"updated":"2026-12-24T15:52:10+01:00","fingerprint":"f702746fda3105d4c58a1ce89df16a9039e82f52f771d516c5e113394e6187c9"},
-  "wsieliczby": {"updated":"2026-12-24T15:52:10+01:00","fingerprint":"17f5d2c7a8ecf18bde51273e6681b980f5614948d46440b26d51395efae2269c"},
+  "wsieliczby": {"updated":"2026-12-27T09:35:40.176Z","fingerprint":"5dafb79d941087f8c5add4cb60df7ac99b14436b573ce02fc0c17dd89b6bd4ac"},
   "wyciagi": {"updated":"2026-12-27T03:48:02.701Z","fingerprint":"6aa195cbc582360164e81dc1753f0892c9bcf352af113e486a2601f987e009bf"},
   "wynalazki": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"01c337c936fc8af7db7125450f058858f3ed85b55504a3b48a79c68646f70b5e"},
   "wyspy": {"updated":"2026-12-23T16:53:06+01:00","fingerprint":"3e196c9ee47b59dfe57fefa25b93437720a65bbabd5dee90069b78c9839f5737"},
