@@ -395,7 +395,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
   let widok = null;
   function rozmiar(w) { if (!ui) return; ui.card.dataset.w = w; const b = ui.card.querySelector(".op-mapa"), u = ui.card.querySelector(".op-uch"), m = w === "mini";
     b.innerHTML = ic("caret-down") + `<span>${m ? "Tekst" : "Zwiń"}</span>`; b.setAttribute("aria-label", m ? "Pokaż tekst" : "Zwiń tekst i pokaż całą mapę"); setTimeout(wiecej, 320); miara(); u.setAttribute("aria-label", w === "duza" ? "Zmniejsz tekst" : "Powiększ tekst");
-    if (w !== "duza" && widok) flyTo(widok[0], widok[1]); }
+    if (w !== "duza" && widok) flyTo(...widok); }
   const miara = () => { const h = dolem() && ui ? kartaH() : 0; h ? document.body.style.setProperty("--op-h", h + "px") : document.body.style.removeProperty("--op-h"); };
   /* Miejsce zajęte przez kartę, górny pasek i strzałki: w tym, co zostaje, mapa ustawia kadr kroku. */
   const padding = () => dolem() ? { top: innerHeight > 700 ? 88 : 72, bottom: kartaH() + (ui?.pk && !ui.pk.hidden && ui.pk.dataset.compact !== "1" ? 66 : 26), left: 24, right: 24 }
@@ -438,6 +438,9 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
   const WAW = { 1935: "RASTER_FOTOPLAN_1935", 1945: "RASTER_ORTOFOTO_1945" }, WAWE = { 1900: "LINDLEY_2500_S", 1976: "FOTOSZKIC_1976", 1987: "FOTOSZKIC_1987", 1994: "FOTOSZKIC_1990_1994" }; // WAWE: plan Lindleya i późniejsze loty z drugiego serwera miasta
   const ARK25 = { o25a: [16, "1883–1911"], o25b: [16, "1931–1939"], o25c: [16, "1919–1944"] }, starZ = key => ARK25[String(key).slice(0, 4)]?.[0] || 14; // arkusze 1:25 000 złożone tylko dla miejsc z opowieści: ostrzejsze kafle
   const staraUrl = (key, u) => WAWE[key.slice(4)] && key.startsWith("waw:") ? `https://mapa.um.warszawa.pl/mapviewer/wms?DATASOURCE=dane_wawa&${WMS.replace("LAYERS=Raster", "LAYERS=" + WAWE[key.slice(4)])}&FORMAT=image/jpeg` : key.startsWith("waw:") ? `https://wms.um.warszawa.pl/serwis?${WMS.replace("LAYERS=Raster", "LAYERS=" + WAW[key.slice(4)])}&FORMAT=image/jpeg` : key === "topo" ? `https://mapy.geoportal.gov.pl/wss/service/img/guest/TOPO/MapServer/WMSServer?${WMS}&FORMAT=image/png` : key.startsWith("orto:") ? `https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolutionTime?${WMS}&FORMAT=image/jpeg&TIME=${key.slice(5)}-01-01/${key.slice(5)}-12-31` : `pmtiles://${u}/p/${key}.pmtiles/{z}/{x}/{y}`;
+  /* Usługa dawnych lotów oddaje czysto biały obraz, gdy piksel kafla ma około 19 m (kafel 512 px z z12) albo więcej. Lot bez własnego wycinka
+     pokazujemy więc dopiero od kafli z13, a kadr schodzi co najmniej do LOT_ZOOM. Krok o szerszym kadrze niż LOT_KM zostaje przy swoim podkładzie. */
+  const LOT_KAFEL = 13, LOT_ZOOM = 12.6, LOT_KM = 4, lotZUslugi = (v, at) => String(v).startsWith("orto:") && !wyciety(v, at);
   /* Własne wycinki podkładów dla miejsc z opowieści, żeby krok nie zależał od cudzych serwerów: „klucz|lon,lat” → [plik, zachód, południe, wschód, północ, 1 gdy sięga poza granicę albo na morze].
      Robi je mapgen/nowe/podklady: dawne zdjęcia z arkuszy GUGiK, Warszawa z serwera miasta, dawne mapy z naszych plików. Bez wpisu podkład idzie z sieci jak dotąd. */
   const WYCIETE = "data/podklady/wycinki.json"; let wyciete = {};
@@ -459,7 +462,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     if (staraK !== key || !map.getLayer("op-stara")) {
       if (map.getLayer("op-stara")) map.removeLayer("op-stara"); if (map.getSource("op-stara")) map.removeSource("op-stara");
       try { maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile); } catch (e) {}
-      map.addSource("op-stara", rzezba ? CIENIOWANIE.zrodlo() : { type: "raster", tiles: [staraUrl(key, u)], tileSize: wms ? 512 : 256, ...(wms ? { minzoom: 11, maxzoom: 17 } : { maxzoom: starZ(key) }), ...(bb ? { bounds: bb } : {}), attribution: wms ? "© GUGiK" : "Archiwum Map Zachodniej Polski" });
+      map.addSource("op-stara", rzezba ? CIENIOWANIE.zrodlo() : { type: "raster", tiles: [staraUrl(key, u)], tileSize: wms ? 512 : 256, ...(wms ? { minzoom: key === "topo" ? 11 : LOT_KAFEL, maxzoom: 17 } : { maxzoom: starZ(key) }), ...(bb ? { bounds: bb } : {}), attribution: wms ? "© GUGiK" : "Archiwum Map Zachodniej Polski" });
       map.addLayer({ id: "op-stara", type: "raster", source: "op-stara", paint: { "raster-fade-duration": 200 } }, map.getLayer("op-v-f") ? "op-v-f" : undefined); staraK = key; }
     vis("op-stara", true); return true;
   }
@@ -546,8 +549,9 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
       map.panBy([x, y], { duration: calm() ? 0 : 600, essential: true });
     }, 160);
   };
-  const flyTo = (b, z) => {
-    const step = story?.steps[idx], p = step?.k?.skos || 0, d = { duration: calm() ? 0 : 1600, essential: true, freezeElevation: true }, w = padding(); widok = [b, z]; // freezeElevation: teren 3D wolno włączyć w trakcie lotu, inaczej mapa staje
+  const zawez = (b, zoom, min) => { if (!(zoom < min)) return b; const s = 2 ** (zoom - min) / 2, x = (b[0][0] + b[1][0]) / 2, y = (b[0][1] + b[1][1]) / 2, dx = (b[1][0] - b[0][0]) * s, dy = (b[1][1] - b[0][1]) * s; return [[x - dx, y - dy], [x + dx, y + dy]]; };
+  const flyTo = (b, z) => { // b.min: najmniejszy zoom kadru (dawny lot przy szerszym kadrze jest białą plamą)
+    const step = story?.steps[idx], p = step?.k?.skos || 0, d = { duration: calm() ? 0 : 1600, essential: true, freezeElevation: true }, w = padding(); widok = [b, z]; if (b.min) b = zawez(b, map.cameraForBounds(b, { padding: w, maxZoom: z })?.zoom, b.min); // freezeElevation: teren 3D wolno włączyć w trakcie lotu, inaczej mapa staje
     if (!p) { map.fitBounds(b, { padding: w, retainPadding:false, maxZoom: z, pitch: 0, bearing: 0, ...d }); return; }
     const api=window.OPOWIESCI_KAMERA, k=map.getContainer();
     // Lokalny budynek: rzeczywisty zarys na obu pozycjach i cały ruch.
@@ -733,7 +737,8 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     const dawne = l.filter(q => q.stara).sort((a,b) => a.rok-b.rok);
     const lista = [l[0], l[1], ...dawne, { v: "topo", n: "Topograficzna" }]; if (window.CIENIOWANIE) lista.splice(2, 0, { v: "nmt", n: "Rzeźba", km: Math.max(.6, Math.min(m.km || 2, 12)) });
     const ownAnimation = [].concat(step.k?.sym || []).some(q => ["mapy","plan","miasto","rosnie","bryla","przejazd","kronika","profil","miara"].includes(q.typ));
-    const start = model?.pick(lista,era,{pk:step.k?.pk,fields:wlasny(step,d)==="pola",preferPhoto:!!(step.k?.orto || step.v0==="orto" || step.k?.pk==="orto" || blisko),ownAnimation}) || lista.find(q=>q.v===step.k?.pk)?.v || (step.v0==="orto"||blisko?"orto":lista[0].v);
+    const widac = lista.filter(q => !(m.km > LOT_KM && lotZUslugi(q.v, q.wat || m.at))); // szeroki kadr: lot zostaje do wyboru w pasku
+    const start = model?.pick(widac,era,{pk:step.k?.pk,fields:wlasny(step,d)==="pola",preferPhoto:!!(step.k?.orto || step.v0==="orto" || step.k?.pk==="orto" || blisko),ownAnimation}) || lista.find(q=>q.v===step.k?.pk)?.v || (step.v0==="orto"||blisko?"orto":lista[0].v);
     return { ...m, lista, start, era, krok: st.id + "|" + step.title, czeka: loty && !loty.wynik ? loty : null };
   }
   /* Własny przełącznik kroku: samo zdjęcie z lotu ptaka albo pola zastępuje pasek podkładów, inne wybory (lata, gatunki) zostają w karcie. */
@@ -825,8 +830,9 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     storyLabelTone(!!d.orto || (jestStara && aerialLabelBase(d.stara)));
     // Znak źródła należy do faktycznie wybranego podkładu, nie do tekstu opowieści.
     if (p?.loty) lotyOn(step, p, on); else { lotyOff(); window.PLOTS_PODKLAD_ZNAK?.story(jestStara ? d.stara : d.orto ? "orto" : null, {bbox:d.staraBB || undefined,point:p?.at}); } vis("op-zf", !!d.zabFill); vis("op-zab", !!(d.zab || d.zabFill));
+    const min = lotZUslugi(d.stara, wAt) ? LOT_ZOOM : 0; if (min && d.view) d.view = Object.assign([...d.view], { min });
     if (doszly && animacjaMapy(step)) { /* kadr prowadzi animacja */ }
-    else if (wariant == null || d.lot || blNowe) { if (d.view) flyTo(d.view, step.k?.zoom || 16); else flyTo(POLAND, 9); }
+    else if (wariant == null || d.lot || blNowe || (min && map.getZoom() < min - .05)) { if (d.view) flyTo(d.view, step.k?.zoom || 16); else flyTo(POLAND, 9); }
     else if (p && d.view) { widok = [d.view, step.k?.zoom || 16]; const z = map.cameraForBounds(d.view, { padding: padding(), maxZoom: 16 })?.zoom; // zmiana podkładu zostawia kadr, chyba że stara mapa nie ma już szczegółów
       const zmin = on === "mapa" || on === "orto" || on === "nmt" ? null : 15.2; if (zmin && !step.k?.skos && map.getZoom() > zmin) map.easeTo({ zoom: Math.min(z, zmin), center: kam, duration: calm() ? 0 : 500 }); }
     const opisLotow = p?.loty && step.k.dzis ? `<div class="op-lo${calm() ? " op-stoi" : ""}"><button type="button" class="op-sy" aria-label="Zatrzymaj albo puść zmianę map"><output aria-live="off"></output><i class="op-sy-z" aria-hidden="true">${ic("play")}</i></button></div>` : "";

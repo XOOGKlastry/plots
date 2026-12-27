@@ -3,11 +3,11 @@ const test=require("node:test"),assert=require("node:assert/strict"),fs=require(
 const docs=path.join(__dirname,"..","docs"),read=n=>fs.readFileSync(path.join(docs,n),"utf8"),src=read("opowiesci.js");
 const kawalek=(a,b)=>{const i=src.indexOf(a),j=src.indexOf(b,i);assert.ok(i>=0&&j>i,a);return src.slice(i,j)};
 const chwila=(ms=0)=>new Promise(r=>setTimeout(r,ms)),st={id:"proba",color:"#000"},krok={title:"Krok",k:{at:[19,50.1],km:1,orto:1,t:"W 2011 r. sprawdzono drogę."}};
-function dobor(lata){
+function dobor(lata,wycinek){
   let pytan=0;const window={PLOTS_ORTOFOTO_ROCZNIK:{years:()=>{pytan++;return lata()},getArchive:async(p,rok)=>({status:rok===2013?"no-coverage":"coverage"})}};
   vm.runInNewContext(read("opowiesci-podklady.js"),{window});
-  const ctx=vm.createContext({window,performance,setTimeout,clearTimeout,Date,Math,Number,geojson:async()=>({}),wyciety:()=>null,dawna:()=>true,kafelIstnieje:async()=>false});
-  vm.runInContext("let blisko=null,wyciete={};const WYCIETE='a',ZASIEG='b',WYCINKI='c',INDEX_MAP='d';"+kawalek("  const wezel = ","  /* Miejsca kroku, do których")+kawalek("  const zLimitem = ","  const opisPodkladu")+"window.t={podklady,lotyMiejsc};",ctx);
+  const ctx=vm.createContext({window,performance,setTimeout,clearTimeout,Date,Math,Number,geojson:async()=>({}),wyciety:()=>wycinek||null,dawna:()=>true,kafelIstnieje:async()=>false});
+  vm.runInContext("let blisko=null,wyciete={};const WYCIETE='a',ZASIEG='b',WYCINKI='c',INDEX_MAP='d';"+kawalek("  const LOT_KAFEL = ","  /* Własne wycinki podkładów")+kawalek("  const wezel = ","  /* Miejsca kroku, do których")+kawalek("  const zLimitem = ","  const opisPodkladu")+"window.t={podklady,lotyMiejsc};",ctx);
   return {...window.t,pytan:()=>pytan};
 }
 test("milczący Geoportal nie wstrzymuje podkładów kroku",async()=>{
@@ -21,6 +21,16 @@ test("loty trafiają do listy według dotychczasowych zasad, a pytanie idzie raz
 test("po awarii Geoportalu następne wejście pyta znowu; krok sprzed lotów nie pyta wcale",async()=>{
   const d=dobor(async()=>{throw Error("503")}),p=await d.podklady(st,krok);await p.czeka.task;assert.equal(d.lotyMiejsc.size,0);await d.podklady(st,krok);await chwila();assert.equal(d.pytan(),2);
   const dawny=await d.podklady(st,{title:"Dawno",k:{...krok.k,t:"W 1890 r. zbudowano most."}});assert.equal(dawny.czeka,null);assert.equal(d.pytan(),2);
+});
+test("szeroki kadr zostaje przy swoim podkładzie, a lot czeka w pasku; własny wycinek nie ma tego ograniczenia",async()=>{
+  const start=async(km,wycinek)=>{const d=dobor(async()=>[2009,2012],wycinek),k={...krok,k:{...krok.k,km}};await (await d.podklady(st,k)).czeka.task;const p=await d.podklady(st,k);return [p.start,p.lista.filter(q=>/^orto:/.test(q.v)).length].join()};
+  assert.equal(await start(4),"orto:2012,2");assert.equal(await start(12),"orto,2");assert.equal(await start(12,true),"orto:2012,2");
+});
+test("kadr lotu schodzi do skali, w której usługa oddaje zdjęcie, a nie biały obraz",()=>{
+  const c=vm.createContext({wyciety:()=>null});vm.runInContext(kawalek("  const LOT_KAFEL = ","  /* Własne wycinki podkładów")+kawalek("  const zawez = ","  const flyTo = ")+"this.t={zawez,LOT_KAFEL,LOT_ZOOM};",c);const {zawez,LOT_KAFEL,LOT_ZOOM}=c.t,b=[[19,50],[19.4,50.2]];
+  assert.ok(Math.round(LOT_ZOOM-.05)>=LOT_KAFEL,"kafle rastra dobiera zaokrąglony zoom");assert.ok(40075016.7/2**LOT_KAFEL/512<10,"piksel poniżej 10 m");
+  assert.equal(zawez(b,14,12.6),b);assert.equal(zawez(b,undefined,12.6),b);const w=zawez(b,10.6,12.6);assert.ok(Math.abs(w[1][0]-w[0][0]-.1)<1e-9&&Math.abs((w[0][1]+w[1][1])/2-50.1)<1e-9);
+  assert.match(src,/minzoom: key === "topo" \? 11 : LOT_KAFEL/);
 });
 function dolacz(o={}){
   const zapis=[],zrodlo={isConnected:true,innerHTML:"Źródło: stare."},pk={dataset:{open:o.lista?"1":"0"},matches:()=>false,contains:()=>false};
