@@ -4,7 +4,7 @@
    Zmiana języka przeładowuje stronę, więc żaden moduł nie musi o tym wiedzieć. Tekst rysowany na płótnie i podpisy na mapie tłumaczą się wprost: Jezyk.czysty("…"). */
 globalThis.Jezyk = (() => {
   "use strict";
-  const WER = "13f41c94", KEY = "mp.jezyk", LICZ = /(?<![\p{L}\d.,])(?:\d{1,3}(?: \d{3})+(?!\d| \d\d?(?!\d))|\d+)(?:,\d+)?(?![\d,])/gu, LIN = /^(B|I|EM|STRONG|U|SUP|SUB|BR)$/, ATR = ["aria-label", "title", "placeholder", "alt", "data-label"];
+  const WER = "475acbf4", KEY = "mp.jezyk", LICZ = /(?<![\p{L}\d.,])(?:\d{1,3}(?: \d{3})+(?!\d| \d\d?(?!\d))|\d+)(?:,\d+)?(?![\d,])/gu, LIN = /^(B|I|EM|STRONG|U|SUP|SUB|BR)$/, ATR = ["aria-label", "title", "placeholder", "alt", "data-label"];
   const norm = s => s.replace(/\u00ad/g, "").replace(/[\s\u00a0\u202f\u2009]+/g, " ").trim(), re = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   /* 1 234,5 → 1,234.5; po przecinku tysięcy stoi niewidoczny znak ZN, żeby ten sam napis przetłumaczony drugi raz nie zmienił się w ułamek */
   const ZN = "\u2060", liczba = s => { const [a, b] = s.split(","); return a.replace(/ /g, "," + ZN) + (b ? "." + b : ""); }, liczby = s => s.replace(LICZ, liczba).replace(/(\d) r\.$/, "$1");
@@ -49,10 +49,11 @@ globalThis.Jezyk = (() => {
   function element(e) { if (e.matches(POMIN)) { if (e.tagName === "TEXTAREA") atrybut(e, "placeholder"); return; } for (const a of ATR) if (e.hasAttribute(a)) atrybut(e, a); if (e.firstElementChild && calosc(e)) return; for (const c of [...e.childNodes]) if (c.nodeType === 3) tekst(c); else if (c.nodeType === 1) element(c); }
   const wezel = n => { if (n.nodeType === 3) { const r = n.parentElement; if (r && !r.closest(POMIN)) { if (LIN.test(r.tagName) || r.firstElementChild) { if (r.firstElementChild && calosc(r)) return; } tekst(n); } } else if (n.nodeType === 1 && !n.closest(POMIN)) element(n); };
   const ob = new MutationObserver(R => { const byly = new Set(); for (const m of R) { if (m.type === "characterData") wezel(m.target); else if (m.type === "attributes") atrybut(m.target, m.attributeName); else for (const n of m.addedNodes) if (n.isConnected && !byly.has(n)) { byly.add(n); wezel(n); } } });
-  const plik = f => fetch(new URL(f + "?v=" + WER, baza)).then(r => r.ok ? r.json() : {}).catch(() => ({})), pokaz = () => document.documentElement.classList.remove("en-czeka"), zegar = setTimeout(pokaz, 5000);
+  const plik = (f, n = 0) => fetch(new URL(f + "?v=" + WER, baza)).then(r => { if (r.ok) return r.json(); if (r.status < 500) return {}; throw Error(r.status); }).catch(() => n < 2 ? new Promise(r => setTimeout(r, 600 * (n + 1))).then(() => plik(f, n + 1)) : {}), pokaz = () => document.documentElement.classList.remove("en-czeka"), zegar = setTimeout(pokaz, 5000);
   const gotowe = Promise.all([plik("ui.json"), plik("dane.json")]).then(L => { L.forEach(dodaj); const start = () => { przyciski(); element(document.documentElement); ob.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATR }); clearTimeout(zegar); pokaz(); }; document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start(); });
   for (const f of ["alert", "confirm", "prompt"]) { const s = window[f].bind(window); window[f] = (m, ...r) => s(t(m ?? "") ?? m, ...r); }
-  const opow = new Map(), opowiesc = id => { if (!opow.has(id)) opow.set(id, gotowe.then(() => Promise.all([plik(`o/${id}.json`), opow.size > 1 ? {} : plik("o/_sym.json")])).then(L => L.forEach(dodaj))); return opow.get(id); };
+  /* napisy animacji i kart są wspólne dla wszystkich opowieści; nazwa pliku bez podkreślenia na początku, bo takich GitHub Pages nie publikuje */
+  let wspolne; const opow = new Map(), opowiesc = id => { if (!opow.has(id)) opow.set(id, gotowe.then(() => Promise.all([wspolne ||= plik("o/animacje.json").then(dodaj), plik(`o/${id}.json`).then(dodaj)]))); return opow.get(id); };
   /* ciekawostki gmin są w osobnych plikach, po jednym na powiat; dochodzą po wyborze gminy i tłumaczą to, co już widać */
   const fakty = new Map(), odswiez = () => { zrob = new WeakMap(); element(document.body); };
   document.addEventListener("plots:gmina", e => { const k = String(e.detail?.id || "").slice(0, 4); if (!/^\d{4}$/.test(k) || fakty.has(k)) return; fakty.set(k, gotowe.then(() => plik(`f/${k}.json`)).then(o => { if (Object.keys(o).length) { dodaj(o); odswiez(); } })); });

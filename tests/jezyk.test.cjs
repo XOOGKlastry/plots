@@ -20,3 +20,9 @@ test("przełącznik języka: ma flagi, a pasek wyszukiwania nie chowa go przed k
   A.match(css, /\.jez::before\{[^}]*data:image\/svg\+xml/); A.match(css, /\.jez\[data-jezyk=pl\]::before/); A.doesNotMatch(css, /#search:focus-within \.jez/); A.match(css, /#search:has\(#q:focus\) \.jez\{display:none\}/);
   A.match(j, /zmien\(en \? "pl" : "en"\)/); A.match(w, /window\.Jezyk\?\.przyciski\?\.\(\)/);
 });
+
+test("wszystkie pliki strony mają nazwy, które GitHub Pages publikuje", () => {
+  const zle = [], idz = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (/^[_.#]|~$/.test(e.name)) zle.push(d + "/" + e.name); else if (e.isDirectory()) idz(d + "/" + e.name); } };
+  idz(path.join(__dirname, "../docs")); A.deepEqual(zle.filter(f => !/\.nojekyll$/.test(f)), []);
+  const js = fs.readFileSync(D + "jezyk.js", "utf8"); for (const [, f] of js.matchAll(/plik\("([^"]+)"\)/g)) A.ok(fs.existsSync(D + "data/en/" + f), f);
+});
