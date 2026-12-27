@@ -58,30 +58,31 @@ canvas.sc{position:absolute;inset:0;width:${F.w}px;height:${F.h}px}
   async function wczytajLogo() {
     let s = await (await fetch("/docs/mapapolski/przejscie.js")).text();
     const zam = (a, b) => { if (!s.includes(a)) throw Error("przejscie.js się zmienił: " + a); s = s.replaceAll(a, b); };
-    zam("root.location.href=adres", "void 0"); zam("d.head.append(l)", "void 0"); zam("trwa=true;", ""); zam("url(mapapolski/", "url(/docs/mapapolski/");
-    zam("odslon();\n  root.Przejscie=api;", "root.Przejscie=Object.assign(api,{scenaMapy,zaslona,kolo,ruszaj,el,KREM});");
+    zam("root.location.href=adres", "void 0"); zam("d.head.append(l)", "void 0"); zam("trwa=true;", ""); zam("url(mapapolski/", "url(/docs/mapapolski/"); zam("logo-gry.svg?v=1", "/reklama/gra-zasoby/logo.svg");
+    zam("odslon();\n  root.Przejscie=api;", "root.Przejscie=Object.assign(api,{scenaMapy,scenaGry,zaslona,kolo,ruszaj,el,KREM});");
     (0, eval)(s); PR = window.Przejscie;
   }
   const lap = z => { const a = z.getAnimations({ subtree: true }); a.forEach(x => x.pause()); return a; };
   const naCzas = (a, ms) => a.forEach(x => { x.currentTime = Math.max(0, ms); });
   /* gra → mapa: kulka toczy się od (x, y), rozpłaszcza w warstwę, spadają kolejne, wyskakuje nazwa */
-  function logo(od, x, y, odlotPo) {
-    PR.do("https://polskiatlas.pl/", { x, y }); const z1 = document.getElementById("pzPrzejscie"); z1.id = "";
+  function logo(od, x, y, odlotPo, doGry) { // doGry: znak atlasu zwija się w kulkę i wyskakuje nazwa gry
+    const TLO = doGry ? "#7DB36B" : PR.KREM; PR.do(doGry ? "https://example.invalid/gra/" : "https://polskiatlas.pl/", { x, y }); const z1 = document.getElementById("pzPrzejscie"); z1.id = "";
     // osobny identyfikator maski kulki: druga kulka nie może sięgać do maski z ukrytej pierwszej
     const m = "pzPr" + ++nr; z1.innerHTML.includes("pzPr") && z1.querySelectorAll("#pzPr").forEach(e => { e.id = m; }); z1.querySelectorAll('[clip-path="url(#pzPr)"]').forEach(e => e.setAttribute("clip-path", `url(#${m})`));
     const a1 = lap(z1);
-    const z2 = PR.zaslona(); z2.id = ""; const tlo = PR.el("inset:0;background:" + PR.KREM); z2.append(tlo);
-    const sc = PR.scenaMapy(z2, false); document.body.append(z2); sc.zagraj(() => { }); const a2 = lap(z2);
+    const z2 = PR.zaslona(); z2.id = ""; const tlo = PR.el("inset:0;background:" + TLO); z2.append(tlo);
+    const sc = PR[doGry ? "scenaGry" : "scenaMapy"](z2, false); document.body.append(z2); sc.zagraj(() => { }); const a2 = lap(z2);
     let a3 = [];
     if (odlotPo) { // koło zbiega się do małego logo w rogu, a znak leci na jego miejsce
-      const r = maly.getBoundingClientRect(), o = PR.kolo(r.left + r.width / 2, r.top + r.height / 2, PR.KREM); z2.insertBefore(o, tlo); o.dataset.o = 1;
-      PR.ruszaj(o, [{ transform: "scale(1)" }, { transform: "scale(0)" }], { duration: 620, easing: "cubic-bezier(.65,0,.25,1)" }); sc.odlot({ e: maly, r }); a3 = lap(z2).filter(a => !a2.includes(a));
+      const r = maly.getBoundingClientRect(), o = PR.kolo(r.left + r.width / 2, r.top + r.height / 2, TLO); z2.insertBefore(o, tlo); o.dataset.o = 1;
+      PR.ruszaj(o, [{ transform: "scale(1)" }, { transform: "scale(0)" }], { duration: 620, easing: "cubic-bezier(.65,0,.25,1)" }); sc.odlot(doGry ? { e: el("i"), r: { left: r.left + r.width * .091, top: r.top + 2, width: r.width * .115, height: r.width * .115 } } : { e: maly, r }); a3 = lap(z2).filter(a => !a2.includes(a));
     }
+    const PR0 = doGry ? .99 : .96;
     return t => {
-      const u = t - od, w = u >= .96, kon = odlotPo && u >= odlotPo + .62;
+      const u = t - od, w = u >= PR0, kon = odlotPo && u >= odlotPo + .62;
       z1.style.display = u >= 0 && !w ? "" : "none"; z2.style.display = w && !kon ? "" : "none";
       if (u >= 0 && !w) naCzas(a1, u * 1000);
-      if (w) { naCzas(a2, (u - .96) * 1000); naCzas(a3, (u - odlotPo) * 1000); tlo.style.display = odlotPo && u >= odlotPo ? "none" : ""; }
+      if (w) { naCzas(a2, (u - PR0) * 1000); naCzas(a3, (u - odlotPo) * 1000); tlo.style.display = odlotPo && u >= odlotPo ? "none" : ""; }
     };
   }
   let maly;
@@ -105,15 +106,23 @@ canvas.sc{position:absolute;inset:0;width:${F.w}px;height:${F.h}px}
       c.restore();
     } };
   };
-  async function film({ czas, sceny, napisy, koniec, dane, wlacz }) {
+  /* styl gry: zielone sukno, napisy Bungee i Rubik (czcionki na licencji OFL) */
+  function stylGry() {
+    F.gra = 1; const f = (n, p, w) => ["latin", "latin-ext"].map(s => `@font-face{font-family:${n};src:url(../gra-zasoby/${p}-${s}-${w}.woff2);${n === "Rubik" ? "font-weight:300 900;" : ""}unicode-range:${s === "latin" ? "U+0-FF,U+2000-206F,U+20AC,U+2122" : "U+100-2FF,U+1E00-1EFF"}}`).join("");
+    el("style", "", document.head).textContent = f("Bungee", "bungee", "400-normal") + f("Rubik", "rubik", "wght-normal") + `
+html,body{background:#7DB36B;color:#2F210F}body{background:radial-gradient(circle at 50% 38%,#93C382,#74A963 78%)}
+.nap small{color:#2F210F;font-family:Rubik;font-weight:800}.nap h1{font-family:Bungee;font-weight:400;font-size:${F.hs * .79}px;letter-spacing:-.01em;line-height:1.1}.nap p{font-family:Rubik;font-weight:600;color:#2F210F}.zr{color:#2c3d22;font-family:Rubik}`;
+  }
+  async function film({ czas, sceny, napisy, koniec, dane, wlacz, gra }) {
+    if (gra) stylGry();
     if (wlacz) { // dotychczasowa treść kończy się w dawnym „koniec”, potem scena z atlasu i dopiero logo
       const k = koniec, utnij = o => ({ ...o, do: Math.min(o.do, k - .05) });
       sceny = [...sceny.map(utnij), wlaczScena(k, wlacz)]; koniec += WL; czas += WL; window.ZMIANA = k - .4;
       napisy = [...napisy.map(utnij), { od: k + .12, do: koniec + .5, h: wlacz.h || "Włącz to w atlasie", p: wlacz.sciezka.join(" › "), zr: "Ekrany z Polskiego Atlasu" }];
     }
     window.CZAS = czas; window.KONIEC = koniec;
-    await Promise.all([wczytajLogo(), ...["750 20px PJ", "500 20px PJ", "20px Gotyk"].map(f => document.fonts.load(f, "aąłöß"))]);
-    const D = await dane(), S = [];
+    await Promise.all([wczytajLogo(), ...["750 20px PJ", "500 20px PJ", "20px Gotyk", ...(gra ? ["20px Bungee", "700 20px Rubik"] : [])].map(f => document.fonts.load(f, "aąłöß"))]);
+    const D = dane ? await dane() : {}, S = [];
     for (const s of sceny) {
       const c = el("canvas"); c.className = "sc"; c.width = F.w * 2; c.height = F.h * 2; const x = c.getContext("2d"); let dom = null;
       if (s.dom) { dom = el("div", "position:absolute;inset:0;overflow:hidden"); }
@@ -123,10 +132,10 @@ canvas.sc{position:absolute;inset:0;width:${F.w}px;height:${F.h}px}
       const e = el("div"); e.className = "nap"; if (n.k) el("small", "", e).textContent = n.k; if (n.h) el("h1", "", e).textContent = n.h; if (n.p) el("p", "", e).textContent = n.p;
       const z = el("div"); z.className = "zr"; z.textContent = n.zr || ""; return { ...n, e, z };
     });
-    maly = el("img", `position:absolute;left:${F.logo[0]}px;top:${F.logo[1]}px;width:${F.logo[2]}px`); maly.src = "/docs/mapapolski/logo.svg"; await maly.decode();
-    const L = [logo(0, F.w * .12, F.h * .84, 3.3), logo(koniec, F.map[0] + F.map[2] / 2, F.map[1] + F.map[3] / 2, 0)];
+    maly = el("img", `position:absolute;left:${F.logo[0]}px;top:${F.logo[1]}px;width:${F.logo[2]}px`); maly.src = gra ? "../gra-zasoby/logo-kompakt.svg" : "/docs/mapapolski/logo.svg"; await maly.decode();
+    const L = [gra ? logo(0, F.w / 2, F.h * .86, 3.1, 1) : logo(0, F.w * .12, F.h * .84, 3.3), logo(koniec, F.map[0] + F.map[2] / 2, F.map[1] + F.map[3] / 2, 0)];
     const ad = el("div", `position:absolute;z-index:2147483001;left:0;right:0;top:${F.h / 2 + (F.nazwa === "pion" ? 56 : 58)}px;text-align:center`);
-    ad.innerHTML = `<div style="font-size:${F.ps * 1.15}px;font-weight:600;color:#254B5D">${wlacz?.haslo || "Cała Polska na jednej mapie"}</div><div style="display:inline-block;margin-top:18px;background:#306078;color:#fff;font-weight:700;font-size:${F.ps * 1.02}px;padding:.55em .95em;border-radius:.5em">Wejdź na ${ADRES}</div>`;
+    ad.innerHTML = `<div style="font-size:${F.ps * 1.15}px;font-weight:600;color:#254B5D">${wlacz?.haslo || "Cała Polska na jednej mapie"}</div><div style="display:inline-block;margin-top:18px;background:#306078;color:#fff;font-weight:700;font-size:${F.ps * 1.02}px;padding:.55em .95em;border-radius:.5em">${gra ? "Graj" : "Wejdź"} na ${ADRES}</div>`;
     window.klatka = t => {
       S.forEach(s => {
         const a = Math.min(s.od ? cl((t - s.od) / .3) : 1, 1), wid = t >= s.od && t < s.do + .3 && t < koniec + .6; s.c.style.display = wid ? "" : "none"; if (s.dom) s.dom.style.display = wid ? "" : "none";

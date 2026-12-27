@@ -177,3 +177,59 @@ Teksty, czasy i sceny są w `<film>/film.html`. Wspólne części nowych filmów
 Gdy zmienia się tylko adres na końcu, wystarczy wymienić samą końcówkę gotowego pliku:
 
     node reklama/nagraj.js koniec wstep pion
+
+# Filmy o grze Polski Atlas: The Game
+
+Zaczynają się przejściem z atlasu do gry, a kończą powrotem do logo polskiatlas.pl. Klocki (pole gry, quiz) są w `gra.js`, a zasoby z gry w `gra-zasoby/` (`zdejmij.js` robi na nowo planszę i karty). Nowy quiz to pięć pytań w tablicy na początku `film.html`.
+
+## „Polski Atlas: The Game” (`gra/`, 39 s)
+
+**Gdzie w atlasie:** Dolne menu › Gra
+
+28 gier, plansza, karty gmin, Podbój Polski i zagadki dnia. Postęp na planszy i Podbój to przykładowa rozgrywka.
+
+**TikTok:** 28 gier o Polsce w jednym miejscu. Zbieraj karty gmin i podbij wszystkie 380 powiatów. Od którego zaczniesz? Gra jest na polskiatlas.pl. #polska #geografia #gra #quiz
+
+**YouTube, tytuł:** Polski Atlas: The Game, czyli gra o całej Polsce
+**YouTube, opis:** Herby, tablice, rzeki, powiaty, karty gmin i zagadki na każdy dzień. Gra jest darmowa i działa w przeglądarce. Wejdź na https://polskiatlas.pl/ i wybierz „Gra”.
+
+**Facebook:** Znasz Polskę? Udowodnij to w grze. 28 gier, 2479 kart gmin i nowe zagadki codziennie: https://polskiatlas.pl/ › Gra
+
+## Quiz „Jaki to herb?” (`quiz-herby/`, 42 s)
+
+**Gdzie w atlasie:** Gra › Gry › Jaki to herb?
+
+Łódź, Lublin, Gdynia, Wieliczka, Chełm.
+
+**TikTok:** 5 herbów, 3 sekundy na każdy. Ostatni jest najtrudniejszy. Napisz, ile masz! Więcej na polskiatlas.pl. #quiz #herby #polska #geografia
+
+**YouTube, tytuł:** Rozpoznasz te 5 herbów? Quiz o Polsce
+**YouTube, opis:** Pięć pytań, trzy sekundy na każde. Więcej herbów w grze: https://polskiatlas.pl/ › Gra. Herby: Wikimedia Commons.
+
+**Facebook:** Ile herbów rozpoznasz? Napisz wynik w komentarzu, a potem zagraj dalej: https://polskiatlas.pl/ › Gra
+
+## Quiz „Jaki to powiat?” (`quiz-ksztalty/`, 42 s)
+
+**Gdzie w atlasie:** Gra › Gry › Kształt powiatu
+
+Pucki, Warszawa, tatrzański, bieszczadzki, hajnowski.
+
+**TikTok:** Poznasz powiat po samym kształcie? Pierwszy jest łatwy, potem robi się gorzej. Ile masz? Więcej na polskiatlas.pl. #quiz #powiaty #polska #geografia
+
+**YouTube, tytuł:** Poznasz powiat po kształcie? Quiz o Polsce
+**YouTube, opis:** Pięć kształtów, trzy sekundy na każdy. Więcej w grze: https://polskiatlas.pl/ › Gra. Granice: GUGiK.
+
+**Facebook:** Pięć powiatów bez podpisu. Ile rozpoznasz? Zagraj dalej: https://polskiatlas.pl/ › Gra
+
+## Quiz „Skąd jest to auto?” (`quiz-tablice/`, 42 s)
+
+**Gdzie w atlasie:** Gra › Gry › Tablice rejestracyjne
+
+PO, CT, NE, KTT, RBI. Numery po kodzie są przykładowe.
+
+**TikTok:** NE to wcale nie Nowy Sącz. Rozpoznasz, skąd są te auta? Napisz, jaką masz tablicę! Więcej na polskiatlas.pl. #quiz #tablicerejestracyjne #polska #samochody
+
+**YouTube, tytuł:** Skąd jest to auto? Quiz z tablic rejestracyjnych
+**YouTube, opis:** Pięć tablic, trzy sekundy na każdą. Więcej w grze: https://polskiatlas.pl/ › Gra. Granice: GUGiK.
+
+**Facebook:** Wiesz, skąd jest auto na RBI? Sprawdź się i napisz, jaką tablicę masz u siebie: https://polskiatlas.pl/ › Gra

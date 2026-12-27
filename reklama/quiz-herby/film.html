@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Quiz: jaki to herb?</title></head><body><script src="../silnik.js"></script><script src="../gra.js"></script><script>
+const Z="Herby: Wikimedia Commons",P5=[["lodz",["Gdynia","Łódź","Szczecin","Płock"],1,"Łódź ma w herbie łódź."],["lublin",["Lublin","Koziegłowy","Poznań","Rzeszów"],0,"To słynny lubelski koziołek."],["gdynia",["Sopot","Kołobrzeg","Ustka","Gdynia"],3,"Dwie ryby i miecz: Gdynia."],["wieliczka",["Katowice","Wałbrzych","Wieliczka","Bytom"],2,"Narzędzia górników soli."],["chelm",["Białystok","Chełm","Przemyśl","Zamość"],1,"Niedźwiedź między dębami."]];
+const L=P5.map(([f,odp,ok,fakt])=>({odp,ok,fakt,zr:Z,start:async()=>({i:await G.obraz("../gra-zasoby/herby/"+f+".webp")}),rysuj(c,u,D,st,[x,y,w,h]){const s=R.skok(u/.45),m=22;c.save();c.translate(x+w/2,y+h/2);c.scale(.6+.4*s,.6+.4*s);G.wpisz(c,st.i,-w/2+m,-h/2+m,w-2*m,h-2*m);c.restore()}}));
+const q=G.quiz(G.OD,L),k=q.koniec+2.6;
+window.gotowe=R.film({gra:1,czas:k+5,koniec:k,wlacz:G.WLACZ(["Gra","Gry","Jaki to herb?"]),sceny:[...q.sceny,G.wynik(q.koniec,2.6)],napisy:[...q.napisy("Jaki to herb?"),{od:q.koniec+.1,do:k+.5,h:"Ile zgadniesz?",p:"Napisz swój wynik w komentarzu."}]});
+</script></body></html>
