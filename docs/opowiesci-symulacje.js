@@ -1,6 +1,7 @@
 /* Symulacje w opowieściach szczegółowych. Krok ma w opisie `sym`: jedną symulację albo listę.
    Na mapie: szlak (wędrówka z przystankami), miasto (bryły domów przybywają i płoną), rosnie (prawdziwe bloki wyrastają okres po okresie), osada (przenosiny), powodz, plan (dawny plan nałożony na teren), mapy (dawne mapy przenikają się w czasie), wiatraki (rosną i się kręcą), przesuw (budynek jedzie na nowe miejsce po dawnym zdjęciu lotniczym), dzieje (granice Polski i sąsiadów rok po roku, z flagami).
    bryla (makieta 3D rośnie na mapie w prawdziwej wysokości), kronika (wydarzenia godzina po godzinie, strzałki, linia frontu, śnieg), semafor (telegraf optyczny), przejazd (kamera jedzie drogą), profil (przekrój wysokości w karcie i ten sam punkt na mapie), miara (śnieg przy drzwiach domu albo termometr, miasto po mieście), skosy (przejazdy kolejowe i ich prawdziwe kąty na zdjęciu lotniczym), klatki (ta sama mapa gmin w kilku odsłonach, np. kolejne projekty województw).
+   zalew (dawna mapa doliny, którą wypełnia woda).
    W karcie: kadry (makieta wykonana według zdjęć, etap po etapie), quiz. Obrazy mają grać same: klikania w części i układanek nie dodajemy. Rysuje własne warstwy op-s-*, sprząta je stop(). Wszystko gra w pętli, kliknięcie zatrzymuje. Bez animacji pokazuje od razu stan końcowy. */
 window.OPOWIESCI_SYM = function (ctx) {
   "use strict"; const { map, ic, esc, json, bezRuchu, po, dawneKafle } = ctx, dolem = () => matchMedia("(max-width:767px) and (min-height:501px)").matches; // karta na dole ekranu tylko na telefonie trzymanym pionowo
@@ -97,7 +98,7 @@ window.OPOWIESCI_SYM = function (ctx) {
   /* ---------- odtwarzacz: animacja gra w pętli, kliknięcie obrazu, podpisu albo mapy zatrzymuje ją i puszcza dalej ---------- */
   const metaCzas = (q) => q && (Array.isArray(q) ? { rok: q[0], mina: q[1], konflikt: q[2] === true } : { rok: q });
   const etapCzas = (s, t) => { const q = [...(s.datyEtapow || [])].reverse().find(x => t >= x[0]); return q && { rok: q[1], mina: q[2], konflikt: q[3] === true }; };
-  const maCzas = q => !(window.PLOTS_PODKLAD_ZNAK && ["mapy","plan"].includes(q.typ)) && (q.typ === "miasto" || (q.typ === "klatki" && q.lata) || q.typ === "dzieje" || q.typ === "rosnie" || q.typ === "przeplyw" || q.typ === "schemat" || [q.datyEtapow, q.datyMap, q.datyKadrow, q.datyPrzystankow].some(Array.isArray));
+  const maCzas = q => !(window.PLOTS_PODKLAD_ZNAK && ["mapy","plan"].includes(q.typ)) && (q.typ === "miasto" || (q.typ === "klatki" && q.lata) || q.typ === "zalew" || q.typ === "dzieje" || q.typ === "rosnie" || q.typ === "przeplyw" || q.typ === "schemat" || [q.datyEtapow, q.datyMap, q.datyKadrow, q.datyPrzystankow].some(Array.isArray));
   function odtwarzacz(host, s, klucz, czas, rysuj, opis, stoj, daneCzasu) {
     const myNr = nr, czasTu = s.straznik ? straznik : null;
     const aktualny = () => myNr === nr && host.isConnected;
@@ -168,6 +169,19 @@ window.OPOWIESCI_SYM = function (ctx) {
       ${potem(1, '<path d="M0 74H178V118H0Z" fill="#4b9cc4"/><path d="M176 50h12v70h-12Z" fill="#7a4a24"/><path d="M176 64h12m-12 14h12m-12 14h12m-12 14h12" stroke="#5c3518" stroke-width="1.5"/><path d="M170 46h24" stroke="#5c3518" stroke-width="4" stroke-linecap="round"/>' + napis(182, 36, "zastawka", 12, 'font-weight="700"') + napis(88, 98, "woda stoi wyżej", 12, 'style="fill:#fff"'))}
       ${potem(2, zboze(61, 26, "#5f9440", 12, 170) + '<path d="M0 60H176V66H0Z" fill="#6d8a6a"/>')}
       ${napis(180, 138, "Schemat, bez skali", 10.5, 'style="fill:#fff"')}`, s.alt);
+    // Ryby: łuska, płetwy i wąsik rysowane jednym kształtem w dowolnej wielkości.
+    const karp = (x, y, k, kol = "#8a6a2f") => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-24 0C-14-13 8-14 20-3Q24 0 20 3C8 13-14 10-24 0Z" fill="${kol}"/><path d="M-22 0L-36-9Q-31 0-36 9Z" fill="#6e5223"/><path d="M-8-9Q0-18 10-10Z" fill="#6e5223"/><path d="M-12 1Q0 5 12 2" stroke="#d9bd7a" stroke-width="2" fill="none" stroke-dasharray="3 2"/><circle cx="14" cy="-2" r="1.9" fill="#1d1d1d"/></g>`;
+    const staw = (woda, dno = 118) => `<rect width="360" height="148" fill="#e6f1f6"/><path d="M0 ${woda}H360V${dno}H0Z" fill="#6fb3d3"/><path d="M0 ${dno - 8}Q90 ${dno + 5} 180 ${dno}T360 ${dno - 6}V148H0Z" fill="#a9825a"/><path d="M0 48L34 48L62 ${dno - 2}L0 ${dno}Z" fill="#8d9a55"/><path d="M360 48L326 48L298 ${dno - 2}L360 ${dno}Z" fill="#8d9a55"/>`;
+    if (s.rodzaj === "rokikarpia") return ramka(staw(62) + `
+      ${grupa(0, [[118, 84], [146, 98], [172, 80], [200, 96], [230, 86]].map(([x, y]) => karp(x, y, .3)).join("") + napis(180, 32, "pierwszy rok: narybek", 14, 'font-weight="700"'))}
+      ${potem(1, '<path d="M66 66H294V108H66Z" fill="#6fb3d3"/>' + [[112, 88], [180, 82], [246, 92]].map(([x, y]) => karp(x, y, .6)).join("") + '<path d="M60 16H300V40H60Z" fill="#e6f1f6"/>' + napis(180, 32, "drugi rok: kroczek", 14, 'font-weight="700"'))}
+      ${potem(2, '<path d="M66 66H294V108H66Z" fill="#6fb3d3"/>' + karp(130, 88, 1.15) + karp(236, 86, 1.1, "#9a7434") + '<path d="M60 16H300V40H60Z" fill="#e6f1f6"/>' + napis(180, 32, "trzeci rok: karp na stół", 14, 'font-weight="700"'))}
+      ${napis(180, 141, "Schemat, bez skali", 10.5, 'style="fill:#fff"')}`, s.alt);
+    if (s.rodzaj === "mnich") { const skrz = '<path d="M250 44h20v74h-20Z" fill="#7a4a24"/><path d="M262 108H360V118H262Z" fill="#5f6b70"/>'; return ramka(staw(62) + skrz + `
+      ${grupa(0, '<path d="M253 60h14v50h-14Z" fill="#c89b62"/><path d="M253 72h14m-14 12h14m-14 12h14" stroke="#7a4a24" stroke-width="1.5"/>' + karp(110, 86, .7) + karp(176, 94, .7) + karp(140, 74, .6) + karp(216, 84, .6) + napis(260, 36, "mnich", 13, 'font-weight="700"'))}
+      ${potem(1, '<path d="M0 60H249V104H56L34 60Z" fill="#e6f1f6"/><path d="M0 48L34 48L62 116L0 118Z" fill="#8d9a55"/><path d="M250 44h20v62h-20Z" fill="#7a4a24"/><path d="M272 113H352m-9-5 9 5-9 5" stroke="#bfe3f5" stroke-width="3" fill="none"/>' + karp(196, 108, .62) + karp(222, 110, .62) + karp(164, 109, .62) + napis(150, 86, "woda odpływa rurą", 13))}
+      ${potem(2, '<path d="M64 70H248V98H64Z" fill="#e6f1f6"/><path d="M150 72Q190 128 244 72" fill="none" stroke="#33474f" stroke-width="2.4"/><path d="M158 82L236 82M166 92H228M176 101H218M170 78L206 112M190 76L222 104M224 78L188 112M204 76L172 102" stroke="#33474f" stroke-width="1"/>' + napis(104, 90, "teraz sieć", 13, 'font-weight="700"'))}
+      ${napis(180, 141, "Schemat, bez skali", 10.5, 'style="fill:#fff"')}`, s.alt); }
     if (s.rodzaj === "delta") return ramka(`
       <rect width="360" height="148" fill="#e1eadc"/><path d="M0 0H360V33Q270 27 180 33T0 33Z" fill="#c5e1ee"/>
       ${napis(180, 19, "Zatoka Gdańska", 12, 'font-weight="700"')}
@@ -628,6 +642,19 @@ window.OPOWIESCI_SYM = function (ctx) {
         if (i !== scena || o.ruch) rys(o.obiekty?.(i, q) || []); scena = i; },
       t => { const e = plan.stan(t); return `<span><b>${esc(nap(e))}</b> ${esc(K[e.i][1])}</span>`; }, undefined,
       t => { const e = plan.stan(t); return { rok: nap(e), mina: K[e.i][2]?.mina || s.mina || "curious" }; });
+    },
+    /* ---------- zalew: dawna mapa doliny, potem woda wypełnia ją do dzisiejszego brzegu, na końcu zostaje dzisiejsze zdjęcie.
+       woda: plik data/opowiesci/zalew/<woda>.json (stopnie napełniania, schemat z mapgen/nowe/zalane/zalew.py); dawna: klucz mapy; k: trzy sceny [[etykieta, opis], …]; pkt: [[x, y, nazwa], …] dawnych wsi */
+    async zalew(host, s, klucz) {
+      const my = nr, S = await json(`data/opowiesci/zalew/${s.woda}.json?v=1`).catch(() => null); if (my !== nr || !host.isConnected || !S) return;
+      const kafle = dawneKafle?.(s.dawna || "plwig100_1935"), n = S.length, plan = planScen([4200, 5200, 4600]); if (kafle) dodaj("op-s-dawna", kafle, { type: "raster", paint: { "raster-opacity": 1, "raster-fade-duration": 0 } });
+      dodaj("op-s-woda", { type: "geojson", data: FC(S.map((c, i) => ({ type: "Feature", properties: { i }, geometry: { type: "MultiPolygon", coordinates: c } }))) }, { type: "fill", filter: ["==", ["get", "i"], -1], paint: { "fill-color": "#1f7fc4", "fill-opacity": .62 } });
+      let stopien = -2, kryc = "", etap = -1;
+      odtwarzacz(host, s, klucz, plan.czas, t => { const { i, q } = plan.stan(t), st = i ? i > 1 ? n - 1 : Math.min(n - 1, Math.floor(q * 1.15 * n)) : -1, z = i > 1 ? Math.round(ogranicz(q / .45) * 20) / 20 : 0;
+        if (st !== stopien && map.getLayer("op-s-woda")) map.setFilter("op-s-woda", ["==", ["get", "i"], stopien = st]);
+        if (kryc !== z && map.getLayer("op-s-woda")) { kryc = z; if (map.getLayer("op-s-dawna")) map.setPaintProperty("op-s-dawna", "raster-opacity", 1 - z); map.setPaintProperty("op-s-woda", "fill-opacity", .62 * (1 - z)); }
+        const e = i > 1 || i && q > .55 ? 1 : 0; if (e !== etap) { etap = e; rys((s.pkt || []).map(([x, y, l]) => P([x, y], { c: e ? "#0b4a7a" : "#a3321f", r: 6, s: 2, o: 1, l, lo: 1 }))); }
+      }, t => { const e = plan.stan(t); return `<span><b>${esc(s.k[e.i][0])}</b> ${esc(s.k[e.i][1])}</span>`; }, undefined, t => { const e = plan.stan(t); return { rok: String(s.k[e.i][0]), mina: s.k[e.i][2] || ["curious", "sad", "spokoj"][e.i] }; });
     },
     /* pytanie z odpowiedziami: odp [[przycisk, wynik], …] */
     quiz(host, s) { host.innerHTML = `<p class="op-so" aria-live="polite">${esc(s.py)}</p><div class="op-sb">${s.odp.map(([n], i) => `<button type="button" aria-pressed="false" data-o="${i}">${esc(n)}</button>`).join("")}</div>`;

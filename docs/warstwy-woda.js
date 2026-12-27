@@ -1,10 +1,13 @@
-/* Rowy melioracyjne: z daleka gęstość rowów w kratkach 1 km, z bliska każdy rów oraz jazy, śluzy i zapory.
+/* Sztuczne jeziora i zalane wsie: data/granice/zbiorniki.json; stawy rybne: stawy.pmtiles i stawy_gminy.json (mapgen/nowe/zalane: zb2.py, stawy1.py, warstwy1.py, warstwy2.py).
+   Rowy melioracyjne: z daleka gęstość rowów w kratkach 1 km, z bliska każdy rów oraz jazy, śluzy i zapory.
    Dane: data/granice/rowy.pmtiles i rowy_gminy.json (mapgen/nowe/melioracje: rowy1.py, gminy.py, kafle.py, opdane.py) z BDOT10k. */
 window.WARSTWY_WODA = (() => {
   "use strict";
   const GES = [["#d3f0ee", "od pół do 1 kilometra"], ["#96d6d6", "od 1 do 2 kilometrów"], ["#4fb0bd", "od 2 do 4 kilometrów"], ["#1f7d99", "od 4 do 7 kilometrów"], ["#0b4a6b", "ponad 7 kilometrów"]];
   const BUD = { j: ["jaz albo zastawka", "#e8590c", "Zatrzymuje wodę w rowie albo rzece. Gdy się go zamknie, woda stoi wyżej i nie ucieka z łąk."], s: ["śluza", "#7048e8", "Przepuszcza wodę, a na większych kanałach także łodzie, między dwoma poziomami."], z: ["zapora", "#c92a2a", "Przegradza całą dolinę i tworzy za sobą zbiornik."] };
-  const cR = "#0b7285";
+  const cR = "#0b7285", cS = "#1c7ed6", cT = "#2b8a73", cW = "#a3321f";
+  const LATA = [["#0b3d63", "przed 1900 rokiem", 1], ["#1864ab", "od 1900 do 1945 roku", 1900], ["#339af0", "od 1946 do 1989 roku", 1946], ["#74c0fc", "od 1990 roku", 1990], ["#a5b4bf", "rok nieustalony", 0]];
+  const NAJSTARSZE = { "Jezioro Zygmunta Augusta": "w połowie XVI wieku" }; // data przybliżona, w danych stoi 1559, bo wtedy już istniało
   function warstwy({ legendRow, note, map }) {
     const G = "data/granice/", BD = "GUGiK, BDOT10k", z = (...a) => ["interpolate", ["linear"], ["zoom"], ...a];
     return [
@@ -15,7 +18,24 @@ window.WARSTWY_WODA = (() => {
           { id: "x-rowy", type: "circle", source: s, "source-layer": "jazy", minzoom: 11, paint: { "circle-color": ["match", ["get", "k"], ...Object.entries(BUD).flatMap(([k, v]) => [k, v[1]]), "#868e96"], "circle-radius": z(11, 2.6, 15, 7), "circle-stroke-color": "#fff", "circle-stroke-width": 1.2 } }],
         legend: () => `<p class="small">Ile rowów przypada na kilometr kwadratowy</p>` + legendRow(GES) + `<p class="small">Po przybliżeniu widać każdy rów</p>` + legendRow([[cR, "rów", "line"], ...Object.values(BUD).map(v => [v[1], v[0]])]) + note("Tu są rowy, które widać w terenie. Rur zakopanych pod polami nie ma na żadnej publicznej mapie całego kraju. Część rowów jest zarośnięta albo sucha. Źródło: GUGiK, BDOT10k, obliczenia własne."),
         rank: d => [{ t: "Najgęściej", c: cR, items: d.g.map(q => [q[0], q[2], "km na km²", [q[3], q[4]], "powiat " + q[5], 11.6]) }, { t: "Najwięcej razem", c: "#0b4a6b", items: d.d.map(q => [q[0], q[1], "km", [q[3], q[4]], "powiat " + q[5], 11.6]) }],
-        card: p => { const b = BUD[p.k]; return b ? { title: b[0][0].toUpperCase() + b[0].slice(1), src: BD, body: `<p>${b[2]}</p>` } : null; } }];
+        card: p => { const b = BUD[p.k]; return b ? { title: b[0][0].toUpperCase() + b[0].slice(1), src: BD, body: `<p>${b[2]}</p>` } : null; } },
+      { id: "zbiorniki", box: "limitLayers", label: "Sztuczne jeziora i zalane wsie", desc: "Jeziora zrobione przez ludzi i wsie, które zostały na dnie", kw: "sztuczne jezioro jeziora zbiornik zbiorniki zaporowe zalew zalewy zapora zapory tama wieś pod wodą zalana zalane zatopiona wsie solina czorsztyn dno", icon: ["house-line", cW], fillClick: true, url: G + "zbiorniki.json?v=1",
+        layers: s => [
+          { id: "x-zbiorniki", type: "fill", source: s, filter: ["has", "a"], paint: { "fill-color": ["step", ["get", "y"], "#a5b4bf", 1, "#0b3d63", 1900, "#1864ab", 1946, "#339af0", 1990, "#74c0fc"], "fill-opacity": z(9, .9, 13, .55) } },
+          { id: "x-zbiorniki-o", type: "line", source: s, filter: ["has", "a"], noClick: true, paint: { "line-color": ["step", ["get", "y"], "#a5b4bf", 1, "#0b3d63", 1900, "#1864ab", 1946, "#339af0", 1990, "#74c0fc"], "line-width": z(5, 2.4, 9, 1.4, 13, 2) } },
+          { id: "x-zbiorniki-w", type: "circle", source: s, filter: ["has", "w"], paint: { "circle-color": cW, "circle-radius": z(5, 3.4, 9, 6, 13, 9), "circle-stroke-color": "#fff", "circle-stroke-width": 1.6 } },
+          { id: "x-zbiorniki-t", type: "symbol", source: s, filter: ["has", "w"], minzoom: 8.5, noClick: true, layout: { "text-field": ["get", "w"], "text-font": ["Barlow Semi Condensed Medium"], "text-size": 14, "text-offset": [0, .8], "text-anchor": "top" }, paint: { "text-color": "#7a1f10", "text-halo-color": "#fff", "text-halo-width": 2 } }],
+        legend: () => `<p class="small">Kiedy powstało jezioro</p>` + legendRow(LATA.map(q => [q[0], q[1]])) + legendRow([[cW, "wieś, która musiała ustąpić wodzie"]]) + note("Większe zbiorniki, nie wszystkie w kraju. Miejsca dawnych wsi odczytane z mapy WIG z lat trzydziestych, więc są przybliżone. Źródła: © OpenStreetMap; GUGiK, BDOT10k; lata: Wikipedia; WIG 1:100 000."),
+        rank: d => { const f = (d.features || []).map(q => q.properties); return [{ t: "Największe", c: cS, items: f.filter(p => p.a).slice(0, 25).map(p => [p.n, p.a / 100, "km²", p.c, p.y ? NAJSTARSZE[p.n] || `${p.y} rok` : p.r, 11]) }, { t: "Wsie, które ustąpiły wodzie", c: cW, items: (d.features || []).filter(q => q.properties.w).map(q => [q.properties.w, null, "", q.geometry.coordinates, q.properties.j, 13]) }]; },
+        card: p => p.w ? { title: p.w, src: "WIG 1:100 000; Wikipedia", blisko: true, body: `<p>${p.o}</p><p>${p.j}</p>` } : p.a ? { title: p.n, src: "© OpenStreetMap; GUGiK, BDOT10k; Wikipedia", body: `<p>Sztuczne jezioro${p.r ? ", rzeka " + p.r : ""}${p.y ? `. Powstało ${NAJSTARSZE[p.n] || `w ${p.y} r.`}` : "."}</p><p>Powierzchnia na mapie: ${(p.a / 100).toLocaleString("pl-PL", { maximumFractionDigits: p.a < 1000 ? 1 : 0 })} km²</p>` } : null },
+      { id: "stawy", box: "limitLayers", label: "Stawy rybne", desc: "Gdzie pływają karpie: ponad trzy tysiące stawów", kw: "staw stawy rybny rybne hodowlane karp karpie ryba ryby hodowla milicz barycz zator grobla mnich wigilia", icon: ["fish", cT], fillClick: true, vtiles: G + "stawy.pmtiles", attr: BD, side: G + "stawy_gminy.json?v=1",
+        layers: s => [
+          { id: "x-stawy-z", type: "circle", source: s, "source-layer": "zespoly", maxzoom: 10, paint: { "circle-color": cT, "circle-opacity": .72, "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["+", 1.4, ["*", .22, ["sqrt", ["get", "a"]]]], 10, ["+", 4, ["*", .8, ["sqrt", ["get", "a"]]]]], "circle-stroke-color": "#fff", "circle-stroke-width": .8 } },
+          { id: "x-stawy", type: "fill", source: s, "source-layer": "stawy", minzoom: 9, paint: { "fill-color": "#38a3c7", "fill-opacity": .75, "fill-outline-color": "#14606f" } },
+          { id: "x-stawy-t", type: "symbol", source: s, "source-layer": "stawy", minzoom: 12, noClick: true, filter: ["!=", ["get", "n"], ""], layout: { "text-field": ["get", "n"], "text-font": ["Barlow Semi Condensed Medium"], "text-size": 13, "text-max-width": 7 }, paint: { "text-color": "#0b4a5a", "text-halo-color": "#fff", "text-halo-width": 1.6 } }],
+        legend: () => legendRow([[cT, "zespół stawów, im większy, tym więcej wody"], ["#38a3c7", "pojedynczy staw, po przybliżeniu"]]) + note("Pokazane są grupy co najmniej czterech zbiorników, które dzielą tylko groble. Publicznej listy stawów hodowlanych nie ma, więc może się tu trafić stara glinianka. Ranking gmin: GUS, grunty pod stawami, 2014 r. (nowszych danych nie ma). Kształty: GUGiK, BDOT10k, obliczenia własne."),
+        rank: d => [{ t: "Najwięcej stawów", c: cT, items: d.g.map(q => [q[0], q[1], "ha", [q[2], q[3]], "powiat " + q[4], 11.4]) }],
+        card: p => p.k ? { title: `Zespół stawów (${p.k})`, src: BD, body: `<p>Razem ${p.a} ha wody.</p>${p.l ? `<p>Największe z nazwą: ${p.l}.</p>` : ""}` } : p.a ? { title: p.n || "Staw bez nazwy", src: BD, body: `<p>${Number(p.a).toLocaleString("pl-PL")} ha wody.</p>` } : null }];
   }
-  return { warstwy, GES, BUD };
+  return { warstwy, GES, BUD, LATA };
 })();
