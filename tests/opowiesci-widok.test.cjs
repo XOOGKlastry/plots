@@ -50,6 +50,16 @@ test('klawiatura: strzałki na boki zmieniają krok, w dół przewija tekst, spa
  assert.ok(!e('ArrowRight',{target:k.cel('input')}).stop);assert.ok(!e('ArrowRight',{altKey:true}).stop);k.document.querySelector=()=>({});assert.ok(!e('ArrowRight').stop);assert.equal(k.kroczki.length,3);
  k.document.querySelector=()=>null;k.ctx.idx=4;e('ArrowRight');assert.equal(k.kroczki.length,3);
 });
+test('strzałki po wyborze mapy, szybkie naciśnięcia, otwarty wybór i edytory',()=>{
+ const k=karta(),e=(key,o={})=>{const z={key,target:k.cel(),preventDefault(){z.stop=true},stopPropagation(){},...o};k.klawisze(z);return z};
+ k.ctx.ui.pk={dataset:{open:"0"}};
+ e('ArrowRight',{target:k.cel('.plots-podklad-znak')});e('ArrowRight',{target:k.cel('.op-pk')});assert.deepEqual(k.kroczki,[2,3]);
+ e('ArrowRight',{repeat:true});assert.deepEqual(k.kroczki,[2,3]);
+ k.ctx.ui.pk.dataset.open="1";assert.ok(!e('ArrowLeft',{target:k.cel('.op-pk')}).stop);
+ assert.ok(!e('ArrowLeft',{target:k.cel('[contenteditable=true]')}).stop);assert.ok(!e('ArrowLeft',{defaultPrevented:true}).stop);
+ e('ArrowLeft',{target:k.cel('.maplibregl-canvas')});assert.deepEqual(k.kroczki,[2,3,2]);
+ k.graj(true);e('ArrowRight');assert.equal(k.stan(),false);
+});
 test('odtwarzanie: czas zależy od tekstu, czeka na lektora i ukrytą kartę, kończy się na ostatnim kroku',()=>{
  const k=karta({idx:3});k.graj(true);assert.equal(k.stan(),true);assert.equal(k.nastepny(),(4500+48*200)/2);
  k.document.hidden=true;k.nastepny();assert.deepEqual(k.kroczki,[]);k.document.hidden=false;k.ctx.window.AsystentLektor={speaking:()=>true};assert.equal(k.nastepny(),700);assert.deepEqual(k.kroczki,[]);

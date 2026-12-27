@@ -1031,16 +1031,24 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
   }
   /* Strzałki klawiatury należą do opowieści, także po kliknięciu w mapę: na boki zmieniają krok, w górę i w dół najpierw przewijają tekst. Spacja odtwarza. */
   function klawisze(e) {
-    if (!ui || !story || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.("input,select,textarea,.op-pk,.plots-podklad-znak") || document.querySelector("dialog[open]")) return;
+    if (!ui || !story || e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.("input,select,textarea,[contenteditable=true],[role=textbox]") || document.querySelector("dialog[open],[role=dialog][aria-modal=true]:not([hidden])")) return;
+    // Po wybraniu podkładu fokus często pozostaje na przycisku mapy. Blokuj strzałki tylko w otwartym kompaktowym wyborze, nie na zamkniętej pieczęci ani w zwykłym pasku.
+    if (ui.pk?.dataset?.open === "1" && e.target.closest?.(".op-pk,.plots-podklad-znak")) return;
     const s = ui.card.querySelector(".op-sc"), dol = s.scrollTop + s.clientHeight >= s.scrollHeight - 3, k = e.key; let r = 0;
     if (k === "ArrowRight" || k === "PageDown") r = 1; else if (k === "ArrowLeft" || k === "PageUp") r = -1;
     else if (k === "ArrowDown" || k === "ArrowUp") { const d = k === "ArrowDown" ? 1 : -1; if (d > 0 ? !dol : s.scrollTop > 1) { s.scrollBy({ top: d * 90, behavior: bezRuchu() ? "auto" : "smooth" }); if (gra) graj(false); } else if (!e.repeat) r = d; }
     else if (k === " " && !e.target.closest?.("button,a,[role=button]")) graj(!gra); else return;
-    e.preventDefault(); e.stopPropagation(); if (r && !(r > 0 && idx >= story.steps.length - 1)) przewin(r, k === "ArrowDown" || k === "ArrowUp" ? "Y" : "X");
+    e.preventDefault(); e.stopPropagation();
+    if (r && !e.repeat && idx + r >= 0 && idx + r < story.steps.length) {
+      if (gra) graj(false);
+      // Klawiatura przechodzi od razu; nie odkłada kolejnych naciśnięć na tę samą, starą pozycję.
+      if (!bezRuchu()) { wjazd = r; ui.card.dataset.os = k === "ArrowDown" || k === "ArrowUp" ? "Y" : "X"; }
+      go(idx + r);
+    }
   }
   function shell() {
     const card = document.createElement("section"); card.className = "op-card"; card.setAttribute("aria-label", "Opowieść"); card.setAttribute("aria-live", "polite");
-    card.dataset.w = "pol"; card.innerHTML = `<button type="button" class="op-uch" aria-label="Powiększ tekst"></button><div class="op-sc"><p class="op-loading" role="status">Wczytuję opowieść…</p></div><div class="op-zas" aria-hidden="true"><i>${ic("caret-down")}</i></div><div class="op-wie nie" aria-hidden="true"><button type="button" tabindex="-1">Czytaj dalej${ic("caret-right")}</button></div><div class="op-palec" aria-hidden="true"><i>${PALEC}</i><span>Przesuń palcem w bok<br><small>żeby iść dalej albo wrócić</small></span></div><div class="op-mjs"></div><nav class="op-nav" aria-label="Kroki opowieści"><button type="button" class="op-prev" aria-label="Wstecz">${ic("caret-left")}</button><button type="button" class="op-gra" aria-pressed="false" aria-label="Odtwarzaj opowieść">${ic("play")}<span>Odtwarzaj</span></button><button type="button" class="op-tam" aria-label="Zobacz na mapie">${ic("map-trifold")}</button><button type="button" class="op-mapa" aria-label="Zwiń tekst i pokaż całą mapę">${ic("caret-down")}<span>Zwiń</span></button><button type="button" class="op-next">Dalej${ic("caret-right")}</button></nav>`;
+    card.dataset.w = "pol"; card.innerHTML = `<button type="button" class="op-uch" aria-label="Powiększ tekst"></button><div class="op-sc"><p class="op-loading" role="status">Wczytuję opowieść…</p></div><div class="op-zas" aria-hidden="true"><i>${ic("caret-down")}</i></div><div class="op-wie nie" aria-hidden="true"><button type="button" tabindex="-1">Czytaj dalej${ic("caret-right")}</button></div><div class="op-palec" aria-hidden="true"><i>${PALEC}</i><span>Przesuń palcem w bok<br><small>żeby iść dalej albo wrócić</small></span></div><div class="op-mjs"></div><nav class="op-nav" aria-label="Kroki opowieści"><button type="button" class="op-prev" aria-label="Wstecz" aria-keyshortcuts="ArrowLeft PageUp" title="Wstecz (←)">${ic("caret-left")}</button><button type="button" class="op-gra" aria-pressed="false" aria-label="Odtwarzaj opowieść">${ic("play")}<span>Odtwarzaj</span></button><button type="button" class="op-tam" aria-label="Zobacz na mapie">${ic("map-trifold")}</button><button type="button" class="op-mapa" aria-label="Zwiń tekst i pokaż całą mapę">${ic("caret-down")}<span>Zwiń</span></button><button type="button" class="op-next" aria-keyshortcuts="ArrowRight PageDown" title="Dalej (→)">Dalej${ic("caret-right")}</button></nav>`;
     window.OPOWIESCI_KADR.czekaj(card);
     const wyj = document.createElement("button"); wyj.type = "button"; wyj.className = "op-wyj"; wyj.setAttribute("aria-label", "Zamknij opowieść i wróć do mapy"); wyj.innerHTML = `${ic("x")}Do mapy`; wyj.onclick = () => leave();
     const lista = document.createElement("button"); lista.type = "button"; lista.className = "op-wyj op-lista"; lista.setAttribute("aria-label", "Wróć do listy opowieści"); lista.innerHTML = `${ic("caret-left")}Opowieści`; lista.onclick = () => close();
