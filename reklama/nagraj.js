@@ -15,6 +15,7 @@ const [tryb,film,fmt,...reszta]=process.argv.slice(2),dpr=2;
  else{
   const ile=3,ps=await Promise.all(Array.from({length:ile},strona)),n=await ps[0].evaluate(()=>CZAS)*FPS,plik=path.join(__dirname,film,"gotowe",`${film}-${fmt}.mp4`);
   // przy „koniec” nowe klatki idą od ostatniej klatki kluczowej przed pojawieniem się adresu
+  fs.mkdirSync(path.dirname(plik),{recursive:true});
   let od=0,wyj=plik;const ob=x=>path.join(path.dirname(plik),`.${film}-${fmt}-${x}`);
   if(tryb==="koniec"){const g=await ps[0].evaluate(()=>window.ZMIANA??KONIEC+2.6),k=execFileSync("ffprobe",["-v","error","-select_streams","v","-skip_frame","nokey","-show_entries","frame=pts_time","-of","csv=p=0",plik]).toString().split("\n").map(parseFloat).filter(x=>x<=g);od=Math.round(k.pop()*FPS);wyj=ob("b.mp4")}
   // Cicha ścieżka dźwiękowa: część serwisów gorzej przyjmuje pliki bez dźwięku.
