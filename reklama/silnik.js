@@ -113,7 +113,7 @@ canvas.sc{position:absolute;inset:0;width:${F.w}px;height:${F.h}px}
 html,body{background:#7DB36B;color:#2F210F}body{background:radial-gradient(circle at 50% 38%,#93C382,#74A963 78%)}
 .nap small{color:#2F210F;font-family:Rubik;font-weight:800}.nap h1{font-family:Bungee;font-weight:400;font-size:${F.hs * .79}px;letter-spacing:-.01em;line-height:1.1}.nap p{font-family:Rubik;font-weight:600;color:#2F210F}.zr{color:#2c3d22;font-family:Rubik}`;
   }
-  async function film({ czas, sceny, napisy, koniec, dane, wlacz, gra }) {
+  async function film({ czas, sceny, napisy, koniec, dane, wlacz, gra, haslo }) {
     if (gra) stylGry();
     if (wlacz) { // dotychczasowa treść kończy się w dawnym „koniec”, potem scena z atlasu i dopiero logo
       const k = koniec, utnij = o => ({ ...o, do: Math.min(o.do, k - .05) });
@@ -137,7 +137,7 @@ html,body{background:#7DB36B;color:#2F210F}body{background:radial-gradient(circl
     const INTRO = gra ? 5.75 : 3.3, atlas = gra && logo(-.96, 0, 0, 0), wGre = gra && logo(2.1, F.w / 2 - Math.min(F.w * .8, 460) * .406, F.h / 2, INTRO - 2.1, 1);
     const L = [gra ? t => { atlas(t < 3 ? t : -9); wGre(t); } : logo(0, F.w * .12, F.h * .84, 3.3), logo(koniec, F.map[0] + F.map[2] / 2, F.map[1] + F.map[3] / 2, 0)];
     const ad = el("div", `position:absolute;z-index:2147483001;left:0;right:0;top:${F.h / 2 + (F.nazwa === "pion" ? 56 : 58)}px;text-align:center`);
-    ad.innerHTML = `<div style="font-size:${F.ps * 1.15}px;font-weight:600;color:#254B5D">${wlacz?.haslo || "Cała Polska na jednej mapie"}</div><div style="display:inline-block;margin-top:18px;background:#306078;color:#fff;font-weight:700;font-size:${F.ps * 1.02}px;padding:.55em .95em;border-radius:.5em">${gra ? "Graj" : "Wejdź"} na ${ADRES}</div>`;
+    ad.innerHTML = `<div style="font-size:${F.ps * 1.15}px;font-weight:600;color:#254B5D">${haslo || wlacz?.haslo || "Cała Polska na jednej mapie"}</div><div style="display:inline-block;margin-top:18px;background:#306078;color:#fff;font-weight:700;font-size:${F.ps * 1.02}px;padding:.55em .95em;border-radius:.5em">${gra ? "Graj" : "Wejdź"} na ${ADRES}</div>`;
     window.klatka = t => {
       S.forEach(s => {
         const a = Math.min(s.od ? cl((t - s.od) / .3) : 1, 1), wid = t >= s.od && t < s.do + .3 && t < koniec + .6; s.c.style.display = wid ? "" : "none"; if (s.dom) s.dom.style.display = wid ? "" : "none";

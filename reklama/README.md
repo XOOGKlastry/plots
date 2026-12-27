@@ -233,3 +233,62 @@ PO, CT, NE, KTT, RBI. Numery po kodzie są przykładowe.
 **YouTube, opis:** Pięć tablic, trzy sekundy na każdą. Więcej w grze: https://polskiatlas.pl/ › Gra. Granice: GUGiK.
 
 **Facebook:** Wiesz, skąd jest auto na RBI? Sprawdź się i napisz, jaką tablicę masz u siebie: https://polskiatlas.pl/ › Gra
+
+# Filmy-przewodniki po portalu
+
+Telefon z prawdziwym portalem krok po kroku: co kliknąć i co się wtedy pokaże. Odtwarzacz jest w `portal.js`, a ekrany w `portal-ekrany/` (`zdejmij.js` sam przechodzi po portalu i robi je na nowo). Po zmianie wyglądu portalu trzeba je zdjąć jeszcze raz.
+
+## „Portal w minutę” (`portal/`, 36 s)
+
+Menu po kolei: Mapa, Profil, Polska, Wykresy, Opowieści, Gra.
+
+**TikTok:** Jedna strona, a w niej mapa, wykresy, opowieści i gra o Polsce. Co klikniesz najpierw? Wejdź na polskiatlas.pl. #polska #mapy #geografia #ciekawostki
+
+**YouTube, tytuł:** Co znajdziesz w Polskim Atlasie? Portal w pół minuty
+**YouTube, opis:** Mapa, profil gminy, wskaźniki, wykresy, opowieści i gra w jednym miejscu. Bezpłatnie: https://polskiatlas.pl/
+
+**Facebook:** Mapa, liczby, historie i gra o Polsce na jednej stronie. Zobacz, co gdzie jest: https://polskiatlas.pl/
+
+## „Sprawdź swoją gminę” (`przewodnik-gmina/`, 30 s)
+
+Pole wyszukiwania, „Dane gminy”, działy, prezentacja. Na przykładzie Zakopanego.
+
+**TikTok:** Wpisz swoją gminę i zobacz, jaka jest naprawdę. Ludzie, budżet, praca i ciekawostki. Jaka to gmina u ciebie? polskiatlas.pl #mojagmina #polska #mapy #ciekawostki
+
+**YouTube, tytuł:** Jak sprawdzić swoją gminę w Polskim Atlasie
+**YouTube, opis:** Cztery kroki: wyszukaj gminę, otwórz jej dane, wybierz dział albo włącz prezentację. https://polskiatlas.pl/
+
+**Facebook:** Ile osób mieszka w twojej gminie i jak wypada na tle kraju? Sprawdzisz to w kilka kliknięć: https://polskiatlas.pl/
+
+## „Włącz warstwę” (`przewodnik-warstwy/`, 26 s)
+
+Przycisk „Warstwy”, wyszukiwarka i przełącznik. Na przykładzie zamków i fotoradarów.
+
+**TikTok:** Zamki, fotoradary i ponad 200 innych warstw. Jeden przycisk i masz je na mapie. Co włączysz? polskiatlas.pl #mapy #polska #fotoradary #zamki
+
+**YouTube, tytuł:** Ponad 200 warstw na jednej mapie Polski. Jak je włączyć?
+**YouTube, opis:** Kliknij „Warstwy”, wpisz temat i włącz przełącznik. https://polskiatlas.pl/
+
+**Facebook:** Zamki, fotoradary, drogi, dawne nazwy. Ponad 200 warstw włączysz jednym dotknięciem: https://polskiatlas.pl/
+
+## „Polska w kolorach” (`przewodnik-dane/`, 25 s)
+
+„Polska”, wybór wskaźnika, mapa kraju, „Wykresy”. Na przykładzie bezrobocia (Spis 2021) i Zakopanego.
+
+**TikTok:** Gdzie w Polsce jest największe bezrobocie? Wybierz wskaźnik, a mapa sama się pokoloruje. polskiatlas.pl #polska #dane #mapy #gmina
+
+**YouTube, tytuł:** Setki wskaźników dla każdej gminy na mapie Polski
+**YouTube, opis:** Wybierz wskaźnik, zobacz całą Polskę i porównaj swoją gminę z sąsiadami. Dane: GUS. https://polskiatlas.pl/
+
+**Facebook:** Setki wskaźników i każda gmina w Polsce. Sprawdź, jak wypada twoja: https://polskiatlas.pl/
+
+## „Opowieści na mapach” (`przewodnik-opowiesci/`, 28 s)
+
+„Opowieści”, wyszukiwarka i „Dalej”. Na przykładzie opowieści „Kto rządzi na zakupach”.
+
+**TikTok:** W 343 gminach nie ma marketu żadnej z sześciu dużych sieci. Takich historii na mapach jest ponad 200. polskiatlas.pl #ciekawostki #polska #mapy #zakupy
+
+**YouTube, tytuł:** Ponad 200 opowieści o Polsce, każda na mapie
+**YouTube, opis:** Wpisz miasto albo temat, wybierz opowieść i klikaj „Dalej”. Dane o sklepach: © OpenStreetMap, październik 2026, część sklepów może być nieoznaczona. https://polskiatlas.pl/
+
+**Facebook:** Dino czy Biedronka? Sprawdź, kto rządzi w twojej gminie, i przeczytaj ponad 200 innych opowieści: https://polskiatlas.pl/
