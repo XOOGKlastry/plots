@@ -16,6 +16,7 @@ window.OPOWIESCI_SYM = function (ctx) {
 .op-sym-spokojna .op-sg{background:#f4f6f5;border:1px solid #dfe5e2}
 .op-sym-spokojna .op-sg svg{max-height:200px}
 .op-sg .op-scena-grupa:not(.aktywna)>:not(text){opacity:.42}
+.op-sg .op-scena-ukryta{opacity:0;transition:opacity .9s}.op-sg .op-scena-ukryta.aktywna{opacity:1}
 .op-sg text{font-family:"Barlow Semi Condensed",var(--ui,system-ui,sans-serif);fill:#223c40}
 .op-sy-ogien{display:inline-block;margin-top:3px;padding:2px 8px;border-radius:7px;background:#ffe4ce;color:#8f2f17;font:750 12px/1.35 var(--ui,system-ui,sans-serif)}.op-sy-u{margin:5px 2px 0;font-size:11.5px;line-height:1.35;color:#6b7280}.op-sg{border-radius:14px;overflow:hidden;background:#eef3f0}.op-sg svg{display:block;width:100%;height:auto}
 .op-so{margin:8px 0 0;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--op-c) 8%,#fff);font-size:14px;line-height:1.4;min-height:38px}.op-so b{color:var(--op-c)}.op-sb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.op-sb button{border:1.5px solid color-mix(in srgb,var(--op-c) 35%,#fff);background:#fff;border-radius:999px;padding:7px 13px;min-height:40px;font:600 13.5px/1.1 var(--ui,system-ui,sans-serif);color:#1c1c1e;cursor:pointer;transition:background .18s,color .18s,transform .18s}.op-sb button:active{transform:scale(.95)}.op-sb button[aria-pressed=true]{background:var(--op-c);border-color:var(--op-c);color:#fff}
@@ -150,6 +151,23 @@ window.OPOWIESCI_SYM = function (ctx) {
       ${grupa(1, '<path data-prad="1" d="M103 55V111H242V78H254" fill="none" stroke="#237da5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M96 76l7 8 7-8M165 104l8 7-8 7" fill="none" stroke="#237da5" stroke-width="2.5"/>' + napis(169, 102, "rura", 11))}
       ${grupa(2, '<path d="M254 78h17q5 0 5 5v4" fill="none" stroke="#40585d" stroke-width="5" stroke-linecap="round"/><path d="M276 91q-9 12 0 13 9-1 0-13" fill="#237da5"/>' + napis(300, 112, "kran", 11))}
       ${napis(180, 142, "Schemat zasady działania, nie przekrój rzeczywistej wieży", 10.5)}`, s.alt);
+    // Pole z rurami pod ziemią i rów z zastawką. Grupy „ukryte” pojawiają się dopiero w swojej scenie.
+    const potem = (i, html) => `<g class="op-scena-grupa op-scena-ukryta" data-etap="${i}">${html}</g>`;
+    const zboze = (y, h, kol, x0 = 14, x1 = 262) => Array.from({ length: Math.floor((x1 - x0) / 11) }, (_, i) => `<path d="M${x0 + i * 11} ${y}q${i % 2 ? 1.6 : -1.6} ${-h / 2} 0 ${-h}" stroke="${kol}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`).join("");
+    if (s.rodzaj === "dren") return ramka(`
+      <rect width="360" height="148" fill="#e6f1f6"/><path d="M0 56H276L300 118H330L352 56H360V148H0Z" fill="#b98f63"/>
+      <path d="M0 62H278L300 118H0Z" fill="#7d6a55"/>${zboze(57, 9, "#a8a35a")}
+      ${grupa(0, '<path d="M20 56q22-7 46 0ZM112 56q26-8 54 0ZM206 56q20-6 40 0Z" fill="#4b9cc4"/>' + napis(140, 82, "woda stoi pod samą trawą", 12, 'style="fill:#fff"'))}
+      ${potem(1, '<path d="M14 104H294" stroke="#d98a5b" stroke-width="13" stroke-linecap="butt"/><path d="M38 97v14m24-14v14m24-14v14m24-14v14m24-14v14m24-14v14m24-14v14m24-14v14m24-14v14m24-14v14m24-14v14" stroke="#a65f35" stroke-width="1.6"/><path data-prad="1" d="M16 104H296Q306 105 308 114" fill="none" stroke="#2f8fc0" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M301 114H329L330 118H300Z" fill="#4b9cc4"/>' + napis(326, 50, "rów", 12, 'font-weight="700"'))}
+      ${potem(2, '<path d="M0 56H276L291 95H0Z" fill="#b98f63"/>' + zboze(57, 30, "#5f9440") + napis(140, 82, "korzenie mają powietrze", 12))}
+      ${napis(180, 141, "Schemat, bez skali", 10.5, 'style="fill:#fff"')}`, s.alt);
+    if (s.rodzaj === "zastawka") return ramka(`
+      <rect width="360" height="148" fill="#e6f1f6"/><path d="M0 60H360V148H0Z" fill="#a9825a"/><path d="M0 66H360V118H0Z" fill="#d9e8ec"/>
+      <path d="M0 106H360V118H0Z" fill="#4b9cc4"/>${zboze(61, 9, "#a8a35a", 12, 170)}${zboze(61, 9, "#a8a35a", 196, 352)}
+      ${grupa(0, '<path d="M214 98h40m-8-6 8 6-8 6" fill="none" stroke="#237da5" stroke-width="2.5"/>' + napis(272, 88, "woda ucieka do rzeki", 12))}
+      ${potem(1, '<path d="M0 74H178V118H0Z" fill="#4b9cc4"/><path d="M176 50h12v70h-12Z" fill="#7a4a24"/><path d="M176 64h12m-12 14h12m-12 14h12m-12 14h12" stroke="#5c3518" stroke-width="1.5"/><path d="M170 46h24" stroke="#5c3518" stroke-width="4" stroke-linecap="round"/>' + napis(182, 36, "zastawka", 12, 'font-weight="700"') + napis(88, 98, "woda stoi wyżej", 12, 'style="fill:#fff"'))}
+      ${potem(2, zboze(61, 26, "#5f9440", 12, 170) + '<path d="M0 60H176V66H0Z" fill="#6d8a6a"/>')}
+      ${napis(180, 138, "Schemat, bez skali", 10.5, 'style="fill:#fff"')}`, s.alt);
     if (s.rodzaj === "delta") return ramka(`
       <rect width="360" height="148" fill="#e1eadc"/><path d="M0 0H360V33Q270 27 180 33T0 33Z" fill="#c5e1ee"/>
       ${napis(180, 19, "Zatoka Gdańska", 12, 'font-weight="700"')}
