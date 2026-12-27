@@ -877,6 +877,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     clearTimeout(graT); const st = story, step = st.steps[idx], my = ++rtok; if (window.Jezyk?.en) { await window.Jezyk.opowiesc(st.id); if (!ui || my !== rtok) return; } window.AsystentLektor?.prepare(st.id+":"+idx); if(ui.pk.dataset.compact==="1"){ui.pk.hidden=true;zwinPodklady();syncPodklady();} window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); punkty.zamknij(); obiekty = null; if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
     punktyGotowe = false; map.getCanvas().style.cursor = ""; punkty.akcje([]); ui.mjs.innerHTML = "";
     ui.card.style.setProperty("--op-c", st.color);
+    if (step.draw) { galeria(st.id); if (!step.bezPodkladu) for (const u of [WYCIETE, ZASIEG, WYCINKI, INDEX_MAP]) geojson(u); } // spisy podkładów i zdjęć idą razem z danymi kroku, nie po kolei
     let body = "", src = "", failed = false, wiz = null;
     if (wariant == null) mapaRuszona = false;
     ui.card.setAttribute("aria-busy","true");

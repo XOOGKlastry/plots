@@ -44,3 +44,6 @@ test("nowe przyciski wchodzą między stare, a stare zostają na miejscu",()=>{
   assert.equal(B.map(b=>b.dataset.opV).join(),"mapa,orto,nmt,orto:2009,orto:2012,topo");assert.equal(B.filter(b=>b.stary).length,4);assert.equal(min,1);
   ctx.f({...p,krok:"inny",lista:[...p.lista,{v:"x"}]},"orto",st);assert.equal(B.length,6,"pasek innego kroku nie jest doklejany");
 });
+test("spisy podkładów i galeria ruszają razem z danymi kroku",()=>{
+  const r=kawalek("  async function render() {","  /* Po ostatnim kroku następna");const i=r.indexOf("[WYCIETE, ZASIEG, WYCINKI, INDEX_MAP]");assert.ok(i>0&&i<r.indexOf("await wizStep("));assert.ok(r.indexOf("galeria(st.id)")<r.indexOf("await wizStep("));
+});
