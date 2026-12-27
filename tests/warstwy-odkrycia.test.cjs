@@ -3,9 +3,9 @@ const test = require("node:test"), assert = require("node:assert/strict"), fs = 
 const docs = path.join(__dirname, "../docs"), J = u => JSON.parse(fs.readFileSync(path.join(docs, u.split("?")[0]), "utf8")), src = fs.readFileSync(path.join(docs, "warstwy-odkrycia.js"), "utf8");
 const w = {}; vm.runInNewContext(src, { window: w }); const XW = {};
 const L = w.WARSTWY_ODKRYCIA.warstwy({ legendRow: r => r.map(q => q[1]).join(" "), note: t => t, link: (u, t) => `<a href="${u}">${t}</a>`, esc: String, map: null, fmt: (v, d = 0) => Number(v).toFixed(d).replace(".", ","), wybor: (id, V) => V.map(q => q[1]).join(" "), XW });
-const ID = ["browary", "dalekie-szlaki", "drzewa-drogi", "meteoryty", "mosty-zwierzat", "okragle", "ronda", "teznie", "tunele", "wstrzasy", "wyciagi", "zegary-sloneczne"];
+const ID = ["browary", "dalekie-szlaki", "drzewa-drogi", "krzyze-kamienne", "meteoryty", "mosty-zwierzat", "okragle", "pregierze", "ronda", "slupy", "teznie", "tunele", "wieze-widokowe", "wodospady", "wstrzasy", "wyciagi", "zegary-sloneczne", "zrodla"];
 const dane = l => { const d = J(l.url); return l.toGeo ? l.toGeo(d) : d; }, wspol = g => g.type === "Point" ? [g.coordinates] : g.type === "LineString" ? g.coordinates : g.coordinates.flat();
-test("dwanaście warstw ma dane, legendę ze źródłem, miejsce w panelu i opowieść", () => {
+test("osiemnaście warstw ma dane, legendę ze źródłem, miejsce w panelu i opowieść", () => {
   assert.equal(L.map(l => l.id).sort().join(), ID.join()); const G = fs.readFileSync(path.join(docs, "layer-regroup.js"), "utf8"), M = fs.readFileSync(path.join(docs, "opowiesci-miejsca.js"), "utf8");
   for (const l of L) { assert.ok(fs.existsSync(path.join(docs, l.url.split("?")[0])), l.id); assert.match(l.legend(), /Źródło: /, l.id); assert.ok(!/—|laser/i.test(l.legend() + l.desc), l.id); assert.ok(G.includes(`"x-${l.id}"`), l.id); assert.ok(M.includes(`"x-${l.id}"`), l.id); assert.equal(l.layers("s")[0].id.startsWith("x-" + l.id), true, l.id); }
 });

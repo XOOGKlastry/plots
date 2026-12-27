@@ -9,8 +9,8 @@
   const GROUPS = [
     ["Ludzie i okolica", "users-three", "", ["terr-spis", "terr-gunb", "terr-internet", "x-noc", "surPrices", "poiAll"], "gestosc_ludnosci"],
     ["Zagrożenia", "warning", "", ["terr-powodz", "x-susza", "x-podtopienia", "terr-osuwiska", "terr-egms", "terr-gornicze", "x-wstrzasy", "x-ostrzezenia"], "powodz_1_proc"],
-    ["Woda", "drop", "", ["x-rzeki-teraz", "x-gzwp", "x-studnie", "x-wp-zlewnie", "x-wp-rzeki", "x-kanaly", "x-starorzecza", "x-wp-podziemne", "x-wp-nadzory", "x-wp-chronione"], "wodociag_proc"],
-    ["Przyroda i grunt", "tree", "", ["x-ochrona", "terr-lasy", "x-nadlesnictwa", "x-zielen", "x-geologia", "x-geostanowiska", "x-gleby", "x-cieniowanie", "x-wysokosci", "x-widoki", "x-jaskinie", "x-drzewa-drogi", "x-mosty-zwierzat", "x-meteoryty"], "lesistosc_proc"],
+    ["Woda", "drop", "", ["x-rzeki-teraz", "x-gzwp", "x-studnie", "x-wp-zlewnie", "x-wp-rzeki", "x-kanaly", "x-starorzecza", "x-zrodla", "x-wodospady", "x-wp-podziemne", "x-wp-nadzory", "x-wp-chronione"], "wodociag_proc"],
+    ["Przyroda i grunt", "tree", "", ["x-ochrona", "terr-lasy", "x-nadlesnictwa", "x-zielen", "x-geologia", "x-geostanowiska", "x-gleby", "x-cieniowanie", "x-wysokosci", "x-widoki", "x-wieze-widokowe", "x-jaskinie", "x-drzewa-drogi", "x-mosty-zwierzat", "x-meteoryty"], "lesistosc_proc"],
     ["Grunty i sieci", "ruler", "", ["x-uzbrojenie", "x-uzytki", "x-kowr", "x-osnowa"]],
     ["Energetyka", "lightning", "", ["en-wn", "x-przesyl", "en-moce", "en-sn", "en-wiatr", "x-wiatr-domy", "en-pv", "en-inne", "en-magazyny", "en-ladowanie", "en-odb"], "turbiny_100km2"],
     ["OZE i klimat", "wind", "", ["x-pogoda-teraz", "x-biogazownie", "zas-wind", "zas-power", "zas-pvout", "zas-ghi", "zas-temp", "x-klimat-st", "x-pory-roku", "x-swieta", "x-slonce", "en-miejsca", "en-wdost", "en-pog", "terr-geotermia", "x-cieplo"], "wiatr_dost2_proc"],
@@ -21,7 +21,7 @@
     ["Kultura i nauka", "mask-happy", "", ["x-sceny", "x-muzea", "x-murale", "x-zegary-sloneczne"]],
     ["Fabryki, kopalnie, rolnictwo", "factory", "", ["x-zaklady", "x-kominy", "x-fabryki", "x-kopalnie", "x-szyby", "x-koncesje", "x-odwierty", "x-rolnictwo", "x-browary"]],
     ["Miasta i wsie", "buildings", "", ["x-rodowod", "x-urodzeni", "x-patronki", "x-przepasc", "x-kody", "x-rynki", "x-gieldy"]],
-    ["Historia", "castle-turret", "hist-section", ["x-jezyki", "x-stare-mapy", "x-zabory", "x-woj49", "x-projekty98", "x-zabytki", "x-zamki", "x-szlaki", "x-kapliczki", "x-latarnie", "x-mlyny", "x-wieze", "x-archeo", "x-grodziska", "x-pomniki", "x-cokoly", "x-geodezja", "x-okragle"], "nid_rejestr_100km2"],
+    ["Historia", "castle-turret", "hist-section", ["x-jezyki", "x-stare-mapy", "x-zabory", "x-woj49", "x-projekty98", "x-zabytki", "x-zamki", "x-szlaki", "x-kapliczki", "x-latarnie", "x-mlyny", "x-wieze", "x-archeo", "x-grodziska", "x-pomniki", "x-cokoly", "x-krzyze-kamienne", "x-pregierze", "x-slupy", "x-geodezja", "x-okragle"], "nid_rejestr_100km2"],
     ["Przygoda", "warning", "adv-section", ["x-urbex", "x-bunkry", "x-zanikle", "x-odludzia"]]
   ];
   /* Warstwy, które można łączyć z innymi. Pozostałe włączają się pojedynczo: nowa wyłącza poprzednią. */
