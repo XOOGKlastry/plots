@@ -227,7 +227,7 @@ window.OPOWIESCI_DATY = {
   "wielun": {"updated":"2026-12-25T12:26:32.776Z","fingerprint":"a6031e66aac6f874b64a7066def1efd7d55b5e98f056bc8baa8a949976f2c91b"},
   "wieze": {"updated":"2026-12-25T02:33:17+01:00","fingerprint":"ce93ae4419c41e1247905e7d16adcc47cb31443a58931ea201c25b21a473c1d8"},
   "wiezewody": {"updated":"2026-12-27T15:45:12+01:00","fingerprint":"9879d94d7722fe7e95712c758c95e3f0193df5fdb9ebde4efe6596863f813a64"},
-  "wino": {"updated":"2026-12-27T23:29:51.967Z","fingerprint":"131859b7bcf7d15586b26b5f62e91ececf94e4b029b14108a5c74af32ff82352"},
+  "wino": {"updated":"2026-12-27T23:48:00.293Z","fingerprint":"0259f2fe4268deb4fa5d29e4ed35d8f370f5cb3b25cf1b4288082c25fdd63949"},
   "wiosna": {"updated":"2026-12-26T00:27:13.518Z","fingerprint":"ffa2a05547205835001dc8fa091d745f9d4d72a701a2a021c69ab1244ad18f7f"},
   "wisla": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"4fe068379310d06422fb16667fa731f085543cd12e9879049bba9de14fc57261"},
   "wojewodztwa": {"updated":"2026-12-26T00:27:13.518Z","fingerprint":"d497eb778de27b78942a9c01f8143c675a04bdd8307e9d07bbea9fb1f5316578"},
