@@ -131,6 +131,13 @@ MOTIFS = {
     "mosty": ("Mosty", r"bridges? in heraldry|most(?:u|y|em|ów|ami)?"),
     "koscioly": ("Kościoły i kaplice", r"churches? in heraldry|chapels? in heraldry|kościół|kościoł(?:a|y|em|ów|ami)|kaplic(?:a|e|ę|ą|ami)"),
 
+    "strzemiona": ("Strzemiona", r"stirrups? in heraldry|strzemi(?:ę|enia|eniu|eniem|on)"),
+    "lampy": ("Lampy i latarnie", r"oil lamps?|lamps? in heraldry|lamp(?:a|y|ę|ą|ami) naftow(?:a|e|ą|ymi)|karbidówk(?:a|i|ę|ą)"),
+    "zajace": ("Zające i króliki", r"hares?|rabbits? in heraldry|zaj(?:ąc|ąca|ące|ęcy|ęcy)|królik(?:a|i|iem|ów|ami)?"),
+    "plomienie": ("Płomienie i ogień", r"flames? in heraldry|flame(?:s)? (?:gules|or|argent)|płomie(?:ń|nie|nia|niami|niem)|ognie"),
+
+    "cegly": ("Cegły i kamienie budowlane", r"bricks? in heraldry|cegł(?:a|y|ę|ą|ami)|cegieł"),
+
 }
 RULES = {k: re.compile(r"(?<![\w-])(?:" + pat + r")(?![\w-])", re.I) for k, (_, pat) in MOTIFS.items()}
 # A coat group or location name is not a charge. There must be a charge-specific
@@ -284,6 +291,7 @@ def description_tags(description: str) -> set[str]:
 # Official description verified separately by the Atlas root; these only refer
 # to the current municipal shield, not historical or greater coats of arms.
 OFFICIAL = {
+    "0210062": (["drzewa"], "https://www.gminaplaterowka.pl/a,1354,symbole-gminy-platerowka"),
     "2261011": (["krzyze", "korony"], "https://media.gdansk.pl/komunikaty/670172/wiwat-gdansk"),
     "3262011": (["gryfy", "korony"], "https://bip.um.szczecin.pl/UMSzczecinBIP/files/C6A5C88F67114416BC23475310C6DE38/Statut%20Miasta%20-%20Za%C5%82%C4%85cznik%20nr%205.pdf#page=1"),
     "1661011": (["orly", "krzyze"], "https://www.opole.pl/sites/default/files/field_header_image/Serwisy%20miejskie%20logo/Herb%20i%20logo%20Opola/Ksiega%20Znaku%20Herb%20Miasta%20Opola%20Przebojowe.pdf#page=4"),

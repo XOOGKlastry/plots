@@ -72,6 +72,13 @@ SAMPLES = {
     "mosty":"1403132",
     "koscioly":"2407022",
 
+    "strzemiona":"1204073",
+    "lampy":"1807012",
+    "zajace":"0209073",
+    "plomienie":"1432063",
+
+    "cegly":"1609123",
+
 
 }
 def main() -> None:

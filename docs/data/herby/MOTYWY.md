@@ -3,9 +3,9 @@
 Widok istniejącego witraża PRG: [Herby gmin](https://xoogklastry.github.io/plots/?herby=1),
 zakładka **Motywy**. Barwy pozostają oddzielnym sposobem filtrowania.
 Polska jest wyświetlana na dotychczasowych granicach gmin i kaflach herbów;
-tematy nie zmieniają geometrii ani obrazów. Galeria 92 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą z istniejących pakietów WebP lub z dokładnych zapisanych i zweryfikowanych obrazów Commons, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
+tematy nie zmieniają geometrii ani obrazów. Galeria 97 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą z istniejących pakietów WebP lub z dokładnych zapisanych i zweryfikowanych obrazów Commons, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
 
-**Stan 27.12.2026 (po przeglądzie Wikipedii):** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 14 opisów urzędowych, 1334 oględziny dokładnych wizerunków; 1673 osobne artykuły Wikipedii przypisane do konkretnych TERYT. 347 gmin ma dodatnie wskazania z tych opisów. Łącznie 2272 gminy z co najmniej jednym wskazaniem, 207 bez wskazania: 117 z przypisanym wizerunkiem (64 nieoznaczonych, 41 lokalnych lub niezweryfikowanych znaków, 12 bez dostępnych metadanych) oraz 90 bez wizerunku. Wśród nieoznaczonych obrazów 47 zdalnych Commons nie obejrzano, 17 obejrzano. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
+**Stan 27.12.2026 po partii 14:00:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 15 opisów urzędowych, 1391 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii przypisane do konkretnych TERYT. 347 gmin ma dodatnie wskazania z tych opisów. Łącznie 2315 gmin z co najmniej jednym wskazaniem, 164 bez wskazania: 74 z przypisanym wizerunkiem (22 nieoznaczonych obejrzanych, 40 lokalnych lub niezweryfikowanych znaków, 12 bez dostępnych metadanych) oraz 90 bez wizerunku. Wyczerpano kolejkę nieobejrzanych, nieoznaczonych dokładnych plików Commons dostępnych w manifeście; pozostają rozbieżności, brak metadanych, lokalne znaki i dalsze oględziny obrazów oznaczonych źródłowo. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
 
 To **nie jest pełny spis wszystkich godeł ani ręczna klasyfikacja
 wszystkich obrazów**. Brak wskazania nie oznacza braku symbolu.
@@ -250,3 +250,56 @@ W przypadku różnych plików nie zakładamy automatycznie zgodności ani nie
 podmieniamy atlasowych pakietów lub kafli; lista różnic to kolejka do weryfikacji.
 
 Dodatkowa korekta: Jednorożec (1422042), ponowne oględziny tego samego pliku potwierdzają dwie pszczoły, nie dzwony; zgodne z opisem [herbu](https://jednorozec.pl/symbole-gminy.html).
+
+## 27.12, partia 14:00 – zakończono kolejkę nieobejrzanych nierozpoznanych Commons
+
+Pobrano i obejrzano 57 dokładnych obrazów z manifestu (47 wcześniej
+nieobejrzanych nierozpoznanych oraz 10 wcześniej opisanych tekstowo).
+44 mają jednoznaczne motywy; 13 pozostawiono bez tagów ze względu na
+źródłowe rozbieżności, mapę zamiast herbu albo niepotwierdzony znak.
+Powtórne oględziny pozwoliły rozpoznać osiem wcześniej nieoznaczonych
+obrazów oraz formalnie potwierdzić herb Platerówki na podstawie municipalnego
+opisu z 23.12.2026. Przybyły kategorie: strzemiona, lampy, zające/króliki,
+płomienie, cegły, każda z rzeczywistym zweryfikowanym wizerunkiem.
+
+Źródła uzupełniające (pola tarcz, nie historyczne godła ani ozdobniki):
+- Podgórzyn: [statut 2018](https://edzienniki.duw.pl/eli/POL_WOJ_DS/2018/5241/ogl/pol/pdf#page=3), [wzór i opis 2025](https://edzienniki.duw.pl/WDU_D/2025/170/akt.pdf#page=2) – muflon, góry i gwiazdy; odrębne późniejsze logo promocyjne nie zastąpiło herbu w indeksie.
+- Marciszów: [statut 2020, zał. 2](https://bip.marciszow.pl/fls/bip_pliki/2020_02/BIPF59DE62CA32962Z/zal_1-3_uchwala_14_92_20.pdf#page=2) – skos szachowany, pastorał, linie faliste.
+- Stara Kamienica: [statut 2018](https://edzienniki.duw.pl/eli/POL_WOJ_DS/2018/5475/ogl/pol/pdf#page=2), [wydawnictwo gminne 2025](https://strona.starakamienica.pl/wp-content/uploads/2025/10/Izerska-Wies-nr-96.pdf#page=1), równoważne motywy w GIF i SVG.
+- Platerówka: [oficjalny opis z 23.12.2026](https://www.gminaplaterowka.pl/a,1354,symbole-gminy-platerowka) – złota lipa i srebrna pelta, zgodne z istniejącym plikiem z urzędu.
+- Szczucin: [uchwała XL/369/21](https://edziennik.malopolska.uw.gov.pl/eli/POL_WOJ_MP/2022/332/ogl/pol/pdf#page=29) – strzemię.
+- Garwolin: [strona miasta](https://garwolin.pl/herb/) – jabłka, sosna i rogi, nie kwiaty.
+- Ożarów Mazowiecki: [biblioteka publiczna](https://biblioteka.ozarow-mazowiecki.pl/o-herbie-ozarowa/) – płomienie, koniczyna, pasy.
+- Ujazd: [statut](https://bip.ujazd.pl/894/statut-gminy-ujazd.html) – mitra, pastorały, korona.
+- Chorkówka: [uchwała XLI/329/2021](https://edziennik.rzeszow.uw.gov.pl/eli/POL_WOJ_PK/2021/3369/ogl/pol/pdf#page=5) – lampa naftowa.
+- Pińczów: [strona UM](https://portal.pinczow.com.pl/240-herb.html) – rozdwojona strzała.
+- Wisła: [BIP](https://bip.wisla.pl/zalacznik/2516#page=2) – litera V, faliste linie, zielone wzgórze.
+- Parysów: [urząd](https://parysow.pl/herb/) – pół lwa nad murem.
+- Pszczew: [urząd](https://pszczew.pl/herb-i-logo.html) – łódź, mitra, pastorał.
+- Lubrza lubuskie: [urząd](https://lubrza.pl/strona-55-herb_gminy.html) – mury, wieża, pastorał, gwiazdy; żółty element jest pustą tarczą, nie kielichem.
+- Lubrza opolskie: [raport gminy 2023–2024](https://bip.lubrza.opole.pl/download/attachment/19796/raport-z-realizacji-zadan-pos-za-lata-2023-2024.pdf#page=1), [opracowanie Uniwersytetu Opolskiego](https://czasopisma.uni.opole.pl/index.php/sth/article/download/939/730/1874#page=7).
+- Tułowice: [uchwała X/55/19](https://bip.tulowice.pl/download/attachment/21840/uchwala-nr-55.pdf#page=3) – trzy cegły.
+- Łubnice: [uchwała 2026](https://www.biplubnice.pl/dokumenty/Uchwala.XXX.175.26.2026-08-20.pdf#page=2) – monogram Ł.
+- Budry: [plan ogólny](https://bipbudry.warmia.mazury.pl/upload/files/II_Uzasadnienie_Gmina_Budry.pdf#page=1) – kościół, krzyż, kłosy.
+- Rymań: [uchwała XII/86/25](https://bip.ryman.pl/fileadmin/bip_files/ugryman/Uchwa%C5%82a_Nr_XII.86.25.pdf#page=2) – monogram R.
+
+Porównano 27 alternatywnych plików z Wikipedii z dokładnymi bieżącymi
+plikami Atlasu. 18 ma równoważne godła (Stara Kamienica, Marciszów,
+Dziadowa Kłoda, Topólka, Skrwilno, Pszczew, Rusiec, Klonowa, Parysów,
+Sypniewo, Brochów, Sterdyń, Kuczbork-Osada, Borowa, Wizna, Kaliska,
+Kiszkowo, Mycielin); oznaczenia wynikają z oględzin bieżącego obrazu,
+nie z przeniesienia opisu innej grafiki. 9 istotnie odmiennych:
+Radwanice, Płużnica, Gniewoszów, Krzywcza, Tyrawa Wołoska, Wyszki,
+Łękawica, Solec-Zdrój, Wijewo. Pozostawiono bez nowych motywów do
+weryfikacji podmiany plików, barw i kafli.
+Dodatkowo wiejska gmina Rejowiec Fabryczny (0603082) ma w manifeście
+**mapę lokalizacyjną zamiast herbu**. [Statut urzędu](https://gminarejowiecfabr.pl/statut.html)
+i [raport 2024](https://gminarejowiecfabr.pl/images/2025/12062025/RAPORT_O_STANIE_GMINY_2024-2.pdf#page=1)
+potwierdzają złoty kielich i srebrną okszę. Nie oznaczono mapy jako herbu;
+bezpośrednie pobranie obrazu/raportu z urzędu zwróciło 503. Ten plik należy
+podmienić także w czeka.json, zgodnie z pełną integracją rzeczywistego
+wizerunku. Kuźnica (2011052) ma stary, niepotwierdzony wizerunek
+z żubrem i kowalem, który nie odpowiada symbolice [uchwały 2018](https://edziennik.bialystok.uw.gov.pl/WDU_B/2018/757/akt.pdf).
+Krempna i Koszarawa wymagają potwierdzenia aktualnego formalnego znaku.
+Łagiewniki, Santok, Pomiechówek, Wielowieś, Władysławów i Oleśnica
+nadal wymagają sprawdzenia aktualnego wizerunku zamiast liczenia starej grafiki.

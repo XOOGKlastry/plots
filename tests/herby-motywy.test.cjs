@@ -61,9 +61,9 @@ test("Filters keep the authentic geometry and separately mask unknown and other 
 });
 test("Mosaic entry point uses real lazy data and the existing PRG overlay; filters and fallback are accessible",()=>{
   const h=read("herby-mapa.js"), sw=read("sw.js"), index=read("index.html");
-  assert.match(index,/herby-model\.js\?v=6.*herby-mapa\.js\?v=10/);
-  assert.match(sw,/herby-model\.js\?v=6.*herby-mapa\.js\?v=10/);
-  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=8"\)/);
+  assert.match(index,/herby-model\.js\?v=7.*herby-mapa\.js\?v=11/);
+  assert.match(sw,/herby-model\.js\?v=7.*herby-mapa\.js\?v=11/);
+  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=9"\)/);
   assert.match(h,/MunicipalityContext\.ready\(\)/);
   assert.match(h,/data-tryb="barwy"/);assert.match(h,/data-tryb="motywy"/);
   assert.match(h,/M\.filters\(motyw\)/);assert.match(h,/M\.match\(motyw\)/);
@@ -96,7 +96,7 @@ test("Illustrated categories: actual crest bytes, every published sample is corr
   assert.equal(model.preview({version:1,entries:{orly:{...mini.entries.orly,src:"javascript:alert(1)"}}},"orly",m),null);
   const groups=model.GROUPS.flatMap(g=>g.keys);
   assert.equal(groups.length,new Set(groups).size);assert.deepEqual(new Set(groups),new Set(m.labels.keys()));
-  const h=read("herby-mapa.js");assert.match(h,/data\/herby\/miniatury\.json\?v=5/);
+  const h=read("herby-mapa.js");assert.match(h,/data\/herby\/miniatury\.json\?v=6/);
   assert.match(h,/loading="lazy" decoding="async"/);assert.match(h,/aria-pressed="\$\{motyw===key\}"/);
   assert.match(h,/Wyczyść wybór/);assert.match(h,/Wszystkie zwierzęta i stworzenia/);
 });
@@ -143,7 +143,7 @@ test("New visual motifs link to exact assets and distinguish actual leaves from 
  for(const [motif,k] of Object.entries(examples))assert(m.byMotif.get(motif).includes(k),motif+":"+k);
  assert(m.byMotif.get("wieze").includes("1009032"));assert(!m.byMotif.get("miecze").includes("0610012"));
  for(const k of ["2002133","2007052","0416042","1436032","1430042"])assert(m.animals.includes(k));
- assert.equal(m.labels.size,92);
+ assert.equal(m.labels.size,97);
  });
 
 test("Wikipedia: source revision, exact file, distinct source type and ambiguous names",()=>{
@@ -171,4 +171,22 @@ test("Wikipedia: source revision, exact file, distinct source type and ambiguous
   assert.equal(m.entries.get("0202062").wikiArticle.match,"different");
   assert(!m.entries.get("0202062").wikiMotifs?.length);
   assert.equal(model.wikiSource({wikiArticle:{url:"https://evil.example/?oldid=123"}}),"");
+});
+
+test("Reviewed remaining Commons queue, true local coat, and precise new motifs",()=>{
+  assert.equal(m.labels.size,97);
+  assert.equal(m.entries.get("0210062").status,"official");
+  assert(m.entries.get("0210062").motifs.includes("drzewa"));
+  assert(m.entries.get("0206082").motifs.includes("barany"));
+  assert(m.entries.get("0209073").motifs.includes("zajace"));
+  assert(m.entries.get("1204073").motifs.includes("strzemiona"));
+  assert(m.entries.get("1807012").motifs.includes("lampy"));
+  assert(m.entries.get("1609123").motifs.includes("cegly"));
+  assert(m.entries.get("0207042").motifs.includes("pastoraly"));
+  assert(m.entries.get("0206092").motifs.includes("mury"));
+  for (const k of ["0216062","0603082","1407032","1817062","2003082","3013062"]){
+    assert(m.entries.get(k).visualReviewed);
+    assert(!m.entries.get(k).motifs.length);
+  }
+  assert.equal([...m.entries].filter(([k,r])=>r.status==="unclassified"&&!r.visualReviewed&&manifest[k]&&!manifest[k].pack&&!manifest[k].plik).length,0);
 });
