@@ -1,0 +1,46 @@
+/* Kapliczki, sady, winnice, bacówki i lotniska widma.
+   Dane: data/granice/kaplice.pmtiles, sady.pmtiles, kapliczki_gminy.json, sady_gminy.json, winnice.json, bacowki.json, widma.json
+   (mapgen/nowe/osiem: kafle38.py, gminy38.py, warstwy38.py, warstwy38b.py, widma38.py) z BDOT10k i OpenStreetMap. */
+window.WARSTWY_WIES = (() => {
+  "use strict";
+  const GK = [["#e3e4f5", "1 na cztery kilometry"], ["#b9bbe6", "od 1 na dwa kilometry"], ["#8a8bd0", "od 1 na kilometr"], ["#5f5cb0", "od 1,6 na kilometr"], ["#3a3380", "od 2,5 na kilometr"]];
+  const GS = [["#e4f0c9", "od 2 do 8%"], ["#bcd98a", "od 8 do 20%"], ["#ef9a6b", "od 20 do 40%"], ["#d8513f", "od 40 do 60%"], ["#96202b", "ponad 60%"]];
+  const cK = "#4a3f9f", cS = "#c0392b", cW = "#7b2d5b", cB = "#8a5a2b", cL = "#37516b", cD = "#e8590c";
+  const BAC = { s: ["bacówka z serami", "#c77d1a", "Tu można kupić sery. Bacówki działają zwykle od wiosny do jesieni, kiedy owce są na halach."], c: ["bacówka albo dawny szałas", "#8a5a2b", "Pasterski szałas na polanie. Część stoi pusta, a część zmieniła się w schronienie dla wędrowców."], m: ["bacówka muzeum", "#7048e8", "Szałas pokazuje, jak pracowali pasterze."] };
+  const LOT = { w: ["dawne lotnisko", cL], d: ["szosa dla samolotów", cD] };
+  function warstwy({ legendRow, note, map }) {
+    const G = "data/granice/", BD = "GUGiK, BDOT10k", OSM = "© OpenStreetMap", z = (...a) => ["interpolate", ["linear"], ["zoom"], ...a], esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const siatka = (id, s, K) => ({ id: `x-${id}-g`, type: "fill", source: s, "source-layer": "siatka", maxzoom: 11.5, noClick: true, paint: { "fill-color": ["match", ["get", "k"], ...K.flatMap((q, i) => [i + 1, q[0]]), "#fff"], "fill-opacity": z(10, .78, 11.5, .3), "fill-antialias": false } });
+    const napis = (id, s, pole, od, filtr) => ({ id: `x-${id}-t`, type: "symbol", source: s, minzoom: od, ...(filtr ? { filter: filtr } : {}), noClick: true, layout: { "text-field": ["get", pole], "text-font": ["Barlow Semi Condensed Medium"], "text-size": 13, "text-offset": [0, .85], "text-anchor": "top", "text-max-width": 11 }, paint: { "text-color": "#2b3440", "text-halo-color": "#fff", "text-halo-width": 1.8 } });
+    return [
+      { id: "kapliczki-gdzie", box: "heritageLayers", label: "Gdzie jest najwięcej kapliczek", desc: "194 tysiące figur, krzyży i kapliczek z urzędowych map", showGmina: true, kw: "kapliczka kapliczki krzyż krzyże figura figury przydrożne gęstość najwięcej podlasie wiara nepomucen majowe", icon: ["church", cK], vtiles: G + "kaplice.pmtiles", attr: BD, side: G + "kapliczki_gminy.json?v=1",
+        layers: s => [siatka("kapliczki-gdzie", s, GK),
+          { id: "x-kapliczki-gdzie", type: "circle", source: s, "source-layer": "p", minzoom: 10, paint: { "circle-color": cK, "circle-radius": z(10, 2, 13, 5, 16, 8), "circle-stroke-color": "#fff", "circle-stroke-width": z(10, .5, 14, 1.5) } }],
+        legend: () => `<p class="small">Ile ich przypada na kilometr kwadratowy</p>` + legendRow(GK) + `<p class="small">Po przybliżeniu widać każdą z osobna</p>` + note("Urzędowe mapy liczą razem kapliczki, figury i krzyże. Rodzaje, daty i napisy są w warstwie „Kapliczki i krzyże przydrożne”. Źródło: GUGiK, BDOT10k, obliczenia własne."),
+        rank: d => [{ t: "Najwięcej", c: cK, items: d.l.map(q => [q[0], q[1], "", [q[2], q[3]], "powiat " + q[4], 11.6]) }, { t: "Najgęściej", c: "#8a8bd0", items: d.g.map(q => [q[0], q[1], "na km²", [q[2], q[3]], "powiat " + q[4], 11.6]) }],
+        card: p => ({ title: p.n ? p.n[0].toUpperCase() + p.n.slice(1) : "Kapliczka, figura albo krzyż", src: BD, body: "<p>Miejsce zaznaczone na urzędowej mapie. Mapa nie mówi, czy to kapliczka, figura, czy krzyż.</p>" }) },
+      { id: "sady", box: "workLayers", label: "Sady", desc: "Gdzie rosną polskie jabłka: sady kilometr po kilometrze", showGmina: true, kw: "sad sady jabłko jabłka jabłoń grójec sandomierz owoce wiśnie śliwki gruszki sadownik zagłębie", icon: ["apple-logo", cS], vtiles: G + "sady.pmtiles", attr: BD, side: G + "sady_gminy.json?v=1",
+        layers: s => [{ ...siatka("sady", s, GS), maxzoom: 14, paint: { ...siatka("sady", s, GS).paint, "fill-opacity": z(10, .8, 14, .18) } }],
+        legend: () => `<p class="small">Jaką część terenu zajmują sady</p>` + legendRow(GS) + note("Kratka ma kilometr na kilometr. Mapa nie rozróżnia, czy to jabłonie, wiśnie czy śliwy. Źródło: GUGiK, BDOT10k, obliczenia własne."),
+        rank: d => [{ t: "Największa część gminy", c: "#96202b", items: d.u.map(q => [q[0], q[1], "%", [q[2], q[3]], "powiat " + q[4], 11.2]) }, { t: "Najwięcej sadów", c: cS, items: d.l.map(q => [q[0], q[1], "ha", [q[2], q[3]], "powiat " + q[4], 11.2]) }],
+        card: () => null },
+      { id: "winnice", box: "workLayers", label: "Winnice", desc: "Ponad 300 miejsc, w których rosną winogrona", kw: "winnica winnice wino winogrona winiarnia winobranie zielona góra małopolska podkarpacie enoturystyka", icon: ["wine", cW], url: G + "winnice.json?v=1",
+        layers: s => [{ id: "x-winnice", type: "circle", source: s, paint: { "circle-color": cW, "circle-opacity": .88, "circle-radius": z(5, ["interpolate", ["linear"], ["sqrt", ["coalesce", ["get", "a"], .2]], .4, 2.4, 5.8, 9], 12, ["interpolate", ["linear"], ["sqrt", ["coalesce", ["get", "a"], .2]], .4, 6, 5.8, 17]), "circle-stroke-color": "#fff", "circle-stroke-width": 1.2 } }, napis("winnice", s, "n", 9.5, ["has", "n"])],
+        legend: () => legendRow([[cW, "winnica, większe koło to większe pole"]]) + note("Zbiór z OpenStreetMap, więc brakuje w nim części małych i nowych winnic. Przed wyjazdem sprawdź, czy winnica przyjmuje gości. Źródło: © OpenStreetMap."),
+        rank: d => [{ t: "Największe z nazwą", c: cW, items: d.features.filter(q => q.properties.n && q.properties.a).slice(0, 25).map(q => [q.properties.n, q.properties.a, "ha", q.geometry.coordinates, q.properties.m, 13.5]) }],
+        card: p => ({ title: p.n || "Winnica bez nazwy na mapie", src: OSM, body: `<p>${esc(p.m)}${/^[a-ząćęłńóśźż]/.test(p.j) ? ", powiat " + esc(p.j) : ""}</p>${p.a ? `<p>Około ${String(p.a).replace(".", ",")} ha winorośli.</p>` : ""}${p.w ? `<p><a href="${esc(p.w)}" target="_blank" rel="noopener">Strona winnicy</a></p>` : ""}` }) },
+      { id: "bacowki", box: "workLayers", label: "Bacówki i oscypki", desc: "Szałasy pasterskie i miejsca z serami w górach", kw: "bacówka bacówki baca juhas oscypek oscypki ser owce redyk szałas hala podhale pasterz bundz żentyca", icon: ["tent", cB], url: G + "bacowki.json?v=1",
+        layers: s => [{ id: "x-bacowki", type: "circle", source: s, paint: { "circle-color": ["match", ["get", "k"], ...Object.entries(BAC).flatMap(([k, v]) => [k, v[1]]), cB], "circle-radius": z(6, 4, 10, 7, 14, 10), "circle-stroke-color": "#fff", "circle-stroke-width": 1.4 } }, napis("bacowki", s, "n", 10, ["has", "n"])],
+        legend: () => legendRow(Object.values(BAC).map(v => [v[1], v[0]])) + note("Bacówki często zmieniają miejsce, więc wykaz nie jest pełny. Pominięte są sklepy i restauracje, które tylko mają bacówkę w nazwie. Źródło: © OpenStreetMap."),
+        card: p => ({ title: p.n || "Bacówka", src: OSM, body: `<p class="gs-st"><i style="background:${BAC[p.k][1]}"></i>${BAC[p.k][0]}, okolica: ${esc(p.m)}</p><p>${BAC[p.k][2]}</p>` }) },
+      { id: "widma", box: "limitLayers", label: "Lotniska widma i szosy dla samolotów", desc: "Opuszczone pasy i drogi, na których miały lądować myśliwce", kw: "lotnisko lotniska opuszczone dawne widmo widma pas startowy droga odcinek lotniskowy dol myśliwiec armia radziecka kluczewo szprotawa hangar", icon: ["airplane-tilt", cL], url: G + "widma.json?v=1",
+        layers: s => [
+          { id: "x-widma-l", type: "line", source: s, filter: ["==", ["geometry-type"], "LineString"], minzoom: 8, noClick: true, layout: { "line-cap": "round" }, paint: { "line-color": ["match", ["get", "k"], "d", cD, cL], "line-width": z(8, 3, 13, 9), "line-opacity": .8 } },
+          { id: "x-widma", type: "circle", source: s, filter: ["==", ["geometry-type"], "Point"], paint: { "circle-color": ["match", ["get", "k"], "d", cD, cL], "circle-radius": z(5, 5, 9, 8, 13, 10), "circle-stroke-color": "#fff", "circle-stroke-width": 1.6 } },
+          napis("widma", s, "n", 7.5, ["==", ["geometry-type"], "Point"])],
+        legend: () => legendRow(Object.values(LOT).map(v => [v[1], v[0]])) + note("Na części dawnych lotnisk działają dziś fabryki, tory wyścigowe i małe lądowiska. Wiele leży na prywatnym terenie. Źródła: © OpenStreetMap; opisy: Wikipedia."),
+        rank: d => ["w", "d"].map(k => ({ t: k === "w" ? "Dawne lotniska" : "Szosy dla samolotów", c: LOT[k][1], items: d.features.filter(q => q.geometry.type === "Point" && q.properties.k === k).map(q => [q.properties.n, null, "", q.geometry.coordinates, q.properties.s || "", 12.4]) })),
+        card: p => ({ title: p.n, src: p.o ? OSM + "; Wikipedia" : OSM, body: `<p class="gs-st"><i style="background:${LOT[p.k][1]}"></i>${LOT[p.k][0]}${p.s ? ", " + esc(p.s) : ""}</p>${p.o ? `<p>${esc(p.o)}</p>` : p.k === "d" ? "<p>Prosty i szeroki odcinek drogi, który w razie wojny miał zastąpić zbombardowane lotnisko.</p>" : ""}` }) }];
+  }
+  return { warstwy, GK, GS, BAC, LOT };
+})();
