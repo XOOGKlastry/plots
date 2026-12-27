@@ -10,11 +10,16 @@ def main() -> None:
     ap.add_argument("--out",type=Path,required=True)
     ap.add_argument("--limit",type=int,default=70,metavar="1–150")
     ap.add_argument("--checked",default=datetime.date.today().isoformat())
+    ap.add_argument("--teryt",action="append",default=[],help="Dokładny TERYT wskazanej gminy z nieobejrzanym plikiem Commons")
     args=ap.parse_args()
     if not 1<=args.limit<=150: ap.error("--limit musi być z zakresu 1–150")
     args.out.mkdir(parents=True,exist_ok=True)
     p=Path(__file__).resolve().parents[1]/'docs/data';m=json.load(open(p/'municipality-crests.json'))['entries'];d=json.load(open(p/'herby/motywy.json'))['entries'];g={r['k']:r for r in json.load(open(p/'gminy.json'))['gminy']}
     ids=sorted((k for k,r in d.items() if r['status']=='unclassified' and not r.get('visualReviewed') and not m[k].get('pack') and not m[k].get('plik')),key=lambda k:(-(g[k].get('ludnosc') or 0),k))[:args.limit]
+    if args.teryt:
+        ids=list(dict.fromkeys(args.teryt))
+        if len(ids)>150 or any(k not in m or k not in d or d[k].get("visualReviewed") or m[k].get("pack") or m[k].get("plik") for k in ids):
+            ap.error("TERYT musi wskazywać nieobejrzany, dokładny plik Commons (maksymalnie 150)")
     ua={'User-Agent':'PolskiAtlasHeraldry/1.0 (https://github.com/XOOGKlastry/plots; public coats-of-arms verification)'}
     normalize=lambda v:v.replace('_',' ').strip()
     def request(url):

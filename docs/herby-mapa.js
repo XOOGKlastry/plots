@@ -90,13 +90,13 @@ html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@
   }
   function loadThumbnails() {
     if(MT)return Promise.resolve(MT);
-    if(!MTP)MTP=fetch("data/herby/miniatury.json?v=4").then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
+    if(!MTP)MTP=fetch("data/herby/miniatury.json?v=5").then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
       .then(v=>{MT=v;return MT;}).catch(()=>{MTP=null;return null;});
     return MTP;
   }
   function loadMotifs() {
     if(M)return Promise.resolve(M);
-    if(!MP)MP=fetch("data/herby/motywy.json?v=7").then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
+    if(!MP)MP=fetch("data/herby/motywy.json?v=8").then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
       .then(d=>M=window.HerbyModel.index(d,[...KLUCZE.keys()])).catch(e=>{MP=null;throw e;});
     return MP;
   }
@@ -136,14 +136,15 @@ html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@
     kto = k; box.dataset.karta = k ? "1" : ""; const e = $(".hm-k"), g = k && gmina(k); e.hidden = !g; warstwy(); wys(); if (!g) return;
     const r=M?.entries.get(k), tags=r?.motifs||[], href=window.HerbyModel?.source(r), src=href?` <a href="${esc(href)}" target="_blank" rel="noopener noreferrer">Źródło ↗</a>`:"";
     let inf="";
+    const wikiHref=window.HerbyModel?.wikiSource(r), wiki=wikiHref?` <a href="${esc(wikiHref)}" target="_blank" rel="noopener noreferrer">Wikipedia${r.wikiArticle.match==="different"?" (inna grafika)":""} ↗</a>`:"";
     if(r){
       if(r.status==="official")inf="Opis urzędowy";
-      else if(r.status==="tagged")inf="Wskazania automatyczne z Commons";
-      else if(r.status==="visual")inf=r.visualMotifs?.length===tags.length?"Oględziny wizerunku z Atlasu":"Oględziny wizerunku i metadane Commons";
+      else if(r.status==="tagged")inf=r.wikiMotifs?.length?"Zweryfikowany opis Wikipedii"+(r.metadataMotifs?.length?" i metadane Commons":""):"Wskazania automatyczne z Commons";
+      else if(r.status==="visual")inf=r.wikiMotifs?.length?"Oględziny wizerunku i opis Wikipedii":r.visualMotifs?.length===tags.length?"Oględziny wizerunku z Atlasu":"Oględziny wizerunku i metadane Commons";
       else if(r.status==="no-image")inf=r.missingReview?.note||"Nie mamy potwierdzonego wizerunku herbu.";
       else if(r.status==="local-or-unverified")inf="Znak lokalny lub niezweryfikowany; brak klasyfikacji";
       else inf=r.visualReviewed?"Wizerunek obejrzany, bez przypisanego motywu. Nie oznacza to braku symbolu.":"Nie oznaczono motywów. Nie oznacza to braku symbolu.";
-      inf=`<div class="hm-tags">${tags.map(t=>`<span class="hm-tag"><span aria-hidden="true">${esc(window.HerbyModel.emoji(t))}</span> ${esc(M.labels.get(t))}</span>`).join("")}</div><div class="hm-ev">${esc(inf)}${src}</div>`;
+      inf=`<div class="hm-tags">${tags.map(t=>`<span class="hm-tag"><span aria-hidden="true">${esc(window.HerbyModel.emoji(t))}</span> ${esc(M.labels.get(t))}</span>`).join("")}</div><div class="hm-ev">${esc(inf)}${src}${wiki}</div>`;
     }
     e.innerHTML = `<div class="hm-h">${window.MunicipalityCrests?.render({ k, n: g.n }) || ""}</div><h3>${esc(g.n)}</h3><p>${esc([g.typ, WOJ[k.slice(0, 2)]].filter(Boolean).join(", "))}${KLUCZE?.get(k) === "brak" ? ". Nie mamy herbu tej gminy." : ""}</p>${inf}<button type="button" class="hm-ot">${ic("buildings")}Otwórz gminę</button><button type="button" class="hm-wroc">${ic("funnel")}Wróć do filtrów</button>`; wys();
   }
@@ -182,7 +183,7 @@ html:not(.no-anim) .hm:not([hidden]){animation:hm .32s cubic-bezier(.2,1,.4,1)}@
     select.innerHTML=opts.map(([k,v,c])=>`<option value="${esc(k)}">${esc(v)} · ${num(c)}</option>`).join("");select.value=motyw;select.disabled=false;
     for(const b of box.querySelectorAll(".hm-status-filters button")){b.hidden=false;b.setAttribute("aria-pressed",String(motyw===b.dataset.m));b.querySelector("small").textContent=num(M.match(b.dataset.m).length)+" gmin";}
     pokazGalerie();
-    $(".hm-meta").innerHTML=`<strong>${num(n)} / ${num(M.total)} gmin</strong>${motyw?" w tym widoku":""}. Rozpoznane: <strong>${num(M.known.length)}</strong> · obejrzane obrazy: ${num(M.counts.visualReviewed)}. <details class="hm-method"><summary>Jak rozpoznajemy herby?</summary><small>Oznaczenia: ${num(M.counts.official)} urzędowe, ${num(M.counts.visual)} wizualne, ${num(M.counts.metadata)} z metadanych. Bez oznaczenia: ${num(M.unknown.length)}. Indeks: ${esc(M.checked)}; Commons: ${esc(M.metadataChecked)}. Brak wskazania ≠ brak motywu. Jeden herb może mieć kilka motywów.</small></details>`;
+    $(".hm-meta").innerHTML=`<strong>${num(n)} / ${num(M.total)} gmin</strong>${motyw?" w tym widoku":""}. Rozpoznane: <strong>${num(M.known.length)}</strong> · obejrzane obrazy: ${num(M.counts.visualReviewed)}. <details class="hm-method"><summary>Jak rozpoznajemy herby?</summary><small>Oznaczenia: ${num(M.counts.official)} urzędowe, ${num(M.counts.visual)} wizualne, ${num(M.counts.metadata)} z opisów lub metadanych. Powiązane artykuły Wikipedii: ${num(M.counts.wikiArticles)}, motywy z opisów Wikipedii: ${num(M.counts.wiki)}. Bez oznaczenia: ${num(M.unknown.length)}. Indeks: ${esc(M.checked)}; Commons: ${esc(M.metadataChecked)}. Brak wskazania ≠ brak motywu. Jeden herb może mieć kilka motywów.</small></details>`;
     $(".hm-mlegend").hidden=!motyw;
     $(".hm-los span").textContent=motyw==="missing"?"Wylosuj gminę":"Wylosuj herb";
     const detail=$(".hm-list");detail.hidden=!motyw;detail.open=false;$(".hm-listitems").replaceChildren();

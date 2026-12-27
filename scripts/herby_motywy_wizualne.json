@@ -404,6 +404,15 @@
       ],
       "sha256": "591b608f514e506c87b0199d1446aebb23b3a49b2ebb4b17923fa5e896e009c7"
     },
+    "0216022": {
+      "file": "POL gmina Gaworzyce COA.png",
+      "kind": "commons",
+      "motifs": [
+        "wagi"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Gaworzyce_COA.png",
+      "sha256": "4a6086f5b3c8e21d23b2af2352a74d34698e3392a683c9a9c9b9b78324489f93"
+    },
     "0216032": {
       "file": "POL gmina Grębocice COA.png",
       "kind": "commons",
@@ -1189,6 +1198,17 @@
       "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Cekcyn_COA.svg",
       "sha256": "cc20084fd32fda8316a4db24375106220c400cb51ff6d74c638a8d966d47de44"
     },
+    "0416022": {
+      "file": "POL Gmina Gostycyn COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "fale",
+        "klosy",
+        "liscie"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_Gmina_Gostycyn_COA.svg",
+      "sha256": "64b34fadabb7f1148d852d71a0cf8f0ca0082d10c664eb2b0bdc58f9a6bf55e4"
+    },
     "0416042": {
       "file": "POL gmina Lubiewo COA.svg",
       "kind": "commons",
@@ -1397,6 +1417,15 @@
       ],
       "sha256": "f870d9b1e406b0273cf1a6f5a205365fa6ab535f04806b4c64b84b0195713f3e"
     },
+    "0601072": {
+      "file": "POL gmina Konstantynów COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "wagi"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Konstantyn%C3%B3w_COA.svg",
+      "sha256": "956fd19addf5c672ed8134fb82ea91f283edacf135103077762f4d45b6dcdcc1"
+    },
     "0601102": {
       "file": "POL gmina Międzyrzec Podlaski COA.svg",
       "kind": "commons",
@@ -1429,6 +1458,16 @@
         "labedzie"
       ],
       "sha256": "102ead3a62bccc6df9ecb70c887e1befc22615db45a912c65374b4e693f72cae"
+    },
+    "0602022": {
+      "file": "POL gmina Aleksandrów (powiat biłgorajski) COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "kominy",
+        "kopie"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Aleksandr%C3%B3w_(powiat_bi%C5%82gorajski)_COA.svg",
+      "sha256": "4d3255b205955bf1f66e20f973874eb2307e72019abc2b196f76b56eedf71a6a"
     },
     "0602042": {
       "file": "POL_gmina_Biszcza_COA.jpg",
@@ -1494,6 +1533,15 @@
         "litery"
       ],
       "sha256": "7b13d8f9be56761fe7a965e04214bd1f646f8e858c87f8ef52d76c265be247c3"
+    },
+    "0603062": {
+      "file": "POL gmina Kamien COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "lekawice"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Kamien_COA.svg",
+      "sha256": "4de5c56925abacccc38a598ee6bd7f4986836d100e0c46d9e8ef85f5ff5cbc2c"
     },
     "0603153": {
       "file": "POL Rejowiec COA.svg",
@@ -1654,6 +1702,7 @@
       "file": "POL Lubartów COA.svg",
       "motifs": [
         "konie",
+        "lamparty",
         "lwy",
         "miecze"
       ],
@@ -1954,6 +2003,15 @@
       ],
       "sha256": "7658a644466b81925d82e49563b5c1a9b5f676c1d140af14dc5f76c507648804"
     },
+    "0614072": {
+      "file": "POL gmina Markuszów COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "lamparty"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Markusz%C3%B3w_COA.svg",
+      "sha256": "3fe0de88d3f15b2c7c12187d7aed6691f92eafb91f43a60a32f2671a1ee5888e"
+    },
     "0614083": {
       "file": "POL Nałęczów COA.svg",
       "motifs": [
@@ -2160,6 +2218,7 @@
     "0664011": {
       "file": "POL Zamość COA.svg",
       "motifs": [
+        "ksiegi",
         "postacie"
       ],
       "sha256": "3c4fa83b0ecb73906b796bfb7528061ebb015fd17e085a9a084a6d05d725f10b"
@@ -3007,6 +3066,15 @@
       "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Ujazd_(wojew%C3%B3dztwo_%C5%82%C3%B3dzkie)_COA.svg",
       "sha256": "0850fa6ec4647f79cf7c73a40a270a30fea022b39e9a998ec59dd3dae9cebf13"
     },
+    "1017042": {
+      "file": "POL gmina Mokrsko COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "kominy"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Mokrsko_COA.svg",
+      "sha256": "ed4dd79f1cf8f2a893b516a36b1b8fa694a71593c3a69480b4510c70c648c587"
+    },
     "1017072": {
       "file": "POL gmina Pątnów COA.svg",
       "kind": "commons",
@@ -3739,6 +3807,14 @@
       "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_Gmina_Korzenna_COA.svg",
       "sha256": "079016df7014f7e6ed740187f32ca3a84ca341189c5ca7cd32127339aa1b1875"
     },
+    "1210082": {
+      "file": "POL gmina Łabowa COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "runo"
+      ],
+      "sha256": "cd6ccbd226243f20104896ad9ce5f7c42724797963a96e8cbd8190dd06f933e4"
+    },
     "1210092": {
       "file": "POL gmina Łącko COA.svg",
       "kind": "commons",
@@ -4404,6 +4480,16 @@
       "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Trojanow_COA.svg",
       "sha256": "94ca7c18e051c8bc14d5f9c5ea750a57cc29105ccf8f4f404a0cf6e4cb628e42"
     },
+    "1403132": {
+      "file": "POL gmina Wilga COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "litery",
+        "mosty"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Wilga_COA.svg",
+      "sha256": "b33a8f1ca22819e4d7f0e6aaa7dc8048faffed9a7a9bcc895eb54434c7d841e1"
+    },
     "1403143": {
       "file": "POL Żelechów COA.svg",
       "motifs": [
@@ -4471,6 +4557,13 @@
       ],
       "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Jaktor%C3%B3w_COA.gif",
       "sha256": "9d8c82686c55566f04abf868d8a55aab711d02487fba4d767de7a79b8a22698d"
+    },
+    "1406012": {
+      "file": "POL_gmina_Belsk_Duży_COA_new.png",
+      "motifs": [
+        "jablka"
+      ],
+      "sha256": "a04cc946f50f5da2178acd995cf8641cba2d5b04472b1a7328ac7edce3632cd6"
     },
     "1406032": {
       "file": "POL_gmina_Chynów_COA.svg",
@@ -5055,11 +5148,22 @@
       "file": "Herb Gminy Jednorożec 2016.jpg",
       "kind": "commons",
       "motifs": [
-        "dzwony",
-        "jednorozce"
+        "jednorozce",
+        "pszczoly"
       ],
       "reviewSource": "https://commons.wikimedia.org/wiki/File:Herb_Gminy_Jednoro%C5%BCec_2016.jpg",
       "sha256": "1b1ebc5cfe60eeb10e302e19ecea4e0d5ce70383fd8d4837787aa06fad40c1d8"
+    },
+    "1422052": {
+      "file": "POL gmina Krasne (powiat przasnyski) COA.png",
+      "kind": "commons",
+      "motifs": [
+        "kruki",
+        "krzyze",
+        "podkowy"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Krasne_(powiat_przasnyski)_COA.png",
+      "sha256": "a9516d0bbf5a618f0ec0c5cabed1620624505b9f4815afae08623c0fceb641bd"
     },
     "1422072": {
       "file": "POL gmina Przasnysz COA.svg",
@@ -6384,6 +6488,15 @@
       ],
       "sha256": "384cd3d0c461c840dd3e264645fb9d2a2b91e6a426867c1bf2d5dac4b8786413"
     },
+    "1813042": {
+      "file": "POL gmina Krasiczyn COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "rogi_bydlece"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Krasiczyn_COA.svg",
+      "sha256": "621d5a9ab95e390e060c0ce9324010644b42151eb30687cfcea1fe2a9c37152a"
+    },
     "1813062": {
       "file": "POL gmina Medyka COA.png",
       "kind": "commons",
@@ -6604,6 +6717,13 @@
         "rogi"
       ],
       "sha256": "d96be88c5d6b7efad1e1d420015bd52083337b9bcc9794f0a628d3039f18a00a"
+    },
+    "1818053": {
+      "file": "POL Zaklików COA.svg",
+      "motifs": [
+        "osly"
+      ],
+      "sha256": "06e1de7f1b71b0ab2c50a67f14680f59c7fd5aa617618772aa3502fc5b75b293"
     },
     "1818062": {
       "file": "POL gmina Zaleszany COA.svg",
@@ -7017,6 +7137,13 @@
         "poroze"
       ],
       "sha256": "4addaa0a8d945987c407abb8b617d3ab4ddf8b9abb8946e0dd929de1d02039c5"
+    },
+    "2010082": {
+      "file": "POL_gmina_Perlejewo_COA.svg",
+      "motifs": [
+        "lekawice"
+      ],
+      "sha256": "de921c448f3ccde503e3b7d2c09a00944c8f38d94b8f3e3a79c0adb0b2b9bd98"
     },
     "2011013": {
       "file": "POL Dąbrowa Białostocka COA.svg",
@@ -7812,6 +7939,14 @@
       ],
       "sha256": "7c196f4ffc0734a53a591897391e4bf31e8061a1aef179a192b7c9fe4dc41e2e"
     },
+    "2404072": {
+      "file": "POL gmina Konopiska COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "konopie"
+      ],
+      "sha256": "bf732734b01c6ef2cc92d3703ebc27931e1b4052320ef2ae207b816495971cb1"
+    },
     "2404102": {
       "file": "POL gmina Mstów COA.svg",
       "kind": "commons",
@@ -7938,6 +8073,16 @@
         "orly"
       ],
       "sha256": "36bfaa623c8ec0107d7b47dc2754da538e557941acc21064aee034ae9e85e1d3"
+    },
+    "2407022": {
+      "file": "POL gmina Boronów COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "koscioly",
+        "narzedzia_rolnicze"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_Boron%C3%B3w_COA.svg",
+      "sha256": "bcd6dba3986e4db102b267723bb5eee2eea6892553e857e4fd12d87e9f696091"
     },
     "2407052": {
       "file": "POL gmina Kochanowice COA.svg",
@@ -9395,6 +9540,13 @@
       ],
       "sha256": "63434b7e124a7affe8d5b6b0c5d4ed5668f7e4540af0f62d870b243e335e6f32"
     },
+    "3006013": {
+      "file": "POL Jaraczewo COA.svg",
+      "motifs": [
+        "ruszty"
+      ],
+      "sha256": "501c05542d71b6e7e0e2f993cc0e557b1f0161e2151174b487a4313f6e726e27"
+    },
     "3006023": {
       "file": "POL Jarocin COA.svg",
       "motifs": [
@@ -9618,6 +9770,13 @@
       ],
       "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_Krzym%C3%B3w_COA.png",
       "sha256": "393fe9f415222c2f49f638c965a748e2378b80922fb31394682c8e3cad0417d7"
+    },
+    "3010073": {
+      "file": "POL Rychwał COA.png",
+      "motifs": [
+        "ostrzewie"
+      ],
+      "sha256": "09f4ac8791eee91bcbf4b530c80f3b9707cbe296993bd9386e3fc03fec996330"
     },
     "3010082": {
       "file": "POL gmina Rzgów (powiat koniński) COA.svg",
@@ -10121,6 +10280,16 @@
       ],
       "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_gmina_L%C4%85dek_COA.png",
       "sha256": "0db30f6e8de6cadea6ad7a94ee42f3c229c61e6a2c2f1f72fe3eae12c60ebbf4"
+    },
+    "3023032": {
+      "file": "POL Orchowo COA.svg",
+      "kind": "commons",
+      "motifs": [
+        "poroze",
+        "rogi_bydlece"
+      ],
+      "reviewSource": "https://commons.wikimedia.org/wiki/File:POL_Orchowo_COA.svg",
+      "sha256": "fe3f3683699055b24754998a5710a2fb1db3cb8b8792b46ce35e6a4bd6a5872c"
     },
     "3023062": {
       "file": "POL gmina Słupca COA.svg",
@@ -11078,6 +11247,11 @@
       "file": "POL Chocianów COA.svg",
       "sha256": "591b608f514e506c87b0199d1446aebb23b3a49b2ebb4b17923fa5e896e009c7"
     },
+    "0216022": {
+      "file": "POL gmina Gaworzyce COA.png",
+      "kind": "commons",
+      "sha256": "4a6086f5b3c8e21d23b2af2352a74d34698e3392a683c9a9c9b9b78324489f93"
+    },
     "0216032": {
       "file": "POL gmina Grębocice COA.png",
       "kind": "commons",
@@ -11500,6 +11674,11 @@
       "kind": "commons",
       "sha256": "cc20084fd32fda8316a4db24375106220c400cb51ff6d74c638a8d966d47de44"
     },
+    "0416022": {
+      "file": "POL Gmina Gostycyn COA.svg",
+      "kind": "commons",
+      "sha256": "64b34fadabb7f1148d852d71a0cf8f0ca0082d10c664eb2b0bdc58f9a6bf55e4"
+    },
     "0416042": {
       "file": "POL gmina Lubiewo COA.svg",
       "kind": "commons",
@@ -11616,6 +11795,11 @@
       "file": "POL Janów Podlaski COA.svg",
       "sha256": "f870d9b1e406b0273cf1a6f5a205365fa6ab535f04806b4c64b84b0195713f3e"
     },
+    "0601072": {
+      "file": "POL gmina Konstantynów COA.svg",
+      "kind": "commons",
+      "sha256": "956fd19addf5c672ed8134fb82ea91f283edacf135103077762f4d45b6dcdcc1"
+    },
     "0601102": {
       "file": "POL gmina Międzyrzec Podlaski COA.svg",
       "kind": "commons",
@@ -11633,6 +11817,11 @@
     "0602011": {
       "file": "POL Biłgoraj COA.svg",
       "sha256": "102ead3a62bccc6df9ecb70c887e1befc22615db45a912c65374b4e693f72cae"
+    },
+    "0602022": {
+      "file": "POL gmina Aleksandrów (powiat biłgorajski) COA.svg",
+      "kind": "commons",
+      "sha256": "4d3255b205955bf1f66e20f973874eb2307e72019abc2b196f76b56eedf71a6a"
     },
     "0602042": {
       "file": "POL_gmina_Biszcza_COA.jpg",
@@ -11667,6 +11856,11 @@
     "0603052": {
       "file": "POL_gmina_Dubienka_COA.svg",
       "sha256": "7b13d8f9be56761fe7a965e04214bd1f646f8e858c87f8ef52d76c265be247c3"
+    },
+    "0603062": {
+      "file": "POL gmina Kamien COA.svg",
+      "kind": "commons",
+      "sha256": "4de5c56925abacccc38a598ee6bd7f4986836d100e0c46d9e8ef85f5ff5cbc2c"
     },
     "0603153": {
       "file": "POL Rejowiec COA.svg",
@@ -11909,6 +12103,11 @@
     "0614063": {
       "file": "Herb Kurowa.png",
       "sha256": "7658a644466b81925d82e49563b5c1a9b5f676c1d140af14dc5f76c507648804"
+    },
+    "0614072": {
+      "file": "POL gmina Markuszów COA.svg",
+      "kind": "commons",
+      "sha256": "3fe0de88d3f15b2c7c12187d7aed6691f92eafb91f43a60a32f2671a1ee5888e"
     },
     "0614083": {
       "file": "POL Nałęczów COA.svg",
@@ -12461,6 +12660,11 @@
       "file": "POL gmina Ujazd (województwo łódzkie) COA.svg",
       "kind": "commons",
       "sha256": "0850fa6ec4647f79cf7c73a40a270a30fea022b39e9a998ec59dd3dae9cebf13"
+    },
+    "1017042": {
+      "file": "POL gmina Mokrsko COA.svg",
+      "kind": "commons",
+      "sha256": "ed4dd79f1cf8f2a893b516a36b1b8fa694a71593c3a69480b4510c70c648c587"
     },
     "1017072": {
       "file": "POL gmina Pątnów COA.svg",
@@ -13184,6 +13388,11 @@
       "kind": "commons",
       "sha256": "94ca7c18e051c8bc14d5f9c5ea750a57cc29105ccf8f4f404a0cf6e4cb628e42"
     },
+    "1403132": {
+      "file": "POL gmina Wilga COA.svg",
+      "kind": "commons",
+      "sha256": "b33a8f1ca22819e4d7f0e6aaa7dc8048faffed9a7a9bcc895eb54434c7d841e1"
+    },
     "1403143": {
       "file": "POL Żelechów COA.svg",
       "sha256": "58c4b4b22f190afb0fe3a10e956a6bb28ca813179e646623d455d29fdefbb58b"
@@ -13543,6 +13752,11 @@
       "file": "Herb Gminy Jednorożec 2016.jpg",
       "kind": "commons",
       "sha256": "1b1ebc5cfe60eeb10e302e19ecea4e0d5ce70383fd8d4837787aa06fad40c1d8"
+    },
+    "1422052": {
+      "file": "POL gmina Krasne (powiat przasnyski) COA.png",
+      "kind": "commons",
+      "sha256": "a9516d0bbf5a618f0ec0c5cabed1620624505b9f4815afae08623c0fceb641bd"
     },
     "1422072": {
       "file": "POL gmina Przasnysz COA.svg",
@@ -14237,6 +14451,11 @@
     "1813023": {
       "file": "POL Dubiecko COA.svg",
       "sha256": "384cd3d0c461c840dd3e264645fb9d2a2b91e6a426867c1bf2d5dac4b8786413"
+    },
+    "1813042": {
+      "file": "POL gmina Krasiczyn COA.svg",
+      "kind": "commons",
+      "sha256": "621d5a9ab95e390e060c0ce9324010644b42151eb30687cfcea1fe2a9c37152a"
     },
     "1813062": {
       "file": "POL gmina Medyka COA.png",
@@ -15063,6 +15282,11 @@
     "2407011": {
       "file": "POL Lubliniec COA.svg",
       "sha256": "36bfaa623c8ec0107d7b47dc2754da538e557941acc21064aee034ae9e85e1d3"
+    },
+    "2407022": {
+      "file": "POL gmina Boronów COA.svg",
+      "kind": "commons",
+      "sha256": "bcd6dba3986e4db102b267723bb5eee2eea6892553e857e4fd12d87e9f696091"
     },
     "2407052": {
       "file": "POL gmina Kochanowice COA.svg",
@@ -16239,6 +16463,11 @@
       "file": "POL gmina Lądek COA.png",
       "kind": "commons",
       "sha256": "0db30f6e8de6cadea6ad7a94ee42f3c229c61e6a2c2f1f72fe3eae12c60ebbf4"
+    },
+    "3023032": {
+      "file": "POL Orchowo COA.svg",
+      "kind": "commons",
+      "sha256": "fe3f3683699055b24754998a5710a2fb1db3cb8b8792b46ce35e6a4bd6a5872c"
     },
     "3023062": {
       "file": "POL gmina Słupca COA.svg",

@@ -61,9 +61,9 @@ test("Filters keep the authentic geometry and separately mask unknown and other 
 });
 test("Mosaic entry point uses real lazy data and the existing PRG overlay; filters and fallback are accessible",()=>{
   const h=read("herby-mapa.js"), sw=read("sw.js"), index=read("index.html");
-  assert.match(index,/herby-model\.js\?v=5.*herby-mapa\.js\?v=9/);
-  assert.match(sw,/herby-model\.js\?v=5.*herby-mapa\.js\?v=9/);
-  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=7"\)/);
+  assert.match(index,/herby-model\.js\?v=6.*herby-mapa\.js\?v=10/);
+  assert.match(sw,/herby-model\.js\?v=6.*herby-mapa\.js\?v=10/);
+  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=8"\)/);
   assert.match(h,/MunicipalityContext\.ready\(\)/);
   assert.match(h,/data-tryb="barwy"/);assert.match(h,/data-tryb="motywy"/);
   assert.match(h,/M\.filters\(motyw\)/);assert.match(h,/M\.match\(motyw\)/);
@@ -96,7 +96,7 @@ test("Illustrated categories: actual crest bytes, every published sample is corr
   assert.equal(model.preview({version:1,entries:{orly:{...mini.entries.orly,src:"javascript:alert(1)"}}},"orly",m),null);
   const groups=model.GROUPS.flatMap(g=>g.keys);
   assert.equal(groups.length,new Set(groups).size);assert.deepEqual(new Set(groups),new Set(m.labels.keys()));
-  const h=read("herby-mapa.js");assert.match(h,/data\/herby\/miniatury\.json\?v=4/);
+  const h=read("herby-mapa.js");assert.match(h,/data\/herby\/miniatury\.json\?v=5/);
   assert.match(h,/loading="lazy" decoding="async"/);assert.match(h,/aria-pressed="\$\{motyw===key\}"/);
   assert.match(h,/Wyczyść wybór/);assert.match(h,/Wszystkie zwierzęta i stworzenia/);
 });
@@ -143,5 +143,32 @@ test("New visual motifs link to exact assets and distinguish actual leaves from 
  for(const [motif,k] of Object.entries(examples))assert(m.byMotif.get(motif).includes(k),motif+":"+k);
  assert(m.byMotif.get("wieze").includes("1009032"));assert(!m.byMotif.get("miecze").includes("0610012"));
  for(const k of ["2002133","2007052","0416042","1436032","1430042"])assert(m.animals.includes(k));
- assert.equal(m.labels.size,78);
+ assert.equal(m.labels.size,92);
  });
+
+test("Wikipedia: source revision, exact file, distinct source type and ambiguous names",()=>{
+  const wiki=JSON.parse(fs.readFileSync(path.join(__dirname,"..","scripts","herby_motywy_wikipedia.json"),"utf8"));
+  assert.equal(wiki.version,1);assert.equal(wiki.counts.prefixPages,3610);
+  assert.equal(m.counts.wikiArticles,Object.keys(wiki.entries).length);
+  assert.ok(m.counts.wikiArticles>=1673);assert.ok(m.counts.wiki>=347);assert.ok(m.known.length>=2272);
+  for(const [k,r] of Object.entries(wiki.entries)){
+    const row=m.entries.get(k);assert(row,k);assert.equal(r.atlasFile,manifest[k]?.file??null,k);
+    assert.equal(model.wikiSource(row),"https://pl.wikipedia.org/w/index.php?oldid="+r.revid,k);
+    assert.equal(row.wikiArticle.match,r.match,k);
+    if(row.wikiMotifs?.length){
+      assert.equal(r.match,"exact",k);assert.equal(r.descriptionReviewed,true,k);
+      assert.equal(r.wikiFile.replaceAll("_"," ").toLowerCase(),r.atlasFile.replaceAll("_"," ").toLowerCase(),k);
+      assert(row.wikiMotifs.every(t=>row.motifs.includes(t)&&r.motifs.includes(t)),k);
+      assert(row.evidence.includes("opis Wikipedii"),k);
+    }
+    if(r.match==="different")assert(!row.wikiMotifs?.length,k);
+  }
+  assert(m.entries.get("0216022").motifs.includes("wagi"));
+  assert(m.entries.get("0203042").wikiMotifs.includes("miecze"));
+  assert(!m.entries.get("0203042").wikiMotifs.includes("lwy")); // greater arms only
+  assert(m.entries.get("1412112").wikiArticle.title.includes("gminy"));
+  assert(m.entries.get("1412011").wikiArticle.title.includes("Mińska"));
+  assert.equal(m.entries.get("0202062").wikiArticle.match,"different");
+  assert(!m.entries.get("0202062").wikiMotifs?.length);
+  assert.equal(model.wikiSource({wikiArticle:{url:"https://evil.example/?oldid=123"}}),"");
+});

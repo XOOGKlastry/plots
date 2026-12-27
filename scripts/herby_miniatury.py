@@ -57,6 +57,21 @@ SAMPLES = {
     "zolwie":"1436032",
     "delfiny":"1430042",
 
+    "wagi":"0216022",
+    "ksiegi":"0664011",
+    "jablka":"1406012",
+    "lekawice":"2010082",
+    "ruszty":"3006013",
+    "osly":"1818053",
+    "ostrzewie":"3010073",
+    "konopie":"2404072",
+    "runo":"1210082",
+    "lamparty":"0614072",
+    "kominy":"1017042",
+    "rogi_bydlece":"1813042",
+    "mosty":"1403132",
+    "koscioly":"2407022",
+
 
 }
 def main() -> None:

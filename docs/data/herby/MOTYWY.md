@@ -3,15 +3,9 @@
 Widok istniejącego witraża PRG: [Herby gmin](https://xoogklastry.github.io/plots/?herby=1),
 zakładka **Motywy**. Barwy pozostają oddzielnym sposobem filtrowania.
 Polska jest wyświetlana na dotychczasowych granicach gmin i kaflach herbów;
-tematy nie zmieniają geometrii ani obrazów. Galeria 78 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą z istniejących pakietów WebP lub z dokładnych zapisanych i zweryfikowanych obrazów Commons, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
+tematy nie zmieniają geometrii ani obrazów. Galeria 92 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą z istniejących pakietów WebP lub z dokładnych zapisanych i zweryfikowanych obrazów Commons, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
 
-**Stan 27.12.2026:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych
-tytułów plików sprawdzonych w otwartym API Wikimedia Commons oraz 606
-kategorii lokalnych. 14 opisów urzędowych, 1322 oględzin dokładnych plików
-wizerunków (1282 z dodatnim oznaczeniem), 639 innych gmin oznaczonych z
-metadanych. Łącznie 1935 gmin ma co najmniej jedno wskazanie; 544 nie ma
-wskazania (w tym 90 bez wizerunku, 41 lokalnych lub niezweryfikowanych
-znaków, 12 bez dostępnych metadanych). Liczby motywów nakładają się. Dwa jawne filtry rozróżniają 454 gmin z przypisanym, lecz dotąd nierozpoznanym wizerunkiem oraz 90 bez przypisanego wizerunku. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
+**Stan 27.12.2026 (po przeglądzie Wikipedii):** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 14 opisów urzędowych, 1334 oględziny dokładnych wizerunków; 1673 osobne artykuły Wikipedii przypisane do konkretnych TERYT. 347 gmin ma dodatnie wskazania z tych opisów. Łącznie 2272 gminy z co najmniej jednym wskazaniem, 207 bez wskazania: 117 z przypisanym wizerunkiem (64 nieoznaczonych, 41 lokalnych lub niezweryfikowanych znaków, 12 bez dostępnych metadanych) oraz 90 bez wizerunku. Wśród nieoznaczonych obrazów 47 zdalnych Commons nie obejrzano, 17 obejrzano. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
 
 To **nie jest pełny spis wszystkich godeł ani ręczna klasyfikacja
 wszystkich obrazów**. Brak wskazania nie oznacza braku symbolu.
@@ -22,7 +16,7 @@ charakterze blazonu. Nie klasyfikujemy nazw miejscowości (np. Orły, Krzyż
 Wielkopolski), historii dawnego herbu, ani nie domyślamy się motywów z
 barw. Korona na głowie orła może dać dwa wskazania; krzyż na zwieńczeniu
 korony nie był sam w sobie podstawą do wizualnego oznaczenia krzyża.
-Po kliknięciu gminy widoczne są typ wskazania, etykiety oraz link źródłowy.
+Po kliknięciu gminy widoczne są typ wskazania, etykiety, link źródłowy i bezpośredni odnośnik do osobnego artykułu o herbie, jeśli znaleziony. Artykuł pokazujący inną grafikę jest oznaczony jako kandydat i nie przenosi motywów na bieżący obraz.
 
 ### Odtworzenie i aktualizacja
 
@@ -229,3 +223,30 @@ Szabli nie utożsamiano z mieczem. „Pasy” oznaczają celowy motyw
 geometryczny, nie zwykłe podzielenie pola tarczy na kolory.
 Miniatury z Commons przechowywane są jako zweryfikowane WebP z tych
 samych archiwów dowodowych; nie wygenerowano nowej grafiki.
+
+## 27.12 – osobne artykuły Wikipedii
+
+Przejrzano pełny aktualny wykaz allpages polskiej Wikipedii dla prefiksu
+„Herb ”: 3610 haseł (bez przekierowań), w tym 1366 z prefiksem „Herb gminy ”;
+osobno wyszukano 746 przekierowań spod tego prefiksu. Pobrano wersje
+artykułów i nazwy ich głównych ilustracji. Łączenie nie opiera się wyłącznie
+na nazwie: porównano nazwę pliku z manifestem Atlasu, rodzaj jednostki,
+powiat/województwo i TERYT. Zrobiono wyjątki dla jawnie rozróżnionych
+Brzezin wiejskich, Słupi Jędrzejowskiej, Dobrej Szczecińskiej i osobnych
+haseł o Mińsku Mazowieckim (miasto i gmina wiejska).
+1673 powiązania, w tym 75 z inną grafiką wymagającą osobnej kontroli.
+Przeczytano 339 opisów dla nieoznaczonych gmin z dokładnie odpowiadającym
+plikiem; oceniano opis aktualnego pola tarczy, nie historię, trzymacze
+wielkiego herbu ani nazwę miejscowości. Dodatkowo obejrzano 12 konkretnych
+plików z Commons, ponownie sprawdzono miniatury dla nowych kategorii i
+wprowadzono dokładnie 14 nowych kategorii (wagi, księgi, jabłka, łękawice,
+ruszty, osły, ostrzewie, konopie, runo, lamparty heraldyczne, piece i kominy,
+rogi bydła, mosty, kościoły). Indeks źródeł: scripts/herby_motywy_wikipedia.json.
+Każdy rekord przechowuje TERYT, numer strony, numer odczytanej rewizji,
+nazwę ilustracji i status zgodności; nie zawiera kopii tekstu Wikipedii.
+Przypisania z opisów są odrębne od oględzin i danych Commons. Przykład:
+[Gaworzyce](https://pl.wikipedia.org/wiki/Herb_gminy_Gaworzyce) – waga.
+W przypadku różnych plików nie zakładamy automatycznie zgodności ani nie
+podmieniamy atlasowych pakietów lub kafli; lista różnic to kolejka do weryfikacji.
+
+Dodatkowa korekta: Jednorożec (1422042), ponowne oględziny tego samego pliku potwierdzają dwie pszczoły, nie dzwony; zgodne z opisem [herbu](https://jednorozec.pl/symbole-gminy.html).

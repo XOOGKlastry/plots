@@ -116,6 +116,21 @@ MOTIFS = {
     "delfiny": ("Delfiny", r"dolphins?|delfin(?:a|y|em|ów|ami)?"),
 
 
+    "wagi": ("Wagi szalkowe", r"scales? in heraldry|balance scales?|waga szalkowa|wagi szalkowe"),
+    "ksiegi": ("Księgi", r"books? in heraldry|open books?|księg(?:a|i|ę|ą|ach|ami)"),
+    "jablka": ("Jabłka (owoce)", r"apples? in heraldry|jabłk(?:o|a|iem|ami)"),
+    "lekawice": ("Łękawice (godło Abdank)", r"łękawic(?:a|e|ę|ą|ami)|abdank"),
+    "ruszty": ("Ruszty św. Wawrzyńca", r"gridirons?|ruszt(?:u|y|em|ów|ami)?"),
+    "osly": ("Osły", r"donkeys?|asses in heraldry|osioł|oś(?:lej|la|le|łem|łów)"),
+    "ostrzewie": ("Ostrzewie i obcięte konary", r"tree trunks? with lopped branches|ostrzew(?:ia|ie|iem|i)?"),
+    "konopie": ("Konopie", r"hemp in heraldry|konopi(?:e|i|ami)?"),
+    "runo": ("Runo i skóry owcze", r"sheepskins?|fleece in heraldry|owcze runo|owczą skórę"),
+    "lamparty": ("Lamparty heraldyczne (lewart)", r"leopards? in heraldry|lampart(?:a|y|em|ów|ami)?|lewart(?:a|y|em)?"),
+    "kominy": ("Piece i kominy", r"chimneys? in heraldry|furnaces? in heraldry|komin(?:a|y|em|ów|ami)?|piec hutniczy"),
+    "rogi_bydlece": ("Rogi bydła", r"bull horns?|buffalo horns?|róg bawoli|rogi bawole"),
+    "mosty": ("Mosty", r"bridges? in heraldry|most(?:u|y|em|ów|ami)?"),
+    "koscioly": ("Kościoły i kaplice", r"churches? in heraldry|chapels? in heraldry|kościół|kościoł(?:a|y|em|ów|ami)|kaplic(?:a|e|ę|ą|ami)"),
+
 }
 RULES = {k: re.compile(r"(?<![\w-])(?:" + pat + r")(?![\w-])", re.I) for k, (_, pat) in MOTIFS.items()}
 # A coat group or location name is not a charge. There must be a charge-specific
@@ -323,6 +338,48 @@ def verified_visual(manifest: dict[str, Any]) -> dict[str, Any]:
         else: LOG.warning("Visual observation invalidated for changed asset: %s", k)
     return out
 
+def merge_wikipedia(rows: dict[str, Any], manifest: dict[str, Any]) -> dict[str, Any]:
+    """Bind reviewed article motifs to exactly the same assigned crest file and TERYT.
+
+    The article index also records different-file candidates, but they never
+    contribute motifs. A revised asset invalidates the association until reviewed.
+    Wikipedia is a source description, not a visual or official verification.
+    """
+    filename=ROOT/"scripts/herby_motywy_wikipedia.json"
+    if not filename.exists(): return rows
+    doc=json.loads(filename.read_text(encoding="utf-8"))
+    if doc.get("version")!=1: raise ValueError("Invalid Wikipedia source index")
+    for k,row in rows.items():
+        # Regeneration must not silently accumulate stale article tags.
+        old_wiki=set(row.pop("wikiMotifs",[]))
+        row.pop("wikiArticle",None)
+        if old_wiki:
+            other=set(row.get("visualMotifs",[]))|set(row.get("metadataMotifs",[]))
+            if row.get("status")=="official": other.update(row.get("motifs",[]))
+            if other: row["motifs"]=sorted(other)
+            else: row.pop("motifs",None); row["status"]="unclassified"
+            row["evidence"]=sorted(set(row.get("evidence",[]))-{"opis Wikipedii"})
+        w=doc["entries"].get(k)
+        if not w: continue
+        file=manifest.get(k,{}).get("file")
+        if w.get("atlasFile")!=file: continue
+        if not isinstance(w.get("revid"),int) or w["revid"]<=0 or not isinstance(w.get("title"),str) or not w["title"].startswith("Herb "): raise ValueError(f"Invalid Wikipedia reference: {k}")
+        article={"title":w["title"],"url":"https://pl.wikipedia.org/w/index.php?oldid="+str(w["revid"]),"match":w["match"]}
+        row["wikiArticle"]=article
+        tags=set(w.get("motifs",[]))
+        if not tags: continue
+        if (w["match"]!="exact" or not w.get("descriptionReviewed") or
+            not isinstance(file,str) or w["wikiFile"].replace("_"," ").casefold()!=file.replace("_"," ").casefold() or
+            not tags.issubset(MOTIFS)):
+            raise ValueError(f"Unverified Wikipedia motif evidence: {k}")
+        if row.get("status") in {"no-image","local-or-unverified","official"}: continue
+        row["wikiMotifs"]=sorted(tags)
+        row["motifs"]=sorted(set(row.get("motifs",[]))|tags)
+        row["evidence"]=sorted(set(row.get("evidence",[]))|{"opis Wikipedii"})
+        if row.get("status")!="visual": row["status"]="tagged"
+    return rows
+
+
 def classify(manifest: dict[str, Any], ids: list[str], files: dict[str, Any], parents: dict[str, Any], checked: str) -> dict[str, Any]:
     """Positive evidence only; unclassified is not motif absence."""
     rows = {}
@@ -379,8 +436,8 @@ def classify(manifest: dict[str, Any], ids: list[str], files: dict[str, Any], pa
             if vtags: rows[k]["visualMotifs"]=sorted(vtags)
             if metadata_tags: rows[k]["metadataMotifs"]=sorted(metadata_tags)
             if evidence_categories: rows[k]["categories"]=sorted(evidence_categories)
-    return {"version": 1, "checked": checked, "metadataChecked":checked, "method": "Dodatnie wskazania: oficjalne opisy, oględziny wybranych obrazów oraz automatyczne dopasowanie motywów do kategorii i krótkich opisów tych samych plików Wikimedia Commons. Brak wskazania nie oznacza braku symbolu.",
-            "motifs": {k: n for k, (n, _) in MOTIFS.items()}, "entries": rows}
+    return {"version": 1, "checked": checked, "metadataChecked":checked, "method": "Dodatnie wskazania: oficjalne opisy, oględziny wybranych obrazów oraz automatyczne dopasowanie motywów do kategorii i krótkich opisów tych samych plików Wikimedia Commons. Sprawdzone opisy osobnych artykułów Wikipedii dopasowano do dokładnego pliku i TERYT. Brak wskazania nie oznacza braku symbolu.",
+            "motifs": {k: n for k, (n, _) in MOTIFS.items()}, "entries": merge_wikipedia(rows,manifest)}
 
 def update_visual_only(base: dict[str, Any], manifest: dict[str, Any], ids: list[str], checked: str) -> dict[str, Any]:
     """Merge a review batch with the existing published positive evidence.
@@ -422,7 +479,7 @@ def update_visual_only(base: dict[str, Any], manifest: dict[str, Any], ids: list
         if visual_tags: row["visualMotifs"]=sorted(visual_tags)
         if metadata: row["metadataMotifs"]=sorted(metadata)
         rows[k]=row
-    return {**base,"checked":checked,"motifs":{k:n for k,(n,_) in MOTIFS.items()},"entries":rows}
+    return {**base,"method":base["method"].split(" Sprawdzone opisy osobnych artykułów")[0]+ " Sprawdzone opisy osobnych artykułów Wikipedii dopasowano do dokładnego pliku i TERYT.","checked":checked,"motifs":{k:n for k,(n,_) in MOTIFS.items()},"entries":merge_wikipedia(rows,manifest)}
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
