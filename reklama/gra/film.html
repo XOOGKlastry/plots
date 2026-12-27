@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Polski Atlas: The Game</title></head><body><script src="../silnik.js"></script><script src="../gra.js"></script><script>
-const {F,cl,out,io,skok,tekst}=R,T={gry:3.6,plansza:8.4,karty:13.8,podboj:19,dzis:24.4,koniec:28.4},Z="../gra-zasoby/";
+const {F,cl,out,io,skok,tekst}=R,T={gry:6.25,plansza:11.05,karty:16.45,podboj:21.65,dzis:27.05,koniec:31.05},Z="../gra-zasoby/";
 const EKR="herb,wiecej,tablice,konturowka,gdzie,podboj,szostka,ciemno,polacz,trasa,memory,rzeki,lancuch,sasiedzi,strzal,slepa,cieplo,miniy,powiaty,minia,slepag,trasad".split(",");
 const KART=[3,0,6,4,1,7,5,2],po=F.nazwa==="poziom",post=F.nazwa==="post",OK=po?[420,0,540,540]:post?[0,176,540,499]:[0,262,540,520];
 async function dane(){const o=(l,f)=>Promise.all(l.map(x=>G.obraz(Z+f(x))));const[e,p,k,kr]=await Promise.all([o(EKR,x=>`ekrany/${x}.webp`),o([0,1,2,3,4],x=>`plansza-${x}.webp`),o(KART,x=>`karty/${x}.webp`),o(["zwykla","radosc"],x=>`kulka-${x}.svg`)]);return{e,p,k,kr}}

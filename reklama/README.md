@@ -182,7 +182,7 @@ Gdy zmienia się tylko adres na końcu, wystarczy wymienić samą końcówkę go
 
 Zaczynają się przejściem z atlasu do gry, a kończą powrotem do logo polskiatlas.pl. Klocki (pole gry, quiz) są w `gra.js`, a zasoby z gry w `gra-zasoby/` (`zdejmij.js` robi na nowo planszę i karty). Nowy quiz to pięć pytań w tablicy na początku `film.html`.
 
-## „Polski Atlas: The Game” (`gra/`, 39 s)
+## „Polski Atlas: The Game” (`gra/`, 41 s)
 
 **Gdzie w atlasie:** Dolne menu › Gra
 
@@ -195,7 +195,7 @@ Zaczynają się przejściem z atlasu do gry, a kończą powrotem do logo polskia
 
 **Facebook:** Znasz Polskę? Udowodnij to w grze. 28 gier, 2479 kart gmin i nowe zagadki codziennie: https://polskiatlas.pl/ › Gra
 
-## Quiz „Jaki to herb?” (`quiz-herby/`, 42 s)
+## Quiz „Jaki to herb?” (`quiz-herby/`, 45 s)
 
 **Gdzie w atlasie:** Gra › Gry › Jaki to herb?
 
@@ -208,7 +208,7 @@ Zaczynają się przejściem z atlasu do gry, a kończą powrotem do logo polskia
 
 **Facebook:** Ile herbów rozpoznasz? Napisz wynik w komentarzu, a potem zagraj dalej: https://polskiatlas.pl/ › Gra
 
-## Quiz „Jaki to powiat?” (`quiz-ksztalty/`, 42 s)
+## Quiz „Jaki to powiat?” (`quiz-ksztalty/`, 45 s)
 
 **Gdzie w atlasie:** Gra › Gry › Kształt powiatu
 
@@ -221,7 +221,7 @@ Pucki, Warszawa, tatrzański, bieszczadzki, hajnowski.
 
 **Facebook:** Pięć powiatów bez podpisu. Ile rozpoznasz? Zagraj dalej: https://polskiatlas.pl/ › Gra
 
-## Quiz „Skąd jest to auto?” (`quiz-tablice/`, 42 s)
+## Quiz „Skąd jest to auto?” (`quiz-tablice/`, 45 s)
 
 **Gdzie w atlasie:** Gra › Gry › Tablice rejestracyjne
 

@@ -77,12 +77,12 @@ canvas.sc{position:absolute;inset:0;width:${F.w}px;height:${F.h}px}
       const r = maly.getBoundingClientRect(), o = PR.kolo(r.left + r.width / 2, r.top + r.height / 2, TLO); z2.insertBefore(o, tlo); o.dataset.o = 1;
       PR.ruszaj(o, [{ transform: "scale(1)" }, { transform: "scale(0)" }], { duration: 620, easing: "cubic-bezier(.65,0,.25,1)" }); sc.odlot(doGry ? { e: el("i"), r: { left: r.left + r.width * .091, top: r.top + 2, width: r.width * .115, height: r.width * .115 } } : { e: maly, r }); a3 = lap(z2).filter(a => !a2.includes(a));
     }
-    const PR0 = doGry ? .99 : .96;
+    const V1 = doGry ? .74 : 1, V2 = doGry ? .66 : 1, PR0 = doGry ? .99 / V1 : .96; // do gry spokojniej niż na stronie
     return t => {
       const u = t - od, w = u >= PR0, kon = odlotPo && u >= odlotPo + .62;
       z1.style.display = u >= 0 && !w ? "" : "none"; z2.style.display = w && !kon ? "" : "none";
-      if (u >= 0 && !w) naCzas(a1, u * 1000);
-      if (w) { naCzas(a2, (u - PR0) * 1000); naCzas(a3, (u - odlotPo) * 1000); tlo.style.display = odlotPo && u >= odlotPo ? "none" : ""; }
+      if (u >= 0 && !w) naCzas(a1, u * 1000 * V1);
+      if (w) { naCzas(a2, (u - PR0) * 1000 * V2); if (u < odlotPo) a3.forEach(x => x.cancel()); else naCzas(a3, (u - odlotPo) * 1000); tlo.style.display = odlotPo && u >= odlotPo ? "none" : ""; }
     };
   }
   let maly;
@@ -133,7 +133,9 @@ html,body{background:#7DB36B;color:#2F210F}body{background:radial-gradient(circl
       const z = el("div"); z.className = "zr"; z.textContent = n.zr || ""; return { ...n, e, z };
     });
     maly = el("img", `position:absolute;left:${F.logo[0]}px;top:${F.logo[1]}px;width:${F.logo[2]}px`); maly.src = gra ? "../gra-zasoby/logo-kompakt.svg" : "/docs/mapapolski/logo.svg"; await maly.decode();
-    const L = [gra ? logo(0, F.w / 2, F.h * .86, 3.1, 1) : logo(0, F.w * .12, F.h * .84, 3.3), logo(koniec, F.map[0] + F.map[2] / 2, F.map[1] + F.map[3] / 2, 0)];
+    // film o grze: składa się logo atlasu, po 2,1 s zwija się w kulkę, a z niej wyskakuje nazwa gry
+    const INTRO = gra ? 5.75 : 3.3, atlas = gra && logo(-.96, 0, 0, 0), wGre = gra && logo(2.1, F.w / 2 - Math.min(F.w * .8, 460) * .406, F.h / 2, INTRO - 2.1, 1);
+    const L = [gra ? t => { atlas(t < 3 ? t : -9); wGre(t); } : logo(0, F.w * .12, F.h * .84, 3.3), logo(koniec, F.map[0] + F.map[2] / 2, F.map[1] + F.map[3] / 2, 0)];
     const ad = el("div", `position:absolute;z-index:2147483001;left:0;right:0;top:${F.h / 2 + (F.nazwa === "pion" ? 56 : 58)}px;text-align:center`);
     ad.innerHTML = `<div style="font-size:${F.ps * 1.15}px;font-weight:600;color:#254B5D">${wlacz?.haslo || "Cała Polska na jednej mapie"}</div><div style="display:inline-block;margin-top:18px;background:#306078;color:#fff;font-weight:700;font-size:${F.ps * 1.02}px;padding:.55em .95em;border-radius:.5em">${gra ? "Graj" : "Wejdź"} na ${ADRES}</div>`;
     window.klatka = t => {
@@ -143,7 +145,7 @@ html,body{background:#7DB36B;color:#2F210F}body{background:radial-gradient(circl
         { const n = N.find(n => s.od + .6 >= n.od && s.od + .6 < n.do); F.dol = n ? n.e.offsetTop + n.e.offsetHeight : F.txt[1]; } /* dolny brzeg podpisu sceny */ s.x.setTransform(2, 0, 0, 2, 0, 0); s.x.clearRect(0, 0, F.w, F.h); s.rysuj(s.x, t - s.od, D, s.st, s.dom);
       });
       N.forEach(n => { const a = out((t - n.od) / .4), b = cl((n.do - t) / .16), o = t < n.od ? 0 : Math.min(a, b); n.e.style.opacity = n.z.style.opacity = o; n.e.style.transform = `translateY(${(1 - a) * 16}px)`; });
-      maly.style.visibility = t >= 3.3 + .6 && t < koniec + .5 ? "" : "hidden";
+      maly.style.visibility = t >= INTRO + .6 && t < koniec + .5 ? "" : "hidden";
       L.forEach(l => l(t));
       const k = out((t - koniec - 2.75) / .5); ad.style.opacity = k; ad.style.transform = `translateY(${(1 - k) * 14}px)`;
     };

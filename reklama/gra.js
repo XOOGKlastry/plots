@@ -30,5 +30,5 @@
     const s = 96; c.drawImage(k, x + w - s - 8, y - s * .82 - Math.abs(Math.sin(u * 4)) * 16, s, s * 88 / 82);
   } });
   const WLACZ = (sciezka, o) => ({ id: "gra", h: "Gra jest w atlasie", sciezka, haslo: "Gra o Polsce, za darmo", ...o });
-  window.G = { obraz, pole, wpisz, quiz, wynik, WLACZ, B, U, BR, KR, KREM, ZOL, ZIE, CZE, OD: 3.75 };
+  window.G = { obraz, pole, wpisz, quiz, wynik, WLACZ, B, U, BR, KR, KREM, ZOL, ZIE, CZE, OD: 6.4 };
 })();
