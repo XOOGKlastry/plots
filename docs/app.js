@@ -53,7 +53,7 @@
     // wydajność: ekrany 3× rysowane w 2× (ostro, a o ok. 45% mniej pikseli), bez ponownego pobierania przeterminowanych kafli
     pixelRatio: Math.min(2, window.devicePixelRatio || 1), refreshExpiredTiles: false
   });
-  map.touchZoomRotate.disableRotation();
+  map.touchZoomRotate.disableRotation(); window.MAPA_ZAPAS?.pilnuj(map);
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-right");
 
@@ -96,13 +96,14 @@
       sources: { base: { type: "raster", tiles: [b.url || BASEMAPS.find(x => x.id === "classic").url], tileSize: 256, maxzoom: b.max, attribution: b.attr } },
       layers: [{ id: "base", type: "raster", source: "base", paint: { "raster-fade-duration": 200 } }]
     };
+    if (b.id === "map") baseStyle = window.MAPA_ZAPAS?.styl(baseStyle) || baseStyle; // własna mapa Polski pod podkładem z sieci
     if (labels) { baseStyle.sources = { ...baseStyle.sources, ...labels.sources }; baseStyle.layers = [...baseStyle.layers, ...labels.layers]; baseStyle.glyphs = labels.glyphs || baseStyle.glyphs; }
     const current = map.getStyle(), overlaySources = {};
     overlaySourceIds.forEach((key) => { if (current.sources[key]) overlaySources[key] = current.sources[key]; });
     const overlays = current.layers.filter((layer) => Object.prototype.hasOwnProperty.call(overlaySources, layer.source));
     const isLabel = (l) => l.id.startsWith("ortho-");
     map.setStyle({ ...baseStyle, sources: { ...baseStyle.sources, ...overlaySources }, layers: [...baseStyle.layers.filter((l) => !isLabel(l)), ...overlays, ...baseStyle.layers.filter(isLabel)] });
-    bmId = b.id; if (save !== false && requested === b.id) { store.set("basemap", b.id); if (!b.photo) { lastMapId = b.id; store.set("basemapMap", b.id); } }
+    window.MAPA_ZAPAS?.start(); bmId = b.id; if (save !== false && requested === b.id) { store.set("basemap", b.id); if (!b.photo) { lastMapId = b.id; store.set("basemapMap", b.id); } }
     window.PLOTS_PODKLAD_ZNAK?.base(b.id === "gp-orto" ? b.id : null); window.PLOTS_PODKLAD_ZNAK?.camera(map.getCenter(), map.getZoom());
     document.querySelectorAll(".bm").forEach((el) => el.setAttribute("aria-pressed", el.dataset.id === b.id));
     // lighter outlines on imagery / dark maps

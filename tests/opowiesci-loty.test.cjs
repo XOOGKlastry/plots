@@ -7,7 +7,7 @@ function dobor(lata,wycinek){
   let pytan=0;const window={PLOTS_ORTOFOTO_ROCZNIK:{years:()=>{pytan++;return lata()},getArchive:async(p,rok)=>({status:rok===2013?"no-coverage":"coverage"})}};
   vm.runInNewContext(read("opowiesci-podklady.js"),{window});
   const ctx=vm.createContext({window,performance,setTimeout,clearTimeout,Date,Math,Number,geojson:async()=>({}),wyciety:()=>wycinek||null,dawna:()=>true,kafelIstnieje:async()=>false});
-  vm.runInContext("let blisko=null,wyciete={};const WYCIETE='a',ZASIEG='b',WYCINKI='c',INDEX_MAP='d';"+kawalek("  const LOT_KAFEL = ","  /* Własne wycinki podkładów")+kawalek("  const wezel = ","  /* Miejsca kroku, do których")+kawalek("  const zLimitem = ","  const opisPodkladu")+"window.t={podklady,lotyMiejsc};",ctx);
+  vm.runInContext("let blisko=null,wyciete={};const WYCIETE='a',ZASIEG='b',WYCINKI='c',INDEX_MAP='d';"+kawalek("  const LOT_KAFEL = ","  /* Własne wycinki podkładów")+kawalek("  const wezel = ","  /* Miejsca kroku, do których")+kawalek("  const ARKUSZE = ","  // Czekamy tylko chwilę")+kawalek("  const zLimitem = ","  const opisPodkladu")+"window.t={podklady,lotyMiejsc};",ctx);
   return {...window.t,pytan:()=>pytan};
 }
 test("milczący Geoportal nie wstrzymuje podkładów kroku",async()=>{
@@ -16,15 +16,25 @@ test("milczący Geoportal nie wstrzymuje podkładów kroku",async()=>{
 });
 test("loty trafiają do listy według dotychczasowych zasad, a pytanie idzie raz na krok",async()=>{
   const d=dobor(async()=>[1997,2009,2012,2013,2021]),p=await d.podklady(st,krok);await p.czeka.task;
-  const q=await d.podklady(st,krok);assert.equal(q.czeka,null);assert.equal(q.lista.map(x=>x.v).join(),"mapa,orto,orto:2009,orto:2012,topo");assert.equal(q.start,"orto:2012");assert.equal(d.pytan(),1);
+  const q=await d.podklady(st,krok);assert.equal(q.czeka,null);assert.equal(q.lista.map(x=>x.v).join(),"mapa,orto,orto:2009,orto:2012,topo");assert.equal(q.start,"orto","lot bez naszego wycinka nie otwiera kroku");assert.equal(d.pytan(),1);
 });
 test("po awarii Geoportalu następne wejście pyta znowu; krok sprzed lotów nie pyta wcale",async()=>{
   const d=dobor(async()=>{throw Error("503")}),p=await d.podklady(st,krok);await p.czeka.task;assert.equal(d.lotyMiejsc.size,0);await d.podklady(st,krok);await chwila();assert.equal(d.pytan(),2);
   const dawny=await d.podklady(st,{title:"Dawno",k:{...krok.k,t:"W 1890 r. zbudowano most."}});assert.equal(dawny.czeka,null);assert.equal(d.pytan(),2);
 });
-test("szeroki kadr zostaje przy swoim podkładzie, a lot czeka w pasku; własny wycinek nie ma tego ograniczenia",async()=>{
+test("lot z cudzej usługi czeka w pasku, krok otwiera się na nim dopiero z naszym wycinkiem",async()=>{
   const start=async(km,wycinek)=>{const d=dobor(async()=>[2009,2012],wycinek),k={...krok,k:{...krok.k,km}};await (await d.podklady(st,k)).czeka.task;const p=await d.podklady(st,k);return [p.start,p.lista.filter(q=>/^orto:/.test(q.v)).length].join()};
-  assert.equal(await start(4),"orto:2012,2");assert.equal(await start(12),"orto,2");assert.equal(await start(12,true),"orto:2012,2");
+  assert.equal(await start(4),"orto,2");assert.equal(await start(12),"orto,2");assert.equal(await start(12,true),"orto:2012,2");
+});
+test("krok o jednym miejscu nie stoi na gładkiej mapie: otwiera się na naszym zdjęciu, chyba że autor chciał mapy albo kadr jest szeroki",async()=>{
+  const lot={c:[[18.9,50.2],[19.1,50.2],[19.1,50],[18.9,50]]},start=async(k,w=lot)=>{const d=dobor(async()=>[],w);return (await d.podklady(st,{title:"Las",k:{at:[19,50.1],km:1,t:"Stary las.",...k}})).start};
+  assert.equal(await start({}),"orto");assert.equal(await start({},null),"mapa");assert.equal(await start({pk:"mapa"}),"mapa");assert.equal(await start({km:12}),"mapa");assert.equal(await start({sym:{typ:"szlak"}}),"mapa");
+  assert.equal(await start({},{c:[[18.9999,50.2],[19.0001,50.2],[19.0001,50],[18.9999,50]]}),"mapa","wycinek mniejszy od kadru");
+});
+test("arkusz ucięty w środku kadru zostaje w pasku, ale nie otwiera kroku",()=>{
+  const c=vm.createContext({});vm.runInContext(kawalek("  const wezel = ","  /* Miejsca kroku, do których")+kawalek("  const ARKUSZE = ","  // Czekamy tylko chwilę")+"this.t={wezel,arkuszMa,pelnyKadr,skalaArk,kmArk};",c);const {wezel,pelnyKadr,skalaArk,kmArk}=c.t,[x,y]=wezel([19,50.1],13),r=(a,b)=>Object.fromEntries([-3,-2,-1,0,1,2,3].map(d=>[y+d,[[x+a,x+b]]]));
+  assert.equal(pelnyKadr(r(-4,4),[19,50.1],10),true);assert.equal(pelnyKadr(r(-4,0),[19,50.1],10),false);assert.equal(pelnyKadr(null,[19,50.1],10),true,"wydanie spoza spisu");
+  assert.equal(skalaArk("wig300_1937"),300);assert.equal(kmArk("wig300_1937"),10);assert.equal(kmArk("wig25_1933"),0);
 });
 test("kadr lotu schodzi do skali, w której usługa oddaje zdjęcie, a nie biały obraz",()=>{
   const c=vm.createContext({wyciety:()=>null});vm.runInContext(kawalek("  const LOT_KAFEL = ","  /* Własne wycinki podkładów")+kawalek("  const zawez = ","  const flyTo = ")+"this.t={zawez,LOT_KAFEL,LOT_ZOOM};",c);const {zawez,LOT_KAFEL,LOT_ZOOM}=c.t,b=[[19,50],[19.4,50.2]];
@@ -55,10 +65,10 @@ test("nowe przyciski wchodzą między stare, a stare zostają na miejscu",()=>{
   ctx.f({...p,krok:"inny",lista:[...p.lista,{v:"x"}]},"orto",st);assert.equal(B.length,6,"pasek innego kroku nie jest doklejany");
 });
 test("spisy podkładów i galeria ruszają razem z danymi kroku",()=>{
-  const r=kawalek("  async function render() {","  /* Po ostatnim kroku następna");const i=r.indexOf("[WYCIETE, ZASIEG, WYCINKI, INDEX_MAP]");assert.ok(i>0&&i<r.indexOf("await wizStep("));assert.ok(r.indexOf("galeria(st.id)")<r.indexOf("await wizStep("));
+  const r=kawalek("  async function render() {","  /* Po ostatnim kroku następna");const i=r.indexOf("[WYCIETE, ZASIEG, WYCINKI, INDEX_MAP, ARKUSZE]");assert.ok(i>0&&i<r.indexOf("await wizStep("));assert.ok(r.indexOf("galeria(st.id)")<r.indexOf("await wizStep("));
 });
 test("zerwany kafel lotu ma jedną powtórkę, a porzucony żadnej",async()=>{
-  const proba=async(bledy,porzuc)=>{const Z=[],stop=new AbortController();let f;const c=vm.createContext({maplibregl:{addProtocol:(n,x)=>{f=x}},Error,setTimeout:x=>{if(porzuc)stop.abort();x()},fetch:async u=>{Z.push(u);if(Z.length<=bledy)throw TypeError("Failed to fetch");return {ok:true,arrayBuffer:async()=>"obraz"}}});
+  const proba=async(bledy,porzuc,o={byteLength:9000,toString:()=>"obraz"})=>{const Z=[],stop=new AbortController();let f;const c=vm.createContext({maplibregl:{addProtocol:(n,x)=>{f=x}},Error,setTimeout:x=>{if(porzuc)stop.abort();x()},fetch:async u=>{Z.push(u);if(Z.length<=bledy)throw TypeError("Failed to fetch");return {ok:true,arrayBuffer:async()=>o}}});
     vm.runInContext(kawalek("  const zPowtorka = ","  /* Własne wycinki podkładów")+"this.u=zPowtorka('https://x/?a=1');",c);assert.equal(c.u,"lot://https://x/?a=1");const w=await f({url:c.u},stop).then(r=>r.data,()=>"błąd");assert.ok(Z.every(u=>u==="https://x/?a=1"));return w+Z.length};
-  assert.equal(await proba(0),"obraz1");assert.equal(await proba(1),"obraz2");assert.equal(await proba(9),"błąd2");assert.equal(await proba(1,true),"błąd1");
+  assert.equal(await proba(0),"obraz1");assert.equal(await proba(1),"obraz2");assert.equal(await proba(9),"błąd2");assert.equal(await proba(1,true),"błąd1");assert.equal(await proba(0,false,{byteLength:4723}),"błąd2","czysto biały kafel to też brak zdjęcia");
 });

@@ -57,7 +57,7 @@
     cur = nazwa;
     for (const id of hidden) if (!m.getLayer(id)) hidden.delete(id);
     for (const l of m.getStyle().layers) {
-      if (!l.source || l.source === "openmaptiles" || md[1](l.source)) continue;
+      if (!l.source || l.source === "openmaptiles" || l.source.startsWith("zapas") || md[1](l.source)) continue; // zapas: własna mapa pod podkładem (mapa-zapas.js)
       if ((l.layout?.visibility ?? "visible") === "none") continue;
       hidden.add(l.id); ustaw(m, l.id, "none");
     }

@@ -48,8 +48,10 @@
   }
   const distance = (y,p) => y < p.from ? p.from-y : y > p.to ? y-p.to : 0;
   const target = p => (p.from+p.to)/2;
+  /* Mapa w skali 1:200 000 i mniejszej pokazuje z bliska niewiele, więc ustępuje dokładniejszej, nawet o kilkadziesiąt lat młodszej lub starszej. */
+  const kara = q => q.skala >= 200 ? 40 : 0;
   function compare(a,b,p) {
-    const d = distance(a.rok,p)-distance(b.rok,p);
+    const d = distance(a.rok,p)+kara(a)-distance(b.rok,p)-kara(b);
     if(d) return d;
     const centre = Math.abs(a.rok-target(p))-Math.abs(b.rok-target(p));
     if(centre) return centre;
@@ -67,7 +69,7 @@
     if (!p || p.today) return has(opts.pk) ? opts.pk : current;
     const now = new Date().getFullYear();
     if (p.from >= now-1) return current;
-    const dated = list.filter(q => q.stara && valid(q.rok));
+    const dated = list.filter(q => q.stara && valid(q.rok) && q.pelny !== false); // arkusz ucięty w kadrze nie otwiera kroku
     const ordered = dated.sort((a,b)=>compare(a,b,p));
     // Nie udajemy średniowiecza za pomocą mapy z XX w. ani współczesnych
     // wydarzeń mapą sprzed stu lat. W tych sytuacjach mapy są tylko lokalizatorem.

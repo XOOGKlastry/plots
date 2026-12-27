@@ -33,6 +33,6 @@ test("rzeczywisty katalog lokalnych map ma nowsze wydania dla Tychów, tylko w g
  assert.doesNotMatch(read("opowiesci.js"),/pm\[0\]/);
  const src=read("opowiesci.js"),loader=read("side-modules.js");
  assert.match(src,/kafelIstnieje\(q,m.at\)/);
- assert.match(src,/model\?\.pick\(widac,era/);assert.match(src,/widac = lista\.filter\(q => !\(m\.km > LOT_KM && lotZUslugi/);
+ assert.match(src,/model\?\.pick\(widac,era/);assert.match(src,/widac = lista\.filter\(q => !lotZUslugi\(/);
  const lp=loader.search(/opowiesci-podklady\.js\?v=\d+/),lo=loader.search(/"opowiesci\.js\?v=\d+/);assert.ok(lp>=0&&lp<lo);
 });
