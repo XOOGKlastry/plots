@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "method": "Datowane ustalenia o braku zweryfikowanego wizerunku. Nie dowodzą aktualnego braku formalnego herbu; to nie jest lista nieistniejących herbów.",
   "entries": {
     "1424012": {
@@ -84,6 +84,29 @@
       "date": "2025-12-22",
       "source": "https://kotun-docrepo-api.bip.net.pl/api/files/1212#page=1",
       "note": "Zawiadomienie o sesji Rady Gminy Kotuń w grudniu 2025 r. zawiera znak promocyjny gminy. BIP opisuje bieżący znak jako logo; brak potwierdzonej odrębnej uchwały o herbie."
+    },
+    "0405062": {
+      "status": "procedure",
+      "date": "2026-12-16",
+      "source": "https://mostgolubdobrzyn.pl/gmina-zbojno-herb-pozytywna-opinia-komisji-heraldycznej/",
+      "note": "Według informacji gminy przytoczonej w prasie lokalnej projekt uzyskał 16.12.2026 pozytywną opinię Komisji Heraldycznej. Pozostają poprawki i uchwała rady; nie potwierdzono ustanowienia wzoru.",
+      "previous": {
+        "date": "2013-09-30",
+        "source": "https://www.bip.zbojno.pl/plik%2C1549%2Cstanowisko-w-sprawie-przystapienia-do-opracowania-herbu-gminy-zbojno.pdf#page=1",
+        "note": "Stanowisko rady rozpoczęło opracowywanie symboli; nie ustanowiło herbu."
+      }
+    },
+    "2002162": {
+      "status": "unconfirmed",
+      "date": "2025-01-01",
+      "source": "https://edziennik.bialystok.uw.gov.pl/WDU_B/2025/4/oryginal/akt.pdf#page=2",
+      "note": "Statut nowej gminy Grabówka (§ 8) przewiduje nadawanie symboli odrębną uchwałą. Sam statut nie ustanawia wzoru; nie potwierdzono aktualnej uchwały ani zgodnego wizerunku."
+    },
+    "1207132": {
+      "status": "unconfirmed",
+      "date": "2025-01-01",
+      "source": "https://edziennik.malopolska.uw.gov.pl/WDU_K/2025/63/akt.pdf#page=3",
+      "note": "Statut gminy Szczawa wspomina herb i sztandar, ale odsyła do odrębnej uchwały. Nie odnaleziono aktu z oficjalnym wzorem; nie oznacza to braku herbu."
     }
   }
 }

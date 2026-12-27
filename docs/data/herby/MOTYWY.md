@@ -5,13 +5,13 @@ zakładka **Motywy**. Barwy pozostają oddzielnym sposobem filtrowania.
 Polska jest wyświetlana na dotychczasowych granicach gmin i kaflach herbów;
 tematy nie zmieniają geometrii ani obrazów. Galeria 64 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą bez zmian z istniejących pakietów WebP, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
 
-**Stan 26.12.2026:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych
+**Stan 27.12.2026:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych
 tytułów plików sprawdzonych w otwartym API Wikimedia Commons oraz 606
-kategorii lokalnych. 14 opisów urzędowych, 1121 oględzin dokładnych plików
-wizerunków (1061 z dodatnim oznaczeniem), 639 innych gmin oznaczonych z
-metadanych. Łącznie 1714 gmin ma co najmniej jedno wskazanie; 765 nie ma
+kategorii lokalnych. 14 opisów urzędowych, 1221 oględzin dokładnych plików
+wizerunków (1154 z dodatnim oznaczeniem), 639 innych gmin oznaczonych z
+metadanych. Łącznie 1807 gmin ma co najmniej jedno wskazanie; 672 nie ma
 wskazania (w tym 90 bez wizerunku, 41 lokalnych lub niezweryfikowanych
-znaków, 12 bez dostępnych metadanych). Liczby motywów nakładają się. Dwa jawne filtry rozróżniają 675 gmin z przypisanym, lecz dotąd nierozpoznanym wizerunkiem oraz 90 bez przypisanego wizerunku. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
+znaków, 12 bez dostępnych metadanych). Liczby motywów nakładają się. Dwa jawne filtry rozróżniają 582 gmin z przypisanym, lecz dotąd nierozpoznanym wizerunkiem oraz 90 bez przypisanego wizerunku. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
 
 To **nie jest pełny spis wszystkich godeł ani ręczna klasyfikacja
 wszystkich obrazów**. Brak wskazania nie oznacza braku symbolu.
@@ -155,3 +155,47 @@ Zweryfikowano m.in. [jabłoń i krzyże gminy Jabłonna](https://www.jablonna.lu
 **Pliki do oddzielnej aktualizacji manifestu i mapy:** Santok (0801062) – plik starego herbu, [nowe symbole](https://santok.pl/asp/nowe-symbole-gminy-santok%2C1%2Cartykul%2C1%2C4557) z 2023 r.; Pomiechówek (1414052) – przypisane logo zamiast [herbu ustanowionego w 2013 r.](https://biparch.pomiechowek.pl/index.php?cmd=zawartosc&id=5212&opt=pokaz); Władysławów (3027092) – dawny herb z 2001 r. zamiast [wzoru ustanowionego w 2022 r.](https://edziennik.poznan.uw.gov.pl/legalact/2022/9201/). Nie nadano im motywów ze starych lub promocyjnych grafik. Podgórzyn (0206082): okrągły znak z muflonem pozostawiono bez klasyfikacji do rozstrzygnięcia relacji z [identyfikacją promocyjną](https://podgorzyn.pl/gmina-podgorzyn/logo-gminy-podgorzyn.html). Strzyżewice przedstawiają krokwie, a nie odrębną literę; w Zgorzelcu jest gród łużycki z bramą, nie wieża. To nie są braki pliku. Nie zmieniano manifestu, barw ani kafli w tej partii.
 
 Dopisano trzy datowane ustalenia w `braki.json` (Dywity, Gietrzwałd, Kotuń): źródła urzędowe opisują istniejące znaki jako logo. Wizerunki pozostają nieprzypisane do czasu potwierdzenia formalnego herbu.
+
+### Kolejka aktualności wizerunków, 27.12.2026
+
+Indeks dotyczy **plików przypisanych w manifeście**, nie urzędowego
+potwierdzenia aktualności wszystkich herbów. Część plików historycznych
+ma dodatnie wskazania zgodne ze starym obrazem; nie można ich traktować
+jako potwierdzenia motywów obecnego godła. Następujące przypadki
+wymagają oddzielnej podmiany źródła, sprawdzenia obrazu i ponownej
+klasyfikacji. Nie zmieniano samych obrazów, barw, offsetów ani kafli.
+
+- Gdów (1219022): przypisany stary herb; [gmina opisuje i pokazuje wersję przyjętą w 2014 r.](https://www.gdow.pl/turysta/historia-tradycja-i-polozenie/herb-gminy) z półgryfem, mieczem i falą. Kandydat: [Commons](https://commons.wikimedia.org/wiki/File:POL_gmina_Gd%C3%B3w_COA.svg).
+- Jastków (0609072): plik do 2017 r. ma tag orła; [obecna identyfikacja gminy](https://www.jastkow.pl/f/23110/1409/System_Identyfikacji_Wizualnej_Gminy_Jastk%C3%B3w.pdf#page=3) przedstawia ukoronowane głowy lampartów oraz peltę. Kandydat: [Commons](https://commons.wikimedia.org/wiki/File:POL_gmina_Jastk%C3%B3w_COA.svg).
+- Juchnowiec Kościelny (2002052): stary wizerunek ze strzałami nie odpowiada [uchwale z 2013 r.](https://edziennik.bialystok.uw.gov.pl/WDU_B/2013/2070/oryginal/akt.pdf), gdzie widać Madonnę z Dzieciątkiem i róże.
+- Tyrawa Wołoska (1817062): plik do 2020 r.; [wzór z uchwały z 2020 r.](https://edziennik.rzeszow.uw.gov.pl/WDU_R/2020/3434/akt.pdf) ma koło, krzyż i gwiazdy. Siedem dzwon koła to segmenty obręczy ([WSJP](https://wsjp.pl/haslo/podglad/109462/dzwono/5260929/kola)), nie dzwony.
+- Wielowieś (2405082): dawny wzór, [uchwała z 2013 r.](https://dzienniki.slask.eu/WDU_S/2013/6779/akt.pdf) opisuje kosę; nie utożsamiać jej z toporem.
+- Jedlicze (1807043), Bełżyce (0609013), Płock (1462011): stare lub niepoprawne grafiki z offsetami w pakietach; porównać z [uchwałą Jedlicza](https://g.infor.pl/p/_dane/akty_pdf/U78/2014/165/2332.pdf#page=1), [symbolami Bełżyc](https://belzyce.pl/gmina/symbole-gminy-belzyce.html) i [statutem Płocka, zał. 3](https://dane.plock.eu/bip/dane/uchwaly/l/820.pdf). Nowy plik nie może dziedziczyć starych offsetów.
+- Łagiewniki (0202062): [wzór z 2021 r.](https://www.lagiewniki.pl/sites/default/files/2021-03/Gazeta%20%C5%81agiewnicka%202021.01%20%2805%29.pdf#page=1) z łagwią i kłosami. Radwanice (0216062): [uchwała z 2021 r.](https://edzienniki.duw.pl/WDU_D/2021/1493/akt.pdf#page=4) z bukiem i pastorałem. Zachowano dawne dowody do czasu podmiany.
+
+W przypadku Santoka porównanie [urzędowego wizerunku z raportu 2023](https://santok.biuletyn.net/fls/bip_pliki/2024_06/BIPF61B2B3048BC99Z/RAPORT_O_STANIE_GMINY_2023.pdf#page=179)
+ma pierwszeństwo przed niejednoznacznymi metadanymi Commons. Nie przypisujemy
+nowych motywów aktualnego herbu do starej grafiki.
+
+
+### Czwarta partia zdalna, 27.12.2026 (10:00)
+
+Pobrano i obejrzano 100 dokładnych plików z manifestu za pośrednictwem
+Commons imageinfo. Dodano 93 nowe dodatnie wskazania; 7 obrazów
+pozostawiono bez tagu. Łącznie 1807 gmin z motywami, 1221 obejrzanych
+obrazów (1154 pozytywnie klasyfikowanych), 462 nieobejrzanych
+nierozpoznanych wizerunków zdalnych bez pakietu, 67 obejrzanych bez
+motywu, 53 pliki lokalne/niezweryfikowane lub brak metadanych i 90
+gmin bez przypisanego wizerunku. Nadal 64 motywy.
+
+Sokół w [Kamieniu](https://www.gminakamien.pl/asp/herb-gminy%2C134%2C%2C1)
+i jastrząb w [Laszkach](https://bip.laszki.pl/storage/bip/Statut%20Gminy%20Laszki%20.pdf#page=2)
+należą do pozostałych ptaków, nie orłów. [Opis Pawłowiczek](https://pawlowiczki.pl/95/herb.html)
+potwierdza konie jako trzymacze, biskupa i strugę; [statut Kętrzyna wiejskiego](https://edzienniki.olsztyn.uw.gov.pl/WDU_N/2010/61/Dz._U._Nr_61pop.pdf#page=3)
+rozróżnia głowę jelenia i głowę byka. W Krośniewicach godło Abdank ma
+kształt litery W, ale jest łękawicą, nie odrębnym monogramem;
+w Poświętnem nie zaklasyfikowano szabli jako miecza. Nie nadano
+motywów starej grafice Łagiewnik. Dodano trzy datowane ustalenia
+o brakujących wizerunkach w Zbójnie, Grabówce i Szczawie (łącznie 16).
+Pozytywna opinia Komisji Heraldycznej dla projektu Zbójna z grudnia 2026
+nie jest jeszcze ustanowieniem herbu.
