@@ -36,7 +36,7 @@ window.OPOWIESCI_DATY = {
   "dzika": {"updated":"2026-12-25T02:33:17+01:00","fingerprint":"15849629f658aceb26b55d6eb8ac5bba37dc14e89308ceaadc800460e66f4d74"},
   "dziury": {"updated":"2026-12-26T00:35:24.887Z","fingerprint":"94d439c13793975341f70d1d2ba08ae2f1bd0b53b45e02b1754ed795e2e70bcd"},
   "ekrany": {"updated":"2026-12-27T17:47:18.924Z","fingerprint":"537d70c880578dbb50656062d08b53c701594bd885d9f6fb32a67f4caf95459a"},
-  "eksmiasta": {"updated":"2026-12-27T23:39:11.674Z","fingerprint":"360818b33cffaf81ded1af32565552af69bb477cd80616655fbc2fdb6934fb8d"},
+  "eksmiasta": {"updated":"2026-12-27T23:47:23.329Z","fingerprint":"ab280ac726cc71c4170eff5f5e317dad411db9e1927cbae991fb7e1c293935ed"},
   "emerytury": {"updated":"2026-12-27T20:52:34.531Z","fingerprint":"1716fc0b8cfd194f6d69d2996d52e041086023a204acb013a6c67d6b6ecc7129"},
   "enigma": {"updated":"2026-12-26T22:44:12.170Z","fingerprint":"c7e848b011a179b93ac94ed25b00dca86607615de3c0ab452c666d93a752fac8"},
   "fabryki": {"updated":"2026-12-21T22:27:09+01:00","fingerprint":"5cfb041fcb1883f8a8da96b9d96506dfff0f8531c31b20b4d4fcc99d1062939f"},
