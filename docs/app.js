@@ -97,6 +97,7 @@
       layers: [{ id: "base", type: "raster", source: "base", paint: { "raster-fade-duration": 200 } }]
     };
     if (b.id === "map") baseStyle = window.MAPA_ZAPAS?.styl(baseStyle) || baseStyle; // własna mapa Polski pod podkładem z sieci
+    else if (b.photo) baseStyle = window.MAPA_ZAPAS?.pod(baseStyle) || baseStyle;
     if (labels) { baseStyle.sources = { ...baseStyle.sources, ...labels.sources }; baseStyle.layers = [...baseStyle.layers, ...labels.layers]; baseStyle.glyphs = labels.glyphs || baseStyle.glyphs; }
     const current = map.getStyle(), overlaySources = {};
     overlaySourceIds.forEach((key) => { if (current.sources[key]) overlaySources[key] = current.sources[key]; });

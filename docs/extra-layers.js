@@ -1201,6 +1201,7 @@
   LAYERS.push(...(window.WARSTWY_GRUPA?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
   LAYERS.push(...(window.WARSTWY_ODKRYCIA?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
   LAYERS.push(...(window.WARSTWY_TURYSTYKA?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
+  LAYERS.push(...(window.WARSTWY_SLUZBY?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
   LAYERS.push(...(window.URZEDOWE?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
   window.ExtraLayers = { LAYERS, legendRow, note, row, link, fmt, compare: porownaj, wydania };
 

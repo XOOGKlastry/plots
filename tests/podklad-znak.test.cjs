@@ -32,7 +32,7 @@ test("mozaika bierze rzeczywistą datę z pokrycia środka, a nie nominalną; br
 test("kartusz 14: prawdziwy kafel z Geoportalu, archiwalna data WMS, współczesna bez wymyślonego roku",()=>{
  const a=fixture().api, pt=[19.185,51.08], d=a.resolve("gp-orto"); assert.equal(d.year,"");assert.equal(d.kind,"photo");
  const s=a.svgFor(d);assert.match(s,/Z LOTU<\/text>/);assert.match(s,/PTAKA<\/text>/);assert.match(s,/STAN SERWISU/);assert.match(s,new RegExp(String(new Date().getFullYear())));assert.doesNotMatch(s,/aktualne|ORTO<\/text>/);
- assert.match(s,/<image class="podklad-foto-img"/);assert.match(s,/clip-path="url\(#podklad-foto-clip\)"/);
+ assert.match(s,/<image class="podklad-foto-img"/);assert.match(s,/clip-path="url\(#podklad-foto-clip\)"/);assert.match(s,/filter="url\(#podklad-foto-czern\)"/);
  const url=new URL(a.thumbnail(pt,16,""));assert.equal(url.hostname,"mapy.geoportal.gov.pl");assert.equal(url.searchParams.get("TILECOL"),"36260");assert.equal(url.searchParams.get("TILEROW"),"21916");
  const hist=a.resolve("orto:2018");assert.equal(hist.year,"2018");const t=new URL(a.thumbnail(pt,16,hist.year));assert.equal(t.searchParams.get("TIME"),"2018-01-01/2018-12-31");assert.ok(t.pathname.includes("StandardResolutionTime"));
  assert.equal(a.thumbnail([130,52],16,""),"");
@@ -48,7 +48,7 @@ test("jedna instancja: podkład główny, stare mapy, porównanie, opowieść i 
  a.base("map");assert.ok(f.box().hidden);assert.equal(f.nodes(),1);
 });
 test("moduł ładowany przed mapą, obie ścieżki podkładów i wejście/wyjście opowieści podłączone",()=>{
- const html=read("index.html");assert.ok(html.indexOf("podklad-znak.js?v=12")<html.indexOf("app.js"));assert.match(read("sw.js"),/podklad-znak.js\?v=\d+/);
+ const html=read("index.html");assert.ok(html.indexOf("podklad-znak.js?v=13")<html.indexOf("app.js"));assert.match(read("sw.js"),/podklad-znak.js\?v=\d+/);
  assert.match(read("app.js"),/PLOTS_PODKLAD_ZNAK\?\.base/);assert.match(read("extra-layers.js"),/PLOTS_PODKLAD_ZNAK\?\.history/);
  const o=read("opowiesci.js");for(const v of ["story","enter","leave"])assert.ok(o.includes("PLOTS_PODKLAD_ZNAK?."+v+"("),v);
 });

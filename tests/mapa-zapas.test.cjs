@@ -37,3 +37,14 @@ test("strona wczytuje zapas przed mapą, a tryby i opowieści go nie gaszą",()=
 test("spis arkuszy zgadza się z wydaniami w magazynie",()=>{
   const z=JSON.parse(C("data/opowiesci/zasieg_arkuszy.json")),k=Object.keys(z);assert.ok(k.length>10);for(const [v,w] of Object.entries(z))for(const [y,o] of Object.entries(w)){assert.match(v,/_\d{4}$/);assert.ok(+y>2500&&+y<2900,y);for(const [a,b] of o)assert.ok(a<=b&&a>4300&&b<4700,v)}
 });
+test("czarne pola zdjęć lotniczych robią się przezroczyste, a ciemne dachy zostają",()=>{
+  const {Z}=strona(),W=64,p=new Uint8ClampedArray(W*W*4).fill(120);for(let i=0;i<W*W;i++)p[i*4+3]=255;
+  const maluj=(x,y,w,h,v)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)p.fill(v,(j*W+i)*4,(j*W+i)*4+3)},a=(x,y)=>p[(y*W+x)*4+3];
+  assert.equal(Z.dziury(p,W,W),0,"jasne zdjęcie zostaje w całości");maluj(40,0,24,64,0);maluj(5,5,10,10,22);
+  assert.ok(Z.dziury(p,W,W)>=24*64);assert.equal(a(50,30),0);assert.equal(a(63,63),0);assert.equal(a(10,10),255,"ciemny dach");assert.equal(a(20,30),255);
+});
+test("pod zdjęciem z lotu ptaka leży satelita, a jasna mapa zostaje bez zmian",()=>{
+  const {Z}=strona(),s=Z.pod({version:8,sources:{base:{type:"raster",tiles:["https://x/{z}/{x}/{y}"]}},layers:[{id:"base",type:"raster",source:"base"}]});
+  assert.equal(s.layers.map(l=>l.id).join(),"zapas-pd,zapas-p,base");assert.equal(s.sources.base.tiles[0],"zdj://https://x/{z}/{x}/{y}");assert.equal(Z.pod(s),s);const j={sources:{openmaptiles:{}},layers:[]};assert.equal(Z.pod(j),j);
+  assert.match(C("app.js"),/MAPA_ZAPAS\?\.pod\(baseStyle\)/);assert.match(C("opowiesci.js"),/podZdjecie\(map,\s*"op-orto"\)/);
+});
