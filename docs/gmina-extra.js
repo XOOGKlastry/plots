@@ -461,12 +461,13 @@
     if (d.mag) chip(d.mag.length, pl(d.mag.length, "magazyn energii", "magazyny energii", "magazynów energii"));
     if (d.lad) chip(d.lad, pl(d.lad, "stacja ładowania", "stacje ładowania", "stacji ładowania"));
     const parts = [`<button type="button" class="bg-otworz" data-energia-plan="${g.k}">Zaplanuj energię tej gminy</button>`];
+    const ark = !window.Dostep || window.Dostep.moze("ranking-oze") || g.k === window.Dostep.PRZYKLADY.strefy.k; // arkusz i strefy bez kodu tylko dla gminy przykładowej
     if (d.ocena) {
       const L = [["wiatr", "Elektrownie wiatrowe"], ["pv", "Farmy fotowoltaiczne"], ["biogaz", "Biogazownie"], ["spoldzielnia", "Spółdzielnia energetyczna"]];
       const col = v => v >= 70 ? "#2e7d32" : v >= 45 ? "#b26a00" : "#c62828";
-      parts.push(`<p class="ext-sub en-sub"><b>Ocena pod inwestycje OZE</b><a class="terr-map" href="oze.html?k=${g.k}">${Icons.svg("chart-bar")}<span>Arkusz</span></a></p><ul class="terr-list">` +
-        L.filter(([t]) => d.ocena[t]).map(([t, n]) => { const [v, r, all] = d.ocena[t]; return `<li><a href="oze.html?k=${g.k}&t=${t}">${esc(n)}</a>: <b style="color:${col(v)}">${v}/100</b><small>${fmt(r)}. miejsce z ${fmt(all)} gmin</small></li>`; }).join("") +
-        `</ul><small class="muted">Średnia ważona: teren, zasób wiatru lub słońca, sieć, plan ogólny i inne. Wagi zmienisz w arkuszu.</small>`);
+      parts.push(`<p class="ext-sub en-sub"><b>Ocena pod inwestycje OZE</b>${ark ? `<a class="terr-map" href="oze.html?k=${g.k}">${Icons.svg("chart-bar")}<span>Arkusz</span></a>` : ""}</p><ul class="terr-list">` +
+        L.filter(([t]) => d.ocena[t]).map(([t, n]) => { const [v, r, all] = d.ocena[t]; return `<li>${ark ? `<a href="oze.html?k=${g.k}&t=${t}">${esc(n)}</a>` : esc(n)}: <b style="color:${col(v)}">${v}/100</b><small>${fmt(r)}. miejsce z ${fmt(all)} gmin</small></li>`; }).join("") +
+        `</ul><small class="muted">Średnia ważona: teren, zasób wiatru lub słońca, sieć, plan ogólny i inne.${ark ? " Wagi zmienisz w arkuszu." : ""}</small>`);
     }
     if (d.klastry || d.spoldz) {
       parts.push(sub("Wspólnoty energetyczne") + `<ul class="terr-list">${(d.klastry || []).map(n => `<li>${esc(n)}<small>klaster energii w rejestrze Prezesa URE</small></li>`).join("")}${(d.spoldz || []).map(n => `<li>${esc(n)}<small>spółdzielnia energetyczna w wykazie KOWR</small></li>`).join("")}</ul>`);
@@ -491,7 +492,7 @@
     }
     if (d.wiatr && d.wiatr[0]) {
       const [gm, ust, wyt, ochk, las = 0, pgl = 0, woda = 0, tw = wyt] = d.wiatr, pc = v => fmt(v / gm * 100, v / gm < .1 ? 1 : 0);
-      parts.push(sub("Miejsce na elektrownie wiatrowe", "wdost") + `<p>Poza strefami zakazu z ustawy wiatrakowej: <b>${fmt(ust)} ha</b> (${pc(ust)}% gminy). Las zabiera z tego ${fmt(las)} ha, pas 100 m od Lasów Państwowych ${fmt(pgl)} ha, a rzeki i strumienie ${fmt(woda)} ha. Zostaje <b>${fmt(tw)} ha</b> (${pc(tw)}%), w tym <b>${fmt(wyt)} ha</b> bez żadnych zastrzeżeń.${ochk ? ` Z tego ${fmt(ochk)} ha w obszarze chronionego krajobrazu.` : ""}</p>` +
+      parts.push(sub("Miejsce na elektrownie wiatrowe", ark && "wdost") + `<p>Poza strefami zakazu z ustawy wiatrakowej: <b>${fmt(ust)} ha</b> (${pc(ust)}% gminy). Las zabiera z tego ${fmt(las)} ha, pas 100 m od Lasów Państwowych ${fmt(pgl)} ha, a rzeki i strumienie ${fmt(woda)} ha. Zostaje <b>${fmt(tw)} ha</b> (${pc(tw)}%), w tym <b>${fmt(wyt)} ha</b> bez żadnych zastrzeżeń.${ochk ? ` Z tego ${fmt(ochk)} ha w obszarze chronionego krajobrazu.` : ""}</p>` +
         `<small class="muted">Obliczenia na podstawie ustawy o inwestycjach w zakresie elektrowni wiatrowych (Dz.U. 2024 poz. 317): 700 m od budynków mieszkalnych, zakaz w parkach narodowych (z pasem 10H), rezerwatach (z pasem 500 m), parkach krajobrazowych i obszarach Natura 2000, pas 480 m od linii 220 i 400 kV. Turbina 200 m. Ostrożniej niż w ustawie: poza każdym lasem, 100 m od Lasów Państwowych, 500 m od rzek i 300 m od strumieni. Bez zastrzeżeń znaczy też ponad 200 m od lasów i jezior (wytyczne EUROBATS). Dane: BDOT10k (GUGiK), Bank Danych o Lasach, CRFOP (GDOŚ). Bez skrawków poniżej 1 ha.</small>`);
     }
     if (d.odb) {

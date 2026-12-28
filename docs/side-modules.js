@@ -34,7 +34,7 @@
   // dopóki użytkownik nie otworzy galerii, obiektu, warstwy z opowieścią albo profilu gminy.
   const stories=[
     ["opowiesci-nowe.js?v=10", "OPOWIESCI_NOWE"],
-    ["opowiesci-kolejne.js?v=9", "OPOWIESCI_KOLEJNE"],
+    ["opowiesci-kolejne.js?v=10", "OPOWIESCI_KOLEJNE"],
     ["opowiesci-trzecie.js?v=5", "OPOWIESCI_TRZECIE"],
     ["opowiesci-czwarte.js?v=10", "OPOWIESCI_CZWARTE"],
     ["opowiesci-piate.js?v=5", "OPOWIESCI_PIATE"],
@@ -60,7 +60,7 @@
       ["opowiesci-dwudziestetrzecie.js?v=2", "OPOWIESCI_DWUDZIESTETRZECIE"],
       ["opowiesci-dwudziesteczwarte.js?v=2", "OPOWIESCI_DWUDZIESTECZWARTE"],
       ["opowiesci-dwudziestepiate.js?v=4", "OPOWIESCI_DWUDZIESTEPIATE"],
-      ["opowiesci-dwudziesteszoste.js?v=8", "OPOWIESCI_DWUDZIESTESZOSTE"],
+      ["opowiesci-dwudziesteszoste.js?v=9", "OPOWIESCI_DWUDZIESTESZOSTE"],
       ["opowiesci-dwudziestedziewiate.js?v=2", "OPOWIESCI_DWUDZIESTEDZIEWIATE"],
       ["opowiesci-trzydzieste.js?v=5", "OPOWIESCI_TRZYDZIESTE"],
       ["opowiesci-trzydziestepierwsze.js?v=1", "OPOWIESCI_TRZYDZIESTEPIERWSZE"],
@@ -77,7 +77,7 @@
     ["lista-obiektow.js?v=5", "ListaObiektow"],
     ["opowiesci-punkty.js?v=17", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=4", "OPOWIESCI_PODKLADY"],
-    ["opowiesci-daty.js?v=52", "OPOWIESCI_DATY"],
+    ["opowiesci-daty.js?v=53", "OPOWIESCI_DATY"],
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
     ["opowiesci-kadr.js?v=3", "OPOWIESCI_KADR"],
     ["opinie.js?v=4", "Opinie"],
@@ -88,7 +88,7 @@
   function loadStories(){
     if(window.Opowiesci)return Promise.resolve(window.Opowiesci);
     if(!storiesPending)storiesPending=Promise.all(stories.map(([src,name])=>load(src,name)))
-      .then(()=>load("opowiesci.js?v=122","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
+      .then(()=>load("opowiesci.js?v=123","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
     return storiesPending;
   }
   window.AtlasLoadStories=loadStories;
@@ -116,8 +116,10 @@
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-kontakt]");if(b){e.preventDefault();kontakt();}});
   if(q.get("kontakt")==="1")kontakt();
   // Planer biogazowni: wczytywany dopiero po kliknięciu przycisku [data-biogaz] albo z adresu ?biogaz=1 (?biogaz=lon,lat,promień).
-  const przez=(id,fn)=>window.Dostep?window.Dostep.wejdz(id,fn):fn(); // rejestr narzędzi (dostep.js)
-  const biogaz=o=>przez("planer-biogazu",()=>load("biogaz.js?v=5","Biogaz").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie.")));
+  const przez=(id,fn,o)=>window.Dostep?window.Dostep.wejdz(id,fn,o):fn(); // rejestr narzędzi (dostep.js)
+  // Bez kodu planery otwierają się tylko na przykładach (Dostep.PRZYKLADY), a dla innego miejsca najpierw pokazuje się wyjaśnienie.
+  const PR=()=>window.Dostep?.PRZYKLADY||{gminy:[],biogaz:[]},przykladB=p=>!p||PR().biogaz.some(q=>Math.abs(q[1][0]-p[0])<.001&&Math.abs(q[1][1]-p[1])<.001),przykladG=a=>!a||PR().gminy.some(q=>q[0]===String(a).split(",")[0]);
+  const biogaz=o=>przez("planer-biogazu",()=>load("biogaz.js?v=6","Biogaz").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie.")),{wolno:przykladB(o?.pt),przyklad:()=>biogaz({pt:PR().biogaz[0][1],r:15})});
   window.AtlasBiogaz=biogaz;
   document.addEventListener("click",e=>{
     const b=e.target.closest?.("[data-biogaz]");if(!b)return;
@@ -128,7 +130,7 @@
   if(q.has("biogaz")){const v=q.get("biogaz").split(",").map(Number),start=()=>biogaz({pt:v.length>1&&v.every(Number.isFinite)?v.slice(0,2):null,r:v[2]});
     if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Planer energii gminy: przycisk [data-energia-plan="kod gminy"] albo adres ?energia=kod.kod,zużycie,słońce,wiatraki,biogaz,magazyn.
-  const energia=o=>przez("planer-energii",()=>load("energia-plan.js?v=6","EnergiaPlan").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie.")));
+  const energia=o=>przez("planer-energii",()=>load("energia-plan.js?v=7","EnergiaPlan").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie.")),{wolno:przykladG(o?.adres),przyklad:()=>energia({adres:PR().strefy.k})});
   window.AtlasEnergia=energia;
   document.addEventListener("click",e=>{
     const b=e.target.closest?.("[data-energia-plan]");if(!b)return;
@@ -146,7 +148,7 @@
   if(q.has("suwak")){const [l,r]=q.get("suwak").split(","),start=()=>dwie({...(l?{l}:{}),...(r?{r}:{})});
     if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Pomiary i analizy (punkt, obszar, bufory, odległość, profil terenu, cienie): przycisk [data-analiza] albo adres ?analiza=typ:lon,lat;lon,lat.
-  const analiza=o=>load("analiza-model.js?v=1","AnalizaModel").then(()=>Promise.all([load("analiza-dane.js?v=6","AnalizaDane"),load("strefy-model.js?v=1","StrefyModel"),load("strefy.js?v=2","Strefy")])).then(()=>load("analiza.js?v=5","Analiza")).then(a=>a.open(o)).catch(()=>app.toast("Nie udało się wczytać narzędzia. Spróbuj ponownie."));
+  const analiza=o=>load("analiza-model.js?v=1","AnalizaModel").then(()=>Promise.all([load("analiza-dane.js?v=7","AnalizaDane"),load("strefy-model.js?v=1","StrefyModel"),load("strefy.js?v=2","Strefy")])).then(()=>load("analiza.js?v=5","Analiza")).then(a=>a.open(o)).catch(()=>app.toast("Nie udało się wczytać narzędzia. Spróbuj ponownie."));
   window.AtlasAnaliza=analiza;
   document.addEventListener("click",e=>{
     const b=e.target.closest?.("[data-analiza]");if(!b)return;

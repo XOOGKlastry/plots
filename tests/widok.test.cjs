@@ -41,24 +41,32 @@ async function kasa(){ // klucze tylko na czas testu
  return {klucz:{x:j.x,y:j.y},kod:async d=>d+'.'+Buffer.from(await c.sign({name:'ECDSA',hash:'SHA-256'},k.privateKey,Buffer.from(d))).toString('base64url')};
 }
 test('bezpłatne narzędzia otwierają się od razu, a płatne pokazują ofertę',()=>{
- const {D,wolania,okno}=rejestr(),plat=D.lista().filter(q=>q.p==='platne').map(q=>q.id);assert.deepEqual([...plat].sort(),['analiza-buforow','analiza-cieni','analiza-terenu','raport-analizy','raport-dzialki','raport-gminy']);
- for(const q of D.lista()){let b=0;D.wejdz(q.id,()=>b++);assert.equal(b,plat.includes(q.id)?0:1,q.id);assert.equal(!!D.znak(q.id),plat.includes(q.id));assert.ok(q.n&&q.o);}
- assert.equal(D.moze('czegos-nie-ma'),true);assert.equal(wolania.length,D.lista().length);assert.match(okno().innerHTML,/miarka i profil terenu są bezpłatne/);assert.match(okno().innerHTML,/Zakupu przez stronę jeszcze nie ma/);assert.doesNotMatch(okno().innerHTML,/Kup dostęp/);assert.doesNotMatch(read('dostep.js'),/\bzł\b|PLN|—/);
+ const {D,wolania,okno}=rejestr(),plat=D.lista().filter(q=>q.p==='platne').map(q=>q.id),zam=D.lista().filter(q=>q.p==='zamkniete').map(q=>q.id);assert.deepEqual([...zam].sort(),['planer-biogazu','planer-energii','ranking-oze','strefy-oze']);assert.deepEqual([...plat].sort(),['analiza-buforow','analiza-cieni','analiza-terenu','raport-analizy','raport-dzialki','raport-gminy']);
+ for(const q of D.lista()){let b=0;D.wejdz(q.id,()=>b++);const stop=plat.includes(q.id)||zam.includes(q.id);assert.equal(b,stop?0:1,q.id);assert.equal(!!D.znak(q.id),stop);if(zam.includes(q.id)){assert.match(okno().innerHTML,/na razie zamknięta/);assert.doesNotMatch(okno().innerHTML,/płatne|Zakupu/);D.wejdz(q.id,()=>b++,{wolno:true});assert.equal(b,1,'przykład otwiera się bez kodu');assert.match(D.pas(q.id,'x'),/data-do-kod/);}assert.ok(q.n&&q.o);}
+ assert.equal(D.moze('czegos-nie-ma'),true);assert.equal(wolania.length,D.lista().length+zam.length);assert.match(okno().innerHTML,/miarka i profil terenu są bezpłatne/);assert.match(okno().innerHTML,/Zakupu przez stronę jeszcze nie ma/);assert.doesNotMatch(okno().innerHTML,/Kup dostęp/);assert.doesNotMatch(read('dostep.js'),/\bzł\b|PLN|—/);
 });
 test('kod dostępu: podpis, ważność, zakres, link i limit miejsc',async()=>{
  const {klucz,kod}=await kasa(),pamiec={},{D}=rejestr({klucz,pamiec}),dobry=await kod('PA1.w.20991231.0.TEST22');
  assert.ok((await D.dodaj('byle co')).blad);assert.match((await D.dodaj(dobry.replace('20991231','20981231'))).blad,/nieprawidłowy/);assert.match((await D.dodaj(await kod('PA1.w.20200101.0.STARY2'))).blad,/wygasł/);assert.equal(D.moze('analiza-terenu'),false);
- assert.ok((await D.dodaj(' '+dobry.slice(0,30)+'\n'+dobry.slice(30))).k);assert.ok(D.moze('analiza-terenu')&&D.moze('raport-gminy'));assert.equal(D.znak('raport-gminy'),'');
+ assert.ok((await D.dodaj(' '+dobry.slice(0,30)+'\n'+dobry.slice(30))).k);assert.ok(D.moze('analiza-terenu')&&D.moze('raport-gminy')&&D.moze('planer-energii')&&D.moze('strefy-oze'));assert.equal(D.pas('strefy-oze','x'),'');assert.equal(D.znak('raport-gminy'),'');
  const drugi=rejestr({klucz,pamiec});await new Promise(r=>setTimeout(r,60));assert.ok(drugi.D.moze('analiza-cieni'),'kod zostaje po odświeżeniu');
  const l=rejestr({klucz,adres:'https://x.pl/?kod='+await kod('PA1.a.20991231.1.JEDNA2')+'&q=1'});let b=0;l.D.wejdz('analiza-terenu',()=>b++,{klucz:'punkt:19,52'});await new Promise(r=>setTimeout(r,60));
- assert.equal(b,1,'wejście czeka na sprawdzenie kodu z linku');assert.doesNotMatch(l.window.adres,/kod=/);assert.match(l.window.adres,/q=1/);assert.equal(l.D.moze('analiza-terenu','punkt:20,52'),false);assert.ok(l.D.moze('analiza-terenu','punkt:19,52'),'do opłaconego miejsca można wracać');assert.equal(l.D.moze('raport-gminy'),false);
+ assert.equal(b,1,'wejście czeka na sprawdzenie kodu z linku');assert.doesNotMatch(l.window.adres,/kod=/);assert.match(l.window.adres,/q=1/);assert.equal(l.D.moze('analiza-terenu','punkt:20,52'),false);assert.ok(l.D.moze('analiza-terenu','punkt:19,52'),'do opłaconego miejsca można wracać');assert.equal(l.D.moze('raport-gminy'),false);assert.equal(l.D.moze('planer-energii'),false,'kod na analizy nie otwiera planerów');
  const zly=rejestr({klucz,pamiec:{'mp.kody':JSON.stringify([{kod:dobry.replace('TEST22','TEST33')}])}});await new Promise(r=>setTimeout(r,60));assert.equal(zly.D.moze('analiza-terenu'),false,'podrobiony wpis w pamięci nie działa');
 });
 test('bez kodu działają odległość i profil, a płatne tryby mają przykład',()=>{
  const a=read('analiza.js');assert.match(a,/tryb = "odleglosc"/);assert.match(a,/PLATNE = \{ punkt: "analiza-terenu", obszar: "analiza-terenu", bufory: "analiza-buforow", cien: "analiza-cieni" \}/);for(const t of ['punkt','obszar','bufory','cien'])assert.match(a,new RegExp('PRZYKLAD = .*\\b'+t+': "'),t);
 });
+test('planery i strefy OZE: tylko w widoku Energia, a bez kodu tylko przykłady',()=>{
+ const {D}=rejestr(),E=D.PRZYKLADY,g=JSON.parse(read('data/oze-przyklad.json')).features,l=new Set(g.map(f=>f.properties.l)),[[a,b],[c,d]]=E.strefy.ramka;
+ assert.deepEqual([...l].sort(),['gmina','miejsca','pog','wiatr']);assert.ok(E.gminy.some(q=>q[0]===E.strefy.k));
+ const w=(x,f)=>typeof x[0]==='number'?f(x):x.forEach(y=>w(y,f));for(const f of g)w(f.geometry.coordinates,([x,y])=>assert.ok(x>a-.01&&x<c+.01&&y>b-.01&&y<d+.01));
+ const en=read('energy.js'),re=read('layer-regroup.js');assert.match(en,/STREFY = new Set\(\["miejsca", "wdost", "pog"\]\)/);assert.match(re,/\["Planowanie OZE", "target", "", \["en-miejsca", "en-wdost", "en-pog"\]\]/);assert.match(re,/dataset\.tylko = "energia"/);assert.match(read('widok.css'),/\.wi-schowana:not\(\.wi-ma\)/);
+ assert.equal(js.split('N.planer,').length,3,'planer jest tylko w widoku energii');assert.match(read('oze.js'),/moze\("ranking-oze"\)/);
+ for(const f of ['biogaz.js','energia-plan.js'])assert.match(read(f),/Dostep\?\.PRZYKLADY/,f);
+});
 test('każde narzędzie ma jedno wejście przez rejestr, a opowieści i mapa go nie potrzebują',()=>{
- const wejscia={'planer-energii':'side-modules.js','planer-biogazu':'side-modules.js','analiza-terenu':'analiza.js','analiza-buforow':'analiza.js','analiza-cieni':'analiza.js','ranking-oze':'widok.js','raport-dzialki':'report.js','raport-gminy':'report.js','dane-csv':'ind-history.js'};
+ const wejscia={'planer-energii':'side-modules.js','planer-biogazu':'side-modules.js','analiza-terenu':'analiza.js','analiza-buforow':'analiza.js','analiza-cieni':'analiza.js','ranking-oze':'widok.js','strefy-oze':'energy.js','raport-dzialki':'report.js','raport-gminy':'report.js','dane-csv':'ind-history.js'};
  for(const [id,f] of Object.entries(wejscia))assert.ok(read(f).includes('"'+id+'"'),id);assert.ok(read('oze.js').includes('wejdz("dane-csv"'));assert.ok(read('oze.html').includes('dostep.js?v='));
  for(const f of ['opowiesci.js','app.js','gminy.js','extra-layers.js','opowiesci-kadr.js'])assert.doesNotMatch(read(f),/Dostep/,f);
  const v=html.match(/dostep\.js\?v=\d+/)[0];assert.ok(sw.includes('"'+v+'"'));assert.ok(html.indexOf('src="dostep.js')<html.indexOf('src="widok.js'));

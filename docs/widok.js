@@ -16,7 +16,9 @@
   const planer = () => { app.closeLayers?.(); window.AtlasEnergia?.({ adres: G()?.current?.() || "" }); }, biogaz = () => { app.closeLayers?.(); window.AtlasBiogaz?.(); };
   const raport = () => poGminie(() => { G().openDetails(); window.GminaReport?.open(); }, "raport"), prezentacja = () => poGminie(() => $("#gminaCard [data-open-prezentacja]")?.click(), "prezentację");
   const analiza = () => { app.closeLayers?.(); window.AtlasAnaliza?.({}); };
-  const arkusz = k => () => { const f = "oze.html" + (k ? "?k=" + k : ""), idz = () => { location.href = f; }; window.Dostep ? window.Dostep.wejdz("ranking-oze", idz) : idz(); };
+  const arkusz = k => () => { const f = "oze.html" + (k ? "?k=" + k : ""), idz = () => { location.href = f; }; window.Dostep ? window.Dostep.wejdz("ranking-oze", idz, { wolno: !k || k === window.Dostep.PRZYKLADY.strefy.k, przyklad: () => { location.href = "oze.html"; } }) : idz(); };
+  /* Strefy OZE bez kodu mają tylko przykład: warstwa sama do niego leci (energy.js). */
+  const strefa = (i, ...cel) => () => window.Dostep && !window.Dostep.moze("strefy-oze") ? wlacz([i]) : zBliska(i, ...cel)();
   const DZ = window.WYDANIE === "dzialki"; // wydanie z działkami (wydanie.js)
   const N = { planer: ["solar-panel", "Planer energii gminy", "czy starczy jej własnego prądu", planer, "planer", "planer-energii"], biogaz: ["pitchfork", "Planer biogazowni", "obornik, zakłady i dobre pola", biogaz, "biogaz", "planer-biogazu"], an: ["ruler", "Pomiary i analizy", "teren, energia, cienie, odległości", analiza, "analiza", "pomiary"],
     ranking: ["chart-bar", "Ranking gmin pod OZE", "arkusz z ocenami i miejscami", arkusz(), "ranking", "ranking-oze"], raport: ["file-text", "Raport PDF gminy", "dane, wykresy i źródła do druku", raport, "raport", "raport-gminy"],
@@ -45,9 +47,9 @@
       narzedzia: [N.an, N.dz], narzGminy: [N.an, N.dz] },
     energia: { n: "Energia", narzNajpierw: true, i: "lightning", o: "Sieci, wolne moce, wiatr, słońce i biogaz",
       tabs: ["mapa", "statystyki", "dashboard", "profil"], dzialy: ["Energia i ciepło", "Infrastruktura", "Planowanie", "Środowisko"], wsk: "turbiny_100km2",
-      grupy: ["Energetyka", "OZE i klimat", "Planowanie przestrzenne", "Powietrze"],
+      grupy: ["Energetyka", "Planowanie OZE", "OZE i klimat", "Planowanie przestrzenne", "Powietrze"],
       start: async () => { await idz("mapa"); wlacz(["en-wn", "en-moce"]); pokazSkroty(); },
-      skroty: [["plug", "Wolne moce przyłączeniowe", "przy głównych punktach zasilania", warstwa("en-wn", "en-moce"), "moce"], ["pinwheel", "Miejsca pod wiatraki i fotowoltaikę", "wskazane tereny z odległością do sieci", zBliska("en-miejsca", 9.5, 18.3, 52.3, "okolice Konina"), "miejsca"], ["map-trifold", "Strefy OZE w planach ogólnych", "gdzie gminy je przewidują", zBliska("en-pog", 10.8, 16.95, 51.6, "okolice Rawicza"), "pog"], ["poland", "Wiatraki w gminach", "ile działa na 100 km²", mapaPolski("turbiny_100km2"), "wiatraki"], ["book-open", "Skąd się bierze prąd", "opowieść", opowiesc("prad"), "prad"]],
+      skroty: [["plug", "Wolne moce przyłączeniowe", "przy głównych punktach zasilania", warstwa("en-wn", "en-moce"), "moce"], ["pinwheel", "Miejsca pod wiatraki i fotowoltaikę", "wskazane tereny z odległością do sieci", strefa("en-miejsca", 9.5, 18.3, 52.3, "okolice Konina"), "miejsca", "strefy-oze"], ["map-trifold", "Strefy OZE w planach ogólnych", "gdzie gminy je przewidują", strefa("en-pog", 10.8, 16.95, 51.6, "okolice Rawicza"), "pog", "strefy-oze"], ["poland", "Wiatraki w gminach", "ile działa na 100 km²", mapaPolski("turbiny_100km2"), "wiatraki"], ["book-open", "Skąd się bierze prąd", "opowieść", opowiesc("prad"), "prad"]],
       gmina: [["lightning", "Energia i ciepło", "wskaźniki tej gminy", dzial("Energia i ciepło")], ["plug", "Wolne moce w okolicy", "włącz na mapie", warstwa("en-wn", "en-moce")], ["map-trifold", "Plany w gminie", "ile terenu obejmują", dzial("Planowanie")]],
       narzedzia: [N.an, N.planer, N.biogaz, N.ranking], narzGminy: [N.an, N.planer, N.biogaz, ["chart-bar", "Ocena pod OZE", "arkusz dla tej gminy", k => arkusz(k), "ranking", "ranking-oze"]] },
     samorzad: { n: "Samorząd i dane", i: "chart-bar", o: "Gmina na tle sąsiadów, rankingi i wykresy",
@@ -56,7 +58,7 @@
       start: () => polska(P()?.get("wskaznik") || "saldo_migracji"),
       skroty: [["arrows-left-right", "Kto zyskuje mieszkańców", "saldo migracji w gminach", mapaPolski("saldo_migracji"), "saldo"], ["coins", "Dochody na mieszkańca", "mapa i ranking", mapaPolski("dochod_na_mieszk"), "dochod"], ["briefcase", "Bezrobocie", "mapa i ranking", mapaPolski("bezrobocie_proc"), "bezrobocie"], ["calendar-dots", "Gdzie Polska się starzeje", "seniorzy na 100 dzieci", mapaPolski("indeks_starosci"), "starosc"], ["chart-bar", "Wykresy", "gmina, sąsiedzi, województwo, Polska", () => idz("dashboard"), "wykresy"]],
       gmina: [["arrows-left-right", "Porównanie", "ta gmina i podobne", dzial("Porównanie")], ["chart-bar", "Wykresy", "na tle sąsiadów i Polski", () => idz("dashboard")], ["coins", "Finanse i firmy", "dochody, wydatki, podatki", dzial("Finanse i firmy")], ["poland", "Na tle Polski", "mapa i ranking wskaźnika", () => polska(P()?.get("wskaznik") || "saldo_migracji")]],
-      narzedzia: [N.raport, N.prez, N.planer, N.an], narzGminy: [N.raport, N.prez, N.planer, N.an] }
+      narzedzia: [N.raport, N.prez, N.an], narzGminy: [N.raport, N.prez, N.an] }
   };
   const DAWNE = { wskazniki: "samorzad", dzialka: "dom" }, ktory = k => { k = DAWNE[k] || k; return WIDOKI[k] ? k : null; };
   /* Obraz widoku i kulka w przebraniu: img/widok (mapy z atlasu i ortofotomapa GUGiK). */
@@ -106,12 +108,12 @@
   const nazwa = s => s.querySelector("summary span")?.textContent.trim() || "";
   const pasek = document.createElement("button"); pasek.type = "button"; pasek.className = "wi-panel"; pasek.addEventListener("click", () => otworz(pasek));
   const reszta = document.createElement("button"); reszta.type = "button"; reszta.className = "wi-reszta"; reszta.addEventListener("click", () => { panel.classList.toggle("wi-wszystko"); podpisReszty(); });
-  function podpisReszty() { const n = sekcje?.filter(s => s.classList.contains("wi-poza") && !s.classList.contains("pusta")).length || 0, on = panel.classList.contains("wi-wszystko");
+  function podpisReszty() { const n = sekcje?.filter(s => s.classList.contains("wi-poza") && !s.classList.contains("wi-schowana") && !s.classList.contains("pusta")).length || 0, on = panel.classList.contains("wi-wszystko");
     reszta.hidden = !n; reszta.setAttribute("aria-expanded", String(on)); reszta.innerHTML = `${ic(on ? "minus" : "stack")}<span>${on ? "Pokaż tylko działy tego widoku" : `Pozostałe działy warstw (${n})`}</span>`; }
   function warstwy() {
     if (!sekcje) return;
     const g = W().grupy, kol = g ? [...sekcje].sort((a, b) => { const x = g.indexOf(nazwa(a)), y = g.indexOf(nazwa(b)); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }) : sekcje;
-    let po = znacznik; for (const s of kol) { po.after(s); po = s; const poza = !!g && !g.includes(nazwa(s)) && !ZAWSZE.has(nazwa(s)); s.classList.toggle("wi-poza", poza); if (poza) s.open = false; }
+    let po = znacznik; for (const s of kol) { po.after(s); po = s; const poza = !!g && !g.includes(nazwa(s)) && !ZAWSZE.has(nazwa(s)); s.classList.toggle("wi-poza", poza); s.classList.toggle("wi-schowana", !!s.dataset.tylko && s.dataset.tylko !== id); if (poza) s.open = false; }
     po.after(reszta); panel.classList.remove("wi-wszystko"); podpisReszty(); wlaczone();
     pasek.innerHTML = `${kulka(id)}<span><small>Widok</small><b>${W().n}</b></span><em>Zmień</em>`;
   }

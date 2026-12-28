@@ -41,6 +41,8 @@
     ["Wolna moc najbliższej stacji", f.wolna ? `${fmt(f.wolna[0])} MW (${esc(f.wolna[2] || "")}, ${fmt(f.wolna[1], 1)} km)` : "brak danych operatora"],
     ["Plan ogólny", { uchwalony: "uchwalony", projekt: "w opracowaniu", brak: "brak" }[f.pog] || "–"]];
 
+  /* Bez kodu arkusz pokazuje tylko gminę przykładową (dostep.js). */
+  const zam = () => !!window.Dostep && !window.Dostep.moze("ranking-oze"), WZOR = window.Dostep?.PRZYKLADY.strefy || { k: "", n: "" };
   let D, tab = store.get("tab", "miejsca"), sort = { c: "score", dir: -1 }, open = new Set();
   const W = () => store.get("w." + tab, D.wagi[tab]);
 
@@ -66,6 +68,7 @@
     const w = W(), q = $("#q").value.trim().toLowerCase(), wj = $("#woj").value, ty = $("#typ").value;
     let r = D.gminy.map(g => ({ g, v: scoreOf(g, w) })).filter(x => x.v != null);
     r.sort((a, b) => b.v - a.v); r.forEach((x, i) => x.rank = i + 1);
+    if (zam()) return r.filter(x => x.g.k === WZOR.k); // miejsce w rankingu zostaje prawdziwe
     r = r.filter(x => (!q || x.g.n.toLowerCase().includes(q) || x.g.k.startsWith(q)) && (!wj || x.g.k.startsWith(wj)) && (!ty || x.g.t === ty));
     const col = TABS[tab].cols.findIndex(c => c[0] === sort.c);
     if (sort.c === "n") r.sort((a, b) => a.g.n.localeCompare(b.g.n, "pl") * -sort.dir);
@@ -76,7 +79,7 @@
   function renderList() {
     if (tab === "miejsca") return renderMiejsca();
     const T = TABS[tab], r = rows(), lim = +$("#lim").value, keys = D.skladniki[tab];
-    $("#count").textContent = `${fmt(r.length)} ${tab === "spoldzielnia" ? "gmin wiejskich i miejsko-wiejskich" : "gmin"}${r.length > lim ? `, pokazano ${fmt(lim)}` : ""}. Stuknij gminę, aby zobaczyć szczegóły.`;
+    $("#count").textContent = zam() ? `Gmina ${WZOR.n} na tle całej Polski. Stuknij ją, aby zobaczyć szczegóły.` : `${fmt(r.length)} ${tab === "spoldzielnia" ? "gmin wiejskich i miejsko-wiejskich" : "gmin"}${r.length > lim ? `, pokazano ${fmt(lim)}` : ""}. Stuknij gminę, aby zobaczyć szczegóły.`;
     const arrow = c => sort.c === c ? (sort.dir < 0 ? " ▼" : " ▲") : "";
     $("#th").innerHTML = `<tr><th class="num" data-s="score">#</th><th data-s="n">Gmina${arrow("n")}</th><th class="hide-m">Województwo</th><th data-s="score">Ocena${arrow("score")}</th><th>Składniki</th>${T.cols.map(c => `<th class="num" data-s="${esc(c[0])}">${esc(c[0])}${arrow(c[0])}</th>`).join("")}</tr>`;
     $("#tb").innerHTML = r.slice(0, lim).map(({ g, v, rank }) => {
@@ -101,6 +104,7 @@
   const szac = r => r[MI.t] ? `${fmt(r[MI.sz], 1)} MW` : `${fmt(r[MI.sz])} ${r[MI.sz] == 1 ? "turbina" : r[MI.sz] < 5 ? "turbiny" : "turbin"}`;
   const ochr = x => x[MI.ochr] ? x[MI.ochr].split(",").map(o => OCH[o] || o).join(", ") : "";
   function mfiles() {
+    if (zam()) return [WZOR.k.slice(0, 2)];
     const q = $("#q").value.trim().toLowerCase(), wj = $("#woj").value;
     if (wj) return [wj];
     if (q.length >= 3) { const w = [...new Set(D.gminy.filter(g => g.n.toLowerCase().includes(q) || g.k.startsWith(q)).map(g => g.k.slice(0, 2)))]; if (w.length && w.length <= 3) return w; }
@@ -117,8 +121,8 @@
   }
   function mrows() {
     const q = $("#q").value.trim().toLowerCase(), ty = $("#typ").value, te = $("#mt").value, pl = $("#mp").value, ha = +$("#mha").value, mc = $("#mm").value, ch = $("#mch").checked;
-    const ks = q ? new Set(D.gminy.filter(g => g.n.toLowerCase().includes(q) || g.k.startsWith(q)).map(g => g.k)) : null;
-    const typ = ty ? new Set(D.gminy.filter(g => g.t === ty).map(g => g.k)) : null;
+    const ks = zam() ? new Set([WZOR.k]) : q ? new Set(D.gminy.filter(g => g.n.toLowerCase().includes(q) || g.k.startsWith(q)).map(g => g.k)) : null;
+    const typ = ty && !zam() ? new Set(D.gminy.filter(g => g.t === ty).map(g => g.k)) : null;
     const moc = x => x[MI.mi] != null ? M.moce[x[MI.mi]][1] : null;
     let r = M.rows.filter(x => (!ks || ks.has(x[MI.k])) && (!typ || typ.has(x[MI.k])) && (te === "" || x[MI.t] === +te) && (!pl || x[MI.u]) && x[MI.ha] >= ha &&
       (!mc || (mc === "tak" ? moc(x) > 0 : moc(x) == null || moc(x) > 0)) && (!ch || !x[MI.ochr]));
@@ -142,7 +146,7 @@
     await mload();
     if (tab !== "miejsca") return;
     const r = mrows(), lim = +$("#lim").value, arrow = c => sort.c === c ? (sort.dir < 0 ? " ▼" : " ▲") : "";
-    $("#count").textContent = `${fmt(r.length)} miejsc${M.top ? " (najlepsze w Polsce; wybierz województwo lub wpisz gminę, aby zobaczyć wszystkie)" : ""}${r.length > lim ? `, pokazano ${fmt(lim)}` : ""}. Stuknij miejsce, aby zobaczyć szczegóły.`;
+    $("#count").textContent = `${fmt(r.length)} miejsc${zam() ? ` w gminie ${WZOR.n}` : M.top ? " (najlepsze w Polsce; wybierz województwo lub wpisz gminę, aby zobaczyć wszystkie)" : ""}${r.length > lim ? `, pokazano ${fmt(lim)}` : ""}. Stuknij miejsce, aby zobaczyć szczegóły.`;
     $("#th").innerHTML = `<tr><th class="num">#</th><th data-s="n">Miejsce${arrow("n")}</th><th class="hide-m">Województwo</th><th data-s="score">Ocena${arrow("score")}</th><th class="num" data-s="ha">Powierzchnia${arrow("ha")}</th><th class="num" data-s="sz">Szacunek${arrow("sz")}</th><th class="num" data-s="kv">Do linii 110 kV${arrow("kv")}</th><th class="num">Wolna moc</th></tr>`;
     $("#tb").innerHTML = r.slice(0, lim).map((x, i) => {
       const m = x[MI.mi] != null ? M.moce[x[MI.mi]] : null, id = "m" + x[MI.id];
@@ -180,12 +184,13 @@
         <li><b>Plany miejscowe (MPZP).</b> Krajowa Integracja MPZP (Geoportal) zwraca dane o planie tylko dla części gmin, więc zgodności z MPZP nie da się dziś policzyć dla całej Polski. Sprawdź plan w gminie lub na Geoportalu.</li></ul></div>`;
   }
   function renderAll() {
-    renderTabs();
+    renderTabs(); document.body.classList.toggle("zam", zam());
     const an = tab === "analiza", mj = tab === "miejsca";
     $("#ctrl").hidden = an; $("#list").hidden = an; $("#analysis").hidden = !an;
     $("#weights").hidden = mj; $("#reset").hidden = mj; $("#mctrl").hidden = !mj;
     if (mj && !["score", "n", "ha", "kv", "sz"].includes(sort.c)) sort = { c: "score", dir: -1 };
-    $("#intro").innerHTML = an ? `<p class="lead">Jak wyglądają lokalizacje działających i planowanych elektrowni: odległości od sieci, domów i lasów, formy ochrony przyrody, pokrycie terenu i zgodność z planami ogólnymi gmin.</p>` : `<p class="lead">${esc(TABS[tab].intro)}</p>`;
+    $("#intro").innerHTML = an ? `<p class="lead">Jak wyglądają lokalizacje działających i planowanych elektrowni: odległości od sieci, domów i lasów, formy ochrony przyrody, pokrycie terenu i zgodność z planami ogólnymi gmin.</p>` : `<p class="lead">${esc(zam() ? TABS[tab].intro.replace(/ Wybierz województwo[^.]*\./, "") : TABS[tab].intro)}</p>`;
+    if (!an) $("#intro").insertAdjacentHTML("afterbegin", window.Dostep?.pas("ranking-oze", `Na razie tylko przykład: gmina ${WZOR.n}.`) || "");
     if (an) return renderAnalysis();
     if (!mj) renderWeights();
     renderList();
@@ -209,7 +214,8 @@
     const P = new URLSearchParams(location.search);
     if (P.get("t") && TABS[P.get("t")]) tab = P.get("t");
     if (!TABS[tab]) tab = "wiatr";
-    if (P.get("k")) { const g = D.gminy.find(x => x.k === P.get("k")); if (g) { $("#q").value = g.n; open.add(g.k); if (tab === "analiza") tab = "wiatr"; } }
+    if (zam()) open.add(WZOR.k); document.addEventListener("plots:dostep", renderAll);
+    if (P.get("k") && (!zam() || P.get("k") === WZOR.k)) { const g = D.gminy.find(x => x.k === P.get("k")); if (g) { $("#q").value = g.n; open.add(g.k); if (tab === "analiza") tab = "wiatr"; } }
     if (P.get("id")) open.add("m" + P.get("id"));
     ["#woj", "#typ", "#lim", "#mt", "#mp", "#mha", "#mm", "#mch"].forEach(s => $(s).addEventListener("change", renderList));
     // In the sites tab typing a gmina name loads its voivodeship file, so wait for a pause in typing.

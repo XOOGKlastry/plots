@@ -13,7 +13,8 @@
     ["Przyroda i grunt", "tree", "", ["x-ochrona", "terr-lasy", "x-nadlesnictwa", "x-zielen", "x-geologia", "x-geostanowiska", "x-gleby", "x-cieniowanie", "x-wysokosci", "x-widoki", "x-wieze-widokowe", "x-jaskinie", "x-drzewa-drogi", "x-mosty-zwierzat", "x-meteoryty", "x-parki", "x-puszcze", "x-ladolod", "x-gatunki"], "lesistosc_proc"],
     ["Grunty i sieci", "ruler", "", ["x-uzbrojenie", "x-uzytki", "x-kowr", "x-osnowa"]],
     ["Energetyka", "lightning", "", ["en-wn", "x-przesyl", "en-moce", "en-sn", "en-wiatr", "x-wiatr-domy", "en-pv", "en-inne", "en-magazyny", "en-ladowanie", "en-odb"], "turbiny_100km2"],
-    ["OZE i klimat", "wind", "", ["x-pogoda-teraz", "x-biogazownie", "zas-wind", "zas-power", "zas-pvout", "zas-ghi", "zas-temp", "x-klimat-st", "x-pory-roku", "x-swieta", "x-slonce", "en-miejsca", "en-wdost", "en-pog", "terr-geotermia", "x-cieplo"], "wiatr_dost2_proc"],
+    ["OZE i klimat", "wind", "", ["x-pogoda-teraz", "x-biogazownie", "zas-wind", "zas-power", "zas-pvout", "zas-ghi", "zas-temp", "x-klimat-st", "x-pory-roku", "x-swieta", "x-slonce", "terr-geotermia", "x-cieplo"], "wiatr_dost2_proc"],
+    ["Planowanie OZE", "target", "", ["en-miejsca", "en-wdost", "en-pog"]],
     ["Powietrze", "cloud", "", ["zas-air", "x-gios", "x-eprtr"], "ceeb_kociol_pozakl_proc"],
     ["Drogi i kolej", "road-horizon", "", ["x-numery", "x-linie", "x-canard", "x-msbd", "x-mapa-drogowa", "x-drogi", "x-zrid", "terr-ruch", "x-kolej", "x-kdp", "x-kolej-daleko", "x-kolej-dawna", "x-tramwaje", "x-rowery", "x-przejscia", "x-przejazdy", "x-czarne", "x-brody", "x-bruk", "x-stacje-obok", "x-tunele", "x-ronda", "x-ekrany"], "sewik_zabici_100k"],
     ["Lotnictwo i wojsko", "airplane-tilt", "", ["x-lotniska", "x-wojsko", "x-lotnictwo", "x-widma"]],
@@ -57,6 +58,7 @@
         box.append(e); if (extra) box.append(extra);
       }
       if (!box.children.length) continue;
+      if (label === "Planowanie OZE") { sec.dataset.tylko = "energia"; const n = document.querySelector("#energyLayers .en-nar"); if (n) box.after(n); } // dział tylko w widoku „Energia” (widok.js)
       if (stat) { const b = document.createElement("button"); b.type = "button"; b.className = "to-stats"; b.innerHTML = `${Icons.svg("poland")}<span>Gminy na tle Polski</span>${Icons.svg("caret-right")}`; b.onclick = () => window.StatsMap?.open(stat); sec.querySelector(".layer-section-body").append(b); }
       anchor.after(sec); anchor = sec;
     }

@@ -93,33 +93,45 @@
   const panel = document.getElementById("energyLayers");
   if (!panel) return;
   panel.innerHTML = `<h3>Energetyka</h3>` + LAYERS.map(L => `<div class="layer-entry" data-keywords="${esc(L.kw)}"><label class="sw"><input type="checkbox" id="en-${L.id}"/><span></span><div>${esc(L.label)}<small>${esc(L.desc)}</small></div></label><div class="terr-legend-box" id="en-leg-${L.id}" hidden></div></div>`).join("") +
-    `<button type="button" class="bg-otworz" data-energia-plan>Otwórz planer energii gminy</button><p class="source-note"><a href="oze.html">Arkusz: gdzie budować OZE</a> (ranking gmin pod wiatr, fotowoltaikę, biogazownie i spółdzielnie energetyczne)</p><p class="source-note muted">Źródła: Prezes URE, GDOŚ i RDOŚ, KOWR, GUGiK (BDOT10k), Rejestr Urbanistyczny, OpenStreetMap, bazamocy.pl.</p>`;
+    `<div class="en-nar"></div><p class="source-note muted">Źródła: Prezes URE, GDOŚ i RDOŚ, KOWR, GUGiK (BDOT10k), Rejestr Urbanistyczny, OpenStreetMap, bazamocy.pl.</p>`;
+
+  /* Narzędzia działu „Planowanie OZE” (layer-regroup.js); bez kodu otwierają się na przykładach. */
+  const nar = panel.querySelector(".en-nar"), rysujNar = () => { nar.innerHTML = [["planer-energii", "data-energia-plan", "Planer energii gminy", "czy starczy jej własnego prądu"], ["planer-biogazu", "data-biogaz", "Planer biogazowni", "obornik, zakłady i dobre pola"], ["ranking-oze", "", "Ranking gmin pod OZE", "arkusz z ocenami i miejscami"]].map(([id, a, n, o]) => { const t = `<span><b>${n}</b><small>${o}</small></span>${window.Dostep?.znak(id) || ""}`; return a ? `<button type="button" ${a}>${t}</button>` : `<a href="oze.html">${t}</a>`; }).join(""); };
+  rysujNar(); document.addEventListener("plots:dostep", rysujNar);
 
   const firstSymbol = () => map.getStyle().layers.find(l => l.type === "symbol")?.id;
   function ensureSource() {
     if (!map.getSource(SRC)) { map.addSource(SRC, window.Punkt.zrodlo("energia", "URE, GDOŚ, KOWR, UDT, GUGiK, © OpenStreetMap")); app.registerOverlaySource?.(SRC); }
     if (!map.getSource(OZE)) { map.addSource(OZE, window.Punkt.zrodlo("oze", "GUGiK, GDOŚ, Rejestr Urbanistyczny")); app.registerOverlaySource?.(OZE); }
+    if (D && !map.getSource(PRZ)) { map.addSource(PRZ, { type: "geojson", data: "data/oze-przyklad.json?v=1", attribution: "GUGiK, GDOŚ, Rejestr Urbanistyczny" }); app.registerOverlaySource?.(PRZ); }
     if (!map.getSource("energia-moce")) map.addSource("energia-moce", { type: "geojson", data: "data/gpz-moce.geojson", attribution: "Energa-Operator, PSE, © OpenStreetMap" });
     if (!map.getSource("energia-wpoz")) map.addSource("energia-wpoz", { type: "geojson", data: "data/energia/wiatr_pozwolenia.geojson", attribution: "GUNB (RWDZ)" });
     if (!map.getSource("energia-lad")) map.addSource("energia-lad", { type: "geojson", data: "data/ladowanie.geojson", attribution: "UDT (EIPA), © OpenStreetMap" });
     if (!map.getSource("energia-mag")) map.addSource("energia-mag", { type: "geojson", data: "data/magazyny-energii.geojson", attribution: "© OpenStreetMap" });
   }
+  /* Strefy OZE: bez kodu widać je tylko w gminie przykładowej (data/oze-przyklad.json: te same pola co w kaflach, nazwa podwarstwy w „l”). */
+  const STREFY = new Set(["miejsca", "wdost", "pog"]), PRZ = "oze-prz", D = window.Dostep, zam = id => STREFY.has(id) && !!D && !D.moze("strefy-oze"), wzor = () => D.PRZYKLADY.strefy;
+  const warstwy = L => !zam(L.id) ? L.layers() : [...L.layers().map(({ "source-layer": l, minzoom, ...s }) => ({ ...s, source: PRZ, filter: ["==", ["get", "l"], l] })), { id: "oze-prz-" + L.id, type: "line", source: PRZ, filter: ["==", ["get", "l"], "gmina"], paint: { "line-color": "#254b5d", "line-width": 2, "line-dasharray": [3, 2] } }];
+  const podwarstwa = f => f.source === PRZ ? f.properties.l : f.sourceLayer;
+  function pokazWzor() { const { ramka, n } = wzor(); map.fitBounds(ramka, { padding: app.isMobile() ? { top: 90, bottom: 170, left: 24, right: 24 } : { top: 90, bottom: 60, left: 420, right: 90 }, duration: document.documentElement.classList.contains("bez-ruchu") ? 0 : 1600 }); app.toast(`Przykład: gmina ${n}. Reszta Polski jest na razie zamknięta.`); }
   const added = new Set();
   function apply(L, on) {
     if (on && !added.has(L.id)) {
-      try { ensureSource(); for (const spec of L.layers()) if (!map.getLayer(spec.id)) map.addLayer(spec, spec.type === "line" || spec.type === "fill" ? firstSymbol() : undefined); added.add(L.id); } catch (e) { console.warn(e); }
+      try { ensureSource(); for (const spec of warstwy(L)) if (!map.getLayer(spec.id)) map.addLayer(spec, spec.type === "line" || spec.type === "fill" ? firstSymbol() : undefined); added.add(L.id); } catch (e) { console.warn(e); }
     }
-    for (const spec of L.layers()) if (map.getLayer(spec.id)) map.setLayoutProperty(spec.id, "visibility", on ? "visible" : "none");
-    const leg = document.getElementById("en-leg-" + L.id); leg.hidden = !on; if (on) leg.innerHTML = L.legend();
+    for (const spec of warstwy(L)) if (map.getLayer(spec.id)) map.setLayoutProperty(spec.id, "visibility", on ? "visible" : "none");
+    const leg = document.getElementById("en-leg-" + L.id); leg.hidden = !on; if (on) leg.innerHTML = (zam(L.id) ? D.pas("strefy-oze", `Na razie tylko przykład: gmina ${wzor().n}.`) : "") + L.legend();
   }
+  /* Po wpisaniu kodu przykład ustępuje warstwom z całej Polski. */
+  document.addEventListener("plots:dostep", () => { for (const L of LAYERS) { if (!STREFY.has(L.id) || zam(L.id) || !added.has(L.id)) continue; for (const i of [...L.layers().map(s => s.id), "oze-prz-" + L.id]) if (map.getLayer(i)) map.removeLayer(i); added.delete(L.id); apply(L, document.getElementById("en-" + L.id).checked); } });
   /* ?en=miejsca,moce włącza warstwy z linku (np. z arkusza OZE). */
   const ON = (new URLSearchParams(location.search).get("en") || "").split(",");
   function init() {
     for (const L of LAYERS) {
       const cb = document.getElementById("en-" + L.id);
       cb.checked = ON.includes(L.id) || app.store.get("energy." + L.id, false);
-      if (cb.checked) apply(L, true);
-      cb.onchange = () => { app.store.set("energy." + L.id, cb.checked); apply(L, cb.checked); if (cb.checked && L.minz && map.getZoom() < L.minz) app.toast("Przybliż mapę, aby zobaczyć tę warstwę"); };
+      if (cb.checked) { apply(L, true); if (zam(L.id) && ON.includes(L.id)) pokazWzor(); }
+      cb.onchange = () => { app.store.set("energy." + L.id, cb.checked); apply(L, cb.checked); if (cb.checked && zam(L.id)) return pokazWzor(); if (cb.checked && L.minz && map.getZoom() < L.minz) app.toast("Przybliż mapę, aby zobaczyć tę warstwę"); };
     }
     panel.dispatchEvent(new Event("change", { bubbles: true }));
   }
@@ -149,7 +161,7 @@
     return h + `<p><small class="muted">Informacja operatorów ma charakter orientacyjny i nie gwarantuje przyłączenia.</small></p>`;
   }
   function card(f, ll) {
-    const p = f.properties || {}, l = f.sourceLayer;
+    const p = f.properties || {}, l = podwarstwa(f);
     const row = (k, v) => v ? `<p><span class="muted">${esc(k)}:</span> <b>${esc(v)}</b></p>` : "";
     let title = "", body = "";
     if (l === "turbiny") { title = "Elektrownia wiatrowa"; body = `<p>Działająca turbina wiatrowa.</p>`; }
@@ -196,7 +208,7 @@
       if (!aids.length || map.getZoom() >= (app.minZoom || 13)) return false;
       const a = map.queryRenderedFeatures(e.point, { layers: aids });
       if (!a.length) return false;
-      card(a.find(f => f.sourceLayer === "miejsca") || a.find(f => f.sourceLayer === "pog") || a[0], [e.lngLat.lng, e.lngLat.lat]);
+      card(a.find(f => podwarstwa(f) === "miejsca") || a.find(f => podwarstwa(f) === "pog") || a[0], [e.lngLat.lng, e.lngLat.lat]);
       return true;
     }
     const near = hits.map(f => { const q = map.project(f.geometry.coordinates); return [Math.hypot(q.x - e.point.x, q.y - e.point.y), f]; }).sort((a, b) => a[0] - b[0])[0][1];
@@ -210,7 +222,7 @@
     if (!L || !cb || cb.checked) return;
     cb.checked = true; app.store.set("energy." + L.id, true); apply(L, true);
     panel.dispatchEvent(new Event("change", { bubbles: true }));
-    app.toast(`Włączono warstwę: ${L.label}`);
+    if (zam(L.id)) return pokazWzor(); app.toast(`Włączono warstwę: ${L.label}`);
   }, true);
   window.PLOTS_ENERGY = { handleClick, layers: LAYERS.map(L => L.id), layerIds: Object.fromEntries(LAYERS.map(L => [L.id, L.layers().map(x => x.id)])) };
 })();
