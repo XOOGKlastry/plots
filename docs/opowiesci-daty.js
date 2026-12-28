@@ -223,6 +223,7 @@ window.OPOWIESCI_DATY = {
   "szklo": {"updated":"2026-12-28T05:56:09.062Z","fingerprint":"6f25176c2a1747f24fd5e06ba0d326aecd9590d4a6a60698080ceed53059b26b"},
   "szkody": {"updated":"2026-12-24T09:41:16+01:00","fingerprint":"ff474a8d22e32e58f6e28849a5d31c59d169042252029ce55e319d6ccdf02c48"},
   "szosy": {"updated":"2026-12-25T12:24:23.391Z","fingerprint":"26a1384559237ee46ba0d487986f97237e88e30e18c240c4a3d3306c58096509"},
+  "szwedzki": {"updated":"2026-12-29T00:49:28+01:00","fingerprint":"44e0ad0c9a6a6346a3fd3f83410b7944cba7aa914e48847c085860bc1c10ca7c"},
   "tablice": {"updated":"2026-12-21T21:49:33+01:00","fingerprint":"e91e3b668ed08ef4fc0dc52537fa90131ffe370929f7bb01053f423990bf03b0"},
   "technika": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"30853c6db2b21f207571064cc0235a3900f816d4061ceb29139f829ecfb7ff0c"},
   "traby": {"updated":"2026-12-26T22:44:12.170Z","fingerprint":"f81a1345d62ead6867d97316ca83e7a42f1673762a5546be22940727fb07e189"},

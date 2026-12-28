@@ -50,3 +50,22 @@
 @media(max-width:380px){#basemaps .bm b{font-size:10.5px}}
 body.no-anim :is(.bm-box .ic,.ap-name svg){transition:none!important}
 @media(prefers-reduced-motion:reduce){.bm-box .ic,.ap-name svg{transition:none!important}}
+
+/* Co z warstwy jest w wybranej gminie (warstwy-w-gminie.js) */
+.wg-pasek{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 13px;border-radius:14px;background:#e8f0f3;color:#254b5d}
+.wg-pasek[hidden]{display:none}.wg-pasek p{flex:1;min-width:0;margin:0}.wg-pasek b{display:block;font-size:14px;line-height:1.25}.wg-pasek span{font-size:12px;line-height:1.35}
+.wg-pasek button{flex:none;min-height:38px;padding:0 13px;border:0;border-radius:19px;background:#fff;color:#254b5d;font:650 12px/1.2 var(--ui);cursor:pointer}
+.wg-pasek button[aria-pressed=true]{background:#306078;color:#fff}
+#layerPanel .layer-entry>label.sw:has(+.wg-n){padding-bottom:3px;border-bottom:0;box-shadow:none}
+.wg-n{display:block;margin:0 0 9px 38px;font:650 12px/1.3 var(--ui)}
+button.wg-n{min-height:30px;padding:5px 11px;border:0;border-radius:15px;background:#dfeee4;color:#23673f;cursor:pointer}
+button.wg-n:hover{background:#cfe5d7}button.wg-n:focus-visible,.wg-pasek button:focus-visible{outline:2px solid #306078;outline-offset:2px}
+p.wg-n{font-weight:500;color:#6b7280}
+#layerPanel .wg-brak>label.sw:not(:has(input:checked))>div,#layerPanel .wg-brak>label.sw:not(:has(input:checked))>.lk-ic{opacity:.62}
+#layerPanel.wg-tylko .layer-entry.wg-brak:not(:has(>label.sw input:checked)){display:none}
+.wg-ile{flex:none;min-width:22px;padding:3px 6px;box-sizing:border-box;border-radius:11px;background:#dfeee4;color:#23673f;font:700 11.5px/1.35 var(--ui);text-align:center}
+.wg-polysk{position:relative;overflow:hidden;border-radius:14px}
+.wg-polysk::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,#ffedb84d 42%,#fff6d9b3 50%,#ffedb84d 58%,transparent 70%);transform:translateX(-100%);animation:wgPolysk 6s cubic-bezier(.4,0,.3,1) var(--wg-o,0s) infinite}
+@keyframes wgPolysk{0%{transform:translateX(-100%)}24%,100%{transform:translateX(100%)}}
+body.no-anim .wg-polysk::after{display:none}
+@media(prefers-reduced-motion:reduce){.wg-polysk::after{display:none}}
