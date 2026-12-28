@@ -58,7 +58,7 @@
   function copyBlock(el) {
     const copy=el.cloneNode(true);
     copy.querySelectorAll("button,input,select,textarea,form,script,iframe,[hidden]").forEach(n=>n.remove());
-    for(const n of [copy,...copy.querySelectorAll("*")])for(const a of [...n.attributes])if(a.name==="id"||a.name==="for"||a.name.startsWith("on")||a.name.startsWith("data-")||a.name.startsWith("aria-controls"))n.removeAttribute(a.name);
+    for(const n of [copy,...copy.querySelectorAll("*")])for(const a of [...n.attributes])if(a.name==="id"||a.name==="for"||a.name.startsWith("on")||(a.name.startsWith("data-")&&a.name!=="data-lo-kolor")||a.name.startsWith("aria-controls"))n.removeAttribute(a.name);
     copy.removeAttribute("hidden");return copy;
   }
   function openSettings(cb){const filter=$("#layerFilter");if(filter?.value){filter.value="";filter.dispatchEvent(new Event("input",{bubbles:true}));}const row=cb.closest(".layer-entry"), group=row?.closest(".layer-section");if(group)group.open=true;requestAnimationFrame(()=>{row?.scrollIntoView({block:"center"});cb.focus({preventScroll:true});row?.classList.add("ap-tu");setTimeout(()=>row?.classList.remove("ap-tu"),1600);});}
@@ -70,6 +70,13 @@
       const wybor=[...legend.querySelectorAll("select,button[aria-pressed=true],button[aria-selected=true]")].map(s=>(s.matches("select")?s.selectedOptions?.[0]?.textContent:s.textContent)?.trim()).filter(Boolean);
       if(wybor.length)bd.append(node("p","ap-legend-choice",wybor.join(", ")));
       for(const item of candidates.filter(n=>!candidates.some(p=>p!==n&&p.contains(n))))bd.append(copyBlock(item));
+      // Lista obiektów (lista-obiektow.js): przycisk i wiersze legendy tylko przekazują kliknięcie do oryginału w panelu.
+      const lista=legend.querySelector("[data-lo-warstwa]");
+      if(lista){
+        const b=node("button","lo-lw");b.type="button";b.innerHTML=lista.innerHTML;b.onclick=()=>lista.click();const ost=[...bd.querySelectorAll(".terr-legend")].pop();ost?ost.after(b):bd.append(b);
+        const przekaz=e=>{const s=e.target.closest("[data-lo-kolor]");if(!s||(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" "))return;e.preventDefault();legend.querySelector(`[data-lo-kolor="${CSS.escape(s.dataset.loKolor)}"]`)?.click();};
+        bd.addEventListener("click",przekaz);bd.addEventListener("keydown",przekaz);
+      }
     }
     if(!bd.childNodes.length){const desc=cb.closest("label")?.querySelector("small");if(desc?.textContent)bd.append(node("p","",desc.textContent));}
     // MapLibre może zwracać HTML z atrybucją; wyświetl tekst źródła, nigdy zewnętrzny HTML.

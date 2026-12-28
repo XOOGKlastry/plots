@@ -8,21 +8,21 @@
   if (params.get("uklad") === "stary") on = false; if (params.get("uklad") === "nowy") on = true;
   const GROUPS = [
     ["Ludzie i okolica", "users-three", "", ["terr-spis", "terr-gunb", "terr-internet", "x-noc", "surPrices", "poiAll"], "gestosc_ludnosci"],
-    ["Zagrożenia", "warning", "", ["terr-powodz", "x-susza", "x-podtopienia", "terr-osuwiska", "terr-egms", "terr-gornicze", "x-wstrzasy", "x-ostrzezenia", "x-straze", "x-aed"], "powodz_1_proc"],
-    ["Woda", "drop", "", ["x-rzeki-teraz", "x-gzwp", "x-studnie", "x-wp-zlewnie", "x-wp-rzeki", "x-zbiorniki", "x-stawy", "x-rowy", "x-waly", "x-kanaly", "x-starorzecza", "x-zrodla", "x-wodospady", "x-wp-podziemne", "x-wp-nadzory", "x-wp-chronione"], "wodociag_proc"],
-    ["Przyroda i grunt", "tree", "", ["x-ochrona", "terr-lasy", "x-nadlesnictwa", "x-zielen", "x-geologia", "x-geostanowiska", "x-gleby", "x-cieniowanie", "x-wysokosci", "x-widoki", "x-wieze-widokowe", "x-jaskinie", "x-drzewa-drogi", "x-mosty-zwierzat", "x-meteoryty"], "lesistosc_proc"],
+    ["Zagrożenia", "warning", "", ["terr-powodz", "x-susza", "x-podtopienia", "terr-osuwiska", "terr-egms", "terr-gornicze", "x-wstrzasy", "x-ostrzezenia", "x-straze", "x-aed", "x-ratownicy"], "powodz_1_proc"],
+    ["Woda", "drop", "", ["x-rzeki-teraz", "x-gzwp", "x-studnie", "x-wp-zlewnie", "x-wp-rzeki", "x-zbiorniki", "x-stawy", "x-rowy", "x-waly", "x-kanaly", "x-starorzecza", "x-zrodla", "x-wodospady", "x-jeziora", "x-wp-podziemne", "x-wp-nadzory", "x-wp-chronione"], "wodociag_proc"],
+    ["Przyroda i grunt", "tree", "", ["x-ochrona", "terr-lasy", "x-nadlesnictwa", "x-zielen", "x-geologia", "x-geostanowiska", "x-gleby", "x-cieniowanie", "x-wysokosci", "x-widoki", "x-wieze-widokowe", "x-jaskinie", "x-drzewa-drogi", "x-mosty-zwierzat", "x-meteoryty", "x-parki", "x-puszcze", "x-ladolod", "x-gatunki"], "lesistosc_proc"],
     ["Grunty i sieci", "ruler", "", ["x-uzbrojenie", "x-uzytki", "x-kowr", "x-osnowa"]],
     ["Energetyka", "lightning", "", ["en-wn", "x-przesyl", "en-moce", "en-sn", "en-wiatr", "x-wiatr-domy", "en-pv", "en-inne", "en-magazyny", "en-ladowanie", "en-odb"], "turbiny_100km2"],
     ["OZE i klimat", "wind", "", ["x-pogoda-teraz", "x-biogazownie", "zas-wind", "zas-power", "zas-pvout", "zas-ghi", "zas-temp", "x-klimat-st", "x-pory-roku", "x-swieta", "x-slonce", "en-miejsca", "en-wdost", "en-pog", "terr-geotermia", "x-cieplo"], "wiatr_dost2_proc"],
     ["Powietrze", "cloud", "", ["zas-air", "x-gios", "x-eprtr"], "ceeb_kociol_pozakl_proc"],
     ["Drogi i kolej", "road-horizon", "", ["x-numery", "x-linie", "x-canard", "x-msbd", "x-mapa-drogowa", "x-drogi", "x-zrid", "terr-ruch", "x-kolej", "x-kdp", "x-kolej-daleko", "x-kolej-dawna", "x-tramwaje", "x-rowery", "x-przejscia", "x-przejazdy", "x-czarne", "x-brody", "x-bruk", "x-stacje-obok", "x-tunele", "x-ronda", "x-ekrany"], "sewik_zabici_100k"],
     ["Lotnictwo i wojsko", "airplane-tilt", "", ["x-lotniska", "x-wojsko", "x-lotnictwo", "x-widma"]],
-    ["Turystyka", "person-simple-hike", "", ["x-szlaki-piesze", "x-trasy-rowerowe", "x-narty", "x-wyciagi", "x-schroniska", "x-goraca-woda", "x-szlaki-konne", "x-wspinaczka", "x-kempingi", "x-dalekie-szlaki", "x-mola", "x-dinozaury", "x-teznie"]],
-    ["Sport, imprezy i noclegi", "soccer-ball", "", ["x-skocznie", "x-pilka", "x-zuzel", "x-hokej", "x-imprezy", "x-hotele"]],
-    ["Kultura i nauka", "mask-happy", "", ["x-sceny", "x-muzea", "x-murale", "x-zegary-sloneczne", "x-biblioteczki"]],
-    ["Fabryki, kopalnie, rolnictwo", "factory", "", ["x-zaklady", "x-kominy", "x-fabryki", "x-kopalnie", "x-szyby", "x-koncesje", "x-odwierty", "x-rolnictwo", "x-sady", "x-winnice", "x-bacowki", "x-browary"]],
+    ["Turystyka", "person-simple-hike", "", ["x-szlaki-piesze", "x-trasy-rowerowe", "x-narty", "x-wyciagi", "x-schroniska", "x-goraca-woda", "x-szlaki-konne", "x-wspinaczka", "x-kempingi", "x-dalekie-szlaki", "x-mola", "x-dinozaury", "x-teznie", "x-uzdrowiska", "x-wczasy"]],
+    ["Sport, imprezy i noclegi", "soccer-ball", "", ["x-skocznie", "x-pilka", "x-zuzel", "x-hokej", "x-imprezy", "x-hotele", "x-bary"]],
+    ["Kultura i nauka", "mask-happy", "", ["x-sceny", "x-kina", "x-muzea", "x-murale", "x-zegary-sloneczne", "x-biblioteczki"]],
+    ["Fabryki, kopalnie, rolnictwo", "factory", "", ["x-zaklady", "x-kominy", "x-fabryki", "x-kopalnie", "x-szyby", "x-koncesje", "x-odwierty", "x-rolnictwo", "x-sady", "x-winnice", "x-bacowki", "x-browary", "x-cukrownie", "x-cegielnie", "x-papiernie", "x-pgr"]],
     ["Miasta i wsie", "buildings", "", ["x-rodowod", "x-urodzeni", "x-patronki", "x-przepasc", "x-kody", "x-rynki", "x-gieldy", "x-numery-domow", "x-domki-pradu", "x-ogrody-dzialkowe"]],
-    ["Historia", "castle-turret", "hist-section", ["x-jezyki", "x-stare-mapy", "x-zabory", "x-woj49", "x-projekty98", "x-zabytki", "x-zamki", "x-szlaki", "x-kapliczki", "x-kapliczki-gdzie", "x-latarnie", "x-mlyny", "x-wieze", "x-archeo", "x-grodziska", "x-pomniki", "x-cokoly", "x-krzyze-kamienne", "x-pregierze", "x-slupy", "x-geodezja", "x-okragle"], "nid_rejestr_100km2"],
+    ["Historia", "castle-turret", "hist-section", ["x-jezyki", "x-dawne-miasta", "x-bitwy", "x-stare-mapy", "x-zabory", "x-woj49", "x-projekty98", "x-zabytki", "x-zamki", "x-szlaki", "x-kapliczki", "x-kapliczki-gdzie", "x-latarnie", "x-mlyny", "x-wieze", "x-archeo", "x-grodziska", "x-pomniki", "x-cokoly", "x-krzyze-kamienne", "x-pregierze", "x-slupy", "x-geodezja", "x-okragle"], "nid_rejestr_100km2"],
     ["Przygoda", "warning", "adv-section", ["x-urbex", "x-bunkry", "x-zanikle", "x-odludzia"]]
   ];
   /* Warstwy, które można łączyć z innymi. Pozostałe włączają się pojedynczo: nowa wyłącza poprzednią. */

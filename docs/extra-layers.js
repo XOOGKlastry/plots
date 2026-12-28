@@ -994,7 +994,7 @@
       card: p => ({ title: p.n, src: "OSM, GUGiK PRNG, obliczenia własne", body: `<p class="gs-st"><i style="background:#6741d9"></i>Do najbliższej stacji kolejowej: <b>${fmt(p.d, 1)} km</b> w linii prostej</p><p>${p.m ? "Miasto" : "Wieś"}, gm. ${esc(p.g || "")}</p>` }) },
     { id: "kolej-dawna", box: "transportLayers", label: "Zlikwidowana i wąskotorowa kolej", desc: "Rozebrane i nieczynne linie kolejowe oraz koleje wąskotorowe", kw: "zlikwidowane linie kolejowe nieczynna kolej rozebrane tory dawna linia kolejowa kolej wąskotorowa wąskotorówka ciuchcia historia kolei",
       icon: ["train", "#868e96"], url: "data/granice/kolej_dawna.geojson", showGmina: true,
-      layers: s => [{ id: "x-kold", type: "line", source: s, layout: { "line-cap": "round" }, paint: { "line-color": ["match", ["get", "k"], "w", "#e8590c", "#868e96"], "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1, 12, 3], "line-dasharray": [2, 1.5] } }],
+      layers: s => [{ id: "x-kold", type: "line", source: s, layout: { "line-cap": "round" }, paint: { "line-color": ["match", ["get", "k"], "w", "#e8590c", "#868e96"], "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1.4, 12, 3], "line-dasharray": [2, 1.5] } }],
       legend: () => legendRow([["#868e96", "linia zlikwidowana lub nieczynna", "line"], ["#e8590c", "kolej wąskotorowa", "line"]]) + note("Linie oznaczone w OpenStreetMap jako rozebrane, porzucone lub nieczynne (bez bocznic i krótkich odcinków poniżej 300 m) oraz koleje wąskotorowe, także turystyczne. Kompletność zależy od mapujących. Źródło: © OpenStreetMap, stan 2026."),
       rank: d => { const G = d.gminy || [];
         return [{ t: "Gminy: najwięcej dawnej kolei", c: "#868e96", items: [...G].filter(g => g.d).sort((a, b) => b.d - a.d).slice(0, 100).map(g => [g.n, g.d, "km", g.x, g.w ? fmt(g.w, 1) + " km wąskotorowej" : "", 10]) },
@@ -1183,7 +1183,7 @@
     if (id === "projekty98") { f("x-pr98", PR98("i")); f("x-pr98-l", PR98("i")); f("x-pr98-lbl", PR98("lbl")); }
     if (id === "stolice") { f("x-stol", STOLF("i")); f("x-stol-l", STOLF("i")); f("x-stol-p", STOLP()); k("x-stol", stolKol()); }
     if (id === "pory-roku") { f("x-pory", PORF("a")); k("x-pory", porKol()); }
-    const L = LAYERS.find(q => q.id === id); L?.wybierz?.(); const e = document.querySelector(`select[onchange^="XWybor('${id}'"]`)?.parentElement; if (L && e) { e.innerHTML = L.legend(); L.legendInit?.(e); if (L.rank && (raw[id] || L.vtiles && sideData[id])) renderRank(L, e, raw[id] || sideData[id]); }
+    const L = LAYERS.find(q => q.id === id); L?.wybierz?.(); const e = document.querySelector(`select[onchange^="XWybor('${id}'"]`)?.parentElement; if (L && e) { e.innerHTML = L.legend(); doListy(L, e); L.legendInit?.(e); if (L.rank && (raw[id] || L.vtiles && sideData[id])) renderRank(L, e, raw[id] || sideData[id]); }
   };
   const KLM = [["t", "Średnia temperatura roku, °C", "°C", 1], ["dm", "Dni mroźne (max poniżej 0°C)", "dni", 0], ["dp", "Dni z przymrozkiem (min poniżej 0°C)", "dni", 0], ["ds", "Dni z mrozem od −10°C", "dni", 0], ["mn", "Najniższa temperatura 2015–2024, °C", "°C", 1], ["dg", "Dni gorące (max powyżej 25°C)", "dni", 0], ["du", "Dni upalne (max powyżej 30°C)", "dni", 0], ["tr", "Noce tropikalne (min powyżej 20°C)", "nocy", 1], ["mx", "Najwyższa temperatura 2015–2024, °C", "°C", 1], ["op", "Opad roczny, mm", "mm", 0], ["sn", "Dni z pokrywą śnieżną", "dni", 0], ["bu", "Dni z burzą", "dni", 0], ["mg", "Dni z mgłą", "dni", 0], ["gr", "Dni z gradem", "dni", 1], ["wi", "Dni z wiatrem od 10 m/s", "dni", 0], ["sl", "Usłonecznienie, godziny w roku", "h", 0]];
   const KLC = ["#2c7bb6", "#abd9e9", "#ffffbf", "#fdae61", "#d7191c"], KLB = ["#f1eef6", "#bdc9e1", "#74a9cf", "#2b8cbe", "#045a8d"];
@@ -1204,6 +1204,7 @@
   LAYERS.push(...(window.WARSTWY_SLUZBY?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
   LAYERS.push(...(window.WARSTWY_WODA?.warstwy({ legendRow, note, map }) || []));
   LAYERS.push(...(window.WARSTWY_WIES?.warstwy({ legendRow, note, map }) || []));
+  LAYERS.push(...(window.WARSTWY_OPOWIESCI?.warstwy({ legendRow, note, esc, map, wybor, XW }) || []));
   LAYERS.push(...(window.URZEDOWE?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
   window.ExtraLayers = { LAYERS, legendRow, note, row, link, fmt, compare: porownaj, wydania };
 
@@ -1223,6 +1224,16 @@
   let pmOn = false;  /* kafle wektorowe z jednego pliku PMTiles obok strony */
   const vtSource = L => { if (!pmOn && window.pmtiles) { try { maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile); } catch (e) {} pmOn = true; }
     return { type: L.rtiles ? "raster" : "vector", ...(L.rtiles ? { tileSize: 512 } : {}), url: "pmtiles://" + new URL(L.vtiles || L.rtiles, location.href).href, attribution: L.attr || "" }; };
+  /* Warstwa z obiektami ma listę: przycisk pod legendą, a wiersz legendy otwiera listę od razu z jednym rodzajem (lista-obiektow.js, wczytywana dopiero wtedy). */
+  const maListe = L => !!L && !L.tiles && !L.vtiles && !L.rtiles && !L.bezListy && !!(L.wiersz || L.card);
+  function doListy(L, leg) {
+    if (!maListe(L)) return; const S = [...leg.querySelectorAll(".terr-legend span")].filter(s => s.querySelector(":scope>i"));
+    if (S.length > 1) for (const s of S) { const st = s.querySelector("i").getAttribute("style"), c = (/border:\d+px solid (#[0-9a-f]{3,8})/i.exec(st) || /(#[0-9a-f]{3,8})/i.exec(st) || [])[1]; if (!c) continue; s.dataset.loKolor = c; s.tabIndex = 0; s.setAttribute("role", "button"); s.title = "Pokaż na liście"; }
+    const b = document.createElement("button"); b.type = "button"; b.className = "lo-lw"; b.dataset.loWarstwa = L.id; b.innerHTML = `${svg("list-bullets")}<span>Lista obiektów</span>${svg("caret-right")}`; const T = leg.querySelectorAll(".terr-legend"), n = T[T.length - 1]; n ? n.after(b) : leg.append(b);
+    if (leg.dataset.lo) return; leg.dataset.lo = "1"; const otworz = e => { const x = e.target.closest("[data-lo-kolor],[data-lo-warstwa]"); if (!x || (e.type === "keydown" && (x.tagName === "BUTTON" || (e.key !== "Enter" && e.key !== " ")))) return; e.preventDefault(); lista().then(M => M.warstwa(L.id, { kolorKlasy: x.dataset.loKolor || null })).then(ok => { if (!ok) app.toast("Ta warstwa nie ma jeszcze listy"); }).catch(() => app.toast("Nie udało się wczytać listy")); };
+    leg.addEventListener("click", otworz); leg.addEventListener("keydown", otworz);
+  }
+  const lista = () => window.ListaObiektow ? Promise.resolve(window.ListaObiektow) : window.AtlasLoadModule ? window.AtlasLoadModule("ListaObiektow") : Promise.reject(Error("brak listy"));
   /* Rankingi 4FUN: L.rank(dane) -> [{t: tytuł, c: kolor, items: [[nazwa, liczba, jednostka, [lon, lat], podpis]]}] */
   function renderRank(L, leg, d) {
     let secs; try { secs = L.rank(d) || []; } catch (e) { console.warn(e); return; }
@@ -1249,7 +1260,7 @@
   const top = (fs, key, n = 10, asc = false) => [...fs].sort((a, b) => asc ? key(a) - key(b) : key(b) - key(a)).slice(0, n);
   async function apply(L, on) {
     const leg = document.getElementById("x-leg-" + L.id);
-    if (leg) { leg.hidden = !on; if (on) leg.innerHTML = L.legend(); }
+    if (leg) { leg.hidden = !on; if (on) { leg.innerHTML = L.legend(); doListy(L, leg); } }
     if (on && !added.has(L.id)) {
       let d = null;
       if (!L.tiles && !L.vtiles && !L.rtiles) { try { d = await load(L); } catch (e) { app.toast("Nie udało się wczytać warstwy"); return; } }
@@ -1341,6 +1352,10 @@
   }
   window.ExtraLayers.handleClick = handleClick;
   window.ExtraLayers.data = id => { const L = LAYERS.find(x => x.id === id); return L ? load(L) : Promise.reject(); };
+  window.ExtraLayers.bok = id => sideData[id];
+  window.ExtraLayers.maListe = id => maListe(LAYERS.find(x => x.id === id));
+  window.ExtraLayers.karta = (id, f, ll) => { const L = LAYERS.find(x => x.id === id); return L ? card(L, f, ll) : false; };
+  window.ExtraLayers.temat = (id, w) => { const L = LAYERS.find(x => x.id === id); if (w && L?.tematy?.some(q => q[0] === w) && XW[id] !== w) window.XWybor(id, w); };
   window.ExtraLayers.show = id => { const cb = document.getElementById("x-" + id); if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event("change", { bubbles: true })); } };
 
   /* Nearest GIOŚ station in the air quality section of the place card. */

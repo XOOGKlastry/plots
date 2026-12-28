@@ -70,6 +70,7 @@ body.op-open .maplibregl-ctrl-top-right,body.op-open .urz-pin,body.op-open .urz-
 .op-seg{display:flex;gap:3px;margin:0 0 12px;padding:3px;border-radius:12px;background:#f1f3f5}.op-seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 6px;min-height:38px;font:600 13.5px/1.1 var(--ui,system-ui,sans-serif);color:#495057;cursor:pointer}
 .op-seg button[aria-pressed=true]{background:#fff;color:#1c1c1e;box-shadow:0 1px 5px rgba(0,0,0,.14)}
 .op-lg{display:flex;flex-wrap:wrap;gap:5px 14px;margin:0 0 10px;padding:0;list-style:none;font-size:12.5px;line-height:1.3;color:#48484a}.op-lg li{display:flex;align-items:center;gap:6px}.op-lg i{width:12px;height:12px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.op-lg.op-lgk{gap:6px}.op-lgk>li:not(:has(button)){padding:0 6px}.op-lg button{display:flex;align-items:center;gap:7px;min-height:36px;padding:5px 11px 5px 9px;border:0;border-radius:999px;background:#f1f3f5;color:#1c1c1e;font:600 13px/1.2 var(--ui,system-ui,sans-serif);text-align:left;cursor:pointer;transition:background .15s}.op-lg button:hover{background:#e6e9ed}.op-lg button small{font-size:12px;font-weight:600;color:#5f636c;font-variant-numeric:tabular-nums}@media(pointer:coarse){.op-lg button{min-height:42px}}
 .op-pod{margin:-6px 0 10px}
 /* galeria */
 .op-menu{position:fixed;inset:0;z-index:7;overflow:auto;background:#f6f6f9;font:15px/1.45 var(--ui,var(--ui,system-ui,sans-serif));color:#1c1c1e;padding:76px max(28px,calc((100vw - 1240px)/2)) 60px;scrollbar-gutter:stable}
@@ -619,7 +620,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     if (!gra || !ui || !story || przejscie || ui.card.getAttribute("aria-busy") === "true") return;
     graZostalo = graIle = czasKroku(); graOd = performance.now(); graFotoDo = graOd + 12000; zegarGry();
     const st = story, poz = idx, nr = kreski().findIndex(([a,b])=>idx>=a&&idx<b), k = kreski()[nr], b = ui.pas.children[nr]?.firstChild;
-    const blokada = () => document.hidden || graDotyk || map.isMoving?.() || ui.card.getAttribute("aria-busy")==="true" || window.AsystentLektor?.speaking?.() || document.querySelector("dialog[open],[role=dialog][aria-modal=true]:not([hidden])") || punkty.otwarty() || (!window.getSelection?.()?.isCollapsed && !!window.getSelection?.()?.anchorNode && ui.card.contains(window.getSelection().anchorNode)) || ui.pk?.dataset.open==="1" || ui.card.querySelector(".op-sym[data-op-cycle=pending]") || (performance.now()<graFotoDo && window.OPOWIESCI_KADR.loading?.());
+    const blokada = () => document.hidden || graDotyk || map.isMoving?.() || ui.card.getAttribute("aria-busy")==="true" || window.AsystentLektor?.speaking?.() || document.querySelector("dialog[open],[role=dialog][aria-modal=true]:not([hidden])") || punkty.otwarty() || window.ListaObiektow?.otwarta() || (!window.getSelection?.()?.isCollapsed && !!window.getSelection?.()?.anchorNode && ui.card.contains(window.getSelection().anchorNode)) || ui.pk?.dataset.open==="1" || ui.card.querySelector(".op-sym[data-op-cycle=pending]") || (performance.now()<graFotoDo && window.OPOWIESCI_KADR.loading?.());
     const tik = () => {
       if (!gra || !ui || story !== st || idx !== poz || przejscie) return;
       const teraz=performance.now(), dt=Math.min(500,Math.max(0,teraz-graOd)); graOd=teraz;
@@ -637,7 +638,22 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
   const odnow = () => { if (gra) graDalej(); };
   const graGora = () => { if(graDotyk) { graDotyk=false; odnow(); } };
   /* Karty miejsc, „Zobacz na mapie” i „Wróć do opowieści” (opowiesci-punkty.js). */
-  const punkty = window.OPOWIESCI_PUNKTY({ app, map, esc, ic, calm, wszystkie: () => STORIES, stan: () => ({ story, idx }), blisko: m => ui?.pk.miejsca?.find(x => x.l === m.l) || null, zbliz: m => zbliz(m), idz: i => go(i), otworz: (id, i) => open(id, i), wyjdz: () => leave() });
+  const punkty = window.OPOWIESCI_PUNKTY({ app, map, esc, ic, calm, wszystkie: () => STORIES, stan: () => ({ story, idx }), blisko: m => ui?.pk.miejsca?.find(x => x.l === m.l) || null, zbliz: m => zbliz(m), idz: i => go(i), otworz: (id, i) => open(id, i), wyjdz: () => leave(),
+    lec: (b, z) => { mapaRuszona = true; flyTo(b, z); }, naKlase: c => tylkoKlasa(c), stop: () => przerwij(), pigulka: n => { const p = ui?.pig; if (!p) return; p.classList.toggle("ma", n >= 0); p.innerHTML = ic("list-bullets") + (n > 0 ? `Lista · ${nf(n)}` : "Lista"); } });
+  /* Klasa wybrana na liście: na mapie zostają tylko jej obiekty, a pozostałe gminy bledną. */
+  let krokD = null;
+  function tylkoKlasa(c) {
+    if (!story || !krokD) return; const m = x => String(x || "").toLowerCase(), leg = new Set((krokD.leg || []).map(q => m(q[0]))), F = krokD.feats || [];
+    map.getSource("op-v")?.setData({ type: "FeatureCollection", features: c == null ? F : F.filter(f => !leg.has(m(f.properties.c)) || m(f.properties.c) === m(c)) });
+    if (krokD.fill && map.getSource("op-g")) for (const f of Z.geo.features) { const k = krokD.fill(f.properties.k); if (k) map.setFeatureState({ source: "op-g", id: f.properties.k }, { c: c == null || m(k) === m(c) ? k : "#eceff1" }); }
+  }
+  /* Dane kroku dla listy: obiekty, legenda i kolory gmin albo ranking gmin według wskaźnika. */
+  function daneKroku(st, step) {
+    if (step.draw) return krokD ? { ...krokD, gminy: Z.geo?.features, nazwaGm: gmName } : { feats: obiekty };
+    if (!step.key) return { feats: obiekty }; const G = GROUPS[st.groups], vals = values(step.key), sc = G ? null : scheme(vals, step.diverging), d = Z.defs.get(step.key) || {}, dig = v => d.digits ?? (Math.abs(v) < 10 ? 2 : Math.abs(v) < 100 ? 1 : 0), u = d.unit && d.unit.length < 9 ? " " + d.unit.replace(/\.$/, "") : "";
+    const P = [...vals].filter(([k, o]) => Number.isFinite(o.value) && Z.byK.get(k)).sort((a, b) => (step.dir || 1) * (b[1].value - a[1].value)).map(([k, o]) => { const g = G ? G.list.findIndex(x => x[0] === G.of(k)) : -1; return { n: gmName(k), o: (Z.typ.get(k) || "").replace(/^gmina /, ""), gm: "", c: G ? G.list[g]?.[2] || "#adb5bd" : colorOf(o.value, sc), k: g, w: nf(o.value, dig(o.value)) + u, F: [Z.byK.get(k)], ile: 1 }; });
+    return { feats: obiekty, ranking: P, klasy: G ? G.list.map((x, i) => ({ kolor: x[2], nazwa: x[1], ile: P.filter(w => w.k === i).length })) : [] };
+  }
   function chart(G, m, vals, step) {
     const ids = G.list.filter(([id]) => Number.isFinite(m[id]));
     if (!ids.length) return "";
@@ -867,7 +883,9 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     const b=e.querySelector("[aria-pressed=true]");if(b&&e.dataset.compact!=="1")e.scrollTo({left:b.offsetLeft-e.clientWidth/2+b.offsetWidth/2,behavior:"instant"});
   }
   function wstawMiniatury(at) { for (const im of ui?.pk.querySelectorAll("[data-pk]:not([src])") || []) miniatura(im.dataset.pk, im.dataset.at ? im.dataset.at.split(",").map(Number) : at).then(u => { if (u) im.src = u; }).catch(() => {}); }
-  const legenda = l => l?.length ? `<ul class="op-lg">${l.map(([c, t]) => `<li><i style="background:${c}"></i>${esc(t)}</li>`).join("")}</ul>` : "";
+  /* Wiersz legendy, za którym stoją obiekty albo gminy, otwiera ich listę. */
+  const legenda = d => { const l = d.leg; if (!l?.length) return ""; const n = window.ListaObiektow.policz({ ...d, gminy: Z.geo?.features }).klasy, ma = n.filter(Boolean).length > 1;
+    return `<ul class="op-lg${ma ? " op-lgk" : ""}">${l.map(([c, t], i) => `<li>${ma && n[i] ? `<button type="button" data-op-klasa="${i}"><i style="background:${c}"></i><span>${esc(t)}</span><small>${nf(n[i])}</small></button>` : `<i style="background:${c}"></i>${esc(t)}`}</li>`).join("")}</ul>`; };
   /* Krok z gotowego zbioru: kolory gmin, obiekty, podkład i widok; ponowne rysowanie z innym wariantem (rok, zdjęcie lotnicze) zostawia mapę w miejscu. */
   async function wizStep(st, step, my, doszly) {
     const kam = map.getCenter(), wst = step.k ? await podklady(st, step) : null, wyb = wst ? (wst.lista.some(q => q.v === wariant) ? wariant : wst.start) : null;
@@ -886,7 +904,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
       if (dawna) d.src = `${d.src || ""}; ${on === "nmt" ? "GUGiK, numeryczny model terenu" : /^(topo|orto)/.test(on) ? "GUGiK" : "stara mapa: Archiwum Map Zachodniej Polski"}`; else if (d.orto && !/ortofoto/.test(d.src || "")) d.src = `${d.src || ""}; GUGiK, ortofotomapa`;
       if (!dawna && p.era && !p.era.today && p.era.to < new Date().getFullYear()-2 && (on==="mapa"||on==="orto")) d.src = `${d.src || ""}; współczesny podkład pokazuje położenie, nie stan z epoki`; }
     if (doszly) dolozPodklady(p, on, st); pasekPodkladow(p, on, st);
-    wizLayers(); wizTip = d.tip || null; obiekty = d.feats || [];
+    wizLayers(); wizTip = d.tip || null; obiekty = d.feats || []; krokD = d;
     if (window.Jezyk?.en) for (const f of d.feats || []) for (const k of ["l", "t"]) if (typeof f.properties[k] === "string") f.properties[k] = f.properties[k].split(/(<[^>]*>)/).map(x => x[0] === "<" ? x : window.Jezyk.czysty(x)).join("");
     map.getSource("op-v").setData({ type: "FeatureCollection", features: d.feats || [] }); window.DROGI_NUMERY?.ruch(step.k?.jedzie);
     if (map.getSource("op-g")) { map.removeFeatureState({ source: "op-g" }); if (d.fill) for (const f of Z.geo.features) { const c = d.fill(f.properties.k); if (c) map.setFeatureState({ source: "op-g", id: f.properties.k }, { c }); }
@@ -906,7 +924,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     const opisLotow = p?.loty && step.k.dzis ? `<div class="op-lo${calm() ? " op-stoi" : ""}"><button type="button" class="op-sy" aria-label="Zatrzymaj albo puść zmianę map"><output aria-live="off"></output><i class="op-sy-z" aria-hidden="true">${ic("play")}</i></button></div>` : "";
     const doRzezby = p && window.CIENIOWANIE && (p.loty ? p.lista.some(q => q.v === "nmt") : on === "nmt") ? `<button type="button" class="op-rz" data-op-rzezba>${ic("mountains")}<span><b>Oglądaj rzeźbę dalej</b><small>cała Polska, już bez opowieści</small></span>${ic("caret-right")}</button>` : "";
     const cala = step.k?.cala ? `<button type="button" class="op-rz" data-op-historia="${esc(step.k.cala[0])}">${ic("book-open")}<span><b>${esc(step.k.cala[1])}</b><small>${esc(step.k.cala[2])}</small></span>${ic("caret-right")}</button>` : ""; // k.cala: [id, tytuł, podpis] odsyła do osobnej opowieści o tym miejscu
-    return { html: d.html.replace('<p class="op-t">', opisLotow + '<p class="op-t">') + legenda(d.leg) + doRzezby + cala, src: d.src ? `Źródło: ${esc(d.src)}.` : "", p, on };
+    return { html: d.html.replace('<p class="op-t">', opisLotow + '<p class="op-t">') + legenda(d) + doRzezby + cala, src: d.src ? `Źródło: ${esc(d.src)}.` : "", p, on };
   }
   const animacjaMapy = step => [].concat(step.k?.sym || []).some(q => !["schemat", "kadry", "quiz"].includes(q.typ));
   /* Źródło lotu dopisze się później, więc wiersz od razu dostaje na nie miejsce. */
@@ -948,7 +966,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
   /* Czarne granice działek z podkładu zasłaniałyby rysunek. */
   function wizOff() { lotyOff(); window.DROGI_NUMERY?.ruch(null); window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); wizTip = null; for (const id of WIZ) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-v", "op-orto", "op-wyc", "op-maska", "op-stara", "op-zf"]) if (map.getSource(id)) map.removeSource(id); staraK = ""; for (const id of ["op-fill", "op-line", "op-sel", "op-zab"]) vis(id, true); }
   async function render() {
-    clearTimeout(graT); const st = story, step = st.steps[idx], my = ++rtok; if (window.Jezyk?.en) { await window.Jezyk.opowiesc(st.id); if (!ui || my !== rtok) return; } window.AsystentLektor?.prepare(st.id+":"+idx); if(ui.pk.dataset.compact==="1"){ui.pk.hidden=true;zwinPodklady();syncPodklady();} window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); punkty.zamknij(); obiekty = null; if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
+    clearTimeout(graT); const st = story, step = st.steps[idx], my = ++rtok; if (window.Jezyk?.en) { await window.Jezyk.opowiesc(st.id); if (!ui || my !== rtok) return; } window.AsystentLektor?.prepare(st.id+":"+idx); if(ui.pk.dataset.compact==="1"){ui.pk.hidden=true;zwinPodklady();syncPodklady();} window.PLOTS_PODKLAD_ZNAK?.story(null); sym?.stop(); punkty.zamknij(); obiekty = null; krokD = null; window.ListaObiektow.zamknij(true); if (tip) tip.hidden = true; // dymek z poprzedniego kroku nie zostaje
     punktyGotowe = false; map.getCanvas().style.cursor = ""; punkty.akcje([]); ui.mjs.innerHTML = "";
     ui.card.style.setProperty("--op-c", st.color);
     if (step.draw) { galeria(st.id); if (!step.bezPodkladu) for (const u of [WYCIETE, WYCINKI, INDEX_MAP, ARKUSZE]) geojson(u); } // spisy podkładów i zdjęć idą razem z danymi kroku, nie po kolei
@@ -965,7 +983,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
       body = `<p class="op-t">${step.text(m)}</p>${step.groups ? legendG(G) : chart(G, m, vals, step)}${legHtml(sc, d)}`;
       src = `${d ? `Źródło: ${esc(d.source || "GUS, BDL")}. ` : ""}${st.zab ? "Granice 1914: OpenHistoricalMap. " : ""}${step.groups ? "" : "Mediana, czyli wartość typowej gminy w grupie."}${st.zab ? " Gminy przecięte granicą z 1914 r. (poniżej 80% w jednym państwie) pominięte." : ""}`; }
     const gal = step.draw ? (await galeria(st.id))[step.title] : null; if (!ui || my !== rtok) return;
-    { const rzad = punkty.akcje(obiekty); ui.mjs.innerHTML = (rzad || "") + (step.k?.mapaNazw ? `<div class="op-mj"><button type="button" class="op-namape" data-nazwy-mapa>${ic("map-trifold")}Przełączaj nazwy na mapie</button></div>` : "") + (step.k?.biogaz ? `<div class="op-mj"><button type="button" class="op-namape" data-biogaz="${step.k.biogaz}">${ic("map-trifold")}Otwórz planer biogazowni</button></div>` : "") + (step.k?.energia ? `<div class="op-mj"><button type="button" class="op-namape" data-energia-plan="${step.k.energia === 1 ? "" : step.k.energia}">${ic("map-trifold")}Otwórz planer energii gminy</button></div>` : ""); punktyGotowe = true; }
+    { const rzad = punkty.akcje(obiekty, failed ? null : daneKroku(st, step)); ui.mjs.innerHTML = (rzad || "") + (step.k?.mapaNazw ? `<div class="op-mj"><button type="button" class="op-namape" data-nazwy-mapa>${ic("map-trifold")}Przełączaj nazwy na mapie</button></div>` : "") + (step.k?.biogaz ? `<div class="op-mj"><button type="button" class="op-namape" data-biogaz="${step.k.biogaz}">${ic("map-trifold")}Otwórz planer biogazowni</button></div>` : "") + (step.k?.energia ? `<div class="op-mj"><button type="button" class="op-namape" data-energia-plan="${step.k.energia === 1 ? "" : step.k.energia}">${ic("map-trifold")}Otwórz planer energii gminy</button></div>` : ""); punktyGotowe = true; }
     if (!step.draw && st.kind === "groups" && st.zab && map.getZoom() > 8) flyTo(POLAND, 9);
     // Starsze rozdziały mają własne miejsca na symulacje; pozostałym dodajemy jedno przed tekstem.
     if (step.k?.sym && !body.includes('class="op-sym"') && body.includes('<p class="op-t">') && sym) {
@@ -1110,7 +1128,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
   /* Strzałki klawiatury należą do opowieści, także po kliknięciu w mapę: na boki zmieniają krok, w górę i w dół najpierw przewijają tekst. Spacja odtwarza. */
   function klawisze(e) {
     if (przejscie && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); przejscie.wroc(); return; }
-    if (!ui || !story || przejscie || e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.("input,select,textarea,[contenteditable=true],[role=textbox]") || document.querySelector("dialog[open],[role=dialog][aria-modal=true]:not([hidden])")) return;
+    if (!ui || !story || przejscie || window.ListaObiektow?.otwarta() || e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.("input,select,textarea,[contenteditable=true],[role=textbox]") || document.querySelector("dialog[open],[role=dialog][aria-modal=true]:not([hidden])")) return;
     // Po wybraniu podkładu fokus często pozostaje na przycisku mapy. Blokuj strzałki tylko w otwartym kompaktowym wyborze, nie na zamkniętej pieczęci ani w zwykłym pasku.
     if (ui.pk?.dataset?.open === "1" && e.target.closest?.(".op-pk,.plots-podklad-znak")) return;
     const s = ui.card.querySelector(".op-sc"), dol = s.scrollTop + s.clientHeight >= s.scrollHeight - 3, k = e.key; let r = 0;
@@ -1129,7 +1147,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     const card = document.createElement("section"); card.className = "op-card"; card.setAttribute("aria-label", "Opowieść"); card.setAttribute("aria-live", "polite");
     card.dataset.w = "pol"; card.innerHTML = `<button type="button" class="op-uch" aria-label="Powiększ tekst"></button><div class="op-sc"><p class="op-loading" role="status">Wczytuję opowieść…</p></div><div class="op-zas" aria-hidden="true"><i>${ic("caret-down")}</i></div><div class="op-wie nie" aria-hidden="true"><button type="button" tabindex="-1">Czytaj dalej${ic("caret-right")}</button></div><div class="op-palec" aria-hidden="true"><i>${PALEC}</i><span>Przesuń palcem w bok<br><small>żeby iść dalej albo wrócić</small></span></div><div class="op-mjs"></div><nav class="op-nav" aria-label="Kroki opowieści"><button type="button" class="op-prev" aria-label="Wstecz" aria-keyshortcuts="ArrowLeft PageUp" title="Wstecz (←)">${ic("caret-left")}</button><button type="button" class="op-gra" aria-pressed="false" aria-label="Odtwarzaj opowieść">${ic("play")}<span>Odtwarzaj</span></button><button type="button" class="op-tam" aria-label="Zobacz na mapie">${ic("map-trifold")}</button><button type="button" class="op-mapa" aria-label="Zwiń tekst i pokaż całą mapę">${ic("caret-down")}<span>Zwiń</span></button><button type="button" class="op-next" aria-keyshortcuts="ArrowRight PageDown" title="Dalej (→)">Dalej${ic("caret-right")}</button></nav>`;
     window.OPOWIESCI_KADR.czekaj(card);
-    const wyj = document.createElement("button"); wyj.type = "button"; wyj.className = "op-wyj"; wyj.setAttribute("aria-label", "Zamknij opowieść i wróć do mapy"); wyj.innerHTML = `${ic("x")}Do mapy`; wyj.onclick = () => leave();
+    const wyj = document.createElement("button"); wyj.type = "button"; wyj.className = "op-wyj"; wyj.setAttribute("aria-label", "Zamknij opowieść i wróć do mapy"); wyj.innerHTML = `${ic("x")}Do mapy`; wyj.onclick = () => punkty.maDokad() ? punkty.naWidok() : leave();
     const lista = document.createElement("button"); lista.type = "button"; lista.className = "op-wyj op-lista"; lista.setAttribute("aria-label", "Wróć do listy opowieści"); lista.innerHTML = `${ic("caret-left")}Opowieści`; lista.onclick = () => close();
     const gora = document.createElement("div"); gora.className = "op-belka"; gora.innerHTML = `<div class="op-pas" aria-hidden="true"></div><div class="op-gr"></div>`; const pas = gora.firstChild, rzad = gora.lastChild; rzad.append(lista);
     if (document.fullscreenEnabled) { const p = document.createElement("button"); p.type = "button"; p.className = "op-wyj op-pelny"; p.innerHTML = ic("pelny-ekran"); p.onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }; rzad.append(p); }
@@ -1146,8 +1164,9 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
       if(b.getAttribute("aria-pressed")!=="true"){wariant=b.dataset.opV;punkty.zamknij();render();}
       else{wariant??=b.dataset.opV;window.PLOTS_PODKLAD_ZNAK?.pickerFocus?.();} // potwierdzony wybór też jest wyborem
     };
-    document.body.append(gora, card, ...strz, pk);
-    ui = { card, gora, pas, strz, pk, mjs: card.querySelector(".op-mjs") }; pelnyEkran();
+    const pig = document.createElement("button"); pig.type = "button"; pig.className = "lo-p"; pig.setAttribute("aria-label", "Lista obiektów z mapy"); pig.onclick = () => punkty.otworzListe();
+    document.body.append(gora, card, ...strz, pk, pig);
+    ui = { card, gora, pas, strz, pk, pig, mjs: card.querySelector(".op-mjs") }; pelnyEkran();
     document.addEventListener("pointerdown",klikPozaPodkladami,true);addEventListener("resize",syncPodklady,{passive:true});
     document.addEventListener("fullscreenchange", pelnyEkran); document.addEventListener("visibilitychange", odnow); map.on("dragstart", przerwij); for (const t of RUCH) map.on(t, ruszyl);
     card.querySelector(".op-sc").addEventListener("scroll", wiecej, { passive: true }); card.addEventListener("pointerdown", e => { if(!e.target.closest(".op-gra")) { graDotyk=true; odnow(); } }, {passive:true}); addEventListener("pointerup",graGora); addEventListener("pointercancel",graGora); card.addEventListener("wheel", odnow, {passive:true}); addEventListener("resize", wiecej, { passive: true }); addEventListener("resize", dopasujSam, { passive: true });
@@ -1221,10 +1240,10 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     app.toast?.("Rzeźba terenu: przesuwaj i przybliżaj mapę. Wyłączysz ją w warstwach."); }
   function close(silent, back = true) {
     if (!document.body.classList.contains("op-open")) return;
-    ++startSerial; usunPrzejscie(); graj(false); window.OPOWIESCI_KADR.stop(); map.off("dragstart", przerwij); for (const t of RUCH) map.off(t, ruszyl); document.removeEventListener("fullscreenchange", pelnyEkran); if (document.fullscreenElement === document.documentElement) document.exitFullscreen?.().catch?.(() => {});
+    ++startSerial; window.ListaObiektow.zamknij(true); usunPrzejscie(); graj(false); window.OPOWIESCI_KADR.stop(); map.off("dragstart", przerwij); for (const t of RUCH) map.off(t, ruszyl); document.removeEventListener("fullscreenchange", pelnyEkran); if (document.fullscreenElement === document.documentElement) document.exitFullscreen?.().catch?.(() => {});
     window.AsystentLektor?.stop(); document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); removeEventListener("keydown", klawisze, true); map.off("mousemove", onMove); map.off("click", onClick); map.off("styledata", restyle); punkty.zamknij(); map.getCanvas().style.cursor = ""; tip?.remove(); tip = null; ++rtok; sym?.stop(); window.PLOTS_PODKLAD_ZNAK?.leave(); document.removeEventListener("visibilitychange", odnow); removeEventListener("pointerup",graGora); removeEventListener("pointercancel",graGora); graDotyk=false;
     unlayers(); window.MAPA_ZAPAS?.opowiesc(false);
-    if (ui) for (const e of [ui.card, ui.gora, ui.pk, ...ui.strz]) e.remove(); document.body.style.removeProperty("--op-h"); document.removeEventListener("pointerdown",klikPozaPodkladami,true);removeEventListener("resize",syncPodklady);removeEventListener("resize", wiecej); removeEventListener("resize", dopasujSam); ui = null; story = null; prosto(); widok=null; map.resize?.();
+    if (ui) for (const e of [ui.card, ui.gora, ui.pk, ui.pig, ...ui.strz]) e.remove(); document.body.style.removeProperty("--op-h"); document.removeEventListener("pointerdown",klikPozaPodkladami,true);removeEventListener("resize",syncPodklady);removeEventListener("resize", wiecej); removeEventListener("resize", dopasujSam); ui = null; story = null; prosto(); widok=null; map.resize?.();
     if (!silent) window.UIHistory?.dismiss?.("opowiesci");
     try { const u = new URL(location.href); u.searchParams.delete("opowiesc"); u.searchParams.delete("krok"); u.searchParams.delete("kino"); history.replaceState(history.state, "", u); } catch { /* bez zmiany adresu */ }
     if (back) menu();

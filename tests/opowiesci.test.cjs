@@ -60,7 +60,7 @@ test('lodowiska: Tychy, Murcki i nowe rodzaje',()=>{
   const w=czytaj('warstwy-miejsca.js').match(/hokej: \{[^\n]*/)[0];for(const r of new Set(F.map(f=>f.properties.k)))assert.ok(new RegExp(`[ {]${r}: \\[`).test(w),r);
 });
 test('podpowiedzi: palec, „Czytaj dalej”, wyjście do mapy, wstęp prezentacji, Działy w górnym rzędzie',()=>{
-  assert.match(A,/class="op-palec"/);assert.match(A,/class="op-wie nie"/);assert.match(A,/wyj\.onclick = \(\) => leave\(\)/);
+  assert.match(A,/class="op-palec"/);assert.match(A,/class="op-wie nie"/);assert.match(A,/wyj\.onclick = \(\) => punkty\.maDokad\(\) \? punkty\.naWidok\(\) : leave\(\)/);
   const P=czytaj('prezentacja.js');assert.match(P,/await wstep\(\); if \(ss !== sid \|\| !ui\) return;/);assert.match(P,/pzPuls/);
   assert.match(czytaj('index.html'),/<div class="ds-top">.*?id="closeGmina".*?id="catAll"/);
   assert.match(czytaj('gmina-wiki.js'),/async function standouts/);
@@ -85,7 +85,7 @@ test('klasy na <body> nie zderzają się z klasami części karty (znikała cał
   const P=czytaj('opowiesci-punkty.js'),body=[...(A+P).matchAll(/document\.body\.classList\.(?:add|toggle)\("([\w-]+)"/g)].map(m=>m[1]),czesci=new Set([...(A+P).matchAll(/class="([^"$]+)"/g)].flatMap(m=>m[1].split(' ')));
   assert.ok(body.includes('op-powrot-on'));for(const k of body)assert.ok(!czesci.has(k),k);
 });
-test('dymek z wartością gminy znika po zmianie kroku',()=>{assert.match(A,/punkty\.zamknij\(\); obiekty = null; if \(tip\) tip\.hidden = true;/);});
+test('dymek z wartością gminy znika po zmianie kroku',()=>{assert.match(A,/punkty\.zamknij\(\); obiekty = null; krokD = null; window\.ListaObiektow\.zamknij\(true\); if \(tip\) tip\.hidden = true;/);});
 test('przyciski map: wspólne dla działki i punktów, brak przy położeniu przybliżonym',()=>{
   const E=czytaj('extra-layers.js');assert.match(E,/c\.blisko \? "" : app\.navButtons/);for(const f of ['energy.js','service-places.js','distance-module.js'])assert.match(czytaj(f),/app\.navButtons\(/,f);
   const F=JSON.parse(czytaj('data/granice/klimat_stacje.geojson')).features,m=F.find(f=>f.properties.n==='Katowice-Muchowiec');
