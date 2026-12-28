@@ -2571,6 +2571,7 @@
 <url><loc>https://xoogklastry.github.io/plots/o/latarnie.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/legendki.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/legendy.html</loc></url>
+<url><loc>https://xoogklastry.github.io/plots/o/len.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/lidar.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/linie.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/litery.html</loc></url>
@@ -2616,6 +2617,7 @@
 <url><loc>https://xoogklastry.github.io/plots/o/pilka.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/piwo.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/plan.html</loc></url>
+<url><loc>https://xoogklastry.github.io/plots/o/poczta.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/podziemia.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/pogoda.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/pojezierza.html</loc></url>
@@ -2642,6 +2644,7 @@
 <url><loc>https://xoogklastry.github.io/plots/o/rowy.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/ruch.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/ruiny.html</loc></url>
+<url><loc>https://xoogklastry.github.io/plots/o/rybacy.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/rynki.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/rzezba.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/sasiedzi.html</loc></url>
@@ -2679,6 +2682,7 @@
 <url><loc>https://xoogklastry.github.io/plots/o/spadlo.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/srodek.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/stacje.html</loc></url>
+<url><loc>https://xoogklastry.github.io/plots/o/starekina.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/statki.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/stodni.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/stolice.html</loc></url>
@@ -2705,11 +2709,13 @@
 <url><loc>https://xoogklastry.github.io/plots/o/uzdrowiska.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/waly.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/warszawa35.html</loc></url>
+<url><loc>https://xoogklastry.github.io/plots/o/wczasy.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/wiara.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/widoki.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/wielun.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/wieze.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/wiezewody.html</loc></url>
+<url><loc>https://xoogklastry.github.io/plots/o/wilki.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/wiosna.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/wisla.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/o/wojewodztwa.html</loc></url>
@@ -2828,6 +2834,7 @@
 <url><loc>https://xoogklastry.github.io/plots/en/o/latarnie.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/legendki.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/legendy.html</loc></url>
+<url><loc>https://xoogklastry.github.io/plots/en/o/len.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/lidar.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/linie.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/litery.html</loc></url>
@@ -2873,6 +2880,7 @@
 <url><loc>https://xoogklastry.github.io/plots/en/o/pilka.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/piwo.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/plan.html</loc></url>
+<url><loc>https://xoogklastry.github.io/plots/en/o/poczta.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/podziemia.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/pogoda.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/pojezierza.html</loc></url>
@@ -2899,6 +2907,7 @@
 <url><loc>https://xoogklastry.github.io/plots/en/o/rowy.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/ruch.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/ruiny.html</loc></url>
+<url><loc>https://xoogklastry.github.io/plots/en/o/rybacy.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/rynki.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/rzezba.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/sasiedzi.html</loc></url>
@@ -2936,6 +2945,7 @@
 <url><loc>https://xoogklastry.github.io/plots/en/o/spadlo.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/srodek.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/stacje.html</loc></url>
+<url><loc>https://xoogklastry.github.io/plots/en/o/starekina.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/statki.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/stodni.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/stolice.html</loc></url>
@@ -2962,11 +2972,13 @@
 <url><loc>https://xoogklastry.github.io/plots/en/o/uzdrowiska.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/waly.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/warszawa35.html</loc></url>
+<url><loc>https://xoogklastry.github.io/plots/en/o/wczasy.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/wiara.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/widoki.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/wielun.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/wieze.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/wiezewody.html</loc></url>
+<url><loc>https://xoogklastry.github.io/plots/en/o/wilki.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/wiosna.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/wisla.html</loc></url>
 <url><loc>https://xoogklastry.github.io/plots/en/o/wojewodztwa.html</loc></url>
