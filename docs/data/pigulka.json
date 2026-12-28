@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "year": 2025,
+  "topics": [
+    {
+      "id": "mieszkancy",
+      "key": "ludnosc",
+      "label": [
+        "Liczba mieszkańców",
+        "Population"
+      ],
+      "unit": [
+        "os.",
+        "people"
+      ],
+      "digits": 0,
+      "source": [
+        72305
+      ],
+      "map": false,
+      "year": 2025,
+      "count": 2473,
+      "total": 2479,
+      "hi": {
+        "k": "1465011",
+        "n": "Warszawa",
+        "typ": "gmina miejska",
+        "value": 1866729,
+        "ties": 1
+      },
+      "lo": {
+        "k": "2210011",
+        "n": "Krynica Morska",
+        "typ": "gmina miejska",
+        "value": 1127,
+        "ties": 1
+      },
+      "median": 7234
+    },
+    {
+      "id": "powierzchnia",
+      "key": "powierzchnia",
+      "label": [
+        "Powierzchnia gmin",
+        "Municipal area"
+      ],
+      "unit": [
+        "km²",
+        "km²"
+      ],
+      "digits": 2,
+      "source": [
+        1
+      ],
+      "map": false,
+      "year": 2025,
+      "count": 2473,
+      "total": 2479,
+      "hi": {
+        "k": "2261011",
+        "n": "Gdańsk",
+        "typ": "gmina miejska",
+        "value": 682.95,
+        "ties": 1
+      },
+      "lo": {
+        "k": "2801021",
+        "n": "Górowo Iławeckie",
+        "typ": "gmina miejska",
+        "value": 3.32,
+        "ties": 1
+      },
+      "median": 111.76
+    },
+    {
+      "id": "gestosc",
+      "key": "gestosc_ludnosci",
+      "label": [
+        "Gęstość zaludnienia",
+        "Population density"
+      ],
+      "unit": [
+        "os./km²",
+        "people/km²"
+      ],
+      "digits": 1,
+      "source": [
+        72305,
+        1
+      ],
+      "map": true,
+      "year": 2025,
+      "count": 2473,
+      "total": 2479,
+      "hi": {
+        "k": "1434031",
+        "n": "Ząbki",
+        "typ": "gmina miejska",
+        "value": 4157.92349726776,
+        "ties": 1
+      },
+      "lo": {
+        "k": "1801052",
+        "n": "Lutowiska",
+        "typ": "gmina wiejska",
+        "value": 4.047348723771078,
+        "ties": 1
+      },
+      "median": 61.57777364802081
+    },
+    {
+      "id": "mieszkania",
+      "key": "mieszkanie_m2_os",
+      "label": [
+        "Powierzchnia mieszkań na osobę",
+        "Dwelling area per person"
+      ],
+      "unit": [
+        "m²/os.",
+        "m²/person"
+      ],
+      "digits": 1,
+      "source": [
+        60573
+      ],
+      "map": true,
+      "year": 2025,
+      "count": 2473,
+      "total": 2479,
+      "hi": {
+        "k": "3207013",
+        "n": "Dziwnów",
+        "typ": "gmina miejsko-wiejska",
+        "value": 97.1,
+        "ties": 1
+      },
+      "lo": {
+        "k": "2207022",
+        "n": "Gardeja",
+        "typ": "gmina wiejska",
+        "value": 23.1,
+        "ties": 3
+      },
+      "median": 32.1
+    },
+    {
+      "id": "firmy",
+      "key": "firmy_na_1000",
+      "label": [
+        "Podmioty REGON na 1000 mieszkańców",
+        "REGON entities per 1,000 people"
+      ],
+      "unit": [
+        "na 1000 os.",
+        "per 1,000 people"
+      ],
+      "digits": 1,
+      "source": [
+        60530
+      ],
+      "map": true,
+      "year": 2025,
+      "count": 2473,
+      "total": 2479,
+      "hi": {
+        "k": "0206011",
+        "n": "Karpacz",
+        "typ": "gmina miejska",
+        "value": 951.8,
+        "ties": 1
+      },
+      "lo": {
+        "k": "2011062",
+        "n": "Nowy Dwór",
+        "typ": "gmina wiejska",
+        "value": 36.8,
+        "ties": 1
+      },
+      "median": 101.8
+    },
+    {
+      "id": "demografia",
+      "key": "obciazenie_demograficzne",
+      "label": [
+        "Osoby w wieku nieprodukcyjnym",
+        "People outside working age"
+      ],
+      "unit": [
+        "na 100 os. w wieku produkcyjnym",
+        "per 100 of working age"
+      ],
+      "digits": 1,
+      "source": [
+        60563
+      ],
+      "map": true,
+      "year": 2025,
+      "count": 2473,
+      "total": 2479,
+      "hi": {
+        "k": "2003062",
+        "n": "Orla",
+        "typ": "gmina wiejska",
+        "value": 104.2,
+        "ties": 1
+      },
+      "lo": {
+        "k": "1415022",
+        "n": "Czarnia",
+        "typ": "gmina wiejska",
+        "value": 51.8,
+        "ties": 1
+      },
+      "median": 70.9
+    }
+  ]
+}

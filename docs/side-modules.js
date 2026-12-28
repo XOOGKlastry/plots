@@ -82,7 +82,7 @@
     ["opowiesci-kadr.js?v=3", "OPOWIESCI_KADR"],
     ["opinie.js?v=4", "Opinie"],
     ["opowiesci-okolica.js?v=1", "OpowiesciOkolica"],
-    ["opowiesci-udostepnij.js?v=2", "OpowiesciUdostepnij"],
+    ["opowiesci-udostepnij.js?v=3", "OpowiesciUdostepnij"],
   ];
   let storiesPending=null;
   function loadStories(){

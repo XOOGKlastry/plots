@@ -4,6 +4,9 @@
  const chrome=document.getElementById("atlasChrome"),nav=document.getElementById("atlasNav"),profile=document.getElementById("gminaDialog");
  if(!chrome||!nav)return;
  const tabs=[...nav.querySelectorAll("button[data-t]")];
+ if(window.Icons?.control)for(const [selector,key] of [[".jak","help"],[".o-projekcie","info"]]){
+  const button=nav.querySelector(selector);if(button)button.innerHTML=window.Icons.control(key);
+ }
  const motion=()=>{try{return localStorage.getItem("plots.anim")!=="0"&&!matchMedia("(prefers-reduced-motion: reduce)").matches;}catch{return true;}};
  if(window.Przejscie)window.Przejscie.ruch=motion;
  function odNowa(){

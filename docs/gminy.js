@@ -206,16 +206,12 @@
     return f.src ? `<a class="${cls}" href="${esc(f.src)}" target="_blank" rel="noopener">${in_}</a>` : `<span class="${cls}">${in_}</span>`; };
   const srcLabel = u => { try { const a = new URL(u), h = a.hostname.replace(/^www\./, ""); if (h.endsWith("wikipedia.org")) return ["book-open", decodeURIComponent(a.pathname.split("/").pop()).replace(/_/g, " ")]; if (h.includes("opencaching")) return ["compass", "Opencaching.pl"]; return ["link", h]; } catch { return ["link", "Źródło"]; } };
   function shareFact(g, f) {
-    const url = Pro.factUrl(location.href,g,f);
-    const text = `${g.n}: ${f.t}. ${f.o || ""}${f.src?"\nŹródło: "+f.src:f.ks?"\nŹródło: "+f.ks:""}`.trim();
-    if (navigator.share) navigator.share({ title: `Ciekawostka: ${g.n}`, text, url }).catch(err => {if(err?.name!=="AbortError")app.toast("Nie udało się udostępnić. Spróbuj ponownie.");});
-    else if(navigator.clipboard) navigator.clipboard.writeText(text + "\n" + url).then(() => app.toast("Skopiowano ciekawostkę z linkiem"), () => app.toast("Nie udało się skopiować"));
-    else app.toast("Udostępnianie niedostępne w tej przeglądarce");
+    if(f)Pro.shareDiscovery(g,f,location.href);
   }
   /* Przegląd: „Czy wiesz, że…” z losową ciekawostką gminy, ze zdjęciem i przejściem do wszystkich. */
   const discoveryMeta=g=>`<div class="pro-discovery-meta">${Icons.svg("map-pin")}<span>Gmina ${esc(g.n)}</span></div>`;
-  const discoveryExport=(attr)=>`<button type="button" class="pro-discovery-link" ${attr}>${Icons.svg("export")}Zapisz kartę PNG</button>`;
-  async function saveDiscovery(b,g,f){if(!f||b.disabled)return;b.disabled=true;b.setAttribute("aria-busy","true");const label=b.innerHTML;b.textContent="Tworzę kartę…";try{await Pro.downloadDiscovery(g,f,location.href);app.toast("Zapisano kartę odkrycia");}catch{app.toast("Nie można utworzyć karty. Sprawdź dostępność granic i spróbuj ponownie.");}finally{b.disabled=false;b.removeAttribute("aria-busy");b.innerHTML=label;}}
+  const discoveryExport=(attr)=>`<button type="button" class="pro-discovery-link" ${attr}>${Icons.svg("export")}Karta do udostępnienia</button>`;
+  function saveDiscovery(b,g,f){if(f&&!b.disabled)Pro.shareDiscovery(g,f,location.href);}
   const discoveryMap=()=>`<button type="button" class="pro-discovery-link" data-gmina-map>${Icons.svg("map-trifold")}Granice gminy</button>`;
   const discoverySource=f=>factSrc(f)||(!f.src&&!f.ks?'<span class="pro-discovery-meta">Źródło niepodane</span>':"");
   let dykPick = null, storyFocus = null; // storyFocus: numer ciekawostki do pokazania po wejściu z „W okolicy”
