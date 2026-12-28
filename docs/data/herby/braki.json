@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "method": "Datowane ustalenia o braku zweryfikowanego wizerunku. Nie dowodzą aktualnego braku formalnego herbu; to nie jest lista nieistniejących herbów.",
   "entries": {
     "1424012": {
@@ -107,6 +107,18 @@
       "date": "2025-01-01",
       "source": "https://edziennik.malopolska.uw.gov.pl/WDU_K/2025/63/akt.pdf#page=3",
       "note": "Statut gminy Szczawa wspomina herb i sztandar, ale odsyła do odrębnej uchwały. Nie odnaleziono aktu z oficjalnym wzorem; nie oznacza to braku herbu."
+    },
+    "0602082": {
+      "status": "logo",
+      "date": "2024-06-18",
+      "source": "https://ksiezpol.pl/wp-content/uploads/2024/06/Uchwala.III_.19.2024-ZIT.pdf#page=2",
+      "note": "Załącznik do uchwały III/19/2024 przedstawia znak promocyjny z nazwą gminy, słońcem i falą. Nie potwierdzono uchwały ustanawiającej formalny herb."
+    },
+    "2814102": {
+      "status": "logo",
+      "date": "2024-05-14",
+      "source": "https://www.purda.pl/asp/pliki/pliki_gp/diagnoza_srg_purda_2024.05.14_do_zw.pdf#page=1",
+      "note": "Diagnoza strategiczna udostępniona przez gminę używa znaku promocyjnego. Nie potwierdzono formalnego ustanowienia herbu."
     }
   }
 }

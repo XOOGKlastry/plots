@@ -61,9 +61,9 @@ test("Filters keep the authentic geometry and separately mask unknown and other 
 });
 test("Mosaic entry point uses real lazy data and the existing PRG overlay; filters and fallback are accessible",()=>{
   const h=read("herby-mapa.js"), sw=read("sw.js"), index=read("index.html");
-  assert.match(index,/herby-model\.js\?v=8.*herby-mapa\.js\?v=12/);
-  assert.match(sw,/herby-model\.js\?v=8.*herby-mapa\.js\?v=12/);
-  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=10"\)/);
+  assert.match(index,/herby-model\.js\?v=8.*herby-mapa\.js\?v=13/);
+  assert.match(sw,/herby-model\.js\?v=8.*herby-mapa\.js\?v=13/);
+  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=11"\)/);
   assert.match(h,/MunicipalityContext\.ready\(\)/);
   assert.match(h,/data-tryb="barwy"/);assert.match(h,/data-tryb="motywy"/);
   assert.match(h,/M\.filters\(motyw\)/);assert.match(h,/M\.match\(motyw\)/);

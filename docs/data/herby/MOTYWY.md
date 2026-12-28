@@ -5,7 +5,7 @@ zakładka **Motywy**. Barwy pozostają oddzielnym sposobem filtrowania.
 Polska jest wyświetlana na dotychczasowych granicach gmin i kaflach herbów;
 tematy nie zmieniają geometrii ani obrazów. Galeria 101 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą z istniejących pakietów WebP lub z dokładnych zapisanych i zweryfikowanych obrazów Commons, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
 
-**Stan 27.12.2026 po partii 18:00:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych wcześniej w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 33 przypadki z urzędowym źródłem (w tym 18 również obejrzanych i zweryfikowanych sumą kontrolną), 1507 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii dopasowane do TERYT; 347 gmin z dodatnimi wskazaniami z opisów Wikipedii. Łącznie 2333 gmin z co najmniej jednym udokumentowanym motywem (94,1%); 146 bez wskazania: 56 z przypisanym wizerunkiem (15 obejrzanych bez oznaczenia, 39 lokalnych lub niezweryfikowanych znaków, 2 bez dostępnych metadanych) oraz 90 bez wizerunku. Po tej partii pozostało 826 źródłowo oznaczonych, ale nieobejrzanych obrazów: 250 z wydzielonych pakietów, 576 Commons. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
+**Stan 28.12.2026 po partii 10:00:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych wcześniej w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 33 przypadki z urzędowym źródłem (w tym 18 również obejrzanych i zweryfikowanych sumą kontrolną), 1662 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii dopasowane do TERYT; 347 gmin z dodatnimi wskazaniami z opisów Wikipedii. Łącznie 2333 gmin z co najmniej jednym udokumentowanym motywem (94,1%); 146 bez wskazania: 56 z przypisanym wizerunkiem (15 obejrzanych bez oznaczenia, 39 lokalnych lub niezweryfikowanych znaków, 2 bez dostępnych metadanych) oraz 90 bez wizerunku. Po tej partii pozostało 671 źródłowo oznaczonych, ale nieobejrzanych obrazów: 130 z wydzielonych pakietów, 541 Commons. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
 
 To **nie jest pełny spis wszystkich godeł ani ręczna klasyfikacja
 wszystkich obrazów**. Brak wskazania nie oznacza braku symbolu.
@@ -354,3 +354,29 @@ Nadal nie wolno przypisywać współczesnych motywów dawnej grafice
 potwierdza złotą łagiew bez kłosów. Obraz tej gminy nie znajduje się w
 `czeka.json`, więc potrzebna jest spójna wymiana wypalonych kafli;
 podmiana wyłącznie w profilu byłaby niespójna.
+
+
+### Partia 28.12, 10:00 – dalsze oględziny i rozbieżności
+
+Obejrzano 155 wcześniej tekstowo sklasyfikowanych dokładnych wizerunków:
+120 WebP z pakietów (offset, długość, SHA-256), 35 miniatur Commons
+(oryginalny SHA-1, licencja, SHA-256 pobrania i zapisanego obrazu).
+W 109 gminach rozpoznano 171 dodatkowych motywów, np. strzemię
+w Czarnożyłach (1017022), płomienie i cegły w Gromadce (0201032) oraz
+fontannę w Starych Bogaczowicach (0221072). Pełne dowody zdalne
+zapisano w `scripts/herby_motywy_zdalne/20261228-05-*.json`.
+Nie wyciągano nowych wskazań z samej nazwy ani elementów dekoracji
+poza tarczą. Łączna liczba gmin z dodatnim wskazaniem się nie zmieniła.
+
+Płużnica (0417042): [statut z 2025 r., § 5 i załącznik nr 1](https://edzienniki.bydgoszcz.uw.gov.pl/WDU_C/2025/2686/akt.pdf#page=15)
+potwierdza formalny herb z korpusem pługa i wystającą częścią grządzieli.
+Obejrzany załącznik różni się od starego SVG w Atlasie: ma inną sylwetkę
+korpusu i grządziel. [Urząd oddziela logo od herbu](https://pluznica.pl/artykul/79/4405/nowe-logo-gminy-pluznica).
+Plik nie jest w `czeka.json`; podobnie Pomiechówek, Gniewoszów oraz
+Wyszki mają odmienny obecnie przypisany wizerunek. Nie podmieniono
+tylko manifestu ani nie przypisano nowych motywów do starego pliku.
+W repo nie znaleziono generatora wypalonych kafli witraża; przed
+wymianą potrzebna jest spójna regeneracja lub weryfikowalna metoda
+zastąpienia odpowiednich kafli bez zmiany granic.
+W indeksie braków udokumentowano znaki promocyjne gmin Księżpol i Purda
+na podstawie dokumentów z 2024 r.; nie potwierdzono formalnych herbów.
