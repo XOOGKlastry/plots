@@ -5,7 +5,7 @@ zakładka **Motywy**. Barwy pozostają oddzielnym sposobem filtrowania.
 Polska jest wyświetlana na dotychczasowych granicach gmin i kaflach herbów;
 tematy nie zmieniają geometrii ani obrazów. Galeria 101 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą z istniejących pakietów WebP lub z dokładnych zapisanych i zweryfikowanych obrazów Commons, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
 
-**Stan 28.12.2026 po partii 10:00:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych wcześniej w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 33 przypadki z urzędowym źródłem (w tym 18 również obejrzanych i zweryfikowanych sumą kontrolną), 1662 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii dopasowane do TERYT; 347 gmin z dodatnimi wskazaniami z opisów Wikipedii. Łącznie 2333 gmin z co najmniej jednym udokumentowanym motywem (94,1%); 146 bez wskazania: 56 z przypisanym wizerunkiem (15 obejrzanych bez oznaczenia, 39 lokalnych lub niezweryfikowanych znaków, 2 bez dostępnych metadanych) oraz 90 bez wizerunku. Po tej partii pozostało 671 źródłowo oznaczonych, ale nieobejrzanych obrazów: 130 z wydzielonych pakietów, 541 Commons. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
+**Stan 28.12.2026 po partii 14:00:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych wcześniej w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 36 przypadków z urzędowym źródłem (w tym 21 również obejrzanych i zweryfikowanych sumą kontrolną), 1827 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii dopasowane do TERYT; 347 gmin z dodatnimi wskazaniami z opisów Wikipedii. Łącznie 2334 gmin z co najmniej jednym udokumentowanym motywem (94,2%); 145 bez wskazania: 55 z przypisanym wizerunkiem (14 obejrzanych bez oznaczenia, 39 lokalnych lub niezweryfikowanych znaków, 2 bez dostępnych metadanych) oraz 90 bez wizerunku. Po tej partii pozostało 506 źródłowo oznaczonych, ale nieobejrzanych obrazów: 0 z wydzielonych pakietów, 506 Commons. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
 
 To **nie jest pełny spis wszystkich godeł ani ręczna klasyfikacja
 wszystkich obrazów**. Brak wskazania nie oznacza braku symbolu.
@@ -380,3 +380,24 @@ wymianą potrzebna jest spójna regeneracja lub weryfikowalna metoda
 zastąpienia odpowiednich kafli bez zmiany granic.
 W indeksie braków udokumentowano znaki promocyjne gmin Księżpol i Purda
 na podstawie dokumentów z 2024 r.; nie potwierdzono formalnych herbów.
+
+
+### Partia 28.12, 14:00
+
+Obejrzano 165 kolejnych wcześniej tekstowo oznaczonych dokładnych obrazów:
+ostatnie 130 z istniejących pakietów WebP oraz 35 miniatur Commons.
+Łącznie 196 nowych wskazań w 119 gminach. Zakończono oględziny obrazów
+oznaczonych źródłowo w pakietach; dalsza kolejka to 506 nieobejrzanych
+obrazów Commons, a niezależnie od niej pozostają znaki problematyczne.
+
+* **Oleśnica (0214011, miejska):** [obowiązujący statut, § 7](https://edzienniki.duw.pl/WDU_D/2016/4037/akt.pdf#page=3)
+  potwierdza białego orła św. Jana Ewangelisty. Dokładny zachowany
+  obraz herbu wielkiego zawiera go w tarczy. Oznaczono orła, nie elementy
+  zewnętrzne kartusza; nie używano herbu odrębnej gminy wiejskiej.
+* **Kalisz Pomorski:** [opis urzędu](https://kaliszpom.pl/herb-i-flaga-gminy.html)
+  potwierdza orła i zająca. **Rewal:** [opis urzędu](https://rewal.pl/gmina-rewal/herb-i-logo/)
+  potwierdza gryfa przy murze kościoła w Trzęsaczu z falami; usunięto
+  błędne wskazanie osobnego orła z metadanych.
+* W brakach dopisano Chmielnik (rzeszowski) i Lubenię: ich znaki w
+  dokumentacji metropolitalnej z 2025 r. to logotypy, nie potwierdzono
+  uchwał ustanawiających herby. Nie dodano logotypów do mapy.

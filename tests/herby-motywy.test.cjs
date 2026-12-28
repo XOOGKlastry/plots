@@ -61,9 +61,9 @@ test("Filters keep the authentic geometry and separately mask unknown and other 
 });
 test("Mosaic entry point uses real lazy data and the existing PRG overlay; filters and fallback are accessible",()=>{
   const h=read("herby-mapa.js"), sw=read("sw.js"), index=read("index.html");
-  assert.match(index,/herby-model\.js\?v=8.*herby-mapa\.js\?v=13/);
-  assert.match(sw,/herby-model\.js\?v=8.*herby-mapa\.js\?v=13/);
-  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=11"\)/);
+  assert.match(index,/herby-model\.js\?v=8.*herby-mapa\.js\?v=14/);
+  assert.match(sw,/herby-model\.js\?v=8.*herby-mapa\.js\?v=14/);
+  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=12"\)/);
   assert.match(h,/MunicipalityContext\.ready\(\)/);
   assert.match(h,/data-tryb="barwy"/);assert.match(h,/data-tryb="motywy"/);
   assert.match(h,/M\.filters\(motyw\)/);assert.match(h,/M\.match\(motyw\)/);
@@ -220,4 +220,13 @@ test("Urzędowe źródła i dokładne bajty pakietów działają bez metadanych 
   assert(m.entries.get("0804032").motifs.includes("pierscienie"));
   assert(m.entries.get("2208032").motifs.includes("gryfy"));
   assert(!m.entries.get("1410062").motifs.length); // Stara Kornica, sign used without confirmed legal coat
+});
+
+test("28.12: oficjalny opis i dokładne oględziny rozróżniają orła, gryfa i zająca",()=>{
+  assert.equal(m.entries.get("0214011").status,"official");
+  assert.deepEqual(m.entries.get("0214011").motifs,["orly"]);
+  assert(m.entries.get("3203033").motifs.includes("zajace"));
+  assert(m.entries.get("3205072").motifs.includes("gryfy"));
+  assert(!m.entries.get("3205072").motifs.includes("orly"));
+  assert(m.counts.visualReviewed>=1827);
 });
