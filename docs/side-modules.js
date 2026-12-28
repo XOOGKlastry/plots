@@ -128,7 +128,7 @@
     setTimeout(()=>biogaz({pt:v.length>1&&v.every(Number.isFinite)?v.slice(0,2):null,r:v[2],wroc:s?.story?s:null}),s?80:0);
   });
   if(q.has("biogaz")){const v=q.get("biogaz").split(",").map(Number),start=()=>biogaz({pt:v.length>1&&v.every(Number.isFinite)?v.slice(0,2):null,r:v[2]});
-    if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
+    if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Planer energii gminy: przycisk [data-energia-plan="kod gminy"] albo adres ?energia=kod.kod,zużycie,słońce,wiatraki,biogaz,magazyn.
   const energia=o=>przez("planer-energii",()=>load("energia-plan.js?v=7","EnergiaPlan").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie.")),{wolno:przykladG(o?.adres),przyklad:()=>energia({adres:PR().strefy.k})});
   window.AtlasEnergia=energia;
@@ -140,13 +140,13 @@
     setTimeout(()=>energia({adres,wroc:s?.story?s:null}),s?80:d?.open===false?250:0);
   });
   if(q.has("energia")){const start=()=>energia({adres:q.get("energia")});
-    if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
+    if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Dwie mapy obok siebie z linią do przesuwania: panel warstw albo adres ?suwak=lewa,prawa.
   const styl=href=>new Promise(r=>{if(document.querySelector(`link[href="${href}"]`))return r();const l=document.createElement("link");l.rel="stylesheet";l.href=href;l.onload=l.onerror=()=>r();document.head.append(l);});
   const dwie=o=>Promise.all([load("dwie-mapy.js?v=2","DwieMapy"),styl("dwie-mapy.css?v=1")]).then(([d])=>d.open(o)).catch(()=>app.toast("Nie udało się wczytać porównania map. Spróbuj ponownie."));
   window.AtlasDwieMapy=dwie;
   if(q.has("suwak")){const [l,r]=q.get("suwak").split(","),start=()=>dwie({...(l?{l}:{}),...(r?{r}:{})});
-    if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
+    if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Pomiary i analizy (punkt, obszar, bufory, odległość, profil terenu, cienie): przycisk [data-analiza] albo adres ?analiza=typ:lon,lat;lon,lat.
   const analiza=o=>load("analiza-model.js?v=1","AnalizaModel").then(()=>Promise.all([load("analiza-dane.js?v=7","AnalizaDane"),load("strefy-model.js?v=1","StrefyModel"),load("strefy.js?v=2","Strefy")])).then(()=>load("analiza.js?v=5","Analiza")).then(a=>a.open(o)).catch(()=>app.toast("Nie udało się wczytać narzędzia. Spróbuj ponownie."));
   window.AtlasAnaliza=analiza;
@@ -157,7 +157,7 @@
     setTimeout(()=>analiza(a.includes(":")?{adres:a}:{tryb:a}),s?80:d?.open===false?250:0);
   });
   if(q.has("analiza")){const start=()=>analiza({adres:q.get("analiza")});
-    if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
+    if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   const BUSY = /\b(stats-open|distance-mode|transit-module|layers-open)\b/;
   function sync() {
     const b = document.body, folded = app.isMobile() ? /^(peek|hidden)$/.test(b.dataset.snap || "") : b.classList.contains("collapsed");

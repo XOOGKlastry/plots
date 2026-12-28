@@ -13,7 +13,7 @@ test("planer energii: godziny roku dla wszystkich województw",()=>{
 });
 test("planer energii jest podpięty, a progi zgadzają się z ustawą",()=>{
  const b=R("energia-plan.js"),s=R("side-modules.js");assert.match(b,/window\.EnergiaPlan = /);assert.equal(s.match(/energia-plan\.js\?v=(\d+)/)[1],R("sw.js").match(/energia-plan\.js\?v=(\d+)/)[1]);
- assert.match(s,/q\.has\("energia"\)/);for(const f of ["app.js","kamerdyner.js"])assert.match(R(f),/energia-on/);assert.match(R("atlas-shell.js"),/EnergiaPlan\?\.isOpen/);assert.match(R("widok.js"),/AtlasEnergia/);
+ assert.match(s,/q\.has\("energia"\)/);assert.doesNotMatch(s,/map\?\.loaded\?\.\(\)\)start\(\)/,"loaded() bywa fałszywe po zdarzeniu load, wtedy link by nie zadziałał");for(const f of ["app.js","kamerdyner.js"])assert.match(R(f),/energia-on/);assert.match(R("atlas-shell.js"),/EnergiaPlan\?\.isOpen/);assert.match(R("widok.js"),/AtlasEnergia/);
  for(const f of ["opowiesci.js","gmina-extra.js","energy.js"])assert.match(R(f),/data-energia-plan/);assert.match(R("opowiesci-kolejne.js"),/k: \{ energia: 1 \}/);
  assert.match(b,/r \* \.7 \? "ok"/);assert.match(b,/moce <= 10\.0001/);assert.match(b,/w\.brak - \.6 \* w\.wpr/);assert.doesNotMatch(b,/—|Noto|gisss|bazamocy|laser/);
 });
