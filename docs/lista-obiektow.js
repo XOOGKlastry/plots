@@ -93,7 +93,7 @@ window.ListaObiektow = (() => {
     const raw = await window.ExtraLayers.data(L.id), g = L.toGeo ? L.toGeo(raw) : raw, S = L.layers("x-" + L.id).filter(s => KOL[s.type] && s.paint && !s.noClick), klasy = L.klasyListy?.() || klasyZLegendy(L.legend()), side = window.ExtraLayers.bok?.(L.id), W = [];
     for (const f of g.features || []) { const p = f.properties || {}; if (!f.geometry || (L.lista && !L.lista(p))) continue; let c = L.wiersz ? "" : barwa(S, f), n, o = ""; if (!L.wiersz && !c) continue;
       if (L.wiersz) { const w = L.wiersz(p, f); if (!w) continue; [n, o, c] = w; } else { let k = null; try { k = L.card(p, raw, f, side, srodek(f.geometry)); } catch { continue; } if (!k || k.gotowe) continue; n = tekst(k.title); o = k.body || ""; }
-      W.push({ n: duza(n), html: o, c, k: klasy.findIndex(q => kolor(q[0]) === kolor(c)), F: [f], at: srodek(f.geometry), ile: 1 }); }
+      W.push({ n: duza(n), szuk: L.szuk?.(p), html: o, c, k: klasy.findIndex(q => kolor(q[0]) === kolor(c)), F: [f], at: srodek(f.geometry), ile: 1 }); }
     const B = bezPowtorzen(W), P = uloz(B, new Set(B.map(w => w.n)).size === 1 ? B[0]?.n : null, true).sort((a, b) => porown(a.n, b.n));
     return { klasy: klasy.map((q, i) => ({ kolor: q[0], nazwa: q[1], ile: P.reduce((s, w) => s + (w.k === i ? w.ile : 0), 0) })), P };
   }

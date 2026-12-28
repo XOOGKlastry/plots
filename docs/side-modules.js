@@ -74,7 +74,7 @@
     ["opowiesci-czas.js?v=13", "OPOWIESCI_CZAS"],
     ["opowiesci-symulacje.js?v=38", "OPOWIESCI_SYM"],
     ["opowiesci-warstwy.js?v=4", "OPOWIESCI_WARSTWY"],
-    ["lista-obiektow.js?v=4", "ListaObiektow"],
+    ["lista-obiektow.js?v=5", "ListaObiektow"],
     ["opowiesci-punkty.js?v=17", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=4", "OPOWIESCI_PODKLADY"],
     ["opowiesci-daty.js?v=52", "OPOWIESCI_DATY"],
@@ -93,7 +93,7 @@
   }
   window.AtlasLoadStories=loadStories;
   // Lista obiektów warstwy jest osobno, więc panel warstw nie ciągnie całego katalogu opowieści.
-  window.AtlasLoadModule=name=>name==="ListaObiektow"?load("lista-obiektow.js?v=4",name):Promise.reject(Error("Nieznany moduł: "+name));
+  window.AtlasLoadModule=name=>name==="ListaObiektow"?load("lista-obiektow.js?v=5",name):Promise.reject(Error("Nieznany moduł: "+name));
   const q = new URLSearchParams(location.search);
   if(q.has("opowiesc")||q.get("tryb")==="opowiesci")loadStories().catch(()=>app.toast("Nie udało się wczytać opowieści. Spróbuj ponownie."));
   // Prezentacja i pokrycie terenu jak dotąd w tle, ale niezależnie od dużej kolekcji opowieści.
