@@ -7,7 +7,7 @@ function dobor(lata,wycinek){
   let pytan=0;const window={PLOTS_ORTOFOTO_ROCZNIK:{years:()=>{pytan++;return lata()},getArchive:async(p,rok)=>({status:rok===2013?"no-coverage":"coverage"})}};
   vm.runInNewContext(read("opowiesci-podklady.js"),{window});
   const ctx=vm.createContext({window,performance,setTimeout,clearTimeout,Date,Math,Number,geojson:async()=>({}),wyciety:()=>wycinek||null,dawna:()=>true,kafelIstnieje:async()=>false});
-  vm.runInContext("let blisko=null,wyciete={};const WYCIETE='a',ZASIEG='b',WYCINKI='c',INDEX_MAP='d';"+kawalek("  const LOT_KAFEL = ","  /* Własne wycinki podkładów")+kawalek("  const wezel = ","  /* Miejsca kroku, do których")+kawalek("  const ARKUSZE = ","  // Czekamy tylko chwilę")+kawalek("  const zLimitem = ","  const opisPodkladu")+"window.t={podklady,lotyMiejsc};",ctx);
+  vm.runInContext("let blisko=null,wyciete={};const ARK_1_25=['zmtb_1885'],tylkoWycinek=v=>ARK_1_25.includes(v);const WYCIETE='a',WYCINKI='c',INDEX_MAP='d';"+kawalek("  const LOT_KAFEL = ","  /* Własne wycinki podkładów")+kawalek("  const wezel = ","  /* Miejsca kroku, do których")+kawalek("  const ARKUSZE = ","  // Czekamy tylko chwilę")+kawalek("  const zLimitem = ","  const opisPodkladu")+"window.t={podklady,lotyMiejsc};",ctx);
   return {...window.t,pytan:()=>pytan};
 }
 test("milczący Geoportal nie wstrzymuje podkładów kroku",async()=>{
@@ -65,7 +65,7 @@ test("nowe przyciski wchodzą między stare, a stare zostają na miejscu",()=>{
   ctx.f({...p,krok:"inny",lista:[...p.lista,{v:"x"}]},"orto",st);assert.equal(B.length,6,"pasek innego kroku nie jest doklejany");
 });
 test("spisy podkładów i galeria ruszają razem z danymi kroku",()=>{
-  const r=kawalek("  async function render() {","  /* Po ostatnim kroku następna");const i=r.indexOf("[WYCIETE, ZASIEG, WYCINKI, INDEX_MAP, ARKUSZE]");assert.ok(i>0&&i<r.indexOf("await wizStep("));assert.ok(r.indexOf("galeria(st.id)")<r.indexOf("await wizStep("));
+  const r=kawalek("  async function render() {","  /* Po ostatnim kroku następna");const i=r.indexOf("[WYCIETE, WYCINKI, INDEX_MAP, ARKUSZE]");assert.ok(i>0&&i<r.indexOf("await wizStep("));assert.ok(r.indexOf("galeria(st.id)")<r.indexOf("await wizStep("));
 });
 test("zerwany kafel lotu ma jedną powtórkę, a porzucony żadnej",async()=>{
   const proba=async(bledy,porzuc,o={byteLength:9000,toString:()=>"obraz"})=>{const Z=[],stop=new AbortController();let f;const c=vm.createContext({maplibregl:{addProtocol:(n,x)=>{f=x}},Error,setTimeout:x=>{if(porzuc)stop.abort();x()},fetch:async u=>{Z.push(u);if(Z.length<=bledy)throw TypeError("Failed to fetch");return {ok:true,arrayBuffer:async()=>o}}});

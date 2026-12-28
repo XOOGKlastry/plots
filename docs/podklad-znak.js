@@ -10,9 +10,9 @@
   const yearOK = y => Number.isInteger(+y) && +y >= 1500 && +y <= 2100 && /^\d{4}$/.test(String(y));
   const split = v => String(v || "").replace(/^p:/,"").match(/^([a-z0-9]+)_(\d{4})$/);
   const photo = year => ({kind:"photo",year:yearOK(year)?String(year):"",requested:yearOK(year),source:"GUGiK",flag:"pl"});
-  const catalogPromise = () => catalogs || (catalogs = Promise.all(["data/opowiesci/stare_zasieg.json","data/stare/p/index.json","data/stare/index.json"].map(url=>fetch(url).then(r=>r.ok?r.json():{}).catch(()=>({}))))
-    .then(([coverage,index,series]) => { data={coverage,index,series}; refresh(); return data; }));
-  let catalogs=null,data={coverage:{},index:{},series:{}};
+  const catalogPromise = () => catalogs || (catalogs = Promise.all(["data/stare/p/index.json","data/stare/index.json"].map(url=>fetch(url).then(r=>r.ok?r.json():{}).catch(()=>({}))))
+    .then(([index,series]) => { data={index,series}; refresh(); return data; }));
+  let catalogs=null,data={index:{},series:{}};
   const tile = (point,z) => {const n=2**z, [lng,lat]=point;return [Math.floor((lng+180)/360*n),Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n)];};
   const inside = (p,b) => !b || p[0]>=b[0]&&p[0]<=b[2]&&p[1]>=b[1]&&p[1]<=b[3];
   const context = (key,y) => {
@@ -50,15 +50,11 @@
     if (v==="topo" || v==="topo:92") return {kind:"map",year:"1990–2000",source:"GUGiK",flag:"pl"};
     if (v.startsWith("waw:")) return opts.bbox&&point&&!inside(point,opts.bbox) ? null : {kind:"map",year:v==="waw:1900"?"ok. 1900":v==="waw:1994"?"1990–1994":v.slice(4),source:"m.st. Warszawa",flag:""}; // plany i zdjęcia lotnicze z serwera miasta
     const key=v.replace(/^p:/,"");
-    const id=split(key), row=db.index?.[key], set=db.coverage?.[key], known=key==="mtb"||key==="wig"||key==="plan1805";
+    const id=split(key), row=db.index?.[key], known=key==="mtb"||key==="wig"||key==="plan1805";
     if (!id && !known) return null;
     let year="";
     if (opts.image===true) year=labels(opts.year) || (key==="plan1805"?"1805":"");
-    else if (set && point) {
-      const [x,y]=tile(point,13), o=set[y]?.find(q=>q[0]<=x&&x<=q[1]);
-      if (!o) return null; // nie ma pokrycia tej mozaiki w środku widoku
-      year=labels(o[2]);
-    } else if (key==="mtb"||key==="wig") {
+    else if (key==="mtb"||key==="wig") {
       const series=db.series?.serie?.[key], ark=point&&series?.arkusze?.find(a=>inside(point,a.bbox));
       if (series&&point&&!ark) return null;
       year=labels(ark?.rok) || (key==="mtb"?"1883–1884":"1933");
@@ -68,11 +64,13 @@
       // Kilka wydań w jednym pliku nie może udawać jednego rocznika.
       const ranges={plwig100_1935:"1928–1939",rmtb_1940:"1939–1944",rwig_1933:"1930–1940",wig_1933:"1930–1939"};
       if (Object.hasOwn(ranges,key)) year=ranges[key];
-      else if (/^(zmtb|zwig)_/.test(key)||key==="wig_1935"||key==="rey200_1850") year="";
+      else if (/^(zmtb|zwig)_/.test(key)) year=labels(opts.rok); // rok arkusza podaje opowieść razem z wycinkiem
+      else if (key==="wig_1935"||key==="rey200_1850") year="";
       else if (row||opts.bbox||opts.year) year=labels(opts.year)||labels(id?.[2])||"";
       else return null;
     }
-    const c=context(key,year);
+    const c=context(key,year), czyja={r:"rosyjskiej",a:"austriackiej",p:"pruskiej"}[opts.przedruk];
+    if (czyja) return {kind:"map",year,...c,source:"WIG wg mapy "+czyja,przedruk:czyja}; // polskie wydanie z treścią starszej mapy zaborcy
     return {kind:"map",year,...c};
   }
   const rect=(x,y,w,h,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
@@ -245,7 +243,7 @@ body.pz-open .plots-podklad-znak[data-mode="toolbar"],body.struct-open .plots-po
   }
   function describe(d){
     if(d.kind==="selector")return "Wybrany podkład: "+d.label;
-    if(d.kind!=="photo")return `Mapa historyczna, ${d.year?"wydanie "+d.year:"rok wydania nieustalony"}${d.source?", wydawca: "+d.source:""}`;
+    if(d.kind!=="photo")return `Mapa historyczna, ${d.year?"wydanie "+d.year:"rok wydania nieustalony"}${d.przedruk?`, wydawca: Polska · WIG, przedruk starszej mapy ${d.przedruk}`:d.source?", wydawca: "+d.source:""}`;
     const frames=d.years?.length?`; roczniki arkuszy GUGiK w tym miejscu: ${d.years.join(", ")}`:"";
     const what=d.requested ? `wybrany rocznik ${d.year}, ${d.status==="no-coverage"?"brak pokrycia": "data żądana w serwisie, nie dowód daty każdego piksela"}` :
       d.status==="confirmed"?`rok nalotu ${d.year}, dopasowanie obrazu`:

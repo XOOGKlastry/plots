@@ -227,7 +227,7 @@ window.OPOWIESCI_DATY = {
   "traby": {"updated":"2026-12-26T22:44:12.170Z","fingerprint":"f81a1345d62ead6867d97316ca83e7a42f1673762a5546be22940727fb07e189"},
   "tramwaje": {"updated":"2026-12-25T02:33:17+01:00","fingerprint":"bd0ad8c46ebee3adbc2bc0a5c610d936df18aab32ab59864d6261afca7e58309"},
   "tunele": {"updated":"2026-12-27T03:48:10.714Z","fingerprint":"5bd03c808a308990d8f06fdaa2ecd297021bc1556663c44f39baf64f7c0024ef"},
-  "tychy": {"updated":"2026-12-25T16:41:18.717Z","fingerprint":"f280779f009df3328531d09a1549dbf2cd60bd990a19ee27947cdb55963ccddc"},
+  "tychy": {"updated":"2026-12-28T17:49:03.801Z","fingerprint":"e2cdfdb8ee9591690173160198932894d00ee83525488a3be367ef2eb9451479"},
   "tysiaclatki": {"updated":"2026-12-27T20:52:34.531Z","fingerprint":"7fbad3d508bcaea320db1d187b0c5472702277a361a191545f05c546556cc550"},
   "ucieczki": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"8b4c07a0f5ec53f9cc6953e7793397bb68545188e9e4af0cc41ef9a818fb08de"},
   "ulice": {"updated":"2026-12-20T00:45:48+01:00","fingerprint":"25501a57882fd9fc2aa090830962b1895f87687479d9c30a5fecb88db3904f32"},

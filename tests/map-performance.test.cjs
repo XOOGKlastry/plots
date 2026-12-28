@@ -34,7 +34,7 @@ test('IndicatorStore shares one country dataset and preserves actual region name
 function loader(search=''){
  const window={PLOTS:{map:{loaded:()=>false,once(){}},isMobile:()=>false,toast(){}}}, jobs=[],scripts=[],listeners={};
  const src=read('side-modules.js');const globals=new Map([...src.matchAll(/\["((?:opowiesci|opinie)[^\"]+)"\s*,\s*"(\w+)"\]/g)].map(m=>[m[1],m[2]]));
- globals.set('opowiesci.js?v=115','Opowiesci');globals.set('dostepnosc.js?v=2','A11y');globals.set('struktura.js?v=20','Struktura');globals.set('prezentacja.js?v=29','Prezentacja');
+ globals.set('opowiesci.js?v=116','Opowiesci');globals.set('dostepnosc.js?v=2','A11y');globals.set('struktura.js?v=20','Struktura');globals.set('prezentacja.js?v=29','Prezentacja');
  const document={body:{append(el){if(el.src)scripts.push(el)},dataset:{},className:'',classList:{contains:()=>false}},createElement(){const ev={};return {setAttribute(){},addEventListener(n,f){ev[n]=f},remove(){},ev}},querySelector(){return null},addEventListener(n,f){listeners[n]=f}};
  const finish=(s,ok=true)=>{if(ok){window[globals.get(s.src)]={};s.ev.load();}else s.ev.error()};
  vm.runInNewContext(src,{window,document,URLSearchParams,location:{search},setTimeout:f=>{jobs.push(f)},addEventListener(){},MutationObserver:class{observe(){}}});
@@ -43,11 +43,11 @@ function loader(search=''){
 test('ordinary map never executes story bundle until needed; deep links, concurrent callers, failed dependency retries',async()=>{
  const l=loader();l.jobs.forEach(f=>f());assert.deepEqual(l.scripts.map(s=>s.src),['dostepnosc.js?v=2','struktura.js?v=20','prezentacja.js?v=29']);
  l.scripts.forEach(s=>l.finish(s));const a=l.window.AtlasLoadStories(),b=l.window.AtlasLoadStories();assert.equal(a,b);
- const deps=l.scripts.slice(3);assert.equal(deps.length,56);assert.equal(l.scripts.some(s=>s.src==='opowiesci.js?v=115'),false);
+ const deps=l.scripts.slice(3);assert.equal(deps.length,56);assert.equal(l.scripts.some(s=>s.src==='opowiesci.js?v=116'),false);
  /* chwilowa odmowa jednego pliku: ponowna próba bez błędu dla czytelnika; trwała odmowa: trzy próby i dopiero błąd */
  deps.forEach((s,i)=>l.finish(s,i>1));const ponow=()=>{const n=l.scripts.length;l.jobs.splice(-2).forEach(f=>f());return l.scripts.slice(n)};
  let P=ponow();assert.deepEqual(P.map(s=>s.src),[deps[0].src,deps[1].src]);l.finish(P[0],false);l.finish(P[1]);l.jobs.pop()();assert.equal(l.scripts.at(-1).src,deps[0].src);const zadan=l.jobs.length;l.finish(l.scripts.at(-1),false);assert.equal(l.jobs.length,zadan,'najwyżej dwie ponowne próby');await assert.rejects(a);const before=l.scripts.length;
- const c=l.window.AtlasLoadStories();assert.equal(l.scripts.length,before+1);l.finish(l.scripts.at(-1));await new Promise(r=>setImmediate(r));assert.equal(l.scripts.at(-1).src,'opowiesci.js?v=115');l.finish(l.scripts.at(-1));assert.equal(await c,l.window.Opowiesci);
+ const c=l.window.AtlasLoadStories();assert.equal(l.scripts.length,before+1);l.finish(l.scripts.at(-1));await new Promise(r=>setImmediate(r));assert.equal(l.scripts.at(-1).src,'opowiesci.js?v=116');l.finish(l.scripts.at(-1));assert.equal(await c,l.window.Opowiesci);
  const direct=loader('?opowiesc=tychy&krok=2');assert.equal(direct.scripts.filter(s=>s.src.startsWith('opowiesci-')).length,55);
  const sw=read('sw.js');for(const src of l.globals.keys())if(src.startsWith('opowiesci'))assert.ok(sw.includes('"'+src+'"'),src);
 });

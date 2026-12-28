@@ -69,13 +69,13 @@
       ["opowiesci-trzydziesteczwarte.js?v=2", "OPOWIESCI_TRZYDZIESTECZWARTE"],
       ["opowiesci-trzydziestepiate.js?v=1", "OPOWIESCI_TRZYDZIESTEPIATE"],
       ["opowiesci-trzydziesteszoste.js?v=1", "OPOWIESCI_TRZYDZIESTESZOSTE"], ["opowiesci-trzydziestesiodme.js?v=1", "OPOWIESCI_TRZYDZIESTESIODME"], ["opowiesci-trzydziesteosme.js?v=1", "OPOWIESCI_TRZYDZIESTEOSME"], ["opowiesci-wiejskie.js?v=1", "OPOWIESCI_WIEJSKIE"], ["opowiesci-czterdzieste.js?v=2", "OPOWIESCI_CZTERDZIESTE"], ["opowiesci-czterdziestepierwsze.js?v=5", "OPOWIESCI_CZTERDZIESTEPIERWSZE"], ["opowiesci-czterdziestedrugie.js?v=1", "OPOWIESCI_CZTERDZIESTEDRUGIE"], ["opowiesci-czterdziestetrzecie.js?v=1", "OPOWIESCI_CZTERDZIESTETRZECIE"], ["opowiesci-czterdziesteczwarte.js?v=2", "OPOWIESCI_CZTERDZIESTECZWARTE"],
-    ["opowiesci-tychy.js?v=4", "OPOWIESCI_TYCHY"],
+    ["opowiesci-tychy.js?v=5", "OPOWIESCI_TYCHY"],
     ["opowiesci-bryly.js?v=4", "OPOWIESCI_BRYLY"],
     ["opowiesci-czas.js?v=13", "OPOWIESCI_CZAS"],
     ["opowiesci-symulacje.js?v=35", "OPOWIESCI_SYM"],
     ["opowiesci-punkty.js?v=13", "OPOWIESCI_PUNKTY"],
-    ["opowiesci-podklady.js?v=3", "OPOWIESCI_PODKLADY"],
-    ["opowiesci-daty.js?v=47", "OPOWIESCI_DATY"],
+    ["opowiesci-podklady.js?v=4", "OPOWIESCI_PODKLADY"],
+    ["opowiesci-daty.js?v=48", "OPOWIESCI_DATY"],
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
     ["opowiesci-kadr.js?v=3", "OPOWIESCI_KADR"],
     ["opinie.js?v=2", "Opinie"],
@@ -86,7 +86,7 @@
   function loadStories(){
     if(window.Opowiesci)return Promise.resolve(window.Opowiesci);
     if(!storiesPending)storiesPending=Promise.all(stories.map(([src,name])=>load(src,name)))
-      .then(()=>load("opowiesci.js?v=115","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
+      .then(()=>load("opowiesci.js?v=116","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
     return storiesPending;
   }
   window.AtlasLoadStories=loadStories;
@@ -137,7 +137,7 @@
     if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Dwie mapy obok siebie z linią do przesuwania: panel warstw albo adres ?suwak=lewa,prawa.
   const styl=href=>new Promise(r=>{if(document.querySelector(`link[href="${href}"]`))return r();const l=document.createElement("link");l.rel="stylesheet";l.href=href;l.onload=l.onerror=()=>r();document.head.append(l);});
-  const dwie=o=>Promise.all([load("dwie-mapy.js?v=1","DwieMapy"),styl("dwie-mapy.css?v=1")]).then(([d])=>d.open(o)).catch(()=>app.toast("Nie udało się wczytać porównania map. Spróbuj ponownie."));
+  const dwie=o=>Promise.all([load("dwie-mapy.js?v=2","DwieMapy"),styl("dwie-mapy.css?v=1")]).then(([d])=>d.open(o)).catch(()=>app.toast("Nie udało się wczytać porównania map. Spróbuj ponownie."));
   window.AtlasDwieMapy=dwie;
   if(q.has("suwak")){const [l,r]=q.get("suwak").split(","),start=()=>dwie({...(l?{l}:{}),...(r?{r}:{})});
     if(app.map?.loaded?.())start();else app.map?.once?.("load",()=>setTimeout(start,600));}

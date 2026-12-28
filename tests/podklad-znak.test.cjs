@@ -1,6 +1,6 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const docs=path.join(__dirname,"..","docs"),read=n=>fs.readFileSync(path.join(docs,n),"utf8"),json=n=>JSON.parse(read(n));
-const db={coverage:json("data/opowiesci/stare_zasieg.json"),index:json("data/stare/p/index.json"),series:json("data/stare/index.json")};
+const db={index:json("data/stare/p/index.json"),series:json("data/stare/index.json")};
 function fixture(ortofoto){
   let box,images=[],attrs={},style,nodes=0;
   const mak=()=>({dataset:{},hidden:true,setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]},classList:{add(){},remove(){}},querySelector(){return images.at(-1)},set innerHTML(x){this.html=x;let a={setAttribute(k,v){attrs[k]=v},removeAttribute(k){delete attrs[k]}};images.push(a)}});
@@ -19,11 +19,10 @@ test("źródło i data zależą od wydania, nie kraju na mapie; USA 1945 ma 48, 
  assert.equal(a.resolve("wiel_1736",{},null,db).flag,"","Austria-Węgry nie istniały w 1736");
  assert.equal(a.resolve("plan1805",{image:true,year:1805},null,db).flag,"pr");
 });
-test("mozaika bierze rzeczywistą datę z pokrycia środka, a nie nominalną; brak pokrycia nie kłamie",()=>{
- const a=fixture().api,center=(x,y)=>[(x+.5)/8192*360-180,Math.atan(Math.sinh(Math.PI*(1-2*(y+.5)/8192)))*180/Math.PI];
- const [y,spans]=Object.entries(db.coverage.zmtb_1885)[0],[x,_,rok]=spans[0];
- assert.notEqual(rok,1885);const d=a.resolve("zmtb_1885",{},center(x,+y),db);assert.equal(d.year,String(rok));assert.equal(d.flag,"pr");
- assert.equal(a.resolve("zmtb_1885",{},[23,54],db),null);
+test("arkusz z wycinka ma rok podany przez opowieść, a nie nominalny; bez roku znak nie zgaduje",()=>{
+ const a=fixture().api,d=a.resolve("zmtb_1885",{rok:1891},[18.95,50.3],db);assert.equal(d.year,"1891");assert.equal(d.flag,"pr");
+ assert.equal(a.resolve("zwig_1935",{rok:1931},[23,54],db).flag,"pl");assert.equal(a.resolve("zmtb_1885",{},[18.95,50.3],db).year,"");
+ const p=a.resolve("zwig_1935",{rok:1931,przedruk:"r"},[23,54],db);assert.equal(p.source,"WIG wg mapy rosyjskiej");assert.equal(p.flag,"pl");assert.match(a.svgFor(p),/WIG wg mapy rosyjskiej/);
  assert.equal(a.resolve("plwig100_1935",{},null,db).year,"1928–1939");
  assert.equal(a.resolve("wig_1933",{},null,db).year,"1930–1939");
  assert.equal(a.resolve("wig_1935",{},null,db).year,"");
@@ -48,7 +47,7 @@ test("jedna instancja: podkład główny, stare mapy, porównanie, opowieść i 
  a.base("map");assert.ok(f.box().hidden);assert.equal(f.nodes(),1);
 });
 test("moduł ładowany przed mapą, obie ścieżki podkładów i wejście/wyjście opowieści podłączone",()=>{
- const html=read("index.html");assert.ok(html.indexOf("podklad-znak.js?v=13")<html.indexOf("app.js"));assert.match(read("sw.js"),/podklad-znak.js\?v=\d+/);
+ const html=read("index.html");assert.ok(html.indexOf("podklad-znak.js?v=14")<html.indexOf("app.js"));assert.match(read("sw.js"),/podklad-znak.js\?v=\d+/);
  assert.match(read("app.js"),/PLOTS_PODKLAD_ZNAK\?\.base/);assert.match(read("extra-layers.js"),/PLOTS_PODKLAD_ZNAK\?\.history/);
  const o=read("opowiesci.js");for(const v of ["story","enter","leave"])assert.ok(o.includes("PLOTS_PODKLAD_ZNAK?."+v+"("),v);
 });
@@ -102,7 +101,5 @@ test("znak archiwalny III Rzeszy tylko dla rozpoznanego wydania niemieckiego; ni
  for(const key of ["gr100_1921","mtb_1883","mtb_1914","wig100_1942","ams100_1945","zmtb_1940","gm200_1939"]){
   const d=a.resolve(key,{},null,db);assert.notEqual(d?.mark,"reich-archive",key);if(d)assert.doesNotMatch(a.svgFor(d),/reich-archive/);
  }
- const [y,spans]=Object.entries(db.coverage.zmtb_1940)[0],[x,_,rok]=spans[0];
- const pt=[(x+.5)/8192*360-180,Math.atan(Math.sinh(Math.PI*(1-2*(+y+.5)/8192)))*180/Math.PI];
- const mosaic=a.resolve("zmtb_1940",{},pt,db);assert.equal(mosaic.year,String(rok));assert.equal(mosaic.mark,"reich-archive");
+ const mosaic=a.resolve("zmtb_1940",{rok:1941},[17,52],db);assert.equal(mosaic.year,"1941");assert.equal(mosaic.mark,"reich-archive");
 });

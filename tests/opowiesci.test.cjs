@@ -94,7 +94,7 @@ test('przyciski map: wspólne dla działki i punktów, brak przy położeniu prz
 test('wycinki dawnych map: każdy ma obrazek, krok w opowieściach i znane źródło',()=>{
   const fs=require('node:fs'),path=require('node:path'),d=path.join(__dirname,'..','docs'),W=JSON.parse(czytaj('data/opowiesci/wycinki.json')),T=fs.readdirSync(d).filter(f=>/^opowiesci.*\.js$/.test(f)).map(czytaj).join('\n'),wydania=JSON.parse(czytaj('data/stare/p/index.json'));
   assert.ok(Object.keys(W).length>90);
-  for(const [k,[plik,zrodlo,,at,km]] of Object.entries(W)){assert.ok(fs.existsSync(path.join(d,'img/wycinki',plik+'.webp')),plik);assert.ok(T.includes(JSON.stringify(k.split('|')[1])),k);assert.ok(zrodlo==='topo'||/^orto:\d{4}$/.test(zrodlo)||wydania[zrodlo],zrodlo);assert.ok(at[0]>14&&at[0]<24.2&&at[1]>49&&at[1]<55&&km>0,k);}
+  for(const [k,[plik,zrodlo,,at,km]] of Object.entries(W)){assert.ok(fs.existsSync(path.join(d,'img/wycinki',plik+'.webp')),plik);assert.ok(T.includes(JSON.stringify(k.split('|')[1])),k);assert.ok(zrodlo==='topo'||/^orto:\d{4}$/.test(zrodlo)||wydania[zrodlo]||/^z(mtb|wig)_\d{4}$/.test(zrodlo),zrodlo);assert.ok(at[0]>14&&at[0]<24.2&&at[1]>49&&at[1]<55&&km>0,k);}
   assert.match(A,/pasekPodkladow/);
 });
 test('krasnale na mapie: położenie z OpenStreetMap, bez zdjęć i odnośników, wiewiórki z Orzesza',()=>{

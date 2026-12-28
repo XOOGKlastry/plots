@@ -25,11 +25,11 @@ test("daty opisu: jawne wydarzenia, zakresy, stulecia, stan współczesny; nie l
 });
 test("rzeczywisty katalog lokalnych map ma nowsze wydania dla Tychów, tylko w granicach udokumentowanego katalogu",()=>{
  vm.runInNewContext(read("podklad-znak.js"),{window:w});
- const idx=JSON.parse(read("data/stare/p/index.json")), c=JSON.parse(read("data/opowiesci/stare_zasieg.json"));
- const candidates=a.exactCatalog(idx,[18.99,50.124],c,w.PLOTS_PODKLAD_ZNAK.resolve);
+ const idx=JSON.parse(read("data/stare/p/index.json"));
+ const candidates=a.exactCatalog(idx,[18.99,50.124],w.PLOTS_PODKLAD_ZNAK.resolve);
  for(const rok of [1914,1933,1953,1965])assert.ok(candidates.some(x=>x.rok===rok),rok);
  assert.ok(candidates.every(x=>Number.isInteger(x.rok)&&x.bb.length===4));
- assert.equal(a.exactCatalog(idx,[23,54],c,w.PLOTS_PODKLAD_ZNAK.resolve).length,0);
+ assert.equal(a.exactCatalog(idx,[23,54],w.PLOTS_PODKLAD_ZNAK.resolve).length,0);
  assert.doesNotMatch(read("opowiesci.js"),/pm\[0\]/);
  const src=read("opowiesci.js"),loader=read("side-modules.js");
  assert.match(src,/kafelIstnieje\(q,m.at\)/);

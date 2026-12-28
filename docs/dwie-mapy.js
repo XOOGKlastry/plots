@@ -8,7 +8,7 @@ window.DwieMapy = (() => {
   const app = window.PLOTS, map = app.map, esc = app.esc, ic = n => window.Icons?.svg(n) || "", W = () => window.ExtraLayers.wydania, Z = () => window.PLOTS_PODKLAD_ZNAK;
   const DZIS = { mapa: ["Mapa", "ulice, nazwy i warstwy"], now: ["Zdjęcie z lotu ptaka", "najnowsze"], "topo:bdot": ["Mapa topograficzna", "dzisiejsza"], nmt: ["Rzeźba terenu", "pomiar lidarem"] };
   /* Najlepsze na początek: duża skala przed małą. Reszta wydań jest pod przyciskiem „Więcej wydań”. */
-  const NAJPIERW = ["zmtb_1885", "zwig_1935", "rwig_1933", "wig_1933", "rmtb_1940", "zmtb_1940", "mtb_1883", "kuk75_1901", "ros84_1914", "plwig100_1935", "ussr50_1944", "ams50_1956"];
+  const NAJPIERW = ["rwig_1933", "wig_1933", "rmtb_1940", "mtb_1883", "kuk75_1901", "ros84_1914", "plwig100_1935", "ussr50_1944", "ams50_1956"];
   let box, okno, on = false, V = { l: "", r: "" }, m2 = null, wrap = null, x = .5, blad = false, otwarta = "", wiecej = false, bylo = "", raf = 0;
   const pkt = () => { const c = map.getCenter(); return [c.lng, c.lat]; };
   const wBb = (b, p = pkt()) => !b || p[0] >= b[0] && p[0] <= b[2] && p[1] >= b[1] && p[1] <= b[3];
@@ -110,7 +110,9 @@ window.DwieMapy = (() => {
     if (on) { if (o.l || o.r) { Object.assign(V, o); zmiana(); } return; }
     if (!box) zbuduj();
     await Promise.all([Z()?.katalog?.(), W().gotowe]);
-    const p = app.store.get("dwie", null) || {}, znane = v => typeof v === "string" && (DZIS[v] || /^(p|orto|topo|waw|mtb|wig)(:|$)/.test(v) && opt(v)) && tu(v);
+    const wyd = v => !String(v).startsWith("p:") || !!W().indeks()?.[v.slice(2)]; // zapamiętane albo polecone wydanie mogło zniknąć ze spisu
+    for (const s of ["l", "r"]) if (o[s] && !wyd(o[s])) o = { ...o, [s]: "" };
+    const p = app.store.get("dwie", null) || {}, znane = v => typeof v === "string" && (DZIS[v] || /^(p|orto|topo|waw|mtb|wig)(:|$)/.test(v) && opt(v)) && wyd(v) && tu(v);
     V.l = o.l || (znane(p.l) ? p.l : domyslna()); V.r = o.r || (znane(p.r) && p.r !== V.l ? p.r : "now"); if (V.l === V.r) V.r = V.l === "now" ? "mapa" : "now";
     document.querySelectorAll("dialog[open]").forEach(d => d.close()); app.closeLayers?.();
     x = .5; otwarta = ""; bylo = ""; on = true; if (!dwie()) { on = false; app.toast("Ta przeglądarka nie potrafi pokazać dwóch map naraz."); return; }

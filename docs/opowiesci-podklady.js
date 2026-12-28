@@ -78,11 +78,11 @@
     if (p.from >= 1990 && p.to >= now-12 && (!q || distance(q.rok,p) > now-p.to)) return current;
     return q?.v || current;
   }
-  const exactCatalog = (idx, at, coverage, resolve) => Object.entries(idx || {}).filter(([k,row])=>{
+  const exactCatalog = (idx, at, resolve) => Object.entries(idx || {}).filter(([k,row])=>{
     const b=row?.bbox;
-    return !coverage?.[k] && b && at[0]>=b[0]&&at[0]<=b[2]&&at[1]>=b[1]&&at[1]<=b[3] && row.pliki?.length;
+    return b && at[0]>=b[0]&&at[0]<=b[2]&&at[1]>=b[1]&&at[1]<=b[3] && row.pliki?.length;
   }).flatMap(([v,row])=>{
-    const d=resolve?.(v,{},at,{index:idx,coverage,series:{}});
+    const d=resolve?.(v,{},at,{index:idx,series:{}});
     const rok=+d?.year;
     return valid(rok)?[{v,n:String(rok),rok,stara:1,z:Math.min(14,row.z?.[1]||14),bb:row.bbox}]:[];
   });
