@@ -29,7 +29,7 @@
     return requested.get(src);
   }
   load("dostepnosc.js?v=2", "A11y").catch(()=>{});
-  const presentation=()=>Promise.all([load("struktura.js?v=20","Struktura"),load("prezentacja.js?v=28","Prezentacja")]);
+  const presentation=()=>Promise.all([load("struktura.js?v=20","Struktura"),load("prezentacja.js?v=29","Prezentacja")]);
   // Opowieści to duży, rosnący katalog. Nie pobieramy go na zwykłej mapie,
   // dopóki użytkownik nie otworzy galerii, obiektu, warstwy z opowieścią albo profilu gminy.
   const stories=[
@@ -72,12 +72,12 @@
     ["opowiesci-tychy.js?v=4", "OPOWIESCI_TYCHY"],
     ["opowiesci-bryly.js?v=4", "OPOWIESCI_BRYLY"],
     ["opowiesci-czas.js?v=13", "OPOWIESCI_CZAS"],
-    ["opowiesci-symulacje.js?v=34", "OPOWIESCI_SYM"],
+    ["opowiesci-symulacje.js?v=35", "OPOWIESCI_SYM"],
     ["opowiesci-punkty.js?v=13", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=3", "OPOWIESCI_PODKLADY"],
     ["opowiesci-daty.js?v=45", "OPOWIESCI_DATY"],
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
-    ["opowiesci-kadr.js?v=2", "OPOWIESCI_KADR"],
+    ["opowiesci-kadr.js?v=3", "OPOWIESCI_KADR"],
     ["opinie.js?v=2", "Opinie"],
     ["opowiesci-okolica.js?v=1", "OpowiesciOkolica"],
     ["opowiesci-udostepnij.js?v=2", "OpowiesciUdostepnij"],
@@ -86,7 +86,7 @@
   function loadStories(){
     if(window.Opowiesci)return Promise.resolve(window.Opowiesci);
     if(!storiesPending)storiesPending=Promise.all(stories.map(([src,name])=>load(src,name)))
-      .then(()=>load("opowiesci.js?v=113","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
+      .then(()=>load("opowiesci.js?v=114","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
     return storiesPending;
   }
   window.AtlasLoadStories=loadStories;

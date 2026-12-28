@@ -47,7 +47,7 @@ function dolacz(o={}){
   const ctx=vm.createContext({LOTY_CZAS:+src.match(/LOTY_CZAS = (\d+)/)[1],performance:{now:()=>o.po||900},setTimeout:()=>1,clearTimeout(){},document:{querySelector:()=>null,activeElement:null},ui:{pk,card:{querySelector:()=>zrodlo}},rtok:1,story:st,wariant:o.wariant??null,
     map:{getLayer:()=>0,on(){},off(){}},vis(){},wyciety:()=>null,podklady:async()=>({krok:"k",at:[19,50],lista:[{v:"orto"},{v:"orto:2012"}],start:"orto:2012"}),
     dolozPodklady:p=>zapis.push("dołożone "+p.lista.length),pasekPodkladow:(p,on)=>zapis.push("pasek "+on),wizStep:async(a,b,c,doszly)=>{zapis.push("mapa "+doszly);return {src:"Źródło: nowe.",on:"orto:2012",p:{at:[19,50]}}}});
-  vm.runInContext(kawalek("  const RUCH = ","  /* Dodatkowe zdjęcia kroków")+(o.ruszona?"ruszyl({type:'movestart',originalEvent:{}});":"ruszyl({type:'movestart'});")+"this.dolaczLoty=dolaczLoty;",ctx);
+  ctx.odnow=()=>{}; vm.runInContext(kawalek("  const RUCH = ","  /* Dodatkowe zdjęcia kroków")+(o.ruszona?"ruszyl({type:'movestart',originalEvent:{}});":"ruszyl({type:'movestart'});")+"this.dolaczLoty=dolaczLoty;",ctx);
   ctx.dolaczLoty(st,krok,o.my||1,{on:o.wariant||"orto",p:{czeka:{od:0,task:Promise.resolve(o.loty||[{v:"orto:2012"}])}}});
   return chwila(5).then(()=>({zapis,src:zrodlo.innerHTML}));
 }

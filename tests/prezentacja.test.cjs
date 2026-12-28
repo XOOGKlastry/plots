@@ -6,7 +6,7 @@ const src=fs.readFileSync(path.join(__dirname,'../docs/prezentacja.js'),'utf8');
 const read=(a,b)=>{let i=src.indexOf(a),j=src.indexOf(b,i);assert.ok(i>=0&&j>i,a);return src.slice(i,j);};
 const frameInsets=new Function(read('  const frameInsets =','  function pad()')+'\nreturn frameInsets;')();
 const {contextRows,crestPoints}=new Function(read('  function contextRows(','  function localCard(')+'\nreturn {contextRows,crestPoints};')();
-const {crestHtml,CREST_FOCUS,CREST_ZOOM,CREST_FLY}=new Function(read('  const CREST_FOCUS=','  function localCard(')+'\nreturn {crestHtml,CREST_FOCUS,CREST_ZOOM,CREST_FLY};')();
+const {crestHtml,CREST_FOCUS,CREST_ZOOM,CREST_FLY}=new Function(read('  const CREST_FOCUS=','  function localCard(')+'\nreturn {crestHtml,CREST_FOCUS,CREST_ZOOM,CREST_FLY,startTiles:()=>{}};')();
 
 test('presentation controls and map fit short and tall mobile without negative map area',()=>{
  for(const h of [300,480,640,900]){
@@ -59,7 +59,7 @@ test('intro shows all crests in color, then grays neighbours, then removes all a
  const polys=[[[[19,50],[20,50],[19,51],[19,50]]]];const rows=[{id:'a',n:'A',me:1,c:[19,50],polys},{id:'b',n:'B',me:0,c:[20,50],polys}];
  const makeEl=()=>({className:'',innerHTML:'',get classList(){const el=this;return {add(c){el.className+=' '+c},contains(c){return el.className.split(/ +/).includes(c)}}}});
  class Marker{constructor({element}){this.el=element;markers.push(this)}setLngLat(){return this}addTo(){return this}getElement(){return this.el}remove(){this.removed=true}}
- const env={S,G,BLUE:'#2288aa',contextRows:()=>rows,bboxOf:()=>[18,49,21,51],bnds:x=>x,camFor:()=>({zoom:8}),document:{createElement:makeEl},window:{},crestHtml,maplibregl:{Marker},owned,addSrc(){},addLyr(){},fc:x=>x,map:{jumpTo(){},getLayer:()=>true,project:()=>({x:0,y:0})},calm:false,subAt:(at,fn)=>steps.push({at,fn}),at:(at,fn)=>steps.push({at,fn}),subDur(){},mask(){},paint:(...args)=>paints.push(args),card(){},esc:x=>x,fly(){},crestPoints:r=>r,stacked:()=>true,t:0,off:0,gBounds:()=>[],localCard:()=>({}),tween:(ms,fn)=>fn(1),lineFull(){},CREST_FOCUS,CREST_ZOOM,CREST_FLY};
+ const env={S,G,BLUE:'#2288aa',contextRows:()=>rows,bboxOf:()=>[18,49,21,51],bnds:x=>x,camFor:()=>({zoom:8}),document:{createElement:makeEl},window:{},crestHtml,maplibregl:{Marker},owned,addSrc(){},addLyr(){},fc:x=>x,map:{jumpTo(){},getLayer:()=>true,project:()=>({x:0,y:0})},calm:false,subAt:(at,fn)=>steps.push({at,fn}),at:(at,fn)=>steps.push({at,fn}),subDur(){},mask(){},paint:(...args)=>paints.push(args),card(){},esc:x=>x,fly(){},crestPoints:r=>r,stacked:()=>true,t:0,off:0,gBounds:()=>[],localCard:()=>({}),tween:(ms,fn)=>fn(1),lineFull(){},CREST_FOCUS,CREST_ZOOM,CREST_FLY,startTiles:()=>{}};
  new Function(...Object.keys(env),read('  S.gmina =','  /* Zmiany 2015'))(...Object.values(env));
  await S.gmina.play();
  const run=when=>{const step=steps.find(s=>s.at===when);assert.ok(step,'Missing step '+when);step.fn()};
@@ -74,4 +74,49 @@ test('presentation has no archival slide and does not request archival coverage'
  assert.doesNotMatch(src,/S\.archiwum|archivalCandidates|stare_zasieg\.json|pz-archive-paper/);
  assert.match(src,/\.pz-crest\{[^}]*filter:none;opacity:1/);
  assert.match(src,/\.pz-crest\.muted\{filter:grayscale\(1\)/);
+});
+
+test('energy chapter only available with actual line or substation, no generic hazard slide', async()=>{
+ const S={};
+ const execute=new Function('S','tileFeatures','tilePts','linesOf','inside','km','G',read('  S.energia =','  S.oze ='));
+ execute(S,()=>[],()=>[],g=>[g.coordinates],()=>true,()=>1,{big:false});
+ assert.equal(await S.energia.prep(),false);
+ const T={};execute(T,()=>[{geometry:{coordinates:[[1,2],[3,4]]},properties:{kv:110}}],()=>[],g=>[g.coordinates],()=>true,()=>1,{big:false});
+ assert.equal((await T.energia.prep()).lenKm,1);
+ const O={};execute(O,()=>[],()=>[{c:[1,2]}],g=>[g.coordinates],()=>true,()=>1,{big:false});
+ assert.equal((await O.energia.prep()).gpz,1);
+ assert.doesNotMatch(read('  const ORDER =','  /* ---------- otwieranie:'),/zagrozenia/);
+ assert.doesNotMatch(src,/addSrc\("pz-z-/);
+});
+
+test('skip unavailable scene before its title, independently of slow tiles, while keeping pause',async()=>{
+ const S={gmina:{key:'gmina',d:true},final:{key:'final',d:true}}, bad={key:'bad'}, good={key:'good',d:{value:1},play:async()=>{}};
+ let calls=[],ui={top:{setAttribute(){},removeAttribute(){}},q:()=>({innerHTML:''})};
+ const runner=new Function('S','bad','good','ui','calls',`
+ let scenes=[S.gmina,bad,good,S.final],cur=0,t=0,dur=1,token=0,pending=null,loading=false,off=0,steps=[],subs=[],ended=false,paused=true,calm=false,endTimer=0;
+ const G={n:'Gmina'},INTRO=800, TILE_NEEDS={},tilesP=new Promise(()=>{}), tileSnapshot=null,startTiles=()=>{throw Error('wrong dependency')},cancelTiles=()=>calls.push('cancel');
+ const prepOf=async s=>{s.d=false};
+ const map={stop(){}},clear=()=>{},bars=()=>{},barFill=()=>{},strzalki=()=>{},lineFull=()=>{},mask=()=>{},paint=()=>{},setDur=()=>{},card=({kicker})=>calls.push(kicker),ctlHtml=()=>'',plate=()=>{throw Error('paused intro')},hideIntro=()=>{},seek=()=>calls.push('seek');
+ ${read('  async function go(','  function restart()')}
+ return async()=>{await go(1);return {keys:scenes.map(s=>s.key),cur,loading,paused}};
+ `);
+ good.label='good';
+ const result=await runner(S,bad,good,ui,calls)();
+ assert.deepEqual(result,{keys:['gmina','good','final'],cur:1,loading:false,paused:true});
+ assert.equal(calls.includes('bad'),false);assert.ok(calls.includes('good'));assert.ok(calls.includes('seek'));
+});
+
+test('distinction skips ordinary and missing values but preserves a single truly extreme indicator',async()=>{
+ const rows=Array.from({length:1600},(_,i)=>({k:String(i),n:'Gmina '+i}));
+ const d={key:'test',label:'Wskaźnik zaludnienia',unit:'%',category:'Ludność'};
+ const render=key=>{
+   const S={},window={StatsMap:{ready:async()=>{},gminy:()=>rows,defs:()=>[d]},
+     GminyModel:{breather:()=>()=>null,peers:()=>rows.map((g,i)=>({value:key==='missing'?null:i+1}))}};
+   const G={k:key==='missing'?'800':key,nb:[],all:rows};
+   new Function('S','window','G','sid',read('  const WY_ABS =','  /* Tylko zatwierdzone zdjęcia'))(S,window,G,1);
+   return S.wyroznia.prep();
+ };
+ assert.equal(await render('800'),false);
+ assert.equal(await render('missing'),false);
+ const out=await render('1599');assert.equal(out.pick.length,1);assert.equal(out.pick[0].rank,1);assert.equal(out.pick[0].v,1600);
 });

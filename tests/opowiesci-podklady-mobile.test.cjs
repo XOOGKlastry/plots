@@ -28,7 +28,7 @@ test("desktop zachowuje pasek, zmiana szerokości odtwarza wybór; Z bliska pozo
 });
 test("CSS: desktop zachowany, mobilna lista otwiera się w górze ekranu i nie zabiera zapasu kamery",()=>{
  assert.match(src,/@media\(max-width:767px\)\{\s*\.op-pk\[data-compact="1"\]:not\(\[data-open="1"\]\)\{display:none!important\}/);
- assert.match(src,/ui\.pk\.dataset\.compact !== "1" \? 66 : 26/);
+ assert.match(src,/ui\.pk\.dataset\.compact !== "1" \? 54 : 0/);
  assert.match(src,/pk\.id="op-podklady"/);assert.match(src,/document\.removeEventListener\("pointerdown",klikPozaPodkladami,true\)/);
  assert.match(src,/e\.key==="Escape"&&zwinPodklady\(true\)/);
  const z=read("podklad-znak.js");assert.match(z,/data-mode="toolbar"/);assert.match(z,/body\.op-open \.plots-podklad-znak\[data-picker="1"\]:not\(\[hidden\]\)/);
