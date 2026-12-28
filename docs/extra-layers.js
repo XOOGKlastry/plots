@@ -813,7 +813,7 @@
       legend: () => `<select class="bud-metric" onchange="NazwySuf(this.value)"><option value="">wszystkie końcówki</option>${NSUF.map(r => `<option value="${r[0]}">${r[2]}</option>`).join("")}</select>` + legendRow(NSUF.map(r => [r[1], r[2]])) + note("Jednowyrazowe nazwy wsi. Na zachodzie i północy więcej -owo i -in, na południu -ice i -ów, na wschodzie -ki i -y. Źródło: GUGiK PRNG, obliczenia własne."),
       card: p => ({ title: p.n, src: "GUGiK PRNG", body: `<p class="gs-st"><i style="background:${(NSUF.find(r => r[0] === p.s) || [])[1]}"></i>Końcówka ${(NSUF.find(r => r[0] === p.s) || [])[2]}</p>` }) },
     { id: "dawne-nazwy", box: "curioLayers", label: "Dawne nazwy miejscowości", desc: "Niemieckie, z pierwszych miesięcy po wojnie i dzisiejsze nazwy na ziemiach zachodnich i północnych", kw: "dawne nazwy miejscowości niemieckie nazwy breslau stettin rastenburg rastembork 1945 ziemie odzyskane zachodnie poniemieckie przemianowanie historia ciekawostki",
-      icon: ["clock-counter-clockwise", "#306078"], url: "data/opowiesci/nazwy.json", attr: "© autorzy OpenStreetMap", onToggle: on => window.NazwyMapa?.przelacz(on),
+      icon: ["clock-counter-clockwise", "#306078"], wiersz: p => [p.n, "Dawniej " + p.d, "#3d5a73"], url: "data/opowiesci/nazwy.json", attr: "© autorzy OpenStreetMap", onToggle: on => window.NazwyMapa?.przelacz(on),
       toGeo: d => ({ type: "FeatureCollection", features: d.p.map(([x, y, n, de, r, , w, k], i) => ({ type: "Feature", properties: { n, d: de, r, i, ...(w ? { w } : {}), ...(k ? { k } : {}) }, geometry: { type: "Point", coordinates: [x, y] } })) }),
       layers: s => { const t = { "text-field": ["get", "d"], "text-font": ["Barlow Semi Condensed Medium"], "text-size": ["interpolate", ["linear"], ["zoom"], 5, ["match", ["get", "r"], 0, 15, 13], 11, ["match", ["get", "r"], 0, 21, 1, 18, 15]], "symbol-sort-key": ["get", "i"], "text-variable-anchor": ["top", "bottom", "left", "right"], "text-radial-offset": .5, "text-padding": 3 }, p = { "text-color": "#3d5a73", "text-halo-color": "#fffdf7", "text-halo-width": 1.4 };
         return [{ id: "x-dawne-nazwy", type: "circle", source: s, paint: { "circle-color": "#3d5a73", "circle-radius": 2, "circle-stroke-color": "#fff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 7, 0, 9, 1] } },
@@ -1225,7 +1225,7 @@
   const vtSource = L => { if (!pmOn && window.pmtiles) { try { maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile); } catch (e) {} pmOn = true; }
     return { type: L.rtiles ? "raster" : "vector", ...(L.rtiles ? { tileSize: 512 } : {}), url: "pmtiles://" + new URL(L.vtiles || L.rtiles, location.href).href, attribution: L.attr || "" }; };
   /* Warstwa z obiektami ma listę: przycisk pod legendą, a wiersz legendy otwiera listę od razu z jednym rodzajem (lista-obiektow.js, wczytywana dopiero wtedy). */
-  const maListe = L => !!L && !L.tiles && !L.vtiles && !L.rtiles && !L.bezListy && !!(L.wiersz || L.card);
+  const maListe = L => !!L && !L.bezListy && !!(L.naListe || (!L.tiles && !L.rtiles && (L.wiersz || L.card)));
   function doListy(L, leg) {
     if (!maListe(L)) return; const S = [...leg.querySelectorAll(".terr-legend span")].filter(s => s.querySelector(":scope>i"));
     if (S.length > 1) for (const s of S) { const st = s.querySelector("i").getAttribute("style"), c = (/border:\d+px solid (#[0-9a-f]{3,8})/i.exec(st) || /(#[0-9a-f]{3,8})/i.exec(st) || [])[1]; if (!c) continue; s.dataset.loKolor = c; s.tabIndex = 0; s.setAttribute("role", "button"); s.title = "Pokaż na liście"; }

@@ -68,16 +68,16 @@
       ["opowiesci-trzydziestetrzecie.js?v=1", "OPOWIESCI_TRZYDZIESTETRZECIE"],
       ["opowiesci-trzydziesteczwarte.js?v=2", "OPOWIESCI_TRZYDZIESTECZWARTE"],
       ["opowiesci-trzydziestepiate.js?v=1", "OPOWIESCI_TRZYDZIESTEPIATE"],
-      ["opowiesci-trzydziesteszoste.js?v=1", "OPOWIESCI_TRZYDZIESTESZOSTE"], ["opowiesci-trzydziestesiodme.js?v=1", "OPOWIESCI_TRZYDZIESTESIODME"], ["opowiesci-trzydziesteosme.js?v=1", "OPOWIESCI_TRZYDZIESTEOSME"], ["opowiesci-wiejskie.js?v=1", "OPOWIESCI_WIEJSKIE"], ["opowiesci-czterdzieste.js?v=2", "OPOWIESCI_CZTERDZIESTE"], ["opowiesci-czterdziestepierwsze.js?v=5", "OPOWIESCI_CZTERDZIESTEPIERWSZE"], ["opowiesci-czterdziestedrugie.js?v=1", "OPOWIESCI_CZTERDZIESTEDRUGIE"], ["opowiesci-czterdziestetrzecie.js?v=1", "OPOWIESCI_CZTERDZIESTETRZECIE"], ["opowiesci-czterdziesteczwarte.js?v=3", "OPOWIESCI_CZTERDZIESTECZWARTE"],
+      ["opowiesci-trzydziesteszoste.js?v=1", "OPOWIESCI_TRZYDZIESTESZOSTE"], ["opowiesci-trzydziestesiodme.js?v=1", "OPOWIESCI_TRZYDZIESTESIODME"], ["opowiesci-trzydziesteosme.js?v=4", "OPOWIESCI_TRZYDZIESTEOSME"], ["opowiesci-wiejskie.js?v=1", "OPOWIESCI_WIEJSKIE"], ["opowiesci-czterdzieste.js?v=2", "OPOWIESCI_CZTERDZIESTE"], ["opowiesci-czterdziestepierwsze.js?v=5", "OPOWIESCI_CZTERDZIESTEPIERWSZE"], ["opowiesci-czterdziestedrugie.js?v=1", "OPOWIESCI_CZTERDZIESTEDRUGIE"], ["opowiesci-czterdziestetrzecie.js?v=1", "OPOWIESCI_CZTERDZIESTETRZECIE"], ["opowiesci-czterdziesteczwarte.js?v=3", "OPOWIESCI_CZTERDZIESTECZWARTE"], ["opowiesci-czterdziestepiate.js?v=1", "OPOWIESCI_CZTERDZIESTEPIATE"],
     ["opowiesci-tychy.js?v=5", "OPOWIESCI_TYCHY"],
     ["opowiesci-bryly.js?v=4", "OPOWIESCI_BRYLY"],
     ["opowiesci-czas.js?v=13", "OPOWIESCI_CZAS"],
-    ["opowiesci-symulacje.js?v=35", "OPOWIESCI_SYM"],
-    ["opowiesci-warstwy.js?v=1", "OPOWIESCI_WARSTWY"],
-    ["lista-obiektow.js?v=1", "ListaObiektow"],
-    ["opowiesci-punkty.js?v=14", "OPOWIESCI_PUNKTY"],
+    ["opowiesci-symulacje.js?v=38", "OPOWIESCI_SYM"],
+    ["opowiesci-warstwy.js?v=4", "OPOWIESCI_WARSTWY"],
+    ["lista-obiektow.js?v=4", "ListaObiektow"],
+    ["opowiesci-punkty.js?v=17", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=4", "OPOWIESCI_PODKLADY"],
-    ["opowiesci-daty.js?v=48", "OPOWIESCI_DATY"],
+    ["opowiesci-daty.js?v=51", "OPOWIESCI_DATY"],
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
     ["opowiesci-kadr.js?v=3", "OPOWIESCI_KADR"],
     ["opinie.js?v=2", "Opinie"],
@@ -88,12 +88,12 @@
   function loadStories(){
     if(window.Opowiesci)return Promise.resolve(window.Opowiesci);
     if(!storiesPending)storiesPending=Promise.all(stories.map(([src,name])=>load(src,name)))
-      .then(()=>load("opowiesci.js?v=117","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
+      .then(()=>load("opowiesci.js?v=120","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
     return storiesPending;
   }
   window.AtlasLoadStories=loadStories;
   // Lista obiektów warstwy jest osobno, więc panel warstw nie ciągnie całego katalogu opowieści.
-  window.AtlasLoadModule=name=>name==="ListaObiektow"?load("lista-obiektow.js?v=1",name):Promise.reject(Error("Nieznany moduł: "+name));
+  window.AtlasLoadModule=name=>name==="ListaObiektow"?load("lista-obiektow.js?v=4",name):Promise.reject(Error("Nieznany moduł: "+name));
   const q = new URLSearchParams(location.search);
   if(q.has("opowiesc")||q.get("tryb")==="opowiesci")loadStories().catch(()=>app.toast("Nie udało się wczytać opowieści. Spróbuj ponownie."));
   // Prezentacja i pokrycie terenu jak dotąd w tle, ale niezależnie od dużej kolekcji opowieści.

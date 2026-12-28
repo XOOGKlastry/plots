@@ -4,7 +4,7 @@
 window.OPOWIESCI_WARSTWY = (() => {
   "use strict";
   const T = {
-    ratownicy: "x-ratownicy", redyk: "x-bacowki", kapliczki: "x-kapliczki-gdzie", pgr: "x-pgr", rowy: "x-rowy", ameryka: "x-rowy", waly: "x-waly", skocznie: "x-skocznie", numerdomu: "x-numery-domow", widoki: "x-wieze-widokowe", tunele: "x-tunele", dalekie: "x-dalekie-szlaki", okragle: "x-okragle",
+    ratownicy: "x-ratownicy", redyk: "x-bacowki", kapliczki: "x-kapliczki-gdzie", pgr: "x-pgr", podwodnica: ["x-zalana", { "Rzeka": null, "Baba": null, "Las pełen": null, "Gwarkowie": null, "Lej": "x-kopalnie" }], rowy: "x-rowy", ameryka: "x-rowy", waly: "x-waly", skocznie: "x-skocznie", numerdomu: "x-numery-domow", widoki: "x-wieze-widokowe", tunele: "x-tunele", dalekie: "x-dalekie-szlaki", okragle: "x-okragle",
     akcjawisla: "x-zanikle", zanikle: "x-zanikle", bialeswieta: "x-swieta", stacje: "x-stacje-obok", kody: "x-kody", miernicy: "x-geodezja", bug: "x-starorzecza", przejazdy: "x-przejazdy", przeprawa: "x-brody", figurki: "x-figurki", slschron: "x-schroniska", lodowiec: "x-ladolod",
     sceny: "x-sceny", imprezy: "x-imprezy", hotele: "x-hotele", hokej: "x-hokej", palace: "x-zamki", zamki: "x-zamki", slpalace: "x-zamki", lokacje: "x-rodowod", hanza: "x-rodowod", zfabryki: "x-rodowod", stolice: "x-woj49", uzdrowiska: "x-uzdrowiska", parki: "x-parki", wczasy: "x-wczasy",
     srodek: "x-srodki", widma: "x-widma", wino: "x-winnice", zalane: "x-zbiorniki", zapory: "x-zbiorniki", mola: "x-mola", ekrany: "x-ekrany", ogrodki: "x-ogrody-dzialkowe", pokutne: "x-krzyze-kamienne", drzy: "x-wstrzasy", piwo: "x-browary", metro: "x-metro-rzek", litery: "x-litery", slonce: "x-slonce",

@@ -5,7 +5,7 @@
    W karcie: kadry (makieta wykonana według zdjęć, etap po etapie), quiz. Obrazy mają grać same: klikania w części i układanek nie dodajemy. Rysuje własne warstwy op-s-*, sprząta je stop(). Wszystko gra w pętli, kliknięcie zatrzymuje. Bez animacji pokazuje od razu stan końcowy. */
 window.OPOWIESCI_SYM = function (ctx) {
   "use strict"; const { map, ic, esc, json, bezRuchu, po, dawneKafle } = ctx, dolem = () => matchMedia("(max-width:767px) and (min-height:501px)").matches; // karta na dole ekranu tylko na telefonie trzymanym pionowo
-  const WAR = ["op-s-f", "op-s-l", "op-s-p", "op-s-t", "op-s-i", "op-s-fire", "op-s-smoke", "op-s-flash"], FC = f => ({ type: "FeatureCollection", features: f });
+  const WAR = ["op-s-w", "op-s-f", "op-s-l", "op-s-p", "op-s-t", "op-s-i", "op-s-fire", "op-s-smoke", "op-s-flash"], FC = f => ({ type: "FeatureCollection", features: f });
   const P = (c, p) => ({ type: "Feature", properties: p, geometry: { type: "Point", coordinates: c } }), L = (c, p) => ({ type: "Feature", properties: p, geometry: { type: "LineString", coordinates: c } });
   let raf = 0, zegar = 0, sledzi = false, nr = 0, klik = null, dod = [], znaczniki = []; const pamiec = new Map(), straznik = window.OPOWIESCI_CZAS?.(map);
   const css = `.op-sym,.op-lo{margin:4px 0 12px;user-select:none;-webkit-user-select:none}.op-sc.op-zf>:is(.op-sym,.op-lo){grid-column:1/-1}.op-sy{display:flex;align-items:flex-start;gap:8px;width:100%;margin:0;padding:2px 0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}.op-sy output{flex:1;font:600 15px/1.35 var(--ui,system-ui,sans-serif);color:#1c1c1e;min-height:2.7em;cursor:pointer;transition:opacity .3s}.op-sy output b{color:var(--op-c);font-weight:750}.op-sy:focus-visible{outline:2px solid var(--op-c);outline-offset:3px;border-radius:6px}
@@ -29,6 +29,7 @@ window.OPOWIESCI_SYM = function (ctx) {
   function warstwy() {
     if (map.getSource("op-s")) return; map.addSource("op-s", { type: "geojson", data: FC([]), tolerance: .1 });
     const g = (t, ...f) => ["all", ["==", ["geometry-type"], t], ...f];
+    map.addLayer({ id: "op-s-w", type: "fill", source: "op-s", filter: g("Polygon"), paint: { "fill-color": ["get", "c"], "fill-opacity": ["coalesce", ["get", "o"], .5] } }); // woda i inne plamy w klatkach
     map.addLayer({ id: "op-s-f", type: "circle", source: "op-s", filter: g("Point", ["has", "pl"]), paint: { "circle-color": "#ff922b", "circle-opacity": ["get", "pl"], "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 5, 16, 20], "circle-blur": 1 } });
     map.addLayer({ id: "op-s-l", type: "line", source: "op-s", filter: g("LineString"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": ["get", "w"], "line-opacity": ["get", "o"], "line-blur": ["coalesce", ["get", "b"], 0] } });
     map.addLayer({ id: "op-s-p", type: "circle", source: "op-s", filter: g("Point", ["has", "r"]), paint: { "circle-color": ["get", "c"], "circle-opacity": ["get", "o"], "circle-stroke-opacity": ["get", "o"], "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["*", .8, ["get", "r"]], 13, ["get", "r"], 16, ["*", 2, ["get", "r"]]], "circle-stroke-color": "#fff", "circle-stroke-width": ["get", "s"] } });

@@ -89,7 +89,7 @@ body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@ke
     const { story, idx } = stan(), q = story && window.OPOWIESCI_WARSTWY?.dla(story.id, story.steps[idx]?.title); if (!q || !document.getElementById(q.id)) return null;
     const L = q.id.startsWith("x-") ? window.ExtraLayers?.LAYERS.find(x => "x-" + x.id === q.id) : null; if (q.id.startsWith("x-") && !L) return null;
     const napis = L?.tematy?.find(t => t[0] === q.w)?.[1] || L?.label || document.getElementById(q.id).closest(".layer-entry")?.querySelector(".sw div")?.firstChild?.textContent.trim() || "";
-    return { ...q, L, napis, lista: !!L && !!window.ExtraLayers.maListe?.(L.id) };
+    const ma = !!L && !!window.ExtraLayers.maListe?.(L.id); return { ...q, L, napis, lista: ma, kafle: ma && !!(L.tiles || L.vtiles) }; // lista z kafli bierze to, co widać, więc otwiera się na mapie z włączoną warstwą
   }
   const klucz = () => { const { story, idx } = stan(), s = story?.steps[idx]; return (story?.kind === "top" || story?.kind === "groups") && s?.key || null; };
   function akcje(feats, d) {
@@ -122,6 +122,7 @@ body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@ke
   async function otworzListe(klasa = null) {
     const LO = window.ListaObiektow, { story, idx } = stan(); if (!LO || !story) return; const w = warstwaKroku(), z = klasa != null && !(licz.bezNazw && w?.lista) ? "krok" : zrodloListy(w), st = story.steps[idx], d = dane; if (!z) return;
     const kolor = story.color, opow = { nad: story.title, kolor, lec: ctx.lec, dzialania: q => dzialania(q) }; ctx.stop?.();
+    if (z === "warstwa" && w.kafle) { const barwaK = klasa != null ? d.leg?.[klasa]?.[0] : null; naWidok(); const ten = pas; await new Promise(r => { const t = setTimeout(r, 2500); map.once("idle", () => { clearTimeout(t); r(); }); }); if (pas === ten && ten) LO.warstwa(w.L.id, { kolorKlasy: barwaK }); return; }
     if (z === "warstwa") { if (w.w) window.ExtraLayers.temat(w.L.id, w.w); return LO.warstwa(w.L.id, { opow, kolorKlasy: klasa != null ? d.leg[klasa][0] : null }); }
     try { await LO.przygotuj(); } catch { /* bez gmin lista też działa */ } if (stan().story !== story || stan().idx !== idx) return;
     if (z === "ranking") return LO.pokaz({ ...opow, tytul: st.title, opow: true, klasy: d.klasy || [], P: d.ranking, klasa });

@@ -20,7 +20,7 @@
     ["Turystyka", "person-simple-hike", "", ["x-szlaki-piesze", "x-trasy-rowerowe", "x-narty", "x-wyciagi", "x-schroniska", "x-goraca-woda", "x-szlaki-konne", "x-wspinaczka", "x-kempingi", "x-dalekie-szlaki", "x-mola", "x-dinozaury", "x-teznie", "x-uzdrowiska", "x-wczasy"]],
     ["Sport, imprezy i noclegi", "soccer-ball", "", ["x-skocznie", "x-pilka", "x-zuzel", "x-hokej", "x-imprezy", "x-hotele", "x-bary"]],
     ["Kultura i nauka", "mask-happy", "", ["x-sceny", "x-kina", "x-muzea", "x-murale", "x-zegary-sloneczne", "x-biblioteczki"]],
-    ["Fabryki, kopalnie, rolnictwo", "factory", "", ["x-zaklady", "x-kominy", "x-fabryki", "x-kopalnie", "x-szyby", "x-koncesje", "x-odwierty", "x-rolnictwo", "x-sady", "x-winnice", "x-bacowki", "x-browary", "x-cukrownie", "x-cegielnie", "x-papiernie", "x-pgr"]],
+    ["Fabryki, kopalnie, rolnictwo", "factory", "", ["x-zaklady", "x-kominy", "x-fabryki", "x-kopalnie", "x-zalana", "x-szyby", "x-koncesje", "x-odwierty", "x-rolnictwo", "x-sady", "x-winnice", "x-bacowki", "x-browary", "x-cukrownie", "x-cegielnie", "x-papiernie", "x-pgr"]],
     ["Miasta i wsie", "buildings", "", ["x-rodowod", "x-urodzeni", "x-patronki", "x-przepasc", "x-kody", "x-rynki", "x-gieldy", "x-numery-domow", "x-domki-pradu", "x-ogrody-dzialkowe"]],
     ["Historia", "castle-turret", "hist-section", ["x-jezyki", "x-dawne-miasta", "x-bitwy", "x-stare-mapy", "x-zabory", "x-woj49", "x-projekty98", "x-zabytki", "x-zamki", "x-szlaki", "x-kapliczki", "x-kapliczki-gdzie", "x-latarnie", "x-mlyny", "x-wieze", "x-archeo", "x-grodziska", "x-pomniki", "x-cokoly", "x-krzyze-kamienne", "x-pregierze", "x-slupy", "x-geodezja", "x-okragle"], "nid_rejestr_100km2"],
     ["Przygoda", "warning", "adv-section", ["x-urbex", "x-bunkry", "x-zanikle", "x-odludzia"]]

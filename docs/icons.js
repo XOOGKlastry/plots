@@ -8,6 +8,7 @@
   bufor:L('<circle cx="128" cy="128" r="26" fill="currentColor"/><circle cx="128" cy="128" r="62"/><circle cx="128" cy="128" r="98" stroke-dasharray="34 27"/>'),
   cien:`<path d="M128 104h28l72 96H128z" opacity=".3"/>`+L('<path d="M20 200h216M48 200V48a8 8 0 0 1 8-8h64a8 8 0 0 1 8 8v152M76 80h24M76 120h24M76 160h24"/>'),
   meteor:L('<circle cx="90" cy="166" r="50"/><path d="M132 100l76-76M164 134l60-60M88 86l44-44"/>'),tunel:L('<path d="M28 212v-84a100 100 0 0 1 200 0v84M76 212v-80a52 52 0 0 1 104 0v80M112 212l6-56M144 212l-6-56"/>'),rondo:L('<circle cx="128" cy="128" r="28"/><circle cx="128" cy="128" r="72"/><path d="M128 56V20M128 236v-36M56 128H20M236 128h-36"/>'),
+  'przewin-l':L('<path d="M200 208l-80-80 80-80M120 208l-80-80 80-80"/>'),'przewin-p':L('<path d="M56 48l80 80-80 80M136 48l80 80-80 80"/>'),
   'pelny-ekran':L('<path d="M48 96V48h48M160 48h48v48M208 160v48h-48M96 208H48v-48"/>'),udostepnij:L('<circle cx="188" cy="58" r="28"/><circle cx="188" cy="198" r="28"/><circle cx="66" cy="128" r="28"/><path d="M91 114l72-42M91 142l72 42"/>'),'kciuk-gora':KCIUK,'kciuk-dol':`<g transform="translate(0 242) scale(1 -1)">${KCIUK}</g>`};
  window.Icons={DUO,svg(name,extra=''){if(!/^[a-z-]+$/.test(name))return '';if(WLASNE[name])return `<svg class="ic ph-icon ${extra}" viewBox="0 0 256 256" aria-hidden="true">${WLASNE[name]}</svg>`;const d=DUO.has(name);return `<svg class="ic ph-icon${d?' ph-duo':''} ${extra}" viewBox="0 0 256 256" aria-hidden="true"><use href="icons/phosphor${d?'-duo':''}.svg#${name}"/></svg>`;},
   has(name){return DUO.has(name);}};

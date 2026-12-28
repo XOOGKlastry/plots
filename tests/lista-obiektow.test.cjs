@@ -5,7 +5,7 @@ const w = {}; vm.runInNewContext(C("warstwy-opowiesci.js"), { window: w }); cons
 const L = w.WARSTWY_OPOWIESCI.warstwy({ legendRow: r => r.map(q => q[1]).join(" "), note: t => t, map: { getLayer: () => true }, XW, wybor: () => "", z: (...a) => a, esc: String, st: (c, t) => t, nf: String });
 const dane = id => JSON.parse(C(`data/opowiesci/warstwy/${id}.json`)).features;
 test("warstwy z opowieści: legenda ze źródłem, panel, asystent, opowieść, ikona i pamięć podręczna", () => {
-  assert.equal(L.length, 17); const h = C("index.html"), s = C("sw.js"), r = C("layer-regroup.js"), k = C("kamerdyner-model.js"), o = C("opowiesci-miejsca.js"), ik = C("icons/phosphor-duo.svg"); assert.ok(h.indexOf("warstwy-opowiesci.js") > 0 && h.indexOf("warstwy-opowiesci.js") < h.indexOf('src="extra-layers.js')); assert.match(s, /"warstwy-opowiesci\.js\?v=\d+"/);
+  assert.equal(L.length, 18); const h = C("index.html"), s = C("sw.js"), r = C("layer-regroup.js"), k = C("kamerdyner-model.js"), o = C("opowiesci-miejsca.js"), ik = C("icons/phosphor-duo.svg"); assert.ok(h.indexOf("warstwy-opowiesci.js") > 0 && h.indexOf("warstwy-opowiesci.js") < h.indexOf('src="extra-layers.js')); assert.match(s, /"warstwy-opowiesci\.js\?v=\d+"/);
   for (const l of L) { const t = l.legend() + l.desc + l.label; assert.match(l.legend(), /Źródł[oa]:/, l.id); assert.ok(!/—|laser|undefined/i.test(t), l.id); assert.ok(ik.includes(`id="${l.icon[0]}"`), l.icon[0]); assert.ok(k.includes(`"x-${l.id}"`) && o.includes(`"x-${l.id}": [`), l.id); if (l.id !== "nazwy-od") assert.ok(r.includes(`"x-${l.id}"`), l.id); for (const q of l.layers("s")) assert.ok(q.id.startsWith("x-" + l.id), q.id); }
 });
 test("karty nowych warstw nie mają dziur, a obiekty leżą w Polsce albo tuż za granicą", () => {
