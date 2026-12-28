@@ -5,9 +5,10 @@ Uruchamianie: python scripts/strony_gmin.py  (po zmianie gminy.json, gmina-fakty
 import json, html, os, re, sys, glob
 from urllib.parse import urlsplit
 from collections import defaultdict
+from seo_catalog import DEFAULT_BASE, rebuild
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
-URL = "https://xoogklastry.github.io/plots/"
+URL = DEFAULT_BASE
 D = lambda p: json.load(open(os.path.join(ROOT, "data", p), encoding="utf-8"))
 e = lambda s: html.escape(str(s or ""), quote=True)
 
@@ -187,9 +188,8 @@ open(os.path.join(ROOT, "g", "index.html"), "w", encoding="utf-8", newline="\n")
 <title>Gminy w Polsce: dane, mapy i ciekawostki wszystkich {len(gminy)} gmin</title><meta name="description" content="Spis wszystkich {len(gminy)} gmin w Polsce według województw i powiatów: liczba mieszkańców, mapa, prezentacja i ciekawostki."/>
 <link rel="canonical" href="{URL}g/"/><link rel="icon" href="../icons/icon.svg" type="image/svg+xml"/><link rel="stylesheet" href="g.css"/><style>h3{{font-size:16px;margin:14px 0 2px}} section p{{margin:0 0 6px;font-size:15px}}</style></head><body><main>
 <nav class="bc"><a href="../">polskiatlas.pl</a></nav><h1>Gminy w Polsce</h1><p class="typ">{len(gminy)} gmin według województw i powiatów</p>{body}
-<footer><a href="../">polskiatlas.pl</a> · <a href="../dostepnosc.html">Deklaracja dostępności</a></footer></main></body></html>
+<footer><a href="../">polskiatlas.pl</a> · <a href="../o/">Opowieści o Polsce</a> · <a href="../dostepnosc.html">Deklaracja dostępności</a></footer></main></body></html>
 """)
-urls = [URL, URL + "g/", URL + "dostepnosc.html"] + [f"{URL}g/{g['k']}.html" for g in gminy]
-open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n").write(f"User-agent: *\nAllow: /\nSitemap: {URL}sitemap.xml\n")
+# Jeden pełny katalog; regeneracja gmin nie może wykasować opowieści.
+rebuild(ROOT, URL)
 print("stron", len(gminy), "rozmiar MB", round(sum(os.path.getsize(f) for f in glob.glob(os.path.join(ROOT, "g", "*.html"))) / 1e6, 1))

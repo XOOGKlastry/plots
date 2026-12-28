@@ -17,6 +17,38 @@ window.MPWstep = (() => {
     { id:"opowiesci", k:"Opowieści", t:"Jak zmieniała się Polska", p:"Stare mapy, zdjęcia i animacje. Zobacz, jak powstawały miasta i zmieniały się granice.", a:"Opowieść o budowie Tychów na mapie z 1953 roku", z:"stara mapa: Archiwum Map Zachodniej Polski; zdjęcia: H. Adamczewska-Wejchert, K. Wejchert, Jak powstawało miasto, Tychy 1995", action:"opowiesci", cta:"Czytaj opowieści" },
     { id:"asystent", k:"Asystent", t:"Zapytaj zwykłym zdaniem", p:"„Ile osób mieszka w Tychach?” Asystent znajdzie dane, źródło i wykres.", a:"Asystent odpowiada, że w Tychach mieszka 120 081 osób", action:"kamerdyner", pyt:"Ile osób mieszka w Tychach?", cta:"Zapytaj o to" }
   ];
+  // Rotacyjna redakcyjna propozycja, z już opublikowanych opowieści i ich okładek.
+  // Nie sugeruje, że powstała dzisiaj; data zmienia wybór (czas polski), a nie dane.
+  const DZIEN = [
+    ["tychy","Tychy od A do Z","Jak z pól obok browaru wyrosło całe miasto.","Tychy from A to Z","How a whole city grew out of the fields next to a brewery."],
+    ["zabory","Zabory wciąż widać","Granica sprzed ponad 100 lat nadal dzieli Polskę.","The partitions are still visible","A border drawn over 100 years ago still divides Poland."],
+    ["zkolei","Miasta, które przywiózł pociąg","Katowice, Koluszki, Krzyż i port bez morza.","The towns the railway brought","Katowice, Koluszki, Krzyż and a port with no sea."],
+    ["wieze","Co słychać z wieży","Hejnał, dzwony i zegar, który słucha gwiazd.","What you can hear from the tower","A bugle call, bells and a clock that listens to the stars."],
+    ["mosty","Mosty z charakterem","Zaprawa z jajek, próba z krowami i most, który ustępuje.","Bridges with character","Mortar made with eggs, a test with cows and a bridge that gives way."],
+    ["jeziora","Jeziora z charakterem","Dno niżej niż morze, głębia wśród szczytów i woda w kolorze purpury.","Lakes with character","A lake bed below sea level, deep water among the peaks and purple water."]
+  ];
+  const GAME = "https://xoogklastry.github.io/Miasta-pl/";
+  const dwujezycznie = (pl,en) => window.Jezyk?.en ? en : pl;
+  function opowiescDnia(data = new Date()){
+    const dataPL = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Warsaw",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(data);
+    const v = k => +dataPL.find(p=>p.type===k).value;
+    const nr = Date.UTC(v("year"),v("month")-1,v("day"))/86400000;
+    return DZIEN[((nr%DZIEN.length)+DZIEN.length)%DZIEN.length];
+  }
+  function dzisHtml(){
+    const [id,tyt,p,tytEN,pEN] = opowiescDnia(), en = !!window.Jezyk?.en;
+    return `<section class="w-dzis" aria-labelledby="w-dzis-h"><figure><img src="img/opowiesci/${id}.webp?v=1" alt="" width="640" height="400" loading="lazy" decoding="async"><figcaption>${dwujezycznie("Okładka opowieści · źródła w opowieści","Story cover · sources in the story")}</figcaption></figure><div><h2 id="w-dzis-h">${dwujezycznie("Dziś do odkrycia","Discover today")}</h2><h3>${en?tytEN:tyt}</h3><p>${en?pEN:p}</p><div class="w-dzis-actions"><a class="w-action" data-w-dzien href="?opowiesc=${id}&amp;krok=1${en?'&amp;lang=en':''}">${dwujezycznie("Otwórz na mapie","Open on map")}${ic("arrow-right")}</a><button type="button" class="w-link w-dzis-share" data-w-share="${en?'en/':''}o/${id}.html?krok=1" data-w-share-title="${en?tytEN:tyt}">${dwujezycznie("Udostępnij","Share")}</button></div><p class="w-share-status" role="status"></p><input class="w-share-url" hidden readonly aria-label="${dwujezycznie("Link do opowieści","Story link")}"></div></section>`;
+  }
+  async function udostepnij(b){
+    // Użytkownik sam zatwierdza udostępnienie; przy niedostępnej funkcji może skopiować adres.
+    const host=box, status=$(".w-share-status"),pole=$(".w-share-url");
+    if(!status||!pole)return;
+    const url=new URL(b.dataset.wShare,document.baseURI).href;
+    if(navigator.share){try{await navigator.share({title:b.dataset.wShareTitle,url});return;}catch(e){if(e.name==="AbortError")return;}}
+    if(host!==box)return;
+    try{await navigator.clipboard.writeText(url);if(host===box){pole.hidden=true;status.textContent=dwujezycznie("Skopiowano link","Link copied");}}
+    catch{if(host===box){pole.value=url;pole.hidden=false;status.textContent=dwujezycznie("Skopiuj zaznaczony link","Copy the selected link");pole.focus();pole.select();}}
+  }
   const WIDOKI = [["odkrywca","Zwiedzam Polskę"],["gmina","Moja gmina"],["dom","Dom i okolica"],["energia","Energia"],["samorzad","Samorząd i dane"],["caly","Cały serwis"]];
   const GRY = [["gdzie","Gdzie to jest?"],["herb","Jaki to herb?"],["tablice","Tablice"],["wiecej","Więcej czy mniej?"]];
   // Reguły zgodne z KartyModel z gry Polski Atlas: The Game, edycja 2026.
@@ -172,16 +204,19 @@ window.MPWstep = (() => {
     box=document.createElement("section");box.id="wstep";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","Poznaj Polski Atlas");
     box.innerHTML=`<header class="w-top"><img class="w-logo" src="mapapolski/logo.svg?v=2" alt="polskiatlas.pl" width="320" height="48"><button type="button" class="jez" data-jezyk="en" lang="en" aria-label="English version">EN</button><button type="button" class="pom" data-koniec>Pomiń</button></header>
     <main><section class="w-hero"><div class="w-hero-copy"><h1>Cała Polska na jednej mapie</h1><p class="w-lead">Statystyki gmin, mapy historyczne i opowieści. Bezpłatnie, bez konta.</p>
+      <div class="w-actions"><button type="button" class="w-btn" data-koniec>${dwujezycznie("Odkrywaj Polskę","Discover Poland")}${ic("arrow-right")}</button><a class="w-btn w-btn-gra" href="${GAME}" data-przejscie="#7DB36B"><img src="mapapolski/kulka.svg" width="30" height="30" alt="">${dwujezycznie("Zagraj","Play")}</a></div>
       <label class="w-szukaj">${ic("magnifying-glass")}<input class="w-pole" type="search" placeholder="Wpisz swoją gminę" aria-label="Wpisz nazwę gminy" autocomplete="off" spellcheck="false"></label><div class="w-lista" hidden></div>
-      <div class="w-actions"><button type="button" class="w-btn w-open-place" data-idz="kropka" hidden>Otwórz gminę</button><button type="button" class="w-btn" data-koniec>Otwórz mapę</button><button type="button" class="w-link" data-scroll="w-mapa">Poznaj funkcje ${ic("arrow-down")}</button></div><p class="w-selected" role="status"></p>
-      <div class="w-widoki"><h2>Albo zacznij od tego, co Cię interesuje</h2><div>${WIDOKI.map(([k,n])=>`<button type="button" data-idz="widok" data-widok="${k}"><span><img src="img/widok/${k}.webp?v=2" alt="" width="320" height="180" decoding="async"><img src="${k==="caly"?"mapapolski/kulka.svg":`img/widok/k-${k}.svg?v=2`}" alt="" width="40" height="47" decoding="async"></span>${n}</button>`).join("")}</div></div></div>
-      <canvas role="img" aria-label="Mapa Polski z kropek, każda kropka to jedna gmina. To samo zrobisz, wpisując nazwę gminy w polu wyszukiwania."></canvas></section>
+      <div class="w-miejsce"><button type="button" class="w-btn w-open-place" data-idz="kropka" hidden>Otwórz gminę</button><p class="w-selected" role="status"></p></div>
+      <button type="button" class="w-link w-funkcje" data-scroll="w-mapa">Poznaj funkcje ${ic("arrow-down")}</button></div>
+      <div class="w-mapa-demo"><h2>${dwujezycznie("Znajdź swoje miejsce","Find your place")}</h2><p>${dwujezycznie("Każda kropka to gmina. Wybierz na mapie lub wpisz nazwę.","Each dot is a municipality. Select it on the map or search by name.")}</p><canvas role="img" aria-label="Mapa Polski z kropek, każda kropka to jedna gmina. To samo zrobisz, wpisując nazwę gminy w polu wyszukiwania."></canvas></div></section>
+    ${dzisHtml()}
+    <section class="w-widoki" aria-labelledby="w-widoki-h"><div class="w-widoki-head"><h2 id="w-widoki-h">Albo zacznij od tego, co Cię interesuje</h2><p>${dwujezycznie("Wybierz gotowy zestaw narzędzi. W każdej chwili możesz go zmienić.","Choose a set of tools. You can change it at any time.")}</p></div><div class="w-widoki-grid">${WIDOKI.map(([k,n])=>`<button type="button" data-idz="widok" data-widok="${k}"><span><img src="img/widok/${k}.webp?v=2" alt="" width="320" height="180" decoding="async" loading="lazy"><img src="${k==="caly"?"mapapolski/kulka.svg":`img/widok/k-${k}.svg?v=2`}" alt="" width="40" height="47" decoding="async" loading="lazy"></span>${n}</button>`).join("")}</div></section>
     <div class="w-uklad"><div class="w-chapters">${KROKI.map(chapter).join("")}</div><div class="w-scena" aria-hidden="true"><div>${KROKI.map(k=>zrzut(k)).join("")}</div><p class="w-zrodlo"></p></div></div>
-    <section class="w-gra"><div><h2>Polski Atlas: The Game</h2><p>Sprawdź, ile wiesz o Polsce. Miasta, herby, rzeki i tablice rejestracyjne.</p><a class="w-btn" href="https://xoogklastry.github.io/Miasta-pl/" data-przejscie="#7DB36B">Zagraj</a></div><ul>${GRY.map(g=>`<li><img src="mapapolski/wstep/gra-${g[0]}.webp?v=1" loading="lazy" decoding="async" alt="Pytanie z gry: ${g[1]}" width="480" height="886"></li>`).join("")}</ul></section>
-    ${karty()}<aside data-atlas-slot="wstep" hidden></aside><footer class="w-footer"><button type="button" class="w-btn" data-koniec>Otwórz mapę</button><button type="button" class="w-link" data-atlas-about>O projekcie · Wesprzyj</button><button type="button" class="w-link" data-kontakt>Napisz do nas</button></footer></main>`;
+    <section class="w-gra"><div><h2>Polski Atlas: The Game</h2><p>Sprawdź, ile wiesz o Polsce. Miasta, herby, rzeki i tablice rejestracyjne.</p><a class="w-btn" href="${GAME}" data-przejscie="#7DB36B">Zagraj</a></div><ul>${GRY.map(g=>`<li><img src="mapapolski/wstep/gra-${g[0]}.webp?v=1" loading="lazy" decoding="async" alt="Pytanie z gry: ${g[1]}" width="480" height="886"></li>`).join("")}</ul></section>
+    ${karty()}<aside data-atlas-slot="wstep" hidden></aside><footer class="w-footer"><button type="button" class="w-btn" data-koniec>Otwórz mapę</button><button type="button" class="w-link" data-atlas-about>O projekcie · Wesprzyj</button><button type="button" class="w-link" data-kontakt>Napisz do nas</button><a class="w-link" href="g/index.html" data-w-dzien>${dwujezycznie("Katalog gmin","Municipality catalogue (PL)")}</a><a class="w-link" href="${window.Jezyk?.en?'en/':''}o/index.html" data-w-dzien>${dwujezycznie("Katalog opowieści","Story catalogue")}</a></footer></main>`;
     document.body.append(box);window.Jezyk?.przyciski?.();window.AtlasProject?.refreshSlots?.();if(ruch())box.classList.add("w-ruch");reszta(true);html.classList.remove("ze-wstepem");
     const current=box;
-    box.addEventListener("click",e=>{const grupa=e.target.closest("[data-ovr-grupa]"),premia=e.target.closest("[data-ovr-premia]");if(grupa){zmienOVR(grupa.dataset.ovrGrupa);return;}if(premia){premiaOVR(premia);return;}const action=e.target.closest("[data-idz]"),scroll=e.target.closest("[data-scroll]"),dot=e.target.closest("[data-teryt]");if(action)void IDZ[action.dataset.idz]?.(action);else if(scroll)scrollToChapter("#"+scroll.dataset.scroll);else if(dot)wybierz(punkty.find(p=>p[3]===dot.dataset.teryt));else if(e.target.closest("[data-koniec]"))zamknij();else if(e.target.closest("a[data-przejscie]"))pamietaj();});
+    box.addEventListener("click",e=>{const grupa=e.target.closest("[data-ovr-grupa]"),premia=e.target.closest("[data-ovr-premia]");const share=e.target.closest("[data-w-share]");if(share){void udostepnij(share);return;}if(grupa){zmienOVR(grupa.dataset.ovrGrupa);return;}if(premia){premiaOVR(premia);return;}const action=e.target.closest("[data-idz]"),scroll=e.target.closest("[data-scroll]"),dot=e.target.closest("[data-teryt]");if(action)void IDZ[action.dataset.idz]?.(action);else if(scroll)scrollToChapter("#"+scroll.dataset.scroll);else if(dot)wybierz(punkty.find(p=>p[3]===dot.dataset.teryt));else if(e.target.closest("[data-koniec]"))zamknij();else if(e.target.closest("a[data-przejscie],a[data-w-dzien]"))pamietaj();});
     $("canvas").addEventListener("click",wskaz);$("canvas").addEventListener("pointermove",najedz);$("canvas").addEventListener("pointerleave",()=>{naKropce=null;odswiez();});
     const pole=$(".w-pole");if(pole){pole.addEventListener("input",()=>lista(pole.value));pole.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const w=szukaj(pole.value)[0];if(w){wybierz(w);$(".w-open-place").focus();}}else if(e.key==="ArrowDown"){const b=$(".w-lista button");if(b){e.preventDefault();b.focus();}}});}
     aktywny=-1;for(const n of ["pointerover","focusin"])box.addEventListener(n,e=>{if(n==="pointerover"&&e.pointerType!=="mouse")return;const s=e.target.closest(".w-chapter");if(s)pokazZrzut(+s.dataset.i);});

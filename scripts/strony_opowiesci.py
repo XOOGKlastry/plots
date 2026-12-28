@@ -4,8 +4,9 @@ Teksty: folder z plikami teksty_*.json (mapgen/nowe/trzydziestepierwsze/angielsk
 Użycie: python -X utf8 scripts/strony_opowiesci.py <folder z tekstami>"""
 import glob, html, json, os, re, sys
 from PIL import Image
+from seo_catalog import DEFAULT_BASE, rebuild
 
-KAT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(KAT, "docs"); URL = "https://xoogklastry.github.io/plots/"
+KAT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(KAT, "docs"); URL = DEFAULT_BASE
 T = {}
 for f in sorted(glob.glob(os.path.join(sys.argv[1], "teksty_*.json"))): T.update(json.load(open(f, encoding="utf8")))
 e = lambda s: html.escape(s, quote=True)
@@ -41,16 +42,8 @@ def strona(i, s, J=PL):
 <footer><a href="{g}{"?lang=en" if J is EN else ""}">polskiatlas.pl</a> · <a href="index.html">{J["wsz"]}</a>{" · " + J["gm"] if J["gm"] else ""} · <a href="{inny}" lang="{"pl" if J is EN else "en"}">{J["dr"]}</a></footer>
 </main></body></html>
 """
-def spis(J):
-    L = sorted(((i, *(slownik(i).get(norm(s[k]), s[k]) if J is EN else s[k] for k in ("t", "sub"))) for i, s in T.items()), key=lambda q: q[1]); ile = J["ile"].format(len(L)); g = J["g"]
-    pisz(os.path.join(D, J["d"], "o", "index.html"), f"""<!DOCTYPE html>
-<html lang="{J["j"]}"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="light"/><title>{J["tyt"]} | Polski Atlas</title><meta name="description" content="{ile}"/><link rel="canonical" href="{URL}{J["d"]}o/"/>{alt("")}
-{GL.format(g)}</head><body><main><nav class="bc" aria-label="{J["ok"]}"><a href="{g}{"?lang=en" if J is EN else ""}">Polski Atlas</a> › {J["op"]}</nav><h1>{J["op"]}</h1><p class="typ">{ile}</p><section><ul>{"".join(f'<li><a href="{i}.html">{e(t)}</a>: {e(b)}</li>' for i, t, b in L)}</ul></section><footer><a href="{"../../o/index.html" if J is EN else "../en/o/index.html"}" lang="{"pl" if J is EN else "en"}">{J["dr"]}</a></footer></main></body></html>
-""")
 for i, s in T.items():
     for J in (PL, EN): pisz(os.path.join(D, J["d"], "o", i + ".html"), strona(i, s, J))
-spis(PL); spis(EN)
-# mapa strony: adresy gmin zostają, opowieści dochodzą
-p = os.path.join(D, "sitemap.xml"); s = open(p, encoding="utf8").read(); s = re.sub(rf"<url><loc>{re.escape(URL)}(?:en/)?o/[^<]*</loc></url>\n", "", s)
-pisz(p, s.replace("</urlset>", "".join(f"<url><loc>{URL}{d}o/{x}</loc></url>\n" for d in ("", "en/") for x in ["", *[i + ".html" for i in sorted(T)]]) + "</urlset>"))
+# Nawet przy dostarczeniu części tekstów zachowaj pełny katalog na dysku.
+rebuild(D, URL)
 print(len(T), "opowieści")

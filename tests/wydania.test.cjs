@@ -46,3 +46,17 @@ test('paczka pod własną domenę: nowe adresy, brak serwera działek, duże pli
  const e=zamien('x.js',read('extra-layers.js')+read('warstwy-miejsca.js'),A,Object.fromEntries(DUZE.map(f=>[f,'https://k/'+f.split('/').pop()])));for(const f of DUZE)assert.ok(!e.includes('"'+f),f);assert.match(e,/"https:\/\/k\/herby\.pmtiles\?v=/);
  assert.match(DODATKI(A)._redirects,/\/plots\/\* \/:splat 301/);
 });
+test("hosting preview bez indeksowania, przekierowanie gry do wskazanego hosta i kontrolowany URL",()=>{
+ const {zamien,DODATKI,zrodlo}=require("../scripts/buduj-atlas.cjs"),O="https://polskiatlas.pl",G="https://gra.polskiatlas.pl";
+ const t=zamien("index.html","<head><a href=\"https://xoogklastry.github.io/Miasta-pl/gry.html\">",O,{},"",G,true);
+ assert.match(t,/noindex,nofollow/);assert.match(t,/gra\.polskiatlas\.pl\/gry\.html/);assert.match(DODATKI(O,true)._headers,/X-Robots-Tag: noindex/);assert.doesNotMatch(DODATKI(O)._headers,/X-Robots-Tag/);
+ assert.equal(zrodlo(O+"/"),O);assert.throws(()=>zrodlo("https://x.example/path"));assert.throws(()=>zrodlo("http://x.example"));
+});
+test("magazyn PMTiles sprawdza realny bajtowy Range, nagłówek i CORS",async()=>{
+ const {sprawdzKafle}=require("../scripts/buduj-atlas.cjs"),O="https://polskiatlas.pl",body=Buffer.concat([Buffer.from("PMTiles"),Buffer.alloc(9)]);
+ const response=(cors,status=206,bytes=body)=>new Response(bytes,{status,headers:{"Content-Range":"bytes 0-15/200","Access-Control-Allow-Origin":cors}});
+ const f=await sprawdzKafle("https://example.test/a.pmtiles",O,async(u,opts)=>{assert.equal(opts.headers.Origin,O);assert.equal(opts.headers.Range,"bytes=0-15");return response(O);});assert.deepEqual(f,{plik:true,cors:true});
+ assert.deepEqual(await sprawdzKafle("https://example.test/a.pmtiles",O,async()=>response("https://xoogklastry.github.io")),{plik:true,cors:false});
+ assert.deepEqual(await sprawdzKafle("https://example.test/a.pmtiles",O,async()=>response(O,200)),{plik:false,cors:false});
+ assert.deepEqual(await sprawdzKafle("https://example.test/a.pmtiles",O,async()=>response(O,206,Buffer.alloc(16))),{plik:false,cors:true});
+});

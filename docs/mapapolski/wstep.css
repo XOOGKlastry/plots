@@ -131,3 +131,77 @@ html.bez-ruchu #wstep,html.bez-ruchu #wstep *{transition:none!important}html.bez
 @media(max-width:900px){#wstep .w-karty{grid-template-columns:minmax(0,1fr);max-width:600px;gap:24px}#wstep .w-ovr-demo{grid-template-columns:80px minmax(0,1fr);gap:10px;padding:10px}#wstep .w-ovr-demo b{font-size:30px}}
 @media(prefers-reduced-motion:reduce){#wstep :is(.w-ovr-kulka,.w-ovr-list em,.w-ovr-demo b){animation:none!important}}
 html.bez-ruchu #wstep :is(.w-ovr-kulka,.w-ovr-list em,.w-ovr-demo b){animation:none!important}
+
+/* Ekran startowy: dwie równie dostępne ścieżki, mapa gmin bez pobierania kafli.
+   Na początku nie ma ukrytych zakładek ani przymusowego samouczka. */
+#wstep{--w-atlas:#306078;--w-krem:#f7f6ee;--w-game:#eaf1e4}
+#wstep .w-hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);min-height:0;padding-block:clamp(28px,5vw,72px);max-width:1480px}
+#wstep .w-hero h1{max-width:11ch}
+#wstep .w-hero .w-lead{max-width:43ch;font-size:clamp(17px,1.55vw,20px)}
+#wstep .w-actions{margin-top:24px;gap:10px}
+#wstep .w-actions>.w-btn{gap:10px;font-weight:700;min-height:52px;padding:12px clamp(12px,1.4vw,24px)}
+#wstep .w-actions>.w-btn>svg{width:18px;height:18px;fill:currentColor;flex:none}
+#wstep .w-actions>.w-btn-gra{background:var(--w-game);border:1px solid #aac19c;color:#30462b}
+#wstep .w-actions>.w-btn-gra:hover{background:#dce9d5}
+#wstep .w-btn-gra>img{display:block;width:28px;height:28px;flex:none}
+#wstep .w-szukaj{margin-top:24px;width:100%;max-width:490px;border-color:#c8d3d8;background:#fbfcfc}
+#wstep .w-lista{width:min(490px,100%);z-index:4}
+#wstep .w-miejsce{display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap}
+#wstep .w-miejsce>.w-btn{font-size:15px;min-height:44px;padding:8px 14px}
+#wstep .w-miejsce>.w-selected{margin:0;min-height:0}
+#wstep .w-miejsce:has(.w-open-place[hidden]):has(.w-selected:empty){margin-top:0}
+#wstep .w-funkcje{margin-top:11px;font-size:15px}
+#wstep .w-mapa-demo{border:1px solid #d6e1de;border-radius:22px;background:#eff5f2;padding:20px 22px 10px;overflow:hidden;min-width:0}
+#wstep .w-mapa-demo h2{font-size:20px;letter-spacing:-.02em;color:#254b5d;text-wrap:normal}
+#wstep .w-mapa-demo p{margin-top:5px;font-size:13px;line-height:1.45;color:#41525b}
+#wstep .w-mapa-demo canvas{height:clamp(300px,38vw,460px)}
+/* Autentyczna okładka z istniejącego katalogu, nie odtwarzanie statystyk. */
+#wstep .w-dzis{margin:0 max(var(--bok),calc((100% - 1480px)/2 + var(--bok))) 12px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,4vw,54px);align-items:center;background:var(--w-krem);padding:clamp(18px,3vw,34px);border:1px solid #e8e5d8;border-radius:22px}
+#wstep .w-dzis figure{min-width:0;margin:0}
+#wstep .w-dzis figure img{display:block;width:100%;height:auto;max-height:270px;aspect-ratio:8/5;object-fit:contain;background:#e8e4d8;border:1px solid #d5dad6;border-radius:12px}
+#wstep .w-dzis figcaption{font-size:11px;color:#58646b;margin-top:5px;line-height:1.35}
+#wstep .w-dzis h2{font-size:clamp(15px,1.4vw,18px);letter-spacing:0;font-weight:700;color:#306078;margin-bottom:8px}
+#wstep .w-dzis h3{margin:0;font-size:clamp(25px,3vw,36px);line-height:1.18;letter-spacing:-.025em;overflow-wrap:break-word}
+#wstep .w-dzis p{margin-top:8px}
+#wstep .w-dzis-actions{display:flex;gap:8px 24px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#wstep .w-dzis .w-dzis-share{border:1px solid #c9d4d7;border-radius:9px;padding:8px 14px;background:#fff;font-size:15px}
+#wstep .w-share-status:empty{display:none}
+#wstep .w-share-status{font-size:13px;color:#306078}
+#wstep .w-share-url{width:100%;margin-top:6px;border:1px solid #aebbc1;border-radius:8px;font:inherit;padding:9px;background:#fff;color:#254b5d}
+#wstep section.w-widoki{max-width:1480px;margin:0 auto;padding:clamp(32px,5vw,68px) var(--bok)}
+#wstep section.w-widoki>.w-widoki-head{display:block;max-width:70ch;margin:0 0 18px}
+#wstep section.w-widoki .w-widoki-head>h2{font-size:clamp(23px,2.4vw,32px);line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:0 0 8px}
+#wstep section.w-widoki .w-widoki-head>p{font-size:14px}
+#wstep section.w-widoki>.w-widoki-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:stretch}
+#wstep section.w-widoki .w-widoki-grid button{padding:9px;border:1px solid #e1e7e7;background:#f9fbfa;border-radius:12px;line-height:1.35;min-height:100%;font-size:14px}
+#wstep section.w-widoki .w-widoki-grid button span{margin-bottom:13px}
+#wstep section.w-widoki .w-widoki-grid button span img:first-child{aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+#wstep section.w-widoki .w-widoki-grid button span img:last-child{width:34px}
+#wstep section.w-widoki .w-widoki-grid button:hover{border-color:#9bb7c1}
+@media(min-width:901px) and (max-width:1160px){#wstep section.w-widoki>.w-widoki-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(max-width:900px){
+ #wstep .w-hero{grid-template-columns:minmax(0,1fr);padding-block:22px 30px;gap:16px}
+ #wstep .w-hero h1{max-width:14ch;line-height:1.08}
+ #wstep .w-hero .w-lead{font-size:17px}
+ #wstep .w-actions{margin-top:18px;gap:8px}
+ #wstep .w-actions>.w-btn{min-height:50px;flex:1 1 auto;padding:9px 13px;font-size:15px}
+ #wstep .w-szukaj{margin-top:18px;max-width:none;height:52px}
+ #wstep .w-lista{width:100%}
+ #wstep .w-mapa-demo{padding:14px 14px 8px;border-radius:16px}
+ #wstep .w-mapa-demo h2{font-size:17px}
+ #wstep .w-mapa-demo canvas{height:min(75vw,39svh)}
+ #wstep .w-dzis{grid-template-columns:minmax(0,1fr);gap:15px;border-radius:16px;padding:16px;margin-bottom:0}
+ #wstep .w-dzis figure{order:2}
+ #wstep .w-dzis figcaption{font-size:10px}
+ #wstep .w-dzis h2{margin-bottom:6px}
+ #wstep .w-dzis h3{font-size:25px}
+ #wstep .w-dzis p{font-size:15px}
+ #wstep section.w-widoki>.w-widoki-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #wstep section.w-widoki .w-widoki-grid button{padding:9px}
+}
+@media(max-width:420px){
+ #wstep .w-top{gap:8px;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+ #wstep .w-top .w-logo{width:min(180px,46vw);min-width:0;flex:0 1 auto}
+ #wstep .w-top .jez{gap:5px;padding:0 8px;min-height:44px}
+ #wstep .w-top .pom{font-size:14px;white-space:nowrap;flex:none}
+}

@@ -4,7 +4,7 @@ test("ciągły wstęp: wszystkie sekcje, scroll bez karuzeli, odrębna identyfik
  const css=read("mapapolski/wstep.css"),html=read("index.html"),sw=read("sw.js");
  assert.match(css,/#wstep\{[^}]*overflow-y:auto/);assert.match(css,/position:sticky/);assert.match(css,/prefers-reduced-motion/);
  assert.doesNotMatch(src,/touchstart|touchend|krok\(nr/);assert.match(src,/KROKI\.map\(chapter\)/);assert.match(src,/data-scroll="w-mapa"/);
- for(const f of ["wstep.js?v=21","wstep.css?v=6"]){assert.ok(html.includes(f));assert.ok(sw.includes("mapapolski/"+f));}
+ for(const f of ["wstep.js?v=22","wstep.css?v=7"]){assert.ok(html.includes(f));assert.ok(sw.includes("mapapolski/"+f));}
  assert.ok(sw.includes("mapapolski/asystent.svg"));
  const ids=[...src.matchAll(/\{ id:"([a-z]+)"/g)].map(m=>m[1]);assert.equal(ids.length,7);
  for(const id of ids)for(const f of [id,"tel-"+id])assert.ok(read("mapapolski/wstep/"+f+".webp").length>5000,f);
@@ -57,4 +57,40 @@ test("przewijanie: jeden aktywny zrzut, kierunek w obie strony i ujawnienie tele
  assert.equal(root.scrollTop,1650,"kod nie przejmuje przewijania");assert.equal(calls.length,0);
  const css=read("mapapolski/wstep.css");assert.match(css,/w-scena img\.odchodzi/);assert.match(css,/w-foto\.w-widoczne/);assert.doesNotMatch(css,/scroll-snap-type/);
  events.keydown({key:"Escape",preventDefault(){}});assert.equal(context.window.MPWstep.otwarty(),false);
+});
+test("premiera: dwie ścieżki na górze i codzienna propozycja istniejącej opowieści, bez pobierania danych",()=>{
+ const section=src.split('const DZIEN =')[1].split('async function udostepnij')[0];
+ const context={window:{Jezyk:{en:false}},ic:()=>'',Intl,Date};
+ vm.runInNewContext('const DZIEN ='+section+'; globalThis.daily=opowiescDnia;globalThis.entries=DZIEN;globalThis.markup=dzisHtml;',context);
+ const d=context.daily,entries=context.entries;
+ assert.equal(entries.length,6);assert.equal(new Set(entries.map(s=>s[0])).size,6);
+ for(const [id,title,sub,entitle,ensub] of entries){
+  assert.match(id,/^[a-z]+$/);
+  for(const [dir,tyt,p] of [['',title,sub],['en/',entitle,ensub]]){
+   const landing=read(dir+'o/'+id+'.html');assert.ok(landing.includes(tyt));assert.ok(landing.includes(p.replace(/\.$/,"")),id+" "+dir+": "+p);assert.ok(landing.includes('opowiesc='+id+'&amp;krok=1'));
+  }
+  assert.ok(fs.statSync(path.join(__dirname,'../docs/img/opowiesci',id+'.webp')).size>5000);
+ }
+ // Ta sama polska data, także przy przekroczeniu północy UTC; następna data zmienia temat.
+ assert.equal(d(new Date("2026-12-28T23:10:00Z"))[0],d(new Date("2026-12-29T20:00:00Z"))[0]);
+ assert.notEqual(d(new Date("2026-12-28T22:59:59Z"))[0],d(new Date("2026-12-28T23:00:00Z"))[0]);
+ assert.equal(new Set(Array.from({length:6},(_,i)=>d(new Date(Date.UTC(2027,0,i+1,12)))[0])).size,6);
+ assert.match(context.markup(),/href="\?opowiesc=[a-z]+&amp;krok=1"/);assert.match(context.markup(),/data-w-share="o\/[a-z]+\.html\?krok=1"/);
+ context.window.Jezyk.en=true;assert.match(context.markup(),/href="\?opowiesc=[a-z]+&amp;krok=1&amp;lang=en"/);assert.match(context.markup(),/data-w-share="en\/o\/[a-z]+\.html\?krok=1"/);
+ const hero=src.split('<section class="w-hero">')[1].split('</section>')[0];
+ assert.match(hero,/data-koniec>\$\{dwujezycznie\("Odkrywaj Polskę"/);assert.match(hero,/class="w-btn w-btn-gra" href="\$\{GAME\}"/);
+ assert.ok(src.includes('https://xoogklastry.github.io/Miasta-pl/'));
+ for(const f of ['g/index.html','o/index.html','en/o/index.html'])assert.ok(fs.existsSync(path.join(__dirname,'../docs',f)));
+});
+test("udostępnienie używa adresu tej samej witryny; anulowanie nie kopiuje, brak uprawnień daje ręczny adres",async()=>{
+ const code=src.split('async function udostepnij')[1].split('const WIDOKI =')[0];
+ const status={},field={hidden:true,focus(){this.focused=true},select(){this.selected=true}},calls=[];
+ const context={box:{},document:{baseURI:'https://polskiatlas.pl/'},URL,$:q=>q==='.w-share-status'?status:field,dwujezycznie:x=>x,navigator:{clipboard:{writeText:async url=>calls.push(url)}}};
+ vm.runInNewContext('async function udostepnij'+code+';globalThis.share=udostepnij;',context);
+ const b={dataset:{wShare:'o/tychy.html?krok=1',wShareTitle:'Tychy od A do Z'}};
+ await context.share(b);assert.deepEqual(calls,['https://polskiatlas.pl/o/tychy.html?krok=1']);assert.equal(status.textContent,'Skopiowano link');assert.equal(field.hidden,true);
+ context.navigator.share=async()=>{throw Object.assign(Error('cancelled'),{name:'AbortError'})};
+ await context.share(b);assert.equal(calls.length,1);
+ delete context.navigator.share;context.navigator.clipboard.writeText=async()=>{throw Error('denied')};
+ await context.share(b);assert.equal(field.hidden,false);assert.equal(field.value,'https://polskiatlas.pl/o/tychy.html?krok=1');assert.equal(field.focused,true);assert.equal(field.selected,true);
 });
