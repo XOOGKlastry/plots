@@ -61,9 +61,9 @@ test("Filters keep the authentic geometry and separately mask unknown and other 
 });
 test("Mosaic entry point uses real lazy data and the existing PRG overlay; filters and fallback are accessible",()=>{
   const h=read("herby-mapa.js"), sw=read("sw.js"), index=read("index.html");
-  assert.match(index,/herby-model\.js\?v=8.*herby-mapa\.js\?v=14/);
-  assert.match(sw,/herby-model\.js\?v=8.*herby-mapa\.js\?v=14/);
-  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=12"\)/);
+  assert.match(index,/herby-model\.js\?v=8.*herby-mapa\.js\?v=15/);
+  assert.match(sw,/herby-model\.js\?v=8.*herby-mapa\.js\?v=15/);
+  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=13"\)/);
   assert.match(h,/MunicipalityContext\.ready\(\)/);
   assert.match(h,/data-tryb="barwy"/);assert.match(h,/data-tryb="motywy"/);
   assert.match(h,/M\.filters\(motyw\)/);assert.match(h,/M\.match\(motyw\)/);
@@ -150,7 +150,12 @@ test("Wikipedia: source revision, exact file, distinct source type and ambiguous
   const wiki=JSON.parse(fs.readFileSync(path.join(__dirname,"..","scripts","herby_motywy_wikipedia.json"),"utf8"));
   assert.equal(wiki.version,1);assert.equal(wiki.counts.prefixPages,3610);
   assert.equal(m.counts.wikiArticles,Object.keys(wiki.entries).length);
-  assert.ok(m.counts.wikiArticles>=1673);assert.ok(m.counts.wiki>=347);assert.ok(m.known.length>=2272);
+  assert.ok(m.counts.wikiArticles>=1673);
+  // Oficjalne opisy zastępują tagi wiki, lecz zachowują dokładne odnośniki i rewizje.
+  const officialSuperseded=Object.entries(wiki.entries).filter(([k,r])=>r.match==="exact"&&r.descriptionReviewed&&r.motifs?.length&&m.entries.get(k).status==="official");
+  assert.ok(m.counts.wiki+officialSuperseded.length>=347);
+  for(const [k] of officialSuperseded){const row=m.entries.get(k);assert(row.source&&row.motifs.length,k);assert(!row.wikiMotifs?.length,k);}
+  assert.ok(m.known.length>=2272);
   for(const [k,r] of Object.entries(wiki.entries)){
     const row=m.entries.get(k);assert(row,k);assert.equal(r.atlasFile,manifest[k]?.file??null,k);
     assert.equal(model.wikiSource(row),"https://pl.wikipedia.org/w/index.php?oldid="+r.revid,k);
@@ -229,4 +234,11 @@ test("28.12: oficjalny opis i dokładne oględziny rozróżniają orła, gryfa i
   assert(m.entries.get("3205072").motifs.includes("gryfy"));
   assert(!m.entries.get("3205072").motifs.includes("orly"));
   assert(m.counts.visualReviewed>=1827);
+});
+
+test("28.12 wieczorem: aktualne obrazy i urzędowe opisy Dobrcza, Świedziebni, Ostrówka",()=>{
+  assert.deepEqual(m.entries.get("0403032").motifs,["liscie","miecze","pastoraly"]);
+  assert.deepEqual(m.entries.get("0402092").motifs,["korony","kwiaty","narzedzia_rolnicze"]);
+  assert(m.entries.get("0608112").motifs.includes("lamparty"));
+  assert(m.counts.visualReviewed>=1897);
 });

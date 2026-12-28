@@ -5,7 +5,7 @@ zakładka **Motywy**. Barwy pozostają oddzielnym sposobem filtrowania.
 Polska jest wyświetlana na dotychczasowych granicach gmin i kaflach herbów;
 tematy nie zmieniają geometrii ani obrazów. Galeria 101 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą z istniejących pakietów WebP lub z dokładnych zapisanych i zweryfikowanych obrazów Commons, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
 
-**Stan 28.12.2026 po partii 14:00:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych wcześniej w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 36 przypadków z urzędowym źródłem (w tym 21 również obejrzanych i zweryfikowanych sumą kontrolną), 1827 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii dopasowane do TERYT; 347 gmin z dodatnimi wskazaniami z opisów Wikipedii. Łącznie 2334 gmin z co najmniej jednym udokumentowanym motywem (94,2%); 145 bez wskazania: 55 z przypisanym wizerunkiem (14 obejrzanych bez oznaczenia, 39 lokalnych lub niezweryfikowanych znaków, 2 bez dostępnych metadanych) oraz 90 bez wizerunku. Po tej partii pozostało 506 źródłowo oznaczonych, ale nieobejrzanych obrazów: 0 z wydzielonych pakietów, 506 Commons. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
+**Stan 28.12.2026 po partii 18:00:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych wcześniej w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 39 przypadków z urzędowym źródłem (w tym 24 również obejrzanych i zweryfikowanych sumą kontrolną), 1897 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii dopasowane do TERYT; 346 gmin z dodatnimi wskazaniami z opisów Wikipedii; kolejne 2 takie opisy zastąpiono dokładnymi źródłami urzędowymi z zachowaniem odnośników. Łącznie 2334 gmin z co najmniej jednym udokumentowanym motywem (94,2%); 145 bez wskazania: 55 z przypisanym wizerunkiem (14 obejrzanych bez oznaczenia, 39 lokalnych lub niezweryfikowanych znaków, 2 bez dostępnych metadanych) oraz 90 bez wizerunku. Po tej partii pozostało 436 źródłowo oznaczonych, ale nieobejrzanych obrazów: 0 z wydzielonych pakietów, 436 Commons. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
 
 To **nie jest pełny spis wszystkich godeł ani ręczna klasyfikacja
 wszystkich obrazów**. Brak wskazania nie oznacza braku symbolu.
@@ -401,3 +401,22 @@ obrazów Commons, a niezależnie od niej pozostają znaki problematyczne.
 * W brakach dopisano Chmielnik (rzeszowski) i Lubenię: ich znaki w
   dokumentacji metropolitalnej z 2025 r. to logotypy, nie potwierdzono
   uchwał ustanawiających herby. Nie dodano logotypów do mapy.
+
+
+### Partia 28.12, 18:00
+
+Obejrzano 70 kolejnych dokładnych miniatur Commons, dotychczas tylko
+tekstowo oznaczonych. 42 dodatkowe wskazania w 29 gminach, zapisano
+dowody i sumy kontrolne w serii 20261228-07. Skorygowano opis urzędowy
+Dobrcza (0403032): pastorał z welonem, miecz i liść dębu, a nie drzewo
+([BIP](https://dobrcz.bip.net.pl/?a=2208)); Świedziebni (0402092):
+odwrócona korona, róża i trzy kroje, zgodne z oglądanym
+[załącznikiem z 2026 r.](https://edzienniki.bydgoszcz.uw.gov.pl/WDU_C/2026/5245/akt.pdf#page=3);
+Ostrówka lubelskiego (0608112): lampart, korona, rzeka i gałązka
+([urząd](https://ostrowek.pl/dla-mieszkanca/flaga-i-herb-gminy)).
+Nowy herb wiejskiej gminy Grajewo uchwalono 18.12.2026, ale jeszcze
+nie potwierdzono jego wejścia w życie: [komunikat gminy](https://samorzad.gov.pl/web/gmina-grajewo/gmina-grajewo-ma-nowy-herb-i-flage).
+Nie zastąpiono dotychczasowego herbu przed obowiązywaniem uchwały.
+W brakach udokumentowano dwa kolejne niepotwierdzone znaki/etapy
+procedury (Winnica i Siemyśl). Nie stwierdzono, że gminy nie mogą mieć
+formalnych symboli w przyszłości.
