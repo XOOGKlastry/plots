@@ -108,7 +108,7 @@ body.a11y-big{--op-zoom:1.15}
 html[data-atlas-portal] body.op-open #map{inset:0}html body.op-open #atlasChrome{display:none}
 .op-belka{position:fixed;z-index:61;inset:0 0 auto;display:flex;flex-direction:column;gap:9px;padding:calc(8px + var(--op-top)) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,0));pointer-events:none}
 .op-pas{display:flex;gap:3px}.op-pas i{flex:1 1 0;height:4px;border-radius:2px;background:rgba(36,56,62,.24);overflow:hidden}.op-pas b{display:block;height:100%;border-radius:2px;background:var(--op-c,#306078)}
-.op-gr{display:flex;gap:8px}.op-gr .op-lista{padding:0 17px 0 11px}.op-prz{display:flex;margin-right:auto;border-radius:999px;background:#fff;box-shadow:0 4px 16px rgba(16,24,40,.2);pointer-events:auto}.op-prz button{display:grid;place-items:center;width:46px;min-height:44px;padding:0;border:0;border-radius:999px;background:none;color:#254b5d;cursor:pointer;touch-action:manipulation}.op-prz button+button{border-left:1px solid #e3e8eb;border-radius:0 999px 999px 0}.op-prz button:first-child{border-radius:999px 0 0 999px}.op-prz .ic{width:20px;height:20px}.op-prz button:hover{background:#f1f3f5}.op-prz button:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}.op-gr .op-pelny{width:44px;padding:0;justify-content:center}
+.op-gr{display:flex;gap:8px}.op-gr .op-lista{padding:0 17px 0 11px}.op-prz{display:flex;margin-right:auto;border-radius:999px;background:#fff;box-shadow:0 4px 16px rgba(16,24,40,.2);pointer-events:auto}.op-prz button{display:grid;place-items:center;width:46px;min-height:44px;padding:0;border:0;border-radius:999px;background:none;color:#254b5d;cursor:pointer;touch-action:manipulation}.op-prz button:last-child{border-left:1px solid #e3e8eb;border-radius:0 999px 999px 0}.op-prz button:first-child{border-radius:999px 0 0 999px}.op-prz>i{display:none}.op-belka .op-prz button{display:flex;align-items:center;justify-content:center;gap:7px;width:auto;padding:0 15px;font:650 14px var(--ui,system-ui,sans-serif);white-space:nowrap}.op-prz .ic{width:20px;height:20px}.op-prz button:hover{background:#f1f3f5}.op-prz button:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}.op-gr .op-lista .op-li-m{display:none}@media(max-width:900px){.op-belka .op-prz button{width:42px;padding:0;border:0}.op-belka .op-prz button span{display:none}.op-belka .op-prz>i{display:grid;place-items:center;width:58px;font:650 13px/1.15 var(--ui,system-ui,sans-serif);text-align:center;color:#254b5d}.op-gr .op-lista{width:44px;padding:0;justify-content:center;font-size:0;gap:0}.op-gr .op-lista .op-li-k{display:none}.op-gr .op-lista .op-li-m{display:block;width:21px;height:21px}}.op-gr .op-pelny{width:44px;padding:0;justify-content:center}
 .op-str{position:fixed;z-index:44;top:50%;width:52px;height:52px;margin-top:-26px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.95);color:#254b5d;box-shadow:0 4px 16px rgba(16,24,40,.26);cursor:pointer;touch-action:manipulation;transition:transform .15s}.op-str .ic{width:24px;height:24px}.op-str[hidden]{display:none}.op-str:hover{transform:scale(1.07)}.op-str:active{transform:scale(.93)}.op-str:focus-visible{outline:3px solid #1c7ed6;outline-offset:3px}
 .op-str.l{left:calc(var(--op-w) + 34px)}.op-str.p{right:max(18px,env(safe-area-inset-right,0px))}
 .op-str.puls::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #306078;pointer-events:none;animation:op-puls 1.9s ease-out 4 both}@keyframes op-puls{0%{transform:scale(1);opacity:.75}75%,100%{transform:scale(1.65);opacity:0}}
@@ -121,7 +121,7 @@ body:not(.no-anim) .op-card{animation:op-karta .45s cubic-bezier(.2,1.05,.3,1) b
 /* telefon trzymany pionowo: karta na dole, uchwyt do powiększania i chowania tekstu */
 @media(max-width:767px) and (min-height:501px){
   body.op-open{--op-dol:max(8px,env(safe-area-inset-bottom,0px))}
-  .op-belka{padding-inline:max(10px,env(safe-area-inset-right,0px))}.op-gr .op-pelny{display:none}.op-prz{margin-inline:auto}.op-prz button{width:42px}
+  .op-belka{padding-inline:max(10px,env(safe-area-inset-right,0px))}.op-gr .op-pelny{display:none}.op-prz{margin-inline:auto}
   .op-card{left:8px;right:8px;width:auto;max-height:none;height:var(--op-h,56dvh);border-radius:18px;transition:height .28s cubic-bezier(.2,.9,.3,1)}.op-card.op-zkadr{height:var(--op-h,60dvh)}
   .op-card[data-w="duza"]{height:calc((100dvh - 220px - var(--op-top))/var(--op-zoom,1))}.op-card[data-w="mini"]{height:auto}.op-card[data-w="mini"] :is(.ok-kadr,.op-mjs,.op-wie,.op-sc>:not(.op-k):not(h2):not(.op-zoom3d)){display:none}
   .op-uch{position:relative;z-index:3;display:grid;place-items:center;flex:none;width:100%;height:20px;padding:0;border:0;background:none;cursor:pointer;touch-action:none}.op-uch::before{content:"";width:44px;height:5px;border-radius:3px;background:#ced4da}
@@ -153,7 +153,11 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
 @media(max-width:760px){.op-ed-layout{grid-template-columns:minmax(0,1fr)}.op-editorial{gap:9px;margin-bottom:22px}.op-editorial .op-ed-head h2{font-size:19px}.op-ed-hero>img{aspect-ratio:16/7}.op-ed-hero>span{padding:12px 14px}.op-ed-hero b{font-size:22px}.op-ed-stack{gap:7px}.op-ed-card{min-height:70px;padding:8px 11px}.op-ed-card>i{width:43px;height:43px}.op-ed-card b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.op-ed-card,.op-ed-hero{transition:none!important}}
 .op-przejscie{box-sizing:border-box;position:fixed;inset:0;z-index:2000;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(20px,5vw,64px) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border:0;background:#f5f5f1;color:#25343a;overflow:auto;overscroll-behavior:contain;display:none;font:15px/1.5 var(--ui,system-ui,sans-serif)}
-.op-przejscie[open]{display:grid;place-items:center}.op-przejscie::backdrop{background:#f5f5f1}.op-przejscie .op-przej-wnetrze{width:min(920px,100%);display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,5vw,56px);align-items:center;margin:auto}.op-przejscie figure{margin:0;min-width:0}.op-przejscie figure img{display:block;width:100%;height:auto;max-height:44dvh;object-fit:contain;aspect-ratio:16/10;border-radius:18px;background:#e5ecee}.op-przejscie figcaption{font-size:11px;color:#61717a;margin-top:8px}.op-przejscie figure[hidden]{display:none}.op-przejscie .op-przej-wnetrze:has(figure[hidden]){grid-template-columns:1fr;text-align:center;max-width:620px}.op-przejscie .op-przej-kicker{display:flex;align-items:center;gap:8px;color:#306078;letter-spacing:.11em;text-transform:uppercase;font-size:12px;font-weight:700;margin:0 0 14px}.op-przejscie .op-przej-wnetrze:has(figure[hidden]) .op-przej-kicker{justify-content:center}.op-przejscie .op-przej-kicker .ic{width:24px;height:24px}.op-przejscie h1{font-size:clamp(27px,4.7vw,54px);line-height:1.04;letter-spacing:-.035em;margin:0 0 12px;color:#25343a}.op-przejscie p{overflow-wrap:anywhere}.op-przejscie .op-przej-sub{font-size:clamp(15px,2vw,20px);line-height:1.35;color:#526570;margin:0 0 18px}.op-przejscie .op-przej-info{font-size:12px;color:#61717a;margin:0 0 18px}.op-przejscie .op-przej-akcje{display:flex;gap:9px;flex-wrap:wrap}.op-przejscie .op-przej-akcje button{cursor:pointer;min-height:44px;padding:8px 18px;border:1px solid #d5dfe2;border-radius:99px;background:#fff;color:#306078;font:650 13px var(--ui,system-ui,sans-serif)}.op-przejscie .op-przej-akcje .op-przej-teraz{background:#306078;color:#fff;border-color:#306078}.op-przejscie button:focus-visible{outline:2px solid #306078;outline-offset:3px}.op-przejscie .op-przej-wnetrze:has(figure[hidden]) .op-przej-akcje{justify-content:center}.op-przejscie .op-przej-linia{height:3px;background:#dbe5e8;border-radius:3px;overflow:hidden;margin:22px 0 0}.op-przejscie .op-przej-linia i{display:block;width:100%;height:100%;background:#306078;transform-origin:left;animation:op-przej-czas 2.8s linear both}@keyframes op-przej-czas{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media(max-width:680px){.op-przejscie .op-przej-wnetrze{grid-template-columns:1fr;gap:20px;max-width:420px}.op-przejscie figure img{max-height:32dvh}.op-przejscie .op-przej-kicker{margin-bottom:10px}.op-przejscie h1{font-size:clamp(25px,7vw,38px)}.op-przejscie .op-przej-sub,.op-przejscie .op-przej-info{margin-bottom:12px}.op-przejscie .op-przej-linia{margin-top:16px}}@media(max-height:500px) and (max-width:680px){.op-przejscie figure{display:none}}@media(prefers-reduced-motion:reduce){.op-przejscie .op-przej-linia{display:none}}body.no-anim .op-przejscie .op-przej-linia{display:none}`;
+.op-przejscie[open]{display:grid;place-items:center}.op-przejscie::backdrop{background:#f5f5f1}.op-przejscie .op-przej-wnetrze{width:min(620px,100%);margin:auto;display:grid;gap:clamp(12px,2.6dvh,24px)}.op-przejscie p{margin:0;overflow-wrap:anywhere}.op-przejscie .op-kon{text-align:center}.op-przejscie .op-kon p{color:#4c5a61;font-size:15px}.op-przejscie h1{margin:0 0 4px;font-size:clamp(27px,5vw,42px);line-height:1.08;letter-spacing:-.025em;color:#25343a}.op-przejscie .oc-kon{margin-top:clamp(8px,1.8dvh,16px)}
+.op-przejscie .op-nas{padding:14px 16px 16px;border-radius:20px;background:#fff;box-shadow:0 6px 28px rgba(16,24,40,.1)}.op-przejscie .op-nas-g{display:flex;align-items:center;gap:10px;margin-bottom:12px}.op-przejscie .op-nas-g p{flex:1;min-width:0;font-weight:700;font-size:15px;line-height:1.3;color:#25343a}.op-przejscie .op-nas-czas{font-weight:500;color:#4c5a61;font-variant-numeric:tabular-nums}.op-przejscie .op-prz{margin:0;box-shadow:none;background:#eef2f4}.op-przejscie .op-prz button+button{border-left-color:#d3dce0}.op-przejscie .op-prz button{width:48px}.op-przejscie .op-prz button:hover{background:#e0e7ea}
+.op-przejscie .op-nas-k{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center;min-height:125px}.op-przejscie .op-nas-k img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:#e5ecee}.op-przejscie .op-nas-k h2{margin:0 0 4px;font-size:22px;line-height:1.15;letter-spacing:-.01em;color:#25343a}.op-przejscie .op-nas-k p{font-size:15px;line-height:1.35;color:#4c5a61}.op-przejscie .op-nas-k .op-przej-info{margin-top:6px;font-size:13px;color:#61717a}
+.op-przejscie .op-przej-linia{height:4px;margin:14px 0 12px;border-radius:3px;background:#dbe5e8;overflow:hidden}.op-przejscie .op-przej-linia i{display:block;width:100%;height:100%;background:#306078;transform:scaleX(0);transform-origin:left;transition:transform 1s linear}.op-przejscie .op-przej-akcje{display:flex;gap:9px}.op-przejscie .op-przej-akcje button,.op-przejscie .op-kon-dol button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 18px;border:1px solid #cfdade;border-radius:99px;background:#fff;color:#254b5d;font:650 15px var(--ui,system-ui,sans-serif);cursor:pointer;touch-action:manipulation}.op-przejscie .op-przej-akcje .ic,.op-przejscie .op-kon-dol .ic{width:18px;height:18px;flex:none}.op-przejscie .op-przej-akcje .op-przej-teraz{flex:1;background:#306078;color:#fff;border-color:#306078}.op-przejscie .op-kon-dol{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.op-przejscie .op-kon-dol button{background:none;border-color:transparent}.op-przejscie .op-kon-dol button:hover{background:#e6ecee}.op-przejscie button:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+@media(max-width:520px){.op-przejscie{padding:14px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}.op-przejscie .op-nas{padding:12px}.op-przejscie .op-nas-k{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:96px}.op-przejscie .op-nas-k h2{font-size:18px}.op-przejscie .op-nas-k p{font-size:14px}.op-przejscie .op-kon-dol button{padding:8px 12px}}@media(prefers-reduced-motion:reduce){.op-przejscie .op-przej-linia i{transition:none}}body.no-anim .op-przejscie .op-przej-linia i{transition:none}`;
   document.head.append(css);
 
   /* ---------- grupy gmin ---------- */
@@ -629,8 +633,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
       if (b) b.style.width=wKresce(k,idx+1-graZostalo/graIle);
       const sec = ui.card.querySelector(".op-sek"); if(sec) sec.textContent=Math.ceil(graZostalo/1000)+" s";
       if (!graZostalo) {
-        if(idx>=story.steps.length-1&&!nastepna(story)) graj(false);
-        else przewin(1,"X");
+        przewin(1,"X");
       } else graT=setTimeout(tik,250);
     };
     graT=setTimeout(tik,250);
@@ -996,8 +999,8 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     ui.card.querySelector(".op-lo .op-sy")?.addEventListener("click", () => lotyStop()); if (LOTY.l.length) lotyOpis();
     pasek(); strzalki(); sasiedzi();
     ui.card.querySelector(".op-prev").disabled = idx === 0;
-    { const kon = idx === st.steps.length - 1, n = kon ? nastepna(st) : null; // na telefonie przycisk mówi, co będzie dalej
-      ui.card.querySelector(".op-next").innerHTML = `<span class="op-nd">${kon ? (n ? "Następna" : "Zakończ") : "Dalej"}</span><span class="op-nt">${esc(kon ? (n ? n.title : "Wróć do opowieści") : st.steps[idx + 1].title)}</span>${ic("caret-right")}`; }
+    { const kon = idx === st.steps.length - 1; // na telefonie przycisk mówi, co będzie dalej
+      ui.card.querySelector(".op-next").innerHTML = `<span class="op-nd">Dalej</span><span class="op-nt">${esc(kon ? "Koniec i ocena" : st.steps[idx + 1].title)}</span>${ic("caret-right")}`; }
     dopasuj(true); wjedz(); requestAnimationFrame(wiecej); setTimeout(wiecej, 700); // zdjęcie potrafi wydłużyć treść
     if (blNowe) blNowe = false;
     else if (wariant == null) { punkty.kregi(); ui.card.querySelector(".op-sc").scrollTop = 0; ui.card.querySelector("h2")?.focus({ preventScroll: true }); }
@@ -1006,10 +1009,10 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     try { const u = new URL(location.href); u.searchParams.set("opowiesc", st.id); u.searchParams.set("krok", idx + 1); u.searchParams.delete("kino"); u.searchParams.delete("graj"); history.replaceState(history.state, "", u); } catch { /* adres to tylko wygoda */ }
     window.Track?.("opowiesc", { id: st.id, krok: idx + 1 });
   }
-  /* Po ostatnim kroku następna opowieść z tej samej półki (opowieści albo rekordy). */
-  const nastepna = st => { const p = STORIES.filter(s => !!s.rec === !!st.rec); return p[p.indexOf(st) + 1] || null; };
-  /* Podwójne strzałki na belce, jak przewijanie w radiu: od razu sąsiednia opowieść, na końcu półki wraca się na początek. */
-  const sasiednia = d => { const p = STORIES.filter(s => !!s.rec === !!story?.rec), i = p.indexOf(story); return i < 0 || p.length < 2 ? null : p[(i + d + p.length) % p.length]; };
+  /* Sąsiednia opowieść z tej samej półki (opowieści albo rekordy); na końcu półki wraca się na początek. */
+  const nastepna = (st, d = 1) => { const p = STORIES.filter(s => !!s.rec === !!st?.rec), i = p.indexOf(st); return i < 0 || p.length < 2 ? null : p[(i + d + p.length) % p.length]; };
+  /* Podwójne strzałki na belce, jak przewijanie w radiu: od razu inna opowieść. */
+  const sasiednia = d => nastepna(story, d);
   function doSasiedniej(d) { const n = !przejscie && sasiednia(d); if (n) start(n.id); }
   function sasiedzi() { for (const b of ui.gora.querySelectorAll("[data-op-s]")) { const d = +b.dataset.opS, n = sasiednia(d), t = `${d < 0 ? "Poprzednia" : "Następna"} opowieść: ${n?.title || ""}`; b.disabled = !n; b.setAttribute("aria-label", t); b.title = t; } }
   const PKEY = "plots.op", postepy = () => { try { return JSON.parse(localStorage.getItem(PKEY) || "{}"); } catch { return {}; } };
@@ -1022,32 +1025,40 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     przejscie = null; clearTimeout(p.timer); document.removeEventListener("visibilitychange", p.widocznosc); removeEventListener("pagehide", p.wyjscie);
     if (p.dialog.open) p.dialog.close(); p.dialog.remove();
   }
+  /* Koniec opowieści: ocena, a pod nią następna opowieść, która rusza sama po 5 sekundach. « » (Shift i strzałka) wybiera inną, odliczanie zaczyna się wtedy od nowa. */
+  const KONIEC_S = 5;
   function zapowiedz(n) {
     if (!ui || !story || przejscie) return;
     clearTimeout(graT); graA?.cancel(); graA = null;
     window.AsystentLektor?.stop(); sym?.stop(); punkty.zamknij(); wjazd = 0;
     const sc = ui.card.querySelector(".op-sc"); sc.style.transition = "none"; sc.style.transform = sc.style.opacity = "";
-    const dialog = document.createElement("dialog"); dialog.className = "op-przejscie";
-    dialog.setAttribute("aria-labelledby","op-przej-tyt"); dialog.setAttribute("aria-describedby","op-przej-opis");
-    const ok = podpisOkladki(n);
-    dialog.innerHTML = `<div class="op-przej-wnetrze"><figure><img src="img/opowiesci/${esc(n.id)}.webp?v=1" alt="" width="640" height="400" decoding="async">${ok ? `<figcaption>${esc(ok)}</figcaption>` : ""}</figure><div><p class="op-przej-kicker">${ic(n.icon)}Następna opowieść</p><h1 id="op-przej-tyt">${esc(n.title)}</h1><p id="op-przej-opis" class="op-przej-sub">${esc(n.sub)}</p><p class="op-przej-info">${n.steps.length} ${pl(n.steps.length,"krok","kroki","kroków")} · Za chwilę zaczynamy</p><div class="op-przej-akcje"><button type="button" class="op-przej-teraz">Przejdź teraz</button><button type="button" class="op-przej-wroc">Wróć</button></div><div class="op-przej-linia" aria-hidden="true"><i></i></div></div></div>`;
-    const p = { dialog, timer: 0, st: story, uid: ui, widocznosc: null, wyjscie: null, wroc: null }; przejscie = p;
-    const aktualne = () => przejscie === p && p.uid === ui && p.st === story;
-    const dalej = () => { if (!aktualne()) return; usunPrzejscie(); start(n.id); };
+    const dialog = document.createElement("dialog"); dialog.className = "op-przejscie"; dialog.setAttribute("aria-labelledby","op-przej-tyt");
+    const st = story, okladka = q => `<img src="img/opowiesci/${esc(q.id)}.webp?v=1" alt="" width="640" height="400" decoding="async"><div><h2>${esc(q.title)}</h2><p>${esc(q.sub)}</p><p class="op-przej-info">${q.steps.length} ${pl(q.steps.length,"krok","kroki","kroków")}</p></div>`;
+    dialog.innerHTML = `<div class="op-przej-wnetrze"><section class="op-kon"><h1 id="op-przej-tyt" tabindex="-1">Koniec opowieści</h1><p>${esc(st.title)}</p>${window.Opinie?.koniec?.(st) || ""}</section>${n ? `<section class="op-nas" aria-label="Następna opowieść"><div class="op-nas-g"><p>Następna opowieść <span class="op-nas-czas"></span></p><div class="op-prz" role="group" aria-label="Wybierz inną opowieść"><button type="button" class="op-nas-l" aria-label="Pokaż poprzednią opowieść" title="Poprzednia opowieść" aria-keyshortcuts="Shift+ArrowLeft">${ic("przewin-l")}</button><button type="button" class="op-nas-p" aria-label="Pokaż kolejną opowieść" title="Kolejna opowieść" aria-keyshortcuts="Shift+ArrowRight">${ic("przewin-p")}</button></div></div><div class="op-nas-k" aria-live="polite">${okladka(n)}</div><div class="op-przej-linia" aria-hidden="true"><i></i></div><div class="op-przej-akcje"><button type="button" class="op-przej-teraz">${ic("play")}Zacznij teraz</button><button type="button" class="op-przej-stoj">Zatrzymaj</button></div></section>` : ""}<div class="op-kon-dol"><button type="button" class="op-przej-wroc">${ic("caret-left")}Wróć do opowieści</button><button type="button" class="op-przej-menu">${ic("squares-four")}Wszystkie opowieści</button></div></div>`;
+    const p = { dialog, timer: 0, st, uid: ui, widocznosc: null, wyjscie: null, wroc: null }; przejscie = p; let zostalo = KONIEC_S, stoi = !n;
+    const q = x => dialog.querySelector(x), aktualne = () => przejscie === p && p.uid === ui && p.st === story;
+    const licz = () => {
+      if (!n || !aktualne()) return; clearTimeout(p.timer);
+      q(".op-nas-czas").textContent = stoi ? "" : `za ${zostalo} s`; q(".op-przej-stoj").textContent = stoi ? "Wznów" : "Zatrzymaj"; q(".op-przej-linia i").style.transform = `scaleX(${stoi ? 0 : (KONIEC_S - zostalo + 1) / KONIEC_S})`;
+      if (!stoi && !document.hidden) p.timer = setTimeout(() => { if (!aktualne()) return; if (--zostalo <= 0) dalej(); else licz(); }, 1000);
+    };
+    const odNowa = () => { zostalo = KONIEC_S; licz(); };
+    const dalej = () => { if (!n || !aktualne()) return; usunPrzejscie(); start(n.id); };
     const wroc = () => { if (!aktualne()) return; usunPrzejscie(); graj(false); ui.card.querySelector(".op-next")?.focus({preventScroll:true}); };
-    p.wroc = wroc;
-    p.widocznosc = () => { if (!aktualne()) return; clearTimeout(p.timer); if (!document.hidden) p.timer = setTimeout(dalej, 2800); };
-    p.wyjscie = () => { if (aktualne()) { usunPrzejscie(); graj(false); } };
-    dialog.querySelector("img").onerror = e => { e.target.closest("figure").hidden = true; };
-    dialog.querySelector(".op-przej-teraz").onclick = dalej; dialog.querySelector(".op-przej-wroc").onclick = wroc;
+    const zmien = d => { if (!n || !aktualne()) return; let k = nastepna(n, d); if (k === st) k = nastepna(k, d); if (!k) return; n = k; q(".op-nas-k").innerHTML = okladka(n); odNowa(); };
+    Object.assign(p, { wroc, dalej, zmien, widocznosc: licz, wyjscie: () => { if (aktualne()) { usunPrzejscie(); graj(false); } } });
+    if (n) { q(".op-przej-teraz").onclick = dalej; q(".op-nas-l").onclick = () => zmien(-1); q(".op-nas-p").onclick = () => zmien(1); q(".op-przej-stoj").onclick = () => { stoi = !stoi; odNowa(); }; }
+    q(".op-przej-wroc").onclick = wroc; q(".op-przej-menu").onclick = () => { if (aktualne()) { usunPrzejscie(); close(); } };
+    /* ocena daje chwilę więcej, a pisanie komentarza zatrzymuje odliczanie */
+    dialog.addEventListener("click", e => { const b = e.target.closest?.("[data-oc]"); if (!b || !n) return; if (b.dataset.oc === "kom") { stoi = true; licz(); } else if (!stoi) odNowa(); });
     dialog.addEventListener("cancel", e => { e.preventDefault(); wroc(); });
     dialog.addEventListener("close", wroc);
     document.body.append(dialog); dialog.showModal();
-    dialog.querySelector(".op-przej-teraz").focus({preventScroll:true});
+    q("h1").focus({preventScroll:true});
     document.addEventListener("visibilitychange", p.widocznosc); addEventListener("pagehide", p.wyjscie);
-    p.widocznosc();
+    licz();
   }
-  function go(i) { if (!story || przejscie) return; if (i >= story.steps.length) { const n = nastepna(story); n ? zapowiedz(n) : close(); return; } idx = Math.max(0, i); bliskiModel=modelZwiniety=false; wariant = blisko = null; render(); }
+  function go(i) { if (!story || przejscie) return; if (i >= story.steps.length) { zapowiedz(nastepna(story)); return; } idx = Math.max(0, i); bliskiModel=modelZwiniety=false; wariant = blisko = null; render(); }
   const lekka = id => !!STORIES.find(s => s.id === (ALIAS[id] || id))?.lekka;
   async function dane() { try { await load(); return true; } catch { app.toast?.("Dane gmin są chwilowo niedostępne"); close(); return false; } }
   async function start(id, step = 0) {
@@ -1131,7 +1142,12 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
   }
   /* Strzałki klawiatury należą do opowieści, także po kliknięciu w mapę: na boki zmieniają krok, w górę i w dół najpierw przewijają tekst. Spacja odtwarza. */
   function klawisze(e) {
-    if (przejscie && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); przejscie.wroc(); return; }
+    if (przejscie) {
+      if (document.querySelector(".oc-okno[open]") || e.altKey || e.ctrlKey || e.metaKey) return; // pisze komentarz
+      const k = e.key, d = k === "ArrowRight" ? 1 : k === "ArrowLeft" ? -1 : 0; if (k !== "Escape" && !d || d && !e.shiftKey && e.target.closest?.(".oc-gw")) return;
+      e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return;
+      if (!d) przejscie.wroc(); else if (e.shiftKey) przejscie.zmien(d); else d > 0 ? przejscie.dalej() : przejscie.wroc(); return;
+    }
     if (!ui || !story || przejscie || window.ListaObiektow?.otwarta() || e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey && !/^Arrow(Left|Right)$/.test(e.key) || e.target.closest?.("input,select,textarea,[contenteditable=true],[role=textbox]") || document.querySelector("dialog[open],[role=dialog][aria-modal=true]:not([hidden])")) return;
     // Po wybraniu podkładu fokus często pozostaje na przycisku mapy. Blokuj strzałki tylko w otwartym kompaktowym wyborze, nie na zamkniętej pieczęci ani w zwykłym pasku.
     if (ui.pk?.dataset?.open === "1" && e.target.closest?.(".op-pk,.plots-podklad-znak")) return;
@@ -1141,7 +1157,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     else if (k === "ArrowDown" || k === "ArrowUp") { const d = k === "ArrowDown" ? 1 : -1; if (d > 0 ? !dol : s.scrollTop > 1) { s.scrollBy({ top: d * 90, behavior: bezRuchu() ? "auto" : "smooth" }); if (gra) odnow(); } else if (!e.repeat) r = d; }
     else if (k === " " && !e.target.closest?.("button,a,[role=button]")) graj(!gra); else return;
     e.preventDefault(); e.stopPropagation();
-    if (r && !e.repeat && idx + r >= 0 && (idx + r < story.steps.length || !!nastepna(story))) {
+    if (r && !e.repeat && idx + r >= 0 && idx + r <= story.steps.length) {
       if (gra) odnow();
       // Klawiatura przechodzi od razu; nie odkłada kolejnych naciśnięć na tę samą, starą pozycję.
       if (!bezRuchu()) { wjazd = r; ui.card.dataset.os = k === "ArrowDown" || k === "ArrowUp" ? "Y" : "X"; }
@@ -1153,8 +1169,8 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     card.dataset.w = "pol"; card.innerHTML = `<button type="button" class="op-uch" aria-label="Powiększ tekst"></button><div class="op-sc"><p class="op-loading" role="status">Wczytuję opowieść…</p></div><div class="op-zas" aria-hidden="true"><i>${ic("caret-down")}</i></div><div class="op-wie nie" aria-hidden="true"><button type="button" tabindex="-1">Czytaj dalej${ic("caret-right")}</button></div><div class="op-palec" aria-hidden="true"><i>${PALEC}</i><span>Przesuń palcem w bok<br><small>żeby iść dalej albo wrócić</small></span></div><div class="op-mjs"></div><nav class="op-nav" aria-label="Kroki opowieści"><button type="button" class="op-prev" aria-label="Wstecz" aria-keyshortcuts="ArrowLeft PageUp" title="Wstecz (←)">${ic("caret-left")}</button><button type="button" class="op-gra" aria-pressed="false" aria-label="Odtwarzaj opowieść">${ic("play")}<span>Odtwarzaj</span></button><button type="button" class="op-tam" aria-label="Zobacz na mapie">${ic("map-trifold")}</button><button type="button" class="op-mapa" aria-label="Zwiń tekst i pokaż całą mapę">${ic("caret-down")}<span>Zwiń</span></button><button type="button" class="op-next" aria-keyshortcuts="ArrowRight PageDown" title="Dalej (→)">Dalej${ic("caret-right")}</button></nav>`;
     window.OPOWIESCI_KADR.czekaj(card);
     const wyj = document.createElement("button"); wyj.type = "button"; wyj.className = "op-wyj"; wyj.setAttribute("aria-label", "Zamknij opowieść i wróć do mapy"); wyj.innerHTML = `${ic("x")}Do mapy`; wyj.onclick = () => punkty.maDokad() ? punkty.naWidok() : leave();
-    const lista = document.createElement("button"); lista.type = "button"; lista.className = "op-wyj op-lista"; lista.setAttribute("aria-label", "Wróć do listy opowieści"); lista.innerHTML = `${ic("caret-left")}Opowieści`; lista.onclick = () => close();
-    const prz = document.createElement("div"); prz.className = "op-prz"; prz.setAttribute("role", "group"); prz.setAttribute("aria-label", "Inne opowieści"); prz.innerHTML = [[-1, "przewin-l", "Poprzednia opowieść"], [1, "przewin-p", "Następna opowieść"]].map(([d, i, n]) => `<button type="button" data-op-s="${d}" aria-label="${n}" aria-keyshortcuts="Shift+Arrow${d < 0 ? "Left" : "Right"}">${ic(i)}</button>`).join(""); prz.onclick = e => { const b = e.target.closest("[data-op-s]"); if (b) doSasiedniej(+b.dataset.opS); };
+    const lista = document.createElement("button"); lista.type = "button"; lista.className = "op-wyj op-lista"; lista.setAttribute("aria-label", "Wróć do listy opowieści"); lista.title = "Wszystkie opowieści"; lista.innerHTML = `${ic("caret-left").replace('class="', 'class="op-li-k ')}${ic("squares-four").replace('class="', 'class="op-li-m ')}Opowieści`; lista.onclick = () => close();
+    const prz = document.createElement("div"); prz.className = "op-prz"; prz.setAttribute("role", "group"); prz.setAttribute("aria-label", "Inne opowieści"); prz.innerHTML = [[-1, "przewin-l", "Poprzednia opowieść"], [1, "przewin-p", "Następna opowieść"]].map(([d, i, n]) => `<button type="button" data-op-s="${d}" aria-label="${n}" aria-keyshortcuts="Shift+Arrow${d < 0 ? "Left" : "Right"}">${d < 0 ? ic(i) : ""}<span>${n}</span>${d > 0 ? ic(i) : ""}</button>`).join(`<i aria-hidden="true">Inna opowieść</i>`); prz.onclick = e => { const b = e.target.closest("[data-op-s]"); if (b) doSasiedniej(+b.dataset.opS); };
     const gora = document.createElement("div"); gora.className = "op-belka"; gora.innerHTML = `<div class="op-pas" aria-hidden="true"></div><div class="op-gr"></div>`; const pas = gora.firstChild, rzad = gora.lastChild; rzad.append(lista, prz);
     if (document.fullscreenEnabled) { const p = document.createElement("button"); p.type = "button"; p.className = "op-wyj op-pelny"; p.innerHTML = ic("pelny-ekran"); p.onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }; rzad.append(p); }
     rzad.append(wyj);

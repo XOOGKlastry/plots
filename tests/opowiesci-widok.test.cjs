@@ -43,15 +43,16 @@ test('kółko i gładzik: najpierw tekst, od brzegu jeden ruch to jeden krok, os
  const o=karta({idx:4});o.kolko(o.card);o.wyslij('wheel',{deltaX:0,deltaY:200});assert.deepEqual(o.kroczki,[]);
 });
 test('klawiatura: strzałki na boki zmieniają krok, w dół przewija tekst, spacja odtwarza, a pola i okna są nietknięte',()=>{
- const k=karta({tresc:360}),e=(key,o={})=>{const z={key,target:k.cel(),preventDefault(){z.stop=true},stopPropagation(){},...o};k.klawisze(z);return z};
+ const k=karta({tresc:360}),e=(key,o={})=>{const z={key,target:k.cel(),preventDefault(){z.stop=true},stopPropagation(){},stopImmediatePropagation(){},...o};k.klawisze(z);return z};
  e('ArrowRight');assert.deepEqual(k.kroczki,[2]);e('ArrowLeft');assert.deepEqual(k.kroczki,[2,1]);
  assert.ok(e('ArrowDown').stop);assert.equal(k.sc.scrollTop,60);assert.equal(k.kroczki.length,2);e('ArrowDown');assert.deepEqual(k.kroczki,[2,1,2]);
  e(' ');assert.equal(k.stan(),true);e(' ');assert.equal(k.stan(),false);assert.ok(!e(' ',{target:k.cel('button')}).stop);
  assert.ok(!e('ArrowRight',{target:k.cel('input')}).stop);assert.ok(!e('ArrowRight',{altKey:true}).stop);k.document.querySelector=()=>({});assert.ok(!e('ArrowRight').stop);assert.equal(k.kroczki.length,3);
- k.document.querySelector=()=>null;k.ctx.idx=4;e('ArrowRight');assert.equal(k.kroczki.length,3);
+ k.document.querySelector=()=>null;k.ctx.idx=4;e('ArrowRight');assert.equal(k.kroczki.length,4); // za ostatnim krokiem jest ekran końca
+ const p=[];k.ctx.przejscie={wroc:()=>p.push('wróć'),dalej:()=>p.push('dalej'),zmien:d=>p.push(d)};e('ArrowRight',{shiftKey:true});e('ArrowLeft',{shiftKey:true});e('ArrowRight');e('ArrowLeft');e('Escape');assert.deepEqual(p,[1,-1,'dalej','wróć','wróć']);assert.ok(!e('Enter').stop);assert.equal(k.kroczki.length,4);
 });
 test('strzałki po wyborze mapy, szybkie naciśnięcia, otwarty wybór i edytory',()=>{
- const k=karta(),e=(key,o={})=>{const z={key,target:k.cel(),preventDefault(){z.stop=true},stopPropagation(){},...o};k.klawisze(z);return z};
+ const k=karta(),e=(key,o={})=>{const z={key,target:k.cel(),preventDefault(){z.stop=true},stopPropagation(){},stopImmediatePropagation(){},...o};k.klawisze(z);return z};
  k.ctx.ui.pk={dataset:{open:"0"}};
  e('ArrowRight',{target:k.cel('.plots-podklad-znak')});e('ArrowRight',{target:k.cel('.op-pk')});assert.deepEqual(k.kroczki,[2,3]);
  e('ArrowRight',{repeat:true});assert.deepEqual(k.kroczki,[2,3]);
@@ -84,19 +85,25 @@ test('okładki: nie pokazują wewnętrznych kluczy, właściwe informacje o źr�
  assert.match(ctx.window.t.htmlPodpisOkladki({okl:['','Ortofotomapa: GUGiK']}),/Ortofotomapa: GUGiK/);
  assert.equal((O.match(/htmlPodpisOkladki\(s\)/g)||[]).length,3);
 });
-test('zapowiedź po końcu, nie przed wznowieniem: dialog, rzeczywiste dane, timer i porzucenie',()=>{
+test('koniec opowieści: ocena, następna za 5 sekund, inna przez « », menu, zatrzymanie i porzucenie',()=>{
  const src=part('  function usunPrzejscie()','  const lekka =');
  const calls=[],listeners=new Map(),buttons={},attrs={},style={},timers=new Map();
  let seq=0,active=false;
- const dialog={open:false,querySelector(q){return buttons[q]??=(q==='img'?{}:{focus(){}})},setAttribute(k,v){attrs[k]=v},addEventListener(k,f){listeners.set(k,f)},showModal(){this.open=true},close(){this.open=false;listeners.get('close')?.()},remove(){calls.push('remove')}};
+ const dialog={open:false,querySelector(q){return buttons[q]??={style:{},focus(){}}},setAttribute(k,v){attrs[k]=v},addEventListener(k,f){listeners.set(k,f)},showModal(){this.open=true},close(){this.open=false;listeners.get('close')?.()},remove(){calls.push('remove')}};
  const document={hidden:false,body:{append(d){assert.equal(d,dialog)}},createElement(){return dialog},addEventListener(k,v){listeners.set(k,v)},removeEventListener(k){listeners.delete(k)}};
- const a={id:'a',steps:[{}]},next={id:'kawalki',title:'Gminy w kawałkach',sub:'Trzydzieści gmin',icon:'map-pin',steps:[{},{}],okl:['','s39_mokre']};
- const c=vm.createContext({document,window:{},przejscie:null,ui:{card:{querySelector:()=>({style,focus(){}})}},story:a,idx:0,graT:0,graA:null,sym:null,punkty:{zamknij(){}},wjazd:0,esc:String,ic:String,pl:(n,a,b)=>b,podpisOkladki:()=>'',setTimeout(f,ms){timers.set(++seq,{f,ms});return seq},clearTimeout(i){timers.delete(i)},addEventListener(k,f){listeners.set(k,f)},removeEventListener(k){listeners.delete(k)},start(id){calls.push(id)},graj(on){calls.push(on)},close(){calls.push('close')},render(){calls.push('render')},nastepna:()=>next});
+ const a={id:'a',steps:[{}]},next={id:'kawalki',title:'Gminy w kawałkach',sub:'Trzydzieści gmin',icon:'map-pin',steps:[{},{}],okl:['','s39_mokre']},inna={id:'karp',title:'Skąd się bierze karp',sub:'Stawy',steps:[{}]};
+ const c=vm.createContext({document,window:{},przejscie:null,ui:{card:{querySelector:()=>({style,focus(){}})}},story:a,idx:0,graT:0,graA:null,sym:null,punkty:{zamknij(){}},wjazd:0,esc:String,ic:String,pl:(n,a,b)=>b,podpisOkladki:()=>'',setTimeout(f,ms){timers.set(++seq,{f,ms});return seq},clearTimeout(i){timers.delete(i)},addEventListener(k,f){listeners.set(k,f)},removeEventListener(k){listeners.delete(k)},start(id){calls.push(id)},graj(on){calls.push(on)},close(){calls.push('close')},render(){calls.push('render')},nastepna:(q,d=1)=>q===a?next:q===next?(d>0?inna:a):d>0?a:next});
  vm.runInContext(src+'window.mod={zapowiedz,usunPrzejscie,go};',c);
- c.window.mod.go(1);assert.equal(dialog.open,true);assert.match(dialog.innerHTML,/Gminy w kawałkach/);assert.match(dialog.innerHTML,/Trzydzieści gmin/);assert.doesNotMatch(dialog.innerHTML,/s39_mokre/);assert.equal([...timers.values()][0].ms,2800);
+ const tik=()=>{const [k,t]=[...timers.entries()][0];timers.delete(k);assert.equal(t.ms,1000);t.f();};
+ c.window.mod.go(1);assert.equal(dialog.open,true);for(const x of [/Koniec opowieści/,/Gminy w kawałkach/,/Trzydzieści gmin/,/Wszystkie opowieści/,/Shift\+ArrowRight/])assert.match(dialog.innerHTML,x);assert.doesNotMatch(dialog.innerHTML,/s39_mokre/);assert.equal(buttons['.op-nas-czas'].textContent,'za 5 s');
  document.hidden=true;listeners.get('visibilitychange')();assert.equal(timers.size,0);
  document.hidden=false;listeners.get('visibilitychange')();assert.equal(timers.size,1);
+ tik();tik();assert.equal(buttons['.op-nas-czas'].textContent,'za 3 s');buttons['.op-nas-p'].onclick();assert.match(buttons['.op-nas-k'].innerHTML,/Skąd się bierze karp/);assert.equal(buttons['.op-nas-czas'].textContent,'za 5 s');assert.equal(timers.size,1);
+ buttons['.op-nas-p'].onclick();assert.match(buttons['.op-nas-k'].innerHTML,/Gminy w kawałkach/); // skończona opowieść nie wraca jako następna
+ buttons['.op-przej-stoj'].onclick();assert.equal(timers.size,0);assert.equal(buttons['.op-przej-stoj'].textContent,'Wznów');buttons['.op-przej-stoj'].onclick();assert.equal(timers.size,1);
  buttons['.op-przej-wroc'].onclick();assert.deepEqual(calls,['remove',false]);assert.equal(timers.size,0);assert.equal(dialog.open,false);
  c.window.mod.go(1);const fn=[...timers.values()][0].f; c.window.mod.usunPrzejscie();fn();assert.deepEqual(calls,['remove',false,'remove']);
+ c.window.mod.go(1);buttons['.op-przej-menu'].onclick();assert.equal(calls.at(-1),'close');
+ c.window.mod.go(1);buttons['.op-nas-p'].onclick();for(let n=0;n<5;n++)tik();assert.equal(calls.at(-1),'karp');
  c.window.mod.go(1);buttons['.op-przej-teraz'].onclick();assert.equal(calls.at(-1),'kawalki');
 });

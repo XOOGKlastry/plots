@@ -65,7 +65,7 @@ test("nowe przyciski wchodzą między stare, a stare zostają na miejscu",()=>{
   ctx.f({...p,krok:"inny",lista:[...p.lista,{v:"x"}]},"orto",st);assert.equal(B.length,6,"pasek innego kroku nie jest doklejany");
 });
 test("spisy podkładów i galeria ruszają razem z danymi kroku",()=>{
-  const r=kawalek("  async function render() {","  /* Po ostatnim kroku następna");const i=r.indexOf("[WYCIETE, WYCINKI, INDEX_MAP, ARKUSZE]");assert.ok(i>0&&i<r.indexOf("await wizStep("));assert.ok(r.indexOf("galeria(st.id)")<r.indexOf("await wizStep("));
+  const r=kawalek("  async function render() {","  /* Sąsiednia opowieść z tej samej półki");const i=r.indexOf("[WYCIETE, WYCINKI, INDEX_MAP, ARKUSZE]");assert.ok(i>0&&i<r.indexOf("await wizStep("));assert.ok(r.indexOf("galeria(st.id)")<r.indexOf("await wizStep("));
 });
 test("zerwany kafel lotu ma jedną powtórkę, a porzucony żadnej",async()=>{
   const proba=async(bledy,porzuc,o={byteLength:9000,toString:()=>"obraz"})=>{const Z=[],stop=new AbortController();let f;const c=vm.createContext({maplibregl:{addProtocol:(n,x)=>{f=x}},Error,setTimeout:x=>{if(porzuc)stop.abort();x()},fetch:async u=>{Z.push(u);if(Z.length<=bledy)throw TypeError("Failed to fetch");return {ok:true,arrayBuffer:async()=>o}}});

@@ -4,7 +4,7 @@
    Zmiana języka przeładowuje stronę, więc żaden moduł nie musi o tym wiedzieć. Tekst rysowany na płótnie i podpisy na mapie tłumaczą się wprost: Jezyk.czysty("…"). */
 globalThis.Jezyk = (() => {
   "use strict";
-  const WER = "8b934db4", KEY = "mp.jezyk", LICZ = /(?<![\p{L}\d.,])(?:\d{1,3}(?: \d{3})+(?!\d| \d\d?(?!\d))|\d+)(?:,\d+)?(?![\d,])/gu, LIN = /^(B|I|EM|STRONG|U|SUP|SUB|BR)$/, ATR = ["aria-label", "title", "placeholder", "alt", "data-label"];
+  const WER = "c2d59630", KEY = "mp.jezyk", LICZ = /(?<![\p{L}\d.,])(?:\d{1,3}(?: \d{3})+(?!\d| \d\d?(?!\d))|\d+)(?:,\d+)?(?![\d,])/gu, LIN = /^(B|I|EM|STRONG|U|SUP|SUB|BR)$/, ATR = ["aria-label", "title", "placeholder", "alt", "data-label"];
   const norm = s => s.replace(/\u00ad/g, "").replace(/[\s\u00a0\u202f\u2009]+/g, " ").trim(), re = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   /* 1 234,5 → 1,234.5; po przecinku tysięcy stoi niewidoczny znak ZN, żeby ten sam napis przetłumaczony drugi raz nie zmienił się w ułamek */
   const ZN = "\u2060", liczba = s => { const [a, b] = s.split(","); return a.replace(/ /g, "," + ZN) + (b ? "." + b : ""); }, liczby = s => s.replace(LICZ, liczba).replace(/(\d) r\.$/, "$1");

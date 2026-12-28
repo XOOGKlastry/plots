@@ -68,7 +68,7 @@
       ["opowiesci-trzydziestetrzecie.js?v=1", "OPOWIESCI_TRZYDZIESTETRZECIE"],
       ["opowiesci-trzydziesteczwarte.js?v=2", "OPOWIESCI_TRZYDZIESTECZWARTE"],
       ["opowiesci-trzydziestepiate.js?v=1", "OPOWIESCI_TRZYDZIESTEPIATE"],
-      ["opowiesci-trzydziesteszoste.js?v=1", "OPOWIESCI_TRZYDZIESTESZOSTE"], ["opowiesci-trzydziestesiodme.js?v=1", "OPOWIESCI_TRZYDZIESTESIODME"], ["opowiesci-trzydziesteosme.js?v=4", "OPOWIESCI_TRZYDZIESTEOSME"], ["opowiesci-wiejskie.js?v=1", "OPOWIESCI_WIEJSKIE"], ["opowiesci-czterdzieste.js?v=2", "OPOWIESCI_CZTERDZIESTE"], ["opowiesci-czterdziestepierwsze.js?v=5", "OPOWIESCI_CZTERDZIESTEPIERWSZE"], ["opowiesci-czterdziestedrugie.js?v=1", "OPOWIESCI_CZTERDZIESTEDRUGIE"], ["opowiesci-czterdziestetrzecie.js?v=1", "OPOWIESCI_CZTERDZIESTETRZECIE"], ["opowiesci-czterdziesteczwarte.js?v=3", "OPOWIESCI_CZTERDZIESTECZWARTE"], ["opowiesci-czterdziestepiate.js?v=1", "OPOWIESCI_CZTERDZIESTEPIATE"],
+      ["opowiesci-trzydziesteszoste.js?v=1", "OPOWIESCI_TRZYDZIESTESZOSTE"], ["opowiesci-trzydziestesiodme.js?v=1", "OPOWIESCI_TRZYDZIESTESIODME"], ["opowiesci-trzydziesteosme.js?v=5", "OPOWIESCI_TRZYDZIESTEOSME"], ["opowiesci-wiejskie.js?v=1", "OPOWIESCI_WIEJSKIE"], ["opowiesci-czterdzieste.js?v=2", "OPOWIESCI_CZTERDZIESTE"], ["opowiesci-czterdziestepierwsze.js?v=5", "OPOWIESCI_CZTERDZIESTEPIERWSZE"], ["opowiesci-czterdziestedrugie.js?v=1", "OPOWIESCI_CZTERDZIESTEDRUGIE"], ["opowiesci-czterdziestetrzecie.js?v=1", "OPOWIESCI_CZTERDZIESTETRZECIE"], ["opowiesci-czterdziesteczwarte.js?v=3", "OPOWIESCI_CZTERDZIESTECZWARTE"], ["opowiesci-czterdziestepiate.js?v=1", "OPOWIESCI_CZTERDZIESTEPIATE"],
     ["opowiesci-tychy.js?v=5", "OPOWIESCI_TYCHY"],
     ["opowiesci-bryly.js?v=4", "OPOWIESCI_BRYLY"],
     ["opowiesci-czas.js?v=13", "OPOWIESCI_CZAS"],
@@ -77,10 +77,10 @@
     ["lista-obiektow.js?v=4", "ListaObiektow"],
     ["opowiesci-punkty.js?v=17", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=4", "OPOWIESCI_PODKLADY"],
-    ["opowiesci-daty.js?v=51", "OPOWIESCI_DATY"],
+    ["opowiesci-daty.js?v=52", "OPOWIESCI_DATY"],
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
     ["opowiesci-kadr.js?v=3", "OPOWIESCI_KADR"],
-    ["opinie.js?v=2", "Opinie"],
+    ["opinie.js?v=3", "Opinie"],
     ["opowiesci-okolica.js?v=1", "OpowiesciOkolica"],
     ["opowiesci-udostepnij.js?v=2", "OpowiesciUdostepnij"],
   ];
@@ -88,7 +88,7 @@
   function loadStories(){
     if(window.Opowiesci)return Promise.resolve(window.Opowiesci);
     if(!storiesPending)storiesPending=Promise.all(stories.map(([src,name])=>load(src,name)))
-      .then(()=>load("opowiesci.js?v=120","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
+      .then(()=>load("opowiesci.js?v=121","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
     return storiesPending;
   }
   window.AtlasLoadStories=loadStories;
@@ -112,7 +112,7 @@
       .finally(()=>{delete b.dataset.moduleLoading;b.removeAttribute("aria-busy");});
   },true);
   // Formularz kontaktu: przycisk [data-kontakt] gdziekolwiek w serwisie albo adres ?kontakt=1.
-  const kontakt=()=>load("opinie.js?v=2","Opinie").then(o=>o.kontakt()).catch(()=>app.toast("Nie udało się wczytać formularza. Spróbuj ponownie."));
+  const kontakt=()=>load("opinie.js?v=3","Opinie").then(o=>o.kontakt()).catch(()=>app.toast("Nie udało się wczytać formularza. Spróbuj ponownie."));
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-kontakt]");if(b){e.preventDefault();kontakt();}});
   if(q.get("kontakt")==="1")kontakt();
   // Planer biogazowni: wczytywany dopiero po kliknięciu przycisku [data-biogaz] albo z adresu ?biogaz=1 (?biogaz=lon,lat,promień).

@@ -138,7 +138,7 @@ window.OPOWIESCI_DATY = {
   "papier": {"updated":"2026-12-28T14:14:44.905Z","fingerprint":"88c7c59a027b309a24ab84cae87bb3a6db41a358619e78a4ce1bcd729cfa9093"},
   "parki": {"updated":"2026-12-25T02:33:17+01:00","fingerprint":"1287ffd03fbb0f4e6b886394451ece381f1ba0ef8a1f5a5fed9cefa5d0b3a868"},
   "pedzle": {"updated":"2026-12-27T13:28:40.664Z","fingerprint":"382313257cd019563de1f6895d7fc1f8e14d35cd31d4e06a8390c47ca5aa3fe7"},
-  "pgr": {"updated":"2026-12-28T22:05:46.560Z","fingerprint":"f68d8c5acb72805274dc2d472248768ec6905d5398adff860308c8beeb035324"},
+  "pgr": {"updated":"2026-12-28T22:54:16.550Z","fingerprint":"709cdcb19673ca25e81f332f3734393d97438c31388370dfa57ce64681ab2ee4"},
   "pilka": {"updated":"2026-12-21T22:27:09+01:00","fingerprint":"8fa09cf635e7a57c8e42e730ff2efcefecbc296d0d2e716d06e2d8740329dfc6"},
   "piwo": {"updated":"2026-12-27T03:48:02.701Z","fingerprint":"9d55898c33b61ef81031d03d814255e913bde5bc872323e7590d24ceb4589e20"},
   "plan": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"c3134b7c09de0d878936901d29f60b86f9f13aec8808518838dfd079d2c77c4b"},
