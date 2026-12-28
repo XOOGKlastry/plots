@@ -150,7 +150,9 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
 /* Redakcja: prawdziwe okładki i tematy, bez dekoracyjnych fikcyjnych map. */
 .op-editorial{margin:0 0 27px;padding:0;display:grid;gap:12px;color:#173b43}.op-editorial .op-ed-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.op-editorial .op-ed-head h2{margin:0;font-size:22px;letter-spacing:-.035em;color:#173b43}.op-editorial .op-ed-head span{font-size:11px;color:#50666e;font-weight:600;white-space:nowrap}.op-ed-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px}.op-ed-hero,.op-ed-card{background:#fff;text-align:left;font:inherit;color:#173b43;cursor:pointer;border:1px solid #dfe7ea;border-radius:18px;overflow:hidden;box-shadow:0 3px 16px #163c4b0d;min-width:0}.op-ed-hero{position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:0}.op-ed-hero>img{width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;background:#e4eeef}.op-ed-hero>span{display:flex;flex-direction:column;gap:6px;padding:17px 19px}.op-ed-kicker{color:#2e6474;font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.op-ed-hero b{font-size:25px;line-height:1.12;letter-spacing:-.025em}.op-ed-hero small{font-size:14px;line-height:1.45;color:#455960}.op-ed-hero .op-fk{font-style:normal}.op-ed-stack{display:grid;gap:10px;align-content:stretch}.op-ed-card{display:flex;align-items:center;gap:12px;padding:10px 13px;min-height:88px}.op-ed-card>i{background:#e7f0f2;border-radius:14px;color:#254b5d;width:49px;height:49px;display:grid;place-items:center;flex:none}.op-ed-card>i .ic{width:25px;height:25px}.op-ed-card>span{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}.op-ed-card b{font-size:16px;line-height:1.25;color:#254b5d;overflow-wrap:anywhere}.op-ed-card small{font-size:12px;color:#4e626a;line-height:1.35}.op-ed-card>.ic{width:17px;height:17px;flex:none}.op-ed-hero:hover,.op-ed-card:hover{border-color:#7ea4b2;box-shadow:0 6px 24px #163c4b19}.op-ed-date{font-size:10.5px;color:#596c72;line-height:1.35;font-weight:500;display:block}.op-menu.op-szuka .op-editorial{display:none}.op-ile:empty{display:none}.op-loading{font-size:14px;line-height:1.4;color:#51666e;padding:12px 0}.op-retry{border:1px solid #dce4e8;border-radius:10px;background:#e7eff2;color:#254b5d;min-height:44px;padding:9px 14px;font:650 13px var(--ui,system-ui,sans-serif);cursor:pointer}
 @media(max-width:760px){.op-ed-layout{grid-template-columns:minmax(0,1fr)}.op-editorial{gap:9px;margin-bottom:22px}.op-editorial .op-ed-head h2{font-size:19px}.op-ed-hero>img{aspect-ratio:16/7}.op-ed-hero>span{padding:12px 14px}.op-ed-hero b{font-size:22px}.op-ed-stack{gap:7px}.op-ed-card{min-height:70px;padding:8px 11px}.op-ed-card>i{width:43px;height:43px}.op-ed-card b{font-size:15px}}
-@media(prefers-reduced-motion:reduce){.op-ed-card,.op-ed-hero{transition:none!important}}`;
+@media(prefers-reduced-motion:reduce){.op-ed-card,.op-ed-hero{transition:none!important}}
+.op-przejscie{box-sizing:border-box;position:fixed;inset:0;z-index:2000;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(20px,5vw,64px) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border:0;background:#163742;color:#fff;overflow:auto;overscroll-behavior:contain;display:none;font:15px/1.5 var(--ui,system-ui,sans-serif)}
+.op-przejscie[open]{display:grid;place-items:center}.op-przejscie::backdrop{background:#163742}.op-przejscie .op-przej-wnetrze{width:min(920px,100%);display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,5vw,56px);align-items:center;margin:auto}.op-przejscie figure{margin:0;min-width:0}.op-przejscie figure img{display:block;width:100%;height:auto;max-height:44dvh;object-fit:contain;aspect-ratio:16/10;border-radius:12px;background:#244b56}.op-przejscie figcaption{font-size:11px;color:#c4d6db;margin-top:8px}.op-przejscie figure[hidden]{display:none}.op-przejscie .op-przej-wnetrze:has(figure[hidden]){grid-template-columns:1fr;text-align:center;max-width:620px}.op-przejscie .op-przej-kicker{display:flex;align-items:center;gap:8px;color:#c3e3df;letter-spacing:.11em;text-transform:uppercase;font-size:12px;font-weight:700;margin:0 0 14px}.op-przejscie .op-przej-wnetrze:has(figure[hidden]) .op-przej-kicker{justify-content:center}.op-przejscie .op-przej-kicker .ic{width:24px;height:24px}.op-przejscie h1{font-size:clamp(27px,4.7vw,54px);line-height:1.04;letter-spacing:-.035em;margin:0 0 12px;color:#fff}.op-przejscie p{overflow-wrap:anywhere}.op-przejscie .op-przej-sub{font-size:clamp(15px,2vw,20px);line-height:1.35;color:#e8f0f3;margin:0 0 18px}.op-przejscie .op-przej-info{font-size:12px;color:#c4d6db;margin:0 0 18px}.op-przejscie .op-przej-akcje{display:flex;gap:9px;flex-wrap:wrap}.op-przejscie .op-przej-akcje button{cursor:pointer;min-height:44px;padding:8px 18px;border:1px solid #90b1b8;border-radius:99px;background:transparent;color:#fff;font:650 13px var(--ui,system-ui,sans-serif)}.op-przejscie .op-przej-akcje .op-przej-teraz{background:#fff;color:#163742;border-color:#fff}.op-przejscie button:focus-visible{outline:2px solid #c3e3df;outline-offset:3px}.op-przejscie .op-przej-wnetrze:has(figure[hidden]) .op-przej-akcje{justify-content:center}.op-przejscie .op-przej-linia{height:3px;background:#4d7079;border-radius:3px;overflow:hidden;margin:22px 0 0}.op-przejscie .op-przej-linia i{display:block;width:100%;height:100%;background:#c3e3df;transform-origin:left;animation:op-przej-czas 2.8s linear both}@keyframes op-przej-czas{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media(max-width:680px){.op-przejscie .op-przej-wnetrze{grid-template-columns:1fr;gap:20px;max-width:420px}.op-przejscie figure img{max-height:32dvh}.op-przejscie .op-przej-kicker{margin-bottom:10px}.op-przejscie h1{font-size:clamp(25px,7vw,38px)}.op-przejscie .op-przej-sub,.op-przejscie .op-przej-info{margin-bottom:12px}.op-przejscie .op-przej-linia{margin-top:16px}}@media(max-height:500px) and (max-width:680px){.op-przejscie figure{display:none}}@media(prefers-reduced-motion:reduce){.op-przejscie .op-przej-linia{display:none}}body.no-anim .op-przejscie .op-przej-linia{display:none}`;
   document.head.append(css);
 
   /* ---------- grupy gmin ---------- */
@@ -575,7 +577,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
   const prosto = () => { if (!map.getPitch()) return; map.once("moveend", () => { if (!story && map.getPitch()) map.jumpTo({ pitch: 0, bearing: 0 }); }); map.easeTo({ pitch: 0, bearing: 0, duration: calm() ? 0 : 500 }); };
 
   /* ---------- karta ---------- */
-  let ui = null, story = null, idx = 0, rtok = 0, wariant = null, wizTip = null, obiekty = null, punktyGotowe = false;
+  let ui = null, story = null, idx = 0, rtok = 0, wariant = null, wizTip = null, obiekty = null, punktyGotowe = false, przejscie = null, startSerial = 0;
   /* Pasek u góry: kreska to krok, a w długiej opowieści rozdział. Numer kreski, w której jesteśmy, potrzebny jest odtwarzaniu. */
   const kreski = () => { const n = story.steps.length, R = rozdzialy(story); return n <= 24 ? story.steps.map((_, i) => [i, i + 1]) : R.length > 1 ? R.map(([, i], j) => [j ? i : 0, R[j + 1]?.[1] ?? n]) : [[0, n]]; };
   const wKresce = ([a, b], i) => Math.max(0, Math.min(1, (i - a) / (b - a))) * 100 + "%";
@@ -591,10 +593,10 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     if (gra && story && idx >= story.steps.length - 1) { go(0); return; } if (gra) graDalej();
   }
   function graDalej() {
-    clearTimeout(graT); graA?.cancel(); graA = null; if (!gra || !ui || !story || ui.card.getAttribute("aria-busy") === "true") return;
+    clearTimeout(graT); graA?.cancel(); graA = null; if (!gra || !ui || !story || przejscie || ui.card.getAttribute("aria-busy") === "true") return;
     const ms = czasKroku(), nr = kreski().findIndex(([a, b]) => idx >= a && idx < b), k = kreski()[nr], b = ui.pas.children[nr]?.firstChild, s = ui.card.querySelector(".op-sc");
     graA = b?.animate?.([{ width: wKresce(k, idx) }, { width: wKresce(k, idx + 1) }], { duration: ms, easing: "linear" }) || null;
-    const koniec = () => { if (!gra || !ui) return; if (document.hidden || window.AsystentLektor?.speaking?.() || document.querySelector("dialog[open]")) { graT = setTimeout(koniec, 700); return; } if (idx >= story.steps.length - 1) graj(false); else przewin(1, "X"); };
+    const koniec = () => { if (!gra || !ui) return; if (document.hidden || window.AsystentLektor?.speaking?.() || document.querySelector("dialog[open]")) { graT = setTimeout(koniec, 700); return; } if (idx >= story.steps.length - 1 && !nastepna(story)) graj(false); else przewin(1, "X"); };
     graT = setTimeout(() => { if (!gra || !ui) return; const n = dolTresci(s); if (n > 6) s.scrollBy({ top: n + 12, behavior: bezRuchu() ? "auto" : "smooth" }); graT = setTimeout(koniec, ms * .5); }, ms * .5);
   }
   /* Karty miejsc, „Zobacz na mapie” i „Wróć do opowieści” (opowiesci-punkty.js). */
@@ -950,11 +952,45 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
   const nastepna = st => { const p = STORIES.filter(s => !!s.rec === !!st.rec); return p[p.indexOf(st) + 1] || null; };
   const PKEY = "plots.op", postepy = () => { try { return JSON.parse(localStorage.getItem(PKEY) || "{}"); } catch { return {}; } };
   function postep(id, n) { try { const p = postepy(); if ((p[id] || 0) < n || p._ !== id) { p[id] = Math.max(p[id] || 0, n); p._ = id; localStorage.setItem(PKEY, JSON.stringify(p)); } } catch { /* bez pamięci postępu */ } }
-  function go(i) { if (!story) return; if (i >= story.steps.length) { const n = nastepna(story); n ? start(n.id) : close(); return; } idx = Math.max(0, i); bliskiModel=modelZwiniety=false; wariant = blisko = null; render(); }
+  // Okładka może mieć klucz zdjęcia używany przez import, np. s39_mokre. To nie jest podpis przeznaczony dla czytelnika.
+  const podpisOkladki = st => { const p = String(st.okl?.[1] || "").trim(); return /^s\d+_[a-z0-9_]+$/i.test(p) ? "" : p; };
+  const htmlPodpisOkladki = st => { const p = podpisOkladki(st); return p ? '<i class="op-fk">'+esc(p)+'</i>' : ""; };
+  function usunPrzejscie() {
+    const p = przejscie; if (!p) return;
+    przejscie = null; clearTimeout(p.timer); document.removeEventListener("visibilitychange", p.widocznosc); removeEventListener("pagehide", p.wyjscie);
+    if (p.dialog.open) p.dialog.close(); p.dialog.remove();
+  }
+  function zapowiedz(n) {
+    if (!ui || !story || przejscie) return;
+    clearTimeout(graT); graA?.cancel(); graA = null;
+    window.AsystentLektor?.stop(); sym?.stop(); punkty.zamknij(); wjazd = 0;
+    const sc = ui.card.querySelector(".op-sc"); sc.style.transition = "none"; sc.style.transform = sc.style.opacity = "";
+    const dialog = document.createElement("dialog"); dialog.className = "op-przejscie";
+    dialog.setAttribute("aria-labelledby","op-przej-tyt"); dialog.setAttribute("aria-describedby","op-przej-opis");
+    const ok = podpisOkladki(n);
+    dialog.innerHTML = `<div class="op-przej-wnetrze"><figure><img src="img/opowiesci/${esc(n.id)}.webp?v=1" alt="" width="640" height="400" decoding="async">${ok ? `<figcaption>${esc(ok)}</figcaption>` : ""}</figure><div><p class="op-przej-kicker">${ic(n.icon)}Następna opowieść</p><h1 id="op-przej-tyt">${esc(n.title)}</h1><p id="op-przej-opis" class="op-przej-sub">${esc(n.sub)}</p><p class="op-przej-info">${n.steps.length} ${pl(n.steps.length,"krok","kroki","kroków")} · Za chwilę zaczynamy</p><div class="op-przej-akcje"><button type="button" class="op-przej-teraz">Przejdź teraz</button><button type="button" class="op-przej-wroc">Wróć</button></div><div class="op-przej-linia" aria-hidden="true"><i></i></div></div></div>`;
+    const p = { dialog, timer: 0, st: story, uid: ui, widocznosc: null, wyjscie: null, wroc: null }; przejscie = p;
+    const aktualne = () => przejscie === p && p.uid === ui && p.st === story;
+    const dalej = () => { if (!aktualne()) return; usunPrzejscie(); start(n.id); };
+    const wroc = () => { if (!aktualne()) return; usunPrzejscie(); graj(false); ui.card.querySelector(".op-next")?.focus({preventScroll:true}); };
+    p.wroc = wroc;
+    p.widocznosc = () => { if (!aktualne()) return; clearTimeout(p.timer); if (!document.hidden) p.timer = setTimeout(dalej, 2800); };
+    p.wyjscie = () => { if (aktualne()) { usunPrzejscie(); graj(false); } };
+    dialog.querySelector("img").onerror = e => { e.target.closest("figure").hidden = true; };
+    dialog.querySelector(".op-przej-teraz").onclick = dalej; dialog.querySelector(".op-przej-wroc").onclick = wroc;
+    dialog.addEventListener("cancel", e => { e.preventDefault(); wroc(); });
+    dialog.addEventListener("close", wroc);
+    document.body.append(dialog); dialog.showModal();
+    dialog.querySelector(".op-przej-teraz").focus({preventScroll:true});
+    document.addEventListener("visibilitychange", p.widocznosc); addEventListener("pagehide", p.wyjscie);
+    p.widocznosc();
+  }
+  function go(i) { if (!story || przejscie) return; if (i >= story.steps.length) { const n = nastepna(story); n ? zapowiedz(n) : close(); return; } idx = Math.max(0, i); bliskiModel=modelZwiniety=false; wariant = blisko = null; render(); }
   const lekka = id => !!STORIES.find(s => s.id === (ALIAS[id] || id))?.lekka;
   async function dane() { try { await load(); return true; } catch { app.toast?.("Dane gmin są chwilowo niedostępne"); close(); return false; } }
   async function start(id, step = 0) {
-    if (!lekka(id)) { if (!Z.geo && !await dane()) return; if (!ui) return; } else if (!Z.geo) setTimeout(() => load().catch(() => {}), 4000);
+    usunPrzejscie(); const numer=++startSerial, startUi=ui;
+    if (!lekka(id)) { if (!Z.geo && !await dane()) return; if (!ui || ui!==startUi || numer!==startSerial) return; } else if (!Z.geo) setTimeout(() => load().catch(() => {}), 4000);
     const st = STORIES.find(s => s.id === (ALIAS[id] || id)); if (!st) { close(); return; }
     story = st; idx = Math.min(step, st.steps.length - 1); bliskiModel=modelZwiniety=false; wariant = blisko = null;
     unlayers(); layers(st); if (st.kind !== "rec" && !st.steps[idx].draw) flyTo(POLAND, 9);
@@ -966,7 +1002,8 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
   const bezRuchu = () => document.body.classList.contains("no-anim") || matchMedia("(prefers-reduced-motion:reduce)").matches;
   WASKO.addEventListener("change", () => { if (ui && story) { ui.card.dataset.w = "pol"; render(); } }); // obrót telefonu przestawia kartę
   function przewin(d, os = "Y") {
-    if (!ui || !story || (d < 0 && !idx)) return;
+    if (!ui || !story || przejscie || (d < 0 && !idx)) return;
+    if (idx + d >= story.steps.length) { go(idx + d); return; }
     const sc = ui.card.querySelector(".op-sc"), cel = idx + d;
     try { localStorage.setItem("plots.op.palec", "1"); } catch { /* podpowiedź pokaże się znowu */ } ui.card.classList.remove("op-ucz");
     if (bezRuchu()) { sc.style.transform = sc.style.opacity = ""; go(cel); return; }
@@ -1031,7 +1068,8 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
   }
   /* Strzałki klawiatury należą do opowieści, także po kliknięciu w mapę: na boki zmieniają krok, w górę i w dół najpierw przewijają tekst. Spacja odtwarza. */
   function klawisze(e) {
-    if (!ui || !story || e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.("input,select,textarea,[contenteditable=true],[role=textbox]") || document.querySelector("dialog[open],[role=dialog][aria-modal=true]:not([hidden])")) return;
+    if (przejscie && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); przejscie.wroc(); return; }
+    if (!ui || !story || przejscie || e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.("input,select,textarea,[contenteditable=true],[role=textbox]") || document.querySelector("dialog[open],[role=dialog][aria-modal=true]:not([hidden])")) return;
     // Po wybraniu podkładu fokus często pozostaje na przycisku mapy. Blokuj strzałki tylko w otwartym kompaktowym wyborze, nie na zamkniętej pieczęci ani w zwykłym pasku.
     if (ui.pk?.dataset?.open === "1" && e.target.closest?.(".op-pk,.plots-podklad-znak")) return;
     const s = ui.card.querySelector(".op-sc"), dol = s.scrollTop + s.clientHeight >= s.scrollHeight - 3, k = e.key; let r = 0;
@@ -1039,7 +1077,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     else if (k === "ArrowDown" || k === "ArrowUp") { const d = k === "ArrowDown" ? 1 : -1; if (d > 0 ? !dol : s.scrollTop > 1) { s.scrollBy({ top: d * 90, behavior: bezRuchu() ? "auto" : "smooth" }); if (gra) graj(false); } else if (!e.repeat) r = d; }
     else if (k === " " && !e.target.closest?.("button,a,[role=button]")) graj(!gra); else return;
     e.preventDefault(); e.stopPropagation();
-    if (r && !e.repeat && idx + r >= 0 && idx + r < story.steps.length) {
+    if (r && !e.repeat && idx + r >= 0 && (idx + r < story.steps.length || !!nastepna(story))) {
       if (gra) graj(false);
       // Klawiatura przechodzi od razu; nie odkłada kolejnych naciśnięć na tę samą, starą pozycję.
       if (!bezRuchu()) { wjazd = r; ui.card.dataset.os = k === "ArrowDown" || k === "ArrowUp" ? "Y" : "X"; }
@@ -1142,7 +1180,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     app.toast?.("Rzeźba terenu: przesuwaj i przybliżaj mapę. Wyłączysz ją w warstwach."); }
   function close(silent, back = true) {
     if (!document.body.classList.contains("op-open")) return;
-    graj(false); window.OPOWIESCI_KADR.stop(); map.off("dragstart", przerwij); for (const t of RUCH) map.off(t, ruszyl); document.removeEventListener("fullscreenchange", pelnyEkran); if (document.fullscreenElement === document.documentElement) document.exitFullscreen?.().catch?.(() => {});
+    ++startSerial; usunPrzejscie(); graj(false); window.OPOWIESCI_KADR.stop(); map.off("dragstart", przerwij); for (const t of RUCH) map.off(t, ruszyl); document.removeEventListener("fullscreenchange", pelnyEkran); if (document.fullscreenElement === document.documentElement) document.exitFullscreen?.().catch?.(() => {});
     window.AsystentLektor?.stop(); document.body.classList.remove("op-open"); removeEventListener("keydown", onKey); removeEventListener("keydown", klawisze, true); map.off("mousemove", onMove); map.off("click", onClick); map.off("styledata", restyle); punkty.zamknij(); map.getCanvas().style.cursor = ""; tip?.remove(); tip = null; ++rtok; sym?.stop(); window.PLOTS_PODKLAD_ZNAK?.leave();
     unlayers(); window.MAPA_ZAPAS?.opowiesc(false);
     if (ui) for (const e of [ui.card, ui.gora, ui.pk, ...ui.strz]) e.remove(); document.body.style.removeProperty("--op-h"); document.removeEventListener("pointerdown",klikPozaPodkladami,true);removeEventListener("resize",syncPodklady);removeEventListener("resize", wiecej); removeEventListener("resize", dopasujSam); ui = null; story = null; prosto(); widok=null; map.resize?.();
@@ -1170,12 +1208,12 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
   function dalej(pos) { const s = STORIES.find(x => x.id === pos._), n = s?.steps.length, p = pos[pos._]; if (!s || !p || p >= n || (s.id === NA_GORZE && sortowanie==="groups")) return "";
     return `<button type="button" class="op-dalej" data-open-opowiesci="${s.id}" data-krok="${p}" style="--oc:${s.color}"><img src="img/opowiesci/${s.id}.webp?v=1" alt="" width="640" height="400" decoding="async" onerror="this.remove()"><span><small>Czytaj dalej</small><b>${esc(s.title)}</b><em>${esc(s.steps[p].title)}</em>${dateHtml(s)}</span>${ic("caret-right")}</button>`; }
   const kafel = (s, i, pos) => { const n = s.steps.length, p = Math.min(pos[s.id] || 0, n);
-    return `<button type="button" class="op-k2 op-wynik${i ? "" : " duza"}" data-open-opowiesci="${s.id}" style="--oc:${s.color};--i:${Math.min(i, 7)}"><img src="${s.okl?.[0] ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.okl[0].replace(/ /g, "_"))}?width=640" onerror="this.onerror=null;this.src='img/opowiesci/${s.id}.webp?v=1'` : `img/opowiesci/${s.id}.webp?v=1`}" alt="" width="640" height="400" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"><span>${s.szczeg ? SZCZ : ""}<b>${esc(s.title)}</b><small>${esc(s.sub)}</small>${dateHtml(s)}${window.Opinie?.znaczek?.(s.id) || ""}<em>${p >= n ? `${ic("check-circle")}Przeczytane` : p ? `${p} z ${n}<u><i style="width:${p / n * 100}%"></i></u>` : `${n} ${pl(n, "krok", "kroki", "kroków")}`}</em>${s.okl ? `<i class="op-fk">${esc(s.okl[1])}</i>` : ""}</span></button>`; };
+    return `<button type="button" class="op-k2 op-wynik${i ? "" : " duza"}" data-open-opowiesci="${s.id}" style="--oc:${s.color};--i:${Math.min(i, 7)}"><img src="${s.okl?.[0] ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(s.okl[0].replace(/ /g, "_"))}?width=640" onerror="this.onerror=null;this.src='img/opowiesci/${s.id}.webp?v=1'` : `img/opowiesci/${s.id}.webp?v=1`}" alt="" width="640" height="400" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"><span>${s.szczeg ? SZCZ : ""}<b>${esc(s.title)}</b><small>${esc(s.sub)}</small>${dateHtml(s)}${window.Opinie?.znaczek?.(s.id) || ""}<em>${p >= n ? `${ic("check-circle")}Przeczytane` : p ? `${p} z ${n}<u><i style="width:${p / n * 100}%"></i></u>` : `${n} ${pl(n, "krok", "kroki", "kroków")}`}</em>${htmlPodpisOkladki(s)}</span></button>`; };
   const maly = (attr, icon, t, sub, c, st) => `<button type="button" class="op-k3${/opowiesci/.test(attr) ? " op-wynik" : ""}" ${attr} style="--oc:${c}"><i>${ic(icon)}</i><span><b>${esc(t)}</b><small>${esc(sub)}</small>${st ? dateHtml(st) : ""}</span></button>`;
   /* Najważniejsza publikacja: niski baner nad całą zakładką. Rozdziały są dopiero w opowieści, pod nazwą rozdziału. */
   const NA_GORZE = "tychy";
   function baner(pos) { const s = STORIES.find(x => x.id === NA_GORZE); if (!s) return ""; const n = s.steps.length, p = pos[s.id] || 0, d = p > 0 && p < n ? p : 0;
-    return `<section class="op-tyt" style="--oc:${s.color}"><button type="button" class="op-tg op-wynik" data-open-opowiesci="${s.id}"${d ? ` data-krok="${d}"` : ""}><img src="${commons(s.okl[0], 1280)}" onerror="this.onerror=null;this.src='img/opowiesci/${s.id}.webp?v=1'" alt="" width="1280" height="800" decoding="async" fetchpriority="high"><span><u>Najlepsza opowieść</u><b>${esc(s.title)}</b><small>${esc(s.sub)}</small>${dateHtml(s)}<em>${d ? "Czytaj dalej" : "Czytaj"}${ic("caret-right")}</em><i class="op-fk">${esc(s.okl[1])}</i></span></button></section>`; }
+    return `<section class="op-tyt" style="--oc:${s.color}"><button type="button" class="op-tg op-wynik" data-open-opowiesci="${s.id}"${d ? ` data-krok="${d}"` : ""}><img src="${commons(s.okl[0], 1280)}" onerror="this.onerror=null;this.src='img/opowiesci/${s.id}.webp?v=1'" alt="" width="1280" height="800" decoding="async" fetchpriority="high"><span><u>Najlepsza opowieść</u><b>${esc(s.title)}</b><small>${esc(s.sub)}</small>${dateHtml(s)}<em>${d ? "Czytaj dalej" : "Czytaj"}${ic("caret-right")}</em>${htmlPodpisOkladki(s)}</span></button></section>`; }
   // Rotacja redakcyjna, nie data publikacji. Punkt i odsyłacz pochodzą z rzeczywistej opowieści.
   const WYBRANE = ["domy","warszawa35","numery","rzezba","kanaly","wiezewody","mosty"];
   const MAPY_TYGODNIA = ["numery","rzezba","zabory","lidar","lodowiec","kolej","warszawa35","lasy"];
@@ -1194,7 +1232,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     const date=q=>dateHtml(q).replace('class="op-data"','class="op-ed-date"');
     const card=(q,t,icon,name,sub,i=0)=>q?`<button class="op-ed-card" type="button" data-op-polec="${q.id}" data-krok="${i}"><i aria-hidden="true">${ic(icon)}</i><span><span class="op-ed-kicker">${t}</span><b>${esc(name)}</b><small>${esc(sub)}</small>${date(q)}</span>${ic("caret-right")}</button>`:"";
     const local=q=>`img/opowiesci/${q.id}.webp?v=1`;
-    const hero=s?`<button class="op-ed-hero" type="button" data-op-polec="${s.id}"><img src="${s.okl?.[0]?commons(s.okl[0],640):local(s)}" alt="" decoding="async" onerror="this.parentElement.querySelector('.op-fk')?.remove();this.remove()"><span><span class="op-ed-kicker">Wybrane przez Atlas</span><b>${esc(s.title)}</b><small>${esc(s.sub)}</small>${date(s)}${s.okl?.[1]?`<i class="op-fk">${esc(s.okl[1])}</i>`:""}</span></button>`:"";
+    const hero=s?`<button class="op-ed-hero" type="button" data-op-polec="${s.id}"><img src="${s.okl?.[0]?commons(s.okl[0],640):local(s)}" alt="" decoding="async" onerror="this.parentElement.querySelector('.op-fk')?.remove();this.remove()"><span><span class="op-ed-kicker">Wybrane przez Atlas</span><b>${esc(s.title)}</b><small>${esc(s.sub)}</small>${date(s)}${htmlPodpisOkladki(s)}</span></button>`:"";
     return `<section class="op-editorial" aria-label="Odkrywaj Polskę"><div class="op-ed-head"><h2>Odkrywaj Polskę</h2><span>Propozycje redakcji</span></div><div class="op-ed-layout">${hero}<div class="op-ed-stack">${place?card(place.s,"Miejsce dnia","map-pin",place.name,place.s.steps[place.i].title,place.i):""}${map?card(map,"Mapa tygodnia","map-trifold",map.title,map.sub):""}${seasonal?card(seasonal,"Świąteczne odkrycie","gift",seasonal.title,seasonal.sub):""}</div></div></section>`;
   }
   /* opowieści bez ocen idą na koniec, od najnowszych */

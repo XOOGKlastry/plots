@@ -49,7 +49,7 @@ test('3D close control does not modify story data or restart simulation and can 
 test('the real gallery markup presents every story exactly once in chronological and thematic modes',()=>{
  const stories=catalogue(read,fs.readdirSync('docs')), src=read('opowiesci.js');
  const datePart=src.slice(src.indexOf('  const storyDate ='),src.indexOf('  /* ---------- dane ---------- */'));
- const cards=src.slice(src.indexOf('  const kafel ='),src.indexOf('  function renderMenu()'));
+ const cards=src.slice(src.indexOf('  const podpisOkladki ='),src.indexOf('  function usunPrzejscie()'))+src.slice(src.indexOf('  const kafel ='),src.indexOf('  function renderMenu()'));
  const groupStart=src.indexOf('  const GRUPY ='),groupEnd=src.indexOf('  const KOLEJ ='),groupFn=src.match(/  const grupa = s =>[^\n]+/)[0];
  const ctx={window:win,STORIES:stories,esc:String,pl:(n,a,b,c)=>n===1?a:c,ic:()=>'',SZCZ:'',commons:()=>'',postepy:()=>({}),dalej:()=>''};
  vm.runInNewContext(groupStart<0?'':src.slice(groupStart,groupEnd)+'\n'+groupFn+'\n'+datePart+'\nlet sortowanie="new";\n'+cards+'\nwindow.gallery=order=>{sortowanie=order;return menuHtml()};',ctx);

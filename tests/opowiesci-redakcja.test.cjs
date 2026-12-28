@@ -5,7 +5,7 @@ const read=f=>fs.readFileSync('docs/'+f,'utf8'),src=read('opowiesci.js'),stories
 const part=(a,b)=>{const start=src.indexOf(a),end=src.indexOf(b,start);assert.ok(start>=0&&end>start);return src.slice(start,end);};
 function editorial(){const w={};vm.runInNewContext(read('opowiesci-daty.js'),{window:w});
  const c=vm.createContext({window:w,esc:String,ic:()=>'',commons:(f,n)=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=${n}`});
- vm.runInContext(part('  const storyDate =','  /* ---------- dane ---------- */')+part('  const WYBRANE =','  function menuHtml()')+'\nwindow.ed={editorialPicks,editorialHtml};',c);return w.ed;}
+ vm.runInContext(part('  const storyDate =','  /* ---------- dane ---------- */')+part('  const podpisOkladki =','  function usunPrzejscie()')+part('  const WYBRANE =','  function menuHtml()')+'\nwindow.ed={editorialPicks,editorialHtml};',c);return w.ed;}
 test('Odkrywaj Polskę: codzienny wybór miejsca prowadzi do realnego punktu właściwego rozdziału',()=>{
  const {editorialPicks}=editorial(),visited=new Set();for(let i=0;i<366;i++){
   const p=editorialPicks(stories,new Date(Date.UTC(2026,0,i+1,12)));assert.ok(p.featured);assert.ok(p.map);assert.notEqual(p.featured.id,p.map.id);

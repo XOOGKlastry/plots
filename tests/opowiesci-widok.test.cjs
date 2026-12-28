@@ -2,14 +2,14 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const docs=path.join(__dirname,'..','docs'),read=f=>fs.readFileSync(path.join(docs,f),'utf8').replace(/\r\n/g,'\n'),O=read('opowiesci.js');
 const part=(a,b)=>{const i=O.indexOf(a),j=O.indexOf(b,i);assert.ok(i>=0&&j>i,a);return O.slice(i,j);};
-function karta({tresc=300,okno=300,idx=1,kroki=5}={}){
+function karta({tresc=300,okno=300,idx=1,kroki=5,maNastepna=false}={}){
  const ev={},kroczki=[],zdj=[],zegary=[];let teraz=1000;
  const klasy=()=>{const s=new Set();return{add:k=>s.add(k),remove:k=>s.delete(k),toggle(k,on){on?s.add(k):s.delete(k)},contains:k=>s.has(k)}};
  const sc={scrollTop:0,clientHeight:okno,scrollHeight:tresc,style:{},scrollBy({top}){this.scrollTop=Math.max(0,Math.min(tresc-okno,this.scrollTop+top))}},zas={classList:klasy(),style:{setProperty(){}}},gra={attrs:{},setAttribute(k,v){this.attrs[k]=v}};
  const kreska={animate:()=>({cancel(){}})};
  const card={dataset:{w:'pol'},classList:klasy(),addEventListener:(n,f)=>(ev[n]??=[]).push(f),getAttribute:()=>null,querySelector:q=>q==='.op-sc'?sc:q==='.op-zas'?zas:gra,querySelectorAll:()=>[{textContent:'x'.repeat(200)}]};
  const document={hidden:false,querySelector:()=>null,body:{classList:klasy()}},window={OPOWIESCI_KADR:{ile:()=>3,przesun:d=>zdj.push(d)}};
- const c=vm.createContext({window,document,localStorage:{getItem:()=>'1',setItem(){}},matchMedia:()=>({matches:true}),performance:{now:()=>teraz},Date:{now:()=>teraz},ic:n=>`<i ${n}>`,WASKO:{addEventListener(){}},ui:{card,pas:{children:[{firstChild:kreska}]}},story:{steps:Array(kroki).fill({})},idx,go:n=>{kroczki.push(n);c.idx=n;},render(){},dolTresci:()=>0,kreski:()=>[[0,kroki]],wKresce:()=>'0%',setTimeout:(f,ms)=>zegary.push([f,ms]),clearTimeout:id=>{if(id)zegary[id-1]=null}});
+ const c=vm.createContext({window,document,localStorage:{getItem:()=>'1',setItem(){}},matchMedia:()=>({matches:true}),performance:{now:()=>teraz},Date:{now:()=>teraz},ic:n=>`<i ${n}>`,WASKO:{addEventListener(){}},ui:{card,pas:{children:[{firstChild:kreska}]}},story:{steps:Array(kroki).fill({})},przejscie:null,nastepna:()=>maNastepna?{id:"nowa"}:null,idx,go:n=>{kroczki.push(n);c.idx=n;},render(){},dolTresci:()=>0,kreski:()=>[[0,kroki]],wKresce:()=>'0%',setTimeout:(f,ms)=>zegary.push([f,ms]),clearTimeout:id=>{if(id)zegary[id-1]=null}});
  vm.runInContext(part('  let gra = false, graT','  /* Karty miejsc, „Zobacz')+part('  let wjazd = 0;','  /* Telefon: karta ze zdjęciem')+part('  const PROG = 56;','  function shell()')+'\nwindow.t={gesty,kolko,klawisze,graj,stan:()=>gra};',c);
  const cel=(...pasuje)=>({closest:q=>pasuje.some(p=>q.split(',').includes(p))?{}:null});
  return{...window.t,card,sc,zas,kroczki,zdj,ctx:c,document,
@@ -60,11 +60,13 @@ test('strzałki po wyborze mapy, szybkie naciśnięcia, otwarty wybór i edytory
  e('ArrowLeft',{target:k.cel('.maplibregl-canvas')});assert.deepEqual(k.kroczki,[2,3,2]);
  k.graj(true);e('ArrowRight');assert.equal(k.stan(),false);
 });
-test('odtwarzanie: czas zależy od tekstu, czeka na lektora i ukrytą kartę, kończy się na ostatnim kroku',()=>{
+test('odtwarzanie: czas zależy od tekstu, czeka na lektora i ukrytą kartę; po ostatnim kroku wybiera następną opowieść',()=>{
  const k=karta({idx:3});k.graj(true);assert.equal(k.stan(),true);assert.equal(k.nastepny(),(4500+48*200)/2);
  k.document.hidden=true;k.nastepny();assert.deepEqual(k.kroczki,[]);k.document.hidden=false;k.ctx.window.AsystentLektor={speaking:()=>true};assert.equal(k.nastepny(),700);assert.deepEqual(k.kroczki,[]);
  k.ctx.window.AsystentLektor.speaking=()=>false;k.nastepny();assert.deepEqual(k.kroczki,[4]);assert.equal(k.stan(),true);
  k.graj(false);assert.equal(k.ile(),0);const o=karta({idx:4});o.graj(true);assert.deepEqual(o.kroczki,[0]);
+ const a=karta({idx:3,maNastepna:true});a.graj(true);a.nastepny();a.nastepny();assert.deepEqual(a.kroczki,[4]);a.graj(false);
+ const b=karta({idx:4,maNastepna:true}),ev={key:'ArrowRight',target:b.cel(),preventDefault(){},stopPropagation(){}};b.klawisze(ev);assert.deepEqual(b.kroczki,[5]);
  assert.match(O,/map\.on\("dragstart", przerwij\)/);assert.match(O,/if \(punkty\.wKarcie\(e\)\) \{ przerwij\(\); return; \}/);assert.match(O,/if \(failed\) graj\(false\)/);
 });
 test('kadr: zdjęcia z autorem u góry karty, czytnik ekranu ich nie odczytuje co chwilę, bez ruchu nic się nie zmienia samo',()=>{
@@ -72,4 +74,28 @@ test('kadr: zdjęcia z autorem u góry karty, czytnik ekranu ich nie odczytuje c
  for(const [duzo,w] of [[true,960],[false,640]]){vm.runInNewContext(src,{window,document,matchMedia:()=>({matches:duzo})});assert.equal(window.OPOWIESCI_KADR.adres('https://x/a.jpg?width=500'),'https://x/a.jpg?width='+w);assert.equal(window.OPOWIESCI_KADR.adres('img/a.webp'),'img/a.webp');assert.equal(window.OPOWIESCI_KADR.ile(),0);assert.equal(window.OPOWIESCI_KADR.przesun(1),false);}
  assert.match(src,/figcaption"\)\.innerHTML = z\.pod/);assert.match(src,/im\.onclick = \(\) => \{ zatrzymaj\(\)/);assert.match(src,/L\.length < 2 \|\| spokoj\(\)/);assert.match(src,/"aria-live", "off"/);assert.doesNotMatch(src,/type="range"/);
  assert.match(O,/OPOWIESCI_KADR\.stop\(\)/);
+});
+
+test('okładki: nie pokazują wewnętrznych kluczy, właściwe informacje o źródłach pozostają',()=>{
+ const ctx=vm.createContext({esc:String,window:{}});
+ vm.runInContext(part('  const podpisOkladki =','  function usunPrzejscie')+'window.t={podpisOkladki,htmlPodpisOkladki};',ctx);
+ for(const id of ['s39_mokre','s39_piatek','s39_ratusz','s39_bielsko','s39_bociany','s39_insko','s39_tryglaw'])assert.equal(ctx.window.t.htmlPodpisOkladki({okl:['',id]}),'');
+ assert.match(ctx.window.t.htmlPodpisOkladki({okl:['','Ortofotomapa: GUGiK']}),/Ortofotomapa: GUGiK/);
+ assert.equal((O.match(/htmlPodpisOkladki\(s\)/g)||[]).length,3);
+});
+test('zapowiedź po końcu, nie przed wznowieniem: dialog, rzeczywiste dane, timer i porzucenie',()=>{
+ const src=part('  function usunPrzejscie()','  const lekka =');
+ const calls=[],listeners=new Map(),buttons={},attrs={},style={},timers=new Map();
+ let seq=0,active=false;
+ const dialog={open:false,querySelector(q){return buttons[q]??=(q==='img'?{}:{focus(){}})},setAttribute(k,v){attrs[k]=v},addEventListener(k,f){listeners.set(k,f)},showModal(){this.open=true},close(){this.open=false;listeners.get('close')?.()},remove(){calls.push('remove')}};
+ const document={hidden:false,body:{append(d){assert.equal(d,dialog)}},createElement(){return dialog},addEventListener(k,v){listeners.set(k,v)},removeEventListener(k){listeners.delete(k)}};
+ const a={id:'a',steps:[{}]},next={id:'kawalki',title:'Gminy w kawałkach',sub:'Trzydzieści gmin',icon:'map-pin',steps:[{},{}],okl:['','s39_mokre']};
+ const c=vm.createContext({document,window:{},przejscie:null,ui:{card:{querySelector:()=>({style,focus(){}})}},story:a,idx:0,graT:0,graA:null,sym:null,punkty:{zamknij(){}},wjazd:0,esc:String,ic:String,pl:(n,a,b)=>b,podpisOkladki:()=>'',setTimeout(f,ms){timers.set(++seq,{f,ms});return seq},clearTimeout(i){timers.delete(i)},addEventListener(k,f){listeners.set(k,f)},removeEventListener(k){listeners.delete(k)},start(id){calls.push(id)},graj(on){calls.push(on)},close(){calls.push('close')},render(){calls.push('render')},nastepna:()=>next});
+ vm.runInContext(src+'window.mod={zapowiedz,usunPrzejscie,go};',c);
+ c.window.mod.go(1);assert.equal(dialog.open,true);assert.match(dialog.innerHTML,/Gminy w kawałkach/);assert.match(dialog.innerHTML,/Trzydzieści gmin/);assert.doesNotMatch(dialog.innerHTML,/s39_mokre/);assert.equal([...timers.values()][0].ms,2800);
+ document.hidden=true;listeners.get('visibilitychange')();assert.equal(timers.size,0);
+ document.hidden=false;listeners.get('visibilitychange')();assert.equal(timers.size,1);
+ buttons['.op-przej-wroc'].onclick();assert.deepEqual(calls,['remove',false]);assert.equal(timers.size,0);assert.equal(dialog.open,false);
+ c.window.mod.go(1);const fn=[...timers.values()][0].f; c.window.mod.usunPrzejscie();fn();assert.deepEqual(calls,['remove',false,'remove']);
+ c.window.mod.go(1);buttons['.op-przej-teraz'].onclick();assert.equal(calls.at(-1),'kawalki');
 });
