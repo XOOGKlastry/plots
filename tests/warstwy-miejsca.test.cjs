@@ -77,3 +77,10 @@ test('Toropol ma jeden punkt przy Barlickiego, Toyota Park i trzy tyskie tafle p
   assert.match(card(F.find(f=>f.properties.n==='JKH GKS Jastrzębie').properties).body,/jkh\.pl\/\/terminarz/);
   assert.match(card(F.find(f=>f.properties.n==='Lodowisko pod Żyrafą').properties).body,/mosir\.tychy\.pl\/193/);
 });
+// Funkcja pomocnicza o tej samej nazwie potrafi zasłonić wczytywanie: każda warstwa z własnym fetch musi się wczytać z pliku.
+test('warstwy z tabel w JSON-ie wczytują się i dają obiekty',async()=>{
+  const okno={},f=async u=>({ok:true,json:async()=>JSON.parse(czytaj(u.split('?')[0]))}),piaskownica={window:okno,fetch:f,document:{body:{classList:{contains:()=>false}}},matchMedia:()=>({matches:true}),setTimeout,clearTimeout,AbortSignal,console};
+  vm.runInNewContext(czytaj('warstwy-miejsca.js'),piaskownica);const zebrane=okno.MIEJSCA.warstwy({legendRow:()=>'',note:String,link:(url,label)=>url+' '+label,esc:String}),ile=[];
+  for(const id of ['kominy','zaklady','brody']){const L=zebrane.find(l=>l.id===id);assert.ok(L?.fetch,id);const g=await L.fetch();ile.push(g.features.length);assert.ok(g.features.length>500,id+' '+g.features.length);}
+  assert.equal(ile.length,3);
+});

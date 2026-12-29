@@ -4,7 +4,7 @@
    Zmiana języka przeładowuje stronę, więc żaden moduł nie musi o tym wiedzieć. Tekst rysowany na płótnie i podpisy na mapie tłumaczą się wprost: Jezyk.czysty("…"). */
 globalThis.Jezyk = (() => {
   "use strict";
-  const WER = "694869f1", KEY = "mp.jezyk", LICZ = /(?<![\p{L}\d.,])(?:\d{1,3}(?: \d{3})+(?!\d| \d\d?(?!\d))|\d+)(?:,\d+)?(?![\d,])/gu, LIN = /^(B|I|EM|STRONG|U|SUP|SUB|BR)$/, ATR = ["aria-label", "title", "placeholder", "alt", "data-label"];
+  const WER = "681abba5", KEY = "mp.jezyk", LICZ = /(?<![\p{L}\d.,])(?:\d{1,3}(?: \d{3})+(?!\d| \d\d?(?!\d))|\d+)(?:,\d+)?(?![\d,])/gu, LIN = /^(B|I|EM|STRONG|U|SUP|SUB|BR)$/, ATR = ["aria-label", "title", "placeholder", "alt", "data-label"];
   const norm = s => s.replace(/\u00ad/g, "").replace(/[\s\u00a0\u202f\u2009]+/g, " ").trim(), re = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   /* 1 234,5 → 1,234.5; po przecinku tysięcy stoi niewidoczny znak ZN, żeby ten sam napis przetłumaczony drugi raz nie zmienił się w ułamek */
   const ZN = "\u2060", liczba = s => { const [a, b] = s.split(","); return a.replace(/ /g, "," + ZN) + (b ? "." + b : ""); }, liczby = s => s.replace(LICZ, liczba).replace(/(\d) r\.$/, "$1");
@@ -23,6 +23,8 @@ globalThis.Jezyk = (() => {
     if (w === null && /\p{L}/u.test(n) && g < 4) {
       const K = []; for (const x of new Set(n.match(/\p{L}{2,}/gu) || [])) for (const q of IX.get(x) || []) K.push(q); K.sort((a, b) => b.n - a.n);
       for (const q of K) { const m = wzor(q).exec(n); if (m && !m.slice(1).some(c => (ZDANIA.test(c) || OGON.test(c)) && t(c, g + 1) === null)) { w = wstaw(q.e, m.slice(1).map(c => c ? t(c, g + 1) ?? liczby(c) : "")).replace(/ {2,}/g, " ").trim(); break; } }
+      /* „Berta”, nadajnik.: sama kropka na końcu, cudzysłów z początku należy do hasła */
+      if (w === null && /^„/.test(n)) { const m = /^([\s\S]*[^.])([.:,;])$/u.exec(n); if (m && D.has(m[1])) w = D.get(m[1]) + m[2]; }
       if (w === null) { const m = /^([\s·•:;,.()„"–›→←+*|/-]*)([\s\S]*?)([\s·•:;,.()”"–›→←…|/-]*)$/u.exec(n); if (m && m[2] && m[2] !== n) { const c = t(m[2], g + 1); if (c !== null) w = m[1].replace("„", "“") + c + m[3]; } }
       if (w === null) for (const z of [" · ", " | ", "; ", " → ", ": ", ", "]) if (n.includes(z)) { const C = n.split(z), T = C.map(c => t(c, g + 1)); if (T.some(c => c !== null) && (z !== ", " || T.every((c, i) => c !== null || !/\p{L}/u.test(C[i]) || /^\p{Lu}/u.test(C[i])))) { w = T.map((c, i) => c ?? liczby(C[i])).join(z); break; } }
     }

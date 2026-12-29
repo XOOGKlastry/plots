@@ -59,10 +59,10 @@ window.ListaObiektow = (() => {
     const nazwy = new Set(W.map(w => w.n)), slabe = W.length > 2 && (nazwy.size === 1 || W.filter(w => !w.n).length > W.length * .5 || nazwy.size < W.length * .06 || blisko && naj(W) > W.length * .5), m = new Map();
     for (const w of W) { w.gm = w.gm ?? gmina(w.at); if (!slabe && !w.n) { if (!w.gm) continue; w.n = w.gm; w.gm = ""; } }
     if (!slabe && blisko) return sasiednie(W).map(w => (daleka(w) && (w.gm = ""), w));
-    if (!slabe) { for (const w of W) { if (!w.n) continue; const k = w.F[0].geometry.type === "Point" ? null : w.n + "|" + w.k, s = k && m.get(k); if (s) s.F.push(...w.F); else m.set(k || w, w); } return [...m.values()].map(w => (daleka(w) && (w.gm = ""), w)); }
+    if (!slabe) { for (const w of W) { if (!w.n) continue; const k = w.F[0].geometry.type === "Point" ? null : w.n + "|" + w.k + "|" + (w.t7 || ""), s = k && m.get(k); if (s) s.F.push(...w.F); else m.set(k || w, w); } return [...m.values()].map(w => (daleka(w) && (w.gm = ""), w)); }
     /* bezimienne składamy w gminy, a to, co ma własną nazwę, zostaje osobno */
     const ile = new Map(); for (const w of W) if (w.n) ile.set(w.n, (ile.get(w.n) || 0) + 1);
-    for (const w of W) { if (w.n && w.n !== jeden && nazwy.size > 3 && ile.get(w.n) <= Math.max(5, W.length * .02)) { const k = w.F[0].geometry.type === "Point" ? w : "=" + w.n + "|" + w.k, s = m.get(k); if (s) s.F.push(...w.F); else m.set(k, w); if (daleka(w)) w.gm = ""; continue; } const g = w.gm || "Poza granicami Polski", k = g + "|" + w.k, s = m.get(k); if (s) { s.F.push(...w.F); s.ile++; } else m.set(k, { ...w, n: g, gm: "", o: w.n && w.n !== jeden ? w.n : w.o, grupa: true, ile: 1 }); }
+    for (const w of W) { if (w.n && w.n !== jeden && nazwy.size > 3 && ile.get(w.n) <= Math.max(5, W.length * .02)) { const k = w.F[0].geometry.type === "Point" ? w : "=" + w.n + "|" + w.k + "|" + (w.t7 || ""), s = m.get(k); if (s) s.F.push(...w.F); else m.set(k, w); if (daleka(w)) w.gm = ""; continue; } const g = w.gm || "Poza granicami Polski", k = g + "|" + w.k, s = m.get(k); if (s) { s.F.push(...w.F); s.ile++; } else m.set(k, { ...w, n: g, gm: "", o: w.n && w.n !== jeden ? w.n : w.o, grupa: true, ile: 1 }); }
     return [...m.values()];
   }
   /* Krok opowieści: d = { feats, leg, fill, tip, gminy: [klucze], nazwaGm } */
@@ -70,13 +70,13 @@ window.ListaObiektow = (() => {
     const L = (d.leg || []).map(q => [kolor(q[0]), q[1], q[0]]), F = (d.feats || []).filter(f => f.geometry && !f.properties?.bp && f.properties?.t !== "las" && f.properties?.typ !== "las"), klasa = c => L.findIndex(q => q[0] === kolor(c)), W = [], tla = new Set();
     const nazwij = p => { const h = String(p.t || p.tip || ""), b = /<b>([\s\S]*?)<\/b>/.exec(h), n = tekst(p.n || p._l || (b ? b[1] : "") || (p.l && p.l.length > 1 ? p.l.replace(/\n/g, " ") : "") || (h ? h.split(/<br\s*\/?>/)[0] : "")); let o = tekst(b ? h.replace(b[0], " ") : h); if (o === n) o = ""; else if (o.startsWith(n + " · ")) o = o.slice(n.length + 3); return { n: duza(n), o }; };
     for (const f of F) { const p = f.properties || {}, g = f.geometry, t = g.type.replace("Multi", ""); if (t === "LineString" && BIALE.has(kolor(p.c))) continue; if (t !== "Point" && !p.t && !p.l && !p.n && !p._l && L.length && klasa(p.c) < 0) continue;
-      const q = nazwij(p); if (t !== "Point" && q.n) tla.add(q.n); W.push({ ...q, c: p.c || d.kolor || "#306078", k: klasa(p.c), F: [f], at: srodek(g), ile: 1, r: p.r }); }
+      const q = nazwij(p); if (t !== "Point" && q.n) tla.add(q.n); W.push({ ...q, c: p.c || d.kolor || "#306078", k: klasa(p.c), F: [f], at: srodek(g), ile: 1, r: p.r, t7: p.t7 }); }   // t7: kod gminy, bo Miedzna albo Czarna jest niejedna
     const podpis = w => { const p = w.F[0].properties || {}; return !p.t && !p.tip && !p.n && [...tla].some(x => x.startsWith(w.n + " ") || w.n.length > 5 && x.endsWith(" " + w.n)); };
     return { L, klasa, P: bezPowtorzen(W).filter(w => !(w.F[0].geometry.type === "Point" && ((w.r === 0 || w.r === undefined) && tla.has(w.n) || w.n && tla.size && tla.size < 400 && podpis(w)))) };
   }
   /* same liczby na legendę, bez szukania gmin: { razem, klasy: [ile obiektów w kolejnych wierszach], gminy: true, gdy liczą się gminy, bezNazw: większość obiektów nie ma nazwy, miejsc: ile różnych okolic } */
   function policz(d) {
-    const { L, klasa, P } = surowe(d), k = L.map(() => 0), byly = new Set(), kratki = new Set(); let razem = 0, gm = false, bez = 0; for (const w of P) { if (!w.n) bez++; if (w.at) kratki.add(Math.round(w.at[0] * 6) + "," + Math.round(w.at[1] * 9)); const id = w.F[0].geometry.type === "Point" || !w.n ? null : w.n + "|" + w.k; if (id) { if (byly.has(id)) continue; byly.add(id); } razem++; if (w.k >= 0) k[w.k]++; }
+    const { L, klasa, P } = surowe(d), k = L.map(() => 0), byly = new Set(), kratki = new Set(); let razem = 0, gm = false, bez = 0; for (const w of P) { if (!w.n) bez++; if (w.at) kratki.add(Math.round(w.at[0] * 6) + "," + Math.round(w.at[1] * 9)); const id = w.F[0].geometry.type === "Point" || !w.n ? null : w.n + "|" + w.k + "|" + (w.t7 || ""); if (id) { if (byly.has(id)) continue; byly.add(id); } razem++; if (w.k >= 0) k[w.k]++; }
     if (d.fill && d.gminy && L.length) for (const f of d.gminy) { const c = d.fill(f.properties.k), i = c ? klasa(c) : -1; if (i >= 0) { k[i]++; gm = true; } }
     return { razem, klasy: k, gminy: gm, bezNazw: bez > P.length / 2, miejsc: kratki.size };
   }
