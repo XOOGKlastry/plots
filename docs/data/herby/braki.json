@@ -155,6 +155,31 @@
       "date": "2026-05-06",
       "source": "https://bip-v1-files.idcom-jst.pl/sites/47448/wiadomosci/881942/files/xxviii-220-2026.pdf#page=87",
       "note": "Strategia rozwoju gminy wiejskiej Darłowo 2026–2035 przyjęta uchwałą XXVIII.220.2026 używa logo z motywami słońca i żagla. To nie jest udokumentowany wzór herbu; nie zastępować herbem odrębnego miasta Darłowo."
+    },
+    "2803052": {
+      "status": "logo",
+      "date": "2019",
+      "source": "https://epdz.powiatdzialdowski.pl/gmina-plosnica/",
+      "note": "Portal powiatu nazywa znak Gminy Płośnica logotypem. BIP aktualnie posługuje się plikiem LOGO_74x74.png; bez aktu ustanowienia wzoru nie klasyfikujemy go jako herbu.",
+      "currentSource": "https://bip.plosnica.pl/"
+    },
+    "1815012": {
+      "status": "logo",
+      "date": "2025",
+      "source": "https://bip.spropczyce.pl/index.php/downloadFile/22542#page=46",
+      "note": "Raport powiatu za 2025 r. używa znaku z napisem Gmina Iwierzyce; tarcza obok niego to herb powiatu ropczycko-sędziszowskiego. Brak potwierdzonego formalnego herbu gminy; nie przenosić herbu powiatu."
+    },
+    "1808032": {
+      "status": "logo",
+      "date": "2024-10",
+      "source": "https://samorzad.gov.pl/attachment/993e12c8-ead2-4d0b-9390-743d70c6e828#page=1",
+      "note": "Strategia Leżajskiego Obszaru Funkcjonalnego z października 2024 r. przedstawia znak z napisem Kuryłówka, drzewami i falami. Nie potwierdzono formalnie ustanowionego herbu; nie używać logo."
+    },
+    "2007092": {
+      "status": "logo",
+      "date": "2022",
+      "source": "https://zbojna.pl/zalaczniki/eb0bstrategiazbssjna.pdf#page=1",
+      "note": "Strategia gminy Zbójna 2021–2027 ma na okładce czarno-biały logotyp z dwoma kogutami i napisem. Nie odnaleziono aktu ustanawiającego formalną tarczę."
     }
   }
 }

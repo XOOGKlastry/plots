@@ -5,7 +5,7 @@ zakładka **Motywy**. Barwy pozostają oddzielnym sposobem filtrowania.
 Polska jest wyświetlana na dotychczasowych granicach gmin i kaflach herbów;
 tematy nie zmieniają geometrii ani obrazów. Galeria 101 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą z istniejących pakietów WebP lub z dokładnych zapisanych i zweryfikowanych obrazów Commons, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
 
-**Stan 29.12.2026 po partii 10:00:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych wcześniej w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 40 przypadków z urzędowym źródłem (w tym 25 również obejrzanych i zweryfikowanych sumą kontrolną), 1967 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii dopasowane do TERYT; 346 gmin z dodatnimi wskazaniami z opisów Wikipedii; kolejne 2 takie opisy zastąpiono dokładnymi źródłami urzędowymi z zachowaniem odnośników. Łącznie 2334 gmin z co najmniej jednym udokumentowanym motywem (94,2%); 145 bez wskazania: 55 z przypisanym wizerunkiem (14 obejrzanych bez oznaczenia, 39 lokalnych lub niezweryfikowanych znaków, 2 bez dostępnych metadanych) oraz 90 bez wizerunku. Po tej partii pozostało 366 źródłowo oznaczonych, ale nieobejrzanych obrazów: 0 z wydzielonych pakietów, 366 Commons. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
+**Stan 29.12.2026 po partii 14:00:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych wcześniej w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 44 przypadki z urzędowym źródłem (w tym 29 również obejrzanych i zweryfikowanych sumą kontrolną), 2067 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii dopasowane do TERYT; 345 gmin z dodatnimi wskazaniami z opisów Wikipedii; kolejne 3 takie opisy zastąpiono dokładnymi źródłami urzędowymi z zachowaniem odnośników. Łącznie 2334 gmin z co najmniej jednym udokumentowanym motywem (94,2%); 145 bez wskazania: 55 z przypisanym wizerunkiem (14 obejrzanych bez oznaczenia, 39 lokalnych lub niezweryfikowanych znaków, 2 bez dostępnych metadanych) oraz 90 bez wizerunku. Po tej partii pozostało 266 źródłowo oznaczonych, ale nieobejrzanych obrazów: 0 z wydzielonych pakietów, 266 Commons. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
 
 To **nie jest pełny spis wszystkich godeł ani ręczna klasyfikacja
 wszystkich obrazów**. Brak wskazania nie oznacza braku symbolu.
@@ -443,3 +443,20 @@ W indeksie braków udokumentowano dwa kolejne przypadki logo gmin
 wiejskich: [Skierniewice, protokół sesji 25.06.2025](https://www.bip.gminaskierniewice.pl/dokumenty/Sesja_XII_z_dnia_25_czerwca_2025_r.pdf#page=11)
 oraz [Darłowo, strategia z 6.05.2026](https://bip-v1-files.idcom-jst.pl/sites/47448/wiadomosci/881942/files/xxviii-220-2026.pdf#page=87).
 Nie podstawiono herbów odpowiednich miast ani promocyjnych znaków.
+
+
+### Partia 29.12, 14:00
+
+Obejrzano 100 kolejnych dokładnych miniatur Commons już oznaczonych tekstowo.
+Zapisano pliki i sumy kontrolne w serii 20261229-09; dodano 74 wskazania
+w 46 gminach, usunięto pięć mylnych wskazań. Liczba gmin z rozpoznanym
+motywem pozostaje 2334. W **Pionkach (1425082)** [opis urzędu](https://www.gmina-pionki.pl/strona-2941-gmina_pionki_ma_juz_swoj_herb_i_symbole.html)
+potwierdza jodłę, łanię i strzałę. **Jastrzębia (1425042)** oraz
+**Zakrzew (1425132)**: [przewodnik Mazowieckiego Instytutu Kultury](https://www.mazowieckieobserwatorium.pl/przewodniki/pdf/przewodnik-radomski.pdf#page=48)
+rozróżnia gałąź dębu i jastrzębia oraz lamparta heraldycznego z kłosem.
+**Korczew (1426022)**: [raport gminy](https://samorzad.gov.pl/attachment/f3a76eb1-3e28-428d-8228-9d2d93804d5b#page=1)
+i [przewodnik siedlecki](https://www.mazowieckieobserwatorium.pl/przewodniki/pdf/przewodnik-siedlecki.pdf#page=45)
+– krzyż w tarczy, a orzeł i korona poza nią. Nie traktujemy ozdób
+zewnętrznych jako godła w tarczy. Udokumentowano również cztery
+przypadki znaków promocyjnych (Płośnica, Iwierzyce, Kuryłówka, Zbójna),
+bez potwierdzenia formalnego herbu; nie podstawiono logotypów zamiast herbów.

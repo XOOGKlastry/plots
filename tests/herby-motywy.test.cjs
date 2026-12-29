@@ -61,9 +61,9 @@ test("Filters keep the authentic geometry and separately mask unknown and other 
 });
 test("Mosaic entry point uses real lazy data and the existing PRG overlay; filters and fallback are accessible",()=>{
   const h=read("herby-mapa.js"), sw=read("sw.js"), index=read("index.html");
-  assert.match(index,/herby-model\.js\?v=8.*herby-mapa\.js\?v=16/);
-  assert.match(sw,/herby-model\.js\?v=8.*herby-mapa\.js\?v=16/);
-  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=14"\)/);
+  assert.match(index,/herby-model\.js\?v=8.*herby-mapa\.js\?v=17/);
+  assert.match(sw,/herby-model\.js\?v=8.*herby-mapa\.js\?v=17/);
+  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=15"\)/);
   assert.match(h,/MunicipalityContext\.ready\(\)/);
   assert.match(h,/data-tryb="barwy"/);assert.match(h,/data-tryb="motywy"/);
   assert.match(h,/M\.filters\(motyw\)/);assert.match(h,/M\.match\(motyw\)/);
@@ -255,4 +255,20 @@ test("29.12: wizerunki rozróżniają kosy, ognisko i kamienie Sulimy",()=>{
   assert(m.entries.get("1018062").motifs.includes("oko"));
   assert(m.counts.visualReviewed>=1967);
   for(const k of ["1015082","3213032"]){assert.equal(m.entries.get(k).status,"no-image");assert.equal(m.entries.get(k).motifs.length,0);}
+});
+
+test("Exact late December reviews distinguish branch, leopard and the shield from exterior ornaments",()=>{
+  for(const [k,t] of [
+    ["1425042",["liscie","ptaki"]],
+    ["1425082",["drzewa","jelenie","strzaly"]],
+    ["1425132",["klosy","lamparty"]],
+    ["1426022",["krzyze"]]
+  ]){
+    const row=m.entries.get(k);
+    assert.deepEqual(row.motifs,t,k);
+    assert.equal(row.status,"official",k);
+    assert.equal(row.visualReviewed,true,k);
+    assert.match(model.source(row),/^https:\/\//);
+  }
+  assert.ok(m.entries.get("1216122").motifs.includes("fale"));
 });
