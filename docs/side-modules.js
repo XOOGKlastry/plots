@@ -77,7 +77,7 @@
     ["lista-obiektow.js?v=6", "ListaObiektow"],
     ["opowiesci-punkty.js?v=17", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=4", "OPOWIESCI_PODKLADY"],
-    ["opowiesci-daty.js?v=58", "OPOWIESCI_DATY"],
+    ["opowiesci-daty.js?v=59", "OPOWIESCI_DATY"],
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
     ["opowiesci-kadr.js?v=3", "OPOWIESCI_KADR"],
     ["opinie.js?v=4", "Opinie"],
