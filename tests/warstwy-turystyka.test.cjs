@@ -9,7 +9,7 @@ const map = { getLayer: () => true, setFilter: (l, q) => { filtry[l] = q; }, fit
 const L = w.WARSTWY_TURYSTYKA.warstwy({ legendRow: r => r.map(q => q[1]).join(" "), note: t => t, link: (u, t) => `<a href="${u}">${t}</a>`, esc: String, map, fmt: (v, d = 0) => Number(v).toFixed(d).replace(".", ","), wybor: (id, V) => V.map(q => q[1]).join(" "), XW });
 const W = id => L.find(l => l.id === id), KAFLE = { "szlaki-piesze": "piesze", "trasy-rowerowe": "rowery" };
 test("trzynaście warstw: dane, źródło w legendzie, miejsce w panelu, opowieść i ikona", () => {
-  assert.equal(L.length, 13); const G = C("layer-regroup.js"), M = C("opowiesci-miejsca.js"), I = C("icons/phosphor-duo.svg");
+  assert.equal(L.length, 14); const G = C("layer-regroup.js"), M = C("opowiesci-miejsca.js"), I = C("icons/phosphor-duo.svg");
   for (const l of L) {
     assert.ok(fs.existsSync(path.join(docs, (l.url || l.vtiles).split("?")[0])), l.id); assert.match(l.legend(), /Źródło: /, l.id); assert.ok(!/—|laser/i.test(l.legend() + l.desc + l.label), l.id);
     assert.ok(G.includes(`"x-${l.id}"`), l.id); assert.ok(M.includes(`"x-${l.id}"`), l.id); assert.ok(I.includes(`id="${l.icon[0]}"`), l.icon[0]); assert.ok(l.layers("s").some(q => q.id === "x-" + l.id), l.id);
