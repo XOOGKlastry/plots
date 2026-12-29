@@ -4,6 +4,7 @@
 window.OPOWIESCI_WARSTWY = (() => {
   "use strict";
   const T = {
+    zoo: "x-zoo", szkoly: "x-szkoly", apteki: "x-apteki", wiezienia: "x-wiezienia", ogniem: "x-zwyczaje", przepis: "x-produkty",
     namiot: ["x-lesne", { "Przyczepa": "x-kempingi", "Dwieście": null, "Biskup": null, "Rzeka": "x-szlaki-konne", "Pałac": null, "Trzy gwiazdki": "x-kempingi" }], konie: "x-konie", porcelana: "x-porcelana", grody: "x-grodziska",
     nocleg: "x-noclegi", jaskinie: "x-jaskinie", herbata: ["x-schroniska", { "Herbata": "x-noclegi" }], ratownicy: "x-ratownicy", redyk: "x-bacowki", kapliczki: "x-kapliczki-gdzie", pgr: "x-pgr", podwodnica: ["x-zalana", { "Rzeka": null, "Baba": null, "Las pełen": null, "Gwarkowie": null, "Lej": "x-kopalnie" }], rowy: "x-rowy", ameryka: "x-rowy", waly: "x-waly", skocznie: "x-skocznie", numerdomu: "x-numery-domow", widoki: "x-wieze-widokowe", tunele: "x-tunele", dalekie: "x-dalekie-szlaki", okragle: "x-okragle",
     akcjawisla: "x-zanikle", zanikle: "x-zanikle", bialeswieta: "x-swieta", stacje: "x-stacje-obok", kody: "x-kody", miernicy: "x-geodezja", bug: "x-starorzecza", przejazdy: "x-przejazdy", przeprawa: "x-brody", figurki: "x-figurki", slschron: "x-schroniska", lodowiec: "x-ladolod",
