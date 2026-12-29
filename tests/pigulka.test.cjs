@@ -28,11 +28,12 @@ test("Pigułka: share native cancellation, clipboard and unavailable clipboard",
   assert.equal(await D.share({clipboard:{writeText:async u=>{copied=u;}}},'u','t'),'copied');assert.equal(copied,'u');
   assert.equal(await D.share({},'u','t'),'fallback');
 });
-test("Pigułka: real portal entry points and cache",()=>{
+test("Legacy Pigułka links redirect to Map of the day",()=>{
   const read=f=>fs.readFileSync("docs/"+f,"utf8");
-  assert.match(read("index.html"),/class="stats-pigulka-link" href="pigulka.html"/);
-  assert.match(read("mapapolski/wstep.js"),/href="pigulka.html/);
-  for(const asset of ["pigulka.html","pigulka.js?v=1","pigulka.css?v=1","data/pigulka.json?v=1"])assert.ok(read("sw.js").includes('"'+asset+'"'));
+  assert.doesNotMatch(read("index.html"),/href="pigulka.html"/);
+  assert.doesNotMatch(read("mapapolski/wstep.js"),/href="pigulka.html/);
+  assert.match(read("pigulka.html"),/location.replace\(u.href\)/);
+  assert.match(read("pigulka.html"),/mapadnia=1/);
 });
 test("Pigułka: social PNG shares a file only when browser supports it",async()=>{
   const C=require("../docs/pigulka-card.js"),file={name:"polskiatlas-firmy.png"};let sent;
@@ -42,5 +43,5 @@ test("Pigułka: social PNG shares a file only when browser supports it",async()=
   assert.deepEqual(sent.files,[file]);assert.match(sent.url,/temat=firmy/);
   assert.equal(await C.shareFile({share:async()=>{throw {name:"AbortError"}},canShare:()=>true},file,"u","t"),"cancelled");
   assert.equal(await C.shareFile({share:async()=>{},canShare:()=>false},file,"u","t"),"unsupported");
-  assert.match(fs.readFileSync("docs/sw.js","utf8"),/"pigulka-card.js\?v=1"/);
+  assert.doesNotMatch(fs.readFileSync("docs/sw.js","utf8"),/"pigulka-card.js\?v=1"/);
 });

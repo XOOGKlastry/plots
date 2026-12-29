@@ -2,7 +2,9 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polska w pigułce | Polski Atlas</title>
+<title>Archiwum porównań | Polski Atlas</title>
+<meta name="robots" content="noindex">
+<script>(()=>{const p=new URLSearchParams(location.search);if(!["mieszkancy","powierzchnia","gestosc","mieszkania","firmy","demografia"].includes(p.get("temat"))){const u=new URL("./",location.href);u.searchParams.set("mapadnia","1");if(p.get("lang")==="en")u.searchParams.set("lang","en");location.replace(u.href);}})()</script>
 <meta name="description" content="Codziennie jedno porównanie polskich gmin na podstawie danych GUS. Odkrywaj rekordy, sprawdzaj źródło i poznawaj miejsca.">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="pigulka.css?v=1">
 <script defer src="pigulka-card.js?v=1"></script><script defer src="pigulka.js?v=1"></script>
@@ -12,7 +14,7 @@
 <main>
 <p class="eyebrow" id="eyebrow">Polski Atlas · porównania gmin</p>
 <h1 id="page-title">Polska w pigułce</h1>
-<p id="lead">Co dzień inny temat. Dwie gminy, jedna miara i źródło danych.</p>
+<p id="lead">Archiwalne porównanie. Dwie gminy, jedna miara i źródło danych.</p><p><a class="btn primary" href="./?mapadnia=1">Przejdź do nowej Mapy dnia →</a></p>
 <article id="daily" class="feature" aria-live="polite"><p id="loading">Wczytuję dane…</p></article>
 <section aria-labelledby="topics-heading"><h2 id="topics-heading">Poznaj też pozostałe tematy</h2><nav id="topics" aria-label="Tematy"></nav></section>
 <noscript><p>Do wyświetlania danych potrzebny jest JavaScript. <a href="./">Przejdź do Atlasu.</a></p></noscript>
