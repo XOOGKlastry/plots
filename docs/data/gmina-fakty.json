@@ -2620,6 +2620,13 @@
      "c": "Kościół św. Michała Archanioła",
      "ok": true
     }
+   },
+   {
+    "ic": "train",
+    "t": "Balkanem za darmo",
+    "o": "Kolejka wąskotorowa zwana Balkanem woziła górników z Giszowca do Szopienic. Za przejazd nikt nie płacił, a ostatni kurs był pod koniec 1977 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Giszowiec",
+    "kat": "transport"
    }
   ],
   "2661011": [
@@ -4710,6 +4717,13 @@
     "src": "https://sbc.org.pl/en/dlibra/publication/796580/edition/743950",
     "ks": "L. Szaraniec, Zabytkowe ośrodki miejskie Górnego Śląska i pogranicza, 1986",
     "zr": "ksiazka"
+   },
+   {
+    "ic": "paw-print",
+    "t": "Lew, który spał w Warszawie",
+    "o": "Żeliwny lew z bytomskiego rynku zniknął po wojnie i odnalazł się przy bramie warszawskiego zoo. Do Bytomia wrócił w 2008 roku.",
+    "src": "https://pl.wikipedia.org/wiki/Pomnik_śpiącego_lwa_w_Bytomiu",
+    "kat": "kultura"
    }
   ],
   "2411022": [
@@ -10838,6 +10852,13 @@
      "c": "Pomnik ofiar pożaru w kopalni Makoszowy",
      "ok": true
     }
+   },
+   {
+    "ic": "house",
+    "t": "Stalowy dom w 26 dni",
+    "o": "W 1927 roku huta Donnersmarcka postawiła przy Cmentarnej dom ze stali. Osiem wielkich ścian zespawano w 26 dni i dom stoi do dziś.",
+    "src": "https://spidersweb.pl/2023/11/dom-ze-stali-zabrze.html",
+    "kat": "zabytki"
    }
   ],
   "2413082": [
@@ -16673,6 +16694,13 @@
     "kat": "sport",
     "src": "https://www.facebook.com/janowczestochowski",
     "zr": "fb"
+   },
+   {
+    "ic": "tree",
+    "t": "Poeta nazywał tu skały",
+    "o": "Zygmunt Krasiński spędził w Złotym Potoku lato 1857 roku i nadawał imiona skałom i stawom. Staw Irydion nosi imię bohatera jego dramatu.",
+    "src": "https://slaskie.travel/nature/3885/brama-twardowskiego-w-zlotym-potoku",
+    "kat": "kultura"
    }
   ],
   "2403082": [
@@ -29804,6 +29832,13 @@
      "c": "Pałac w Zagórzu",
      "ok": true
     }
+   },
+   {
+    "ic": "lightning",
+    "t": "Kosze, kaski i latarnie",
+    "o": "Spółdzielnia „Rozwój” z Kłobucka wyplatała kosze, robiła kaski dla motocyklistów, a od 1968 roku także lampy uliczne w Libidzy.",
+    "src": "http://wiki.lighting-gallery.pl/index.php?title=Sp%C3%B3%C5%82dzielnia_Inwalid%C3%B3w_%22Rozw%C3%B3j%22_w_K%C5%82obucku",
+    "kat": "gospodarka"
    }
   ],
   "2416093": [
@@ -36990,6 +37025,20 @@
     "kat": "historia",
     "src": "https://www.niegowa.pl/kategorie/zabytki_niegowy",
     "zr": "www"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Wisiorek sprzed 41 tysięcy lat",
+    "o": "W jaskini Stajnia koło Mirowa w 2010 roku znaleziono ozdobę z ciosu mamuta z co najmniej pięćdziesięcioma wybitymi kropkami.",
+    "src": "https://pl.wikipedia.org/wiki/Jaskinia_Stajnia",
+    "kat": "historia"
+   },
+   {
+    "ic": "sparkle",
+    "t": "Neandertalczyk z wykałaczką",
+    "o": "Na zębie neandertalczyka z jaskini Stajnia widać rowek po czyszczeniu czymś w rodzaju wykałaczki.",
+    "src": "https://pl.wikipedia.org/wiki/Jaskinia_Stajnia",
+    "kat": "historia"
    }
   ],
   "2404072": [
@@ -94519,6 +94568,13 @@
     "o": "Leśny rezerwat Drzewce w południowo-zachodniej części miasta utworzono w 1988 r. dla ochrony grądów.",
     "kat": "natura",
     "src": "https://pl.wikipedia.org/wiki/Rezerwat_przyrody_Drzewce"
+   },
+   {
+    "ic": "lightning",
+    "t": "Tu noc zmieniła kolor",
+    "o": "W 1978 roku w Gostyninie zaczęto seryjnie robić OUS-400, pierwszą polską latarnię na wysokoprężną lampę sodową, tę pomarańczową.",
+    "src": "http://wiki.lighting-gallery.pl/index.php?title=ELGO_(ex._Polam_Gostynin)",
+    "kat": "gospodarka"
    }
   ],
   "1405043": [
@@ -104149,6 +104205,13 @@
     "o": "Ród Puttkamerów miał pałace w kilku wsiach gminy Trzebielino: neoklasycystyczny z 1810 roku w Trzebielinie, w Cetyniu z 1880 roku oraz w Poborowie.",
     "src": "https://pl.wikipedia.org/wiki/Trzebielino",
     "kat": "zabytki"
+   },
+   {
+    "ic": "lightning",
+    "t": "Pierwsza gmina na samych LED-ach",
+    "o": "Latem 2012 roku Trzebielino wymieniło wszystkie uliczne lampy na diodowe. PAP pisała, że to pierwsza taka gmina w Polsce.",
+    "src": "https://www.bankier.pl/wiadomosc/Swietlna-rewolucja-na-ulicach-3214939.html",
+    "kat": "gospodarka"
    }
   ],
   "2009042": [
@@ -116937,6 +117000,13 @@
     "o": "W 1644 roku po procesie spalono w Turku na stosie Agnieszkę Bogdankę, podejrzaną o kontakty z diabłem.",
     "src": "https://pl.wikipedia.org/wiki/Turek",
     "kat": "historia"
+   },
+   {
+    "ic": "house",
+    "t": "43 domy tkaczy",
+    "o": "Przy Kaliskiej i Żeromskiego stoją 43 domy tkaczy z lat 1825–1840. Każdy miał dwa mieszkania, wspólną sień i warsztat z tyłu.",
+    "src": "https://pl.wikipedia.org/wiki/Domy_tkaczy_w_Turku",
+    "kat": "zabytki"
    }
   ],
   "3011032": [
@@ -121049,6 +121119,13 @@
     "o": "Bramę obok kościoła św. Jerzego ukształtowano po wojnie na wzór Ostrej Bramy w Wilnie. Stąd na początku lipca wyruszają piesze pielgrzymki do Wilna.",
     "src": "https://pl.wikipedia.org/wiki/Kętrzyn",
     "kat": "zabytki"
+   },
+   {
+    "ic": "wind",
+    "t": "Stąd się wzięła farelka",
+    "o": "Od 1960 roku zakład Farel w Kętrzynie robił termowentylatory. Od jego nazwy w całej Polsce mówi się na nie farelki.",
+    "src": "http://wiki.lighting-gallery.pl/index.php?title=Philips_Lighting_Poland_-_Oddzia%C5%82_w_K%C4%99trzynie_(ex._Polam-Farel_/_Farel)",
+    "kat": "gospodarka"
    }
   ],
   "2815022": [
@@ -122237,6 +122314,20 @@
     "o": "Położone na Pojezierzu Wałeckim, nad rzeką Trzcianką i trzema jeziorami. Kapliczka „Boża Męka” u zbiegu ulic Ogrodowej i Grunwaldzkiej upamiętniająca powrót do polskości z 1811 roku, niedawno odrestaurowana.",
     "src": "https://opencaching.pl/viewcache.php?wp=OP73D7",
     "auto": 2
+   },
+   {
+    "ic": "users",
+    "t": "58 lat na stołku burmistrza",
+    "o": "Ludwik Matzki rządził Trzcianką przez 58 lat, najdłużej w dziejach miasta. Urząd dostał dożywotnio.",
+    "src": "https://pl.wikipedia.org/wiki/Trzcianka",
+    "kat": "ludzie"
+   },
+   {
+    "ic": "waves",
+    "t": "Park pełen ryb na lądzie",
+    "o": "Nad jeziorem Sarcze od 2013 roku działa Park Ryb Słodkowodnych. Wzdłuż ścieżki stoją figury ryb i tablice, które o nich opowiadają.",
+    "src": "https://trek.zone/en/poland/places/701970/park-ryb-slodkowodnych",
+    "kat": "natura"
    }
   ],
   "3027073": [
