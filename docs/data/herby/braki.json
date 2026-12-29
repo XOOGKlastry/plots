@@ -180,6 +180,32 @@
       "date": "2022",
       "source": "https://zbojna.pl/zalaczniki/eb0bstrategiazbssjna.pdf#page=1",
       "note": "Strategia gminy Zbójna 2021–2027 ma na okładce czarno-biały logotyp z dwoma kogutami i napisem. Nie odnaleziono aktu ustanawiającego formalną tarczę."
+    },
+    "0605022": {
+      "status": "logo",
+      "date": "2026-08-24",
+      "source": "https://edziennik.lublin.uw.gov.pl/WDU_L/2026/4090/akt.pdf#page=1",
+      "note": "Uchwała XXXVII/158/2026 przyjmuje logo gminy Chrzanów (powiat janowski) jako znak identyfikacji wizualnej, a nie herb. Nie przypisujemy herbu miasta Chrzanowa w Małopolsce; nie potwierdzono odrębnego formalnego herbu."
+    },
+    "0602032": {
+      "status": "logo",
+      "date": "2025-08-22",
+      "source": "https://gminabilgoraj.pl/zaproszenie-na-xxi-sesje-rady-gminy",
+      "note": "Porządek sesji 28.08.2025 zawiera projekt uchwały o ustanowieniu logo gminy wiejskiej Biłgoraj. Strategia gminy 2022–2030 prezentuje odrębny znak z koszami; nie potwierdzono formalnego herbu, nie używać herbu miasta.",
+      "currentSource": "https://old.gminabilgoraj.pl/do_pobrania/Strategia-rozwoju-Gminy-Bilgoraj_764.pdf#page=1"
+    },
+    "0224042": {
+      "status": "logo",
+      "date": "2023-12",
+      "source": "https://efficon.pl/szitpof.pdf#page=1",
+      "note": "Okładka strategii ZIT Południowego Obszaru Funkcjonalnego przedstawia przy gminie Stoszowice odrębny napis ze znakiem graficznym, nie tarczę. Nie potwierdzono formalnie ustanowionego herbu."
+    },
+    "0609022": {
+      "status": "logo",
+      "date": "2025-05-30",
+      "source": "https://borzechow.e-biuletyn.pl/upload/pliki/RAPORT_za_2024_rok.pdf#page=1",
+      "note": "Raport o stanie gminy za 2024 r. i strategia do 2030 r. posługują się czarno-białym znakiem graficznym z nazwą gminy. Nie potwierdzono formalnej uchwały herbowej.",
+      "currentSource": "https://borzechow.e-biuletyn.pl/upload/pliki/0UCHWALA_NR_VII.46.25.pdf#page=2"
     }
   }
 }

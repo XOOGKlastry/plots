@@ -61,9 +61,9 @@ test("Filters keep the authentic geometry and separately mask unknown and other 
 });
 test("Mosaic entry point uses real lazy data and the existing PRG overlay; filters and fallback are accessible",()=>{
   const h=read("herby-mapa.js"), sw=read("sw.js"), index=read("index.html");
-  assert.match(index,/herby-model\.js\?v=8.*herby-mapa\.js\?v=17/);
-  assert.match(sw,/herby-model\.js\?v=8.*herby-mapa\.js\?v=17/);
-  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=15"\)/);
+  assert.match(index,/herby-model\.js\?v=8.*herby-mapa\.js\?v=18/);
+  assert.match(sw,/herby-model\.js\?v=8.*herby-mapa\.js\?v=18/);
+  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=16"\)/);
   assert.match(h,/MunicipalityContext\.ready\(\)/);
   assert.match(h,/data-tryb="barwy"/);assert.match(h,/data-tryb="motywy"/);
   assert.match(h,/M\.filters\(motyw\)/);assert.match(h,/M\.match\(motyw\)/);
@@ -271,4 +271,13 @@ test("Exact late December reviews distinguish branch, leopard and the shield fro
     assert.match(model.source(row),/^https:\/\//);
   }
   assert.ok(m.entries.get("1216122").motifs.includes("fale"));
+});
+
+test("29.12 evening: exact Sokoły crest has falcon bells and crown; Janów wolf and Nowy Dwór ring",()=>{
+  const s=m.entries.get("2013082");
+  assert.deepEqual(s.motifs,["dzwony","korony","ptaki"]);
+  assert.equal(s.status,"official");assert.equal(s.visualReviewed,true);
+  assert.match(model.source(s),/sokoly\.pl/);
+  assert.ok(m.entries.get("2011022").motifs.includes("wilki"));
+  assert.ok(m.entries.get("2011062").motifs.includes("pierscienie"));
 });

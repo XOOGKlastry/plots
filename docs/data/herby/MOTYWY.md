@@ -5,7 +5,7 @@ zakładka **Motywy**. Barwy pozostają oddzielnym sposobem filtrowania.
 Polska jest wyświetlana na dotychczasowych granicach gmin i kaflach herbów;
 tematy nie zmieniają geometrii ani obrazów. Galeria 101 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą z istniejących pakietów WebP lub z dokładnych zapisanych i zweryfikowanych obrazów Commons, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
 
-**Stan 29.12.2026 po partii 14:00:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych wcześniej w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 44 przypadki z urzędowym źródłem (w tym 29 również obejrzanych i zweryfikowanych sumą kontrolną), 2067 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii dopasowane do TERYT; 345 gmin z dodatnimi wskazaniami z opisów Wikipedii; kolejne 3 takie opisy zastąpiono dokładnymi źródłami urzędowymi z zachowaniem odnośników. Łącznie 2334 gmin z co najmniej jednym udokumentowanym motywem (94,2%); 145 bez wskazania: 55 z przypisanym wizerunkiem (14 obejrzanych bez oznaczenia, 39 lokalnych lub niezweryfikowanych znaków, 2 bez dostępnych metadanych) oraz 90 bez wizerunku. Po tej partii pozostało 266 źródłowo oznaczonych, ale nieobejrzanych obrazów: 0 z wydzielonych pakietów, 266 Commons. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
+**Stan 29.12.2026 po partii 18:00:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych wcześniej w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 45 przypadków z urzędowym źródłem (w tym 30 również obejrzanych i zweryfikowanych sumą kontrolną), 2167 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii dopasowane do TERYT; 345 gmin z dodatnimi wskazaniami z opisów Wikipedii; kolejne 3 takie opisy zastąpiono dokładnymi źródłami urzędowymi z zachowaniem odnośników. Łącznie 2334 gmin z co najmniej jednym udokumentowanym motywem (94,2%); 145 bez wskazania: 55 z przypisanym wizerunkiem (14 obejrzanych bez oznaczenia, 39 lokalnych lub niezweryfikowanych znaków, 2 bez dostępnych metadanych) oraz 90 bez wizerunku. Po tej partii pozostało 166 źródłowo oznaczonych, ale nieobejrzanych obrazów: 0 z wydzielonych pakietów, 166 Commons. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
 
 To **nie jest pełny spis wszystkich godeł ani ręczna klasyfikacja
 wszystkich obrazów**. Brak wskazania nie oznacza braku symbolu.
@@ -460,3 +460,21 @@ i [przewodnik siedlecki](https://www.mazowieckieobserwatorium.pl/przewodniki/pdf
 zewnętrznych jako godła w tarczy. Udokumentowano również cztery
 przypadki znaków promocyjnych (Płośnica, Iwierzyce, Kuryłówka, Zbójna),
 bez potwierdzenia formalnego herbu; nie podstawiono logotypów zamiast herbów.
+
+
+### Partia 29.12, 18:00
+
+Obejrzano 100 kolejnych dokładnych miniatur Commons już oznaczonych tekstowo.
+Zapisano pliki i sumy kontrolne w serii 20261229-10; uzupełniono 71 wskazań
+w 47 gminach. Liczba gmin z rozpoznanym motywem pozostaje 2334.
+**Sokoły (2013082)**: [opis urzędu i uchwała VI/30/03](https://www.sokoly.pl/index.php/gmina/insygnia)
+potwierdzają sokoła (ptak), małe dzwonki na łapach oraz koronę; nie orzeł.
+**Janów (2011022)**: na dokładnym obrazie widoczny wilk pod drzewem;
+**Nowy Dwór (2011062)**: lew z pierścieniem nad ceglaną ścianą, nie pastorał.
+W braku wizerunków zapisano kolejne cztery przypadki: Chrzanów
+w powiecie janowskim ([uchwała XXXVII/158/2026](https://edziennik.lublin.uw.gov.pl/WDU_L/2026/4090/akt.pdf#page=1)
+wyraźnie ustanawia logo, nie tarczę), Biłgoraj wiejski
+([porządek obrad 28.08.2025](https://gminabilgoraj.pl/zaproszenie-na-xxi-sesje-rady-gminy)),
+Stoszowice ([strategia ZIT z 2023](https://efficon.pl/szitpof.pdf#page=1))
+i Borzechów ([raport za 2024](https://borzechow.e-biuletyn.pl/upload/pliki/RAPORT_za_2024_rok.pdf#page=1)).
+Nie podstawiono znaków promocyjnych ani herbów miast o tej samej nazwie.
