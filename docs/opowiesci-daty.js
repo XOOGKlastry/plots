@@ -61,7 +61,7 @@ window.OPOWIESCI_DATY = {
   "granice": {"updated":"2026-12-07T10:01:28+01:00","fingerprint":"1f7ee2265b31b5828dd9e22cfea4ceed6cb7b8f8f2b0111c705c6f7186edc4a8"},
   "graniczymy": {"updated":"2026-12-22T15:44:47+01:00","fingerprint":"ae46122c36ef2b49807ed0339880850a9f3479d0f538e9a9b01352602e862b52"},
   "grecy": {"updated":"2026-12-26T00:27:13.518Z","fingerprint":"a2e1e050ebd7a31fda595414da7fe767c3d8b3901684ba693b3acbf593048088"},
-  "grody": {"updated":"2026-12-29T15:22:01+01:00","fingerprint":"89f9bd28987c8fb3c3ed9d2edc17f2734a9c6ca87ce9da815aa38fbd93434653"},
+  "grody": {"updated":"2026-12-29T14:26:43.688Z","fingerprint":"977e283ec925f4e83bef9710a106040c7470d6f89b91429737d409aa0189201d"},
   "gruzy": {"updated":"2026-12-23T22:21:39+01:00","fingerprint":"148311aec69ef7a1ea1f3134424b49d0a8ef33df5e8480646f4d9ccf4a8e325c"},
   "grzyby": {"updated":"2026-12-28T05:56:09.062Z","fingerprint":"72e74ce0a8460b530700c7c2baa13107d75f8afcea8fbbb6508800fc59f4ebd9"},
   "gzm": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"55b86efb2e022d7c62c88017155a32667f5cc0c7bc3f858776a470a2c2485a41"},
