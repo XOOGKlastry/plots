@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "method": "Datowane ustalenia o braku zweryfikowanego wizerunku. Nie dowodzą aktualnego braku formalnego herbu; to nie jest lista nieistniejących herbów.",
   "entries": {
     "1424012": {
@@ -143,6 +143,18 @@
       "date": "2024",
       "source": "https://bip.siemysl.pl/fileadmin/bip_files/ugsiemysl/druk_388_-_zmien._program_wspierania_rodziny.pdf#page=2",
       "note": "Na okładce projektu programu na lata 2024–2026 widnieje znak graficzny krajobrazu z nazwą gminy; nie odnaleziono uchwały ustanawiającej formalny herb."
+    },
+    "1015082": {
+      "status": "logo",
+      "date": "2025-06-25",
+      "source": "https://www.bip.gminaskierniewice.pl/dokumenty/Sesja_XII_z_dnia_25_czerwca_2025_r.pdf#page=11",
+      "note": "W protokole sesji XII (Ad. 26) zastępczyni wójta rozróżniła nowy znak promocyjny gminy wiejskiej od herbu. Nie potwierdzono uchwały ustanawiającej formalny herb; nie używać logo ani herbu miasta Skierniewice."
+    },
+    "3213032": {
+      "status": "logo",
+      "date": "2026-05-06",
+      "source": "https://bip-v1-files.idcom-jst.pl/sites/47448/wiadomosci/881942/files/xxviii-220-2026.pdf#page=87",
+      "note": "Strategia rozwoju gminy wiejskiej Darłowo 2026–2035 przyjęta uchwałą XXVIII.220.2026 używa logo z motywami słońca i żagla. To nie jest udokumentowany wzór herbu; nie zastępować herbem odrębnego miasta Darłowo."
     }
   }
 }

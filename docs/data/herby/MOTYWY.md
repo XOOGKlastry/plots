@@ -5,7 +5,7 @@ zakładka **Motywy**. Barwy pozostają oddzielnym sposobem filtrowania.
 Polska jest wyświetlana na dotychczasowych granicach gmin i kaflach herbów;
 tematy nie zmieniają geometrii ani obrazów. Galeria 101 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą z istniejących pakietów WebP lub z dokładnych zapisanych i zweryfikowanych obrazów Commons, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
 
-**Stan 28.12.2026 po partii 18:00:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych wcześniej w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 39 przypadków z urzędowym źródłem (w tym 24 również obejrzanych i zweryfikowanych sumą kontrolną), 1897 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii dopasowane do TERYT; 346 gmin z dodatnimi wskazaniami z opisów Wikipedii; kolejne 2 takie opisy zastąpiono dokładnymi źródłami urzędowymi z zachowaniem odnośników. Łącznie 2334 gmin z co najmniej jednym udokumentowanym motywem (94,2%); 145 bez wskazania: 55 z przypisanym wizerunkiem (14 obejrzanych bez oznaczenia, 39 lokalnych lub niezweryfikowanych znaków, 2 bez dostępnych metadanych) oraz 90 bez wizerunku. Po tej partii pozostało 436 źródłowo oznaczonych, ale nieobejrzanych obrazów: 0 z wydzielonych pakietów, 436 Commons. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
+**Stan 29.12.2026 po partii 10:00:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych wcześniej w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 40 przypadków z urzędowym źródłem (w tym 25 również obejrzanych i zweryfikowanych sumą kontrolną), 1967 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii dopasowane do TERYT; 346 gmin z dodatnimi wskazaniami z opisów Wikipedii; kolejne 2 takie opisy zastąpiono dokładnymi źródłami urzędowymi z zachowaniem odnośników. Łącznie 2334 gmin z co najmniej jednym udokumentowanym motywem (94,2%); 145 bez wskazania: 55 z przypisanym wizerunkiem (14 obejrzanych bez oznaczenia, 39 lokalnych lub niezweryfikowanych znaków, 2 bez dostępnych metadanych) oraz 90 bez wizerunku. Po tej partii pozostało 366 źródłowo oznaczonych, ale nieobejrzanych obrazów: 0 z wydzielonych pakietów, 366 Commons. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
 
 To **nie jest pełny spis wszystkich godeł ani ręczna klasyfikacja
 wszystkich obrazów**. Brak wskazania nie oznacza braku symbolu.
@@ -420,3 +420,26 @@ Nie zastąpiono dotychczasowego herbu przed obowiązywaniem uchwały.
 W brakach udokumentowano dwa kolejne niepotwierdzone znaki/etapy
 procedury (Winnica i Siemyśl). Nie stwierdzono, że gminy nie mogą mieć
 formalnych symboli w przyszłości.
+
+### Partia 29.12, 10:00
+
+Obejrzano 70 dokładnych miniatur Commons, dotąd oznaczonych tekstowo.
+Zapisano 70 powiązań pliku i sum kontrolnych (seria 20261229-08),
+uzupełniono 38 motywów w 26 gminach. Jeden dawny tag skorygowano:
+w **Słupi skierniewickiej (1015092)** porównanie obrazu z
+[obwieszczeniem wójta z 30.01.2026](https://www.slupia.com.pl/plik%2C1895%2Cobwieszczenie.pdf#page=1)
+potwierdza podkowę, falisty pas i płonące ognisko, a nie pastorał.
+**Sędziejowice (1003032)**: [program opieki nad zabytkami, uchwała
+XXXIV/273/14](https://g.infor.pl/p/_dane/akty_pdf/U72/2014/85/2046.pdf#page=17)
+potwierdza kosy na sztorc oraz węża; nie mylić kos z szablami.
+**Stare Kurowo (0806032)**: [opracowanie naukowe](https://bibliotekanauki.pl/articles/519445.pdf#page=7)
+wskazuje karabin, nie miecz. W **Oporowie** dolne godła herbu Sulima
+to kamienie, nie krzyże. Obejrzano też znak Kodrębia (1012072);
+[raport gminy z 2025 r.](https://www.bip.gminakodrab.pl/upload/plik%2C20250603090439%2Craport_o_stanie_gminy_kodrab_za_2024_rok.pdf#page=1)
+potwierdza jego użycie, ale bez potwierdzenia formalnego ustanowienia
+nie dodano nowych tagów wizualnych.
+
+W indeksie braków udokumentowano dwa kolejne przypadki logo gmin
+wiejskich: [Skierniewice, protokół sesji 25.06.2025](https://www.bip.gminaskierniewice.pl/dokumenty/Sesja_XII_z_dnia_25_czerwca_2025_r.pdf#page=11)
+oraz [Darłowo, strategia z 6.05.2026](https://bip-v1-files.idcom-jst.pl/sites/47448/wiadomosci/881942/files/xxviii-220-2026.pdf#page=87).
+Nie podstawiono herbów odpowiednich miast ani promocyjnych znaków.

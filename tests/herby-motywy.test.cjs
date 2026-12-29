@@ -61,9 +61,9 @@ test("Filters keep the authentic geometry and separately mask unknown and other 
 });
 test("Mosaic entry point uses real lazy data and the existing PRG overlay; filters and fallback are accessible",()=>{
   const h=read("herby-mapa.js"), sw=read("sw.js"), index=read("index.html");
-  assert.match(index,/herby-model\.js\?v=8.*herby-mapa\.js\?v=15/);
-  assert.match(sw,/herby-model\.js\?v=8.*herby-mapa\.js\?v=15/);
-  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=13"\)/);
+  assert.match(index,/herby-model\.js\?v=8.*herby-mapa\.js\?v=16/);
+  assert.match(sw,/herby-model\.js\?v=8.*herby-mapa\.js\?v=16/);
+  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=14"\)/);
   assert.match(h,/MunicipalityContext\.ready\(\)/);
   assert.match(h,/data-tryb="barwy"/);assert.match(h,/data-tryb="motywy"/);
   assert.match(h,/M\.filters\(motyw\)/);assert.match(h,/M\.match\(motyw\)/);
@@ -241,4 +241,18 @@ test("28.12 wieczorem: aktualne obrazy i urzędowe opisy Dobrcza, Świedziebni, 
   assert.deepEqual(m.entries.get("0402092").motifs,["korony","kwiaty","narzedzia_rolnicze"]);
   assert(m.entries.get("0608112").motifs.includes("lamparty"));
   assert(m.counts.visualReviewed>=1897);
+});
+
+test("29.12: wizerunki rozróżniają kosy, ognisko i kamienie Sulimy",()=>{
+  assert.equal(m.entries.get("1015092").status,"official");
+  assert.deepEqual(m.entries.get("1015092").motifs,["fale","plomienie","podkowy"]);
+  assert(m.entries.get("1003032").motifs.includes("narzedzia_rolnicze"));
+  assert(m.entries.get("1003032").motifs.includes("weze"));
+  assert(!m.entries.get("1003032").motifs.includes("szable"));
+  assert(!m.entries.get("0806032").motifs.includes("miecze"));
+  assert(!m.entries.get("1002092").motifs.includes("krzyze"));
+  assert(m.entries.get("0804052").motifs.includes("mlyny"));
+  assert(m.entries.get("1018062").motifs.includes("oko"));
+  assert(m.counts.visualReviewed>=1967);
+  for(const k of ["1015082","3213032"]){assert.equal(m.entries.get(k).status,"no-image");assert.equal(m.entries.get(k).motifs.length,0);}
 });
