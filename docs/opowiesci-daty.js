@@ -173,7 +173,7 @@ window.OPOWIESCI_DATY = {
   "przeprawa": {"updated":"2026-12-25T17:13:59.874Z","fingerprint":"eccd932b316cd77e0d7955598933ccc605ea872c2b321b0ac6300c5a3db4153c"},
   "przyszlosc": {"updated":"2026-12-20T00:11:12+01:00","fingerprint":"9df6cff6b3ae2b7c80ce2de20841e738cf811bbf89f170215f3b8f9d80bd9f5e"},
   "puszcze": {"updated":"2026-12-22T15:44:47+01:00","fingerprint":"4329507415edaaef0c5ca4cd76343691d50adaa03c150fff475a78338b91cfeb"},
-  "radio": {"updated":"2026-12-29T18:19:52+01:00","fingerprint":"6b14cb73c1acfbbd87a709392cb7bad0457c1f46c55a6588c4dc9c51a6a61370"},
+  "radio": {"updated":"2026-12-29T17:22:37.831Z","fingerprint":"587f431c82467fa800de20497f272b0b7e5dbf283d4cd777c6e103276454aee1"},
   "ratownicy": {"updated":"2026-12-28T14:19:52.195Z","fingerprint":"db63dbc9d07a69a2e28fd266b426c095aca8059f3247a3ba3b20535c2e89ed9b"},
   "reczne": {"updated":"2026-12-23T16:09:57+01:00","fingerprint":"c13e3bd2fa6c955f9d0011e45117d217c1afb3e9fc83c23b592672fa01536f4d"},
   "redyk": {"updated":"2026-12-27T23:29:51.967Z","fingerprint":"46a94c3f99a7575144cba83f5b86ba509dbe28056fc9756b665eff549cc63ba3"},
