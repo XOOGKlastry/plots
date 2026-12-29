@@ -93,5 +93,5 @@ test("existing analysis uses the same conservative MZP wording and preserved ver
  assert.doesNotMatch(a,/"Powódź".*?"nie grozi"/);
  assert.match(a,/Brak wskazania nie oznacza braku zagrożenia/);
  assert.ok(side.includes("analiza-dane.js?v=7")&&sw.includes("analiza-dane.js?v=7"));
- assert.ok(html.includes("side-modules.js?v=109")&&sw.includes("side-modules.js?v=109"));
+ assert.ok(html.includes("side-modules.js?v=110")&&sw.includes("side-modules.js?v=110"));
 });

@@ -317,7 +317,7 @@
     const o = r.obwod, g = r.gmina, pl = r.polska;
     const gName = r.gminaNazwa || (o.gmina || "").replace(/^gm\.\s*(m\.|w\.|m\.-w\.)?\s*/i, "");
     const sexW = o.m + o.k ? o.k / (o.m + o.k) * 100 : 50;
-    const top = (p, more, less) => p >= 90 ? `<span class="terr-tag hi">${more} niż w ${p}% obwodów w Polsce</span>` : p <= 10 ? `<span class="terr-tag lo">${less} niż w ${100 - p}% obwodów w Polsce</span>` : "";
+    const top = (p, more, less) => p >= 90 ? `<span class="terr-tag hi">${more} niż w ${p}% obwodów w Polsce</span>` : p <= 10 ? `<span class="terr-tag nisko">${less} niż w ${100 - p}% obwodów w Polsce</span>` : "";
     return `<div class="terr-obwod">
       <p class="terr-obw-big"><b>${fmt(o.lud)}</b> ${window.GminaProfile?.plural ? window.GminaProfile.plural(o.lud, "mieszkaniec", "mieszkańców", "mieszkańców") : "mieszkańców"}</p>
       <p><span class="terr-chip"><b>${fmt(o.gestosc || 0)}</b> os./km²</span><span class="terr-chip">${o.km2 < 1 ? `${fmt(o.km2 * 100)} ha` : `${pct(o.km2)} km²`}</span></p>

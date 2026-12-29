@@ -19,7 +19,7 @@
     ["Drogi i kolej", "road-horizon", "", ["x-numery", "x-linie", "x-canard", "x-msbd", "x-mapa-drogowa", "x-drogi", "x-zrid", "terr-ruch", "x-kolej", "x-kdp", "x-kolej-daleko", "x-kolej-dawna", "x-tramwaje", "x-rowery", "x-przejscia", "x-przejazdy", "x-czarne", "x-brody", "x-bruk", "x-stacje-obok", "x-tunele", "x-ronda", "x-ekrany"], "sewik_zabici_100k"],
     ["Lotnictwo i wojsko", "airplane-tilt", "", ["x-lotniska", "x-wojsko", "x-lotnictwo", "x-widma"]],
     ["Turystyka", "person-simple-hike", "", ["x-szlaki-piesze", "x-trasy-rowerowe", "x-narty", "x-wyciagi", "x-schroniska", "x-goraca-woda", "x-szlaki-konne", "x-wspinaczka", "x-kempingi", "x-dalekie-szlaki", "x-mola", "x-dinozaury", "x-teznie", "x-uzdrowiska", "x-wczasy"]],
-    ["Sport, imprezy i noclegi", "soccer-ball", "", ["x-skocznie", "x-pilka", "x-zuzel", "x-hokej", "x-imprezy", "x-hotele", "x-bary"]],
+    ["Sport, imprezy i noclegi", "soccer-ball", "", ["x-skocznie", "x-pilka", "x-zuzel", "x-hokej", "x-imprezy", "x-noclegi", "x-hotele", "x-bary"]],
     ["Kultura i nauka", "mask-happy", "", ["x-sceny", "x-kina", "x-muzea", "x-murale", "x-zegary-sloneczne", "x-biblioteczki"]],
     ["Fabryki, kopalnie, rolnictwo", "factory", "", ["x-zaklady", "x-kominy", "x-fabryki", "x-kopalnie", "x-zalana", "x-szyby", "x-koncesje", "x-odwierty", "x-rolnictwo", "x-sady", "x-winnice", "x-bacowki", "x-browary", "x-cukrownie", "x-cegielnie", "x-papiernie", "x-pgr"]],
     ["Miasta i wsie", "buildings", "", ["x-rodowod", "x-urodzeni", "x-patronki", "x-przepasc", "x-kody", "x-rynki", "x-gieldy", "x-numery-domow", "x-domki-pradu", "x-ogrody-dzialkowe"]],

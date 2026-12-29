@@ -369,7 +369,7 @@ body.stats-mini .stats-panel{overflow:hidden;touch-action:none;padding-bottom:12
 .terr-obw-big{font-size:14px!important}.terr-obw-big b{font-size:22px;letter-spacing:-.02em}
 .terr-sex{display:flex;height:22px;border-radius:7px;overflow:hidden;margin:8px 0 4px;font-size:11px;font-weight:600;color:#fff}.terr-sex span{display:flex;align-items:center;padding:0 7px;white-space:nowrap;overflow:hidden;min-width:0}.terr-sex .m{background:#306078}.terr-sex .k{background:#ff375f;justify-content:flex-end}
 .terr-sex-txt{font-size:12.5px!important}.terr-sex-txt small{color:var(--mut)}
-.terr-tag{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:8px;margin:4px 4px 0 0}.terr-tag.hi{background:#fff4e5;color:#a05a00}.terr-tag.lo{background:#e7eff2;color:#254b5d}
+.terr-tag{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:8px;margin:4px 4px 0 0}.terr-tag.hi{background:#fff4e5;color:#a05a00}.terr-tag.nisko{background:#e7eff2;color:#254b5d}
 #terrObwod{padding:0 2px}#terrObwod .terr-row{border:0}
 
 .pyr-modes{display:flex;margin:0 0 10px}.pyr-modes button{flex:1;font-size:12px;padding:6px 4px}
