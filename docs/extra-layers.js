@@ -1195,7 +1195,7 @@
   const klLegend = () => { const m = KLM.find(x => x[0] === klCur), q = klQuant(klCur) || [0, 1, 2, 3], c = klCols(klCur), d = x => fmt(x, m[3]); return legendRow([[c[0], `poniżej ${d(q[0])}`], ...q.map((v, i) => [c[i + 1], i < 3 ? `${d(v)} do ${d(q[i + 1])}` : `od ${d(v)}`])]); };
   window.KlMetric = k => { klCur = k; const m = window.PLOTS?.map; if (m?.getLayer("x-klimat")) { m.setPaintProperty("x-klimat", "circle-color", KlPaint(k)); m.setFilter("x-klimat", ["has", k]); } const e = document.getElementById("klLeg"); if (e) e.innerHTML = klLegend(); };
   window.BudMetric = k => { budCur = k; const m = window.PLOTS?.map; if (m?.getLayer("x-bud-gmin")) m.setPaintProperty("x-bud-gmin", "fill-color", BudPaint(k)); const e = document.getElementById("budLeg"); if (e) e.innerHTML = budLegend(); };
-  const TITLES = { transportLayers: "Drogi i kolej", limitLayers: "Lotnictwo, wojsko, przesył", heritageLayers: "Zabytki", sportLayers: "Sport, imprezy i noclegi", workLayers: "Fabryki, kopalnie, rolnictwo", curioLayers: "Rekordy i ciekawostki", urbexLayers: "Opuszczone miejsca", youtubeLayers: "Z YouTube" };
+  const TITLES = { investmentLayers: "Planowanie inwestycji", transportLayers: "Drogi i kolej", limitLayers: "Lotnictwo, wojsko, przesył", heritageLayers: "Zabytki", sportLayers: "Sport, imprezy i noclegi", workLayers: "Fabryki, kopalnie, rolnictwo", curioLayers: "Rekordy i ciekawostki", urbexLayers: "Opuszczone miejsca", youtubeLayers: "Z YouTube" };
   LAYERS.push(...(window.MIEJSCA?.warstwy({ legendRow, note, link, esc, map }) || []));
   LAYERS.push(...(window.DROGI_NUMERY?.warstwy({ legendRow, esc, map }) || []));
   LAYERS.push(...(window.WARSTWY_GRUPA?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
@@ -1206,6 +1206,11 @@
   LAYERS.push(...(window.WARSTWY_WIES?.warstwy({ legendRow, note, map }) || []));
   LAYERS.push(...(window.WARSTWY_OPOWIESCI?.warstwy({ legendRow, note, esc, map, wybor, XW }) || []));
   LAYERS.push(...(window.URZEDOWE?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || []));
+  const wpf = window.WARSTWY_WPF?.warstwy({ legendRow, note, link, esc, map }) || [];
+  const psi = window.WARSTWY_INWEST_PSI?.warstwy({ legendRow, note, link, esc, map, fmt, wybor, XW }) || [];
+  // Konkretna oferta/punkt musi odbierać kliknięcie przed kartą obszaru gminy lub operatora.
+  LAYERS.push(...wpf.filter(l => l.id === "inv-wpf-projekty"), ...psi.filter(l => l.id === "inv-tereny"),
+    ...wpf.filter(l => l.id !== "inv-wpf-projekty"), ...psi.filter(l => l.id !== "inv-tereny"));
   window.ExtraLayers = { LAYERS, legendRow, note, row, link, fmt, compare: porownaj, wydania };
 
   /* ---------- engine ---------- */
@@ -1215,7 +1220,7 @@
   /* isStyleLoaded() jest fałszywe, dopóki ładuje się jakiekolwiek źródło (kafle, inne warstwy), więc sprawdzam tylko sam styl */
   const styleReady = () => map.style ? !!map.style._loaded : map.isStyleLoaded();
   /* warstwy kryjące całą Polskę: naraz tylko jedna, inaczej się zasłaniają i spowalniają mapę */
-  const FULL = ["geografia", "susza", "wp-zlewnie", "wp-podziemne"];
+  const FULL = ["geografia", "susza", "wp-zlewnie", "wp-podziemne", "inv-wpf", "inv-psi"];
   const CURIO = () => LAYERS.filter(x => x.box === "curioLayers").map(x => x.id);
   /* jedna warstwa naraz: w grupie pełnoekranowych i w rekordach/ciekawostkach */
   const offOthers = id => { const grp = FULL.includes(id) ? FULL : CURIO().includes(id) ? CURIO() : null; if (!grp) return; for (const o of grp) { if (o === id) continue; const cb = document.getElementById("x-" + o); if (cb?.checked) { cb.checked = false; app.store.set("extra." + o, false); const L = LAYERS.find(x => x.id === o); if (L) apply(L, false); } } };
@@ -1304,6 +1309,8 @@
     }
   }
   mount();
+  // Zachowujemy już podpięte przełączniki i legendę GUNB, zmieniamy tylko ich dział.
+  { const e=document.getElementById("terr-gunb")?.closest(".layer-entry"), target=document.getElementById("investmentLayers"); if(e&&target)target.prepend(e); if(target&&window.KRZInvestmentSource)target.insertAdjacentHTML("beforeend", `<div class="layer-entry" data-keywords="krz upadłość syndyk działki grunty oferty sprzedaż licytacje">${window.KRZInvestmentSource.cardHtml()}</div>`); if(target&&window.SyndykInvestmentSource)target.insertAdjacentHTML("beforeend", `<div class="layer-entry" data-keywords="syndyk upadłość działka działki sprzedaż komunikaty oferty pilotaż">${window.SyndykInvestmentSource.cardHtml()}</div>`); }
   function init() { { const f = FULL.find(id => document.getElementById("x-" + id)?.checked); if (f) offOthers(f); } { const c = CURIO().find(id => document.getElementById("x-" + id)?.checked); if (c) offOthers(c); } for (const L of LAYERS) if (document.getElementById("x-" + L.id)?.checked) apply(L, true); document.getElementById("layerPanel")?.dispatchEvent(new Event("change", { bubbles: true })); }
   if (map._loaded) init(); else map.once("load", init);
   let sdT = 0; map.on("styledata", () => { clearTimeout(sdT); sdT = setTimeout(restyle, 120); });

@@ -172,13 +172,13 @@ html.bez-ruchu #wstep :is(.w-ovr-kulka,.w-ovr-list em,.w-ovr-demo b){animation:n
 #wstep section.w-widoki>.w-widoki-head{display:block;max-width:70ch;margin:0 0 18px}
 #wstep section.w-widoki .w-widoki-head>h2{font-size:clamp(23px,2.4vw,32px);line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:0 0 8px}
 #wstep section.w-widoki .w-widoki-head>p{font-size:14px}
-#wstep section.w-widoki>.w-widoki-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:stretch}
+#wstep section.w-widoki>.w-widoki-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
 #wstep section.w-widoki .w-widoki-grid button{padding:9px;border:1px solid #e1e7e7;background:#f9fbfa;border-radius:12px;line-height:1.35;min-height:100%;font-size:14px}
 #wstep section.w-widoki .w-widoki-grid button span{margin-bottom:13px}
 #wstep section.w-widoki .w-widoki-grid button span img:first-child{aspect-ratio:16/9;object-fit:cover;border-radius:8px}
 #wstep section.w-widoki .w-widoki-grid button span img:last-child{width:34px}
 #wstep section.w-widoki .w-widoki-grid button:hover{border-color:#9bb7c1}
-@media(min-width:901px) and (max-width:1160px){#wstep section.w-widoki>.w-widoki-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(min-width:901px) and (max-width:1160px){#wstep section.w-widoki>.w-widoki-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
 @media(max-width:900px){
  #wstep .w-hero{grid-template-columns:minmax(0,1fr);padding-block:22px 30px;gap:16px}
  #wstep .w-hero h1{max-width:14ch;line-height:1.08}

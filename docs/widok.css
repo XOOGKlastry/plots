@@ -1,10 +1,7 @@
 /* Widok serwisu: zakładki spoza widoku są schowane, chyba że właśnie otwarte z linku. */
-html[data-widok=odkrywca] #atlasNav :is([data-t=statystyki],[data-t=dashboard]):not([aria-pressed=true]),
 html[data-widok=energia] #atlasNav [data-t=opowiesci]:not([aria-pressed=true]),
-html[data-widok=samorzad] #atlasNav [data-t=opowiesci]:not([aria-pressed=true]),
-html[data-widok=gmina] #atlasNav [data-t=statystyki]:not([aria-pressed=true]),
-html[data-widok=dom] #atlasNav :is([data-t=statystyki],[data-t=dashboard],[data-t=opowiesci]):not([aria-pressed=true]),
-html:is([data-widok=energia],[data-widok=samorzad],[data-widok=dom]) #atlasNav .gra{display:none!important}
+html[data-widok=inwestycje] #atlasNav [data-t=opowiesci]:not([aria-pressed=true]),
+html:is([data-widok=energia],[data-widok=inwestycje]) #atlasNav .gra{display:none!important}
 #atlasNav .wi-btn{margin-left:auto;border:1.5px solid #cfdbe0;padding:7px 11px;min-height:40px;color:#254b5d}
 #atlasNav .wi-btn .kr{display:none}#atlasNav .wi-btn svg:last-child{width:14px;height:14px}
 #atlasNav .wi-btn~.jak{margin-left:0}
@@ -33,7 +30,7 @@ html:not([data-widok=energia]):not(.oze-otwarte) :is(.bg-otworz[data-biogaz],.bg
 .wi-start{margin:18px 0 6px}
 .wi-start[hidden]{display:none}
 /* kafel widoku: obraz z mapy, kulka w przebraniu, nazwa */
-.wi-siatka{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px}.wi-start .wi-siatka{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wi-siatka{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.wi-start .wi-siatka{grid-template-columns:repeat(2,minmax(0,1fr))}
 .wi-kafel{display:block;text-decoration:none;min-width:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .wi-ob{position:relative;display:block}
 .wi-ob>img:first-child{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:13px;background:#e3eaed;box-shadow:inset 0 0 0 1px #0001;transition:box-shadow .15s}
@@ -86,3 +83,15 @@ html:not([data-widok=energia]):not(.oze-otwarte) :is(.bg-otworz[data-biogaz],.bg
 /* wydanie z działkami: napis przy logo i zdanie w panelu warstw (wydanie.js) */
 .wyd-znak{margin-left:-2px;padding-left:12px;border-left:1.5px solid #cfdbe0;color:#306078;font:650 15px/1.3 var(--ui)}.wyd-info{margin:0 0 10px;font-size:13px;line-height:1.45;color:#4c5a61}.wyd-info a{color:#306078;font-weight:650}
 @media(max-width:1180px){.wyd-znak{display:none}}
+
+
+/* Źródła inwestycyjne: czytelny status zamiast pustej warstwy, bez fałszywych przełączników. */
+.atlas-invest-source{margin:12px 0 6px;padding:13px;border:1px solid #d6e0e4;border-radius:14px;background:#f7fafb;color:#28373f;line-height:1.4}
+.atlas-invest-source-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.atlas-invest-source-head strong{font-size:15px;flex:1 1 155px}
+.atlas-invest-source-badge{font-size:11.5px;font-weight:650;padding:4px 8px;border-radius:7px;background:#f0e5cd;color:#75582d}
+.atlas-invest-source p{font-size:13px;margin:6px 0;line-height:1.45;color:#45535a}
+.atlas-invest-source-links{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0}
+.atlas-invest-source-links a{display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:7px 10px;border:1px solid #d0dce1;border-radius:9px;background:#fff;color:#306078;font-weight:650;font-size:13px;text-decoration:none;box-sizing:border-box}
+.atlas-invest-source a:focus-visible{outline:3px solid #30607866;outline-offset:2px}
+.atlas-invest-source small{display:block;font-size:11.5px;color:#58666d}.atlas-invest-source small a{color:#306078;text-decoration:underline}
