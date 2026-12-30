@@ -24,7 +24,7 @@
     prez: ["play", "Prezentacja gminy", "na spotkanie albo sesję rady", prezentacja, "prezentacja", "prezentacja"], dz: ["file-text", `Raport PDF ${DZ ? "działki" : "miejsca"}`, "adres, plan i zagrożenia do druku", () => { szukajAdresu(); app.toast("Wybierz adres albo punkt na mapie. Raport PDF jest na jego karcie."); }, "raport", "raport-dzialki"] };
   const WIDOKI = {
     caly: { n: "Cały serwis", i: "stack", o: "Wszystkie mapy, dane i opowieści" },
-    inwestycje: { n: "Planowanie inwestycji", i: "crane", o: "Osobny moduł • dostęp na kod" },
+    inwestycje: { n: "Planer inwestycji", i: "crane", o: "Osobny moduł • odrębne hasło firmowe" },
     energia: { n: "Energia", narzNajpierw: true, i: "lightning", o: "Sieci, wolne moce, wiatr, słońce i biogaz",
       tabs: ["mapa", "statystyki", "dashboard", "profil"], dzialy: ["Energia i ciepło", "Infrastruktura", "Planowanie", "Środowisko"], wsk: "turbiny_100km2",
       grupy: ["Energetyka", "Planowanie OZE", "OZE i klimat", "Planowanie przestrzenne", "Powietrze"],
@@ -48,7 +48,7 @@
   const prywatnyLink = zLinku === "inwestycje";
   let id = (prywatnyLink ? null : zLinku) || (poprzedni === "inwestycje" ? null : poprzedni) || "caly";
   if (poprzedni === "inwestycje") { try { localStorage.setItem(KEY, id); } catch { /* prywatny widok nadal zamknięty */ } }
-  const otworzPrywatny = () => window.AtlasInwestycje?.() || app.toast?.("Prywatny moduł inwestycji wymaga kodu i dostępnego serwera.");
+  const otworzPrywatny = () => { location.href = "https://planer-inwestycji.ofek485388.chatgpt.site/"; };
   /* Warstwy włączone przez widok. Pamięta je przeglądarka, żeby po powrocie z linku do innego widoku nie zostały na mapie. */
   let moje = (() => { try { return JSON.parse(localStorage.getItem("mp.widok.w") || "[]"); } catch { return []; } })();
   const zapiszMoje = () => { try { localStorage.setItem("mp.widok.w", JSON.stringify([...new Set(moje)])); } catch { /* bez pamięci sprząta tylko w tej wizycie */ } };
