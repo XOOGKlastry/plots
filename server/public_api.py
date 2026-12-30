@@ -59,6 +59,8 @@ import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wms as _wms  # OGC WMS 1.3.0 at /wms (layers with open licences only)
 _wms.register(app, POOL)
+import dostep_dzialek as _dostep  # działki tylko na kod ważny jeden dzień
+_dostep.register(app, POOL)
 
 @app.after_request
 def after(resp):
@@ -76,7 +78,7 @@ def tile(z, x, y):
     with POOL.connection() as c:
         b = c.execute(TILE_SQL, {"z": z, "x": x, "y": y}).fetchone()[0]
     return Response(bytes(b or b""), mimetype="application/x-protobuf",
-                    headers={"Cache-Control": "public, max-age=300"})
+                    headers={"Cache-Control": "private, max-age=300"})
 
 def enrich(d):
     area = d.get("powierzchnia_geom_m2")

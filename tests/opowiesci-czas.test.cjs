@@ -179,7 +179,7 @@ test("spójna typografia opowieści: krój Barlow Semi Condensed na etykietach i
      assert.ok(fs.statSync(path.join(docs,"czcionki","Barlow Semi Condensed "+x,r+".pbf")).size>100);
  }
  for(const x of ["medium","semibold"])assert.ok(fs.statSync(path.join(docs,"czcionki","barlow-"+x+".woff")).size>100);
- assert.match(read("app.js"),/transformRequest: krojEtykiet/);
+ assert.match(read("app.js"),/transformRequest: url => krojEtykiet\(url\) \|\|/);
 });
 
 test("Kolejne daty Strażnika są związane z konkretnymi opowieściami i ich tekstem, nie ze zdjęciami",()=>{

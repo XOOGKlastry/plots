@@ -6,6 +6,9 @@
   const CFG = window.PLOTS_CONFIG || {};
   const DZ = window.WYDANIE === "dzialki"; // wydanie z działkami ma własny serwer, atlas nie (wydanie.js, punkt.js)
   const BASE = !DZ ? "" : (params.get("tiles") || CFG.TILES_URL || "http://127.0.0.1:5001").replace(/\/$/, "");
+  /* Działki serwer oddaje tylko z biletem na jeden dzień (dzialki-kod.js). Bilet idzie wyłącznie do naszego serwera albo do tego komputera. */
+  const NASZ = DZ && (BASE === String(CFG.TILES_URL || "").replace(/\/$/, "") || /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(BASE));
+  const zBiletem = u => { if (!NASZ) return u; try { const b = JSON.parse(localStorage.getItem("mp.dzialki")); return b && b.do * 1000 > Date.now() ? `${u}${u.includes("?") ? "&" : "?"}t=${encodeURIComponent(b.t)}` : u; } catch { return u; } };
   const MINZ = +(params.get("minzoom") || CFG.MIN_ZOOM || 13);
   const ADR_MINZ = +(CFG.ADR_MIN_ZOOM || 16);
   window.PLOTS_CFG_MINZ = MINZ;
@@ -47,7 +50,7 @@
   const krojEtykiet = (url) => { const m = /\/((?:Barlow(?:%20| )Semi(?:%20| )Condensed|Grenze(?:%20| )Gotisch|Tablice)(?:%20| )(Medium|SemiBold|Skreslony))\/(\d+-\d+)\.pbf/.exec(url); if (!m) return undefined;
     return { url: /^(0-255|256-511|8192-8447)$/.test(m[3]) ? new URL(`czcionki/${m[1].replace(/ /g, "%20")}/${m[3]}.pbf`, document.baseURI).href : `https://tiles.openfreemap.org/fonts/Noto%20Sans%20${m[2] === "SemiBold" ? "Bold" : "Regular"}/${m[3]}.pbf` }; };
   const map = new maplibregl.Map({
-    container: "map", transformRequest: krojEtykiet,
+    container: "map", transformRequest: url => krojEtykiet(url) || (DZ && url.startsWith(BASE) && /\/tiles\/\d+\/\d+\/\d+\.pbf$/.test(url) ? { url: zBiletem(url) } : undefined),
     style: { version: 8, sources: {}, layers: [], glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf" },
     center: view.center, zoom: view.zoom, maxZoom: 21, attributionControl: { compact: true }, dragRotate: false,
     // wydajność: ekrany 3× rysowane w 2× (ostro, a o ok. 45% mniej pikseli), bez ponownego pobierania przeterminowanych kafli
@@ -382,7 +385,8 @@
   /* ---------- API ---------- */
   async function api(path,options={}) {
     const zPunktu = window.Punkt?.api(path); if (zPunktu) return zPunktu;
-    const r = await fetch(BASE + path, { signal: AbortSignal.timeout(12000),...options });
+    const adres = /^\/api\/(at|dzialka)\?/.test(path) ? zBiletem(BASE + path) : BASE + path, r = await fetch(adres, { signal: AbortSignal.timeout(12000),...options });
+    if (r.status === 403 && DZ) window.DzialkiKod?.wygasl(adres);
     if (!r.ok) {const detail=await r.json().catch(()=>({}));const error=new Error(detail.error||(r.status === 404 ? "Nie znaleziono" : "Błąd API " + r.status));error.status=r.status;throw error;}
     return r.json();
   }
@@ -602,6 +606,7 @@
     lastRetry = Date.now();
     for (const id of ["dzialki", "adresy"]) { const src = map.getSource(id); if (src?.setTiles && src.tiles) src.setTiles([...src.tiles]); }
   }
+  if (DZ) document.addEventListener("plots:dzialki", retryTiles);
   async function checkTunnel() {
     if (checkedTunnel || params.get("tiles")) return; checkedTunnel = true;
     try {
@@ -613,6 +618,7 @@
   }
   map.on("error", (e) => {
     if (!e || (e.sourceId !== "dzialki" && e.sourceId !== "adresy")) return;
+    if (e.error?.status === 403) { window.DzialkiKod?.wygasl(e.error.url || ""); return; } // kod wygasł albo jeszcze go nie ma
     tileErrors++;
     if (tileErrors >= 6) checkTunnel();
     clearTimeout(retryTimer); retryTimer = setTimeout(() => { if (Date.now() - lastRetry > 8000) retryTiles(); }, 2500);

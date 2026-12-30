@@ -119,7 +119,7 @@
   const przez=(id,fn,o)=>window.Dostep?window.Dostep.wejdz(id,fn,o):fn(); // rejestr narzędzi (dostep.js)
   // Bez kodu planery otwierają się tylko na przykładach (Dostep.PRZYKLADY), a dla innego miejsca najpierw pokazuje się wyjaśnienie.
   const PR=()=>window.Dostep?.PRZYKLADY||{gminy:[],biogaz:[]},przykladB=p=>!p||PR().biogaz.some(q=>Math.abs(q[1][0]-p[0])<.001&&Math.abs(q[1][1]-p[1])<.001),przykladG=a=>!a||PR().gminy.some(q=>q[0]===String(a).split(",")[0]);
-  const biogaz=o=>przez("planer-biogazu",()=>load("biogaz.js?v=6","Biogaz").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie.")),{wolno:przykladB(o?.pt),przyklad:()=>biogaz({pt:PR().biogaz[0][1],r:15})});
+  const biogaz=o=>przez("planer-biogazu",()=>load("biogaz.js?v=9","Biogaz").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie.")),{wolno:przykladB(o?.pt),przyklad:()=>biogaz({pt:PR().biogaz[0][1],r:15})});
   window.AtlasBiogaz=biogaz;
   document.addEventListener("click",e=>{
     const b=e.target.closest?.("[data-biogaz]");if(!b)return;
@@ -129,8 +129,11 @@
   });
   if(q.has("biogaz")){const v=q.get("biogaz").split(",").map(Number),start=()=>biogaz({pt:v.length>1&&v.every(Number.isFinite)?v.slice(0,2):null,r:v[2]});
     if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
+  // Działki: wejście na kod ważny jeden dzień (dzialki-kod.js) i działki gminne w planerach (gminne.js). Bez adresu serwera ich nie ma.
+  window.AtlasGminne=()=>load("dzialki-kod.js?v=1","DzialkiKod").then(k=>k.dostepne()?load("gminne.js?v=1","Gminne"):null).catch(()=>null);
+  if(window.WYDANIE==="dzialki"||q.has("dzien"))load("dzialki-kod.js?v=1","DzialkiKod").then(k=>k.start()).catch(()=>app.toast("Nie udało się wczytać wejścia do działek. Odśwież stronę."));
   // Planer energii gminy: przycisk [data-energia-plan="kod gminy"] albo adres ?energia=kod.kod,zużycie,słońce,wiatraki,biogaz,magazyn.
-  const energia=o=>przez("planer-energii",()=>load("energia-plan.js?v=7","EnergiaPlan").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie.")),{wolno:przykladG(o?.adres),przyklad:()=>energia({adres:PR().strefy.k})});
+  const energia=o=>przez("planer-energii",()=>load("energia-plan.js?v=10","EnergiaPlan").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie.")),{wolno:przykladG(o?.adres),przyklad:()=>energia({adres:PR().strefy.k})});
   window.AtlasEnergia=energia;
   document.addEventListener("click",e=>{
     const b=e.target.closest?.("[data-energia-plan]");if(!b)return;
