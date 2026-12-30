@@ -3,7 +3,7 @@
    Metadane wybierają odpowiednią emocję, nie losujemy min ani osobnego zegara. */
 (function () {
   "use strict";
-  const SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 138\" width=\"170\" height=\"138\" role=\"img\" aria-hidden=\"true\"><defs><clipPath id=\"clipopTime\"><circle cx=\"82\" cy=\"52\" r=\"44\"/></clipPath><radialGradient id=\"whiteopTime\" cx=\".3\" cy=\".2\" r=\".92\"><stop offset=\"0\" stop-color=\"#fffefb\"/><stop offset=\".68\" stop-color=\"#FFFDF6\"/><stop offset=\"1\" stop-color=\"#d9d3c8\"/></radialGradient><radialGradient id=\"redopTime\" cx=\".26\" cy=\".18\" r=\"1\"><stop offset=\"0\" stop-color=\"#FF5750\"/><stop offset=\".40\" stop-color=\"#E23B3B\"/><stop offset=\"1\" stop-color=\"#A91E28\"/></radialGradient><linearGradient id=\"frontopTime\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#487C89\"/><stop offset=\"1\" stop-color=\"#2B5468\"/></linearGradient><linearGradient id=\"screenopTime\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E1E3D8\"/><stop offset=\".24\" stop-color=\"#FFFDF6\"/><stop offset=\"1\" stop-color=\"#F6F2E6\"/></linearGradient></defs><ellipse cx=\"85\" cy=\"133\" rx=\"66\" ry=\"3.3\" fill=\"#2B1D0E\" opacity=\".13\"/><g class=\"head\"><g clip-path=\"url(#clipopTime)\"><circle cx=\"82\" cy=\"52\" r=\"44\" fill=\"url(#whiteopTime)\"/><path d=\"M29 56 Q83 61 135 45 L137 109 L29 110Z\" fill=\"url(#redopTime)\"/><path d=\"M49 21 Q66 8 88 12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".8\"/></g><circle cx=\"82\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"#2B1D0E\" stroke-width=\"3.4\"/><g class=\"eyes\"></g></g><g class=\"akcesorium\" aria-hidden=\"true\"></g><g class=\"clock\"><path d=\"M15 81 Q15 70 26 70 H141 Q151 70 156 78 L163 87 V117 Q163 125 153 126 H32 L18 115Z\" fill=\"#233E4A\" stroke=\"#2B1D0E\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M24 70 H142 Q150 70 156 78 L163 87 H33 L15 81 Q15 73 24 70Z\" fill=\"#6C98A1\" stroke=\"#2B1D0E\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"80\" width=\"146\" height=\"43\" rx=\"9\" fill=\"url(#frontopTime)\" stroke=\"#2B1D0E\" stroke-width=\"3.1\"/><path d=\"M15 88 H143\" stroke=\"#A3C1C1\" stroke-width=\"1.25\" opacity=\".65\" stroke-linecap=\"round\"/><rect x=\"15\" y=\"88\" width=\"130\" height=\"29\" rx=\"5.5\" fill=\"#172F39\" stroke=\"#1D3033\" stroke-width=\"1.5\"/><rect x=\"18\" y=\"90\" width=\"124\" height=\"25\" rx=\"4\" fill=\"url(#screenopTime)\"/><text class=\"year\" x=\"80\" y=\"111.5\" text-anchor=\"middle\" font-family=\"Inter,DejaVu Sans,sans-serif\" font-weight=\"800\" font-size=\"23.5\" fill=\"#254B5D\" style=\"font-variant-numeric:tabular-nums\">1840</text><circle cx=\"23\" cy=\"102\" r=\"1.5\" fill=\"#8DB1A1\"/><circle cx=\"137\" cy=\"102\" r=\"1.5\" fill=\"#8DB1A1\"/></g></svg>";
+  const SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 138\" width=\"170\" height=\"138\" role=\"img\" aria-hidden=\"true\"><defs><clipPath id=\"clipopTime\"><circle cx=\"82\" cy=\"52\" r=\"44\"/></clipPath><radialGradient id=\"whiteopTime\" cx=\".3\" cy=\".2\" r=\".92\"><stop offset=\"0\" stop-color=\"#fffefb\"/><stop offset=\".68\" stop-color=\"#FFFDF6\"/><stop offset=\"1\" stop-color=\"#d9d3c8\"/></radialGradient><radialGradient id=\"redopTime\" cx=\".26\" cy=\".18\" r=\"1\"><stop offset=\"0\" stop-color=\"#FF5750\"/><stop offset=\".40\" stop-color=\"#E23B3B\"/><stop offset=\"1\" stop-color=\"#A91E28\"/></radialGradient><linearGradient id=\"frontopTime\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#487C89\"/><stop offset=\"1\" stop-color=\"#2B5468\"/></linearGradient><linearGradient id=\"screenopTime\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E1E3D8\"/><stop offset=\".24\" stop-color=\"#FFFDF6\"/><stop offset=\"1\" stop-color=\"#F6F2E6\"/></linearGradient></defs><ellipse cx=\"85\" cy=\"133\" rx=\"66\" ry=\"3.3\" fill=\"#2B1D0E\" opacity=\".13\"/><g class=\"head\"><g clip-path=\"url(#clipopTime)\"><circle cx=\"82\" cy=\"52\" r=\"44\" fill=\"url(#whiteopTime)\"/><path d=\"M29 56 Q83 61 135 45 L137 109 L29 110Z\" fill=\"url(#redopTime)\"/><path d=\"M49 21 Q66 8 88 12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".8\"/></g><circle cx=\"82\" cy=\"52\" r=\"44\" fill=\"none\" stroke=\"#2B1D0E\" stroke-width=\"3.4\"/><g class=\"eyes\"></g></g><g class=\"akcesorium\" aria-hidden=\"true\"></g><g class=\"clock\"><path d=\"M15 81 Q15 70 26 70 H141 Q151 70 156 78 L163 87 V117 Q163 125 153 126 H32 L18 115Z\" fill=\"#233E4A\" stroke=\"#2B1D0E\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M24 70 H142 Q150 70 156 78 L163 87 H33 L15 81 Q15 73 24 70Z\" fill=\"#6C98A1\" stroke=\"#2B1D0E\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"80\" width=\"146\" height=\"43\" rx=\"9\" fill=\"url(#frontopTime)\" stroke=\"#2B1D0E\" stroke-width=\"3.1\"/><path d=\"M15 88 H143\" stroke=\"#A3C1C1\" stroke-width=\"1.25\" opacity=\".65\" stroke-linecap=\"round\"/><rect x=\"15\" y=\"88\" width=\"130\" height=\"29\" rx=\"5.5\" fill=\"#172F39\" stroke=\"#1D3033\" stroke-width=\"1.5\"/><rect x=\"18\" y=\"90\" width=\"124\" height=\"25\" rx=\"4\" fill=\"url(#screenopTime)\"/><text class=\"year\" x=\"80\" y=\"111.5\" text-anchor=\"middle\" font-family=\"Inter,DejaVu Sans,sans-serif\" font-weight=\"800\" font-size=\"23.5\" fill=\"#254B5D\" style=\"font-variant-numeric:tabular-nums\"></text><circle cx=\"23\" cy=\"102\" r=\"1.5\" fill=\"#8DB1A1\"/><circle cx=\"137\" cy=\"102\" r=\"1.5\" fill=\"#8DB1A1\"/></g></svg>";
   const OCZY = {
   "neutral": "<ellipse cx=\"66.5\" cy=\"46.6\" rx=\"9.0\" ry=\"12.0\" fill=\"#fff\" stroke=\"#2B1D0E\" stroke-width=\"2.9\"/><ellipse cx=\"67.8\" cy=\"48.5\" rx=\"5.1\" ry=\"7.0\" fill=\"#1D140A\"/><circle cx=\"66.2\" cy=\"45.7\" r=\"1.8\" fill=\"#fff\"/><ellipse cx=\"95\" cy=\"42.7\" rx=\"9.0\" ry=\"12.0\" fill=\"#fff\" stroke=\"#2B1D0E\" stroke-width=\"2.9\"/><ellipse cx=\"96.3\" cy=\"44.6\" rx=\"5.1\" ry=\"7.0\" fill=\"#1D140A\"/><circle cx=\"94.7\" cy=\"41.800000000000004\" r=\"1.8\" fill=\"#fff\"/>",
   "curious": "<ellipse cx=\"66.5\" cy=\"46.6\" rx=\"9.0\" ry=\"12.0\" fill=\"#fff\" stroke=\"#2B1D0E\" stroke-width=\"2.9\"/><ellipse cx=\"69.5\" cy=\"47.7\" rx=\"5.1\" ry=\"7.0\" fill=\"#1D140A\"/><circle cx=\"67.9\" cy=\"44.900000000000006\" r=\"1.8\" fill=\"#fff\"/><ellipse cx=\"95\" cy=\"42.7\" rx=\"9.0\" ry=\"12.0\" fill=\"#fff\" stroke=\"#2B1D0E\" stroke-width=\"2.9\"/><ellipse cx=\"98.0\" cy=\"43.800000000000004\" rx=\"5.1\" ry=\"7.0\" fill=\"#1D140A\"/><circle cx=\"96.4\" cy=\"41.00000000000001\" r=\"1.8\" fill=\"#fff\"/>",
@@ -80,6 +80,7 @@
   const styl = `
 .op-czas{position:fixed;z-index:45;left:calc(var(--op-w,460px) + 32px);top:calc(22px + env(safe-area-inset-top,0px));width:112px;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(43,29,14,.18));user-select:none;line-height:0}
 .op-czas svg{display:block;width:100%;height:auto;overflow:visible}
+.op-czas[data-bez-daty="1"] .clock,.op-czas[data-bez-daty="1"] svg>ellipse{display:none}
 .op-czas .year{font-family:"Barlow Semi Condensed",var(--ui,system-ui),sans-serif;font-weight:600}
 .op-czas[hidden],body:not(.op-open) .op-czas{display:none!important}
 .op-czas:is([data-ruch="1"],[data-spokojnie="1"])[data-mrug="1"] .eyes{transform-box:fill-box;transform-origin:center;animation:op-czas-mrug 6s ease infinite}
@@ -653,7 +654,8 @@ body.no-anim .op-czas .eyes{animation:none!important}
     const wpis = KOSTIUMY.get(st?.id + "\n" + step?.title), tekst = step?.k?.t;
     return rozdzial(st, step)?.[3] || (wpis && typeof tekst === "string" && tekst.includes(wpis[1]) ? wpis[0] : undefined);
   };
-  const znanyRok = r => Number.isInteger(r) && r >= 1 && r <= 9999 ? String(r) : typeof r === "string" && /^(Dziś|Schemat|[IVX]{1,6} w\.|[0-9]{1,4}–[0-9]{1,4}|[0-9]{1,4} \/ dziś)$/.test(r) ? r : "";
+  const znanyRok = r => Number.isInteger(r) && r >= 1 && r <= 9999 ? String(r) : typeof r === "string" && /^(Dziś|[0-9]{4}|ok\. [0-9]{4}|[IVX]{1,6} w\.|[0-9]{1,4}–[0-9]{1,4}|[0-9]{1,4} \/ dziś)$/.test(r) ? r : "";
+  window.OPOWIESCI_CZAS_ROK = znanyRok;
   /* Strażnik to ciekawy, pogodny przewodnik, nie narrator znudzony własną historią.
      Stary katalog min pozostaje dostępny do wykorzystania w innych kontekstach, lecz
      opowieści mają ograniczoną, spójną paletę. Nieznana mina, "focus", "thinking",
@@ -672,6 +674,11 @@ body.no-anim .op-czas .eyes{animation:none!important}
     const q = DATY.get(step?.title), tekst = step?.k?.t, k = KONTEKST.get(step?.title);
     if (typeof tekst !== "string") return;
     const a = window.OPOWIESCI_CZAS_AKCESORIUM(st, step), wyglad = a ? { akcesorium: a } : {};
+    const manual = step.k?.rokOpowiesci;
+    if (znanyRok(manual)) {
+      const d = { rok: manual, mina: step.k?.minaOpowiesci, konflikt: step.k?.konfliktOpowiesci === true };
+      return { ...d, mina: minaCzasu(d), ...wyglad };
+    }
     const r = rozdzial(st, step);
     if (r) {
       const d = { rok: r[0], mina: r[2], konflikt: r[4] === true };
@@ -703,17 +710,22 @@ body.no-anim .op-czas .eyes{animation:none!important}
     }
     function ruch(on) { gra = !!on; if (box) box.dataset.ruch = gra ? "1" : "0"; }
     function pokaz(d) {
-      const rok = znanyRok(d?.rok);
-      if (!rok) { if (box) box.hidden = true; return; }
+      // Niedatowana scena nadal ma przewodnika, ale bez zegara i podpisu.
+      // Dawny "Schemat" to stan widoku, nigdy historyczna data.
+      const bezDaty = d?.bezDaty === true || d?.rok === "Schemat", rok = bezDaty ? "" : znanyRok(d?.rok);
+      if (!rok && !bezDaty) { if (box) box.hidden = true; return; }
       if (!box) utworz();
       box.hidden = false; box.dataset.ruch = gra ? "1" : "0"; box.dataset.spokojnie = d?.spokojnie === true ? "1" : "0";
       const akcesorium = Object.hasOwn(AKCESORIA, d?.akcesorium) ? d.akcesorium : "";
-      if (akcesorium !== ostatnieAkcesorium) {
+      const zmianaWidoku = box.dataset.bezDaty !== (bezDaty ? "1" : "0");
+      box.dataset.bezDaty = bezDaty ? "1" : "0";
+      if (akcesorium !== ostatnieAkcesorium || zmianaWidoku) {
         const a = akcesorium ? AKCESORIA[akcesorium] : null, nad = a?.nad || 0;
         // Zmieniamy wyłącznie warstwę stroju. Zapas góry zwiększa obszar SVG, nie skaluje postaci.
         nakladka.innerHTML = a?.svg || "";
-        szata.setAttribute("viewBox", "0 " + (-nad) + " 170 " + (138 + nad));
-        szata.setAttribute("height", String(138 + nad));
+        const h = (bezDaty ? 100 : 138) + nad;
+        szata.setAttribute("viewBox", "0 " + (-nad) + " 170 " + h);
+        szata.setAttribute("height", String(h));
         box.dataset.akcesorium = akcesorium;
         ostatnieAkcesorium = akcesorium;
       }
@@ -724,10 +736,10 @@ body.no-anim .op-czas .eyes{animation:none!important}
         box.dataset.mina = mina; box.dataset.mrug = /^(curious|happy|look-)/.test(mina) ? "1" : "0";
       }
       // Teraźniejszość ma swój rzeczywisty rok kalendarzowy. Dane i zegar kroków nadal używają słowa „Dziś”.
-      const napis = rok === "Dziś" ? String(new Date().getFullYear()) : rok, kluczRoku = rok === "Dziś" ? rok + "|" + napis : rok;
+      const napis = rok === "Dziś" ? String(new Date().getFullYear()) : rok, kluczRoku = bezDaty ? "bez-daty" : rok === "Dziś" ? rok + "|" + napis : rok;
       if (kluczRoku !== ostatniRok) {
         etykieta.textContent = napis; etykieta.setAttribute("font-size", napis.length > 7 ? "17" : napis.length > 4 ? "21" : "26");
-        box.setAttribute("aria-label", rok === "Dziś" ? "Czas opowieści: dziś, " + napis : "Czas opowieści: " + rok); ostatniRok = kluczRoku;
+        box.setAttribute("aria-label", bezDaty ? "Strażnik opowieści, bez przypisanej daty" : rok === "Dziś" ? "Czas opowieści: dziś, " + napis : "Czas opowieści: " + rok); ostatniRok = kluczRoku;
       }
     }
     function stop() { box?.remove(); box = etykieta = oczy = nakladka = szata = null; gra = false; ostatniRok = ostatniaMina = ostatnieAkcesorium = ""; }

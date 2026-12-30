@@ -88,7 +88,8 @@
   }
 
   function compute() {
-    const def = defs.find(d => d.key === state.key) || defs[0];
+    const requested = defs.find(d => d.key === state.key);
+    const def = (requested?.mapVariant ? defs.find(d => d.key === requested.mapVariant) : requested) || defs[0];
     if (!def) return;
     state.key = def.key;
     panel.classList.toggle("stats-cat", !!def.cat);
@@ -229,20 +230,21 @@
   let pickSec = SECTIONS[0].name, pickCat = "";
   function pickerList(q) {
     const I = window.IndicatorIcons, needle = model.normalize(q || "");
-    const all = I.group(defs, ORDER), sec = SECTIONS.find(s => s.name === pickSec) || SECTIONS[0];
-    const count = s => defs.filter(d => sectionOf(d.category) === s).length;
+    const mapDefs = defs.filter(d => !d.mapVariant);
+    const all = I.group(mapDefs, ORDER), sec = SECTIONS.find(s => s.name === pickSec) || SECTIONS[0];
+    const count = s => mapDefs.filter(d => sectionOf(d.category) === s).length;
     $("#statsSecs").innerHTML = SECTIONS.map(s => `<button type="button" data-pick-sec="${esc(s.name)}" aria-pressed="${!needle && s === sec}">${icon(s.icon)}<span>${esc(s.name)}</span><small>${count(s)}</small></button>`).join("");
     const inSec = all.filter(c => sectionOf(c.category) === sec);
     $("#statsCats").hidden = !!needle;
     $("#statsCats").innerHTML = inSec.map(c => `<button type="button" role="tab" data-pick-cat="${esc(c.category)}" aria-selected="${pickCat === c.category}" style="--cat:${c.color}">${icon(c.icon)}<span>${esc(c.category)}</span></button>`).join("");
     const chip = $("#statsCats [aria-selected=true]"), bar = $("#statsCats"); if (chip) requestAnimationFrame(() => { bar.scrollLeft += chip.getBoundingClientRect().left - bar.getBoundingClientRect().left - 40; });
     const match = d => !needle || model.normalize(d.label + " " + d.category + " " + I.of(d).group + " " + (d.unit || "")).includes(needle);
-    const cats = I.group(defs.filter(d => match(d) && (needle || d.category === pickCat)), ORDER);
+    const cats = I.group(mapDefs.filter(d => match(d) && (needle || d.category === pickCat)), ORDER);
     $("#statsList").innerHTML = cats.map(c => `<h3 style="--cat:${c.color}">${icon(c.icon)}${esc(c.category)}</h3>${c.groups.map(g => `${c.groups.length > 1 ? `<h4>${esc(g.label)}</h4>` : ""}<ul>${g.items.map(d => `<li><button type="button" data-stat="${esc(d.key)}" aria-current="${d.key === state.key}"><span class="stats-ico" style="--cat:${c.color}">${I.html(d)}</span><span>${esc(d.label)}<small>${esc(d.unit || "")}${d.level === 5 ? " · dane powiatu" : ""}</small></span></button></li>`).join("")}</ul>`).join("")}`).join("") || `<p class="muted small">Brak pasujących wskaźników.</p>`;
   }
   function pickSection(name) {
     pickSec = name;
-    const first = window.IndicatorIcons.group(defs, ORDER).find(c => sectionOf(c.category).name === name);
+    const first = window.IndicatorIcons.group(defs.filter(d => !d.mapVariant), ORDER).find(c => sectionOf(c.category).name === name);
     pickCat = first?.category || "";
   }
   function togglePicker(open) {

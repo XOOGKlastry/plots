@@ -51,14 +51,14 @@
     // Main GUS file plus other official sources in the same format (PKW elections, NID heritage, GDOŚ nature).
     const one=url=>fetch(url,{signal:AbortSignal.timeout(30000)}).then(r=>{if(!r.ok)throw Error("Nie udało się wczytać "+url);return r.json();}).then(doc=>{
       if(doc.version!==1||!Array.isArray(doc.units)||!Array.isArray(doc.variables))throw Error("Nieobsługiwany format "+url);return doc;});
-    if(!pendingEnergy)pendingEnergy=Promise.all([one("data/gus-energia.json"),one("data/wskazniki-inne.json").catch(()=>null)]).then(([doc,other])=>{
-      const docs=[doc,other].filter(Boolean);byKey.clear();
+    if(!pendingEnergy)pendingEnergy=Promise.all([one("data/gus-energia.json"),one("data/wskazniki-inne.json").catch(()=>null),one("data/fundusze-eu.json").catch(()=>null)]).then(([doc,other,fundusze])=>{
+      const docs=[doc,other,fundusze].filter(Boolean);byKey.clear();
       for(const d of docs){const index=new Map(d.units.map((k,i)=>[k,i]));for(const v of d.variables)byKey.set(v.key,{v,index});}
       root.GminyModel.addDefinitions(docs.flatMap(d=>d.variables).map(v=>({...v,label:v.label})));
       const external=(k,definition)=>{
         const e=byKey.get(definition.key);if(!e)return null;const v=e.v,i=e.index.get(k);if(i===undefined)return null;
         const history=v.years.map((year,j)=>({year,value:v.values[j][i]})).filter(o=>typeof o.value==="number"&&Number.isFinite(o.value));
-        if(!history.length)return null;
+        if(!history.length)return v.key.startsWith("fe_")?{value:null,year:null,history,source:v.source,sourceUrl:v.sourceUrl}:null;
         return {...history[0],history,source:v.source||(v.level===5?"GUS BDL · dane powiatu":"GUS BDL"),variableId:v.id,sourceUrl:v.sourceUrl||(v.id?`https://bdl.stat.gov.pl/api/v1/variables/${v.id}`:undefined)};
       };
       // Sama wartość do rankingu (bez historii): undefined = brak danych w pliku, value null = brak danych za wybrany rok.
@@ -101,5 +101,5 @@
     return g;
   }
   root.GusClient={ready,seed,enrich,energy,energyInfo:()=>energyData,parseObservations,years:()=>local?.catalog.years||[2025,2024,2023],
-    allYears:()=>{const top=local?.catalog.latestYear||2025,out=[];for(let y=top;y>=2002;y--)out.push(y);return out;},needsHistory,history,series};
+    allYears:()=>{const top=Math.max(local?.catalog.latestYear||2025,...[...byKey.values()].flatMap(e=>e.v.years).filter(Number.isFinite)),out=[];for(let y=top;y>=2002;y--)out.push(y);return out;},needsHistory,history,series};
 })(typeof window!=="undefined"?window:globalThis);

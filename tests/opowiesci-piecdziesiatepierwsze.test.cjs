@@ -38,3 +38,22 @@ test("nowe warstwy mają punkty w Polsce i rodzaje z legendy", () => {
   const m = {}; vm.runInNewContext(R("warstwy-miejsca.js"), { window: m });
   for (const id of ["osiedla", "lampy"]) { const F = J(`data/miejsca/${id}.geojson`).features; assert.ok(F.length > 15, id); for (const f of F) { const [x, y] = f.geometry.coordinates; assert.ok(x > 14 && x < 24.2 && y > 49 && y < 55, JSON.stringify(f.properties)); assert.ok(m.MIEJSCA.K[id][f.properties.k], id + " " + f.properties.k); } }
 });
+
+test("Bytom: spójne rozdziały, realne lokalne archiwa, daty narracji nie udają dat mapy",()=>{
+ for(const f of ["opowiesci-podklady.js","opowiesci-czas.js","podklad-znak.js"]) vm.runInNewContext(R(f),{window:w});
+ const model=w.OPOWIESCI_PODKLADY, story=L.find(s=>s.id==="bytom"), idx=J("data/stare/p/index.json");
+ assert.equal(story.steps.length,15);
+ assert.equal(new Set(story.steps.map(q=>q.rozdz)).size,4);
+ assert.equal(story.steps[0].title,"Kościół trzymany w rękach");
+ let historical=0;
+ for(const q of story.steps){
+  const era=model.timeFor(story,q), d=w.OPOWIESCI_CZAS_KROK(story,q);
+  assert.ok(d&&era,q.title);assert.equal(d.rok,q.k.rokOpowiesci,q.title);
+  const candidates=model.exactCatalog(idx,q.k.na,w.PLOTS_PODKLAD_ZNAK.resolve);
+  const selected=model.pick([{v:"mapa"},{v:"orto"},...candidates],era,{pk:q.k.pk,preferPhoto:q.k.pk==="orto"});
+  if(!era.today&&era.to<1700) assert.equal(selected,"mapa",q.title);
+  else if(!era.today&&era.from>=1870&&era.to<=1950){assert.ok(candidates.some(x=>x.v===selected),q.title);historical++;}
+  else if(era.today) assert.equal(selected,q.k.pk);
+ }
+ assert.equal(historical,5);
+});

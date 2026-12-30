@@ -2,7 +2,7 @@ const test = require("node:test"), assert = require("node:assert/strict"), fs = 
 const docs = path.join(__dirname, "..", "docs"), read = n => fs.readFileSync(path.join(docs, n), "utf8");
 const miny = ["neutral","curious","happy","wow","thinking","sad","blink","focus","delight","laugh","wink","skeptical","fear","angry","touched","embarrassed","impatient","sleepy","relieved","proud","look-left","look-right","look-up","look-down","ciekawy-ukos","badacz","zachwyt-spokojny","slucha","zaduma","nostalgia","eureka","zadowolony","rozbawiony","usmiech-dumny","determinacja","odleglosc","zmeczony","wiatr","spokoj","wspolczucie","czeka","patrzy-na-mape","look-up-left","look-up-right","look-down-left","look-down-right"];
 test("Strażnik czasu: jeden SVG, pogodny repertuar, daty i zakresy bez HTML, czyszczenie", () => {
-  const boxy = [], styles = [], label = { setAttribute(k,v) { this[k] = v; } }, eyes = {}, window = {};
+  const boxy = [], styles = [], label = { setAttribute(k,v) { this[k] = v; } }, eyes = {setAttribute(k,v){this[k]=v;}}, window = {};
   const mk = tag => ({ tag, hidden: false, dataset: {}, setAttribute(k,v) { this[k] = v; }, querySelector(q) { return q === ".year" ? label : eyes; }, remove() { this.removed = true; }, getBoundingClientRect() { return { left:12, top:64, width:132, height:107 }; } });
   const doc = { createElement: mk, getElementById: () => styles[0], body:{append: b => boxy.push(b)}, head:{append: b => styles.push(b)} };
   vm.runInNewContext(read("opowiesci-czas.js"), { document:doc, window });
@@ -42,7 +42,10 @@ test("Strażnik czasu: jeden SVG, pogodny repertuar, daty i zakresy bez HTML, cz
   z.pokaz({rok:1840,mina:"wow"});assert.equal(boxy[0].dataset.mina,"curious","przyroda nie wywołuje szerokich oczu");
   z.pokaz({rok:1840,mina:"fear",konflikt:false});assert.equal(boxy[0].dataset.mina,"curious");
   z.pokaz({rok:1939,mina:"fear",konflikt:true});assert.equal(boxy[0].dataset.mina,"fear");
-  z.pokaz({rok:"Schemat",mina:"focus"});assert.equal(label.textContent,"Schemat");
+  z.pokaz({rok:"Schemat",mina:"focus"});assert.equal(label.textContent,"");
+  assert.equal(boxy[0].hidden,false);assert.equal(boxy[0].dataset.bezDaty,"1");
+  assert.equal(eyes.viewBox,"0 0 170 100");assert.match(boxy[0]["aria-label"],/bez przypisanej daty/);
+  z.pokaz({rok:"XIV w.",mina:"curious"});assert.equal(label.textContent,"XIV w.");assert.equal(boxy[0].dataset.bezDaty,"0");assert.equal(eyes.viewBox,"0 0 170 138");
   z.stop(); assert.equal(boxy[0].removed,true); z.pokaz({rok:1944}); assert.equal(boxy.length,2); assert.equal(styles.length,1);
   assert.match(styles[0].textContent,/pointer-events:none/);assert.match(styles[0].textContent,/width:112px/);assert.match(styles[0].textContent,/width:100px/);assert.match(styles[0].textContent,/width:82px/); assert.match(styles[0].textContent,/prefers-reduced-motion/); assert.match(styles[0].textContent,/no-anim/);
 });
@@ -50,7 +53,7 @@ const w = {}, seria = () => (title,k)=>({title,k});
 vm.runInNewContext(read("opowiesci-dwunaste.js"), {window:w});
 const D = w.OPOWIESCI_DWUNASTE({esc:String},{seria,W:"wiki"}).find(x=>x.id==="dubidze");
 const step = title => D.steps.find(k=>k.title===title);
-function fixture(reduced=false, badge=false) {
+function fixture(reduced=false, badge=false, realDating=false) {
   let now=0, motion=reduced, fns=new Map(), seq=0, after=0, stopped=0, active=null, playing=false;
   const ticks=[], seals=[], zr=new Map(), wr=new Map(), W={}, setPaint=[], models=new Map();
   if(badge)W.PLOTS_PODKLAD_ZNAK={simulation:(key,o)=>seals.push({key,year:o?.year})};
@@ -58,6 +61,7 @@ function fixture(reduced=false, badge=false) {
   const out={innerHTML:""}, cls=new Set(), button={ querySelector:()=>out,setAttribute(){},addEventListener(){} };
   const host={isConnected:true,insertAdjacentHTML(){},querySelector:k=>k===".op-sy"?button:null,querySelectorAll:()=>[],classList:{add(){},remove(){},toggle(k,b){b?cls.add(k):cls.delete(k)}}};
   const map={once(){},jumpTo(){},setPadding(){},getSource:id=>zr.get(id),addSource:(id,s)=>zr.set(id,{...s,setData(d){this.d=d;}}),removeSource:id=>zr.delete(id),getLayer:id=>wr.get(id),addLayer:l=>wr.set(l.id,l),removeLayer:id=>wr.delete(id),hasImage:()=>true,setPaintProperty:(...args)=>setPaint.push(args),setFeatureState(q,v){for(const x of Object.values(v))assert.ok(Number.isFinite(x)); models.set(q.id,v)},getZoom:()=>13};
+  if(realDating) { for(const f of ["opowiesci-czas.js","opowiesci-podklady.js"]) vm.runInNewContext(read(f),{window:W}); }
   W.OPOWIESCI_CZAS=()=>clock;
   vm.runInNewContext(read("opowiesci-symulacje.js"),{window:W,document:{createElement:()=>({}),head:{append(){}}},requestAnimationFrame:f=>(fns.set(++seq,f),seq),cancelAnimationFrame:n=>fns.delete(n),setTimeout:f=>{f();return 1},clearTimeout(){},matchMedia: () => ({ matches: false }), innerWidth: 1000,innerHeight:800});
   const sym=W.OPOWIESCI_SYM({map,ic:()=>"",esc:String,json:async u=>JSON.parse(read(u)),bezRuchu:()=>motion,po:()=>after++});
@@ -69,8 +73,8 @@ test("historyczne mapy: dokładne lata źródeł, podpis, pauza, pętla i sprzą
   assert.ok(k); const f=fixture();f.sym.start(D,k,[f.host]);assert.equal(f.clock().active.rok,1914);
   f.advance(1000);f.sym.klik();const n=f.ticks.length;assert.equal(f.clock().playing,false);f.advance(9000);assert.equal(f.ticks.length,n);
   f.sym.klik();f.advance(23500);
-  const years=new Set(f.ticks.map(x=>x.d.rok)); assert.deepEqual([...years],[1914,1942,1944,1965,"Dziś"]);
-  for(const x of f.ticks)assert.ok(x.caption.includes(String(x.d.rok)),x.caption);
+  const dates=f.ticks.filter(x=>!x.d.bezDaty), years=new Set(dates.map(x=>x.d.rok)); assert.deepEqual([...years],[1914,1942,1944,1965,"Dziś"]);
+  for(const x of dates)assert.ok(x.caption.includes(String(x.d.rok)),x.caption);
   f.advance(1600);assert.equal(f.clock().active.rok,1914);
   f.sym.stop();assert.equal(f.clock().active,null);
   f.sym.start({...D,szczeg:0},k,[f.host]);assert.equal(f.clock().active.rok,1914,"także w zwykłych opowieściach");
@@ -78,7 +82,7 @@ test("historyczne mapy: dokładne lata źródeł, podpis, pauza, pętla i sprzą
 test("rozwój miasta: ten sam rok co podpis, smutek przy pożarze; wyłączenie ruchu zatrzymuje na końcu",async()=>{
   const k=step("Miasto, które płonęło"), f=fixture();f.sym.start(D,k,[f.host]);await new Promise(r=>setImmediate(r));assert.equal(f.clock().active.rok,1286);
   f.advance(16000);assert.ok(f.ticks.some(x=>x.d.mina==="sad"&&x.d.rok===1508));
-  for (const x of f.ticks) assert.ok(x.caption.startsWith("<span><b>"+x.d.rok+"</b>"),x.caption);
+  for (const x of f.ticks.filter(x=>!x.d.bezDaty)) assert.ok(x.caption.startsWith("<span><b>"+x.d.rok+"</b>"),x.caption);
   f.setReduced(true);f.advance(40);assert.equal(f.clock().active.rok,2026);assert.equal(f.clock().playing,false);const n=f.ticks.length;f.advance(10000);assert.equal(f.ticks.length,n);
   f.sym.stop();assert.equal(f.clock().active,null);
 });
@@ -86,7 +90,7 @@ test("bez ruchu oraz zmiana kroku: daty są statyczne, brak daty nie zostawia st
   const f=fixture(true), k=step("Dwie Brzeźnice");f.sym.start(D,k,[f.host]);
   assert.equal(f.clock().active.rok,"Dziś");assert.equal(f.clock().playing,false);
   const bez=D.steps.find(x=>x.k.sym?.typ==="szlak"&&!x.k.sym.datyPrzystankow&&!x.k.sym.datyEtapow);
-  f.sym.start(D,bez,[f.host]);assert.equal(f.clock().active,null);
+  f.sym.start(D,bez,[f.host]);assert.equal(f.clock().active.bezDaty,true);assert.equal(f.clock().active.rok,undefined);
   const k2=step("Długosz pakuje się w drogę");f.sym.start(D,k2,[f.host]);assert.equal(f.clock().active.rok,1480);
   f.sym.stop();assert.equal(f.clock().active,null);
 });
@@ -156,8 +160,8 @@ test("Jawne daty obejmują ponad 150 kroków, a groźna mina tylko jawne walki",
 
 test("pieczęć przejmuje chronologię mapy, rok strażnika nie duplikuje daty arkusza",()=>{
  const k=D.steps.find(x=>x.k.sym?.typ==="mapy"&&x.k.sym.datyMap[0][0]===1914&&x.k.sym.datyMap[1]===1942);
- const f=fixture(false,true);f.sym.start(D,k,[f.host]);assert.equal(f.clock().active,null);assert.equal(f.seals.at(-1).key,"ros84_1914");
- f.advance(19500);assert.deepEqual([...new Set(f.seals.filter(x=>x.key).map(x=>x.year))],[1914,1942,1944,1965]);assert.equal(f.clock().active,null);
+ const f=fixture(false,true);f.sym.start(D,k,[f.host]);assert.equal(f.clock().active.bezDaty,true);assert.equal(f.clock().active.rok,undefined);assert.equal(f.seals.at(-1).key,"ros84_1914");
+ f.advance(19500);assert.deepEqual([...new Set(f.seals.filter(x=>x.key).map(x=>x.year))],[1914,1942,1944,1965]);assert.equal(f.clock().active.bezDaty,true);
  f.advance(4000);assert.equal(f.seals.at(-1).key,null);f.sym.stop();assert.equal(f.seals.at(-1).key,null);
  const pl=step("Ładna wdowa i złoto"),g=fixture(false,true);g.sym.start(D,pl,[g.host]);assert.equal(g.seals.at(-1).key,null);g.advance(4000);assert.equal(g.seals.at(-1).key,"plan1805");g.sym.stop();assert.equal(g.seals.at(-1).key,null);
 });
@@ -242,7 +246,20 @@ test("Strażnik w statycznym rozdziale mruga dyskretnie, a bezruch i zmiana krok
   const sym=fakeWindow.OPOWIESCI_SYM({map,ic:()=>"",esc:String,json:async()=>null,bezRuchu:()=>redukcja});
   sym.start(st,k,[]);assert.equal(active.rok,data.rok);assert.equal(active.spokojnie,true);
   redukcja=true;sym.start(st,k,[]);assert.equal(active.spokojnie,false);
-  sym.start(st,{title:"Bez daty",k:{}},[]);assert.equal(active,null);assert.ok(stops>=3);
+  sym.start(st,{title:"Bez daty",k:{}},[]);assert.equal(active.bezDaty,true);assert.equal(active.rok,undefined);assert.ok(stops>=3);
   assert.match(read("opowiesci-czas.js"),/data-spokojnie="1"/);
   assert.match(read("opowiesci-czas.js"),/prefers-reduced-motion:reduce/);
+});
+
+test("niedatowany domyślny podkład nie wyłącza Strażnika: rzeczywisty start sceny",()=>{
+ const f=fixture(false,false,true), st={id:"nowa"};
+ f.sym.start(st,{title:"Historia",k:{t:"W 1929 roku zbudowano halę.",rokPodkladu:"dziś"}},[]);
+ assert.equal(f.clock().active.rok,1929); assert.equal(f.clock().active.mina,"curious");
+ f.sym.start(st,{title:"Legenda",k:{t:"Legenda o skale.",rokPodkladu:"dziś"}},[]);
+ assert.equal(f.clock().active.bezDaty,true);assert.equal(f.clock().active.rok,undefined);
+ f.sym.start(st,{title:"Gród",k:{t:"Około 1170 roku ufundowano kościół."}},[]);
+ assert.equal(f.clock().active.rok,"ok. 1170");
+ f.sym.start(st,{title:"Widok",k:{t:"Na zdjęciu widać zabytek.",rokOpowiesci:"Dziś"}},[]);
+ assert.equal(f.clock().active.rok,"Dziś");
+ f.sym.stop();assert.equal(f.clock().active,null);
 });

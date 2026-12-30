@@ -7,7 +7,7 @@ window.OPOWIESCI_PIECDZIESIATE = function (ctx, H) {
   const PL = [[14.1, 49], [24.2, 54.9]], lp = n => Number(n).toLocaleString("pl-PL"), pp = n => String(n).replace(".", ",");
   const M = o => ({ bezBliska: 1, ...(o.pk === "orto" && o.na ? { orto: 1 } : {}), ...o });
   const punkt = (c, p) => ({ type: "Feature", properties: p, geometry: { type: "Point", coordinates: c } });
-  const orto = (na, km, x = []) => ({ na, km, mapa: km, x, pk: "orto", rokPodkladu: "dziś" });
+  const orto = (na, km, x = []) => ({ na, km, mapa: km, x, pk: "orto" });
   /* kropki z gotowej warstwy: które, barwa, legenda, dymek, promień */
   const warstwa = (plik, ktore, barwa, leg, dym, r0) => async r => { const d = await json(plik); return { leg, feats: [...(d?.features || []).filter(f => ktore(f.properties)).map(f => punkt(f.geometry.coordinates, { c: barwa(f.properties), r: typeof r0 === "function" ? r0(f.properties) : r0, s: .6, o: .9, t: dym(f.properties) })), ...(r.feats || [])] }; };
 

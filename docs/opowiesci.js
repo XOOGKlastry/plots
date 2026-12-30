@@ -788,8 +788,8 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     if (!m && d) { const M = miejscaKroku(st, step, d.feats); if (blisko) m = { at: blisko.c, km: blisko.km, z: 1, wroc: M.length > 1 }; else if (M.length === 1) m = { at: M[0].c, km: M[0].km, z: 1 }; else if (M.length) return { wybor: M, at: M[0].c, lista: [] }; }
     if (!m || m.at[0] < 14 || m.at[0] > 24.2 || m.at[1] < 49 || m.at[1] > 54.9) return null;
     wyciete = await geojson(WYCIETE).catch(() => ({})) || {};
-    if (step.k?.loty) { const lista = [...step.k.loty.filter(([v]) => (v !== "nmt" || window.CIENIOWANIE) && (!tylkoWycinek(v) || wyciety(v, m.at))).map(([v, n]) => ({ v, n })), ...(step.k.bezOrto ? [] : [{ v: "orto", n: "Dziś" }]), { v: "mapa", n: "Mapa" }]; return { ...m, km: step.k.km || m.km, lista, loty: 1, start: lista[0].v }; }
     const model = window.OPOWIESCI_PODKLADY, era = model?.timeFor(st,step,d?.html);
+    if (step.k?.loty) { const lista = [...step.k.loty.filter(([v]) => (v !== "nmt" || window.CIENIOWANIE) && (!tylkoWycinek(v) || wyciety(v, m.at))).map(([v, n]) => ({ v, n })), ...(step.k.bezOrto ? [] : [{ v: "orto", n: "Dziś" }]), { v: "mapa", n: "Mapa" }]; return { ...m, km: step.k.km || m.km, lista, loty: 1, era, start: model?.pickSequence(lista,era) || lista[0].v }; }
     const [wyc, indeks, ark] = await Promise.all([geojson(WYCINKI), geojson(INDEX_MAP).catch(() => ({})), geojson(ARKUSZE).catch(() => ({}))]), [x, y] = wezel(m.at, 13), kadr = Math.max(2.4, Math.min((m.km || 2) * 1.6, 30));
     const w0 = wyc?.[st.id + "|" + step.title], w = w0 && Math.hypot((w0[3][0]-m.at[0])*68,(w0[3][1]-m.at[1])*111) <= Math.max(.4, w0[4]/2) ? w0 : null;
     const l = [wlasny(step, d) === "pola" ? { v: "pola", n: "Pola" } : { v: "mapa", n: "Dziś" }, { v: "orto", n: "Z lotu ptaka" }];
@@ -895,7 +895,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     let d = { ...await step.draw(wst ? (wyb === "mapa" ? "mapa" : step.k.orto ? "orto" : "mapa") : wariant ?? step.v0) }; if (!ui || my !== rtok) return null;
     let p = wst, on = wyb; if (!p && (p = await podklady(st, step, d))) p.dane = { ...d }, on = p.lista.some(q => q.v === wariant) ? wariant : p.start; if (!ui || my !== rtok) return null;
     if (p?.wybor) on = null;
-    else if (p?.loty) { const [x, y] = p.at, km = p.km; d.orto = false; d.stara = null; d.view = [[x - km / 136, y - km * .4 / 111], [x + km / 136, y + km * .4 / 111]]; d.feats = (d.feats || []).map(f => f.geometry.type === "Point" && f.properties.l ? { ...f, properties: { ...f.properties, r: step.k.znak ? 5 : 0, big: 1 } } : f); d.src = `${d.src || ""}; ${p.lista.some(q => q.v.startsWith("waw:")) ? "zdjęcia lotnicze: m.st. Warszawa, GUGiK" : p.lista.some(q => dawna(q.v)) ? "dawne mapy: Archiwum Map Zachodniej Polski; GUGiK, ortofotomapa" : "GUGiK, numeryczny model terenu i ortofotomapa"}`; }
+    else if (p?.loty) { const [x, y] = p.at, km = p.km; d.orto = false; d.stara = null; d.view = [[x - km / 136, y - km * .4 / 111], [x + km / 136, y + km * .4 / 111]]; d.feats = (d.feats || []).map(f => f.geometry.type === "Point" && f.properties.l ? { ...f, properties: { ...f.properties, r: step.k.znak ? 5 : 0, big: 1 } } : f); d.src = `${d.src || ""}; ${p.lista.some(q => q.v.startsWith("waw:")) ? "zdjęcia lotnicze: m.st. Warszawa, GUGiK" : p.lista.some(q => dawna(q.v)) ? "dawne mapy: Archiwum Map Zachodniej Polski; GUGiK, ortofotomapa" : "GUGiK, numeryczny model terenu i ortofotomapa"}`; if (p.era && !p.era.today && p.era.to < new Date().getFullYear()-2 && ["mapa","orto","nmt"].includes(on)) d.src += "; współczesny podkład pokazuje położenie, nie stan z epoki"; }
     else if (p) { const q = p.lista.find(x => x.v === on), dawna = on !== "mapa" && on !== "orto" && on !== "pola", km = dawna ? on === "nmt" ? q.km : q.kmo ? q.kmo : Math.max(q.km || 0, on === "topo" ? 1.6 : 2.4, Math.min(p.km * 1.6, 30)) : p.km;
       if (dawna && wlasny(step, d)) d = { ...await step.draw("orto") }; if (!ui || my !== rtok) return null;
       d.orto = on === "orto"; d.stara = dawna ? on : null; d.staraBB = dawna ? q.bb || null : null; const [x, y] = p.at;
@@ -995,7 +995,7 @@ body.no-anim :is(.op-wie .ic,.op-palec svg,.op-str.puls::after){animation:none}b
     ui.card.querySelector(".op-sc").innerHTML = head(st, step) + body.replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" ') + spisRozdz(st) + `<p class="op-src">${src}</p>` + (failed ? "" : (window.Opinie?.rzad(st, idx) || "").replace(/<\/div>$/, (window.OpowiesciUdostepnij?.guzik() || "") + "</div>"));
     if (wiz?.p?.czeka) miejsceNaZrodlo();
     const sc=ui.card.querySelector(".op-sc"); ulozZdjecia(sc, gal, step.title); dolem() ? sc.append(ui.mjs) : ui.card.querySelector(".op-nav").before(ui.mjs); ui.card.removeAttribute("aria-busy"); window.OPOWIESCI_KADR.start(ui.card); window.AsystentLektor?.render(ui.card,st.id+":"+idx);
-    if (!failed) sym?.start(st, step, ui.card.querySelectorAll(".op-sym"));
+    if (!failed) sym?.start(st, step, ui.card.querySelectorAll(".op-sym"), step.draw ? body : undefined);
     ui.card.querySelector(".op-lo .op-sy")?.addEventListener("click", () => lotyStop()); if (LOTY.l.length) lotyOpis();
     pasek(); strzalki(); sasiedzi();
     ui.card.querySelector(".op-prev").disabled = idx === 0;

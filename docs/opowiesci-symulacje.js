@@ -103,7 +103,12 @@ window.OPOWIESCI_SYM = function (ctx) {
   function odtwarzacz(host, s, klucz, czas, rysuj, opis, stoj, daneCzasu) {
     const myNr = nr, czasTu = s.straznik ? straznik : null;
     const aktualny = () => myNr === nr && host.isConnected;
-    const pokazCzas = t => { if (czasTu) { const dane = daneCzasu ? daneCzasu(t) : etapCzas(s,t); czasTu.pokaz(dane && s.akcesorium ? {...dane,akcesorium:s.akcesorium} : dane); } };
+    const pokazCzas = t => { if (czasTu) {
+      const dane = daneCzasu ? daneCzasu(t) : etapCzas(s,t);
+      const poprawne = dane?.rok != null && dane.rok !== "Schemat" && (!window.OPOWIESCI_CZAS_ROK || window.OPOWIESCI_CZAS_ROK(dane.rok));
+      const d = poprawne ? dane : s.czasBazowy || {bezDaty:true,mina:"curious"};
+      czasTu.pokaz({...d,akcesorium:d.akcesorium || s.akcesorium});
+    } };
     host.insertAdjacentHTML("beforeend", `<button type="button" class="op-sy"><output aria-live="off"></output><i class="op-sy-z" aria-hidden="true">${ic("play")}</i></button>${s.u ? `<p class="op-sy-u">${esc(s.u)}</p>` : ""}`);
     if (s.spokojna) host.classList.add("op-sym-spokojna");
     const b = host.querySelector(".op-sy"), o = b.querySelector("output"), b3 = host.querySelector(".op-b3"), POSTOJ = s.postoj ?? 2600; if (b3) host.classList.add("op-maB3");
@@ -686,21 +691,22 @@ window.OPOWIESCI_SYM = function (ctx) {
     nr++; teren(0); znaczniki.forEach(m => m.remove()); znaczniki = []; podpisy(null); if (map.getLayer("op-fill")) map.setPaintProperty("op-fill", "fill-opacity", .92); straznik?.stop(); window.PLOTS_PODKLAD_ZNAK?.simulation(null); clearTimeout(zegar); cancelAnimationFrame(raf); raf = 0; klik = null; for (const id of [...WAR, "op-s-plan", ...dod]) if (map.getLayer(id)) map.removeLayer(id); for (const id of ["op-s", "op-s-plan", ...dod]) if (map.getSource(id)) map.removeSource(id); dod = [];
     if (sledzi) { sledzi = false; map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); } // margines ze śledzenia popsułby następny kadr
   }
-  function start(st, step, hosty) {
+  function start(st, step, hosty, html) {
     stop(); if (st.mapaDziejow) { podpisy(step); if ([].concat(step.k?.sym || []).some(q => q.typ === "szlak") && map.getLayer("op-fill")) map.setPaintProperty("op-fill", "fill-opacity", .45); } const S = [].concat(step.k?.sym || []), z = S.findIndex((q, i) => hosty[i] && maCzas(q));
-    // Strażnik jest także w zwykłych opowieściach. Zegar animacji ma pierwszeństwo; bez niej użyj wyłącznie jawnej daty opisu.
+    // Strażnik jest w każdym gotowym kroku, także podczas asynchronicznego
+    // ładowania animacji. Zegar animacji przejmuje wyświetlacz tylko z datą.
     const akcesorium=window.OPOWIESCI_CZAS_AKCESORIUM?.(st,step);
-    if (z < 0) {
-      let data = window.OPOWIESCI_CZAS_KROK?.(st, step);
-      if(!data && akcesorium){
-        const p=window.OPOWIESCI_PODKLADY?.timeFor(st,step);
-        if(p) data={rok:p.today?"Dziś":p.from===p.to?p.from:`${p.from}–${p.to}`,mina:"neutral",konflikt:false,akcesorium};
-      }
-      if (data) straznik?.pokaz({ ...data, spokojnie: !bezRuchu() });
-    } teren(step.k?.teren, step.k?.cien); if (!S.length) return;
+    let data = window.OPOWIESCI_CZAS_KROK?.(st, step);
+    if(!data){
+      const p=window.OPOWIESCI_PODKLADY?.narrationFor(step,html);
+      if(p) data={rok:p.label || (p.today?"Dziś":p.from===p.to?p.from:`${p.from}–${p.to}`),mina:"curious",konflikt:false,akcesorium};
+    }
+    const czasBazowy = data || {bezDaty:true,mina:"curious",konflikt:false,akcesorium};
+    straznik?.pokaz({...czasBazowy,spokojnie:!bezRuchu()});
+    teren(step.k?.teren, step.k?.cien); if (!S.length) return;
     if (S.some(q => !["schemat", "kadry", "quiz"].includes(q.typ))) warstwy();
     const ma = new Set((step.k.x || []).map(p => p[2]));
-    S.forEach((q, i) => { const h = hosty[i], s = { ...q, ma, kadr: step.k.view, straznik: i === z, akcesorium }; const p = h && SYM[s.typ](h, s, `${st.id}/${step.title}/${i}`), my = nr; p?.then?.(() => { if (my === nr) po?.(); }); }); // po wczytaniu danych karta rośnie, więc trzeba ją zmierzyć jeszcze raz
+    S.forEach((q, i) => { const h = hosty[i], s = { ...q, ma, kadr: step.k.view, straznik: i === z, akcesorium, czasBazowy }; const p = h && SYM[s.typ](h, s, `${st.id}/${step.title}/${i}`), my = nr; p?.then?.(() => { if (my === nr) po?.(); }); }); // po wczytaniu danych karta rośnie, więc trzeba ją zmierzyć jeszcze raz
   }
   return { start, stop, czas: d => straznik?.pokaz({ ...d, spokojnie: !bezRuchu() }), klik: () => klik?.(), typy: Object.keys(SYM), nowa: () => pamiec.clear() };
 };

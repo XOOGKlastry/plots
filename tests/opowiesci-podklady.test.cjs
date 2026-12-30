@@ -36,3 +36,17 @@ test("rzeczywisty katalog lokalnych map ma nowsze wydania dla Tychów, tylko w g
  assert.match(src,/model\?\.pick\(widac,era/);assert.match(src,/widac = lista\.filter\(q => !lotZUslugi\(/);
  const lp=loader.search(/opowiesci-podklady\.js\?v=\d+/),lo=loader.search(/"opowiesci\.js\?v=\d+/);assert.ok(lp>=0&&lp<lo);
 });
+
+test("opowieść ma własny czas, niezależny od daty mapy; sekwencje nie wybierają zawsze najstarszego arkusza",()=>{
+ const s={title:"Nowa",k:{t:"W 1929 roku powstał obiekt.",rokPodkladu:"dziś"}};
+ assert.equal(a.timeFor({},s).today,true);
+ assert.equal(a.narrationFor(s).from,1929);
+ assert.equal(a.narrationFor({title:"Legenda",k:{t:"Dawno temu, mówi legenda.",rokPodkladu:"dziś"}}),null);
+ assert.equal(a.narrationFor({title:"Kolej",k:{t:"W latach 70. XX wieku budowano kolej."}}).from,1970);
+ assert.equal(a.narrationFor({title:"Stary dom",k:{t:"W XIX wieku postawiono dom, a w 2003 r. go odnowiono."}}).label,"XIX w.");
+ const choices=[{v:"mtb",n:"1883"},{v:"wig",n:"1933"},{v:"orto:1996",n:"1996"},{v:"orto",n:"Dziś"},{v:"mapa",n:"Mapa"}];
+ assert.equal(a.pickSequence(choices,a.period(1935)),"wig");
+ assert.equal(a.pickSequence(choices,a.period(1998)),"orto:1996");
+ assert.equal(a.pickSequence(choices,a.period("Dziś")),"orto");
+ assert.equal(a.pickSequence([{v:"nmt",n:"Lidar"},...choices],a.period(1935)),"nmt");
+});
