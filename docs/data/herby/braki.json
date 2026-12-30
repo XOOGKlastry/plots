@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "method": "Datowane ustalenia o braku zweryfikowanego wizerunku. Nie dowodzą aktualnego braku formalnego herbu; to nie jest lista nieistniejących herbów.",
   "entries": {
     "1424012": {
@@ -206,6 +206,51 @@
       "source": "https://borzechow.e-biuletyn.pl/upload/pliki/RAPORT_za_2024_rok.pdf#page=1",
       "note": "Raport o stanie gminy za 2024 r. i strategia do 2030 r. posługują się czarno-białym znakiem graficznym z nazwą gminy. Nie potwierdzono formalnej uchwały herbowej.",
       "currentSource": "https://borzechow.e-biuletyn.pl/upload/pliki/0UCHWALA_NR_VII.46.25.pdf#page=2"
+    },
+    "2010092": {
+      "status": "logo",
+      "date": "2026-12",
+      "source": "https://gminasiemiatycze.pl/strona/611-gminny-osrodek-kultury/printable/pdf#page=1",
+      "note": "Dokument urzędu gminy wiejskiej pokazuje znak z drzewem i krajobrazem, opisany jako logo. Nie potwierdzono formalnego wzoru herbu; herb miasta Siemiatycze nie jest jego zastępnikiem."
+    },
+    "2013042": {
+      "status": "logo",
+      "date": "2024",
+      "source": "https://klukowo.pl/pliki/aktualnosci/2024/zapytanie-ofertowe-klukowo.pdf#page=3",
+      "note": "Dokument urzędu zawiera graficzny znak budynku z napisem Urząd Gminy Klukowo. Nie potwierdzono formalnego herbu."
+    },
+    "1429062": {
+      "status": "logo",
+      "date": "2025",
+      "source": "https://samorzad.gov.pl/web/powiat-sokolowski/gmina-repki",
+      "note": "Powiat i urząd gminy opisują znak krajobrazowy jako logo Gminy Repki. Nie potwierdzono uchwały ustanawiającej formalny herb.",
+      "currentSource": "https://samorzad.gov.pl/attachment/1e5c86e2-cee8-4997-9d7a-b2b40a049262#page=1"
+    },
+    "2818022": {
+      "status": "logo",
+      "date": "2025-11-27",
+      "source": "https://edzienniki.olsztyn.uw.gov.pl/WDU_N/2025/4674/akt.pdf#page=1",
+      "note": "Uchwała XVIII/117/25 ustanawia znak graficzny, czyli logo, wraz z księgą znaku. Nie jest aktem ustanawiającym herb."
+    },
+    "2802022": {
+      "status": "logo",
+      "date": "2011",
+      "source": "https://www.gminabraniewo.pl/cms/index.php/56-logotyp",
+      "note": "Oficjalna strona opisuje powstanie logotypu gminy wiejskiej w 2011 r.; ten znak funkcjonuje w dokumentach gminy. Nie należy podstawiać herbu miasta Braniewo.",
+      "currentSource": "https://www.gminabraniewo.pl/cms/Dokumenty%20do%20pobrania/gospodarka_odpadami/2023/analiza%20stanu%20gospodarki%202022.pdf#page=1"
+    },
+    "2606012": {
+      "status": "unconfirmed",
+      "date": "2022-01-19",
+      "source": "https://edziennik.kielce.uw.gov.pl/eli/POL_WOJ_SK/2022/349/ogl/pol/pdf#page=1",
+      "note": "Wojewoda stwierdził nieważność uchwały XLIII/223/21 o logo, zawierającym wizerunek nazywany herbem. Nie potwierdzono późniejszego formalnego ustanowienia wzoru; nie opublikowano go jako aktualnego herbu.",
+      "currentSource": "https://edziennik.kielce.uw.gov.pl/WDU_T/2021/4594/oryginal/akt.pdf#page=2"
+    },
+    "2810032": {
+      "status": "logo",
+      "date": "2024",
+      "source": "https://bipgmmragowo.warmia.mazury.pl/attachment/informacja/12767/12b06946c8fe41562fdf59b4ef70b8baef1e570d.html#page=3",
+      "note": "Raport o stanie gminy wiejskiej za 2024 r. używa znaku z monogramem GM. Nie potwierdzono formalnego herbu; nie należy przypisywać herbu miasta Mrągowo."
     }
   }
 }

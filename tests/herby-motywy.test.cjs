@@ -40,6 +40,9 @@ test("Visual review is tied to actual cached image bytes and provenance",()=>{
     if(r.kind==="commons"){
       assert(!e.pack,k);const proof=remote.get(k);assert(proof,k);
       assert.equal(proof.file,e.file,k);assert.equal(proof.sha256,r.sha256,k);assert.match(proof.originalSha1,/^[a-f0-9]{40}$/);assert.match(proof.source,/^https:\/\/commons\.wikimedia\.org\//);assert.match(proof.license,/^(Public domain|PD|CC0|CC BY|CC-BY|GFDL)/i);b=Buffer.from(proof.src,"base64");assert.equal(b.toString("ascii",8,12),"WEBP");
+    }else if(r.kind==="local"){
+      assert.equal(e.plik,`herby/gminne/${k}.webp`,k);
+      b=fs.readFileSync(path.join(docs,"data",e.plik));assert.equal(b.toString("ascii",8,12),"WEBP");
     }else b=fs.readFileSync(path.join(docs,"data",e.pack)).subarray(e.offset,e.offset+e.length);
     assert.equal(crypto.createHash("sha256").update(b).digest("hex"),r.sha256,k);
     assert.equal(m.entries.get(k).visualReviewed,true,k);
@@ -61,9 +64,9 @@ test("Filters keep the authentic geometry and separately mask unknown and other 
 });
 test("Mosaic entry point uses real lazy data and the existing PRG overlay; filters and fallback are accessible",()=>{
   const h=read("herby-mapa.js"), sw=read("sw.js"), index=read("index.html");
-  assert.match(index,/herby-model\.js\?v=8.*herby-mapa\.js\?v=18/);
-  assert.match(sw,/herby-model\.js\?v=8.*herby-mapa\.js\?v=18/);
-  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=16"\)/);
+  assert.match(index,/herby-model\.js\?v=8.*herby-mapa\.js\?v=19/);
+  assert.match(sw,/herby-model\.js\?v=8.*herby-mapa\.js\?v=19/);
+  assert.match(h,/fetch\("data\/herby\/motywy\.json\?v=17"\)/);
   assert.match(h,/MunicipalityContext\.ready\(\)/);
   assert.match(h,/data-tryb="barwy"/);assert.match(h,/data-tryb="motywy"/);
   assert.match(h,/M\.filters\(motyw\)/);assert.match(h,/M\.match\(motyw\)/);
@@ -280,4 +283,21 @@ test("29.12 evening: exact Sokoły crest has falcon bells and crown; Janów wolf
   assert.match(model.source(s),/sokoly\.pl/);
   assert.ok(m.entries.get("2011022").motifs.includes("wilki"));
   assert.ok(m.entries.get("2011062").motifs.includes("pierscienie"));
+});
+
+
+test("30.12: exact final review of all positively tagged crests; local and official evidence",()=>{
+  assert.ok(m.counts.visualReviewed>=2348);
+  assert.equal([...m.entries].filter(([k,r])=>r.motifs.length&&!r.visualReviewed).length,0);
+  for(const [k,motifs] of [["2214052",["gryfy","klosy","kola"]],["2215072",["gryfy","postacie","ruszty"]],["2215092",["gryfy","klosy","korony","liscie"]],["2807052",["mitry"]]]) {
+    const r=m.entries.get(k);assert.equal(r.status,"official",k);assert.deepEqual(r.motifs,motifs,k);assert(!r.motifs.includes("orly"),k);
+  }
+  for(const k of ["0210062","1661011","2261011","2405021","2415011","2469011","2477011","3262011","2005022","2405032","2405042","2408042","2411022","2415052","2417032"]) {
+    const r=m.entries.get(k);assert.equal(r.status,"official",k);assert(r.visualReviewed,k);
+  }
+  assert(m.entries.get("2604112").motifs.includes("niedzwiedzie"));
+  assert(!m.entries.get("2609082").motifs.includes("wagi"));
+  assert(m.entries.get("3003072").motifs.includes("statki"));
+  assert(m.entries.get("2401062").motifs.includes("psy"));
+  for(const k of ["2010092","2013042","1429062","2818022","2802022","2606012","2810032"])assert(m.entries.get(k).missingReview);
 });

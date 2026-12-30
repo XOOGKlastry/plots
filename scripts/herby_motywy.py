@@ -333,6 +333,10 @@ def verified_visual(manifest: dict[str, Any]) -> dict[str, Any]:
             with (ROOT/"docs/data"/e["pack"]).open("rb") as f:
                 f.seek(e["offset"])
                 payload=f.read(e["length"])
+        elif row.get("kind")=="local" and e.get("plik")==f"herby/gminne/{k}.webp":
+            # Exact committed local municipal artwork, never a caller-provided arbitrary path.
+            payload=(ROOT/"docs/data"/e["plik"]).read_bytes()
+            if payload[:4]!=b"RIFF" or payload[8:12]!=b"WEBP":continue
         elif not e.get("pack") and row.get("kind")=="commons":
             r=remote.get(k,{})
             src=urllib.parse.urlsplit(r.get("source","")); thumb=urllib.parse.urlsplit(r.get("thumbUrl",""))

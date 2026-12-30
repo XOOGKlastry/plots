@@ -5,7 +5,7 @@ zakładka **Motywy**. Barwy pozostają oddzielnym sposobem filtrowania.
 Polska jest wyświetlana na dotychczasowych granicach gmin i kaflach herbów;
 tematy nie zmieniają geometrii ani obrazów. Galeria 101 motywów ma cztery grupy, emoji pomocnicze oraz autentyczne miniatury przykładowych herbów. „Wszystkie zwierzęta i stworzenia” to suma unikalnych gmin z co najmniej jednym udokumentowanym zwierzęcym motywem (w tym stworzeniami mitycznymi). Miniatury pochodzą z istniejących pakietów WebP lub z dokładnych zapisanych i zweryfikowanych obrazów Commons, są pobierane dopiero po wejściu w Motywy i pozostają przykładem, nie pełnym katalogiem. W razie braku zgodnych danych pokazuje się sama ikonka. Po zmianie reprezentatywnego herbu odtwórz je poleceniem `python scripts/herby_miniatury.py`.
 
-**Stan 29.12.2026 po partii 18:00:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych wcześniej w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 45 przypadków z urzędowym źródłem (w tym 30 również obejrzanych i zweryfikowanych sumą kontrolną), 2167 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii dopasowane do TERYT; 345 gmin z dodatnimi wskazaniami z opisów Wikipedii; kolejne 3 takie opisy zastąpiono dokładnymi źródłami urzędowymi z zachowaniem odnośników. Łącznie 2334 gmin z co najmniej jednym udokumentowanym motywem (94,2%); 145 bez wskazania: 55 z przypisanym wizerunkiem (14 obejrzanych bez oznaczenia, 39 lokalnych lub niezweryfikowanych znaków, 2 bez dostępnych metadanych) oraz 90 bez wizerunku. Po tej partii pozostało 166 źródłowo oznaczonych, ale nieobejrzanych obrazów: 0 z wydzielonych pakietów, 166 Commons. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
+**Stan 30.12.2026 po partii końcowej:** 2479 gmin, 2389 przypisanych wizerunków; 2367 odrębnych tytułów plików sprawdzonych wcześniej w otwartym API Wikimedia Commons oraz 606 kategorii lokalnych. 56 przypadków z urzędowym źródłem (wszystkie również obejrzane i zweryfikowane sumą kontrolną), 2348 oględzin dokładnych plików, 1673 osobne artykuły Wikipedii dopasowane do TERYT; 343 gminy z dodatnimi wskazaniami z opisów Wikipedii; 5 dalszych opisów zastąpiono dokładnymi źródłami urzędowymi z zachowaniem odnośników. Łącznie 2334 gminy z co najmniej jednym udokumentowanym motywem (94,2%); wszystkie 2334 mają już zapis rzeczywistych oględzin. 145 bez wskazania: 55 z przypisanym wizerunkiem (14 obejrzanych bez oznaczenia, 39 lokalnych lub niezweryfikowanych znaków, 2 bez dostępnych metadanych) oraz 90 bez wizerunku. 39 datowanych ustaleń o brakujących wizerunkach. Brak pliku nie dowodzi, że gmina nie posiada formalnego herbu.
 
 To **nie jest pełny spis wszystkich godeł ani ręczna klasyfikacja
 wszystkich obrazów**. Brak wskazania nie oznacza braku symbolu.
@@ -478,3 +478,46 @@ wyraźnie ustanawia logo, nie tarczę), Biłgoraj wiejski
 Stoszowice ([strategia ZIT z 2023](https://efficon.pl/szitpof.pdf#page=1))
 i Borzechów ([raport za 2024](https://borzechow.e-biuletyn.pl/upload/pliki/RAPORT_za_2024_rok.pdf#page=1)).
 Nie podstawiono znaków promocyjnych ani herbów miast o tej samej nazwie.
+
+
+### Partia końcowa 30.12, 10:00
+
+Obejrzano 173/173 dokładne miniatury Commons (166 wcześniej oznaczonych
+tekstowo i 7 opatrzonych opisem urzędowym) oraz 8/8 dokładnych wizerunków
+urzędowych z lokalnych plików i pakietów. Zapisano 181 nowych potwierdzeń
+oględzin; archiwum Commons 20261230-11, w tym 154 dodatkowe wskazania
+w 101 gminach i usunięto 4 mylne wskazania orła. Po tej partii nie ma
+źródłowo oznaczonej gminy bez zapisu oględzin dokładnego bieżącego obrazu.
+
+- **Subkowy (2214052)**: [opis gminy](https://www.subkowy.pl/herb.html)
+  potwierdza gryfa, kłosy i koło wozu, nie orła.
+- **Luzino (2215072)**: [program opieki nad zabytkami 2026–2029](https://edziennik.gdansk.uw.gov.pl/GetActPdf.ashx?book=0&position=3902&year=2026#page=76)
+  potwierdza gryfa i św. Wawrzyńca z rusztem, nie odrębnego orła.
+- **Szemud (2215092)**: [statut, załącznik 2](https://szemud.pl/151-statut-gminy-szemud.html)
+  określa gryfa z koroną, kłosy i liść dębu — nie orła.
+- **Lubawa wiejska (2807052)**: [uchwała VII/30/24](https://edzienniki.olsztyn.uw.gov.pl/eli/POL_WOJ_WM/2024/5598/ogl/pol/pdf#page=2)
+  potwierdza zgodny wizerunek infuły i skrzyżowanych orlich łap,
+  nie całego orła. Łapy nie są osobną kategorią indeksu.
+- **Psary (2401062)**: [uchwała III/12/98](https://jbc.bj.uj.edu.pl/Content/800209/NDIGCZAS046576_1998_037.pdf#page=29)
+  rozróżnia orła, psa, kłos i narzędzia górnicze; nie mylimy psa z lwem.
+- **Mniów (2604112)**: [opis urzędowy](https://www.mniow.pl/asp/core/drukuj.asp?akcja=&artykul=0&menu=214)
+  potwierdza pannę na niedźwiedziu i orły; **Wilczyce (2609082)**:
+  [uchwała XXX/164/2005](https://bip.kielce.uw.gov.pl/download/2/3365/dziennik-57-2006.pdf#page=21)
+  ukazuje wilczyce, miecz, dwa topory i koło zębate, nie wagę.
+
+Uzupełniono siedem ustaleń o brakujących wizerunkach (Siemiatycze wiejskie,
+Klukowo, Repki, Dubeninki, Braniewo wiejskie, Baćkowice, Mrągowo wiejskie).
+W [Dubeninkach](https://edzienniki.olsztyn.uw.gov.pl/WDU_N/2025/4674/akt.pdf#page=1)
+uchwała XVIII/117/25 dotyczy logo; dla [Baćkowic](https://edziennik.kielce.uw.gov.pl/eli/POL_WOJ_SK/2022/349/ogl/pol/pdf#page=1)
+rozstrzygnięcie nadzorcze z 19.01.2022 unieważniło uchwałę o logo. Nie
+zastąpiono brakujących herbów logotypami ani herbami miast. Gmina Grajewo
+18.12.2026 uchwaliła nowe wzory, ale [komunikat urzędu z 21.12](https://samorzad.gov.pl/web/gmina-grajewo/gmina-grajewo-ma-nowy-herb-i-flage)
+przewiduje wejście w życie 14 dni po ogłoszeniu; przed 30.12 nie mogły
+jeszcze obowiązywać. Nie zmieniono bieżącego obrazu ani kafli.
+
+**Pozostały zakres:** 14 już obejrzanych niejednoznacznych lub
+nieobsługiwanych motywów i 41 wizerunków lokalnych lub bez wiarygodnych
+metadanych, których nie zaklasyfikowano, oraz 90 jednostek bez przypisanego
+wizerunku. Dalsza praca wymaga weryfikacji formalnych wzorów, aktualności
+oraz zgodnej regeneracji kafli w przypadkach rzeczywiście zmienionych
+herbów. Liczba ta nie oznacza 145 gmin pozbawionych herbu.
