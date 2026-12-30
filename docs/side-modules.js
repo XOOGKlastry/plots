@@ -68,12 +68,12 @@
       ["opowiesci-trzydziestetrzecie.js?v=1", "OPOWIESCI_TRZYDZIESTETRZECIE"],
       ["opowiesci-trzydziesteczwarte.js?v=2", "OPOWIESCI_TRZYDZIESTECZWARTE"],
       ["opowiesci-trzydziestepiate.js?v=1", "OPOWIESCI_TRZYDZIESTEPIATE"],
-      ["opowiesci-trzydziesteszoste.js?v=1", "OPOWIESCI_TRZYDZIESTESZOSTE"], ["opowiesci-trzydziestesiodme.js?v=1", "OPOWIESCI_TRZYDZIESTESIODME"], ["opowiesci-trzydziesteosme.js?v=5", "OPOWIESCI_TRZYDZIESTEOSME"], ["opowiesci-wiejskie.js?v=1", "OPOWIESCI_WIEJSKIE"], ["opowiesci-czterdzieste.js?v=2", "OPOWIESCI_CZTERDZIESTE"], ["opowiesci-czterdziestepierwsze.js?v=5", "OPOWIESCI_CZTERDZIESTEPIERWSZE"], ["opowiesci-czterdziestedrugie.js?v=1", "OPOWIESCI_CZTERDZIESTEDRUGIE"], ["opowiesci-czterdziestetrzecie.js?v=1", "OPOWIESCI_CZTERDZIESTETRZECIE"], ["opowiesci-czterdziesteczwarte.js?v=3", "OPOWIESCI_CZTERDZIESTECZWARTE"], ["opowiesci-czterdziestepiate.js?v=1", "OPOWIESCI_CZTERDZIESTEPIATE"], ["opowiesci-czterdziesteszoste.js?v=1", "OPOWIESCI_CZTERDZIESTESZOSTE"], ["opowiesci-czterdziestesiodme.js?v=1", "OPOWIESCI_CZTERDZIESTESIODME"], ["opowiesci-czterdziesteosme.js?v=2", "OPOWIESCI_CZTERDZIESTEOSME"], ["opowiesci-czterdziestedziewiate.js?v=1", "OPOWIESCI_CZTERDZIESTEDZIEWIATE"], ["opowiesci-piecdziesiate.js?v=2", "OPOWIESCI_PIECDZIESIATE"], ["opowiesci-piecdziesiatepierwsze.js?v=1", "OPOWIESCI_PIECDZIESIATEPIERWSZE"], ["opowiesci-piecdziesiatedrugie.js?v=3", "OPOWIESCI_PIECDZIESIATEDRUGIE"],
+      ["opowiesci-trzydziesteszoste.js?v=1", "OPOWIESCI_TRZYDZIESTESZOSTE"], ["opowiesci-trzydziestesiodme.js?v=1", "OPOWIESCI_TRZYDZIESTESIODME"], ["opowiesci-trzydziesteosme.js?v=5", "OPOWIESCI_TRZYDZIESTEOSME"], ["opowiesci-wiejskie.js?v=1", "OPOWIESCI_WIEJSKIE"], ["opowiesci-czterdzieste.js?v=2", "OPOWIESCI_CZTERDZIESTE"], ["opowiesci-czterdziestepierwsze.js?v=5", "OPOWIESCI_CZTERDZIESTEPIERWSZE"], ["opowiesci-czterdziestedrugie.js?v=1", "OPOWIESCI_CZTERDZIESTEDRUGIE"], ["opowiesci-czterdziestetrzecie.js?v=1", "OPOWIESCI_CZTERDZIESTETRZECIE"], ["opowiesci-czterdziesteczwarte.js?v=3", "OPOWIESCI_CZTERDZIESTECZWARTE"], ["opowiesci-czterdziestepiate.js?v=1", "OPOWIESCI_CZTERDZIESTEPIATE"], ["opowiesci-czterdziesteszoste.js?v=1", "OPOWIESCI_CZTERDZIESTESZOSTE"], ["opowiesci-czterdziestesiodme.js?v=1", "OPOWIESCI_CZTERDZIESTESIODME"], ["opowiesci-czterdziesteosme.js?v=2", "OPOWIESCI_CZTERDZIESTEOSME"], ["opowiesci-czterdziestedziewiate.js?v=1", "OPOWIESCI_CZTERDZIESTEDZIEWIATE"], ["opowiesci-piecdziesiate.js?v=2", "OPOWIESCI_PIECDZIESIATE"], ["opowiesci-piecdziesiatepierwsze.js?v=1", "OPOWIESCI_PIECDZIESIATEPIERWSZE"], ["opowiesci-piecdziesiatedrugie.js?v=3", "OPOWIESCI_PIECDZIESIATEDRUGIE"], ["opowiesci-piecdziesiatetrzecie.js?v=2", "OPOWIESCI_PIECDZIESIATETRZECIE"],
     ["opowiesci-tychy.js?v=5", "OPOWIESCI_TYCHY"],
     ["opowiesci-bryly.js?v=4", "OPOWIESCI_BRYLY"],
     ["opowiesci-czas.js?v=13", "OPOWIESCI_CZAS"],
     ["opowiesci-symulacje.js?v=38", "OPOWIESCI_SYM"],
-    ["opowiesci-warstwy.js?v=13", "OPOWIESCI_WARSTWY"],
+    ["opowiesci-warstwy.js?v=14", "OPOWIESCI_WARSTWY"],
     ["lista-obiektow.js?v=6", "ListaObiektow"],
     ["opowiesci-punkty.js?v=18", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=4", "OPOWIESCI_PODKLADY"],
@@ -88,7 +88,7 @@
   function loadStories(){
     if(window.Opowiesci)return Promise.resolve(window.Opowiesci);
     if(!storiesPending)storiesPending=Promise.all(stories.map(([src,name])=>load(src,name)))
-      .then(()=>load("opowiesci.js?v=130","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
+      .then(()=>load("opowiesci.js?v=131","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
     return storiesPending;
   }
   window.AtlasLoadStories=loadStories;
