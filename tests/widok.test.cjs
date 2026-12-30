@@ -33,7 +33,7 @@ test('warstwy włączone przez widok są pamiętane i znikają przy zmianie wido
 function rejestr({adres='https://x.pl/',pamiec={},klucz=null}={}){
  const vm=require('node:vm'),wolania=[],el=()=>({classList:{add(){}},addEventListener(){},append(){},setAttribute(){},showModal(){this.open=true},close(){this.open=false},querySelector(){return this.f||={hidden:true,elements:{kod:{focus(){}}},querySelector:()=>this.p||={}}},set innerHTML(v){this.h=v},get innerHTML(){return this.h}});let okno=null;
  const window={Track:(n,p)=>wolania.push([n,p.id])},document={getElementById:()=>null,createElement:t=>{const e=el();if(t==='dialog')okno=e;return e},head:{append(){}},body:{append(){}},dispatchEvent(){}};
- vm.runInNewContext(read('dostep.js'),{window,document,location:{href:adres},history:{replaceState(a,b,u){window.adres=String(u)}},localStorage:{getItem:k=>pamiec[k]??null,setItem:(k,v)=>{pamiec[k]=v}},fetch:async()=>({ok:!!klucz,json:async()=>klucz}),crypto:require('node:crypto').webcrypto,atob,TextEncoder,Uint8Array,URL,URLSearchParams,CustomEvent:class{},Set,Object,Date,JSON});
+ vm.runInNewContext(read('dostep.js'),{window,document,location:{href:adres},history:{replaceState(a,b,u){window.adres=String(u)}},localStorage:{getItem:k=>pamiec[k]??null,setItem:(k,v)=>{pamiec[k]=v}},fetch:async()=>({ok:!!klucz,json:async()=>klucz}),crypto:require('node:crypto').webcrypto,atob,TextEncoder,Uint8Array,TextDecoder,URL,URLSearchParams,CustomEvent:class{},Set,Object,Date,JSON});
  return {D:window.Dostep,wolania,window,okno:()=>okno};
 }
 async function kasa(){ // klucze tylko na czas testu
@@ -53,6 +53,12 @@ test('kod dostępu: podpis, ważność, zakres, link i limit miejsc',async()=>{
  const l=rejestr({klucz,adres:'https://x.pl/?kod='+await kod('PA1.a.20991231.1.JEDNA2')+'&q=1'});let b=0;l.D.wejdz('analiza-terenu',()=>b++,{klucz:'punkt:19,52'});await new Promise(r=>setTimeout(r,60));
  assert.equal(b,1,'wejście czeka na sprawdzenie kodu z linku');assert.doesNotMatch(l.window.adres,/kod=/);assert.match(l.window.adres,/q=1/);assert.equal(l.D.moze('analiza-terenu','punkt:20,52'),false);assert.ok(l.D.moze('analiza-terenu','punkt:19,52'),'do opłaconego miejsca można wracać');assert.equal(l.D.moze('raport-gminy'),false);assert.equal(l.D.moze('planer-energii'),false,'kod na analizy nie otwiera planerów');
  const zly=rejestr({klucz,pamiec:{'mp.kody':JSON.stringify([{kod:dobry.replace('TEST22','TEST33')}])}});await new Promise(r=>setTimeout(r,60));assert.equal(zly.D.moze('analiza-terenu'),false,'podrobiony wpis w pamięci nie działa');
+});
+test('krótki kod: słowo odszyfrowuje pełny kod, inne słowo nie działa',async()=>{
+ const c=require('node:crypto'),{klucz,kod}=await kasa(),pelny=await kod('PA1.w.20991231.0.SLOWO2'),s=c.randomBytes(16),iv=c.randomBytes(12),n=1000,a=c.createCipheriv('aes-256-gcm',c.pbkdf2Sync('probne',s,n,32,'sha256'),iv),t=Buffer.concat([a.update(pelny),a.final(),a.getAuthTag()]),b=x=>x.toString('base64url'),plik={...klucz,krotkie:[{s:b(s),iv:b(iv),n,t:b(t)}]};
+ const {D}=rejestr({klucz:plik});assert.match((await D.dodaj('innesłowo')).blad,/nieprawidłowy/);assert.equal(D.moze('planer-energii'),false);assert.ok((await D.dodaj(' Probne ')).k);for(const q of D.lista())assert.ok(D.moze(q.id),q.id);
+ const l=rejestr({klucz:plik,adres:'https://x.pl/?kod=probne'});await new Promise(r=>setTimeout(r,80));assert.ok(l.D.moze('strefy-oze'));assert.doesNotMatch(l.window.adres,/kod=/);
+ const j=JSON.parse(read('data/dostep-klucz.json'));assert.deepEqual(Object.keys(j).sort(),['krotkie','x','y'],'bez części prywatnej');for(const q of j.krotkie)assert.ok(q.n>=600000);
 });
 test('bez kodu działają odległość i profil, a płatne tryby mają przykład',()=>{
  const a=read('analiza.js');assert.match(a,/tryb = "odleglosc"/);assert.match(a,/PLATNE = \{ punkt: "analiza-terenu", obszar: "analiza-terenu", bufory: "analiza-buforow", cien: "analiza-cieni" \}/);for(const t of ['punkt','obszar','bufory','cien'])assert.match(a,new RegExp('PRZYKLAD = .*\\b'+t+': "'),t);

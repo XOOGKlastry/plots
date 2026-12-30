@@ -2,6 +2,7 @@
    Płatne są analizy punktu, obszaru, wielu obiektów i cieni oraz raporty. Planery energii i strefy OZE są na razie zamknięte: bez kodu działają tylko przykłady (PRZYKLADY niżej). Każde narzędzie ma jedno wejście: Dostep.wejdz("analiza-terenu", () => licz(), { klucz }).
    Dostęp otwiera kod: wpisany ręcznie albo z linku ?kod=… Kod to dane i podpis cyfrowy (ECDSA P-256), więc strona sprawdza go sama, bez serwera:
      PA1.<zakres>.<ważny do RRRRMMDD>.<ile miejsc, 0 = bez limitu>.<numer>.<podpis>   zakres: w = wszystko, a = analizy z raportem, r = raporty
+   Krótki kod to słowo, którym odszyfrowuje się pełny kod zapisany w tym samym pliku co klucz publiczny (pole krotkie: PBKDF2 i AES-GCM).
    Klucz publiczny leży w data/dostep-klucz.json, prywatny nigdy nie trafia do repozytorium. Kod na określoną liczbę miejsc pamięta, które miejsca już otworzył, i wraca do nich bez końca.
    To zamek w przeglądarce: porządkuje sprzedaż, ale nie chroni przed kimś, kto umie zmieniać kod strony. Pełna ochrona wymaga liczenia na serwerze. */
 window.Dostep = (() => {
@@ -26,16 +27,23 @@ window.Dostep = (() => {
   const PRZYKLADY = { gminy: [["3007102", "Szczytniki"], ["2807043", "Kisielice"], ["1205092", "Sękowa"], ["2477011", "Tychy"]], biogaz: [["Krowy na Podlasiu", [22.52, 52.92]], ["Świnie koło Gostynia", [17.01, 51.88]], ["Fermy koło Żuromina", [19.8392, 52.9904]]],
     strefy: { k: "2807043", n: "Kisielice", ramka: [[19.128, 53.519], [19.4, 53.675]] } };
   const KEY = "mp.kody", dzis = () => { const d = new Date(); return d.getFullYear() * 1e4 + (d.getMonth() + 1) * 100 + d.getDate(); };
-  let kody = [], okno = null, klucz = null, gotowe = null; // kody: [{ kod, z, do, ile, nr, uzyte }], tylko ze sprawdzonym podpisem
+  let kody = [], okno = null, klucz = null, pliki = null, gotowe = null; // kody: [{ kod, z, do, ile, nr, uzyte }], tylko ze sprawdzonym podpisem
   const pamiec = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } }, zapisz = () => { try { localStorage.setItem(KEY, JSON.stringify(kody.map(k => ({ kod: k.kod, uzyte: k.uzyte })))); } catch { /* bez pamięci kod działa do zamknięcia strony */ } };
 
   /* ---------- kody ---------- */
   function rozbierz(s) { const m = /^PA1\.([war])\.(\d{8})\.(\d{1,4})\.([A-Z0-9]{4,12})\.([\w-]{80,100})$/.exec(String(s || "").replace(/\s+/g, "")); return m && { kod: m[0], z: m[1], do: +m[2], ile: +m[3], nr: m[4], dane: m[0].slice(0, m[0].lastIndexOf(".")), podpis: m[5] }; }
   const bajty = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+  const plik = () => pliki ||= fetch("data/dostep-klucz.json").then(r => { if (!r.ok) throw 0; return r.json(); });
+  async function zeSlowa(s) {
+    const w = String(s || "").trim().toLowerCase(); if (!/^\S{4,40}$/.test(w)) return null; const S = crypto.subtle, baza = await S.importKey("raw", new TextEncoder().encode(w), "PBKDF2", false, ["deriveKey"]);
+    for (const q of (await plik()).krotkie || []) { const k = await S.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: bajty(q.s), iterations: q.n }, baza, { name: "AES-GCM", length: 256 }, false, ["decrypt"]); try { return rozbierz(new TextDecoder().decode(await S.decrypt({ name: "AES-GCM", iv: bajty(q.iv) }, k, bajty(q.t)))); } catch { /* inne słowo */ } }
+    return null;
+  }
   async function sprawdz(s) {
-    const k = rozbierz(s); if (!k) return { blad: "To nie wygląda na kod dostępu. Wklej go w całości." };
-    klucz ||= fetch("data/dostep-klucz.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => crypto.subtle.importKey("jwk", { kty: "EC", crv: "P-256", x: j.x, y: j.y, ext: true }, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]));
-    let dobry; try { dobry = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, await klucz, bajty(k.podpis), new TextEncoder().encode(k.dane)); } catch { klucz = null; return { blad: "Nie udało się sprawdzić kodu. Spróbuj za chwilę." }; }
+    let k = rozbierz(s); if (!k) { try { k = await zeSlowa(s); } catch { pliki = null; return { blad: "Nie udało się sprawdzić kodu. Spróbuj za chwilę." }; } }
+    if (!k) return { blad: "Ten kod jest nieprawidłowy. Sprawdź, czy jest wklejony w całości." };
+    klucz ||= plik().then(j => crypto.subtle.importKey("jwk", { kty: "EC", crv: "P-256", x: j.x, y: j.y, ext: true }, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]));
+    let dobry; try { dobry = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, await klucz, bajty(k.podpis), new TextEncoder().encode(k.dane)); } catch { klucz = pliki = null; return { blad: "Nie udało się sprawdzić kodu. Spróbuj za chwilę." }; }
     if (!dobry) return { blad: "Ten kod jest nieprawidłowy. Sprawdź, czy jest wklejony w całości." }; if (k.do < dzis()) return { blad: "Ten kod już wygasł.", wygasl: 1 }; return { k };
   }
   async function dodaj(s, uzyte = []) { const { k, blad } = await sprawdz(s); if (!k) return { blad }; if (!kody.some(q => q.nr === k.nr)) kody.push({ ...k, uzyte }); zapisz(); oglos(); return { k }; }
@@ -70,7 +78,7 @@ window.Dostep = (() => {
   function oferta(el, id, { przyklad, po, zamknij, naglowek = "h3", kod } = {}) {
     styl(); const q = NARZEDZIA[id], zam = zamkniete(id); el.classList.add("do");
     el.innerHTML = `<${naglowek} id="doTytul">${q.n}</${naglowek}><p>${q.o}</p><p>${zam ? "Ta część jest na razie zamknięta. Możesz obejrzeć, jak działa, na przykładzie." : "To narzędzie jest płatne. Mapa, opowieści, miarka i profil terenu są bezpłatne."}</p><div class="do-g">${SPRZEDAZ?.url && !zam ? `<a class="do-kup" href="${SPRZEDAZ.url}" target="_blank" rel="noopener">Kup dostęp</a>` : ""}${przyklad ? `<button type="button" class="${SPRZEDAZ?.url && !zam ? "" : "gl"}" data-do="przyklad">Zobacz przykład</button>` : ""}<button type="button" data-do="kod" aria-expanded="false">Mam kod dostępu</button></div>
-      <form hidden><input name="kod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PA1…" aria-label="Kod dostępu"><button type="submit" class="gl">Otwórz</button><p class="do-b" role="status"></p></form>${SPRZEDAZ?.url || zam ? "" : `<p class="do-m">Zakupu przez stronę jeszcze nie ma.</p>`}${zamknij ? `<div class="do-g"><button type="button" data-do="x">Zamknij</button></div>` : ""}`;
+      <form hidden><input name="kod" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Wpisz kod" aria-label="Kod dostępu"><button type="submit" class="gl">Otwórz</button><p class="do-b" role="status"></p></form>${SPRZEDAZ?.url || zam ? "" : `<p class="do-m">Zakupu przez stronę jeszcze nie ma.</p>`}${zamknij ? `<div class="do-g"><button type="button" data-do="x">Zamknij</button></div>` : ""}`;
     if (kod) { const f = el.querySelector("form"); f.hidden = false; el.querySelector("[data-do=kod]")?.setAttribute("aria-expanded", "true"); setTimeout(() => f.elements.kod.focus()); }
     el.onclick = e => { const b = e.target.closest?.("[data-do]"); if (!b) return; e.stopPropagation?.(); const co = b.dataset.do, f = el.querySelector("form"); if (co === "x") zamknij(); else if (co === "przyklad") { zamknij?.(); window.Track?.("narzedzie_przyklad", { id }); przyklad(); } else { f.hidden = !f.hidden; b.setAttribute("aria-expanded", !f.hidden); if (!f.hidden) f.elements.kod.focus(); } };
     el.onsubmit = async e => { e.preventDefault(); e.stopPropagation?.(); const f = e.target, p = f.querySelector(".do-b"); p.textContent = "Sprawdzam…"; const { k, blad } = await dodaj(f.elements.kod.value); if (blad) { p.textContent = blad; return; } if (!pasuje(k, id)) { p.textContent = "Kod działa, ale nie obejmuje tego narzędzia."; return; } zamknij?.(); window.PLOTS?.toast?.(`Kod przyjęty, ważny do ${data(k.do)}`); po?.(); };
