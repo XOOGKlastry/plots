@@ -19,3 +19,21 @@
 3. `/usr/bin/python3 scripts/gunb_tychy.py --rwdz /path/wynik_slaskie.zip /path/wynik_zgloszenia_2016_2021.zip /path/wynik_zgloszenia_2022_up.zip --wfs /path/wfs --expected 34783 --snapshot 2026-12-29 --output /path/output`. Używaj bieżącej rzeczywistej liczby EGiB i daty snapshotu. Zaktualizuj stałą `GUNB_TYCHY_VERSION` w punkt.js i treść legendy, po przejściu testów oraz porównaniu jakości dopasowania.
 
 Audyt pokrycia kafli można powtórzyć bez zapisywania danych: `/usr/bin/python3 scripts/gunb_sprawdz_kafle.py --pmtiles /path/gunb.pmtiles --topology docs/data/municipalities.topojson --teryt 2477011`. W tym samym archiwum z 26.12.2026 audyt TERYT 2469011 (Katowice) także wykazał zero punktów w granicy miasta (2445 otaczających w z12, 1624 w z13). Odrębne pozyskanie i walidacja EGiB Katowic są potrzebne; nie jest to dowód, że uzupełniono zasięg krajowy.
+
+## Katowice (TERC 2469011)
+
+W tej samej wersji krajowej PMTiles (`75c96e80d91867c1a7e706133d79009e`) kontrola `scripts/gunb_sprawdz_kafle.py --pmtiles /tmp/gunb.pmtiles --topology docs/data/municipalities.topojson --teryt 2469011` wykazała 0 punktów w granicach PRG miasta: z12 — 16 kafli, 7 nieobecnych, 2445 punktów w kaflach; z13 — 49 kafli, 29 nieobecnych, 1624 punkty. Brak punktu nie oznacza braku dokumentu w RWDZ.
+
+Oficjalny WFS UM Katowice: `https://emapa.katowice.eu/arcgis/services/wms_egib_gugik/MapServer/WFSServer`. Warstwa `dzialki`, WFS 2.0.0, `SRSNAME=urn:ogc:def:crs:EPSG::2177`. GML: osie N,E,Z, Z pomijane, transformacja geometrii do EPSG:4326; punkt wewnątrz działki wyznaczony przed transformacją (`PointOnSurface` w EPSG:2177). Współrzędne w plikach są zaokrąglone do siedmiu miejsc po przecinku (~1 cm, to nie deklarowana dokładność pomiaru). Wyłącznie aktualna geometria ewidencyjna, nie obrys robót ani działka historyczna.
+
+Odtworzenie (Archiwa RWDZ z 29.12.2026 jak dla Tychów; WFS pobrany 30.12.2026):
+
+```sh
+mkdir -p /tmp/katowice-wfs
+for i in 0 10000 20000 30000 40000 50000 60000 70000 80000; do
+  curl -fSL --max-time 120 'https://emapa.katowice.eu/arcgis/services/wms_egib_gugik/MapServer/WFSServer?SERVICE=WFS&REQUEST=GetFeature&VERSION=2.0.0&TYPENAMES=dzialki&COUNT=10000&STARTINDEX='"$i"'&SRSNAME=urn:ogc:def:crs:EPSG::2177&PROPERTYNAME=ID_DZIALKI,SHAPE' -o /tmp/katowice-wfs/$i.gml || exit 1
+done
+/usr/bin/python3 scripts/gunb_katowice.py --rwdz /tmp/gunb-slaskie.zip /tmp/gunb-wynik_zgloszenia_2016_2021.zip /tmp/gunb-wynik_zgloszenia_2022_up.zip --wfs /tmp/katowice-wfs --output docs/data/gunb --expected 83357 --snapshot 2026-12-29
+```
+
+ArcGIS w `numberReturned` podaje łączną liczbę rekordów (83 357), nie długość pojedynczej strony. Import sprawdza realną liczność dziewięciu stron (osiem po 10 000 i 3357), kompletność i unikatowość pełnych ID. Wszystkie 83 357 parceli mają `246901_1.XXXX.AR_N.numer`, w tym 83 330 poprawnych geometrii (27 pominiętych; nie naprawiamy ich bez autorytatywnego źródła). Dopasowanie tak samo ostrożne jak w Tychach: pełny ID lub pojedyncza zgodność obręb+numer wyłącznie przy brakującym arkuszu. 14 607 wierszy w okresie 2021–29.12.2026 daje 7363 unikatowe powiązania dokument–działka (5301 W/D, 2062 Z), 3147 spraw i 5490 działek. 136 powtórzonych wierszy zwinięto; 7108 nie przypisano wiarygodnie, w tym 5641 wieloznaczności bez arkusza, 1115 braku aktualnej działki, 189 braku pełnego ID, 153 sprzeczności jednostki/TERC, 9 niepoprawnych geometrii i 1 błędnego arkusza. Nie zgadujemy ulicy ani punktu na podstawie opisu lub nazw. Kontrola: Rynek w Katowicach (19.021585, 50.259896) — 42 powiązania w promieniu 500 m od 30.12.2023. Wszystkie 5490 eksportowanych geometrii są poprawne i zawierają punkt. Manifest zawiera sumy SHA-256 źródeł; 14 fragmentów ok. 2,485 MB. Kafle krajowe pozostają niezmienione; przed zmianą krajowego zbioru kontrolować nakładanie się z uzupełnieniami obu miast.

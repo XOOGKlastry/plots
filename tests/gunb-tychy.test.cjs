@@ -66,9 +66,9 @@ test('Tychy: ładowanie leniwe, pamięć jednego żądania, odrzucenie niekomple
 });
 test('Warstwa GUNB: obrys działki i punkt tylko po przybliżeniu; jawne ograniczenia',()=>{
  const terrain=fs.readFileSync('docs/terrain.js','utf8');
- assert.match(terrain,/terr-gunb-tychy-area.*type:"fill".*minzoom:15/);
- assert.match(terrain,/type:"symbol".*source:GUNB_TYCHY_SOURCE.*minzoom:12/);
+ assert.match(terrain,/id:gunbArea\(c\).*type:"fill".*minzoom:15/);
+ assert.match(terrain,/type:"symbol",source,minzoom:12/);
  assert.match(terrain,/Brak symbolu nie oznacza braku dokumentów/);
  assert.match(terrain,/Nie oznacza braku dokumentów w RWDZ/);
- assert.match(terrain,/map\.on\("moveend", refreshGunbTychy\)/);
+ assert.match(terrain,/map\.on\("moveend",refreshGunbLocal\)/);
 });

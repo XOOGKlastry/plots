@@ -115,7 +115,7 @@ def day(s: str) -> str:
     except ValueError:
         return ''
 
-def match_parcel(x: dict[str, str], seen: set[str], aliases: dict[tuple[str,str], list[str]]) -> tuple[str | None,str]:
+def match_parcel(x: dict[str, str], seen: set[str], aliases: dict[tuple[str,str], list[str]], unit: str = UNIT) -> tuple[str | None,str]:
     area = x.get('obreb_numer','').strip()
     number = x.get('numer_dzialki','').strip()
     sheet_raw = x.get('numer_arkusza_dzialki','').strip()
@@ -125,7 +125,7 @@ def match_parcel(x: dict[str, str], seen: set[str], aliases: dict[tuple[str,str]
         sheet = normalize_sheet(sheet_raw)
         if not sheet:
             return None,'nieprawidlowy_arkusz'
-        ident = f'{UNIT}.{area}.{sheet}.{number}'
+        ident = f'{unit}.{area}.{sheet}.{number}'
         # Explicit sheet is authoritative. Never fall back to another sheet if it doesn't match.
         return (ident,'pelny_id') if ident in seen else (None,'brak_pelnego_id')
     a = aliases.get((area,number),[])
@@ -133,7 +133,7 @@ def match_parcel(x: dict[str, str], seen: set[str], aliases: dict[tuple[str,str]
         return a[0], 'jednoznaczny_bez_arkusza'
     return None, 'wieloznaczny_bez_arkusza' if a else 'brak_dzialki'
 
-def records(paths: list[Path], shapes: dict, seen: set[str], snapshot: str):
+def records(paths: list[Path], shapes: dict, seen: set[str], snapshot: str, expected_unit: str = UNIT, expected_terc: str = TERC):
     aliases = defaultdict(list)
     for ident in seen:
         _, area, sheet, number = ident.split('.')
@@ -151,7 +151,7 @@ def records(paths: list[Path], shapes: dict, seen: set[str], snapshot: str):
             for x in r:
                 unit = x.get('jednostki_numer' if notice else 'jednosta_numer_ew','').strip()
                 terc = x.get('terc','').strip()
-                if unit != UNIT and terc != TERC:
+                if unit != expected_unit and terc != expected_terc:
                     continue
                 submitted = day(x.get('data_wplywu_wniosku_do_urzedu' if notice else 'data_wplywu_wniosku',''))
                 decision = '' if notice else day(x.get('data_wydania_decyzji',''))
@@ -160,17 +160,17 @@ def records(paths: list[Path], shapes: dict, seen: set[str], snapshot: str):
                     continue
                 counts['wiersze_okres'] += 1
                 types[kind]['wiersze_okres'] += 1
-                if unit != UNIT:
+                if unit != expected_unit:
                     counts['odrzucone_sprzeczny_brak_jednostki'] += 1
                     continue
-                if terc and terc != TERC:
+                if terc and terc != expected_terc:
                     counts['odrzucone_sprzeczny_terc'] += 1
                     continue
                 case = x.get('numer_ewidencyjny_system' if notice else 'numer_gunb','').strip()
                 if not case:
                     counts['brak_numeru_sprawy'] += 1
                     continue
-                ident, reason = match_parcel(x,seen,aliases)
+                ident, reason = match_parcel(x,seen,aliases,expected_unit)
                 counts[reason] += 1
                 if not ident:
                     continue
