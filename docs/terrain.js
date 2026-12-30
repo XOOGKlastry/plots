@@ -18,23 +18,6 @@
   const GLYPH = {"house": "M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z", "buildings": "M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z", "factory": "M116,176a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h28A8,8,0,0,1,116,176Zm60-8H148a8,8,0,0,0,0,16h28a8,8,0,0,0,0-16Zm64,48a8,8,0,0,1-8,8H24a8,8,0,0,1,0-16h8V88a8,8,0,0,1,12.8-6.4L96,120V88a8,8,0,0,1,12.8-6.4l38.74,29.05L159.1,29.74A16.08,16.08,0,0,1,174.94,16h18.12A16.08,16.08,0,0,1,208.9,29.74l15,105.13s.08.78.08,1.13v72h8A8,8,0,0,1,240,216Zm-77.86-94.4,8.53,6.4h36.11L193.06,32H174.94ZM48,208H208V144H168a8,8,0,0,1-4.8-1.6l-14.4-10.8,0,0L112,104v32a8,8,0,0,1-12.8,6.4L48,104Z", "storefront": "M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z", "crane": "M228.12,17.14a8,8,0,0,0-7.88-.2L102,80H32A16,16,0,0,0,16,96V200a16,16,0,0,0,16,16h88a16,16,0,0,0,16-16V168a7.81,7.81,0,0,0-.34-2.3L113.54,92,216,37.33V160H200v-8a8,8,0,0,0-16,0v8a16,16,0,0,0,16,16h16a16,16,0,0,0,16-16V24A8,8,0,0,0,228.12,17.14ZM98.05,96l19.2,64H64V96ZM48,96v64H32V96ZM32,200h0V176h88v24Z"};
   const GUNB = [["dom", "#2e7d32", "house", "domy"], ["blok", "#1565c0", "buildings", "bloki"], ["prz", "#6d4c41", "factory", "przemysł, magazyny"], ["usl", "#8e24aa", "storefront", "usługi"], ["inne", "#757575", "crane", "inne"]];
   const gunbKey = ["match", ["get", "kat"], "I", "gunb-dom", "XIII", "gunb-blok", ["XVII", "XVIII"], "gunb-prz", ["XVI", "XIV", "XII", "IX", "XI"], "gunb-usl", "gunb-inne"];
-  const gunbColor = ["match", ["get", "kat"], "I", "#2e7d32", "XIII", "#1565c0", ["XVII", "XVIII"], "#6d4c41", ["XVI", "XIV", "XII", "IX", "XI"], "#8e24aa", "#757575"];
-  const gunbIcons = { "icon-image": gunbKey, "icon-size": ["interpolate", ["linear"], ["zoom"], 12, .5, 14, .75, 17, 1], "icon-allow-overlap": ["step", ["zoom"], false, 15, true], "icon-padding": 0 };
-  const GUNB_LOCAL_CITIES=window.Punkt?.gunbLocalCities||[], GUNB_LOCAL_EMPTY={type:"FeatureCollection",features:[]};
-  const gunbSource=c=>"terr-gunb-"+c.key, gunbArea=c=>gunbSource(c)+"-area";
-  const gunbMapData=new Map(), gunbMapPending=new Map();
-  function refreshGunbLocal() {
-    if(!document.getElementById("terr-gunb")?.checked||map.getZoom()<10)return;
-    const b=map.getBounds();
-    for(const c of GUNB_LOCAL_CITIES){
-      const source=gunbSource(c),[w,s,e,n]=c.bbox;
-      if(!map.getSource(source)||b.getEast()<w||b.getWest()>e||b.getNorth()<s||b.getSouth()>n||gunbMapData.has(c.key)||gunbMapPending.has(c.key))continue;
-      gunbMapPending.set(c.key,window.Punkt.gunbLocal(c.key).then(d=>{
-        const data=window.Punkt.gunbLocalFeatures(d);gunbMapData.set(c.key,data);map.getSource(source)?.setData(data);
-      }).catch(()=>app.toast("Uzupełnienie GUNB – "+c.label+" – chwilowo niedostępne.")).finally(()=>gunbMapPending.delete(c.key)));
-    }
-  }
-  map.on("moveend",refreshGunbLocal);
   const SQ = 22, SPR = 2, sqCache = {};
   function sqBadge(col, glyph) {
     const n = SQ * SPR, c = document.createElement("canvas"); c.width = c.height = n; const x = c.getContext("2d");
@@ -66,19 +49,11 @@
           paint: { "text-color": "#3a2a1a", "text-halo-color": "rgba(255,255,255,.9)", "text-halo-width": 1.4 } });
         map.addLayer({ id: "terr-spis-sel", type: "line", source: "terr-spis", "source-layer": "spis", filter: ["==", ["get", "id"], "-"], paint: { "line-color": "#1c1c1e", "line-width": 2.4 } }); },
       ids: ["terr-spis", "terr-spis-lbl", "terr-spis-sel"], legend: spisLegend },
-    { id: "gunb", label: "Dokumenty budowlane GUNB", desc: "Wnioski, decyzje i zgłoszenia RWDZ od 2021 r.", kw: "pozwolenia na budowę inwestycje gunb zgłoszenia budowy deweloper rwdz decyzje działki",
+    { id: "gunb", label: "Nowe inwestycje", desc: "Pozwolenia na budowę i zgłoszenia od 2021 r. (GUNB)", kw: "pozwolenia na budowę inwestycje gunb zgłoszenia budowy deweloper",
       add() { map.addSource("terr-gunb", window.Punkt.zrodlo("gunb", "GUNB, RWDZ"));
         addGunbImages();
-        map.addLayer({ id: "terr-gunb", type: "symbol", source: "terr-gunb", "source-layer": "gunb", minzoom: 12, layout: gunbIcons });
-        for(const c of GUNB_LOCAL_CITIES){
-          const source=gunbSource(c);
-          map.addSource(source,{type:"geojson",data:gunbMapData.get(c.key)||GUNB_LOCAL_EMPTY,attribution:"GUNB RWDZ (29.12.2026) · EGiB "+c.label+" (30.12.2026)"});
-          map.addLayer({id:gunbArea(c),type:"fill",source,minzoom:15,filter:["==",["geometry-type"],"Polygon"],paint:{"fill-color":gunbColor,"fill-opacity":.28,"fill-outline-color":gunbColor}},"terr-gunb");
-          map.addLayer({id:source,type:"symbol",source,minzoom:12,filter:["==",["geometry-type"],"Point"],layout:gunbIcons});
-        }
-        refreshGunbLocal(); },
-      ids:["terr-gunb",...GUNB_LOCAL_CITIES.flatMap(c=>[gunbArea(c),gunbSource(c)])],legend:()=>`<div class="terr-legend">${GUNB.map(([,col,glyph,lab])=>`<span><img class="terr-sq" src="${sqUrl(col,glyph)}" alt="">${esc(lab)}</span>`).join("")}</div>`+
-        `<small class="terr-unit">Widoczne od zbliżenia 12. Punkty wskazują lokalizację dokumentu, nie gotową budowę ani faktyczną decyzję pozytywną. Lokalne uzupełnienia: Tychy (4005) i Katowice (7363) powiązań dokument–działka. Aktualne działki EGiB od zbliżenia 15, kolor i punkt według najnowszego dokumentu (stan RWDZ 29.12.2026). Brak symbolu nie oznacza braku dokumentów. <a href="https://wyszukiwarka.gunb.gov.pl/pobranie.html" target="_blank" rel="noopener noreferrer">Źródło GUNB</a>.</small>` },
+        map.addLayer({ id: "terr-gunb", type: "symbol", source: "terr-gunb", "source-layer": "gunb", layout: { "icon-image": gunbKey, "icon-size": ["interpolate", ["linear"], ["zoom"], 12, .5, 14, .75, 17, 1], "icon-allow-overlap": ["step", ["zoom"], false, 15, true], "icon-padding": 0 } }); },
+      ids: ["terr-gunb"], legend: () => `<div class="terr-legend">${GUNB.map(([, col, glyph, lab]) => `<span><img class="terr-sq" src="${sqUrl(col, glyph)}" alt="">${esc(lab)}</span>`).join("")}</div>` + `<small class="terr-unit">Widoczne po przybliżeniu. Punkt to środek terenu z wniosku.</small>` },
     { id: "egms", label: "Ruchy terenu", desc: "Osiadanie i wypiętrzanie 2016–2020 (Copernicus EGMS)", kw: "osiadanie ruchy terenu szkody górnicze egms satelita",
       add() { map.addSource("terr-egms", window.Punkt.zrodlo("egms", "Copernicus EGMS · PIG-PIB"));
         map.addLayer({ id: "terr-egms", type: "raster", source: "terr-egms", paint: { "raster-opacity": .8 } }, firstSymbol()); },
@@ -205,7 +180,6 @@
     if (on && !added.has(L.id)) { try { L.add(); added.add(L.id); L.ids.forEach(id => app.registerOverlaySource?.(map.getLayer(id)?.source)); } catch (e) { console.warn(e); } }
     for (const id of L.ids) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
     const leg = document.getElementById("terr-leg-" + L.id); leg.hidden = !on; if (on) leg.innerHTML = L.legend();
-    if (on && L.id === "gunb") refreshGunbLocal();
   }
   function init() {
     for (const L of LAYERS) {
@@ -264,13 +238,13 @@
     }
     if (t) {
       if (Array.isArray(t.pozwolenia)) {
-        const list = t.pozwolenia.slice().sort((a,b) => String(b.data||b.rok||"").localeCompare(String(a.data||a.rok||"")) || (+a.m||0)-(+b.m||0));
-        const type = p => { if(p.source&&p.dateKind==="D")return "Wniosek / decyzja"; const t=String(p.typ||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g,"l"); return t.includes("zglosz") ? "Zgłoszenie" : /wniosek|pozwol/.test(t) ? "Wniosek o pozwolenie" : "Dokument RWDZ"; };
-        const by = new Map(), years = new Map(); for (const p of list){const k=type(p);by.set(k,(by.get(k)||0)+1);const y=String(p.data||p.rok||"").slice(0,4);if(/^\d{4}$/.test(y))years.set(y,(years.get(y)||0)+1);}
+        const list = t.pozwolenia.slice().sort((a,b) => String(b.data||"").localeCompare(String(a.data||"")) || (+a.m||0)-(+b.m||0));
+        const type = p => { const t=String(p.typ||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g,"l"); return t.includes("zglosz") ? "Zgłoszenie" : /wniosek|pozwol/.test(t) ? "Wniosek o pozwolenie" : "Dokument RWDZ"; };
+        const by = new Map(), years = new Map(); for (const p of list){const k=type(p);by.set(k,(by.get(k)||0)+1);const y=String(p.data||"").slice(0,4);if(/^\d{4}$/.test(y))years.set(y,(years.get(y)||0)+1);}
         const count=Number.isInteger(t.pozwolenia_ogolem)?t.pozwolenia_ogolem:list.length, limited=count>list.length||(!Number.isInteger(t.pozwolenia_ogolem)&&list.length>=60);
-        const items=rows=>rows.map(p=>`<li>${esc((p.opis||p.zam||katName(p.kat)).replace(/\s+/g," ").slice(0,160))}<small>${esc(p.data||(p.rok?p.rok+" (brak dnia)":"Brak daty"))}${p.dateKind==="D"?" (data decyzji)":p.dateKind==="Z"?" (wpływ zgłoszenia)":p.dateKind==="W"?" (wpływ wniosku)":""} · ${esc(p.m)} m · ${esc(type(p))} · ${esc(katName(p.kat))}${p.pid?` · <a href="https://wyszukiwarka.gunb.gov.pl/wyniki/?document_type=${p.typ==="zgłoszenie"?"rz":"rwd"}&amp;parcel_full=${encodeURIComponent(p.pid)}" target="_blank" rel="noopener noreferrer">działka ${esc(p.pid)}</a>`:""}</small></li>`).join("");
-        const summary=list.length?`<div class="pe-gunb-kpis">${[...by].map(([k,n])=>`<span><b>${n}</b> · ${esc(k)}</span>`).join("")}</div><p class="pe-gunb-year">${[...years].sort((a,b)=>b[0].localeCompare(a[0])).map(([k,n])=>`${k}: <b>${n}</b>`).join(" · ")}${limited?" · zestawienie do 60 pozycji":""}</p><ul class="terr-list">${items(list.slice(0,5))}</ul>${list.length>5?`<details class="pe-gunb-more"><summary>Pokaż kolejne pozycje (${list.length-5})</summary><ul class="terr-list">${items(list.slice(5))}</ul></details>`:""}`:`<p class="muted small">Brak zlokalizowanych pozycji w obecnym zbiorze w tym promieniu. Nie oznacza braku dokumentów w RWDZ.</p>`;
-        out.push(row("crane", `Wnioski i zgłoszenia budowlane · 500 m`, `<p><b>${limited && count===list.length ? "Co najmniej " : ""}${count}</b> · liczba pozycji w zbiorze (ostatnie 3 lata).</p>${summary}${(t.gunb_uzupelnienia||[]).map(c=>c.dostepne?`<p class="muted small">Uzupełnienie – ${esc(c.label)}, stan ${esc(c.snapshot)}: ${fmt(c.rekordy)} powiązań dokument–działka na ${fmt(c.dzialki)} działkach. ${fmt(c.bezLokalizacji)} wiersze z rejestru nie uzyskały wiarygodnego przypisania. Są to liczby dla miasta, nie dla promienia.</p>`:`<p class="muted small">Uzupełnienie – ${esc(c.label)} – chwilowo niedostępne.</p>`).join("")}${t.gunb_kraj_dostepny===false?`<p class="muted small">Kafle krajowe chwilowo niedostępne.</p>`:""}<small class="muted">Źródło: GUNB, Rejestr wniosków, decyzji i zgłoszeń; lokalne uzupełnienia lokalizowane według EGiB (punkt wewnątrz aktualnej działki). Nie jest to liczba unikatowych inwestycji ani potwierdzenie wydania pozwolenia czy rozpoczęcia budowy. <a href="https://wyszukiwarka.gunb.gov.pl/" target="_blank" rel="noopener noreferrer">Sprawdź w RWDZ</a>.</small>`, "gunb"));
+        const items=rows=>rows.map(p=>`<li>${esc((p.opis||p.zam||katName(p.kat)).replace(/\s+/g," ").slice(0,160))}<small>${esc(p.data||"Brak daty")} · ${esc(p.m)} m · ${esc(type(p))} · ${esc(katName(p.kat))}</small></li>`).join("");
+        const summary=list.length?`<div class="pe-gunb-kpis">${[...by].map(([k,n])=>`<span><b>${n}</b> · ${esc(k)}</span>`).join("")}</div><p class="pe-gunb-year">${[...years].sort((a,b)=>b[0].localeCompare(a[0])).map(([k,n])=>`${k}: <b>${n}</b>`).join(" · ")}${limited?" · zestawienie do 60 pozycji":""}</p><ul class="terr-list">${items(list.slice(0,5))}</ul>${list.length>5?`<details class="pe-gunb-more"><summary>Pokaż kolejne pozycje (${list.length-5})</summary><ul class="terr-list">${items(list.slice(5))}</ul></details>`:""}`:`<p class="muted small">Brak pozycji w obecnym zbiorze w tym promieniu.</p>`;
+        out.push(row("crane", `Wnioski i zgłoszenia budowlane · 500 m`, `<p><b>${limited && count===list.length ? "Co najmniej " : ""}${count}</b> · liczba pozycji w zbiorze (ostatnie 3 lata).</p>${summary}<small class="muted">Źródło: GUNB, Rejestr wniosków, decyzji i zgłoszeń. Nie jest to liczba unikatowych inwestycji ani potwierdzenie wydania pozwolenia czy rozpoczęcia budowy. <a href="https://wyszukiwarka.gunb.gov.pl/" target="_blank" rel="noopener noreferrer">Sprawdź w RWDZ</a>.</small>`, "gunb"));
       } else if (t.pozwolenia === null) out.push(row("crane", "Wnioski i zgłoszenia budowlane · 500 m", `<p class="muted small">Dane GUNB chwilowo niedostępne.</p>`, "gunb"));
       if (t.las) tail.push(row("tree", "Las w tym miejscu", `<p>${t.las.gatunek ? `Drzewostan: <b>${esc(gatName(t.las.gatunek))}</b>${t.las.wiek && t.las.wiek !== "0" ? `, ${esc(t.las.wiek)} lat` : ""}` : "Grunt leśny bez drzewostanu"}${t.las.funkcja ? `, las ${esc(FUN[t.las.funkcja] || t.las.funkcja.toLowerCase())}` : ""}.</p><small class="muted">${esc((t.las.nadlesnictwo || "").replace(/^BDL_\d+_\d+_/, "Nadleśnictwo ").replace(/_\d{4}$/, "").replace(/_/g, " ").toLowerCase().replace(/^n/, "N").replace(/ (\p{L})/gu, (m, c) => " " + c.toUpperCase()))}</small>`, "lasy"));
       else if (t.las_najblizszy) tail.push(row("tree", "Najbliższy las", `<p><b>${fmt(t.las_najblizszy.m)} m</b>, ${esc(gatName(t.las_najblizszy.gatunek))}${t.las_najblizszy.wiek ? `, ${t.las_najblizszy.wiek} lat` : ""}</p>`, "lasy", t.las_najblizszy.m));
@@ -373,39 +347,8 @@
     bindAges(el);
     if (spisOn()) showSel(r.obwod.id);
   }
-  // Dokumenty GUNB mają własną kartę, aby punkt/działka wygrywały z kartogramem WPF i obszarem PSI.
-  let gunbCardSeq = 0;
-  const gunbLink = (pid, kind) => "https://wyszukiwarka.gunb.gov.pl/wyniki/?document_type=" + (kind === "Z" ? "rz" : "rwd") + "&parcel_full=" + encodeURIComponent(pid);
-  const gunbDateLabel = k => k === "D" ? "data decyzji" : k === "Z" ? "wpływ zgłoszenia" : k === "W" ? "wpływ wniosku" : "data w rejestrze";
-  function gunbParcelHTML(parcel, snapshot, city) {
-    const [pid,,, records] = parcel, list = records.map(([,kind,kat,date,dateKind]) =>
-      `<li><b>${esc(kind === "Z" ? "Zgłoszenie" : "Wniosek / decyzja")}</b> · ${esc(katName(kat))}<small>${esc(date)} · ${gunbDateLabel(dateKind)} · <a href="${esc(gunbLink(pid,kind))}" target="_blank" rel="noopener noreferrer">Sprawdź na stronie GUNB</a></small></li>`).join("");
-    return `<p><b>${esc(pid)}</b></p><p><b>${fmt(records.length)}</b> powiązań dokument–działka od 2021 r. · stan ${esc(snapshot)}</p><ul class="terr-list">${list}</ul><p class="muted small">Geometria z obecnej EGiB – ${esc(city)}, nie granica robót. Wpis nie oznacza wydania pozytywnej decyzji ani rozpoczęcia budowy. Źródło: GUNB RWDZ, EGiB ${esc(city)}.</p>`;
-  }
-  function gunbClick(e) {
-    if (!document.getElementById("terr-gunb")?.checked || map.getZoom() < 12) return false;
-    const visible = id => !!map.getLayer(id) && map.getLayoutProperty(id,"visibility") !== "none";
-    const r = window.matchMedia("(max-width:760px)").matches ? 13 : 8, p = e.point, box = [[p.x-r,p.y-r],[p.x+r,p.y+r]];
-    const layers=[...GUNB_LOCAL_CITIES.map(gunbSource),"terr-gunb"].filter(visible), areas=GUNB_LOCAL_CITIES.map(gunbArea).filter(visible);
-    let fs = [];
-    try { if(layers.length)fs=map.queryRenderedFeatures(box,{layers}); if(!fs.length&&map.getZoom()>=15&&areas.length)fs=map.queryRenderedFeatures(p,{layers:areas}); } catch { return false; }
-    if(!fs.length)return false;
-    const dist = f => { if(f.geometry?.type !== "Point")return 0; const q=map.project(f.geometry.coordinates); return Math.hypot(q.x-p.x,q.y-p.y); };
-    const f=fs.slice().sort((a,b)=>dist(a)-dist(b))[0], data=f.properties||{}, seq=++gunbCardSeq;
-    const city=GUNB_LOCAL_CITIES.find(c=>[gunbSource(c),gunbArea(c)].includes(f.layer?.id));
-    if(city && data.pid && /^\d{6}_[1-9]\.[0-9A-Z_.\/]+$/.test(String(data.pid))){
-      app.showInfo(`<div class="phead"><h2>Dokumenty budowlane na działce</h2></div><div class="en-card" id="gunbParcelCard"><p role="status">Wczytuję dokumenty GUNB…</p></div>`);
-      const el=document.getElementById("gunbParcelCard");
-      window.Punkt.gunbLocal(city.key).then(({meta,parcels})=>{if(seq!==gunbCardSeq||!el?.isConnected)return;const parcel=parcels.find(q=>q[0]===data.pid);el.innerHTML=parcel?gunbParcelHTML(parcel,meta.snapshot,city.label):'<p>Nie znaleziono dokumentów tej działki w aktualnym uzupełnieniu.</p>';}).catch(()=>{if(seq===gunbCardSeq&&el?.isConnected)el.textContent="Dane działki chwilowo niedostępne.";});
-    } else {
-      const dt=String(data.data||"").match(/^\d{4}-\d{2}-\d{2}(?=$|T| )/)?.[0] || (Number.isInteger(+data.rok)&&+data.rok>2000?String(data.rok)+" (brak dnia)":"Brak daty");
-      app.showInfo(`<div class="phead"><h2>Dokument budowlany GUNB</h2></div><div class="en-card"><p><b>${esc(katName(data.kat))}</b></p><p>${esc(dt)}</p><p class="muted small">Położenie z krajowych danych RWDZ. To nie granica działki ani potwierdzenie realizacji. <a href="https://wyszukiwarka.gunb.gov.pl/" target="_blank" rel="noopener noreferrer">Sprawdź w RWDZ</a>.</p></div>`);
-    }
-    return true;
-  }
   // Below the parcel zoom a tap on the census layer opens the district card.
   function handleClick(e) {
-    if (gunbClick(e)) return true;
     if (!spisOn() || map.getZoom() >= (window.PLOTS_CFG_MINZ || 13)) return false;
     if (!map.queryRenderedFeatures(e.point, { layers: ["terr-spis"] }).length) return false;
     const place = { lon: e.lngLat.lng, lat: e.lngLat.lat };

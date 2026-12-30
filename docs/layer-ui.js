@@ -6,7 +6,7 @@
   details.innerHTML=`<summary>${icon(name)}<span>${label}</span><small class="group-count"></small>${icon('caret-down','section-chevron')}</summary><div class="layer-section-body"></div>`;
   element.before(details);details.lastElementChild.append(element);details.addEventListener('toggle',()=>{if(details.open&&!document.getElementById('layerFilter').value.trim())panel.querySelectorAll('.layer-section').forEach(d=>{if(d!==details)d.open=false;});});return details;
  }
- const LOOK={lyrDz:['squares-four','#30b0c7'],lyrParcelColors:['palette','#ff9f0a'],lyrAdr:['map-pin','#ff3b30'],lyrOrthoLabels:['list-bullets','#64748b'],'plan-mpzp':['map-trifold','#0a84ff'],'plan-pog':['file-text','#5e5ce6'],'plan-pog-draft':['file-text','#bf5af2'],'plan-granice':['squares-four','#306078'],surPrices:['coins','#30d158'],poiAll:['storefront','#d6336c'],lyrAnim:['play','#8e8e93']};
+ const LOOK={lyrDz:['squares-four','#30b0c7'],lyrParcelColors:['palette','#ff9f0a'],lyrAdr:['map-pin','#ff3b30'],lyrOrthoLabels:['list-bullets','#64748b'],'plan-mpzp':['map-trifold','#0a84ff'],'plan-pog':['file-text','#5e5ce6'],'plan-pog-draft':['file-text','#bf5af2'],surPrices:['coins','#30d158'],poiAll:['storefront','#d6336c'],lyrAnim:['play','#8e8e93']};
  // Istniejące, rzeczywiste kadry warstw z Atlasu; bez sztucznych miniatur i bez pobierania nowych serwisów na starcie.
  const PREVIEWS={lyrDz:"img/widok/t-adres.webp",lyrAdr:"img/widok/t-adres.webp","plan-mpzp":"img/widok/t-plan.webp",surPrices:"img/widok/t-ceny.webp","terr-powodz":"img/widok/t-powodz.webp","terr-osuwiska":"img/widok/t-osuwiska.webp","x-stare-mapy":"img/widok/t-stare.webp","x-herby":"img/widok/t-herby.webp","x-urbex":"img/widok/t-urbex.webp","en-moce":"img/widok/t-moce.webp","en-miejsca":"img/widok/t-miejsca.webp","en-pog":"img/widok/t-pog.webp","x-cieniowanie":"img/podklady/m/nmt-00dffad.webp"};
  function decorate(){panel.querySelectorAll('.layer-entry label.sw').forEach(l=>{
@@ -23,7 +23,6 @@
   panel.dataset.grouped='true';
 
   group(document.getElementById('planningLayers'),'Planowanie przestrzenne','map-trifold');
-  if(document.getElementById('investmentLayers'))group(document.getElementById('investmentLayers'),'Planowanie inwestycji','crane');
   if(document.getElementById('terrainLayers'))group(document.getElementById('terrainLayers'),'Dane o terenie','mountains');
   if(document.getElementById('energyLayers'))group(document.getElementById('energyLayers'),'Energetyka','lightning');
   if(document.getElementById('resourceLayers'))group(document.getElementById('resourceLayers'),'Wiatr i słońce','wind');

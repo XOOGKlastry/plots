@@ -18,26 +18,13 @@
   const arkusz = k => () => { const f = "oze.html" + (k ? "?k=" + k : ""), idz = () => { location.href = f; }; window.Dostep ? window.Dostep.wejdz("ranking-oze", idz, { wolno: !k || k === window.Dostep.PRZYKLADY.strefy.k, przyklad: () => { location.href = "oze.html"; } }) : idz(); };
   /* Strefy OZE bez kodu mają tylko przykład: warstwa sama do niego leci (energy.js). */
   const strefa = (i, ...cel) => () => window.Dostep && !window.Dostep.moze("strefy-oze") ? wlacz([i]) : zBliska(i, ...cel)();
-  const krajowa = i => () => { wlacz([i]); if (app.map.getZoom() > 12) app.map.easeTo({ zoom: 10, duration:html.classList.contains("bez-ruchu")?0:900 }); };
   const DZ = window.WYDANIE === "dzialki"; // wydanie z działkami (wydanie.js)
   const N = { planer: ["solar-panel", "Planer energii gminy", "czy starczy jej własnego prądu", planer, "planer", "planer-energii"], biogaz: ["pitchfork", "Planer biogazowni", "obornik, zakłady i dobre pola", biogaz, "biogaz", "planer-biogazu"], an: ["ruler", "Pomiary i analizy", "teren, energia, cienie, odległości", analiza, "analiza", "pomiary"],
     ranking: ["chart-bar", "Ranking gmin pod OZE", "arkusz z ocenami i miejscami", arkusz(), "ranking", "ranking-oze"], raport: ["file-text", "Raport PDF gminy", "dane, wykresy i źródła do druku", raport, "raport", "raport-gminy"],
     prez: ["play", "Prezentacja gminy", "na spotkanie albo sesję rady", prezentacja, "prezentacja", "prezentacja"], dz: ["file-text", `Raport PDF ${DZ ? "działki" : "miejsca"}`, "adres, plan i zagrożenia do druku", () => { szukajAdresu(); app.toast("Wybierz adres albo punkt na mapie. Raport PDF jest na jego karcie."); }, "raport", "raport-dzialki"] };
   const WIDOKI = {
     caly: { n: "Cały serwis", i: "stack", o: "Wszystkie mapy, dane i opowieści" },
-    inwestycje: { n: "Planowanie inwestycji", i: "crane", o: "Działki, plany, pozwolenia i tereny inwestycyjne",
-      tabs: ["mapa", "profil", "statystyki", "dashboard"], dzialy: ["Planowanie", "Infrastruktura", "Finanse i firmy", "Środowisko", "Transport"],
-      grupy: ["Planowanie inwestycji", "Planowanie przestrzenne", "Grunty i sieci", "Zagrożenia", "Ceny nieruchomości", "Energetyka", "Woda", "Powietrze", "Drogi i kolej"],
-      start: async () => { await idz("mapa"); wlacz([DZ ? "lyrDz" : "plan-granice"]); if (app.isMobile()) pokazSkroty(); },
-      skroty: [["map-pin", DZ ? "Znajdź adres albo działkę" : "Wyszukaj miejsce", "zacznij od lokalizacji", szukajAdresu, "adres"], ["squares-four", "Granice i numery działek", "ewidencja gruntów GUGiK; od dużego zbliżenia", zBliska(DZ ? "lyrDz" : "plan-granice", 16, 18.9969, 50.1145, "Tychy"), "adres"],
-        ["crane", "Pozwolenia i zgłoszenia budowlane", "GUNB · rejestr RWDZ, nie gotowe budowy", zBliska("terr-gunb", 14.2, 18.99, 50.10, "Tychy")],
-        ["coins", "WPF · nakłady inwestycyjne", "prognoza finansowa gmin, nie granice działek", krajowa("x-inv-wpf")],
-        ["factory", "Polska Strefa Inwestycji", "obszary obsługi inwestora, nie oferty sprzedaży", krajowa("x-inv-psi")],
-        ["map-trifold", "Plany miejscowe", "przeznaczenie terenu według MPZP", zBliska("plan-mpzp", 15.2, 18.9969, 50.1145, "Tychy"), "plan"],
-        ["waves", "Zagrożenie powodzią", "obszary z map urzędowych", zBliska("terr-powodz", 14.3, 17.09, 51.1, "Odra we Wrocławiu"), "powodz"],
-        ["warning", "Osuwiska", "obszary zagrożone", zBliska("terr-osuwiska", 12.6, 20.65, 49.69, "Beskid Wyspowy"), "osuwiska"], ["money", "Ceny nieruchomości", "transakcje, nie ceny ofertowe", warstwa("surPrices"), "ceny"]],
-      gmina: [["map-trifold", "Planowanie w gminie", "plany w tej gminie", dzial("Planowanie")], ["map-trifold", "Plan miejscowy na mapie", "włącz warstwę", zBliska("plan-mpzp", 15.2)], ["crane", "Pozwolenia i zgłoszenia", "włącz GUNB", zBliska("terr-gunb", 14.2)], ["coins", "Nakłady WPF gmin", "pokaż prognozę", krajowa("x-inv-wpf")]],
-      narzedzia: [N.an, N.dz], narzGminy: [N.an, N.dz] },
+    inwestycje: { n: "Planowanie inwestycji", i: "crane", o: "Osobny moduł • dostęp na kod" },
     energia: { n: "Energia", narzNajpierw: true, i: "lightning", o: "Sieci, wolne moce, wiatr, słońce i biogaz",
       tabs: ["mapa", "statystyki", "dashboard", "profil"], dzialy: ["Energia i ciepło", "Infrastruktura", "Planowanie", "Środowisko"], wsk: "turbiny_100km2",
       grupy: ["Energetyka", "Planowanie OZE", "OZE i klimat", "Planowanie przestrzenne", "Powietrze"],
@@ -57,18 +44,16 @@
   const czytaj = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const params = new URLSearchParams(location.search), zLinku = ktory(params.get("widok")), poprzedni = ktory(czytaj());
   if (params.get("widok") === "gra") { location.href = GRA.href; return; }
-  let id = zLinku || poprzedni || "caly";
+  // Zapis starego widoku nie jest biletem. Tylko energia i całość działają tutaj.
+  const prywatnyLink = zLinku === "inwestycje";
+  let id = (prywatnyLink ? null : zLinku) || (poprzedni === "inwestycje" ? null : poprzedni) || "caly";
+  if (poprzedni === "inwestycje") { try { localStorage.setItem(KEY, id); } catch { /* prywatny widok nadal zamknięty */ } }
+  const otworzPrywatny = () => window.AtlasInwestycje?.() || app.toast?.("Prywatny moduł inwestycji wymaga kodu i dostępnego serwera.");
   /* Warstwy włączone przez widok. Pamięta je przeglądarka, żeby po powrocie z linku do innego widoku nie zostały na mapie. */
   let moje = (() => { try { return JSON.parse(localStorage.getItem("mp.widok.w") || "[]"); } catch { return []; } })();
   const zapiszMoje = () => { try { localStorage.setItem("mp.widok.w", JSON.stringify([...new Set(moje)])); } catch { /* bez pamięci sprząta tylko w tej wizycie */ } };
   const posprzataj = () => { for (const i of moje) przelacz(document.getElementById(i), false); moje = []; zapiszMoje(); };
   const W = () => WIDOKI[id];
-  // Warstwy o rzeczywistej lokalizacji są osobne od krajowych danych dla całej gminy.
-  const dodatki = () => [
-    ["x-inv-wpf-projekty", ["map-pin", "WPF · lokalizacja przedsięwzięcia", "pilotaż: Tychy, Kryta Pływalnia", () => { wlacz(["x-inv-wpf-projekty"]); app.map.flyTo({center:[18.992814813491,50.12163014661],zoom:16,duration:html.classList.contains("bez-ruchu")?0:1400}); }]],
-    ["x-inv-tereny", ["factory", "Tereny inwestycyjne", "SSE · 7 działek w 3 wybranych ogłoszeniach", () => { wlacz(["x-inv-tereny"]); if(app.map.getZoom()>12)app.map.easeTo({zoom:8,duration:html.classList.contains("bez-ruchu")?0:900}); }]]
-  ].filter(([key]) => document.getElementById(key)).map(([, row]) => row);
-
   /* --- działania skrótów --- */
   const idz = async t => { const d = $("#gminaDialog"); if (d?.open) { d.close(); await window.UIHistory?.settled?.(); } return window.Dashboard?.go(t); };
   async function polska(k) { P()?.set({ wskaznik: k, rok: null }, "widok"); if (window.StatsMap?.isOpen()) return window.StatsMap.open(k, { year: null }); return idz("statystyki"); }
@@ -126,7 +111,7 @@
   let akcje = [];
   function start() {
     const card = $("#gminaCard"); if (!card) return;
-    const k = G()?.current?.() || null, w = W(), L = id === "inwestycje" ? [...(k ? w.gmina : w.skroty), ...dodatki()] : k ? w.gmina : w.skroty, T = (k ? w.narzGminy : w.narzedzia) || []; akcje = [];
+    const k = G()?.current?.() || null, w = W(), L = k ? w.gmina : w.skroty, T = (k ? w.narzGminy : w.narzedzia) || []; akcje = [];
     // W widoku nastawionym na zadania skróty stoją przed wyszukiwarką gminy; w „Mojej gminie” i całym serwisie po niej.
     const przed = !k && L, wiecej = k && card.querySelector(".gmina-more");
     if (wiecej) { if (blok.previousElementSibling !== wiecej) wiecej.after(blok); } else if (przed) { if (blok.nextElementSibling !== card) card.before(blok); } else if (blok.previousElementSibling !== card) card.after(blok);
@@ -134,7 +119,7 @@
     const rz = (i, n, o, a, mini, narz) => { if (typeof a === "function" && a.length && k) a = a(k); const tresc = `${mini ? `<img src="img/widok/t-${mini}.webp?v=1" alt="" width="60" height="45" loading="lazy" decoding="async">` : `<i>${ic(i)}</i>`}<span><b>${n}</b><small>${o}</small></span>${narz ? window.Dostep?.znak(narz) || "" : ""}${ic("caret-right")}`;
       return a.href ? `<a href="${esc(a.href)}">${tresc}</a>` : a.op ? `<button type="button" data-open-opowiesci="${a.op}">${tresc}</button>` : `<button type="button" data-wi="${akcje.push(a) - 1}">${tresc}</button>`; };
     const zad = (L || []).map(q => rz(...q)).join(""), narz = T.length ? `<h4>Narzędzia</h4>${T.map(q => rz(...q)).join("")}` : "";
-    blok.innerHTML = L ? `${k ? `<h3 class="wi-kto">${kulka(id)}${w.n}</h3>` : `<div class="wi-baner"><img src="${obraz(id)}" alt="" width="320" height="180" decoding="async">${kulka(id)}<div><b>${w.n}</b><button type="button" data-wi="${akcje.push(() => otworz()) - 1}">Zmień moduł</button></div></div>`}${w.narzNajpierw ? narz + `<h4>${k ? "Dane i mapa" : "Na mapie"}</h4>` + zad : zad + narz}${id === "inwestycje" ? (window.KRZInvestmentSource?.cardHtml() || "") + (window.SyndykInvestmentSource?.cardHtml() || "") : ""}`
+    blok.innerHTML = L ? `${k ? `<h3 class="wi-kto">${kulka(id)}${w.n}</h3>` : `<div class="wi-baner"><img src="${obraz(id)}" alt="" width="320" height="180" decoding="async">${kulka(id)}<div><b>${w.n}</b><button type="button" data-wi="${akcje.push(() => otworz()) - 1}">Zmień moduł</button></div></div>`}${w.narzNajpierw ? narz + `<h4>${k ? "Dane i mapa" : "Na mapie"}</h4>` + zad : zad + narz}`
       : `<h3>Wybierz moduł</h3><div class="wi-siatka">${KAFLE.map(q => kafel(q, `data-wi="${akcje.push(() => ustaw(q)) - 1}"`)).join("")}</div>`;
   }
   document.addEventListener("plots:dostep", () => start());
@@ -156,7 +141,9 @@
   function zastosuj() { html.dataset.widok = id; zakladki(); warstwy(); start(); document.dispatchEvent(new CustomEvent("plots:widok", { detail: { id } })); }
   async function ustaw(nowy, cicho) {
     if (nowy === "gra") { location.href = GRA.href; return; }
-    nowy = ktory(nowy); if (!nowy) return; const zmiana = nowy !== id; id = nowy; try { localStorage.setItem(KEY, id); } catch { /* bez pamięci widok obowiązuje do odświeżenia */ }
+    nowy = ktory(nowy); if (!nowy) return;
+    if (nowy === "inwestycje") return otworzPrywatny(); // w publicznym Atlasie brak prywatnych danych
+    const zmiana = nowy !== id; id = nowy; try { localStorage.setItem(KEY, id); } catch { /* bez pamięci widok obowiązuje do odświeżenia */ }
     if (zmiana) posprzataj(); czeka = null;
     if (W().wsk && zmiana) P()?.set({ wskaznik: W().wsk, rok: null }, "widok");
     zastosuj(); window.Track?.("widok", { widok: id });
@@ -164,9 +151,11 @@
     app.closeLayers?.(); await W().start?.();
   }
   zastosuj();
+  if (poprzedni === "inwestycje" || prywatnyLink) posprzataj();
   if (zLinku) { try { localStorage.setItem(KEY, id); } catch { /* jak wyżej */ }
     const u = new URL(location.href); u.searchParams.delete("widok"); history.replaceState(history.state, "", u);
     if (![...u.searchParams.keys()].some(k => /^(opowiesc|tryb|gmina|stat|dzialka|id|q|warstwy|view)$/.test(k))) { const s = () => { if (poprzedni !== id) posprzataj(); return W().start?.(); }; app.map?._loaded ? s() : app.map?.once("load", s); } }
   window.Widok = { get: () => id, ustaw, otworz, dzialy: () => W().dzialy || [], WIDOKI };
   document.dispatchEvent(new CustomEvent("plots:widok", { detail: { id } }));
+  if (prywatnyLink) otworzPrywatny();
 })();

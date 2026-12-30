@@ -7,7 +7,7 @@
   let on = true; try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
   if (params.get("uklad") === "stary") on = false; if (params.get("uklad") === "nowy") on = true;
   const GROUPS = [
-    ["Ludzie i okolica", "users-three", "", ["terr-spis", "terr-internet", "x-noc", "x-szkoly", "x-apteki", "x-porodowki", "x-imiona", "x-osiedla", "x-wiezienia", "surPrices", "poiAll"], "gestosc_ludnosci"],
+    ["Ludzie i okolica", "users-three", "", ["terr-spis", "terr-gunb", "terr-internet", "x-noc", "x-szkoly", "x-apteki", "x-porodowki", "x-imiona", "x-osiedla", "x-wiezienia", "surPrices", "poiAll"], "gestosc_ludnosci"],
     ["Zagrożenia", "warning", "", ["terr-powodz", "x-susza", "x-podtopienia", "terr-osuwiska", "terr-egms", "terr-gornicze", "x-wstrzasy", "x-ostrzezenia", "x-straze", "x-aed", "x-ratownicy"], "powodz_1_proc"],
     ["Woda", "drop", "", ["x-rzeki-teraz", "x-gzwp", "x-studnie", "x-wp-zlewnie", "x-wp-rzeki", "x-zbiorniki", "x-stawy", "x-rowy", "x-waly", "x-kanaly", "x-starorzecza", "x-zrodla", "x-wodospady", "x-jeziora", "x-wp-podziemne", "x-wp-nadzory", "x-wp-chronione"], "wodociag_proc"],
     ["Przyroda i grunt", "tree", "", ["x-ochrona", "terr-lasy", "x-nadlesnictwa", "x-zielen", "x-geologia", "x-geostanowiska", "x-gleby", "x-cieniowanie", "x-wysokosci", "x-widoki", "x-wieze-widokowe", "x-jaskinie", "x-mosty-zwierzat", "x-meteoryty", "x-parki", "x-puszcze", "x-ladolod", "x-gatunki"], "lesistosc_proc"],
@@ -27,7 +27,7 @@
     ["Przygoda", "warning", "adv-section", ["x-urbex", "x-bunkry", "x-zanikle", "x-odludzia"]]
   ];
   /* Warstwy, które można łączyć z innymi. Pozostałe włączają się pojedynczo: nowa wyłącza poprzednią. */
-  const COMBINE = new Set(["plan-mpzp", "plan-pog", "plan-pog-draft", "plan-granice", "lyrDz", "lyrParcelColors", "lyrAdr", "lyrOrthoLabels", "lyrAnim", "en-wn", "en-sn", "en-moce", "x-przesyl", "poiAll", "x-numery", "x-linie", "terr-gunb", "x-inv-tereny", "x-inv-wpf-projekty"]);
+  const COMBINE = new Set(["plan-mpzp", "plan-pog", "plan-pog-draft", "plan-granice", "lyrDz", "lyrParcelColors", "lyrAdr", "lyrOrthoLabels", "lyrAnim", "en-wn", "en-sn", "en-moce", "x-przesyl", "poiAll", "x-numery", "x-linie"]);
   const solo = i => i && i.type === "checkbox" && i.id && !COMBINE.has(i.id) && i.closest("#layerPanel .layer-entry") && !i.closest("#poiCats");
   function exclusive() {
     const panel = document.getElementById("layerPanel"); if (!panel || panel.dataset.solo) return; panel.dataset.solo = "1";

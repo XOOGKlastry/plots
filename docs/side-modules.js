@@ -130,8 +130,12 @@
   if(q.has("biogaz")){const v=q.get("biogaz").split(",").map(Number),start=()=>biogaz({pt:v.length>1&&v.every(Number.isFinite)?v.slice(0,2):null,r:v[2]});
     if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Działki: wejście na kod ważny jeden dzień (dzialki-kod.js) i działki gminne w planerach (gminne.js). Bez adresu serwera ich nie ma.
-  window.AtlasGminne=()=>load("dzialki-kod.js?v=1","DzialkiKod").then(k=>k.dostepne()?load("gminne.js?v=1","Gminne"):null).catch(()=>null);
-  if(window.WYDANIE==="dzialki"||q.has("dzien"))load("dzialki-kod.js?v=1","DzialkiKod").then(k=>k.start()).catch(()=>app.toast("Nie udało się wczytać wejścia do działek. Odśwież stronę."));
+  const wejscieDzialki=()=>load("dzialki-kod.js?v=2","DzialkiKod");
+  let gotoweDzialki=null;
+  window.AtlasGminne=()=>wejscieDzialki().then(k=>k.dostepne()?load("gminne.js?v=1","Gminne"):null).catch(()=>null);
+  if(window.WYDANIE==="dzialki"||q.has("dzien"))gotoweDzialki=wejscieDzialki().then(k=>k.start()).catch(()=>app.toast("Nie udało się wczytać wejścia do działek. Odśwież stronę."));
+  // Prywatnym modułem nie jest widok publicznego atlasu. Otwarcie uzgadnia serwer, nigdy sam localStorage.
+  window.AtlasInwestycje=async()=>{try{const k=await wejscieDzialki();if(gotoweDzialki)await gotoweDzialki;await k.inwestycje();}catch(e){app.toast("Nie można otworzyć prywatnego modułu inwestycji.");}};
   // Planer energii gminy: przycisk [data-energia-plan="kod gminy"] albo adres ?energia=kod.kod,zużycie,słońce,wiatraki,biogaz,magazyn.
   const energia=o=>przez("planer-energii",()=>load("energia-plan.js?v=10","EnergiaPlan").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie.")),{wolno:przykladG(o?.adres),przyklad:()=>energia({adres:PR().strefy.k})});
   window.AtlasEnergia=energia;

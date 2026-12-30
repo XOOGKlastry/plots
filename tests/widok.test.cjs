@@ -6,7 +6,7 @@ test('moduły są te same w pickerze i wprowadzeniu; dawne adresy prowadzą do d
  for(const id of ID){assert.match(js,new RegExp('\\n    '+id+': \\{ n: "'));assert.ok(w.includes('["'+id+'",'),id);}
  assert.match(js,/const KAFLE = \["energia", "inwestycje", "gra", "caly"\]/);
  assert.match(w,/const WIDOKI = \[\["energia","Energia"\],\["inwestycje","Planowanie inwestycji"\],\["gra","Polski Atlas: The Game"\],\["caly","Cały serwis"\]\]/);
- assert.match(html,/caly\|energia\|inwestycje/);assert.match(html,/\["dom","dzialka"\]\.includes\(v\)\?"inwestycje"/);
+ assert.match(html,/caly\|energia/);assert.doesNotMatch(html,/caly\|energia\|inwestycje/);assert.match(html,/\["dom","dzialka"\]\.includes\(v\)\?"inwestycje"/);
  assert.match(js,/DAWNE = \{ wskazniki: "caly", samorzad: "caly", odkrywca: "caly", gmina: "caly", dzialka: "inwestycje", dom: "inwestycje" \}/);
  assert.match(html,/wi\.test\(wb\)\?wb:"caly"/);assert.match(js,/caly: \{ n: "Cały serwis"/);
  assert.match(js,/if \(nowy === "gra"\) \{ location.href = GRA.href/);
@@ -33,16 +33,17 @@ test('każdy moduł korzysta z istniejącego lekkiego obrazu, w tym rzeczywisteg
  assert.match(js,/k === "gra" \? GRA/);
  assert.match(read('mapapolski/wstep.css'),/w-widoki-grid\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
 });
-test('moduł inwestycji pokazuje istniejące oficjalne granice działek oraz warstwy inwestycji, bez obchodzenia wydania z działkami',()=>{
- assert.match(js,/wlacz\(\[DZ \? "lyrDz" : "plan-granice"\]\)/);
- assert.match(js,/zBliska\("terr-gunb", 14\.2/);
- assert.match(js,/krajowa\("x-inv-wpf"\)/);
- assert.match(js,/krajowa\("x-inv-psi"\)/);
- assert.match(read('planning.js'),/layers: "dzialki,numery_dzialek"/);
- assert.match(html,/id="investmentLayers"/);
- assert.match(read('layer-ui.js'),/group\(document.getElementById\('investmentLayers'\),'Planowanie inwestycji'/);
- assert.match(read('layer-regroup.js'),/COMBINE = new Set\(\[[^\]]+"terr-gunb"/);
- assert.match(read('extra-layers.js'),/target.prepend\(e\)/);
+test('publiczny Atlas ma tylko kafel prywatnego modułu, bez danych lub rejestracji warstw',()=>{
+ assert.match(js,/Osobny moduł • dostęp na kod/);
+ assert.match(js,/if \(nowy === "inwestycje"\) return otworzPrywatny\(\)/);
+ assert.doesNotMatch(html,/id="investmentLayers"|warstwy-wpf\.js|warstwy-inwest-psi\.js|syndyk-investment-source\.js|krz-investment-source\.js/);
+ assert.doesNotMatch(sw,/warstwy-wpf\.js|warstwy-inwest-psi\.js|syndyk-investment-source\.js|krz-investment-source\.js/);
+ assert.ok(!fs.existsSync('docs/data/gunb')&&!fs.existsSync('docs/data/wpf')&&!fs.existsSync('docs/data/inwestycje'));
+ assert.doesNotMatch(read('extra-layers.js'),/KRZInvestmentSource|WARSTWY_WPF|WARSTWY_INWEST_PSI|investmentLayers/);
+ assert.doesNotMatch(read('punkt.js')+read('terrain.js'),/data\/gunb\/|gunbLocalCities|terr-gunb-katowice|terr-gunb-tychy/);
+ assert.match(sw,/mapa-shell-20261230-inwestycje-private/);assert.match(sw,/caches\.delete\(key\)/);
+ // Atlas zachowuje wcześniejszy GUNB i publiczną warstwę MPZP/KIEG; nie zastępuje dostępu do działek.
+ assert.match(read('terrain.js'),/terr-gunb/);assert.match(read('planning.js'),/layers: "dzialki,numery_dzialek"/);
 });
 test('warstwy włączone przez widok są pamiętane i znikają przy zmianie widoku, także z linku',()=>{
  assert.match(js,/mp\.widok\.w/);assert.match(js,/if \(zmiana\) posprzataj\(\)/);assert.match(js,/if \(poprzedni !== id\) posprzataj\(\)/);
@@ -94,35 +95,26 @@ test('każde narzędzie ma jedno wejście przez rejestr, a opowieści i mapa go 
  for(const f of ['opowiesci.js','app.js','gminy.js','extra-layers.js','opowiesci-kadr.js'])assert.doesNotMatch(read(f),/Dostep/,f);
  const v=html.match(/dostep\.js\?v=\d+/)[0];assert.ok(sw.includes('"'+v+'"'));assert.ok(html.indexOf('src="dostep.js')<html.indexOf('src="widok.js'));
 });
-test('rzeczywisty handler modułów: dom przechodzi do inwestycji, włącza granice, powrót wyłącza tylko własną warstwę',async()=>{
- const vm=require('node:vm'),mapCalls=[],flyCalls=[],layerCalls=[],storage={},elements=[];
+function widokiPubliczne({adres='https://test.local/',storage={}}={}){
+ const vm=require('node:vm'),mapCalls=[],layerCalls=[],elements=[],wejscia=[];
  const el=()=>{const e={attrs:{},dataset:{},hidden:false,checked:false,listeners:{},classList:{toggle(){},add(){},remove(){},contains(){return false;}},style:{},
   setAttribute(k,v){this.attrs[k]=String(v);},addEventListener(k,f){this.listeners[k]=f;},querySelector(){return null;},querySelectorAll(){return [];},insertBefore(){},after(){},before(){},dispatchEvent(){layerCalls.push(this.checked);}};elements.push(e);return e;};
  const nav=el(),panel=el(),card=el(),parcels=el(),gunb=el(),htmlEl=el();
- // Nie uruchamiamy ponownie pętli czekającej na prawdziwe grupowanie warstw.
  const doc={documentElement:htmlEl,getElementById(id){return {atlasNav:nav,layerPanel:panel,'plan-granice':parcels,'terr-gunb':gunb}[id]||null;},querySelector(s){return s==='#gminaCard'?card:null;},createElement:el,addEventListener(){},dispatchEvent(){}};
- const w={PLOTS:{esc:s=>s,closeLayers(){},isMobile:()=>false,toast(){},map:{getZoom:()=>9,flyTo:q=>flyCalls.push(q)}},Dashboard:{go:async t=>mapCalls.push(t)},PLOTS_GMINY:{current:()=>null},WYDANIE:'atlas'};
- const ctx={window:w,document:doc,location:{href:'https://test.local/',search:''},history:{replaceState(){}},localStorage:{getItem:k=>storage[k]||null,setItem:(k,v)=>storage[k]=v},URL,URLSearchParams,Set,CustomEvent:class{},Event:class{},MutationObserver:class{observe(){}},setTimeout(){}};
- vm.runInNewContext(js,ctx);
- assert.equal(w.Widok.get(),'caly');
- const start=elements.find(e=>e.className==='wi-start');
- assert.match(start.innerHTML,/data-wi=.*Planowanie inwestycji/);
- assert.equal((start.innerHTML.match(/class="wi-kafel"/g)||[]).length,4);
- assert.match(start.innerHTML,/href="https:\/\/xoogklastry.github.io\/Miasta-pl\//);
- await w.Widok.ustaw('dom');
- assert.equal(w.Widok.get(),'inwestycje');assert.equal(htmlEl.dataset.widok,'inwestycje');assert.equal(storage['mp.widok'],'inwestycje');assert.deepEqual(mapCalls,['mapa']);assert.equal(parcels.checked,true);
- const i=start.innerHTML.match(/data-wi="(\d+)"[^>]*>[^<]*<i>[^<]*<\/i><span><b>Pozwolenia i zgłoszenia budowlane/);
- assert.ok(i,'skrót GUNB istnieje');start.listeners.click({target:{closest:()=>({dataset:{wi:i[1]}})}});
- assert.equal(gunb.checked,true);assert.equal(flyCalls[0].zoom,14.2);assert.equal(flyCalls[0].center[0],18.99);
- await w.Widok.ustaw('caly');assert.equal(parcels.checked,false);assert.equal(gunb.checked,false);assert.deepEqual(layerCalls,[true,true,false,false]);assert.equal(storage['mp.widok'],'caly');
+ const w={PLOTS:{esc:s=>s,closeLayers(){},isMobile:()=>false,toast(){},map:{getZoom:()=>9,_loaded:true}},Dashboard:{go:async t=>mapCalls.push(t)},PLOTS_GMINY:{current:()=>null},WYDANIE:'atlas',AtlasInwestycje:async()=>wejscia.push('serwer')};
+ const ctx={window:w,document:doc,location:{href:adres,search:new URL(adres).search},history:{replaceState(){}},localStorage:{getItem:k=>storage[k]||null,setItem:(k,v)=>storage[k]=v},URL,URLSearchParams,Set,CustomEvent:class{},Event:class{},MutationObserver:class{observe(){}},setTimeout(){}};
+ vm.runInNewContext(js,ctx);return {w,mapCalls,layerCalls,wejscia,storage,elements,htmlEl,parcels,gunb};
+}
+test('klik w kafel inwestycji otwiera bramkę, a nie publiczny widok lub warstwę',async()=>{
+ const p=widokiPubliczne();assert.equal(p.w.Widok.get(),'caly');const start=p.elements.find(e=>e.className==='wi-start');
+ assert.match(start.innerHTML,/data-wi=.*Planowanie inwestycji/);assert.equal((start.innerHTML.match(/class="wi-kafel"/g)||[]).length,4);
+ const inv=[...start.innerHTML.matchAll(/<button[^>]*data-wi="(\d+)"[^>]*>(.*?)<\/button>/g)].find(m=>m[2].includes('<b>Planowanie inwestycji</b>'));
+ assert.ok(inv);start.listeners.click({target:{closest:()=>({dataset:{wi:inv[1]}})}});await Promise.resolve();assert.deepEqual(p.wejscia,['serwer']);
+ await p.w.Widok.ustaw('dom');assert.deepEqual(p.wejscia,['serwer','serwer']);assert.equal(p.w.Widok.get(),'caly');assert.equal(p.parcels.checked,false);assert.equal(p.gunb.checked,false);assert.equal(p.storage['mp.widok'],undefined);
+ await p.w.Widok.ustaw('energia');assert.equal(p.w.Widok.get(),'energia');assert.equal(p.storage['mp.widok'],'energia');
 });
-
-test('warstwy inwestycji: oferty i dokładne obiekty przed obszarami przeglądowymi, status KRZ bez fałszywego przełącznika',()=>{
- const x=read('extra-layers.js'),i=x.indexOf('LAYERS.push(...wpf.filter(l => l.id === "inv-wpf-projekty")'),j=x.indexOf('...wpf.filter(l => l.id !== "inv-wpf-projekty")',i);
- assert.ok(i>=0&&j>i);
- assert.ok(x.indexOf('...psi.filter(l => l.id === "inv-tereny")',i)<j);
- assert.match(x,/KRZInvestmentSource.cardHtml/);assert.match(x,/data-keywords="krz upadłość/);
- for(const script of ["warstwy-wpf.js?v=1","warstwy-inwest-psi.js?v=1","krz-investment-source.js?v=1","syndyk-investment-source.js?v=1"]){
-  assert.ok(html.indexOf(script)>=0&&html.indexOf(script)<html.indexOf('src="extra-layers.js?v=2"'));assert.ok(sw.includes('"'+script+'"'));
- }
+test('bezpośredni stary adres/wymuszenie parametru otwiera tylko bramkę, a stara pamięć modułu nie autoryzuje',()=>{
+ for(const val of ['inwestycje','dom','dzialka']){const p=widokiPubliczne({adres:'https://test.local/?widok='+val,storage:{'mp.widok':'inwestycje','mp.widok.w':'["plan-granice","terr-gunb"]'}});
+  assert.deepEqual(p.wejscia,['serwer']);assert.equal(p.w.Widok.get(),'caly');assert.equal(p.htmlEl.dataset.widok,'caly');assert.equal(p.storage['mp.widok'],'caly');assert.equal(p.storage['mp.widok.w'],'[]');assert.equal(p.parcels.checked,false);}
+ const p=widokiPubliczne({storage:{'mp.widok':'inwestycje'}});assert.deepEqual(p.wejscia,[]);assert.equal(p.w.Widok.get(),'caly');assert.equal(p.storage['mp.widok'],'caly');
 });
