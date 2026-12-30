@@ -6,7 +6,7 @@ test("domy towarowe, dziwne domy, budynki PRL i organy: każdy punkt ma dokładn
   const ui = J("data/en/ui.json");
   for (const [f, n] of [["handel", 56], ["dziwne", 28], ["ikony", 44], ["organy", 25]]) {
     const F = J(`data/miejsca/${f}.geojson`).features; assert.equal(F.length, n, f); assert.equal(new Set(F.map(q => q.geometry.coordinates.join())).size, n, f);
-    for (const { properties: p, geometry: g } of F) { assert.ok(g.coordinates[0] > 14 && g.coordinates[0] < 24.2 && g.coordinates[1] > 49 && g.coordinates[1] < 54.9, p.n); assert.ok((p.it && p.ia && p.il) || p.i || p.img || /webp/.test(JSON.stringify(p)), "zdjęcie: " + p.n); assert.ok(p.z, "źródło: " + p.n); assert.doesNotMatch(p.ia || "", /@| at gmail/); assert.ok(ui[p.n] && ui[p.t], "angielski: " + p.n); }
+    for (const { properties: p, geometry: g } of F) { assert.ok(g.coordinates[0] > 14 && g.coordinates[0] < 24.2 && g.coordinates[1] > 49 && g.coordinates[1] < 54.9, p.n); assert.ok((p.it && p.ia && p.il) || (p.io && fs.existsSync(path.join(D, `img/miejsca/${p.io}.webp`))), "zdjęcie: " + p.n); assert.ok(p.z, "źródło: " + p.n); assert.doesNotMatch(p.ia || "", /@| at gmail/); assert.ok(ui[p.n] && ui[p.t], "angielski: " + p.n); }
   }
 });
 test("pięć opowieści serii ma wersję angielską każdego kroku", () => {

@@ -77,7 +77,7 @@
     ["lista-obiektow.js?v=6", "ListaObiektow"],
     ["opowiesci-punkty.js?v=18", "OPOWIESCI_PUNKTY"],
     ["opowiesci-podklady.js?v=4", "OPOWIESCI_PODKLADY"],
-    ["opowiesci-daty.js?v=60", "OPOWIESCI_DATY"],
+    ["opowiesci-daty.js?v=61", "OPOWIESCI_DATY"],
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
     ["opowiesci-kadr.js?v=3", "OPOWIESCI_KADR"],
     ["opinie.js?v=4", "Opinie"],
@@ -88,7 +88,7 @@
   function loadStories(){
     if(window.Opowiesci)return Promise.resolve(window.Opowiesci);
     if(!storiesPending)storiesPending=Promise.all(stories.map(([src,name])=>load(src,name)))
-      .then(()=>load("opowiesci.js?v=131","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
+      .then(()=>load("opowiesci.js?v=132","Opowiesci")).catch(e=>{storiesPending=null;throw e;});
     return storiesPending;
   }
   window.AtlasLoadStories=loadStories;
