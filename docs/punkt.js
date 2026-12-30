@@ -97,19 +97,65 @@ window.Punkt = (function () {
     for (const f of G.features) for (const L of f.geometry.type === "LineString" ? [f.geometry.coordinates] : f.geometry.coordinates) for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i]; if (Math.min(a[1], b[1]) > m.lat + .02 || Math.max(a[1], b[1]) < m.lat - .02) continue; const q = c => [(c[0] - m.lon) * k, (c[1] - m.lat) * 111200], d = naOdc(q(a), q(b)); if (d <= 1500 && (!o || d < o.m)) o = { m: d, p: f.properties }; }
     return o && { droga: o.p.d, odcinek: o.p.n, sdrr: o.p.s, m: Math.round(o.m), rok: 2025 };
   }
-  async function teren(m) {
-    const cicho = p => p.catch(() => null), [las, gunb, en, ro, midas, osu, geo, ruchTerenu] = await Promise.all([cicho(okolica("lasy", 13, m, 3000)), cicho(okolica("gunb", 13, m, 500)), cicho(energia(m)), cicho(ruch(m)), pig("midas", m, "0,2"), pig("geozagrozenia/sopo_obszary", m, "14,12", 2), pig("geotermia/mpgn", m, "7"), egms(m)]), t = { egms: ruchTerenu };
-    const L = najbl(las?.lasy, 3000); if (L) { const p = L.f.p; if (!L.d) t.las = { gatunek: p.gat, wiek: p.wiek == null ? null : String(p.wiek), funkcja: p.fun, nadlesnictwo: p.nadl }; t.las_najblizszy = { gatunek: p.gat, wiek: p.wiek, m: Math.round(L.d) }; }
-    const od = new Date(); od.setFullYear(od.getFullYear() - 3); const prog = od.toISOString().slice(0, 10), byl = new Set();
-    // Nie utożsamiaj różnych wniosków o podobnym opisie z jedną inwestycją. Usuwamy tylko
-    // identyczne zapisy punktowe (kafle zawierają bufor); brak identyfikatora sprawy uniemożliwia liczenie inwestycji.
-    const docs = (gunb?.gunb || []).map(f => ({ typ: f.p.typ, kat: f.p.kat, zam: f.p.zam, opis: f.p.opis, data: String(f.p.data || "").match(/^\d{4}-\d{2}-\d{2}(?=$|T| )/)?.[0] || null, d: odl(f), xy: f.g?.[0]?.[0] })).filter(p => {
-      if (!Number.isFinite(p.d) || p.d > 500 || !p.data || p.data < prog) return false;
+  /* Uzupełnienie Tychów: oficjalny RWDZ + EGiB, osobno od niepełnych kafli krajowych.
+     Pobranie tylko po wejściu w okolice miasta; wszystkie osiem fragmentów jest wersjonowanych jednym snapshotem. */
+  const GUNB_TYCHY_BBOX = [18.9, 50.06, 19.12, 50.19], GUNB_TYCHY_VERSION = "20261229";
+  let gunbTychyPending = null;
+  const gunbTychyNear = (lon, lat, margin = .015) => Number.isFinite(lon) && Number.isFinite(lat) &&
+    lon >= GUNB_TYCHY_BBOX[0] - margin && lon <= GUNB_TYCHY_BBOX[2] + margin &&
+    lat >= GUNB_TYCHY_BBOX[1] - margin && lat <= GUNB_TYCHY_BBOX[3] + margin;
+  function gunbTychy() {
+    if (!gunbTychyPending) gunbTychyPending = js("data/gunb/tychy.json?v=" + GUNB_TYCHY_VERSION).then(async meta => {
+      if (meta.teryt !== "2477011" || meta.version !== 1 || !Array.isArray(meta.files) || !meta.files.length ||
+          !meta.files.every(n => /^tychy-\d{2}\.json$/.test(n))) throw Error("Nieprawidłowy indeks GUNB Tychy");
+      const parcels = (await Promise.all(meta.files.map(n => js("data/gunb/" + n + "?v=" + GUNB_TYCHY_VERSION)))).flat();
+      if (parcels.length !== meta.counts.zlokalizowane_dzialki) throw Error("Niepełne uzupełnienie GUNB Tychy");
+      return { meta, parcels };
+    }).catch(e => { gunbTychyPending = null; throw e; });
+    return gunbTychyPending;
+  }
+  function gunbTychyFeatures(dataset) {
+    return { type: "FeatureCollection", features: dataset.parcels.flatMap(([pid, xy, geometry, records]) => {
+      const latest = records[0], properties = { pid, kat: latest[2], typ: latest[1] === "Z" ? "zgłoszenie" : "wniosek / decyzja", data: latest[3], n: records.length };
+      return [{ type: "Feature", geometry, properties }, { type: "Feature", geometry: { type: "Point", coordinates: xy }, properties }];
+    }) };
+  }
+  function gunbDokumenty(national, local, m, prog) {
+    const byl = new Set(), R = +prog.slice(0,4);
+    // Stare kafle mogą mieć tylko rok. Przy granicznym roku bez dnia nie zaliczamy
+    // wpisu do rolling 3-letniego okna; nie udajemy daty dziennej.
+    const raw = (national?.gunb || []).map(f => ({ typ: f.p.typ, kat: f.p.kat, zam: f.p.zam, opis: f.p.opis,
+      data: String(f.p.data || "").match(/^\d{4}-\d{2}-\d{2}(?=$|T| )/)?.[0] || null,
+      rok: Number(f.p.rok) || null, d: odl(f), xy: f.g?.[0]?.[0] }));
+    if (local) {
+      const kx = Math.cos(m.lat * Math.PI / 180) * 111320;
+      for (const [pid,[x,y],, records] of local.parcels) {
+        const d = Math.hypot((x-m.lon)*kx,(y-m.lat)*111200);
+        if (d > 500) continue;
+        for (const [id,kind,kat,data,dateKind] of records) raw.push({ id, pid, typ: kind === "Z" ? "zgłoszenie" : "wniosek / decyzja", kat,
+          data, rok: +data.slice(0,4), dateKind, source: "tychy", d });
+      }
+    }
+    return raw.filter(p => {
+      if (!Number.isFinite(p.d) || p.d > 500 || (p.data ? p.data < prog : !(p.rok > R && p.rok <= new Date().getFullYear()))) return false;
+      if (p.source === "tychy") { const k = [p.id,p.pid].join("|"); return !byl.has(k) && byl.add(k); }
       if (!p.xy || p.xy.length !== 2) return true;
-      const k = JSON.stringify([p.typ,p.kat,p.zam,p.opis,p.data,...p.xy.map(Math.round)]); return !byl.has(k) && byl.add(k);
-    }).sort((a,b) => b.data.localeCompare(a.data) || a.d-b.d);
+      const k = JSON.stringify([p.typ,p.kat,p.zam,p.opis,p.data,p.rok,...p.xy.map(Math.round)]); return !byl.has(k) && byl.add(k);
+    }).sort((a,b) => (b.data || String(b.rok)).localeCompare(a.data || String(a.rok)) || a.d-b.d);
+  }
+  async function teren(m) {
+    const cicho = p => p.catch(() => null), [las, gunbNational, gunbLocal, en, ro, midas, osu, geo, ruchTerenu] = await Promise.all([cicho(okolica("lasy", 13, m, 3000)), cicho(okolica("gunb", 13, m, 500)), gunbTychyNear(m.lon,m.lat) ? cicho(gunbTychy()) : null, cicho(energia(m)), cicho(ruch(m)), pig("midas", m, "0,2"), pig("geozagrozenia/sopo_obszary", m, "14,12", 2), pig("geotermia/mpgn", m, "7"), egms(m)]), t = { egms: ruchTerenu };
+    const L = najbl(las?.lasy, 3000); if (L) { const p = L.f.p; if (!L.d) t.las = { gatunek: p.gat, wiek: p.wiek == null ? null : String(p.wiek), funkcja: p.fun, nadlesnictwo: p.nadl }; t.las_najblizszy = { gatunek: p.gat, wiek: p.wiek, m: Math.round(L.d) }; }
+    const od = new Date(); od.setFullYear(od.getFullYear() - 3); const prog = od.toISOString().slice(0, 10);
+    const gunb = gunbNational != null || gunbLocal != null ? {} : null;
+    const docs = gunbDokumenty(gunbNational, gunbLocal, m, prog);
     t.pozwolenia = gunb == null ? null : docs.slice(0,60).map(({xy,d,...p}) => ({...p,m:Math.round(d)}));
     t.pozwolenia_ogolem = gunb == null ? null : docs.length;
+    t.gunb_kraj_dostepny = gunbNational != null;
+    if (gunbTychyNear(m.lon,m.lat)) {
+      t.gunb_tychy = gunbLocal ? { snapshot:gunbLocal.meta.snapshot, dzialki:gunbLocal.meta.counts.zlokalizowane_dzialki,
+        rekordy:gunbLocal.meta.counts.zlokalizowane_sprawa_dzialka, bezLokalizacji:gunbLocal.meta.counts.wiersze_okres-gunbLocal.meta.counts.zlokalizowane_sprawa_dzialka } : null;
+    }
     const A = r => r.attributes || {}, z = (o, re) => { const k = Object.keys(o).find(q => re.test(q)); return k && o[k] !== "Null" ? o[k] : ""; };
     t.zloza = midas.filter(r => r.layerId === 0).slice(0, 3).map(r => ({ nazwa: z(A(r), /^Nazwa złoża/i), kopalina: z(A(r), /^Kopalina/i) }));
     t.tereny_gornicze = midas.filter(r => r.layerId === 2).slice(0, 3).map(r => ({ nazwa: z(A(r), /^Nazwa.*(teren|TG)/i) || z(A(r), /^Nazwa/i), kopalina: z(A(r), /kopalin/i) }));
@@ -164,5 +210,5 @@ window.Punkt = (function () {
     if (k === "adres") return adres(q.get("q") || ""); if (k === "adres-punkt") return adresPunkt(m); if (k === "miejsce") return miejsce(q.getAll("q")); if (k === "gmina-granice") return granice(q.get("id"));
     return Promise.reject(Error("Tych danych nie ma w tym wydaniu atlasu."));
   }
-  return { api, granice, zrodlo, struktura, okolica, ludnosc, energia, egms, ruch, adres, adresPunkt, dzialki: DZ, test: { mvt, warianty, przytnij, pole, odl } };
+  return { api, granice, zrodlo, struktura, okolica, ludnosc, energia, egms, ruch, adres, adresPunkt, gunbTychy, gunbTychyNear, gunbTychyFeatures, dzialki: DZ, test: { mvt, warianty, przytnij, pole, odl, gunbDokumenty } };
 })();
