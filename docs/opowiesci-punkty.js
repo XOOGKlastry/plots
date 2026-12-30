@@ -85,13 +85,14 @@ body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@ke
   /* Karta: przyciski z nazwami miejsc i przejście do mapy. */
   let cel = null, lista = [], krok = [], dane = null, licz = null;
   /* Warstwa mapy, która należy do tego kroku (opowiesci-warstwy.js), i jej nazwa z panelu warstw. */
+  const polska = () => { const { story, idx } = stan(), q = story && window.OPOWIESCI_WARSTWY?.dla(story.id, story.steps[idx]?.title); return q?.stat ? q : null; };
   function warstwaKroku() {
-    const { story, idx } = stan(), q = story && window.OPOWIESCI_WARSTWY?.dla(story.id, story.steps[idx]?.title); if (!q || !document.getElementById(q.id)) return null;
+    const { story, idx } = stan(), q = story && window.OPOWIESCI_WARSTWY?.dla(story.id, story.steps[idx]?.title); if (!q?.id || !document.getElementById(q.id)) return null;
     const L = q.id.startsWith("x-") ? window.ExtraLayers?.LAYERS.find(x => "x-" + x.id === q.id) : null; if (q.id.startsWith("x-") && !L) return null;
     const napis = L?.tematy?.find(t => t[0] === q.w)?.[1] || L?.label || document.getElementById(q.id).closest(".layer-entry")?.querySelector(".sw div")?.firstChild?.textContent.trim() || "";
     const ma = !!L && !!window.ExtraLayers.maListe?.(L.id); return { ...q, L, napis, lista: ma, kafle: ma && !!(L.tiles || L.vtiles) }; // lista z kafli bierze to, co widać, więc otwiera się na mapie z włączoną warstwą
   }
-  const klucz = () => { const { story, idx } = stan(), s = story?.steps[idx]; return (story?.kind === "top" || story?.kind === "groups") && s?.key || null; };
+  const klucz = () => { const { story, idx } = stan(), s = story?.steps[idx]; return (story?.kind === "top" || story?.kind === "groups") && s?.key || polska()?.stat || null; };
   function akcje(feats, d) {
     const m = []; krok = feats || []; dane = d || { feats: krok }; const LO = window.ListaObiektow, warstwa = d ? warstwaKroku() : null, rek = stan().story?.kind === "rec"; licz = LO && d && !rek ? LO.policz(dane) : { razem: 0, klasy: [] };
     const named = (feats || []).filter(f => f.geometry?.type === "Point" && !f.properties?.bp && (f.properties?.l || f.properties?._l));
@@ -107,7 +108,7 @@ body:not(.no-anim) .op-powrot{animation:op-pw .35s cubic-bezier(.2,1.1,.4,1)}@ke
       let c = feats?.[0]?.geometry?.coordinates; while (Array.isArray(c?.[0])) c = c[Array.isArray(c[0][0]) ? 0 : c.length >> 1];
       if (valid(c)) cel = { c: c.slice(0, 2), l: feats[0].properties?._l || "" };
     }
-    const direct = `<button type="button" class="op-namape" data-op-mapa aria-label="Zobacz na mapie${m.length < 2 && cel ? ": " + esc(nazwa(cel)) : ""}">${ic("map-trifold")}<span>Zobacz na mapie${warstwa?.napis ? `<small>${esc(warstwa.napis)}</small>` : ""}</span></button>`;
+    const direct = `<button type="button" class="op-namape" data-op-mapa aria-label="Zobacz na mapie${m.length < 2 && cel ? ": " + esc(nazwa(cel)) : ""}">${ic("map-trifold")}<span>Zobacz na mapie${warstwa?.napis || polska() ? `<small>${esc(warstwa?.napis || polska().napis)}</small>` : ""}</span></button>`;
     const guziki = lista.map((x, i) => `<button type="button" data-op-m="${i}" aria-label="Miejsce: ${esc(x.l)}">${ic("map-pin")}${esc(x.l)}${ic("caret-right")}</button>`).join("");
     return `<div class="op-mj" aria-label="Miejsca z tego kroku">${direct}${lista.length > 2 ? "" : guziki}${guzikListy(warstwa)}</div>`;
   }

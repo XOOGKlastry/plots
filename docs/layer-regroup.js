@@ -7,10 +7,10 @@
   let on = true; try { on = localStorage.getItem(KEY) !== "0"; } catch (e) {}
   if (params.get("uklad") === "stary") on = false; if (params.get("uklad") === "nowy") on = true;
   const GROUPS = [
-    ["Ludzie i okolica", "users-three", "", ["terr-spis", "terr-gunb", "terr-internet", "x-noc", "x-szkoly", "x-apteki", "x-porodowki", "x-imiona", "x-lazienki", "x-osiedla", "x-wiezienia", "surPrices", "poiAll"], "gestosc_ludnosci"],
+    ["Ludzie i okolica", "users-three", "", ["terr-spis", "terr-gunb", "terr-internet", "x-noc", "x-szkoly", "x-apteki", "x-porodowki", "x-imiona", "x-osiedla", "x-wiezienia", "surPrices", "poiAll"], "gestosc_ludnosci"],
     ["Zagrożenia", "warning", "", ["terr-powodz", "x-susza", "x-podtopienia", "terr-osuwiska", "terr-egms", "terr-gornicze", "x-wstrzasy", "x-ostrzezenia", "x-straze", "x-aed", "x-ratownicy"], "powodz_1_proc"],
     ["Woda", "drop", "", ["x-rzeki-teraz", "x-gzwp", "x-studnie", "x-wp-zlewnie", "x-wp-rzeki", "x-zbiorniki", "x-stawy", "x-rowy", "x-waly", "x-kanaly", "x-starorzecza", "x-zrodla", "x-wodospady", "x-jeziora", "x-wp-podziemne", "x-wp-nadzory", "x-wp-chronione"], "wodociag_proc"],
-    ["Przyroda i grunt", "tree", "", ["x-ochrona", "terr-lasy", "x-nadlesnictwa", "x-zielen", "x-geologia", "x-geostanowiska", "x-gleby", "x-cieniowanie", "x-wysokosci", "x-widoki", "x-wieze-widokowe", "x-jaskinie", "x-drzewa-drogi", "x-mosty-zwierzat", "x-meteoryty", "x-parki", "x-puszcze", "x-ladolod", "x-gatunki"], "lesistosc_proc"],
+    ["Przyroda i grunt", "tree", "", ["x-ochrona", "terr-lasy", "x-nadlesnictwa", "x-zielen", "x-geologia", "x-geostanowiska", "x-gleby", "x-cieniowanie", "x-wysokosci", "x-widoki", "x-wieze-widokowe", "x-jaskinie", "x-mosty-zwierzat", "x-meteoryty", "x-parki", "x-puszcze", "x-ladolod", "x-gatunki"], "lesistosc_proc"],
     ["Grunty i sieci", "ruler", "", ["x-uzbrojenie", "x-uzytki", "x-kowr", "x-osnowa"]],
     ["Energetyka", "lightning", "", ["en-wn", "x-przesyl", "en-moce", "en-sn", "en-wiatr", "x-wiatr-domy", "en-pv", "en-inne", "en-magazyny", "en-ladowanie", "en-odb"], "turbiny_100km2"],
     ["OZE i klimat", "wind", "", ["x-pogoda-teraz", "x-biogazownie", "zas-wind", "zas-power", "zas-pvout", "zas-ghi", "zas-temp", "x-klimat-st", "x-pory-roku", "x-swieta", "x-slonce", "terr-geotermia", "x-cieplo"], "wiatr_dost2_proc"],
