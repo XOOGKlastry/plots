@@ -5,7 +5,7 @@ window.DzialkiKod = (() => {
   "use strict";
   const KEY = "mp.dzialki", DZ = window.WYDANIE === "dzialki", moje = u => /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(u);
   let adr = (() => { const p = (new URLSearchParams(location.search).get("tiles") || "").replace(/\/$/, ""); return moje(p) ? p : String(window.PLOTS_CONFIG?.TILES_URL || "").replace(/\/$/, ""); })(); // własny adres serwera tylko z tego komputera, żeby cudzy link nie przejął kodu
-  let okno = null, zegar = 0, trwa = 0;
+  let okno = null, zegar = 0, trwa = 0, wToku = null;
   const bilet = () => { try { const b = JSON.parse(localStorage.getItem(KEY)); return b && b.do * 1000 > Date.now() ? b : null; } catch { return null; } }, zapisz = b => { try { b ? localStorage.setItem(KEY, JSON.stringify(b)) : localStorage.removeItem(KEY); } catch { /* bez pamięci dostęp zniknie po odświeżeniu */ } };
   const kiedy = s => new Date(s * 1000).toLocaleString("pl-PL", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   /* adres serwera zmienia się po jego ponownym uruchomieniu; gdy stary milczy, czytamy konfigurację jeszcze raz */
@@ -13,7 +13,7 @@ window.DzialkiKod = (() => {
     const raz = () => fetch(adr + sciezka, { signal: AbortSignal.timeout(15000), ...o });
     try { return await raz(); } catch (e) { const t = await fetch("config.js?x=" + Date.now(), { cache: "no-store" }).then(r => r.text()).catch(() => ""), n = (t.match(/TILES_URL:\s*"([^"]+)"/) || [])[1]?.replace(/\/$/, ""); if (!n || n === adr || moje(adr)) throw e; adr = n; return raz(); }
   }
-  async function wejdz(kod) { trwa++; try { return await sprawdz(kod); } finally { trwa--; } }
+  async function wejdz(kod) { trwa++; try { return await (wToku = sprawdz(kod)); } finally { trwa--; } }
   async function sprawdz(kod) {
     let r, j; try { r = await serwer("/api/wejscie", { method: "POST", headers: { "Content-Type": "text/plain" }, body: String(kod).trim() }); j = await r.json(); } catch { return { blad: "Serwer teraz nie odpowiada. Spróbuj później." }; }
     if (!r.ok) return { blad: j.error || "Nie udało się sprawdzić kodu." }; zapisz({ t: j.t, do: j.do }); pilnuj(); if (okno?.open) okno.close(); document.dispatchEvent(new CustomEvent("plots:dzialki", { detail: { jest: true } })); return { do: j.do };
@@ -41,5 +41,5 @@ window.DzialkiKod = (() => {
     let k = null; try { const u = new URL(location.href); k = u.searchParams.get("dzien"); if (k) { u.searchParams.delete("dzien"); history.replaceState(history.state, "", u); } } catch { /* bez adresu */ }
     if (k) { const w = await wejdz(k); window.PLOTS?.toast?.(w.blad || `Kod przyjęty, ważny do ${kiedy(w.do)}`); } pilnuj(); if (DZ && !bilet()) pytaj();
   }
-  return { start, pytaj, wejdz, wygasl, api, jest: () => !!bilet(), dostepne: () => !!adr };
+  return { start, pytaj, wejdz, wygasl, api, czekaj: () => wToku, jest: () => !!bilet(), dostepne: () => !!adr };
 })();

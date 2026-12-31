@@ -130,11 +130,11 @@
   if(q.has("biogaz")){const v=q.get("biogaz").split(",").map(Number),start=()=>biogaz({pt:v.length>1&&v.every(Number.isFinite)?v.slice(0,2):null,r:v[2]});
     if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Działki: wejście na kod ważny jeden dzień (dzialki-kod.js) i działki gminne w planerach (gminne.js). Bez adresu serwera ich nie ma.
-  const wejscieDzialki=()=>load("dzialki-kod.js?v=4","DzialkiKod");
+  const wejscieDzialki=()=>load("dzialki-kod.js?v=5","DzialkiKod");
   window.AtlasGminne=()=>wejscieDzialki().then(k=>k.dostepne()?load("gminne.js?v=1","Gminne"):null).catch(()=>null);
   if(window.WYDANIE==="dzialki"||q.has("dzien"))wejscieDzialki().then(k=>k.start()).catch(()=>app.toast("Nie udało się wczytać wejścia do działek. Odśwież stronę."));
   // Planer inwestycji: moduł w menu, przycisk [data-inwestycje="kod gminy"] albo adres ?inwestycje=kod gminy lub nazwa listy. Dane wydaje serwer po kodzie dziennym, tak jak działki.
-  const inwest=o=>wejscieDzialki().then(k=>k.jest()?load("inwestycje.js?v=1","Inwestycje").then(b=>b.open(o)):k.pytaj({inwest:true,potem:()=>inwest(o)})).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie."));
+  const inwest=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?load("inwestycje.js?v=1","Inwestycje").then(b=>b.open(o)):k.pytaj({inwest:true,potem:()=>inwest(o)})).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie."));
   window.AtlasInwestycje=inwest;
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-inwestycje]");if(!b)return;const d=b.closest("dialog"),adres=b.dataset.inwestycje;if(d?.open)d.close();setTimeout(()=>inwest({adres}),d?250:0);});
   if(q.has("inwestycje")){const start=()=>inwest({adres:/^(1|)$/.test(q.get("inwestycje"))?"":q.get("inwestycje")});if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
