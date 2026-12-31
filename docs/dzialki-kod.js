@@ -23,6 +23,8 @@ window.DzialkiKod = (() => {
     const b = bilet(); if (!b) throw Object.assign(Error("Potrzebny kod do działek"), { status: 403 }); const r = await serwer(`${sciezka}${sciezka.includes("?") ? "&" : "?"}t=${encodeURIComponent(b.t)}`);
     if (r.status === 403) wygasl(b.t); if (!r.ok) throw Object.assign(Error("Błąd serwera działek"), { status: r.status }); return r.json();
   }
+  /* adres kafli z granicami i własnością, z biletem */
+  const kafle = () => `${adr}/tiles/{z}/{x}/{y}.pbf?t=${encodeURIComponent(bilet()?.t || "")}`;
   /* skad: adres albo bilet, któremu serwer odmówił. Spóźniona odmowa dla zapytania sprzed wpisania kodu nie może skasować nowego biletu. */
   function wygasl(skad) {
     const b = bilet(); if (b && skad != null && !String(skad).includes(encodeURIComponent(b.t))) return; if (!localStorage.getItem(KEY)) { if (DZ && !trwa) pytaj(); return; } zapisz(null); document.dispatchEvent(new CustomEvent("plots:dzialki", { detail: { jest: false } })); if (DZ) pytaj({ wygasl: true }); }
@@ -41,5 +43,5 @@ window.DzialkiKod = (() => {
     let k = null; try { const u = new URL(location.href); k = u.searchParams.get("dzien"); if (k) { u.searchParams.delete("dzien"); history.replaceState(history.state, "", u); } } catch { /* bez adresu */ }
     if (k) { const w = await wejdz(k); window.PLOTS?.toast?.(w.blad || `Kod przyjęty, ważny do ${kiedy(w.do)}`); } pilnuj(); if (DZ && !bilet()) pytaj();
   }
-  return { start, pytaj, wejdz, wygasl, api, czekaj: () => wToku, jest: () => !!bilet(), dostepne: () => !!adr };
+  return { start, pytaj, wejdz, wygasl, api, kafle, czekaj: () => wToku, jest: () => !!bilet(), dostepne: () => !!adr };
 })();

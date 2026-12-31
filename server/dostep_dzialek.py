@@ -10,7 +10,7 @@ DOBA = 24 * 3600
 FOLDER = Path(os.environ.get("PLOTS_KODY", str(Path.home() / "dzialki")))
 KODY, SEKRET = FOLDER / "kody-dzialek.json", FOLDER / "kody-dzialek.sekret"
 CHRONIONE = {"tile", "dzialka", "at_point", "gminne", "inwestycje"}  # nazwy funkcji w public_api.py i poniżej
-INWEST = {"gminy", "przetargi", "tereny", "plany", "ue", "dotacje", "mieszkania"}
+INWEST = {"gminy", "przetargi", "tereny", "plany", "ue", "dotacje", "mieszkania", "gunb"}
 PROB, OKNO, PROB_RAZEM = 10, 600, 200  # nieudane próby na jeden adres i razem, w ciągu 10 minut
 MIASTA = {"146501": "1465", "106101": "1061", "126101": "1261", "306401": "3064", "026401": "0264"}  # działki tych miast mają kody dzielnic
 _zamek, _proby, _kody, _czas = threading.Lock(), collections.defaultdict(collections.deque), {}, None
@@ -104,11 +104,12 @@ def register(app, pool):
         return _json({"t": bilet(nr, k), "do": k})
 
     @app.get("/api/inwestycje/<nazwa>")
-    def inwestycje(nazwa):
-        if nazwa not in INWEST:
+    @app.get("/api/inwestycje/<nazwa>/<gmina>")
+    def inwestycje(nazwa, gmina=None):
+        if nazwa not in INWEST or gmina is not None and (nazwa != "gunb" or not re.fullmatch(r"[0-9]{7}", gmina)):
             return _json({"error": "Nie ma takiego zbioru"}, 404)
         try:
-            return _json(json.loads((FOLDER / "inwestycje" / f"{nazwa}.json").read_text(encoding="utf-8")), pack=True)
+            return _json(json.loads((FOLDER / "inwestycje" / (f"{nazwa}/{gmina}.json" if gmina else f"{nazwa}.json")).read_text(encoding="utf-8")), pack=True)
         except (OSError, ValueError):
             return _json({"error": "Zbiór jest teraz niedostępny"}, 503)
 

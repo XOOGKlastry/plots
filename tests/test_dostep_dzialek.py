@@ -30,6 +30,8 @@ class T(unittest.TestCase):
         self.assertEqual(self.k.get("/api/inwestycje/ue").status_code, 403); zapisz(("ABCD", "abcdefgh", self.t, self.t + 86400)); t = self.wejdz("abcdefgh").json["t"]
         r = self.k.get("/api/inwestycje/ue?t=" + t); self.assertEqual((r.status_code, r.json, r.headers["Cache-Control"]), (200, {"d": [1]}, "private, no-store"))
         self.assertEqual(self.k.get("/api/inwestycje/kody-dzialek?t=" + t).status_code, 404); self.assertEqual(self.k.get("/api/inwestycje/..%2Fkody-dzialek?t=" + t).status_code, 404); self.assertEqual(self.k.get("/api/inwestycje/plany?t=" + t).status_code, 503)
+        (F / "inwestycje" / "gunb").mkdir(exist_ok=True); (F / "inwestycje" / "gunb" / "2477011.json").write_text('{"d":[]}', encoding="utf-8")
+        self.assertEqual([self.k.get(f"/api/inwestycje/{a}?t={t}").status_code for a in ("gunb/2477011", "gunb/9999999", "gunb/abc", "ue/2477011")], [200, 503, 404, 404]); self.assertEqual(self.k.get("/api/inwestycje/gunb/2477011").status_code, 403)
         zapisz(); self.assertEqual(self.k.get("/api/inwestycje/ue?t=" + t).status_code, 403)
     def test_nigdy_dluzej_niz_doba(self):
         zapisz(("ABCD", "abcdefgh", self.t - 86401, self.t + 9e6)); self.assertEqual(self.wejdz("abcdefgh").status_code, 403)

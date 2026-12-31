@@ -18,14 +18,21 @@
   const arkusz = k => () => { const f = "oze.html" + (k ? "?k=" + k : ""), idz = () => { location.href = f; }; window.Dostep ? window.Dostep.wejdz("ranking-oze", idz, { wolno: !k || k === window.Dostep.PRZYKLADY.strefy.k, przyklad: () => { location.href = "oze.html"; } }) : idz(); };
   /* Strefy OZE bez kodu mają tylko przykład: warstwa sama do niego leci (energy.js). */
   const strefa = (i, ...cel) => () => window.Dostep && !window.Dostep.moze("strefy-oze") ? wlacz([i]) : zBliska(i, ...cel)();
+  const otworzInwestycje = () => { app.closeLayers?.(); window.AtlasInwestycje?.({ adres: G()?.current?.() || "" }); }, inwest = adres => () => { app.closeLayers?.(); window.AtlasInwestycje?.({ adres }); };
   const DZ = window.WYDANIE === "dzialki"; // wydanie z działkami (wydanie.js)
   const N = { planer: ["solar-panel", "Planer energii gminy", "czy starczy jej własnego prądu", planer, "planer", "planer-energii"], biogaz: ["pitchfork", "Planer biogazowni", "obornik, zakłady i dobre pola", biogaz, "biogaz", "planer-biogazu"], an: ["ruler", "Pomiary i analizy", "teren, energia, cienie, odległości", analiza, "analiza", "pomiary"],
-    inwest: ["crane", "Planer inwestycji", "przetargi, tereny i dotacje", () => { app.closeLayers?.(); window.AtlasInwestycje?.({ adres: G()?.current?.() || "" }); }],
+    inwest: ["crane", "Planer inwestycji", "przetargi, pozwolenia, tereny i dotacje", otworzInwestycje],
     ranking: ["chart-bar", "Ranking gmin pod OZE", "arkusz z ocenami i miejscami", arkusz(), "ranking", "ranking-oze"], raport: ["file-text", "Raport PDF gminy", "dane, wykresy i źródła do druku", raport, "raport", "raport-gminy"],
     prez: ["play", "Prezentacja gminy", "na spotkanie albo sesję rady", prezentacja, "prezentacja", "prezentacja"], dz: ["file-text", `Raport PDF ${DZ ? "działki" : "miejsca"}`, "adres, plan i zagrożenia do druku", () => { szukajAdresu(); app.toast("Wybierz adres albo punkt na mapie. Raport PDF jest na jego karcie."); }, "raport", "raport-dzialki"] };
   const WIDOKI = {
     caly: { n: "Cały serwis", i: "stack", o: "Wszystkie mapy, dane i opowieści" },
-    inwestycje: { n: "Planer inwestycji", i: "crane", o: "Przetargi, tereny, dotacje i plany gmin" },
+    inwestycje: { n: "Planer inwestycji", narzNajpierw: true, i: "crane", o: "Przetargi, tereny, dotacje i plany gmin",
+      tabs: ["mapa", "profil", "statystyki", "dashboard"], dzialy: ["Finanse i firmy", "Planowanie", "Infrastruktura"], wsk: "inwestycje_udzial",
+      grupy: ["Planowanie przestrzenne", "Grunty i sieci", "Ludzie i okolica", "Energetyka", "Drogi i kolej"],
+      start: async () => { await idz("mapa"); otworzInwestycje(); },
+      skroty: [["hammer", "Pozwolenia na budowę", "bloki, hale, sklepy i energia", inwest("pozwolenia")], ["crane", "Przetargi", "budowy i remonty", inwest("przetargi")], ["map-pin", "Tereny na sprzedaż", "działki i zakłady", inwest("tereny")], ["hand-coins", "Dotacje", "otwarte nabory", inwest("dotacje")], ["chart-bar", "Kto inwestuje najwięcej", "wszystkie gminy po kolei", inwest("ranking")]],
+      gmina: [["coins", "Finanse i firmy", "budżet i dane tej gminy", dzial("Finanse i firmy")], ["map-trifold", "Plany w gminie", "ile terenu obejmują", dzial("Planowanie")]],
+      narzedzia: [N.inwest, N.an], narzGminy: [N.inwest, N.an] },
     energia: { n: "Energia", narzNajpierw: true, i: "lightning", o: "Sieci, wolne moce, wiatr, słońce i biogaz",
       tabs: ["mapa", "statystyki", "dashboard", "profil"], dzialy: ["Energia i ciepło", "Infrastruktura", "Planowanie", "Środowisko"], wsk: "turbiny_100km2",
       grupy: ["Energetyka", "Planowanie OZE", "OZE i klimat", "Planowanie przestrzenne", "Powietrze"],
@@ -45,11 +52,7 @@
   const czytaj = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const params = new URLSearchParams(location.search), zLinku = ktory(params.get("widok")), poprzedni = ktory(czytaj());
   if (params.get("widok") === "gra") { location.href = GRA.href; return; }
-  // Planer inwestycji jest narzędziem nad mapą, a nie widokiem: nie zapisuje się jako wybrany moduł.
-  const zLinkuInwest = zLinku === "inwestycje";
-  let id = (zLinkuInwest ? null : zLinku) || (poprzedni === "inwestycje" ? null : poprzedni) || "caly";
-  if (poprzedni === "inwestycje") { try { localStorage.setItem(KEY, id); } catch { /* bez pamięci */ } }
-  const otworzInwestycje = () => { app.closeLayers?.(); window.AtlasInwestycje?.({}); };
+  let id = zLinku || poprzedni || "caly";
   /* Warstwy włączone przez widok. Pamięta je przeglądarka, żeby po powrocie z linku do innego widoku nie zostały na mapie. */
   let moje = (() => { try { return JSON.parse(localStorage.getItem("mp.widok.w") || "[]"); } catch { return []; } })();
   const zapiszMoje = () => { try { localStorage.setItem("mp.widok.w", JSON.stringify([...new Set(moje)])); } catch { /* bez pamięci sprząta tylko w tej wizycie */ } };
@@ -82,6 +85,10 @@
     guzik.innerHTML = `${kulka(id)}<span class="dl">${W().n}</span><span class="kr">Moduły</span>${ic("caret-down")}`;
     guzik.setAttribute("aria-label", `Moduł serwisu: ${W().n}. Zmień`); guzik.title = "Zmień moduł serwisu";
   }
+
+  /* --- przycisk w prawym dolnym rogu: w module inwestycji wraca do planera. Na telefonie zajmuje miejsce gry na dolnym pasku, na komputerze stoi nad Asystentem. --- */
+  for (const [gdzie, kl] of [[nav, "wi-rog"], [document.body, "wi-rog wi-rog-k"]]) { const b = document.createElement("button"); b.type = "button"; b.className = kl; b.innerHTML = `${ic("crane")}<span>Inwestycje</span>`; b.setAttribute("aria-label", "Planer inwestycji");
+    b.addEventListener("click", async () => { if (window.Inwestycje?.isOpen()) return window.Inwestycje.poczatek(); const d = $("#gminaDialog"); if (d?.open || (P()?.get("tryb") || "mapa") !== "mapa") await idz("mapa"); otworzInwestycje(); }); gdzie?.append(b); }
 
   /* --- panel warstw: działy widoku na górze, reszta za jednym przyciskiem --- */
   let sekcje = null, znacznik = null;
@@ -143,7 +150,6 @@
   async function ustaw(nowy, cicho) {
     if (nowy === "gra") { location.href = GRA.href; return; }
     nowy = ktory(nowy); if (!nowy) return;
-    if (nowy === "inwestycje") return otworzInwestycje(); // planer otwiera się nad mapą, a widok zostaje
     const zmiana = nowy !== id; id = nowy; try { localStorage.setItem(KEY, id); } catch { /* bez pamięci widok obowiązuje do odświeżenia */ }
     if (zmiana) posprzataj(); czeka = null;
     if (W().wsk && zmiana) P()?.set({ wskaznik: W().wsk, rok: null }, "widok");
@@ -152,11 +158,9 @@
     app.closeLayers?.(); await W().start?.();
   }
   zastosuj();
-  if (poprzedni === "inwestycje" || zLinkuInwest) posprzataj();
   if (zLinku) { try { localStorage.setItem(KEY, id); } catch { /* jak wyżej */ }
     const u = new URL(location.href); u.searchParams.delete("widok"); history.replaceState(history.state, "", u);
-    if (![...u.searchParams.keys()].some(k => /^(opowiesc|tryb|gmina|stat|dzialka|id|q|warstwy|view)$/.test(k))) { const s = () => { if (poprzedni !== id) posprzataj(); return W().start?.(); }; app.map?._loaded ? s() : app.map?.once("load", s); } }
+    if (![...u.searchParams.keys()].some(k => /^(opowiesc|tryb|gmina|stat|dzialka|id|q|warstwy|view|inwestycje|energia|biogaz)$/.test(k))) { const s = () => { if (poprzedni !== id) posprzataj(); return W().start?.(); }; app.map?._loaded ? s() : app.map?.once("load", s); } }
   window.Widok = { get: () => id, ustaw, otworz, dzialy: () => W().dzialy || [], WIDOKI };
   document.dispatchEvent(new CustomEvent("plots:widok", { detail: { id } }));
-  if (zLinkuInwest) { const s = () => setTimeout(otworzInwestycje, 600); app.map?._loaded ? s() : app.map?.once("load", s); }
 })();

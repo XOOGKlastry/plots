@@ -1,6 +1,7 @@
 /* Planer inwestycji. Trzy ekrany: od czego zacząć, lista wybranej rzeczy w całej Polsce i jedna gmina. Każdy wpis i każde dotknięcie mapy prowadzi do gminy.
    Otwiera go moduł „Planer inwestycji” (widok.js), [data-inwestycje="kod gminy"] albo adres ?inwestycje=2477011 lub ?inwestycje=przetargi,24,e (lista, województwo, rodzaj).
    Dane wydaje serwer (/api/inwestycje/…, server/dostep_dzialek.py) dopiero po kodzie ważnym jeden dzień; w repozytorium ich nie ma. Pole „pola” w pliku opisuje kolejność.
+   Pozwolenia i zgłoszenia z GUNB przychodzą osobno dla każdej gminy (inwestycje/gunb/<kod>), a własność działek z kafli tego samego serwera.
    Rodzaj wpisu: e energia, d drogi, b budynki, w woda i ścieki, z zieleń i sport, i inne. Wpisy po terminie znikają same. */
 window.Inwestycje = (() => {
   "use strict";
@@ -9,14 +10,19 @@ window.Inwestycje = (() => {
   const WOJ = { "02": "dolnośląskie", "04": "kujawsko-pomorskie", "06": "lubelskie", "08": "lubuskie", 10: "łódzkie", 12: "małopolskie", 14: "mazowieckie", 16: "opolskie", 18: "podkarpackie", 20: "podlaskie", 22: "pomorskie", 24: "śląskie", 26: "świętokrzyskie", 28: "warmińsko-mazurskie", 30: "wielkopolskie", 32: "zachodniopomorskie" }, WK = Object.keys(WOJ).sort((a, b) => WOJ[a].localeCompare(WOJ[b], "pl")), TYP = { 1: "miasto", 2: "gmina wiejska", 3: "gmina miejsko-wiejska" };
   const RODZ = { e: "Energia i ciepło", d: "Drogi i ulice", b: "Budynki", w: "Woda i ścieki", z: "Zieleń i sport", i: "Inne" }, WSCH = ["06", "18", "20", "26", "28"];
   const KL = [[0, "#e6eff1"], [5, "#c3d9de"], [10, "#8fb9c3"], [20, "#5590a1"], [30, "#245a6d"]], BRAK = "#d9dcdf";
+  /* rodzaje budowy w rejestrze GUNB i to, jak mają się do rodzajów wpisów */
+  const TG = { m: "Bloki", h: "Handel, biura i hotele", p: "Hale i przemysł", s: "Szkoły, zdrowie, sport", e: "Energia", d: "Drogi i parkingi", r: "Rolnictwo", i: "Inne", o: "Domy jednorodzinne" }, RG = { m: "b", h: "b", p: "b", s: "b", o: "b", e: "e", d: "d", r: "i", i: "i" };
+  /* własność działek: grupy z ewidencji gruntów w siedmiu kolorach */
+  const WL = [["Gmina i jej spółki", "#27ae60", ["4", "5", "6"]], ["Państwo i jego spółki", "#c0392b", ["1", "2", "3"]], ["Powiat, województwo", "#8e44ad", ["11", "12", "13", "14"]], ["Osoby prywatne", "#3498db", ["7"]], ["Firmy", "#34495e", ["15"]], ["Spółdzielnie, kościoły, wspólnoty", "#d9a400", ["8", "9", "10"]], ["Inne lub brak danych", "#a9b1b7", ["16", "brak"]]];
   /* c: kolor na mapie, wiele: podpis liczby, plik i to, jak z wiersza zrobić wpis { k: gminy, n, r, t: termin, kw, op, url, u: podpis linku, p: punkt, g: działki, uw } */
   const KAT = {
-    p: { n: "Przetargi na budowy i remonty", s: "przetargi", i: "crane", c: "#d9480f", o: "można jeszcze złożyć ofertę", wiele: ["przetarg", "przetargi", "przetargów"], plik: "przetargi", z: q => ({ k: q[0] ? [q[0]] : [], w: q[1], n: q[2], op: q[3], t: q[4] + "Z", url: `https://ezamowienia.gov.pl/mp-client/search/list/${q[5]}`, u: "Ogłoszenie", r: q[6], p: q[9], g: q[10], nr: q[7], og: q[8] }) },
-    t: { n: "Tereny na sprzedaż", s: "tereny", i: "map-pin", c: "#7048a8", o: "działki i zakłady w śląskim, małopolskim i opolskim", wiele: ["teren", "tereny", "terenów"], plik: "tereny", z: q => ({ k: [q[0]], n: q[1], op: [q[3], q[5] && `${fmt(q[5], q[5] < 1 ? 2 : 1)} ha`, q[2]].filter(Boolean).join(", "), t: q[4], ha: q[5], url: q[6], u: "Ogłoszenie", p: q[7], g: q[8], uw: q[9] }) },
-    n: { n: "Co gminy już zaplanowały", s: "plany", i: "list-bullets", c: "#1f78c1", o: "inwestycje z nazwą i kwotą, na razie w 13 gminach", wiele: ["inwestycja", "inwestycje", "inwestycji"], plik: "plany", z: (q, j) => ({ k: [q[0]], n: q[1], lata: q[2], kw: q[3], rok: q[4], url: j.dok[q[6]][3] + (q[5] && !j.dok[q[6]][3].includes("#") ? `#page=${q[5]}` : ""), u: "Uchwała", r: q[7], p: q[8], g: q[9] }) },
-    u: { n: "Projekty z pieniędzy Unii", s: "unia", i: "bank", c: "#0b7285", o: "trwające, w śląskim, małopolskim i opolskim", wiele: ["projekt", "projekty", "projektów"], plik: "ue", z: q => ({ k: q[0], n: q[1], op: q[2], kw: q[3], ue: q[4], kon: q[5], r: q[6], nr: q[7] }) },
-    m: { n: "Mieszkania z dopłatą państwa", s: "mieszkania", i: "house-line", c: "#2b8a3e", o: "budowy i remonty w śląskim, małopolskim i opolskim", wiele: ["wpis", "wpisy", "wpisów"], plik: "mieszkania", z: q => ({ k: [q[0]], n: q[1][0].toUpperCase() + q[1].slice(1), kw: q[2], msz: q[3], lata: q[4], url: q[5], u: "Wykaz BGK", op: q[6] ? q[6].split(", ").slice(1).join(", ") : "", p: q[7] }) },
-    d: { n: "Dotacje", s: "dotacje", i: "hand-coins", c: "#b26a00", o: "nabory, w których można składać wnioski", wiele: ["nabór", "nabory", "naborów"], plik: "dotacje", z: q => ({ k: [], ob: q[1], n: q[0], od: q[2], t: q[3], op: q[4], url: q[5], u: q[7] ? "Nabór" : "Zestawienie naborów", r: q[6] }) }
+    p: { n: "Przetargi na budowy i remonty", jeden: "Przetarg", s: "przetargi", i: "crane", c: "#d9480f", o: "można jeszcze złożyć ofertę", wiele: ["przetarg", "przetargi", "przetargów"], plik: "przetargi", z: q => ({ k: q[0] ? [q[0]] : [], w: q[1], n: q[2], op: q[3], t: q[4] + "Z", url: `https://ezamowienia.gov.pl/mp-client/search/list/${q[5]}`, u: "Ogłoszenie", r: q[6], p: q[9], g: q[10], nr: q[7], og: q[8] }) },
+    g: { n: "Pozwolenia na budowę", jeden: "Pozwolenie", s: "pozwolenia", i: "hammer", c: "#c2255c", o: "bloki, hale, sklepy, energia i domy od 2024 r.", wiele: ["pozycja", "pozycje", "pozycji"], plik: "gunb", z: q => ({ typ: q[0], n: q[1] || "Dom jednorodzinny", data: q[2], zgl: q[3] === "z", nowy: q[4], op: q[5], ile: q[6], kub: q[7], p: q[8] || null, dz: q[9], r: RG[q[0]] }) },
+    t: { n: "Tereny na sprzedaż", jeden: "Na sprzedaż", s: "tereny", i: "map-pin", c: "#7048a8", o: "działki i zakłady w śląskim, małopolskim i opolskim", wiele: ["teren", "tereny", "terenów"], plik: "tereny", z: q => ({ k: [q[0]], n: q[1], op: [q[3], q[5] && `${fmt(q[5], q[5] < 1 ? 2 : 1)} ha`, q[2]].filter(Boolean).join(", "), t: q[4], ha: q[5], url: q[6], u: "Ogłoszenie", p: q[7], g: q[8], uw: q[9] }) },
+    n: { n: "Co gminy już zaplanowały", jeden: "Plan gminy", s: "plany", i: "list-bullets", c: "#1f78c1", o: "inwestycje z nazwą i kwotą, na razie w 13 gminach", wiele: ["inwestycja", "inwestycje", "inwestycji"], plik: "plany", z: (q, j) => ({ k: [q[0]], n: q[1], lata: q[2], kw: q[3], rok: q[4], url: j.dok[q[6]][3] + (q[5] && !j.dok[q[6]][3].includes("#") ? `#page=${q[5]}` : ""), u: "Uchwała", r: q[7], p: q[8], g: q[9] }) },
+    u: { n: "Projekty z pieniędzy Unii", jeden: "Projekt z Unii", s: "unia", i: "bank", c: "#0b7285", o: "trwające, w śląskim, małopolskim i opolskim", wiele: ["projekt", "projekty", "projektów"], plik: "ue", z: q => ({ k: q[0], n: q[1], op: q[2], kw: q[3], ue: q[4], kon: q[5], r: q[6], nr: q[7] }) },
+    m: { n: "Mieszkania z dopłatą państwa", jeden: "Mieszkania", s: "mieszkania", i: "house-line", c: "#2b8a3e", o: "budowy i remonty w śląskim, małopolskim i opolskim", wiele: ["wpis", "wpisy", "wpisów"], plik: "mieszkania", z: q => ({ k: [q[0]], n: q[1][0].toUpperCase() + q[1].slice(1), kw: q[2], msz: q[3], lata: q[4], url: q[5], u: "Wykaz BGK", op: q[6] ? q[6].split(", ").slice(1).join(", ") : "", p: q[7] }) },
+    d: { n: "Dotacje", jeden: "Dotacja", s: "dotacje", i: "hand-coins", c: "#b26a00", o: "nabory, w których można składać wnioski", wiele: ["nabór", "nabory", "naborów"], plik: "dotacje", z: q => ({ k: [], ob: q[1], n: q[0], od: q[2], t: q[3], op: q[4], url: q[5], u: q[7] ? "Nabór" : "Zestawienie naborów", r: q[6] }) }
   };
   const css = `
 body.inwest-on :is(#panel,.side-mods,#collapse,#search,#mpKamerdyner,.urz-pin,.urz-panel,.ext-chip,.distance-fab){display:none!important}
@@ -41,6 +47,9 @@ body.inwest-on :is(#panel,.side-mods,#collapse,#search,#mpKamerdyner,.urz-pin,.u
 .iv-kl{margin-top:16px;font-size:13.5px;color:#3d434c}.iv-kl div{display:flex;margin-top:6px}.iv-kl span{flex:1;font-size:12.5px;line-height:1.2}.iv-kl span i{display:block;height:12px;margin-bottom:4px;background:var(--c)}.iv-kl span:first-child i{border-radius:4px 0 0 4px}.iv-kl span:last-child i{border-radius:0 4px 4px 0}
 .iv-u{margin:10px 0 0;color:#565b66;font-size:13.5px;line-height:1.45}.iv .iv-zr{margin-top:14px}.iv .iv-zr summary{min-height:44px;font-size:14px;font-weight:600;color:#254b5d}.iv-zr p{margin:0 0 8px;color:#565b66;font-size:13px;line-height:1.5}.iv a{color:#254b5d}
 .iv :is(button,input,select,summary,a):focus-visible{outline:3px solid #30607866;outline-offset:1px}
+.iv-wl{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;margin-top:14px;padding:6px 12px;border:0;border-radius:14px;background:#eef1f3;text-align:left}.iv-wl span{flex:1}.iv-wl b{display:block;font-size:15px;font-weight:650;line-height:1.25}.iv-wl small{display:block;color:#565b66;font-size:13px;line-height:1.3}.iv-wl>i{flex:none;position:relative;width:42px;height:25px;border-radius:13px;background:#a9b1b7;transition:background .2s}.iv-wl>i::after{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:transform .2s}.iv-wl[aria-checked=true]>i{background:#306078}.iv-wl[aria-checked=true]>i::after{transform:translateX(17px)}
+.iv-wk{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.iv-wk button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:0;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px #d4dade;font-size:13px}.iv-wk button[aria-pressed=true]{background:#e2eaee;box-shadow:inset 0 0 0 2px #306078;font-weight:650}.iv-wk i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.iv-pop ul{margin:6px 0 0;padding:0 0 0 16px}.iv-pop li{margin-top:3px}
 .iv-pop{font:14px/1.4 var(--ui);color:#1b1e24}.iv-pop b{display:block;font-weight:650;overflow-wrap:anywhere}.iv-pop span{display:block;margin-top:3px;color:#565b66;font-size:13px}.iv-pop a{display:inline-block;margin-top:6px;color:#254b5d;font-weight:650}
 @media(max-width:767px){.iv{left:8px;right:8px;top:auto;bottom:calc(70px + env(safe-area-inset-bottom,0px));width:auto;max-height:54dvh;padding:12px 14px;border-radius:18px}.iv .iv-g{top:-12px;margin:-12px -14px 0;padding:12px 14px 6px}.iv h2{font-size:19px}.iv-g{align-items:center}.iv-g p{font-size:13px}.iv-ws{margin-top:2px}.iv-m strong{margin-top:6px;font-size:27px}body.inwest-on.layers-open .iv{display:none}body.inwest-on :is(.fabs,.maplibregl-ctrl-top-right){display:none!important}}
 html:not(.no-anim):not(.bez-ruchu) .iv:not([hidden]){animation:iv .3s cubic-bezier(.2,1,.4,1)}@keyframes iv{from{opacity:0;transform:translateY(12px)}}`;
@@ -56,6 +65,8 @@ html:not(.no-anim):not(.bez-ruchu) .iv:not([hidden]){animation:iv .3s cubic-bezi
   const termin = s => { const n = dni(s), g = s.length > 10 ? ` do ${koniec(s).toLocaleTimeString("pl-PL", { hour: "numeric", minute: "2-digit" })}` : ""; return n === 0 ? `dziś${g}` : n === 1 ? `jutro${g}` : `${dzien(koniec(s))}, zostało ${ile(n, ["dzień", "dni", "dni"])}`; };
 
   /* ---------- dane ---------- */
+  const pozw = k => js("gunb/" + k).then(j => ({ od: j.od, do: j.do, sieci: j.sieci, L: j.d.map((r, i) => ({ id: "g" + i, kat: "g", k: [k], ...KAT.g.z(r) })) }));
+  let G9 = null; const liczby = () => G9 ||= js("gunb").catch(e => { G9 = null; throw e; });
   const js = u => window.DzialkiKod.api(`/api/inwestycje/${u}`);
   const dane = () => czek ||= Promise.all([js("gminy"), window.MunicipalityContext.ready()]).then(([j, k]) => {
     const udz = {}, S = []; for (const c in j.g) { const [w, i] = j.g[c][3][1]; udz[c] = w ? 100 * i / w : null; if (udz[c] != null) S.push(udz[c]); } S.sort((a, b) => a - b);
@@ -69,8 +80,8 @@ html:not(.no-anim):not(.bez-ruchu) .iv:not([hidden]){animation:iv .3s cubic-bezi
   const ramka = k => { let a = 99, b = 99, c = 0, d = 0; for (const p of D.k.get(k)?.polygons || []) for (const [x, y] of p[0]) { if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > d) d = y; } return [[a, b], [c, d]]; };
 
   /* ---------- mapa ---------- */
-  const LAY = ["iv-t", "iv-b", "iv-pk", "iv-dl", "iv-d", "iv-o", "iv-k"], SRC = ["iv-t", "iv-d", "iv-o", "iv-k"];
-  const R = m => ["interpolate", ["linear"], ["sqrt", ["get", "n"]], 1, 7 * m, 4, 13 * m, 12, 22 * m, 22, 30 * m];
+  const LAY = ["iv-t", "iv-b", "iv-pk", "iv-dl", "iv-d", "iv-o", "iv-wz", "iv-wl", "iv-w", "iv-k"], SRC = ["iv-t", "iv-d", "iv-o", "iv-w", "iv-k"];
+  const R = m => ["interpolate", ["linear"], ["sqrt", ["get", "n"]], 1, 7 * m, 4, 13 * m, 12, 22 * m, 22, 30 * m, 60, 38 * m];
   function warstwy() {
     if (!on || !D || !map.isStyleLoaded() && !map.style?._loaded) return; const pod = map.getStyle().layers.find(l => l.type === "symbol")?.id;
     const add = (id, o) => { if (!map.getSource(id)) { map.addSource(id, { type: "geojson", data: FC([]), ...o }); app.registerOverlaySource?.(id); } }, lay = (l, b) => { if (!map.getLayer(l.id)) map.addLayer(l, b); };
@@ -81,15 +92,42 @@ html:not(.no-anim):not(.bez-ruchu) .iv:not([hidden]){animation:iv .3s cubic-bezi
     lay({ id: "iv-pk", type: "circle", source: "iv-d", filter: ["==", ["geometry-type"], "Point"], paint: { "circle-color": ["get", "c"], "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 5, 14, 9], "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
     lay({ id: "iv-b", type: "circle", source: "iv-t", paint: { "circle-color": ["get", "c"], "circle-opacity": .9, "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, R(.4), 6, R(.75), 8.5, R(1)], "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
     lay({ id: "iv-t", type: "symbol", source: "iv-t", minzoom: 5.4, filter: [">", ["get", "n"], 1], layout: { "text-field": ["to-string", ["get", "n"]], "text-size": 12.5, "text-font": ["Barlow Semi Condensed Medium"], "text-allow-overlap": true }, paint: { "text-color": "#fff" } });
-    rysuj();
+    dzialki(); rysuj();
   }
   function rysuj() {
     if (!map.getSource("iv-t")) return; const g = W.typ === "gmina" ? W.k : null, lista = W.typ === "lista";
     map.setLayoutProperty("iv-k", "visibility", g || lista ? "none" : "visible"); map.getSource("iv-o").setData(FC(g ? [{ type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: D.k.get(g)?.polygons || [] } }] : []));
-    const I = new Map(); if (lista) for (const x of naMapie) for (const k of x.k) I.set(k, (I.get(k) || 0) + 1);
+    const I = new Map(); if (lista) for (const x of naMapie) for (const k of x.k) I.set(k, (I.get(k) || 0) + (W.kat === "g" ? x.ile : 1));
     map.getSource("iv-t").setData(FC([...I].filter(([k]) => D.g[k] && wWoj({ k: [k] }, W.woj)).map(([k, n]) => ({ type: "Feature", properties: { k, n, c: KAT[W.kat].c }, geometry: { type: "Point", coordinates: D.g[k][2] } }))));
     map.getSource("iv-d").setData(FC(g ? naMapie.flatMap(x => [x.g && { type: "Feature", properties: { id: x.id, c: KAT[x.kat].c }, geometry: x.g.t ? { type: x.g.t, coordinates: x.g.c } : x.g }, x.p && { type: "Feature", properties: { id: x.id, c: KAT[x.kat].c }, geometry: { type: "Point", coordinates: x.p } }]).filter(Boolean) : []));
   }
+  /* ---------- własność działek ---------- */
+  let wlas = false, wg = -1; const WZ = 14.2;
+  function dzialki() {
+    if (!on || !D) return; const jest = map.getLayer("iv-w"); if (!wlas) { for (const i of ["iv-wz", "iv-wl", "iv-w"]) if (map.getLayer(i)) map.removeLayer(i); if (map.getSource("iv-w")) map.removeSource("iv-w"); return; }
+    if (!jest) { map.addSource("iv-w", { type: "vector", tiles: [window.DzialkiKod.kafle()], minzoom: 13, maxzoom: 16, attribution: "EGiB: starostwa powiatowe" }); app.registerOverlaySource?.("iv-w"); const pod = map.getLayer("iv-o") ? "iv-o" : undefined, kol = ["match", ["to-string", ["get", "g1"]], ...WL.slice(0, 6).flatMap(q => [q[2], q[1]]), WL[6][1]];
+      map.addLayer({ id: "iv-w", type: "fill", source: "iv-w", "source-layer": "dzialki", minzoom: 13, paint: { "fill-color": kol, "fill-opacity": .42 } }, pod);
+      map.addLayer({ id: "iv-wl", type: "line", source: "iv-w", "source-layer": "dzialki", minzoom: 13, paint: { "line-color": kol, "line-width": ["interpolate", ["linear"], ["zoom"], 13, .4, 17, 1.4] } }, pod);
+      map.addLayer({ id: "iv-wz", type: "line", source: "iv-w", "source-layer": "dzialki", minzoom: 13, filter: ["==", ["get", "id_dzialki"], ""], paint: { "line-color": "#1b1e24", "line-width": 3 } }, pod); }
+    const g = ["to-string", ["get", "g1"]], f = wg < 0 ? null : wg === 6 ? ["!", ["in", g, ["literal", WL.slice(0, 6).flatMap(q => q[2])]]] : ["in", g, ["literal", WL[wg][2]]]; for (const i of ["iv-w", "iv-wl"]) map.setFilter(i, f);
+  }
+  function wlasnosc(v) {
+    wlas = v; if (!v) { wg = -1; pop?.remove(); } dzialki(); rysujWl(); if (!v || map.getZoom() >= WZ - 1) return;
+    const k = W.typ === "gmina" && W.k; if (!k) return app.toast("Własność widać z bliska. Wybierz gminę albo przybliż mapę."); const [x, y] = D.g[k][2], b = naMapie.filter(q => q.p).sort((a, c) => (a.p[0] - x) ** 2 + (a.p[1] - y) ** 2 - (c.p[0] - x) ** 2 - (c.p[1] - y) ** 2)[0];
+    map.easeTo({ center: b?.p || [x, y], zoom: WZ, padding: margines(), duration: ruch() });
+  }
+  const wlHTML = () => `<div class="iv-wlb"><button type="button" class="iv-wl" role="switch" aria-checked="${wlas}" data-wlas><span><b>Własność działek</b><small>${wlas ? "Dotknij działki, żeby sprawdzić, czyja jest" : "czyje są działki i co na nich planują"}</small></span><i></i></button>${wlas ? `<div class="iv-wk" role="group" aria-label="Pokaż tylko">${WL.map(([n, c], i) => `<button type="button" data-wg="${i}" aria-pressed="${wg === i}" style="--c:${c}"><i></i>${n}</button>`).join("")}</div>` : ""}</div>`;
+  const rysujWl = () => { const e = box.querySelector(".iv-wlb"); if (e) e.outerHTML = wlHTML(); };
+  const bezArk = i => String(i || "").replace(/\.AR_[^.]+/, "");
+  /* karta działki: czyja jest i co wiemy o niej z planera */
+  async function dzialka(ll) {
+    const c = [ll.lng, ll.lat], n = nr; let r; try { r = await window.DzialkiKod.api(`/api/at?lon=${c[0].toFixed(6)}&lat=${c[1].toFixed(6)}`); } catch (e) { if (on && e.status !== 403) app.toast(e.status === 404 ? "W tym miejscu nie ma działki w naszych danych." : "Serwer z danymi teraz nie odpowiada. Spróbuj później."); return; }
+    if (!on || n !== nr) return; const id = bezArk(r.id_dzialki), P = (W.typ === "gmina" ? naMapie : []).filter(x => x.dz?.includes(id) || x.g && wSrodku(c, x.g)), ha = r.powierzchnia_geom_m2, w = r.grupy?.[0];
+    pop?.remove(); if (map.getLayer("iv-wz")) map.setFilter("iv-wz", ["==", ["get", "id_dzialki"], r.id_dzialki]); if (mobil()) okno?.ustaw(true);
+    const h = document.createElement("div"); h.className = "iv-pop"; h.innerHTML = `<b>Działka ${esc(r.numer_dzialki)}</b><span>${r.nazwa_obrebu ? `obręb ${esc(r.nazwa_obrebu)}, ` : ""}${ha >= 1e4 ? `${fmt(ha / 1e4, 2)}\u00a0ha` : `${fmt(ha)}\u00a0m²`}</span><span><strong>${w ? esc(w.opis) : "Powiat nie podaje, czyja to działka."}</strong></span>${P.length ? `<ul>${P.slice(0, 4).map(x => `<li>${KAT[x.kat].jeden}: ${esc(x.n)}</li>`).join("")}</ul>` : ""}`;
+    pop = new maplibregl.Popup({ offset: 6, maxWidth: "290px" }).setLngLat(c).setDOMContent(h).addTo(map); pop.on("close", () => { if (map.getLayer("iv-wz")) map.setFilter("iv-wz", ["==", ["get", "id_dzialki"], ""]); });
+  }
+  const wSrodku = ([x, y], g) => { const R = (g.c || g.coordinates || []).flat(g.t === "MultiPolygon" || g.type === "MultiPolygon" ? 1 : 0); let w = false; for (const r of R) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [a, b] = r[i], [c, d] = r[j]; if (b > y !== d > y && x < (c - a) * (y - b) / (d - b) + a) w = !w; } return w; };
   const zdejmij = () => { pop?.remove(); pop = null; for (const i of LAY) if (map.getLayer(i)) map.removeLayer(i); for (const i of SRC) if (map.getSource(i)) map.removeSource(i); };
   const styl = () => { clearTimeout(t); t = setTimeout(() => { if (on && !map.getLayer("iv-k")) warstwy(); }, 200); };
   const POLSKA = [[14.1, 49], [24.2, 54.9]], lec = (r, z) => { map.stop(); map.setPadding({ top: 0, left: 0, right: 0, bottom: 0 }); map.fitBounds(r, { padding: margines(), maxZoom: z || 15.5, duration: ruch() }); };
@@ -99,6 +137,7 @@ html:not(.no-anim):not(.bez-ruchu) .iv:not([hidden]){animation:iv .3s cubic-bezi
   async function klik(e) {
     try { await dane(); } catch { return blad(); }
     const f = map.getLayer("iv-pk") && map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: ["iv-pk", "iv-d"] })[0], x = f && naMapie.find(q => q.id === f.properties.id); if (x) return dymek(x);
+    if (wlas && map.getZoom() >= 13) return dzialka(e.lngLat);
     const b = map.getLayer("iv-b") && map.queryRenderedFeatures(e.point, { layers: ["iv-b"] })[0], k = b?.properties.k || window.MunicipalityContext.local(e.lngLat.lng, e.lngLat.lat);
     if (!D.g[k]) return app.toast("W tym miejscu nie ma gminy."); if (W.typ === "gmina" && W.k === k) return; okno?.ustaw(false); idz({ typ: "gmina", k, kat: W.kat, r: W.r });
   }
@@ -106,6 +145,7 @@ html:not(.no-anim):not(.bez-ruchu) .iv:not([hidden]){animation:iv .3s cubic-bezi
   /* ---------- treść ---------- */
   function opis(x) {
     const T = []; if (x.kat === "p") T.push(`<strong>Oferty: ${termin(x.t)}</strong>`, esc(x.op));
+    else if (x.kat === "g") T.push(`<strong>${x.zgl ? "Zgłoszenie" : "Pozwolenie"} z ${dzien(x.data + "T12:00")} ${x.data.slice(0, 4)}</strong>`, [x.op && esc(x.op), x.ile > 1 && ile(x.ile, ["działka", "działki", "działek"]), x.kub >= 1000 && `${fmt(x.kub)}\u00a0m³`].filter(Boolean).join(", "));
     else if (x.kat === "t") T.push(x.t ? `<strong>Termin: ${termin(x.t)}</strong>` : "", esc(x.op));
     else if (x.kat === "n") T.push(x.rok[0] ? `<strong>${zl(x.rok[0])} w 2027 r.</strong>` : x.rok.some(Boolean) ? `<strong>${zl(x.rok.find(Boolean))} w ${2027 + x.rok.findIndex(Boolean)} r.</strong>` : "", x.kw ? `razem ${zl(x.kw)}, lata ${x.lata}` : `lata ${x.lata}`);
     else if (x.kat === "u") T.push(`<strong>${zl(x.kw)}${x.ue ? `, z tego ${zl(x.ue)} z Unii` : ""}</strong>`, `do ${new Date(x.kon).toLocaleDateString("pl-PL", { month: "long", year: "numeric" }).replace(/^(\S+)/, m => DOP[new Date(x.kon).getMonth()] || m)}`);
@@ -124,6 +164,8 @@ html:not(.no-anim):not(.bez-ruchu) .iv:not([hidden]){animation:iv .3s cubic-bezi
 <p>Wydatki gmin: wieloletnie prognozy finansowe, Ministerstwo Finansów, stan na 30 września 2026 r. Budżety uchwalone w grudniu mogą się różnić.</p>
 <p>Inwestycje z nazwy: uchwały rad 13 gmin, głównie z grudnia 2026 r. Punkt na mapie to adres albo ulica z nazwy inwestycji, a nie granica budowy.</p>
 <p>Tereny: Spółka Restrukturyzacji Kopalń, PKP, strefy ekonomiczne, syndycy i gminy, stan na 30 grudnia 2026 r.</p>
+<p>Pozwolenia na budowę: rejestr GUNB od 2024 r., stan na 3 listopada 2026 r. Bez sieci i przyłączy. Domy jednorodzinne bez adresu. Wpis nie oznacza, że budowa ruszyła.</p>
+<p>Własność działek: ewidencja gruntów prowadzona przez starostwa, bez nazwisk. Około 135 powiatów nie podaje, czyje są działki.</p>
 <p>Dotacje: Ministerstwo Funduszy i Polityki Regionalnej oraz strony programów, stan na 30 grudnia 2026 r.</p>
 <p>Projekty z Unii: lista projektów 2021–2027, stan na 1 listopada 2026 r. Mieszkania: wykazy Banku Gospodarstwa Krajowego. To przyznane wsparcie, a nie potwierdzenie, że budowa trwa.</p></details>`;
 
@@ -132,18 +174,27 @@ html:not(.no-anim):not(.bez-ruchu) .iv:not([hidden]){animation:iv .3s cubic-bezi
     const G = Object.values(D.g), L = { p: G.reduce((s, g) => s + g[4][0], 0) };
     glowa("Planer inwestycji", "Sprawdź, co gminy budują, co ogłosiły i skąd wziąć na to pieniądze.");
     $(".iv-t").innerHTML = `${szukajka()}
-      <h3>Czego szukasz?</h3>${Object.entries(KAT).map(([q, k]) => `<button type="button" class="iv-r" style="--c:${k.c}" data-kat="${q}"><i>${ic(k.i)}</i><span><b>${k.n}</b><small>${k.o}</small></span><em data-ile="${q}"></em>${ic("caret-right")}</button>`).join("")}
+      ${wlHTML()}<h3>Czego szukasz?</h3>${Object.entries(KAT).map(([q, k]) => `<button type="button" class="iv-r" style="--c:${k.c}" data-kat="${q}"><i>${ic(k.i)}</i><span><b>${k.n}</b><small>${k.o}</small></span><em data-ile="${q}"></em>${ic("caret-right")}</button>`).join("")}
       <button type="button" class="iv-r" style="--c:#306078" data-ranking><i>${ic("chart-bar")}</i><span><b>Kto inwestuje najwięcej</b><small>wszystkie gminy po kolei</small></span>${ic("caret-right")}</button>${legenda()}${ZR}`;
-    for (const q in KAT) zbior(q).then(l => { const e = box.querySelector(`[data-ile="${q}"]`); if (e) e.textContent = fmt(l.length); }).catch(() => {});
+    liczby().then(j => { const e = box.querySelector('[data-ile="g"]'); if (e) e.textContent = fmt(Object.values(j.g).reduce((s, a) => s + a.reduce((x, y) => x + y, 0), 0)); }).catch(() => {});
+    for (const q in KAT) if (q !== "g") zbior(q).then(l => { const e = box.querySelector(`[data-ile="${q}"]`); if (e) e.textContent = fmt(l.length); }).catch(() => {});
   }
   const wybor = (id, n, v, L) => `<label>${n}<select data-f="${id}">${L.map(([k, a]) => `<option value="${k}"${k === (v || "") ? " selected" : ""}>${a}</option>`).join("")}</select></label>`;
   const wyborWoj = L => wybor("woj", "Województwo", W.woj, [["", "Cała Polska"], ...WK.filter(k => !L || L.has(k)).map(k => [k, WOJ[k]])]);
   const poSort = (q, L) => q === "p" ? L.sort((a, b) => a.og < b.og ? 1 : a.og > b.og ? -1 : a.t < b.t ? 1 : -1) : q === "t" || q === "d" ? L.sort((a, b) => (a.t || "9") < (b.t || "9") ? -1 : 1) : q === "n" ? L.sort((a, b) => b.rok[0] - a.rok[0] || (b.kw || 0) - (a.kw || 0)) : q === "u" ? L.sort((a, b) => b.kw - a.kw) : L.sort((a, b) => (b.lata || "") < (a.lata || "") ? -1 : (b.lata || "") > (a.lata || "") ? 1 : (b.kw || 0) - (a.kw || 0));
   async function lista(n) {
     const q = KAT[W.kat]; glowa(q.n, q.o[0].toUpperCase() + q.o.slice(1)); $(".iv-t").innerHTML = `${wstecz()}<p class="iv-u">Wczytuję…</p>`;
+    if (W.kat === "g") return listaG(n);
     let L; try { L = await zbior(W.kat); } catch { return blad(); } if (n !== nr || !on) return;
     const maR = L.some(x => x.r), wo = W.kat === "d" ? null : new Set(L.flatMap(x => x.w || x.k.map(k => k.slice(0, 2)))), S = poSort(W.kat, L.filter(x => wWoj(x, W.woj) && (!W.r || x.r === W.r))); naMapie = S; const ig = new Set(S.flatMap(x => x.k)).size;
     $(".iv-t").innerHTML = `${wstecz()}<div class="${maR ? "iv-2" : "iv-1"}">${wyborWoj(wo)}${maR ? wybor("r", "Rodzaj", W.r, [["", "Wszystkie"], ...Object.entries(RODZ)]) : ""}</div><p class="iv-u">${S.length ? `${ile(S.length, q.wiele)}${ig ? ` w ${ile(ig, ["gminie", "gminach", "gminach"])}. Dotknij wpisu albo kółka na mapie, żeby zobaczyć gminę.` : "."}` : "Nie ma tu nic takiego. Zmień województwo albo rodzaj."}</p><ul class="iv-p">${S.slice(0, W.ile || 25).map(wpisL).join("")}</ul>${S.length > (W.ile || 25) ? `<button type="button" class="iv-b" data-wiecej>Pokaż kolejne</button>` : ""}${S.length ? `<button type="button" class="iv-b" data-csv>Pobierz listę do arkusza</button>` : ""}`;
+    warstwy();
+  }
+  /* pozwolenia w całej Polsce: gminy po kolei, a wpisy dopiero w gminie */
+  async function listaG(n) {
+    let j; try { j = await liczby(); } catch { return blad(); } if (n !== nr || !on) return; const T = [...j.typy], bez = T.indexOf("o"), t = W.gt && T.includes(W.gt) ? T.indexOf(W.gt) : -1, w = k => t >= 0 ? j.g[k]?.[t] || 0 : (j.g[k] || []).reduce((s, v, i) => s + (i === bez ? 0 : v), 0);
+    const S = Object.keys(D.g).filter(k => (!W.woj || k.startsWith(W.woj)) && w(k) > 0).sort((a, b) => w(b) - w(a)), m = w(S[0]) || 1; naMapie = S.map(k => ({ k: [k], ile: w(k) }));
+    $(".iv-t").innerHTML = `${wstecz()}<div class="iv-2">${wyborWoj()}${wybor("gt", "Rodzaj budowy", W.gt, [["", "Wszystko oprócz domów"], ...Object.entries(TG)])}</div><p class="iv-u">${ile(S.reduce((s, k) => s + w(k), 0), KAT.g.wiele)} od 2024 r. Wybierz gminę, żeby zobaczyć adresy i działki.</p><div class="iv-l">${S.slice(0, W.ile || 25).map((k, i) => `<button type="button" data-g="${k}" data-kg><b style="font-weight:600">${i + 1}. ${esc(nazwa(k))}</b><span style="float:right;font-weight:650;color:#254b5d">${fmt(w(k))}</span><small>${podpis(k)}</small><i style="display:block;height:5px;margin-top:4px;border-radius:3px;background:${KAT.g.c};width:${Math.max(1, w(k) / m * 100)}%"></i></button>`).join("")}</div>${S.length > (W.ile || 25) ? `<button type="button" class="iv-b" data-wiecej>Pokaż kolejne</button>` : ""}`;
     warstwy();
   }
   function ranking() {
@@ -155,21 +206,21 @@ html:not(.no-anim):not(.bez-ruchu) .iv:not([hidden]){animation:iv .3s cubic-bezi
   const ILE = 8;
   async function gmina(n) {
     const k = W.k, g = D.g[k], [wyd, inw] = g[3][1], u = D.udz[k], w = k.slice(0, 2); glowa(g[0], `${podpis(k)}, ${ile(g[5], ["osoba", "osoby", "osób"])}`); naMapie = []; $(".iv-t").innerHTML = `${wstecz()}<p class="iv-u">Wczytuję…</p>`; warstwy();
-    const O = {}; let zle = 0; await Promise.all(Object.keys(KAT).map(async q => { try { O[q] = (await zbior(q)).filter(x => nalezy(x, k)); } catch { O[q] = []; zle = 1; } })); if (n !== nr || !on) return; if (zle) blad();
-    const wsz = Object.values(O).flat(), maR = new Set(wsz.filter(x => x.kat !== "d").map(x => x.r).filter(Boolean)).size > 1; if (!maR) W.r = ""; for (const q in O) O[q] = poSort(q, O[q].filter(x => !W.r || x.r === W.r)); naMapie = Object.values(O).flat().filter(x => x.p); W.o = O;
+    const O = {}; let zle = 0; let gu = null; await Promise.all(Object.keys(KAT).map(async q => { try { if (q === "g") { gu = await pozw(k); O.g = gu.L; } else O[q] = (await zbior(q)).filter(x => nalezy(x, k)); } catch { O[q] = []; zle = 1; } })); const domy = O.g.filter(x => x.typ === "o").length; if (n !== nr || !on) return; if (zle) blad();
+    const wsz = Object.values(O).flat(), maR = new Set(wsz.filter(x => x.kat !== "d").map(x => x.r).filter(Boolean)).size > 1; if (!maR) W.r = ""; for (const q in O) O[q] = q === "g" ? O.g.filter(x => W.gt ? x.typ === W.gt : x.typ !== "o" && (!W.r || x.r === W.r)) : poSort(q, O[q].filter(x => !W.r || x.r === W.r)); naMapie = Object.values(O).flat().filter(x => x.p); W.o = O;
     const niz = D.S.filter(v => v < u).length / D.S.length * 100, naj = Math.max(1, ...g[3].map(q => q[1] || 0)), suma = (q, f) => O[q].reduce((s, x) => s + (f(x) || 0), 0);
-    const OP = { p: () => `najbliższy termin: ${termin(O.p.map(x => x.t).sort()[0]).split(",")[0]}`, t: () => O.t.some(x => x.ha) ? `razem ${fmt(suma("t", x => x.ha), 1)} ha` : "", n: () => `razem ${zl(suma("n", x => x.rok[0]))} w 2027 r.`, u: () => `o wartości ${zl(suma("u", x => x.kw))}`, m: () => `razem ${zl(suma("m", x => x.kw))} dopłat`, d: () => `${WOJ[w]} i cały kraj` }, NAZ = { ...Object.fromEntries(Object.entries(KAT).map(([q, x]) => [q, x.n])), n: "Zaplanowane inwestycje", d: "Dotacje do wzięcia" };
-    const pelne = Object.keys(KAT).filter(q => O[q].length), pierwsza = W.kat && O[W.kat]?.length ? W.kat : pelne[0]; W.ot ||= new Set([pierwsza]);
+    const OP = { g: () => W.gt === "o" ? "nowe domy od 2024 r." : `od 2024 r.${domy && !W.gt && !W.r ? `, do tego ${ile(domy, ["dom jednorodzinny", "domy jednorodzinne", "domów jednorodzinnych"])}` : ""}`, p: () => `najbliższy termin: ${termin(O.p.map(x => x.t).sort()[0]).split(",")[0]}`, t: () => O.t.some(x => x.ha) ? `razem ${fmt(suma("t", x => x.ha), 1)} ha` : "", n: () => `razem ${zl(suma("n", x => x.rok[0]))} w 2027 r.`, u: () => `o wartości ${zl(suma("u", x => x.kw))}`, m: () => `razem ${zl(suma("m", x => x.kw))} dopłat`, d: () => `${WOJ[w]} i cały kraj` }, NAZ = { ...Object.fromEntries(Object.entries(KAT).map(([q, x]) => [q, x.n])), n: "Zaplanowane inwestycje", d: "Dotacje do wzięcia" };
+    W.domy = domy; const pelne = Object.keys(KAT).filter(q => O[q].length || q === "g" && (W.gt || domy)), pierwsza = W.kat && O[W.kat]?.length ? W.kat : pelne[0]; W.ot ||= new Set([pierwsza]);
     const nieMa = [!O.p.length && "otwartych przetargów", !O.t.length && D.ue.has(w) && "terenów na sprzedaż"].filter(Boolean);
     $(".iv-t").innerHTML = `${wstecz()}<div class="iv-m">${inw != null && wyd ? `<strong>${zl(inw * 1000)}</strong><p>tyle gmina chce wydać na inwestycje w 2027 r. To ${fmt(u)}% jej wydatków, ${niz >= 50 ? `więcej niż w ${fmt(niz)}% gmin` : `mniej niż w ${fmt(100 - niz)}% gmin`}.</p><div class="iv-sl">${g[3].map(([, v], i) => v == null ? "" : `<span>${2026 + i}</span><i style="--w:${Math.max(1, v / naj * 100)}%"></i><b>${zl(v * 1000)}</b>`).join("")}</div>` : `<p>Nie ma danych o planowanych wydatkach tej gminy.</p>`}${g[6][1] ? `<p style="margin-top:12px">Z Unii na lata 2021–2027 przypada tu około <b>${zl(g[6][1])}</b>${g[6][0] ? `, w ${ile(g[6][0], ["projekcie", "projektach", "projektach"])}` : ""}.</p>` : ""}</div>
-      ${maR ? `<div class="iv-1">${wybor("r", "Pokaż tylko", W.r, [["", "Wszystko"], ...Object.entries(RODZ)])}</div>` : ""}<div class="iv-k">${pelne.map(q => `<details data-q="${q}" style="--c:${KAT[q].c}"${W.ot.has(q) ? " open" : ""}><summary><i>${ic(KAT[q].i)}</i><span>${NAZ[q]}<small>${OP[q]()}</small></span><em>${O[q].length}</em>${ic("caret-down")}</summary><div></div></details>`).join("")}</div>
+      ${wlHTML()}${maR ? `<div class="iv-1">${wybor("r", "Pokaż tylko", W.r, [["", "Wszystko"], ...Object.entries(RODZ)])}</div>` : ""}<div class="iv-k">${pelne.map(q => `<details data-q="${q}" style="--c:${KAT[q].c}"${W.ot.has(q) ? " open" : ""}><summary><i>${ic(KAT[q].i)}</i><span>${NAZ[q]}<small>${OP[q]()}</small></span><em>${O[q].length}</em>${ic("caret-down")}</summary><div></div></details>`).join("")}</div>
       ${nieMa.length ? `<p class="iv-u">Nie ma tu teraz ${nieMa.join(" ani ")}.</p>` : ""}${O.n.length || W.r ? "" : `<p class="iv-u">Nazwy inwestycji tej gminy są w załączniku do jej wieloletniej prognozy finansowej, w Biuletynie Informacji Publicznej gminy.</p>`}
       <h3>Co dalej z tą gminą</h3><button type="button" class="iv-b gl" data-karta>Otwórz kartę gminy</button><div class="iv-3"><button type="button" class="iv-b" data-energia>${ic("solar-panel")}Planer energii</button><button type="button" class="iv-b" data-biogaz-tu>${ic("pitchfork")}Biogazownia</button><button type="button" class="iv-b" data-link>${ic("link")}Skopiuj link</button><button type="button" class="iv-b" data-csv>${ic("file-text")}Do arkusza</button></div>
       ${g[7].length ? `<h3>Sąsiednie gminy</h3><div class="iv-c">${g[7].map(s => `<button type="button" data-g="${s}">${esc(nazwa(s))}</button>`).join("")}</div>` : ""}${ZR}`;
     box.querySelectorAll(".iv-k details").forEach(d => { if (d.open) wypelnij(d); d.addEventListener("toggle", () => { const q = d.dataset.q; d.open ? W.ot.add(q) : W.ot.delete(q); if (d.open) wypelnij(d); }); });
-    warstwy(); if (W.cel) { const x = naMapie.find(q => q.id === W.cel); const c = W.cel; W.cel = null; const li = W.o[c[0]]?.findIndex(q => q.id === c); if (li >= 0) { const d = $(`details[data-q="${c[0]}"]`); if (d) { d.dataset.ile = Math.max(ILE, li + 1); wypelnij(d, true); const e = d.querySelectorAll("li")[li]; e && box.scrollTo({ top: e.offsetTop - 70 }); } } if (x) { map.once("moveend", () => { if (on && n === nr) dymek(x); }); } }
+    warstwy(); if (W.sek) { const d = $(`details[data-q="${W.sek}"]`); W.sek = ""; if (d) box.scrollTo({ top: d.offsetTop - 74 }); } if (W.cel) { const x = naMapie.find(q => q.id === W.cel); const c = W.cel; W.cel = null; const li = W.o[c[0]]?.findIndex(q => q.id === c); if (li >= 0) { const d = $(`details[data-q="${c[0]}"]`); if (d) { d.dataset.ile = Math.max(ILE, li + 1); wypelnij(d, true); const e = d.querySelectorAll("li")[li]; e && box.scrollTo({ top: e.offsetTop - 70 }); } } if (x) { map.once("moveend", () => { if (on && n === nr) dymek(x); }); } }
   }
-  function wypelnij(d, od) { const q = d.dataset.q, L = W.o[q], i = +d.dataset.ile || ILE, e = d.querySelector("div"); if (e.innerHTML && !od) return; e.innerHTML = `<ul class="iv-p">${L.slice(0, i).map(wpis).join("")}</ul>${L.length > i ? `<button type="button" class="iv-b" style="margin:0 0 12px" data-dalej>Pokaż kolejne (${L.length - i})</button>` : ""}`; }
+  function wypelnij(d, od) { const q = d.dataset.q, L = W.o[q], i = +d.dataset.ile || ILE, e = d.querySelector("div"); if (e.innerHTML && !od) return; e.innerHTML = `${q === "g" ? `<div class="iv-1" style="margin:0 0 6px">${wybor("gt", "Rodzaj budowy", W.gt, [["", "Wszystko oprócz domów"], ...Object.entries(TG)])}</div>` : ""}<ul class="iv-p">${L.slice(0, i).map(wpis).join("")}</ul>${L.length > i ? `<button type="button" class="iv-b" style="margin:0 0 12px" data-dalej>Pokaż kolejne (${L.length - i})</button>` : ""}`; }
 
   /* ---------- przejścia ---------- */
   function pokaz(lot = true) { const n = ++nr; pop?.remove(); box.scrollTop = 0; if (lot) kadr(); return W.typ === "gmina" ? gmina(n) : W.typ === "lista" ? lista(n) : (W.typ === "ranking" ? ranking() : (naMapie = [], start()), warstwy()); }
@@ -186,7 +237,7 @@ html:not(.no-anim):not(.bez-ruchu) .iv:not([hidden]){animation:iv .3s cubic-bezi
   const adres = () => `${location.origin}${location.pathname}?inwestycje=${W.typ === "gmina" ? W.k : W.typ === "lista" ? [KAT[W.kat].s, W.woj, W.r].join(",").replace(/,+$/, "") : W.typ === "ranking" ? "ranking" : "1"}`;
   function csv() {
     const L = W.typ === "gmina" ? Object.values(W.o).flat() : naMapie, c = v => `"${String(v ?? "").replace(/"/g, '""').replace(/^[=+@-]/, "'$&")}"`;
-    const T = [["Co", "Gmina", "Kod gminy", "Nazwa", "Kto albo gdzie", "Rodzaj", "Termin lub koniec", "Kwota zł", "Adres"], ...L.map(x => [KAT[x.kat].n, x.k.map(nazwa).join(", ") || x.ob, x.k.join(", "), x.n, x.op, RODZ[x.r], (x.t || x.kon || x.lata || "").slice(0, 10), x.kw, x.url])];
+    const T = [["Co", "Gmina", "Kod gminy", "Nazwa", "Kto albo gdzie", "Rodzaj", "Termin lub koniec", "Kwota zł", "Adres"], ...L.map(x => [KAT[x.kat].n, x.k.map(nazwa).join(", ") || x.ob, x.k.join(", "), x.n, x.op, RODZ[x.r], (x.t || x.kon || x.data || x.lata || "").slice(0, 10), x.kw, x.url])];
     const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob(["\ufeff" + T.map(r => r.map(c).join(";")).join("\r\n")], { type: "text/csv" })), download: `inwestycje-${W.typ === "gmina" ? prosto(nazwa(W.k)).replace(/\W+/g, "-") : KAT[W.kat].s}.csv` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5e3);
   }
   function zbuduj() {
@@ -194,10 +245,11 @@ html:not(.no-anim):not(.bez-ruchu) .iv:not([hidden]){animation:iv .3s cubic-bezi
     box.innerHTML = `<div class="iv-g"><div><h2></h2><p></p></div><button type="button" class="iv-x" aria-label="Zamknij planer">${ic("x")}</button></div><div class="iv-t"></div>`;
     document.body.append(box); okno = window.Okienko?.dodaj(box, $(".iv-x"));
     box.addEventListener("input", e => { if (e.target.type === "search") szukaj(e.target.value); });
-    box.addEventListener("change", e => { const f = e.target.dataset.f; if (!f) return; W[f] = e.target.value; W.ile = 0; if (W.typ === "gmina") W.ot = null; pokaz(f === "woj"); });
+    box.addEventListener("change", e => { const f = e.target.dataset.f; if (!f) return; W[f] = e.target.value; W.ile = 0; if (W.typ === "gmina") { if (f === "gt") { W.ot = new Set(["g"]); W.sek = "g"; } else { W.ot = null; W.gt = ""; } } pokaz(f === "woj"); });
     box.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-      if (b.matches(".iv-x")) close(); else if ("wstecz" in d) wroc(); else if (d.g) idz({ typ: "gmina", k: d.g, kat: d.ot?.[0], cel: d.ot, r: W.typ === "lista" ? W.r : "" }); else if ("ot" in d) app.toast("Nie wiemy, w której gminie jest ten zamawiający. Szczegóły są w ogłoszeniu.");
+      if (b.matches(".iv-x")) close(); else if ("wstecz" in d) wroc(); else if (d.g) idz({ typ: "gmina", k: d.g, kat: "kg" in d ? "g" : d.ot?.[0], cel: d.ot, sek: "kg" in d ? "g" : "", gt: "kg" in d ? W.gt : "", r: W.typ === "lista" ? W.r : "" }); else if ("ot" in d) app.toast("Nie wiemy, w której gminie jest ten zamawiający. Szczegóły są w ogłoszeniu.");
+      else if ("wlas" in d) wlasnosc(!wlas); else if (d.wg) { wg = wg === +d.wg ? -1 : +d.wg; dzialki(); rysujWl(); }
       else if (d.kat) idz({ typ: "lista", kat: d.kat }); else if ("ranking" in d) idz({ typ: "ranking" }); else if ("wiecej" in d) { const y = box.scrollTop; W.ile = (W.ile || 25) + 25; Promise.resolve(pokaz(false)).then(() => { box.scrollTop = y; }); }
       else if ("dalej" in d) { const q = b.closest("details"); q.dataset.ile = (+q.dataset.ile || ILE) + 20; wypelnij(q, true); } else if (d.map) { const x = naMapie.find(q => q.id === d.map); if (x) pokazNaMapie(x); }
       else if ("karta" in d) { const k = W.k; close(false); app.showGmina?.(); window.PLOTS_GMINY?.select(k, true); if (mobil()) app.snap?.("half"); } else if ("energia" in d) { const k = W.k; close(false); window.AtlasEnergia?.({ adres: k }); } else if ("biogazTu" in d) { const p = D.g[W.k][2]; close(false); window.AtlasBiogaz?.({ pt: p, r: 15 }); }
@@ -207,7 +259,7 @@ html:not(.no-anim):not(.bez-ruchu) .iv:not([hidden]){animation:iv .3s cubic-bezi
   const klaw = e => { if (e.key === "Escape" && !document.body.classList.contains("layers-open") && !document.querySelector("dialog[open]")) { e.stopPropagation(); stos.length ? wroc() : close(); } };
   const przelacz = (i, v) => { const el = document.getElementById(i); if (el && el.checked !== v) { el.checked = v; el.dispatchEvent(new Event("change", { bubbles: true })); } };
   /* kod wygasł: dane znikają także z pamięci strony */
-  document.addEventListener("plots:dzialki", e => { if (e.detail?.jest) return; Z.clear(); czek = null; if (on) { close(); app.toast("Kod wygasł. Planer otworzy nowy kod."); } D = null; });
+  document.addEventListener("plots:dzialki", e => { if (e.detail?.jest) return; Z.clear(); czek = null; G9 = null; if (on) { close(); app.toast("Kod wygasł. Planer otworzy nowy kod."); } D = null; });
   function zAdresu(s) {
     const [a, woj, r] = String(s || "").split(","); if (D.g[a]) return { typ: "gmina", k: a }; if (a === "ranking") return { typ: "ranking" };
     const q = Object.keys(KAT).find(x => KAT[x].s === a); return q ? { typ: "lista", kat: q, woj: WOJ[woj] ? woj : "", r: RODZ[r] ? r : "" } : null;
@@ -215,7 +267,7 @@ html:not(.no-anim):not(.bez-ruchu) .iv:not([hidden]){animation:iv .3s cubic-bezi
   async function open(o = {}) {
     if (on) { const c = D && zAdresu(o.adres); if (c) idz(c); return; } on = true; if (!box) zbuduj(); if (window.HerbyMapa?.isOpen()) window.HerbyMapa.close(false); window.NazwyMapa?.close(false); window.Biogaz?.close(false); window.EnergiaPlan?.close(false); app.closeLayers?.();
     bylo = { c: map.getCenter(), z: map.getZoom() }; schowane = [...document.querySelectorAll("#layerPanel .layer-entry input[type=checkbox]:checked")].map(i => i.id).filter(i => i && !/^(lyr|poi)/.test(i)); for (const i of schowane) przelacz(i, false);
-    document.body.classList.add("energia-on", "inwest-on"); box.hidden = false; okno?.ustaw(false); W = { typ: "start" }; stos = []; glowa("Planer inwestycji", ""); $(".iv-t").innerHTML = `<p class="iv-u">Wczytuję…</p>`;
+    document.body.classList.add("energia-on", "inwest-on"); box.hidden = false; okno?.ustaw(false); W = { typ: "start" }; stos = []; wlas = false; wg = -1; glowa("Planer inwestycji", ""); $(".iv-t").innerHTML = `<p class="iv-u">Wczytuję…</p>`;
     window.UIHistory?.open("inwestycje", () => close(true)); map.on("click", klik); map.on("styledata", styl); addEventListener("keydown", klaw, true);
     try { await dane(); } catch { blad(); return close(); } if (!on) return; const c = zAdresu(o.adres); if (c) return idz(c); pokaz();
   }
@@ -223,5 +275,7 @@ html:not(.no-anim):not(.bez-ruchu) .iv:not([hidden]){animation:iv .3s cubic-bezi
     if (!on) return; on = false; nr++; window.UIHistory?.dismiss("inwest-2"); window.UIHistory?.dismiss("inwestycje"); document.body.classList.remove("energia-on", "inwest-on"); box.hidden = true; map.off("click", klik); map.off("styledata", styl); removeEventListener("keydown", klaw, true); zdejmij();
     for (const i of schowane) przelacz(i, true); schowane = []; if (cofnijMape && bylo) map.easeTo({ center: bylo.c, zoom: bylo.z, duration: ruch() });
   }
-  return { open, close, isOpen: () => on, stan: () => ({ ...W, ile: naMapie.length, adres: adres() }) };
+  /* przycisk w rogu: rozwija okienko, a rozwinięte wraca na początek */
+  function poczatek() { if (okno?.zwiniete()) return okno.ustaw(false); if (!D || W.typ === "start") return close(); stos = []; W = { typ: "start" }; window.UIHistory?.dismiss("inwest-2"); pokaz(); }
+  return { open, close, poczatek, isOpen: () => on, stan: () => ({ ...W, ile: naMapie.length, adres: adres() }) };
 })();

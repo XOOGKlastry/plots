@@ -6,7 +6,7 @@ test('moduły są te same w pickerze i wprowadzeniu; dawne adresy prowadzą do d
  for(const id of ID){assert.match(js,new RegExp('\\n    '+id+': \\{ n: "'));assert.ok(w.includes('["'+id+'",'),id);}
  assert.match(js,/const KAFLE = \["energia", "inwestycje", "gra", "caly"\]/);
  assert.match(w,/const WIDOKI = \[\["energia","Energia"\],\["inwestycje","Planer inwestycji"\],\["gra","Polski Atlas: The Game"\],\["caly","Cały serwis"\]\]/);
- assert.match(html,/caly\|energia/);assert.doesNotMatch(html,/caly\|energia\|inwestycje/);assert.match(html,/\["dom","dzialka"\]\.includes\(v\)\?"inwestycje"/);
+ assert.match(html,/caly\|energia\|inwestycje/);assert.match(html,/\["dom","dzialka"\]\.includes\(v\)\?"inwestycje"/);
  assert.match(js,/DAWNE = \{ wskazniki: "caly", samorzad: "caly", odkrywca: "caly", gmina: "caly", dzialka: "inwestycje", dom: "inwestycje" \}/);
  assert.match(html,/wi\.test\(wb\)\?wb:"caly"/);assert.match(js,/caly: \{ n: "Cały serwis"/);
  assert.match(js,/if \(nowy === "gra"\) \{ location.href = GRA.href/);
@@ -35,13 +35,13 @@ test('każdy moduł korzysta z istniejącego lekkiego obrazu, w tym rzeczywisteg
 });
 test('publiczny Atlas ma tylko kafel prywatnego modułu, bez danych lub rejestracji warstw',()=>{
  assert.match(js,/Przetargi, tereny, dotacje i plany gmin/);
- assert.match(js,/if \(nowy === "inwestycje"\) return otworzInwestycje\(\)/); assert.match(js,/AtlasInwestycje\?\.\(/); assert.doesNotMatch(js,/chatgpt\.site|<iframe|api\/inwestycje/);
+ assert.match(js,/start: async \(\) => \{ await idz\("mapa"\); otworzInwestycje\(\); \}/); assert.match(js,/AtlasInwestycje\?\.\(/); assert.doesNotMatch(js,/chatgpt\.site|<iframe|api\/inwestycje/);
  assert.doesNotMatch(html,/id="investmentLayers"|warstwy-wpf\.js|warstwy-inwest-psi\.js|syndyk-investment-source\.js|krz-investment-source\.js/);
  assert.doesNotMatch(sw,/warstwy-wpf\.js|warstwy-inwest-psi\.js|syndyk-investment-source\.js|krz-investment-source\.js/);
  assert.ok(!fs.existsSync('docs/data/gunb')&&!fs.existsSync('docs/data/wpf')&&!fs.existsSync('docs/data/inwestycje'));
  assert.doesNotMatch(read('extra-layers.js'),/KRZInvestmentSource|WARSTWY_WPF|WARSTWY_INWEST_PSI|investmentLayers/);
  assert.doesNotMatch(read('punkt.js')+read('terrain.js'),/data\/gunb\/|gunbLocalCities|terr-gunb-katowice|terr-gunb-tychy/);
- assert.match(sw,/mapa-shell-20261230-inwestycje1002/);assert.match(sw,/caches\.delete\(key\)/);
+ assert.match(sw,/mapa-shell-20261230-pozwolenia10081003/);assert.match(sw,/caches\.delete\(key\)/);
  // Atlas zachowuje wcześniejszy GUNB i publiczną warstwę MPZP/KIEG; nie zastępuje dostępu do działek.
  assert.match(read('terrain.js'),/terr-gunb/);assert.match(read('planning.js'),/layers: "dzialki,numery_dzialek"/);
 });
@@ -98,7 +98,7 @@ test('każde narzędzie ma jedno wejście przez rejestr, a opowieści i mapa go 
 function widokiPubliczne({adres='https://test.local/',storage={}}={}){
  const vm=require('node:vm'),mapCalls=[],layerCalls=[],elements=[],wejscia=[];
  const el=()=>{const e={attrs:{},dataset:{},hidden:false,checked:false,listeners:{},classList:{toggle(){},add(){},remove(){},contains(){return false;}},style:{},
-  setAttribute(k,v){this.attrs[k]=String(v);},addEventListener(k,f){this.listeners[k]=f;},querySelector(){return null;},querySelectorAll(){return [];},insertBefore(){},after(){},before(){},dispatchEvent(){layerCalls.push(this.checked);}};elements.push(e);return e;};
+  setAttribute(k,v){this.attrs[k]=String(v);},addEventListener(k,f){this.listeners[k]=f;},querySelector(){return null;},querySelectorAll(){return [];},insertBefore(){},append(){},after(){},before(){},dispatchEvent(){layerCalls.push(this.checked);}};elements.push(e);return e;};
  const nav=el(),panel=el(),card=el(),parcels=el(),gunb=el(),htmlEl=el();
  const doc={documentElement:htmlEl,getElementById(id){return {atlasNav:nav,layerPanel:panel,'plan-granice':parcels,'terr-gunb':gunb}[id]||null;},querySelector(s){return s==='#gminaCard'?card:null;},createElement:el,addEventListener(){},dispatchEvent(){}};
  const w={PLOTS:{esc:s=>s,closeLayers(){},isMobile:()=>false,toast(){},map:{getZoom:()=>9,_loaded:true}},Dashboard:{go:async t=>mapCalls.push(t)},PLOTS_GMINY:{current:()=>null},WYDANIE:'atlas',AtlasInwestycje:o=>wejscia.push(o)};
@@ -106,16 +106,19 @@ function widokiPubliczne({adres='https://test.local/',storage={}}={}){
  const ctx={window:w,document:doc,location:loc,history:{replaceState(){}},localStorage:{getItem:k=>storage[k]||null,setItem:(k,v)=>storage[k]=v},URL,URLSearchParams,Set,CustomEvent:class{},Event:class{},MutationObserver:class{observe(){}},setTimeout:f=>f()};
  vm.runInNewContext(js,ctx);return {w,mapCalls,layerCalls,wejscia,storage,elements,htmlEl,parcels,gunb};
 }
-test('klik w kafel inwestycji otwiera planer nad mapą i nie zmienia widoku',async()=>{
+test('klik w kafel inwestycji włącza moduł i otwiera planer',async()=>{
  const p=widokiPubliczne();assert.equal(p.w.Widok.get(),'caly');const start=p.elements.find(e=>e.className==='wi-start');
  assert.match(start.innerHTML,/data-wi=.*Planer inwestycji/);assert.equal((start.innerHTML.match(/class="wi-kafel"/g)||[]).length,4);
  const inv=[...start.innerHTML.matchAll(/<button[^>]*data-wi="(\d+)"[^>]*>(.*?)<\/button>/g)].find(m=>m[2].includes('<b>Planer inwestycji</b>'));
- assert.ok(inv);start.listeners.click({target:{closest:()=>({dataset:{wi:inv[1]}})}});await Promise.resolve();assert.equal(p.wejscia.length,1);
- await p.w.Widok.ustaw('dom');assert.equal(p.wejscia.length,2);assert.equal(p.w.Widok.get(),'caly');assert.equal(p.parcels.checked,false);assert.equal(p.gunb.checked,false);assert.equal(p.storage['mp.widok'],undefined);
+ assert.ok(inv);start.listeners.click({target:{closest:()=>({dataset:{wi:inv[1]}})}});await new Promise(r=>setImmediate(r));assert.equal(p.wejscia.length,1);assert.equal(p.w.Widok.get(),'inwestycje');assert.equal(p.storage['mp.widok'],'inwestycje');
+ await p.w.Widok.ustaw('dom');assert.equal(p.wejscia.length,2);assert.equal(p.w.Widok.get(),'inwestycje');assert.equal(p.parcels.checked,false);assert.equal(p.gunb.checked,false);
  await p.w.Widok.ustaw('energia');assert.equal(p.w.Widok.get(),'energia');assert.equal(p.storage['mp.widok'],'energia');
 });
-test('stary adres modułu otwiera planer raz, a stara pamięć nie otwiera go sama',()=>{
- for(const val of ['inwestycje','dom','dzialka']){const p=widokiPubliczne({adres:'https://test.local/?widok='+val,storage:{'mp.widok':'inwestycje','mp.widok.w':'["plan-granice","terr-gunb"]'}});
-  assert.equal(p.wejscia.length,1);assert.equal(p.w.Widok.get(),'caly');assert.equal(p.htmlEl.dataset.widok,'caly');assert.equal(p.storage['mp.widok'],'caly');assert.equal(p.storage['mp.widok.w'],'[]');assert.equal(p.parcels.checked,false);}
- const p=widokiPubliczne({storage:{'mp.widok':'inwestycje'}});assert.deepEqual(p.wejscia,[]);assert.equal(p.w.Widok.get(),'caly');assert.equal(p.storage['mp.widok'],'caly');
+test('stary adres modułu otwiera planer raz, a zapamiętany moduł nie otwiera go sam',async()=>{
+ for(const val of ['inwestycje','dom','dzialka']){const p=widokiPubliczne({adres:'https://test.local/?widok='+val,storage:{'mp.widok':'energia','mp.widok.w':'["plan-granice","terr-gunb"]'}});await new Promise(r=>setImmediate(r));
+  assert.equal(p.wejscia.length,1);assert.equal(p.w.Widok.get(),'inwestycje');assert.equal(p.htmlEl.dataset.widok,'inwestycje');assert.equal(p.storage['mp.widok'],'inwestycje');assert.equal(p.storage['mp.widok.w'],'[]');assert.equal(p.parcels.checked,false);}
+ const p=widokiPubliczne({storage:{'mp.widok':'inwestycje'}});assert.deepEqual(p.wejscia,[]);assert.equal(p.w.Widok.get(),'inwestycje');
+});
+test('moduł inwestycji ma przycisk w prawym dolnym rogu: na telefonie zamiast gry, na komputerze nad Asystentem',()=>{
+ assert.match(js,/\[nav, "wi-rog"\], \[document\.body, "wi-rog wi-rog-k"\]/);assert.match(js,/Inwestycje\.poczatek\(\)/);assert.match(css,/data-widok=inwestycje\] #atlasNav \.gra\{display:none\}/);assert.match(css,/data-widok=inwestycje\] #atlasNav \.wi-rog\{flex:1;order:9;display:flex/);assert.match(read('inwestycje.js'),/poczatek/);
 });
