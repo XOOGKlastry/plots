@@ -13,7 +13,7 @@
   const panel = document.getElementById("planningLayers");
   panel.innerHTML = `<h3>Planowanie przestrzenne</h3>${warstwy.map(s=>`<div class="layer-entry" data-keywords="planowanie ${esc(s.label)}${s.query?" mpzp pog zagospodarowanie":" działki ewidencja geoportal"}"><label class="sw"><input type="checkbox" id="plan-${s.id}" data-plan="${s.id}"/><span></span><div>${esc(s.label)}<small>${esc(s.description)}</small></div></label></div>`).join("")}<button type="button" id="inspectPlans" class="secondary-action" aria-pressed="false">Wskaż plan na mapie</button><p class="source-note muted">Zasięg zależy od publikacji gmin. Projekty są oddzielone od uchwalonych planów. <a href="https://rejestr-urbanistyczny.gov.pl/published" target="_blank" rel="noopener noreferrer">Rejestr Urbanistyczny</a></p><p id="planningStatus" class="source-note muted" role="status"></p>`;
   let inspect = false, request = 0;
-  window.PLOTS_PLANNING = { inspecting: () => inspect, inspectPoint: e => identify(e,true), loadInto, queryPoint };
+  window.PLOTS_PLANNING = { inspecting: () => inspect, inspectPoint: e => identify(e,true), loadInto, queryPoint, odczyt, STREFY: () => STREFY };
   function count() { panel.dispatchEvent(new Event("change", { bubbles: true })); }
   function active() { return services.filter(s=>document.getElementById("plan-"+s.id).checked); }
   function initialize() {
@@ -64,13 +64,20 @@
     return out;
   }
   const SKIP=/^(fid|gid|id|objectid|ogcfid|uuid|gmlid|shape|geom|geometry|thegeom|lokalnyid|wersjaid|przestrzennazw|organizationid|identyfikator|nrporzadk|gdb|idpg|aktualny|powm$|globalid|stlength|starea)/;
+  const bezPustych=v=>v&&v!=="N;"&&v.toLowerCase()!=="null";
   function readRecords(doc){
     const recs=[];
     for(const table of doc.querySelectorAll("table")){
-      const rows=[...table.querySelectorAll("tr")],head=rows.findIndex(r=>r.querySelector("th"));if(head<0)continue;
+      if(table.querySelector("table"))continue;
+      const rows=[...table.querySelectorAll("tr")];
+      // część gmin podaje dane w pionie: w każdym wierszu nazwa i wartość, a kolejny plan zaczyna się od powtórzonej nazwy
+      if(rows.length>1&&rows.every(r=>r.querySelectorAll("th").length===1&&r.querySelectorAll("td").length<=1)){
+        let rec=[],pierwsza="";for(const r of rows){const k=r.querySelector("th").textContent.replace(/\s+/g," ").trim(),v=(r.querySelector("td")?.textContent||"").replace(/\s+/g," ").trim();if(k===pierwsza&&rec.length){recs.push(rec);rec=[];}pierwsza||=k;if(bezPustych(v))rec.push([k,v]);}
+        if(rec.length>1)recs.push(rec);continue;}
+      const head=rows.findIndex(r=>r.querySelector("th"));if(head<0)continue;
       const keys=[...rows[head].querySelectorAll("th")].map(c=>c.textContent.replace(/\s+/g," ").trim());
       for(const row of rows.slice(head+1)){const cells=[...row.querySelectorAll("td")];if(cells.length<2)continue;
-        const rec=[];cells.forEach((c,i)=>{const v=c.textContent.replace(/\s+/g," ").trim();if(keys[i]&&v&&v!=="N;"&&v.toLowerCase()!=="null")rec.push([keys[i],v]);});
+        const rec=[];cells.forEach((c,i)=>{const v=c.textContent.replace(/\s+/g," ").trim();if(keys[i]&&bezPustych(v))rec.push([keys[i],v]);});
         if(rec.length)recs.push(rec);}
     }
     const seen=new Set();return recs.filter(r=>{const k=JSON.stringify(r.filter(([a])=>!SKIP.test(nk(a))));if(seen.has(k))return false;seen.add(k);return true;});
@@ -82,8 +89,8 @@
     if(!opis)opis=pick(rec,n=>n.includes("przeznacz")&&!n.includes("symbol"),v=>v.length>3);
     const used=decodeSymbol(symbol||pick(rec,n=>/^(funkcjapodstawowa|rodzajoznaczenia)$/.test(n),v=>v.length<=14));
     const nazwa=pick(rec,n=>/^(nazwaplanu|nazwampzp|tytul|nazwa|name|nazwaskrocona)$/.test(n),v=>v.length>3);
-    const uchwala=pick(rec,n=>/^(numeruchwaly|nruchwaly|uchwalenie|uchwala|dokumentuchwalajacy)$/.test(n));
-    const data=pick(rec,n=>/^(datauchwalenia|datauchwaly)$/.test(n),v=>v.length<=24).replace(/,?\s*0?0:00(:00)?( AM)?$/i,"");
+    const uchwala=pick(rec,n=>/^(numeruchwaly|nruchwaly|uchwalenie|dokumentuchwalajacy)$/.test(n))||pick(rec,n=>n==="uchwala");
+    const data=pick(rec,n=>/^(datauchwalenia|datauchwaly|data|wazny_?od|obowiazujeod)$/.test(n),v=>v.length<=24).replace(/,?\s*0?0:00(:00)?( AM)?$/i,"");
     const status=pick(rec,n=>/^(status|state|statusterenu)$/.test(n));
     const urls=rec.map(([,v])=>v).filter(v=>/^https:\/\/\S+$/.test(v)).slice(0,2);
     return {symbol,opis,used,nazwa,uchwala,data,status,urls,dead:/archiw|uchyl|niewa|wygas|nieobow/i.test(status)};
@@ -124,6 +131,7 @@
         const r=await fetch(url,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error("HTTP "+r.status);
         const raw=await decodeBody(r);if(/ServiceException|ExceptionReport/i.test(raw))throw Error("Usługa nie zwróciła poprawnej identyfikacji");
         const doc=new DOMParser().parseFromString(raw,"text/html");doc.querySelectorAll("script,style,iframe,object").forEach(n=>n.remove());
+        const st=s.id!=="mpzp"&&strefa(doc);if(st)return strefaHTML(s,st);
         const res=planHTML(s,readRecords(doc),(doc.body.textContent||"").replace(/\s+/g," ").trim());
         if(res.verdict)verdict=res.verdict;
         return res.html;
@@ -131,6 +139,29 @@
     }));
     parts.verdict=verdict;
     return parts;
+  }
+  /* ---------- sam odczyt, bez gotowego opisu: korzysta z niego potencjał gminy i jego raport ---------- */
+  const EL=6378137,E2=.00669438002290;
+  /* układ PL-1992: usługi części gmin nie znają innego */
+  function puwg92(lon,lat){const f=lat*Math.PI/180,s=Math.sin(f),c=Math.cos(f),t=Math.tan(f)**2,ep=E2/(1-E2),C=ep*c*c,A=(lon-19)*Math.PI/180*c,N=EL/Math.sqrt(1-E2*s*s),M=EL*((1-E2/4-3*E2**2/64-5*E2**3/256)*f-(3*E2/8+3*E2**2/32+45*E2**3/1024)*Math.sin(2*f)+(15*E2**2/256+45*E2**3/1024)*Math.sin(4*f)-35*E2**3/3072*Math.sin(6*f));
+    return [.9993*N*(A+(1-t+C)*A**3/6+(5-18*t+t*t+72*C-58*ep)*A**5/120)+500000,.9993*(M+N*Math.tan(f)*(A*A/2+(5-t+9*C+4*C*C)*A**4/24+(61-58*t+t*t+600*C-330*ep)*A**6/720))-5300000];}
+  async function zapytaj(s,warstwy,[x,y]){
+    const m=80,url=new URL(s.url);Object.entries({SERVICE:"WMS",VERSION:"1.3.0",REQUEST:"GetFeatureInfo",LAYERS:warstwy,QUERY_LAYERS:warstwy,STYLES:"",CRS:"EPSG:2180",BBOX:[y-m,x-m,y+m,x+m].map(v=>v.toFixed(1)).join(","),WIDTH:"256",HEIGHT:"256",I:"128",J:"128",FEATURE_COUNT:"10",INFO_FORMAT:"text/html"}).forEach(([k,v])=>url.searchParams.set(k,v));
+    const r=await fetch(url,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error("HTTP "+r.status);const doc=new DOMParser().parseFromString(await decodeBody(r),"text/html");doc.querySelectorAll("script,style,title").forEach(n=>n.remove());return {doc,tekst:(doc.body?.textContent||"").replace(/\s+/g," ").trim()};
+  }
+  const STREFY={SW:"wielofunkcyjna z blokami",SJ:"wielofunkcyjna z domami jednorodzinnymi",SZ:"wielofunkcyjna z zabudową zagrodową",SU:"usługowa",SH:"dużych sklepów",SP:"gospodarcza",SR:"produkcji rolniczej",SI:"infrastrukturalna",SN:"zieleni i rekreacji",SC:"cmentarzy",SG:"górnictwa",SO:"otwarta",SK:"komunikacyjna"};
+  const strefaHTML=(s,z)=>`<section class="plan-result plan-smart"><h3>${esc(s.label)}</h3><p class="plan-use"><b class="plan-sym">${esc(z.symbol)}</b><span>Strefa ${esc(STREFY[z.symbol]||z.nazwa.replace(/^strefa /i,""))}</span></p>${z.znany?`<p class="plan-meta">${esc(cap(z.profil))}</p>${z.dod?`<p class="plan-meta">Dodatkowo można tu zaplanować: ${esc(z.dod)}</p>`:""}`:""}${z.wys?`<p class="plan-meta">Najwyższa zabudowa: ${esc(z.wys.replace(/\.0$/,""))} m</p>`:""}<small>${esc(s.date)}</small></section>`;
+  const strefa=doc=>{const o={};for(const li of doc.querySelectorAll(".accordion-content li")){const k=li.querySelector(".list-item-value");if(!k)continue;const n=nk(k.textContent),v=li.textContent.replace(k.textContent,"").replace(/\s+/g," ").trim();if(v&&v!=="-"&&!o[n])o[n]=v;}return o.symbol?{symbol:o.symbol,ozn:o.oznaczenie||"",nazwa:o.nazwa||"",profil:o.profilpodstawowy||"",dod:o.profildodatkowy||"",znany:"profilpodstawowy" in o,status:o.status||"",wys:/^\d+(\.\d+)?$/.test(o.maksymalnawysokosczabudowy||"")?o.maksymalnawysokosczabudowy:""}:null;};
+  const pamiec=new Map();
+  /* mpzp.stan: jest | rysunek (sam obraz, bez opisu) | brak | brak-uslugi | blad;  pog: null albo { symbol, nazwa, profil, dod, uchwalony, znany } */
+  function odczyt(lon,lat){
+    const kl=lon.toFixed(5)+","+lat.toFixed(5);if(pamiec.has(kl))return pamiec.get(kl);const [mp,po,pr]=services,P=puwg92(lon,lat),cicho=p=>p.catch(()=>null);
+    const w=Promise.all([cicho(zapytaj(mp,"plany_granice",P)),cicho(zapytaj(mp,"raster,wektor-str",P)),cicho(zapytaj(po,"strefaPlanistyczna",P)),cicho(zapytaj(pr,"strefaPlanistyczna",P))]).then(([a,b,c,d])=>{
+      const zly=q=>!q||/server error|ServiceException|ExceptionReport/i.test(q.tekst),R=[a,b].filter(q=>!zly(q)).flatMap(q=>readRecords(q.doc).map(summarize)).filter(q=>!q.dead&&(q.nazwa||q.uchwala||q.symbol||q.opis)),tr=R.find(q=>q.symbol||q.opis),pl=R.filter(q=>q.nazwa||q.uchwala).sort((x,y)=>String(y.data).localeCompare(String(x.data))),t=[a,b].map(q=>q?.tekst||"").join(" "),barwa=/value_0=(\d+) value_1=(\d+) value_2=(\d+)/.exec(t);
+      const mpzp=R.length?{stan:"jest",symbol:tr?.symbol||"",opis:tr?.opis||tr?.used.map(u=>u[0]).join(", ")||"",nazwa:pl[0]?.nazwa||"",uchwala:pl[0]?.uchwala||"",data:(/\d{4}-\d\d-\d\d/.exec(pl[0]?.data||"")||[""])[0],url:pl[0]?.urls[0]||"",ile:new Set(pl.map(q=>q.uchwala||q.nazwa)).size}:{stan:/brak serwisu/i.test(t)?"brak-uslugi":zly(a)&&zly(b)?"blad":barwa&&!/^(0,0,0|255,255,255)$/.test(barwa.slice(1).join(","))?"rysunek":"brak"};
+      const u=c&&strefa(c.doc),p=d&&strefa(d.doc),pog=u?{...(p&&p.ozn===u.ozn?{...p,...Object.fromEntries(Object.entries(u).filter(([,v])=>v))}:u),uchwalony:true}:p?{...p,uchwalony:/prawnie wi/i.test(p.status)}:null;
+      if(mpzp.stan==="blad"||!c&&!d)pamiec.delete(kl);return {mpzp,pog,pogBlad:!c&&!d};});
+    pamiec.set(kl,w);return w;
   }
   async function loadInto(point,element){
     if(!element)return;const token=String(Math.random());element.dataset.request=token;element.innerHTML='<p class="muted small">Sprawdzam MPZP i plany ogólne w punkcie…</p>';

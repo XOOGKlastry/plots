@@ -38,17 +38,17 @@
       tabs: ["mapa", "statystyki", "dashboard", "profil"], dzialy: ["Energia i ciepło", "Infrastruktura", "Planowanie", "Środowisko"], wsk: "turbiny_100km2",
       grupy: ["Energetyka", "Planowanie OZE", "OZE i klimat", "Planowanie przestrzenne", "Powietrze"],
       start: async () => { await idz("mapa"); wlacz(["en-wn", "en-moce"]); pokazSkroty(); },
-      skroty: [["plug", "Wolne moce przyłączeniowe", "przy głównych punktach zasilania", warstwa("en-wn", "en-moce"), "moce"], ["pinwheel", "Miejsca pod wiatraki i fotowoltaikę", "wskazane tereny z odległością do sieci", strefa("en-miejsca", 9.5, 18.3, 52.3, "okolice Konina"), "miejsca", "strefy-oze"], ["map-trifold", "Strefy OZE w planach ogólnych", "gdzie gminy je przewidują", strefa("en-pog", 10.8, 16.95, 51.6, "okolice Rawicza"), "pog", "strefy-oze"], ["poland", "Wiatraki w gminach", "ile działa na 100 km²", mapaPolski("turbiny_100km2"), "wiatraki"], ["book-open", "Skąd się bierze prąd", "opowieść", opowiesc("prad"), "prad"]],
+      skroty: [["plug", "Wolne moce przyłączeniowe", "przy głównych punktach zasilania", warstwa("en-wn", "en-moce"), "moce"], ["pinwheel", "Miejsca pod wiatraki i fotowoltaikę", "wskazane tereny z odległością do sieci", strefa("en-miejsca", 9.5, 18.3, 52.3, "okolice Konina"), "miejsca", "strefy-oze"], ["map-trifold", "Strefy OZE w planach ogólnych", "gdzie gminy je przewidują", strefa("en-pog", 10.8, 16.95, 51.6, "okolice Rawicza"), "pog", "strefy-oze"], ["poland", "Wiatraki w gminach", "ile działa na 100 km²", mapaPolski("turbiny_100km2"), "wiatraki"]],
       gmina: [["lightning", "Energia i ciepło", "wskaźniki tej gminy", dzial("Energia i ciepło")], ["plug", "Wolne moce w okolicy", "włącz na mapie", warstwa("en-wn", "en-moce")], ["map-trifold", "Plany w gminie", "ile terenu obejmują", dzial("Planowanie")]],
       narzedzia: [N.pot, N.an, N.planer, N.biogaz, N.inwest, N.ranking], narzGminy: [N.pot, N.an, N.planer, N.biogaz, N.inwest, ["chart-bar", "Ocena pod OZE", "arkusz dla tej gminy", k => arkusz(k), "ranking", "ranking-oze"]] },
   };
   const GRA = { n: "Polski Atlas: The Game", o: "Gry geograficzne, karty i Podbój Polski", href: "https://xoogklastry.github.io/Miasta-pl/" };
   const DAWNE = { wskazniki: "caly", samorzad: "caly", odkrywca: "caly", gmina: "caly", dzialka: "inwestycje", dom: "inwestycje" };
   const ktory = k => { k = Object.hasOwn(DAWNE, k) ? DAWNE[k] : k; return Object.hasOwn(WIDOKI, k) ? k : null; };
-  /* Obraz widoku i kulka w przebraniu: img/widok (mapy z atlasu i ortofotomapa GUGiK). */
-  const obraz = k => `img/widok/${k === "inwestycje" ? "dom" : k}.webp?v=${k === "gra" ? 1 : 2}`, kulka = k => `<img class="wi-ku" src="${k === "caly" || k === "gra" ? "mapapolski/kulka.svg" : `img/widok/k-${k === "inwestycje" ? "dom" : k}.svg?v=2`}" alt="" width="40" height="47" decoding="async">`;
+  /* Obraz modułu (mapy z atlasu i ortofotomapa GUGiK) i jego ikona: narysowane sześciany. Kulka zostaje znakiem gry. */
+  const obraz = k => `img/widok/${k === "inwestycje" ? "dom" : k}.webp?v=${k === "gra" ? 1 : 2}`, kostki = k => k === "gra" ? `<img class="wi-ku" src="mapapolski/kulka.svg" alt="" width="40" height="47" decoding="async">` : `<img class="wi-ku" src="img/widok/kostki-${k}.svg?v=1" alt="" width="44" height="44" decoding="async">`;
   const KAFLE = ["energia", "inwestycje", "gra", "caly"];
-  const kafel = (k, atr) => { const q = k === "gra" ? GRA : WIDOKI[k], t = `<span class="wi-ob"><img src="${obraz(k)}" alt="" width="320" height="180" decoding="async">${kulka(k)}</span><b>${q.n}</b><small>${q.o}</small>`; return k === "gra" ? `<a class="wi-kafel" href="${GRA.href}" data-przejscie="#7DB36B">${t}</a>` : `<button type="button" class="wi-kafel" ${atr}>${t}</button>`; };
+  const kafel = (k, atr) => { const q = k === "gra" ? GRA : WIDOKI[k], t = `<span class="wi-ob"><img src="${obraz(k)}" alt="" width="320" height="180" decoding="async">${kostki(k)}</span><b>${q.n}</b><small>${q.o}</small>`; return k === "gra" ? `<a class="wi-kafel" href="${GRA.href}" data-przejscie="#7DB36B">${t}</a>` : `<button type="button" class="wi-kafel" ${atr}>${t}</button>`; };
   const ZAWSZE = new Set(["Wygląd i informacje", "Działki i adresy"]);
   const czytaj = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const params = new URLSearchParams(location.search), zLinku = ktory(params.get("widok")), poprzedni = ktory(czytaj());
@@ -83,7 +83,7 @@
     const t = W().tabs || KOLEJ, jak = nav.querySelector(".jak");
     for (const k of [...t, ...KOLEJ.filter(k => !t.includes(k))]) { const b = nav.querySelector(`[data-t="${k}"]`); if (b) nav.insertBefore(b, jak); }
     nav.insertBefore(guzik, jak);
-    guzik.innerHTML = `${kulka(id)}<span class="dl">${W().n}</span><span class="kr">Moduły</span>${ic("caret-down")}`;
+    guzik.innerHTML = `${kostki(id)}<span class="dl">${W().n}</span><span class="kr">Moduły</span>${ic("caret-down")}`;
     guzik.setAttribute("aria-label", `Moduł serwisu: ${W().n}. Zmień`); guzik.title = "Zmień moduł serwisu";
   }
 
@@ -103,7 +103,7 @@
     const g = W().grupy, kol = g ? [...sekcje].sort((a, b) => { const x = g.indexOf(nazwa(a)), y = g.indexOf(nazwa(b)); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }) : sekcje;
     let po = znacznik; for (const s of kol) { po.after(s); po = s; const poza = !!g && !g.includes(nazwa(s)) && !ZAWSZE.has(nazwa(s)); s.classList.toggle("wi-poza", poza); s.classList.toggle("wi-schowana", !!s.dataset.tylko && s.dataset.tylko !== id); if (poza) s.open = false; }
     po.after(reszta); panel.classList.remove("wi-wszystko"); podpisReszty(); wlaczone();
-    pasek.innerHTML = `${kulka(id)}<span><small>Moduł</small><b>${W().n}</b></span><em>Zmień</em>`;
+    pasek.innerHTML = `${kostki(id)}<span><small>Moduł</small><b>${W().n}</b></span><em>Zmień</em>`;
   }
   /* dział z włączoną warstwą jest zawsze widoczny */
   const wlaczone = () => sekcje?.forEach(s => s.classList.toggle("wi-ma", !!s.querySelector(".layer-entry input[type=checkbox]:checked")));
@@ -128,7 +128,7 @@
     const rz = (i, n, o, a, mini, narz) => { if (typeof a === "function" && a.length && k) a = a(k); const tresc = `${mini ? `<img src="img/widok/t-${mini}.webp?v=1" alt="" width="60" height="45" loading="lazy" decoding="async">` : `<i>${ic(i)}</i>`}<span><b>${n}</b><small>${o}</small></span>${narz ? window.Dostep?.znak(narz) || "" : ""}${ic("caret-right")}`;
       return a.href ? `<a href="${esc(a.href)}">${tresc}</a>` : a.op ? `<button type="button" data-open-opowiesci="${a.op}">${tresc}</button>` : `<button type="button" data-wi="${akcje.push(a) - 1}">${tresc}</button>`; };
     const zad = (L || []).map(q => rz(...q)).join(""), narz = T.length ? `<h4>Narzędzia</h4>${T.map(q => rz(...q)).join("")}` : "";
-    blok.innerHTML = L ? `${k ? `<h3 class="wi-kto">${kulka(id)}${w.n}</h3>` : `<div class="wi-baner"><img src="${obraz(id)}" alt="" width="320" height="180" decoding="async">${kulka(id)}<div><b>${w.n}</b><button type="button" data-wi="${akcje.push(() => otworz()) - 1}">Zmień moduł</button></div></div>`}${w.narzNajpierw ? narz + `<h4>${k ? "Dane i mapa" : "Na mapie"}</h4>` + zad : zad + narz}`
+    blok.innerHTML = L ? `${k ? `<h3 class="wi-kto">${kostki(id)}${w.n}</h3>` : `<div class="wi-baner"><img src="${obraz(id)}" alt="" width="320" height="180" decoding="async">${kostki(id)}<div><b>${w.n}</b><button type="button" data-wi="${akcje.push(() => otworz()) - 1}">Zmień moduł</button></div></div>`}${w.narzNajpierw ? narz + `<h4>${k ? "Dane i mapa" : "Na mapie"}</h4>` + zad : zad + narz}`
       : `<h3>Wybierz moduł</h3><div class="wi-siatka">${KAFLE.map(q => kafel(q, `data-wi="${akcje.push(() => ustaw(q)) - 1}"`)).join("")}</div>`;
   }
   document.addEventListener("plots:dostep", () => start());

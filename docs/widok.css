@@ -1,5 +1,5 @@
 /* Widok serwisu: zakładki spoza widoku są schowane, chyba że właśnie otwarte z linku. */
-html[data-widok=energia] #atlasNav [data-t=opowiesci]:not([aria-pressed=true]),
+html:is([data-widok=energia],[data-widok=inwestycje]) #atlasNav [data-t=opowiesci]:not([aria-pressed=true]),
 html[data-widok=energia] #atlasNav .gra{display:none!important}
 #atlasNav .wi-btn{margin-left:auto;border:1.5px solid #cfdbe0;padding:7px 11px;min-height:40px;color:#254b5d}
 #atlasNav .wi-btn .kr{display:none}#atlasNav .wi-btn svg:last-child{width:14px;height:14px}

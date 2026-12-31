@@ -30,5 +30,5 @@ test('Map of the day: LAEA centre, orientation and fitted shape bounds',()=>{
 test('Map of the day: integrated in Polska panel, old pages redirect, cache versions agree',()=>{
   assert.match(read('index.html'),/id="mapaDniaOpen"/);assert.match(read('index.html'),/id="mapaDniaDialog"/);
   assert.match(read('mapapolski/wstep.js'),/href="\?mapadnia=1/);assert.match(read('pigulka.html'),/location.replace/);
-  for(const asset of ['mapa-dnia.js?v=1','mapa-dnia.css?v=1','data/mapa-dnia/index.json?v=1',...published.topics.map(t=>'data/mapa-dnia/'+t.id+'.json?v=1')])assert.ok(read('sw.js').includes('"'+asset+'"'));
+  for(const asset of ['mapa-dnia.js?v=2','mapa-dnia.css?v=1','data/mapa-dnia/index.json?v=1',...published.topics.map(t=>'data/mapa-dnia/'+t.id+'.json?v=1')])assert.ok(read('sw.js').includes('"'+asset+'"'));
 });

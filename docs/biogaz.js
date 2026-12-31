@@ -44,7 +44,7 @@ body.biogaz-on :is(#panel,.side-mods,#collapse,#search,#mpKamerdyner,.urz-pin,.u
  body.biogaz-on.layers-open .bg{display:none}body.biogaz-on :is(.fabs,.maplibregl-ctrl-top-right){display:none!important}}
 html:not(.no-anim):not(.bez-ruchu) .bg:not([hidden]){animation:bg .3s cubic-bezier(.2,1,.4,1)}@keyframes bg{from{opacity:0;transform:translateY(12px)}}`;
   document.head.append(Object.assign(document.createElement("style"), { textContent: css }));
-  let box = null, okno = null, on = false, D = null, pt = null, R = 15, udz = 25, ha = 0, dom = 500, bylo = null, schowane = [], wynik = null, nr = 0, t = 0, pop = null, siatka = null, wroc = null, otw = new Set(), GM = null, gmStan = "", gm = null, wlas = null;
+  let box = null, okno = null, on = false, D = null, pt = null, R = 15, udz = 25, ha = 0, dom = 500, bylo = null, schowane = [], wynik = null, nr = 0, t = 0, pop = null, siatka = null, otw = new Set(), GM = null, gmStan = "", gm = null, wlas = null;
   const mobil = () => innerWidth < 768, ruch = () => document.documentElement.classList.contains("bez-ruchu") ? 0 : 900;
   const margines = () => mobil() ? { top: 112, left: 12, right: 12, bottom: (box?.offsetHeight || 300) + 84 } : { top: 30, right: 80, bottom: 30, left: 420 };
   const km = (a, b) => { const k = Math.cos((a[1] + b[1]) / 2 * Math.PI / 180); return Math.hypot((a[0] - b[0]) * 111.32 * k, (a[1] - b[1]) * 111.2); };
@@ -54,7 +54,7 @@ html:not(.no-anim):not(.bez-ruchu) .bg:not([hidden]){animation:bg .3s cubic-bezi
   /* ---------- dane ---------- */
   const js = n => fetch(`data/biogaz/${n}.json?v=1`).then(r => { if (!r.ok) throw Error(n); return r.json(); });
   let czek = null;
-  const dane = () => czek ||= Promise.all([js("instalacje"), js("zrodla"), js("poglowie"), js("gpz"), window.MunicipalityContext.ready(), fetch("data/energia-plan/gminy.json?v=2").then(r => r.json()).catch(() => ({ g: [] }))]).then(([i, z, p, g, k, n]) => (D = { n: new Map(n.g.map(q => [q[0], q[1]])), i: i.p, stan: i.stan, z, p, g, k: new Map(k.map(f => [f.id, f])), pow: new Map() })).catch(e => { czek = null; throw e; });
+  const dane = () => czek ||= Promise.all([js("instalacje"), js("zrodla"), js("poglowie"), js("gpz"), window.MunicipalityContext.ready(), fetch("data/energia-plan/gminy.json?v=3").then(r => r.json()).catch(() => ({ g: [] }))]).then(([i, z, p, g, k, n]) => (D = { n: new Map(n.g.map(q => [q[0], q[1]])), i: i.p, stan: i.stan, z, p, g, k: new Map(k.map(f => [f.id, f])), pow: new Map() })).catch(e => { czek = null; throw e; });
   /* powierzchnia gminy w km2 z jej granic */
   const pow = id => { if (D.pow.has(id)) return D.pow.get(id); let s = 0; for (const p of D.k.get(id)?.polygons || []) p.forEach((r, n) => { let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] * r[i][1] - r[i][0] * r[j][1]); const y = r[0][1]; s += (n ? -1 : 1) * Math.abs(a / 2) * 111.32 * Math.cos(y * Math.PI / 180) * 111.2; }); D.pow.set(id, s); return s; };
   /* zwierzęta w kole: pogłowie gminy razy część jej powierzchni, która leży w kole */
@@ -67,7 +67,7 @@ html:not(.no-anim):not(.bez-ruchu) .bg:not([hidden]){animation:bg .3s cubic-bezi
   /* ---------- siatka terenu ---------- */
   const SW = 1024 * 256, px = ([lo, la]) => { const s = Math.sin(la * Math.PI / 180); return [(lo + 180) / 360 * SW, (.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * SW]; }, ll = (x, y) => [x / SW * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * y / SW))) * 180 / Math.PI];
   const kaf = new Map();
-  const kafel = (x, y) => { const k = x + "-" + y; if (!kaf.has(k)) kaf.set(k, fetch(`data/biogaz/kafle/${k}.webp?v=3`).then(r => r.ok ? r.blob() : null).then(b => b && createImageBitmap(b, { colorSpaceConversion: "none", premultiplyAlpha: "none" })).catch(() => { kaf.delete(k); return null; })); return kaf.get(k); };
+  const kafel = (x, y) => { const k = x + "-" + y; if (!kaf.has(k)) kaf.set(k, fetch(`data/biogaz/kafle/${k}.webp?v=4`).then(r => r.ok ? r.blob() : null).then(b => b && createImageBitmap(b, { colorSpaceConversion: "none", premultiplyAlpha: "none" })).catch(() => { kaf.delete(k); return null; })); return kaf.get(k); };
   async function teren(c, r) {
     const [cx, cy] = px(c), pr = r * 1000 / (40075016.7 * Math.cos(c[1] * Math.PI / 180) / SW), x0 = Math.floor(cx - pr) - 2, y0 = Math.floor(cy - pr) - 2, w = Math.ceil(2 * pr) + 5;
     const cv = Object.assign(document.createElement("canvas"), { width: w, height: w }), g = cv.getContext("2d", { willReadFrequently: true }); g.fillStyle = "#808080"; g.fillRect(0, 0, w, w); const Z = [];
@@ -161,7 +161,7 @@ html:not(.no-anim):not(.bez-ruchu) .bg:not([hidden]){animation:bg .3s cubic-bezi
       ${sek("wiecej", "A gdyby zebrać więcej?", `Teraz liczymy ${UDZ[udz]} nawozu${ha ? ` i ${fmt(ha)} ha kukurydzy` : ", bez kukurydzy"}`, `<p>Całego nawozu nie da się zebrać: część zostaje na polach, część rolnicy zużywają sami.</p><span class="bg-e">Ile nawozu trafi do biogazowni</span>${seg("udz", [[10, "10%"], [25, "25%"], [50, "50%"], [75, "75%"]], udz, "Ile nawozu trafi do biogazowni")}<span class="bg-e">Do tego kukurydza z pól</span>${seg("ha", [[0, "bez"], [100, "100 ha"], [250, "250 ha"], [500, "500 ha"]], ha, "Kukurydza na kiszonkę")}`)}
       ${sek("kto", "Czy ktoś już tu to robi?", w.i.length ? `Tak, najbliżej ${esc(w.i[0][2])}, ${fmt(w.i[0].km, 0)} km stąd` : `Nie w tym promieniu. Najbliżej: ${esc(w.nb[2])}, ${fmt(w.nb.km, 0)} km`, `<p>${w.i.length ? `W promieniu ${R} km ${odm(w.i.length, "działa", "działają", "działa")} ${fmt(w.i.length)} ${odm(w.i.length, "biogazownia rolnicza", "biogazownie rolnicze", "biogazowni rolniczych")}, razem ${moc(w.i.reduce((a, q) => a + q[3], 0))}. One też potrzebują surowca z tej okolicy.` : "Nikt nie zbiera tu jeszcze surowca, więc cały jest do wzięcia."} Działające biogazownie to duże zielone kropki na mapie.</p>`)}
       ${sek("siec", "Gdzie podłączyć do sieci?", `${esc(st0?.[2] || "Najbliższa stacja")}, ${fmt(st0?.km, 0)} km stąd${st0?.[3] > 0 ? ", jest wolne miejsce" : st0?.[3] === 0 ? ", brak wolnego miejsca" : ""}`, `<table class="bg-t">${G}</table>`)}
-      <div class="bg-2"><button type="button" class="bg-b" data-link>${ic("link")}Kopiuj link</button><button type="button" class="bg-b gl" data-opo>${ic("book-open")}Opowieść</button></div><button type="button" class="bg-b" data-ener>${ic("lightning")}Policz prąd dla całej gminy</button>
+      <button type="button" class="bg-b" data-link>${ic("link")}Kopiuj link</button><button type="button" class="bg-b" data-ener>${ic("lightning")}Policz prąd dla całej gminy</button>
       <p class="bg-u">To wstępny szacunek, a nie projekt. O budowie decydują plan gminy, ocena środowiskowa, zgoda na przyłączenie i umowy z rolnikami.</p>`;
     e.querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => { d.open ? otw.add(d.dataset.f) : otw.delete(d.dataset.f); widac(); }));
     box.classList.add("ma");
@@ -201,16 +201,15 @@ html:not(.no-anim):not(.bez-ruchu) .bg:not([hidden]){animation:bg .3s cubic-bezi
       if (b.matches(".bg-x")) close(); else if (d.r) { R = +d.r; b.parentNode.querySelectorAll("button").forEach(q => q.setAttribute("aria-pressed", q === b)); if (pt) wskaz(pt); } else if (d.udz) { udz = +d.udz; odswiez(); } else if (d.ha) { ha = +d.ha; odswiez(); } else if (d.dom) { dom = +d.dom; maluj(); policzGm(); rysuj(); odswiez(); }
       else if (d.przyklad) { R = 15; wskaz(PRZ[+d.przyklad][1]); } else if (d.gm) { const q = gm?.d.find(q => q.id === d.gm); if (q) wskaz(q.c); } else if ("gmkod" in d) GM?.pytaj(); else if ("gmznow" in d) wczytajGm(nr).then(poGm); else if ("lepsze" in d) { if (zam()) return odmowa(); const c = lepsze(); if (c) wskaz(c); else app.toast("W tym promieniu nie ma takiego miejsca. Zmniejsz odległość od domów albo zwiększ promień."); }
       else if ("link" in d) { const u = `${location.origin}${location.pathname}?biogaz=${pt[0].toFixed(4)},${pt[1].toFixed(4)},${R}`; (navigator.clipboard?.writeText(u) || Promise.reject()).then(() => app.toast("Link skopiowany"), () => prompt("Skopiuj link do tego miejsca:", u)); }
-      else if ("opo" in d) opowiesc(); else if ("ener" in d) { const g = window.MunicipalityContext.local(pt[0], pt[1]); close(false); window.AtlasEnergia?.({ adres: g || "" }); } });
+       else if ("ener" in d) { const g = window.MunicipalityContext.local(pt[0], pt[1]); close(false); window.AtlasEnergia?.({ adres: g || "" }); } });
   }
   const promien = () => seg("r", [[5, "5 km"], [10, "10 km"], [15, "15 km"], [20, "20 km"], [30, "30 km"]], R, "Promień");
-  async function opowiesc() { const w = wroc; close(false); try { (window.Opowiesci || await window.AtlasLoadStories()).open("biogaz", w?.story === "biogaz" ? w.idx : 0); } catch { app.toast("Nie udało się wczytać opowieści. Spróbuj ponownie."); } }
   const klaw = e => { if (e.key === "Escape" && !document.body.classList.contains("layers-open")) { e.stopPropagation(); close(); } };
   /* Na czas planera inne warstwy znikają, a po zamknięciu wracają. */
   const przelacz = (i, v) => { const el = document.getElementById(i); if (el && el.checked !== v) { el.checked = v; el.dispatchEvent(new Event("change", { bubbles: true })); } };
   async function open(o = {}) {
     if (on) { if (o.pt) wskaz(o.pt); return; } on = true; if (!box) zbuduj(); if (window.HerbyMapa?.isOpen()) window.HerbyMapa.close(false); window.NazwyMapa?.close(false); window.EnergiaPlan?.close(false); window.Inwestycje?.close(false); window.Potencjal?.close(false); app.closeLayers?.();
-    bylo = { c: map.getCenter(), z: map.getZoom() }; wroc = o.wroc || null; schowane = [...document.querySelectorAll("#layerPanel .layer-entry input[type=checkbox]:checked")].map(i => i.id).filter(i => i && !/^(lyr|poi)/.test(i)); for (const i of schowane) przelacz(i, false);
+    bylo = { c: map.getCenter(), z: map.getZoom() }; schowane = [...document.querySelectorAll("#layerPanel .layer-entry input[type=checkbox]:checked")].map(i => i.id).filter(i => i && !/^(lyr|poi)/.test(i)); for (const i of schowane) przelacz(i, false);
     document.body.classList.add("biogaz-on"); box.hidden = false; okno?.ustaw(false); box.classList.remove("ma"); pt = wynik = siatka = null; if (o.r && [5, 10, 15, 20, 30].includes(o.r)) R = o.r; otw.clear(); $("h2").textContent = "Co da biogazownia w tej okolicy?"; napisy(); pokaz();
     window.UIHistory?.open("biogaz", () => close(true)); map.on("click", klik); map.on("styledata", styl); addEventListener("keydown", klaw, true);
     if (o.pt) return wskaz(o.pt); if (map.getZoom() < 6 || o.wroc) map.fitBounds([[14.1, 49], [24.2, 54.9]], { padding: margines(), duration: ruch() });

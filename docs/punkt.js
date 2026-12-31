@@ -11,8 +11,9 @@ window.Punkt = (function () {
   /* ---------- kafle ---------- */
   let prot = false;
   const zrodlo = (n, attribution) => { if (!prot && window.pmtiles) { try { maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile); } catch { /* już dodany */ } prot = true; }
-    return { type: n === "egms" ? "raster" : "vector", ...(n === "egms" ? { tileSize: 256 } : {}), url: `pmtiles://${KAFLE}/${n}.pmtiles`, attribution }; };
-  const LOKALNE = { zabytki: "data/zabytki/zabytki.pmtiles" }, arch = new Map(), plik = n => { if (!arch.has(n)) arch.set(n, new pmtiles.PMTiles(LOKALNE[n] ? new URL(LOKALNE[n], document.baseURI).href : `${KAFLE}/${n}.pmtiles`)); return arch.get(n); };
+    return { type: n === "egms" ? "raster" : "vector", ...(n === "egms" ? { tileSize: 256 } : {}), url: `pmtiles://${KAFLE}/${PLIK[n] || n}.pmtiles`, attribution }; };
+  const PLIK = { oze: "oze-20261231" }; // nowe wydanie warstwy ma nową nazwę, żeby otwarte mapy nie mieszały starego spisu kafli z nowym plikiem
+  const LOKALNE = { zabytki: "data/zabytki/zabytki.pmtiles" }, arch = new Map(), plik = n => { if (!arch.has(n)) arch.set(n, new pmtiles.PMTiles(LOKALNE[n] ? new URL(LOKALNE[n], document.baseURI).href : `${KAFLE}/${PLIK[n] || n}.pmtiles`)); return arch.get(n); };
   /* czytnik kafla wektorowego (MVT): { warstwa: [{ p, t, g }] }, g to lista linii w jednostkach kafla */
   function mvt(b) {
     let p = 0; const td = new TextDecoder(), dv = new DataView(b.buffer, b.byteOffset, b.byteLength), W = {};
@@ -70,13 +71,13 @@ window.Punkt = (function () {
   /* ---------- wiatrak w punkcie: warstwa obszarów i siatka powodów z planera energii ---------- */
   async function siatka(m) {
     const n = 1024 * 256, X = Math.floor((m.lon + 180) / 360 * n), Y = Math.floor((1 - Math.asinh(Math.tan(m.lat * Math.PI / 180)) / Math.PI) / 2 * n);
-    const r = await fetch(`data/biogaz/kafle/${X >> 8}-${Y >> 8}.webp?v=3`); if (!r.ok) return null; const b = await createImageBitmap(await r.blob(), { colorSpaceConversion: "none", premultiplyAlpha: "none" });
+    const r = await fetch(`data/biogaz/kafle/${X >> 8}-${Y >> 8}.webp?v=4`); if (!r.ok) return null; const b = await createImageBitmap(await r.blob(), { colorSpaceConversion: "none", premultiplyAlpha: "none" });
     const c = document.createElement("canvas"); c.width = c.height = 1; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(b, -(X & 255), -(Y & 255)); return x.getImageData(0, 0, 1, 1).data;
   }
   async function wiatrak(m, oze) {
     const c = (oze.wiatr || []).find(wSrodku)?.p.c, s = await siatka(m).catch(() => null); if (!s && !c) return null;
-    const ochk = !!(s && s[2] & 64); if (c === 1) return { ustawa: [], wytyczne: [], ochk }; if (c === 2) return { ustawa: [], wytyczne: ["blisko"], ochk };
-    const u = [], w = []; if ((s[0] & 7) < 5) u.push("bud700"); if (s[0] & 8) u.push("chron"); if (s[2] & 1) u.push("nn"); if (s[2] & 2) w.push("las"); else if (s[2] & 4) w.push("pgl100"); if (s[2] & 8) w.push("rzeka"); if (s[2] & 16) w.push("potok"); if (s[2] & 32) w.push("woda");
+    const ochk = !!(s && s[2] & 64); if (c === 1) return { ustawa: [], wytyczne: [], ochk }; if (c === 2) return { ustawa: [], wytyczne: s && s[2] & 136 ? [s[2] & 128 && "las200", s[2] & 8 && "woda200"].filter(Boolean) : ["blisko"], ochk };
+    const u = [], w = []; if ((s[0] & 7) < 5) u.push("bud700"); if (s[0] & 8) u.push("chron"); if (s[2] & 1) u.push("nn"); if (s[2] & 2) w.push("las"); else if (s[2] & 4) w.push("pgl100"); if (s[2] & 16) w.push("cenne"); if (s[2] & 32) w.push("woda");
     if (!u.length && !w.length) w.push("skraj"); return { ustawa: u, wytyczne: w, ochk };
   }
   async function energia(m) {

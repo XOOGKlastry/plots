@@ -90,7 +90,7 @@
     const links=$('#mdSources');links.replaceChildren();for(const id of t.sources){const a=el('a','BDL '+id);a.href='https://bdl.stat.gov.pl/api/v1/variables/'+id;a.target='_blank';a.rel='noopener noreferrer';links.append(a);}
     if(t.id==='gryfy'){const a=el('a','Otwórz mozaikę herbów →');a.href='./?herby=1';links.append(a);}
     const e=$('#mdExamples');e.replaceChildren();for(const x of t.examples){const b=el('button',null);b.type='button';b.append(el('strong',x.n),el('small',x.info));b.onclick=()=>{setSelected(x.k);canvas.scrollIntoView({block:'nearest'});};e.append(b);}
-    legend(t);canvas.setAttribute('aria-label',t.title+'. '+t.insight);
+    legend(t);const po=s=>root.Jezyk?.czysty?.(s)??s;canvas.setAttribute('aria-label',po(t.title)+(/[?!]$/.test(t.title)?' ':'. ')+po(t.insight));
   }
   async function show(id){
     const rev=++revision;selected=null;filter=null;values=null;file=null;
@@ -120,7 +120,7 @@
     for(const [k,n] of Object.entries(manifest.names).filter(([k,n])=>n.toLocaleLowerCase('pl-PL').includes(q)||k.startsWith(q)).slice(0,8)){const b=el('button',n+' · '+k);b.type='button';b.onclick=()=>{setSelected(k);list.replaceChildren();};list.append(b);}
   };
   function wrap(c,text,max){const lines=[];let line='';for(const word of String(text).split(/\s+/)){const next=line?line+' '+word:word;if(line&&c.measureText(next).width>max){lines.push(line);line=word;}else line=next;}if(line)lines.push(line);return lines;}
-  function lines(c,text,x,y,size,weight,color,max,leading){c.font=weight+' '+size+'px system-ui, sans-serif';c.fillStyle=color;for(const line of wrap(c,text,max)){c.fillText(line,x,y);y+=leading;}return y;}
+  function lines(c,text,x,y,size,weight,color,max,leading){c.font=weight+' '+size+'px system-ui, sans-serif';c.fillStyle=color;for(const line of wrap(c,root.Jezyk?.czysty?.(text)??text,max)){c.fillText(line,x,y);y+=leading;}return y;}
   async function renderExport(format){
     const t=current,rev=revision;if(!values)return;$('#mdExport').hidden=false;$('#mdExportStatus').textContent='Tworzę grafikę…';
     $('#mdDownload').hidden=true;$('#mdFileShare').hidden=true;$('#mdPreview').hidden=true;
