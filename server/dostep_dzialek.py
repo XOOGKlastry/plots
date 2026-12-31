@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Dostęp do działek na kod ważny jeden dzień, działki gminne dla planerów i dane planera inwestycji (folder inwestycje obok pliku z kodami, poza repozytorium).
+"""Dostęp do działek na kod ważny jeden dzień, działki gminne dla planerów, dane planera inwestycji i potencjał gmin (foldery inwestycje i potencjal obok pliku z kodami, poza repozytorium).
 Kody leżą poza repozytorium, w pliku kody-dzialek.json (tylko skróty SHA-256 z czasem wydania). Serwer nie przyjmie kodu starszego niż 24 godziny,
 nawet gdyby w pliku stał późniejszy termin. Kod wymienia się na bilet podpisany kluczem serwera, ważny nie dłużej niż sam kod."""
 import base64, collections, gzip, hashlib, hmac, json, os, re, secrets, threading, time
@@ -9,7 +9,7 @@ from flask import Response, request
 DOBA = 24 * 3600
 FOLDER = Path(os.environ.get("PLOTS_KODY", str(Path.home() / "dzialki")))
 KODY, SEKRET = FOLDER / "kody-dzialek.json", FOLDER / "kody-dzialek.sekret"
-CHRONIONE = {"tile", "dzialka", "at_point", "gminne", "inwestycje"}  # nazwy funkcji w public_api.py i poniżej
+CHRONIONE = {"tile", "dzialka", "at_point", "gminne", "inwestycje", "potencjal"}  # nazwy funkcji w public_api.py i poniżej
 INWEST = {"gminy", "przetargi", "tereny", "plany", "ue", "dotacje", "mieszkania", "gunb"}
 PROB, OKNO, PROB_RAZEM = 10, 600, 200  # nieudane próby na jeden adres i razem, w ciągu 10 minut
 MIASTA = {"146501": "1465", "106101": "1061", "126101": "1261", "306401": "3064", "026401": "0264"}  # działki tych miast mają kody dzielnic
@@ -74,6 +74,17 @@ SELECT id_dzialki, numer_dzialki, nazwa_obrebu, round(a::numeric / 1e4, 2)::floa
 FROM s WHERE a >= %(min)s ORDER BY a DESC LIMIT 3000"""
 
 
+_kartki = {}
+
+
+def _karty(p):
+    """dane i kontakty gmin, czytane ponownie dopiero po zmianie pliku"""
+    m = p.stat().st_mtime_ns
+    if _kartki.get("m") != m:
+        _kartki.update(d=json.loads(p.read_text(encoding="utf-8")), m=m)
+    return _kartki["d"]
+
+
 def zakres(k):
     p = MIASTA.get(k[:6], k[:6])
     return p, p + "~"
@@ -112,6 +123,24 @@ def register(app, pool):
             return _json(json.loads((FOLDER / "inwestycje" / (f"{nazwa}/{gmina}.json" if gmina else f"{nazwa}.json")).read_text(encoding="utf-8")), pack=True)
         except (OSError, ValueError):
             return _json({"error": "Zbiór jest teraz niedostępny"}, 503)
+
+    @app.get("/api/potencjal")
+    @app.get("/api/potencjal/<gmina>")
+    def potencjal(gmina=None):
+        """bez kodu gminy: lista policzonych gmin; z kodem: ograniczenia i miejsca w gminie razem z jej danymi i kontaktem"""
+        if gmina is not None and not re.fullmatch(r"[0-9]{7}", gmina):
+            return _json({"error": "Nie ma takiej gminy"}, 404)
+        p = FOLDER / "potencjal"
+        try:
+            if gmina is None:
+                return _json(json.loads((p / "_lista.json").read_text(encoding="utf-8")), pack=True)
+            d = json.loads(gzip.decompress((p / f"{gmina}.json.gz").read_bytes()))
+            d["dane"] = _karty(p / "_gminy.json").get(gmina)
+            return _json(d, pack=True)
+        except FileNotFoundError:
+            return _json({"error": "Tej gminy jeszcze nie policzyliśmy"}, 404)
+        except (OSError, ValueError):
+            return _json({"error": "Dane są teraz niedostępne"}, 503)
 
     @app.get("/api/gminne")
     def gminne():

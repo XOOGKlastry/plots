@@ -209,7 +209,7 @@ html:not(.no-anim):not(.bez-ruchu) .bg:not([hidden]){animation:bg .3s cubic-bezi
   /* Na czas planera inne warstwy znikają, a po zamknięciu wracają. */
   const przelacz = (i, v) => { const el = document.getElementById(i); if (el && el.checked !== v) { el.checked = v; el.dispatchEvent(new Event("change", { bubbles: true })); } };
   async function open(o = {}) {
-    if (on) { if (o.pt) wskaz(o.pt); return; } on = true; if (!box) zbuduj(); if (window.HerbyMapa?.isOpen()) window.HerbyMapa.close(false); window.NazwyMapa?.close(false); window.EnergiaPlan?.close(false); window.Inwestycje?.close(false); app.closeLayers?.();
+    if (on) { if (o.pt) wskaz(o.pt); return; } on = true; if (!box) zbuduj(); if (window.HerbyMapa?.isOpen()) window.HerbyMapa.close(false); window.NazwyMapa?.close(false); window.EnergiaPlan?.close(false); window.Inwestycje?.close(false); window.Potencjal?.close(false); app.closeLayers?.();
     bylo = { c: map.getCenter(), z: map.getZoom() }; wroc = o.wroc || null; schowane = [...document.querySelectorAll("#layerPanel .layer-entry input[type=checkbox]:checked")].map(i => i.id).filter(i => i && !/^(lyr|poi)/.test(i)); for (const i of schowane) przelacz(i, false);
     document.body.classList.add("biogaz-on"); box.hidden = false; okno?.ustaw(false); box.classList.remove("ma"); pt = wynik = siatka = null; if (o.r && [5, 10, 15, 20, 30].includes(o.r)) R = o.r; otw.clear(); $("h2").textContent = "Co da biogazownia w tej okolicy?"; napisy(); pokaz();
     window.UIHistory?.open("biogaz", () => close(true)); map.on("click", klik); map.on("styledata", styl); addEventListener("keydown", klaw, true);

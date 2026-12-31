@@ -21,6 +21,7 @@
   const otworzInwestycje = () => { app.closeLayers?.(); window.AtlasInwestycje?.({ adres: G()?.current?.() || "" }); }, inwest = adres => () => { app.closeLayers?.(); window.AtlasInwestycje?.({ adres }); };
   const DZ = window.WYDANIE === "dzialki"; // wydanie z działkami (wydanie.js)
   const N = { planer: ["solar-panel", "Planer energii gminy", "czy starczy jej własnego prądu", planer, "planer", "planer-energii"], biogaz: ["pitchfork", "Planer biogazowni", "obornik, zakłady i dobre pola", biogaz, "biogaz", "planer-biogazu"], an: ["ruler", "Pomiary i analizy", "teren, energia, cienie, odległości", analiza, "analiza", "pomiary"],
+    pot: ["target", "Potencjał gminy", "gdzie zmieści się słońce, wiatr i biogaz", () => { app.closeLayers?.(); window.AtlasPotencjal?.({ adres: G()?.current?.() || "" }); }],
     inwest: ["crane", "Planer inwestycji", "przetargi, pozwolenia, tereny i dotacje", otworzInwestycje],
     ranking: ["chart-bar", "Ranking gmin pod OZE", "arkusz z ocenami i miejscami", arkusz(), "ranking", "ranking-oze"], raport: ["file-text", "Raport PDF gminy", "dane, wykresy i źródła do druku", raport, "raport", "raport-gminy"],
     prez: ["play", "Prezentacja gminy", "na spotkanie albo sesję rady", prezentacja, "prezentacja", "prezentacja"], dz: ["file-text", `Raport PDF ${DZ ? "działki" : "miejsca"}`, "adres, plan i zagrożenia do druku", () => { szukajAdresu(); app.toast("Wybierz adres albo punkt na mapie. Raport PDF jest na jego karcie."); }, "raport", "raport-dzialki"] };
@@ -32,14 +33,14 @@
       start: async () => { await idz("mapa"); otworzInwestycje(); },
       skroty: [["hammer", "Pozwolenia na budowę", "bloki, hale, sklepy i energia", inwest("pozwolenia")], ["crane", "Przetargi", "budowy i remonty", inwest("przetargi")], ["map-pin", "Tereny na sprzedaż", "działki i zakłady", inwest("tereny")], ["hand-coins", "Dotacje", "otwarte nabory", inwest("dotacje")], ["chart-bar", "Kto inwestuje najwięcej", "wszystkie gminy po kolei", inwest("ranking")]],
       gmina: [["coins", "Finanse i firmy", "budżet i dane tej gminy", dzial("Finanse i firmy")], ["map-trifold", "Plany w gminie", "ile terenu obejmują", dzial("Planowanie")]],
-      narzedzia: [N.inwest, N.an], narzGminy: [N.inwest, N.an] },
+      narzedzia: [N.inwest, N.pot, N.an], narzGminy: [N.inwest, N.pot, N.an] },
     energia: { n: "Energia", narzNajpierw: true, i: "lightning", o: "Sieci, wolne moce, wiatr, słońce i biogaz",
       tabs: ["mapa", "statystyki", "dashboard", "profil"], dzialy: ["Energia i ciepło", "Infrastruktura", "Planowanie", "Środowisko"], wsk: "turbiny_100km2",
       grupy: ["Energetyka", "Planowanie OZE", "OZE i klimat", "Planowanie przestrzenne", "Powietrze"],
       start: async () => { await idz("mapa"); wlacz(["en-wn", "en-moce"]); pokazSkroty(); },
       skroty: [["plug", "Wolne moce przyłączeniowe", "przy głównych punktach zasilania", warstwa("en-wn", "en-moce"), "moce"], ["pinwheel", "Miejsca pod wiatraki i fotowoltaikę", "wskazane tereny z odległością do sieci", strefa("en-miejsca", 9.5, 18.3, 52.3, "okolice Konina"), "miejsca", "strefy-oze"], ["map-trifold", "Strefy OZE w planach ogólnych", "gdzie gminy je przewidują", strefa("en-pog", 10.8, 16.95, 51.6, "okolice Rawicza"), "pog", "strefy-oze"], ["poland", "Wiatraki w gminach", "ile działa na 100 km²", mapaPolski("turbiny_100km2"), "wiatraki"], ["book-open", "Skąd się bierze prąd", "opowieść", opowiesc("prad"), "prad"]],
       gmina: [["lightning", "Energia i ciepło", "wskaźniki tej gminy", dzial("Energia i ciepło")], ["plug", "Wolne moce w okolicy", "włącz na mapie", warstwa("en-wn", "en-moce")], ["map-trifold", "Plany w gminie", "ile terenu obejmują", dzial("Planowanie")]],
-      narzedzia: [N.an, N.planer, N.biogaz, N.inwest, N.ranking], narzGminy: [N.an, N.planer, N.biogaz, N.inwest, ["chart-bar", "Ocena pod OZE", "arkusz dla tej gminy", k => arkusz(k), "ranking", "ranking-oze"]] },
+      narzedzia: [N.pot, N.an, N.planer, N.biogaz, N.inwest, N.ranking], narzGminy: [N.pot, N.an, N.planer, N.biogaz, N.inwest, ["chart-bar", "Ocena pod OZE", "arkusz dla tej gminy", k => arkusz(k), "ranking", "ranking-oze"]] },
   };
   const GRA = { n: "Polski Atlas: The Game", o: "Gry geograficzne, karty i Podbój Polski", href: "https://xoogklastry.github.io/Miasta-pl/" };
   const DAWNE = { wskazniki: "caly", samorzad: "caly", odkrywca: "caly", gmina: "caly", dzialka: "inwestycje", dom: "inwestycje" };
