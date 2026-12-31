@@ -154,10 +154,10 @@ html:not(.no-anim):not(.bez-ruchu) .an:not([hidden]){animation:an .3s cubic-bezi
 
   /* ---------- analiza ---------- */
   function punkt(p) { P = [p]; stawZnaki(); rysuj(); if (zamkniete()) return pokaz(); wejdz(analizuj); }
-  const ETAPY = [["plany", "pokrycie", "teren", "zagrozenia", "przyroda"], ["energia", "sieci", "okolica", "powietrze"], ["slonce", "grunt"]];
+  const ETAPY = [["plany", "pokrycie", "teren", "zagrozenia", "przyroda"], ["energia", "sieci", "okolica", "powietrze", "dom"], ["slonce", "grunt", "ceny", "obok", "uciazliwosci"], ["koszty", "wyjasnij"]].map(E => E.filter(id => D.DZIALY.some(q => q[0] === id)));
   async function analizuj() {
     const typ = tryb === "punkt" ? "punkt" : "obszar"; if (typ === "obszar" && P.length < 3) return; const G = D.geometria(typ, [...P]); if (G.ha > MAX_HA) return app.toast("Obszar jest za duży. Zaznacz najwyżej 50 km²."); if (typ === "obszar" && G.ha < .005) return app.toast("Obszar jest za mały.");
-    const n = ++nr, w = wyn = { G, R: {}, tytul: typ === "punkt" ? "Wskazane miejsce" : `Obszar ${D.ha(G.ha)}`, pod: "", start: Date.now() }; otw.clear(); box.scrollTop = 0; pokaz(); window.Track?.("analiza", { typ, ha: Math.round(G.ha) });
+    const n = ++nr, w = wyn = { G, R: {}, tytul: typ === "punkt" ? "Wskazane miejsce" : `Obszar ${D.ha(G.ha)}`, pod: "", start: Date.now() }; G.R = w.R; otw.clear(); box.scrollTop = 0; pokaz(); window.Track?.("analiza", { typ, ha: Math.round(G.ha) });
     (async () => { const [k, a] = await Promise.all([D.kodGminy(G.m).catch(() => null), typ === "punkt" ? window.Punkt.adresPunkt(G.m).catch(() => null) : null]), g = k && await D.nazwaGminy(k).catch(() => ""); w.gmina = k; if (a?.address && a.m < 200) { w.tytul = a.m < 30 ? a.address : `Okolice: ${a.address}`; } w.pod = [przyk && "Przykład", typ === "punkt" ? `${G.m.lat.toFixed(5)}, ${G.m.lon.toFixed(5)}` : `obwód ${dl(M.obwod(P))}`, g && `gmina ${g}`].filter(Boolean).join(", "); if (n === nr) naglowek(); })();
     for (const E of ETAPY) { await Promise.all(E.map(id => sprawdz(id, w, n))); if (n !== nr || !on) return; } w.koniec = true; naglowek();
   }

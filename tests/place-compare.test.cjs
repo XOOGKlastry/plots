@@ -56,7 +56,7 @@ test("all three modules load after ExtraLayers and are cached in matching versio
  const html=read("index.html"),sw=read("sw.js");
  for(const n of ["place-environment","place-discovery","place-compare"]){
    for(const ext of ["js","css"]){const asset=(html.match(new RegExp(n+"\\."+ext+"\\?v=\\d+"))||[])[0];assert.ok(asset,n+"."+ext);assert.ok(sw.includes('"'+asset+'"'),asset);}
-   assert.ok(html.indexOf('src="extra-layers.js?v=4"')<html.indexOf('src="'+n+'.js?v='));
+   assert.ok(html.indexOf('src="extra-layers.js?v=5"')<html.indexOf('src="'+n+'.js?v='));
  }
  assert.ok(html.indexOf('src="place-environment.js?v=')<html.indexOf('src="place-compare.js?v='));
  assert.match(read("terrain.js"),/PLOTS_TERRAIN = \{ loadInto, handleClick, floodAt \}/);
@@ -92,6 +92,6 @@ test("existing analysis uses the same conservative MZP wording and preserved ver
  const a=read("analiza-dane.js"), sw=read("sw.js"), side=read("side-modules.js"), html=read("index.html");
  assert.doesNotMatch(a,/"Powódź".*?"nie grozi"/);
  assert.match(a,/Brak wskazania nie oznacza braku zagrożenia/);
- assert.ok(side.includes("analiza-dane.js?v=8")&&sw.includes("analiza-dane.js?v=8"));
- assert.ok(html.includes("side-modules.js?v=139")&&sw.includes("side-modules.js?v=139"));
+ assert.ok(side.includes("analiza-dane.js?v=9")&&sw.includes("analiza-dane.js?v=9"));
+ assert.ok(html.includes("side-modules.js?v=140")&&sw.includes("side-modules.js?v=140"));
 });
