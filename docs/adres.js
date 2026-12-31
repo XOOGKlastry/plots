@@ -35,7 +35,8 @@
     new MutationObserver(pozniej).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     const d = document.getElementById("gminaDialog"); if (d) new MutationObserver(pozniej).observe(d, { attributes: true, attributeFilter: ["open"] });
     for (const z of ["plots:gmina", "plots:state", "stats:close"]) document.addEventListener(z, pozniej);
-    addEventListener("popstate", pozniej);
+    /* Cofnięcie po zamknięciu karty gminy wraca do wpisu, który ma jeszcze tab=…: czyścimy go od razu, bo odświeżenie w tej chwili otworzyłoby kartę od nowa. */
+    addEventListener("popstate", () => { if (!czeka.has("karta") && !document.getElementById("gminaDialog")?.open && new URLSearchParams(location.search).has("tab")) popraw(); pozniej(); });
     setTimeout(() => { czeka.clear(); pozniej(); }, 25000); // odnośnik, którego widoku nie dało się otworzyć
   }
   window.Adres = { nowy, popraw };

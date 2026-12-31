@@ -12,7 +12,9 @@ require('./przegladarka.cjs')(async({base,strona})=>{
  assert.doesNotMatch(await page.locator('body').innerText(),/miasta-pl|polskoznawca/i);
  await page.locator('[data-category="Przegląd"]').click();assert.ok(await page.locator('.metric-section').count()>=6);
  await page.locator('[data-category="Ludność"]').click();await page.locator('#dataYear').selectOption('2024');assert.match(await page.locator('.indicator-grid').first().innerText(),/13\s461/);
- await page.locator('#closeGmina').click();await page.locator('#layersFab').click();
+ // Zamknięcie profilu cofa historię; adres nie może ani na jedną klatkę wrócić do tab=…, bo odświeżenie otworzyłoby profil od nowa.
+ await page.evaluate(()=>{window.__tab=[];const p=document.getElementById('gminaDialog');const f=()=>{if(!p.open)__tab.push(new URL(location.href).searchParams.get('tab'));if(__tab.length<40)requestAnimationFrame(f)};f()});
+ await page.locator('#closeGmina').click();await page.waitForFunction(()=>__tab.length>=40);assert.deepEqual(await page.evaluate(()=>__tab.filter(Boolean)),[]);await page.locator('#layersFab').click();
  for(const id of ['mpzp','pog','pog-draft'])assert.equal(await page.locator(`[data-plan="${id}"]`).count(),1,id);assert.ok(await page.locator('#networkSelect option').count()>=60);
  await page.evaluate(()=>DistanceModule.open({lon:16.8619,lat:54.5803},'szkola'));
  await page.waitForFunction(()=>PLOTS.map.getSource('near-poi')._data.features.length>0,{timeout:30000});
@@ -32,11 +34,9 @@ require('./przegladarka.cjs')(async({base,strona})=>{
  await page.keyboard.press('Escape');
  await page.locator('#layersFab').click();await page.locator('#installApp').evaluate(e=>e.closest('.layer-section').open=true);await page.locator('#installApp').click();assert.equal(await page.locator('#installDialog').evaluate(e=>e.open),true);await page.keyboard.press('Escape');
  await page.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.active,{timeout:30000});
- // Po zamknięciu panelu adres przez chwilę ma jeszcze tab=…; odświeżenie w tym momencie otworzyłoby profil od nowa.
- const czysty=()=>page.waitForFunction(()=>!new URL(location.href).searchParams.has('tab'));await page.waitForTimeout(500);await czysty();
  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  const manifest=await page.evaluate(async()=>fetch('manifest.webmanifest').then(r=>r.json()));assert.equal(manifest.display,'standalone');
- await czysty();await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
+ await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
  await page.locator('#tab-gmina').click();await page.locator('[data-gmina-details]').waitFor();await page.locator('[data-gmina-details]').click();await page.locator('[data-category="Ludność"]').click();assert.match(await page.locator('#gminaDetails').innerText(),/13\s211/);
  await context.setOffline(false);
  assert.deepEqual(errors,[]);
