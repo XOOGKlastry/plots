@@ -21,7 +21,8 @@
     // Redaktor może wskazać okres wprost, niezależnie od miny maskotki.
     const manual = period(step.k?.rokPodkladu ?? step.rokPodkladu);
     if (manual) return manual;
-    const declared = period(window.OPOWIESCI_CZAS_KROK?.(st, step)?.rok);
+    const redakcja = window.OPOWIESCI_CZAS_KROK?.(st, step);
+    const declared = period(redakcja?.rok);
     if (declared) return declared;
     const own = [].concat(step.k?.sym || []);
     // Animacje z własnymi historycznymi zdjęciami / planem / bryłami
@@ -31,6 +32,7 @@
     const first = s?.rok ?? s?.datyKadrow?.[0] ?? s?.datyEtapow?.[0]?.[1] ?? s?.datyPrzystankow?.[0];
     const timed = period(Array.isArray(first) ? first[0] : first);
     if (timed) return timed;
+    if (redakcja?.bezDaty === true) return null;
     return narrationFor(step,html);
   }
   // Rok mapy nigdy nie jest rokiem opowieści. Nie korzystamy z opisów zdjęć,

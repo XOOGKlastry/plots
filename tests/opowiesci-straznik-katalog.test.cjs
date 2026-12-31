@@ -49,3 +49,28 @@ test("rok w kontekście głównej sceny, nie w pobocznym zdaniu lub przypadku zd
  assert.equal(narrationFor(s("Spalony ratusz", "W 1888 roku zbudowano ratusz. W czasie wojny spłonął.")),null);
  assert.equal(narrationFor({title:"Odbudowa",k:{t:"W 1929 roku zbudowano dworzec. W 2024 roku go odnowiono.",rokOpowiesci:2024}}).from,2024);
 });
+
+test("ręcznie przeczytana partia 31 grudnia: data głównego zdarzenia i świadomie niedatowane sceny",()=>{
+ const window={};for(const f of ["opowiesci-czas.js","opowiesci-podklady.js"])vm.runInNewContext(read(f),{window});
+ const choices={
+  kultowe:[1999,null,null,1981,null,null,null,null,null,1983,null],
+  kwinto:[1981,1981,1981,1981,1981,1981,1981,1981,null,null],
+  przebranie:[1967,2014,null,"2015–2016",null,1997,null,1974,null,null,1983],
+  zaglebia:[null,null,null,1995,null,null,null,"1990–1999","XIX w.",null,2006],
+  kopyto:[null,"XIX w.","XVIII w.","XIX w.",1937,null,"1615–1619",1661,"XIX w.",1889,null],
+  porodowki:[2025,"2010–2025","2010–2026",2025,1912,1943,1971,2006,"2010–2025",2025,2026,2025]
+ };
+ let n=0,dated=0,neutral=0;
+ for(const [id,expected] of Object.entries(choices)){
+  const st=stories.find(x=>x.id===id);assert.equal(st.steps.length,expected.length);
+  for(const [i,step] of st.steps.entries()){
+   n++;const d=window.OPOWIESCI_CZAS_KROK(st,step),p=window.OPOWIESCI_PODKLADY.timeFor(st,step);
+   assert.ok(d,id+" / "+step.title);
+   if(expected[i]===null){neutral++;assert.equal(d.bezDaty,true,step.title);assert.equal(p,null,step.title);assert.equal(d.rok,undefined);}
+   else{dated++;assert.equal(d.rok,expected[i],step.title);assert.equal(JSON.stringify(p),JSON.stringify(window.OPOWIESCI_PODKLADY.period(expected[i])),step.title);}
+   assert.ok(["curious","happy","sad"].includes(d.mina));
+   assert.equal(window.OPOWIESCI_CZAS_KROK(st,{...step,k:{...step.k,t:"Zmieniono tekst opowieści."}}),undefined,step.title);
+  }
+ }
+ assert.deepEqual([n,dated,neutral],[66,41,25]);
+});
