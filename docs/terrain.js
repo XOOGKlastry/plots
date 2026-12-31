@@ -52,8 +52,11 @@
     { id: "gunb", label: "Nowe inwestycje", desc: "Pozwolenia na budowę i zgłoszenia od 2021 r. (GUNB)", kw: "pozwolenia na budowę inwestycje gunb zgłoszenia budowy deweloper",
       add() { map.addSource("terr-gunb", window.Punkt.zrodlo("gunb", "GUNB, RWDZ"));
         addGunbImages();
-        map.addLayer({ id: "terr-gunb", type: "symbol", source: "terr-gunb", "source-layer": "gunb", layout: { "icon-image": gunbKey, "icon-size": ["interpolate", ["linear"], ["zoom"], 12, .5, 14, .75, 17, 1], "icon-allow-overlap": ["step", ["zoom"], false, 15, true], "icon-padding": 0 } }); },
-      ids: ["terr-gunb"], legend: () => `<div class="terr-legend">${GUNB.map(([, col, glyph, lab]) => `<span><img class="terr-sq" src="${sqUrl(col, glyph)}" alt="">${esc(lab)}</span>`).join("")}</div>` + `<small class="terr-unit">Widoczne po przybliżeniu. Punkt to środek terenu z wniosku.</small>` },
+        map.addLayer({ id: "terr-gunb", type: "symbol", source: "terr-gunb", "source-layer": "gunb", layout: { "icon-image": gunbKey, "icon-size": ["interpolate", ["linear"], ["zoom"], 12, .5, 14, .75, 17, 1], "icon-allow-overlap": ["step", ["zoom"], false, 15, true], "icon-padding": 0 } });
+        /* z daleka: liczba wniosków w okolicy, dotknięcie przybliża */
+        map.addLayer({ id: "terr-gunb-n", type: "circle", source: "terr-gunb", "source-layer": "gunb_n", maxzoom: 12, paint: { "circle-color": "#af52de", "circle-opacity": .82, "circle-stroke-color": "#fff", "circle-stroke-width": 1.5, "circle-radius": ["interpolate", ["linear"], ["sqrt", ["get", "n"]], 1, 9, 10, 13, 40, 19, 120, 27] } });
+        map.addLayer({ id: "terr-gunb-nt", type: "symbol", source: "terr-gunb", "source-layer": "gunb_n", maxzoom: 12, layout: { "text-field": ["case", [">=", ["get", "n"], 1000], ["concat", ["to-string", ["round", ["/", ["get", "n"], 1000]]], document.documentElement.lang === "en" ? "k" : " tys."], ["to-string", ["get", "n"]]], "text-size": 11.5, "text-font": ["Barlow Semi Condensed Medium"], "text-allow-overlap": true }, paint: { "text-color": "#fff" } }); },
+      ids: ["terr-gunb", "terr-gunb-n", "terr-gunb-nt"], legend: () => `<div class="terr-legend">${GUNB.map(([, col, glyph, lab]) => `<span><img class="terr-sq" src="${sqUrl(col, glyph)}" alt="">${esc(lab)}</span>`).join("")}</div>` + `<small class="terr-unit">Z daleka widać liczbę wniosków, po przybliżeniu pojedyncze budowy. Położenie bierzemy z numeru działki, a gdy go brakuje, z adresu.</small>` },
     { id: "egms", label: "Ruchy terenu", desc: "Osiadanie i wypiętrzanie 2016–2020 (Copernicus EGMS)", kw: "osiadanie ruchy terenu szkody górnicze egms satelita",
       add() { map.addSource("terr-egms", window.Punkt.zrodlo("egms", "Copernicus EGMS · PIG-PIB"));
         map.addLayer({ id: "terr-egms", type: "raster", source: "terr-egms", paint: { "raster-opacity": .8 } }, firstSymbol()); },
@@ -186,7 +189,7 @@
       const cb = document.getElementById("terr-" + L.id);
       cb.checked = app.store.get("terrain." + L.id, false);
       if (cb.checked) apply(L, true);
-      cb.onchange = () => { app.store.set("terrain." + L.id, cb.checked); apply(L, cb.checked); syncPills(); if (cb.checked && !flying && map.getZoom() < ({ gunb: 12, lasy: 11, powodz: 14, internet: 14 }[L.id] || 0)) app.toast("Przybliż mapę, aby zobaczyć tę warstwę"); };
+      cb.onchange = () => { app.store.set("terrain." + L.id, cb.checked); apply(L, cb.checked); syncPills(); if (cb.checked && !flying && map.getZoom() < ({ lasy: 11, powodz: 14, internet: 14 }[L.id] || 0)) app.toast("Przybliż mapę, aby zobaczyć tę warstwę"); };
     }
     panel.dispatchEvent(new Event("change", { bubbles: true }));
   }
@@ -349,6 +352,7 @@
   }
   // Below the parcel zoom a tap on the census layer opens the district card.
   function handleClick(e) {
+    if (map.getLayer("terr-gunb-n") && map.queryRenderedFeatures(e.point, { layers: ["terr-gunb-n"] }).length) { map.easeTo({ center: e.lngLat, zoom: Math.min(13, map.getZoom() + 2.5) }); return true; }
     if (!spisOn() || map.getZoom() >= (window.PLOTS_CFG_MINZ || 13)) return false;
     if (!map.queryRenderedFeatures(e.point, { layers: ["terr-spis"] }).length) return false;
     const place = { lon: e.lngLat.lng, lat: e.lngLat.lat };

@@ -140,7 +140,7 @@
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-inwestycje]");if(!b)return;const d=b.closest("dialog"),adres=b.dataset.inwestycje;if(d?.open)d.close();setTimeout(()=>inwest({adres}),d?250:0);});
   if(q.has("inwestycje")){const start=()=>inwest({adres:/^(1|)$/.test(q.get("inwestycje"))?"":q.get("inwestycje")});if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Potencjał gminy: prezentacja ograniczeń i miejsc pod słońce, wiatr, biogaz i inne inwestycje. Też za kodem dziennym. Przycisk [data-potencjal="kod gminy"] albo adres ?potencjal=kod.
-  const potencjal=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?load("potencjal.js?v=2","Potencjal").then(b=>b.open(o)):k.pytaj({potencjal:true,potem:()=>potencjal(o)})).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."));
+  const potencjal=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?load("potencjal.js?v=3","Potencjal").then(b=>b.open(o)):k.pytaj({potencjal:true,potem:()=>potencjal(o)})).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."));
   window.AtlasPotencjal=potencjal;
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-potencjal]");if(!b)return;const d=b.closest("dialog"),adres=b.dataset.potencjal;if(d?.open)d.close();setTimeout(()=>potencjal({adres}),d?250:0);});
   if(q.has("potencjal")){const start=()=>potencjal({adres:q.get("potencjal")});if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}

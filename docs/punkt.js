@@ -12,7 +12,7 @@ window.Punkt = (function () {
   let prot = false;
   const zrodlo = (n, attribution) => { if (!prot && window.pmtiles) { try { maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile); } catch { /* już dodany */ } prot = true; }
     return { type: n === "egms" ? "raster" : "vector", ...(n === "egms" ? { tileSize: 256 } : {}), url: `pmtiles://${KAFLE}/${PLIK[n] || n}.pmtiles`, attribution }; };
-  const PLIK = { oze: "oze-20261231" }; // nowe wydanie warstwy ma nową nazwę, żeby otwarte mapy nie mieszały starego spisu kafli z nowym plikiem
+  const PLIK = { oze: "oze-20261231", gunb: "gunb-20261231" }; // nowe wydanie warstwy ma nową nazwę, żeby otwarte mapy nie mieszały starego spisu kafli z nowym plikiem
   const LOKALNE = { zabytki: "data/zabytki/zabytki.pmtiles" }, arch = new Map(), plik = n => { if (!arch.has(n)) arch.set(n, new pmtiles.PMTiles(LOKALNE[n] ? new URL(LOKALNE[n], document.baseURI).href : `${KAFLE}/${PLIK[n] || n}.pmtiles`)); return arch.get(n); };
   /* czytnik kafla wektorowego (MVT): { warstwa: [{ p, t, g }] }, g to lista linii w jednostkach kafla */
   function mvt(b) {

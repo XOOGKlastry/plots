@@ -15,3 +15,15 @@ test("Karta terenu: miejsca, plan, strefa ekonomiczna, dotacje i porównanie z g
 test("Wiatraki: cztery odległości od wody, domyślnie 200 m, a zapisany wiatrak nie zmienia numeru po przełączeniu",()=>{assert.match(js,/WODY = \[\[0, "Bez pasa"\], \[50, "50 m"\], \[200, "200 m"\], \[500, "500 m"\]\]/);assert.match(js,/ustawWode\(200\); S = kroki\(\)/);assert.match(js,/nrM = \(s, i\) => s\.nr \?\? i/);
  const f=new Function("D","z",`let woda=200;const zachowane=()=>z;${/function ustawWode[\s\S]*?\n/.exec(js)[0]}${/const zWyboru = [\s\S]*?\n/.exec(js)[0]}return{ustawWode,zWyboru}`),D={wi:{gm:[{c:1},{c:2},{c:3}],pr:[],war:{200:{gm:[1,0],pr:[],ha:5,g:null},500:{gm:[2],pr:[],ha:9,g:null}}}},o=f(D,new Set(["wi0"]));
  o.ustawWode(200);assert.deepEqual(D.wi.gm.map(s=>s.nr),[1,0]);assert.deepEqual(o.zWyboru(),[]);o.ustawWode(500);assert.deepEqual(D.wi.gm.map(s=>s.nr),[2]);assert.equal(D.wi.n,1);assert.equal(D.wi.haW,9);assert.equal(o.zWyboru()[0][0],"wi0");});
+test("Woda przy słońcu i biogazie: 25 m dla gnojowicy, 50 m od wałów, a pasy 50, 100 i 200 m tylko do porównania",()=>{assert.match(js,/const WODA_K = \{ pv: "[^"]*15 m[^"]*50 m od wałów[^"]*", bio: "[^"]*25 m[^"]*50 m od wałów/);assert.match(js,/PASY = \[\[0, "Bez pasa"\], \[50, "50 m"\], \[100, "100 m"\], \[200, "200 m"\]\]/);
+ const d=JSON.parse(R("data/en/ui.json"));for(const k of [...js.match(/const WODA_K = \{ pv: "([^"]+)", bio: "([^"]+)"/)].slice(1))assert.ok(d[k],k);
+ const f=new Function("D","pas","fmt","ile",`${js.match(/const PASY = \[\[.*?\]\];/)[0]}${js.match(/  function pasPanel\(d\) \{[\s\S]*?\n  \}\n/)[0]}return pasPanel`),D={wodaw:{pv:{ha:100,50:{ha:7},100:{ha:20},200:{ha:40}}},pv:{gm:[{x:{wod:["r",60]}},{x:{wod:["r",120]}},{x:{}}]}};
+ const g=m=>f(D,{pv:m},String,n=>n+" miejsc")("pv");assert.match(g(100),/20\u00a0ha bliżej niż 100 m[\s\S]*80\u00a0ha w całej gminie[\s\S]*: 2 z 3 miejsc/);assert.match(g(50),/: 3 z 3 miejsc/);assert.match(g(0),/Odjęliśmy 15 m/);assert.equal(f({pv:{gm:[]}},{pv:0},String,String)("pv"),"");});
+test("Prezentacja pokazuje każdy gminny teren raz, a zastosowania zmienia przyciskami",()=>{
+ const i=js.indexOf("const metry ="),j=js.indexOf("const terenZ ="),k=js.indexOf("{",i),kod=js.slice(i,j);
+ const D={pv:{gm:[{d:["a","b"],c:[19,50],ha:3},{d:["e"],c:[19.2,50],ha:1}],pr:[]},wi:{gm:[{d:["c"],c:[19.1,50],ha:4,nr:7}],pr:[]},bio:{gm:[{d:["b"],c:[19.001,50],ha:2},{d:["e"],c:[19.25,50],ha:9}],pr:[]},in:{mag:[{d:["a","b"],c:[19,50],ha:3}],fir:[],mie:[{d:["z"],c:[19,50.1],ha:.2}]}};
+ const T=new Function("D","nrM","WSP",kod+";grupuj();return {tereny,bezPar};")(D,(s,i)=>s.nr??i,{});
+ assert.deepEqual(T.tereny.map(g=>g.L.map(q=>q[1])),[["pv0","bio0","mag0"],["pv1"],["wi7"],["bio1"],["mie0"]]);
+ assert.deepEqual(T.bezPar([{ha:5,c:[19,50]},{ha:5,c:[19.001,50]},{ha:5,c:[19.1,50]}]).map(q=>q[1]),[0,2]);
+ assert.doesNotMatch(js,/To samo miejsce pasuje też tu/);assert.match(js,/data-rola/);assert.ok(k>0);
+});
