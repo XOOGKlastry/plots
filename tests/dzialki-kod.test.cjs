@@ -38,3 +38,13 @@ test("punkty próbne leżą w środku działki, także z dziurą",()=>{
  const P=punkty({type:"Polygon",coordinates:[k(0,10),k(4,6)]},q=>q,1);assert.equal(P.length,96);assert.ok(P.every(([x,y])=>!(x>4&&x<6&&y>4&&y<6)));assert.equal(punkty({type:"MultiPolygon",coordinates:[[k(0,2)],[k(8,10)]]},q=>q,1).length,8);
  assert.equal(punkty({type:"Polygon",coordinates:[k(0,.01)]},q=>q,1).length,1);assert.equal(srodek([]),null);assert.deepEqual([...srodek([[0,0],[5,5],[10,10]])],[5,5]);
 });
+test("jeden kod do wszystkiego: bilet kodu dziennego otwiera każde narzędzie, a po terminie żadnego",async()=>{
+ const vm=require("node:vm"),pam={},zdarz={},wyslane=[],zrob=()=>{const window={},document={getElementById:()=>null,createElement:()=>({}),head:{append(){}},addEventListener:(n,f)=>{(zdarz[n]||=[]).push(f)},dispatchEvent:e=>wyslane.push(e.n)};
+  window.DzialkiKod={dostepne:()=>true,wejdz:async s=>{if(s!=="dobrykod")return{blad:"Ten kod jest nieprawidłowy albo już wygasł."};const d=Math.floor(Date.now()/1000)+3600;pam["mp.dzialki"]=JSON.stringify({t:"x",do:d});zdarz["plots:dzialki"].forEach(f=>f());return{do:d}}};
+  vm.runInNewContext(R("docs/dostep.js"),{window,document,location:{href:"https://x.pl/"},history:{replaceState(){}},localStorage:{getItem:k=>pam[k]??null,setItem:(k,v)=>{pam[k]=v}},fetch:async()=>({ok:true,json:async()=>JSON.parse(R("docs/data/dostep-klucz.json"))}),crypto:require("node:crypto").webcrypto,atob,TextEncoder,TextDecoder,Uint8Array,URL,CustomEvent:class{constructor(n){this.n=n}},setTimeout});return window.Dostep;};
+ const D=zrob(),plat=D.lista().filter(q=>q.p!=="otwarte").map(q=>q.id);assert.ok(plat.length>8);for(const i of plat)assert.equal(D.moze(i,"m"),false,i);
+ assert.match((await D.dodaj("zlykod")).blad,/nieprawidłowy/);for(const i of plat)assert.equal(D.moze(i),false,i);
+ assert.ok((await D.dodaj("dobrykod")).k);for(const i of plat)assert.equal(D.moze(i,"m"),true,i);assert.ok(wyslane.includes("plots:dostep"));assert.equal(pam["mp.kody"],undefined,"kodu dziennego nie zapisujemy na stałe");
+ pam["mp.dzialki"]=JSON.stringify({t:"x",do:Math.floor(Date.now()/1000)-1});for(const i of plat)assert.equal(D.moze(i),false,i);
+ assert.match(R("docs/side-modules.js"),/window\.AtlasDzialkiKod=wejscieDzialki/);assert.match(R("docs/dzialki-kod.js"),/Ten sam kod otwiera wszystko/);
+});

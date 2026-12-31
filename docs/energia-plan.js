@@ -214,7 +214,7 @@ html:not(.no-anim):not(.bez-ruchu) .ep:not([hidden]){animation:ep .3s cubic-bezi
   const ilePV = v => moc(v / HA), ileWi = n => `${n >= 40 ? "co najmniej 40" : fmt(n)} ${n >= 40 ? "wiatraków" : odm(n, "wiatrak", "wiatraki", "wiatraków")}`;
   function sekGm() {
     if (!gmStan) return ""; const g = ter?.gm, kilka = W.length > 1; let h;
-    if (gmStan === "kod") h = `<p>Rodzaj własności działek otwiera osobny kod, ważny jeden dzień. Planer wstawi wtedy wiatraki, panele i biogazownię najpierw na działki gminne.</p><button type="button" class="ep-b gl" data-gmkod>${ic("map-pin")}Wpisz kod do działek</button>`;
+    if (gmStan === "kod") h = `<p>Rodzaj własności działek otwiera kod ważny jeden dzień. Planer wstawi wtedy wiatraki, panele i biogazownię najpierw na działki gminne.</p><button type="button" class="ep-b gl" data-gmkod>${ic("map-pin")}Wpisz kod do działek</button>`;
     else if (gmStan === "blad") h = `<p>Serwer działek teraz nie odpowiada. Reszta planera działa bez niego.</p><button type="button" class="ep-b" data-gmznow>Spróbuj ponownie</button>`;
     else if (gmStan === "czeka") h = "<p>Sprawdzam działki.</p>";
     else if (g.znane < .1) h = `<p>Powiat nie podaje tu rodzaju własności działek, więc nie wiemy, które są gminne. Ich listę ma urząd gminy.</p>`;

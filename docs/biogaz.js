@@ -104,7 +104,7 @@ html:not(.no-anim):not(.bez-ruchu) .bg:not([hidden]){animation:bg .3s cubic-bezi
   const poGm = () => { if (!on || !wynik) return; const y = box.scrollTop; warstwy(); rysuj(); pokaz(); box.scrollTop = y; };
   function sekGm() {
     if (!gmStan) return ""; let o, h; const T = gm?.d.filter(q => q.ok) || [], tu = wlas?.grupa === "4";
-    if (gmStan === "kod") { o = "Potrzebny kod do działek"; h = `<p>Rodzaj własności działek otwiera osobny kod, ważny jeden dzień. Planer pokaże wtedy działki gminne, na których biogazownia może stanąć.</p><button type="button" class="bg-b gl" data-gmkod>${ic("map-pin")}Wpisz kod do działek</button>`; }
+    if (gmStan === "kod") { o = "Potrzebny kod do działek"; h = `<p>Rodzaj własności działek otwiera kod ważny jeden dzień. Planer pokaże wtedy działki gminne, na których biogazownia może stanąć.</p><button type="button" class="bg-b gl" data-gmkod>${ic("map-pin")}Wpisz kod do działek</button>`; }
     else if (gmStan === "blad") { o = "Serwer działek nie odpowiada"; h = `<p>Reszta planera działa bez niego.</p><button type="button" class="bg-b" data-gmznow>Spróbuj ponownie</button>`; }
     else if (gmStan === "czeka") { o = "Sprawdzam działki"; h = "<p>Sprawdzam działki.</p>"; }
     else { o = tu ? "Tak, ten punkt leży na działce gminnej" : T.length ? `${fmt(T.length)} ${odm(T.length, "pasująca działka", "pasujące działki", "pasujących działek")}, najbliższa ${fmt(T[0].km, 1)} km stąd` : gm.znane < .1 ? "Nie wiadomo, które działki są gminne" : "Nie ma pasującej działki w tym promieniu";
