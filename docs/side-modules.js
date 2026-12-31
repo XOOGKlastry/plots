@@ -130,7 +130,7 @@
   if(q.has("biogaz")){const v=q.get("biogaz").split(",").map(Number),start=()=>biogaz({pt:v.length>1&&v.every(Number.isFinite)?v.slice(0,2):null,r:v[2]});
     if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Działki: wejście na kod ważny jeden dzień (dzialki-kod.js) i działki gminne w planerach (gminne.js). Bez adresu serwera ich nie ma.
-  const wejscieDzialki=()=>load("dzialki-kod.js?v=8","DzialkiKod");
+  const wejscieDzialki=()=>load("dzialki-kod.js?v=9","DzialkiKod");
   window.AtlasDzialkiKod=wejscieDzialki;
   window.AtlasGminne=()=>wejscieDzialki().then(k=>k.dostepne()?load("gminne.js?v=1","Gminne"):null).catch(()=>null);
   if(window.WYDANIE==="dzialki"||q.has("dzien"))wejscieDzialki().then(k=>k.start()).catch(()=>app.toast("Nie udało się wczytać wejścia do działek. Odśwież stronę."));
@@ -143,6 +143,11 @@
   const potencjal=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?load("potencjal.js?v=3","Potencjal").then(b=>b.open(o)):k.pytaj({potencjal:true,potem:()=>potencjal(o)})).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."));
   window.AtlasPotencjal=potencjal;
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-potencjal]");if(!b)return;const d=b.closest("dialog"),adres=b.dataset.potencjal;if(d?.open)d.close();setTimeout(()=>potencjal({adres}),d?250:0);});
+  // Mieszkania i domy: wolna ziemia i miejsca pod bloki i domy. Też za kodem dziennym. Przycisk [data-mieszkania="kod gminy"] albo adres ?mieszkania=kod.
+  const mieszkania=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?load("mieszkania.js?v=1","Mieszkania").then(b=>b.open(o)):k.pytaj({mieszkania:true,potem:()=>mieszkania(o)})).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."));
+  window.AtlasMieszkania=mieszkania;
+  document.addEventListener("click",e=>{const b=e.target.closest?.("[data-mieszkania]");if(!b)return;const d=b.closest("dialog"),adres=b.dataset.mieszkania;if(d?.open)d.close();setTimeout(()=>mieszkania({adres}),d?250:0);});
+  if(q.has("mieszkania")){const start=()=>mieszkania({adres:q.get("mieszkania")});if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   if(q.has("potencjal")){const start=()=>potencjal({adres:q.get("potencjal")});if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Planer energii gminy: przycisk [data-energia-plan="kod gminy"] albo adres ?energia=kod.kod,zużycie,słońce,wiatraki,biogaz,magazyn.
   const energia=o=>przez("planer-energii",()=>load("energia-plan.js?v=14","EnergiaPlan").then(b=>b.open(o)).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie.")),{wolno:przykladG(o?.adres),przyklad:()=>energia({adres:PR().strefy.k})});

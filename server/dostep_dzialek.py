@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Dostęp do działek na kod ważny jeden dzień, działki gminne dla planerów, dane planera inwestycji i potencjał gmin (foldery inwestycje i potencjal obok pliku z kodami, poza repozytorium).
+"""Dostęp do działek na kod ważny jeden dzień, działki gminne dla planerów, dane planera inwestycji potencjał gmin i miejsca pod mieszkania (foldery inwestycje, potencjal i mieszkania obok pliku z kodami, poza repozytorium).
 Kody leżą poza repozytorium, w pliku kody-dzialek.json (tylko skróty SHA-256 z czasem wydania). Serwer nie przyjmie kodu starszego niż 24 godziny,
 nawet gdyby w pliku stał późniejszy termin. Kod wymienia się na bilet podpisany kluczem serwera, ważny nie dłużej niż sam kod."""
 import base64, collections, gzip, hashlib, hmac, json, os, re, secrets, threading, time
@@ -9,7 +9,7 @@ from flask import Response, request
 DOBA = 24 * 3600
 FOLDER = Path(os.environ.get("PLOTS_KODY", str(Path.home() / "dzialki")))
 KODY, SEKRET = FOLDER / "kody-dzialek.json", FOLDER / "kody-dzialek.sekret"
-CHRONIONE = {"tile", "dzialka", "at_point", "gminne", "inwestycje", "potencjal"}  # nazwy funkcji w public_api.py i poniżej
+CHRONIONE = {"tile", "dzialka", "at_point", "gminne", "inwestycje", "potencjal", "mieszkania"}  # nazwy funkcji w public_api.py i poniżej
 INWEST = {"gminy", "przetargi", "tereny", "plany", "ue", "dotacje", "mieszkania", "gunb"}
 PROB, OKNO, PROB_RAZEM = 10, 600, 200  # nieudane próby na jeden adres i razem, w ciągu 10 minut
 MIASTA = {"146501": "1465", "106101": "1061", "126101": "1261", "306401": "3064", "026401": "0264"}  # działki tych miast mają kody dzielnic
@@ -137,6 +137,22 @@ def register(app, pool):
             d = json.loads(gzip.decompress((p / f"{gmina}.json.gz").read_bytes()))
             d["dane"] = _karty(p / "_gminy.json").get(gmina)
             return _json(d, pack=True)
+        except FileNotFoundError:
+            return _json({"error": "Tej gminy jeszcze nie policzyliśmy"}, 404)
+        except (OSError, ValueError):
+            return _json({"error": "Dane są teraz niedostępne"}, 503)
+
+    @app.get("/api/mieszkania")
+    @app.get("/api/mieszkania/<gmina>")
+    def mieszkania(gmina=None):
+        """bez kodu gminy: lista policzonych gmin; z kodem: wolna ziemia i miejsca pod bloki i domy"""
+        if gmina is not None and not re.fullmatch(r"[0-9]{7}", gmina):
+            return _json({"error": "Nie ma takiej gminy"}, 404)
+        p = FOLDER / "mieszkania"
+        try:
+            if gmina is None:
+                return _json(json.loads((p / "_lista.json").read_text(encoding="utf-8")), pack=True)
+            return _json(json.loads(gzip.decompress((p / f"{gmina}.json.gz").read_bytes())), pack=True)
         except FileNotFoundError:
             return _json({"error": "Tej gminy jeszcze nie policzyliśmy"}, 404)
         except (OSError, ValueError):

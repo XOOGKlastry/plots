@@ -36,6 +36,8 @@ class T(unittest.TestCase):
         (F / "potencjal").mkdir(exist_ok=True); (F / "potencjal" / "_gminy.json").write_text('{"2477011":{"n":"Tychy"}}', encoding="utf-8"); (F / "potencjal" / "2477011.json.gz").write_bytes(gzip.compress(b'{"k":"2477011"}'))
         self.assertEqual([self.k.get(f"/api/potencjal/{a}?t={t}").status_code for a in ("2477011", "9999999", "abc")], [200, 404, 404]); self.assertEqual(self.k.get("/api/potencjal/2477011").status_code, 403); self.assertEqual(self.k.get("/api/potencjal").status_code, 403)
         self.assertEqual(self.k.get("/api/potencjal/2477011?t=" + t).get_json()["dane"]["n"], "Tychy")
+        (F / "mieszkania").mkdir(exist_ok=True); (F / "mieszkania" / "_lista.json").write_text('{"2477011":["Tychy",1,2,3]}', encoding="utf-8"); (F / "mieszkania" / "2477011.json.gz").write_bytes(gzip.compress(b'{"k":"2477011"}'))
+        self.assertEqual([self.k.get(f"/api/mieszkania{a}?t={t}").status_code for a in ("", "/2477011", "/9999999", "/abc")], [200, 200, 404, 404]); self.assertEqual([self.k.get("/api/mieszkania" + a).status_code for a in ("", "/2477011")], [403, 403])
         zapisz(); self.assertEqual(self.k.get("/api/inwestycje/ue?t=" + t).status_code, 403)
     def test_nigdy_dluzej_niz_doba(self):
         zapisz(("ABCD", "abcdefgh", self.t - 86401, self.t + 9e6)); self.assertEqual(self.wejdz("abcdefgh").status_code, 403)
