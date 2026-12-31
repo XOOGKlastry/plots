@@ -9,7 +9,7 @@
   const napis = n => n < 0 ? "Jest w tej gminie" : `${n.toLocaleString("pl-PL")} w tej gminie`;
   const api = { wGminie, rzadka, napis, RZADKO }; if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   const app = window.PLOTS, panel = document.getElementById("layerPanel"), stan = window.PlotsState; if (!app?.map || !panel || !stan) return;
-  const pliki = {}, wez = w => pliki[w] ||= fetch(`data/warstwy-gminy/${w}.json?v=1`).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { delete pliki[w]; throw e; });
+  const pliki = {}, wez = w => pliki[w] ||= fetch(`data/warstwy-gminy/${w}.json?v=2`).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { delete pliki[w]; throw e; });
   let gmina = null, zrobione = "", tylko = false;
 
   const pasek = document.createElement("div"); pasek.className = "wg-pasek"; pasek.hidden = true;

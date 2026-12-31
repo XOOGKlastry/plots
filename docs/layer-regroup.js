@@ -16,7 +16,7 @@
     ["OZE i klimat", "wind", "", ["x-pogoda-teraz", "x-biogazownie", "zas-wind", "zas-power", "zas-pvout", "zas-ghi", "zas-temp", "x-klimat-st", "x-pory-roku", "x-swieta", "x-slonce", "terr-geotermia", "x-cieplo"], "wiatr_dost2_proc"],
     ["Planowanie OZE", "target", "", ["en-miejsca", "en-wdost", "en-pog"]],
     ["Powietrze", "cloud", "", ["zas-air", "x-gios", "x-eprtr"], "ceeb_kociol_pozakl_proc"],
-    ["Drogi i kolej", "road-horizon", "", ["x-numery", "x-linie", "x-canard", "x-msbd", "x-mapa-drogowa", "x-drogi", "x-zrid", "terr-ruch", "x-kolej", "x-kdp", "x-kolej-daleko", "x-kolej-dawna", "x-tramwaje", "x-rowery", "x-przejscia", "x-przejazdy", "x-czarne", "x-brody", "x-bruk", "x-stacje-obok", "x-tunele", "x-ronda", "x-ekrany"], "sewik_zabici_100k"],
+    ["Drogi i kolej", "road-horizon", "", ["x-numery", "x-linie", "x-canard", "x-msbd", "x-przetargi-2027", "x-mapa-drogowa", "x-drogi", "x-zrid", "terr-ruch", "x-kolej", "x-kdp", "x-kolej-daleko", "x-kolej-dawna", "x-tramwaje", "x-rowery", "x-przejscia", "x-przejazdy", "x-czarne", "x-brody", "x-bruk", "x-stacje-obok", "x-tunele", "x-ronda", "x-ekrany"], "sewik_zabici_100k"],
     ["Lotnictwo i wojsko", "airplane-tilt", "", ["x-lotniska", "x-wojsko", "x-lotnictwo", "x-widma"]],
     ["Turystyka", "person-simple-hike", "", ["x-szlaki-piesze", "x-trasy-rowerowe", "x-narty", "x-wyciagi", "x-schroniska", "x-goraca-woda", "x-szlaki-konne", "x-wspinaczka", "x-lesne", "x-kempingi", "x-dalekie-szlaki", "x-mola", "x-dinozaury", "x-teznie", "x-uzdrowiska", "x-wczasy"]],
     ["Sport, imprezy i noclegi", "soccer-ball", "", ["x-skocznie", "x-pilka", "x-zuzel", "x-hokej", "x-imprezy", "x-noclegi", "x-hotele", "x-bary"]],
