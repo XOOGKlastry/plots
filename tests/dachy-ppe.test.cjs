@@ -2,8 +2,9 @@
 const test = require("node:test"), A = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path");
 const R = f => fs.readFileSync(path.join(__dirname, "../docs", f), "utf8"), e = R("extra-layers.js"), F = JSON.parse(R("data/energia/dachy-tychy.geojson")).features;
 test("dachy w Tychach: każdy budynek ma obrys i punkt, bez działek i właścicieli", () => {
-  A.equal(F.length, 2250); A.equal(F.filter(f => f.geometry.type === "Point").length, 1125);
-  for (const { properties: p } of F) { A.ok(Object.keys(p).every(k => ["o", "t", "f", "a", "p", "j", "m", "kw", "mwh", "n", "pl", "c", "w"].includes(k)), JSON.stringify(p)); A.equal(p.o === 0, p.p === "p"); if (p.o === 1) A.ok(p.kw >= 50); }
+  A.equal(F.length, 2192); A.equal(F.filter(f => f.geometry.type === "Point").length, 1096);
+  for (const { properties: p } of F) { A.ok(Object.keys(p).every(k => ["o", "t", "f", "a", "p", "j", "m", "kw", "mwh", "n", "pl", "c", "w"].includes(k)), JSON.stringify(p)); A.equal(p.o === 0, p.p === "p"); if (p.o === 1) A.ok(p.kw >= 50); A.ok(p.j > 0, "każdy dach obejrzany na aktualnym zdjęciu"); }
+  A.equal(F.filter(f => f.geometry.type === "Point" && f.properties.o === 0).length, 139);
   A.doesNotMatch(R("data/energia/dachy-tychy.geojson"), /247701_/);
 });
 test("PPE: numery są, a karta nie ma opisów z wykazów i mówi o położeniu", () => {

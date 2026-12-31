@@ -12,6 +12,6 @@ test("rzeźba jest podkładem w opowieściach i ma przejście do warstwy", () =>
   assert.match(O, /function unlayers\(\) \{ lotyOff\(\)/); // po wyjściu nie zostaje zdjęcie z opowieści
   assert.match(O, /v: "nmt", n: "Rzeźba"/); assert.match(O, /data-op-rzezba/); assert.match(O, /ExtraLayers\?\.show\("cieniowanie"\)/);
   for (const f of ["opowiesci.js", "opowiesci-dziesiate.js", "opowiesci-szesnaste.js"]) assert.doesNotMatch(czytaj(f), /[,{] lidar: (?!\["2026 Twierdza)/);
-  const h = czytaj("index.html"); assert.ok(h.indexOf("cieniowanie.js") < h.indexOf('src="extra-layers.js?v=7"')); assert.match(czytaj("sw.js"), /"cieniowanie\.js"/);
+  const h = czytaj("index.html"); assert.ok(h.indexOf("cieniowanie.js") < h.indexOf('src="extra-layers.js?v=8"')); assert.match(czytaj("sw.js"), /"cieniowanie\.js"/);
 });
 test("pasek podkładów zawija się w wiersze", () => assert.match(O, /\.op-pk\{[^}]*flex-wrap:wrap/));

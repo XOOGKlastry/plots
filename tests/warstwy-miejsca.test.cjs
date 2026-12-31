@@ -38,7 +38,7 @@ test('kominy, zakłady, promy i brody: zwarte tablice w granicach Polski',()=>{
 });
 test('warstwy są w panelu i w pamięci podręcznej',()=>{
   const r=czytaj('layer-regroup.js');for(const i of Object.keys(K))assert.ok(r.includes(`"x-${i}"`),i);
-  const h=czytaj('index.html');assert.ok(h.indexOf('warstwy-miejsca.js')<h.indexOf('src="extra-layers.js?v=7"'));assert.match(czytaj('sw.js'),/warstwy-miejsca\.js/);
+  const h=czytaj('index.html');assert.ok(h.indexOf('warstwy-miejsca.js')<h.indexOf('src="extra-layers.js?v=8"'));assert.match(czytaj('sw.js'),/warstwy-miejsca\.js/);
   const g=JSON.parse(czytaj('data/miejsca/rolnictwo.json'));assert.ok(Object.keys(g.g).length>2400);for(const z of g.z)assert.ok(K.rolnictwo[z[3]],z[2]);
 });
 test('2026/27: dziewięć aktywnych klubów, Arena Sanok pozostaje lodowiskiem',()=>{
