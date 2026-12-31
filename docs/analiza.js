@@ -243,7 +243,7 @@ html:not(.no-anim):not(.bez-ruchu) .an:not([hidden]){animation:an .3s cubic-bezi
   }
   function open(o = {}) {
     if (!on) {
-      on = true; if (!box) { zbuduj(); B = window.Strefy?.({ box, map, app, M, D, ic, guz, dwa, seg, dl, margines, mobil, ruch, link, wejdz, pelna }) || null; } if (window.HerbyMapa?.isOpen()) window.HerbyMapa.close(false); window.NazwyMapa?.close(false); window.Biogaz?.close(false); window.EnergiaPlan?.close(false); app.closeLayers?.();
+      on = true; if (!box) { zbuduj(); B = window.Strefy?.({ box, map, app, M, D, ic, guz, dwa, seg, dl, margines, mobil, ruch, link, wejdz, pelna }) || null; } if (window.HerbyMapa?.isOpen()) window.HerbyMapa.close(false); window.NazwyMapa?.close(false); window.Biogaz?.close(false); window.EnergiaPlan?.close(false); window.Inwestycje?.close(false); app.closeLayers?.();
       document.body.classList.add("analiza-on"); box.hidden = false; okno?.ustaw(false); P = []; kolo = null; gotowy = false; promien = 0; prof = null; wyn = null; C.m = null; window.UIHistory?.open("analiza", () => close()); map.on("click", klik); map.on("dblclick", dwuklik); map.on("mousemove", rusz); map.on("styledata", styl); addEventListener("keydown", klaw, true); warstwy();
     }
     znakiTrybow(); przyk = false; if (o.adres && zAdresu(o.adres)) return; if (!o.tryb && zamkniete()) o.tryb = "odleglosc"; if (o.tryb && o.tryb !== tryb) ustawTryb(o.tryb); else { if (tryb === "bufory" && !zamkniete()) B?.wlacz(); pokaz(); }

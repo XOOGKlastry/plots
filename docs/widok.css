@@ -22,7 +22,7 @@ html[data-widok=energia] #atlasNav .gra{display:none!important}
 #layerPanel.wi-szuka .wi-reszta{display:none}
 /* Dział „Planowanie OZE” i przyciski planerów są tylko w widoku „Energia”. Z kodem dostępu przyciski działają wszędzie. */
 #layerPanel .wi-schowana:not(.wi-ma){display:none!important}
-html:not([data-widok=energia]):not(.oze-otwarte) :is(.bg-otworz[data-biogaz],.bg-otworz[data-energia-plan]){display:none}
+html:not([data-widok=energia]):not(.oze-otwarte) :is(.bg-otworz[data-biogaz],.bg-otworz[data-energia-plan],.bg-otworz[data-inwestycje]){display:none}
 .en-nar{display:grid;gap:8px;margin:12px 0}.en-nar :is(button,a){display:flex;align-items:center;gap:10px;width:100%;min-height:52px;box-sizing:border-box;padding:8px 12px;border:0;border-radius:13px;background:#eef1f3;color:#1b1e24;font:14px/1.3 var(--ui,system-ui,sans-serif);text-align:left;text-decoration:none;cursor:pointer}.en-nar :is(button,a):hover{background:#e2e8eb}.en-nar :is(button,a):focus-visible{outline:3px solid #30607866;outline-offset:2px}.en-nar span{flex:1;min-width:0}.en-nar b,.en-nar small{display:block}.en-nar small{color:#565b66;font-size:12.5px}
 .wi-reszta{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-top:10px;min-height:44px;border:0;border-radius:13px;background:none;color:#306078;font:650 13px var(--ui);cursor:pointer}
 .wi-reszta[hidden]{display:none}.wi-reszta:hover{background:#eef3f5}.wi-reszta svg{width:18px;height:18px}

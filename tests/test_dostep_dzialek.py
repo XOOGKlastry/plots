@@ -25,6 +25,12 @@ class T(unittest.TestCase):
         self.assertEqual(self.k.get("/api/dzialka?t=" + t).status_code, 200); self.assertEqual(self.k.get("/api/dzialka?t=" + t[:-1] + ("a" if t[-1] != "a" else "b")).status_code, 403)
         n, k, p = t.split("."); self.assertEqual(self.k.get(f"/api/dzialka?t={n}.{int(k) + 999}.{p}").status_code, 403)
         zapisz(); self.assertEqual(self.k.get("/api/dzialka?t=" + t).status_code, 403)  # kod usunięty z pliku
+    def test_inwestycje(self):
+        (F / "inwestycje").mkdir(exist_ok=True); (F / "inwestycje" / "ue.json").write_text('{"d":[1]}', encoding="utf-8")
+        self.assertEqual(self.k.get("/api/inwestycje/ue").status_code, 403); zapisz(("ABCD", "abcdefgh", self.t, self.t + 86400)); t = self.wejdz("abcdefgh").json["t"]
+        r = self.k.get("/api/inwestycje/ue?t=" + t); self.assertEqual((r.status_code, r.json, r.headers["Cache-Control"]), (200, {"d": [1]}, "private, no-store"))
+        self.assertEqual(self.k.get("/api/inwestycje/kody-dzialek?t=" + t).status_code, 404); self.assertEqual(self.k.get("/api/inwestycje/..%2Fkody-dzialek?t=" + t).status_code, 404); self.assertEqual(self.k.get("/api/inwestycje/plany?t=" + t).status_code, 503)
+        zapisz(); self.assertEqual(self.k.get("/api/inwestycje/ue?t=" + t).status_code, 403)
     def test_nigdy_dluzej_niz_doba(self):
         zapisz(("ABCD", "abcdefgh", self.t - 86401, self.t + 9e6)); self.assertEqual(self.wejdz("abcdefgh").status_code, 403)
         zapisz(("ABCD", "abcdefgh", self.t - 3600, self.t + 9e6)); self.assertLessEqual(self.wejdz("abcdefgh").json["do"], self.t + 82801)

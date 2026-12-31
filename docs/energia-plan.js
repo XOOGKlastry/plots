@@ -346,7 +346,7 @@ html:not(.no-anim):not(.bez-ruchu) .ep:not([hidden]){animation:ep .3s cubic-bezi
     if (c === "d" || c === "u") czyje = c; else if (+c >= 10) { czyje = "w"; wlasne = Math.min(5e6, Math.round(+c)); } const l = z.map(Number); return ustaw(w, { z: l.length === 4 && l.every(q => Number.isFinite(q) && q >= 0) ? { pv: l[0], wi: l[1], bio: l[2], mag: l[3] } : null });
   }
   async function open(o = {}) {
-    if (on) { if (o.adres) zAdresu(o.adres); return; } on = true; if (!box) zbuduj(); if (window.HerbyMapa?.isOpen()) window.HerbyMapa.close(false); window.NazwyMapa?.close(false); window.Biogaz?.close(false); app.closeLayers?.();
+    if (on) { if (o.adres) zAdresu(o.adres); return; } on = true; if (!box) zbuduj(); if (window.HerbyMapa?.isOpen()) window.HerbyMapa.close(false); window.NazwyMapa?.close(false); window.Biogaz?.close(false); window.Inwestycje?.close(false); app.closeLayers?.();
     bylo = { c: map.getCenter(), z: map.getZoom() }; wroc = o.wroc || null; schowane = [...document.querySelectorAll("#layerPanel .layer-entry input[type=checkbox]:checked")].map(i => i.id).filter(i => i && !/^(lyr|poi)/.test(i)); for (const i of schowane) przelacz(i, false);
     document.body.classList.add("energia-on"); box.hidden = false; okno?.ustaw(false); W = []; ter = plany = null; dod = false; otw.clear(); pokaz();
     window.UIHistory?.open("energia-plan", () => close(true)); map.on("click", klik); map.on("styledata", styl); addEventListener("keydown", klaw, true);

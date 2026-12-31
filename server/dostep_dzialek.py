@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Dostęp do działek na kod ważny jeden dzień i działki gminne dla planerów.
+"""Dostęp do działek na kod ważny jeden dzień, działki gminne dla planerów i dane planera inwestycji (folder inwestycje obok pliku z kodami, poza repozytorium).
 Kody leżą poza repozytorium, w pliku kody-dzialek.json (tylko skróty SHA-256 z czasem wydania). Serwer nie przyjmie kodu starszego niż 24 godziny,
 nawet gdyby w pliku stał późniejszy termin. Kod wymienia się na bilet podpisany kluczem serwera, ważny nie dłużej niż sam kod."""
 import base64, collections, gzip, hashlib, hmac, json, os, re, secrets, threading, time
@@ -9,7 +9,8 @@ from flask import Response, request
 DOBA = 24 * 3600
 FOLDER = Path(os.environ.get("PLOTS_KODY", str(Path.home() / "dzialki")))
 KODY, SEKRET = FOLDER / "kody-dzialek.json", FOLDER / "kody-dzialek.sekret"
-CHRONIONE = {"tile", "dzialka", "at_point", "gminne"}  # nazwy funkcji w public_api.py i poniżej
+CHRONIONE = {"tile", "dzialka", "at_point", "gminne", "inwestycje"}  # nazwy funkcji w public_api.py i poniżej
+INWEST = {"gminy", "przetargi", "tereny", "plany", "ue", "dotacje", "mieszkania"}
 PROB, OKNO, PROB_RAZEM = 10, 600, 200  # nieudane próby na jeden adres i razem, w ciągu 10 minut
 MIASTA = {"146501": "1465", "106101": "1061", "126101": "1261", "306401": "3064", "026401": "0264"}  # działki tych miast mają kody dzielnic
 _zamek, _proby, _kody, _czas = threading.Lock(), collections.defaultdict(collections.deque), {}, None
@@ -101,6 +102,15 @@ def register(app, pool):
                 return _json({"error": "Ten kod już wygasł." if nr else "Ten kod jest nieprawidłowy albo już wygasł."}, 403)
         k = kody()[nr][1]
         return _json({"t": bilet(nr, k), "do": k})
+
+    @app.get("/api/inwestycje/<nazwa>")
+    def inwestycje(nazwa):
+        if nazwa not in INWEST:
+            return _json({"error": "Nie ma takiego zbioru"}, 404)
+        try:
+            return _json(json.loads((FOLDER / "inwestycje" / f"{nazwa}.json").read_text(encoding="utf-8")), pack=True)
+        except (OSError, ValueError):
+            return _json({"error": "Zbiór jest teraz niedostępny"}, 503)
 
     @app.get("/api/gminne")
     def gminne():

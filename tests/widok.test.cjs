@@ -34,14 +34,14 @@ test('każdy moduł korzysta z istniejącego lekkiego obrazu, w tym rzeczywisteg
  assert.match(read('mapapolski/wstep.css'),/w-widoki-grid\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
 });
 test('publiczny Atlas ma tylko kafel prywatnego modułu, bez danych lub rejestracji warstw',()=>{
- assert.match(js,/Osobny moduł • odrębne hasło firmowe/);
- assert.match(js,/if \(nowy === "inwestycje"\) return otworzPrywatny\(\)/); assert.ok(js.includes('https://planer-inwestycji.ofek485388.chatgpt.site/')); assert.doesNotMatch(js,/AtlasInwestycje|<iframe|api\/inwestycje/);
+ assert.match(js,/Przetargi, tereny, dotacje i plany gmin/);
+ assert.match(js,/if \(nowy === "inwestycje"\) return otworzInwestycje\(\)/); assert.match(js,/AtlasInwestycje\?\.\(/); assert.doesNotMatch(js,/chatgpt\.site|<iframe|api\/inwestycje/);
  assert.doesNotMatch(html,/id="investmentLayers"|warstwy-wpf\.js|warstwy-inwest-psi\.js|syndyk-investment-source\.js|krz-investment-source\.js/);
  assert.doesNotMatch(sw,/warstwy-wpf\.js|warstwy-inwest-psi\.js|syndyk-investment-source\.js|krz-investment-source\.js/);
  assert.ok(!fs.existsSync('docs/data/gunb')&&!fs.existsSync('docs/data/wpf')&&!fs.existsSync('docs/data/inwestycje'));
  assert.doesNotMatch(read('extra-layers.js'),/KRZInvestmentSource|WARSTWY_WPF|WARSTWY_INWEST_PSI|investmentLayers/);
  assert.doesNotMatch(read('punkt.js')+read('terrain.js'),/data\/gunb\/|gunbLocalCities|terr-gunb-katowice|terr-gunb-tychy/);
- assert.match(sw,/mapa-shell-20261230-planer-private/);assert.match(sw,/caches\.delete\(key\)/);
+ assert.match(sw,/mapa-shell-20261230-inwestycje1001/);assert.match(sw,/caches\.delete\(key\)/);
  // Atlas zachowuje wcześniejszy GUNB i publiczną warstwę MPZP/KIEG; nie zastępuje dostępu do działek.
  assert.match(read('terrain.js'),/terr-gunb/);assert.match(read('planning.js'),/layers: "dzialki,numery_dzialek"/);
 });
@@ -101,21 +101,21 @@ function widokiPubliczne({adres='https://test.local/',storage={}}={}){
   setAttribute(k,v){this.attrs[k]=String(v);},addEventListener(k,f){this.listeners[k]=f;},querySelector(){return null;},querySelectorAll(){return [];},insertBefore(){},after(){},before(){},dispatchEvent(){layerCalls.push(this.checked);}};elements.push(e);return e;};
  const nav=el(),panel=el(),card=el(),parcels=el(),gunb=el(),htmlEl=el();
  const doc={documentElement:htmlEl,getElementById(id){return {atlasNav:nav,layerPanel:panel,'plan-granice':parcels,'terr-gunb':gunb}[id]||null;},querySelector(s){return s==='#gminaCard'?card:null;},createElement:el,addEventListener(){},dispatchEvent(){}};
- const w={PLOTS:{esc:s=>s,closeLayers(){},isMobile:()=>false,toast(){},map:{getZoom:()=>9,_loaded:true}},Dashboard:{go:async t=>mapCalls.push(t)},PLOTS_GMINY:{current:()=>null},WYDANIE:'atlas',AtlasInwestycje:async()=>{throw Error("Nie wolno używać starej bramki działek")}};
+ const w={PLOTS:{esc:s=>s,closeLayers(){},isMobile:()=>false,toast(){},map:{getZoom:()=>9,_loaded:true}},Dashboard:{go:async t=>mapCalls.push(t)},PLOTS_GMINY:{current:()=>null},WYDANIE:'atlas',AtlasInwestycje:o=>wejscia.push(o)};
  const loc={_href:adres,search:new URL(adres).search,get href(){return this._href},set href(u){this._href=u;wejscia.push(u)}};
- const ctx={window:w,document:doc,location:loc,history:{replaceState(){}},localStorage:{getItem:k=>storage[k]||null,setItem:(k,v)=>storage[k]=v},URL,URLSearchParams,Set,CustomEvent:class{},Event:class{},MutationObserver:class{observe(){}},setTimeout(){}};
+ const ctx={window:w,document:doc,location:loc,history:{replaceState(){}},localStorage:{getItem:k=>storage[k]||null,setItem:(k,v)=>storage[k]=v},URL,URLSearchParams,Set,CustomEvent:class{},Event:class{},MutationObserver:class{observe(){}},setTimeout:f=>f()};
  vm.runInNewContext(js,ctx);return {w,mapCalls,layerCalls,wejscia,storage,elements,htmlEl,parcels,gunb};
 }
-test('klik w kafel inwestycji otwiera bramkę, a nie publiczny widok lub warstwę',async()=>{
+test('klik w kafel inwestycji otwiera planer nad mapą i nie zmienia widoku',async()=>{
  const p=widokiPubliczne();assert.equal(p.w.Widok.get(),'caly');const start=p.elements.find(e=>e.className==='wi-start');
  assert.match(start.innerHTML,/data-wi=.*Planer inwestycji/);assert.equal((start.innerHTML.match(/class="wi-kafel"/g)||[]).length,4);
  const inv=[...start.innerHTML.matchAll(/<button[^>]*data-wi="(\d+)"[^>]*>(.*?)<\/button>/g)].find(m=>m[2].includes('<b>Planer inwestycji</b>'));
- assert.ok(inv);start.listeners.click({target:{closest:()=>({dataset:{wi:inv[1]}})}});await Promise.resolve();assert.deepEqual(p.wejscia,['https://planer-inwestycji.ofek485388.chatgpt.site/']);
- await p.w.Widok.ustaw('dom');assert.deepEqual(p.wejscia,['https://planer-inwestycji.ofek485388.chatgpt.site/','https://planer-inwestycji.ofek485388.chatgpt.site/']);assert.equal(p.w.Widok.get(),'caly');assert.equal(p.parcels.checked,false);assert.equal(p.gunb.checked,false);assert.equal(p.storage['mp.widok'],undefined);
+ assert.ok(inv);start.listeners.click({target:{closest:()=>({dataset:{wi:inv[1]}})}});await Promise.resolve();assert.equal(p.wejscia.length,1);
+ await p.w.Widok.ustaw('dom');assert.equal(p.wejscia.length,2);assert.equal(p.w.Widok.get(),'caly');assert.equal(p.parcels.checked,false);assert.equal(p.gunb.checked,false);assert.equal(p.storage['mp.widok'],undefined);
  await p.w.Widok.ustaw('energia');assert.equal(p.w.Widok.get(),'energia');assert.equal(p.storage['mp.widok'],'energia');
 });
-test('bezpośredni stary adres/wymuszenie parametru otwiera tylko bramkę, a stara pamięć modułu nie autoryzuje',()=>{
+test('stary adres modułu otwiera planer raz, a stara pamięć nie otwiera go sama',()=>{
  for(const val of ['inwestycje','dom','dzialka']){const p=widokiPubliczne({adres:'https://test.local/?widok='+val,storage:{'mp.widok':'inwestycje','mp.widok.w':'["plan-granice","terr-gunb"]'}});
-  assert.deepEqual(p.wejscia,['https://planer-inwestycji.ofek485388.chatgpt.site/']);assert.equal(p.w.Widok.get(),'caly');assert.equal(p.htmlEl.dataset.widok,'caly');assert.equal(p.storage['mp.widok'],'caly');assert.equal(p.storage['mp.widok.w'],'[]');assert.equal(p.parcels.checked,false);}
+  assert.equal(p.wejscia.length,1);assert.equal(p.w.Widok.get(),'caly');assert.equal(p.htmlEl.dataset.widok,'caly');assert.equal(p.storage['mp.widok'],'caly');assert.equal(p.storage['mp.widok.w'],'[]');assert.equal(p.parcels.checked,false);}
  const p=widokiPubliczne({storage:{'mp.widok':'inwestycje'}});assert.deepEqual(p.wejscia,[]);assert.equal(p.w.Widok.get(),'caly');assert.equal(p.storage['mp.widok'],'caly');
 });
