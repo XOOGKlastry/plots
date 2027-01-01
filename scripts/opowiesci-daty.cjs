@@ -17,7 +17,12 @@ function catalogue(read, names) {
   return Array.from(window.__stories);
 }
 function revision(story, read, blob) {
-  const serialized=serialize(story), keys=new Set();
+  // Three comparison frames in "dzieje" use the runtime calendar year.
+  // Normalise only those explicitly contemporary frames to the year used
+  // when the original fingerprint was generated; New Year is not an edit.
+  const currentFrames=new Set(["Granica dzisiejsza","I dla porównania Polska dzisiejsza","A dziś Wrocław, Szczecin i Olsztyn"]);
+  const serialized=JSON.stringify(story,(_,x)=>typeof x==='function'?x.toString():
+    story.id==="dzieje"&&Array.isArray(x)&&Number.isInteger(x[0])&&currentFrames.has(x[1])?[2026,...x.slice(1)]:x), keys=new Set();
   for(const step of story.steps||[]) {
     if(step.k?.f) keys.add(step.k.f);
     if(step.k?.f2?.[0]) keys.add(step.k.f2[0]);

@@ -1,5 +1,5 @@
 const test=require('node:test'), assert=require('node:assert/strict'), fs=require('node:fs'), vm=require('node:vm');
-const {worktree,catalogue}=require('../scripts/opowiesci-daty.cjs');
+const {worktree,catalogue,revision}=require('../scripts/opowiesci-daty.cjs');
 const cam=require('../docs/opowiesci-kamera.js');
 const read=f=>fs.readFileSync('docs/'+f,'utf8'),win={};
 vm.runInNewContext(read('opowiesci-daty.js'),{window:win});
@@ -10,6 +10,19 @@ test('every real story has a valid independent editorial timestamp and up-to-dat
  for(const [id,fp] of stories){assert.ok(Number.isFinite(Date.parse(meta[id]?.updated)),id);assert.equal(meta[id].fingerprint,fp,id+' – uruchom npm run stories:dates');}
  assert.equal(meta.domy.updated.slice(0,10),'2026-12-25');
  assert.notEqual(meta.domy.updated,meta.tychy.updated); // własna data każdej opowieści; która nowsza, zależy od ostatniej zmiany
+});
+test("the New Year changes the live comparison frames, not the editorial fingerprint",()=>{
+ const story=catalogue(read,fs.readdirSync("docs")).find(s=>s.id==="dzieje");
+ const base=revision(story,read,()=>""), years=[];
+ for(const step of story.steps)for(const frame of step.k?.sym?.k||[]){
+  if(["Granica dzisiejsza","I dla porównania Polska dzisiejsza","A dziś Wrocław, Szczecin i Olsztyn"].includes(frame[1])){
+   years.push(frame[0]);frame[0]+=1;
+  }
+ }
+ assert.equal(years.length,3); assert.ok(years.every(y=>y===new Date().getFullYear()));
+ assert.equal(revision(story,read,()=>""),base);
+ story.steps.find(s=>s.title==="Granica na Odrze sprzed tysiąca lat").k.sym.k[0][0]=989;
+ assert.notEqual(revision(story,read,()=>""),base);
 });
 test('date sorting is global, handles equal dates and missing values, without modifying original editorial order',()=>{
  const src=read('opowiesci.js'),a=src.indexOf('  const storyDate ='),b=src.indexOf('  /* ---------- dane ---------- */');

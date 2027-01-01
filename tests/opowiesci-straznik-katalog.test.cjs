@@ -74,3 +74,24 @@ test("ręcznie przeczytana partia 31 grudnia: data głównego zdarzenia i świad
  }
  assert.deepEqual([n,dated,neutral],[66,41,25]);
 });
+
+test("redakcja 1 stycznia: daty wydarzeń, dane roczników i świadome braki w paleontologii",()=>{
+ const window={};for(const f of ["opowiesci-czas.js","opowiesci-podklady.js"])vm.runInNewContext(read(f),{window});
+ const choices={"slawojka":[2003,2025,2025,2025,null,null,null,null,1635,null,1454,1886,"XVII w."],"radio":[2026,"1925–1926",1928,1956,1960,null,1982,"1952–1994",2004,2012,2026,2026,2026],"imiona":[2025,2025,2025,2025,2025,2025,1823,1998,2025,2025,null,null],"uczelnie":[2026,1364,"XV w.","ok. 1620",1594,1702,1952,1927,"1981–1983",1965,1956,2001,2026],"smok":[null,null,null,null,null,null,null,1999,2021,2004,null]};
+ let n=0,dated=0,neutral=0;
+ for(const [id,expected] of Object.entries(choices)){
+  const st=stories.find(x=>x.id===id);assert.equal(st.steps.length,expected.length);
+  for(const [i,step] of st.steps.entries()){
+   n++;const d=window.OPOWIESCI_CZAS_KROK(st,step),p=window.OPOWIESCI_PODKLADY.timeFor(st,step);
+   assert.ok(d,id+" / "+step.title);
+   const manual=window.OPOWIESCI_PODKLADY.period(step.k?.rokPodkladu ?? step.rokPodkladu);
+   if(expected[i]===null){neutral++;assert.equal(d.bezDaty,true,step.title);assert.equal(JSON.stringify(p),JSON.stringify(manual),step.title);assert.equal(d.rok,undefined);}
+   else{dated++;assert.equal(d.rok,expected[i],step.title);assert.equal(JSON.stringify(p),JSON.stringify(manual||window.OPOWIESCI_PODKLADY.period(expected[i])),step.title);}
+   assert.ok(["curious","happy","sad"].includes(d.mina));
+   assert.equal(window.OPOWIESCI_CZAS_KROK(st,{...step,k:{...step.k,t:"Zmieniono tekst opowieści."}}),undefined,step.title);
+  }
+ }
+ assert.deepEqual([n,dated,neutral],[62,46,16]);
+ assert.match(stories.find(x=>x.id==="uczelnie").steps[2].k.t,/Według legendy/);
+ assert.match(stories.find(x=>x.id==="smok").steps[7].k.t,/1997 r\., a w 1999 r\./);
+});
