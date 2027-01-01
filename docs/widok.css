@@ -1,5 +1,5 @@
 /* Widok serwisu: zakładki spoza widoku są schowane, chyba że właśnie otwarte z linku. */
-html:is([data-widok=energia],[data-widok=inwestycje]) #atlasNav [data-t=opowiesci]:not([aria-pressed=true]),
+html:is([data-widok=energia],[data-widok=inwestycje],[data-widok=mieszkania]) #atlasNav [data-t=opowiesci]:not([aria-pressed=true]),
 html[data-widok=energia] #atlasNav .gra{display:none!important}
 #atlasNav .wi-btn{margin-left:auto;border:1.5px solid #cfdbe0;padding:7px 11px;min-height:40px;color:#254b5d}
 #atlasNav .wi-btn .kr{display:none}#atlasNav .wi-btn svg:last-child{width:14px;height:14px}
@@ -30,6 +30,8 @@ html:not([data-widok=energia]):not(.oze-otwarte) :is(.bg-otworz[data-biogaz],.bg
 .wi-start[hidden]{display:none}
 /* kafel widoku: obraz z mapy, kulka w przebraniu, nazwa */
 .wi-siatka{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.wi-start .wi-siatka{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* nieparzysty ostatni kafel zajmuje cały rząd */
+.wi-siatka>.wi-kafel:last-child:nth-child(odd){grid-column:1/-1}.wi-siatka>.wi-kafel:last-child:nth-child(odd) .wi-ob>img:first-child{aspect-ratio:32/9}
 .wi-kafel{display:block;text-decoration:none;min-width:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .wi-ob{position:relative;display:block}
 .wi-ob>img:first-child{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:13px;background:#e3eaed;box-shadow:inset 0 0 0 1px #0001;transition:box-shadow .15s}

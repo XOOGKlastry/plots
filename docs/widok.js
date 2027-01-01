@@ -1,7 +1,7 @@
-/* Moduły: energia, planer inwestycji (inwestycje.js), całość atlasu oraz osobna gra. Widok zmienia kolejność i liczbę zakładek, działy warstw, kolejność działów gminy i skróty.
+/* Moduły: energia, planer inwestycji (inwestycje.js), mieszkania i domy (mieszkania.js), całość atlasu oraz osobna gra. Widok zmienia kolejność i liczbę zakładek, działy warstw, kolejność działów gminy i skróty.
    Skróty dzielą się na zadania (mapa i dane) i narzędzia (planery, raporty). Narzędzia przechodzą przez rejestr dostep.js.
    Niczego nie wyłącza na dobre: szukanie warstw obejmuje wszystko, linki działają, a zakładka otwarta z linku pokazuje się na pasku.
-   Wybór jest w przeglądarce (mp.widok); link: ?widok=energia|inwestycje|caly|gra (dawne adresy mapujemy na nowe moduły).
+   Wybór jest w przeglądarce (mp.widok); link: ?widok=energia|inwestycje|mieszkania|caly|gra (dawne adresy mapujemy na nowe moduły).
    Ukrywanie zakładek jest w widok.css, po atrybucie <html data-widok>, ustawianym już w nagłówku strony, żeby pasek nie mrugał. */
 (function () {
   "use strict";
@@ -19,10 +19,11 @@
   /* Strefy OZE bez kodu mają tylko przykład: warstwa sama do niego leci (energy.js). */
   const strefa = (i, ...cel) => () => window.Dostep && !window.Dostep.moze("strefy-oze") ? wlacz([i]) : zBliska(i, ...cel)();
   const otworzInwestycje = () => { app.closeLayers?.(); window.AtlasInwestycje?.({ adres: G()?.current?.() || "" }); }, inwest = adres => () => { app.closeLayers?.(); window.AtlasInwestycje?.({ adres }); };
+  const otworzMieszkania = () => { app.closeLayers?.(); window.AtlasMieszkania?.({ adres: G()?.current?.() || "" }); };
   const DZ = window.WYDANIE === "dzialki"; // wydanie z działkami (wydanie.js)
   const N = { planer: ["solar-panel", "Planer energii gminy", "czy starczy jej własnego prądu", planer, "planer", "planer-energii"], biogaz: ["pitchfork", "Planer biogazowni", "obornik, zakłady i dobre pola", biogaz, "biogaz", "planer-biogazu"], an: ["ruler", "Pomiary i analizy", "teren, energia, cienie, odległości", analiza, "analiza", "pomiary"],
     pot: ["target", "Potencjał gminy", "gdzie zmieści się słońce, wiatr i biogaz", () => { app.closeLayers?.(); window.AtlasPotencjal?.({ adres: G()?.current?.() || "" }); }],
-    miesz: ["house-line", "Mieszkania i domy", "gdzie gmina może budować", () => { app.closeLayers?.(); window.AtlasMieszkania?.({ adres: G()?.current?.() || "" }); }],
+    miesz: ["house-line", "Mieszkania i domy", "gdzie gmina może budować", otworzMieszkania],
     inwest: ["crane", "Planer inwestycji", "przetargi, pozwolenia, tereny i dotacje", otworzInwestycje],
     ranking: ["chart-bar", "Ranking gmin pod OZE", "arkusz z ocenami i miejscami", arkusz(), "ranking", "ranking-oze"], raport: ["file-text", "Raport PDF gminy", "dane, wykresy i źródła do druku", raport, "raport", "raport-gminy"],
     prez: ["play", "Prezentacja gminy", "na spotkanie albo sesję rady", prezentacja, "prezentacja", "prezentacja"], dz: ["file-text", `Raport PDF ${DZ ? "działki" : "miejsca"}`, "adres, plan i zagrożenia do druku", () => { szukajAdresu(); app.toast("Wybierz adres albo punkt na mapie. Raport PDF jest na jego karcie."); }, "raport", "raport-dzialki"] };
@@ -35,6 +36,13 @@
       skroty: [["hammer", "Pozwolenia na budowę", "bloki, hale, sklepy i energia", inwest("pozwolenia")], ["crane", "Przetargi", "budowy i remonty", inwest("przetargi")], ["map-pin", "Tereny na sprzedaż", "działki i zakłady", inwest("tereny")], ["hand-coins", "Dotacje", "otwarte nabory", inwest("dotacje")], ["chart-bar", "Kto inwestuje najwięcej", "wszystkie gminy po kolei", inwest("ranking")]],
       gmina: [["coins", "Finanse i firmy", "budżet i dane tej gminy", dzial("Finanse i firmy")], ["map-trifold", "Plany w gminie", "ile terenu obejmują", dzial("Planowanie")]],
       narzedzia: [N.inwest, N.miesz, N.pot, N.an], narzGminy: [N.inwest, N.miesz, N.pot, N.an] },
+    mieszkania: { n: "Mieszkania i domy", narzNajpierw: true, i: "house-line", o: "Wolna ziemia gminy pod bloki i domy",
+      tabs: ["mapa", "profil", "statystyki", "dashboard"], dzialy: ["Warunki życia", "Planowanie", "Ludność"],
+      grupy: ["Planowanie przestrzenne", "Grunty i sieci", "Ludzie i okolica"],
+      start: async () => { await idz("mapa"); otworzMieszkania(); },
+      skroty: [["poland", "Mieszkania w gminach", "metry na jedną osobę", mapaPolski("mieszkanie_m2_os")]],
+      gmina: [["house-line", "Warunki życia", "mieszkania i usługi w tej gminie", dzial("Warunki życia")], ["map-trifold", "Plany w gminie", "ile terenu obejmują", dzial("Planowanie")]],
+      narzedzia: [N.miesz, N.inwest, N.an], narzGminy: [N.miesz, N.inwest, N.an] },
     energia: { n: "Energia", narzNajpierw: true, i: "lightning", o: "Sieci, wolne moce, wiatr, słońce i biogaz",
       tabs: ["mapa", "statystyki", "dashboard", "profil"], dzialy: ["Energia i ciepło", "Infrastruktura", "Planowanie", "Środowisko"], wsk: "turbiny_100km2",
       grupy: ["Energetyka", "Planowanie OZE", "OZE i klimat", "Planowanie przestrzenne", "Powietrze"],
@@ -48,7 +56,7 @@
   const ktory = k => { k = Object.hasOwn(DAWNE, k) ? DAWNE[k] : k; return Object.hasOwn(WIDOKI, k) ? k : null; };
   /* Obraz modułu (mapy z atlasu i ortofotomapa GUGiK) i jego ikona: narysowane sześciany. Kulka zostaje znakiem gry. */
   const obraz = k => `img/widok/${k === "inwestycje" ? "dom" : k}.webp?v=${k === "gra" ? 1 : 2}`, kostki = k => k === "gra" ? `<img class="wi-ku" src="mapapolski/kulka.svg" alt="" width="40" height="47" decoding="async">` : `<img class="wi-ku" src="img/widok/kostki-${k}.svg?v=1" alt="" width="44" height="44" decoding="async">`;
-  const KAFLE = ["energia", "inwestycje", "gra", "caly"];
+  const KAFLE = ["energia", "inwestycje", "mieszkania", "gra", "caly"];
   const kafel = (k, atr) => { const q = k === "gra" ? GRA : WIDOKI[k], t = `<span class="wi-ob"><img src="${obraz(k)}" alt="" width="320" height="180" decoding="async">${kostki(k)}</span><b>${q.n}</b><small>${q.o}</small>`; return k === "gra" ? `<a class="wi-kafel" href="${GRA.href}" data-przejscie="#7DB36B">${t}</a>` : `<button type="button" class="wi-kafel" ${atr}>${t}</button>`; };
   const ZAWSZE = new Set(["Wygląd i informacje", "Działki i adresy"]);
   const czytaj = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
@@ -162,7 +170,7 @@
   zastosuj();
   if (zLinku) { try { localStorage.setItem(KEY, id); } catch { /* jak wyżej */ }
     const u = new URL(location.href); u.searchParams.delete("widok"); history.replaceState(history.state, "", u);
-    if (![...u.searchParams.keys()].some(k => /^(opowiesc|tryb|gmina|stat|dzialka|id|q|warstwy|view|inwestycje|energia|biogaz)$/.test(k))) { const s = () => { if (poprzedni !== id) posprzataj(); return W().start?.(); }; app.map?._loaded ? s() : app.map?.once("load", s); } }
+    if (![...u.searchParams.keys()].some(k => /^(opowiesc|tryb|gmina|stat|dzialka|id|q|warstwy|view|inwestycje|mieszkania|potencjal|energia|biogaz)$/.test(k))) { const s = () => { if (poprzedni !== id) posprzataj(); return W().start?.(); }; app.map?._loaded ? s() : app.map?.once("load", s); } }
   window.Widok = { get: () => id, ustaw, otworz, dzialy: () => W().dzialy || [], WIDOKI };
   document.dispatchEvent(new CustomEvent("plots:widok", { detail: { id } }));
 })();

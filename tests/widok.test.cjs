@@ -1,12 +1,12 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const read=f=>fs.readFileSync('docs/'+f,'utf8'),js=read('widok.js'),css=read('widok.css'),html=read('index.html'),sw=read('sw.js');
-const ID=['energia','inwestycje'];
+const ID=['energia','inwestycje','mieszkania'];
 test('moduły są te same w pickerze i wprowadzeniu; dawne adresy prowadzą do dwóch nowych widoków lub całości',()=>{
  const w=read('mapapolski/wstep.js');
  for(const id of ID){assert.match(js,new RegExp('\\n    '+id+': \\{ n: "'));assert.ok(w.includes('["'+id+'",'),id);}
- assert.match(js,/const KAFLE = \["energia", "inwestycje", "gra", "caly"\]/);
- assert.match(w,/const WIDOKI = \[\["energia","Energia"\],\["inwestycje","Planer inwestycji"\],\["gra","Polski Atlas: The Game"\],\["caly","Cały serwis"\]\]/);
- assert.match(html,/caly\|energia\|inwestycje/);assert.match(html,/\["dom","dzialka"\]\.includes\(v\)\?"inwestycje"/);
+ assert.match(js,/const KAFLE = \["energia", "inwestycje", "mieszkania", "gra", "caly"\]/);
+ assert.match(w,/const WIDOKI = \[\["energia","Energia"\],\["inwestycje","Planer inwestycji"\],\["mieszkania","Mieszkania i domy"\],\["gra","Polski Atlas: The Game"\],\["caly","Cały serwis"\]\]/);
+ assert.match(html,/caly\|energia\|inwestycje\|mieszkania/);assert.match(html,/\["dom","dzialka"\]\.includes\(v\)\?"inwestycje"/);
  assert.match(js,/DAWNE = \{ wskazniki: "caly", samorzad: "caly", odkrywca: "caly", gmina: "caly", dzialka: "inwestycje", dom: "inwestycje" \}/);
  assert.match(html,/wi\.test\(wb\)\?wb:"caly"/);assert.match(js,/caly: \{ n: "Cały serwis"/);
  assert.match(js,/if \(nowy === "gra"\) \{ location.href = GRA.href/);
@@ -27,11 +27,11 @@ test('widok jest w pakiecie offline i wczytuje się po module warstw',()=>{
  assert.ok(html.indexOf('src="widok.js')>html.indexOf('src="gminy.js'));
 });
 test('każdy moduł korzysta z istniejącego lekkiego obrazu, w tym rzeczywistego kadru inwestycji',()=>{
- for(const id of ['energia','dom','caly','gra'])assert.ok(fs.statSync('docs/img/widok/'+id+'.webp').size<90000,id);
+ for(const id of ['energia','dom','mieszkania','caly','gra'])assert.ok(fs.statSync('docs/img/widok/'+id+'.webp').size<90000,id);
  for(const id of ['energia','dom'])assert.ok((read('img/widok/k-'+id+'.svg').match(/<ellipse/g)||[]).length>=4,'oczy '+id);
  assert.match(js,/k === "inwestycje" \? "dom"/);
  assert.match(js,/k === "gra" \? GRA/);
- assert.match(read('mapapolski/wstep.css'),/w-widoki-grid\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+ assert.match(read('mapapolski/wstep.css'),/w-widoki-grid\{grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
 });
 test('publiczny Atlas ma tylko kafel prywatnego modułu, bez danych lub rejestracji warstw',()=>{
  assert.match(js,/Przetargi, tereny, dotacje i plany gmin/);
@@ -41,7 +41,7 @@ test('publiczny Atlas ma tylko kafel prywatnego modułu, bez danych lub rejestra
  assert.ok(!fs.existsSync('docs/data/gunb')&&!fs.existsSync('docs/data/wpf')&&!fs.existsSync('docs/data/inwestycje'));
  assert.doesNotMatch(read('extra-layers.js'),/KRZInvestmentSource|WARSTWY_WPF|WARSTWY_INWEST_PSI|investmentLayers/);
  assert.doesNotMatch(read('punkt.js')+read('terrain.js'),/data\/gunb\/|gunbLocalCities|terr-gunb-katowice|terr-gunb-tychy/);
- assert.match(sw,/mapa-shell-20270101-straznik/);assert.match(sw,/caches\.delete\(key\)/);
+ assert.match(sw,/mapa-shell-20270101-mieszkania-2/);assert.match(sw,/caches\.delete\(key\)/);
  // Atlas zachowuje wcześniejszy GUNB i publiczną warstwę MPZP/KIEG; nie zastępuje dostępu do działek.
  assert.match(read('terrain.js'),/terr-gunb/);assert.match(read('planning.js'),/layers: "dzialki,numery_dzialek"/);
 });
@@ -108,11 +108,16 @@ function widokiPubliczne({adres='https://test.local/',storage={}}={}){
 }
 test('klik w kafel inwestycji włącza moduł i otwiera planer',async()=>{
  const p=widokiPubliczne();assert.equal(p.w.Widok.get(),'caly');const start=p.elements.find(e=>e.className==='wi-start');
- assert.match(start.innerHTML,/data-wi=.*Planer inwestycji/);assert.equal((start.innerHTML.match(/class="wi-kafel"/g)||[]).length,4);
+ assert.match(start.innerHTML,/data-wi=.*Planer inwestycji/);assert.equal((start.innerHTML.match(/class="wi-kafel"/g)||[]).length,5);
  const inv=[...start.innerHTML.matchAll(/<button[^>]*data-wi="(\d+)"[^>]*>(.*?)<\/button>/g)].find(m=>m[2].includes('<b>Planer inwestycji</b>'));
  assert.ok(inv);start.listeners.click({target:{closest:()=>({dataset:{wi:inv[1]}})}});await new Promise(r=>setImmediate(r));assert.equal(p.wejscia.length,1);assert.equal(p.w.Widok.get(),'inwestycje');assert.equal(p.storage['mp.widok'],'inwestycje');
  await p.w.Widok.ustaw('dom');assert.equal(p.wejscia.length,2);assert.equal(p.w.Widok.get(),'inwestycje');assert.equal(p.parcels.checked,false);assert.equal(p.gunb.checked,false);
  await p.w.Widok.ustaw('energia');assert.equal(p.w.Widok.get(),'energia');assert.equal(p.storage['mp.widok'],'energia');
+});
+test('klik w kafel mieszkań włącza moduł i otwiera go raz',async()=>{
+ const p=widokiPubliczne(),W=[];p.w.AtlasMieszkania=o=>W.push(o);const start=p.elements.find(e=>e.className==='wi-start');
+ const k=[...start.innerHTML.matchAll(/<button[^>]*data-wi="(\d+)"[^>]*>(.*?)<\/button>/g)].find(m=>m[2].includes('<b>Mieszkania i domy</b>'));
+ assert.ok(k);start.listeners.click({target:{closest:()=>({dataset:{wi:k[1]}})}});await new Promise(r=>setImmediate(r));assert.equal(W.length,1);assert.equal(p.wejscia.length,0);assert.equal(p.w.Widok.get(),'mieszkania');
 });
 test('stary adres modułu otwiera planer raz, a zapamiętany moduł nie otwiera go sam',async()=>{
  for(const val of ['inwestycje','dom','dzialka']){const p=widokiPubliczne({adres:'https://test.local/?widok='+val,storage:{'mp.widok':'energia','mp.widok.w':'["plan-granice","terr-gunb"]'}});await new Promise(r=>setImmediate(r));
