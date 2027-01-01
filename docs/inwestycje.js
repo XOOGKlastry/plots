@@ -101,7 +101,9 @@ html:not(.no-anim):not(.bez-ruchu) .iv:not([hidden]){animation:iv .3s cubic-bezi
   /* kryj: kategorie i rodzaje położenia wyłączone na mapie (o1 dokładne, o2 ulica, o3 orientacyjne, et nazwy); wpis otwarty na liście widać zawsze */
   const kryj = new Set(), widac = x => x.id && x.id === W.ow || !kryj.has(x.kat) && !kryj.has(`o${x.po < 2 ? 1 : x.po === 2 ? 2 : 3}`), naM = () => W.typ === "miejsce" ? naMapie : naMapie.filter(widac);
   const gdzie = (x, k) => x.p || D.g[k || x.k[0]]?.[2] || null;
-  const zbior = q => { if (!Z.has(q)) Z.set(q, Promise.all([js(KAT[q].plik), "pwnut".includes(q) ? polozenia() : {}]).then(([j, P]) => j.d.map((r, i) => { const x = { id: q + i, kat: q, ...KAT[q].z(r, j) }; return ustal(x, P[q]?.[x.kl]); })).catch(e => { Z.delete(q); throw e; })); return Z.get(q).then(L => L.filter(x => !x.t || koniec(x.t) > new Date())); };
+  /* przetargi odświeżają się codziennie, więc datę bierzemy z pliku */
+  let stanP = ""; const stan = () => { const e = stanP && box?.querySelector("[data-stan]"); if (e) { e.hidden = false; e.innerHTML = `<span>Ostatnie odświeżenie przetargów i wyników</span>: ${stanP.split("-").reverse().join(".")}`; } };
+  const zbior = q => { if (!Z.has(q)) Z.set(q, Promise.all([js(KAT[q].plik), "pwnut".includes(q) ? polozenia() : {}]).then(([j, P]) => (q === "p" && j.do && (stanP = j.do, stan()), j.d).map((r, i) => { const x = { id: q + i, kat: q, ...KAT[q].z(r, j) }; return ustal(x, P[q]?.[x.kl]); })).catch(e => { Z.delete(q); throw e; })); return Z.get(q).then(L => L.filter(x => !x.t || koniec(x.t) > new Date())); };
   /* dotacja jest dla gminy, gdy obejmuje jej województwo albo cały kraj */
   const dlaWoj = (x, w) => x.ob === "Cała Polska" || x.ob === WOJ[w] || /^Interreg/.test(x.ob) || /^Polska Wschodnia/.test(x.ob) && WSCH.includes(w);
   const nalezy = (x, k) => x.kat === "d" ? dlaWoj(x, k.slice(0, 2)) : x.k.includes(k), wWoj = (x, w) => !w || (x.kat === "d" ? dlaWoj(x, w) : x.w ? x.w === w : x.k.some(k => k.startsWith(w)));
@@ -261,8 +263,8 @@ const punkt = (...f) => ["all", ["==", ["geometry-type"], "Point"], ...f], kolo 
   const tematy = (tem, pelne) => `<div class="iv-c iv-tm" role="group" aria-label="Gotowe tematy">${TEM.map(([n], i) => i < 8 || pelne || i === tem || mobil() ? `<button type="button" data-tem="${i}" aria-pressed="${i === tem}">${n}</button>` : "").join("")}${pelne || mobil() ? "" : `<button type="button" class="iv-wt" data-tematy>Więcej tematów</button>`}</div>`;
   const legenda = () => `<div class="iv-kl">Kolor gminy: jaką część wydatków w 2027 r. przeznaczy na inwestycje<div>${KL.map(([a, c], i) => `<span><i style="--c:${c}"></i>${i ? `od ${a}%` : "mniej"}</span>`).join("")}</div></div>`;
   const wstecz = () => `<button type="button" class="iv-ws" data-wstecz>${ic("caret-left")}${stos.length > 1 && stos.at(-1).typ !== "start" ? "Wróć" : "Wszystko w planerze"}</button>`;
-  const ZR = `<details class="iv-zr"><summary><span>Skąd te dane</span>${ic("caret-down")}</summary>
-<p>Przetargi: Biuletyn Zamówień Publicznych, dziennik zamówień Unii (TED) i Baza Konkurencyjności, stan na 1 stycznia 2027 r. Z dostaw i usług bierzemy te, które dotyczą budowy, energii, wody i projektowania. Wpis stoi tam, gdzie wskazuje adres, ulica albo działka z ogłoszenia, a bez nich w gminie zamawiającego. Zmiany i unieważnienia sprawdź w ogłoszeniu.</p>
+  const ZR = `<details class="iv-zr"><summary><span>Skąd te dane</span>${ic("caret-down")}</summary><p data-stan hidden></p>
+<p>Przetargi: Biuletyn Zamówień Publicznych, dziennik zamówień Unii (TED) i Baza Konkurencyjności. Z dostaw i usług bierzemy te, które dotyczą budowy, energii, wody i projektowania. Wpis stoi tam, gdzie wskazuje adres, ulica albo działka z ogłoszenia, a bez nich w gminie zamawiającego. Zmiany i unieważnienia sprawdź w ogłoszeniu.</p>
 <p>Wyniki przetargów: Biuletyn Zamówień Publicznych, roboty budowlane z ostatnich trzech miesięcy. Przy mniejszych firmach nie podajemy nazwy, bo często to imię i nazwisko. Jest w ogłoszeniu.</p>
 <p>Wydatki gmin: wieloletnie prognozy finansowe, Ministerstwo Finansów, stan na 30 września 2026 r. Budżety uchwalone w grudniu mogą się różnić.</p>
 <p>Inwestycje z nazwy: uchwały rad 13 gmin, głównie z grudnia 2026 r. Punkt na mapie to adres albo ulica z nazwy inwestycji, a nie granica budowy.</p>
@@ -281,7 +283,7 @@ const punkt = (...f) => ["all", ["==", ["geometry-type"], "Point"], ...f], kolo 
     glowa("Planer inwestycji", "Sprawdź, co gminy budują, co ogłosiły i skąd wziąć na to pieniądze.");
     $(".iv-t").innerHTML = `${szukajka()}
       ${tematy(-1)}${wlHTML()}<h3>Albo przejrzyj</h3>${Object.entries(KAT).map(([q, k]) => `<button type="button" class="iv-r" style="--c:${k.c}" data-kat="${q}"><i>${ic(k.i)}</i><span><b><span>${k.n}</span> ${zrodlo(q)}</b><small>${k.o}</small></span><em data-ile="${q}"></em>${ic("caret-right")}</button>`).join("")}
-      <button type="button" class="iv-r" style="--c:#306078" data-ranking><i>${ic("chart-bar")}</i><span><b><span>Kto inwestuje najwięcej</span> <span class="iv-zk">(Ministerstwo Finansów)</span></b><small>wszystkie gminy po kolei</small></span>${ic("caret-right")}</button>${legenda()}${ZR}`;
+      <button type="button" class="iv-r" style="--c:#306078" data-ranking><i>${ic("chart-bar")}</i><span><b><span>Kto inwestuje najwięcej</span> <span class="iv-zk">(Ministerstwo Finansów)</span></b><small>wszystkie gminy po kolei</small></span>${ic("caret-right")}</button>${legenda()}${ZR}`; stan();
     liczby().then(j => { const e = box.querySelector('[data-ile="g"]'); if (e) e.textContent = fmt(Object.values(j.g).reduce((s, a) => s + a.reduce((x, y) => x + y, 0), 0)); }).catch(() => {});
     for (const q in KAT) if (q !== "g" && q !== "w") zbior(q).then(l => { const e = box.querySelector(`[data-ile="${q}"]`); if (e) e.textContent = fmt(l.length); }).catch(() => {});
   }
@@ -346,7 +348,7 @@ const punkt = (...f) => ["all", ["==", ["geometry-type"], "Point"], ...f], kolo 
       ${nieMa.length ? `<p class="iv-u">Nie ma tu teraz ${nieMa.join(" ani ")}.</p>` : ""}${O.n.length || W.r ? "" : `<p class="iv-u">Nazwy inwestycji tej gminy są w załączniku do jej wieloletniej prognozy finansowej, w Biuletynie Informacji Publicznej gminy.</p>`}
       <h3>Co dalej z tą gminą</h3><button type="button" class="iv-b gl" data-pot>${ic("target")}Zobacz potencjał gminy</button><button type="button" class="iv-b" data-karta>Otwórz kartę gminy</button><div class="iv-3"><button type="button" class="iv-b" data-energia>${ic("solar-panel")}Planer energii</button><button type="button" class="iv-b" data-biogaz-tu>${ic("pitchfork")}Biogazownia</button><button type="button" class="iv-b" data-link>${ic("link")}Skopiuj link</button><button type="button" class="iv-b" data-csv>${ic("file-text")}Do arkusza</button></div>
       ${g[7].length ? `<h3>Sąsiednie gminy</h3><div class="iv-c">${g[7].map(s => `<button type="button" data-g="${s}">${esc(nazwa(s))}</button>`).join("")}</div>` : ""}${ZR}`;
-    podepnij();
+    podepnij(); stan();
     W.filtruj = () => { przebierz(); W.ot = new Set(W.q ? pelne().slice(0, 4) : [pierwsza]); $(".iv-k").innerHTML = sekcje(); podepnij(); opisZw(); };
     warstwy(); if (W.sek) { const d = $(`details[data-q="${W.sek}"]`); W.sek = ""; if (d) box.scrollTo({ top: d.offsetTop - 74 }); } if (W.cel) { const c = W.cel, i = W.o[c[0]]?.findIndex(q => q.id === c), d = $(`details[data-q="${c[0]}"]`); W.cel = null; if (i >= 0 && d) { W.ow = c; (W.di ||= {})[c[0]] = Math.max(ILE, i + 1); W.ot.add(c[0]); d.open = true; wypelnij(d, true); zaznacz(); opisZw(); const e = d.querySelector(".iv-e.o"); if (e) box.scrollTop += e.getBoundingClientRect().top - $(".iv-g").getBoundingClientRect().bottom - 70; } }
   }
