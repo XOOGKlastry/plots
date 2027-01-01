@@ -55,10 +55,12 @@ window.Okolica = (() => {
   }
 
   /* ---------- oferty sprzedaży z planera inwestycji ---------- */
-  let T = null; const tereny = () => T ||= window.DzialkiKod.api("/api/inwestycje/tereny").then(j => j.d.map(q => ({ k: q[0], n: q[1], kto: q[2], r: q[3], t: q[4], ha: q[5], url: q[6], p: q[7], of: q[10], b: /przybliżon|orientacyjn/i.test(q[9] || "") })).filter(x => x.p)).catch(e => { T = null; throw e; });
+  /* b: znamy tylko miejscowość, u: znamy tylko ulicę; oferty z portali nigdy nie podają działki */
+  const polozenie = (q, r, x) => r ? { ...x, p: [r[0], r[1]], b: r[2] > 2, u: r[2] === 2 } : { ...x, b: !q[8] && !/OpenStreetMap/.test(q[9] || "") && (/^Oferta rynkowa/.test(q[3]) || /przybliżon|orientacyjn/i.test(q[9] || "")), u: !q[8] && /OpenStreetMap/.test(q[9] || "") };
+  let T = null; const tereny = () => T ||= Promise.all([window.DzialkiKod.api("/api/inwestycje/tereny"), window.DzialkiKod.api("/api/inwestycje/polozenie").catch(() => ({}))]).then(([j, P]) => j.d.map(q => polozenie(q, P.t?.[q[6]], { k: q[0], n: q[1], kto: q[2], r: q[3], t: q[4], ha: q[5], url: q[6], p: q[7], of: q[10] })).filter(x => x.p)).catch(e => { T = null; throw e; });
   const wazna = x => !x.t || new Date(x.t.length > 10 ? x.t : x.t + "T23:59:59") > new Date();
   const wOkolicy = (L, c, r = R) => L.filter(wazna).map(x => ({ ...x, m: odl(c, x.p) })).filter(x => x.m <= r).sort((a, b) => a.b - b.b || a.m - b.m).filter((x, i, W) => W.findIndex(y => y.n === x.n && y.ha === x.ha) === i);
-  const opisO = x => [x.b ? "<span>położenie znane tylko co do miejscowości</span>" : x.m != null && `<span>${x.m < 50 ? "w tym miejscu" : `${met(x.m)} stąd`}</span>`, x.ha && `${fmt(x.ha, x.ha < 1 ? 2 : 1)}\u00a0ha`, x.r && `<span>${esc(x.r.replace(/^Oferta rynkowa \((.+)\)$/, "$1"))}</span>`, x.of && x.of.split("; ").map(s => `<span>${esc(s)}</span>`).join(", "), x.t && `<span>termin</span> ${x.t.slice(0, 10).split("-").reverse().join(".")}`].filter(Boolean).join(", ");
+  const opisO = x => [x.b ? "<span>położenie znane tylko co do miejscowości</span>" : x.u ? `<span>znamy tylko ulicę</span>, <span>około ${met(x.m)} stąd</span>` : x.m != null && `<span>${x.m < 50 ? "w tym miejscu" : `${met(x.m)} stąd`}</span>`, x.ha && `${fmt(x.ha, x.ha < 1 ? 2 : 1)}\u00a0ha`, x.r && `<span>${esc(x.r.replace(/^Oferta rynkowa \((.+)\)$/, "$1"))}</span>`, x.of && x.of.split("; ").map(s => `<span>${esc(s)}</span>`).join(", "), x.t && `<span>termin</span> ${x.t.slice(0, 10).split("-").reverse().join(".")}`].filter(Boolean).join(", ");
   const adresO = x => /^https?:/.test(x.url || "") ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">Ogłoszenie${ic("arrow-up-right")}</a>` : "";
   /* na to województwo mamy zbiór ofert tylko wtedy, gdy jest ich tu choć kilka */
   const mamy = (L, k) => L.filter(x => x.k.slice(0, 2) === k).length >= 5;
@@ -94,5 +96,5 @@ window.Okolica = (() => {
   const skrot_ = `<p class="ok-w ok-sk" data-ok-s></p>`;
   const stopKarta = () => { clearTimeout(zegar); nr++; };
   document.addEventListener("plots:dzialki", e => { if (e.detail?.jest) return; T = null; PAM.clear(); stopKarta(); zdejmij(); });
-  return { pole: pole_, skrot: skrot_, karta, mapa, zdejmij: () => { stopKarta(); zdejmij(); }, trafiona, test: { wOkolicy, obrys, sieciHTML, ofertyHTML, odl } };
+  return { pole: pole_, skrot: skrot_, karta, mapa, zdejmij: () => { stopKarta(); zdejmij(); }, trafiona, test: { wOkolicy, obrys, sieciHTML, ofertyHTML, odl, polozenie } };
 })();
