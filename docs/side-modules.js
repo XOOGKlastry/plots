@@ -81,7 +81,7 @@
     ["opowiesci-kamera.js?v=1", "OPOWIESCI_KAMERA"],
     ["opowiesci-kadr.js?v=3", "OPOWIESCI_KADR"],
     ["opinie.js?v=4", "Opinie"],
-    ["opowiesci-okolica.js?v=2", "OpowiesciOkolica"],
+    ["opowiesci-okolica.js?v=3", "OpowiesciOkolica"],
     ["opowiesci-udostepnij.js?v=3", "OpowiesciUdostepnij"],
   ];
   let storiesPending=null;
@@ -136,17 +136,17 @@
   if(window.WYDANIE==="dzialki"||q.has("dzien"))wejscieDzialki().then(k=>k.start()).catch(()=>app.toast("Nie udało się wczytać wejścia do działek. Odśwież stronę."));
   // Planer inwestycji: moduł w menu, przycisk [data-inwestycje="kod gminy"] albo adres ?inwestycje=kod gminy lub nazwa listy. Dane wydaje serwer po kodzie dziennym, tak jak działki.
   // granice działek, uzbrojenie i sprzedaż w okolicy: wspólne dla trzech planerów; bez tego pliku planer też działa
-  const okolica=()=>load("okolica.js?v=2","Okolica").catch(()=>null);
-  const inwest=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?okolica().then(()=>load("inwestycje.js?v=8","Inwestycje")).then(b=>b.open(o)):k.pytaj({inwest:true,potem:()=>inwest(o)})).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie."));
+  const okolica=()=>load("okolica.js?v=3","Okolica").catch(()=>null);
+  const inwest=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?okolica().then(()=>load("inwestycje.js?v=9","Inwestycje")).then(b=>b.open(o)):k.pytaj({inwest:true,potem:()=>inwest(o)})).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie."));
   window.AtlasInwestycje=inwest;
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-inwestycje]");if(!b)return;const d=b.closest("dialog"),adres=b.dataset.inwestycje;if(d?.open)d.close();setTimeout(()=>inwest({adres}),d?250:0);});
   if(q.has("inwestycje")){const start=()=>inwest({adres:/^(1|)$/.test(q.get("inwestycje"))?"":q.get("inwestycje")});if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Potencjał gminy: prezentacja ograniczeń i miejsc pod słońce, wiatr, biogaz i inne inwestycje. Też za kodem dziennym. Przycisk [data-potencjal="kod gminy"] albo adres ?potencjal=kod.
-  const potencjal=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?okolica().then(()=>load("potencjal.js?v=6","Potencjal")).then(b=>b.open(o)):k.pytaj({potencjal:true,potem:()=>potencjal(o)})).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."));
+  const potencjal=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?okolica().then(()=>load("potencjal.js?v=7","Potencjal")).then(b=>b.open(o)):k.pytaj({potencjal:true,potem:()=>potencjal(o)})).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."));
   window.AtlasPotencjal=potencjal;
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-potencjal]");if(!b)return;const d=b.closest("dialog"),adres=b.dataset.potencjal;if(d?.open)d.close();setTimeout(()=>potencjal({adres}),d?250:0);});
   // Mieszkania i hale: miejsca pod bloki, domy, hale i usługi oraz puste budynki. Też za kodem dziennym. Przycisk [data-mieszkania="kod gminy"] albo adres ?mieszkania=kod.
-  const mieszkania=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?okolica().then(()=>load("mieszkania.js?v=5","Mieszkania")).then(b=>b.open(o)):k.pytaj({mieszkania:true,potem:()=>mieszkania(o)})).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."));
+  const mieszkania=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?okolica().then(()=>load("mieszkania.js?v=6","Mieszkania")).then(b=>b.open(o)):k.pytaj({mieszkania:true,potem:()=>mieszkania(o)})).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."));
   window.AtlasMieszkania=mieszkania;
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-mieszkania]");if(!b)return;const d=b.closest("dialog"),adres=b.dataset.mieszkania;if(d?.open)d.close();setTimeout(()=>mieszkania({adres}),d?250:0);});
   if(q.has("mieszkania")){const start=()=>mieszkania({adres:q.get("mieszkania")});if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
