@@ -18,3 +18,14 @@ test("Planer inwestycji: uzbrojenie i działki sprawdzamy tylko tam, gdzie znamy
 test("Planer inwestycji: każda kategoria ma źródło w nawiasie, a położenie i przyciski mają tłumaczenia",()=>{const d=JSON.parse(R("data/en/ui.json")),zr=[...js.matchAll(/o: "[^"]+", zr: "([^"]+)"/g)].map(m=>m[1]);assert.equal(zr.length,9);for(const z of zr)assert.ok(d[`(${z})`],z);
  for(const s of [...js.match(/const POZ = \[(.+?)\]/)[1].matchAll(/"([^"]+)"/g),...js.match(/const ZDP = \{(.+?)\};/)[1].matchAll(/: "([^"]+)"/g)].map(m=>m[1]).concat("Zwiń wszystko","Rozwiń wszystko","Zwiń tę listę","Więcej o tym wpisie"))assert.ok(d[s],s);
  assert.match(fs.readFileSync("server/dostep_dzialek.py","utf8"),/INWEST = \{[^}]*"polozenie"/);});
+test("Planer inwestycji: obserwowane rozpoznają nowe wpisy, a pozwoleń nie liczą",()=>{const vm=require("node:vm"),M={},s={};
+ const od=js.indexOf("  const OBK = "),kod=js.slice(od,js.indexOf("  const blad = () =>",od));
+ vm.runInNewContext(`let W={typ:"gmina",k:"2477011"},PO={},D={g:{}};const KAT={p:{},w:{},g:{}},TEM=[["Fotowoltaika",/fotowolt/]],RODZ={},WOJ={},slowa=v=>v?[v]:[],tekst=x=>x.n.toLowerCase(),pasuje=(x,S)=>S.every(q=>tekst(x).includes(q)),nalezy=(x,k)=>x.k.includes(k),wWoj=(x,w)=>!w||x.k[0].startsWith(w),esc=x=>x,ic=()=>"";${kod}\nw.ob=obsOtworz;w.cel=obsCel;w.id=obsId;w.test=obsTest;w.skrot=skrot;w.nowy=nowy;w.przod=nowePrzod;w.ust=x=>{W=x};w.W=()=>W;w.bezP=()=>{PO=null};`,{w:s,localStorage:{getItem:k=>M[k]??null,setItem:(k,v)=>{M[k]=v;}},Object});
+ const x=(kat,kl,n="a")=>({kat,kl,n,k:["2477011"]}),A=[x("p","1"),x("p","2"),x("g",undefined,"blok")],zap=()=>JSON.parse(M["mp.inwest.obserwowane"]);
+ M["mp.inwest.obserwowane"]=JSON.stringify([{id:s.id(s.cel()),cel:s.cel(),w:[s.skrot(A[0])]}]);s.ob(null);assert.equal(zap()[0].w.length,1);
+ s.ob(A);assert.deepEqual(A.map(s.nowy),[false,true,false]);assert.equal(s.przod(A)[0].kl,"2");assert.equal(zap()[0].w.length,2);
+ s.ust({typ:"gmina",k:"2477011"});s.ob(A);assert.equal(s.W().nowe.size,0);
+ s.bezP();s.ust({typ:"gmina",k:"2477011"});s.ob([...A,x("p","3")]);assert.equal(zap()[0].w.length,2);
+ assert.equal(s.cel({typ:"szukaj",tem:-1,q:""}),null);assert.equal(s.cel({typ:"lista",kat:"g"}),null);
+ const t=s.test({typ:"szukaj",tem:"Fotowoltaika",q:"",woj:"24"});assert.equal(t(x("p","4","Fotowoltaika na dachu")),true);assert.equal(t(x("p","5","Droga")),false);assert.equal(s.test({typ:"szukaj",tem:"Nie ma",q:"",woj:""})(A[0]),false);
+ const d=JSON.parse(R("data/en/ui.json"));for(const k of ["Obserwuj","Obserwujesz","Obserwowane","nowe","bez zmian","# nowości","Zobacz # nowości","Ta lista jest zapisana tylko w tej przeglądarce."])assert.ok(d[k],k);});
