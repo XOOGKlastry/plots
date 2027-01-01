@@ -144,7 +144,7 @@
   window.AtlasPotencjal=potencjal;
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-potencjal]");if(!b)return;const d=b.closest("dialog"),adres=b.dataset.potencjal;if(d?.open)d.close();setTimeout(()=>potencjal({adres}),d?250:0);});
   // Mieszkania i hale: miejsca pod bloki, domy, hale i usługi oraz puste budynki. Też za kodem dziennym. Przycisk [data-mieszkania="kod gminy"] albo adres ?mieszkania=kod.
-  const mieszkania=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?load("mieszkania.js?v=2","Mieszkania").then(b=>b.open(o)):k.pytaj({mieszkania:true,potem:()=>mieszkania(o)})).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."));
+  const mieszkania=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?load("mieszkania.js?v=3","Mieszkania").then(b=>b.open(o)):k.pytaj({mieszkania:true,potem:()=>mieszkania(o)})).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."));
   window.AtlasMieszkania=mieszkania;
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-mieszkania]");if(!b)return;const d=b.closest("dialog"),adres=b.dataset.mieszkania;if(d?.open)d.close();setTimeout(()=>mieszkania({adres}),d?250:0);});
   if(q.has("mieszkania")){const start=()=>mieszkania({adres:q.get("mieszkania")});if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
