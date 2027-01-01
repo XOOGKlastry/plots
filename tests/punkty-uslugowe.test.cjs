@@ -1,0 +1,9 @@
+const {test}=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),M=require("../docs/surroundings-model.js"),cfg=JSON.parse(fs.readFileSync("docs/data/surroundings.json","utf8")),ikony=fs.readFileSync("docs/poi-icons.js","utf8"),en=JSON.parse(fs.readFileSync("docs/data/en/ui.json","utf8"));
+const nowe=cfg.networks.filter(n=>/Overture/.test(n.source)),ab=b=>b.buffer.slice(b.byteOffset,b.byteOffset+b.length);
+test("Punkty usługowe: nowe rodzaje mają znak, tłumaczenie i kategorię",()=>{assert.equal(nowe.length,19);const ids=new Set(cfg.networks.map(n=>n.id));assert.equal(ids.size,cfg.networks.length);
+ for(const n of nowe){assert.ok(ikony.includes(`"${n.id}": ["#`),n.id);assert.ok(en[n.label],n.label);assert.ok(cfg.categories.some(c=>c.id===n.cat),n.cat);for(const t of n.types)assert.ok(en[t],t);}
+ const P=ikony.match(/const PATHS = \{(.+)/)[1];for(const m of ikony.match(/const STYLES = \{(.+)/)[1].matchAll(/\["#[0-9a-fA-F]+", "#[0-9a-fA-F]+", "([a-z-]+)"\]/g))assert.ok(P.includes(`"${m[1]}": "M`),m[1]);});
+test("Punkty usługowe: liczba punktów i nazw zgadza się z opisem, a zamkniętych sieci nie ma",()=>{for(const n of nowe){const d=path.join("docs/data/otoczenie/poi",n.id);let p=0,naz=[];
+  if(!n.ptiles){p=M.parsePoi(ab(fs.readFileSync(path.join(d,"all.bin")))).length;naz=JSON.parse(fs.readFileSync(path.join(d,"names.json"),"utf8"));}
+  else{for(const k in n.ptiles)p+=n.ptiles[k][1];for(const f of fs.readdirSync(d).filter(f=>/^n/.test(f)))for(const [k,L] of Object.entries(JSON.parse(fs.readFileSync(path.join(d,f),"utf8")))){assert.equal(L.length,n.ptiles[k][1],n.id+k);naz=naz.concat(L);}}
+  assert.equal(p,n.points,n.id);assert.equal(naz.length,p,n.id);assert.ok(!naz.some(x=>/^(tesco|praktiker|getin bank)\b/i.test(x)),n.id);}});

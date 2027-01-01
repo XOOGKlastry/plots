@@ -43,8 +43,8 @@
   catch(error){if(run===revision)status(error.message+' Przybliż mapę lub zmień kategorię.');}
  }
  const POPULAR=['zabka','biedronka','lidl','apteka','poz','przystanek','szkola','przedszkole','inpost','any_locker','paliwa','park'];
- const CAT_ICON={paczki:'package',zdrowie:'first-aid',edukacja:'graduation-cap',bezpieczenstwo:'shield-check',kultura:'mask-happy',sklepy:'shopping-cart',transport:'bus'};
- const CAT_SHORT={bezpieczenstwo:'Urzędy',kultura:'Kultura i sport',sklepy:'Sklepy'};
+ const CAT_ICON={paczki:'package',zdrowie:'first-aid',edukacja:'graduation-cap',bezpieczenstwo:'shield-check',kultura:'mask-happy',sklepy:'shopping-cart',uslugi:'wrench',transport:'bus'};
+ const CAT_SHORT={bezpieczenstwo:'Urzędy',kultura:'Kultura i sport',sklepy:'Sklepy',uslugi:'Usługi'};
  const MODE_TXT={pedestrian:'pieszo',auto:'samochodem',bicycle:'rowerem'};
  const shortLabel=l=>String(l).split(/\s[(\/]|\s–\s|\slub\s/)[0].replace(/\s*\(.*$/,'').trim();
  const badge=id=>window.PoiIcons?`<img class="poi-badge" src="${window.PoiIcons.url(id)}" alt="">`:'';
