@@ -29,7 +29,7 @@ test("mapa działek pyta o kod, a planery wczytują działki gminne dopiero na �
  assert.match(R("docs/energia-plan.js"),/"Na działkach gminnych"/);for(const f of ["dzialki-kod.js","gminne.js"])assert.doesNotMatch(R("docs/"+f),/—|gisss|bazamocy|laser/);
 });
 test("serwer: działki tylko z biletem, kod nie dłuższy niż doba, sekrety poza repozytorium",()=>{
- const d=R("server/dostep_dzialek.py"),a=R("server/public_api.py");assert.match(a,/_dostep\.register\(app, POOL\)/);assert.match(d,/DOBA = 24 \* 3600/);assert.match(d,/int\(q\["od"\]\) \+ DOBA/);assert.match(d,/CHRONIONE = \{"tile", "dzialka", "at_point", "gminne", "inwestycje", "potencjal", "mieszkania"\}/);
+ const d=R("server/dostep_dzialek.py"),a=R("server/public_api.py");assert.match(a,/_dostep\.register\(app, POOL\)/);assert.match(d,/DOBA = 24 \* 3600/);assert.match(d,/int\(q\["od"\]\) \+ DOBA/);assert.match(d,/CHRONIONE = \{"tile", "dzialka", "at_point", "gminne", "inwestycje", "potencjal", "mieszkania", "dzialki_nr"\}/);
  for(const m of a.matchAll(/egib\.dzialki/g)){const p=a.slice(0,m.index);if(p.length>200&&!/^TILE_SQL/m.test(p.slice(-700))&&p.includes("app = Flask"))assert.match([...p.matchAll(/^def (\w+)/gm)].at(-1)[1],/^(dzialka|at_point)$/);}
  for(const f of fs.readdirSync(path.join(__dirname,"../docs")))assert.doesNotMatch(f,/kody-dzialek/);
 });

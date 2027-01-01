@@ -9,7 +9,7 @@ from flask import Response, request
 DOBA = 24 * 3600
 FOLDER = Path(os.environ.get("PLOTS_KODY", str(Path.home() / "dzialki")))
 KODY, SEKRET = FOLDER / "kody-dzialek.json", FOLDER / "kody-dzialek.sekret"
-CHRONIONE = {"tile", "dzialka", "at_point", "gminne", "inwestycje", "potencjal", "mieszkania"}  # nazwy funkcji w public_api.py i poniżej
+CHRONIONE = {"tile", "dzialka", "at_point", "gminne", "inwestycje", "potencjal", "mieszkania", "dzialki_nr"}  # nazwy funkcji w public_api.py i poniżej
 INWEST = {"gminy", "polozenie", "przetargi", "wyniki", "tereny", "poprzem", "plany", "ue", "dotacje", "mieszkania", "gunb"}
 PROB, OKNO, PROB_RAZEM = 10, 600, 200  # nieudane próby na jeden adres i razem, w ciągu 10 minut
 MIASTA = {"146501": "1465", "106101": "1061", "126101": "1261", "306401": "3064", "026401": "0264"}  # działki tych miast mają kody dzielnic
@@ -157,6 +157,19 @@ def register(app, pool):
             return _json({"error": "Tej gminy jeszcze nie policzyliśmy"}, 404)
         except (OSError, ValueError):
             return _json({"error": "Dane są teraz niedostępne"}, 503)
+
+    @app.get("/api/dzialki-nr")
+    def dzialki_nr():
+        """?gmina=kod&nr=734/113,12 (najwyżej pięć numerów): działki o tym numerze w gminie, z obrębem, powierzchnią i granicą"""
+        g, N = request.args.get("gmina", ""), [n for n in request.args.get("nr", "").split(",") if n]
+        if not re.fullmatch(r"\d{7}", g) or not 1 <= len(N) <= 5 or any(not re.fullmatch(r"\d{1,6}(/\d{1,5})?", n) for n in N):
+            return _json({"error": "Złe zapytanie"}, 400)
+        od, do = zakres(g)
+        with pool.connection() as c:
+            r = c.execute("""SELECT id_dzialki, numer_dzialki, nazwa_obrebu, round(ST_Area(geom))::int, ST_X(p), ST_Y(p), ST_AsGeoJSON(ST_Transform(geom, 4326), 6)
+                FROM egib.dzialki, LATERAL (SELECT ST_Transform(ST_PointOnSurface(geom), 4326) p) q
+                WHERE teryt_powiatu = %s AND id_dzialki >= %s AND id_dzialki < %s AND numer_dzialki = ANY(%s) ORDER BY id_dzialki LIMIT 60""", (od[:4], od, do, N)).fetchall()
+        return _json({"d": [[i, n, o, m, [round(x, 6), round(y, 6)], json.loads(s)] for i, n, o, m, x, y, s in r]}, pack=True)
 
     @app.get("/api/gminne")
     def gminne():

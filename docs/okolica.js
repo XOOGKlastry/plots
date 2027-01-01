@@ -11,8 +11,6 @@ window.Okolica = (() => {
   const css = `.ok{margin-top:14px}.ok h4{margin:14px 0 6px;text-transform:none;letter-spacing:0;color:#1b1e24;font-size:15px;font-weight:650}.ok p{margin:6px 0;line-height:1.45}.ok .ok-m{color:#565b66;font-size:13px}
 .ok-s{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0;padding:0;list-style:none}.ok-s li{display:flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:6px 10px;border-radius:12px;background:#eef1f3;font-size:14px;line-height:1.2}.ok-s li.t{background:#e3f1e6}.ok-s li>i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}.ok-s li.b>i{background:none;box-shadow:inset 0 0 0 2px #a9b1b7}.ok-s b{display:block;font-weight:650}.ok-s small{display:block;color:#3d434c;font-size:12.5px}
 .ok-s li:has(button){padding:0}.ok .ok-s li>button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 10px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.ok-s li>button>i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}.ok-s li>button>span{flex:1}.ok-s li>button[aria-pressed=false]>i{background:none;box-shadow:inset 0 0 0 2px var(--c)}.ok-s li>button[aria-pressed=false] b{text-decoration:line-through;color:#565b66}
-.ok-nm{margin:8px 0}.ok-nm.ok-nm.ok-nm>summary{display:flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;margin:0;padding:0 12px;border:0;border-radius:12px;background:#eef1f3;color:#254b5d;font-weight:650;font-size:14px;cursor:pointer;list-style:none}.ok-nm.ok-nm.ok-nm>summary::-webkit-details-marker{display:none}.ok-nm.ok-nm.ok-nm>summary svg{flex:none;width:17px;height:17px;fill:currentColor}.ok-nm.ok-nm.ok-nm>summary span{flex:1}.ok-nm.ok-nm.ok-nm>summary svg:last-child{width:14px;height:14px;transition:transform .2s}.ok-nm.ok-nm.ok-nm[open]>summary svg:last-child{transform:rotate(180deg)}.ok-nm.ok-nm.ok-nm>summary em{font-style:normal;font-weight:500;font-size:13px;color:#8a3d00}.ok-nm.ok-nm.ok-nm>summary em:empty{display:none}
-.ok-nm>div{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 2px}.ok-nm button.ok-z{display:inline-flex;align-items:center;gap:7px;width:auto;min-height:40px;margin:0;padding:0 12px;border:1.5px solid #306078;border-radius:11px;background:#e9f0f3;color:#1b1e24;font:600 13.5px/1.2 var(--ui);cursor:pointer}.ok-nm button.ok-z>i{width:11px;height:11px;border-radius:50%;background:var(--c,#306078)}.ok-nm button.ok-z[aria-pressed=false]{border-color:#c3c9ce;background:#fff;color:#565b66;text-decoration:line-through}.ok-nm button.ok-z[aria-pressed=false]>i{background:none;box-shadow:inset 0 0 0 2px #a9b1b7}.ok-nm :is(button,summary):focus-visible{outline:3px solid #30607866;outline-offset:1px}
 .ok-oa{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.ok .ok-oa button,.ok-pop button{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin-top:4px;padding:0 11px;border:0;border-radius:10px;background:#e3eaed;color:#254b5d;font:650 13.5px/1.2 var(--ui);cursor:pointer}.ok-oa button svg{margin:0!important;width:15px!important;height:15px!important}.ok-pop .ok-or{margin-top:6px;padding:7px 9px;border:1.5px dashed #a34a00;border-radius:10px;background:#fff6ec;color:#6f3200}.ok-pop button{margin:8px 10px 0 0}
 .ok-w{display:flex;align-items:flex-start;gap:8px}.ok-w svg{flex:none;width:20px;height:20px;margin-top:1px;color:#2b7a3d;fill:currentColor}.ok-w.n svg{color:#b26a00}.ok-sk{margin:10px 0 0!important;font-size:14.5px;line-height:1.4}.ok-sk:empty{display:none}
 .ok-o{margin:0;padding:0;list-style:none}.ok-o li{padding:9px 0;border-top:1px solid #eceef1}.ok-o li:first-child{border-top:0;padding-top:2px}.ok-o b{display:block;font-weight:600;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}.ok-o small{display:block;margin-top:2px;color:#565b66;font-size:13px;line-height:1.35}.ok-o a{display:inline-flex;align-items:center;min-height:36px;color:#254b5d;font-weight:650;font-size:13.5px}.ok-o svg{width:13px;height:13px;margin-left:5px;fill:currentColor}
@@ -34,22 +32,22 @@ window.Okolica = (() => {
   /* co widać na mapie: kryj to rzeczy wyłączone przez użytkownika, bezS to wyłączone pojedyncze sieci. Działa we wszystkich planerach, aż do zamknięcia strony */
   const kryj = new Set(), bezS = new Set(), zad = {}, FOTY = ["mz-foto", "pt-foto", "pt-plan"];
   const WID = { dz: ["Granice działek", ["ok-l", "ok-w", "ok-wb"], "#ffd400"], nr: ["Numery działek", ["ok-n"], "#1b1e24"], ru: ["Rury i kable", ["ok-r"], "#1f5fd6"], of: ["Oferty w okolicy", ["ok-o"], "#7048a8"], fo: ["Zdjęcie lotnicze", ["ok-f", "mz-foto", "pt-foto"], "#5b7f52"] };
-  let dod = [], otwW = false; const wszW = () => [...Object.entries(WID).map(([k, w]) => [k, ...w]), ...dod];
+  let dod = []; const wszW = () => [...Object.entries(WID).map(([k, w]) => [k, ...w]), ...dod];
   const sieciOn = () => Object.keys(SIECI).filter(k => !bezS.has(k));
   function zastosuj() { for (const [k, , L] of wszW()) for (const i of L) if (map.getLayer(i)) map.setLayoutProperty(i, "visibility", kryj.has(k) || (i === "ok-r" ? !ost?.z || !sieciOn().length : zad[i] === "none") ? "none" : "visible"); }
-  const ileW = L => { const n = L.filter(q => kryj.has(q[0])).length; return n ? `<span>ukryte</span>: ${n}` : ""; };
-  const zetony = L => L.map(([k, n, , c]) => `<button type="button" class="ok-z" data-nm="${k}" aria-pressed="${!kryj.has(k)}" style="--c:${c}"><i></i>${n}</button>`).join("");
-  /* t: przewijana treść planera; L: jego własne warstwy [klucz, nazwa, warstwy, kolor]. Pole stoi zaraz pod tytułem kroku */
+  /* t: przewijana treść planera; L: jego własne warstwy [klucz, nazwa, warstwy, kolor, ikona]. Przełączniki stoją w kontrolerze warstw, a na karcie jest do nich przycisk */
+  const IKO = { dz: "map-trifold", nr: "file-text", ru: "plug", of: "coins", fo: "image" };
   function widok(t, L = []) {
-    dod = L; zastosuj(); const jest = i => map.getLayer(i) && zad[i] !== "none", W = wszW().filter(([k, , w]) => L.some(q => q[0] === k) || ost && (k === "dz" ? ost.z || ost.d?.length : k === "fo" ? w.some(jest) : ost.z)), h = t?.querySelector("h3"); t?.querySelector(".ok-nm")?.remove(); if (!h || !W.length) return;
-    const e = document.createElement("details"); e.className = "ok-nm"; e.open = otwW; e.innerHTML = `<summary>${ic("stack")}<span>Co widać na mapie</span><em>${ileW(W)}</em>${ic("caret-down")}</summary><div role="group" aria-label="Co widać na mapie">${zetony(W)}</div>`; h.after(e); e.addEventListener("toggle", () => { otwW = e.open; });
-    e.addEventListener("click", v => { const b = v.target.closest("[data-nm]"); if (b) przelacz(b.dataset.nm); });
+    dod = L; zastosuj(); const PM = window.PlanerMapa, jest = i => map.getLayer(i) && zad[i] !== "none", W = wszW().filter(([k, , w]) => L.some(q => q[0] === k) || ost && (k === "dz" ? ost.z || ost.d?.length : k === "fo" ? w.some(jest) : ost.z)), h = t?.querySelector("h3"); t?.querySelector(".plm-g")?.remove(); if (!PM) return; if (!h || !W.length) return PM.zdejmij();
+    const poz = ([k, n, , c, i]) => ({ k, n, c, i: i || IKO[k] || "stack", rodzaj: "l", on: () => !kryj.has(k) }), wl = W.filter(q => L.includes(q)), ogol = W.filter(q => !L.includes(q)), K = W.map(q => q[0]);
+    PM.ustaw({ grupy: [["W tym kroku", wl.map(poz)], ["Działki i okolica", ogol.map(poz)]], zmien: k => przelacz(k), wszystko: () => { const pokaz = K.some(k => kryj.has(k)); for (const k of K) pokaz ? kryj.delete(k) : kryj.add(k); if (pokaz && !sieciOn().length) { bezS.clear(); kafleR(); } if (!pokaz) pop?.remove(); zastosuj(); odswiez(); } });
+    h.insertAdjacentHTML("afterend", PM.przycisk());
   }
   function przelacz(k, v = kryj.has(k)) {
     v ? kryj.delete(k) : kryj.add(k); if (k === "ru" && v && !sieciOn().length) { bezS.clear(); kafleR(); } zastosuj(); odswiez(); if (k === "ru" && v && map.getZoom() < 15) app.toast("Przybliż mapę, żeby zobaczyć rury i kable."); if (k === "of" && !v) pop?.remove();
   }
   function odswiez() {
-    document.querySelectorAll(".ok-nm [data-nm]").forEach(b => b.setAttribute("aria-pressed", !kryj.has(b.dataset.nm))); document.querySelectorAll(".ok-nm").forEach(e => { if (!e.querySelector("[data-nm]")) return; const n = e.querySelectorAll('[data-nm][aria-pressed="false"]').length; e.querySelector("summary em").innerHTML = n ? `<span>ukryte</span>: ${n}` : ""; });
+    window.PlanerMapa?.odswiez();
     document.querySelectorAll("[data-ok-rury]").forEach(b => b.setAttribute("aria-pressed", !kryj.has("ru"))); document.querySelectorAll("[data-ok-siec]").forEach(b => b.setAttribute("aria-pressed", !kryj.has("ru") && !bezS.has(b.dataset.okSiec)));
   }
   const kafleR = () => { if (sieciOn().length) map.getSource("ok-ru")?.setTiles([RURY()]); };
@@ -73,17 +71,19 @@ window.Okolica = (() => {
       W({ id: "ok-wb", type: "line", ...dz, minzoom: 13, paint: { "line-color": "#1b1e24", "line-opacity": .75, "line-width": ["interpolate", ["linear"], ["zoom"], 13, 2.4, 17, 5] } });
       W({ id: "ok-w", type: "line", ...dz, minzoom: 13, paint: { "line-color": "#ffd400", "line-width": ["interpolate", ["linear"], ["zoom"], 13, 1.2, 17, 2.8] } });
       W({ id: "ok-n", type: "symbol", ...dz, minzoom: 16, layout: { "text-field": ["get", "numer_dzialki"], "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": 13, "text-padding": 6, "symbol-sort-key": 0 }, paint: { "text-color": "#1b1e24", "text-halo-color": "#fff", "text-halo-width": 1.8 } }, true);
-      W({ id: "ok-o", type: "circle", source: "ok-of", paint: { "circle-color": ["case", ["get", "b"], "#fff6ec", "#7048a8"], "circle-radius": ["case", ["get", "w"], 11, 8], "circle-stroke-color": ["case", ["get", "b"], "#a34a00", ["get", "w"], "#ffd400", "#fff"], "circle-stroke-width": ["case", ["get", "w"], 3.5, 2.5] } }, true);
+      const PM = window.PlanerMapa; PM?.znak("ok-z-1", { c: "#7048a8", i: "coins", rodzaj: 1 }); PM?.znak("ok-z-2", { c: "#7048a8", i: "coins", rodzaj: 2 }); PM?.znak("ok-z-3", { c: "#8a3d00", i: "coins", rodzaj: 3 });
+      W({ id: "ok-o", type: "symbol", source: "ok-of", layout: { "icon-image": ["concat", "ok-z-", ["get", "z"]], "icon-size": ["case", ["get", "w"], 1.25, .85], "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["case", ["get", "w"], 1, 0] } }, true);
     }
     const f = ["in", ["get", "id_dzialki"], ["literal", d]]; map.setFilter("ok-w", f); map.setFilter("ok-wb", f); map.setLayoutProperty("ok-n", "symbol-sort-key", ["case", f, 0, 1]);
     if (!o.z) { oferty = []; wyb = null; pop?.remove(); } zastosuj(); kropki();
   }
-  const kropki = () => map.getSource("ok-of")?.setData({ type: "FeatureCollection", features: oferty.map((x, i) => ({ type: "Feature", properties: { i, b: !!x.b, w: x === wyb }, geometry: { type: "Point", coordinates: x.p } })) });
+  const kropki = () => map.getSource("ok-of")?.setData({ type: "FeatureCollection", features: oferty.map((x, i) => ({ type: "Feature", properties: { i, z: x.b ? 3 : x.u ? 2 : 1, w: x === wyb }, geometry: { type: "Point", coordinates: x.p } })) });
   /* dotknięcie oferty na mapie; planer pyta o to przed swoją obsługą kliknięcia */
   function trafiona(e) {
     if (!map.getLayer("ok-o") || kryj.has("of")) return false; const f = map.queryRenderedFeatures([[e.point.x - 8, e.point.y - 8], [e.point.x + 8, e.point.y + 8]], { layers: ["ok-o"] })[0], x = f && oferty[f.properties.i]; if (!x) return false;
     dymek(x); return true;
   }
+  const reka = v => () => { map.getCanvas().style.cursor = v; }; map.on?.("mouseenter", "ok-o", reka("pointer")); map.on?.("mouseleave", "ok-o", reka(""));
   function dymek(x, wroc) {
     pop?.remove(); const h = document.createElement("div"); h.className = "ok-pop"; h.innerHTML = `<b>${esc(x.n)}</b><span>${opisO(x)}</span>${x.b ? `<div class="ok-or">Położenie orientacyjne. Źródło podaje tylko miejscowość albo okolicę.</div>` : ""}${wroc ? `<button type="button">Wróć do karty</button>` : ""}${adresO(x)}`; pop = new maplibregl.Popup({ offset: 12, maxWidth: "280px" }).setLngLat(x.p).setDOMContent(h).addTo(map); h.querySelector("button")?.addEventListener("click", wroc);
   }
@@ -137,5 +137,5 @@ window.Okolica = (() => {
   const skrot_ = `<p class="ok-w ok-sk" data-ok-s></p>`;
   const stopKarta = () => { clearTimeout(zegar); nr++; };
   document.addEventListener("plots:dzialki", e => { if (e.detail?.jest) return; T = null; PAM.clear(); stopKarta(); zdejmij(); });
-  return { pole: pole_, skrot: skrot_, karta, mapa, widok, zdejmij: () => { stopKarta(); zdejmij(); }, trafiona, test: { wOkolicy, obrys, sieciHTML, ofertyHTML, odl, polozenie } };
+  return { pole: pole_, skrot: skrot_, karta, mapa, widok, zdejmij: () => { stopKarta(); zdejmij(); window.PlanerMapa?.zdejmij(); }, trafiona, test: { wOkolicy, obrys, sieciHTML, ofertyHTML, odl, polozenie } };
 })();

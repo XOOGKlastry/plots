@@ -36,7 +36,7 @@ test("zakłady GIOŚ i mapa hałasu", () => {
   const S = JSON.parse(R("data/halas/spis.json")); A.ok(S.b.length > 80); for (const b of S.b) A.ok(fs.existsSync(path.join(__dirname, `../docs/data/halas/${b}.png`)), b); const q = Z.blok([500000, 400000]); A.deepEqual(q, { id: "9_12", x: 1568, y: 2047 - 424 });
 });
 test("działy przed zakupem są podpięte, a atlas nie pokazuje numeru działki", () => {
-  const a = R("analiza-zakup.js"), s = R("side-modules.js"), w = R("sw.js"); for (const id of ["dom", "ceny", "obok", "uciazliwosci", "koszty", "wyjasnij"]) A.match(a, new RegExp(`\\["${id}", "[^"]+", ${id}, "`)); for (const f of ["zakup-model.js?v=1", "analiza-zakup.js?v=1", "analiza-dane.js?v=9", "analiza.js?v=8"]) A.ok(s.includes(f) && w.includes(f), f);
+  const a = R("analiza-zakup.js"), s = R("side-modules.js"), w = R("sw.js"); for (const id of ["dom", "ceny", "obok", "uciazliwosci", "koszty", "wyjasnij"]) A.match(a, new RegExp(`\\["${id}", "[^"]+", ${id}, "`)); for (const f of ["zakup-model.js?v=1", "analiza-zakup.js?v=1", "analiza-dane.js?v=10", "analiza.js?v=8"]) A.ok(s.includes(f) && w.includes(f), f);
   A.match(a, /result=geom_wkt/); A.doesNotMatch(a, /result=[^&]*(teryt|parcel|id)/); A.doesNotMatch(a, /\b(dz|dzid|nr_dz)\b[^\n]{0,20}(esc|innerHTML)/);
   const ik = R("icons.js") + R("icons/phosphor.svg"); for (const i of ["road-horizon", "coins", "crane", "factory", "money", "check-circle"]) A.ok(ik.includes(i), i);
 });

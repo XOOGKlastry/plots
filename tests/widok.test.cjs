@@ -41,7 +41,7 @@ test('publiczny Atlas ma tylko kafel prywatnego modułu, bez danych lub rejestra
  assert.ok(!fs.existsSync('docs/data/gunb')&&!fs.existsSync('docs/data/wpf')&&!fs.existsSync('docs/data/inwestycje'));
  assert.doesNotMatch(read('extra-layers.js'),/KRZInvestmentSource|WARSTWY_WPF|WARSTWY_INWEST_PSI|investmentLayers/);
  assert.doesNotMatch(read('punkt.js')+read('terrain.js'),/data\/gunb\/|gunbLocalCities|terr-gunb-katowice|terr-gunb-tychy/);
- assert.match(sw,/mapa-shell-20270101-obs-1/);assert.match(sw,/caches\.delete\(key\)/);
+ assert.match(sw,/mapa-shell-20270101-warstwy-1/);assert.match(sw,/caches\.delete\(key\)/);
  // Atlas zachowuje wcześniejszy GUNB i publiczną warstwę MPZP/KIEG; nie zastępuje dostępu do działek.
  assert.match(read('terrain.js'),/terr-gunb/);assert.match(read('planning.js'),/layers: "dzialki,numery_dzialek"/);
 });
