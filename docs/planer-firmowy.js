@@ -1,0 +1,49 @@
+/* Optional protected controls in the ordinary Atlas, without storing a password,
+   token, private data or private layer configuration in the public bundle/cache. */
+(function(){
+ 'use strict';
+ const ORIGIN='https://planer-inwestycji.ofek485388.chatgpt.site';
+ const DIRECT=ORIGIN+'/?mapa=1';
+ let session=null,dialog,attempt=0,timer=0,controller=null,loading=false,privateClick=null;
+ const $=s=>document.querySelector(s);
+ function clearEntry(){try{const u=new URL(location.href);if(u.searchParams.get('widok')==='inwestycje')u.searchParams.delete('widok');u.searchParams.delete('inwestycje');history.replaceState(history.state,'',u);}catch{}}
+ function lock(){if(!session)return;session=null;privateClick=null;clearTimeout(timer);controller?.abort();delete window.__paPrivateBridge;clearEntry();location.reload();}
+ function active(){return !!session&&session.expiresAt>Date.now();}
+ function openLayers(){const a=$('#pa-analysis-layers');if(!a)return;window.PLOTS?.openLayers?.();if($('#layerPanel')?.hidden)$('#layersFab')?.click();a.open=true;requestAnimationFrame(()=>a.scrollIntoView({block:'nearest'}));}
+ async function authorized(path){if(!active()){lock();throw Error('Sesja wygasła');}const {token,release}=session;const res=await fetch(ORIGIN+'/_pa-app/'+release+'/'+path,{headers:{Authorization:'Bearer '+token},mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:controller?.signal});if(res.status===401){lock();throw Error('Sesja wygasła');}if(!res.ok)throw Error('Warstwa chwilowo niedostępna');return res;}
+ async function attachAdapter(){
+   let ready;
+   const mounted=new Promise(resolve=>{ready=resolve;});
+   const script=await authorized('atlas-invest.js');
+   const code=await script.text();if(!code.includes('__paPrivateBridge')||!code.includes('pa-analysis-layers'))throw Error('Brak zgodnej wersji kontrolera');
+   const bridge=Object.freeze({mode:'public-app',read:async file=>{if(!/^[a-z0-9][a-z0-9.-]{0,100}\.(?:json|geojson)$/.test(file))throw Error('Niedozwolony plik');return (await authorized('data/'+file)).json();},lock,ready,registerClick:fn=>{if(typeof fn==='function')privateClick=fn;}});
+   window.__paPrivateBridge=bridge;
+   const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+   try{await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=url;el.onload=()=>{el.remove();resolve();};el.onerror=()=>{el.remove();reject(Error('Kontroler niedostępny'));};document.head.append(el);});let t;try{await Promise.race([mounted,new Promise((_,reject)=>{t=setTimeout(()=>reject(Error('Kontroler mapy nie jest gotowy')),30000);})]);}finally{clearTimeout(t);}}
+   finally{URL.revokeObjectURL(url);delete window.__paPrivateBridge;}
+   if(!$('#pa-analysis-layers'))throw Error('Kontroler nie jest gotowy');
+   const entry=$('#paf-entry');if(entry)entry.querySelector('span').textContent='Analizy firmowe';
+   openLayers();
+ }
+ function makeDialog(){
+  const style=document.createElement('style');style.textContent='.paf-lock{box-sizing:border-box;width:min(420px,calc(100vw - 28px));border:0;border-radius:22px;padding:24px;color:var(--text,#1d262a);background:var(--surface,#fff);box-shadow:0 12px 40px #18252b44;font:16px/1.5 var(--ui,system-ui,sans-serif)}.paf-lock::backdrop{background:#142c3877}.paf-lock h2{font-size:23px;margin:0 0 7px}.paf-lock p{margin:0 0 14px}.paf-lock label{display:block;font-weight:650;margin-bottom:6px}.paf-lock input{box-sizing:border-box;width:100%;min-height:48px;padding:10px 12px;font:inherit;border:1px solid #b0bec3;border-radius:12px;background:#fff;color:#15232b}.paf-lock .paf-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.paf-lock button,.paf-lock a{min-height:44px;padding:10px 14px;font:inherit;box-sizing:border-box;border:0;border-radius:12px;color:#24596d;background:#edf2f2;text-decoration:none;cursor:pointer}.paf-lock button[type=submit]{background:#306078;color:#fff;font-weight:650;flex:1}.paf-lock .paf-status{color:#a53824;min-height:22px;margin-top:9px;font-size:14px}.paf-lock .paf-fallback{display:block;font-size:14px;margin-top:8px;text-align:center}.paf-lock :focus-visible{outline:3px solid #8cc4d5;outline-offset:2px}';document.head.append(style);
+  dialog=document.createElement('dialog');dialog.className='paf-lock';dialog.setAttribute('aria-labelledby','paf-title');dialog.innerHTML='<h2 id="paf-title">Tryb firmowy</h2><p>Wpisz hasło, aby odblokować prywatne warstwy na tej mapie.</p><form><label for="paf-pass">Hasło dostępu</label><input id="paf-pass" name="password" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="128" required><div class="paf-actions"><button type="submit">Odblokuj</button><button type="button" data-paf-cancel>Anuluj</button></div><div class="paf-status" role="status" aria-live="polite"></div></form><a class="paf-fallback" href="'+DIRECT+'">Otwórz chronioną mapę osobno</a>';
+  document.body.append(dialog);const form=dialog.querySelector('form'),pass=form.elements.password,status=dialog.querySelector('.paf-status'),submit=form.querySelector('button[type=submit]');
+  dialog.querySelector('[data-paf-cancel]').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{pass.value='';if(loading&&session&&!$('#pa-analysis-layers')){lock();return;}if(!session){attempt++;controller?.abort();loading=false;submit.disabled=false;}});
+  form.addEventListener('submit',async e=>{e.preventDefault();if(loading||!pass.value)return;loading=true;submit.disabled=true;status.textContent='Sprawdzam dostęp…';const mine=++attempt;controller=new AbortController();let password=pass.value;pass.value='';
+    try{const response=await fetch(ORIGIN+'/_pa-app/login',{method:'POST',body:new URLSearchParams({password}),mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal});password='';if(mine!==attempt||!dialog.open)return;
+      if(response.status===401){status.textContent='Nieprawidłowe hasło.';return;}if(response.status===429){status.textContent='Zbyt wiele prób. Odczekaj minutę.';return;}if(!response.ok)throw Error('Dostęp chwilowo niedostępny');
+      const grant=await response.json();if(mine!==attempt||!dialog.open)return;if(typeof grant.token!=='string'||grant.token.length>2048||!/^[a-f0-9]{64}$/.test(grant.release)||!Number.isSafeInteger(grant.expiresAt)||grant.expiresAt<=Date.now()||grant.expiresAt>Date.now()+3700000)throw Error('Nieprawidłowa sesja');
+      session={token:grant.token,release:grant.release,expiresAt:grant.expiresAt};timer=setTimeout(lock,Math.max(1,session.expiresAt-Date.now()));status.textContent='Wczytuję prywatny kontroler…';
+      await attachAdapter();clearEntry();if(dialog.open)dialog.close();window.PLOTS?.toast?.('Tryb firmowy odblokowany.');
+    }catch(error){password='';if(mine!==attempt||error?.name==='AbortError')return;if(session){lock();return;}status.textContent='Nie udało się odblokować. Spróbuj ponownie albo otwórz chronioną mapę osobno.';}finally{password='';if(mine===attempt){loading=false;submit.disabled=false;}}
+  });
+ }
+ function open(){if(location.origin!=='https://xoogklastry.github.io'){location.href=DIRECT;return;}if(active()){if(!loading)openLayers();return;}if(session){lock();return;}if(!dialog)makeDialog();if(!dialog.open){dialog.querySelector('.paf-status').textContent='';dialog.showModal();dialog.querySelector('#paf-pass').focus();}}
+ // One discreet lock entry in the existing layer controller. No extra module/tab
+ // and no private layer labels are created until authentication succeeds.
+ function mountEntry(){const panel=$('#layerPanel'),head=panel?.querySelector('.section-head');if(!panel||!head||$('#paf-entry'))return;const b=document.createElement('button');b.type='button';b.id='paf-entry';b.className='to-stats';b.setAttribute('aria-label','Dostęp firmowy');b.style.cssText='display:flex;align-items:center;gap:8px;min-height:44px;width:calc(100% - 24px);margin:8px 12px;border:0;border-radius:12px;background:#eef3f5;color:#254b5d;padding:8px 12px;font:650 14px var(--ui,system-ui,sans-serif);text-align:left;cursor:pointer';b.innerHTML=(window.Icons?.svg('lock-key')||'')+'<span>Dostęp firmowy</span>';b.addEventListener('click',open);head.after(b);}
+ document.addEventListener('plots:layers-ready',mountEntry);if($('#layerPanel'))mountEntry();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session&&!active())lock();});
+ window.PlanerFirmowy=Object.freeze({open,handleClick:e=>active()&&privateClick?!!privateClick(e):false});
+})();

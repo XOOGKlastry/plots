@@ -263,6 +263,7 @@ const punkt = (...f) => ["all", ["==", ["geometry-type"], "Point"], ...f], kolo 
   }
   function doMiejsca(x) { pop?.remove(); okno?.ustaw(false); idz({ typ: "miejsce", k: W.typ === "gmina" ? W.k : x.k[0] || "", id: x.id, r: W.r }); }
   async function klik(e) {
+    if (window.PlanerFirmowy?.handleClick?.(e)) return;
     try { await dane(); } catch { return blad(); }
     if (window.Okolica?.trafiona(e)) return; const P = map.getLayer("iv-pk") ? map.queryRenderedFeatures([[e.point.x - 8, e.point.y - 8], [e.point.x + 8, e.point.y + 8]], { layers: ["iv-pk", "iv-pu", "iv-pa", "iv-d"] }) : [], g9 = P[0]?.properties.gr && GR.get(P[0].properties.gr);
     if (g9) return g9.L.length > 1 ? dymekL(g9.L, g9.p, true) : dymek(g9.L[0]); const ID = new Set(P.filter(f => !f.properties.gr).map(f => f.properties.id)), tu = naMapie.filter(q => ID.has(q.id)); if (tu.length) return tu.length > 1 ? dymekL(tu, [e.lngLat.lng, e.lngLat.lat]) : dymek(tu[0]);
@@ -464,7 +465,7 @@ const punkt = (...f) => ["all", ["==", ["geometry-type"], "Point"], ...f], kolo 
   }
   async function open(o = {}) {
     if (on) { const c = D && zAdresu(o.adres); if (c) idz(c); return; } on = true; if (!box) zbuduj(); if (window.HerbyMapa?.isOpen()) window.HerbyMapa.close(false); window.NazwyMapa?.close(false); window.Biogaz?.close(false); window.EnergiaPlan?.close(false); if (window.Potencjal?.isOpen()) window.Potencjal.close(false); app.closeLayers?.();
-    bylo = { c: map.getCenter(), z: map.getZoom() }; schowane = [...document.querySelectorAll("#layerPanel .layer-entry input[type=checkbox]:checked")].map(i => i.id).filter(i => i && !/^(lyr|poi)/.test(i)); for (const i of schowane) przelacz(i, false);
+    bylo = { c: map.getCenter(), z: map.getZoom() }; schowane = [...document.querySelectorAll("#layerPanel .layer-entry input[type=checkbox]:checked")].filter(i => !i.dataset.paPrivate).map(i => i.id).filter(i => i && !/^(lyr|poi)/.test(i)); for (const i of schowane) przelacz(i, false);
     document.body.classList.add("energia-on", "inwest-on"); box.hidden = false; okno?.ustaw(false); W = { typ: "start" }; stos = []; wlas = false; wg = -1; glowa("Planer inwestycji", ""); $(".iv-t").innerHTML = `<p class="iv-u">Wczytuję…</p>`;
     window.UIHistory?.open("inwestycje", () => close(true)); map.on("click", klik); if (matchMedia("(hover:hover)").matches) map.on("mousemove", mysz); map.on("mouseout", bezMyszy); map.on("styledata", styl); addEventListener("keydown", klaw, true);
     try { await dane(); } catch { blad(); return close(); } if (!on) return; const c = zAdresu(o.adres); if (c) return idz(c); pokaz();

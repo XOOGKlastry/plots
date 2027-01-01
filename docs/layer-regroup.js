@@ -28,7 +28,7 @@
   ];
   /* Warstwy, które można łączyć z innymi. Pozostałe włączają się pojedynczo: nowa wyłącza poprzednią. */
   const COMBINE = new Set(["plan-mpzp", "plan-pog", "plan-pog-draft", "plan-granice", "lyrDz", "lyrParcelColors", "lyrAdr", "lyrOrthoLabels", "lyrAnim", "en-wn", "en-sn", "en-moce", "x-przesyl", "poiAll", "x-numery", "x-linie"]);
-  const solo = i => i && i.type === "checkbox" && i.id && !COMBINE.has(i.id) && i.closest("#layerPanel .layer-entry") && !i.closest("#poiCats");
+  const solo = i => i && i.type === "checkbox" && i.id && !COMBINE.has(i.id) && !i.dataset.paPrivate && i.closest("#layerPanel .layer-entry") && !i.closest("#poiCats");
   function exclusive() {
     const panel = document.getElementById("layerPanel"); if (!panel || panel.dataset.solo) return; panel.dataset.solo = "1";
     const others = keep => [...panel.querySelectorAll(".layer-entry input[type=checkbox]:checked")].filter(i => i !== keep && solo(i));
