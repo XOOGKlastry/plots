@@ -49,7 +49,7 @@ window.MPWstep = (() => {
     try{await navigator.clipboard.writeText(url);if(host===box){pole.hidden=true;status.textContent=dwujezycznie("Skopiowano link","Link copied");}}
     catch{if(host===box){pole.value=url;pole.hidden=false;status.textContent=dwujezycznie("Skopiuj zaznaczony link","Copy the selected link");pole.focus();pole.select();}}
   }
-  const WIDOKI = [["energia","Energia"],["inwestycje","Planer inwestycji"],["mieszkania","Mieszkania i domy"],["gra","Polski Atlas: The Game"],["caly","Cały serwis"]];
+  const WIDOKI = [["energia","Energia"],["inwestycje","Planer inwestycji"],["mieszkania","Mieszkania i hale"],["gra","Polski Atlas: The Game"],["caly","Cały serwis"]];
   const GRY = [["gdzie","Gdzie to jest?"],["herb","Jaki to herb?"],["tablice","Tablice"],["wiecej","Więcej czy mniej?"]];
   // Reguły zgodne z KartyModel z gry Polski Atlas: The Game, edycja 2026.
   // Wagi są względnym znaczeniem ocen statystycznych, nie liczbą punktów za działanie.

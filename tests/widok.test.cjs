@@ -5,7 +5,7 @@ test('moduły są te same w pickerze i wprowadzeniu; dawne adresy prowadzą do d
  const w=read('mapapolski/wstep.js');
  for(const id of ID){assert.match(js,new RegExp('\\n    '+id+': \\{ n: "'));assert.ok(w.includes('["'+id+'",'),id);}
  assert.match(js,/const KAFLE = \["energia", "inwestycje", "mieszkania", "gra", "caly"\]/);
- assert.match(w,/const WIDOKI = \[\["energia","Energia"\],\["inwestycje","Planer inwestycji"\],\["mieszkania","Mieszkania i domy"\],\["gra","Polski Atlas: The Game"\],\["caly","Cały serwis"\]\]/);
+ assert.match(w,/const WIDOKI = \[\["energia","Energia"\],\["inwestycje","Planer inwestycji"\],\["mieszkania","Mieszkania i hale"\],\["gra","Polski Atlas: The Game"\],\["caly","Cały serwis"\]\]/);
  assert.match(html,/caly\|energia\|inwestycje\|mieszkania/);assert.match(html,/\["dom","dzialka"\]\.includes\(v\)\?"inwestycje"/);
  assert.match(js,/DAWNE = \{ wskazniki: "caly", samorzad: "caly", odkrywca: "caly", gmina: "caly", dzialka: "inwestycje", dom: "inwestycje" \}/);
  assert.match(html,/wi\.test\(wb\)\?wb:"caly"/);assert.match(js,/caly: \{ n: "Cały serwis"/);
@@ -41,7 +41,7 @@ test('publiczny Atlas ma tylko kafel prywatnego modułu, bez danych lub rejestra
  assert.ok(!fs.existsSync('docs/data/gunb')&&!fs.existsSync('docs/data/wpf')&&!fs.existsSync('docs/data/inwestycje'));
  assert.doesNotMatch(read('extra-layers.js'),/KRZInvestmentSource|WARSTWY_WPF|WARSTWY_INWEST_PSI|investmentLayers/);
  assert.doesNotMatch(read('punkt.js')+read('terrain.js'),/data\/gunb\/|gunbLocalCities|terr-gunb-katowice|terr-gunb-tychy/);
- assert.match(sw,/mapa-shell-20270101-mieszkania-2/);assert.match(sw,/caches\.delete\(key\)/);
+ assert.match(sw,/mapa-shell-20270101-hale-1/);assert.match(sw,/caches\.delete\(key\)/);
  // Atlas zachowuje wcześniejszy GUNB i publiczną warstwę MPZP/KIEG; nie zastępuje dostępu do działek.
  assert.match(read('terrain.js'),/terr-gunb/);assert.match(read('planning.js'),/layers: "dzialki,numery_dzialek"/);
 });
@@ -116,7 +116,7 @@ test('klik w kafel inwestycji włącza moduł i otwiera planer',async()=>{
 });
 test('klik w kafel mieszkań włącza moduł i otwiera go raz',async()=>{
  const p=widokiPubliczne(),W=[];p.w.AtlasMieszkania=o=>W.push(o);const start=p.elements.find(e=>e.className==='wi-start');
- const k=[...start.innerHTML.matchAll(/<button[^>]*data-wi="(\d+)"[^>]*>(.*?)<\/button>/g)].find(m=>m[2].includes('<b>Mieszkania i domy</b>'));
+ const k=[...start.innerHTML.matchAll(/<button[^>]*data-wi="(\d+)"[^>]*>(.*?)<\/button>/g)].find(m=>m[2].includes('<b>Mieszkania i hale</b>'));
  assert.ok(k);start.listeners.click({target:{closest:()=>({dataset:{wi:k[1]}})}});await new Promise(r=>setImmediate(r));assert.equal(W.length,1);assert.equal(p.wejscia.length,0);assert.equal(p.w.Widok.get(),'mieszkania');
 });
 test('stary adres modułu otwiera planer raz, a zapamiętany moduł nie otwiera go sam',async()=>{
