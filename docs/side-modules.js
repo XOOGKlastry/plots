@@ -135,16 +135,18 @@
   window.AtlasGminne=()=>wejscieDzialki().then(k=>k.dostepne()?load("gminne.js?v=1","Gminne"):null).catch(()=>null);
   if(window.WYDANIE==="dzialki"||q.has("dzien"))wejscieDzialki().then(k=>k.start()).catch(()=>app.toast("Nie udało się wczytać wejścia do działek. Odśwież stronę."));
   // Planer inwestycji: moduł w menu, przycisk [data-inwestycje="kod gminy"] albo adres ?inwestycje=kod gminy lub nazwa listy. Dane wydaje serwer po kodzie dziennym, tak jak działki.
-  const inwest=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?load("inwestycje.js?v=6","Inwestycje").then(b=>b.open(o)):k.pytaj({inwest:true,potem:()=>inwest(o)})).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie."));
+  // granice działek, uzbrojenie i sprzedaż w okolicy: wspólne dla trzech planerów; bez tego pliku planer też działa
+  const okolica=()=>load("okolica.js?v=1","Okolica").catch(()=>null);
+  const inwest=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?okolica().then(()=>load("inwestycje.js?v=7","Inwestycje")).then(b=>b.open(o)):k.pytaj({inwest:true,potem:()=>inwest(o)})).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie."));
   window.AtlasInwestycje=inwest;
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-inwestycje]");if(!b)return;const d=b.closest("dialog"),adres=b.dataset.inwestycje;if(d?.open)d.close();setTimeout(()=>inwest({adres}),d?250:0);});
   if(q.has("inwestycje")){const start=()=>inwest({adres:/^(1|)$/.test(q.get("inwestycje"))?"":q.get("inwestycje")});if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Potencjał gminy: prezentacja ograniczeń i miejsc pod słońce, wiatr, biogaz i inne inwestycje. Też za kodem dziennym. Przycisk [data-potencjal="kod gminy"] albo adres ?potencjal=kod.
-  const potencjal=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?load("potencjal.js?v=5","Potencjal").then(b=>b.open(o)):k.pytaj({potencjal:true,potem:()=>potencjal(o)})).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."));
+  const potencjal=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?okolica().then(()=>load("potencjal.js?v=6","Potencjal")).then(b=>b.open(o)):k.pytaj({potencjal:true,potem:()=>potencjal(o)})).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."));
   window.AtlasPotencjal=potencjal;
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-potencjal]");if(!b)return;const d=b.closest("dialog"),adres=b.dataset.potencjal;if(d?.open)d.close();setTimeout(()=>potencjal({adres}),d?250:0);});
   // Mieszkania i hale: miejsca pod bloki, domy, hale i usługi oraz puste budynki. Też za kodem dziennym. Przycisk [data-mieszkania="kod gminy"] albo adres ?mieszkania=kod.
-  const mieszkania=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?load("mieszkania.js?v=4","Mieszkania").then(b=>b.open(o)):k.pytaj({mieszkania:true,potem:()=>mieszkania(o)})).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."));
+  const mieszkania=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?okolica().then(()=>load("mieszkania.js?v=5","Mieszkania")).then(b=>b.open(o)):k.pytaj({mieszkania:true,potem:()=>mieszkania(o)})).catch(()=>app.toast("Nie udało się wczytać modułu. Spróbuj ponownie."));
   window.AtlasMieszkania=mieszkania;
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-mieszkania]");if(!b)return;const d=b.closest("dialog"),adres=b.dataset.mieszkania;if(d?.open)d.close();setTimeout(()=>mieszkania({adres}),d?250:0);});
   if(q.has("mieszkania")){const start=()=>mieszkania({adres:q.get("mieszkania")});if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
@@ -168,6 +170,8 @@
   if(q.has("suwak")){const [l,r]=q.get("suwak").split(","),start=()=>dwie({...(l?{l}:{}),...(r?{r}:{})});
     if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
   // Pomiary i analizy (punkt, obszar, bufory, odległość, profil terenu, cienie): przycisk [data-analiza] albo adres ?analiza=typ:lon,lat;lon,lat.
+  // same dane analizy, bez okna: korzysta z nich okolica.js
+  window.AtlasAnalizaDane=()=>load("analiza-model.js?v=1","AnalizaModel").then(()=>Promise.all([load("analiza-dane.js?v=9","AnalizaDane"),load("zakup-model.js?v=1","ZakupModel"),load("strefy-model.js?v=1","StrefyModel")])).then(()=>load("analiza-zakup.js?v=1","AnalizaZakup").catch(()=>null)).then(()=>window.AnalizaDane);
   const analiza=o=>load("analiza-model.js?v=1","AnalizaModel").then(()=>Promise.all([load("analiza-dane.js?v=9","AnalizaDane"),load("zakup-model.js?v=1","ZakupModel"),load("strefy-model.js?v=1","StrefyModel"),load("strefy.js?v=2","Strefy")])).then(()=>load("analiza-zakup.js?v=1","AnalizaZakup").catch(()=>null)).then(()=>load("analiza.js?v=8","Analiza")).then(a=>a.open(o)).catch(()=>app.toast("Nie udało się wczytać narzędzia. Spróbuj ponownie."));
   window.AtlasAnaliza=analiza;
   document.addEventListener("click",e=>{
