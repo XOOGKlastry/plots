@@ -227,7 +227,7 @@ const punkt = (...f) => ["all", ["==", ["geometry-type"], "Point"], ...f], kolo 
   let wlas = false, wg = -1; const WZ = 14.2;
   function dzialki() {
     if (!on || !D) return; const jest = map.getLayer("iv-w"); if (!wlas) { for (const i of ["iv-wz", "iv-wl", "iv-w"]) if (map.getLayer(i)) map.removeLayer(i); if (map.getSource("iv-w")) map.removeSource("iv-w"); return; }
-    if (!jest) { map.addSource("iv-w", { type: "vector", tiles: [window.DzialkiKod.kafle()], minzoom: 13, maxzoom: 16, attribution: "EGiB: starostwa powiatowe" }); app.registerOverlaySource?.("iv-w"); const pod = map.getLayer("iv-o") ? "iv-o" : undefined, kol = ["match", ["to-string", ["get", "g1"]], ...WL.slice(0, 6).flatMap(q => [q[2], q[1]]), WL[6][1]];
+    if (!jest) { map.addSource("iv-w", { type: "vector", tiles: [window.DzialkiKod.kafle()], minzoom: 13, maxzoom: 16, attribution: "EGiB: starostwa powiatowe, GeoPortal Mikołów" }); app.registerOverlaySource?.("iv-w"); const pod = map.getLayer("iv-o") ? "iv-o" : undefined, kol = ["match", ["to-string", ["get", "g1"]], ...WL.slice(0, 6).flatMap(q => [q[2], q[1]]), WL[6][1]];
       map.addLayer({ id: "iv-w", type: "fill", source: "iv-w", "source-layer": "dzialki", minzoom: 13, paint: { "fill-color": kol, "fill-opacity": .42 } }, pod);
       map.addLayer({ id: "iv-wl", type: "line", source: "iv-w", "source-layer": "dzialki", minzoom: 13, paint: { "line-color": kol, "line-width": ["interpolate", ["linear"], ["zoom"], 13, .4, 17, 1.4] } }, pod);
       map.addLayer({ id: "iv-wz", type: "line", source: "iv-w", "source-layer": "dzialki", minzoom: 13, filter: ["==", ["get", "id_dzialki"], ""], paint: { "line-color": "#1b1e24", "line-width": 3 } }, pod); }

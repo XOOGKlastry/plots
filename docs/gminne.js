@@ -24,7 +24,7 @@ window.Gminne = (() => {
   /* ---------- mapa ---------- */
   function rysuj(d) {
     lista = d || []; const dane = { type: "FeatureCollection", features: lista.map(q => ({ type: "Feature", properties: { id: q.id, u: q.ok ? 1 : 0 }, geometry: q.g })) }, s = map.getSource("gm-d"); if (s) return s.setData(dane); if (!d) return;
-    const pod = map.getStyle().layers.find(l => l.type === "symbol")?.id; map.addSource("gm-d", { type: "geojson", attribution: "EGiB: starostwa powiatowe", data: dane }); app.registerOverlaySource?.("gm-d");
+    const pod = map.getStyle().layers.find(l => l.type === "symbol")?.id; map.addSource("gm-d", { type: "geojson", attribution: "EGiB: starostwa powiatowe, GeoPortal Mikołów", data: dane }); app.registerOverlaySource?.("gm-d");
     map.addLayer({ id: "gm-f", type: "fill", source: "gm-d", paint: { "fill-color": C, "fill-opacity": ["case", ["==", ["get", "u"], 1], .5, .1] } }, pod);
     map.addLayer({ id: "gm-l", type: "line", source: "gm-d", paint: { "line-color": C, "line-width": ["interpolate", ["linear"], ["zoom"], 9, ["case", ["==", ["get", "u"], 1], 1.4, .4], 14, 2], "line-opacity": ["case", ["==", ["get", "u"], 1], 1, .55] } }, pod);
     map.addLayer({ id: "gm-w", type: "line", source: "gm-d", filter: ["==", ["get", "id"], ""], paint: { "line-color": "#1b1e24", "line-width": 3 } }, pod);
