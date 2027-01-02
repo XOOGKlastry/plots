@@ -31,14 +31,14 @@ window.Okolica = (() => {
   const LAY = ["ok-o", "ok-n", "ok-w", "ok-wb", "ok-l", "ok-r", "ok-f"], SRC = ["ok-of", "ok-dz", "ok-ru", "ok-fo"]; let oferty = [], ost = null, pop = null, wyb = null;
   /* co widać na mapie: kryj to rzeczy wyłączone przez użytkownika, bezS to wyłączone pojedyncze sieci. Działa we wszystkich planerach, aż do zamknięcia strony */
   const kryj = new Set(), bezS = new Set(), zad = {}, FOTY = ["mz-foto", "pt-foto", "pt-plan"];
-  const WID = { dz: ["Granice działek", ["ok-l", "ok-w", "ok-wb"], "#ffd400"], nr: ["Numery działek", ["ok-n"], "#1b1e24"], ru: ["Rury i kable", ["ok-r"], "#1f5fd6"], of: ["Oferty w okolicy", ["ok-o"], "#7048a8"], fo: ["Zdjęcie lotnicze", ["ok-f", "mz-foto", "pt-foto"], "#5b7f52"] };
+  const WID = { dz: ["Granice działek", ["ok-l", "ok-w", "ok-wb"], "#ffd400"], nr: ["Numery działek", ["ok-n"], "#1b1e24"], ru: ["Rury i kable", ["ok-r"], "#1f5fd6"], of: ["Oferty w okolicy", ["ok-o"], "#d6336c"], fo: ["Zdjęcie lotnicze", ["ok-f", "mz-foto", "pt-foto"], "#5b7f52"] };
   let dod = []; const wszW = () => [...Object.entries(WID).map(([k, w]) => [k, ...w]), ...dod];
   const sieciOn = () => Object.keys(SIECI).filter(k => !bezS.has(k));
   function zastosuj() { for (const [k, , L] of wszW()) for (const i of L) if (map.getLayer(i)) map.setLayoutProperty(i, "visibility", kryj.has(k) || (i === "ok-r" ? !ost?.z || !sieciOn().length : zad[i] === "none") ? "none" : "visible"); }
   /* t: przewijana treść planera; L: jego własne warstwy [klucz, nazwa, warstwy, kolor, ikona]. Przełączniki stoją w kontrolerze warstw, a na karcie jest do nich przycisk */
   const IKO = { dz: "map-trifold", nr: "file-text", ru: "plug", of: "coins", fo: "image" };
   function widok(t, L = []) {
-    dod = L; zastosuj(); const PM = window.PlanerMapa, jest = i => map.getLayer(i) && zad[i] !== "none", W = wszW().filter(([k, , w]) => L.some(q => q[0] === k) || ost && (k === "dz" ? ost.z || ost.d?.length : k === "fo" ? w.some(jest) : ost.z)), h = t?.querySelector("h3"); t?.querySelector(".plm-g")?.remove(); if (!PM) return; if (!h || !W.length) return PM.zdejmij();
+    dod = L; zastosuj(); const PM = window.PlanerMapa, jest = i => map.getLayer(i) && zad[i] !== "none", W = wszW().filter(([k, , w]) => L.some(q => q[0] === k) || ost && (k === "dz" ? ost.z || ost.d?.length : k === "fo" ? w.some(jest) : ost.z)), h = t?.querySelector("h3"); t?.querySelector(".plm-t")?.remove(); if (!PM) return; if (!h || !W.length) return PM.zdejmij();
     const poz = ([k, n, , c, i]) => ({ k, n, c, i: i || IKO[k] || "stack", rodzaj: "l", on: () => !kryj.has(k) }), wl = W.filter(q => L.includes(q)), ogol = W.filter(q => !L.includes(q)), K = W.map(q => q[0]);
     PM.ustaw({ grupy: [["W tym kroku", wl.map(poz)], ["Działki i okolica", ogol.map(poz)]], zmien: k => przelacz(k), wszystko: () => { const pokaz = K.some(k => kryj.has(k)); for (const k of K) pokaz ? kryj.delete(k) : kryj.add(k); if (pokaz && !sieciOn().length) { bezS.clear(); kafleR(); } if (!pokaz) pop?.remove(); zastosuj(); odswiez(); } });
     h.insertAdjacentHTML("afterend", PM.przycisk());
@@ -81,7 +81,7 @@ window.Okolica = (() => {
       W({ id: "ok-wb", type: "line", ...dz, minzoom: 13, paint: { "line-color": "#1b1e24", "line-opacity": .75, "line-width": ["interpolate", ["linear"], ["zoom"], 13, 2.4, 17, 5] } });
       W({ id: "ok-w", type: "line", ...dz, minzoom: 13, paint: { "line-color": "#ffd400", "line-width": ["interpolate", ["linear"], ["zoom"], 13, 1.2, 17, 2.8] } });
       W({ id: "ok-n", type: "symbol", ...dz, minzoom: 16, layout: { "text-field": ["get", "numer_dzialki"], "text-font": ["Barlow Semi Condensed SemiBold"], "text-size": 13, "text-padding": 6, "symbol-sort-key": 0 }, paint: { "text-color": "#1b1e24", "text-halo-color": "#fff", "text-halo-width": 1.8 } }, true);
-      const PM = window.PlanerMapa; PM?.znak("ok-z-1", { c: "#7048a8", i: "coins", rodzaj: 1 }); PM?.znak("ok-z-2", { c: "#7048a8", i: "coins", rodzaj: 2 }); PM?.znak("ok-z-3", { c: "#8a3d00", i: "coins", rodzaj: 3 });
+      const PM = window.PlanerMapa; PM?.znak("ok-z-1", { c: "#d6336c", i: "metka", rodzaj: 1 }); PM?.znak("ok-z-2", { c: "#d6336c", i: "metka", rodzaj: 2 }); PM?.znak("ok-z-3", { c: "#8a3d00", i: "metka", rodzaj: 3 });
       W({ id: "ok-o", type: "symbol", source: "ok-of", layout: { "icon-image": ["concat", "ok-z-", ["get", "z"]], "icon-size": ["case", ["get", "w"], 1.25, .85], "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["case", ["get", "w"], 1, 0] } }, true);
     }
     const f = ["in", ["get", "id_dzialki"], ["literal", d]];

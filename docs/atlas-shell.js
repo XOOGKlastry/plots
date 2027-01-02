@@ -30,7 +30,7 @@
   window.Micro?.from?.(e.clientX,e.clientY);
   if(t==="profil"){
    if(profile?.open)return;
-   if(window.HerbyMapa?.isOpen())window.HerbyMapa.close(false);window.NazwyMapa?.close(false);window.Biogaz?.close(false);window.EnergiaPlan?.close(false);window.Inwestycje?.close(false); window.Potencjal?.close(false);window.Analiza?.close();
+   if(window.HerbyMapa?.isOpen())window.HerbyMapa.close(false);window.NazwyMapa?.close(false);window.Biogaz?.close(false);window.EnergiaPlan?.close(false);window.Inwestycje?.close(false); window.Potencjal?.close(false);window.Mieszkania?.close?.(false);window.PlanerFirmowy?.schowaj?.();window.Analiza?.close();
    if(window.PLOTS_GMINY?.current())return window.PLOTS_GMINY.openDetails();
    await window.Dashboard?.go?.("mapa");
    window.PLOTS?.showGmina?.();document.querySelector("#gminaCard input")?.focus();return;
