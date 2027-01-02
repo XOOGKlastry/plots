@@ -29,3 +29,23 @@ test("Okolica: każdą rzecz na mapie można wyłączyć, a oferta prowadzi do m
  assert.equal(O.polozenie([0,"Przy Dymarek",0,"działka",0,0,0,[19,50],null,""],null,{}).u,true);});
 test("Planer inwestycji: wyłączona kategoria znika z mapy, a otwarty wpis zostaje",()=>{const s={};vm.runInNewContext("let W={typ:'gmina',ow:''},naMapie=[];"+iv.match(/  const kryj = new Set\(\), widac = [^\n]+/)[0]+"\nw.t=(k,x,ow='')=>{kryj.clear();k.forEach(i=>kryj.add(i));W.ow=ow;return widac(x)};",{w:s,Set});
  const x={id:"p1",kat:"p",po:3};assert.equal(s.t([],x),true);assert.equal(s.t(["p"],x),false);assert.equal(s.t(["o3"],x),false);assert.equal(s.t(["o1","w"],x),true);assert.equal(s.t(["p"],x,"p1"),true);});
+
+test("Planer inwestycji: czerwony obrys inwestycji, cienki niebieski kataster, bez silnego wypełnienia; pozostałe planery bez zmian",()=>{
+ const start=js.indexOf("  function stylDzialek"),end=js.indexOf("  function mapa",start);
+ assert.ok(start>0&&end>start);
+ const style=new Function(js.slice(start,end)+";return stylDzialek;")();
+ const a=style(true),b=style(false);
+ assert.equal(a["ok-w"]["line-color"],"#c2255c");
+ assert.equal(a["ok-l"]["line-color"],"#1971c2");
+ assert.equal(a["ok-wb"]["line-opacity"],0);
+ assert.ok(a["ok-w"]["line-width"][4]>a["ok-l"]["line-width"][4]);
+ assert.ok(a["ok-w"]["line-width"][6]>a["ok-l"]["line-width"][6]);
+ assert.equal(b["ok-w"]["line-color"],"#ffd400");
+ assert.equal(b["ok-l"]["line-color"],"#fff");
+ assert.equal(b["ok-wb"]["line-opacity"],.75);
+ assert.match(iv,/id: "iv-d", type: "fill"[^\n]*"fill-opacity": \.025/);
+ assert.match(iv,/id: "iv-dl", type: "line"[^\n]*"line-color": "#b5333f"/);
+ assert.equal([...iv.matchAll(/Okolica\?\.mapa\([^\n]*inwestycja: true/g)].length,2);
+ for(const f of ["mieszkania.js","potencjal.js"]) assert.doesNotMatch(R(f),/inwestycja: true/);
+ assert.match(js,/map\.setFilter\("ok-w", f\); map\.setFilter\("ok-wb", f\)/);
+});

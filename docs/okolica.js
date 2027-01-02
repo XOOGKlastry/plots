@@ -60,6 +60,16 @@ window.Okolica = (() => {
   const FOTO = "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=EPSG:3857&TILEMATRIX=EPSG:3857:{z}&TILEROW={y}&TILECOL={x}";
   function zdejmij() { pop?.remove(); pop = null; ost = null; oferty = []; wyb = null; for (const i of LAY) if (map.getLayer(i)) map.removeLayer(i); for (const i of SRC) if (map.getSource(i)) map.removeSource(i); }
   /* d: numery działek z propozycji, z: czy to widok jednego miejsca (wtedy także rury i oferty), foto: dołóż zdjęcie lotnicze (mieszkania.js i potencjal.js mają własne) */
+  // W widoku inwestycji obrys działki jest ważniejszy niż wypełnienie zdjęcia.
+  // Czerwień: działka wskazana w inwestycji; niebieski: pozostały kataster.
+  function stylDzialek(inwestycja) {
+    const w = (z, a, b) => ["interpolate", ["linear"], ["zoom"], z, a, z + 4, b];
+    return {
+      "ok-l": { "line-color": inwestycja ? "#1971c2" : "#fff", "line-opacity": inwestycja ? .82 : .75, "line-width": w(14, .4, inwestycja ? 1 : 1.4) },
+      "ok-wb": { "line-color": "#1b1e24", "line-opacity": inwestycja ? 0 : .75, "line-width": w(13, 2.4, 5) },
+      "ok-w": { "line-color": inwestycja ? "#c2255c" : "#ffd400", "line-width": w(13, inwestycja ? 1.6 : 1.2, inwestycja ? 2.5 : 2.8) }
+    };
+  }
   function mapa(o) {
     for (const i of FOTY) { zad[i] = map.getLayer(i) ? map.getLayoutProperty(i, "visibility") || "visible" : "none"; } if (!o || !window.DzialkiKod?.jest()) return zdejmij(), zastosuj(); ost = o; const d = [...new Set(o.d || [])];
     if (!map.getSource("ok-dz")) {
@@ -74,7 +84,9 @@ window.Okolica = (() => {
       const PM = window.PlanerMapa; PM?.znak("ok-z-1", { c: "#7048a8", i: "coins", rodzaj: 1 }); PM?.znak("ok-z-2", { c: "#7048a8", i: "coins", rodzaj: 2 }); PM?.znak("ok-z-3", { c: "#8a3d00", i: "coins", rodzaj: 3 });
       W({ id: "ok-o", type: "symbol", source: "ok-of", layout: { "icon-image": ["concat", "ok-z-", ["get", "z"]], "icon-size": ["case", ["get", "w"], 1.25, .85], "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["case", ["get", "w"], 1, 0] } }, true);
     }
-    const f = ["in", ["get", "id_dzialki"], ["literal", d]]; map.setFilter("ok-w", f); map.setFilter("ok-wb", f); map.setLayoutProperty("ok-n", "symbol-sort-key", ["case", f, 0, 1]);
+    const f = ["in", ["get", "id_dzialki"], ["literal", d]];
+    for (const [id, paint] of Object.entries(stylDzialek(!!o.inwestycja))) for (const [k, v] of Object.entries(paint)) if (JSON.stringify(map.getPaintProperty(id, k)) !== JSON.stringify(v)) map.setPaintProperty(id, k, v);
+    WID.dz[2] = o.inwestycja ? "#c2255c" : "#ffd400"; map.setFilter("ok-w", f); map.setFilter("ok-wb", f); map.setLayoutProperty("ok-n", "symbol-sort-key", ["case", f, 0, 1]);
     if (!o.z) { oferty = []; wyb = null; pop?.remove(); } zastosuj(); kropki();
   }
   const kropki = () => map.getSource("ok-of")?.setData({ type: "FeatureCollection", features: oferty.map((x, i) => ({ type: "Feature", properties: { i, z: x.b ? 3 : x.u ? 2 : 1, w: x === wyb }, geometry: { type: "Point", coordinates: x.p } })) });

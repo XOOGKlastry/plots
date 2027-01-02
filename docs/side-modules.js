@@ -136,8 +136,8 @@
   if(window.WYDANIE==="dzialki"||q.has("dzien"))wejscieDzialki().then(k=>k.start()).catch(()=>app.toast("Nie udało się wczytać wejścia do działek. Odśwież stronę."));
   // Planer inwestycji: moduł w menu, przycisk [data-inwestycje="kod gminy"] albo adres ?inwestycje=kod gminy lub nazwa listy. Dane wydaje serwer po kodzie dziennym, tak jak działki.
   // granice działek, uzbrojenie i sprzedaż w okolicy: wspólne dla trzech planerów; bez tego pliku planer też działa
-  const okolica=()=>load("planer-mapa.js?v=1","PlanerMapa").then(()=>load("okolica.js?v=4","Okolica")).catch(()=>null);
-  const inwest=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?okolica().then(()=>load("inwestycje.js?v=13","Inwestycje")).then(b=>b.open(o)):k.pytaj({inwest:true,potem:()=>inwest(o)})).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie."));
+  const okolica=()=>load("planer-mapa.js?v=1","PlanerMapa").then(()=>load("okolica.js?v=5","Okolica")).catch(()=>null);
+  const inwest=o=>wejscieDzialki().then(async k=>{await k.czekaj();return k;}).then(k=>k.jest()?okolica().then(()=>load("inwestycje.js?v=14","Inwestycje")).then(b=>b.open(o)):k.pytaj({inwest:true,potem:()=>inwest(o)})).catch(()=>app.toast("Nie udało się wczytać planera. Spróbuj ponownie."));
   window.AtlasInwestycje=inwest;
   document.addEventListener("click",e=>{const b=e.target.closest?.("[data-inwestycje]");if(!b)return;const d=b.closest("dialog"),adres=b.dataset.inwestycje;if(d?.open)d.close();setTimeout(()=>inwest({adres}),d?250:0);});
   if(q.has("inwestycje")){const start=()=>inwest({adres:/^(1|)$/.test(q.get("inwestycje"))?"":q.get("inwestycje")});if(app.map?._loaded)start();else app.map?.once?.("load",()=>setTimeout(start,600));}
